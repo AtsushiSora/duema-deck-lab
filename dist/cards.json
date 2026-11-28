@@ -332974,22 +332974,109 @@
       },
       "supportBatch": "phase-1980",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-006",
+      "name": "圧倒するレオパルズ・ホーン",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 0,
+      "race": "ホーン・ビースト",
+      "text": "G・ゼロ：クリーチャーが７体以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nマッハファイター\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをもう１つブレイクする）\n自分のマナゾーンにあるカード１枚につき、このクリーチャーのパワーを+1000する。\n自分のマナゾーンにカードタイプが４つ以上あれば、自分のマナゾーンにあるカードのマナの数字を２にする。（カードタイプ：クリーチャー、呪文、タマシード、G城、フィールドなど）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-006",
+      "limit": 4,
+      "g396Zero": {
+        "all": [
+          {
+            "g370BattleCount": {
+              "sumBoth": true,
+              "min": 7,
+              "filter": {
+                "creature": true
+              }
+            }
+          }
+        ]
+      },
+      "machFighter": true,
+      "poweredBreaker": true,
+      "g207CountPower": {
+        "zone": "mana",
+        "amount": 1000
+      },
+      "g1282ManaValue": {
+        "g1981ManaTypes": 4
+      },
+      "supportBatch": "phase-1981",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-007",
+      "name": "武家類武士目 ステージュラ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "ジュラシック・コマンド・ドラゴン/革命軍",
+      "text": "G・ゼロ―バトルゾーンに自分のスノーフェアリーが３体以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、スノーフェアリーを好きな数、自分の墓地またはマナゾーンから手札に戻してもよい。\n自分のスノーフェアリーが相手のクリーチャーとバトルする時、かわりにこのクリーチャーにバトルさせてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-007",
+      "limit": 4,
+      "g396Zero": {
+        "all": [
+          {
+            "g370BattleCount": {
+              "min": 3,
+              "filter": {
+                "creature": true,
+                "race": "スノーフェアリー"
+              }
+            }
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "zones": [
+            "grave",
+            "mana"
+          ],
+          "to": "hand",
+          "n": "all",
+          "optional": true,
+          "filter": {
+            "anyFaceRace": "スノーフェアリー"
+          }
+        }
+      ],
+      "g1195BattleProxy": true,
+      "g1839ProxyRace": "スノーフェアリー",
+      "supportBatch": "phase-1981",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1980,
-    "checkedAt": "2026-11-28T18:39:12.998Z",
-    "baseCount": 10212,
-    "newEffectCards": 3,
+    "phase": 1981,
+    "checkedAt": "2026-11-28T18:51:16.538Z",
+    "baseCount": 10215,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10215,
+    "totalCount": 10217,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36667/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36668/",
-      "https://dm.takaratomy.co.jp/rule/qa/34216/",
-      "https://dm.takaratomy.co.jp/rule/qa/34217/",
-      "https://dm.takaratomy.co.jp/rule/qa/34218/"
+      "https://dm.takaratomy.co.jp/rule/qa/49031/",
+      "https://dm.takaratomy.co.jp/rule/qa/48496/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -365250,6 +365337,25 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44360/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1980,
+        "checkedAt": "2026-11-28T18:39:12.998Z",
+        "baseCount": 10212,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10215,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36667/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36668/",
+          "https://dm.takaratomy.co.jp/rule/qa/34216/",
+          "https://dm.takaratomy.co.jp/rule/qa/34217/",
+          "https://dm.takaratomy.co.jp/rule/qa/34218/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

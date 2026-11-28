@@ -1,0 +1,626 @@
+{
+  "phase": 1981,
+  "checkedAt": "2026-11-28T18:51:16.538Z",
+  "baseline": "f9a4c60119a48ec4ea05858b206887572b34ab2b",
+  "baseCount": 10215,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/49031/",
+    "https://dm.takaratomy.co.jp/rule/qa/48496/"
+  ],
+  "cards": [
+    {
+      "id": "dm26rp1-006",
+      "name": "圧倒するレオパルズ・ホーン",
+      "canonicalId": "dm26rp1-006",
+      "printId": "dm26rp1-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-006",
+      "faces": [
+        {
+          "name": "圧倒するレオパルズ・ホーン",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "G・ゼロ：クリーチャーが７体以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nマッハファイター\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをもう１つブレイクする）\n自分のマナゾーンにあるカード１枚につき、このクリーチャーのパワーを+1000する。\n自分のマナゾーンにカードタイプが４つ以上あれば、自分のマナゾーンにあるカードのマナの数字を２にする。（カードタイプ：クリーチャー、呪文、タマシード、G城、フィールドなど）",
+          "race": "ホーン・ビースト",
+          "powerText": "0000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g396Zero": {
+          "all": [
+            {
+              "g370BattleCount": {
+                "sumBoth": true,
+                "min": 7,
+                "filter": {
+                  "creature": true
+                }
+              }
+            }
+          ]
+        },
+        "machFighter": true,
+        "poweredBreaker": true,
+        "g207CountPower": {
+          "zone": "mana",
+          "amount": 1000
+        },
+        "g1282ManaValue": {
+          "g1981ManaTypes": 4
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp1-006.jpg",
+      "imageSha256": "0c9e12cd696c227f190f35962fa865a2de0b8421e62bc23ea20c507c8e3e7a0a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp1-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26rp1-006"
+        ],
+        "allSearchIds": [
+          "dm26rp1-006"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T18:51:16.538Z",
+        "sha256": "13bb357b5d0b0c46100c343fb36f97e48a893ef01c0f1123df46e8018209a385",
+        "facesMatched": true,
+        "imageSha256": "0c9e12cd696c227f190f35962fa865a2de0b8421e62bc23ea20c507c8e3e7a0a"
+      }
+    },
+    {
+      "id": "dmr20-007",
+      "name": "武家類武士目 ステージュラ",
+      "canonicalId": "dmr20-007",
+      "printId": "dmr20-007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-007",
+      "faces": [
+        {
+          "name": "武家類武士目 ステージュラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "G・ゼロ―バトルゾーンに自分のスノーフェアリーが３体以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、スノーフェアリーを好きな数、自分の墓地またはマナゾーンから手札に戻してもよい。\n自分のスノーフェアリーが相手のクリーチャーとバトルする時、かわりにこのクリーチャーにバトルさせてもよい。",
+          "race": "ジュラシック・コマンド・ドラゴン/革命軍",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g396Zero": {
+          "all": [
+            {
+              "g370BattleCount": {
+                "min": 3,
+                "filter": {
+                  "creature": true,
+                  "race": "スノーフェアリー"
+                }
+              }
+            }
+          ]
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "zones": [
+              "grave",
+              "mana"
+            ],
+            "to": "hand",
+            "n": "all",
+            "optional": true,
+            "filter": {
+              "anyFaceRace": "スノーフェアリー"
+            }
+          }
+        ],
+        "g1195BattleProxy": true,
+        "g1839ProxyRace": "スノーフェアリー"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr20-007.jpg",
+      "imageSha256": "88542aa50a8d8e77f07d0b14e2f1416047bfaeeeff440d93abff0ea994ee919d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr20-007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr20-007",
+          "dm24ex1-021",
+          "dm24bd5-015",
+          "dm26ex5-009",
+          "dmex12-014"
+        ],
+        "allSearchIds": [
+          "dm24ex1-021",
+          "dmr20-007",
+          "dm24bd5-015",
+          "dm26ex5-009",
+          "dmex12-014"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T18:51:16.538Z",
+        "sha256": "f577585d5d962adaade33400c93d6afa0b5c8dae57ddda26579328e7f842a98e",
+        "facesMatched": true,
+        "imageSha256": "88542aa50a8d8e77f07d0b14e2f1416047bfaeeeff440d93abff0ea994ee919d"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm24ex1-021",
+      "name": "武家類武士目 ステージュラ",
+      "canonicalId": "dmr20-007",
+      "printId": "dm24ex1-021",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex1-021",
+      "faces": [
+        {
+          "name": "武家類武士目 ステージュラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "G・ゼロ：自分のスノーフェアリー・クリーチャーが３体以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、スノーフェアリーを好きな数、自分の墓地またはマナゾーンから手札に戻してもよい。\n自分のスノーフェアリーが相手のクリーチャーとバトルする時、かわりにこのクリーチャーにバトルさせてもよい。",
+          "race": "ジュラシック・コマンド・ドラゴン/革命軍",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g396Zero": {
+          "all": [
+            {
+              "g370BattleCount": {
+                "min": 3,
+                "filter": {
+                  "creature": true,
+                  "race": "スノーフェアリー"
+                }
+              }
+            }
+          ]
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "zones": [
+              "grave",
+              "mana"
+            ],
+            "to": "hand",
+            "n": "all",
+            "optional": true,
+            "filter": {
+              "anyFaceRace": "スノーフェアリー"
+            }
+          }
+        ],
+        "g1195BattleProxy": true,
+        "g1839ProxyRace": "スノーフェアリー"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex1-021.jpg",
+      "imageSha256": "701ea7d0f19e86c53c04aadaa9fd8629e81da19be93d2502bcd18703fc2337f7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex1-021-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr20-007",
+          "dm24ex1-021",
+          "dm24bd5-015",
+          "dm26ex5-009",
+          "dmex12-014"
+        ],
+        "allSearchIds": [
+          "dm24ex1-021",
+          "dmr20-007",
+          "dm24bd5-015",
+          "dm26ex5-009",
+          "dmex12-014"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T18:51:16.538Z",
+        "sha256": "d2eb35dc9c01f93fd43ae3f341d8221625221571e2550e7337fbecdc6498aa71",
+        "facesMatched": true,
+        "imageSha256": "701ea7d0f19e86c53c04aadaa9fd8629e81da19be93d2502bcd18703fc2337f7"
+      }
+    },
+    {
+      "id": "dm24bd5-015",
+      "name": "武家類武士目 ステージュラ",
+      "canonicalId": "dmr20-007",
+      "printId": "dm24bd5-015",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd5-015",
+      "faces": [
+        {
+          "name": "武家類武士目 ステージュラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "G・ゼロ：自分のスノーフェアリー・クリーチャーが３体以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、スノーフェアリーを好きな数、自分の墓地またはマナゾーンから手札に戻してもよい。\n自分のスノーフェアリー・クリーチャーが相手のクリーチャーとバトルする時、かわりにこのクリーチャーにバトルさせてもよい。",
+          "race": "ジュラシック・コマンド・ドラゴン/革命軍",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g396Zero": {
+          "all": [
+            {
+              "g370BattleCount": {
+                "min": 3,
+                "filter": {
+                  "creature": true,
+                  "race": "スノーフェアリー"
+                }
+              }
+            }
+          ]
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "zones": [
+              "grave",
+              "mana"
+            ],
+            "to": "hand",
+            "n": "all",
+            "optional": true,
+            "filter": {
+              "anyFaceRace": "スノーフェアリー"
+            }
+          }
+        ],
+        "g1195BattleProxy": true,
+        "g1839ProxyRace": "スノーフェアリー"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24bd5-015.jpg",
+      "imageSha256": "3799c49381fccacc2c45138de41b6faa387cc898cec719f5961ff206377b4e65",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24bd5-015-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr20-007",
+          "dm24ex1-021",
+          "dm24bd5-015",
+          "dm26ex5-009",
+          "dmex12-014"
+        ],
+        "allSearchIds": [
+          "dm24ex1-021",
+          "dmr20-007",
+          "dm24bd5-015",
+          "dm26ex5-009",
+          "dmex12-014"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T18:51:16.538Z",
+        "sha256": "145fe20f959fda4936e1e8d52108bc9b2c0298aed4e8b4ebbaf58226b4d53d39",
+        "facesMatched": true,
+        "imageSha256": "3799c49381fccacc2c45138de41b6faa387cc898cec719f5961ff206377b4e65"
+      }
+    },
+    {
+      "id": "dm26ex5-009",
+      "name": "武家類武士目 ステージュラ",
+      "canonicalId": "dmr20-007",
+      "printId": "dm26ex5-009",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex5-009",
+      "faces": [
+        {
+          "name": "武家類武士目 ステージュラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "G・ゼロ：自分のスノーフェアリー・クリーチャーが３体以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、スノーフェアリー・カードを好きな数、自分の墓地またはマナゾーンから手札に戻してもよい。\n自分のスノーフェアリー・クリーチャーが相手のクリーチャーとバトルする時、かわりにこのクリーチャーにバトルさせてもよい。",
+          "race": "ジュラシック・コマンド・ドラゴン/革命軍",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g396Zero": {
+          "all": [
+            {
+              "g370BattleCount": {
+                "min": 3,
+                "filter": {
+                  "creature": true,
+                  "race": "スノーフェアリー"
+                }
+              }
+            }
+          ]
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "zones": [
+              "grave",
+              "mana"
+            ],
+            "to": "hand",
+            "n": "all",
+            "optional": true,
+            "filter": {
+              "anyFaceRace": "スノーフェアリー"
+            }
+          }
+        ],
+        "g1195BattleProxy": true,
+        "g1839ProxyRace": "スノーフェアリー"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex5-009.jpg",
+      "imageSha256": "d1ca0d255f6855b773de45efbdf05693fa2fbf5da7906fc80ec546a58aa68182",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex5-009-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr20-007",
+          "dm24ex1-021",
+          "dm24bd5-015",
+          "dm26ex5-009",
+          "dmex12-014"
+        ],
+        "allSearchIds": [
+          "dm24ex1-021",
+          "dmr20-007",
+          "dm24bd5-015",
+          "dm26ex5-009",
+          "dmex12-014"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T18:51:16.538Z",
+        "sha256": "edcc0c19ad242e5b9c3a90b968423fa51ff81acf531338906a236cbe7968ee7d",
+        "facesMatched": true,
+        "imageSha256": "d1ca0d255f6855b773de45efbdf05693fa2fbf5da7906fc80ec546a58aa68182"
+      }
+    },
+    {
+      "id": "dmex12-014",
+      "name": "武家類武士目 ステージュラ",
+      "canonicalId": "dmr20-007",
+      "printId": "dmex12-014",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex12-014",
+      "faces": [
+        {
+          "name": "武家類武士目 ステージュラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "G・ゼロ：バトルゾーンに自分のスノーフェアリーが３体以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、スノーフェアリーを好きな数、自分の墓地またはマナゾーンから手札に戻してもよい。\n自分のスノーフェアリーが相手のクリーチャーとバトルする時、かわりにこのクリーチャーにバトルさせてもよい。",
+          "race": "ジュラシック・コマンド・ドラゴン/革命軍",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g396Zero": {
+          "all": [
+            {
+              "g370BattleCount": {
+                "min": 3,
+                "filter": {
+                  "creature": true,
+                  "race": "スノーフェアリー"
+                }
+              }
+            }
+          ]
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "zones": [
+              "grave",
+              "mana"
+            ],
+            "to": "hand",
+            "n": "all",
+            "optional": true,
+            "filter": {
+              "anyFaceRace": "スノーフェアリー"
+            }
+          }
+        ],
+        "g1195BattleProxy": true,
+        "g1839ProxyRace": "スノーフェアリー"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex12-014.jpg",
+      "imageSha256": "a8d8c96750588f7d208c24f0b53dfd98d5b16aa4e7f37205e1fcd552a0c63724",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex12-014-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr20-007",
+          "dm24ex1-021",
+          "dm24bd5-015",
+          "dm26ex5-009",
+          "dmex12-014"
+        ],
+        "allSearchIds": [
+          "dm24ex1-021",
+          "dmr20-007",
+          "dm24bd5-015",
+          "dm26ex5-009",
+          "dmex12-014"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T18:51:16.538Z",
+        "sha256": "d3113ea11a4bd24af25608b8c6e8eb281b4a34fb43c238a846d39ab1fcf1b403",
+        "facesMatched": true,
+        "imageSha256": "a8d8c96750588f7d208c24f0b53dfd98d5b16aa4e7f37205e1fcd552a0c63724"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49031/",
+      "sha256": "78d9be7c7b95fbd334307e5299e9158f82b33b4d8e285e72b28c3fe8d8045def",
+      "checkedAt": "2026-11-28T18:51:16.538Z",
+      "reproduced": true,
+      "tests": "tests/standard1981-effects.test.mjs",
+      "reproduction": "Both seats and encrypted restore: actual Segare plus seven total existing creatures, incoming Leopard from hand by native Gzero with only one mana. With actual DogiragonGoku cast and its ExtremeFinalRevolution resolved through the following turn, Segare cannot move by the opponent's Gzero effect and cannot apply replacement; Leopard enters battle and Segare remains. Without protection, both go to their respective mana zones.",
+      "result": "Both seats and encrypted restore: actual Segare plus seven total existing creatures, incoming Leopard from hand by native Gzero with only one mana. With actual DogiragonGoku cast and its ExtremeFinalRevolution resolved through the following turn, Segare cannot move by the opponent's Gzero effect and cannot apply replacement; Leopard enters battle and Segare remains. Without protection, both go to their respective mana zones."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48496/",
+      "sha256": "36701d6ef0d3ec79e0dd8835d0a11be205fb82c686bbebd452cdc26224cca2c2",
+      "checkedAt": "2026-11-28T18:51:16.538Z",
+      "reproduced": true,
+      "tests": "tests/standard1981-effects.test.mjs",
+      "reproduction": "Both seats and encrypted restore: seven actual mana cards represent creature, ordinary evolution, G-NEO, castle, Gcastle, D2field and DGfield, but constitute only three types and keep mana1. Adding an actual spell supplies the fourth type and every mana card becomes2. A separate actual Twin/castle/field set reaches four types using only three physical cards.",
+      "result": "Both seats and encrypted restore: seven actual mana cards represent creature, ordinary evolution, G-NEO, castle, Gcastle, D2field and DGfield, but constitute only three types and keep mana1. Adding an actual spell supplies the fourth type and every mana card becomes2. A separate actual Twin/castle/field set reaches four types using only three physical cards."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-s05",
+      "name": "決着のリュウセイ・ジ・エンド",
+      "reason": "Full Gzero needs ruby-aware Ryusei/Purin battlefield-name matching (e.g. 流星 cards), and its mandatory battle replacement must bounce the actual opposing participant and untap self even when the bounce is prevented. Existing returnOwn battle replacement has different semantics. Both official prints researched/downloaded, not visually reviewed or registered."
+    },
+    {
+      "id": "dmex15-b028",
+      "name": "「ひっくり返したれやぁぁぁ!!」",
+      "reason": "Requires the chosen extra-zone Fire creature to enter and perform its own shield break, including both psychic/Dragheart creature faces, evolution bases and entry replacements. Existing Texas1692 is a useful complete continuation model but the entire extra-face/entry path needs dedicated verification. All5 official print images downloaded, not visually reviewed or registered."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T18:51:16.538Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm26rp1-006": 4,
+      "dmr20-007": 4,
+      "dm24ex1-021": 4,
+      "dm24bd5-015": 4,
+      "dm26ex5-009": 4,
+      "dmex12-014": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm26rp1-006",
+      "searchSha256": "4d9fe220480913e4f7d3a93dc52f72feef675431e76f6d9c9dc5d63f437fecc3",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm26rp1-006"
+      ],
+      "exactPrints": [
+        "dm26rp1-006"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmr20-007",
+      "searchSha256": "70983ac0b770859cce6733654d7276d7e13afa216e15bd7bf861a7046c1d71a6",
+      "totalResults": 5,
+      "allSearchIds": [
+        "dm24ex1-021",
+        "dmr20-007",
+        "dm24bd5-015",
+        "dm26ex5-009",
+        "dmex12-014"
+      ],
+      "exactPrints": [
+        "dmr20-007",
+        "dm24ex1-021",
+        "dm24bd5-015",
+        "dm26ex5-009",
+        "dmex12-014"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Two complete creatures and all six exact official print images visually reviewed; four Stage reprints are aliases, not extra types. Leopard reuses native both-player live-creature Gzero threshold7, MachFighter, per-own-mana power and PoweredBreaker. A scoped mana-type condition counts both printed Twin faces, dual tamaseed/creature types and ordinary card types; special evolution/G-NEO labels do not add types, Gcastle shares castle and D2/DG share field. Facedown mana contributes no type but receives the same native number2 as other mana while the condition holds, including a verified printed-five-color mana0 card. Native IceDriver mana-value/payment processing is reused unchanged. Power and mana numbers update immediately after mana departure; inactive/sealed/ignored/left source disables the aura. Actual PoweredBreaker shield counts verified at6000/12000 and actual same-turn MachFighter creature attack cannot attack a player. Literal official49031 uses actual existing Segare and actually cast DogiragonGoku's ExtremeFinalRevolution: unprotected Segare redirects the incoming Gzero Leopard and itself to mana, while protected Segare cannot apply its replacement and the free Leopard enters battle. Stage reuses native own-three-SnowFairy-creature Gzero (opponent fairies and Snow tamaseeds do not satisfy it), optional simultaneous multi-zone recovery of any SnowFairy cards including an actual tamaseed and SnowFairy-gathering spell, and native race-limited optional battle proxy on attack/defense. Native grave/mana locks and actual Atari suppression retained. Eight encrypted paid/Gzero service cases and serialized decisions preserve physical IDs/schema1. Existing definitions/pending/fullsuite unchanged.",
+    "resolvedAttempts": "Initial focused Stage failures used LoveElf dm02-054 as a SnowFairy fixture, but its actual registered race is TreeFolk. Replaced with verified existing SnowFairy Jasmine dmr01-109; production required no race exception. Corrected the claimed printed-mana0 fixture to actual five-color Roadlight dm27-055 and explicitly asserted its printed mana0. After the fixture correction, the Stage free-summon test expected a recovery prompt despite no eligible grave/mana cards; it now accepts the native no-choice completion. Final focused tests pass, including full literal protected/unprotected Segare ruling and dynamic power/break thresholds.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/49031/",
+        "reproduction": "Both seats and encrypted restore: actual Segare plus seven total existing creatures, incoming Leopard from hand by native Gzero with only one mana. With actual DogiragonGoku cast and its ExtremeFinalRevolution resolved through the following turn, Segare cannot move by the opponent's Gzero effect and cannot apply replacement; Leopard enters battle and Segare remains. Without protection, both go to their respective mana zones."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/48496/",
+        "reproduction": "Both seats and encrypted restore: seven actual mana cards represent creature, ordinary evolution, G-NEO, castle, Gcastle, D2field and DGfield, but constitute only three types and keep mana1. Adding an actual spell supplies the fourth type and every mana card becomes2. A separate actual Twin/castle/field set reaches four types using only three physical cards."
+      }
+    ],
+    "held": [
+      {
+        "id": "dmr12-s05",
+        "name": "決着のリュウセイ・ジ・エンド",
+        "reason": "Full Gzero needs ruby-aware Ryusei/Purin battlefield-name matching (e.g. 流星 cards), and its mandatory battle replacement must bounce the actual opposing participant and untap self even when the bounce is prevented. Existing returnOwn battle replacement has different semantics. Both official prints researched/downloaded, not visually reviewed or registered."
+      },
+      {
+        "id": "dmex15-b028",
+        "name": "「ひっくり返したれやぁぁぁ!!」",
+        "reason": "Requires the chosen extra-zone Fire creature to enter and perform its own shield break, including both psychic/Dragheart creature faces, evolution bases and entry replacements. Existing Texas1692 is a useful complete continuation model but the entire extra-face/entry path needs dedicated verification. All5 official print images downloaded, not visually reviewed or registered."
+      }
+    ],
+    "nextCandidates": [
+      "dmrp01-044",
+      "dm23ex2-023",
+      "dm36-052",
+      "dmrp04s-006"
+    ]
+  }
+}

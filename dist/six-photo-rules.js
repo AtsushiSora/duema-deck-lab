@@ -555,6 +555,14 @@ export function createSixPhotoRules(api){
   for(const x of s.players[p].battle)walk(x);
   types.delete(undefined);return types.size;
  }
+ function manaTypeCount1981(s,p){
+  const types=new Set();
+  for(const x of s.players[p].mana){if(x.faceDown)continue;for(const c of faces(api.zoneCard(s,p,x,'mana'))){
+   if(c.seedCreature||c.natureAce4||c.aceCivilization){types.add('seed');types.add('creature');}
+   else types.add(c.forbiddenCore?'core':c.ritual?'nebula':c.startCard?.kind==='zeroryu'?'ritual':c.startCard?.kind==='dokindam'?'heartbeat':c.dragheart&&c.type==='field'?'fortress':c.type);
+  }}
+  types.delete(undefined);return types.size;
+ }
  function mysteryCastles1978(s){return s.players.flatMap((own,p)=>[
   ...own.shields.flatMap(api.shieldCards),
   ...(s.g1968CastleFalls||[]).filter(r=>r.p===p).flatMap(r=>(own.g34Holding||[]).filter(x=>x.uid===r.uid))
@@ -765,6 +773,7 @@ export function createSixPhotoRules(api){
    finally{yagyuConditionReading1899.delete(s);}
   }
   if(f.g1823FireEntries!==undefined)return s.players[p].g1823FireEntries?.turn===s.turn&&s.players[p].g1823FireEntries.n>=f.g1823FireEntries;
+  if(f.g1981ManaTypes!==undefined)return manaTypeCount1981(s,p)>=f.g1981ManaTypes;
   if(f.g1980ShieldGrave)return s.g1980ShieldGrave?.turn===s.turn&&!!s.g1980ShieldGrave.any[p];
   if(f.g1733DestroyedRace)return s.g393DDestroyed?.turn===s.turn&&!!s.g393DDestroyed.racesByPlayer?.[p]?.some(r=>r.includes(f.g1733DestroyedRace));
   if(f.g1731OpponentAttacking)return !!s.attack&&s.players[1-p].battle.some(x=>x.uid===s.attack.attacker&&!x.sealed&&api.isCreature(s,x));
