@@ -1,0 +1,385 @@
+{
+  "phase": 1922,
+  "checkedAt": "2026-11-28T09:02:19.853Z",
+  "baseline": "464f8a5cecffdf8ba005a125ecc010a0aa9bd0dc",
+  "baseCount": 10011,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dm24-013",
+      "name": "金剛神ガナストラ",
+      "canonicalId": "dm24-013",
+      "printId": "dm24-013",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-013",
+      "faces": [
+        {
+          "name": "金剛神ガナストラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "ブロッカー\nこのクリーチャーは、リンクしていない時、相手プレイヤーを攻撃できない。\nG・リンク《修羅王ガラサラマ》の左横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性(パワーや能力)を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーがリンクしている時、自分のターンの終わりにこのクリーチャーをアンタップしてもよい。",
+          "race": "ゴッド",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "noPlayerAttack": true,
+        "g1922LinkedPlayerAttack": true,
+        "g31God": "grid",
+        "g1859GodGrid": {
+          "position": [
+            0,
+            0
+          ],
+          "links": [
+            {
+              "name": "修羅王ガラサラマ",
+              "position": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "g174End": [
+          {
+            "op": "IfSource541",
+            "g1878Linked": true,
+            "defs": [
+              {
+                "op": "Offer",
+                "title": "リンク中の金剛神ガナストラをアンタップする？",
+                "defs": [
+                  {
+                    "op": "Untap",
+                    "g191First": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24-013.jpg",
+      "imageSha256": "fb88919484370963e4e3554d7fcd1d424858f8eec7beed1e913fa2d228dac3bb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24-013-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm24-013"
+        ],
+        "allSearchIds": [
+          "dm24-013"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T09:02:19.853Z",
+        "sha256": "fc896e22d49583ec7c4ce828beca241b600d24f842a46275bfe201ae5290d1aa",
+        "facesMatched": true,
+        "imageSha256": "fb88919484370963e4e3554d7fcd1d424858f8eec7beed1e913fa2d228dac3bb"
+      }
+    },
+    {
+      "id": "dm24-015",
+      "name": "修羅王ガラサラマ",
+      "canonicalId": "dm24-015",
+      "printId": "dm24-015",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-015",
+      "faces": [
+        {
+          "name": "修羅王ガラサラマ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "このクリーチャーが攻撃する時、カードを１枚引いてもよい。\nG・リンク《金剛神ガナストラ》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性(パワーや能力)を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+          "race": "ゴッド",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "grid",
+        "g1859GodGrid": {
+          "position": [
+            1,
+            0
+          ],
+          "links": [
+            {
+              "name": "金剛神ガナストラ",
+              "position": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "g1079LinkedDoubleBreaker": true,
+        "g1878GodAttack": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24-015.jpg",
+      "imageSha256": "25b8ba5df545ae645b5f723ca369a5746842ba95e4f2d682d585bc5acb6d9baf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24-015-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm24-015"
+        ],
+        "allSearchIds": [
+          "dm24-015"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T09:02:19.853Z",
+        "sha256": "1bf63450936f1eefc5ccfc30c25cb37b9349bf60738e8660cb3ea2485c292b39",
+        "facesMatched": true,
+        "imageSha256": "25b8ba5df545ae645b5f723ca369a5746842ba95e4f2d682d585bc5acb6d9baf"
+      }
+    },
+    {
+      "id": "promoy6-001",
+      "name": "炎武神バルザック",
+      "canonicalId": "promoy6-001",
+      "printId": "promoy6-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy6-001",
+      "faces": [
+        {
+          "name": "炎武神バルザック",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、相手の「ブロッカー」を持つクリーチャーを１体破壊する。\nG・リンク《地武神オルメガス》の左横（バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ）\nこのクリーチャーは、リンクしている時「Ｔ・ブレイカー」を得る。",
+          "race": "ゴッド",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "grid",
+        "g1859GodGrid": {
+          "position": [
+            0,
+            0
+          ],
+          "links": [
+            {
+              "name": "地武神オルメガス",
+              "position": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "g1922LinkedBreaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true,
+              "blocker": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy6-001.jpg",
+      "imageSha256": "a78c1184b1f08766553e30a9922315a49d88d7c5396d2c9f3d7f86a33ca29556",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy6-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy6-001"
+        ],
+        "allSearchIds": [
+          "promoy6-001"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T09:02:19.853Z",
+        "sha256": "17fd093225a9f5e7437fe40241b550557a312bd150377158f337d71c17585cf8",
+        "facesMatched": true,
+        "imageSha256": "a78c1184b1f08766553e30a9922315a49d88d7c5396d2c9f3d7f86a33ca29556"
+      }
+    },
+    {
+      "id": "promoy6-002",
+      "name": "地武神オルメガス",
+      "canonicalId": "promoy6-002",
+      "printId": "promoy6-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy6-002",
+      "faces": [
+        {
+          "name": "地武神オルメガス",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札を見る。その中からゴッドを１体選び、相手に見せてもよい。その後、山札をシャッフルし、選んだゴッドを山札の一番上に置く。\nG・リンク《炎武神バルザック》の右横（バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ）\nこのクリーチャーは、リンクしている時「パワーアタッカー+5000」を得る。",
+          "race": "ゴッド",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "grid",
+        "g1859GodGrid": {
+          "position": [
+            1,
+            0
+          ],
+          "links": [
+            {
+              "name": "炎武神バルザック",
+              "position": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "g1921LinkedAttackBonus": 5000,
+        "effect": "champion",
+        "g54Effect": "GodSignal"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy6-002.jpg",
+      "imageSha256": "29e114c5be608c1cf8521dbbda56506479e3475ab487145665ba2b2860577fbd",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy6-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy6-002"
+        ],
+        "allSearchIds": [
+          "promoy6-002"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T09:02:19.853Z",
+        "sha256": "9371c0b3fca093bd6d8b618dbb096acbc3cd55c6e46b5416c205e1f426d684ac",
+        "facesMatched": true,
+        "imageSha256": "29e114c5be608c1cf8521dbbda56506479e3475ab487145665ba2b2860577fbd"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [],
+  "held": [],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T09:02:19.853Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm24-013": 4,
+      "dm24-015": 4,
+      "promoy6-001": 4,
+      "promoy6-002": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm24-013",
+      "searchSha256": "ee4676194ca963e8e1bff46f5060b9b15cf125b77d4ebc46af12cfe97d823260",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm24-013"
+      ],
+      "exactPrints": [
+        "dm24-013"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm24-015",
+      "searchSha256": "072a039bacdc27fbe6b4e8c843bb81b6a1a1c76baef4797e708f4ff0b4c02731",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm24-015"
+      ],
+      "exactPrints": [
+        "dm24-015"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "promoy6-001",
+      "searchSha256": "8ae43f39656022b8d785fb49e55536099f6d1cefc992116e435b5ece758e2769",
+      "totalResults": 1,
+      "allSearchIds": [
+        "promoy6-001"
+      ],
+      "exactPrints": [
+        "promoy6-001"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "promoy6-002",
+      "searchSha256": "8808c38fbb98d3cb513b1e50d484c9c1148a80790c2e2551828070a31e2e168f",
+      "totalResults": 1,
+      "allSearchIds": [
+        "promoy6-002"
+      ],
+      "exactPrints": [
+        "promoy6-002"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Full official Ganastora/Garasarama/Balzack/Ormegas and all original images, stats, mana, restrictions, exactnamednoaliases. Both seats, both link arrival orders cost10, respective power9000/10000 plus5000 attack bonus, W2/T3; Gana cannot attack player until linked but can attack creatures, realblocker, optional linkedENDuntap; Garas optionalattackDraw1 nativeperphysicalGodpart. Balzack mandatoryenemyBlockeronlydestroyentry. Ormegas nativeGodSignal actual paidCIP optionalGodcreature revealed andplacedTOP aftershuffle, neverdrawn. Each singlepart departure removesbonuses immediately and restoresGanaattackrestriction; actualencryptedservice/charge. New linkedbreaker and unlink-onlyplayerrestriction preserve otherparts permanentnoPlayerAttack; existingbonus4000 unaffected. Olderpending/formats/IDs preserved, no publication.",
+    "resolvedAttempts": "Initialfocused1922 fixtures used bool for native Draw optionalnumeric0/1, corrected toactuallegalchoices. Ormegasnegativefixture accidentally usedunregisteredID dm22ex1-022, replacedwithregisterednonGodspell SolarRay; no cardregistration needed for negativecondition. Final53 pass.",
+    "rulings": [],
+    "held": [],
+    "nextCandidates": [
+      "dm26-014",
+      "dm26-010",
+      "dm26-008",
+      "dm26-015"
+    ]
+  }
+}

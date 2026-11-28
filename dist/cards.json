@@ -325207,15 +325207,195 @@
       ],
       "supportBatch": "phase-1921",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24-013",
+      "name": "金剛神ガナストラ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "ゴッド",
+      "text": "ブロッカー\nこのクリーチャーは、リンクしていない時、相手プレイヤーを攻撃できない。\nG・リンク《修羅王ガラサラマ》の左横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性(パワーや能力)を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーがリンクしている時、自分のターンの終わりにこのクリーチャーをアンタップしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-013",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g1922LinkedPlayerAttack": true,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          0
+        ],
+        "links": [
+          {
+            "name": "修羅王ガラサラマ",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g174End": [
+        {
+          "op": "IfSource541",
+          "g1878Linked": true,
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "リンク中の金剛神ガナストラをアンタップする？",
+              "defs": [
+                {
+                  "op": "Untap",
+                  "g191First": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1922",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24-015",
+      "name": "修羅王ガラサラマ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "ゴッド",
+      "text": "このクリーチャーが攻撃する時、カードを１枚引いてもよい。\nG・リンク《金剛神ガナストラ》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性(パワーや能力)を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-015",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "金剛神ガナストラ",
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "g1079LinkedDoubleBreaker": true,
+      "g1878GodAttack": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-1922",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy6-001",
+      "name": "炎武神バルザック",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ゴッド",
+      "text": "このクリーチャーをバトルゾーンに出した時、相手の「ブロッカー」を持つクリーチャーを１体破壊する。\nG・リンク《地武神オルメガス》の左横（バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ）\nこのクリーチャーは、リンクしている時「Ｔ・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy6-001",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          0
+        ],
+        "links": [
+          {
+            "name": "地武神オルメガス",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g1922LinkedBreaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "blocker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1922",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy6-002",
+      "name": "地武神オルメガス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ゴッド",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札を見る。その中からゴッドを１体選び、相手に見せてもよい。その後、山札をシャッフルし、選んだゴッドを山札の一番上に置く。\nG・リンク《炎武神バルザック》の右横（バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ）\nこのクリーチャーは、リンクしている時「パワーアタッカー+5000」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy6-002",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "炎武神バルザック",
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "g1921LinkedAttackBonus": 5000,
+      "effect": "champion",
+      "g54Effect": "GodSignal",
+      "supportBatch": "phase-1922",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1921,
-    "checkedAt": "2026-11-28T08:57:45.862Z",
-    "baseCount": 10007,
+    "phase": 1922,
+    "checkedAt": "2026-11-28T09:02:19.853Z",
+    "baseCount": 10011,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10011,
+    "totalCount": 10015,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -356546,6 +356726,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35168/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1921,
+        "checkedAt": "2026-11-28T08:57:45.862Z",
+        "baseCount": 10007,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10011,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
