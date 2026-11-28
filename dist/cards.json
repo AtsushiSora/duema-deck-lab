@@ -336374,17 +336374,289 @@
       ],
       "supportBatch": "phase-2007",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-S04",
+      "name": "悪魔誕グレイトフル・デッド",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "デーモン・コマンド",
+      "text": "D・D・D [ff05]\nG-NEO進化：闇、火、または自然のクリーチャー１体の上に置いてもよい。\nW・ブレイカー\nこのクリーチャーが出た時、相手の「ブロッカー」を持つクリーチャーを１体選び、破壊する。\nこのクリーチャーがシールドをブレイクした時、自分の山札の上から１枚を表向きにする。それがコスト６以下のクリーチャーなら出す。それ以外なら手札に加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-S04",
+      "limit": 4,
+      "ddd": {
+        "cost": 5,
+        "civilizations": [
+          "火"
+        ]
+      },
+      "gNeo": true,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "filter": {
+            "blocker": true
+          },
+          "to": "grave"
+        }
+      ],
+      "g915AfterSelfBreak": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "max": 6
+          },
+          "to": "battle",
+          "elseTo": "hand",
+          "g1826PublicReveal": true
+        }
+      ],
+      "supportBatch": "phase-2008",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-032",
+      "name": "♪離れても 周りが廻り 離回りなり",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 2,
+      "power": 0,
+      "race": "マジック・ソング",
+      "text": "D・D・D [ll03]（自分のクリーチャーが攻撃する時、このカードを [ll03]支払って自分の手札から実行してもよい）\n自分の山札の上から１枚をシールド化する。この呪文を「D・D・D」で唱えたなら、次の自分のターンのはじめまで、自分のシールドゾーンにあるカードすべてに「S・トリガー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-032",
+      "limit": 4,
+      "ddd": {
+        "cost": 3,
+        "civilizations": [
+          "光"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        }
+      ],
+      "g2008DDDTasks": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        },
+        {
+          "op": "AllShieldsTrigger2008"
+        }
+      ],
+      "supportBatch": "phase-2008",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-011",
+      "name": "弐闘路と轟点火の決断",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "D・D・D [dfn03]（自分のクリーチャーが攻撃する時、このカードを [dfn03]支払って自分の手札から実行してもよい）\n次の中から２回選ぶ。（同じものを選んでもよい）　この呪文を「D・D・D」で唱えたなら、かわりにすべてを１回ずつ使ってもよい。\n▶自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーの最初の攻撃の終わりに、そのクリーチャーをアンタップする。\n▶自分のマナゾーンにあるカードを４枚アンタップする。\n▶自分の山札の上から３枚を墓地に置く。その後、クリーチャーを１体、自分の墓地から手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-011",
+      "limit": 4,
+      "ddd": {
+        "cost": 3,
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g1045Preselect": 2,
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "最初の攻撃の終わりにアンタップ",
+              "defs": [
+                {
+                  "op": "Target",
+                  "owner": "self",
+                  "g1543FirstEnd": true,
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "マナ4枚をアンタップ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "mana",
+                  "n": 4,
+                  "g210ManaUntap": true
+                }
+              ]
+            },
+            {
+              "label": "3枚墓地に置いてクリーチャー回収",
+              "defs": [
+                {
+                  "op": "Mill",
+                  "n": 3,
+                  "g1042Together": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "to": "hand",
+                  "n": 1,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2008DDDTasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "通常どおり2回選ぶ",
+              "defs": [
+                {
+                  "op": "Choose",
+                  "g1045Preselect": 2,
+                  "g184Modes": true,
+                  "modes": [
+                    {
+                      "label": "最初の攻撃の終わりにアンタップ",
+                      "defs": [
+                        {
+                          "op": "Target",
+                          "owner": "self",
+                          "g1543FirstEnd": true,
+                          "spell": true
+                        }
+                      ]
+                    },
+                    {
+                      "label": "マナ4枚をアンタップ",
+                      "defs": [
+                        {
+                          "op": "Select",
+                          "origin": "mana",
+                          "n": 4,
+                          "g210ManaUntap": true
+                        }
+                      ]
+                    },
+                    {
+                      "label": "3枚墓地に置いてクリーチャー回収",
+                      "defs": [
+                        {
+                          "op": "Mill",
+                          "n": 3,
+                          "g1042Together": true
+                        },
+                        {
+                          "op": "Select",
+                          "origin": "grave",
+                          "to": "hand",
+                          "n": 1,
+                          "filter": {
+                            "creature": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "すべてを1回ずつ使う",
+              "defs": [
+                {
+                  "op": "Target",
+                  "owner": "self",
+                  "g1543FirstEnd": true,
+                  "spell": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "mana",
+                  "n": 4,
+                  "g210ManaUntap": true
+                },
+                {
+                  "op": "Mill",
+                  "n": 3,
+                  "g1042Together": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "to": "hand",
+                  "n": 1,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2008",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2007,
-    "checkedAt": "2026-11-28T23:02:47.305Z",
-    "baseCount": 10295,
+    "phase": 2008,
+    "checkedAt": "2026-11-28T23:07:38.662Z",
+    "baseCount": 10298,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10298,
+    "totalCount": 10301,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/45462/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -369079,6 +369351,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/48037/",
           "https://dm.takaratomy.co.jp/rule/qa/47353/",
           "https://dm.takaratomy.co.jp/rule/qa/47362/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2007,
+        "checkedAt": "2026-11-28T23:02:47.305Z",
+        "baseCount": 10295,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10298,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

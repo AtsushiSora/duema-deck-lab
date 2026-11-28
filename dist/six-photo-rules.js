@@ -4140,6 +4140,7 @@ export function createSixPhotoRules(api){
  case'g34_BlankyOffer1946':
   if(opp.shields.some(x=>x.uid===t.selected))choice(s,t,'選ばれたシールドをブレイクさせる？',[opt('ブレイクさせる',true,10),opt('ブレイクさせず、相手は2枚引く',null,5)],1-t.p);
   break;
+ case'g34_AllShieldsTrigger2008':(s.extLimits??=[]).push({kind:'g2008AllShieldTriggers',player:t.p,expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});break;
  case'g34_NextShieldTrigger1945':(s.extLimits??=[]).push({kind:'g1945NextShieldTrigger',player:t.p,expires:'end',who:s.active});break;
  case'g34_SelfEntryAbility1949':{
   const host=sourceHost474(s,t);
@@ -11602,6 +11603,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  destroyStay1193:(s,p)=>(s.extLimits||[]).some(l=>l.kind==='g1193DestroyStay'&&l.player===p&&
   !api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})),
  shieldTrigger(s,p,x,c){
+  if((s.extLimits||[]).some(l=>l.kind==='g2008AllShieldTriggers'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
   if(c.type==='creature'&&(c.evolution||c.neoEvolution)&&s.players[p].battle.some(y=>
    !y.sealed&&!y.faceDown&&!s.g20LeavingUids?.includes(y.uid)&&api.isCreature(s,y)&&effective(y,s).g1949EvoShieldTrigger))return true;
   if(s.players[p].battle.some(y=>{if(y.sealed||y.faceDown||s.g20LeavingUids?.includes(y.uid)||!api.isCreature(s,y))return false;const r=effective(y,s).g1557ShieldTrigger;return !!r&&(!r.condition||ownCondition(s,p,r.condition,y.uid))&&(!r.creature||c.type==='creature')&&(!r.types||r.types.includes(c.type))&&(!r.blocker||c.blocker)&&(!r.civs||r.civs.some(color=>colors(c).includes(color)))&&(!r.nameIncludes||String(c.name).includes(r.nameIncludes))&&(!r.race||race(c,r.race))&&(r.max===undefined||cost(c)<=r.max);}))return true;
@@ -13474,6 +13476,7 @@ externalProtection565,
  },
  effect(s,p,c,uid,entry){
   if(c.effect!=='sixPhoto')return false;
+  if(c.g28DDD&&c.g2008DDDTasks)c={...c,g34Tasks:c.g2008DDDTasks};
   const incarnation=entry?.incarnation??(s.players[p].battle.find(x=>x.uid===uid)?.incarnation||0);
   if(c.g1411BuzzRenda&&!c.g34Tasks?.some(d=>d.op==='Overload1968'))c=buzzEntry1411(c,0);
   const defs=c.g437Super?[...(c.g34Tasks||[]),...(entry?.super?c.g437Super:[])]:entry?.plus&&c.g34Plus?
