@@ -470,6 +470,7 @@ export function createSixPhotoRules(api){
  const physicalVictory1686=x=>[x,...(x.godLinks||[])].some(y=>hasVictoryRarity1686(card({...y,godLinks:null,g1357Copies:null,g393JCopies:null}).name));
  const cJoe1704=x=>card(x).joeDiscount!==undefined;
  function matches(s,p,x,f={}){
+  if(f.g1928ZoneSerial!==undefined&&(x.zoneSerial||0)!==f.g1928ZoneSerial)return false;
   if(f.g1867Ultimate&&!card(x).ultimateEvolution&&!card(x).ultimateEvolutionMax)return false;
   if(f.g1704Joe&&!cJoe1704(x))return false;
   if(f.g1686Victory&&!physicalVictory1686(x))return false;
@@ -4036,7 +4037,7 @@ export function createSixPhotoRules(api){
   const ref=t.g399Attacker,winner=sourceHost474(s,ref);
   if(ref&&(!winner||winner.p===t.p&&!winner.x.sealed&&api.isCreature(s,winner.x)))
    put(s,{...t,op:'g34_Break497',uid:winner?.x.uid??ref.uid,incarnation:winner?.x.incarnation??ref.incarnation??0,
-    n:1,optional:true,g747CreatureBreak:true,g828BattleBreaker:winner?.x.cardId??ref.source});
+    n:1,optional:!t.g1928Mandatory,g747CreatureBreak:true,g828BattleBreaker:winner?.x.cardId??ref.source});
   break;
  }
  case'g34_WalsraDeploy1669':{
@@ -6701,6 +6702,15 @@ export function createSixPhotoRules(api){
   choice(s,t,stage.title||(stage.g467Destinations?'移動するカードを1枚選ぶ':null)||('山札から'+(stage.n==='all'?'条件に合うカード':stage.n+'枚')+'を'+({hand:'手札',mana:'マナ',grave:'墓地',shields:'シールド'}[stage.to]||stage.to)+'へ'),[...rows.map(y=>opt(t.g467Blind?'山札の上から'+(t.ids.indexOf(y.uid)+1)+'枚目（裏向き）':card(y).name,y.uid,t.g467Blind?0:stage.g1660OpponentChooses?-10-cost(card(y)):t.g323Scry?scryScore323(s,t,y):t.g255Search&&stage.optional&&selected.length+1>=own.deck.length?-1000:t.g200Search&&stage.to==='hand'&&selected.length+1>=own.deck.length?-1000:t.g185Search&&stage.to==='hand'&&own.deck.length===1?-1000:stage.to==='grave'||t.g200Search&&stage.to==='deck'?-cost(card(y)):10+cost(card(y)),t.g467Blind?undefined:y.cardId)),...(stage.optional?[skip()]:[])],stage.g1660OpponentChooses?1-t.p:t.p);break;}
  case'g34_Order':{const ids=t.ids.filter(uid=>own.deck.some(x=>x.uid===uid));if(t.rest==='randomBottom1520'){const rest=ids.map(uid=>{release(s,t.p,uid);return remove(own.deck,uid);}).filter(Boolean);for(const y of rest)delete y.g11Sideways;if(rest.length)own.deck.push(...api.shuffled(rest,Math.floor(api.random(s)*4294967296)));if(t.after)start(s,t,t.after);api.deckCheck(s,t.p);break;}if(t.rest==='shuffle'){for(const uid of ids)release(s,t.p,uid);api.shuffleLibrary(s,t.p);if(t.after)start(s,t,t.after);api.deckCheck(s,t.p);break;}if(t.rest==='top'){if(t.g259OrderTop&&ids.length>1){choice(s,{...t,ids},'山札の上から置く順序を選ぶ',ids.map(uid=>opt(card(own.deck.find(x=>x.uid===uid)).name,uid,0,own.deck.find(x=>x.uid===uid).cardId)));break;}const xs=(t.g259OrderTop?[...(t.ordered||[]),...ids]:ids).map(uid=>remove(own.deck,uid)).filter(Boolean);for(const uid of t.g259OrderTop?[...(t.ordered||[]),...ids]:ids)release(s,t.p,uid);own.deck.unshift(...xs);if(t.after)start(s,t,t.after);api.deckCheck(s,t.p);break;}if(t.rest==='grave'||t.rest==='mana'||t.rest==='hand'){for(const uid of ids)zoneMove(s,t.p,'deck',uid,t.rest,{...t,tapped:!!t.restTapped});if(t.after)start(s,t,t.after);api.deckCheck(s,t.p);break;}if(ids.length>1)choice(s,{...t,ids},'残りを山札の下に置く順序を選ぶ',ids.map(uid=>{const y=own.deck.find(x=>x.uid===uid);return opt(card(y).name,uid,0,y.cardId);}));else{for(const uid of [...(t.ordered||[]),...ids]){const y=remove(own.deck,uid);release(s,t.p,uid);if(y)own.deck.push(y);}if(t.after)start(s,t,t.after);api.deckCheck(s,t.p);}break;}
  // Movement uses the normal ramp replacements; the second card never repeats the test.
+ // Follow the exact ramped physical card even when a replacement changes its destination (QA46597).
+ case'g34_RampDeploy1928':{
+  const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}
+  const to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');
+  clear(y,to);api.addZone(s,t.p,to,y);const serial=y.zoneSerial||0;
+  if(!api.deckWasShuffled1365(s,y)&&own[to]?.some(x=>x.uid===y.uid)&&matches(s,t.p,y,t.filter))
+   start(s,t,[{op:'Select',origin:to,n:1,deploy:true,optional:true,filter:{...t.filter,exactUid:y.uid,g1928ZoneSerial:serial}}]);
+  api.deckCheck(s,t.p);break;
+ }
  case'g34_RampMatch516':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}const dest=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');clear(y,dest);if(dest==='mana')y.tapped=true;api.addZone(s,t.p,dest,y);const matched=!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter);api.deckCheck(s,t.p);if(s.winner===null)start(s,t,[...(matched?(t.g1864ReturnSpellOnHit?[{op:'SpellFinish416',uid:t.uid,to:'hand'}]:[{op:'Ramp',n:1,tapped:true}]):t.elseDraw?[{op:'Draw',n:1}]:[]),...(t.after||[])]);break;}
  case'g34_CreatureCountRamp765':{
   const count=countDraw(s,t.p,{...t,zone:'battle'});

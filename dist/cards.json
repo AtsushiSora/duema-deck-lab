@@ -326227,17 +326227,137 @@
       },
       "supportBatch": "phase-1927",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex1-022",
+      "name": "料理犬のヴィヤンドゥ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "ドリームメイト/超化獣",
+      "text": "マッハファイター\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nマッハファイター\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー\nこのクリーチャーがバトルに勝った時、自分の山札の上から１枚目をマナゾーンに置く。それがドリームメイト・クリーチャーなら、出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex1-022",
+      "limit": 4,
+      "machFighter": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 6000,
+        "breaker": 2,
+        "g189BattleWin": [
+          {
+            "op": "RampDeploy1928",
+            "filter": {
+              "creature": true,
+              "race": "ドリームメイト"
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1928",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-006",
+      "name": "炎怒神官 アンゲロス",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5500,
+      "race": "アーマード・ガーゴイル/超化獣",
+      "text": "スピードアタッカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nスピードアタッカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n自分のターンの終わりに、自分のクリーチャーをすべてアンタップする。\n自分のクリーチャーがバトルに勝った時、そのクリーチャーは相手のシールドを１つブレイクする。その後、自分の山札の上から１枚目をシールド化する。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-006",
+      "limit": 4,
+      "speedAttacker": true,
+      "effect": "tapAll",
+      "hyperTap": true,
+      "hyper": {
+        "power": 11000,
+        "breaker": 2,
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g252WinWatch": {
+          "filter": {
+            "creature": true
+          },
+          "winner": true,
+          "g1669WinnerBreak": true,
+          "defs": [
+            {
+              "op": "WinnerBreak1669",
+              "g1928Mandatory": true
+            },
+            {
+              "op": "ShieldTop",
+              "n": 1
+            }
+          ]
+        }
+      },
+      "supportBatch": "phase-1928",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy22-spd1001",
+      "name": "邪魂のジャシン帝",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "アビスロイヤル/超化獣",
+      "text": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\n自分のターン中、このクリーチャーは破壊以外の方法で離れない。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\n自分のターン中、このクリーチャーは破壊以外の方法で離れない。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、相手のアンタップしているクリーチャーを１体選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy22-spd1001",
+      "limit": 4,
+      "blocker": true,
+      "g1224OwnNonDestructionStay": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 7000,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true,
+              "untapped": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1928",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1927,
-    "checkedAt": "2026-11-28T09:36:45.593Z",
-    "baseCount": 10032,
-    "newEffectCards": 5,
+    "phase": 1928,
+    "checkedAt": "2026-11-28T09:48:52.252Z",
+    "baseCount": 10037,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10037,
+    "totalCount": 10040,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/46597/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -357650,6 +357770,20 @@
         "newEffectCards": 5,
         "newVanillaCards": 0,
         "totalCount": 10032,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1927,
+        "checkedAt": "2026-11-28T09:36:45.593Z",
+        "baseCount": 10032,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10037,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],

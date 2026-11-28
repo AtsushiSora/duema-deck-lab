@@ -43822,5 +43822,435 @@
         ]
       }
     }
+  },
+  "dm24ex1-022": {
+    "phase": 1928,
+    "faces": [
+      {
+        "name": "料理犬のヴィヤンドゥ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "マッハファイター\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "ドリームメイト/超化獣",
+        "powerText": "4000",
+        "missingFields": []
+      },
+      {
+        "name": "料理犬のヴィヤンドゥ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "マッハファイター\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー\nこのクリーチャーがバトルに勝った時、自分の山札の上から１枚目をマナゾーンに置く。それがドリームメイト・クリーチャーなら、出してもよい。",
+        "race": "ドリームメイト/超化獣",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 6000,
+        "breaker": 2,
+        "g189BattleWin": [
+          {
+            "op": "RampDeploy1928",
+            "filter": {
+              "creature": true,
+              "race": "ドリームメイト"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm24rp1-006": {
+    "phase": 1928,
+    "faces": [
+      {
+        "name": "炎怒神官 アンゲロス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "アーマード・ガーゴイル/超化獣",
+        "powerText": "5500",
+        "missingFields": []
+      },
+      {
+        "name": "炎怒神官 アンゲロス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n自分のターンの終わりに、自分のクリーチャーをすべてアンタップする。\n自分のクリーチャーがバトルに勝った時、そのクリーチャーは相手のシールドを１つブレイクする。その後、自分の山札の上から１枚目をシールド化する。\nW・ブレイカー",
+        "race": "アーマード・ガーゴイル/超化獣",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "effect": "tapAll",
+      "hyperTap": true,
+      "hyper": {
+        "power": 11000,
+        "breaker": 2,
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g252WinWatch": {
+          "filter": {
+            "creature": true
+          },
+          "winner": true,
+          "g1669WinnerBreak": true,
+          "defs": [
+            {
+              "op": "WinnerBreak1669",
+              "g1928Mandatory": true
+            },
+            {
+              "op": "ShieldTop",
+              "n": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "dm24ex3-rp1Sec09": {
+    "phase": 1928,
+    "faces": [
+      {
+        "name": "炎怒神官 アンゲロス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "アーマード・ガーゴイル/超化獣",
+        "powerText": "5500",
+        "missingFields": []
+      },
+      {
+        "name": "炎怒神官 アンゲロス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n自分のターンの終わりに、自分のクリーチャーをすべてアンタップする。\n自分のクリーチャーがバトルに勝った時、そのクリーチャーは相手のシールドを１つブレイクする。その後、自分の山札の上から１枚目をシールド化する。\nW・ブレイカー",
+        "race": "アーマード・ガーゴイル/超化獣",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "effect": "tapAll",
+      "hyperTap": true,
+      "hyper": {
+        "power": 11000,
+        "breaker": 2,
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g252WinWatch": {
+          "filter": {
+            "creature": true
+          },
+          "winner": true,
+          "g1669WinnerBreak": true,
+          "defs": [
+            {
+              "op": "WinnerBreak1669",
+              "g1928Mandatory": true
+            },
+            {
+              "op": "ShieldTop",
+              "n": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "dm24rp1-Sec09": {
+    "phase": 1928,
+    "faces": [
+      {
+        "name": "炎怒神官 アンゲロス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "アーマード・ガーゴイル/超化獣",
+        "powerText": "5500",
+        "missingFields": []
+      },
+      {
+        "name": "炎怒神官 アンゲロス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n自分のターンの終わりに、自分のクリーチャーをすべてアンタップする。\n自分のクリーチャーがバトルに勝った時、そのクリーチャーは相手のシールドを１つブレイクする。その後、自分の山札の上から１枚目をシールド化する。\nW・ブレイカー",
+        "race": "アーマード・ガーゴイル/超化獣",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "effect": "tapAll",
+      "hyperTap": true,
+      "hyper": {
+        "power": 11000,
+        "breaker": 2,
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g252WinWatch": {
+          "filter": {
+            "creature": true
+          },
+          "winner": true,
+          "g1669WinnerBreak": true,
+          "defs": [
+            {
+              "op": "WinnerBreak1669",
+              "g1928Mandatory": true
+            },
+            {
+              "op": "ShieldTop",
+              "n": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "dm24ex3-rp1006": {
+    "phase": 1928,
+    "faces": [
+      {
+        "name": "炎怒神官 アンゲロス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "アーマード・ガーゴイル/超化獣",
+        "powerText": "5500",
+        "missingFields": []
+      },
+      {
+        "name": "炎怒神官 アンゲロス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n自分のターンの終わりに、自分のクリーチャーをすべてアンタップする。\n自分のクリーチャーがバトルに勝った時、そのクリーチャーは相手のシールドを１つブレイクする。その後、自分の山札の上から１枚目をシールド化する。\nW・ブレイカー",
+        "race": "アーマード・ガーゴイル/超化獣",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "effect": "tapAll",
+      "hyperTap": true,
+      "hyper": {
+        "power": 11000,
+        "breaker": 2,
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g252WinWatch": {
+          "filter": {
+            "creature": true
+          },
+          "winner": true,
+          "g1669WinnerBreak": true,
+          "defs": [
+            {
+              "op": "WinnerBreak1669",
+              "g1928Mandatory": true
+            },
+            {
+              "op": "ShieldTop",
+              "n": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "promoy22-spd1001": {
+    "phase": 1928,
+    "faces": [
+      {
+        "name": "邪魂のジャシン帝",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\n自分のターン中、このクリーチャーは破壊以外の方法で離れない。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "アビスロイヤル/超化獣",
+        "powerText": "4000",
+        "missingFields": []
+      },
+      {
+        "name": "邪魂のジャシン帝",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\n自分のターン中、このクリーチャーは破壊以外の方法で離れない。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、相手のアンタップしているクリーチャーを１体選び、破壊する。",
+        "race": "アビスロイヤル/超化獣",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g1224OwnNonDestructionStay": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 7000,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true,
+              "untapped": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "promoy23-000": {
+    "phase": 1928,
+    "faces": [
+      {
+        "name": "邪魂のジャシン帝",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\n自分のターン中、このクリーチャーは破壊以外の方法で離れない。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "アビスロイヤル/超化獣",
+        "powerText": "4000",
+        "missingFields": []
+      },
+      {
+        "name": "邪魂のジャシン帝",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\n自分のターン中、このクリーチャーは破壊以外の方法で離れない。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、相手のアンタップしているクリーチャーを１体選び、破壊する。",
+        "race": "アビスロイヤル/超化獣",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g1224OwnNonDestructionStay": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 7000,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true,
+              "untapped": true
+            }
+          }
+        ]
+      }
+    }
   }
 }
