@@ -328086,19 +328086,186 @@
       },
       "supportBatch": "phase-1939",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex1-049",
+      "name": "完璧妖精エールX",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "スノーフェアリー",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nスピードアタッカー\nこのクリーチャーが出た時、相手のパワー6000以下のクリーチャーを１体選び、破壊する。その後、自分の他のスノーフェアリーがあれば、相手のパワー6000以下のクリーチャーをもう１体選び、破壊してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex1-049",
+      "limit": 4,
+      "gStrike": true,
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 6000,
+            "g199Power": true
+          }
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "other": true,
+              "g557Elements": true,
+              "filter": {
+                "race": "スノーフェアリー"
+              },
+              "min": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "maxPower": 6000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1940",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-DM04",
+      "name": "ドリーム・ボルメテウス・ホワイト・ドラゴン",
+      "civ": "光/水/闇/火",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 12000,
+      "race": "アーマード・ドラゴン",
+      "text": "ハイパーエナジー\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手の手札を１枚見ないで選び、捨てさせる。その後、自分はカードを１枚引く。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選び、シールド化してもよい。\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-DM04",
+      "limit": 4,
+      "dream": true,
+      "hyperEnergy": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "shieldBurn": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773"
+        },
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "shields",
+          "toOwnerShields": true,
+          "optional": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1940",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24bd3-001",
+      "name": "王道英雄 キング・モモキングKG",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 12000,
+      "race": "ジョーカーズ/ヒーロー・ドラゴン/レクスターズ",
+      "text": "自分のレクスターズがあれば、自分のシールドゾーンにあるこのクリーチャーに「S・トリガー」を与える。\nスター進化：レクスターズまたは火の、クリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時または攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\nこのクリーチャーが出たターンの間、バトル中、このクリーチャーのパワーを+1000000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd3-001",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 3,
+      "g876ShieldTriggerCondition": {
+        "g370BattleCount": {
+          "g557Elements": true,
+          "filter": {
+            "race": "レクスターズ"
+          },
+          "min": 1
+        }
+      },
+      "g260Self": {
+        "filter": {
+          "g1940FreshSource": true
+        },
+        "grants": {
+          "g38BattleBonus": 1000000
+        }
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FightEnemy240",
+          "optional": true,
+          "g998EntryFight": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "FightEnemy240",
+          "optional": true,
+          "g998EntryFight": true
+        }
+      ],
+      "supportBatch": "phase-1940",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1939,
-    "checkedAt": "2026-11-28T11:12:41.566Z",
-    "baseCount": 10076,
-    "newEffectCards": 4,
+    "phase": 1940,
+    "checkedAt": "2026-11-28T11:17:46.541Z",
+    "baseCount": 10080,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10080,
+    "totalCount": 10083,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35572/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35451/"
+      "https://dm.takaratomy.co.jp/rule/qa/45593/",
+      "https://dm.takaratomy.co.jp/rule/qa/45908/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -359701,6 +359868,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/45214/",
           "https://dm.takaratomy.co.jp/rule/qa/39673/",
           "https://dm.takaratomy.co.jp/rule/qa/44597/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1939,
+        "checkedAt": "2026-11-28T11:12:41.566Z",
+        "baseCount": 10076,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10080,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35572/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35451/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

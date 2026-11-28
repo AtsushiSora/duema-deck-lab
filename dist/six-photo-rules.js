@@ -730,6 +730,7 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g1940FreshSource)return s.players[p].battle.some(x=>(x.originalEntryTurn??x.entered)===s.turn&&api.allLayers(x).some(y=>y.uid===sourceUid&&(sourceIncarnation===null||(y.incarnation||0)===sourceIncarnation)));
   if(f.g1899Yagyu){
    // This condition reads identities/races; its own power/break grants cannot alter them.
    if(yagyuConditionReading1899.has(s))return false;

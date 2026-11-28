@@ -47696,5 +47696,331 @@
         ]
       }
     }
+  },
+  "dm24ex1-049": {
+    "phase": 1940,
+    "faces": [
+      {
+        "name": "完璧妖精エールX",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nスピードアタッカー\nこのクリーチャーが出た時、相手のパワー6000以下のクリーチャーを１体選び、破壊する。その後、自分の他のスノーフェアリーがあれば、相手のパワー6000以下のクリーチャーをもう１体選び、破壊してもよい。",
+        "race": "スノーフェアリー",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 6000,
+            "g199Power": true
+          }
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "other": true,
+              "g557Elements": true,
+              "filter": {
+                "race": "スノーフェアリー"
+              },
+              "min": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "maxPower": 6000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24ex2-DM04": {
+    "phase": 1940,
+    "faces": [
+      {
+        "name": "ドリーム・ボルメテウス・ホワイト・ドラゴン",
+        "typeText": "ドリーム・クリーチャー",
+        "civilizationText": "光/水/闇/火",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "ハイパーエナジー\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手の手札を１枚見ないで選び、捨てさせる。その後、自分はカードを１枚引く。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選び、シールド化してもよい。\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "dream": true,
+      "hyperEnergy": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "shieldBurn": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773"
+        },
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "shields",
+          "toOwnerShields": true,
+          "optional": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dm26ex4-CHOG012": {
+    "phase": 1940,
+    "faces": [
+      {
+        "name": "ドリーム・ボルメテウス・ホワイト・ドラゴン",
+        "typeText": "ドリーム・クリーチャー",
+        "civilizationText": "光/水/闇/火",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "ハイパーエナジー\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手の手札を１枚見ないで選び、捨てさせる。その後、自分はカードを１枚引く。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選び、シールド化してもよい。\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "dream": true,
+      "hyperEnergy": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "shieldBurn": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773"
+        },
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "shields",
+          "toOwnerShields": true,
+          "optional": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dm26bd1-SP002": {
+    "phase": 1940,
+    "faces": [
+      {
+        "name": "ドリーム・ボルメテウス・ホワイト・ドラゴン",
+        "typeText": "ドリーム・クリーチャー",
+        "civilizationText": "光/水/闇/火",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "ハイパーエナジー\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手の手札を１枚見ないで選び、捨てさせる。その後、自分はカードを１枚引く。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選び、シールド化してもよい。\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "dream": true,
+      "hyperEnergy": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "shieldBurn": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773"
+        },
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "shields",
+          "toOwnerShields": true,
+          "optional": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dm24ex2-SecDM04": {
+    "phase": 1940,
+    "faces": [
+      {
+        "name": "ドリーム・ボルメテウス・ホワイト・ドラゴン",
+        "typeText": "ドリーム・クリーチャー",
+        "civilizationText": "光/水/闇/火",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "ハイパーエナジー\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手の手札を１枚見ないで選び、捨てさせる。その後、自分はカードを１枚引く。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選び、シールド化してもよい。\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "dream": true,
+      "hyperEnergy": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "shieldBurn": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773"
+        },
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "shields",
+          "toOwnerShields": true,
+          "optional": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dm24bd3-001": {
+    "phase": 1940,
+    "faces": [
+      {
+        "name": "王道英雄 キング・モモキングKG",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のレクスターズがあれば、自分のシールドゾーンにあるこのクリーチャーに「S・トリガー」を与える。\nスター進化：レクスターズまたは火の、クリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時または攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\nこのクリーチャーが出たターンの間、バトル中、このクリーチャーのパワーを+1000000する。",
+        "race": "ジョーカーズ/ヒーロー・ドラゴン/レクスターズ",
+        "powerText": "12000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 3,
+      "g876ShieldTriggerCondition": {
+        "g370BattleCount": {
+          "g557Elements": true,
+          "filter": {
+            "race": "レクスターズ"
+          },
+          "min": 1
+        }
+      },
+      "g260Self": {
+        "filter": {
+          "g1940FreshSource": true
+        },
+        "grants": {
+          "g38BattleBonus": 1000000
+        }
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FightEnemy240",
+          "optional": true,
+          "g998EntryFight": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "FightEnemy240",
+          "optional": true,
+          "g998EntryFight": true
+        }
+      ]
+    }
   }
 }
