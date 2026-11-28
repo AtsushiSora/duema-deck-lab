@@ -470,6 +470,7 @@ export function createSixPhotoRules(api){
  const physicalVictory1686=x=>[x,...(x.godLinks||[])].some(y=>hasVictoryRarity1686(card({...y,godLinks:null,g1357Copies:null,g393JCopies:null}).name));
  const cJoe1704=x=>card(x).joeDiscount!==undefined;
  function matches(s,p,x,f={}){
+  if(f.g1936Text&&!String(card(x).text||'').split('【呪文面】')[0].includes(f.g1936Text))return false;
   if(f.g1928ZoneSerial!==undefined&&(x.zoneSerial||0)!==f.g1928ZoneSerial)return false;
   if(f.g1931ManaCreatureName){
    const names=c=>faces(c).filter(face=>face.type==='creature').flatMap(face=>[creatureFaceName(face),...(face.additionalNames||[])]).map(exactName);
@@ -4297,6 +4298,18 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_SelfExtraBreak444':if(t.g969FollowControl?sourceHost474(s,t):own.battle.some(y=>api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0))))(s.extLimits??=[]).push({kind:'g412ExtraBreak',player:t.p,ref:{uid:t.uid,incarnation:t.incarnation||0},source:t.source,amount:t.amount,expires:'end',who:s.active,...(t.g969FollowControl?{g969FollowControl:true}:{})});break;
+ case'g34_StadiumDeploy1936':{
+  const rows=list(s,{...t,origin:'hand',deploy:true,filter:{creature:true,g1936Text:'ジャンケン'}});
+  if(rows.length)choice(s,t,'手札から「ジャンケン」と書かれたクリーチャーを1体出す？',[
+   ...rows.map(({x})=>opt(card(x).name,{uid:x.uid,incarnation:x.incarnation||0},20+cost(card(x)),x.cardId)),opt('出さずにカードを1枚引く',null,0)]);
+  else start(s,t,[{op:'Draw',n:1}]);
+  break;
+ }
+ case'g34_StadiumAfter1936':{
+  const x=api.physicalCards(s).find(x=>x.uid===t.target);
+  if(!x||(x.incarnation||0)<=t.priorIncarnation)start(s,t,[{op:'Draw',n:1}]);
+  break;
+ }
  case'g34_Rps1934':
   choice(s,t,'ジャンケンの手を選ぶ（両者の決定まで相手には非公開）',[
    opt('グー',0,api.random(s)),opt('チョキ',1,api.random(s)),opt('パー',2,api.random(s))]);
@@ -8164,6 +8177,10 @@ export function createSixPhotoRules(api){
   if(v)api.interruptBreak(s,t.p,[v],{...t,op:'g34_Untap',g191First:true},
    {g842Hand:true,controller:t.p,source:t.source});
   break;
+ case'g34_StadiumDeploy1936':
+  if(v)put(s,task('g34_Put',t.p,t.source,{origin:'hand',owner:t.p,target:v.uid}),task('g34_StadiumAfter1936',t.p,t.source,{target:v.uid,priorIncarnation:v.incarnation}));
+  else start(s,t,[{op:'Draw',n:1}]);
+  break;
  case'g34_Rps1934':{
   if(t.g1934First===undefined){put(s,{...t,p:1-t.p,g1934Controller:t.p,g1934First:v});break;}
   const p=t.g1934Controller,first=t.g1934First,throws=[];
@@ -8172,8 +8189,8 @@ export function createSixPhotoRules(api){
   api.log(s,p,'janken',card(t.source).name+'でジャンケン：自分 '+labels[first]+' / 相手 '+labels[v]+(first===v?'（あいこ）':(first+1)%3===v?'（勝ち）':'（負け）'),{cardId:t.source});
   // Every revealed throw triggers all matching JK watchers, including throws in a tied round.
   // The pending triggers wait until the current rock-paper-scissors ability finishes.
-  for(const owner of[s.active,1-s.active])for(const watcher of creatures(s,owner)){
-   const rule=!watcher.sealed&&effective(watcher,s).g1934ThrowWatch;
+  for(const owner of[s.active,1-s.active])for(const watcher of s.players[owner].battle){
+   const rule=!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g1934ThrowWatch;
    if(rule&&rule.hand===throws[1-owner])queue(s,owner,watcher,rule.defs);
   }
   if(first===v){const {g1934First,g1934Controller,...next}=t;put(s,{...next,p});}

@@ -327401,19 +327401,207 @@
       ],
       "supportBatch": "phase-1935",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm27+1d-002",
+      "name": "ウルトラ・ミラクルッピー",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "ワールド・バード",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーが攻撃する時、相手プレイヤーとジャンケンで勝敗を決めてもよい。自分が勝った場合、自分の山札の上から１枚目を裏向きのままシールドに加え、カードを１枚引き、相手のクリーチャーを１体破壊し、相手のマナゾーンからカードを１枚選んで持ち主の墓地に置き、その後、自分の山札の上から１枚目をマナゾーンに置く。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27+1d-002",
+      "limit": 4,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "title": "相手とジャンケンする？",
+          "defs": [
+            {
+              "op": "Rps1934",
+              "winDefs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 1
+                },
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "mana",
+                  "to": "grave",
+                  "n": 1,
+                  "toOwnerGrave": true
+                },
+                {
+                  "op": "Ramp",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1936",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm29-035",
+      "name": "JK兜 パッパラ・ベンケイ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "gear",
+      "cost": 3,
+      "power": 0,
+      "race": "サムライ",
+      "text": "クロスギア：このカードをバトルゾーンに置く。クリーチャーにクロスするには、このカードのコストをもう一度支払う。そのクリーチャーがバトルゾーンを離れても、このカードはバトルゾーンに残る。\nこれをクロスしたクリーチャーが攻撃する時、相手とジャンケンで勝敗を決める。自分が勝った場合、自分のマナゾーンにあるカードの枚数以下のコストを持つサムライを１体、自分のマナゾーンからバトルゾーンに出してもよい。\n相手がジャンケンで「チョキ」を出した時、自分の山札の上から１枚目をマナゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm29-035",
+      "limit": 4,
+      "g931CrossAttack": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "ManaDeploy523",
+              "origin": "mana",
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "race": "サムライ"
+              }
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 1,
+        "defs": [
+          {
+            "op": "Ramp",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-1936",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-164",
+      "name": "ウソつきニュースペーパー",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "エンジェル・コマンド/サイバーロード/ハンター",
+      "text": "NEO進化：自分の、テキストに「ジャンケン」とあるクリーチャー１体の上に置いてもよい。\nこのクリーチャーが攻撃する時、相手プレイヤーとジャンケンで勝敗を決める。自分が勝ったら、カードを３枚まで引く。負けたら、自分の手札を１枚捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-164",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "g1936Text": "ジャンケン"
+          }
+        ]
+      },
+      "g34Attack": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "DrawUpTo",
+              "n": 3
+            }
+          ],
+          "loseDefs": [
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1936",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-140",
+      "name": "Eのスポーツ JKスタジアム",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "自分のターンの終わりに、相手プレイヤーとジャンケンで勝敗を決める。自分が勝った場合、テキストに「ジャンケン」とあるクリーチャーを１体、自分の手札からバトルゾーンに出してもよい。このようにしてクリーチャーをバトルゾーンに出さなかった場合、カードを１枚引く。\n（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-140",
+      "limit": 4,
+      "d2Field": true,
+      "g174End": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "StadiumDeploy1936"
+            }
+          ],
+          "loseDefs": [
+            {
+              "op": "Draw",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1936",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1935,
-    "checkedAt": "2026-11-28T10:40:31.909Z",
-    "baseCount": 10061,
-    "newEffectCards": 3,
+    "phase": 1936,
+    "checkedAt": "2026-11-28T10:45:41.091Z",
+    "baseCount": 10064,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10064,
+    "totalCount": 10068,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
       "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+      "https://dm.takaratomy.co.jp/rule/qa/33221/",
       "https://dm.takaratomy.co.jp/rule/qa_old/37339/"
     ],
     "next": [
@@ -358944,6 +359132,23 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 10061,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37339/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1935,
+        "checkedAt": "2026-11-28T10:40:31.909Z",
+        "baseCount": 10061,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10064,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
