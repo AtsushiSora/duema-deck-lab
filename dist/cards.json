@@ -330047,19 +330047,140 @@
       ],
       "supportBatch": "phase-1953",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04s-s02",
+      "name": "太陽の使い 琉瑠",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11500,
+      "race": "メタリカ",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\n自分のターンの終わりに、自分のクリーチャーを１体タップしてもよい。そうしたら、カードを１枚引く。\n自分の光のタップしているクリーチャーが破壊される時、墓地に置かれるかわりにバトルゾーンにとどまる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-s02",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "tap": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "untapped": true
+          },
+          "g587AfterSelection": true,
+          "g987AfterNewTap": true,
+          "after": [
+            {
+              "op": "Draw",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "tapped": true
+          },
+          "grants": {
+            "g1954DestroyStay": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1954",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx25-001",
+      "name": "大集結！アクア・ブラザーズ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 1000,
+      "race": "リキッド・ピープル/ハンター",
+      "text": "自分のターンに自分の手札が７枚以上あれば、各ターンに一度、自分のリキッド・ピープルを１体、コストを支払わずに召喚してもよい。\n自分のターンの終わりに、バトルゾーンにある自分のタップしているリキッド・ピープル１体につき１枚、カードを引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx25-001",
+      "limit": 4,
+      "g1954LiquidFreeSummon": true,
+      "g174End": [
+        {
+          "op": "CountDraw",
+          "zone": "battle",
+          "filter": {
+            "creature": true,
+            "race": "リキッド・ピープル",
+            "tapped": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1954",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp10-s02",
+      "name": "大審絆官 イマムーグ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 12500,
+      "race": "メタリカ",
+      "text": "シンパシー：クリーチャー（このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のクリーチャー１体につき１少なくなる。ただしコストは０以下にならない）\nT・ブレイカー\n自分のタップしているクリーチャーを１体アンタップして、相手クリーチャーの攻撃先をそのクリーチャーまたは自分のタップしているクリーチャーに変更してもよい。\nバトルゾーンに自分のクリーチャーが５体以上あれば、自分のクリーチャーがバトルゾーンから墓地以外のゾーンに置かれる時、かわりにバトルゾーンにとどまる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp10-s02",
+      "limit": 4,
+      "g168Sympathy": true,
+      "breaker": 3,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g1295UntapRedirect": true
+          }
+        },
+        {
+          "filter": {
+            "creature": true
+          },
+          "g1954MinCreatures": 5,
+          "grants": {
+            "g1954NonGraveStay": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1954",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1953,
-    "checkedAt": "2026-11-28T13:33:19.400Z",
-    "baseCount": 10125,
-    "newEffectCards": 4,
+    "phase": 1954,
+    "checkedAt": "2026-11-28T13:41:13.929Z",
+    "baseCount": 10129,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10129,
+    "totalCount": 10132,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36632/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36715/"
+      "https://dm.takaratomy.co.jp/rule/qa/39337/",
+      "https://dm.takaratomy.co.jp/rule/qa/39337/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -361887,6 +362008,22 @@
         "totalCount": 10125,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1953,
+        "checkedAt": "2026-11-28T13:33:19.400Z",
+        "baseCount": 10125,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10129,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36632/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36715/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

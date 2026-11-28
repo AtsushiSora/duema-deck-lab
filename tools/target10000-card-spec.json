@@ -51797,5 +51797,168 @@
         }
       ]
     }
+  },
+  "dmrp04s-s02": {
+    "phase": 1954,
+    "faces": [
+      {
+        "name": "太陽の使い 琉瑠",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\n自分のターンの終わりに、自分のクリーチャーを１体タップしてもよい。そうしたら、カードを１枚引く。\n自分の光のタップしているクリーチャーが破壊される時、墓地に置かれるかわりにバトルゾーンにとどまる。",
+        "race": "メタリカ",
+        "powerText": "11500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "tap": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "untapped": true
+          },
+          "g587AfterSelection": true,
+          "g987AfterNewTap": true,
+          "after": [
+            {
+              "op": "Draw",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "tapped": true
+          },
+          "grants": {
+            "g1954DestroyStay": true
+          }
+        }
+      ]
+    }
+  },
+  "dmx25-001": {
+    "phase": 1954,
+    "faces": [
+      {
+        "name": "大集結！アクア・ブラザーズ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分のターンに自分の手札が７枚以上あれば、各ターンに一度、自分のリキッド・ピープルを１体、コストを支払わずに召喚してもよい。\n自分のターンの終わりに、バトルゾーンにある自分のタップしているリキッド・ピープル１体につき１枚、カードを引く。",
+        "race": "リキッド・ピープル/ハンター",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1954LiquidFreeSummon": true,
+      "g174End": [
+        {
+          "op": "CountDraw",
+          "zone": "battle",
+          "filter": {
+            "creature": true,
+            "race": "リキッド・ピープル",
+            "tapped": true
+          }
+        }
+      ]
+    }
+  },
+  "dmex15-b040": {
+    "phase": 1954,
+    "faces": [
+      {
+        "name": "大集結！アクア・ブラザーズ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分のターンに自分の手札が７枚以上あれば、各ターンに一度、自分のリキッド・ピープルを１体、コストを支払わずに召喚してもよい。\n自分のターンの終わりに、バトルゾーンにある自分のタップしているリキッド・ピープル１体につき、カードを１枚引く。",
+        "race": "リキッド・ピープル/ハンター",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1954LiquidFreeSummon": true,
+      "g174End": [
+        {
+          "op": "CountDraw",
+          "zone": "battle",
+          "filter": {
+            "creature": true,
+            "race": "リキッド・ピープル",
+            "tapped": true
+          }
+        }
+      ]
+    }
+  },
+  "dmrp10-s02": {
+    "phase": 1954,
+    "faces": [
+      {
+        "name": "大審絆官 イマムーグ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "シンパシー：クリーチャー（このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のクリーチャー１体につき１少なくなる。ただしコストは０以下にならない）\nT・ブレイカー\n自分のタップしているクリーチャーを１体アンタップして、相手クリーチャーの攻撃先をそのクリーチャーまたは自分のタップしているクリーチャーに変更してもよい。\nバトルゾーンに自分のクリーチャーが５体以上あれば、自分のクリーチャーがバトルゾーンから墓地以外のゾーンに置かれる時、かわりにバトルゾーンにとどまる。",
+        "race": "メタリカ",
+        "powerText": "12500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g168Sympathy": true,
+      "breaker": 3,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g1295UntapRedirect": true
+          }
+        },
+        {
+          "filter": {
+            "creature": true
+          },
+          "g1954MinCreatures": 5,
+          "grants": {
+            "g1954NonGraveStay": true
+          }
+        }
+      ]
+    }
   }
 }

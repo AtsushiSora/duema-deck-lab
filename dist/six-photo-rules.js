@@ -1152,6 +1152,7 @@ export function createSixPhotoRules(api){
    if(!api.isCreature(s,source)&&sourceCard.type!=='seed'&&!(sourceCard.type==='field'&&(sourceCard.d2Field||sourceCard.g1458FieldAura)))continue;
    for(const aura of auras){
     if(aura.opponentTurn&&s.active===p||(!aura.both&&(aura.opponentsOnly?owner===p:owner!==p))||aura.other&&source.uid===x.uid||!fits(aura.filter))continue;
+    if(aura.g1954MinCreatures&&creatures(s,p).filter(y=>!y.sealed&&!y.faceDown).length<aura.g1954MinCreatures)continue;
     const condition=aura.g557Condition;
     if(condition?.g258Civil){
      // A creature's speed grant cannot change the civilization or type of counted cards.
@@ -11115,6 +11116,8 @@ export function createSixPhotoRules(api){
   if(colors(c).length>1)for(const y of s.players[p].grave)
    if(!y.faceDown&&card(y).g922GraveMultiSummon)send(s,p,y,'GraveReturn754',{serial:y.zoneSerial||0});
  }
+ if(c.type==='creature'&&origin==='hand'&&typeof permit==='string'&&permit.startsWith('g1954:'))
+  ((s.g450ZoneUses??=[{},{}])[p]??={})[permit]=s.turn;
  if(c.type==='creature'&&origin==='mana'&&typeof permit==='string'&&permit.startsWith('g1288:')){
   const granted=s.extLimits?.find(l=>l.kind==='g1288ManaSummon'&&l.permit===permit);
   if(granted)granted.used=true;
@@ -12491,6 +12494,14 @@ export function createSixPhotoRules(api){
    for(const permit of permits)out.push({kind:'play',uid:x.uid,cardId:x.cardId,origin:'grave',face,manaPermit:permit,cost:api.summonCost(s,p,payment),label:c.name+'を墓地から唱える（メルカジーク・1ターンに1度）'});
   }
 
+  if(s.active===p&&own.hand.length>=7)for(const source of creatures(s,p)){
+   const permit='g1954:'+key(source);
+   if(source.sealed||source.faceDown||!effective(source,s).g1954LiquidFreeSummon||s.g450ZoneUses?.[p]?.[permit]===s.turn)continue;
+   for(const x of own.hand){const c=api.zoneCard(s,p,x,'hand');
+    if(x.faceDown||c.type!=='creature'||!race(c,'リキッド・ピープル')||!api.canCast(s,p,c,'hand')||!api.canEnter(s,p,c,{origin:'hand',execution:true})||!api.canExecuteUnpaid(s,p,c)||c.evolution&&!api.evolutionBases(s,p,c).length)continue;
+    out.push({kind:'play',uid:x.uid,cardId:x.cardId,origin:'hand',manaPermit:permit,cost:0,freeSummon:'アクア・ブラザーズ',label:c.name+'をアクア・ブラザーズの能力で召喚'});
+   }
+  }
   for(const origin of ['hand','mana','grave'])for(const x of own[origin]){
    if(!card(x).g1791DiscardSummon)continue;
    const plan=discardSummon1791(s,p,x,origin);if(!plan)continue;
