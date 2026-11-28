@@ -326043,15 +326043,199 @@
       },
       "supportBatch": "phase-1926",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-024",
+      "name": "森翠月 モスキート",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ジャイアント・インセクト/超化獣",
+      "text": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nマッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目をマナゾーンに置いてもよい。その後、カードを１枚、自分のマナゾーンから手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-024",
+      "limit": 4,
+      "machFighter": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 7000,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Ramp",
+            "n": 1,
+            "optional": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "to": "hand",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-1927",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-018",
+      "name": "霊淵 ゴツンマ＝ダンマ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "アビスロイヤル/超化獣",
+      "text": "相手のカードはマナゾーンにタップして置かれる。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\n相手のカードはマナゾーンにタップして置かれる。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手は自身の手札を２枚選び、捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-018",
+      "limit": 4,
+      "g55ManaTap": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 6000,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Discard",
+            "n": 2
+          }
+        ]
+      },
+      "supportBatch": "phase-1927",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-037",
+      "name": "霊淵 スゴーチ＝トートロット",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "アビスロイヤル/超化獣",
+      "text": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n相手のターン中に、このクリーチャーが破壊された時、自分の墓地からタップして出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-037",
+      "limit": 4,
+      "blocker": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 6000,
+        "breaker": 2,
+        "g172Death": [
+          {
+            "op": "GraveReturn754",
+            "g934OpponentTurn": true,
+            "deploy": true,
+            "tapped": true,
+            "condition": {
+              "g1242Mandatory": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1927",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-011",
+      "name": "獲銀月 ミール",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "イニシエート/超化獣",
+      "text": "ブロッカーブロッカー\n自分のシールドが離れた時、相手のクリーチャーを１体選び、タップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nブロッカーブロッカー\n自分のシールドが離れた時、相手のクリーチャーを１体選び、タップする。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー\n真・エスケープ（このクリーチャーが離れる時、かわりに自分のシールドを２つ手札に加えてもよい。ただし、その「S・トリガー」は使えない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-011",
+      "limit": 4,
+      "blocker": true,
+      "g536ShieldLeft": [
+        {
+          "op": "Target",
+          "tap": true
+        }
+      ],
+      "hyperTap": true,
+      "hyper": {
+        "power": 7500,
+        "breaker": 2,
+        "trueEscape": true
+      },
+      "supportBatch": "phase-1927",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-021",
+      "name": "揚紅月 ボルカノドン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "ドラゴノイド/超化獣",
+      "text": "このクリーチャーが出た時、相手の「ブロッカー」を持つクリーチャーを１体選び、破壊する。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nこのクリーチャーが出た時、相手の「ブロッカー」を持つクリーチャーを１体選び、破壊する。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにする。それがコスト４以下のエレメントなら出す。そうでなければ、手札に加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-021",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "blocker": true
+          }
+        }
+      ],
+      "hyperTap": true,
+      "hyper": {
+        "power": 8000,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "LookDeploy530",
+            "n": 1,
+            "limit": 1,
+            "public": true,
+            "g1826PublicReveal": true,
+            "g1660PublicReveal": true,
+            "g749Required": true,
+            "rest": "hand",
+            "filter": {
+              "element": true,
+              "max": 4
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1927",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1926,
-    "checkedAt": "2026-11-28T09:27:26.756Z",
-    "baseCount": 10027,
+    "phase": 1927,
+    "checkedAt": "2026-11-28T09:36:45.593Z",
+    "baseCount": 10032,
     "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10032,
+    "totalCount": 10037,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -357452,6 +357636,20 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 10027,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1926,
+        "checkedAt": "2026-11-28T09:27:26.756Z",
+        "baseCount": 10027,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10032,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],

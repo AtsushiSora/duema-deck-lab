@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10032,
-  "pendingNames": 1817,
-  "phase": 1926,
+  "supportedNames": 10037,
+  "pendingNames": 1812,
+  "phase": 1927,
   "added": 5,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 1031,
+    "クリーチャー": 1026,
     "呪文": 212,
     "G-NEOクリーチャー": 23,
     "デュエルメイト呪文": 8,
@@ -220,7 +220,7 @@
   },
   "reasons": {
     "未対応の能力文": 1328,
-    "複数面・特殊カードタイプまたは情報不足": 407,
+    "複数面・特殊カードタイプまたは情報不足": 402,
     "未対応のG・ゼロ条件": 6,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 10,
@@ -594817,19 +594817,233 @@
           "reason": "Initial focused run failed two test assertions using decision.choices for legacy DemonHand/SpiralGate targets; fixtures corrected to inspect legal action targets and added actual blocking case. Runtime unchanged; final 69 cases pass."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "68c0169b79afc3d83d1d0827030cd79241dbfd5a"
+    },
+    {
+      "phase": 1927,
+      "checkedAt": "2026-11-28T09:41:51.269Z",
+      "baseline": "68c0169b79afc3d83d1d0827030cd79241dbfd5a",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10032,
+      "currentNames": 10037,
+      "remainingNames": 818,
+      "added": [
+        {
+          "id": "dm24rp1-024",
+          "name": "森翠月 モスキート"
+        },
+        {
+          "id": "dm24rp1-018",
+          "name": "霊淵 ゴツンマ＝ダンマ"
+        },
+        {
+          "id": "dm24rp1-037",
+          "name": "霊淵 スゴーチ＝トートロット"
+        },
+        {
+          "id": "dm24rp1-011",
+          "name": "獲銀月 ミール"
+        },
+        {
+          "id": "dm24rp1-021",
+          "name": "揚紅月 ボルカノドン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 1927,
+        "baseline": "68c0169b79afc3d83d1d0827030cd79241dbfd5a",
+        "originalDefinitionsUnchanged": 10032,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10037,
+        "uniqueIds": 10037,
+        "added": 5,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10032,
+        "existingImageReferenceRowsUnchanged": 12688,
+        "officialPrintsReviewed": 14,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-1927": {
+          "name": "official-1927",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1927.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.38,
+          "log": "tmp/duema-target-10000/official-1927.log",
+          "passed": 0,
+          "logSha256": "db89dd6b7cd2005bc166f91a56c1182518c956f4ec182328285c7d784e270a0f"
+        },
+        "focused-1927-final": {
+          "name": "focused-1927-final5",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1927-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.125,
+          "log": "tmp/duema-target-10000/focused-1927-final5.log",
+          "passed": 105,
+          "logSha256": "59d73dd9e90920a1744c34543ee0220e24f252798cbce18540fa8eb600fb9548"
+        },
+        "related-1927": {
+          "name": "related-1927",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related-1927.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.708,
+          "log": "tmp/duema-target-10000/related-1927.log",
+          "passed": 289,
+          "logSha256": "c3158e12820a4ce494b51557bb23dec49df587a3fd31de1842ee9d0cfe3d20fe"
+        },
+        "check-1927": {
+          "name": "check-1927",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.373,
+          "log": "tmp/duema-target-10000/check-1927.log",
+          "passed": 0,
+          "logSha256": "01fece9fb6f9229877be3bc1ec5bbf7752dad05c826af62dfe9576bf8627f866"
+        },
+        "audit-1927": {
+          "name": "audit-1927",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.7,
+          "log": "tmp/duema-target-10000/audit-1927.log",
+          "passed": 0,
+          "logSha256": "2d7c8255e8c97a7c579b999509a445644c3f5ff0630762216a9d125dc0e60c5f"
+        },
+        "invariants-1927": {
+          "name": "invariants-1927",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "1927"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.03,
+          "log": "tmp/duema-target-10000/invariants-1927.log",
+          "passed": 0,
+          "logSha256": "fe1d76005790afd7c9d116d2124b8223e7c115b614e756de84bd37b0ba60c481"
+        },
+        "related-online-1927": {
+          "name": "related-online-1927",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.603,
+          "log": "tmp/duema-target-10000/related-online-1927.log",
+          "passed": 5,
+          "logSha256": "6aa0ddff0fe32738f0065f1696681dc6e81a5fd14bb358ee8717cca935b1725e"
+        }
+      },
+      "totalTestsPassed": 399,
+      "manifest": "tools/support-phase-1927.json",
+      "supported": 10037,
+      "pending": 1812,
+      "engineVersion": "0.602.451",
+      "held": [],
+      "nextCandidates": [
+        "dm24rp1-005",
+        "dm24rp1-006",
+        "dm24ex1-022"
+      ],
+      "verificationScope": "Five full normal/HyperTap abilities and all14 exact official images/full print search/restrictions checked. Mosquito MachFighter and independently optional ramp then mana return. Danma opponent ALLmana entries tapped and actual mandatory opponent-chosen discard2. Sugocho hyper-only enemy-turn mandatory self revival tapped, fresh mode cleared, ownturn/bounce/grave lock negatives. Miel normal physical shield-card departure tap, hyper trueEscape exactly two shield groups, stacked groups and perphysical triggers, decline/insufficient/ignore, noST but GStrike maintained. Volcanodon actual mandatory blocker CIP and public top element cost<=4 mandatory put including gear and field else hand. Both seats paid HyperTap cost/expiry/breakers/mana/service/saved-state physicalUID conservation. Runtime only permits two existing mode fields g172Death,trueEscape. Older pending/fullsuite retained, no publication.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-1927",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1927-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 8.134,
+          "log": "tmp/duema-target-10000/focused-1927.log",
+          "reason": "Initial failures were fixtures: DimensionGate mistaken for FairyLife, weak attacker could not kill hyperSugocho, leaveReplace action type and deterministic separate tap selections, log singular property, GStrike direct gsTarget when no ST window. Corrected fixtures and expanded boundary coverage; final105tests pass. No gameplay-runtime defect or scope change."
+        },
+        {
+          "name": "focused-1927-final3",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1927-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 9.232,
+          "log": "tmp/duema-target-10000/focused-1927-final3.log",
+          "reason": "Initial failures were fixtures: DimensionGate mistaken for FairyLife, weak attacker could not kill hyperSugocho, leaveReplace action type and deterministic separate tap selections, log singular property, GStrike direct gsTarget when no ST window. Corrected fixtures and expanded boundary coverage; final105tests pass. No gameplay-runtime defect or scope change."
+        },
+        {
+          "name": "focused-1927-final4",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1927-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 9.193,
+          "log": "tmp/duema-target-10000/focused-1927-final4.log",
+          "reason": "Initial failures were fixtures: DimensionGate mistaken for FairyLife, weak attacker could not kill hyperSugocho, leaveReplace action type and deterministic separate tap selections, log singular property, GStrike direct gsTarget when no ST window. Corrected fixtures and expanded boundary coverage; final105tests pass. No gameplay-runtime defect or scope change."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1926,
-    "nextPhase": 1927,
+    "lastVerifiedPhase": 1927,
+    "nextPhase": 1928,
     "workInProgress": null,
     "nextCandidates": [
-      "dm24rp1-024",
-      "dm24rp1-018",
-      "dm24rp1-037",
-      "dm24rp1-011",
-      "dm24rp1-021"
+      "dm24rp1-005",
+      "dm24rp1-006",
+      "dm24ex1-022"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -595742,11 +595956,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1926,
-      "baseline": "2545a8d751c704fa129979c954732bdaf183f8ff",
-      "supportedNames": 10032,
-      "artifact": "tools/target10000-registration-checkpoint-1926.json",
-      "checkedAt": "2026-11-28T09:34:46.943Z"
+      "phase": 1927,
+      "baseline": "68c0169b79afc3d83d1d0827030cd79241dbfd5a",
+      "supportedNames": 10037,
+      "artifact": "tools/target10000-registration-checkpoint-1927.json",
+      "checkedAt": "2026-11-28T09:41:51.269Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -598865,8 +599079,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10032,
-      "remaining": 823,
+      "currentNames": 10037,
+      "remaining": 818,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -598874,18 +599088,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "2545a8d751c704fa129979c954732bdaf183f8ff",
-      "lastVerifiedCommit": "2545a8d751c704fa129979c954732bdaf183f8ff",
+      "lastVerifiedCodeCommit": "68c0169b79afc3d83d1d0827030cd79241dbfd5a",
+      "lastVerifiedCommit": "68c0169b79afc3d83d1d0827030cd79241dbfd5a",
       "nextCandidates": [
-        "dm24rp1-024",
-        "dm24rp1-018",
-        "dm24rp1-037",
-        "dm24rp1-011",
-        "dm24rp1-021"
+        "dm24rp1-005",
+        "dm24rp1-006",
+        "dm24ex1-022"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1926,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1926.json"
+      "lastPhase": 1927,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1927.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -617086,6 +617298,201 @@
           }
         ],
         "completedManifest": "tools/support-phase-1926.json"
+      },
+      {
+        "phase": 1927,
+        "research": "tmp/duema-target-10000/research-batch1927.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm24rp1-024",
+          "dm24rp1-018",
+          "dm24rp1-037",
+          "dm24rp1-011",
+          "dm24rp1-021"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm24rp1-024",
+            "searchSha256": "2ca5e697266099f72fd68c373922ee3abd9b780f54251daa340c398ed09ca25d",
+            "totalResults": 24,
+            "allSearchIds": [
+              "promoy14-017",
+              "dmc42-088",
+              "dm03-054",
+              "dmc27-054",
+              "dm23ex2-105",
+              "promoy22-027",
+              "dm23rp2-026",
+              "dm23rp2x-026",
+              "dm24rp2-Sec16",
+              "dm24rp2-024",
+              "dm24ex3-rp2Sec06",
+              "dm24rp2-Sec06",
+              "dm24ex3-rp2S09",
+              "dm24rp2-S09",
+              "dm24rp2-Sec21",
+              "dm24rp2-049",
+              "dm24rp1-Sec22",
+              "dm24rp1-046",
+              "promoy23-015",
+              "dm24rp1-Sec17",
+              "dm24rp1-024",
+              "promoy23-056",
+              "dm24ex3-034",
+              "dm24rp3-026"
+            ],
+            "exactPrints": [
+              "dm24rp1-024",
+              "promoy23-015",
+              "dm24rp1-Sec17"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm24rp1-018",
+            "searchSha256": "2db13bbdca72c930d42c46e44e5241567a295bd61303b84a6436f9fcd0e7d219",
+            "totalResults": 22,
+            "allSearchIds": [
+              "dm24ex3-rp2Sec10",
+              "dm24rp2-Sec10",
+              "dm24ex3-rp2009",
+              "dm24rp2-009",
+              "dm24ex3-rp1Sec05",
+              "dm24rp1-Sec05",
+              "dm24ex3-rp1S05",
+              "dm24rp1-S05",
+              "promoy23-035",
+              "dm24rp2-Sec19",
+              "dm24rp2-041",
+              "promoy23-024",
+              "promoy23-075",
+              "dm24rp1-Sec15",
+              "dm24rp1-018",
+              "dm24rp1-Sec20",
+              "dm24rp1-037",
+              "promoy22-spd1010",
+              "promoy23-047",
+              "dm24rp2-Sec14",
+              "dm24rp2-018",
+              "promoy23-013"
+            ],
+            "exactPrints": [
+              "dm24rp1-018",
+              "promoy23-024",
+              "promoy23-075",
+              "dm24rp1-Sec15"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm24rp1-037",
+            "searchSha256": "2db13bbdca72c930d42c46e44e5241567a295bd61303b84a6436f9fcd0e7d219",
+            "totalResults": 22,
+            "allSearchIds": [
+              "dm24ex3-rp2Sec10",
+              "dm24rp2-Sec10",
+              "dm24ex3-rp2009",
+              "dm24rp2-009",
+              "dm24ex3-rp1Sec05",
+              "dm24rp1-Sec05",
+              "dm24ex3-rp1S05",
+              "dm24rp1-S05",
+              "promoy23-035",
+              "dm24rp2-Sec19",
+              "dm24rp2-041",
+              "promoy23-024",
+              "promoy23-075",
+              "dm24rp1-Sec15",
+              "dm24rp1-018",
+              "dm24rp1-Sec20",
+              "dm24rp1-037",
+              "promoy22-spd1010",
+              "promoy23-047",
+              "dm24rp2-Sec14",
+              "dm24rp2-018",
+              "promoy23-013"
+            ],
+            "exactPrints": [
+              "dm24rp1-037",
+              "dm24rp1-Sec20",
+              "promoy22-spd1010"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm24rp1-011",
+            "searchSha256": "4b76d26ccf85097f9e9697de8b412274c2011d9005a7e9af88087beb30f58cd6",
+            "totalResults": 32,
+            "allSearchIds": [
+              "dmrp10-043",
+              "dmrp08-021",
+              "dmrp10-007",
+              "promoy24-101",
+              "dm25rp4-ChoSec05",
+              "dm25ex3-035",
+              "dm25rp4-027",
+              "dm39-039",
+              "dm23rp3-035",
+              "promoy23-spd1108",
+              "dm39-037",
+              "dm23rp2-030",
+              "dm23rp2x-030",
+              "dm13-017",
+              "dm24ex3-rp1Sec03",
+              "dm24rp1-Sec03",
+              "dm25ex3-rp4TR2",
+              "dm25rp4-TR2",
+              "dm25rp2-SP2",
+              "dm24ex3-rp1S01",
+              "dm24rp1-S01",
+              "dm26sd1-s005",
+              "dm24rp1-Sec13",
+              "dm24rp1-011",
+              "dm24rp1-Sec18",
+              "dm24rp1-027",
+              "promoy12-073",
+              "dmc61-062",
+              "dmc42-060",
+              "dmx10-041",
+              "dm18-094",
+              "dm01-073"
+            ],
+            "exactPrints": [
+              "dm24rp1-011",
+              "dm24rp1-Sec13"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm24rp1-021",
+            "searchSha256": "a1f6ded0c423da57e47566c4275d9c9b200ca6c4b3c48f72574076e7a07d7fe3",
+            "totalResults": 10,
+            "allSearchIds": [
+              "dm24rp1-Sec21",
+              "dm24rp1-042",
+              "dm24rp1-Sec16",
+              "dm24rp1-021",
+              "promoy23-057",
+              "dm24ex3-026",
+              "dm24rp3-023",
+              "promoy1-001",
+              "dm18-078",
+              "dm01-062"
+            ],
+            "exactPrints": [
+              "dm24rp1-021",
+              "dm24rp1-Sec16"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-1927.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -617472,8 +617879,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10032,
-      "remaining": 823,
+      "currentNames": 10037,
+      "remaining": 818,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -617481,18 +617888,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "2545a8d751c704fa129979c954732bdaf183f8ff",
-      "lastVerifiedCommit": "2545a8d751c704fa129979c954732bdaf183f8ff",
+      "lastVerifiedCodeCommit": "68c0169b79afc3d83d1d0827030cd79241dbfd5a",
+      "lastVerifiedCommit": "68c0169b79afc3d83d1d0827030cd79241dbfd5a",
       "nextCandidates": [
-        "dm24rp1-024",
-        "dm24rp1-018",
-        "dm24rp1-037",
-        "dm24rp1-011",
-        "dm24rp1-021"
+        "dm24rp1-005",
+        "dm24rp1-006",
+        "dm24ex1-022"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1926,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1926.json"
+      "lastPhase": 1927,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1927.json"
     }
   },
   "registeredCardVerification": {
@@ -669366,10 +669771,10 @@
     }
   },
   "registrationStop": {
-    "phase": 1926,
+    "phase": 1927,
     "threshold": 10855,
-    "supportedNames": 10032,
-    "pendingNames": 1817,
+    "supportedNames": 10037,
+    "pendingNames": 1812,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -669378,7 +669783,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-1926.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-1927.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
