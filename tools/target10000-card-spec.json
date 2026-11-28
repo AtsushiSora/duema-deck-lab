@@ -61336,5 +61336,228 @@
         ]
       }
     }
+  },
+  "dmrp06-015": {
+    "phase": 1999,
+    "faces": [
+      {
+        "name": "遣宮艦 タマテガメ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n相手のターンの終わりに、そのターン、クリーチャーが１体も攻撃していなければ、自分はカードを１枚引く。",
+        "race": "ムートピア",
+        "powerText": "7000",
+        "missingFields": []
+      },
+      {
+        "name": "時を御するブレイン",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを２体まで選ぶ。次の自分のターンのはじめまで、それらは攻撃もブロックもできない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g565OpponentEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g565NoAttacks": true
+          },
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "時を御するブレイン",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "race": "",
+        "effect": "sixPhoto",
+        "trigger": true,
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "owner": "opponent",
+            "origin": "battle",
+            "n": 2,
+            "filter": {
+              "creature": true
+            },
+            "g173Targets": true,
+            "g190Freeze": "self",
+            "spell": true,
+            "optional": true
+          }
+        ]
+      }
+    }
+  },
+  "dm23ex2-040": {
+    "phase": 1999,
+    "faces": [
+      {
+        "name": "純潔妖精ガーベラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スノーフェアリー・フレンド・バースト（このクリーチャーが出た時、自分の他のスノーフェアリー・クリーチャーを１体タップしてもよい。そうしたら、このクリーチャーの呪文側を、バトルゾーンに置いたままコストを支払わずに唱える。）\n自分のスノーフェアリー・クリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない。\nブロッカー ブロッカー",
+        "race": "スノーフェアリー",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "ハイビとビスカの印",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "スノーフェアリー・クリーチャーを１体、自分の墓地から出す。このターン、そのクリーチャーに「スピードアタッカー」を与える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 0,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FriendBurst1210",
+          "race": "スノーフェアリー"
+        }
+      ],
+      "g290SummonAura": {
+        "filter": {
+          "race": "スノーフェアリー"
+        },
+        "amount": 2
+      },
+      "spellFace": {
+        "type": "spell",
+        "name": "ハイビとビスカの印",
+        "civ": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "race": "スノーフェアリー"
+            },
+            "grant": {
+              "speedAttacker": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm25ex4-063": {
+    "phase": 1999,
+    "faces": [
+      {
+        "name": "掘師の超人",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーが攻撃する時、自分のツインパクトクリーチャーを１体選んでもよい。そのカードの呪文側のコストが、自分のマナゾーンにあるカードの枚数以下なら、バトルゾーンに置いたままコストを支払わずに唱えてもよい。",
+        "race": "ジャイアント/ビーストフォーク/ハンター",
+        "powerText": "3000",
+        "missingFields": []
+      },
+      {
+        "name": "スコップ・トラップ",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nコスト３以下のエレメントを１つ選び、持ち主のマナゾーンに置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g34Attack": [
+        {
+          "op": "CastBattleTwin1175",
+          "g1999ManaLimit": true
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "スコップ・トラップ",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "race": "",
+        "effect": "sixPhoto",
+        "trigger": true,
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "element": true,
+            "to": "mana",
+            "toOwnerMana": true,
+            "filter": {
+              "max": 3
+            }
+          }
+        ]
+      }
+    }
   }
 }

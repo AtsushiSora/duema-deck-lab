@@ -4204,7 +4204,7 @@ export function createSixPhotoRules(api){
   if(used792(s,t,t))break;
   const rows=creatures(s,t.p).flatMap(y=>{
    const spell=faces(card(y))[1];
-   return !y.sealed&&spell?.type==='spell'&&api.canCast(s,t.p,spell,'battle')&&(!t.g792Once||api.canExecuteUnpaid(s,t.p,spell))?
+   return !y.sealed&&spell?.type==='spell'&&api.canCast(s,t.p,spell,'battle')&&(!t.g1999ManaLimit||cost(spell)<=own.mana.length)&&(!t.g792Once||api.canExecuteUnpaid(s,t.p,spell))?
     [opt(spell.name+'を唱える',{uid:y.uid,incarnation:y.incarnation||0},spellScore555(s,t,spell),y.cardId)]:[];
   });
   if(rows.length)choice(s,t,'場に置いたまま唱えるツインパクトの呪文側を選ぶ（任意）',[...rows,skip()]);
