@@ -326908,18 +326908,180 @@
       },
       "supportBatch": "phase-1931",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-021",
+      "name": "武神のF オルメガス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ゴッド/超化獣",
+      "text": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーは、このクリーチャーよりパワーが小さいクリーチャーにブロックされない。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\nマッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーは、このクリーチャーよりパワーが小さいクリーチャーにブロックされない。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nＴ・ブレイカー\n自分のターンの終わりに、自分のクリーチャーのパワーが一番大きければ、カードを２枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-021",
+      "limit": 4,
+      "machFighter": true,
+      "g206NoBlock": {
+        "lessPower": true
+      },
+      "zRush": true,
+      "hyper": {
+        "power": 12000,
+        "breaker": 3,
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g881HighestPower": true,
+              "g1040Ties": true
+            },
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1932",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-045",
+      "name": "護神のP エメラルド・ファラオ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "ゴッド/超化獣",
+      "text": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーがバトルに勝った時、このクリーチャーは相手のシールドを１つブレイクしてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\nマッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーがバトルに勝った時、このクリーチャーは相手のシールドを１つブレイクしてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n相手のクリーチャーが攻撃するなら、可能ならこのクリーチャーを攻撃する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-045",
+      "limit": 4,
+      "machFighter": true,
+      "g189BattleWin": [
+        {
+          "op": "Break497",
+          "n": 1,
+          "optional": true,
+          "g747CreatureBreak": true
+        }
+      ],
+      "zRush": true,
+      "hyper": {
+        "power": 6000,
+        "breaker": 2,
+        "g431AttackMe": true
+      },
+      "supportBatch": "phase-1932",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-013",
+      "name": "戦技の炎 ボルメテウス・ソル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ミリオン・フレイム/超化獣",
+      "text": "{GS} G・ストライク\nこのクリーチャーが出た時、自分の、表向きのカードを含まないシールドを１つ手札に加える。その「S・トリガー」は使えない。その後、自分の手札を１枚、表向きでシールド化する。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\n{GS} G・ストライク\nこのクリーチャーが出た時、自分の、表向きのカードを含まないシールドを１つ手札に加える。その「S・トリガー」は使えない。その後、自分の手札を１枚、表向きでシールド化する。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーがタップした時、このターン、このクリーチャーはすべてのバトルに勝つ。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-013",
+      "limit": 4,
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FaceDownShieldHand1932"
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "to": "shields",
+          "n": 1,
+          "g657FaceUp": true
+        }
+      ],
+      "zRush": true,
+      "hyper": {
+        "power": 8000,
+        "breaker": 2,
+        "blocker": true,
+        "g188Tapped": [
+          {
+            "op": "ShinkaGrant397",
+            "grant": {
+              "g34AlwaysWin": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1932",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-071",
+      "name": "帝哲人＜声出していけヨ！＞",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ジュラシック・コマンド・ドラゴン",
+      "text": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\n自分のドラゴンがバトルする時、このターン、そのクリーチャーのパワーを２倍にする。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\nマッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\n自分のドラゴンがバトルする時、このターン、そのクリーチャーのパワーを２倍にする。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー\nこのクリーチャーがバトルに勝った時、負けたクリーチャーのコストと同じ枚数まで、自分の山札の上からカードをマナゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-071",
+      "limit": 4,
+      "machFighter": true,
+      "g1932BattleTasks": {
+        "filter": {
+          "race": "ドラゴン"
+        },
+        "defs": [
+          {
+            "op": "MultiplyPower1147",
+            "multiplier": 2
+          }
+        ]
+      },
+      "zRush": true,
+      "hyper": {
+        "power": 8000,
+        "breaker": 2,
+        "g189BattleWin": [
+          {
+            "op": "Ramp",
+            "g1932LoserCost": true,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-1932",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1931,
-    "checkedAt": "2026-11-28T10:14:27.834Z",
-    "baseCount": 10048,
+    "phase": 1932,
+    "checkedAt": "2026-11-28T10:21:43.989Z",
+    "baseCount": 10052,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10052,
+    "totalCount": 10056,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45902/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -358393,6 +358555,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/49074/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1931,
+        "checkedAt": "2026-11-28T10:14:27.834Z",
+        "baseCount": 10048,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10052,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45902/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

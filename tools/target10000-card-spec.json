@@ -45839,5 +45839,417 @@
         ]
       }
     }
+  },
+  "dm26rp1-021": {
+    "phase": 1932,
+    "faces": [
+      {
+        "name": "武神のF オルメガス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーは、このクリーチャーよりパワーが小さいクリーチャーにブロックされない。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+        "race": "ゴッド/超化獣",
+        "powerText": "4000",
+        "missingFields": []
+      },
+      {
+        "name": "武神のF オルメガス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーは、このクリーチャーよりパワーが小さいクリーチャーにブロックされない。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nＴ・ブレイカー\n自分のターンの終わりに、自分のクリーチャーのパワーが一番大きければ、カードを２枚引く。",
+        "race": "ゴッド/超化獣",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "g206NoBlock": {
+        "lessPower": true
+      },
+      "zRush": true,
+      "hyper": {
+        "power": 12000,
+        "breaker": 3,
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g881HighestPower": true,
+              "g1040Ties": true
+            },
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm26rp1-045": {
+    "phase": 1932,
+    "faces": [
+      {
+        "name": "護神のP エメラルド・ファラオ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーがバトルに勝った時、このクリーチャーは相手のシールドを１つブレイクしてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+        "race": "ゴッド/超化獣",
+        "powerText": "4000",
+        "missingFields": []
+      },
+      {
+        "name": "護神のP エメラルド・ファラオ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーがバトルに勝った時、このクリーチャーは相手のシールドを１つブレイクしてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n相手のクリーチャーが攻撃するなら、可能ならこのクリーチャーを攻撃する。",
+        "race": "ゴッド/超化獣",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "g189BattleWin": [
+        {
+          "op": "Break497",
+          "n": 1,
+          "optional": true,
+          "g747CreatureBreak": true
+        }
+      ],
+      "zRush": true,
+      "hyper": {
+        "power": 6000,
+        "breaker": 2,
+        "g431AttackMe": true
+      }
+    }
+  },
+  "dm26rp1-013": {
+    "phase": 1932,
+    "faces": [
+      {
+        "name": "戦技の炎 ボルメテウス・ソル",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "{GS} G・ストライク\nこのクリーチャーが出た時、自分の、表向きのカードを含まないシールドを１つ手札に加える。その「S・トリガー」は使えない。その後、自分の手札を１枚、表向きでシールド化する。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+        "race": "ミリオン・フレイム/超化獣",
+        "powerText": "4000",
+        "missingFields": []
+      },
+      {
+        "name": "戦技の炎 ボルメテウス・ソル",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "{GS} G・ストライク\nこのクリーチャーが出た時、自分の、表向きのカードを含まないシールドを１つ手札に加える。その「S・トリガー」は使えない。その後、自分の手札を１枚、表向きでシールド化する。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーがタップした時、このターン、このクリーチャーはすべてのバトルに勝つ。",
+        "race": "ミリオン・フレイム/超化獣",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FaceDownShieldHand1932"
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "to": "shields",
+          "n": 1,
+          "g657FaceUp": true
+        }
+      ],
+      "zRush": true,
+      "hyper": {
+        "power": 8000,
+        "breaker": 2,
+        "blocker": true,
+        "g188Tapped": [
+          {
+            "op": "ShinkaGrant397",
+            "grant": {
+              "g34AlwaysWin": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm26rp1-SEC016": {
+    "phase": 1932,
+    "faces": [
+      {
+        "name": "戦技の炎 ボルメテウス・ソル",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "{GS} G・ストライク\nこのクリーチャーが出た時、自分の、表向きのカードを含まないシールドを１つ手札に加える。その「S・トリガー」は使えない。その後、自分の手札を１枚、表向きでシールド化する。\nZラッシュ",
+        "race": "ミリオン・フレイム/超化獣",
+        "powerText": "4000",
+        "missingFields": []
+      },
+      {
+        "name": "戦技の炎 ボルメテウス・ソル",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "{GS} G・ストライク\nこのクリーチャーが出た時、自分の、表向きのカードを含まないシールドを１つ手札に加える。その「S・トリガー」は使えない。その後、自分の手札を１枚、表向きでシールド化する。\nZラッシュ\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーがタップした時、このターン、このクリーチャーはすべてのバトルに勝つ。",
+        "race": "ミリオン・フレイム/超化獣",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FaceDownShieldHand1932"
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "to": "shields",
+          "n": 1,
+          "g657FaceUp": true
+        }
+      ],
+      "zRush": true,
+      "hyper": {
+        "power": 8000,
+        "breaker": 2,
+        "blocker": true,
+        "g188Tapped": [
+          {
+            "op": "ShinkaGrant397",
+            "grant": {
+              "g34AlwaysWin": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm26ex3-071": {
+    "phase": 1932,
+    "faces": [
+      {
+        "name": "帝哲人＜声出していけヨ！＞",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\n自分のドラゴンがバトルする時、このターン、そのクリーチャーのパワーを２倍にする。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "5000+",
+        "missingFields": []
+      },
+      {
+        "name": "帝哲人＜声出していけヨ！＞",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\n自分のドラゴンがバトルする時、このターン、そのクリーチャーのパワーを２倍にする。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー\nこのクリーチャーがバトルに勝った時、負けたクリーチャーのコストと同じ枚数まで、自分の山札の上からカードをマナゾーンに置いてもよい。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "8000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "g1932BattleTasks": {
+        "filter": {
+          "race": "ドラゴン"
+        },
+        "defs": [
+          {
+            "op": "MultiplyPower1147",
+            "multiplier": 2
+          }
+        ]
+      },
+      "zRush": true,
+      "hyper": {
+        "power": 8000,
+        "breaker": 2,
+        "g189BattleWin": [
+          {
+            "op": "Ramp",
+            "g1932LoserCost": true,
+            "optional": true
+          }
+        ]
+      }
+    }
+  },
+  "dm26ex3-SEC019": {
+    "phase": 1932,
+    "faces": [
+      {
+        "name": "帝哲人＜声出していけヨ！＞",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マッハファイター\n自分のドラゴンがバトルする時、このターン、そのクリーチャーのパワーを２倍にする。\nZラッシュ",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "5000+",
+        "missingFields": []
+      },
+      {
+        "name": "帝哲人＜声出していけヨ！＞",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マッハファイター\n自分のドラゴンがバトルする時、このターン、そのクリーチャーのパワーを２倍にする。\nZラッシュ\nW・ブレイカー\nこのクリーチャーがバトルに勝った時、負けたクリーチャーのコストと同じ枚数まで、自分の山札の上からカードをマナゾーンに置いてもよい。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "8000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "g1932BattleTasks": {
+        "filter": {
+          "race": "ドラゴン"
+        },
+        "defs": [
+          {
+            "op": "MultiplyPower1147",
+            "multiplier": 2
+          }
+        ]
+      },
+      "zRush": true,
+      "hyper": {
+        "power": 8000,
+        "breaker": 2,
+        "g189BattleWin": [
+          {
+            "op": "Ramp",
+            "g1932LoserCost": true,
+            "optional": true
+          }
+        ]
+      }
+    }
+  },
+  "dm26ex3-SEC019CHO": {
+    "phase": 1932,
+    "faces": [
+      {
+        "name": "帝哲人＜声出していけヨ！＞",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マッハファイター\n自分のドラゴンがバトルする時、このターン、そのクリーチャーのパワーを２倍にする。\nZラッシュ",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "5000+",
+        "missingFields": []
+      },
+      {
+        "name": "帝哲人＜声出していけヨ！＞",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マッハファイター\n自分のドラゴンがバトルする時、このターン、そのクリーチャーのパワーを２倍にする。\nZラッシュ\nW・ブレイカー\nこのクリーチャーがバトルに勝った時、負けたクリーチャーのコストと同じ枚数まで、自分の山札の上からカードをマナゾーンに置いてもよい。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "8000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "g1932BattleTasks": {
+        "filter": {
+          "race": "ドラゴン"
+        },
+        "defs": [
+          {
+            "op": "MultiplyPower1147",
+            "multiplier": 2
+          }
+        ]
+      },
+      "zRush": true,
+      "hyper": {
+        "power": 8000,
+        "breaker": 2,
+        "g189BattleWin": [
+          {
+            "op": "Ramp",
+            "g1932LoserCost": true,
+            "optional": true
+          }
+        ]
+      }
+    }
   }
 }

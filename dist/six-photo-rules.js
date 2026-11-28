@@ -5733,6 +5733,11 @@ export function createSixPhotoRules(api){
   if(own.shields.length)choice(s,t,'S・トリガーを与えるシールドを1つ選ぶ',
    own.shields.map((x,i)=>opt('シールド'+(i+1),api.shieldGroup(x),10)));
   break;
+ case'g34_FaceDownShieldHand1932':{
+  const rows=own.shields.filter(root=>api.shieldCards(root).every(y=>!y.faceUp)&&api.shieldCards(root).some(y=>!y.g37ShieldHeld));
+  if(rows.length)choice(s,t,'手札に加える、表向きのカードを含まない自分のシールドを1つ選ぶ（S・トリガーは使えません）',rows.map(root=>opt('シールド '+(own.shields.indexOf(root)+1),root.uid,10)));
+  break;
+ }
  case'g34_ShieldHand':put(s,{...t,op:'g55_ShieldHand',...(t.owner==='opponent'?{g832ShieldOwner:1-t.p}:{})});break;
  case'g34_HandShield657':
   if(own.hand.length&&(t.afterAttempt||api.canAddShield(s,t.p)))choice(s,t,'シールド化する手札を1枚選ぶ（任意）',[
@@ -6782,7 +6787,7 @@ export function createSixPhotoRules(api){
   put(s,...[s.active,1-s.active].map(p=>({...t,op:'g34_Ramp',p,controller:t.controller??t.p})));
   break;
  case'g34_Ramp':
-  if(t.optional)choice(s,t,'山札からマナに置く枚数を選ぶ',Array.from({length:Math.min(t.n,own.deck.length)+1},(_,n)=>opt(n+'枚',n,n<own.deck.length?n*5:-100)));
+  if(t.optional)choice(s,t,'山札からマナに置く枚数を選ぶ',Array.from({length:Math.min(t.n==='∞'?Infinity:t.n,own.deck.length)+1},(_,n)=>opt(n+'枚',n,n<own.deck.length?n*5:-100)));
   else if(t.g1152CreatureCivilizations){
    const n=new Set(creatureCivilizations805(s).filter(row=>row.p===t.p).flatMap(row=>row.cs)).size;
    if(n)ramp(s,t,n);
@@ -8154,6 +8159,9 @@ export function createSixPhotoRules(api){
  case'g34_ShieldTriggerUntap1015':
   if(v)api.interruptBreak(s,t.p,[v],{...t,op:'g34_Untap',g191First:true},
    {g842Hand:true,controller:t.p,source:t.source});
+  break;
+ case'g34_FaceDownShieldHand1932':
+  if(own.shields.some(root=>root.uid===v&&api.shieldCards(root).every(y=>!y.faceUp)))api.moveShield(s,t.p,v,'hand',{noST:true});
   break;
  case'g34_ShieldHandFollow1017':{
   if(!v){if(t.optional)start(s,t,t.defs);break;}
@@ -11566,7 +11574,7 @@ export function createSixPhotoRules(api){
  },
  battleWins(s,p,w){
   const x=s.players[p].battle.find(x=>x.uid===w?.uid),c=x&&effective(x,s);
-  const defs=c&&(!c.g588FirstSelfWin||w.g588FirstForUnit)&&c.g189BattleWin?.filter(d=>!d.g752FirstOnly||w.g588FirstForUnit);
+  const defs=c&&(!c.g588FirstSelfWin||w.g588FirstForUnit)&&c.g189BattleWin?.filter(d=>!d.g752FirstOnly||w.g588FirstForUnit).map(d=>d.g1932LoserCost?{...d,n:w.g1932LoserCost??0}:d);
   return [...(defs?.length?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',
    task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}]:[]),
    ...(c?.g404Inherited||[]).flatMap(r=>{const defs=r.grants.g189BattleWin?.filter(d=>!d.g752FirstOnly||w.g588FirstForUnit);return defs?.length?[{player:p,uid:x.uid,source:r.source,effect:'extended',task:task('g34_Sequence',p,r.source,{uid:x.uid,incarnation:x.incarnation||0,creatureOrigin:p,g1772CarrierCost:cost(c),defs})}]:[];}),
