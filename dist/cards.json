@@ -328834,18 +328834,140 @@
       "g1944FaceUpBreak": true,
       "supportBatch": "phase-1944",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm13-028",
+      "name": "血風神官フンヌー",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3500,
+      "race": "ソルトルーパー/メルト・ウォリアー",
+      "text": "ブロッカー\nマナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー(このクリーチャーは召喚酔いしない)\n自分のシールドを相手のクリーチャーがブレイクした時、そのターンの終わりにこのクリーチャーを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm13-028",
+      "limit": 4,
+      "blocker": true,
+      "speedAttacker": true,
+      "g1945BrokenEndDeath": true,
+      "supportBatch": "phase-1945",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr17-011",
+      "name": "幻影 ミスキュー",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 3000,
+      "race": "ミステリー・トーテム/侵略者",
+      "text": "このクリーチャーがバトルゾーンに出た時、クリーチャーを１体選び、持ち主のマナゾーンに置く。その後、そのプレイヤーは自身の山札をシャッフルし、上から１枚目を見せる。それがクリーチャーであれば、バトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr17-011",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "to": "mana",
+          "toOwnerMana": true,
+          "g1945Miskyu": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1945",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm39-007",
+      "name": "ピュアガゼルスター",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 3500,
+      "race": "シャイン・モンスター",
+      "text": "S・トリガー(このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい)\nこのクリーチャーをバトルゾーンに出した時、そのターン、次に自分の手札に加えるシールドのカードはすべて「S・トリガー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-007",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "NextShieldTrigger1945"
+        }
+      ],
+      "supportBatch": "phase-1945",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-011",
+      "name": "イミッシュ・イツァヤナ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 12000,
+      "race": "ミステリー・トーテム/ツォルキン",
+      "text": "進化：自然のクリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札をシャッフルする。その後、山札の上から１枚目を表向きにする。それが進化ではないクリーチャーなら出す。そうでなければ、マナゾーンに置く。\nこのクリーチャーが攻撃する時、自分のミステリー・トーテム・クリーチャー１体につき、そのクリーチャーの出た時にトリガーする能力を１つ使ってもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-011",
+      "limit": 4,
+      "evolution": {
+        "civilization": "自然"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Shuffle405"
+        },
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          },
+          "to": "battle",
+          "elseTo": "mana"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "TotemAbilities1945"
+        }
+      ],
+      "supportBatch": "phase-1945",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1944,
-    "checkedAt": "2026-11-28T11:56:23.662Z",
-    "baseCount": 10093,
-    "newEffectCards": 3,
+    "phase": 1945,
+    "checkedAt": "2026-11-28T12:07:15.216Z",
+    "baseCount": 10096,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10096,
+    "totalCount": 10100,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39438/"
+      "https://dm.takaratomy.co.jp/rule/qa/45594/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36212/",
+      "https://dm.takaratomy.co.jp/rule/qa/45594/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -360527,6 +360649,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35648/",
           "https://dm.takaratomy.co.jp/rule/qa/45552/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1944,
+        "checkedAt": "2026-11-28T11:56:23.662Z",
+        "baseCount": 10093,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10096,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39438/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

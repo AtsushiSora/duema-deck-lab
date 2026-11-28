@@ -13,11 +13,11 @@ import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
 import {sinActions1432} from './aura1432-rules.js?v=0.722.3';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.3';
-import {createExtendedRules} from './extended-rules.js?v=0.722.111';
+import {createExtendedRules} from './extended-rules.js?v=0.722.112';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.21';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.468';
+export const ENGINE_VERSION='0.602.469';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1928,8 +1928,9 @@ function allShieldTrigger1303(s,p){
   !s.g20LeavingUids?.includes(x.uid)&&isCreature(s,x)&&!abilitiesIgnored(s,x));
 }
 function allShieldTriggersToHand(s,p){
- return allShieldTrigger1303(s,p)||faceUpShieldTriggers1761(s,p)||s.extLimits?.some(row=>row.kind==='g1339ShieldTriggers'&&row.who===p);
+ return allShieldTrigger1303(s,p)||faceUpShieldTriggers1761(s,p)||s.extLimits?.some(row=>row.kind==='g1339ShieldTriggers'&&row.who===p||row.kind==='g1945NextShieldTrigger'&&row.player===p);
 }
+function consumeNextShield1945(s,p,cards){if(cards.length&&s.extLimits?.some(r=>r.kind==='g1945NextShieldTrigger'&&r.player===p))s.extLimits=(s.extLimits||[]).filter(r=>r.kind!=='g1945NextShieldTrigger'||r.player!==p);}
 function faceUpShieldTriggers1761(s,p){
  // QA33599/33600: snapshot the grant before any simultaneously moved shield leaves.
  return s.active!==p&&extra.shieldPhoto.activeUp(s,p).some(x=>card(x).g1761FaceUpShieldTriggers);
@@ -2105,6 +2106,7 @@ function moveShields535(s,p,uids,to,options={}){
   clearBattleState(x,target);if(target==='mana'&&options.tapped)x.tapped=true;addZone(s,staysWithShieldOwner&&!toOwnerGrave?p:owner,target,x);
   if(target==='hand')hand.push(x);
  }
+ consumeNextShield1945(s,p,hand);
  if(groups)recordShieldHand1313(s,p,groups,hand);
  if(handEffects){
   const fromHand=Object.fromEntries(hand.filter(x=>grantedFaces[x.uid]).map(x=>[x.uid,grantedFaces[x.uid]]));
@@ -5621,11 +5623,12 @@ function commitShieldBreak(s,defender,uids,prepared1366=null){
   extra.six.allyBreakDraw779(s,breakContext,count);
   extra.six.shieldRetaliate1236(s,defender,breakContext,count);
   extra.broken(s,breakContext,count,defender);
-  if(count)extra.six.ownShieldBroken1012(s,defender,count);
+  if(count)extra.six.ownShieldBroken1012(s,defender,count,breakContext);
   if(count&&faceUpBroken1944)extra.six.faceUpBroken1944(s,defender,faceUpBroken1944);
   extra.six.recordBeastBreak1658(s,breakContext,defender,count);
  }
  s.players[defender].hand.push(...broken);
+ consumeNextShield1945(s,defender,broken);
  recordShieldHand1313(s,defender,handGroups,broken);
  if(!handOnly){s.players[defender].brokenThisTurn=(s.players[defender].brokenThisTurn||0)+count;s.metrics[controller].breaks+=count;}
  for(const x of broken){if(card(x).triggerPlus)x.triggerPlus=defender!==s.active&&s.players[defender].brokenThisTurn>=2;if(playFaces(card(x)).some(c=>c.superTrigger))x.superTrigger=s.players[defender].shields.length===0;}
