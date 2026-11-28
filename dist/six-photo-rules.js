@@ -3859,6 +3859,31 @@ export function createSixPhotoRules(api){
   if(!creatures(s,1-t.p).some(x=>!x.sealed&&(race(effective(x,s),'ゴッド')||race(effective(x,s),'フェニックス'))))
    start(s,t,[{op:'OpponentSelect',n:1,to:'grave',filter:{untapped:true}}]);
   break;
+ case'g34_NoguzoStart1948':{
+  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial),payment={cost:2,civilizations:['水'],fixedPayment:true};
+  if(x&&api.canPay(s,t.p,payment))choice(s,t,'水2マナを支払い、このカードを捨ててバウンスする？',[opt('支払って捨てる',true,15,x.cardId),skip()]);
+  break;
+ }
+ case'g34_NoguzoAfter1948':if(t.discarded)start(s,t,[{op:'Target',to:'hand',toOwnerHand:true,filter:{creature:true,max:3}}]);break;
+ case'g34_PlanTop1948':{
+  const ids=api.deckLocked(s,t.p)?[]:look(s,{...t,n:1,public:true}),top=own.deck.find(x=>ids.includes(x.uid))||own.deck.find(x=>!reserved(own).has(x.uid));
+  if(!top){api.deckCheck(s,t.p);break;}
+  const max=Math.max(...faces(api.zoneCard(s,t.p,top,'deck')).map(cost));
+  zoneMove(s,t.p,'deck',top.uid,'hand',t);release(s,t.p,top.uid);
+  if(s.winner===null)put(s,{...t,op:'g34_PlanPut1948',max:max===Infinity?'∞':max});
+  break;
+ }
+ case'g34_PlanPut1948':{
+  const rows=list(s,{...t,origin:'hand',deploy:true,filter:{creature:true,belowCost:t.max}});
+  if(rows.length)choice(s,t,'公開したカードより小さいコストのクリーチャーを出す？',[...rows.map(({x})=>opt(card(x).name,{uid:x.uid,incarnation:x.incarnation||0},20+cost(card(x)),x.cardId)),skip()]);
+  else start(s,t,[{op:'ShieldGrave',optional:false}]);
+  break;
+ }
+ case'g34_PlanAfter1948':{
+  const x=api.physicalCards(s).find(x=>x.uid===t.target);
+  if(!x||(x.incarnation||0)<=t.priorIncarnation)start(s,t,[{op:'ShieldGrave',optional:false}]);
+  break;
+ }
  case'g34_TodaiPeek1947':{
   const ids=look(s,{...t,n:3,g841DeckPeek:true});
   if(ids.length)choice(s,{...t,ids,...(api.lookPublic(s,t.p)?{g1660PublicPeek:own.deck.filter(x=>ids.includes(x.uid)).map(x=>({id:x.cardId,label:'公開した山札'}))}:deckPeek841(own,ids))},'見たカードから相手に見せる1枚を選ぶ',ids.map(uid=>{const x=own.deck.find(x=>x.uid===uid);return opt(card(x).name,uid,10,x.cardId);}));
@@ -9302,6 +9327,11 @@ export function createSixPhotoRules(api){
   (s.once??={})[onceKey792(t,t)]=s.turn;
   for(const r of t.refs){const y=s.players[r.owner].grave.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial&&(y.incarnation||0)===r.incarnation);if(y)zoneMove(s,r.owner,'grave',y.uid,'hand',t);}
  }break;
+ case'g34_NoguzoStart1948':if(v){
+  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial),payment={cost:2,civilizations:['水'],fixedPayment:true};
+  if(x&&api.canPay(s,t.p,payment)){api.pay(s,t.p,payment);api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_NoguzoAfter1948'});}
+ }break;
+ case'g34_PlanPut1948':if(v)put(s,task('g34_Put',t.p,t.source,{origin:'hand',owner:t.p,target:v.uid}),task('g34_PlanAfter1948',t.p,t.source,{target:v.uid,priorIncarnation:v.incarnation}));else start(s,t,[{op:'ShieldGrave',optional:false}]);break;
  case'g34_TodaiPeek1947':{
   const x=own.deck.find(x=>x.uid===v);if(!x)break;
   api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});
@@ -10376,6 +10406,11 @@ export function createSixPhotoRules(api){
    if(api.isCreature(s,y)&&(api.selfStopped(s,p)||self&&options.selfMuted))return;
   }else if(self&&(options.selfMuted||api.selfStopped(s,p)))return;
   if(!((self&&watch.selfAlways)||matches(s,p,y,watch.filter)))return;
+  if(watch.g1948EntrantOffset!==undefined){
+   const n=cost(effective(y,s))-watch.g1948EntrantOffset;
+   if(n>=0)queue(s,p,x,watch.defs.map(d=>({...d,filter:{...d.filter,exactCost:n===Infinity?'∞':n}})));
+   return;
+  }
   const defs=watch.g1874EntrantCost
    ?watch.defs.map(def=>({...def,filter:{...def.filter,belowCost:cost(effective(y,s))===Infinity?'∞':cost(effective(y,s))}}))
    :watch.g1255TrackEntrant
@@ -10597,7 +10632,8 @@ export function createSixPhotoRules(api){
  const dokindam=s.players[p].battle.filter(x=>!x.sealed&&!x.g1175DSwitched&&card(x).g1276DokindamArea&&effective(x,s).g1276DokindamArea)
   .map(x=>({uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',
    task:task('g34_DokindamSwitch1276',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0})}));
- return [...delayed537,...generic,...grave,...mana,...dokindam,...active(s,p,'engels').filter(()=>!s.g7TerminalUsed?.[p]).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Custom',p,x.cardId,{name:'engelsTerminal',uid:x.uid,incarnation:x.incarnation||0})}))];},
+ const hand=s.players[p].hand.flatMap(x=>card(x).g1948HandStart&&!api.handAbilityIgnored(s,x)?[{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_NoguzoStart1948',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}]:[]);
+ return [...delayed537,...generic,...grave,...mana,...dokindam,...hand,...active(s,p,'engels').filter(()=>!s.g7TerminalUsed?.[p]).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Custom',p,x.cardId,{name:'engelsTerminal',uid:x.uid,incarnation:x.incarnation||0})}))];},
  active,
  decoyProtected1256(s,owner,x){
   const own=s.players[owner];

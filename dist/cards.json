@@ -329162,18 +329162,152 @@
       "g1947ScissorsSummon": true,
       "supportBatch": "phase-1947",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex19-044",
+      "name": "*/零幻ノギューゾ/*",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "aura",
+      "cost": 2,
+      "power": 0,
+      "race": "トリックス/デリートロン",
+      "text": "自分のターンのはじめに、[ww02] を支払って、手札にあるこのカードを捨ててもよい。そうしたら、相手のコスト３以下のクリーチャーを１体、持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-044",
+      "limit": 4,
+      "auraPower": 0,
+      "g1948HandStart": true,
+      "supportBatch": "phase-1948",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx19-s43",
+      "name": "連鎖類超連鎖目 チェインレックス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 13000,
+      "race": "ジュラシック・コマンド・ドラゴン",
+      "text": "このクリーチャーまたは自分の他の自然のクリーチャーをバトルゾーンに出した時、そのクリーチャーよりコストが２小さい自然のクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx19-s43",
+      "limit": 4,
+      "breaker": 3,
+      "g251EntryDraw": {
+        "filter": {
+          "creature": true,
+          "color": "自然"
+        },
+        "selfAlways": true,
+        "g1198EntryScope": true,
+        "g1948EntrantOffset": 2,
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "自然"
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1948",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp02-002",
+      "name": "プランDG",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "自分のターンの終わりに、自分の山札の上から１枚目を表向きにし、手札に加える。その後、そのカードよりコストが小さいクリーチャーを１体、自分の手札からバトルゾーンに出してもよい。出さなければ、自分のシールドを１つ墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp02-002",
+      "limit": 4,
+      "g174End": [
+        {
+          "op": "PlanTop1948"
+        }
+      ],
+      "supportBatch": "phase-1948",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy15-058",
+      "name": "勇者の１号 ハムカツマン蒼",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "メガ・ドラゴン/革命軍/ハムカツ団",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：火または自然のクリーチャー（自分の火または自然のクリーチャーが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から５枚を見る。その中から多色クリーチャーを１体選んで相手に見せ、自分の山札の一番上に置いてもよい。残りを好きな順序で自分の山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy15-058",
+      "limit": 4,
+      "rev": {
+        "colors": [
+          "火",
+          "自然"
+        ],
+        "min": 0,
+        "any": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 5,
+          "g183Return": true,
+          "g841DeckPeek": true,
+          "g791OrderRest": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": 1,
+              "to": "deckTop",
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "g223Multicolor": true
+              },
+              "reveal": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1948",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1947,
-    "checkedAt": "2026-11-28T12:32:17.581Z",
-    "baseCount": 10104,
-    "newEffectCards": 3,
+    "phase": 1948,
+    "checkedAt": "2026-11-28T12:44:13.252Z",
+    "baseCount": 10107,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10107,
+    "totalCount": 10111,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40432/"
+      "https://dm.takaratomy.co.jp/rule/qa/39352/",
+      "https://dm.takaratomy.co.jp/rule/qa/31564/",
+      "https://dm.takaratomy.co.jp/rule/qa/39353/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -360905,6 +361039,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/39954/",
           "https://dm.takaratomy.co.jp/rule/qa/32001/",
           "https://dm.takaratomy.co.jp/rule/qa/39136/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1947,
+        "checkedAt": "2026-11-28T12:32:17.581Z",
+        "baseCount": 10104,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10107,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40432/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
