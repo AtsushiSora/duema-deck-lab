@@ -4409,6 +4409,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Chance417':{const c=chanceCard417(s,t);if(c)choice(s,t,(c.g417Chance.label||'アタック・チャンス')+'：'+c.name+'を唱える？',[opt('コストを支払わずに唱える',true,20+modeScore(s,t,c.g34Tasks||[]),t.source),skip()]);break;}
+ case'g34_SelfSpellShuffle1938':api.moveSpellShuffle1938(s,t.p,t.uid);break;
  case'g34_SelfSpellMana1647':api.moveSpellMana1647(s,t.p,t.uid);break;
  case'g34_HandManaStop1647':(s.extLimits??=[]).push({kind:'g1647HandManaStop',player:1-t.p,expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});break;
  case'g34_SpellCreature1837':{
@@ -10756,12 +10757,14 @@ export function createSixPhotoRules(api){
  allyAttackUntapped1195:(s,p)=>creatures(s,p).some(source=>!source.sealed&&!source.faceDown&&
   card(source).g1195AllyAttackUntapped&&!api.ignored(s,source)),
  attackTargets971(s,p,attacker){
+  const even=effective(attacker,s).g1938EvenEntry&&(attacker.originalEntryTurn??attacker.entered)===s.turn;
+  const special=even?s.players[1-p].battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&cost(effective(x,s))%2===0).map(x=>x.uid):[];
   const limits=(s.extLimits||[]).filter(l=>l.kind==='g971AttackTarget'&&l.player===p&&l.turn===s.turn);
-  if(!limits.length)return [];
+  if(!limits.length)return special;
   const refs=api.allLayers(attacker).map(key);
   // Check current attackers so the permission also covers creatures that enter later.
   return s.players[1-p].battle.filter(x=>!x.sealed&&api.isCreature(s,x)&&limits.some(l=>
-   !refs.includes(l.except)&&api.allLayers(x).some(y=>l.refs.includes(key(y))))).map(x=>x.uid);
+   !refs.includes(l.except)&&api.allLayers(x).some(y=>l.refs.includes(key(y))))).map(x=>x.uid).concat(special);
  },
  attackableUntapped:(s,x,attacker)=>attacker.g926AttackCrossed&&crossedCount728(s,x)>0||
   s.players.some(owner=>owner.battle.some(y=>!y.sealed&&card(y).g925MulticolorAttackable&&

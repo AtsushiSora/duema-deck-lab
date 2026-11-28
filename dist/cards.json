@@ -327709,17 +327709,204 @@
       },
       "supportBatch": "phase-1937",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23sd1-001",
+      "name": "強襲竜 ボルシャック・レイダー / レイド・エントリー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "アーマード・ドラゴン",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、アーマード・メクレイド８する。（アーマード・メクレイド８：自分の山札の上から３枚を見る。その中から、コスト８以下のアーマードを１枚、コストを支払わずに使ってもよい。残りを好きな順序で山札の下に置く）\n【呪文面】\nこのカードを山札に加え、シャッフルする。\nアーマード・メクレイド８する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23sd1-001",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Raid767",
+          "race": "アーマード",
+          "max": 8
+        }
+      ],
+      "spellFace": {
+        "name": "レイド・エントリー",
+        "type": "spell",
+        "cost": 6,
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "race": "アーマード・アーツ",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SelfSpellShuffle1938"
+          },
+          {
+            "op": "Raid767",
+            "race": "アーマード",
+            "max": 8
+          }
+        ]
+      },
+      "supportBatch": "phase-1938",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex1-074",
+      "name": "冥土人形パーチェス・モールス",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "デスパペット",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\n革命チェンジ：デスパペット（自分のデスパペットが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nこのクリーチャーが出た時、自分の山札の上から２枚を墓地に置く。その後、デスパペットを１枚、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex1-074",
+      "limit": 4,
+      "gStrike": true,
+      "rev": {
+        "race": "デスパペット",
+        "g486Current": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 2
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "anyFaceRace": "デスパペット"
+          }
+        }
+      ],
+      "supportBatch": "phase-1938",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmsp02-010",
+      "name": "熱血星龍 ガイギンガ GS",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "ガイアール・コマンド・ドラゴン",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のパワー7000以下のクリーチャーを１体破壊する。\nバトル中、このクリーチャーのパワーを+4000する。\n相手がこのクリーチャーを選んだ時、このターンの後にもう一度自分のターンを行う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsp02-010",
+      "limit": 4,
+      "gStrike": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 7000,
+            "g199Power": true
+          }
+        }
+      ],
+      "g38BattleBonus": 4000,
+      "g447Selected": [
+        {
+          "op": "Custom",
+          "name": "extraTurn"
+        }
+      ],
+      "supportBatch": "phase-1938",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp2-005",
+      "name": "零黒の絆",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 8000,
+      "race": "アウトレイジ・コマンドMAX/デーモン・コマンド・ドラゴン",
+      "text": "革命０トリガー：クリーチャーが自分を攻撃する時、自分のシールドが１つもなければ、このクリーチャーを手札から表向きにしてもよい。そうしたら、自分の山札の上から１枚を表向きにする。それが闇の、進化ではないクリーチャーなら出し、このクリーチャーをその上に置く。\n進化：闇のクリーチャー１体の上に置く。\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーが出た時、このターン、相手のクリーチャーすべてのパワーを－4000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp2-005",
+      "limit": 4,
+      "evolution": {
+        "civilization": "闇"
+      },
+      "blocker": true,
+      "breaker": 2,
+      "g50RevolutionColor": "闇",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupPower",
+          "owner": "opponent",
+          "power": -4000,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1938",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex3-027",
+      "name": "「怪異」の頂天 クリス=ベルゼ",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 10001,
+      "race": "ゼニス・セレス",
+      "text": "水晶ソウル３（このクリーチャーを召喚する時、自分のマナゾーンにある裏向きのカードのマナの数字は３になる）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーは、出たターンの間、シールドの数が偶数のプレイヤーまたは偶数のコストを持つクリーチャーを攻撃できる。（０は偶数として扱う）\nエターナル・Κ（このクリーチャーが離れる時、かわりに自分のマナゾーンにある裏向きのカードを３枚、表向きにしてもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex3-027",
+      "limit": 4,
+      "g434CrystalSoul": 3,
+      "breaker": 2,
+      "g1938EvenEntry": true,
+      "g1603Kappa": true,
+      "supportBatch": "phase-1938",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1937,
-    "checkedAt": "2026-11-28T10:57:27.710Z",
-    "baseCount": 10068,
-    "newEffectCards": 3,
+    "phase": 1938,
+    "checkedAt": "2026-11-28T11:04:36.685Z",
+    "baseCount": 10071,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10071,
+    "totalCount": 10076,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/47369/",
+      "https://dm.takaratomy.co.jp/rule/qa/45214/",
+      "https://dm.takaratomy.co.jp/rule/qa/39673/",
+      "https://dm.takaratomy.co.jp/rule/qa/44597/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -359290,6 +359477,20 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
           "https://dm.takaratomy.co.jp/rule/qa/33221/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37339/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1937,
+        "checkedAt": "2026-11-28T10:57:27.710Z",
+        "baseCount": 10068,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10071,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
