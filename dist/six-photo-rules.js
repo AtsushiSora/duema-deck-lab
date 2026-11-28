@@ -2763,6 +2763,20 @@ export function createSixPhotoRules(api){
   if(rows.length)move(s,rows);break;
  }
  // A delayed return follows the exact visit to the extra zone, never a later copy or re-entry.
+ case'g34_SofaMill2003':{
+  const moved=api.mill(s,t.p,2,{together:true})||[];
+  if(s.winner!==null||!moved.length)break;
+  const sums=moved.reduce((prior,y)=>[...new Set(prior.flatMap(n=>faces(card(y)).map(c=>n+cost(c))))],[0]).map(n=>n===Infinity?'∞':n);
+  if(sums.length===1)put(s,{...t,op:'g34_SofaCost2003',budget:sums[0]});
+  else choice(s,{...t,op:'g34_SofaCost2003'},'墓地に置いた2枚で参照するコストの合計を選ぶ',sums.map(n=>opt('合計コスト '+n,n,n==='∞'?100:n)));
+  break;
+ }
+ case'g34_SofaCost2003':
+  if(t.budget!==undefined)start(s,t,[{op:'Select',owner:'opponent',origin:'battle',n:2,optional:true,to:'grave',g173Targets:true,g193Select:true,filter:{creature:true},g409Budget:t.budget}]);
+  break;
+ case'g34_Yukadan2003':
+  start(s,t,[{op:'Target',to:'grave',filter:{creature:true,max:opp.grave.length}},{op:'YukadanShuffle2003'}]);break;
+ case'g34_YukadanShuffle2003':put(s,task('g22Shuffle',1-t.p,t.source,{owner:'self'}));break;
  case'g34_ExtraReturn2002':{
   for(const ref of [...t.refs].reverse()){
    const y=s.players[ref.owner].extra.find(y=>y.uid===ref.uid&&(y.zoneSerial||0)===ref.serial);
@@ -9413,6 +9427,7 @@ export function createSixPhotoRules(api){
   if(v)doPut(s,{...t,origin:'deck'},v);
   break;
  case'g34_ShieldExchange446':{const y=v&&own.hand.find(y=>y.uid===v);if(y)zoneMove(s,t.p,'hand',y.uid,'shields',t);if(!t.optional||y)put(s,{...t,op:'g34_ShieldHand',g238ShieldHand:true});break;}
+ case'g34_SofaCost2003':put(s,{...t,budget:v});break;
  case'g34_ChooseCivilization805':
   if(t.g1660Harmony){(s.extLimits??=[]).push({kind:'g567PlayerStop',player:1-t.p,controller:t.p,g1660Color:v,expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});break;}
   if(t.g1642OpponentReveal){

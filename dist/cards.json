@@ -335733,19 +335733,113 @@
       },
       "supportBatch": "phase-2002",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23sp1-003",
+      "name": "ソファ＝ソフティソニア / 「どんな夢がお望みだ？」",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 14000,
+      "race": "アビスロイヤル",
+      "text": "アビスラッシュ\nブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーがタップした時、自分の山札の上から２枚を墓地に置く。その２枚のコストの合計よりコストが少なくなるように、相手のクリーチャーを２体まで選び、破壊する。\n【呪文面】\nアビス・クリーチャーを２体まで、自分の墓地から手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23sp1-003",
+      "limit": 4,
+      "abyssRush": true,
+      "blocker": true,
+      "breaker": 3,
+      "g188Tapped": [
+        {
+          "op": "SofaMill2003"
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "「どんな夢がお望みだ？」",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "race": "アビスへの誘い",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 2,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "race": "アビス"
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2003",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-266",
+      "name": "天井院さま / 床弾坊",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 1000,
+      "race": "ヒューマノイド",
+      "text": "S・トリガー S・トリガー\nこのクリーチャーが破壊される時、墓地に置くかわりに、表向きのまま新しいシールドとして自分のシールドゾーンに置く。\n自分のシールドゾーンに表向きのカードがあれば、このクリーチャーに「ブロッカー」を与える。\n【呪文面】\n相手の墓地にあるカードの枚数以下のコストを持つ、相手のクリーチャーを１体、破壊する。その後、相手は自身の墓地を山札に加えてシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-266",
+      "limit": 4,
+      "trigger": true,
+      "g842DestroyShield": true,
+      "g1911FaceUpDestroyShield": true,
+      "g260Self": {
+        "filter": {
+          "g757FaceUpShield": true
+        },
+        "grants": {
+          "blocker": true
+        }
+      },
+      "spellFace": {
+        "type": "spell",
+        "name": "床弾坊",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Yukadan2003"
+          }
+        ]
+      },
+      "supportBatch": "phase-2003",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2002,
-    "checkedAt": "2026-11-28T22:29:38.020Z",
-    "baseCount": 10281,
-    "newEffectCards": 3,
+    "phase": 2003,
+    "checkedAt": "2026-11-28T22:36:53.123Z",
+    "baseCount": 10284,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10284,
+    "totalCount": 10286,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42521/",
-      "https://dm.takaratomy.co.jp/rule/qa/42376/"
+      "https://dm.takaratomy.co.jp/rule/qa/43250/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -368360,6 +368454,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/40934/",
           "https://dm.takaratomy.co.jp/rule/qa/40466/",
           "https://dm.takaratomy.co.jp/rule/qa/39864/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2002,
+        "checkedAt": "2026-11-28T22:29:38.020Z",
+        "baseCount": 10281,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10284,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42521/",
+          "https://dm.takaratomy.co.jp/rule/qa/42376/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
