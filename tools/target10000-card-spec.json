@@ -60009,5 +60009,90 @@
         }
       ]
     }
+  },
+  "dm25ex4-057": {
+    "phase": 1992,
+    "faces": [
+      {
+        "name": "鬼人形ブソウ＆ボーグ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "クリーチャーが自分の超次元ゾーンから出た時、このクリーチャーを自分の墓地から出してもよい。",
+        "race": "デスパペット/ハンター/エイリアン",
+        "powerText": "3000",
+        "missingFields": []
+      },
+      {
+        "name": "ヒーハー・ブースト",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを、相手の超次元ゾーンにあるカード１枚につき－1000する。（パワー０以下のクリーチャーは破壊される）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1992ExtraGraveRevive": true,
+      "spellFace": {
+        "type": "spell",
+        "name": "ヒーハー・ブースト",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 2,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ExtraPower1992"
+          }
+        ]
+      }
+    }
+  },
+  "dmr01-023": {
+    "phase": 1992,
+    "faces": [
+      {
+        "name": "黒神龍アレグザンドロス",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "相手のクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置く。それが火のカードであれば、パワー4000以下の相手のクリーチャーを１体破壊する。水のカードであれば、カードを１枚引いてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Allegzandros1992"
+          }
+        ]
+      }
+    }
   }
 }

@@ -2734,6 +2734,15 @@ export function createSixPhotoRules(api){
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_ExtraPower1992':
+  start(s,t,[{op:'Target',power:-1000*opp.extra.length,g242PowerMinus:true}]);break;
+ case'g34_Allegzandros1992':{
+  const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}
+  clear(y);api.addZone(s,t.p,'grave',y);api.deckCheck(s,t.p);
+  if(s.winner!==null||api.deckWasShuffled1365(s,y))break;
+  const cs=new Set(faces(card(y)).flatMap(colors));
+  start(s,t,[...(cs.has('火')?[{op:'Target',to:'grave',filter:{creature:true,maxPower:4000}}]:[]),...(cs.has('水')?[{op:'Draw',n:1,optional:true}]:[])]);break;
+ }
  case'g34_Meisei1991':
   start(s,t,[{op:'Select',origin:'grave',n:'all',deploy:true,tapped:true,g1684IgnoreEntry:true,g1991FutureEvolution:true,filter:{creature:true,max:own.mana.length}}]);
   break;
@@ -11808,6 +11817,8 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  observedEntry(s,p,y,options){
   const c=card(y),eventType=c.type;
+  if(!options.ignoreEntry&&!options.allEntryMuted&&!y.sealed&&!y.faceDown&&options.origin==='extra'&&api.isCreature(s,y))
+   for(const x of s.players[p].grave)if(!x.faceDown&&card(x).g1992ExtraGraveRevive)send(s,p,x,'GraveReturn754',{serial:x.zoneSerial||0,deploy:true});
   // Observe each actual entry before a multi-entry batch can introduce a later watcher.
   if(!options.ignoreEntry&&options.g1962EntryOrdinal===2&&!y.sealed&&api.isCreature(s,y)&&!api.selfStopped(s,p)){
    for(const x of creatures(s,p))if(!x.sealed&&!api.ignored(s,x)&&effective(x,s).g251EntryDraw?.g1962Second&&
