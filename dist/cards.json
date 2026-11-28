@@ -333269,17 +333269,180 @@
       ],
       "supportBatch": "phase-1984",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26-s03",
+      "name": "聖鎧亜キング・アルカディアス",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "エンジェル・コマンド/ロスト・クルセイダー",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化-自分の多色クリーチャー１体の上に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\n相手は、多色以外のクリーチャーをバトルゾーンに出す時、バトルゾーンに出すかわりに墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26-s03",
+      "limit": 0,
+      "evolution": {
+        "multicolor": true
+      },
+      "breaker": 2,
+      "g35Role": "king1985",
+      "supportBatch": "phase-1985",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmpcd02-b01",
+      "name": "聖鎧亜キング・アルカディアスP'S",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "エンジェル・コマンド/ロスト・クルセイダー",
+      "text": "進化：多色クリーチャー１体の上に置く。\nＷ・ブレイカー\n相手の、多色ではないクリーチャーが出る時、このターン中に相手のクリーチャーが１体も《聖鎧亜キング・アルカディアスP'S》の能力によって墓地に置かれていなければ、かわりにそのクリーチャーを墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmpcd02-b01",
+      "limit": 4,
+      "evolution": {
+        "multicolor": true
+      },
+      "breaker": 2,
+      "g35Role": "kingPs1985",
+      "supportBatch": "phase-1985",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm19-s02",
+      "name": "護法の精霊アムシオン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5500,
+      "race": "エンジェル・コマンド",
+      "text": "バトルゾーンにある自分の、タップされているクリーチャーのパワーは、攻撃していない時、+7000される。\n自分のクリーチャーがブロックされた時、その攻撃を中止してもよい。そうした場合、バトルは行われない。ただし、両クリーチャーはタップしたままである。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm19-s02",
+      "limit": 4,
+      "g205Aura": {
+        "filter": {
+          "tapped": true
+        },
+        "power": 7000,
+        "g1985NotAttacking": true
+      },
+      "g1985AllyBlocked": true,
+      "supportBatch": "phase-1985",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25-045",
+      "name": "道連人形スイムチャッピー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 1000,
+      "race": "デスパペット",
+      "text": "このクリーチャーで攻撃するかわりに、タップして次の能力を使ってもよい。\n闇以外の文明をひとつ選ぶ。このターン、選ばれた文明のクリーチャーはすべて「スレイヤー」を得る。(「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-045",
+      "limit": 4,
+      "g736AttackInstead": true,
+      "g439Tap": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "光のクリーチャーにスレイヤー",
+              "defs": [
+                {
+                  "op": "GroupGrant364",
+                  "owner": "both",
+                  "filter": {
+                    "color": "光"
+                  },
+                  "grant": {
+                    "slayer": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "水のクリーチャーにスレイヤー",
+              "defs": [
+                {
+                  "op": "GroupGrant364",
+                  "owner": "both",
+                  "filter": {
+                    "color": "水"
+                  },
+                  "grant": {
+                    "slayer": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "火のクリーチャーにスレイヤー",
+              "defs": [
+                {
+                  "op": "GroupGrant364",
+                  "owner": "both",
+                  "filter": {
+                    "color": "火"
+                  },
+                  "grant": {
+                    "slayer": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "自然のクリーチャーにスレイヤー",
+              "defs": [
+                {
+                  "op": "GroupGrant364",
+                  "owner": "both",
+                  "filter": {
+                    "color": "自然"
+                  },
+                  "grant": {
+                    "slayer": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1985",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1984,
-    "checkedAt": "2026-11-28T19:33:46.880Z",
-    "baseCount": 10222,
-    "newEffectCards": 3,
+    "phase": 1985,
+    "checkedAt": "2026-11-28T19:51:17.675Z",
+    "baseCount": 10225,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10225,
+    "totalCount": 10229,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35582/",
+      "https://dm.takaratomy.co.jp/rule/qa/45220/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35547/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -365611,6 +365774,20 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/35561/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35562/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35563/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1984,
+        "checkedAt": "2026-11-28T19:33:46.880Z",
+        "baseCount": 10222,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10225,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

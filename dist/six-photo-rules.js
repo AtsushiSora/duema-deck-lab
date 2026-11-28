@@ -3,7 +3,7 @@ import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablishe
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.5';
-import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.24';
+import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.25';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.1';
 import {policyLook,policyTake} from './champion-zone-policy.js';
 import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.119.0';
@@ -1137,7 +1137,7 @@ export function createSixPhotoRules(api){
    const auras=effective(source,s,true).g205Aura;
    if(!auras)continue;
    for(const aura of Array.isArray(auras)?auras:[auras]){
-    if(aura.attackOnly&&!attacking||aura.sourceTapped!==undefined&&aura.sourceTapped!==!!source.tapped||
+    if(aura.g1985NotAttacking&&(attacking||s.attack?.attacker===x.uid||s.attackLifecycle?.uid===x.uid&&(s.attackLifecycle.incarnation||0)===(x.incarnation||0))||aura.attackOnly&&!attacking||aura.sourceTapped!==undefined&&aura.sourceTapped!==!!source.tapped||
      !aura.both&&owner!==(aura.opponent?1-sourceOwner:sourceOwner)||aura.other&&source.uid===x.uid||
      aura.turn==='own'&&s.active!==sourceOwner||aura.turn==='opponent'&&s.active===sourceOwner||
      !fits(aura.filter))continue;
@@ -10990,6 +10990,7 @@ export function createSixPhotoRules(api){
   }
   const attacker=a&&!a.sealed&&effective(a,s);
   const blocked=attacker?.g559Blocked;
+  if(attacker)for(const source of creatures(s,owner))if(!source.sealed&&!source.faceDown&&effective(source,s).g1985AllyBlocked)queue(s,owner,source,[{op:'Offer',defs:[{op:'SkipBlockedBattle694'}]}]);
   if(attacker?.g756TurboRush==='blockedBreak'&&s.attack.target==='player'&&s.players[p].shields.length&&turboReady756(s,owner,a))
    send(s,owner,a,'Break497',{n:1,g747CreatureBreak:true,g830BlockBreaker:a.cardId});
   if(blocked)queue(s,owner,a,blocked);
