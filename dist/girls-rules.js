@@ -37,8 +37,8 @@ export function createGirlsRules(api){
  case'g8_SavakShield':api.sendBattleCardToShield(s,1-t.p,t.target,v);break;
  case'g8_Zeos':if(v)move(s,[{player:1-t.p,uid:v,to:'shields',destroy:false}]);break;
  case'g8_Try':if(v)put(s,{...t,selected:[...t.selected,v]});else if(t.selected.length)move(s,t.selected.map(uid=>({player:1-t.p,uid,to:'hand'})));break;
- case'g8_GyaiPick':if(v)put(s,{...t,selected:[...t.selected,v]});else{for(const uid of t.selected){const x=remove(own.deck,uid);if(x){clear(x,'hand');own.hand.push(x);}}finishReveal(s,t,true);}break;
- case'g8_ArshuReturn':{const x=policyRemove(s,t.p,'mana',v,api);if(x){const max=cost(card(x));clear(x,'hand');own.hand.push(x);put(s,{...t,op:'g8_ArshuBounce',max});}break;}
+ case'g8_GyaiPick':if(v)put(s,{...t,selected:[...t.selected,v]});else{for(const uid of t.selected){const x=remove(own.deck,uid);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}finishReveal(s,t,true);}break;
+ case'g8_ArshuReturn':{const x=policyRemove(s,t.p,'mana',v,api);if(x){const max=cost(card(x));clear(x,'hand');api.addZone(s,t.p,'hand',x);put(s,{...t,op:'g8_ArshuBounce',max});}break;}
  case'g8_ArshuBounce':move(s,[{player:1-t.p,uid:v,to:'hand'}]);break;
  case'g8_FinalPick':if(v){const x=own.deck.find(x=>x.uid===v);put(s,{...t,selected:[...t.selected,v],budget:t.budget-cost(card(x))});}else put(s,{...t,op:'g8_FinalNext'});break;
  case'g8_FinalNext':put(s,task('putCreature',t.p,t.source,{uid:v,origin:'deck',deckCheck:true}),{...t,selected:t.selected.filter(uid=>uid!==v)});break;

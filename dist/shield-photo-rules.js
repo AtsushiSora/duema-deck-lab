@@ -171,7 +171,7 @@ export function createShieldPhotoRules(api){
   for(const p of [s.active,1-s.active])for(const x of castles(s,p,'g658FirstDestruction'))api.enqueue(s,p,shieldEffect(p,x,[{op:'Draw',n:1,optional:true}]));
  },
  start(s,p){return activeUp(s,p).flatMap(x=>{
-  const c=card(x),defs=c.g662ShieldStart||(c.gCastle&&c.g658ShieldOrStart);
+  const c=card(x);if(c.g1968TraditionalCastle&&!x.g1968Fortified)return [];const defs=c.g662ShieldStart||(c.gCastle&&c.g658ShieldOrStart);
   return defs?[shieldEffect(p,x,defs)]:[];
  });},
  handMana(s,p,x){if(card(x).g33ChargeReveal)on(s,p,x,'Charge',{serial:x.zoneSerial||0});},

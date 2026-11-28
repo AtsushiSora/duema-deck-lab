@@ -44,7 +44,7 @@ export function createSagaChampionRules(api){
     if(t.options.origin==='hand'){
      if(serial===undefined)delete held.zoneSerial;
      else held.zoneSerial=serial;
-     own.hand.push(held);
+     api.addZone(s,t.p,'hand',held);
     }else api.addZone(s,t.p,'hand',held);
    }
    api.deckCheck(s,t.p);break;

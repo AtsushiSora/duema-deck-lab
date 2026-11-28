@@ -1,4 +1,4 @@
-import {setCards,chooseAI} from './engine.js?v=0.722.32';
+import {setCards,chooseAI} from './engine.js?v=0.722.33';
 self.onmessage=({data})=>{
  try{
   if(data.type==='init'){setCards(data.cards);return;}

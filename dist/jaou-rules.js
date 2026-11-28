@@ -48,7 +48,7 @@ export function createJaouRules(api){
  case'g3_BabaDeploy':if(value)put(s,task('putCreature',t.p,t.source,{origin:'grave',uid:t.uid}));break;
  case'g3_CycleRepeat':if(value&&own.grave.some(x=>x.uid===t.spell&&(x.zoneSerial||0)===t.serial+1)&&s.g3CycleUsed?.[t.key]!==s.turn){(s.g3CycleUsed??={})[t.key]=s.turn;cast(s,t.p,t.spell,true,null,t.face,null,'grave','サイクルペディア');}break;
  case'g3_Jaouga':if(value)api.moveShields(s,t.p,own.shields.map(x=>x.uid),'hand',{noST:true});break;
- case'g3_Katsu':{const x=remove(own.deck,value);if(x){api.log(s,t.p,'reveal','カツキングで公開：'+card(x).name,{cardId:x.cardId});const bounce=allColors(card(x)).some(c=>['火','自然'].includes(c));clear(x,'hand');own.hand.push(x);put(s,task('g3_Order',t.p,t.source,{uids:t.uids.filter(uid=>uid!==value),protected:t.uids,bounce}));api.deckCheck(s,t.p);}break;}
+ case'g3_Katsu':{const x=remove(own.deck,value);if(x){api.log(s,t.p,'reveal','カツキングで公開：'+card(x).name,{cardId:x.cardId});const bounce=allColors(card(x)).some(c=>['火','自然'].includes(c));clear(x,'hand');api.addZone(s,t.p,'hand',x);put(s,task('g3_Order',t.p,t.source,{uids:t.uids.filter(uid=>uid!==value),protected:t.uids,bounce}));api.deckCheck(s,t.p);}break;}
  case'g3_Order':{const x=remove(own.deck,value);if(x)own.deck.push(x);put(s,{...t,uids:t.uids.filter(uid=>uid!==value)});break;}
  case'g3_Bounce':if(value){const player=s.players.findIndex(p=>p.battle.some(x=>x.uid===value));move(s,[{player,uid:value,to:'hand',destroy:false}]);}break;
  case'g3_Minus':{const x=s.players[1-t.p].battle.find(x=>x.uid===value);if(x)(x.powerModifiers??=[]).push({amount:'-infinity',spellCost:4,spellSource:t.source,expires:'end',who:s.active});break;}

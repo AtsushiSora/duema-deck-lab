@@ -93,7 +93,7 @@ export function createAbyssRules(api){
  case'g13_Borrow':if(v){const x=s.players[1-t.p].grave.find(x=>x.uid===v);put(s,{...t,op:'g13_BorrowAbility',target:v,serial:x.zoneSerial||0});}break;
  case'g13_BorrowAbility':{put(s,{...t,op:'g13_BorrowBottom'});if(v){const entry=v.entry;log(s,t.p,'borrowEntry',card(t.source).name+'で'+card(entry.original).name+'の登場時能力を使う',{cardId:t.source});api.resolveEntry(s,entry);}break;}
  case'g13_Makua':if(v==='mana')put(s,task('g13_Ramp',t.p,t.source));else if(v==='grave')put(s,task('g13_GravePlayer',t.p,t.source));else{const list=s.players[1-t.p].battle.filter(x=>!x.sealed&&card(x).type!=='creature'&&cost(card(x))<=5);if(list.length)move(s,list.map(x=>({player:1-t.p,uid:x.uid,to:'mana',destroy:false})));}break;
- case'g13_ManaHand':{const x=policyRemove(s,t.p,'mana',v,api);if(x){clear(x,'hand');own.hand.push(x);}break;}
+ case'g13_ManaHand':{const x=policyRemove(s,t.p,'mana',v,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}break;}
  case'g13_GravePlayer':{const all=policyTake(s,v,'grave',api);for(const x of all)clear(x,'deck');s.players[v].deck.push(...api.shuffled(all,Math.floor(api.random(s)*4294967296)));break;}
  case'g13_Mill':if(v)api.mill(s,t.p,5);break;
  case'g13_FootRecover':if(v){const x=policyRemove(s,t.p,'grave',v,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;

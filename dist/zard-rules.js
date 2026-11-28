@@ -38,7 +38,7 @@ export function createZardRules(api){
  function chosen(s,t,value){if(!t.op.startsWith('g2_'))return false;const own=s.players[t.p];switch(t.op){
   case'g2_Zard':if(value){const x=own[value.origin].find(x=>x.uid===value.uid);x.finishTo='deck';cast(s,t.p,x.uid,true,null,value.face,null,value.origin,'ザーディクリカ');}break;
   case'g2_End':if(value)put(s,task('destroyPower',t.p,t.source,{max:5500}),task('draw',t.p,t.source,{n:1}));break;
-  case'g2_ReturnCreature':{const x=policyRemove(s,t.p,'mana',value,api);if(x){clear(x,'hand');own.hand.push(x);}break;}
+  case'g2_ReturnCreature':{const x=policyRemove(s,t.p,'mana',value,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}break;}
   case'g2_Damd':put(s,task('g2_DamdTo',t.p,t.source,{target:value}));break;
   case'g2_DamdTo':move(s,[{player:1-t.p,uid:t.target,to:value,destroy:false}]);break;
   case'g2_Five':if(value==='all')put(s,...[0,1,2,3,4].map(mode=>task('g2_FiveMode',t.p,t.source,{mode})));else put(s,{...t,selected:[...t.selected,value]});break;

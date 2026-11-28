@@ -51,7 +51,7 @@ export function createTravelRules(api){
  function deploy(s,t,base){const own=s.players[t.p],x=remove(own[t.origin],t.target);if(x)enter(s,t.p,x,base,{origin:t.origin,execution:false});}
  function chosen(s,t,v){if(!t.op.startsWith('g14_'))return false;const own=s.players[t.p];switch(t.op){
  case'g14_Copy':if(v){api.log(s,t.p,'copyEntry',card(v.id).name+'の登場時能力を旅路が使用',{cardId:v.id});api.resolveEffect(s,t.p,{...card(v.id),effect:v.effect},t.uid,{uid:t.uid});}break;
- case'g14_Prison':if(v){const x=remove(own.deck,v);clear(x,'hand');own.hand.push(x);api.deckCheck(s,t.p);}put(s,task('g14_Order',t.p,t.source,{ids:t.ids.filter(uid=>uid!==v),protected:t.ids}));break;
+ case'g14_Prison':if(v){const x=remove(own.deck,v);clear(x,'hand');api.addZone(s,t.p,'hand',x);api.deckCheck(s,t.p);}put(s,task('g14_Order',t.p,t.source,{ids:t.ids.filter(uid=>uid!==v),protected:t.ids}));break;
  case'g14_Order':own.deck.push(remove(own.deck,v));put(s,{...t,ids:t.ids.filter(uid=>uid!==v)});break;
  case'g14_RevZero':case'g14_MMMPut':case'g14_HandPick':if(v)put(s,task('g14_Put',t.p,t.source,{target:v,origin:'hand'}));break;
  case'g14_MMM':if(v)put(s,task('g14_Put',t.p,t.source,{target:t.uid,origin:'hand'}));break;
@@ -61,7 +61,7 @@ export function createTravelRules(api){
  case'g14_Zero':if(v){const scope=String(s.g14Serial=(s.g14Serial||0)+1);for(const x of creatures(s,1-t.p))(x.g14IgnoreScopes??=[]).push(scope);api.lock(s,t.p,{kind:'travelIgnore',player:1-t.p,scope,expires:'end',who:s.active});}break;
  case'g14_Helt':draw(s,t.p,v);break;
  case'g14_TimeWin':if(v){put(s,task('g14_ReturnMana',t.p,t.source));ramp(s,t.p,2);}break;
- case'g14_ReturnMana':{const x=policyRemove(s,t.p,'mana',v,api);if(x){clear(x,'hand');own.hand.push(x);}break;}
+ case'g14_ReturnMana':{const x=policyRemove(s,t.p,'mana',v,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}break;}
  case'g14_Chicken':move(s,[{player:1-t.p,uid:v,to:'grave'}]);break;
  case'g14_MomoShield':if(v){api.shieldTo(s,t.p,v,'hand',{noST:true});}break;
  case'g14_DashDeclare':{const [d,...remaining]=t.remaining;put(s,{...t,remaining,declared:v?[...t.declared,d]:t.declared});break;}

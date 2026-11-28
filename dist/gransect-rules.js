@@ -6,7 +6,7 @@ export function createGransectRules(api){
  const bigCreature=c=>c.type==='creature'&&(c.power==='∞'||Number(c.power)>=12000);
  const on=(s,p,source,op,more={})=>api.enqueue(s,p,{source,uid:more.uid,effect:'extended',task:task(op,p,source,more)});
  function ramp(s,p,n,tapped=false){const own=s.players[p],all=own.deck.splice(0,n),to=api.deckDestination1365(s,p,'mana',api.deckRedirect(s,p)?'grave':'mana');for(const x of all){clear(x,to);if(tapped&&to==='mana')x.tapped=true;api.addZone(s,own,to,x);}log(s,p,'ramp','山札の上から'+all.length+'枚を'+(to==='mana'?'マナ':'墓地')+'へ');api.deckCheck(s,p);return all;}
- function finishReveal(s,t){const own=s.players[t.p];for(const uid of t.selected){const x=remove(own.deck,uid);if(x){clear(x,'hand');own.hand.push(x);}}if(t.selected.length)api.deckCheck(s,t.p);const rest=t.uids.filter(uid=>!t.selected.includes(uid));if(t.bottom)put(s,task('g20Bottom',t.p,t.source,{uids:rest}));else{let moved=0;for(const uid of rest){const x=remove(own.deck,uid);if(x){const to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)?'grave':'mana');clear(x,to);if(to==='mana')x.tapped=true;api.addZone(s,own,to,x);moved++;}}if(moved)api.deckCheck(s,t.p);}}
+ function finishReveal(s,t){const own=s.players[t.p];for(const uid of t.selected){const x=remove(own.deck,uid);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}if(t.selected.length)api.deckCheck(s,t.p);const rest=t.uids.filter(uid=>!t.selected.includes(uid));if(t.bottom)put(s,task('g20Bottom',t.p,t.source,{uids:rest}));else{let moved=0;for(const uid of rest){const x=remove(own.deck,uid);if(x){const to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)?'grave':'mana');clear(x,to);if(to==='mana')x.tapped=true;api.addZone(s,own,to,x);moved++;}}if(moved)api.deckCheck(s,t.p);}}
  function run(s,t){if(!t.op.startsWith('g16'))return false;const own=s.players[t.p];switch(t.op){
   case'g16ShakoRecycle':{const all=policyTake(s,t.p,'grave',api);for(const x of all)clear(x,'deck');api.shuffleLibrary(s,t.p,all,t.source);log(s,t.p,'shuffleGrave','シャコガイルで自分の墓地を山札に戻してシャッフル',{cardId:t.source});break;}
   case'g16ShakoStart':put(s,task('draw',t.p,t.source,{n:5}),task('discard',t.p,t.source,{causedBy:t.p,n:3}));break;
@@ -39,8 +39,8 @@ export function createGransectRules(api){
   default:throw Error('未実装のグランセクト効果：'+t.op);
  }return true;}
  function chosen(s,t,value){if(!t.op.startsWith('g16'))return false;const own=s.players[t.p];switch(t.op){
-  case'g16ManaReturn':{const x=policyRemove(s,t.p,'mana',value,api);if(x){clear(x,'hand');own.hand.push(x);}break;}
-  case'g16NachtReturn':if(value){const x=policyRemove(s,t.p,'mana',t.uid,api);if(x){clear(x,'hand');own.hand.push(x);}}break;
+  case'g16ManaReturn':{const x=policyRemove(s,t.p,'mana',value,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}break;}
+  case'g16NachtReturn':if(value){const x=policyRemove(s,t.p,'mana',t.uid,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
   case'g16NaturalGo':if(value)put(s,task('putCreature',t.p,t.source,value));break;
   case'g16RecyclePlayer':{const p=s.players[value],all=api.shuffled(policyTake(s,value,'grave',api),Math.floor(api.random(s)*4294967296));for(const x of all)clear(x,'deck');p.deck.push(...all);log(s,t.p,'shuffleGrave','選んだプレイヤーの墓地をシャッフルして山札の下へ',{cardId:t.source});break;}
   case'g16OptionalRamp':if(value)ramp(s,t.p,value);break;

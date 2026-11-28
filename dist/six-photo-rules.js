@@ -1,3 +1,4 @@
+import {buzzEntry1411} from './requested1411-rules.js?v=0.722.4';
 import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablished} from './element-entry-batch.js';
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
@@ -7120,6 +7121,22 @@ export function createSixPhotoRules(api){
  }
  case'g34_DrawAfterDiscard1689':api.draw(s,t.p,t.n+1);break;
  case'g34_SealAll1689':api.resolveForbiddenSeal(s,t.p);break;
+ case'g34_Fortify1968':{
+  const x=own.g34Holding?.find(x=>x.uid===t.target);
+  if(x&&own.shields.length)choice(s,t,'要塞化する自分のシールドを選ぶ',own.shields.map((root,i)=>opt('シールド '+(i+1),root.uid,5)));
+  else if(x){remove(own.g34Holding,x.uid);clear(x,'grave');api.addZone(s,x.cardOwner??t.p,'grave',x);}
+  break;
+ }
+ case'g34_SeaCastleDraw1968':put(s,task('g34_Draw',1-t.p,t.source,{n:1,optional:true}),task('g34_Draw',t.p,t.source,{n:1,optional:true}),task('g34_IfOwn',t.p,t.source,{filter:{race:'サイバーロード',n:1},defs:[{op:'Offer',defs:[{op:'Draw',n:1},{op:'Select',origin:'hand',to:'deck',n:1}]}]}));break;
+ case'g34_Overload1968':{
+  if(s.g1968OverloadUses?.turn!==s.turn)s.g1968OverloadUses={turn:s.turn,counts:[0,0]};
+  const first=s.g1968OverloadUses.counts[t.p]++===0;
+  if(first)for(const watcher of creatures(s,t.p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g1968FirstOverload)
+   queue(s,t.p,watcher,[{op:'Offer',defs:[{op:'ReplayOverload1968',g1968Original:structuredClone(t)}]}]);
+  start(s,t,t.defs);
+  break;
+ }
+ case'g34_ReplayOverload1968':put(s,{...t.g1968Original,op:'g34_Overload1968'});break;
  case'g34_AtomDestroy1967':case'g34_AtomRevive1967':{
   const host=sourceHost474(s,t)?.x,n=host&&!host.sealed?api.allLayers(host).length:t.lastKnownCount??1;
   if(t.op==='g34_AtomDestroy1967')start(s,t,[{op:'Sweep',to:'grave',filter:{creature:true,belowCost:n}},{op:'AtomRevive1967',lastKnownCount:n}]);
@@ -10371,6 +10388,7 @@ export function createSixPhotoRules(api){
   if(v){const y=own.grave.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);if(y&&t.refs?.some(r=>r.uid===v.uid&&r.serial===v.serial)&&matches(s,t.p,y,t.filter)&&api.canMoveZone(s,t.p,'grave'))zoneMove(s,t.p,'grave',y.uid,'hand',t);}
   else if(!t.g1785PureRecovery)start(s,t,[{op:'SpellFinish416',to:'hand'}]);
   break;
+ case'g34_Fortify1968':{const x=own.g34Holding?.find(x=>x.uid===t.target);if(x&&own.shields.some(root=>root.uid===v)){remove(own.g34Holding,x.uid);clear(x,'shields');x.g1968Fortified=true;api.addShieldCard(s,t.p,v,x,{faceUp:true,fortified1746:true});}break;}
  case'g34_Execute':if(v){const y=own[v.origin].find(x=>x.uid===v.uid);if(t.g1675ExtraSummon&&(!y||(y.zoneSerial||0)!==v.serial1675||!api.canMoveZone(s,t.p,v.origin)))break;if(t.g1616Refs&&(!y||!t.g1616Refs.some(r=>r.uid===y.uid&&r.serial===(y.zoneSerial||0))))break;if(t.g555FinishTo&&(!y||(y.zoneSerial||0)!==(v.serial555||0)||!api.canMoveZone(s,t.p,v.origin)))break;if(t.g1650VividOnly&&(!y||y.uid!==t.g1578Exact.uid||(y.zoneSerial||0)!==t.g1578Exact.serial)){release(s,t.p,t.g1578Exact.uid);break;}const c=faces(card(t.g1675ExtraSummon&&v.g1104Back?psychicBack1104(y):y))[v.face];if(!c||t.g1962BelowCost!==undefined&&!(cost(c)<(t.g1962BelowCost==='∞'?Infinity:t.g1962BelowCost))||!api.canExecuteUnpaid(s,t.p,c))break;if(t.g1675ExtraSummon&&(c.type!=='creature'||cost(c)>t.max||!matches(s,t.p,v.g1104Back?psychicBack1104(y):y,t.filter)||!api.canCast(s,t.p,c,v.origin)||!api.canEnter(s,t.p,c,{origin:v.origin,execution:true})))break;if(t.g1672ManaCivilizations&&(c.type==='creature'||cost(c)>t.max||!manaCivilizations1672(s,t.p,c)||!api.canCast(s,t.p,c,v.origin)))break;if(t.g1650VividOnly){if(c.g1335VividDraw===undefined||y.uid!==t.g1578Exact.uid||(y.zoneSerial||0)!==t.g1578Exact.serial)break;release(s,t.p,y.uid);}if(t.g555FinishTo){if(!c||c.type!=='spell'||cost(c)>t.max||t.spellColorsAny&&!colors(c).some(color=>t.spellColorsAny.includes(color))||t.g556SpellColor&&!colors(c).includes(t.g556SpellColor)||!api.canCast(s,t.p,c,v.origin))break;y.finishTo=t.g555FinishTo;}if(t.g1726WaveRefs){release(s,t.p,v.uid);api.enqueue(s,t.p,{source:t.source,effect:'extended',g1726Continue:true,g1726Prior:t.g1726Prior,task:{...t,g1616Refs:t.g1616Refs.filter(r=>r.uid!==v.uid)}});}if(t.g1832ReturnHand)put(s,{...t,op:'g34_RegisterReturn1832',target:y.uid,targetIncarnation:(y.incarnation||0)+1});if(c.evolution||c.neoEvolution)put(s,{...t,op:'g34_Put',target:v.uid,origin:v.origin,execution:true,face:v.face,...(t.g1675ExtraSummon?{g1104Back:!!v.g1104Back}:{})});else cast(s,t.p,v.uid,true,null,v.face,t.g1675ExtraSummon&&v.g1104Back?{g1321PsychicBack:true}:null,v.origin,'カードの能力');}else if(t.g408Decline)start(s,t,t.g408Decline);break;
  case'g34_ViscaMana1832':{
   const x=own.mana.find(x=>x.uid===v);
@@ -11104,6 +11122,13 @@ const grave=s.players[p].grave.flatMap(x=>{
   return moves;
  },
  // Observe actual returns, including spells and grouped recovery, at the move itself.
+ // Hand arrivals watch the destination and the visit serial, independently of S-trigger.
+ handArrived1968(s,p,cards,origins){
+  const eligible=cards.filter((x,i)=>origins?.[i]?.zone&&!['deck','hand','unknown'].includes(origins[i].zone)&&faces(card(x)).some(c=>c.type==='spell'));
+  if(!eligible.length)return;
+  for(const watcher of creatures(s,p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g1968NonDeckSpellHand)
+   for(const x of eligible)queue(s,p,watcher,[{op:'Execute',origin:'hand',spellOnly:true,optional:true,g1616Refs:[{uid:x.uid,serial:x.zoneSerial||0}]}]);
+ },
  graveReturned1967(s,p,origins){
   const n=(origins||[]).filter(r=>r.zone==='grave'&&r.p===p).length;
   if(!n)return;
@@ -12999,6 +13024,7 @@ externalProtection565,
  effect(s,p,c,uid,entry){
   if(c.effect!=='sixPhoto')return false;
   const incarnation=entry?.incarnation??(s.players[p].battle.find(x=>x.uid===uid)?.incarnation||0);
+  if(c.g1411BuzzRenda&&!c.g34Tasks?.some(d=>d.op==='Overload1968'))c=buzzEntry1411(c,0);
   const defs=c.g437Super?[...(c.g34Tasks||[]),...(entry?.super?c.g437Super:[])]:entry?.plus&&c.g34Plus?
    (c.g451PlusAfter?[...(c.g34Tasks||[]),...c.g34Plus]:[...c.g34Plus,...(c.g34Tasks||[])]):c.g34Tasks;
   const body=entry?.g1118KnightBodyOnly?defs?.filter(d=>d.op!=='KnightMagic1118'&&d.op!=='KingKnightMagic1115'):defs;

@@ -36,7 +36,7 @@ export function createGospelRules(api){
   case'g5OrderBottom':{const x=remove(own.deck,value);own.deck.push(x);put(s,{...t,uids:t.uids.filter(uid=>uid!==value)});break;}
   case'g5Triple':if(value===0)put(s,task('g5TapThree',t.p,t.source,{uids:[]}));if(value===1)draw(s,t.p,3);if(value===2&&!oppNoReduce(s,t.p))discount(s,t.p,t.source,3);break;
   case'g5TapThree':if(value)put(s,{...t,uids:[...t.uids,value]});else for(const uid of t.uids){const x=s.players[1-t.p].battle.find(x=>x.uid===uid);if(x)api.tap(s,1-t.p,x);}break;
-  case'g5Siren':{const x=policyRemove(s,t.p,'mana',value,api);if(x){clear(x,'hand');own.hand.push(x);}put(s,task('g5HandMana',t.p,t.source));break;}
+  case'g5Siren':{const x=policyRemove(s,t.p,'mana',value,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}put(s,task('g5HandMana',t.p,t.source));break;}
   case'g5HandMana':{if(!api.canHandMana(s,t.p))break;const x=remove(own.hand,value);if(x){clear(x,'mana');api.addZone(s,own,'mana',x);api.handMana(s,t.p,x);}break;}
   case'g5Courage':if(value===0)put(s,task('discard',t.p,t.source,{causedBy:t.p,n:1}),task('draw',t.p,t.source,{n:2}));else put(s,task('destroyPower',t.p,t.source,{max:2000}));break;
   case'g5DestroyElement':if(value.zone==='battle')move(s,[{player:1-t.p,uid:value.uid,to:'grave'}]);else{api.moveShield(s,1-t.p,value.uid,'grave',{cardOnly:true});}break;

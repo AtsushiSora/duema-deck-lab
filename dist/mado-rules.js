@@ -1,5 +1,5 @@
 import {policyTake,policyLook} from './champion-zone-policy.js';
-import {createDarkMadoRules} from './dark-mado-rules.js?v=0.104.2';
+import {createDarkMadoRules} from './dark-mado-rules.js?v=0.104.3';
 // No.04: explicit declarations, New World replacement, and physical Mugen bases.
 export function createMadoRules(api){
  const {card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,move,draw,log,targetOptions}=api;
@@ -49,7 +49,7 @@ export function createMadoRules(api){
  case'g4_Store':{const i=(s.extSpells||[]).findIndex(x=>x.inst.uid===t.uid);if(i<0)break;const f=s.extSpells[i],x=v&&fields(s,t.p).find(x=>key(x)===v);if(x){s.extSpells.splice(i,1);clear(f.inst,'battle');(x.under??=[]).push(f.inst);log(s,t.p,'newWorldStore','魔導具を新世壊の下に置く（下'+api.layers(x).slice(1).length+'枚）',{cardId:x.cardId});draw(s,t.p,1,{unreplaceable:true});}else put(s,task('finishSpell',f.caster??f.owner,t.source,{uid:t.uid,g4Declined:true}));break;}
  case'g4_World':{const x=live(s,t);if(v&&x){x.g4WorldUsed=true;const watchers=dark.gateWatchers(s,t.p);api.cast(s,t.p,v.uid,true,null,v.face,null,v.origin,'無月の門99');dark.gateUsed(s,t.p,watchers);}break;}
  case'g4_Airvo':api.moveBattleCard(s,v.player,v.uid,'hand');break;
- case'g4_Gon':{const x=remove(own.deck,v);if(x){clear(x,'hand');own.hand.push(x);}finishLook(s,t);api.deckCheck(s,t.p);break;}
+ case'g4_Gon':{const x=remove(own.deck,v);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}finishLook(s,t);api.deckCheck(s,t.p);break;}
  case'g4_Blood':{const p=s.players[v],all=policyTake(s,v,'grave',api);for(const x of all)clear(x,'deck');put(s,task('draw',t.p,t.source,{n:1}));api.shuffleLibrary(s,v,all,t.source);log(s,t.p,'graveShuffle',(v===t.p?'自分':'相手')+'の墓地'+all.length+'枚を山札に加えてシャッフル',{cardId:t.source});break;}
  case'g4_Untap':if(v)put(s,{...t,selected:[...t.selected,v]});else for(const uid of t.selected){const x=own.mana.find(x=>x.uid===uid);if(x&&api.canUntapMana(s,x))x.tapped=false;}break;
  default:throw Error('未実装の水魔導具選択：'+t.op);
