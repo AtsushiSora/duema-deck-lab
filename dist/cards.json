@@ -333978,19 +333978,114 @@
       ],
       "supportBatch": "phase-1989",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-047",
+      "name": "蒼狼の次元院 アマテラス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ナイト/サムライ/オリジン",
+      "text": "このクリーチャーが出た時、次のうちいずれか１つを選んでもよい。\n▶コスト４以下のエレメントを１枚、自分の超次元ゾーンから出す。（それがウエポンであれば、このクリーチャーに装備して出す）\n▶コスト４以下の呪文を１枚、自分の超次元ゾーンからコストを支払わずに唱える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-047",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "超次元からコスト4以下のエレメントを出す",
+              "defs": [
+                {
+                  "op": "ExtraElement1990"
+                }
+              ]
+            },
+            {
+              "label": "超次元からコスト4以下の呪文を唱える",
+              "defs": [
+                {
+                  "op": "Execute",
+                  "origin": "extra",
+                  "spellOnly": true,
+                  "max": 4,
+                  "filter": {
+                    "g228Face": {
+                      "type": "spell",
+                      "max": 4
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "label": "使わない",
+              "defs": []
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1990",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex3-059",
+      "name": "終斗の親衛隊ペッパー",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "オラクル・セレス/サイバーロード",
+      "text": "水晶武装２：自分が水の呪文を唱えた時、自分のマナゾーンに裏向きのカードが２枚以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex3-059",
+      "limit": 4,
+      "blocker": true,
+      "g1990Pepper": true,
+      "supportBatch": "phase-1990",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-054",
+      "name": "回転者 シャッセロアー",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "ムートピア/美孔麗王国",
+      "text": "自分のクリーチャーを「ビビッドロー」能力を使って召喚した時、このターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）\n自分の呪文を「ビビッドロー」能力を使って唱えた時、カードを１枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-054",
+      "limit": 4,
+      "g1990Shasseroa": true,
+      "supportBatch": "phase-1990",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1989,
-    "checkedAt": "2026-11-28T20:28:05.946Z",
-    "baseCount": 10241,
+    "phase": 1990,
+    "checkedAt": "2026-11-28T20:38:25.214Z",
+    "baseCount": 10244,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10244,
+    "totalCount": 10247,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39430/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36641/"
+      "https://dm.takaratomy.co.jp/rule/qa/44594/",
+      "https://dm.takaratomy.co.jp/rule/qa/39101/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -366399,6 +366494,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40034/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1989,
+        "checkedAt": "2026-11-28T20:28:05.946Z",
+        "baseCount": 10241,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10244,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39430/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36641/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

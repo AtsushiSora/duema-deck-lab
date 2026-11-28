@@ -59495,5 +59495,167 @@
         }
       ]
     }
+  },
+  "dm23ex2-047": {
+    "phase": 1990,
+    "faces": [
+      {
+        "name": "蒼狼の次元院 アマテラス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーが出た時、次のうちいずれか１つを選んでもよい。\n▶コスト４以下のエレメントを１枚、自分の超次元ゾーンから出す。（それがウエポンであれば、このクリーチャーに装備して出す）\n▶コスト４以下の呪文を１枚、自分の超次元ゾーンからコストを支払わずに唱える。",
+        "race": "ナイト/サムライ/オリジン",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "超次元からコスト4以下のエレメントを出す",
+              "defs": [
+                {
+                  "op": "ExtraElement1990"
+                }
+              ]
+            },
+            {
+              "label": "超次元からコスト4以下の呪文を唱える",
+              "defs": [
+                {
+                  "op": "Execute",
+                  "origin": "extra",
+                  "spellOnly": true,
+                  "max": 4,
+                  "filter": {
+                    "g228Face": {
+                      "type": "spell",
+                      "max": 4
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "label": "使わない",
+              "defs": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25ex4-T02": {
+    "phase": 1990,
+    "faces": [
+      {
+        "name": "蒼狼の次元院 アマテラス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーが出た時、次の中から１回選んでもよい。\n▶コスト４以下のエレメントを１つ、自分の超次元ゾーンから出す。それがウエポンなら、このクリーチャーに装備する。\n▶コスト４以下の呪文を１枚、自分の超次元ゾーンからコストを支払わずに唱える。",
+        "race": "ナイト/サムライ/オリジン",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "超次元からコスト4以下のエレメントを出す",
+              "defs": [
+                {
+                  "op": "ExtraElement1990"
+                }
+              ]
+            },
+            {
+              "label": "超次元からコスト4以下の呪文を唱える",
+              "defs": [
+                {
+                  "op": "Execute",
+                  "origin": "extra",
+                  "spellOnly": true,
+                  "max": 4,
+                  "filter": {
+                    "g228Face": {
+                      "type": "spell",
+                      "max": 4
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "label": "使わない",
+              "defs": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23ex3-059": {
+    "phase": 1990,
+    "faces": [
+      {
+        "name": "終斗の親衛隊ペッパー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "水晶武装２：自分が水の呪文を唱えた時、自分のマナゾーンに裏向きのカードが２枚以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）",
+        "race": "オラクル・セレス/サイバーロード",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g1990Pepper": true
+    }
+  },
+  "dmrp16-054": {
+    "phase": 1990,
+    "faces": [
+      {
+        "name": "回転者 シャッセロアー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分のクリーチャーを「ビビッドロー」能力を使って召喚した時、このターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）\n自分の呪文を「ビビッドロー」能力を使って唱えた時、カードを１枚引く。",
+        "race": "ムートピア/美孔麗王国",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1990Shasseroa": true
+    }
   }
 }
