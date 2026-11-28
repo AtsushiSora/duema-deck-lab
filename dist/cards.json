@@ -330561,15 +330561,133 @@
       },
       "supportBatch": "phase-1959",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm36-060",
+      "name": "爆竜フレームシヴァXX",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "アーマード・ドラゴン/フレイム・コマンド",
+      "text": "バトルゾーンにある自分の、コスト５以下のサイキック・クリーチャーはブロックされない。\nこのクリーチャーが攻撃する時、自分の山札を見る。その中から名前に《超次元》とある呪文を１枚選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-060",
+      "limit": 4,
+      "g208Auras": [
+        {
+          "filter": {
+            "g1085Psychic": true,
+            "g562MaxCost": 5
+          },
+          "grants": {
+            "unblockable": true
+          }
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Look",
+          "g201Search": true,
+          "g841DeckPeek": true,
+          "n": "all",
+          "rest": "shuffle",
+          "stages": [
+            {
+              "n": 1,
+              "to": "hand",
+              "optional": true,
+              "filter": {
+                "g228Face": {
+                  "type": "spell",
+                  "nameAny": [
+                    "超次元"
+                  ]
+                }
+              },
+              "reveal": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1960",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy15-053",
+      "name": "スクランブル・チェンジ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "このターン、次に召喚する自分の火のドラゴン・クリーチャーのコストを５少なくする。ただしコストは０以下にならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy15-053",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "NextReduction456",
+          "type": "creature",
+          "amount": 5,
+          "filter": {
+            "race": "ドラゴン",
+            "color": "火"
+          },
+          "g1305Speed": true
+        }
+      ],
+      "supportBatch": "phase-1960",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy13-090",
+      "name": "爆勝 グレンモルト「魂」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ヒューマノイド爆",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。\nマナ武装 ５：このクリーチャーがバトル中、自分のマナゾーンに火のカードが５枚以上あれば、このクリーチャーのパワーを+13000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy13-090",
+      "limit": 4,
+      "speedAttacker": true,
+      "g191FirstTapUntap": true,
+      "g260Self": {
+        "filter": {
+          "g267Mana": {
+            "color": "火",
+            "n": 5
+          }
+        },
+        "grants": {
+          "g209BattlePower": {
+            "amount": 13000
+          }
+        }
+      },
+      "supportBatch": "phase-1960",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1959,
-    "checkedAt": "2026-11-28T14:22:00.678Z",
-    "baseCount": 10143,
-    "newEffectCards": 2,
+    "phase": 1960,
+    "checkedAt": "2026-11-28T14:38:24.266Z",
+    "baseCount": 10145,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10145,
+    "totalCount": 10148,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -362496,6 +362614,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/42400/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1959,
+        "checkedAt": "2026-11-28T14:22:00.678Z",
+        "baseCount": 10143,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10145,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
