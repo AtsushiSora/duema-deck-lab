@@ -730,6 +730,7 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g1967OriginFive){const ids=['dm35-024','dm35-042','dm35-045','dm35-021','dm35-037'];return s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&x.godLinks?.length===4&&ids.every(id=>[x,...x.godLinks].some(y=>y.cardId===id)));}
   if(f.g1942FaceUpShields!==undefined)return s.players.reduce((n,own)=>n+own.shields.filter(root=>api.shieldCards(root).some(x=>x.faceUp)).length,0)>=f.g1942FaceUpShields;
   if(f.g1940FreshSource)return s.players[p].battle.some(x=>(x.originalEntryTurn??x.entered)===s.turn&&api.allLayers(x).some(y=>y.uid===sourceUid&&(sourceIncarnation===null||(y.incarnation||0)===sourceIncarnation)));
   if(f.g1899Yagyu){
@@ -7119,6 +7120,12 @@ export function createSixPhotoRules(api){
  }
  case'g34_DrawAfterDiscard1689':api.draw(s,t.p,t.n+1);break;
  case'g34_SealAll1689':api.resolveForbiddenSeal(s,t.p);break;
+ case'g34_AtomDestroy1967':case'g34_AtomRevive1967':{
+  const host=sourceHost474(s,t)?.x,n=host&&!host.sealed?api.allLayers(host).length:t.lastKnownCount??1;
+  if(t.op==='g34_AtomDestroy1967')start(s,t,[{op:'Sweep',to:'grave',filter:{creature:true,belowCost:n}},{op:'AtomRevive1967',lastKnownCount:n}]);
+  else start(s,t,[{op:'Select',origin:'grave',deploy:true,n:'all',filter:{creature:true,belowCost:n}}]);
+  break;
+ }
  case'g34_OriginShieldDraw1966':{
   const n=s.g1966ShieldHand?.turn===s.turn?s.g1966ShieldHand.counts[t.p]:0;
   if(n)start(s,t,[{op:'Draw',n,optional:true}]);
@@ -10784,7 +10791,11 @@ export function createSixPhotoRules(api){
   }
  },
  turnStart(s,p,tappedBefore){if(s.extLimits){s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&l.activeTurn!==undefined&&l.activeTurn!==s.turn));for(const l of s.extLimits)if(l.kind==='g546Force'&&l.when==='nextOpponent'&&p===1-l.controller&&s.turn>l.turn)l.activeTurn=s.turn;}const delayed537=collect537(s,'nextOwnStart',p),generic=[p,1-p].flatMap(controller=>s.players[controller].battle.filter(x=>!x.sealed&&(api.isCreature(s,x)||card(x).type==='aura'||card(x).type==='field'&&(card(x).dragheart||effective(x,s).g1651BounceStopRace||effective(x,s).g1669D2Start)||effective(x,s).g461TurnPlayer)).flatMap(x=>{const c=effective(x,s),defs=c[controller===p?'g174Start':'g179OpponentStart'];if(defs?.[0]?.op==='PsychicLink1355'&&!psychicLinkChoices1358(s,controller,x,defs[0]).length)return [];if(c.g754StartTapped&&!(controller===p?tappedBefore?.has(x.uid):x.tapped))return [];const abilities=[...(defs?[{defs}]:[]),...(controller===p?c.g1730OwnStartAbilities||[]:[])];
- return abilities.map(({defs,label})=>({player:controller,uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',...(label?{label}:{}),task:task('g34_Sequence',controller,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}));}));const grave=s.players[p].grave.flatMap(x=>{
+ return abilities.map(({defs,label})=>({player:controller,uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',...(label?{label}:{}),task:task('g34_Sequence',controller,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}));})); for(const host of s.players[p].battle)if(!host.sealed&&!host.faceDown&&host.godLinks?.length&&!api.ignored(s,host))for(const part of[host,...host.godLinks]){
+  const defs=card(part.cardId).g1967LinkedStart;
+  if(defs)generic.push({player:p,uid:part.uid,source:part.cardId,effect:'extended',task:task('g34_Sequence',p,part.cardId,{uid:part.uid,incarnation:part.incarnation||0,defs:[E('IfSource541',{g1878Linked:true,g1878LastLinked:true,defs})]})});
+ }
+const grave=s.players[p].grave.flatMap(x=>{
   const c=card(x),colors=c.g754GraveStartColors;
   if(x.faceDown)return [];
   if(c.g1899GraveStart&&ownCondition(s,p,c.g1899GraveStart.condition,x.uid,x.incarnation||0))return [{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_GraveStart1899',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0})}];
@@ -11091,6 +11102,13 @@ export function createSixPhotoRules(api){
    moves[rule.optional?'optional':rule.tapped?'tapped':'untapped']=true;
   }
   return moves;
+ },
+ // Observe actual returns, including spells and grouped recovery, at the move itself.
+ graveReturned1967(s,p,origins){
+  const n=(origins||[]).filter(r=>r.zone==='grave'&&r.p===p).length;
+  if(!n)return;
+  for(const host of creatures(s,p))if(!host.sealed&&!host.faceDown&&effective(host,s).g1967GraveHandRamp)
+   for(let i=0;i<n;i++)queue(s,p,host,[{op:'Offer',defs:[{op:'Ramp',n:1}]}]);
  },
  graveToHand1657(s,p,x){
   return !x.sealed&&!x.faceDown&&api.isCreature(s,x)&&(s.extLimits||[]).some(l=>
@@ -11843,7 +11861,7 @@ export function createSixPhotoRules(api){
  if(!api.selfStopped(s,p))for(const defs of c.g1547ExtraAttacks||[])queue(s,p,x,defs);
  if(!api.ignored(s,x)&&!api.selfStopped(s,p))for(const part of[x,...(x.godLinks||[])]){
   const def=card({...part,godLinks:[]});
-  if(def.g1878GodAttack)queue(s,p,part,def.g1878GodAttack.map(d=>d.g1878Linked?{...d,g1878LastLinked:!!x.godLinks?.length}:d),def.id);
+  if(def.g1878GodAttack)queue(s,p,part,def.g1878GodAttack.map(d=>d.g1967PhysicalCount?{...d,lastKnownCount:api.allLayers(x).length}:d.g1878Linked?{...d,g1878LastLinked:!!x.godLinks?.length}:d),def.id);
  }
  if(c.g34Attack&&!api.selfStopped(s,p)){
   // Attack trigger conditions are checked before any attack effects resolve (QA 42519).

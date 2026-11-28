@@ -96,7 +96,7 @@ export function createAbyssRules(api){
  case'g13_ManaHand':{const x=policyRemove(s,t.p,'mana',v,api);if(x){clear(x,'hand');own.hand.push(x);}break;}
  case'g13_GravePlayer':{const all=policyTake(s,v,'grave',api);for(const x of all)clear(x,'deck');s.players[v].deck.push(...api.shuffled(all,Math.floor(api.random(s)*4294967296)));break;}
  case'g13_Mill':if(v)api.mill(s,t.p,5);break;
- case'g13_FootRecover':if(v){const x=policyRemove(s,t.p,'grave',v,api);if(x){clear(x,'hand');own.hand.push(x);}}break;
+ case'g13_FootRecover':if(v){const x=policyRemove(s,t.p,'grave',v,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
  case'g13_Seal':if(v)api.seal(s,1-t.p,[v]);break;
  case'g13_Bella':if(v){put(s,task('g13_BellaMode',t.p,t.source));move(s,[{player:sourcePlayer(t),uid:t.uid,to:'grave'}]);}break;
  case'g13_BellaMode':put(s,v==='discard'?task('discard',1-t.p,t.source,{n:1,random:true,causedBy:t.p}):task('g13_BellaRamp',t.p,t.source));break;

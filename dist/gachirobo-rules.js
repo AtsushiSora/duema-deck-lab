@@ -52,7 +52,7 @@ export function createGachiroboRules(api){
  case'g10_Destroy':move(s,[{player:1-t.p,uid:v,to:'grave'}]);break;
  case'g10_Bounce':{const player=s.players.findIndex(p=>p.battle.some(x=>x.uid===v));if(player>=0)move(s,[{player,uid:v,to:'hand'}]);break;}
  case'g10_Guignol':put(s,{...t,op:v==='bounce'?'g10_Bounce':'g10_GuignolMill'});break;
- case'g10_GuignolMill':if(v){const x=policyRemove(s,t.p,'grave',v,api);if(x){clear(x,'hand');own.hand.push(x);}}break;
+ case'g10_GuignolMill':if(v){const x=policyRemove(s,t.p,'grave',v,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
  case'g10_RevDeclare':{const row=s.g10RevDeclarations.shift();if(v){api.log(s,t.p,'revolutionZero','カンビアーレの革命0を使用宣言',{cardId:t.source});api.enqueue(s,t.p,{uid:row.uid,source:row.source,effect:'extended',task:task('g10_RevSummon',t.p,row.source,row)});}break;}
  default:throw Error('未実装のガチロボ選択：'+t.op);
  }return true;}

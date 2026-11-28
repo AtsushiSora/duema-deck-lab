@@ -31,7 +31,7 @@ export function createGospelRules(api){
   default:throw Error('未実装のゴスペル効果：'+t.op);
  }return true;}
  function chosen(s,t,value){if(!t.op.startsWith('g5'))return false;const own=s.players[t.p];switch(t.op){
-  case'g5Recover':if(value)put(s,{...t,selected:[...t.selected,value]});else for(const uid of t.selected){const x=policyRemove(s,t.p,'grave',uid,api);if(x){clear(x,'hand');own.hand.push(x);}}break;
+  case'g5Recover':if(value)put(s,{...t,selected:[...t.selected,value]});else for(const uid of t.selected){const x=policyRemove(s,t.p,'grave',uid,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
   case'g5Dolsuzaku':if(value)put(s,{...t,selected:[...t.selected,value]});else put(s,{...t,op:'g5PrepareSummons'});break;
   case'g5OrderBottom':{const x=remove(own.deck,value);own.deck.push(x);put(s,{...t,uids:t.uids.filter(uid=>uid!==value)});break;}
   case'g5Triple':if(value===0)put(s,task('g5TapThree',t.p,t.source,{uids:[]}));if(value===1)draw(s,t.p,3);if(value===2&&!oppNoReduce(s,t.p))discount(s,t.p,t.source,3);break;

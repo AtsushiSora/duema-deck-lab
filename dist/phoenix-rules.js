@@ -220,7 +220,7 @@ export function createPhoenixRules(api){
  case'g31_Sacrifice':put(s,{...t,selected:[...t.selected,v]});break;
  case'g31_Reverse':if(v)put(s,task('mill',t.p,t.source,{n:3}),task('g31_DestroySmall',t.p,t.source));break;
  case'g31_DestroySmall':case'g31_NonCreature':if(v)move(s,[{player:1-t.p,uid:v,to:'grave'}]);break;
- case'g31_RecoverPick':if(v){const x=policyRemove(s,t.p,'grave',v,api);if(x){clear(x,'hand');own.hand.push(x);}}break;
+ case'g31_RecoverPick':if(v){const x=policyRemove(s,t.p,'grave',v,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
  case'g31_Reload':if(v)put(s,task('discardChosen',t.p,t.source,{n:1,causedBy:t.p,uid:v}),task('draw',t.p,t.source,{n:1}));break;
  case'g31_Mill':if(v)put(s,task('mill',t.p,t.source,{n:3}));break;
  case'g31_Heavy':if(v){
@@ -272,7 +272,7 @@ export function createPhoenixRules(api){
  case'g31_GodRevive':{const x=policyRemove(s,t.p,'grave',v,api);if(x)enter(s,t.p,x,null,{origin:'grave',execution:false});break;}
  case'g31_ApolloShields':put(s,{...t,selected:[...t.selected,v]});break;
  case'g31_Xeno':if(v){const base=live(s,t),x=remove(own.hand,v);if(x&&base){enter(s,t.p,x,base.uid,{origin:'hand',execution:false,g31Force:true});const top=own.battle.find(y=>api.layers(y).some(z=>z.uid===x.uid));if(top)(top.g31EndDeath??=[]).push({turn:s.turn,uid:x.uid,incarnation:x.incarnation||0});}}break;
- case'g31_XenoReturn':if(v){const x=policyRemove(s,t.p,'grave',t.uid,api);if(x){clear(x,'hand');own.hand.push(x);}}break;
+ case'g31_XenoReturn':if(v){const x=policyRemove(s,t.p,'grave',t.uid,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
  case'g31_Link':{const x=remove(own.g31Holding,t.uid);if(x)enter(s,t.p,x,t.base,{...t.options,g31Linked:true,g31Partner:v});break;}
  default:throw Error('未実装のフェニックス選択：'+t.op);
  }return true;}

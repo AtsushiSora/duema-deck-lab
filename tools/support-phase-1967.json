@@ -1,0 +1,458 @@
+{
+  "phase": 1967,
+  "checkedAt": "2026-11-28T15:59:51.555Z",
+  "baseline": "44eb65dbcb0c4de583438310ae751ab0e022e5b6",
+  "baseCount": 10172,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35972/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35973/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35974/"
+  ],
+  "cards": [
+    {
+      "id": "dm35-003",
+      "name": "神核アトム",
+      "canonicalId": "dm35-003",
+      "printId": "dm35-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm35-003",
+      "faces": [
+        {
+          "name": "神核アトム",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "G・ゼロ - バトルゾーンにこのクリーチャーがリンクできる、カードが５枚リンクしている自分のゴッドがあれば、このクリーチャーをコストを支払わずに召喚してもよい。\nこのクリーチャーが攻撃する時、このクリーチャーに含まれるカードの枚数よりコストが小さい相手のクリーチャーをすべて破壊する。その後、このクリーチャーに含まれるカードの枚数よりコストが小さいクリーチャーをすべて、自分の墓地からバトルゾーンに出す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nG・リンク《起源神プロトン》の左横、《起源神エレクトロン》の右横、または《起源神ニュートロン》の上側。",
+          "race": "ゴッド/オリジン",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "grid",
+        "g1859GodGrid": {
+          "position": [
+            1,
+            0
+          ],
+          "links": [
+            {
+              "name": "起源神プロトン",
+              "position": [
+                2,
+                0
+              ]
+            },
+            {
+              "name": "起源神エレクトロン",
+              "position": [
+                0,
+                0
+              ]
+            },
+            {
+              "name": "起源神ニュートロン",
+              "position": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "g1966OriginGod": true,
+        "breaker": 2,
+        "g396Zero": {
+          "all": [
+            {
+              "g1967OriginFive": true
+            }
+          ]
+        },
+        "g1878GodAttack": [
+          {
+            "op": "AtomDestroy1967",
+            "g1967PhysicalCount": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm35-003.jpg",
+      "imageSha256": "47c1da1c13ad59f25c7a92c782398b7184440837cbb69e98707dff6bb241d089",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm35-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm35-003"
+        ],
+        "allSearchIds": [
+          "dm35-003"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T15:59:51.555Z",
+        "sha256": "1c69dcb36fef4e0c50fa4603e0f790260d7843ada8c69974af21702c7e926069",
+        "facesMatched": true,
+        "imageSha256": "47c1da1c13ad59f25c7a92c782398b7184440837cbb69e98707dff6bb241d089"
+      }
+    },
+    {
+      "id": "dm25-017",
+      "name": "雷神リキ",
+      "canonicalId": "dm25-017",
+      "printId": "dm25-017",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-017",
+      "faces": [
+        {
+          "name": "雷神リキ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/火",
+          "civilizations": [
+            "光",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nG・リンク 《霊神ゴウ》の左横。\nこのクリーチャーがリンクしている時、自分のターンのはじめに、光、火、または自然の呪文を１枚、自分の墓地から手札に戻してもよい。",
+          "race": "ゴッド/ティラノ・ドレイク/アーク・セラフィム",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "grid",
+        "g1859GodGrid": {
+          "position": [
+            0,
+            0
+          ],
+          "links": [
+            {
+              "name": "霊神ゴウ",
+              "position": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "g1967LinkedStart": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "spell": true,
+              "any": [
+                {
+                  "color": "光"
+                },
+                {
+                  "color": "火"
+                },
+                {
+                  "color": "自然"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25-017.jpg",
+      "imageSha256": "1c0e1338d6e1b364faeb834ab74820b8e2d4821e28fb514304a754bccfe13de3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25-017-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm25-017"
+        ],
+        "allSearchIds": [
+          "dm25-017"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T15:59:51.555Z",
+        "sha256": "51e6766c7ef76e61c0bf7b1b513f7fc49bfa0223cb0dd0cc341e0bd16458f121",
+        "facesMatched": true,
+        "imageSha256": "1c0e1338d6e1b364faeb834ab74820b8e2d4821e28fb514304a754bccfe13de3"
+      }
+    },
+    {
+      "id": "dm25-014",
+      "name": "霊神ゴウ",
+      "canonicalId": "dm25-014",
+      "printId": "dm25-014",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-014",
+      "faces": [
+        {
+          "name": "霊神ゴウ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "カードを自分の墓地から手札に戻した時、自分の山札の上から１枚目をマナゾーンに置いてもよい。\nG・リンク《雷神リキ》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+          "race": "ミステリー・トーテム/ゴッド",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "grid",
+        "g1859GodGrid": {
+          "position": [
+            1,
+            0
+          ],
+          "links": [
+            {
+              "name": "雷神リキ",
+              "position": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "g1079LinkedDoubleBreaker": true,
+        "g1967GraveHandRamp": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25-014.jpg",
+      "imageSha256": "1bc9f144ce3b92339b3b9db9f461c3e0fd6020164c43f222ab8b2da49fce34f4",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25-014-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm25-014"
+        ],
+        "allSearchIds": [
+          "dm25-014"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T15:59:51.555Z",
+        "sha256": "549fcf7027b20f90dcb2dbabb90c6ceb88742f3dc348b870a534f8473c309f26",
+        "facesMatched": true,
+        "imageSha256": "1bc9f144ce3b92339b3b9db9f461c3e0fd6020164c43f222ab8b2da49fce34f4"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35972/",
+      "sha256": "19bb2007c2e4df0fd2d6dafefe488ab664a54f10812d2216e8393e65c0a96d2c",
+      "checkedAt": "2026-11-28T15:59:51.555Z",
+      "reproduced": true,
+      "tests": "tests/standard1967-effects.test.mjs",
+      "reproduction": "Actual five Origin Gods linked through native grid enable free summon. Separate five, only four, wrong five, enemy five, ignored source and grave without access reject G-Zero.",
+      "result": "Actual five Origin Gods linked through native grid enable free summon. Separate five, only four, wrong five, enemy five, ignored source and grave without access reject G-Zero."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35973/",
+      "sha256": "6336146e9e54405c24217e292274cb6bddb29692aceb18c473ba16d93ff5ff9b",
+      "checkedAt": "2026-11-28T15:59:51.555Z",
+      "reproduced": true,
+      "tests": "tests/standard1967-effects.test.mjs",
+      "reproduction": "Actual G-Zero Atom summon can either join the existing five or decline; mana remains unchanged and physical IDs conserved in both seats and encrypted restore.",
+      "result": "Actual G-Zero Atom summon can either join the existing five or decline; mana remains unchanged and physical IDs conserved in both seats and encrypted restore."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35974/",
+      "sha256": "1684c6847266de8520b6e0959234ff0f061db99e3f0027702d31b3b42602f85d",
+      "checkedAt": "2026-11-28T15:59:51.555Z",
+      "reproduced": true,
+      "tests": "tests/standard1967-effects.test.mjs",
+      "reproduction": "Actual six-part Atom attacks: low-cost blocker and all lower-cost enemies are destroyed before blocking, equal cost survives, then all eligible own grave creatures enter; additional undercards increase threshold, costs remain strict and spells/evolution without base remain in grave.",
+      "result": "Actual six-part Atom attacks: low-cost blocker and all lower-cost enemies are destroyed before blocking, equal cost survives, then all eligible own grave creatures enter; additional undercards increase threshold, costs remain strict and spells/evolution without base remain in grave."
+    }
+  ],
+  "held": [
+    {
+      "ids": [
+        "dm27-021",
+        "dm27-003",
+        "dm27-023",
+        "dm27-009",
+        "dm27-027"
+      ],
+      "reason": "Full official research and14 exact print images fetched but not yet visually reviewed or implemented. QA42632 literal reproduction requires unregistered full ヨミとイズモの計画 and generic central-G-link treatment; do not claim it reproduced with an unrelated spell. Next batch should evaluate this prerequisite and full named-five-God topology before registration."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T15:59:51.555Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm35-003": 4,
+      "dm25-017": 4,
+      "dm25-014": 4
+    }
+  },
+  "additionalValidation": [
+    {
+      "name": "related-legacy-1967-final",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related-1967-legacy-focused.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.316,
+      "log": "tmp/duema-target-10000/related-legacy-1967-final.log",
+      "passed": 45,
+      "logSha256": "2f6cef43125c643bb8bbd373f24e54832f1c2177e534df9b333f87b5da784bd8"
+    }
+  ],
+  "registeredCardVerificationPending": [
+    {
+      "ids": [
+        "dmex18-011",
+        "dmex18-012"
+      ],
+      "name": "Both frozen King Cells may cast and both remain in mana after the spell",
+      "tests": 2,
+      "status": "baseline-failure-unresolved",
+      "reason": "phase1967 related regression fails play null at both seats, identically reproduced in isolated baseline44eb65db worktree before phase1967 code. These registered King Cell interactions were not verified or fixed by this batch.",
+      "baseline": "44eb65dbcb0c4de583438310ae751ab0e022e5b6",
+      "baselineLog": "tmp/duema-target-10000/baseline-1967-frozen.log",
+      "log": "tmp/duema-target-10000/related-1967.log"
+    }
+  ],
+  "incompleteVerification": [
+    {
+      "ids": [
+        "dmex18-011",
+        "dmex18-012"
+      ],
+      "name": "Both frozen King Cells may cast and both remain in mana after the spell",
+      "tests": 2,
+      "status": "baseline-failure-unresolved",
+      "reason": "phase1967 related regression fails play null at both seats, identically reproduced in isolated baseline44eb65db worktree before phase1967 code. These registered King Cell interactions were not verified or fixed by this batch.",
+      "baseline": "44eb65dbcb0c4de583438310ae751ab0e022e5b6",
+      "baselineLog": "tmp/duema-target-10000/baseline-1967-frozen.log",
+      "log": "tmp/duema-target-10000/related-1967.log"
+    },
+    {
+      "ids": [
+        "dmex18-011",
+        "dmex18-012"
+      ],
+      "name": "Both frozen King Cells may cast and both remain in mana after the spell",
+      "tests": 2,
+      "status": "baseline-failure-unresolved",
+      "reason": "phase1967 related regression fails play null at both seats, identically reproduced in isolated baseline44eb65db worktree before phase1967 code. These registered King Cell interactions were not verified or fixed by this batch.",
+      "baseline": "44eb65dbcb0c4de583438310ae751ab0e022e5b6",
+      "baselineLog": "tmp/duema-target-10000/baseline-1967-frozen.log",
+      "log": "tmp/duema-target-10000/baseline-1967-frozen.log",
+      "kind": "baseline-reproduction-evidence"
+    },
+    {
+      "kind": "interrupted-long-legacy-group",
+      "status": "interrupted-pass-unconfirmed",
+      "log": "tmp/duema-target-10000/related-legacy-1967.log",
+      "seconds": 176.047,
+      "reason": "This run accidentally included long legacy AI matrix/random/borrowed-entry enumeration cases. Stopped only its process group; preserved log.45 related recovery/policy cases subsequently passed in explicit focused selection. Unfinished broad cases remain unconfirmed; do not restart the same group."
+    }
+  ],
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm35-003",
+      "searchSha256": "c67febecfd04c34f3f99a5bde76fbc03116bb674db5f4331bed39eae9a96dde3",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm35-003"
+      ],
+      "exactPrints": [
+        "dm35-003"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm25-017",
+      "searchSha256": "b88f4b2ceba78828426eb7c7717f448a2555fc8513fe6ebbcb48d43c62f8eed5",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm25-017"
+      ],
+      "exactPrints": [
+        "dm25-017"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm25-014",
+      "searchSha256": "58533e089aac9782d92ed731ddc31232a96e2a525af4823f171fffc796ec54a4",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm25-014"
+      ],
+      "exactPrints": [
+        "dm25-014"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Three full official cards and all three exact images verified. Atom native G-Zero only with five exact linked Origin Gods, no automatic zone access or required link; native paid summon remains available. Attack resolves before blockers: destroy all enemy creatures strictly below current physical God/under-card count, then deploy all matching own grave creatures through native entry batches and evolution constraints. Destruction correctly removes Apul/Tokoshie before the following revival. Riki only linked own-start optional Light/Fire/Nature spell recovery, including Twin spell face, both roots and seats. Gou independent of link, each actual own-grave-to-own-hand card (spells too) queues one optional native top ramp at movement time, grouped returns count separately, both turns, source ignore and prohibited moves suppress it. Audited all direct hand writes in effect modules; eight legacy recovery branches now use central addZone, with eight native-path probes both seats plus45 focused legacy policy/recovery regressions. Encrypted-service cases preserve IDs. Related initial801:799 passed,2 frozen-King-Cell cases fail identically at baseline44eb65db; aggregation explicitly excludes and retains those2 unresolved. The broader legacy run included long AI matrix tests and was stopped at176.047sec; it is NOT considered passed. No fullsuite or same longgroup rerun.",
+    "resolvedAttempts": "Initial focused failures were fixtures: Atom sweep destroys Apul/Tokoshie before revival, so counters no longer prohibit that revival; initial no-evolution-base example was not an evolution. Corrected to real CrystalBlader without LiquidPeople base. Legacy-path fixtures now use each real eligible card type, newly milled UID for Guignol, actual Phoenix prereqs/serial for Xeno, and native g5Recover name. Corrected28-case subset and final89 focused pass. Related frozen-cell2 and interrupted legacy AI cases remain explicitly unresolved, not corrections or successes. Private setup helper assertion was repaired before testing complete runtime.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35972/",
+        "reproduced": true,
+        "reproduction": "Actual five Origin Gods linked through native grid enable free summon. Separate five, only four, wrong five, enemy five, ignored source and grave without access reject G-Zero."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35973/",
+        "reproduced": true,
+        "reproduction": "Actual G-Zero Atom summon can either join the existing five or decline; mana remains unchanged and physical IDs conserved in both seats and encrypted restore."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35974/",
+        "reproduced": true,
+        "reproduction": "Actual six-part Atom attacks: low-cost blocker and all lower-cost enemies are destroyed before blocking, equal cost survives, then all eligible own grave creatures enter; additional undercards increase threshold, costs remain strict and spells/evolution without base remain in grave."
+      }
+    ],
+    "held": [
+      {
+        "ids": [
+          "dm27-021",
+          "dm27-003",
+          "dm27-023",
+          "dm27-009",
+          "dm27-027"
+        ],
+        "reason": "Full official research and14 exact print images fetched but not yet visually reviewed or implemented. QA42632 literal reproduction requires unregistered full ヨミとイズモの計画 and generic central-G-link treatment; do not claim it reproduced with an unrelated spell. Next batch should evaluate this prerequisite and full named-five-God topology before registration."
+      }
+    ],
+    "nextCandidates": [
+      "dm27-021",
+      "dm27-003",
+      "dm27-023",
+      "dm27-009",
+      "dm27-027",
+      "dm22ex2-022"
+    ]
+  }
+}

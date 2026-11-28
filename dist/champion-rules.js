@@ -55,7 +55,7 @@ export function createChampionRules(api){
  case'g38_Ukidu':{const x=api.findShield(s.players[v.p],v.uid);if(x){const label=api.shieldCards(x).map(y=>card(y).name).join(' / ');choice(s,{...t,op:'g38_UkiduReplace',target:v},'確認したシールド：'+label+'。墓地に置いて新しいシールドに替える？',[opt('墓地へ置き、新しいシールドに替える',true,v.p===t.p?-1:10),opt('そのままにする',false,0)]);}else put(s,task('draw',t.p,t.source,{n:1}));break;}
  case'g38_UkiduReplace':if(v&&api.findShield(s.players[t.target.p],t.target.uid)){api.moveShield(s,t.target.p,t.target.uid,'grave');api.shieldTop(s,t.target.p,card(t.source));}put(s,task('draw',t.p,t.source,{n:1}));break;
  case'g38_MelaBreak':queue(s,t,'MelaBreak',{selected:[...t.selected,v]});break;
- case'g38_Sycrill':if(v){const x=policyRemove(s,t.p,'grave',v,api);if(x){clear(x,'hand');own.hand.push(x);}}break;
+ case'g38_Sycrill':if(v){const x=policyRemove(s,t.p,'grave',v,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
  case'g38_Mantis':queue(s,{...t,p:t.controller},'Mantis',{selected:[...t.selected,v]});break;
  case'g38_Land':{const x=policyRemove(s,t.p,'mana',v,api);if(x){clear(x,'battle');api.enter(s,t.p,x,null,{origin:'mana',execution:false});afterEntry(s,t.p,x,task('g38_LandFight',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0}),put);}break;}
  case'g38_LandFight':if(v){const x=live(s,t),y=s.players[1-t.p].battle.find(x=>x.uid===v);if(x&&y)api.battle(s,t.p,x,1-t.p,y);}break;

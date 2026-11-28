@@ -331671,18 +331671,177 @@
       "g1966OriginShieldTrigger": true,
       "supportBatch": "phase-1966",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm35-003",
+      "name": "神核アトム",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9000,
+      "race": "ゴッド/オリジン",
+      "text": "G・ゼロ - バトルゾーンにこのクリーチャーがリンクできる、カードが５枚リンクしている自分のゴッドがあれば、このクリーチャーをコストを支払わずに召喚してもよい。\nこのクリーチャーが攻撃する時、このクリーチャーに含まれるカードの枚数よりコストが小さい相手のクリーチャーをすべて破壊する。その後、このクリーチャーに含まれるカードの枚数よりコストが小さいクリーチャーをすべて、自分の墓地からバトルゾーンに出す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nG・リンク《起源神プロトン》の左横、《起源神エレクトロン》の右横、または《起源神ニュートロン》の上側。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm35-003",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "起源神プロトン",
+            "position": [
+              2,
+              0
+            ]
+          },
+          {
+            "name": "起源神エレクトロン",
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "起源神ニュートロン",
+            "position": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "g1966OriginGod": true,
+      "breaker": 2,
+      "g396Zero": {
+        "all": [
+          {
+            "g1967OriginFive": true
+          }
+        ]
+      },
+      "g1878GodAttack": [
+        {
+          "op": "AtomDestroy1967",
+          "g1967PhysicalCount": true
+        }
+      ],
+      "supportBatch": "phase-1967",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25-017",
+      "name": "雷神リキ",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ゴッド/ティラノ・ドレイク/アーク・セラフィム",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nG・リンク 《霊神ゴウ》の左横。\nこのクリーチャーがリンクしている時、自分のターンのはじめに、光、火、または自然の呪文を１枚、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-017",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          0
+        ],
+        "links": [
+          {
+            "name": "霊神ゴウ",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g1967LinkedStart": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "spell": true,
+            "any": [
+              {
+                "color": "光"
+              },
+              {
+                "color": "火"
+              },
+              {
+                "color": "自然"
+              }
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-1967",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25-014",
+      "name": "霊神ゴウ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ミステリー・トーテム/ゴッド",
+      "text": "カードを自分の墓地から手札に戻した時、自分の山札の上から１枚目をマナゾーンに置いてもよい。\nG・リンク《雷神リキ》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-014",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "雷神リキ",
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "g1079LinkedDoubleBreaker": true,
+      "g1967GraveHandRamp": true,
+      "supportBatch": "phase-1967",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1966,
-    "checkedAt": "2026-11-28T15:46:00.096Z",
-    "baseCount": 10167,
-    "newEffectCards": 5,
+    "phase": 1967,
+    "checkedAt": "2026-11-28T15:59:51.555Z",
+    "baseCount": 10172,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10172,
+    "totalCount": 10175,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35961/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35972/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35973/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35974/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -363720,6 +363879,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35921/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35926/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1966,
+        "checkedAt": "2026-11-28T15:46:00.096Z",
+        "baseCount": 10167,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10172,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35961/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
