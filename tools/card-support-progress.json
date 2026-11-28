@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10275,
-  "pendingNames": 1574,
-  "phase": 1999,
+  "supportedNames": 10278,
+  "pendingNames": 1571,
+  "phase": 2000,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 858,
+    "クリーチャー": 855,
     "呪文": 185,
     "G-NEOクリーチャー": 21,
     "デュエルメイト呪文": 8,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1152,
+    "未対応の能力文": 1149,
     "複数面・特殊カードタイプまたは情報不足": 346,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -610023,12 +610023,219 @@
       },
       "incompleteVerification": [],
       "resolvedAttempts": [],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "20eda091479dedac11b0839bdc7caad7646d043b"
+    },
+    {
+      "phase": 2000,
+      "checkedAt": "2026-11-28T22:18:54.060Z",
+      "baseline": "20eda091479dedac11b0839bdc7caad7646d043b",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10275,
+      "currentNames": 10278,
+      "remainingNames": 577,
+      "added": [
+        {
+          "id": "dmex18-014",
+          "name": "邪帝縫合王 ザ＝デッドルナ"
+        },
+        {
+          "id": "dmrp06-s03",
+          "name": "煌メク聖戦 絶十"
+        },
+        {
+          "id": "dmrp18-024",
+          "name": "紅封混成 バルガ・アリタ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2000,
+        "baseline": "20eda091479dedac11b0839bdc7caad7646d043b",
+        "originalDefinitionsUnchanged": 10275,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10278,
+        "uniqueIds": 10278,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10275,
+        "existingImageReferenceRowsUnchanged": 13107,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2000": {
+          "name": "official-2000",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2000.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.638,
+          "log": "tmp/duema-target-10000/official-2000.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2000-final": {
+          "name": "focused-2000-fourth",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2000-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.766,
+          "log": "tmp/duema-target-10000/focused-2000-fourth.log",
+          "passed": 53,
+          "logSha256": "c44e02c9ee2a69a8eef528b83e641220611029b5a7af9ca24bab433541c8a243"
+        },
+        "related-2000": {
+          "name": "related-2000",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2000.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.943,
+          "log": "tmp/duema-target-10000/related-2000.log",
+          "passed": 193,
+          "logSha256": "cb0c31fed86eb898fff23d299b621eda04a6964119e1832840d83a366e61dd8e"
+        },
+        "check-2000": {
+          "name": "check-2000",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.744,
+          "log": "tmp/duema-target-10000/check-2000.log",
+          "passed": 0,
+          "logSha256": "f5c7ae9497985673b82aab4565406e882b2923ce721a8b3c56024c1312196101"
+        },
+        "audit-2000": {
+          "name": "audit-2000",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.219,
+          "log": "tmp/duema-target-10000/audit-2000.log",
+          "passed": 0,
+          "logSha256": "00067b8cb0e6c60ad9f81c7068487b852816bb4866dfac3c2b160d1bb58629f7"
+        },
+        "invariants-2000": {
+          "name": "invariants-2000",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2000"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.051,
+          "log": "tmp/duema-target-10000/invariants-2000.log",
+          "passed": 0,
+          "logSha256": "2c5c55ce1ef874943c72e18ab7a20b22358d62146c8c44d452823be938ae88b3"
+        },
+        "related-online-2000": {
+          "name": "related-online-2000",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.987,
+          "log": "tmp/duema-target-10000/related-online-2000.log",
+          "passed": 5,
+          "logSha256": "3fbbf0f1673a9674b3dc43ef17962875e9e7faafb6ef034b0e10f1396d32b04c"
+        }
+      },
+      "totalTestsPassed": 251,
+      "manifest": "tools/support-phase-2000.json",
+      "supported": 10278,
+      "pending": 1571,
+      "engineVersion": "0.602.524",
+      "held": [],
+      "nextCandidates": [
+        "dmrp08-mh04",
+        "dmrp08-mh01",
+        "dmrp08-mh02"
+      ],
+      "verificationScope": "Three complete creatures required for subsequent literal Baraghiara ruling reproduction. All four exact official images/reprints reviewed. DeadLuna has native EXlife/T3, selected-face civilization-count use reduction with floor1 and native colored-payment requirements, actual attack-end up-to5 mana untap followed by optional paid creature summon or spell cast from own hand/grave; both faces/origins, zero selection, APUL, source leaving before attackend and encrypted choices tested. Zetto mandatory topfaceup shield-plus keeps one shield unit and triggers optional next Light-only up-to3 reduction; source self-shield movement does not trigger itself, literal Ninja94nm4 control and actual SabakiZ crest discard/free summon/CIP work. Aritha native EXlife occurs before CIP; actualtop public reveal may freely summon/cast only selected faces<=5 on CIP/attack, non-use/ineligible card goes grave, last-card mill causes deck loss. Existing public RevealTopCreatureOrSpell1251 was incorrectly blocked by QQQX private-look prohibition; now marked as public reveal, with actual Aritha and existing KingManifest controls.53 focused,193 related and5 online tests pass with six encrypted full-service cases, actual physical cards and schema1.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2000-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2000-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.694,
+          "log": "tmp/duema-target-10000/focused-2000-first.log",
+          "reason": "Corrected new fixtures to complete real T3 shield selection before expecting attack-end choices, preserve printed selected-face colored-payment minimum for triple-color Xenon creature vs mono spell, supply an actual optional paid hand candidate, set main phase before quoting a spell-induced discount, accept native SabakiZ explicitly and use actual QQQX(dmrp07-m01)/AquaSurfer(dm05-024) IDs. Public reveal was genuinely blocked by native private-look helper; fixed RevealTopCreatureOrSpell1251 public policy flag and tested existing KingManifest too. Added deckCheck to new Aritha non-use mill branch. Final53 focused,193 related and5 online pass; no old pending item hidden or cleared."
+        },
+        {
+          "name": "focused-2000-second",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2000-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.805,
+          "log": "tmp/duema-target-10000/focused-2000-second.log",
+          "reason": "Corrected new fixtures to complete real T3 shield selection before expecting attack-end choices, preserve printed selected-face colored-payment minimum for triple-color Xenon creature vs mono spell, supply an actual optional paid hand candidate, set main phase before quoting a spell-induced discount, accept native SabakiZ explicitly and use actual QQQX(dmrp07-m01)/AquaSurfer(dm05-024) IDs. Public reveal was genuinely blocked by native private-look helper; fixed RevealTopCreatureOrSpell1251 public policy flag and tested existing KingManifest too. Added deckCheck to new Aritha non-use mill branch. Final53 focused,193 related and5 online pass; no old pending item hidden or cleared."
+        },
+        {
+          "name": "focused-2000-third",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2000-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.975,
+          "log": "tmp/duema-target-10000/focused-2000-third.log",
+          "reason": "Corrected new fixtures to complete real T3 shield selection before expecting attack-end choices, preserve printed selected-face colored-payment minimum for triple-color Xenon creature vs mono spell, supply an actual optional paid hand candidate, set main phase before quoting a spell-induced discount, accept native SabakiZ explicitly and use actual QQQX(dmrp07-m01)/AquaSurfer(dm05-024) IDs. Public reveal was genuinely blocked by native private-look helper; fixed RevealTopCreatureOrSpell1251 public policy flag and tested existing KingManifest too. Added deckCheck to new Aritha non-use mill branch. Final53 focused,193 related and5 online pass; no old pending item hidden or cleared."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1999,
-    "nextPhase": 2000,
+    "lastVerifiedPhase": 2000,
+    "nextPhase": 2001,
     "workInProgress": null,
     "nextCandidates": [
       "dmrp08-mh04",
@@ -610946,11 +611153,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1999,
-      "baseline": "a4662fd2d6ab937bbe47a4b3876321d888146426",
-      "supportedNames": 10275,
-      "artifact": "tools/target10000-registration-checkpoint-1999.json",
-      "checkedAt": "2026-11-28T22:09:06.482Z"
+      "phase": 2000,
+      "baseline": "20eda091479dedac11b0839bdc7caad7646d043b",
+      "supportedNames": 10278,
+      "artifact": "tools/target10000-registration-checkpoint-2000.json",
+      "checkedAt": "2026-11-28T22:18:54.060Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -614069,8 +614276,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10275,
-      "remaining": 580,
+      "currentNames": 10278,
+      "remaining": 577,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -614078,16 +614285,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "a4662fd2d6ab937bbe47a4b3876321d888146426",
-      "lastVerifiedCommit": "a4662fd2d6ab937bbe47a4b3876321d888146426",
+      "lastVerifiedCodeCommit": "20eda091479dedac11b0839bdc7caad7646d043b",
+      "lastVerifiedCommit": "20eda091479dedac11b0839bdc7caad7646d043b",
       "nextCandidates": [
         "dmrp08-mh04",
         "dmrp08-mh01",
         "dmrp08-mh02"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1999,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1999.json"
+      "lastPhase": 2000,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2000.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -637498,6 +637705,64 @@
           }
         ],
         "completedManifest": "tools/support-phase-1999.json"
+      },
+      {
+        "phase": 2000,
+        "research": "tmp/duema-target-10000/research-batch2000.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmex18-014",
+          "dmrp06-s03",
+          "dmrp18-024"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmex18-014",
+            "searchSha256": "2e5fa574784498dc28e041392387b05388aa393060a6565f0ceed104fe8e171a",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmex18-014"
+            ],
+            "exactPrints": [
+              "dmex18-014"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmrp06-s03",
+            "searchSha256": "90ea0341f35d3689cfcd4807e5041a610a9a2f9d2409f84ea1d8e32daf1f85a4",
+            "totalResults": 5,
+            "allSearchIds": [
+              "dmrp07-s06",
+              "dmrp06-s03",
+              "dmex17-006",
+              "dmrp19-s01",
+              "dmrp19-001"
+            ],
+            "exactPrints": [
+              "dmrp06-s03",
+              "dmex17-006"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmrp18-024",
+            "searchSha256": "1d829dc947f997ec168bd90297d92164ca563ceaeb19b163f5b93d549ad428be",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmrp18-024"
+            ],
+            "exactPrints": [
+              "dmrp18-024"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2000.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -637884,8 +638149,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10275,
-      "remaining": 580,
+      "currentNames": 10278,
+      "remaining": 577,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -637893,16 +638158,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "a4662fd2d6ab937bbe47a4b3876321d888146426",
-      "lastVerifiedCommit": "a4662fd2d6ab937bbe47a4b3876321d888146426",
+      "lastVerifiedCodeCommit": "20eda091479dedac11b0839bdc7caad7646d043b",
+      "lastVerifiedCommit": "20eda091479dedac11b0839bdc7caad7646d043b",
       "nextCandidates": [
         "dmrp08-mh04",
         "dmrp08-mh01",
         "dmrp08-mh02"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1999,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1999.json"
+      "lastPhase": 2000,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2000.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -689809,10 +690074,10 @@
     }
   },
   "registrationStop": {
-    "phase": 1999,
+    "phase": 2000,
     "threshold": 10855,
-    "supportedNames": 10275,
-    "pendingNames": 1574,
+    "supportedNames": 10278,
+    "pendingNames": 1571,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -689821,7 +690086,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-1999.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2000.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

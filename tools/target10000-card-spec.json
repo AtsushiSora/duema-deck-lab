@@ -61559,5 +61559,171 @@
         ]
       }
     }
+  },
+  "dmex18-014": {
+    "phase": 2000,
+    "faces": [
+      {
+        "name": "邪帝縫合王 ザ＝デッドルナ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇/自然",
+        "civilizations": [
+          "水",
+          "闇",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nT・ブレイカー\n自分のカードを使うコストを、そのカードが持つ文明１つにつき１少なくする。ただし、コストは０以下にはならない。\nこのクリーチャーの攻撃の終わりに、自分のマナゾーンのカードを５枚までアンタップする。その後、自分の手札か墓地から、呪文を１枚唱えるかクリーチャーを１体召喚してもよい。（コストは支払う）",
+        "race": "ディスペクター/ゴッド/ドラグナー",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "breaker": 3,
+      "g468UseReduction": {
+        "amount": 0,
+        "g2000Colors": true
+      },
+      "g474AttackEnd": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 5,
+          "optional": true,
+          "g210ManaUntap": true,
+          "after": [
+            {
+              "op": "PaidChoice2000"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp06-s03": {
+    "phase": 2000,
+    "faces": [
+      {
+        "name": "煌メク聖戦 絶十",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目を、自分のシールド１つの上に表向きにして置く。（そのシールドの束は１つと数える）\n自分のシールドゾーンにカードが置かれた時、このターン、次に使う光のカードのコストを、最大３少なくしてもよい。ただし、コストは０以下にならない。\nサバキZ（裁きの紋章が自分のシールドゾーンから手札に加えられた時、そのカードを捨ててもよい。そうしたら、このクリーチャーをコストを支払わずに召喚する）",
+        "race": "メタリカ/サバキスト",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1348Sabaki": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldPlus414",
+          "n": 1,
+          "faceUp": true,
+          "g1843Mandatory": true
+        }
+      ],
+      "g918ShieldAdded": [
+        {
+          "op": "NextReduction456",
+          "amount": 3,
+          "optional": true,
+          "filter": {
+            "color": "光"
+          }
+        }
+      ]
+    }
+  },
+  "dmex17-006": {
+    "phase": 2000,
+    "faces": [
+      {
+        "name": "煌メク聖戦 絶十",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から１枚目を、自分のシールド１つの上に表向きにして置く。（そのシールドの束は１つと数える）\n自分のシールドゾーンにカードが置かれた時、このターン、次に使う光のカードのコストを最大３少なくする。ただし、コストは０以下にはならない。\nサバキZ（裁きの紋章が自分のシールドゾーンから手札に加えられた時、そのカードを捨ててもよい。そうしたら、このクリーチャーをコストを支払わずに召喚する）",
+        "race": "メタリカ/サバキスト",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1348Sabaki": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldPlus414",
+          "n": 1,
+          "faceUp": true,
+          "g1843Mandatory": true
+        }
+      ],
+      "g918ShieldAdded": [
+        {
+          "op": "NextReduction456",
+          "amount": 3,
+          "optional": true,
+          "filter": {
+            "color": "光"
+          }
+        }
+      ]
+    }
+  },
+  "dmrp18-024": {
+    "phase": 2000,
+    "faces": [
+      {
+        "name": "紅封混成 バルガ・アリタ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から１枚目を表向きにする。それがコスト５以下のクリーチャーかコスト５以下の呪文なら、コストを支払わずに使ってもよい。そうしなければ、そのカードを墓地に置く。",
+        "race": "ディスペクター/グランド・デビル/ボルケーノ・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RevealTopCreatureOrSpell1251",
+          "execution": true,
+          "g2000MaxFace": 5,
+          "g2000MillRest": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "RevealTopCreatureOrSpell1251",
+          "execution": true,
+          "g2000MaxFace": 5,
+          "g2000MillRest": true
+        }
+      ]
+    }
   }
 }

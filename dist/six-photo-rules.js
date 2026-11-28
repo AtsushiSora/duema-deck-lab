@@ -1877,6 +1877,7 @@ export function createSixPhotoRules(api){
  }
  function topCreatureOrSpell1251(s,t,y){
   return faces(api.zoneCard(s,t.p,y,'deck')).flatMap((c,face)=>{
+   if(t.g2000MaxFace!==undefined&&cost(c)>t.g2000MaxFace)return [];
    if(t.execution&&!api.canExecuteUnpaid(s,t.p,c))return [];
    if(c.type==='spell'&&api.canCast(s,t.p,c,'deck'))return [{c,face}];
    if(c.type==='creature'&&canPut(s,t.p,y,'deck',!!t.execution))return [{c,face}];
@@ -2734,6 +2735,13 @@ export function createSixPhotoRules(api){
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_PaidChoice2000':{
+  const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
+   if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length)||!api.canPay(s,t.p,{...c,summonOrigin:origin}))return [];
+   return [opt(c.name+'を'+(origin==='grave'?'墓地':'手札')+'から'+(c.type==='creature'?'召喚':'唱える'),{uid:y.uid,face,origin,serial:y.zoneSerial||0},10+cost(c),y.cardId)];
+  })):[]);
+  if(rows.length)choice(s,t,'コストを支払って使うカードを1枚まで選ぶ',[...rows,skip()]);break;
+ }
  case'g34_AugustePower1997':{
   const ref=t.g1997Entrant,host=own.battle.find(x=>api.allLayers(x).some(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation)),n=host?api.power(host,false,s):t.g1997LastPower;
   start(s,t,[{op:'Target',to:'grave',filter:{creature:true,g199Power:true,g1997EqualPower:n===Infinity?'∞':n}}]);break;
@@ -6666,12 +6674,13 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_RevealTopCreatureOrSpell1251':{
-  const [uid]=look(s,{...t,n:1,public:true}),y=own.deck.find(x=>x.uid===uid);
+  const [uid]=look(s,{...t,n:1,public:true,g1826PublicReveal:true}),y=own.deck.find(x=>x.uid===uid);
   if(!y)break;
   release(s,t.p,uid);
   const options=topCreatureOrSpell1251(s,t,y).map(({c,face})=>opt(c.name+(c.type==='spell'?'を唱える':'を出す'),
    face,own.deck.length===1?-1000:c.type==='spell'?spellScore555(s,t,c):12+cost(c),y.cardId));
   if(options.length)choice(s,{...t,target:uid,serial:y.zoneSerial||0},'公開したカードを使う？',[...options,skip()]);
+  else if(t.g2000MillRest){zoneMove(s,t.p,'deck',uid,'grave',t);api.deckCheck(s,t.p);}
   break;
  }
  case'g34_MillHatch841':{
@@ -8795,8 +8804,8 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_RevealTopCreatureOrSpell1251':{
-  if(v===null)break;
   const y=own.deck.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);
+  if(v===null){if(y&&t.g2000MillRest){zoneMove(s,t.p,'deck',y.uid,'grave',t);api.deckCheck(s,t.p);}break;}
   const selected=y&&topCreatureOrSpell1251(s,t,y).find(x=>x.face===v);
   if(selected?.c.type==='spell')cast(s,t.p,y.uid,true,null,v,null,'deck',card(t.source).name);
   else if(selected)put(s,{...t,op:'g34_Put',origin:'deck',target:y.uid,face:v},
@@ -10693,6 +10702,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_Latrie1976':if(v===true)put(s,{...t,op:'g34_LatrieChoose1976',selected:[]});break;
  case'g34_LatrieChoose1976':put(s,{...t,groups:t.groups.slice(1),selected:[...(t.selected||[]),v]});break;
+ case'g34_PaidChoice2000':{const y=v&&own[v.origin]?.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);if(y)cast(s,t.p,y.uid,false,null,v.face,null,v.origin,card(t.source).name);break;}
  case'g34_AstiWheel1996':if(v===0||v===1)start(s,{...t,p:v,controller:t.controller??t.p},[{op:'HandCycle460',to:'deck'}]);break;
  case'g34_RevealPair1996':if(v&&s.players[v.p]?.shields.some(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial))put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_JTornado1975':{
@@ -11259,7 +11269,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(rule.race&&!race(c,rule.race))continue;
    if(rule.colorsAny&&!rule.colorsAny.some(color=>colors(c).includes(color)))continue;
    if(rule.nameIncludes&&!exactName(creatureFaceName(c)).includes(rule.nameIncludes))continue;
-   discount+=rule.amount;
+   discount+=rule.g2000Colors?colors(c).length:rule.amount;
    if(rule.faceUpShieldBonus&&ownCondition(s,p,{g757FaceUpShield:true}))discount+=rule.faceUpShieldBonus;
   }
   return discount;
