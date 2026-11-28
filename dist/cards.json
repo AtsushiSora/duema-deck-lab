@@ -336208,20 +336208,183 @@
       "g2006NonCreatureUse": true,
       "supportBatch": "phase-2006",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-021",
+      "name": "魔誕妖蟲デンジャラス・ワーム",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "パラサイトワーム",
+      "text": "D・D・D [dfn06]（自分のクリーチャーが攻撃する時、このカードを [dfn06]支払って自分の手札から実行してもよい）\nガードマン（このクリーチャーをタップして、相手クリーチャーの攻撃先を、自分の他のクリーチャーからこのクリーチャーに変更してもよい）\nこのクリーチャーが「D・D・D」によって出た時、コスト４以下のエレメントを、自分の、墓地とマナゾーンから最大１つずつ出してもよい。\nこのクリーチャーが離れた時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-021",
+      "limit": 4,
+      "ddd": {
+        "cost": 6,
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ]
+      },
+      "guardman": true,
+      "g2007DDDEntry": [
+        {
+          "op": "Select",
+          "zones": [
+            "grave",
+            "mana"
+          ],
+          "n": 2,
+          "optional": true,
+          "deploy": true,
+          "g2007OriginSlots": true,
+          "g1991FutureEvolution": true,
+          "filter": {
+            "element": true,
+            "max": 4
+          }
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "DiscardDraw",
+          "n": 2
+        }
+      ],
+      "supportBatch": "phase-2007",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-019",
+      "name": "愛馬 デンジャラス=スベルニル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "アビスロイヤル",
+      "text": "D・D・D [wdf06]（自分のクリーチャーが攻撃する時、このカードを [wdf06]支払って自分の手札から実行してもよい）\nスレイヤー\nこのクリーチャーが「D・D・D」によって出た時、カードを２枚引き、自分の手札を１枚捨てる。その後、コスト８以下のクリーチャーを１体、自分の墓地から出してもよい。このターン、そのクリーチャーに「スピードアタッカー」を与える。\n相手のクリーチャーがコストを支払わずに出た時、相手の手札を１枚見ないで選び、捨てさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-019",
+      "limit": 4,
+      "ddd": {
+        "cost": 6,
+        "civilizations": [
+          "水",
+          "闇",
+          "火"
+        ]
+      },
+      "slayer": true,
+      "g2007DDDEntry": [
+        {
+          "op": "Draw",
+          "n": 2
+        },
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 1
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "max": 8
+          },
+          "grant": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g1929UnpaidEntry": [
+        {
+          "op": "Discard",
+          "n": 1,
+          "random": true
+        }
+      ],
+      "supportBatch": "phase-2007",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-019",
+      "name": "ボルシャック・カモン・ピッピー",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ファイアー・バード/アーマード・ドラゴン/ハンター",
+      "text": "D・D・D [fn05]（自分のクリーチャーが攻撃する時、このカードを [fn05]支払って自分の手札から実行してもよい）\nこのクリーチャーが出た時、自分の山札の上から２枚をマナゾーンに置き、その後、カードを１枚、自分のマナゾーンから超次元ゾーンに置く。\nこのクリーチャーが「D・D・D」によって出た時、跳次元召喚６する。（コスト６以下で、その文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚してもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-019",
+      "limit": 4,
+      "ddd": {
+        "cost": 5,
+        "civilizations": [
+          "火",
+          "自然"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 2
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "extra",
+          "n": 1
+        }
+      ],
+      "g2007DDDEntry": [
+        {
+          "op": "Select",
+          "origin": "extra",
+          "n": 1,
+          "deploy": true,
+          "execution": true,
+          "optional": true,
+          "g1104PsychicFaces": true,
+          "g1321Teleport": true,
+          "filter": {
+            "creature": true,
+            "max": 6,
+            "g1321ManaCivilizations": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2007",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2006,
-    "checkedAt": "2026-11-28T22:54:45.427Z",
-    "baseCount": 10292,
+    "phase": 2007,
+    "checkedAt": "2026-11-28T23:02:47.305Z",
+    "baseCount": 10295,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10295,
+    "totalCount": 10298,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48037/",
-      "https://dm.takaratomy.co.jp/rule/qa/47353/",
-      "https://dm.takaratomy.co.jp/rule/qa/47362/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -368899,6 +369062,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47357/",
           "https://dm.takaratomy.co.jp/rule/qa/47899/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2006,
+        "checkedAt": "2026-11-28T22:54:45.427Z",
+        "baseCount": 10292,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10295,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48037/",
+          "https://dm.takaratomy.co.jp/rule/qa/47353/",
+          "https://dm.takaratomy.co.jp/rule/qa/47362/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
