@@ -330249,15 +330249,107 @@
       ],
       "supportBatch": "phase-1955",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm20-014",
+      "name": "デビルカース・エナジー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー\nランチャーE：グランド・デビル(この呪文を唱える時、バトルゾーンにある自分のタップされていないグランド・デビルを好きな数タップする)\nこの呪文を唱えた時にタップしたグランド・デビル１体につき１枚、相手のシールドを選び、相手はそれを手札に加える。(相手はその「S・トリガー」を使うことができる)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-014",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Launcher1955",
+          "race": "グランド・デビル",
+          "mode": "shieldHand1956"
+        }
+      ],
+      "supportBatch": "phase-1956",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm20-s05",
+      "name": "ドラグハリケーン・エナジー",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー\nランチャーE：ドラゴン(この呪文を唱える時、バトルゾーンにある自分の、タップされていない、種族にドラゴンとある進化ではないクリーチャーを好きな数タップする)\n自分の山札を見る。その中から、この呪文を唱えた時にタップした種族にドラゴンとあるクリーチャー１体につき、同じカード名のクリーチャーを１体選び、バトルゾーンに出す。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-s05",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Launcher1955",
+          "race": "ドラゴン",
+          "nonEvolution": true,
+          "mode": "dragonCopies1956"
+        }
+      ],
+      "supportBatch": "phase-1956",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm21-008",
+      "name": "アーク・リンク・スパーク",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "シンパシー：アーク・セラフィムとセイント・ヘッド(この呪文を唱える時支払うコストは、バトルゾーンにある自分のアーク・セラフィムまたはセイント・ヘッド１体につき１少なくなる。ただし、コストは１より少なくならない)\n相手に種族をひとつ選ばせる。バトルゾーンにある相手の、選ばれた種族以外のクリーチャーをすべてタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm21-008",
+      "limit": 4,
+      "g212CountDiscount": {
+        "zone": "battle",
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "アーク・セラフィム",
+            "セイント・ヘッド"
+          ]
+        },
+        "amount": 1,
+        "minimum": 1
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ChooseRace724",
+          "g1956RaceExceptTap": true
+        }
+      ],
+      "supportBatch": "phase-1956",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1955,
-    "checkedAt": "2026-11-28T13:49:40.752Z",
-    "baseCount": 10132,
+    "phase": 1956,
+    "checkedAt": "2026-11-28T13:58:45.643Z",
+    "baseCount": 10135,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10135,
+    "totalCount": 10138,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/rule/qa_old/37515/",
@@ -362123,6 +362215,24 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39337/",
           "https://dm.takaratomy.co.jp/rule/qa/39337/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1955,
+        "checkedAt": "2026-11-28T13:49:40.752Z",
+        "baseCount": 10132,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10135,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37515/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37516/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37517/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37518/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
