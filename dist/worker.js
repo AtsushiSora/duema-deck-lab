@@ -1,6 +1,6 @@
 import {copyExtraDeck} from './deck-format.js';
 import {historicalMetadata} from './historical-regulations.js';
-import {setCards,runGame,runSummary,aggregate} from './engine.js?v=0.722.69';
+import {setCards,runGame,runSummary,aggregate} from './engine.js?v=0.722.70';
 self.onmessage=async({data})=>{
  try{setCards(data.cards);const results=[];
  for(let oi=0;oi<data.opponents.length;oi++){

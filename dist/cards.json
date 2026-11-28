@@ -335900,19 +335900,180 @@
       ],
       "supportBatch": "phase-2004",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-072",
+      "name": "危識:止まるな 進め ブチ抜け",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "D・D・D [ff01]（自分のクリーチャーが攻撃する時、このカードを [ff01]支払って自分の手札から実行してもよい）\nこのターン、自分のクリーチャー１体に「スピードアタッカー」を与え、そのクリーチャーはシールドをさらに１つブレイクする。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-072",
+      "limit": 4,
+      "ddd": {
+        "cost": 1,
+        "civilizations": [
+          "火"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "grant": {
+            "speedAttacker": true
+          },
+          "g455ExtraBreak": 1,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2005",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-072",
+      "name": "「愛と」「勇気で」「「勝負を決める！」」",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "サムライ・スキル",
+      "text": "D・D・D [lf03]（自分のクリーチャーが攻撃する時、このカードを [lf03]支払って自分の手札から実行してもよい）\n自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」と「スピードアタッカー」を与え、それは破壊されない。このターン、そのクリーチャーの最初の攻撃の終わりに、そのクリーチャーをアンタップする。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい。「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-072",
+      "limit": 4,
+      "ddd": {
+        "cost": 3,
+        "civilizations": [
+          "光",
+          "火"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g1855UntilStartGrant": {
+            "blocker": true,
+            "speedAttacker": true
+          },
+          "g465DestroySafe": "start",
+          "g1543FirstEnd": true,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2005",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-044",
+      "name": "爆流剣術 絶交の太刀",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（このカードをシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nD・D・D [ff04]（自分のクリーチャーが攻撃する時、このカードを [ff04]支払って自分の手札から実行してもよい）\nこのターン、自分のクリーチャー１体のパワーを+6000し、そのクリーチャーはシールドをさらに１つブレイクする。\nこのターン、クリーチャーが攻撃していれば、自分と相手のクリーチャーを１体ずつ選んでもよい。その２体をバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-044",
+      "limit": 4,
+      "trigger": true,
+      "ddd": {
+        "cost": 4,
+        "civilizations": [
+          "火"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "power": 6000,
+          "g455ExtraBreak": 1,
+          "spell": true
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g603AttackThisTurn": true
+          },
+          "defs": [
+            {
+              "op": "Fight240",
+              "optional": true,
+              "spell": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2005",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-052",
+      "name": "「ゼノテクソード出撃!!」",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（このカードをシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nD・D・D [nn02]（自分のクリーチャーが攻撃する時、このカードを [nn02]支払って自分の手札から実行してもよい）\nこのターン、自分のクリーチャー１体のパワーを+6000し、「パワード・ブレイカー」を与える。その後、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-052",
+      "limit": 4,
+      "trigger": true,
+      "ddd": {
+        "cost": 2,
+        "civilizations": [
+          "自然"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FightBuff241",
+          "power": 6000,
+          "grant": {
+            "poweredBreaker": true
+          },
+          "enemyOptional": true,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2005",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2004,
-    "checkedAt": "2026-11-28T22:43:00.352Z",
-    "baseCount": 10286,
-    "newEffectCards": 2,
+    "phase": 2005,
+    "checkedAt": "2026-11-28T22:49:19.931Z",
+    "baseCount": 10288,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10288,
+    "totalCount": 10292,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43329/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36665/"
+      "https://dm.takaratomy.co.jp/rule/qa/47357/",
+      "https://dm.takaratomy.co.jp/rule/qa/47899/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -368558,6 +368719,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43250/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2004,
+        "checkedAt": "2026-11-28T22:43:00.352Z",
+        "baseCount": 10286,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10288,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43329/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36665/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

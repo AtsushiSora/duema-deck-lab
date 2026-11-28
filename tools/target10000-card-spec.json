@@ -62687,5 +62687,178 @@
         }
       ]
     }
+  },
+  "dm25rp3-072": {
+    "phase": 2005,
+    "faces": [
+      {
+        "name": "危識:止まるな 進め ブチ抜け",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "D・D・D [ff01]（自分のクリーチャーが攻撃する時、このカードを [ff01]支払って自分の手札から実行してもよい）\nこのターン、自分のクリーチャー１体に「スピードアタッカー」を与え、そのクリーチャーはシールドをさらに１つブレイクする。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "ddd": {
+        "cost": 1,
+        "civilizations": [
+          "火"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "grant": {
+            "speedAttacker": true
+          },
+          "g455ExtraBreak": 1,
+          "spell": true
+        }
+      ]
+    }
+  },
+  "dm26ex4-072": {
+    "phase": 2005,
+    "faces": [
+      {
+        "name": "「愛と」「勇気で」「「勝負を決める！」」",
+        "typeText": "呪文",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "D・D・D [lf03]（自分のクリーチャーが攻撃する時、このカードを [lf03]支払って自分の手札から実行してもよい）\n自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」と「スピードアタッカー」を与え、それは破壊されない。このターン、そのクリーチャーの最初の攻撃の終わりに、そのクリーチャーをアンタップする。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい。「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+        "race": "サムライ・スキル",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "ddd": {
+        "cost": 3,
+        "civilizations": [
+          "光",
+          "火"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g1855UntilStartGrant": {
+            "blocker": true,
+            "speedAttacker": true
+          },
+          "g465DestroySafe": "start",
+          "g1543FirstEnd": true,
+          "spell": true
+        }
+      ]
+    }
+  },
+  "dm25rp4-044": {
+    "phase": 2005,
+    "faces": [
+      {
+        "name": "爆流剣術 絶交の太刀",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "S・トリガー S・トリガー（このカードをシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nD・D・D [ff04]（自分のクリーチャーが攻撃する時、このカードを [ff04]支払って自分の手札から実行してもよい）\nこのターン、自分のクリーチャー１体のパワーを+6000し、そのクリーチャーはシールドをさらに１つブレイクする。\nこのターン、クリーチャーが攻撃していれば、自分と相手のクリーチャーを１体ずつ選んでもよい。その２体をバトルさせる。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "ddd": {
+        "cost": 4,
+        "civilizations": [
+          "火"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "power": 6000,
+          "g455ExtraBreak": 1,
+          "spell": true
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g603AttackThisTurn": true
+          },
+          "defs": [
+            {
+              "op": "Fight240",
+              "optional": true,
+              "spell": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25rp3-052": {
+    "phase": 2005,
+    "faces": [
+      {
+        "name": "「ゼノテクソード出撃!!」",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー（このカードをシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nD・D・D [nn02]（自分のクリーチャーが攻撃する時、このカードを [nn02]支払って自分の手札から実行してもよい）\nこのターン、自分のクリーチャー１体のパワーを+6000し、「パワード・ブレイカー」を与える。その後、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "ddd": {
+        "cost": 2,
+        "civilizations": [
+          "自然"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FightBuff241",
+          "power": 6000,
+          "grant": {
+            "poweredBreaker": true
+          },
+          "enemyOptional": true,
+          "spell": true
+        }
+      ]
+    }
   }
 }
