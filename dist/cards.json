@@ -333541,19 +333541,181 @@
       "supportBatch": "phase-1986",
       "supportKind": "effect",
       "g1986BreakOwnerMana": true
+    },
+    {
+      "id": "dmx16-051",
+      "name": "不屈の翼 サジトリオ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ジャスティス・ウイング",
+      "text": "ブロッカー ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーが破壊された時、自分の山札の上から３枚を見る。その中からコスト３以下の「ブロッカー」を持つクリーチャーを１体、バトルゾーンに出してもよい。残りを好きな順序で自分の山札の一番下に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx16-051",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g172Death": [
+        {
+          "op": "LookDeploy530",
+          "n": 3,
+          "limit": 1,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "filter": {
+            "creature": true,
+            "max": 3,
+            "blocker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1987",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm32-093",
+      "name": "封魔トリノマンサー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 1000,
+      "race": "グランド・デビル/オリジン",
+      "text": "ブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーは攻撃することができない。\n自分の進化クリーチャーを召喚した時、クリーチャーを１体、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-093",
+      "limit": 4,
+      "blocker": true,
+      "noAttack": true,
+      "g808SummonWatch": {
+        "g816Evolution": true,
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "g228Face": {
+                "type": "creature"
+              }
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1987",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx23-039",
+      "name": "禁断V フィーダス",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ソニック・コマンド/イニシャルズ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から３枚を墓地に置く。その後、闇または火のD２フィールドを１枚、自分の墓地からバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx23-039",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 3
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "deploy": true,
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "any": [
+              {
+                "g228Face": {
+                  "type": "field",
+                  "d2": true,
+                  "color": "闇"
+                }
+              },
+              {
+                "g228Face": {
+                  "type": "field",
+                  "d2": true,
+                  "color": "火"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-1987",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmd07-023",
+      "name": "偽りの王 カンタービレ",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9000,
+      "race": "キング・コマンド・ドラゴン/アンノウン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、ドラゴンをすべて、自分の墓地からマナゾーンに置く。\n自分のターン中、ドラゴンを１体、自分のマナゾーンから召喚してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd07-023",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "mana",
+          "n": "all",
+          "g583Group": true,
+          "filter": {
+            "anyFaceRace": "ドラゴン"
+          }
+        }
+      ],
+      "g450ZoneSummon": {
+        "origin": "mana",
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        }
+      },
+      "supportBatch": "phase-1987",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1986,
-    "checkedAt": "2026-11-28T19:58:42.449Z",
-    "baseCount": 10229,
+    "phase": 1987,
+    "checkedAt": "2026-11-28T20:09:16.275Z",
+    "baseCount": 10233,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10233,
+    "totalCount": 10237,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/31576/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35333/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36688/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -365916,6 +366078,22 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/35582/",
           "https://dm.takaratomy.co.jp/rule/qa/45220/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35547/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1986,
+        "checkedAt": "2026-11-28T19:58:42.449Z",
+        "baseCount": 10229,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10233,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/31576/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35333/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

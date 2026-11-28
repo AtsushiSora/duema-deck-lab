@@ -58693,5 +58693,180 @@
       },
       "g1986BreakOwnerMana": true
     }
+  },
+  "dmx16-051": {
+    "phase": 1987,
+    "faces": [
+      {
+        "name": "不屈の翼 サジトリオ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ブロッカー ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーが破壊された時、自分の山札の上から３枚を見る。その中からコスト３以下の「ブロッカー」を持つクリーチャーを１体、バトルゾーンに出してもよい。残りを好きな順序で自分の山札の一番下に戻す。",
+        "race": "ジャスティス・ウイング",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g172Death": [
+        {
+          "op": "LookDeploy530",
+          "n": 3,
+          "limit": 1,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "filter": {
+            "creature": true,
+            "max": 3,
+            "blocker": true
+          }
+        }
+      ]
+    }
+  },
+  "dm32-093": {
+    "phase": 1987,
+    "faces": [
+      {
+        "name": "封魔トリノマンサー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーは攻撃することができない。\n自分の進化クリーチャーを召喚した時、クリーチャーを１体、自分の墓地から手札に戻してもよい。",
+        "race": "グランド・デビル/オリジン",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noAttack": true,
+      "g808SummonWatch": {
+        "g816Evolution": true,
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "g228Face": {
+                "type": "creature"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmx23-039": {
+    "phase": 1987,
+    "faces": [
+      {
+        "name": "禁断V フィーダス",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から３枚を墓地に置く。その後、闇または火のD２フィールドを１枚、自分の墓地からバトルゾーンに出してもよい。",
+        "race": "ソニック・コマンド/イニシャルズ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 3
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "deploy": true,
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "any": [
+              {
+                "g228Face": {
+                  "type": "field",
+                  "d2": true,
+                  "color": "闇"
+                }
+              },
+              {
+                "g228Face": {
+                  "type": "field",
+                  "d2": true,
+                  "color": "火"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "dmd07-023": {
+    "phase": 1987,
+    "faces": [
+      {
+        "name": "偽りの王 カンタービレ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、ドラゴンをすべて、自分の墓地からマナゾーンに置く。\n自分のターン中、ドラゴンを１体、自分のマナゾーンから召喚してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "キング・コマンド・ドラゴン/アンノウン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "mana",
+          "n": "all",
+          "g583Group": true,
+          "filter": {
+            "anyFaceRace": "ドラゴン"
+          }
+        }
+      ],
+      "g450ZoneSummon": {
+        "origin": "mana",
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        }
+      }
+    }
   }
 }
