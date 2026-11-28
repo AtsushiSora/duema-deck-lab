@@ -620,7 +620,7 @@ export function createSixPhotoRules(api){
  }
  function manaRows582(s,p,t){
   if(!api.canMoveZone(s,p,'mana'))return[];
-  return s.players[p].mana.filter(x=>!t.exceptColor||x.faceDown||!api.manaColors(api.zoneCard(s,p,x,'mana'),s,p).includes(t.exceptColor));
+  return s.players[p].mana.filter(x=>(!t.exceptColor||x.faceDown||!api.manaColors(api.zoneCard(s,p,x,'mana'),s,p).includes(t.exceptColor))&&(!t.filter||matches(s,p,x,t.filter)));
  }
  function manaPlayer582(s,t,p){
   put(s,{...t,op:'g34_ManaPick582',p,chosen:[]});

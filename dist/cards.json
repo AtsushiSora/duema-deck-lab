@@ -329743,21 +329743,176 @@
       },
       "supportBatch": "phase-1951",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp05-050",
+      "name": "リーリィ・ペロル",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ファイアー・バード",
+      "text": "このクリーチャーが攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\n自分のターン中に、コスト８以上のクリーチャーを召喚した時またはコスト８以上の呪文を唱えた時、そのターン、このクリーチャーのパワーを+6000 し、「W・ブレイカー」を与える。（「W・ブレイカー」を持つクリーチャーはシールドを２つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp05-050",
+      "limit": 4,
+      "g34Attack": [
+        {
+          "op": "FightEnemy240",
+          "optional": true,
+          "g998EntryFight": true
+        }
+      ],
+      "g808SummonWatch": {
+        "who": "self",
+        "g1891OwnTurn": true,
+        "g1891MinCost": 8,
+        "defs": [
+          {
+            "op": "SelfBoost313",
+            "g536Source": true,
+            "power": 6000,
+            "breaker": 2
+          }
+        ]
+      },
+      "g204SpellWatch": {
+        "who": "self",
+        "ownTurn": true,
+        "g1891MinCost": 8,
+        "defs": [
+          {
+            "op": "SelfBoost313",
+            "g536Source": true,
+            "power": 6000,
+            "breaker": 2
+          }
+        ]
+      },
+      "supportBatch": "phase-1952",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm27-020",
+      "name": "ラスト・バイオレンス",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "spell",
+      "cost": 8,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n自分の山札の上から１枚目を、裏向きのまま自分のシールドに加える。\n相手の、多色ではないクリーチャーを１体破壊する。\n相手は、自分自身のマナゾーンから多色ではないカードを２枚選び、墓地に置く。\n自分の山札を見る。その中から多色クリーチャーを１体選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27-020",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "toOwnerGrave": true,
+          "filter": {
+            "creature": true,
+            "g584MonoCard": true
+          }
+        },
+        {
+          "op": "ManaChoose582",
+          "who": "opponent",
+          "n": 2,
+          "to": "grave",
+          "filter": {
+            "g584MonoCard": true
+          }
+        },
+        {
+          "op": "Look",
+          "g201Search": true,
+          "g841DeckPeek": true,
+          "n": "all",
+          "rest": "shuffle",
+          "stages": [
+            {
+              "n": 1,
+              "to": "hand",
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "g223Multicolor": true
+              },
+              "reveal": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1952",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-072",
+      "name": "ワダウケノミコト",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ミズガミ/ロスト・クルセイダー",
+      "text": "このクリーチャーを[ww02]支払って召喚してもよい。そうしたら、このクリーチャーが出た時、自分のクリーチャーを１体手札に戻す。\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\n自分の水のクリーチャーが破壊される時、墓地に置くかわりに手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-072",
+      "limit": 4,
+      "blocker": true,
+      "g568Alt": {
+        "cost": 2,
+        "paymentColors": [
+          "水"
+        ],
+        "entry": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "to": "hand",
+            "toOwnerHand": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "g390DestroyToHand": {
+        "filter": {
+          "creature": true,
+          "color": "水"
+        }
+      },
+      "supportBatch": "phase-1952",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1951,
-    "checkedAt": "2026-11-28T13:16:31.043Z",
-    "baseCount": 10118,
-    "newEffectCards": 4,
+    "phase": 1952,
+    "checkedAt": "2026-11-28T13:27:22.139Z",
+    "baseCount": 10122,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10122,
+    "totalCount": 10125,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44199/",
-      "https://dm.takaratomy.co.jp/rule/qa/44198/",
-      "https://dm.takaratomy.co.jp/rule/qa/44200/",
-      "https://dm.takaratomy.co.jp/rule/qa/44201/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -361553,6 +361708,24 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/31755/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1951,
+        "checkedAt": "2026-11-28T13:16:31.043Z",
+        "baseCount": 10118,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10122,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44199/",
+          "https://dm.takaratomy.co.jp/rule/qa/44198/",
+          "https://dm.takaratomy.co.jp/rule/qa/44200/",
+          "https://dm.takaratomy.co.jp/rule/qa/44201/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
