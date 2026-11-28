@@ -1676,7 +1676,7 @@ export function createSixPhotoRules(api){
   if(!y||y.sealed)return;
   const ref={uid:y.uid,incarnation:y.incarnation||0},end=t.g190Freeze==='end';
   for(const kind of ['attack','block'])(s.extLimits??=[]).push({
-   kind,g190Freeze:true,player:p,...(t.g1411MaxCost===undefined?{}:{g1411MaxCost:t.g1411MaxCost}),...(t.g1058FollowUnit?{ref,g1058FollowUnit:true}:ref),
+   kind,g190Freeze:true,player:p,...(t.g1411MaxCost===undefined?{}:{g1411MaxCost:t.g1411MaxCost}),...(t.g1961MinCost===undefined?{}:{g1961MinCost:t.g1961MinCost}),...(t.g1058FollowUnit?{ref,g1058FollowUnit:true}:ref),
    controller:t.controller??t.p,expires:end?'end':'start',
    who:end?s.active:t.g190Freeze==='opponent'?1-t.p:t.p,
    ...(t.spell?{spellSource:t.source,spellCost:cost(faces(card(t.source)).at(-1))}:{})
@@ -4566,6 +4566,42 @@ export function createSixPhotoRules(api){
     opt('墓地に置く',true,0,x.cardId),opt('上に残す',null,0)]);
   break;
  }
+ // Keep the selected physical card's costs across discard replacements; draw-replacement discards never enter this continuation.
+ case'g34_DiscardCost1961':{
+  const owner=t.mode==='evil'?t.p:1-t.p,hand=s.players[owner].hand;
+  if(!hand.length)break;
+  if(t.mode==='wolf'){
+   if(api.handProtected(s,{p:owner,source:t.source,causedBy:t.p}))break;
+   const y=hand[Math.floor(api.random(s)*hand.length)];
+   const costs=[...new Set(faces(card(y)).map(c=>cost(c)===Infinity?'∞':cost(c)))];
+   api.discardSelected(s,owner,[y.uid],t.source,t.p,null,{...t,op:'g34_DiscardResult1961',costs});
+  }else{
+   const max=t.mode==='touch'?Math.max(...hand.flatMap(y=>faces(card(y)).map(cost))):null;
+   const eligible=t.mode==='touch'?hand.filter(y=>faces(card(y)).some(c=>cost(c)===max)):hand;
+   const g585Peek=hand.map(y=>({id:y.cardId,label:eligible.includes(y)?'選択可能':'選択不可'}));
+   choice(s,{...t,g585Peek},t.mode==='touch'?'相手の手札からコストが最も大きいカードを1枚選ぶ':'捨てる自分の手札を1枚選ぶ',
+    eligible.map(y=>opt(card(y).name,y.uid,t.mode==='touch'?10+cost(card(y)):-cost(card(y)),y.cardId)));
+  }
+  break;
+ }
+ case'g34_DiscardResult1961':{
+  if(t.mode!=='touch'&&!t.discarded)break;
+  if(t.costs.length===1)put(s,{...t,op:'g34_DiscardReference1961',reference:t.costs[0]});
+  else choice(s,{...t,op:'g34_DiscardReference1961'},'捨てたカードの参照するコストを選ぶ',t.costs.map(n=>opt('コスト '+n,n,t.stage1961==='lock'?(n==='∞'?-100:100-n):(n==='∞'?100:n))));
+  break;
+ }
+ case'g34_DiscardReference1961':{
+  const n=t.reference;
+  if(t.mode==='touch')start(s,t,[{op:'Select',origin:'grave',to:'hand',n:1,filter:{g228Face:{type:'creature',...(n==='∞'?{}:{max:n})}}}]);
+  else if(t.mode==='wolf')start(s,t,[{op:'Select',origin:'grave',deploy:true,n:1,optional:true,filter:{creature:true,color:'闇',belowCost:n}}]);
+  else if(t.stage1961==='lock'){
+   for(const y of creatures(s,1-t.p))if(!y.sealed)freeze(s,{...t,spell:true,g190Freeze:'end',g1058FollowUnit:true,g1961MinCost:n},1-t.p,y);
+  }else{
+   start(s,t,[{op:'Target',to:'grave',optional:true,filter:{creature:true,...(n==='∞'?{}:{max:n})}},
+    {op:'DiscardResult1961',mode:'evil',discarded:true,costs:t.costs,stage1961:'lock'}]);
+  }
+  break;
+ }
  case'g34_FZGazer1957':
   for(const kind of ['attack','block'])(s.extLimits??=[]).push({kind,player:1-t.p,who:t.p,expires:'start',
    spellSource:t.source,spellCost:cost(card(t.source))});
@@ -7428,7 +7464,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_DiscardCost655':
   if(t.costs.length===1)start(s,t,[destroyBelowCost655(t.costs[0],t)]);
-  else if(t.costs.length>1)choice(s,t,'捨てたカードの参照するコストを選ぶ',t.costs.map(n=>opt('コスト '+n,n,n==='∞'?100:n)));
+  else if(t.costs.length>1)choice(s,t,'捨てたカードの参照するコストを選ぶ',t.costs.map(n=>opt('コスト '+n,n,t.stage1961==='lock'?(n==='∞'?-100:100-n):(n==='∞'?100:n))));
   break;
  case'g34_HydroAfter1871':{
   const hand=new Set(s.players.flatMap(p=>p.hand.map(x=>x.uid)).filter(uid=>!t.handBefore.includes(uid)));
@@ -9227,6 +9263,14 @@ export function createSixPhotoRules(api){
   if(y&&card(y).psychic&&race(card(y),'ハンター')&&t.costs.includes(cost(card(y))===Infinity?'∞':cost(card(y))))doPut(s,{...t,origin:'extra',target:v});
   break;
  }
+ case'g34_DiscardCost1961':{
+  const owner=t.mode==='evil'?t.p:1-t.p,y=s.players[owner].hand.find(y=>y.uid===v);if(!y)break;
+  const allCosts=[...new Set(faces(card(y)).map(c=>cost(c)===Infinity?'∞':cost(c)))];
+  const costs=t.mode==='touch'?[allCosts.reduce((a,b)=>a==='∞'||b==='∞'?'∞':Math.max(a,b),0)]:allCosts;
+  api.discardSelected(s,owner,[y.uid],t.source,t.p,null,{...t,g585Peek:undefined,op:'g34_DiscardResult1961',costs});
+  break;
+ }
+ case'g34_DiscardReference1961':if(t.costs.includes(v))put(s,{...t,reference:v});break;
  case'g34_InspectHandCost1109':
   if(t.count)start(s,t,[{op:'DrawUpTo',n:t.count,g203Draw:true,g853EachDraw:true}]);
   break;

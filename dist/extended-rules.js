@@ -64,7 +64,7 @@ import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.
 import {createChampionRules} from './champion-rules.js?v=0.722.3';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.119';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.120';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.24';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.0';
 import {createPhoenixRules} from './phoenix-rules.js?v=0.722.23';
@@ -172,6 +172,7 @@ export function createExtendedRules(api){
    (l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))&&
    (l.g190Freeze&&l.ref?matchesRef(x,l.ref):!l.uid||layers(x).some(y=>y.uid===l.uid&&(y.incarnation||0)===(l.incarnation||0)))&&
    (l.g1411MaxCost===undefined||cost(effective(x,s,true))<=l.g1411MaxCost)&&
+   (l.g1961MinCost===undefined||cost(effective(x,s,true))>=(l.g1961MinCost==='∞'?Infinity:l.g1961MinCost))&&
    (l.cost===undefined||faces(card(x)).some(c=>cost(c)===(l.cost==='∞'?Infinity:Number(l.cost)))));
  };
  const shieldTo=(s,p,uid,to,options)=>api.moveShield(s,p,uid,to,options)[0];

@@ -330679,17 +330679,105 @@
       },
       "supportBatch": "phase-1960",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr22-016",
+      "name": "ブラック・タッチ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "アタック・チャンス：闇のコマンド（自分の闇のコマンドが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\n相手の手札を見て、その中からコストが一番大きいカードを１枚選び、捨てさせる。その後、そのコスト以下のクリーチャーを１体、自分の墓地から手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-016",
+      "limit": 4,
+      "g417Chance": {
+        "race": "コマンド",
+        "color": "闇"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DiscardCost1961",
+          "mode": "touch"
+        }
+      ],
+      "supportBatch": "phase-1961",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx17-007",
+      "name": "雷鳴の悪魔龍 トラトウルフ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "デーモン・コマンド・ドラゴン",
+      "text": "このクリーチャーが攻撃する時、相手の手札を１枚見ないで選び、捨てさせる。その後、その捨てさせたカードよりコストの小さい闇のクリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx17-007",
+      "limit": 4,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "DiscardCost1961",
+          "mode": "wolf"
+        }
+      ],
+      "supportBatch": "phase-1961",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-010",
+      "name": "邪悪発動",
+      "civ": "水/闇/火",
+      "civilizations": [
+        "水",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー\nカードを３枚引き、自分の手札を１枚捨てる。こうして捨てたカード以下のコストを持つ相手のクリーチャーを１体選び、破壊してもよい。このターン、こうして捨てたカード以上のコストを持つ相手のクリーチャーは、攻撃もブロックもできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-010",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 3
+        },
+        {
+          "op": "DiscardCost1961",
+          "mode": "evil"
+        }
+      ],
+      "supportBatch": "phase-1961",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1960,
-    "checkedAt": "2026-11-28T14:38:24.266Z",
-    "baseCount": 10145,
+    "phase": 1961,
+    "checkedAt": "2026-11-28T14:47:36.663Z",
+    "baseCount": 10148,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10148,
+    "totalCount": 10151,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/47366/",
+      "https://dm.takaratomy.co.jp/rule/qa/47367/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -362626,6 +362714,20 @@
         "newEffectCards": 2,
         "newVanillaCards": 0,
         "totalCount": 10145,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1960,
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "baseCount": 10145,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10148,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
