@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10241,
-  "pendingNames": 1608,
-  "phase": 1988,
-  "added": 4,
+  "supportedNames": 10244,
+  "pendingNames": 1605,
+  "phase": 1989,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,9 +156,9 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 881,
-    "呪文": 191,
-    "G-NEOクリーチャー": 22,
+    "クリーチャー": 880,
+    "呪文": 190,
+    "G-NEOクリーチャー": 21,
     "デュエルメイト呪文": 8,
     "S-MAX進化クリーチャー": 8,
     "進化クリーチャー": 131,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1177,
+    "未対応の能力文": 1174,
     "複数面・特殊カードタイプまたは情報不足": 355,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -607816,14 +607816,246 @@
           "reason": "Initial focused test found recursive countPower -> matches -> effectiveCard -> extraBreak evaluation when a fortress predicate called general matching. Replaced only the new card's count rule with identity-only g1988Fortress, avoiding recursive decoration. All57 focused tests passed after correction; then strengthened DiamondStar prohibition to a nonvacuous registered control and added actual invasion-first continuation in both seats. Final59 focused tests pass."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "556efc80dc2cf90fe8d881f95b7f3b424fd38027"
+    },
+    {
+      "phase": 1989,
+      "checkedAt": "2026-11-28T20:34:25.188Z",
+      "baseline": "556efc80dc2cf90fe8d881f95b7f3b424fd38027",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10241,
+      "currentNames": 10244,
+      "remainingNames": 611,
+      "added": [
+        {
+          "id": "dm25rp1-S08",
+          "name": "竜社長 ゴルファウンデーション"
+        },
+        {
+          "id": "dmex14-014",
+          "name": "零分後の世界"
+        },
+        {
+          "id": "dmr06-015",
+          "name": "偽りの名 シデン・ラゴン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 1989,
+        "baseline": "556efc80dc2cf90fe8d881f95b7f3b424fd38027",
+        "originalDefinitionsUnchanged": 10241,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10244,
+        "uniqueIds": 10244,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10241,
+        "existingImageReferenceRowsUnchanged": 13058,
+        "officialPrintsReviewed": 6,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-1989": {
+          "name": "official-1989",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1989.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.477,
+          "log": "tmp/duema-target-10000/official-1989.log",
+          "passed": 0,
+          "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+        },
+        "focused-1989-final": {
+          "name": "focused-1989-final3",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1989-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.95,
+          "log": "tmp/duema-target-10000/focused-1989-final3.log",
+          "passed": 59,
+          "logSha256": "fba6ef52989840e3623d2dcee1c11539235397e4312f46020a43602140bc1cc4"
+        },
+        "related-1989": {
+          "name": "related-1989",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related1989.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.316,
+          "log": "tmp/duema-target-10000/related-1989.log",
+          "passed": 299,
+          "logSha256": "2fd043e3bc967efdb262997e7679de41512eba18679134f86811bafe58a2acb7"
+        },
+        "check-1989": {
+          "name": "check-1989",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.601,
+          "log": "tmp/duema-target-10000/check-1989.log",
+          "passed": 0,
+          "logSha256": "cca93d158c34c4fe1790283ab1cdcbe2ba454234edb05e1f1aef3bcc184c6288"
+        },
+        "audit-1989": {
+          "name": "audit-1989",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.229,
+          "log": "tmp/duema-target-10000/audit-1989.log",
+          "passed": 0,
+          "logSha256": "06afb7354a6882587cc133368cbf84a895995823927b9814c968aa3ac606e142"
+        },
+        "invariants-1989": {
+          "name": "invariants-1989",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "1989"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.041,
+          "log": "tmp/duema-target-10000/invariants-1989.log",
+          "passed": 0,
+          "logSha256": "05232d44106fc26c1bff1c4554b4a505a0d5f9c45d825535baddc870b23b885c"
+        },
+        "related-online-1989": {
+          "name": "related-online-1989",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.61,
+          "log": "tmp/duema-target-10000/related-online-1989.log",
+          "passed": 5,
+          "logSha256": "447d62f03de6d781eb3d33fcd23795ac9a00c2a08213b587008120f583d7f4e6"
+        }
+      },
+      "totalTestsPassed": 363,
+      "manifest": "tools/support-phase-1989.json",
+      "supported": 10244,
+      "pending": 1605,
+      "engineVersion": "0.602.513",
+      "held": [
+        {
+          "id": "dm23ex2-047",
+          "name": "蒼狼の次元院 アマテラス",
+          "reason": "Official originals/reprint investigated but not registered in this batch: unrestricted <=4 extra-zone elements include weapons requiring attachment and front/back representations. Implement and test the complete extra-element option before counting this card. The two researched images have not yet been visually reviewed."
+        }
+      ],
+      "nextCandidates": [
+        "dm23ex2-047",
+        "dm23ex3-059",
+        "dm25rp4-070",
+        "dmrp16-054"
+      ],
+      "verificationScope": "Three complete cards, all six exact official print images visually reviewed, full searches exclude the differently named GenesisGolf card. Golf includes native optional Light/Water/Nature G-NEO evolution, G-NEO base-only leave replacement, W2 and optional up-to-three draws. Its attack selects all entries before entering, assigns each selected creature to a different Light/Water/Nature slot by exact matching (multicolor can use one slot and assignments may be rearranged), excludes wrong colors/cost>5/spells, allows real CrystalBlader evolution, follows native grouped entry and King replacements; Tokoshie correctly permits hand entries. ZeroMinute includes real Shield Trigger, mandatory draw then discard, either printed twinpact cost rather than sum, optional grouped targetable creature bounce within inclusive total cost; costInfinity selection is exclusive and cannot be combined with finite targets in either order. Native discard replacement correctly leaves no discarded-card cost to reference, as shown by actual Sunfist replacing its discard during a Shield Trigger: it enters but no enemy bounces. Shiden uses native once-per-turn first-tap watch, mandatory public reveal and Unknown recovery with optional self untap; nonmatching top remains, ignored source suppresses, opposing turn spell-tapping and actual turn transition tested. Six encrypted paid-service cases and encrypted mid-selection/actual discard replacement preserve schema1/physical UIDs. All older pending preserved.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-1989-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1989-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.709,
+          "log": "tmp/duema-target-10000/focused-1989-first.log",
+          "reason": "Focused fixture corrections before final acceptance: dm01-083 is AquaVehicle (vanilla), so the entry-draw check now uses actual AquaHulcus dm01-080. CrystalBlader is dm10-017, not dm04-027. Actual BolshackSuperhero twinpact costs6/2, not6/3. Public reveal logs identify the source and name the revealed card in text. Tokoshie exempts hand entries, and G-NEO replacement is mandatory when alone; tests now match those native rules. Natural next-turn draw is counted. A deliberately strengthened Sunfist test originally expected a replacement discard to retain a reference; official QA48497 confirms no discarded cost exists. The native engine already behaved correctly, so corrected the test without changing discard semantics. Final59 focused tests pass."
+        },
+        {
+          "name": "focused-1989-second",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1989-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.725,
+          "log": "tmp/duema-target-10000/focused-1989-second.log",
+          "reason": "Focused fixture corrections before final acceptance: dm01-083 is AquaVehicle (vanilla), so the entry-draw check now uses actual AquaHulcus dm01-080. CrystalBlader is dm10-017, not dm04-027. Actual BolshackSuperhero twinpact costs6/2, not6/3. Public reveal logs identify the source and name the revealed card in text. Tokoshie exempts hand entries, and G-NEO replacement is mandatory when alone; tests now match those native rules. Natural next-turn draw is counted. A deliberately strengthened Sunfist test originally expected a replacement discard to retain a reference; official QA48497 confirms no discarded cost exists. The native engine already behaved correctly, so corrected the test without changing discard semantics. Final59 focused tests pass."
+        },
+        {
+          "name": "focused-1989-third",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1989-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.853,
+          "log": "tmp/duema-target-10000/focused-1989-third.log",
+          "reason": "Focused fixture corrections before final acceptance: dm01-083 is AquaVehicle (vanilla), so the entry-draw check now uses actual AquaHulcus dm01-080. CrystalBlader is dm10-017, not dm04-027. Actual BolshackSuperhero twinpact costs6/2, not6/3. Public reveal logs identify the source and name the revealed card in text. Tokoshie exempts hand entries, and G-NEO replacement is mandatory when alone; tests now match those native rules. Natural next-turn draw is counted. A deliberately strengthened Sunfist test originally expected a replacement discard to retain a reference; official QA48497 confirms no discarded cost exists. The native engine already behaved correctly, so corrected the test without changing discard semantics. Final59 focused tests pass."
+        },
+        {
+          "name": "focused-1989-final2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1989-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.973,
+          "log": "tmp/duema-target-10000/focused-1989-final2.log",
+          "reason": "Focused fixture corrections before final acceptance: dm01-083 is AquaVehicle (vanilla), so the entry-draw check now uses actual AquaHulcus dm01-080. CrystalBlader is dm10-017, not dm04-027. Actual BolshackSuperhero twinpact costs6/2, not6/3. Public reveal logs identify the source and name the revealed card in text. Tokoshie exempts hand entries, and G-NEO replacement is mandatory when alone; tests now match those native rules. Natural next-turn draw is counted. A deliberately strengthened Sunfist test originally expected a replacement discard to retain a reference; official QA48497 confirms no discarded cost exists. The native engine already behaved correctly, so corrected the test without changing discard semantics. Final59 focused tests pass."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1988,
-    "nextPhase": 1989,
+    "lastVerifiedPhase": 1989,
+    "nextPhase": 1990,
     "workInProgress": null,
-    "nextCandidates": [],
+    "nextCandidates": [
+      "dm23ex2-047",
+      "dm23ex3-059",
+      "dm25rp4-070",
+      "dmrp16-054"
+    ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
       "最強CPUの密な革命チェンジへの対策候補と、軽減役が8枚以上いる相手への登場時除去候補を認識するよう修正。回帰失敗を修正し、個別再検証を集約した102件とcheckが通過。初戦28対戦の比較では総合勝率は変わらず、別条件では勝てる先攻後攻が入れ替わる。元の初戦2敗は残るが、既存の敗北学習で再構築した次の対戦は2条件とも勝利。詳細はtools/ai-revolution-verification.json。9,500種類・ID・保存形式と過去の未検証を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -608735,11 +608967,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1988,
-      "baseline": "f413dd21fd17969374cff9d0c65c104a3eefd5fd",
-      "supportedNames": 10241,
-      "artifact": "tools/target10000-registration-checkpoint-1988.json",
-      "checkedAt": "2026-11-28T20:24:19.160Z"
+      "phase": 1989,
+      "baseline": "556efc80dc2cf90fe8d881f95b7f3b424fd38027",
+      "supportedNames": 10244,
+      "artifact": "tools/target10000-registration-checkpoint-1989.json",
+      "checkedAt": "2026-11-28T20:34:25.188Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -611858,8 +612090,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10241,
-      "remaining": 614,
+      "currentNames": 10244,
+      "remaining": 611,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -611867,12 +612099,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "f413dd21fd17969374cff9d0c65c104a3eefd5fd",
-      "lastVerifiedCommit": "f413dd21fd17969374cff9d0c65c104a3eefd5fd",
-      "nextCandidates": [],
+      "lastVerifiedCodeCommit": "556efc80dc2cf90fe8d881f95b7f3b424fd38027",
+      "lastVerifiedCommit": "556efc80dc2cf90fe8d881f95b7f3b424fd38027",
+      "nextCandidates": [
+        "dm23ex2-047",
+        "dm23ex3-059",
+        "dm25rp4-070",
+        "dmrp16-054"
+      ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1988,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1988.json"
+      "lastPhase": 1989,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1989.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -634544,6 +634781,135 @@
           }
         ],
         "completedManifest": "tools/support-phase-1988.json"
+      },
+      {
+        "phase": 1989,
+        "research": "tmp/duema-target-10000/research-batch1989.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm25rp1-S08",
+          "dmex14-014",
+          "dmr06-015"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm25rp1-S08",
+            "searchSha256": "7340b31f60e51f10ad5207fd09adbdcce8180132f7e08c32e5fdc2747c2d1088",
+            "totalResults": 8,
+            "allSearchIds": [
+              "dm25ex3-rp4Sec02",
+              "dm25rp4-Sec02",
+              "dm25ex3-rp4S01",
+              "dm25rp4-S01",
+              "dm25ex3-rp1Sec09",
+              "dm25rp1-Sec09",
+              "dm25ex3-rp1S08",
+              "dm25rp1-S08"
+            ],
+            "exactPrints": [
+              "dm25rp1-S08",
+              "dm25ex3-rp1Sec09",
+              "dm25rp1-Sec09",
+              "dm25ex3-rp1S08"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmex14-014",
+            "searchSha256": "3dc24443133085e9b9b0830ba539c2e49fa0723909663fa191f7b5abd6e8f645",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmex14-014"
+            ],
+            "exactPrints": [
+              "dmex14-014"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmr06-015",
+            "searchSha256": "65bdec5a1927c5bb2156e94c7600ed7311f553eedcce6b2d2b8633356f11307f",
+            "totalResults": 67,
+            "allSearchIds": [
+              "dmr04-011",
+              "dmx18-048",
+              "dmsp01-026",
+              "dm23bd6-026",
+              "dm22ex1-053",
+              "dmex04-057",
+              "dmex16-082",
+              "dmr06-010",
+              "dmex08-074",
+              "dm22ex1-059",
+              "dmx06-008",
+              "dmx12b-084",
+              "dm23ex3-039",
+              "dm24bd6-049",
+              "dmx07-002",
+              "dm23ex3-036",
+              "dmr06-015",
+              "dmx19-s50",
+              "dmr04-s01",
+              "dmx25-s07",
+              "dm23ex3-007",
+              "dm23ex3-006",
+              "dmx22a-009",
+              "dmr04-004",
+              "dm22ex1-042",
+              "dm25ex4-017",
+              "dmr03-s05",
+              "dmex08-268",
+              "promoy24-069",
+              "dm24bd6-007",
+              "dm23ex3-043",
+              "dm23ex3-031",
+              "dm24bd6-046",
+              "promoy17-026",
+              "dm22ex2-039",
+              "dmx16-023",
+              "dmx10-006",
+              "dm24bd6-020",
+              "dmx17-003",
+              "dmr05-007",
+              "promoy11-015",
+              "dm23ex3-003",
+              "dm24bd6-019",
+              "promoy13-010",
+              "promoy11-078",
+              "dm23bd4-048",
+              "dmx09-004",
+              "dmd07-020",
+              "dmx16-044",
+              "dmx20-016",
+              "dmd07-021",
+              "dmr05-s07",
+              "dm23ex3-TF06",
+              "dmx14-036",
+              "dmx10-001",
+              "dm23ex3-047",
+              "dm24sp2-008",
+              "dmr05-s06",
+              "dm23ex3-005",
+              "dm23ex3-022",
+              "dm24bd6-037",
+              "dm23ex3-008",
+              "dmr05-s04",
+              "dmr05-042",
+              "dmr05-042M",
+              "dmr05-s03",
+              "dmd06-001"
+            ],
+            "exactPrints": [
+              "dmr06-015"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-1989.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -634930,8 +635296,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10241,
-      "remaining": 614,
+      "currentNames": 10244,
+      "remaining": 611,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -634939,12 +635305,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "f413dd21fd17969374cff9d0c65c104a3eefd5fd",
-      "lastVerifiedCommit": "f413dd21fd17969374cff9d0c65c104a3eefd5fd",
-      "nextCandidates": [],
+      "lastVerifiedCodeCommit": "556efc80dc2cf90fe8d881f95b7f3b424fd38027",
+      "lastVerifiedCommit": "556efc80dc2cf90fe8d881f95b7f3b424fd38027",
+      "nextCandidates": [
+        "dm23ex2-047",
+        "dm23ex3-059",
+        "dm25rp4-070",
+        "dmrp16-054"
+      ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1988,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1988.json"
+      "lastPhase": 1989,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1989.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -686851,10 +687222,10 @@
     }
   },
   "registrationStop": {
-    "phase": 1988,
+    "phase": 1989,
     "threshold": 10855,
-    "supportedNames": 10241,
-    "pendingNames": 1608,
+    "supportedNames": 10244,
+    "pendingNames": 1605,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -686863,7 +687234,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-1988.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-1989.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
