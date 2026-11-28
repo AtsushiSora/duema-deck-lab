@@ -64,7 +64,7 @@ import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.
 import {createChampionRules} from './champion-rules.js?v=0.722.3';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.104';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.105';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.24';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.0';
 import {createPhoenixRules} from './phoenix-rules.js?v=0.722.23';
@@ -166,7 +166,7 @@ export function createExtendedRules(api){
   if((kind==='attack'||kind==='block')&&(s.extLimits||[]).some(l=>
    l.kind==='g1257AttackCreatureLock'&&(kind==='attack'||l.block)&&matchesRef(x,l.ref)))return true;
   if(kind==='attack'&&x.entered===s.turn&&effective(x,s).speedAttacker&&[0,1].some(q=>creatures(s,q).some(y=>effective(y,s).g163Dione)))return true;
-  if(['attack','block'].includes(kind)&&s.g4Combat?.[p]?.turn===s.turn&&s.g4Combat[p].count>=1&&(s.extLimits||[]).some(l=>l.kind==='g4Combat'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
+  if(['attack','block'].includes(kind)&&s.g4Combat?.[p]?.turn===s.turn&&(s.extLimits||[]).some(l=>l.kind==='g4Combat'&&l.player===p&&s.g4Combat[p].count>=(l.max??1)&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
   if((s.extLimits||[]).some(l=>l.kind==='numberLock'&&(l.creatureSource||!api.spellIgnored(s,{type:'spell',cost:2}))&&l.player===p&&x.g9LockScopes?.includes(l.scope)&&cost(card(x))===(l.cost==='∞'?Infinity:l.cost)))return true;
   return (s.extLimits||[]).some(l=>l.kind===kind&&(l.player===p||l.g190Freeze)&&
    (l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))&&

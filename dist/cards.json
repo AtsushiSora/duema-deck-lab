@@ -328954,20 +328954,146 @@
       ],
       "supportBatch": "phase-1945",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-007",
+      "name": "震空の鎖 メタルモグラ",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "ビーストフォーク/暴拳王国",
+      "text": "W・ブレイカー\n自分のクリーチャーが攻撃できない効果をすべて無視する。（ただし、召喚酔いは無効にならない）\nアバレチェーン：自分の攻撃しているクリーチャーがバトルに勝った時、それがこのターン最初の攻撃なら、相手のシールドを１つブレイクしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-007",
+      "limit": 4,
+      "breaker": 2,
+      "g1863AttackFreedomAura": true,
+      "g252WinWatch": {
+        "attacking": true,
+        "g1946FirstAttack": true,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Break497",
+                "n": 1,
+                "g747CreatureBreak": true,
+                "g913DepartedBreaker": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1946",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm13-016",
+      "name": "天使と悪魔の墳墓",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー\nマナゾーンに置く時、このカードはタップして置く。\nバトルゾーンに同じ名前のクリーチャーが２体以上あれば、それらをすべて破壊する。その後、すべてのマナゾーンを見て、同じ名前のカードが２枚以上あれば、それらをすべて持ち主の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm13-016",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DuplicateSweep1946",
+          "zone": "battle"
+        },
+        {
+          "op": "DuplicateSweep1946",
+          "zone": "mana"
+        }
+      ],
+      "supportBatch": "phase-1946",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp10-s10",
+      "name": "暴走獣斗 ブランキー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ソニック・コマンド",
+      "text": "スピードアタッカー\nこのクリーチャーが攻撃する時、相手のシールドを１つ選ぶ。相手は、このクリーチャーにそのシールドをブレイクさせてもよい。相手がそうしない場合、自分はカードを２枚引く。\nバトル中、このクリーチャーのパワーを+3000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp10-s10",
+      "limit": 4,
+      "speedAttacker": true,
+      "g38BattleBonus": 3000,
+      "g34Attack": [
+        {
+          "op": "BlankyShield1946"
+        }
+      ],
+      "supportBatch": "phase-1946",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-015",
+      "name": "夢罪放免",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "チーム零",
+      "text": "ムゲンクライム ２（自分のクリーチャーを２体タップし、 [ww02]支払って、この呪文を自分の手札または墓地から唱えてもよい）\nS・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次の自分のターンのはじめまで、相手は各ターン２度しか、クリーチャーで攻撃もブロックもできない。\nこの呪文を唱えた後、墓地に置くかわりに山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-015",
+      "limit": 4,
+      "mugenCrime": 2,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CombatCap1946",
+          "max": 2
+        },
+        {
+          "op": "SpellFinish416",
+          "to": "deck"
+        }
+      ],
+      "supportBatch": "phase-1946",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1945,
-    "checkedAt": "2026-11-28T12:07:15.216Z",
-    "baseCount": 10096,
+    "phase": 1946,
+    "checkedAt": "2026-11-28T12:24:06.508Z",
+    "baseCount": 10100,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10100,
+    "totalCount": 10104,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45594/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36212/",
-      "https://dm.takaratomy.co.jp/rule/qa/45594/"
+      "https://dm.takaratomy.co.jp/rule/qa/39078/",
+      "https://dm.takaratomy.co.jp/rule/qa/39954/",
+      "https://dm.takaratomy.co.jp/rule/qa/32001/",
+      "https://dm.takaratomy.co.jp/rule/qa/39136/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -360664,6 +360790,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39438/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1945,
+        "checkedAt": "2026-11-28T12:07:15.216Z",
+        "baseCount": 10096,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10100,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45594/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36212/",
+          "https://dm.takaratomy.co.jp/rule/qa/45594/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

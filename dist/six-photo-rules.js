@@ -1055,7 +1055,7 @@ export function createSixPhotoRules(api){
   if(moved.length)api.log(s,t.p,to==='mana'?'shieldMana':'shieldGrave',card(t.source).name+'：'+(owner===t.p?'自分':'相手')+'のシールドからカード'+moved.length+'枚を'+zone+'に置いた',{cardId:t.source});
   if(t.afterAttempt)start(s,t,t.afterAttempt);
  }
- function winWatches252(s,p,w){const winner=s.players[p].battle.find(x=>x.uid===w?.uid);if(!winner)return[];return watchSources252(s,p).flatMap(x=>{const watch=effective(x,s).g252WinWatch;return watch&&(!watch.ownTurn||s.active===p)&&(!watch.attacking||w.g1642AttackBattleWin)&&(!watch.first||w.g587First)&&(!watch.other||x.uid!==winner.uid)&&matches(s,p,winner,watch.filter)?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:watch.defs,...(watch.winner?{g399Attacker:{uid:winner.uid,incarnation:winner.incarnation||0,...(watch.g1669WinnerBreak?{source:winner.cardId}:{})}}:{})})}]:[];});}
+ function winWatches252(s,p,w){const winner=s.players[p].battle.find(x=>x.uid===w?.uid);if(!winner)return[];return watchSources252(s,p).flatMap(x=>{const watch=effective(x,s).g252WinWatch;return watch&&(!watch.ownTurn||s.active===p)&&(!watch.attacking||w.g1642AttackBattleWin)&&(!watch.first||w.g587First)&&(!watch.g1946FirstAttack||s.g23Attacks?.[p]?.turn===s.turn&&s.g23Attacks[p].count===1)&&(!watch.other||x.uid!==winner.uid)&&matches(s,p,winner,watch.filter)?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:watch.defs,...(watch.winner?{g399Attacker:{uid:winner.uid,incarnation:winner.incarnation||0,...(watch.g1669WinnerBreak?{source:winner.cardId}:{})}}:{})})}]:[];});}
  // Use events come from actual summons and spell casts, not arbitrary battlefield entries.
  function useBlockers524(s,caster){for(const x of creatures(s,1-caster))if(!x.sealed&&effective(x,s).g524OpponentUseBlocker)queue(s,1-caster,x,[{op:'UseBlocker524'}]);}
  const useColorsMatch=(watch,c)=>(watch.g1891MinCost===undefined||cost(c)>=watch.g1891MinCost)&&(!watch.color||colors(c).includes(watch.color))&&
@@ -3858,6 +3858,24 @@ export function createSixPhotoRules(api){
  case'g34_NightScream1865':
   if(!creatures(s,1-t.p).some(x=>!x.sealed&&(race(effective(x,s),'ゴッド')||race(effective(x,s),'フェニックス'))))
    start(s,t,[{op:'OpponentSelect',n:1,to:'grave',filter:{untapped:true}}]);
+  break;
+ case'g34_CombatCap1946':(s.extLimits??=[]).push({kind:'g4Combat',player:1-t.p,max:t.max,expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});break;
+ case'g34_DuplicateSweep1946':{
+  const rows=[s.active,1-s.active].flatMap(p=>(t.zone==='battle'?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown):s.players[p].mana.filter(x=>!x.faceDown)).map(x=>{
+   const c=api.zoneCard(s,p,x,t.zone),names=t.zone==='battle'?battleNames676(s,x):[creatureFaceName(c),...(c.additionalNames||[]),...(c.spellFace?[c.spellFace.name]:[])].filter(Boolean).map(exactName);
+   return {p,x,names:[...new Set(names)]};
+  }));
+  const counts=new Map();for(const row of rows)for(const name of row.names)counts.set(name,(counts.get(name)||0)+1);
+  const selected=rows.filter(row=>row.names.some(name=>counts.get(name)>=2));
+  if(t.zone==='battle')move(s,selected.map(({p,x})=>({player:p,uid:x.uid,to:'grave',destroy:true,toOwnerGrave:true,controller:t.controller??t.p})));
+  else for(const p of [s.active,1-s.active]){const cards=selected.filter(row=>row.p===p&&s.players[p].mana.includes(row.x)).map(row=>row.x);for(const x of cards)api.markCarolFromMana(s,p,x);moveZoneSelection583(s,{...t,origin:'mana',to:'grave',toOwnerGrave:true},cards,p);}
+  break;
+ }
+ case'g34_BlankyShield1946':
+  if(opp.shields.length)choice(s,t,'相手のシールドを1つ選ぶ',opp.shields.map((x,i)=>opt('シールド'+(i+1),x.uid,10)));
+  break;
+ case'g34_BlankyOffer1946':
+  if(opp.shields.some(x=>x.uid===t.selected))choice(s,t,'選ばれたシールドをブレイクさせる？',[opt('ブレイクさせる',true,10),opt('ブレイクさせず、相手は2枚引く',null,5)],1-t.p);
   break;
  case'g34_NextShieldTrigger1945':(s.extLimits??=[]).push({kind:'g1945NextShieldTrigger',player:t.p,expires:'end',who:s.active});break;
  case'g34_TotemAbilities1945':{
@@ -9273,6 +9291,8 @@ export function createSixPhotoRules(api){
   (s.once??={})[onceKey792(t,t)]=s.turn;
   for(const r of t.refs){const y=s.players[r.owner].grave.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial&&(y.incarnation||0)===r.incarnation);if(y)zoneMove(s,r.owner,'grave',y.uid,'hand',t);}
  }break;
+ case'g34_BlankyShield1946':put(s,{...t,op:'g34_BlankyOffer1946',selected:v});break;
+ case'g34_BlankyOffer1946':if(v)start(s,t,[{op:'Break497',n:1,selected:hooks.defenderShieldChoice1659(s,1-t.p,{player:t.p})?[]:[t.selected],g747CreatureBreak:true,g913DepartedBreaker:true}]);else start(s,t,[{op:'Draw',n:2}]);break;
  case'g34_Offer':if(v){
   if(t.g792Once){
    if(used792(s,t,t))break;
