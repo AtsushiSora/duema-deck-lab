@@ -326721,18 +326721,205 @@
       },
       "supportBatch": "phase-1930",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-009",
+      "name": "哀樹神官 グリッファ",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ジャイアント・デビルマスク/超化獣",
+      "text": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体まで選ぶ。次の自分のターンのはじめまで、それらのクリーチャーは攻撃もブロックもできない。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体まで選ぶ。次の自分のターンのはじめまで、それらのクリーチャーは攻撃もブロックもできない。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nT・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目をマナゾーンに置く。その後、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分のマナゾーンから出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-009",
+      "limit": 4,
+      "justDiver": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 2,
+          "optional": true,
+          "g173Targets": true,
+          "g190Freeze": "self",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "hyperTap": true,
+      "hyper": {
+        "power": 12000,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Ramp",
+            "n": 1
+          },
+          {
+            "op": "ManaDeploy523",
+            "origin": "mana",
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1931",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-015",
+      "name": "文藍月 スナイパー",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "リキッド・ピープル/超化獣",
+      "text": "ジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nW・ブレイカー\nこのクリーチャーが攻撃する時、数字を１つ選ぶ。次の自分のターンのはじめまで、相手はその数字と同じコストを持つ呪文を唱えられず、同じコストを持つ相手のクリーチャーは攻撃もブロックもできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-015",
+      "limit": 4,
+      "justDiver": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 6000,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "g9Number",
+            "family": "shuffle"
+          }
+        ]
+      },
+      "supportBatch": "phase-1931",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex1-025",
+      "name": "キール・ロワイヤル",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "マジック・スプラッシュ・クイーン/超化獣",
+      "text": "ジャストダイバー\nこのクリーチャーが出た時、自分のシールドを１つ見る。それを手札に加えてもよい。ただし、その「S・トリガー」は使えない。そうしたら、自分の山札の上から１枚目をシールド化する。見たシールドを手札に加えなかったら、カードを１枚引く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nジャストダイバー\nこのクリーチャーが出た時、自分のシールドを１つ見る。それを手札に加えてもよい。ただし、その「S・トリガー」は使えない。そうしたら、自分の山札の上から１枚目をシールド化する。見たシールドを手札に加えなかったら、カードを１枚引く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nこのクリーチャーが攻撃する時、スプラッシュ・クイーン・メクレイド５する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex1-025",
+      "limit": 4,
+      "justDiver": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Peek585",
+          "who": "self",
+          "g1893HappyLucky": true,
+          "g1931LookRequired": true
+        }
+      ],
+      "hyperTap": true,
+      "hyper": {
+        "power": 5500,
+        "g34Attack": [
+          {
+            "op": "Raid767",
+            "race": "スプラッシュ・クイーン",
+            "max": 5
+          }
+        ]
+      },
+      "supportBatch": "phase-1931",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp2-010",
+      "name": "超炎怒 アゲブロム",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "デーモン・コマンド/超化獣",
+      "text": "マッハファイター\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中からコストが異なるクリーチャーを好きな数、手札に加え、残りをマナゾーンに置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nマッハファイター\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中からコストが異なるクリーチャーを好きな数、手札に加え、残りをマナゾーンに置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nT・ブレイカー\nこのクリーチャーが攻撃する時、自分のマナゾーンにあるクリーチャーと同じ名前を持つクリーチャーを１体、自分の手札から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp2-010",
+      "limit": 4,
+      "machFighter": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "rest": "mana",
+          "restTapMulticolor": true,
+          "stages": [
+            {
+              "n": "all",
+              "optional": true,
+              "to": "hand",
+              "filter": {
+                "g228Face": {
+                  "type": "creature"
+                }
+              },
+              "g994DistinctCreatureCosts": true
+            }
+          ]
+        }
+      ],
+      "hyperTap": true,
+      "hyper": {
+        "power": 15000,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "optional": true,
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "g1931ManaCreatureName": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1931",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1930,
-    "checkedAt": "2026-11-28T10:00:34.735Z",
-    "baseCount": 10043,
-    "newEffectCards": 5,
+    "phase": 1931,
+    "checkedAt": "2026-11-28T10:14:27.834Z",
+    "baseCount": 10048,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10048,
+    "totalCount": 10052,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49074/"
+      "https://dm.takaratomy.co.jp/rule/qa/45902/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -358191,6 +358378,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48498/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1930,
+        "checkedAt": "2026-11-28T10:00:34.735Z",
+        "baseCount": 10043,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10048,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49074/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
