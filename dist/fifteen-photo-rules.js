@@ -12,7 +12,12 @@ export function createFifteenPhotoRules(api){
   if(!cardRoles.includes(r)||api.ignored(s,x))return [];
   return cardRoles.flatMap((role,i)=>role===r?[x.g393JCopies?.length?{...x,g393JAbilityInstance:i}:x]:[]);
  });
- const jokerCount=(s,p)=>s.players[p].battle.filter(x=>j(card(x))).length+s.players[p].mana.filter(x=>j(card(x))).length;
+ const countingJokers1982=new WeakMap();
+ function jokerCount(s,p){
+  const counting=countingJokers1982.get(s)||new Set(),nested=counting.has(p);if(!nested){counting.add(p);countingJokers1982.set(s,counting);}
+  try{return s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&j(nested?api.zoneCard(s,p,x,'battle'):effective(x,s))).length+s.players[p].mana.filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,'mana')).some(j)).length;}
+  finally{if(!nested){counting.delete(p);if(!counting.size)countingJokers1982.delete(s);}}
+ }
  const on=(s,p,x,name,more={})=>api.send(s,p,x,'Sequence',{defs:[C(name,more)]});
  const give=(s,t,defs)=>start(s,t,defs),data=(s,t)=>s.players[t.p],unit=(s,t)=>s.players[t.p].battle.find(x=>x.uid===t.uid&&(t.incarnation===undefined||(x.incarnation||0)===t.incarnation));
  const mark=(s,k,x)=>{(s[k]??={})[key(x)]=s.turn;},used=(s,k,x)=>s[k]?.[key(x)]===s.turn;

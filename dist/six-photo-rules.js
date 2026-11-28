@@ -3,7 +3,7 @@ import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablishe
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.5';
-import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.21';
+import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.22';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.1';
 import {policyLook,policyTake} from './champion-zone-policy.js';
 import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.119.0';
@@ -471,6 +471,7 @@ export function createSixPhotoRules(api){
  const physicalVictory1686=x=>[x,...(x.godLinks||[])].some(y=>hasVictoryRarity1686(card({...y,godLinks:null,g1357Copies:null,g393JCopies:null}).name));
  const cJoe1704=x=>card(x).joeDiscount!==undefined;
  function matches(s,p,x,f={}){
+  if(f.g1982DystopiaChoice){const owner=s.players[p];return owner.mana.some(y=>y.uid===x.uid)||owner.battle.some(y=>y.uid===x.uid&&!y.sealed&&!y.faceDown&&exchangeElement753(effective(y,s)));}
   if(f.g1936Text&&!String(card(x).text||'').split('【呪文面】')[0].includes(f.g1936Text))return false;
   if(f.g1928ZoneSerial!==undefined&&(x.zoneSerial||0)!==f.g1928ZoneSerial)return false;
   if(f.g1931ManaCreatureName){
@@ -517,7 +518,7 @@ export function createSixPhotoRules(api){
   if(f.g1236AnyFaceMax!==undefined&&!faces(c).some(face=>cost(face)<=f.g1236AnyFaceMax))return false;
   const exactCost=f.manaCostOffset===undefined?f.g1134AnyFaceCost:s.players[p].mana.length+f.manaCostOffset;
   if(exactCost!==undefined&&!faces(c).some(face=>cost(face)===(exactCost==='∞'?Infinity:exactCost)))return false;
-  if(f.g1697KingMaster&&!hasKingMasterRarity1697(c.name))return false;if(f.g1451Dragheart&&!c.dragheart)return false;if(f.g1428Gr!==undefined&&!!c.gr!==f.g1428Gr)return false;if(f.g1085Psychic!==undefined&&!!c.psychic!==f.g1085Psychic)return false;if(f.g853Soul&&!hasSoul(c,f.g853Soul))return false;if(f.g508EvolutionOrLink&&!evolutionOrLinkedGod(x,c))return false;const faceMax=f.g228Face?.g815ManaCivilCost?manaCivilizationCount(s,p):f.g228Face?.max;return (!f.g784ShieldTrigger||d.trigger||d.triggerPlus||d.superTrigger)&&(!f.g746Bad||!!d.bad)&&(!f.g724ExactRace||exactRaces(d).includes(f.g724ExactRace))&&(!f.g819CreatureNameIncludes||battleNames676(s,x).some(name=>name.includes(f.g819CreatureNameIncludes)))&&(!f.g819AnyFaceRace||faces(c).some(face=>exactRaces(face).includes(f.g819AnyFaceRace)))&&(!f.g670Guardman||d.guardman)&&(!f.g661ShieldGo||d.shieldGo)&&(!f.g614GraveCreatureName||graveCreatureName614(s,p,d))&&(!f.g600OverMana||cost(d)>s.players[p].mana.length)&&(!f.g596EnteredThisTurn||(x.originalEntryTurn??x.entered)===s.turn)&&(!f.g587PowerEnding500||currentPower506(s,x)%1000===500)&&(!f.faceUp||!x.faceDown)&&(!f.g556Neo||!!c.neoEvolution)&&(!f.g539JokerCard||faces(c).some(c=>race(c,'ジョーカーズ')))&&(!f.g415Mugen||faces(c).some(c=>c.mugenCrime>0))&&(!f.g412ExceptName||faces(c).every(face=>String(face.name||'').normalize('NFKC').replace(/\s/g,'')!==f.g412ExceptName.normalize('NFKC').replace(/\s/g,'')))&&(!f.g295Tamaseed||c.type==='seed'||!!c.seedCreature||!!c.natureAce4)&&(!f.g228Face||faces(c).some(face=>face.type===f.g228Face.type&&(!f.g228Face.shieldTrigger||face.trigger||face.triggerPlus||face.superTrigger)&&(!f.g228Face.multicolor||colors(face).length>1)&&(!f.g228Face.color||colors(face).includes(f.g228Face.color))&&(!f.g228Face.exceptColor||!colors(face).includes(f.g228Face.exceptColor))&&(!f.g228Face.colorsAll||f.g228Face.colorsAll.every(color=>colors(face).includes(color)))&&(!f.g228Face.raceAll||f.g228Face.raceAll.every(q=>race(face,q)))&&(!f.g228Face.d2||face.d2Field===true)&&(!f.g228Face.nameAny||f.g228Face.nameAny.some(name=>face.name.includes(name)))&&(f.g228Face.min===undefined||cost(face)>=f.g228Face.min)&&(faceMax===undefined||cost(face)<=faceMax)&&(f.g228Face.minPower===undefined||face.power==='∞'||Number(face.power)>=f.g228Face.minPower)&&(f.g228Face.maxPower===undefined||Number(face.power)<=f.g228Face.maxPower)))&&(!f.g584MonoCard||new Set(faces(c).flatMap(colors)).size<=1)&&(!f.g223Multicolor||new Set(faces(c).flatMap(colors)).size>1)&&(!f.g220NameAny||f.g220NameAny.some(q=>faces(c).some(c=>c.name.includes(q))))&&(!f.g218Colored||colors(d).length>0)&&(!f.g217Colorless||faces(c).some(c=>colors(c).length===0))&&(!f.g217SpellColor||faces(c).some(c=>c.type==='spell'&&colors(c).includes(f.g217SpellColor)))&&(!f.g201Gear||c.type==='gear')&&(!f.g201ExactName||faces(c).some(y=>String(y.name||'').normalize('NFKC').replace(/\s/g,'')===f.g201ExactName.normalize('NFKC').replace(/\s/g,'')))&&(!f.g200Colorless||faces(c).every(c=>colors(c).length===0))&&(!f.anyFaceColor||faces(c).some(c=>colors(c).includes(f.anyFaceColor)))&&(f.anyFaceMinCost===undefined||faces(c).some(c=>cost(c)>=f.anyFaceMinCost))&&(!f.colorsAll||f.colorsAll.every(q=>colors(d).includes(q)))&&(!f.any||f.any.some(q=>matches(s,p,x,q)))&&(!f.seed||c.type==='seed')&&(!f.creature||d.type==='creature')&&(!f.nonCreature||faces(c).every(face=>face.type!=='creature'))&&(!f.nonCreatureElement||!api.isCreature(s,x))&&(!f.element||['creature','seed','gear','field','duelist','aura'].includes(c.type))&&(!f.nonEvolution||!api.isEvolution(x)&&!c.g48HandEvolution)&&(!f.evolution||api.isEvolution(x))&&(!f.blocker||api.matchesEvolution(x,{blocker:true},s))&&(!f.noColor||colors(d).length===0)&&(!f.creatureOrSeed||['creature','seed'].includes(c.type))&&(f.belowCost===undefined||cost(d)<(f.belowCost==='∞'?Infinity:f.belowCost))&&(!f.notRace||!race(d,f.notRace))&&(!f.race||race(d,f.race))&&(!f.raceAny||f.raceAny.some(q=>race(d,q)))&&(!f.name||c.name.includes(f.name))&&(!f.exactId||c.id===f.exactId)&&(!f.exactUid||x.uid===f.exactUid)&&(f.exactCost===undefined||cost(c)===(f.exactCost==='∞'?Infinity:f.exactCost))&&(f.belowPower===undefined||livePower199(s,x,f.g199Power)<(f.belowPower==='∞'?Infinity:f.belowPower))&&(!f.color||colors(d).includes(f.color))&&(!f.notColor||!colors(d).includes(f.notColor))&&(!f.multi||colors(d).length>1)&&(!f.g510NonMulticolor||colors(d).length<=1)&&(!f.anyFaceRace||faces(c).some(c=>race(c,f.anyFaceRace)))&&(!f.spell||faces(c).some(c=>c.type==='spell'))&&(!f.aura||c.type==='aura')&&(!f.twin||!!c.spellFace)&&(f.min===undefined||cost(d)>=f.min)&&(f.max===undefined||cost(d)<=f.max)&&(f.minPower===undefined||livePower199(s,x,f.g199Power)>=f.minPower)&&(f.maxPower===undefined||livePower199(s,x,f.g199Power)<=f.maxPower)&&(!f.untapped||!x.tapped)&&(!f.tapped||x.tapped);}
+  if(f.g1697KingMaster&&!hasKingMasterRarity1697(c.name))return false;if(f.g1451Dragheart&&!c.dragheart)return false;if(f.g1428Gr!==undefined&&!!c.gr!==f.g1428Gr)return false;if(f.g1085Psychic!==undefined&&!!c.psychic!==f.g1085Psychic)return false;if(f.g853Soul&&!hasSoul(c,f.g853Soul))return false;if(f.g508EvolutionOrLink&&!evolutionOrLinkedGod(x,c))return false;const faceMax=f.g228Face?.g815ManaCivilCost?manaCivilizationCount(s,p):f.g228Face?.max;return (!f.g784ShieldTrigger||d.trigger||d.triggerPlus||d.superTrigger)&&(!f.g746Bad||!!d.bad)&&(!f.g724ExactRace||exactRaces(d).includes(f.g724ExactRace))&&(!f.g819CreatureNameIncludes||battleNames676(s,x).some(name=>name.includes(f.g819CreatureNameIncludes)))&&(!f.g819AnyFaceRace||faces(c).some(face=>exactRaces(face).includes(f.g819AnyFaceRace)))&&(!f.g670Guardman||d.guardman)&&(!f.g661ShieldGo||d.shieldGo)&&(!f.g614GraveCreatureName||graveCreatureName614(s,p,d))&&(!f.g600OverMana||cost(d)>s.players[p].mana.length)&&(!f.g596EnteredThisTurn||(x.originalEntryTurn??x.entered)===s.turn)&&(!f.g587PowerEnding500||currentPower506(s,x)%1000===500)&&(!f.faceUp||!x.faceDown)&&(!f.g556Neo||!!c.neoEvolution)&&(!f.g539JokerCard||faces(c).some(c=>race(c,'ジョーカーズ')))&&(!f.g415Mugen||faces(c).some(c=>c.mugenCrime>0))&&(!f.g412ExceptName||faces(c).every(face=>String(face.name||'').normalize('NFKC').replace(/\s/g,'')!==f.g412ExceptName.normalize('NFKC').replace(/\s/g,'')))&&(!f.g295Tamaseed||c.type==='seed'||!!c.seedCreature||!!c.natureAce4)&&(!f.g228Face||faces(c).some(face=>face.type===f.g228Face.type&&(!f.g228Face.shieldTrigger||face.trigger||face.triggerPlus||face.superTrigger)&&(!f.g228Face.multicolor||colors(face).length>1)&&(!f.g228Face.color||colors(face).includes(f.g228Face.color))&&(!f.g228Face.exceptColor||!colors(face).includes(f.g228Face.exceptColor))&&(!f.g228Face.colorsAll||f.g228Face.colorsAll.every(color=>colors(face).includes(color)))&&(!f.g228Face.raceAll||f.g228Face.raceAll.every(q=>race(face,q)))&&(!f.g228Face.d2||face.d2Field===true)&&(!f.g228Face.nameAny||f.g228Face.nameAny.some(name=>face.name.includes(name)))&&(f.g228Face.min===undefined||cost(face)>=f.g228Face.min)&&(faceMax===undefined||cost(face)<=faceMax)&&(f.g228Face.minPower===undefined||face.power==='∞'||Number(face.power)>=f.g228Face.minPower)&&(f.g228Face.maxPower===undefined||Number(face.power)<=f.g228Face.maxPower)))&&(!f.g584MonoCard||new Set(faces(c).flatMap(colors)).size<=1)&&(!f.g223Multicolor||new Set(faces(c).flatMap(colors)).size>1)&&(!f.g220NameAny||f.g220NameAny.some(q=>faces(c).some(c=>c.name.includes(q))))&&(!f.g218Colored||colors(d).length>0)&&(!f.g217Colorless||faces(c).some(c=>colors(c).length===0))&&(!f.g217SpellColor||faces(c).some(c=>c.type==='spell'&&colors(c).includes(f.g217SpellColor)))&&(!f.g201Gear||c.type==='gear')&&(!f.g201ExactName||faces(c).some(y=>String(y.name||'').normalize('NFKC').replace(/\s/g,'')===f.g201ExactName.normalize('NFKC').replace(/\s/g,'')))&&(!f.g200Colorless||faces(c).every(c=>colors(c).length===0))&&(!f.anyFaceColor||faces(c).some(c=>colors(c).includes(f.anyFaceColor)))&&(f.anyFaceMinCost===undefined||faces(c).some(c=>cost(c)>=f.anyFaceMinCost))&&(!f.colorsAll||f.colorsAll.every(q=>colors(d).includes(q)))&&(!f.any||f.any.some(q=>matches(s,p,x,q)))&&(!f.seed||c.type==='seed')&&(!f.creature||d.type==='creature')&&(!f.nonCreature||faces(c).every(face=>face.type!=='creature'))&&(!f.nonCreatureElement||!api.isCreature(s,x))&&(!f.element||exchangeElement753(c))&&(!f.nonEvolution||!api.isEvolution(x)&&!c.g48HandEvolution)&&(!f.evolution||api.isEvolution(x))&&(!f.blocker||api.matchesEvolution(x,{blocker:true},s))&&(!f.noColor||colors(d).length===0)&&(!f.creatureOrSeed||['creature','seed'].includes(c.type))&&(f.belowCost===undefined||cost(d)<(f.belowCost==='∞'?Infinity:f.belowCost))&&(!f.notRace||!race(d,f.notRace))&&(!f.race||race(d,f.race))&&(!f.raceAny||f.raceAny.some(q=>race(d,q)))&&(!f.name||c.name.includes(f.name))&&(!f.exactId||c.id===f.exactId)&&(!f.exactUid||x.uid===f.exactUid)&&(f.exactCost===undefined||cost(c)===(f.exactCost==='∞'?Infinity:f.exactCost))&&(f.belowPower===undefined||livePower199(s,x,f.g199Power)<(f.belowPower==='∞'?Infinity:f.belowPower))&&(!f.color||colors(d).includes(f.color))&&(!f.notColor||!colors(d).includes(f.notColor))&&(!f.multi||colors(d).length>1)&&(!f.g510NonMulticolor||colors(d).length<=1)&&(!f.anyFaceRace||faces(c).some(c=>race(c,f.anyFaceRace)))&&(!f.spell||faces(c).some(c=>c.type==='spell'))&&(!f.aura||c.type==='aura')&&(!f.twin||!!c.spellFace)&&(f.min===undefined||cost(d)>=f.min)&&(f.max===undefined||cost(d)<=f.max)&&(f.minPower===undefined||livePower199(s,x,f.g199Power)>=f.minPower)&&(f.maxPower===undefined||livePower199(s,x,f.g199Power)<=f.maxPower)&&(!f.untapped||!x.tapped)&&(!f.tapped||x.tapped);}
  function panyaCanReturn(s,x){
   const linked=x.godLinks||[];
   const evolution=[x,...linked].some(api.isEvolution);
@@ -572,7 +573,7 @@ export function createSixPhotoRules(api){
   const zones=t.zones||['battle'];
   for(const p of t.anyOwner?[t.p,1-t.p]:[t.owner==='self'?t.p:t.owner??1-t.p]){
    const own=s.players[p],side=t.anyOwner?(p===t.p?'自分の':'相手の'):'';
-   for(const origin of zones.filter(z=>z!=='battle'&&(z!=='hand'||p===t.p)&&(t.g970AfterMove||api.canMoveZone(s,p,z)))){
+   for(const origin of zones.filter(z=>z!=='battle'&&(z!=='hand'||p===t.p)&&(t.g970AfterMove||t.g1982Dystopia||api.canMoveZone(s,p,z)))){
     const prefix=side+({mana:'マナ',grave:'墓地',hand:'手札'}[origin]||'手札')+'：';
     for(const [i,x] of own[origin].entries()){
      if(t.filter&&!matches(s,p,x,t.filter))continue;
@@ -625,7 +626,8 @@ export function createSixPhotoRules(api){
  }
  function moveSelectedCard581(s,t,row,to){
   const {p,x,origin}=row;
-  if(origin==='battle')api.moveBattleCard(s,p,x.uid,to,{destroy:to==='grave'&&!t.g815PutInGrave,controller:t.controller??t.p,
+  if(origin==='battle'&&t.g1982Dystopia)move(s,[{player:p,uid:x.uid,to,destroy:false,controller:t.controller??t.p}]);
+  else if(origin==='battle')api.moveBattleCard(s,p,x.uid,to,{destroy:to==='grave'&&!t.g815PutInGrave,controller:t.controller??t.p,
    ...(t.toOwnerGrave?{destinationOwner:x.cardOwner??p,toOwnerGrave:true}:{}),...(t.toOwnerDeck?{destinationOwner:x.cardOwner??p,toOwnerDeck:true}:{}),...(t.toOwnerHand?{destinationOwner:x.cardOwner??p,toOwnerHand:true}:{})});
   else if(origin==='hand'&&to==='grave')api.discardSelected(s,p,[x.uid],t.source,t.controller??t.p);
   else zoneMove(s,p,origin,x.uid,to,{...t,g183Return:to==='deckTop'});
@@ -1607,7 +1609,7 @@ export function createSixPhotoRules(api){
   if(selected+1>=own.deck.length)return -1000;
   return own.hand.length+selected<4&&(own.mana.length-selected>3||x.tapped)?8:0;
  }
- const exchangeElement753=c=>['creature','seed','field','gear','aura','duelist'].includes(c.type);
+ const exchangeElement753=c=>['creature','seed','field','gear','weapon','aura','duelist','artifact'].includes(c.type)&&!(c.type==='field'&&(c.ritual||c.forbiddenCore||c.startCard?.kind==='zeroryu'));
  function exchangeSource753(s,t){
   const {owner,uid,incarnation}=t.element;
   return s.players[owner].battle.find(x=>x.uid===uid&&(x.incarnation||0)===incarnation&&!x.sealed&&!x.faceDown);
@@ -2702,6 +2704,17 @@ export function createSixPhotoRules(api){
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_Brute1982':{
+  const rows=[...creatures(s,t.p),...creatures(s,1-t.p)].filter(y=>!y.sealed&&!(y.uid===t.uid&&(t.incarnation===undefined||(y.incarnation||0)===t.incarnation)));
+  const options=targetOptions(s,t.p,rows);if(options.length)choice(s,t,'他のクリーチャーを1体破壊しますか？',[...options,skip()]);break;
+ }
+ case'g34_Dystopia1982':put(s,{...t,p:1-t.p,controller:t.controller??t.p,op:'g34_DystopiaChoice1982'});break;
+ case'g34_DystopiaChoice1982':{
+  const options=[];if(own.hand.length>=2)options.push(opt('手札を2枚捨てる','discard',-10));
+  const sacrifice={...t,op:'g34_BattleCardMove579',owner:'self',zones:['battle','mana'],to:'grave',g815PutInGrave:true,g1982Dystopia:true,filter:{g1982DystopiaChoice:true}};
+  if(cardMoveOptions579(s,sacrifice).length)options.push(opt('自分のエレメント1つかマナ1枚を墓地に置く','sacrifice',-12));
+  if(options.length)choice(s,t,'デストピア：手札2枚か、エレメント・マナ1つを選ぶ',options);break;
+ }
  case'g34_ChooseWeaponHost1361':{
   const options=targetOptions(s,t.p,creatures(s,t.p));
   if(options.length)choice(s,t,'ウエポンを装備する自分のクリーチャーを選ぶ',options);
@@ -8403,6 +8416,16 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_Brute1982':{
+  if(!v)break;const owner=s.players.findIndex(q=>q.battle.some(y=>y.uid===v)),y=s.players[owner]?.battle.find(y=>y.uid===v);
+  if(!y||!targetOptions(s,t.p,[y]).length||y.uid===t.uid&&(t.incarnation===undefined||(y.incarnation||0)===t.incarnation))break;
+  const names=battleNames676(s,y),destination=y.cardOwner??owner;
+  put(s,{...t,p:destination,controller:t.controller??t.p,op:'g34_Select',origin:'grave',deploy:true,n:1,optional:false,g960DeathNames:names,filter:{creature:true}});
+  move(s,[{player:owner,uid:y.uid,to:'grave',destroy:true,controller:t.controller??t.p}]);break;
+ }
+ case'g34_DystopiaChoice1982':
+  if(v==='discard'&&own.hand.length>=2)put(s,task('discard',t.p,t.source,{causedBy:t.controller,controller:t.controller,n:2,selfDiscard:false}));
+  else if(v==='sacrifice')put(s,{...t,op:'g34_BattleCardMove579',owner:'self',zones:['battle','mana'],to:'grave',g815PutInGrave:true,g1982Dystopia:true,filter:{g1982DystopiaChoice:true},title:'墓地に置く自分のエレメント1つかマナ1枚を選ぶ'});break;
  case'g34_JupiterDeploy1554':{
   const host=sourceHost474(s,t)?.x;
   if(v&&host&&!host.sealed)api.deployUnder1554(s,t.p,{uid:host.uid,incarnation:host.incarnation||0},v);
