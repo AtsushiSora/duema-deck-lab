@@ -414,7 +414,7 @@ export function createFifteenPhotoRules(api){
   }
  }
  return out;},
- replacementOptions(s,p,c,origin,manaCount=s.players[p].mana.length){const rows=[];if(c.type!=='creature')return rows;for(const x of s.players[1-p].battle){if(api.ignored(s,x))continue;for(const r of roles(effective(x,s))){const to=r==='van'&&/コマンド|ドラゴン/.test(c.race)?'grave':r==='pp'&&cost(c)>manaCount?'mana':r==='zoro'&&s.active===p&&origin!=='extra'?'extra':r==='baby'&&s.active===p&&jokerCount(s,1-p)>=3&&cost(c)>manaCount?'deck':null;if(to)rows.push({source:x.cardId,owner:1-p,to,g35Role:r,g35Uid:x.uid});}}return rows;},
+ replacementOptions(s,p,c,origin,manaCount=s.players[p].mana.length){const rows=[];if(c.type!=='creature'&&!race(c,'ドラゴン'))return rows;for(const x of s.players[1-p].battle){if(api.ignored(s,x))continue;for(const r of roles(effective(x,s))){const to=r==='solemnis'&&race(c,'ドラゴン')?'grave':c.type!=='creature'?null:r==='van'&&/コマンド|ドラゴン/.test(c.race)?'grave':r==='pp'&&cost(c)>manaCount?'mana':r==='zoro'&&s.active===p&&origin!=='extra'?'extra':r==='baby'&&s.active===p&&jokerCount(s,1-p)>=3&&cost(c)>manaCount?'deck':null;if(to)rows.push({source:x.cardId,owner:1-p,to,g35Role:r,g35Uid:x.uid,...(r==='solemnis'?{toOwnerGrave:true}:{})});}}return rows;},
  replaced(s,e,r){if(r.g35Role==='zoro')(s.g35Deferred??=[]).push({
   p:e.p,uid:e.inst.uid,cardId:e.inst.cardId,serial:e.inst.zoneSerial||0,controller:r.owner,source:r.source
  });if(r.g35Role==='baby')move(s,[{player:r.owner,uid:r.g35Uid,to:'deck',destroy:false}]);},
