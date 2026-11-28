@@ -3859,6 +3859,14 @@ export function createSixPhotoRules(api){
   if(!creatures(s,1-t.p).some(x=>!x.sealed&&(race(effective(x,s),'ゴッド')||race(effective(x,s),'フェニックス'))))
    start(s,t,[{op:'OpponentSelect',n:1,to:'grave',filter:{untapped:true}}]);
   break;
+ case'g34_TodaiPeek1947':{
+  const ids=look(s,{...t,n:3,g841DeckPeek:true});
+  if(ids.length)choice(s,{...t,ids,...(api.lookPublic(s,t.p)?{g1660PublicPeek:own.deck.filter(x=>ids.includes(x.uid)).map(x=>({id:x.cardId,label:'公開した山札'}))}:deckPeek841(own,ids))},'見たカードから相手に見せる1枚を選ぶ',ids.map(uid=>{const x=own.deck.find(x=>x.uid===uid);return opt(card(x).name,uid,10,x.cardId);}));
+  break;
+ }
+ case'g34_TodaiChoose1947':
+  choice(s,t,'相手が手札に加える組を選ぶ',[opt('見せた1枚',true,5),opt('見せなかった'+(t.ids.length-1)+'枚',false,10)],1-t.p);
+  break;
  case'g34_CombatCap1946':(s.extLimits??=[]).push({kind:'g4Combat',player:1-t.p,max:t.max,expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});break;
  case'g34_DuplicateSweep1946':{
   const rows=[s.active,1-s.active].flatMap(p=>(t.zone==='battle'?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown):s.players[p].mana.filter(x=>!x.faceDown)).map(x=>{
@@ -8229,6 +8237,9 @@ export function createSixPhotoRules(api){
    const rule=!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g1934ThrowWatch;
    if(rule&&rule.hand===throws[1-owner])queue(s,owner,watcher,rule.defs);
   }
+  if(first!==v)for(const owner of[s.active,1-s.active])if(throws[owner]===1&&throws[1-owner]===2)for(const x of s.players[owner].hand){
+   if(card(x).g1947ScissorsSummon&&!api.handAbilityIgnored(s,x))queue(s,owner,x,[{op:'Execute',origin:'hand',optional:true,filter:{creature:true,exactUid:x.uid}}]);
+  }
   if(first===v){const {g1934First,g1934Controller,...next}=t;put(s,{...next,p});}
   else start(s,{...t,p},(first+1)%3===v?t.winDefs:t.loseDefs);
   break;
@@ -9291,6 +9302,14 @@ export function createSixPhotoRules(api){
   (s.once??={})[onceKey792(t,t)]=s.turn;
   for(const r of t.refs){const y=s.players[r.owner].grave.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial&&(y.incarnation||0)===r.incarnation);if(y)zoneMove(s,r.owner,'grave',y.uid,'hand',t);}
  }break;
+ case'g34_TodaiPeek1947':{
+  const x=own.deck.find(x=>x.uid===v);if(!x)break;
+  api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});
+  const {g585Peek,...next}=t;put(s,{...next,op:'g34_TodaiChoose1947',shown:v,g1660PublicPeek:[{id:x.cardId,label:'公開した1枚'}]});break;
+ }
+ case'g34_TodaiChoose1947':
+  distribute255(s,{...t,ids:[],g255Plans:t.ids.map(uid=>({uid,to:(uid===t.shown)===v?'hand':'grave'})),rest:'grave'});
+  break;
  case'g34_BlankyShield1946':put(s,{...t,op:'g34_BlankyOffer1946',selected:v});break;
  case'g34_BlankyOffer1946':if(v)start(s,t,[{op:'Break497',n:1,selected:hooks.defenderShieldChoice1659(s,1-t.p,{player:t.p})?[]:[t.selected],g747CreatureBreak:true,g913DepartedBreaker:true}]);else start(s,t,[{op:'Draw',n:2}]);break;
  case'g34_Offer':if(v){
