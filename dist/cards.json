@@ -329294,20 +329294,175 @@
       ],
       "supportBatch": "phase-1948",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx22b-106",
+      "name": "S・マネーキ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "サイバー・ウイルス海",
+      "text": "このクリーチャーが相手のクリーチャーとバトルする時、かわりに相手とジャンケンする。負けたプレイヤーは自身のバトルしているクリーチャーを破壊する。\n相手がジャンケンでグーを出した時、カードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-106",
+      "limit": 4,
+      "g1949JankenBattle": true,
+      "g1934ThrowWatch": {
+        "hand": 0,
+        "defs": [
+          {
+            "op": "DrawUpTo",
+            "n": 1
+          }
+        ]
+      },
+      "supportBatch": "phase-1949",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-002",
+      "name": "～啓示ある天騎士～",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4500,
+      "race": "アポロニア・ドラゴン/スチーム・ナイト/フュージョナー",
+      "text": "ブロッカー ブロッカー\nこのクリーチャーが出た時、自分の山札の上から１枚をシールド化してもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n自分のシールドゾーンにあるNEOクリーチャーと進化クリーチャーすべてに「S・トリガー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-002",
+      "limit": 4,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ShieldTop",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g1949EvoShieldTrigger": true,
+      "g404Soul": {
+        "g1949EvoShieldTrigger": true
+      },
+      "supportBatch": "phase-1949",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-004",
+      "name": "～歴史ある王騎士～",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "グランド・デビル/スチーム・ナイト/フュージョナー",
+      "text": "このクリーチャーが出た時、カードを１枚引いてもよい。\nこのクリーチャーが破壊される時、墓地に置くかわりに手札に戻す。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、このクリーチャーの「このクリーチャーが出た時」で始まる能力を１つ使ってもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-004",
+      "limit": 4,
+      "destroyToHand": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DrawUpTo",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "SelfEntryAbility1949"
+        }
+      ],
+      "g404Soul": {
+        "g34Attack": [
+          {
+            "op": "SelfEntryAbility1949"
+          }
+        ]
+      },
+      "supportBatch": "phase-1949",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-039",
+      "name": "カワグーツ＝アグース",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "アビスロイヤル/フュージョナー",
+      "text": "このクリーチャーが出た時、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを−2000する。（パワーが０以下のクリーチャーは破壊される）\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n各ターン、はじめてカードが自分の墓地から離れた時、自分の山札の上から３枚を墓地に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-039",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "power": -2000,
+          "g242PowerMinus": true
+        }
+      ],
+      "g1300FirstGraveLeft": {
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Mill",
+                "n": 3
+              }
+            ]
+          }
+        ]
+      },
+      "g404Soul": {
+        "g1300FirstGraveLeft": {
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Mill",
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "supportBatch": "phase-1949",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1948,
-    "checkedAt": "2026-11-28T12:44:13.252Z",
-    "baseCount": 10107,
+    "phase": 1949,
+    "checkedAt": "2026-11-28T12:59:39.382Z",
+    "baseCount": 10111,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10111,
+    "totalCount": 10115,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39352/",
-      "https://dm.takaratomy.co.jp/rule/qa/31564/",
-      "https://dm.takaratomy.co.jp/rule/qa/39353/"
+      "https://dm.takaratomy.co.jp/rule/qa/46530/",
+      "https://dm.takaratomy.co.jp/rule/qa/46529/",
+      "https://dm.takaratomy.co.jp/rule/qa/43059/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -361054,6 +361209,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40432/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1948,
+        "checkedAt": "2026-11-28T12:44:13.252Z",
+        "baseCount": 10107,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10111,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39352/",
+          "https://dm.takaratomy.co.jp/rule/qa/31564/",
+          "https://dm.takaratomy.co.jp/rule/qa/39353/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

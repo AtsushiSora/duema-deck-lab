@@ -3911,6 +3911,16 @@ export function createSixPhotoRules(api){
   if(opp.shields.some(x=>x.uid===t.selected))choice(s,t,'選ばれたシールドをブレイクさせる？',[opt('ブレイクさせる',true,10),opt('ブレイクさせず、相手は2枚引く',null,5)],1-t.p);
   break;
  case'g34_NextShieldTrigger1945':(s.extLimits??=[]).push({kind:'g1945NextShieldTrigger',player:t.p,expires:'end',who:s.active});break;
+ case'g34_SelfEntryAbility1949':{
+  const host=sourceHost474(s,t);
+  if(!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x))break;
+  const c=card(host.x),text=String(c.text||'').split(/【呪文(?:面|側)】/,1)[0];
+  const literal=text.split('\n').filter(line=>/^このクリーチャーが(?:バトルゾーンに)?出た時/.test(line.normalize('NFKC').replace(/^\s*■?\s*/,''))).length;
+  if(!literal)break;
+  const entries=api.entryAbilities(s,t.p,c.id,{uid:host.x.uid,incarnation:host.x.incarnation||0,source:c.id,literal,lastKnownPower:currentPower506(s,host.x)});
+  if(entries.length)put(s,{...t,op:'g34_TotemChoose1945',groups:[{uid:host.x.uid,cardId:c.id,entries}],selected:[]});
+  break;
+ }
  case'g34_TotemAbilities1945':{
   const groups=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'ミステリー・トーテム')).flatMap(x=>{
    const entries=api.entryAbilities(s,t.p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,lastKnownPower:currentPower506(s,x)});
@@ -10973,6 +10983,8 @@ export function createSixPhotoRules(api){
  destroyStay1193:(s,p)=>(s.extLimits||[]).some(l=>l.kind==='g1193DestroyStay'&&l.player===p&&
   !api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})),
  shieldTrigger(s,p,x,c){
+  if(c.type==='creature'&&(c.evolution||c.neoEvolution)&&s.players[p].battle.some(y=>
+   !y.sealed&&!y.faceDown&&!s.g20LeavingUids?.includes(y.uid)&&api.isCreature(s,y)&&effective(y,s).g1949EvoShieldTrigger))return true;
   if(s.players[p].battle.some(y=>{if(y.sealed||y.faceDown||s.g20LeavingUids?.includes(y.uid)||!api.isCreature(s,y))return false;const r=effective(y,s).g1557ShieldTrigger;return !!r&&(!r.condition||ownCondition(s,p,r.condition,y.uid))&&(!r.creature||c.type==='creature')&&(!r.types||r.types.includes(c.type))&&(!r.blocker||c.blocker)&&(!r.civs||r.civs.some(color=>colors(c).includes(color)))&&(!r.nameIncludes||String(c.name).includes(r.nameIncludes))&&(!r.race||race(c,r.race))&&(r.max===undefined||cost(c)<=r.max);}))return true;
   if(colors(c).includes('光')&&(s.extLimits||[]).some(l=>l.kind==='g1538LightShieldTriggers'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
   if(c.type==='creature'&&colors(c).includes('光')&&s.players[p].battle.some(y=>{

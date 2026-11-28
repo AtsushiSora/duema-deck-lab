@@ -14,6 +14,8 @@ export function createRequested393SuperguardRules(api){
    const opposing=t.rows[1-row].p!==p,originalCard=effective(original,s);
    const giant=opposing&&String(originalCard.race||'').includes('ジャイアント');
    const fire=opposing&&(originalCard.civilizations||String(originalCard.civ||'').split('/')).includes('火');
+   if(opposing&&originalCard.g1949JankenBattle)
+    out.push({row,kind:'janken1949',mandatory:true,...ref(p,original),cardId:original.cardId});
    const replace=originalCard.g1195BattleMove;
    if(replace?.to==='mana'&&(!replace.neo||api.isEvolution(original))&&
     (!replace.condition||api.ownCondition(s,p,replace.condition))&&
@@ -47,6 +49,7 @@ export function createRequested393SuperguardRules(api){
   choice(s,{...t,p},title,[
    ...rows.map(r=>{
     const x=live(s,r),other=live(s,t.rows[1-r.row]);
+    if(r.kind==='janken1949')return opt(card(x).name+'でバトルのかわりにジャンケンする',r,15,r.cardId);
     if(r.kind==='moveBoth')return opt(card(x).name+'でバトルする2体をマナに置く',r,10,r.cardId);
     if(r.kind==='returnOwn')return opt(card(x).name+'を手札に戻す',r,10-api.cost(card(x)),x.cardId);
     const strong=other&&api.power(x,false,s)>api.power(other,false,s);
@@ -59,6 +62,13 @@ export function createRequested393SuperguardRules(api){
   const selected=v&&candidates(s,t,t.p).find(r=>r.row===v.row&&r.uid===v.uid&&r.incarnation===v.incarnation&&r.kind===v.kind);
   if(!selected){put(s,{...t,p:t.rows[0].p,owners:t.owners.slice(1)});return true;}
   const x=live(s,selected);
+  if(selected.kind==='janken1949'){
+   const other=t.rows[1-selected.row];
+   const destroy=r=>({op:'ExactMove',owner:r.p,target:r.uid,targetIncarnation:r.incarnation||0,to:'grave',g1088OwnerMoves:true});
+   put(s,task('g34_Rps1934',t.p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,
+    winDefs:[destroy(other)],loseDefs:[destroy(selected)]}));
+   return true;
+  }
   if(selected.kind==='returnOwn'||selected.kind==='moveBoth'){
    const hand=selected.kind==='returnOwn',to=hand?'hand':'mana';
    const source=live(s,t.rows[selected.row]).cardId;
