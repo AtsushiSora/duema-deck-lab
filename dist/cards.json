@@ -334323,15 +334323,119 @@
       ],
       "supportBatch": "phase-1993",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm20-005",
+      "name": "ビクトリー・アップル",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "ワイルド・ベジーズ",
+      "text": "フォートE：ワイルド・ベジーズ(このクリーチャーをバトルゾーンに出した時、ワイルド・ベジーズを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nクリーチャーを１体、自分の墓地からマナゾーンに置いてもよい。\nフォートE：ドラゴン\nクリーチャーを１体、自分のマナゾーンから手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-005",
+      "limit": 4,
+      "g1994FortE": [
+        {
+          "race": "ワイルド・ベジーズ",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "mana",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        },
+        {
+          "race": "ドラゴン",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1994",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp06-027",
+      "name": "マ・スクメーロ・タンク",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 8000,
+      "race": "グランセクト",
+      "text": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーはタップしてバトルゾーンに置かれ、自分のターンのはじめにアンタップしない。\n自分のマナゾーンにカードを置く時、それがそのターンに自分のマナゾーンに置く最初のカードでなければ、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp06-027",
+      "limit": 4,
+      "breaker": 2,
+      "g295EnterTapped": true,
+      "g40StartNoUntap": true,
+      "g1994SecondManaUntap": true,
+      "supportBatch": "phase-1994",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd11-a09",
+      "name": "ひゃくよウグイス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ジョーカーズ",
+      "text": "このターン、自分がはじめて呪文を唱えた時、自分の山札の上から１枚目をマナゾーンにタップして置いてもよい。\nこのクリーチャーまたは自分の他のクリーチャーがバトルゾーンに出た時、それがこのターン、バトルゾーンに出た自分の１体目のクリーチャーなら、カードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd11-a09",
+      "limit": 4,
+      "g1219FirstEntryDraw": true,
+      "g1994CreatureEntryOnly": true,
+      "g204SpellWatch": {
+        "who": "self",
+        "g965FirstSpell": true,
+        "defs": [
+          {
+            "op": "Ramp",
+            "n": 1,
+            "tapped": true,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-1994",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1993,
-    "checkedAt": "2026-11-28T21:18:18.055Z",
-    "baseCount": 10252,
+    "phase": 1994,
+    "checkedAt": "2026-11-28T21:26:27.551Z",
+    "baseCount": 10255,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10255,
+    "totalCount": 10258,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -366806,6 +366910,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36295/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1993,
+        "checkedAt": "2026-11-28T21:18:18.055Z",
+        "baseCount": 10252,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10255,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -10764,8 +10764,10 @@ export function createSixPhotoRules(api){
  const sourceDefs=(s,t,defs)=>start(s,t,defs);
  function manaBudgetDeploy1655(s,p){return {op:'Select',origin:'extra',n:2,deploy:true,optional:true,g1104PsychicFaces:true,g550CostBudget:s.players[p].mana.length,filter:{g1085Psychic:true,color:'自然'},title:'マナ枚数以下の合計コストになるよう自然のサイキックを2体まで選ぶ'};}
  function secondManaPenalty1654(s,events){
-  for(const {p,ordinal} of events)if(ordinal>=2)for(const source of creatures(s,1-p))
-   if(!source.sealed&&!source.faceDown&&effective(source,s).g1654SecondManaPenalty)send(s,1-p,source,'TakuyaPenalty1654',{affected:p,controller:1-p});
+  for(const {p,ordinal} of events)if(ordinal>=2){
+   for(const source of creatures(s,1-p))if(!source.sealed&&!source.faceDown&&effective(source,s).g1654SecondManaPenalty)send(s,1-p,source,'TakuyaPenalty1654',{affected:p,controller:1-p});
+   for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g1994SecondManaUntap)queue(s,p,source,[{op:'Untap',g191First:true}]);
+  }
  }
  function manaWatch1653(s,events){
   for(const owner of[s.active,1-s.active])for(const source of s.players[owner].battle){
@@ -11872,9 +11874,10 @@ const grave=s.players[p].grave.flatMap(x=>{
    }
    if(!options.ignoreEntry&&(firstCreature||seed&&history.length<2))for(const watcher of own.battle){
     if(watcher.sealed||watcher.faceDown||!card(watcher).g1219FirstEntryDraw||!effective(watcher,s).g1219FirstEntryDraw)continue;
+    if(card(watcher).g1994CreatureEntryOnly&&(options.allEntryMuted||watcher.uid===y.uid&&options.selfMuted))continue;
     if(firstCreature)send(s,p,watcher,'Draw',{n:1,optional:true});
     // The first other Tamaseed may be the second overall if this source entered first.
-    if(seed&&watcher.uid!==y.uid&&history.every(previous=>previous===key(watcher)))
+    if(seed&&!card(watcher).g1994CreatureEntryOnly&&watcher.uid!==y.uid&&history.every(previous=>previous===key(watcher)))
      send(s,p,watcher,'Draw',{n:1,optional:true});
    }
    if(seed&&history.length<2)own.g1219SeedEntries={turn:s.turn,keys:[...history,key(y)]};

@@ -60181,5 +60181,171 @@
         }
       ]
     }
+  },
+  "dm20-005": {
+    "phase": 1994,
+    "faces": [
+      {
+        "name": "ビクトリー・アップル",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "フォートE：ワイルド・ベジーズ(このクリーチャーをバトルゾーンに出した時、ワイルド・ベジーズを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nクリーチャーを１体、自分の墓地からマナゾーンに置いてもよい。\nフォートE：ドラゴン\nクリーチャーを１体、自分のマナゾーンから手札に戻してもよい。",
+        "race": "ワイルド・ベジーズ",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1994FortE": [
+        {
+          "race": "ワイルド・ベジーズ",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "mana",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        },
+        {
+          "race": "ドラゴン",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmx12b-059": {
+    "phase": 1994,
+    "faces": [
+      {
+        "name": "ビクトリー・アップル",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "フォートＥ：ワイルド・ベジーズ（このクリーチャーをバトルゾーンに出した時、ワイルド・ベジーズを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る）\nクリーチャーを１体、自分の墓地からマナゾーンに置いてもよい。\nフォートＥ：ドラゴン\nクリーチャーを１体、自分のマナゾーンから手札に戻してもよい。",
+        "race": "ワイルド・ベジーズ",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1994FortE": [
+        {
+          "race": "ワイルド・ベジーズ",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "mana",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        },
+        {
+          "race": "ドラゴン",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp06-027": {
+    "phase": 1994,
+    "faces": [
+      {
+        "name": "マ・スクメーロ・タンク",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーはタップしてバトルゾーンに置かれ、自分のターンのはじめにアンタップしない。\n自分のマナゾーンにカードを置く時、それがそのターンに自分のマナゾーンに置く最初のカードでなければ、このクリーチャーをアンタップする。",
+        "race": "グランセクト",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g295EnterTapped": true,
+      "g40StartNoUntap": true,
+      "g1994SecondManaUntap": true
+    }
+  },
+  "dmbd11-a09": {
+    "phase": 1994,
+    "faces": [
+      {
+        "name": "ひゃくよウグイス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このターン、自分がはじめて呪文を唱えた時、自分の山札の上から１枚目をマナゾーンにタップして置いてもよい。\nこのクリーチャーまたは自分の他のクリーチャーがバトルゾーンに出た時、それがこのターン、バトルゾーンに出た自分の１体目のクリーチャーなら、カードを１枚引いてもよい。",
+        "race": "ジョーカーズ",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1219FirstEntryDraw": true,
+      "g1994CreatureEntryOnly": true,
+      "g204SpellWatch": {
+        "who": "self",
+        "g965FirstSpell": true,
+        "defs": [
+          {
+            "op": "Ramp",
+            "n": 1,
+            "tapped": true,
+            "optional": true
+          }
+        ]
+      }
+    }
   }
 }
