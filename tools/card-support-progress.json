@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10190,
-  "pendingNames": 1659,
-  "phase": 1971,
+  "supportedNames": 10193,
+  "pendingNames": 1656,
+  "phase": 1972,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -180,7 +180,7 @@
     "タマシード": 18,
     "ドラグハート・フォートレス": 23,
     "禁断クリーチャー": 2,
-    "城": 12,
+    "城": 9,
     "進化クリーチャー（超無限進化）": 3,
     "ドラグハート・ウエポン": 34,
     "進化クリーチャー(進化V)": 7,
@@ -219,7 +219,7 @@
   },
   "reasons": {
     "未対応の能力文": 1218,
-    "複数面・特殊カードタイプまたは情報不足": 363,
+    "複数面・特殊カードタイプまたは情報不足": 360,
     "未対応のG・ゼロ条件": 4,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -604296,17 +604296,226 @@
           "reason": "Before expansion code review corrected DeathCastle to native random:true discard, matching unseen selection rather than victim choice. Initial43/45: two test cases attempted toAttack after already entering attack phase. Replaced this fixture with actual Savak selecting the DeathCastle physical under-card and placing it face up; final47 pass. No runtime failure or same longgroup/fullsuite rerun."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "f119d6a5215188c34aabb10b282f1ffbeb25ae82"
+    },
+    {
+      "phase": 1972,
+      "checkedAt": "2026-11-28T17:09:50.594Z",
+      "baseline": "f119d6a5215188c34aabb10b282f1ffbeb25ae82",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10190,
+      "currentNames": 10193,
+      "remainingNames": 662,
+      "added": [
+        {
+          "id": "dmex15-b036",
+          "name": "地底の秘境 ハムスターランド"
+        },
+        {
+          "id": "dmc63-005",
+          "name": "新月の脈城オリジナル・ハート"
+        },
+        {
+          "id": "dm30-032",
+          "name": "超鯱城"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 1972,
+        "baseline": "f119d6a5215188c34aabb10b282f1ffbeb25ae82",
+        "originalDefinitionsUnchanged": 10190,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10193,
+        "uniqueIds": 10193,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10190,
+        "existingImageReferenceRowsUnchanged": 12969,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-1972": {
+          "name": "official-1972-final",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1972.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.476,
+          "log": "tmp/duema-target-10000/official-1972-final.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-1972-final": {
+          "name": "focused-1972-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1972-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.806,
+          "log": "tmp/duema-target-10000/focused-1972-final.log",
+          "passed": 49,
+          "logSha256": "d4bb239df8a4c026366ea8280502e3282779d857f1a10d4e2c2ffee0f0174095"
+        },
+        "related-1972": {
+          "name": "related-1972",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related1970.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.221,
+          "log": "tmp/duema-target-10000/related-1972.log",
+          "passed": 90,
+          "logSha256": "77fac05909ff5e2b8a30262af21c8852fdc22abee67e110c4143cadf724f92c5"
+        },
+        "check-1972": {
+          "name": "check-1972-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.26,
+          "log": "tmp/duema-target-10000/check-1972-final.log",
+          "passed": 0,
+          "logSha256": "4bf167698657ee76123f13a1f3ef9caccf6ecbf63f95342e042615f01a5b4ae1"
+        },
+        "audit-1972": {
+          "name": "audit-1972",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.046,
+          "log": "tmp/duema-target-10000/audit-1972.log",
+          "passed": 0,
+          "logSha256": "b5464aa4d17df94b2746c21e3d21cc5af7edae12cb4bd1bf4f8b0b8981a962f4"
+        },
+        "invariants-1972": {
+          "name": "invariants-1972",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "1972"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.05,
+          "log": "tmp/duema-target-10000/invariants-1972.log",
+          "passed": 0,
+          "logSha256": "b54daa0954adc7522a938df3c6f6dabae600fca850fbdfbadcb146695b52ce1c"
+        },
+        "related-online-1972": {
+          "name": "related-online-1972",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.614,
+          "log": "tmp/duema-target-10000/related-online-1972.log",
+          "passed": 5,
+          "logSha256": "2f44d89b47f751e50be12cf2163dc11158d2026e753d73fb22e5f3b491528604"
+        },
+        "related-castles-1972": {
+          "name": "related-castles-1972",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1970-effects.test.mjs",
+            "tests/standard1971-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.423,
+          "log": "tmp/duema-target-10000/related-castles-1972.log",
+          "passed": 112,
+          "logSha256": "a727a01af3d59252d729c7d334cf129e877531e15422b2040fce85832d8f0295"
+        }
+      },
+      "totalTestsPassed": 256,
+      "manifest": "tools/support-phase-1972.json",
+      "supported": 10193,
+      "pending": 1656,
+      "engineVersion": "0.602.496",
+      "held": [],
+      "nextCandidates": [
+        "dm31-011",
+        "dmex18-017",
+        "dmc62-007"
+      ],
+      "verificationScope": "Three complete castle cards and all four exact-print images/reprints reviewed. HamsterLand mandatorily ramps per actual own RevolutionArmy entry, separately per source, and grants own RevolutionArmy PowerAttacker3000 plus MachFighter; current effective tribe, opponent entries, nontribal creatures, ignored recipients and shield-source mute tested. NewMoonHeart independently offers one draw per own God entry and on any own creature attack optionally deploys only a hand God whose name includes Shintei, through native deployment/G-link/entry/permission handling; wrong-name Gods and non-Gods excluded. Actual Tokoshie correctly permits hand deployment, Senno prohibits unpaid own-turn deployment, Yadok redirects a larger-than-own-mana God to mana with no entry draw. Multicolor charge remains tapped; two source draws are independent. UltraShachi triggers only on enemy creature attack, then native simultaneous sweep destroys both players' creatures of current power2000 or less, using g199Power so an actual GoldenWings PowerAttacker survives while its ignored copy loses PowerAttacker and dies. Native destruction/attack cancellation, both seats and encrypted-service conservation tested.49 focused,90 related common shield/fortify/discount cases,112 previous-castle cases and5 online pass. Fullsuite/old unresolved unchanged.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-1972-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1972-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.77,
+          "log": "tmp/duema-target-10000/focused-1972-first.log",
+          "reason": "Initial failures: new Heart filter incorrectly used nameIncludes which is not a native Select filter; corrected canonical definition, exact alias, pinned spec, manifest and config to native name:'神帝'. Fixture corrections: dm01-108 is vanilla2000 and has no PowerAttacker; used actual dm01-104 GoldenWings for the combat-power test. Tokoshie applies to nonhand entries and correctly permits Heart hand deployment; replaced erroneous expectation and added actual Senno/Yadok counter cases. Corrected12 subset and final49 pass. First check detected online compatibility fingerprint stale after the own definition correction; regenerated compatibility and final check passes. No fullsuite or old interrupted group rerun."
+        },
+        {
+          "name": "check-1972",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 21.523,
+          "log": "tmp/duema-target-10000/check-1972.log",
+          "reason": "Initial failures: new Heart filter incorrectly used nameIncludes which is not a native Select filter; corrected canonical definition, exact alias, pinned spec, manifest and config to native name:'神帝'. Fixture corrections: dm01-108 is vanilla2000 and has no PowerAttacker; used actual dm01-104 GoldenWings for the combat-power test. Tokoshie applies to nonhand entries and correctly permits Heart hand deployment; replaced erroneous expectation and added actual Senno/Yadok counter cases. Corrected12 subset and final49 pass. First check detected online compatibility fingerprint stale after the own definition correction; regenerated compatibility and final check passes. No fullsuite or old interrupted group rerun."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1971,
-    "nextPhase": 1972,
+    "lastVerifiedPhase": 1972,
+    "nextPhase": 1973,
     "workInProgress": null,
     "nextCandidates": [
-      "dmex15-b036",
-      "dmc63-005",
-      "dm30-032"
+      "dm31-011",
+      "dmex18-017",
+      "dmc62-007"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -605219,11 +605428,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1971,
-      "baseline": "6fec6b129247d8de717d6a8645bc9ce4a8890d01",
-      "supportedNames": 10190,
-      "artifact": "tools/target10000-registration-checkpoint-1971.json",
-      "checkedAt": "2026-11-28T17:02:40.477Z"
+      "phase": 1972,
+      "baseline": "f119d6a5215188c34aabb10b282f1ffbeb25ae82",
+      "supportedNames": 10193,
+      "artifact": "tools/target10000-registration-checkpoint-1972.json",
+      "checkedAt": "2026-11-28T17:09:50.594Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -608342,8 +608551,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10190,
-      "remaining": 665,
+      "currentNames": 10193,
+      "remaining": 662,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -608351,16 +608560,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "6fec6b129247d8de717d6a8645bc9ce4a8890d01",
-      "lastVerifiedCommit": "6fec6b129247d8de717d6a8645bc9ce4a8890d01",
+      "lastVerifiedCodeCommit": "f119d6a5215188c34aabb10b282f1ffbeb25ae82",
+      "lastVerifiedCommit": "f119d6a5215188c34aabb10b282f1ffbeb25ae82",
       "nextCandidates": [
-        "dmex15-b036",
-        "dmc63-005",
-        "dm30-032"
+        "dm31-011",
+        "dmex18-017",
+        "dmc62-007"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1971,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1971.json"
+      "lastPhase": 1972,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1972.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -629883,6 +630092,62 @@
           }
         ],
         "completedManifest": "tools/support-phase-1971.json"
+      },
+      {
+        "phase": 1972,
+        "research": "tmp/duema-target-10000/research-dmex15-b036.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmex15-b036",
+          "dmc63-005",
+          "dm30-032"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmex15-b036",
+            "searchSha256": "e62a5d7e7d506c77e2a30f960a4a71d45311f4f97747f460397733dad581d1a4",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmex15-b036"
+            ],
+            "exactPrints": [
+              "dmex15-b036"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmc63-005",
+            "searchSha256": "d4e375a9cf2fe2dc9af475f655bb4d18d8973883fe48ed2fa465319d838368e0",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dmc63-005",
+              "dmex15-b050"
+            ],
+            "exactPrints": [
+              "dmc63-005",
+              "dmex15-b050"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm30-032",
+            "searchSha256": "ddd7c81c4d8e8dc34732a1c8dac12690e2b0b8341cff838e58924307c2ba6842",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dm26rp1-072",
+              "dm30-032"
+            ],
+            "exactPrints": [
+              "dm30-032"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-1972.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -630269,8 +630534,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10190,
-      "remaining": 665,
+      "currentNames": 10193,
+      "remaining": 662,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -630278,16 +630543,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "6fec6b129247d8de717d6a8645bc9ce4a8890d01",
-      "lastVerifiedCommit": "6fec6b129247d8de717d6a8645bc9ce4a8890d01",
+      "lastVerifiedCodeCommit": "f119d6a5215188c34aabb10b282f1ffbeb25ae82",
+      "lastVerifiedCommit": "f119d6a5215188c34aabb10b282f1ffbeb25ae82",
       "nextCandidates": [
-        "dmex15-b036",
-        "dmc63-005",
-        "dm30-032"
+        "dm31-011",
+        "dmex18-017",
+        "dmc62-007"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1971,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1971.json"
+      "lastPhase": 1972,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1972.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -682194,10 +682459,10 @@
     }
   },
   "registrationStop": {
-    "phase": 1971,
+    "phase": 1972,
     "threshold": 10855,
-    "supportedNames": 10190,
-    "pendingNames": 1659,
+    "supportedNames": 10193,
+    "pendingNames": 1656,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -682206,7 +682471,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-1971.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-1972.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

@@ -56071,5 +56071,174 @@
         "power": 2000
       }
     }
+  },
+  "dmex15-b036": {
+    "phase": 1972,
+    "faces": [
+      {
+        "name": "地底の秘境 ハムスターランド",
+        "typeText": "城",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "城：自分のシールドを１つ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。（「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う）\n自分の革命軍が出た時、自分の山札の上から１枚目をマナゾーンに置く。\n自分の革命軍に「パワーアタッカー+3000」と「マッハファイター」を与える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "castle",
+      "g1968TraditionalCastle": true,
+      "g1972CastleEntry": {
+        "race": "革命軍",
+        "defs": [
+          {
+            "op": "Ramp",
+            "n": 1
+          }
+        ]
+      },
+      "g1972CastleRaceAura": {
+        "race": "革命軍",
+        "attackBonus": 3000,
+        "machFighter": true
+      }
+    }
+  },
+  "dmc63-005": {
+    "phase": 1972,
+    "faces": [
+      {
+        "name": "新月の脈城オリジナル・ハート",
+        "typeText": "城",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n城-自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\n自分のゴッドをバトルゾーンに出した時、カードを１枚引いてもよい。\n自分のクリーチャーが攻撃する時、名前に《神帝》とあるゴッドを１体、自分の手札からバトルゾーンに出してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "castle",
+      "g1968TraditionalCastle": true,
+      "g1972CastleEntry": {
+        "race": "ゴッド",
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "g662ShieldAttack": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "deploy": true,
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ゴッド",
+            "name": "神帝"
+          }
+        }
+      ]
+    }
+  },
+  "dmex15-b050": {
+    "phase": 1972,
+    "faces": [
+      {
+        "name": "新月の脈城オリジナル・ハート",
+        "typeText": "城",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "城：自分のシールドを１つ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。（「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う）\n自分のゴッドが出た時、カードを１枚引いてもよい。\n自分のクリーチャーが攻撃する時、名前に《神帝》とあるゴッドを１体、自分の手札から出してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "castle",
+      "g1968TraditionalCastle": true,
+      "g1972CastleEntry": {
+        "race": "ゴッド",
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "g662ShieldAttack": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "deploy": true,
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ゴッド",
+            "name": "神帝"
+          }
+        }
+      ]
+    }
+  },
+  "dm30-032": {
+    "phase": 1972,
+    "faces": [
+      {
+        "name": "超鯱城",
+        "typeText": "城",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "城-自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\n相手のクリーチャーが攻撃する時、パワー2000以下のクリーチャーをすべて破壊する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "castle",
+      "g1968TraditionalCastle": true,
+      "g1972EnemyAttack": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 2000,
+            "g199Power": true
+          }
+        }
+      ]
+    }
   }
 }
