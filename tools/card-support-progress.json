@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10278,
-  "pendingNames": 1571,
-  "phase": 2000,
+  "supportedNames": 10281,
+  "pendingNames": 1568,
+  "phase": 2001,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 855,
+    "クリーチャー": 852,
     "呪文": 185,
     "G-NEOクリーチャー": 21,
     "デュエルメイト呪文": 8,
@@ -219,7 +219,7 @@
   },
   "reasons": {
     "未対応の能力文": 1149,
-    "複数面・特殊カードタイプまたは情報不足": 346,
+    "複数面・特殊カードタイプまたは情報不足": 343,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
     "複雑な進化条件": 7,
@@ -610230,17 +610230,196 @@
           "reason": "Corrected new fixtures to complete real T3 shield selection before expecting attack-end choices, preserve printed selected-face colored-payment minimum for triple-color Xenon creature vs mono spell, supply an actual optional paid hand candidate, set main phase before quoting a spell-induced discount, accept native SabakiZ explicitly and use actual QQQX(dmrp07-m01)/AquaSurfer(dm05-024) IDs. Public reveal was genuinely blocked by native private-look helper; fixed RevealTopCreatureOrSpell1251 public policy flag and tested existing KingManifest too. Added deckCheck to new Aritha non-use mill branch. Final53 focused,193 related and5 online pass; no old pending item hidden or cleared."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "162dd84d035d6b4e80400e691dd3f0822abbb719"
+    },
+    {
+      "phase": 2001,
+      "checkedAt": "2026-11-28T22:27:29.421Z",
+      "baseline": "162dd84d035d6b4e80400e691dd3f0822abbb719",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10278,
+      "currentNames": 10281,
+      "remainingNames": 574,
+      "added": [
+        {
+          "id": "dmrp08-mh04",
+          "name": "天地命動 バラギアラ / 輪廻暴炎"
+        },
+        {
+          "id": "dmrp08-mh01",
+          "name": "天地命動 バラギアラ / 輪廻暴聖"
+        },
+        {
+          "id": "dmrp08-mh02",
+          "name": "天地命動 バラギアラ / 輪廻暴氷"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2001,
+        "baseline": "162dd84d035d6b4e80400e691dd3f0822abbb719",
+        "originalDefinitionsUnchanged": 10278,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10281,
+        "uniqueIds": 10281,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10278,
+        "existingImageReferenceRowsUnchanged": 13111,
+        "officialPrintsReviewed": 7,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2001": {
+          "name": "official-2001",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2001.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.904,
+          "log": "tmp/duema-target-10000/official-2001.log",
+          "passed": 0,
+          "logSha256": "dee30b240bfdb6cf62bc73d37a94eb6ff294090cad529caf2fad39d6cb257e27"
+        },
+        "focused-2001-final": {
+          "name": "focused-2001-third",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2001-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.724,
+          "log": "tmp/duema-target-10000/focused-2001-third.log",
+          "passed": 57,
+          "logSha256": "b0617e02d3240c98d126c8f3841e1022593a84d7255425505287d3483817e94e"
+        },
+        "related-2001": {
+          "name": "related-2001",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2001.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.922,
+          "log": "tmp/duema-target-10000/related-2001.log",
+          "passed": 133,
+          "logSha256": "f4595bbd08118e51a024e4daf5002ef314fd8a8b3486d0eee3eb54e8f92c129c"
+        },
+        "check-2001": {
+          "name": "check-2001",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.109,
+          "log": "tmp/duema-target-10000/check-2001.log",
+          "passed": 0,
+          "logSha256": "b75e44ac97211d318852f6ba26dda888ab29258618d92966c0d7b4e91496ef08"
+        },
+        "audit-2001": {
+          "name": "audit-2001",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.731,
+          "log": "tmp/duema-target-10000/audit-2001.log",
+          "passed": 0,
+          "logSha256": "c48a8bab65d679232a17659c86f3c0f148fd6591ae3b5628ad433d52b08ca922"
+        },
+        "invariants-2001": {
+          "name": "invariants-2001",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2001"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.295,
+          "log": "tmp/duema-target-10000/invariants-2001.log",
+          "passed": 0,
+          "logSha256": "8cdc449e59e78c335f3df4f8fa38d2575f3354e82084a182b7c58d5cc8b9e811"
+        }
+      },
+      "totalTestsPassed": 190,
+      "manifest": "tools/support-phase-2001.json",
+      "supported": 10281,
+      "pending": 1568,
+      "engineVersion": "0.602.525",
+      "held": [],
+      "nextCandidates": [
+        "dm23ex1-045",
+        "dm25ex4-054",
+        "dm22ex1-014"
+      ],
+      "verificationScope": "Three complete Baraghiara Twinpacts with seven exact official original/reprint images reviewed. Native9-cost summons untap all own mana and retain17000/T3; unpaid non-summon entries do not untap. Paid Rinne casts remain in battle, use the selected spell face cost, and ramp once per named allied Baraghiara including ability-ignored bodies but excluding genuinely sealed bodies. Small spell ignored by Genmu still counts as cast and triggers the unignored9-cost source Rinne ramp. Fire spell mandatory own haste untilend then optional simultaneous enemy destruction with current-power total<=3000; empty alliedfield still permits enemy destruction. Light spell lets opponent choose two untapped creatures (as many as exist), even on actual ST, then obligatorily draws1. Water spell privately looks at3, obligatorily takes exactly2 and puts remaining1 to bottom preserving otherlibrary order. All four linked official rulings reproduced literally with the required verified cards from phase2000 and actual Woz interrogation.57 focused and133 related regressions pass, including six encrypted full-service cases and saved choices.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2001-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2001-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.236,
+          "log": "tmp/duema-target-10000/focused-2001-first.log",
+          "reason": "First fixtures expected generic Look rather than native LookPick, reused already-chosen Look UID, and measured a draw after an empty enemyfield had already resolved it; corrected the native choice name, remaining UID selection and precast hand baseline. A named ignore of the shared creature-face name correctly disabled both Baraghiara variants, so isolated the other body using the valid native g35Ignored turn state. Replaced an unsupported log-type assumption with actual spell counter/physical state evidence. Final57 focused pass; data-only definitions use existing common rules and no runtime implementation defect was hidden."
+        },
+        {
+          "name": "focused-2001-second",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2001-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.649,
+          "log": "tmp/duema-target-10000/focused-2001-second.log",
+          "reason": "First fixtures expected generic Look rather than native LookPick, reused already-chosen Look UID, and measured a draw after an empty enemyfield had already resolved it; corrected the native choice name, remaining UID selection and precast hand baseline. A named ignore of the shared creature-face name correctly disabled both Baraghiara variants, so isolated the other body using the valid native g35Ignored turn state. Replaced an unsupported log-type assumption with actual spell counter/physical state evidence. Final57 focused pass; data-only definitions use existing common rules and no runtime implementation defect was hidden."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2000,
-    "nextPhase": 2001,
+    "lastVerifiedPhase": 2001,
+    "nextPhase": 2002,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp08-mh04",
-      "dmrp08-mh01",
-      "dmrp08-mh02"
+      "dm23ex1-045",
+      "dm25ex4-054",
+      "dm22ex1-014"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -611153,11 +611332,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2000,
-      "baseline": "20eda091479dedac11b0839bdc7caad7646d043b",
-      "supportedNames": 10278,
-      "artifact": "tools/target10000-registration-checkpoint-2000.json",
-      "checkedAt": "2026-11-28T22:18:54.060Z"
+      "phase": 2001,
+      "baseline": "162dd84d035d6b4e80400e691dd3f0822abbb719",
+      "supportedNames": 10281,
+      "artifact": "tools/target10000-registration-checkpoint-2001.json",
+      "checkedAt": "2026-11-28T22:27:29.421Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -614276,8 +614455,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10278,
-      "remaining": 577,
+      "currentNames": 10281,
+      "remaining": 574,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -614285,16 +614464,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "20eda091479dedac11b0839bdc7caad7646d043b",
-      "lastVerifiedCommit": "20eda091479dedac11b0839bdc7caad7646d043b",
+      "lastVerifiedCodeCommit": "162dd84d035d6b4e80400e691dd3f0822abbb719",
+      "lastVerifiedCommit": "162dd84d035d6b4e80400e691dd3f0822abbb719",
       "nextCandidates": [
-        "dmrp08-mh04",
-        "dmrp08-mh01",
-        "dmrp08-mh02"
+        "dm23ex1-045",
+        "dm25ex4-054",
+        "dm22ex1-014"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2000,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2000.json"
+      "lastPhase": 2001,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2001.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -637763,6 +637942,120 @@
           }
         ],
         "completedManifest": "tools/support-phase-2000.json"
+      },
+      {
+        "phase": 2001,
+        "research": "tmp/duema-target-10000/research-batch2001.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmrp08-mh04",
+          "dmrp08-mh01",
+          "dmrp08-mh02"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmrp08-mh04",
+            "searchSha256": "87a9d47a8b22af7156e286b2cb4af3729d0096e5fb82675017617df95de80f05",
+            "totalResults": 20,
+            "allSearchIds": [
+              "dmrp20-s06",
+              "dmrp21-S7",
+              "dmrp21-7A",
+              "dmrp21-9B",
+              "dmrp08-mh05",
+              "dmrp21-TR2",
+              "dmrp08-mh03",
+              "dmrp08-mh02",
+              "dm23ex2-003",
+              "dmrp08-mh04",
+              "dmex08-258",
+              "dm22rp2-SP2",
+              "dm22rp2x-SP2",
+              "dmrp08-mh01",
+              "dm26rp3-SEC012",
+              "dm26rp3-S011",
+              "dm25ex1-030",
+              "dm23bd5-026",
+              "dm23bd6-027",
+              "dmbd08-a-001"
+            ],
+            "exactPrints": [
+              "dmrp08-mh04",
+              "dmex08-258"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmrp08-mh01",
+            "searchSha256": "87a9d47a8b22af7156e286b2cb4af3729d0096e5fb82675017617df95de80f05",
+            "totalResults": 20,
+            "allSearchIds": [
+              "dmrp20-s06",
+              "dmrp21-S7",
+              "dmrp21-7A",
+              "dmrp21-9B",
+              "dmrp08-mh05",
+              "dmrp21-TR2",
+              "dmrp08-mh03",
+              "dmrp08-mh02",
+              "dm23ex2-003",
+              "dmrp08-mh04",
+              "dmex08-258",
+              "dm22rp2-SP2",
+              "dm22rp2x-SP2",
+              "dmrp08-mh01",
+              "dm26rp3-SEC012",
+              "dm26rp3-S011",
+              "dm25ex1-030",
+              "dm23bd5-026",
+              "dm23bd6-027",
+              "dmbd08-a-001"
+            ],
+            "exactPrints": [
+              "dmrp08-mh01",
+              "dm22rp2-SP2",
+              "dm22rp2x-SP2"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmrp08-mh02",
+            "searchSha256": "87a9d47a8b22af7156e286b2cb4af3729d0096e5fb82675017617df95de80f05",
+            "totalResults": 20,
+            "allSearchIds": [
+              "dmrp20-s06",
+              "dmrp21-S7",
+              "dmrp21-7A",
+              "dmrp21-9B",
+              "dmrp08-mh05",
+              "dmrp21-TR2",
+              "dmrp08-mh03",
+              "dmrp08-mh02",
+              "dm23ex2-003",
+              "dmrp08-mh04",
+              "dmex08-258",
+              "dm22rp2-SP2",
+              "dm22rp2x-SP2",
+              "dmrp08-mh01",
+              "dm26rp3-SEC012",
+              "dm26rp3-S011",
+              "dm25ex1-030",
+              "dm23bd5-026",
+              "dm23bd6-027",
+              "dmbd08-a-001"
+            ],
+            "exactPrints": [
+              "dmrp08-mh02",
+              "dm23ex2-003"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2001.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -638149,8 +638442,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10278,
-      "remaining": 577,
+      "currentNames": 10281,
+      "remaining": 574,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -638158,16 +638451,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "20eda091479dedac11b0839bdc7caad7646d043b",
-      "lastVerifiedCommit": "20eda091479dedac11b0839bdc7caad7646d043b",
+      "lastVerifiedCodeCommit": "162dd84d035d6b4e80400e691dd3f0822abbb719",
+      "lastVerifiedCommit": "162dd84d035d6b4e80400e691dd3f0822abbb719",
       "nextCandidates": [
-        "dmrp08-mh04",
-        "dmrp08-mh01",
-        "dmrp08-mh02"
+        "dm23ex1-045",
+        "dm25ex4-054",
+        "dm22ex1-014"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2000,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2000.json"
+      "lastPhase": 2001,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2001.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -690074,10 +690367,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2000,
+    "phase": 2001,
     "threshold": 10855,
-    "supportedNames": 10278,
-    "pendingNames": 1571,
+    "supportedNames": 10281,
+    "pendingNames": 1568,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -690086,7 +690379,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2000.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2001.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
