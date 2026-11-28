@@ -57119,5 +57119,153 @@
         }
       ]
     }
+  },
+  "dmx11-027": {
+    "phase": 1980,
+    "faces": [
+      {
+        "name": "結納の堕天 ノシーレ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカー\nこのクリーチャーは攻撃することができない。\nターンの終わりに、このクリーチャーが自分の墓地にあり、そのターン中に闇のコマンドが自分のシールドゾーンから墓地に置かれていた場合、このクリーチャーをバトルゾーンに出してもよい。",
+        "race": "エンジェル・コマンド/アンノイズ",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noAttack": true,
+      "g1980GraveEnd": true
+    }
+  },
+  "dmx11-025": {
+    "phase": 1980,
+    "faces": [
+      {
+        "name": "乾杯の堕天カリイサビラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ターンの終わりに、そのターン、自分のシールドが墓地に置かれていた場合、自分の墓地から闇のコマンドを１体新しいシールドとして、自分のシールドゾーンに裏向きにして加えてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "エンジェル・コマンド/アンノイズ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g474AnyEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1980ShieldGrave": true
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "shields",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "闇",
+                "race": "コマンド"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmd08-020": {
+    "phase": 1980,
+    "faces": [
+      {
+        "name": "乾杯の堕天カリイサビラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ターンの終わりに、そのターン、自分のシールドが墓地に置かれていた場合、自分の墓地から闇のコマンドを１体新しいシールドとして、自分のシールドゾーンに裏向きにして加えてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "エンジェル・コマンド/アンノイズ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g474AnyEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1980ShieldGrave": true
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "shields",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "闇",
+                "race": "コマンド"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp15-021": {
+    "phase": 1980,
+    "faces": [
+      {
+        "name": "命の灯を枯らすカタナ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分の光または闇のクリーチャーが破壊された時、それがこのターン破壊された自分の１体目のクリーチャーなら、自分のシールドを１つ墓地に置いてもよい。そうしたら、そのクリーチャーを墓地からバトルゾーンに出す。",
+        "race": "エンジェル・コマンド/デーモン・コマンド/月光王国",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g303DeathWatch": {
+        "self": true,
+        "selfFilter": true,
+        "colorsAny": [
+          "光",
+          "闇"
+        ],
+        "g1980Katana": true,
+        "defs": [
+          {
+            "op": "Katana1980"
+          }
+        ]
+      }
+    }
   }
 }

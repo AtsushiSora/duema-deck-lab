@@ -1,0 +1,408 @@
+{
+  "phase": 1980,
+  "checkedAt": "2026-11-28T18:39:12.998Z",
+  "baseline": "6e9fca493a717048eb35bfccb6ce515a156a8be8",
+  "baseCount": 10212,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36667/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36668/",
+    "https://dm.takaratomy.co.jp/rule/qa/34216/",
+    "https://dm.takaratomy.co.jp/rule/qa/34217/",
+    "https://dm.takaratomy.co.jp/rule/qa/34218/"
+  ],
+  "cards": [
+    {
+      "id": "dmx11-027",
+      "name": "結納の堕天 ノシーレ",
+      "canonicalId": "dmx11-027",
+      "printId": "dmx11-027",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-027",
+      "faces": [
+        {
+          "name": "結納の堕天 ノシーレ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "ブロッカー\nこのクリーチャーは攻撃することができない。\nターンの終わりに、このクリーチャーが自分の墓地にあり、そのターン中に闇のコマンドが自分のシールドゾーンから墓地に置かれていた場合、このクリーチャーをバトルゾーンに出してもよい。",
+          "race": "エンジェル・コマンド/アンノイズ",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "noAttack": true,
+        "g1980GraveEnd": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx11-027.jpg",
+      "imageSha256": "c08e2fb1e724b49e70867a066a9a40e49acf147f5acc10a1d5a42ccc439e72c5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx11-027-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx11-027"
+        ],
+        "allSearchIds": [
+          "dmx11-027"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T18:39:12.998Z",
+        "sha256": "d9998f2fcae0cc9a5fc7c8d64d54f956daf6c13938daef98305c203fed29fb9c",
+        "facesMatched": true,
+        "imageSha256": "c08e2fb1e724b49e70867a066a9a40e49acf147f5acc10a1d5a42ccc439e72c5"
+      }
+    },
+    {
+      "id": "dmx11-025",
+      "name": "乾杯の堕天カリイサビラ",
+      "canonicalId": "dmx11-025",
+      "printId": "dmx11-025",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-025",
+      "faces": [
+        {
+          "name": "乾杯の堕天カリイサビラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "ターンの終わりに、そのターン、自分のシールドが墓地に置かれていた場合、自分の墓地から闇のコマンドを１体新しいシールドとして、自分のシールドゾーンに裏向きにして加えてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "エンジェル・コマンド/アンノイズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g474AnyEnd": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1980ShieldGrave": true
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "to": "shields",
+                "n": 1,
+                "optional": true,
+                "filter": {
+                  "creature": true,
+                  "color": "闇",
+                  "race": "コマンド"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx11-025.jpg",
+      "imageSha256": "d595ca072656de8f161f610d92ac517b0235a39eead25e52a90fe1f2354c1676",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx11-025-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx11-025",
+          "dmd08-020"
+        ],
+        "allSearchIds": [
+          "dmx11-025",
+          "dmd08-020"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T18:39:12.998Z",
+        "sha256": "a27a8aef9e8529f29c2830aaac470f30d6255ffa5dc1c2ce2f10f63b2d4b9dc1",
+        "facesMatched": true,
+        "imageSha256": "d595ca072656de8f161f610d92ac517b0235a39eead25e52a90fe1f2354c1676"
+      }
+    },
+    {
+      "id": "dmrp15-021",
+      "name": "命の灯を枯らすカタナ",
+      "canonicalId": "dmrp15-021",
+      "printId": "dmrp15-021",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-021",
+      "faces": [
+        {
+          "name": "命の灯を枯らすカタナ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分の光または闇のクリーチャーが破壊された時、それがこのターン破壊された自分の１体目のクリーチャーなら、自分のシールドを１つ墓地に置いてもよい。そうしたら、そのクリーチャーを墓地からバトルゾーンに出す。",
+          "race": "エンジェル・コマンド/デーモン・コマンド/月光王国",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g303DeathWatch": {
+          "self": true,
+          "selfFilter": true,
+          "colorsAny": [
+            "光",
+            "闇"
+          ],
+          "g1980Katana": true,
+          "defs": [
+            {
+              "op": "Katana1980"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp15-021.jpg",
+      "imageSha256": "b214e8bb2b3a32b563e09279d04466edb52ffb4286a8c280145dc3679d48a1b1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp15-021-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp15-021"
+        ],
+        "allSearchIds": [
+          "dmrp15-021"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T18:39:12.998Z",
+        "sha256": "6a7b3648a22c07d41b01ba43be9c36d4240d581af3e6aed6cc25e5e2cd349522",
+        "facesMatched": true,
+        "imageSha256": "b214e8bb2b3a32b563e09279d04466edb52ffb4286a8c280145dc3679d48a1b1"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmd08-020",
+      "name": "乾杯の堕天カリイサビラ",
+      "canonicalId": "dmx11-025",
+      "printId": "dmd08-020",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd08-020",
+      "faces": [
+        {
+          "name": "乾杯の堕天カリイサビラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "ターンの終わりに、そのターン、自分のシールドが墓地に置かれていた場合、自分の墓地から闇のコマンドを１体新しいシールドとして、自分のシールドゾーンに裏向きにして加えてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "エンジェル・コマンド/アンノイズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g474AnyEnd": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1980ShieldGrave": true
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "to": "shields",
+                "n": 1,
+                "optional": true,
+                "filter": {
+                  "creature": true,
+                  "color": "闇",
+                  "race": "コマンド"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmd08-020.jpg",
+      "imageSha256": "449bc58782c645e2a02fba4cb05f012fcd06d686e68243004016f201e5811662",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmd08-020-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx11-025",
+          "dmd08-020"
+        ],
+        "allSearchIds": [
+          "dmx11-025",
+          "dmd08-020"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T18:39:12.998Z",
+        "sha256": "d91331570f9c6182978bceca77186107894494ee43b11d9b7990ea60bf974e86",
+        "facesMatched": true,
+        "imageSha256": "449bc58782c645e2a02fba4cb05f012fcd06d686e68243004016f201e5811662"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36667/",
+      "sha256": "59fd4d4a6fb4f785d87e82270e9b866732a2e70fb3691e0724f238aebc2e456c",
+      "checkedAt": "2026-11-28T18:39:12.998Z",
+      "reproduced": true,
+      "tests": "tests/standard1980-effects.test.mjs",
+      "reproduction": "Actual own shield Katana (DarkCommand) goes to grave, is then returned to hand by a native effect before end. The historical condition persists through encrypted restore and Noshile still optionally enters from grave at end, both seats.",
+      "result": "Actual own shield Katana (DarkCommand) goes to grave, is then returned to hand by a native effect before end. The historical condition persists through encrypted restore and Noshile still optionally enters from grave at end, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36668/",
+      "sha256": "cccee0424a5163a2c943c427eca22714bcc769bcc82f45f807b3d2a5587bb16f",
+      "checkedAt": "2026-11-28T18:39:12.998Z",
+      "reproduced": true,
+      "tests": "tests/standard1980-effects.test.mjs",
+      "reproduction": "Noshile itself is the DarkCommand physically moved from an own shield to grave, and its own end-step grave ability optionally returns that same physical card, both seats.",
+      "result": "Noshile itself is the DarkCommand physically moved from an own shield to grave, and its own end-step grave ability optionally returns that same physical card, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/34216/",
+      "sha256": "af75522f343c8081d2ee7287bc1317da781354a2f01e70624790ac60b6ca3612",
+      "checkedAt": "2026-11-28T18:39:12.998Z",
+      "reproduced": true,
+      "tests": "tests/standard1980-effects.test.mjs",
+      "reproduction": "Katana is that player's first destroyed creature. Its departing-source self watch offers one shield payment and returns that exact Katana, both seats with encrypted restore.",
+      "result": "Katana is that player's first destroyed creature. Its departing-source self watch offers one shield payment and returns that exact Katana, both seats with encrypted restore."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/34217/",
+      "sha256": "ecdf29e42a2e296bf211bce07d542d2b863784ab7a003bf94c2363b94e29a717",
+      "checkedAt": "2026-11-28T18:39:12.998Z",
+      "reproduced": true,
+      "tests": "tests/standard1980-effects.test.mjs",
+      "reproduction": "Another Dark creature and Katana are simultaneously selected for native destruction, deliberately processing the other card first. Only Katana itself can be returned by its departing source's ability, both seats; the other creature stays in grave.",
+      "result": "Another Dark creature and Katana are simultaneously selected for native destruction, deliberately processing the other card first. Only Katana itself can be returned by its departing source's ability, both seats; the other creature stays in grave."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/34218/",
+      "sha256": "f7607921bc98384a1fdd3f66659ee29a27312b7e97c78456c77c616a3c8e04bd",
+      "checkedAt": "2026-11-28T18:39:12.998Z",
+      "reproduced": true,
+      "tests": "tests/standard1980-effects.test.mjs",
+      "reproduction": "Three other Dark creatures are simultaneously destroyed while Katana survives. All three physical UIDs are offered in one choice; separate tests choose each of first/second/third. Exactly one selected creature revives and exactly one shield is paid; two others remain in grave, both seats and restored decisions.",
+      "result": "Three other Dark creatures are simultaneously destroyed while Katana survives. All three physical UIDs are offered in one choice; separate tests choose each of first/second/third. Exactly one selected creature revives and exactly one shield is paid; two others remain in grave, both seats and restored decisions."
+    }
+  ],
+  "held": [],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T18:39:12.998Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmx11-027": 4,
+      "dmx11-025": 4,
+      "dmrp15-021": 4,
+      "dmd08-020": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmx11-027",
+      "searchSha256": "fb4bb0cd86c6547d423bf99e7fc871b7bbb0a5593edd5167d1bbf7579e8d4a8b",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmx11-027"
+      ],
+      "exactPrints": [
+        "dmx11-027"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmx11-025",
+      "searchSha256": "e99baf60d0f14c60ec5cdc6ef8f7983f01f1d386062be7e28f14059d2229c323",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dmx11-025",
+        "dmd08-020"
+      ],
+      "exactPrints": [
+        "dmx11-025",
+        "dmd08-020"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmrp15-021",
+      "searchSha256": "e50f7754abecf19642188b1b99aad5fde0d551e5c1717039ef543fc300c9cd2c",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmrp15-021"
+      ],
+      "exactPrints": [
+        "dmrp15-021"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Three complete creatures and four exact print images visually reviewed. A scoped shield-to-grave turn history uses existing native per-action zone provenance at committed grave arrival, records the actual shield owner, retains DarkCommand qualification after the card moves away, and survives encrypted JSON restore. Native pending castle falls explicitly retain shield origin when finally committed after restored S-trigger choices; merely returning a real shield to hand is not itself grave movement. Noshile's optional self grave revival is collected at either player's end only when an actual own-shield DarkCommand went to grave that turn, including Noshile itself; exact grave visit, noAttack/blocker and native entry/grave locks maintained. Kary reuses any-end conditional Select of one optional own grave DarkCommand creature to a new facedown shield, without counting opponent shields, other origins or old turns; source ignore uses existing native suppression. Katana's active death watch keeps per-batch actual destroyed Light/Dark creature references only if that player had no previous destroyed creature this turn. Each source queues a single choice across the simultaneous candidates, not one revival per creature or an arbitrary first physical processing order. A source that departs with the batch can observe only itself under existing603.5d behavior. Shield payment is optional; its native attempted-move follow-up reuses exact UID/zoneSerial SelfGraveRevive with native evolution-base selection. No payment without shields; wrong-color first deaths still consume the first occurrence; opponent deaths do not; actual destruction-to-mana is not a death; ignored sources do not trigger; two sources cannot duplicate one physical card. All5 official rulings reproduced in both seats, encrypted service and decision restoration preserve IDs/schema1. Prior pending/fullsuite retained.",
+    "resolvedAttempts": "The first focused run used a nonexistent fixture operation SelfDiscard for a negative hand-origin case. Replaced with the existing native Discard owner:self selection; production behavior was unchanged for that fixture. Final focused run passes, including extra evolution, multicard shield, source ignore and independent watcher tests. No old fullsuite or interrupted longgroup rerun.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/36667/",
+        "reproduction": "Actual own shield Katana (DarkCommand) goes to grave, is then returned to hand by a native effect before end. The historical condition persists through encrypted restore and Noshile still optionally enters from grave at end, both seats."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/36668/",
+        "reproduction": "Noshile itself is the DarkCommand physically moved from an own shield to grave, and its own end-step grave ability optionally returns that same physical card, both seats."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/34216/",
+        "reproduction": "Katana is that player's first destroyed creature. Its departing-source self watch offers one shield payment and returns that exact Katana, both seats with encrypted restore."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/34217/",
+        "reproduction": "Another Dark creature and Katana are simultaneously selected for native destruction, deliberately processing the other card first. Only Katana itself can be returned by its departing source's ability, both seats; the other creature stays in grave."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/34218/",
+        "reproduction": "Three other Dark creatures are simultaneously destroyed while Katana survives. All three physical UIDs are offered in one choice; separate tests choose each of first/second/third. Exactly one selected creature revives and exactly one shield is paid; two others remain in grave, both seats and restored decisions."
+      }
+    ],
+    "held": [],
+    "nextCandidates": [
+      "dmex15-b028",
+      "dm26rp1-006",
+      "dmr12-s05",
+      "dmr09-025",
+      "dm22rp1-024"
+    ]
+  }
+}

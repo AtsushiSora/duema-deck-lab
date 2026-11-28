@@ -765,6 +765,7 @@ export function createSixPhotoRules(api){
    finally{yagyuConditionReading1899.delete(s);}
   }
   if(f.g1823FireEntries!==undefined)return s.players[p].g1823FireEntries?.turn===s.turn&&s.players[p].g1823FireEntries.n>=f.g1823FireEntries;
+  if(f.g1980ShieldGrave)return s.g1980ShieldGrave?.turn===s.turn&&!!s.g1980ShieldGrave.any[p];
   if(f.g1733DestroyedRace)return s.g393DDestroyed?.turn===s.turn&&!!s.g393DDestroyed.racesByPlayer?.[p]?.some(r=>r.includes(f.g1733DestroyedRace));
   if(f.g1731OpponentAttacking)return !!s.attack&&s.players[1-p].battle.some(x=>x.uid===s.attack.attacker&&!x.sealed&&api.isCreature(s,x));
   if(f.g1629OwnTurn)return s.active===p;
@@ -6823,6 +6824,10 @@ export function createSixPhotoRules(api){
   choice(s,{...t,...deckPeek841(own,ids),target:top.uid},'山札の上のカードをコストを支払って使う？',[...options,skip()]);
   break;
  }
+ case'g34_Katana1980':{
+  const refs=t.refs||[];if(refs.length>1)choice(s,t,'1体目として扱う破壊されたクリーチャーを選ぶ',refs.map(r=>opt(card(r.cardId).name,r.uid,10,r.cardId)));
+  else if(refs.length)start(s,t,[{op:'ShieldGrave',optional:true,then:[{op:'SelfGraveRevive644',uid:refs[0].uid,serial:refs[0].serial,g1069AllowEvolution:true}]}]);break;
+ }
  case'g34_Virginia1979':{
   if(api.canMoveZone(s,t.p,'grave'))choice(s,t,'手札に戻す自分の墓地のクリーチャーを1体選ぶ',own.grave.filter(x=>matches(s,t.p,x,{creature:true})).map(x=>opt(card(x).name,x.uid,10,x.cardId)));break;
  }
@@ -10101,6 +10106,7 @@ export function createSixPhotoRules(api){
   const row=mysteryCastles1978(s).find(r=>r.p===v.p&&r.x.uid===v.uid);
   if(row){const x=api.removeShieldCard(s,row.p,v.uid)||api.remove(s.players[row.p].g34Holding||[],v.uid);if(x){clear(x,'hand');api.addZone(s,x.cardOwner??row.p,'hand',x);}}
  }break;
+ case'g34_Katana1980':if(v){const r=t.refs.find(r=>r.uid===v);if(r)start(s,t,[{op:'ShieldGrave',optional:true,then:[{op:'SelfGraveRevive644',uid:r.uid,serial:r.serial,g1069AllowEvolution:true}]}]);}break;
  case'g34_Virginia1979':if(v){
   const y=own.grave.find(x=>x.uid===v);if(!y||!api.canMoveZone(s,t.p,'grave'))break;
   const host=sourceHost474(s,t),races=host&&!host.x.sealed?exactRaces(effective(host.x,s)):t.g1184LastRaces??exactRaces(card(t.source));
@@ -12438,10 +12444,19 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   const watchers=s.leaving?.snapshot?.six?.scarlet?.[p]||active(s,p,'scarlet').map(x=>({uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0}));for(const x of watchers)if(!used(s,'g34Scarlet',x))for(const y of all)if(card(y).type==='creature'&&cost(card(y))<=5)queue(s,p,x,[C('scarletRevive',{target:y.uid,targetSerial:y.zoneSerial||0})]);},
  flushGrave838,
+ recordShieldGrave1980(s,p,cards,origins){
+  for(const r of origins||[]){if(r.zone!=='shields'||![0,1].includes(r.p))continue;
+   const x=cards.find(x=>x.uid===r.uid);if(!x)continue;
+   if(s.g1980ShieldGrave?.turn!==s.turn)s.g1980ShieldGrave={turn:s.turn,any:[false,false],darkCommand:[false,false]};
+   s.g1980ShieldGrave.any[r.p]=true;
+   if(faces(api.zoneCard(s,r.p,x,'shields')).some(c=>c.type==='creature'&&colors(c).includes('闇')&&race(c,'コマンド')))s.g1980ShieldGrave.darkCommand[r.p]=true;
+  }
+ },
  snapshot(s,leaving=[]){
   const g1256HandEvolutionWatch=s.players.map(own=>own.hand.filter(x=>card(x).g1256HandEvolutionDeath&&
    !api.handAbilityIgnored(s,x)).map(x=>({uid:x.uid,serial:x.zoneSerial||0})));
   const snapshot={
+  g1980FirstOwnDeath:[0,1].map(p=>s.g393DDestroyed?.turn!==s.turn||!s.g393DDestroyed.byPlayer?.[p]),
   g1975JokerReturn:s.players.map((own,p)=>creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g1975JokerReturn).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,onlySelf:leaving.some(r=>r.player===p&&r.uid===x.uid)}))),
   g1818DeathDraw:(s.extLimits||[]).filter(l=>l.kind==='g1818DeathDraw'&&l.turn===s.turn).flatMap(l=>{
    const host=sourceHost474(s,l.ref);
@@ -12585,6 +12600,14 @@ const grave=s.players[p].grave.flatMap(x=>{
    const raceMatches=(!requiredRace||victimRace.includes(requiredRace))&&(!raceAny||victimRace.split('/').some(r=>raceAny.includes(r)));
    if((watcher.watch.g1859MaxCost===undefined||victim.g1145Cost<=watcher.watch.g1859MaxCost)&&(!watcher.watch.g1518NonGR||self||!card(victim.cardId).gr)&&(!watcher.watch.g1469Blocker||victim.g1469Blocker)&&(!self||watcher.watch.self)&&((self&&!watcher.watch.selfFilter)||raceMatches)&&(!watcher.watch.name||String(victim.name||'').includes(watcher.watch.name))&&(!watcher.watch.colorsAny||watcher.watch.colorsAny.some(c=>(victim.colors||[]).includes(c)))&&(!watcher.watch.g860EvilSoul||victim.g860EvilSoul)&&(!watcher.watch.ownTurn||s.active===watcher.p)&&(!watcher.watch.opponentTurn||s.active!==watcher.p)){
     if(watcher.watch.defs.some(d=>d.g1654VictimCostPlusOne)&&!Number.isFinite(victim.g1145Cost))continue;
+   if(watcher.watch.g1980Katana){
+    if(!snapshot?.g1980FirstOwnDeath[p])continue;
+    const pools=(snapshot.g1980KatanaPools??=[]);let pool=pools.find(r=>r.p===watcher.p&&r.key===key(watcher));
+    if(!pool){pool={p:watcher.p,key:key(watcher),refs:[]};pools.push(pool);}
+    pool.refs.push({uid:x.uid,serial:(x.zoneSerial||0)+1,cardId:x.cardId});
+    if(!pool.queued){pool.queued=true;queueBattle(s,watcher.p,watcher,[{op:'Katana1980',refs:pool.refs}]);}
+    continue;
+   }
    const defs=watcher.watch.defs.map(d=>{
      if(d.g960DeathNames)return {...d,g960DeathNames:victim.deathNames960??[]};
      if(d.g1192VictimPower)return {...d,filter:{belowPower:victim.g1192Power,g199Power:true}};
@@ -12671,6 +12694,9 @@ const grave=s.players[p].grave.flatMap(x=>{
   return !!ready.length;
  },
  end(s){if(s.extLimits)s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&s.active===1-l.controller&&s.turn>l.turn));const out=[...collect537(s,'turnEnd',s.active),...collect537(s,'nextOwnEnd',s.active)];
+  if(s.g1980ShieldGrave?.turn===s.turn)for(const p of[0,1])if(s.g1980ShieldGrave.darkCommand[p])for(const x of s.players[p].grave){
+   if(!x.faceDown&&card(x).g1980GraveEnd)out.push({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:[{op:'Offer',defs:[{op:'SelfGraveRevive644',serial:x.zoneSerial||0}]}]})});
+  }
   for(const x of s.players[s.active].grave){
    const {g971GraveEnd,g971GraveDeployEnd}=card(x);
    const condition=!x.faceDown&&(g971GraveDeployEnd||g971GraveEnd);

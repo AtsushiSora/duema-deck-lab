@@ -332879,18 +332879,117 @@
       ],
       "supportBatch": "phase-1979",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx11-027",
+      "name": "結納の堕天 ノシーレ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "エンジェル・コマンド/アンノイズ",
+      "text": "ブロッカー\nこのクリーチャーは攻撃することができない。\nターンの終わりに、このクリーチャーが自分の墓地にあり、そのターン中に闇のコマンドが自分のシールドゾーンから墓地に置かれていた場合、このクリーチャーをバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-027",
+      "limit": 4,
+      "blocker": true,
+      "noAttack": true,
+      "g1980GraveEnd": true,
+      "supportBatch": "phase-1980",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx11-025",
+      "name": "乾杯の堕天カリイサビラ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "エンジェル・コマンド/アンノイズ",
+      "text": "ターンの終わりに、そのターン、自分のシールドが墓地に置かれていた場合、自分の墓地から闇のコマンドを１体新しいシールドとして、自分のシールドゾーンに裏向きにして加えてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-025",
+      "limit": 4,
+      "breaker": 2,
+      "g474AnyEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1980ShieldGrave": true
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "shields",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "闇",
+                "race": "コマンド"
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1980",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp15-021",
+      "name": "命の灯を枯らすカタナ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "エンジェル・コマンド/デーモン・コマンド/月光王国",
+      "text": "自分の光または闇のクリーチャーが破壊された時、それがこのターン破壊された自分の１体目のクリーチャーなら、自分のシールドを１つ墓地に置いてもよい。そうしたら、そのクリーチャーを墓地からバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-021",
+      "limit": 4,
+      "g303DeathWatch": {
+        "self": true,
+        "selfFilter": true,
+        "colorsAny": [
+          "光",
+          "闇"
+        ],
+        "g1980Katana": true,
+        "defs": [
+          {
+            "op": "Katana1980"
+          }
+        ]
+      },
+      "supportBatch": "phase-1980",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1979,
-    "checkedAt": "2026-11-28T18:29:41.336Z",
-    "baseCount": 10210,
-    "newEffectCards": 2,
+    "phase": 1980,
+    "checkedAt": "2026-11-28T18:39:12.998Z",
+    "baseCount": 10212,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10212,
+    "totalCount": 10215,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44360/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36667/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36668/",
+      "https://dm.takaratomy.co.jp/rule/qa/34216/",
+      "https://dm.takaratomy.co.jp/rule/qa/34217/",
+      "https://dm.takaratomy.co.jp/rule/qa/34218/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -365136,6 +365235,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/40917/",
           "https://dm.takaratomy.co.jp/rule/qa/40918/",
           "https://dm.takaratomy.co.jp/rule/qa/40920/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1979,
+        "checkedAt": "2026-11-28T18:29:41.336Z",
+        "baseCount": 10210,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10212,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44360/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
