@@ -331912,21 +331912,143 @@
       ],
       "supportBatch": "phase-1968",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp14-s02",
+      "name": "水の魔術師マジックス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "トリックス/チームウェイブ/スペシャルズ",
+      "text": "バズレンダ [cc01]（このクリーチャーのコストを支払う時、追加で[cc01]を好きな回数支払ってもよい。このクリーチャーがバトルゾーンに出た時、その[OL]能力を１回と、追加で[cc01]支払った回数、使う）\n{OL}呪文を１枚、自分の墓地から手札に戻す。\nこのクリーチャーの[OL]能力を使った時、それがこのターン中３回目なら、コストの合計が６以下になるよう、呪文を２枚まで自分の手札から選び、コストを支払わずに唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-s02",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g1411BuzzRenda": {
+        "cost": 1
+      },
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "filter": {
+            "spell": true
+          }
+        }
+      ],
+      "g1969ThirdOverload": [
+        {
+          "op": "MagicSpells1969"
+        }
+      ],
+      "supportBatch": "phase-1969",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp14-s08",
+      "name": "ファビュラス一番ドリップ",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "トリックス/チームウェイブ",
+      "text": "バズレンダ [cc03]\n[OL]カードを５枚引く。\nT・ブレイカー\nこのクリーチャーの[OL]能力を使った時、それがこのターン中３回目なら、自分のマナゾーンのカードをすべてアンタップする。\nこのクリーチャーがバトルゾーンを離れる時、かわりに自分の手札を５枚、山札に加えてシャッフルしてもよい。\n自分の山札にカードがなくなっても、自分はゲームに負けない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-s08",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g1411BuzzRenda": {
+        "cost": 3
+      },
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 5
+        }
+      ],
+      "breaker": 3,
+      "g1969ThirdOverload": [
+        {
+          "op": "UntapMana"
+        }
+      ],
+      "g1969DripStay": true,
+      "g1969DeckSafe": true,
+      "supportBatch": "phase-1969",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex16-096",
+      "name": "マニフェストⅡ世 ＜スペル.Star＞",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9000,
+      "race": "トリックス/ポセイディア・ドラゴン/チームウェイブ/レクスターズ",
+      "text": "バズレンダ [cc02]（このクリーチャーのコストを支払う時、追加で [cc02]を好きな回数支払ってもよい。このクリーチャーが出た時、その{OL} 能力を１回と、追加で [cc02]支払った回数、使う）\n{OL}カードを１枚引く。\nスター進化：レクスターズまたは水のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、自分の手札の枚数より小さいコストを持つ呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-096",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g1411BuzzRenda": {
+        "cost": 2
+      },
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ],
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "水"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "SpellStar1969"
+        }
+      ],
+      "supportBatch": "phase-1969",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1968,
-    "checkedAt": "2026-11-28T16:22:24.353Z",
-    "baseCount": 10175,
-    "newEffectCards": 4,
+    "phase": 1969,
+    "checkedAt": "2026-11-28T16:44:11.163Z",
+    "baseCount": 10179,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10179,
+    "totalCount": 10182,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/38581/",
-      "https://dm.takaratomy.co.jp/rule/qa/31644/",
-      "https://dm.takaratomy.co.jp/rule/qa/33220/",
-      "https://dm.takaratomy.co.jp/rule/qa/39332/"
+      "https://dm.takaratomy.co.jp/rule/qa/38582/",
+      "https://dm.takaratomy.co.jp/rule/qa/33593/",
+      "https://dm.takaratomy.co.jp/rule/qa/44090/",
+      "https://dm.takaratomy.co.jp/rule/qa/33616/",
+      "https://dm.takaratomy.co.jp/rule/qa/33615/",
+      "https://dm.takaratomy.co.jp/rule/qa/43294/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -363996,6 +364118,24 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/35972/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35973/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35974/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1968,
+        "checkedAt": "2026-11-28T16:22:24.353Z",
+        "baseCount": 10175,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10179,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/38581/",
+          "https://dm.takaratomy.co.jp/rule/qa/31644/",
+          "https://dm.takaratomy.co.jp/rule/qa/33220/",
+          "https://dm.takaratomy.co.jp/rule/qa/39332/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -7131,9 +7131,28 @@ export function createSixPhotoRules(api){
  case'g34_Overload1968':{
   if(s.g1968OverloadUses?.turn!==s.turn)s.g1968OverloadUses={turn:s.turn,counts:[0,0]};
   const first=s.g1968OverloadUses.counts[t.p]++===0;
+  if(s.g1969OverloadUses?.turn!==s.turn)s.g1969OverloadUses={turn:s.turn,rows:[]};
+  let used=s.g1969OverloadUses.rows.find(r=>r.p===t.p&&r.uid===t.uid&&r.incarnation===(t.incarnation||0));
+  if(!used){used={p:t.p,uid:t.uid,incarnation:t.incarnation||0,n:0};s.g1969OverloadUses.rows.push(used);}used.n++;
+  const source=sourceHost474(s,t)?.x;
+  if(used.n===3&&source&&!source.sealed&&!source.faceDown&&effective(source,s).g1969ThirdOverload)queue(s,t.p,source,effective(source,s).g1969ThirdOverload);
+
   if(first)for(const watcher of creatures(s,t.p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g1968FirstOverload)
    queue(s,t.p,watcher,[{op:'Offer',defs:[{op:'ReplayOverload1968',g1968Original:structuredClone(t)}]}]);
   start(s,t,t.defs);
+  break;
+ }
+ case'g34_SpellStar1969':start(s,t,[{op:'Execute',origin:'hand',spellOnly:true,max:own.hand.length-1,optional:true}]);break;
+ case'g34_MagicSpells1969':{
+  const selected=t.selected1969||[],budget=6-selected.reduce((n,r)=>n+r.cost,0);
+  if(selected.length===2){start(s,t,selected.map(r=>({op:'MagicCast1969',ref:r})));break;}
+  const rows=own.hand.flatMap(x=>selected.some(r=>r.uid===x.uid)?[]:faces(card(x)).flatMap((c,face)=>c.type==='spell'&&cost(c)<=budget&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'hand')?[opt(c.name,{uid:x.uid,serial:x.zoneSerial||0,face,cost:cost(c)},20+cost(c),x.cardId)]:[]));
+  if(!rows.length){start(s,t,selected.map(r=>({op:'MagicCast1969',ref:r})));break;}
+  choice(s,t,'合計コスト6以下で唱える呪文を2枚まで、唱える順に選ぶ',[...rows,opt('選択を終える',null,0)]);break;
+ }
+ case'g34_MagicCast1969':{
+  const r=t.ref,x=own.hand.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial),c=x&&faces(card(x))[r.face];
+  if(c?.type==='spell'&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'hand'))cast(s,t.p,x.uid,true,null,r.face,null,'hand','水の魔術師マジックスの能力');
   break;
  }
  case'g34_ReplayOverload1968':put(s,{...t.g1968Original,op:'g34_Overload1968'});break;
@@ -10389,6 +10408,7 @@ export function createSixPhotoRules(api){
   else if(!t.g1785PureRecovery)start(s,t,[{op:'SpellFinish416',to:'hand'}]);
   break;
  case'g34_Fortify1968':{const x=own.g34Holding?.find(x=>x.uid===t.target);if(x&&own.shields.some(root=>root.uid===v)){remove(own.g34Holding,x.uid);clear(x,'shields');x.g1968Fortified=true;api.addShieldCard(s,t.p,v,x,{faceUp:true,fortified1746:true});}break;}
+ case'g34_MagicSpells1969':if(v)put(s,{...t,selected1969:[...(t.selected1969||[]),v]});else start(s,t,(t.selected1969||[]).map(ref=>({op:'MagicCast1969',ref})));break;
  case'g34_Execute':if(v){const y=own[v.origin].find(x=>x.uid===v.uid);if(t.g1675ExtraSummon&&(!y||(y.zoneSerial||0)!==v.serial1675||!api.canMoveZone(s,t.p,v.origin)))break;if(t.g1616Refs&&(!y||!t.g1616Refs.some(r=>r.uid===y.uid&&r.serial===(y.zoneSerial||0))))break;if(t.g555FinishTo&&(!y||(y.zoneSerial||0)!==(v.serial555||0)||!api.canMoveZone(s,t.p,v.origin)))break;if(t.g1650VividOnly&&(!y||y.uid!==t.g1578Exact.uid||(y.zoneSerial||0)!==t.g1578Exact.serial)){release(s,t.p,t.g1578Exact.uid);break;}const c=faces(card(t.g1675ExtraSummon&&v.g1104Back?psychicBack1104(y):y))[v.face];if(!c||t.g1962BelowCost!==undefined&&!(cost(c)<(t.g1962BelowCost==='∞'?Infinity:t.g1962BelowCost))||!api.canExecuteUnpaid(s,t.p,c))break;if(t.g1675ExtraSummon&&(c.type!=='creature'||cost(c)>t.max||!matches(s,t.p,v.g1104Back?psychicBack1104(y):y,t.filter)||!api.canCast(s,t.p,c,v.origin)||!api.canEnter(s,t.p,c,{origin:v.origin,execution:true})))break;if(t.g1672ManaCivilizations&&(c.type==='creature'||cost(c)>t.max||!manaCivilizations1672(s,t.p,c)||!api.canCast(s,t.p,c,v.origin)))break;if(t.g1650VividOnly){if(c.g1335VividDraw===undefined||y.uid!==t.g1578Exact.uid||(y.zoneSerial||0)!==t.g1578Exact.serial)break;release(s,t.p,y.uid);}if(t.g555FinishTo){if(!c||c.type!=='spell'||cost(c)>t.max||t.spellColorsAny&&!colors(c).some(color=>t.spellColorsAny.includes(color))||t.g556SpellColor&&!colors(c).includes(t.g556SpellColor)||!api.canCast(s,t.p,c,v.origin))break;y.finishTo=t.g555FinishTo;}if(t.g1726WaveRefs){release(s,t.p,v.uid);api.enqueue(s,t.p,{source:t.source,effect:'extended',g1726Continue:true,g1726Prior:t.g1726Prior,task:{...t,g1616Refs:t.g1616Refs.filter(r=>r.uid!==v.uid)}});}if(t.g1832ReturnHand)put(s,{...t,op:'g34_RegisterReturn1832',target:y.uid,targetIncarnation:(y.incarnation||0)+1});if(c.evolution||c.neoEvolution)put(s,{...t,op:'g34_Put',target:v.uid,origin:v.origin,execution:true,face:v.face,...(t.g1675ExtraSummon?{g1104Back:!!v.g1104Back}:{})});else cast(s,t.p,v.uid,true,null,v.face,t.g1675ExtraSummon&&v.g1104Back?{g1321PsychicBack:true}:null,v.origin,'カードの能力');}else if(t.g408Decline)start(s,t,t.g408Decline);break;
  case'g34_ViscaMana1832':{
   const x=own.mana.find(x=>x.uid===v);
