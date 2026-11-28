@@ -4141,6 +4141,20 @@ export function createSixPhotoRules(api){
   if(opp.shields.some(x=>x.uid===t.selected))choice(s,t,'選ばれたシールドをブレイクさせる？',[opt('ブレイクさせる',true,10),opt('ブレイクさせず、相手は2枚引く',null,5)],1-t.p);
   break;
  case'g34_AllShieldsTrigger2008':(s.extLimits??=[]).push({kind:'g2008AllShieldTriggers',player:t.p,expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});break;
+ case'g34_MoelPeek2010':{
+  const ids=look(s,{...t,n:1}),top=own.deck.find(x=>x.uid===ids[0]);
+  const eligible=top&&matches(s,t.p,top,{creature:true,max:2})&&canPut(s,t.p,top,'deck');
+  choice(s,{...t,...deckPeek841(own,ids),ids,target:top?.uid,serial:top?.zoneSerial||0,beforeEntry:top?.incarnation||0},'確認したカードを出すか、跳次元召喚へ進む',[
+   ...(eligible?[opt(card(top).name+'を出す',top.uid,own.deck.length<=1?-1000:20,top.cardId)]:[]),opt('出さずに跳次元召喚へ進む',null,0)]);
+  break;
+ }
+ case'g34_MoelCheck2010':{
+  const placed=t.target&&api.physicalCards(s).find(x=>x.uid===t.target);
+  for(const uid of t.ids)release(s,t.p,uid);
+  if(!placed||(placed.incarnation||0)<=t.beforeEntry)start(s,t,[{op:'Select',origin:'extra',n:1,deploy:true,execution:true,optional:true,g1104PsychicFaces:true,g1321Teleport:true,filter:{creature:true,max:2,g1321ManaCivilizations:true}}]);
+  api.deckCheck(s,t.p);
+  break;
+ }
  case'g34_NextShieldTrigger1945':(s.extLimits??=[]).push({kind:'g1945NextShieldTrigger',player:t.p,expires:'end',who:s.active});break;
  case'g34_SelfEntryAbility1949':{
   const host=sourceHost474(s,t);
@@ -9695,6 +9709,11 @@ export function createSixPhotoRules(api){
    // Rule 101.3a: this continuation also follows an attempted discard that was replaced.
    api.discardSelected(s,t.p,selected,t.source,t.p,t.g770DiscardAttempt?null:after,t.g770DiscardAttempt?after:null);
   }
+  break;
+ }
+ case'g34_MoelPeek2010':{
+  const y=v&&own.deck.find(x=>x.uid===v&&x.uid===t.target&&(x.zoneSerial||0)===t.serial);
+  put(s,...(y&&matches(s,t.p,y,{creature:true,max:2})?[{...t,op:'g34_Put',origin:'deck',target:y.uid}]:[]),{...t,op:'g34_MoelCheck2010'});
   break;
  }
  case'g34_DiscardSummon1791':if(v)put(s,{...t,selected:[...t.selected,v]});break;

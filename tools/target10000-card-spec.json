@@ -64866,5 +64866,72 @@
         }
       ]
     }
+  },
+  "dmrp11-057": {
+    "phase": 2010,
+    "faces": [
+      {
+        "name": "イイネⅣ",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "マナドライブ４（自然）：自分のマナゾーンのカードが４枚以上で自然文明があれば、各ターン、相手がはじめてクリーチャーで攻撃する時、可能ならこのクリーチャーを攻撃する。\n（ゲーム開始時、GRクリーチャーは山札には含めず、自分の超GRに置き、バトルゾーン以外のゾーンに行った場合、超GRの一番下に戻す）",
+        "race": "グランセクト/デリートロン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gr": true,
+      "manaValue": 0,
+      "g260Self": {
+        "filter": {
+          "all": [
+            {
+              "g272ManaCount": 4
+            },
+            {
+              "g568ManaColors": [
+                "自然"
+              ]
+            }
+          ]
+        },
+        "grants": {
+          "g792FirstAttackTarget": true
+        }
+      }
+    }
+  },
+  "dm25ex4-031": {
+    "phase": 2010,
+    "faces": [
+      {
+        "name": "モエル 鬼チューバー",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から１枚を見る。それがコスト２以下のクリーチャーなら出してもよい。こうして出さなければ、跳次元召喚２する。（コスト２以下で、その文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚してもよい）",
+        "race": "マジック・ヒューマノイド/ハンター/エイリアン",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MoelPeek2010"
+        }
+      ]
+    }
   }
 }
