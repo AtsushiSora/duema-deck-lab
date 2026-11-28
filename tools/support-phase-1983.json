@@ -1,0 +1,258 @@
+{
+  "phase": 1983,
+  "checkedAt": "2026-11-28T19:20:22.204Z",
+  "baseline": "01ef323b02fedaa921168030f19e88590aa939e4",
+  "baseCount": 10220,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35559/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35560/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35561/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35562/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35563/"
+  ],
+  "cards": [
+    {
+      "id": "promoy16-001",
+      "name": "ジョニー・ザ・ビギニング",
+      "canonicalId": "promoy16-001",
+      "printId": "promoy16-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy16-001",
+      "faces": [
+        {
+          "name": "ジョニー・ザ・ビギニング",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マスター・ブレイカー（このクリーチャーがバトルゾーンに出たターン、各ブレイクの前に、相手クリーチャーを１体破壊する）\nこのクリーチャーは、バトルゾーンに出たターン、相手プレイヤーを攻撃できる。",
+          "race": "ジョーカーズ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "entryPlayerAttack": true,
+        "g1983MasterBreaker": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy16-001.jpg",
+      "imageSha256": "63bb1c89cdbbf6b909bff73fdd88e1b3d5a3c7e4d013d290aaf4111f2d6af760",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy16-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy16-001"
+        ],
+        "allSearchIds": [
+          "promoy16-001"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T19:20:22.204Z",
+        "sha256": "8a2fb65567b98f4733ff958c6ef6b14663be4837c828ef4d92fb15b33c8f5112",
+        "facesMatched": true,
+        "imageSha256": "63bb1c89cdbbf6b909bff73fdd88e1b3d5a3c7e4d013d290aaf4111f2d6af760"
+      }
+    },
+    {
+      "id": "dm25-003",
+      "name": "剛勇王機フルメタル・レモン",
+      "canonicalId": "dm25-003",
+      "printId": "dm25-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-003",
+      "faces": [
+        {
+          "name": "剛勇王機フルメタル・レモン",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/自然",
+          "civilizations": [
+            "光",
+            "水",
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n相手のクリーチャーの攻撃によって、相手がゲームに勝つ時、かわりに自分の山札の上から10枚を墓地に置いてもよい。そうした場合、相手はゲームに勝たない。",
+          "race": "グレートメカオー/ワイルド・ベジーズ",
+          "powerText": "1000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1983Lemon": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25-003.jpg",
+      "imageSha256": "62362483c14da39cfab615ab80e0df80edada97865966625ec674ec49a84d43e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm25-003"
+        ],
+        "allSearchIds": [
+          "dm25-003"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T19:20:22.204Z",
+        "sha256": "c140c4a7484ab47fde026991a19bca8d19f4ffe2ff5b5d18ec7370d7c156c05e",
+        "facesMatched": true,
+        "imageSha256": "62362483c14da39cfab615ab80e0df80edada97865966625ec674ec49a84d43e"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35559/",
+      "sha256": "d3270fe2fe31783ebe02b00e147b4e12d8b1ce647c182f9740bb796c07874832",
+      "checkedAt": "2026-11-28T19:20:22.204Z",
+      "reproduced": true,
+      "tests": "tests/standard1983-effects.test.mjs",
+      "reproduction": "Both seats: one attack's direct win is replaced, then a different creature attacks and creates a new loss event. Declining that new event loses normally; no persistent turn-wide protection is created.",
+      "result": "Both seats: one attack's direct win is replaced, then a different creature attacks and creates a new loss event. Declining that new event loses normally; no persistent turn-wide protection is created."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35560/",
+      "sha256": "7287392afcaba44e1d35e0cde48869f879b9bfe00efad5ac90d54fea5f0bec41",
+      "checkedAt": "2026-11-28T19:20:22.204Z",
+      "reproduced": true,
+      "tests": "tests/standard1983-effects.test.mjs",
+      "reproduction": "Both seats: actual direct attack and actual registered Universe dm22-s01 attack-triggered Meteorburn of its last actual Phoenix base both offer Lemon. A separate outside-attack extra-win control does not.",
+      "result": "Both seats: actual direct attack and actual registered Universe dm22-s01 attack-triggered Meteorburn of its last actual Phoenix base both offer Lemon. A separate outside-attack extra-win control does not."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35561/",
+      "sha256": "4093cce4fe5301bc7325320321ae64403f7353d1491183be75ef94c0e1084280",
+      "checkedAt": "2026-11-28T19:20:22.204Z",
+      "reproduced": true,
+      "tests": "tests/standard1983-effects.test.mjs",
+      "reproduction": "Literal both seats and encrypted restore: Universe burns its last Phoenix and attempts an extra win, Lemon mills10 and replaces it, then that same attack continues to a direct win with no defender shields. A second separate Lemon payment mills10 more. With defender shields, ordinary Universe triple breaks proceed after the first replacement.",
+      "result": "Literal both seats and encrypted restore: Universe burns its last Phoenix and attempts an extra win, Lemon mills10 and replaces it, then that same attack continues to a direct win with no defender shields. A second separate Lemon payment mills10 more. With defender shields, ordinary Universe triple breaks proceed after the first replacement."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35562/",
+      "sha256": "b29759a08496fe277c9677b3761958a77e915428ce1bc3582f9233ef02924468",
+      "checkedAt": "2026-11-28T19:20:22.204Z",
+      "reproduced": true,
+      "tests": "tests/standard1983-effects.test.mjs",
+      "reproduction": "Both seats: after replacing the first direct attack, opponent remains active in attack phase and another actual creature can attack. Another replacement may be chosen; declining instead finishes that second attack's win.",
+      "result": "Both seats: after replacing the first direct attack, opponent remains active in attack phase and another actual creature can attack. Another replacement may be chosen; declining instead finishes that second attack's win."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35563/",
+      "sha256": "9204cd50b515564411f5cd68888de212ca86c2275a72d16389d9b2ff94a420d5",
+      "checkedAt": "2026-11-28T19:20:22.204Z",
+      "reproduced": true,
+      "tests": "tests/standard1983-effects.test.mjs",
+      "reproduction": "Both seats at deck9/10/11/21:9 offers no Lemon replacement and the attack wins.10 permits the payment and then loses from native empty-deck handling.11 and21 pay exactly10 and survive this event.",
+      "result": "Both seats at deck9/10/11/21:9 offers no Lemon replacement and the attack wins.10 permits the payment and then loses from native empty-deck handling.11 and21 pay exactly10 and survive this event."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex18-049",
+      "name": "大雪原だョ！全員集合！",
+      "reason": "One official print and image reviewed, including40853: forbidden core has no mana number and must not become mana1. Full continuous multicolor-mana numeric setting needs correct coexistence/order with existing mana2 and temporary mana0 setters, rather than an unconditional priority override. No partial field registered."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "One official print/image reviewed,35273 requires both actual battle participants to move to their owners' mana when Gashigashi loses or ties, including replacement conflicts, nonattack battles, protected participants and simultaneous losers. Existing pre-battle replacement and ordinary deathwatch timing differ; no partial card registered."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T19:20:22.204Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "promoy16-001": 4,
+      "dm25-003": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "promoy16-001",
+      "searchSha256": "71f3699cd15602e400b3cba0772dbe683918212dabf107601fe3e18f263904d0",
+      "totalResults": 1,
+      "allSearchIds": [
+        "promoy16-001"
+      ],
+      "exactPrints": [
+        "promoy16-001"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm25-003",
+      "searchSha256": "69b64028f0ad6869e77e20561a7f07bbe84612f32a625511a67d5d10544bfea0",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm25-003"
+      ],
+      "exactPrints": [
+        "dm25-003"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Two complete creatures and both exact official print images reviewed. Beginning reuses the existing per-physical-shield Master continuation through a separate scoped Master flag, one ordinary shield break and native entry-player-attack permission. It does not acquire speed attacker, fresh creature attacks, W/T breaker, five-Joker unblockability or Johnny's extra win. Lemon integrates into the existing native loss-replacement choice/decision-resume protocol. The win event carries an additive attack-origin flag so direct wins and actual Universe attack-triggered wins both qualify; outside-attack extra wins and deck-out do not. It offers only with ten or more deck cards, allows declining, mills exactly ten using native deck/zone policies, and permits reuse on a later win event without destroying its provider. All five old official Lemon rulings literally exercised on both seats, including actual Universe with a last Phoenix base, two payments in one attack, the attack's ordinary breaks after protecting the Universe win, and another creature attacking afterward. Exactly ten cards produces native deck-out after payment; nine cannot pay. Inactive/ignored/sealed/facedown sources, multiple providers, four encrypted entry cases, two encrypted replacement-service cases, serialized decisions and old direct-loss events lacking the additive flag are tested. Original IDs, definitions, details, schema1, protected pending and old full-suite status retained.",
+    "resolvedAttempts": "The first focused run used an unimplemented WinValhalla test operation in a negative control. Replaced it with the existing native Win871 operation, with the opposing player winning outside an attack; no production exception was added. Remaining focused tests passed initially. Final focused and affected replacement/Master/copy regressions pass.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35559/",
+        "reproduction": "Both seats: one attack's direct win is replaced, then a different creature attacks and creates a new loss event. Declining that new event loses normally; no persistent turn-wide protection is created."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35560/",
+        "reproduction": "Both seats: actual direct attack and actual registered Universe dm22-s01 attack-triggered Meteorburn of its last actual Phoenix base both offer Lemon. A separate outside-attack extra-win control does not."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35561/",
+        "reproduction": "Literal both seats and encrypted restore: Universe burns its last Phoenix and attempts an extra win, Lemon mills10 and replaces it, then that same attack continues to a direct win with no defender shields. A second separate Lemon payment mills10 more. With defender shields, ordinary Universe triple breaks proceed after the first replacement."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35562/",
+        "reproduction": "Both seats: after replacing the first direct attack, opponent remains active in attack phase and another actual creature can attack. Another replacement may be chosen; declining instead finishes that second attack's win."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35563/",
+        "reproduction": "Both seats at deck9/10/11/21:9 offers no Lemon replacement and the attack wins.10 permits the payment and then loses from native empty-deck handling.11 and21 pay exactly10 and survive this event."
+      }
+    ],
+    "held": [
+      {
+        "id": "dmex18-049",
+        "name": "大雪原だョ！全員集合！",
+        "reason": "One official print and image reviewed, including40853: forbidden core has no mana number and must not become mana1. Full continuous multicolor-mana numeric setting needs correct coexistence/order with existing mana2 and temporary mana0 setters, rather than an unconditional priority override. No partial field registered."
+      },
+      {
+        "id": "dm13-034",
+        "name": "剛勇傀儡ガシガシ",
+        "reason": "One official print/image reviewed,35273 requires both actual battle participants to move to their owners' mana when Gashigashi loses or ties, including replacement conflicts, nonattack battles, protected participants and simultaneous losers. Existing pre-battle replacement and ordinary deathwatch timing differ; no partial card registered."
+      }
+    ],
+    "nextCandidates": [
+      "dmr09-025",
+      "dm23-023",
+      "dmr12-004",
+      "dm02-044"
+    ]
+  }
+}

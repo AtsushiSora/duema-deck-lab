@@ -3,7 +3,7 @@ import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablishe
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.5';
-import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.22';
+import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.23';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.1';
 import {policyLook,policyTake} from './champion-zone-policy.js';
 import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.119.0';
@@ -11376,7 +11376,14 @@ const grave=s.players[p].grave.flatMap(x=>{
    return c.g1137StackLoss||c.g404Inherited?.some(r=>r.grants.g1137StackLoss);
   });
  },
- lossOptions(s,p){return s.players[p].mana.length>=8?active(s,p,'minogami').map(x=>opt(card(x).name+'：マナ8枚を山札の下に置く',{kind:'g34Mino',uid:x.uid},60,x.cardId)):[];},
+ lossOptions(s,p,context=s.lossEvent){const out=s.players[p].mana.length>=8?active(s,p,'minogami').map(x=>opt(card(x).name+'：マナ8枚を山札の下に置く',{kind:'g34Mino',uid:x.uid},60,x.cardId)):[];
+  if((context?.attackWin||context?.condition==='directAttack')&&s.players[p].deck.length>=10)
+   for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g1983Lemon)out.push(opt(card(x).name+'：山札の上10枚を墓地に置き、この攻撃による勝利を防ぐ',{kind:'lemon1983',uid:x.uid},70,x.cardId));return out;
+ },
+ replaceLemon1983(s,p,uid){
+  if(!s.lossEvent||s.lossEvent.loser!==p||!hooks.lossOptions(s,p).some(o=>o.value?.kind==='lemon1983'&&o.value.uid===uid))return;
+  api.completeLossReplacement(s,'フルメタル・レモン：この攻撃による勝利を置換');api.mill(s,p,10);
+ },
  beginLoss(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)minoLoss(s,{op:'g34_Custom',name:'minoLoss',p,source:x.cardId,uid,selected:[]});},
  muku(s,p,x){return ninja(effective(x,s))?active(s,p,'mukujimmed').filter(y=>!used(s,'g34Muku',y)).map(y=>({uid:y.uid,key:key(y),cardId:y.cardId})):[];},
  useMuku(s,p,k){(s.g34Muku??={})[k]=s.turn;},

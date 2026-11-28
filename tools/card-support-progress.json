@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10220,
-  "pendingNames": 1629,
-  "phase": 1982,
-  "added": 3,
+  "supportedNames": 10222,
+  "pendingNames": 1627,
+  "phase": 1983,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 897,
+    "クリーチャー": 895,
     "呪文": 193,
     "G-NEOクリーチャー": 22,
     "デュエルメイト呪文": 8,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1196,
+    "未対応の能力文": 1194,
     "複数面・特殊カードタイプまたは情報不足": 355,
     "未対応のG・ゼロ条件": 4,
     "未対応の召喚時能力": 12,
@@ -606591,18 +606591,207 @@
           "reason": "Setup stopped on a nonunique switch anchor before adding custom cases; resumed only the unexecuted tail, with no duplicate pins or registrations. The first focused run exposed recursive effective-card decoration in the new live Joker count; fixed with a per-state/player WeakMap recursion guard, without persisting derived cache state. Corrected fixtures to native exLifeShieldUid, declined Shinsekai's spell-store prompt, retained Dokindam's inherent leave prohibition, and placed the seal on a separate host. A later review caught the distinction between physical-card and whole-element movement: Dystopia now moves an evolution and its bases together, confirmed by a new regression. The synthetic colorless-image test initially supplied the wrong row name and now supplies the tested Johnny name. All final focused and related tests pass."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "01ef323b02fedaa921168030f19e88590aa939e4"
+    },
+    {
+      "phase": 1983,
+      "checkedAt": "2026-11-28T19:24:41.338Z",
+      "baseline": "01ef323b02fedaa921168030f19e88590aa939e4",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10220,
+      "currentNames": 10222,
+      "remainingNames": 633,
+      "added": [
+        {
+          "id": "promoy16-001",
+          "name": "ジョニー・ザ・ビギニング"
+        },
+        {
+          "id": "dm25-003",
+          "name": "剛勇王機フルメタル・レモン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 1983,
+        "baseline": "01ef323b02fedaa921168030f19e88590aa939e4",
+        "originalDefinitionsUnchanged": 10220,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10222,
+        "uniqueIds": 10222,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10220,
+        "existingImageReferenceRowsUnchanged": 13018,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-1983": {
+          "name": "official-1983",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1983.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.229,
+          "log": "tmp/duema-target-10000/official-1983.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-1983-final": {
+          "name": "focused-1983-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1983-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.484,
+          "log": "tmp/duema-target-10000/focused-1983-final.log",
+          "passed": 41,
+          "logSha256": "250544dca6e25dc0a6d6223f63e74b023692060ab2555f4514d397c59d8dd26a"
+        },
+        "related-1983": {
+          "name": "related-1983",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related1983.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.417,
+          "log": "tmp/duema-target-10000/related-1983.log",
+          "passed": 385,
+          "logSha256": "e4dccbb2c1026a383ba071152611fbefa9e01fffb94a24847dfae439b6628676"
+        },
+        "check-1983": {
+          "name": "check-1983",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.934,
+          "log": "tmp/duema-target-10000/check-1983.log",
+          "passed": 0,
+          "logSha256": "8b93bf2d9c95915957862192fdcf213261bd87efc143a787d4a1601ce397e7a5"
+        },
+        "audit-1983": {
+          "name": "audit-1983",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.458,
+          "log": "tmp/duema-target-10000/audit-1983.log",
+          "passed": 0,
+          "logSha256": "d70f8ffd6986a9cb25c58b97a8dd43e34c2d9a1735dcbcc3108e921199c4835f"
+        },
+        "invariants-1983": {
+          "name": "invariants-1983",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "1983"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.996,
+          "log": "tmp/duema-target-10000/invariants-1983.log",
+          "passed": 0,
+          "logSha256": "d8019786565dd8989ea257be4227f85fa08872a30a1074e09c56525d84ed785c"
+        },
+        "related-online-1983": {
+          "name": "related-online-1983",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.066,
+          "log": "tmp/duema-target-10000/related-online-1983.log",
+          "passed": 5,
+          "logSha256": "16b2fcd6a3fb04f7b63e2fdd9309d82e90a61b3d36e4865e1aada9cc9f8be215"
+        }
+      },
+      "totalTestsPassed": 431,
+      "manifest": "tools/support-phase-1983.json",
+      "supported": 10222,
+      "pending": 1627,
+      "engineVersion": "0.602.507",
+      "held": [
+        {
+          "id": "dmex18-049",
+          "name": "大雪原だョ！全員集合！",
+          "reason": "One official print and image reviewed, including40853: forbidden core has no mana number and must not become mana1. Full continuous multicolor-mana numeric setting needs correct coexistence/order with existing mana2 and temporary mana0 setters, rather than an unconditional priority override. No partial field registered."
+        },
+        {
+          "id": "dm13-034",
+          "name": "剛勇傀儡ガシガシ",
+          "reason": "One official print/image reviewed,35273 requires both actual battle participants to move to their owners' mana when Gashigashi loses or ties, including replacement conflicts, nonattack battles, protected participants and simultaneous losers. Existing pre-battle replacement and ordinary deathwatch timing differ; no partial card registered."
+        }
+      ],
+      "nextCandidates": [
+        "dmr09-025",
+        "dm23-023",
+        "dmr12-004",
+        "dm02-044"
+      ],
+      "verificationScope": "Two complete creatures and both exact official print images reviewed. Beginning reuses the existing per-physical-shield Master continuation through a separate scoped Master flag, one ordinary shield break and native entry-player-attack permission. It does not acquire speed attacker, fresh creature attacks, W/T breaker, five-Joker unblockability or Johnny's extra win. Lemon integrates into the existing native loss-replacement choice/decision-resume protocol. The win event carries an additive attack-origin flag so direct wins and actual Universe attack-triggered wins both qualify; outside-attack extra wins and deck-out do not. It offers only with ten or more deck cards, allows declining, mills exactly ten using native deck/zone policies, and permits reuse on a later win event without destroying its provider. All five old official Lemon rulings literally exercised on both seats, including actual Universe with a last Phoenix base, two payments in one attack, the attack's ordinary breaks after protecting the Universe win, and another creature attacking afterward. Exactly ten cards produces native deck-out after payment; nine cannot pay. Inactive/ignored/sealed/facedown sources, multiple providers, four encrypted entry cases, two encrypted replacement-service cases, serialized decisions and old direct-loss events lacking the additive flag are tested. Original IDs, definitions, details, schema1, protected pending and old full-suite status retained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-1983-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1983-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.519,
+          "log": "tmp/duema-target-10000/focused-1983-first.log",
+          "reason": "The first focused run used an unimplemented WinValhalla test operation in a negative control. Replaced it with the existing native Win871 operation, with the opposing player winning outside an attack; no production exception was added. Remaining focused tests passed initially. Final focused and affected replacement/Master/copy regressions pass."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1982,
-    "nextPhase": 1983,
+    "lastVerifiedPhase": 1983,
+    "nextPhase": 1984,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp04s-006",
-      "dmr12-004",
+      "dmr09-025",
       "dm23-023",
-      "dmr09-025"
+      "dmr12-004",
+      "dm02-044"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -607515,11 +607704,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1982,
-      "baseline": "7bd90a408db12aed9d44712af11553532e40b8f9",
-      "supportedNames": 10220,
-      "artifact": "tools/target10000-registration-checkpoint-1982.json",
-      "checkedAt": "2026-11-28T19:16:22.103Z"
+      "phase": 1983,
+      "baseline": "01ef323b02fedaa921168030f19e88590aa939e4",
+      "supportedNames": 10222,
+      "artifact": "tools/target10000-registration-checkpoint-1983.json",
+      "checkedAt": "2026-11-28T19:24:41.338Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -610638,8 +610827,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10220,
-      "remaining": 635,
+      "currentNames": 10222,
+      "remaining": 633,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -610647,17 +610836,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "7bd90a408db12aed9d44712af11553532e40b8f9",
-      "lastVerifiedCommit": "7bd90a408db12aed9d44712af11553532e40b8f9",
+      "lastVerifiedCodeCommit": "01ef323b02fedaa921168030f19e88590aa939e4",
+      "lastVerifiedCommit": "01ef323b02fedaa921168030f19e88590aa939e4",
       "nextCandidates": [
-        "dmrp04s-006",
-        "dmr12-004",
+        "dmr09-025",
         "dm23-023",
-        "dmr09-025"
+        "dmr12-004",
+        "dm02-044"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1982,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1982.json"
+      "lastPhase": 1983,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1983.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -632782,6 +632971,45 @@
           }
         ],
         "completedManifest": "tools/support-phase-1982.json"
+      },
+      {
+        "phase": 1983,
+        "research": "tmp/duema-target-10000/research-batch1983.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "promoy16-001",
+          "dm25-003"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "promoy16-001",
+            "searchSha256": "71f3699cd15602e400b3cba0772dbe683918212dabf107601fe3e18f263904d0",
+            "totalResults": 1,
+            "allSearchIds": [
+              "promoy16-001"
+            ],
+            "exactPrints": [
+              "promoy16-001"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm25-003",
+            "searchSha256": "69b64028f0ad6869e77e20561a7f07bbe84612f32a625511a67d5d10544bfea0",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm25-003"
+            ],
+            "exactPrints": [
+              "dm25-003"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-1983.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -633168,8 +633396,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10220,
-      "remaining": 635,
+      "currentNames": 10222,
+      "remaining": 633,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -633177,17 +633405,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "7bd90a408db12aed9d44712af11553532e40b8f9",
-      "lastVerifiedCommit": "7bd90a408db12aed9d44712af11553532e40b8f9",
+      "lastVerifiedCodeCommit": "01ef323b02fedaa921168030f19e88590aa939e4",
+      "lastVerifiedCommit": "01ef323b02fedaa921168030f19e88590aa939e4",
       "nextCandidates": [
-        "dmrp04s-006",
-        "dmr12-004",
+        "dmr09-025",
         "dm23-023",
-        "dmr09-025"
+        "dmr12-004",
+        "dm02-044"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1982,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1982.json"
+      "lastPhase": 1983,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1983.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -685094,10 +685322,10 @@
     }
   },
   "registrationStop": {
-    "phase": 1982,
+    "phase": 1983,
     "threshold": 10855,
-    "supportedNames": 10220,
-    "pendingNames": 1629,
+    "supportedNames": 10222,
+    "pendingNames": 1627,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -685106,7 +685334,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-1982.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-1983.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
