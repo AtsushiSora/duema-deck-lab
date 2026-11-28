@@ -334073,19 +334073,127 @@
       "g1990Shasseroa": true,
       "supportBatch": "phase-1990",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp2-018",
+      "name": "冥逝邪夢",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 9,
+      "power": 0,
+      "race": "アビスへの誘い",
+      "text": "自分の山札の上から３枚を墓地に置く。\n自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーをすべて、自分の墓地からタップして出す。それらのクリーチャーが出てそれらの能力がトリガーする時、かわりにそれらの能力はトリガーしない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp2-018",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 3
+        },
+        {
+          "op": "Meisei1991"
+        }
+      ],
+      "supportBatch": "phase-1991",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-023",
+      "name": "イカリノアブラニ火ヲツケロ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー\nコスト６以下のクリーチャーを１体、自分の手札から出し、相手のクリーチャーを１体選ぶ。この２体をバトルさせる。その後、こうして出した自分のクリーチャーのコストが、自分のマナゾーンにあるカードの枚数より大きければ、そのクリーチャーを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-023",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "max": 6
+          },
+          "g1173FightAfterDeploy": true,
+          "g998EntryFight": true,
+          "g1842MandatoryFight": true,
+          "g1991ManaCheck": true,
+          "after": [
+            {
+              "op": "FightEnemy240",
+              "g998EntryFight": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1991",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr05-022",
+      "name": "ヒラメキ・プログラム",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "自分のサイキックではないクリーチャーを１体破壊する。その後、自分の山札の上から、その破壊されたクリーチャーよりコストが１多いクリーチャーが出るまで、カードをすべてのプレイヤーに見せる。そのクリーチャーをバトルゾーンに出してもよい。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-022",
+      "limit": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SacrificeAlly413",
+          "mandatory": true,
+          "filter": {
+            "g1085Psychic": false
+          },
+          "g1839CostPlusOne": true,
+          "defs": [
+            {
+              "op": "HiramekiReveal1991",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1991",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1990,
-    "checkedAt": "2026-11-28T20:38:25.214Z",
-    "baseCount": 10244,
+    "phase": 1991,
+    "checkedAt": "2026-11-28T20:51:06.113Z",
+    "baseCount": 10247,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10247,
+    "totalCount": 10250,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44594/",
-      "https://dm.takaratomy.co.jp/rule/qa/39101/"
+      "https://dm.takaratomy.co.jp/rule/qa/43353/",
+      "https://dm.takaratomy.co.jp/rule/qa/43351/",
+      "https://dm.takaratomy.co.jp/rule/qa/40499/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -366510,6 +366618,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39430/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36641/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1990,
+        "checkedAt": "2026-11-28T20:38:25.214Z",
+        "baseCount": 10244,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10247,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44594/",
+          "https://dm.takaratomy.co.jp/rule/qa/39101/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

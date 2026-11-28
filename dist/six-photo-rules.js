@@ -1337,7 +1337,7 @@ export function createSixPhotoRules(api){
  const selectionKey1104=x=>key(x)+(x.g1085Awakened?':back':':front');
  const spent550=t=>(t.rows||[]).reduce((n,r)=>n+(r.cost550||0),0);
  function fitsCost550(s,t,x,p,origin){return t.g550CostBudget===undefined||spent550(t)+cost(api.zoneCard(s,p,x,origin))<=t.g550CostBudget;}
- function deploymentState550(s,t){if(t.g550CostBudget===undefined&&!t.g1669CostSlots&&!t.g1989ColorSlots||!t.rows?.length)return s;const future=t.rows.flatMap(r=>{const x=s.players[r.p][r.origin].find(y=>y.uid===r.uid&&(y.zoneSerial||0)===(r.serial550??r.serial1669??0));return x?[r.g1104Back?psychicBack1104(x):x]:[];});return{...s,players:s.players.map((own,p)=>p===t.p?{...own,battle:[...own.battle,...future]}:own)};}
+ function deploymentState550(s,t){if(t.g550CostBudget===undefined&&!t.g1669CostSlots&&!t.g1989ColorSlots&&!t.g1991FutureEvolution||!t.rows?.length)return s;const future=t.rows.flatMap(r=>{const x=s.players[r.p][r.origin].find(y=>y.uid===r.uid&&(y.zoneSerial||0)===(r.serial550??r.serial1669??r.serial1991??0));return x?[r.g1104Back?psychicBack1104(x):x]:[];});return{...s,players:s.players.map((own,p)=>p===t.p?{...own,battle:[...own.battle,...future]}:own)};}
  function deployValue550(s,p,x){const c=card(x),n=s.players[p].deck?.length??s.players[p].deckCount??0,draw=c.effect==='draw2'?2:c.effect==='magicDraw'?1:0,entry=modeScore(s,{p,source:c.id},c.g34Tasks||[]);if(entry<=-900||draw>=n&&draw>0)return-1000;return 12+Math.min(30,cost(c)*2)+(c.type==='creature'?Math.min(10,(Number(c.power)||0)/3000):0)+entry+draw*10;}
  // QA36572: select exactly the printed total, while permitting an evolution
  // whose base is selected first. Speculation changes neither zones nor state.
@@ -1737,7 +1737,7 @@ export function createSixPhotoRules(api){
    choice(s,t,'確認したカード',[opt('確認を終える',null,0)]);
    return;
   }
-  if((t.selected?.length||0)>=n||!rows.length){if(t.selected?.length||t.g891BouncePair&&!t.g891OwnStage)finishSelect(s,t);else if(t.after)start(s,t,t.after);return;}const scores550=t.g550CostBudget===undefined?null:budgetScores550(s,t,rows,n);choice(s,t,t.title||('カードを'+n+'枚'+(t.optional?'まで':'')+'選ぶ'),[...rows.map(({x,origin,p})=>opt((t.anyOwner?(p===t.p?'自分：':'相手：'):'')+(t.zones?.length>1?({mana:'マナ：',grave:'墓地：',hand:'手札：',...(t.g1114HandAndDeck?{deck:'山札：'}:{})}[origin]||''):'')+(x.faceDown?'裏向きのカード':card(x).name)+((t.g210ManaUntap||t.g806MultiUntap)?(x.tapped?(api.canUntap(x)?'（タップ中）':'（タップ中・アンタップ不可）'):'（アンタップ）'):''),{uid:x.uid,origin,p,...(t.g1989ColorSlots?{colors1989:colors(api.zoneCard(s,p,x,origin)),serial1669:x.zoneSerial||0}:{}),...(t.g1956NameSlots?{g1956Names:battleNames676(s,x)}:{}),...(t.g1669CostSlots?{cost1669:costKey1669(cost(api.zoneCard(s,p,x,origin))),serial1669:x.zoneSerial||0}:{}),...(origin==='extra'&&x.g1085Awakened?{g1104Back:true}:{}),...(scores550?{cost550:cost(api.zoneCard(s,p,x,origin)),serial550:x.zoneSerial||0}:{})},scores550?scores550.get(selectionKey1104(x)):t.g583DrawMoved?contractScore583(s.players[p],x,t.selected.length):t.g405Search&&origin==='deck'&&s.players[t.p].deck.length<=1?-1000:(t.g210ManaUntap||t.g806MultiUntap)?(x.tapped&&api.canUntap(x)?25:-1):x.faceDown?15:t.g530Ids&&origin==='deck'&&(t.selected?.length||0)+1>=s.players[t.p].deck.length?-1000:t.score??(t.g899RampTapped?(s.players[t.p].deck.length>t.selected.length+1?12:-1000):t.g193Select?selectedBattleScore(s,t,x,candidates,n):t.g187OwnPick?-cost(card(x))-api.power(x,false,s)/10000:t.g182HandMana||t.g183Return||t.g184ManaLoss?15-cost(card(x)):t.to==='grave'?-cost(card(x)):15+cost(card(x))),x.faceDown?null:x.cardId)),...(t.optional&&(!t.g1735ExactBudget||spent550(t)===t.g550CostBudget)&&t.selected.length>=(t.minimum??0)&&(!t.g626DistinctEvolution||!t.selected.length)?[opt(t.exactOptional?'使わない':t.g837Reikon&&n>1?'返霊を使わない':t.g626DistinctEvolution?'戻さない':'ここまでで確定',null,0)]:[])]);}
+  if((t.selected?.length||0)>=n||!rows.length){if(t.selected?.length||t.g891BouncePair&&!t.g891OwnStage)finishSelect(s,t);else if(t.after)start(s,t,t.after);return;}const scores550=t.g550CostBudget===undefined?null:budgetScores550(s,t,rows,n);choice(s,t,t.title||('カードを'+n+'枚'+(t.optional?'まで':'')+'選ぶ'),[...rows.map(({x,origin,p})=>opt((t.anyOwner?(p===t.p?'自分：':'相手：'):'')+(t.zones?.length>1?({mana:'マナ：',grave:'墓地：',hand:'手札：',...(t.g1114HandAndDeck?{deck:'山札：'}:{})}[origin]||''):'')+(x.faceDown?'裏向きのカード':card(x).name)+((t.g210ManaUntap||t.g806MultiUntap)?(x.tapped?(api.canUntap(x)?'（タップ中）':'（タップ中・アンタップ不可）'):'（アンタップ）'):''),{uid:x.uid,origin,p,...(t.g1991FutureEvolution?{serial1991:x.zoneSerial||0}:{}),...(t.g1989ColorSlots?{colors1989:colors(api.zoneCard(s,p,x,origin)),serial1669:x.zoneSerial||0}:{}),...(t.g1956NameSlots?{g1956Names:battleNames676(s,x)}:{}),...(t.g1669CostSlots?{cost1669:costKey1669(cost(api.zoneCard(s,p,x,origin))),serial1669:x.zoneSerial||0}:{}),...(origin==='extra'&&x.g1085Awakened?{g1104Back:true}:{}),...(scores550?{cost550:cost(api.zoneCard(s,p,x,origin)),serial550:x.zoneSerial||0}:{})},scores550?scores550.get(selectionKey1104(x)):t.g583DrawMoved?contractScore583(s.players[p],x,t.selected.length):t.g405Search&&origin==='deck'&&s.players[t.p].deck.length<=1?-1000:(t.g210ManaUntap||t.g806MultiUntap)?(x.tapped&&api.canUntap(x)?25:-1):x.faceDown?15:t.g530Ids&&origin==='deck'&&(t.selected?.length||0)+1>=s.players[t.p].deck.length?-1000:t.score??(t.g899RampTapped?(s.players[t.p].deck.length>t.selected.length+1?12:-1000):t.g193Select?selectedBattleScore(s,t,x,candidates,n):t.g187OwnPick?-cost(card(x))-api.power(x,false,s)/10000:t.g182HandMana||t.g183Return||t.g184ManaLoss?15-cost(card(x)):t.to==='grave'?-cost(card(x)):15+cost(card(x))),x.faceDown?null:x.cardId)),...(t.optional&&(!t.g1735ExactBudget||spent550(t)===t.g550CostBudget)&&t.selected.length>=(t.minimum??0)&&(!t.g626DistinctEvolution||!t.selected.length)?[opt(t.exactOptional?'使わない':t.g837Reikon&&n>1?'返霊を使わない':t.g626DistinctEvolution?'戻さない':'ここまでで確定',null,0)]:[])]);}
  function freeze(s,t,p,y){
   if(!y||y.sealed)return;
   const ref={uid:y.uid,incarnation:y.incarnation||0},end=t.g190Freeze==='end';
@@ -2174,7 +2174,8 @@ export function createSixPhotoRules(api){
    if(!row)return;
    const x=s.players[row.p][row.origin].find(y=>y.uid===row.uid);
    if(x)put(s,{...t,...row,owner:row.p,p:t.p,op:'g34_Put',target:x.uid,...(returnGroup===undefined?{}:{g785Group:returnGroup})},
-    {...t,op:'g34_FightEnemy240',optional:!t.g1842MandatoryFight,fighter:{uid:x.uid,incarnation:(x.incarnation||0)+1}});
+    {...t,op:'g34_FightEnemy240',optional:!t.g1842MandatoryFight,fighter:{uid:x.uid,incarnation:(x.incarnation||0)+1}},
+    ...(t.g1991ManaCheck?[{...t,op:'g34_IkariCheck1991',target:x.uid,entry1991:(x.incarnation||0)+1}]:[]));
    return;
   }
   if(t.g1316AmbitionRevive){
@@ -2733,6 +2734,23 @@ export function createSixPhotoRules(api){
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_Meisei1991':
+  start(s,t,[{op:'Select',origin:'grave',n:'all',deploy:true,tapped:true,g1684IgnoreEntry:true,g1991FutureEvolution:true,filter:{creature:true,max:own.mana.length}}]);
+  break;
+ case'g34_IkariCheck1991':{
+  const y=own.battle.find(x=>!x.sealed&&api.allLayers(x).some(r=>r.uid===t.target&&(r.incarnation||0)===t.entry1991));
+  if(y&&cost(effective(y,s))>own.mana.length)move(s,[{player:t.p,uid:y.uid,to:'grave',destroy:true,controller:t.p}]);
+  break;
+ }
+ case'g34_HiramekiReveal1991':{
+  const ids=look(s,{...t,n:own.deck.length,public:true,g1826PublicReveal:true,g1603UntilFilter:t.filter}),last=ids.at(-1),found=last&&own.deck.find(x=>x.uid===last&&matches(s,t.p,x,t.filter));
+  const g1660PublicPeek=own.deck.filter(x=>ids.includes(x.uid)).map(x=>({id:x.cardId,label:'公開した山札'}));
+  start(s,t,[...(found&&canPut(s,t.p,found,'deck')?[{op:'Offer',title:card(found).name+'を出す？',g1660PublicPeek,defs:[{op:'Put',origin:'deck',target:found.uid}]}]:[]),{op:'HiramekiShuffle1991',ids}]);
+  break;
+ }
+ case'g34_HiramekiShuffle1991':
+  for(const uid of t.ids)release(s,t.p,uid);
+  api.shuffleLibrary(s,t.p);api.deckCheck(s,t.p);break;
  case'g34_ExtraElement1990':{
   const rows=extraElements1990(s,t);
   if(rows.length)choice(s,t,'超次元から出すコスト4以下のエレメントを選ぶ',rows.map(({x,value})=>opt(card(x).name,value,20+cost(card(x)),x.cardId)));
@@ -11791,7 +11809,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  observedEntry(s,p,y,options){
   const c=card(y),eventType=c.type;
   // Observe each actual entry before a multi-entry batch can introduce a later watcher.
-  if(options.g1962EntryOrdinal===2&&!y.sealed&&api.isCreature(s,y)&&!api.selfStopped(s,p)){
+  if(!options.ignoreEntry&&options.g1962EntryOrdinal===2&&!y.sealed&&api.isCreature(s,y)&&!api.selfStopped(s,p)){
    for(const x of creatures(s,p))if(!x.sealed&&!api.ignored(s,x)&&effective(x,s).g251EntryDraw?.g1962Second&&
     (x.uid!==y.uid||!options.selfMuted&&!options.ignoreEntry))
     queue(s,p,x,[{op:'Tsukuyomi1962',g831Subject:{uid:y.uid,incarnation:y.incarnation||0,cost:cost(effective(y,s))===Infinity?'∞':cost(effective(y,s))}}]);
