@@ -254,7 +254,7 @@ export function createSixPhotoRules(api){
    const use=s.g1224Uses?.[owner];
    return (use?.turn===s.turn?use.ownUses||0:0)*t.amount;
   }
-  if(t.zone==='shields'){const shields=s.players[owner].shields;return(typeof shields==='number'?shields:shields.length)*t.amount;}
+  if(t.zone==='shields'){const shields=s.players[owner].shields;return(typeof shields==='number'?shields:t.g1957ShieldCards?shields.flatMap(api.shieldCards).length:shields.length)*t.amount;}
   const count=owner=>(t.zones??[t.zone]).reduce((total,zone)=>total+(s.players[owner][zone]||[]).filter(x=>
    !x.faceDown&&!((t.excludeExecutingCard||t.optional||t.minimum>=2||t.minimum===0)&&owner===p&&c.summonOrigin===zone&&x.uid===c.executionUid)&&
    (zone!=='battle'||!x.sealed&&(t.g557Elements?['creature','seed','gear','field','aura'].includes(api.zoneCard(s,owner,x).type):api.isCreature(s,x)))&&
@@ -906,7 +906,7 @@ export function createSixPhotoRules(api){
    api.enqueue(s,l.player,{source:l.source,effect:'extended',task:effect});
   }
   for(const l of s.extLimits||[]){
-   if(!['g1123TurnNamedAttack','turnAttackWatch'].includes(l.kind)||l.player!==p||l.turn!==s.turn||
+   if(!['g1123TurnNamedAttack','turnAttackWatch'].includes(l.kind)||l.player!==p||l.turn!==s.turn&&!l.g1957UntilStart||
     api.spellIgnored(s,{type:'spell',spellSource:l.source,cost:l.spellCost}))continue;
    if(l.name!==undefined&&!battleNames676(s,attacker).some(name=>name.includes(l.name))||
     l.filter&&!matches(s,p,attacker,l.filter))continue;
@@ -4550,6 +4550,13 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_FZGazer1957':
+  for(const kind of ['attack','block'])(s.extLimits??=[]).push({kind,player:1-t.p,who:t.p,expires:'start',
+   spellSource:t.source,spellCost:cost(card(t.source))});
+  (s.extLimits??=[]).push({kind:'turnAttackWatch',g1957UntilStart:true,player:t.p,source:t.source,
+   spellCost:cost(card(t.source)),turn:s.turn,expires:'start',who:t.p,
+   filter:{creature:true,color:'水',g1428Gr:true},defs:[{op:'Draw',n:1,optional:true}]});
+  break;
  case'g34_LauncherShields1956':{
   const owner=1-t.p,selected=(t.selected||[]).filter(uid=>api.findShield(s.players[owner],uid)),
    rows=s.players[owner].shields.filter(x=>!selected.includes(x.uid));
@@ -11853,6 +11860,8 @@ export function createSixPhotoRules(api){
     if(y.sealed||api.ignored(s,y)||!api.isCreature(s,y))continue;
     const {g678OpponentTap,g681OpponentTapAnyTurn,g1131FirstOpponentTap}=card(y);
     if(g678OpponentTap&&(s.active===1-p||g681OpponentTapAnyTurn))queue(s,1-p,y,g678OpponentTap);
+    if(actualCreatureTap&&s.active===1-p&&effective(y,s).g1957Jervis&&ownCondition(s,1-p,{g580D2Field:true}))
+     queue(s,1-p,y,[{op:'LockUntap606',spell:false,g869Refs:api.allLayers(x).map(key)}]);
     if(s.active===1-p&&effective(y,s).g1929EnemyTapDestroy)queue(s,1-p,y,[{op:'ExactMove',owner:p,to:'grave',target:x.uid,targetIncarnation:x.incarnation||0,g403Refs:[x,...(x.godLinks||[])].map(z=>({uid:z.uid,incarnation:z.incarnation||0})),followEvolution:'evolutionOnly',filter:{creature:true}}]);
     if(first&&g1131FirstOpponentTap)queue(s,1-p,y,g1131FirstOpponentTap);
    }

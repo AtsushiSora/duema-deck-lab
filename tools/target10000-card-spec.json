@@ -52275,5 +52275,76 @@
         }
       ]
     }
+  },
+  "dmex07-m04": {
+    "phase": 1957,
+    "faces": [
+      {
+        "name": "FZゲイザー feat. アアルカイト",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "G・ゼロ：バトルゾーンに自分の水のGRクリーチャーが３体以上あれば、この呪文をコストを支払わずに唱えてもよい。\n次の自分のターンのはじめまで、相手のクリーチャーは攻撃もブロックもできず、自分の水のGRクリーチャーが攻撃する時、自分はカードを１枚引いてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g396Zero": {
+        "all": [
+          {
+            "g370BattleCount": {
+              "min": 3,
+              "filter": {
+                "creature": true,
+                "color": "水",
+                "g1428Gr": true
+              }
+            }
+          }
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FZGazer1957"
+        }
+      ]
+    }
+  },
+  "dmr22-s01": {
+    "phase": 1957,
+    "faces": [
+      {
+        "name": "D2J ジェルヴィス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 12,
+        "costText": "12",
+        "abilityText": "相手のシールドゾーンにあるカード１枚につき、このクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にならない。\nブロッカーブロッカー\nT・ブレイカー\n自分のターン中に相手のクリーチャーがタップした時、バトルゾーンに自分のD２フィールドがあれば、次の相手のターンのはじめにそのクリーチャーはアンタップしない。",
+        "race": "エンジェル・コマンド/マスター・イニシャルズ",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 3,
+      "g212CountDiscount": {
+        "zone": "shields",
+        "owner": "opponent",
+        "amount": 1,
+        "g1957ShieldCards": true
+      },
+      "g1957Jervis": true
+    }
   }
 }
