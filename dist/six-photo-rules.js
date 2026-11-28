@@ -4510,6 +4510,32 @@ export function createSixPhotoRules(api){
   if(t.subject)api.singleJudge(s,t.p,t.source,t.uid,{...t,op:'g34_Sequence',defs:[{op:'ExactMove',owner:1-t.p,to:'hand',toOwnerHand:true,optional:true,filter:{creature:true},g403Refs:[t.subject],followEvolution:true}]});
   break;
  }
+ case'g34_Launcher1955':{
+  const selected=t.selected||[],rows=creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&!y.tapped&&
+   race(effective(y,s,true),t.race)&&!selected.some(ref=>ref.uid===y.uid&&(ref.incarnation||0)===(y.incarnation||0)));
+  if(!rows.length){put(s,{...t,op:'g34_LauncherFinish1955',selected});break;}
+  choice(s,{...t,selected},'ランチャーE：タップする'+t.race+'を選ぶ（選択済み '+selected.length+'体）',[
+   ...rows.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},10+api.power(y,false,s)/1000,y.cardId)),
+   opt('タップを確定する',null,selected.length?2:0)]);
+  break;
+ }
+ case'g34_LauncherFinish1955':{
+  const rows=(t.selected||[]).map(ref=>own.battle.find(y=>y.uid===ref.uid&&(y.incarnation||0)===(ref.incarnation||0)))
+   .filter(y=>y&&!y.sealed&&!y.faceDown&&!y.tapped&&api.isCreature(s,y)&&race(effective(y,s,true),t.race));
+  for(const y of rows)api.tap(s,t.p,y);
+  const tapped=rows.filter(y=>y.tapped),n=tapped.length;
+  if(!n)break;
+  if(t.mode==='searchSpell')start(s,t,[{op:'Look',g201Search:true,g841DeckPeek:true,n:'all',rest:'shuffle',
+   stages:[{n,to:'hand',filter:{spell:true},reveal:true}]}]);
+  else if(t.mode==='revealMecha')start(s,t,[{op:'Look',n:n*2,public:true,g791OrderRest:true,rest:'bottom',
+   stages:[{n:'all',to:'hand',allMatches:true,filter:{anyFaceRace:t.race}}]}]);
+  else if(t.mode==='destroyPower'){
+   const power=tapped.reduce((sum,y)=>sum+api.power(y,false,s),0);
+   start(s,t,[{op:'Target',to:'grave',toOwnerGrave:true,filter:{creature:true,
+    ...(power===Infinity?{}:{maxPower:power,g199Power:true})}}]);
+  }
+  break;
+ }
  case'g34_ExtremeBrain1953':
   start(s,t,[{op:'Target',to:'hand',toOwnerHand:true,filter:{creature:true}},{op:'Draw',n:1},
    {op:'Judge318',defs:[{op:'Offer',title:'エクストリーム・ブレインの効果をもう一度使う？',defs:[{op:'ExtremeBrain1953'}]}]}]);
@@ -9368,6 +9394,9 @@ export function createSixPhotoRules(api){
   break;
  case'g34_BlankyShield1946':put(s,{...t,op:'g34_BlankyOffer1946',selected:v});break;
  case'g34_BlankyOffer1946':if(v)start(s,t,[{op:'Break497',n:1,selected:hooks.defenderShieldChoice1659(s,1-t.p,{player:t.p})?[]:[t.selected],g747CreatureBreak:true,g913DepartedBreaker:true}]);else start(s,t,[{op:'Draw',n:2}]);break;
+ case'g34_Launcher1955':
+  put(s,v?{...t,selected:[...t.selected,v]}:{...t,op:'g34_LauncherFinish1955'});
+  break;
  case'g34_BottomHand1953':
   if(v&&own.deck.length)zoneMove(s,t.p,'deck',own.deck.at(-1).uid,'hand',t);
   api.deckCheck(s,t.p);

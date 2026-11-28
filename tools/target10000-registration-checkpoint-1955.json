@@ -1,0 +1,174 @@
+{
+  "phase": 1955,
+  "checkedAt": "2026-11-28T13:53:06.196Z",
+  "baseline": "ba4d13e6a244596c19ed136a70c1b4d646e15cba",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10132,
+  "currentNames": 10135,
+  "remainingNames": 720,
+  "added": [
+    {
+      "id": "dm20-023",
+      "name": "アークロジック・エナジー"
+    },
+    {
+      "id": "dm20-011",
+      "name": "グレイトマーチ・エナジー"
+    },
+    {
+      "id": "dm20-032",
+      "name": "ティラノドライブ・エナジー"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 1955,
+    "baseline": "ba4d13e6a244596c19ed136a70c1b4d646e15cba",
+    "originalDefinitionsUnchanged": 10132,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10135,
+    "uniqueIds": 10135,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10132,
+    "existingImageReferenceRowsUnchanged": 12863,
+    "officialPrintsReviewed": 3,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-1955": {
+      "name": "official-1955",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-1955.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.372,
+      "log": "tmp/duema-target-10000/official-1955.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-1955-final": {
+      "name": "focused-1955-final1",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1955-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.631,
+      "log": "tmp/duema-target-10000/focused-1955-final1.log",
+      "passed": 53,
+      "logSha256": "ff83dc5f16f78ec02cf3847a1a481a71ebe9566bdadc0ed2c6a38f394ddecc88"
+    },
+    "related-1955": {
+      "name": "related-1955",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related-1955.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 14.165,
+      "log": "tmp/duema-target-10000/related-1955.log",
+      "passed": 356,
+      "logSha256": "1013ce022ed08351b60422bddd2ab13652b7fc6a7d965afc476c8fca02cee6ab"
+    },
+    "check-1955": {
+      "name": "check-1955",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.604,
+      "log": "tmp/duema-target-10000/check-1955.log",
+      "passed": 0,
+      "logSha256": "a22fbeb70e7616a915ca39d55f4eb2361a563a48e8c1c3e63e65cb1d6f7d9fc4"
+    },
+    "audit-1955": {
+      "name": "audit-1955",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.545,
+      "log": "tmp/duema-target-10000/audit-1955.log",
+      "passed": 0,
+      "logSha256": "3730f29ca038218dd907bdaf3f955aa0871db6edabeb756e70b395ee9096daa8"
+    },
+    "invariants-1955": {
+      "name": "invariants-1955",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "1955"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.034,
+      "log": "tmp/duema-target-10000/invariants-1955.log",
+      "passed": 0,
+      "logSha256": "5712e6a86b51638c714fd118a390a2d916a01f6404167bd6ffb572a644a89a08"
+    },
+    "related-online-1955": {
+      "name": "related-online-1955",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.939,
+      "log": "tmp/duema-target-10000/related-online-1955.log",
+      "passed": 5,
+      "logSha256": "427bb963430fd877866089c77ce91adf632a701fef6619d593e30412be0f96c5"
+    }
+  },
+  "totalTestsPassed": 414,
+  "manifest": "tools/support-phase-1955.json",
+  "supported": 10135,
+  "pending": 1714,
+  "engineVersion": "0.602.479",
+  "held": [
+    {
+      "id": "dm20-055",
+      "name": "ドリームフェスタ・エナジー",
+      "reason": "Official directQA33708 needs actualunsupported カエルB ジャック dmrp11-s05 fullpre-execution tap-cost-reduction support; taps used for that payment must notcount as Launcher taps. Research complete/image notyetviewed, unimplemented/notcounted; add prerequisite under normalfullverification before literaltest.",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33708/"
+    }
+  ],
+  "nextCandidates": [
+    "dm20-014",
+    "dm20-s05",
+    "dmrp11-s05",
+    "dm20-055"
+  ],
+  "verificationScope": "Three complete LauncherE spells/all3 exact print images/restrictions plus four official keyword rulings. Single native Launcher1955 task executes inside the spell effect after payment, including native true S-Trigger; selection reserves exact live UID/incarnation, onlyownuntappedmatchingraceCREATURES including EVO, excludesunder/tapped/sealed/wrongrace/enemy; explicit zero confirmation/no candidates finishes without effect. Commit taps selected then reads actual tapped objects/currentpower afteralltap (not printed or attack-onlypower), no numeric Infinity in persisted target filter. ArcLogic native privatewhole-library mandatory Nspell cards (Twinspellfaces qualify) revealchosen andshuffle; fewereligible takesall. GreatMarch nativepublictop2N takesALLMechaO cards, restownerbottomorder. TyranoDrive mandatoryenemyCreature currentpower<=actualsum inclusive ownergrave; finite sum or∞(allpowers), respectsSPELLuntargetability. No generic cast/payment/format changes, only new task cases/queryversion. Bothseats encrypted atselection/result and six actualmanualMana serviceflows preservingphysicalUIDs. 53 focused+356related+5online PASS; check/audit/nameKey oldID/save invariants passed.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
+}
