@@ -4551,6 +4551,21 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_AceCurase1959':
+  for(const p of[t.p,1-t.p])for(const x of [...s.players[p].hand])zoneMove(s,p,'hand',x.uid,'extra',t);
+  for(const p of[t.p,1-t.p])for(const x of [...s.players[p].mana])
+   if(!x.faceDown&&matches(s,p,x,{creature:true}))zoneMove(s,p,'mana',x.uid,'hand',t);
+  break;
+ case'g34_KareilTop1959':{
+  if(t.owner===undefined){choice(s,t,'山札の上を見るプレイヤーを選ぶ',[
+   opt('自分の山札',t.p,5),opt('相手の山札',1-t.p,4)]);break;}
+  const owner=t.owner,ids=look(s,{...t,p:owner,n:1}),x=s.players[owner].deck.find(x=>ids.includes(x.uid));
+  if(x)choice(s,{...t,op:'g34_KareilFinish1959',...deckPeek841(s.players[owner],ids),target:x.uid,
+   serial:x.zoneSerial||0,g585Peek:[{id:x.cardId,label:owner===t.p?'自分の山札の上':'相手の山札の上'}]},
+   '確認したカードを持ち主の墓地に置く？',[
+    opt('墓地に置く',true,0,x.cardId),opt('上に残す',null,0)]);
+  break;
+ }
  case'g34_FZGazer1957':
   for(const kind of ['attack','block'])(s.extLimits??=[]).push({kind,player:1-t.p,who:t.p,expires:'start',
    spellSource:t.source,spellCost:cost(card(t.source))});
@@ -9431,6 +9446,13 @@ export function createSixPhotoRules(api){
   break;
  case'g34_BlankyShield1946':put(s,{...t,op:'g34_BlankyOffer1946',selected:v});break;
  case'g34_BlankyOffer1946':if(v)start(s,t,[{op:'Break497',n:1,selected:hooks.defenderShieldChoice1659(s,1-t.p,{player:t.p})?[]:[t.selected],g747CreatureBreak:true,g913DepartedBreaker:true}]);else start(s,t,[{op:'Draw',n:2}]);break;
+ case'g34_KareilTop1959':put(s,{...t,owner:v});break;
+ case'g34_KareilFinish1959':{
+  release(s,t.owner,t.target);
+  const held=reserved(s.players[t.owner]),x=s.players[t.owner].deck.find(x=>!held.has(x.uid));
+  if(v&&x?.uid===t.target&&(x.zoneSerial||0)===t.serial)zoneMove(s,t.owner,'deck',x.uid,'grave',t);
+  break;
+ }
  case'g34_LauncherShields1956':
   put(s,{...t,selected:[...t.selected,v]});
   break;
@@ -10375,6 +10397,7 @@ export function createSixPhotoRules(api){
     const nonHand=e.zone!=='hand';let affected;
     if(mode==='jet'&&e.p===1-owner&&['deck','grave'].includes(e.zone))affected=1-owner;
     if(mode==='magnet'&&!(e.zone==='hand'&&e.p===e.cardOwner))affected=e.cardOwner;
+    if(mode==='kareil1959'&&e.destination===1-owner&&nonHand){queue(s,owner,source,[{op:'Discard',n:1}]);continue;}
     if(mode==='azami'&&e.destination===1-owner&&nonHand){queue(s,owner,source,[{op:'Offer',title:'相手のマナ追加：山札の上から1枚をマナに置く？',defs:[{op:'Ramp',n:1}]}]);continue;}
     if(affected!==undefined)send(s,owner,source,'ManaArrival1653',{affected,mode,controller:owner});
    }
