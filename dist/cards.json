@@ -328253,19 +328253,289 @@
       ],
       "supportBatch": "phase-1940",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp2-007",
+      "name": "勇愛の絆",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 9000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "革命０トリガー：クリーチャーが自分を攻撃する時、自分のシールドが１つもなければ、このクリーチャーを手札から表向きにしてもよい。そうしたら、自分の山札の上から１枚を表向きにする。それが火の、進化ではないクリーチャーなら出し、このクリーチャーをその上に置く。\n進化：火のクリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、相手のコスト６以下のエレメントを１つ選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp2-007",
+      "limit": 4,
+      "evolution": {
+        "civilization": "火"
+      },
+      "breaker": 2,
+      "g50RevolutionColor": "火",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "element": true,
+          "to": "grave",
+          "filter": {
+            "element": true,
+            "max": 6
+          }
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "element": true,
+          "to": "grave",
+          "filter": {
+            "element": true,
+            "max": 6
+          }
+        }
+      ],
+      "supportBatch": "phase-1941",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp17-003",
+      "name": "滅界の魔将バフォロメア",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "デーモン・コマンド",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーを「G・ストライク」能力で相手に見せた時、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを －3000する。\nW・ブレイカー\nこのクリーチャーが出た時、このターン、相手のクリーチャーすべてのパワーを －3000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp17-003",
+      "limit": 4,
+      "gStrike": true,
+      "breaker": 2,
+      "g545GS": [
+        {
+          "op": "Target",
+          "power": -3000,
+          "g242PowerMinus": true
+        }
+      ],
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupPower",
+          "owner": "opponent",
+          "power": -3000,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1941",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex1-011",
+      "name": "料理長のラビシェフ",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5500,
+      "race": "ドリームメイト",
+      "text": "ブロッカーブロッカー\nこのクリーチャーが出た時、自分のドリームメイト・クリーチャー１体につき、カードを１枚引いてもよい。\n自分のドリームメイト・クリーチャーが攻撃する時、相手のクリーチャーを１体選び、タップしてもよい。\n自分の他のドリームメイト・クリーチャーすべてに「パワード・ブレイカー」を与え、それらのパワーを+3000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex1-011",
+      "limit": 4,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountDraw",
+          "zone": "battle",
+          "filter": {
+            "creature": true,
+            "race": "ドリームメイト"
+          },
+          "optional": "each"
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドリームメイト"
+        },
+        "defs": [
+          {
+            "op": "Target",
+            "tap": true,
+            "optional": true
+          }
+        ]
+      },
+      "g205Aura": {
+        "power": 3000,
+        "filter": {
+          "creature": true,
+          "race": "ドリームメイト"
+        },
+        "other": true
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "ドリームメイト"
+          },
+          "other": true,
+          "grants": {
+            "poweredBreaker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1941",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy24-001",
+      "name": "淵魂 グレート＝ジャシン帝",
+      "civ": "水/闇/火",
+      "civilizations": [
+        "水",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "アビスロイヤル",
+      "text": "G-NEO進化：水、闇、または火のクリーチャー１体の上に置いてもよい。（カードが下にあれば、NEO進化クリーチャーとして扱い、離れる時、かわりに下のカードすべてが離れる）\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶カードを２枚引く。\n▶このクリーチャーは、シールドを１つブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy24-001",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "gNeo": true,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "カードを2枚引く",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 2
+                }
+              ]
+            },
+            {
+              "label": "相手のシールドを1つブレイクする",
+              "defs": [
+                {
+                  "op": "Break497",
+                  "n": 1,
+                  "g747CreatureBreak": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1941",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex1-129",
+      "name": "腐敗妖精ダチュラ",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 1000,
+      "race": "ゴースト/スノーフェアリー",
+      "text": "S・トリガーS・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nこのクリーチャーが出た時、自分の山札の上から２枚を表向きにし、そのうちの１枚をマナゾーンに、もう１枚を墓地に置く。その後、自分の墓地にクリーチャーが４体以上あれば、相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-129",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "public": true,
+          "rest": "grave",
+          "stages": [
+            {
+              "n": 1,
+              "to": "mana",
+              "filter": {}
+            }
+          ]
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g273Grave": {
+              "n": 4,
+              "filter": {
+                "creature": true
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "toOwnerMana": true,
+              "filter": {
+                "creature": true,
+                "untapped": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1941",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1940,
-    "checkedAt": "2026-11-28T11:17:46.541Z",
-    "baseCount": 10080,
-    "newEffectCards": 3,
+    "phase": 1941,
+    "checkedAt": "2026-11-28T11:25:14.558Z",
+    "baseCount": 10083,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10083,
+    "totalCount": 10088,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45593/",
-      "https://dm.takaratomy.co.jp/rule/qa/45908/"
+      "https://dm.takaratomy.co.jp/rule/qa/39683/",
+      "https://dm.takaratomy.co.jp/rule/qa/46616/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -359884,6 +360154,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35572/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35451/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1940,
+        "checkedAt": "2026-11-28T11:17:46.541Z",
+        "baseCount": 10080,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10083,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45593/",
+          "https://dm.takaratomy.co.jp/rule/qa/45908/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
