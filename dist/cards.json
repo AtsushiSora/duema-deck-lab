@@ -333704,18 +333704,150 @@
       },
       "supportBatch": "phase-1987",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmc43-003",
+      "name": "聖霊龍騎セイント・ボルシャック",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9000,
+      "race": "エンジェル・コマンド/アーマード・ドラゴン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーを召喚するコストを、自分の墓地にあるエンジェル・コマンドまたはアーマード・ドラゴン１体につき１少なくしてもよい。ただし、コストは２より少なくならない。\nスピードアタッカー\nパワーアタッカー+4000\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc43-003",
+      "limit": 4,
+      "speedAttacker": true,
+      "attackBonus": 4000,
+      "breaker": 2,
+      "g212CountDiscount": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "エンジェル・コマンド",
+            "アーマード・ドラゴン"
+          ]
+        },
+        "amount": 1,
+        "optional": true,
+        "minimum": 2
+      },
+      "supportBatch": "phase-1988",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22-040",
+      "name": "封魔デミゴルン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "グランド・デビル",
+      "text": "フォートE：ドラゴン(このクリーチャーをバトルゾーンに出した時、ドラゴンを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\n山札を見る。その中からカードを１枚選び、相手に見せてから手札に加えてもよい。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22-040",
+      "limit": 4,
+      "g1738FortE": {
+        "race": "ドラゴン",
+        "defs": [
+          {
+            "op": "Look",
+            "n": "all",
+            "g201Search": true,
+            "g841DeckPeek": true,
+            "rest": "shuffle",
+            "stages": [
+              {
+                "n": 1,
+                "to": "hand",
+                "filter": {},
+                "reveal": true,
+                "optional": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1988",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr16g-030",
+      "name": "要塞目 フォトレザウルス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ジュラシック・コマンド・ドラゴン",
+      "text": "ガードマン（自分の他のクリーチャーが攻撃される時、このクリーチャーをタップしてもよい。そうした場合、攻撃クリーチャーはかわりにこのクリーチャーを攻撃する）\nバトルゾーンにある自分のフォートレス１枚につき、このクリーチャーのパワーは+4000され、シールドをさらに１枚ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr16g-030",
+      "limit": 4,
+      "guardman": true,
+      "g207CountPower": {
+        "zone": "battle",
+        "amount": 4000,
+        "g561Elements": true,
+        "g1988Fortress": true
+      },
+      "g876BreakPerCount": true,
+      "supportBatch": "phase-1988",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-021",
+      "name": "轟速 ジャ・ヴェルデ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "ソニック・コマンド/侵略者",
+      "text": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーが出たターンに攻撃する時、自分のマナゾーンにあるカードを２枚、アンタップする。\n自分のマナゾーンにあるカードを、すべての文明のカードとして扱う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-021",
+      "limit": 4,
+      "machFighter": true,
+      "g51Courtney": true,
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 2,
+          "g210ManaUntap": true,
+          "g1286TriggerCondition": {
+            "g1988SourceEntryTurn": true
+          },
+          "title": "アンタップするマナを2枚選ぶ"
+        }
+      ],
+      "supportBatch": "phase-1988",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1987,
-    "checkedAt": "2026-11-28T20:09:16.275Z",
-    "baseCount": 10233,
+    "phase": 1988,
+    "checkedAt": "2026-11-28T20:16:21.547Z",
+    "baseCount": 10237,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10237,
+    "totalCount": 10241,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36688/"
+      "https://dm.takaratomy.co.jp/rule/qa/40034/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -366094,6 +366226,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/31576/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35333/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1987,
+        "checkedAt": "2026-11-28T20:09:16.275Z",
+        "baseCount": 10233,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10237,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36688/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

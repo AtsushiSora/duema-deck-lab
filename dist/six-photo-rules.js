@@ -262,6 +262,7 @@ export function createSixPhotoRules(api){
    matches(s,owner,x,t.filter)).length,0);
   return Math.min(t.max??Infinity,(t.owner==='both'?count(p)+count(1-p):count(owner))*t.amount);
  }
+ function selectedCountDiscount1988(s,p,c){const max=countDiscountMax499(s,p,c);return c.g212CountDiscount?.optional&&c.g499Reduction!==undefined?Math.min(max,Math.max(0,c.g499Reduction)):max;}
  function payCount499(s,t){const choices=[],max=countDiscountMax499(s,t.p,t.c);for(let amount=max;amount>=0;amount--){if(t.c.g212CountDiscount.fullOrNone&&amount!==0&&amount!==max)continue;const c={...t.c,g499Handled:true,g499Reduction:amount};if(api.canPay(s,t.p,c)){const n=api.summonCost(s,t.p,c);choices.push(opt((amount?amount+'軽減する':'軽減しない')+'（'+n+'マナ）',amount,100-n*5,t.source));}}choice(s,t,t.c.type==='spell'?'呪文の軽減量を選ぶ':'召喚の軽減量を選ぶ',[...choices,opt(t.c.type==='spell'?'唱えるのをやめる':'召喚をやめる',false,-1000)]);}
  // Apply higher floors before the independent one-mana-floor reductions.
  function sympathyAmount500(s,p,c){
@@ -837,6 +838,7 @@ export function createSixPhotoRules(api){
   if(f.g1037OpponentDiscarded)return !!s.players[1-p].discardedThisTurn;
   if(f.g1037SpellCast)return (s.players[p].spellsThisTurn||0)>0;
   if(f.g936NoDreamOrVehicleEntry)return s.g936DreamOrVehicleEntryTurn!==s.turn;
+  if(f.g1988SourceEntryTurn){const x=s.players[p].battle.find(x=>x.uid===sourceUid);return !!x&&!x.sealed&&(x.originalEntryTurn??x.entered)===s.turn;}
   if(f.g834AnyEmptyHand)return s.players.some(player=>player.hand.length===0);
   if(f.g811ManaLeft)return s.g47ManaLeft?.[p]===s.turn;
   if(f.g792AbsentAlly)return !s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).name===f.g792AbsentAlly);
@@ -1164,6 +1166,7 @@ export function createSixPhotoRules(api){
   const {g876BattleName,g1116NameIncludes,noColor,...f}=t.filter||{};
   const fits=({p,y})=>{
    if(t.zone==='battle'&&(y.sealed||y.faceDown||!t.g561Elements&&!api.isCreature(s,y)))return false;
+   if(t.g1988Fortress){const d=api.zoneCard(s,p,y,t.zone);return !!d.dragheart&&d.type==='field';}
    if(f.g1085Psychic&&!api.zoneCard(s,p,y,t.zone).psychic)return false;
    if(f.g1428Gr!==undefined&&!!api.zoneCard(s,p,y,t.zone).gr!==f.g1428Gr)return false;
    if(t.g1011CountColor&&!(t.zone==='battle'?[api.zoneCard(s,p,y,t.zone)]:faces(api.zoneCard(s,p,y,t.zone))).some(face=>colors(face).includes(t.g1011CountColor)))return false;
@@ -11207,7 +11210,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return true;
  },
  beginPayment500(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g500Handled||!floorOptions500(s,p,c)[0]||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PayFloor500',p,c.id,{c:payment,args}));return true;},
- floorCost500(s,p,c,base){if(c.type!=='creature'||c.crossing)return base;const minimum=c.g211Sympathy?.minimum;if(minimum>=3)base=Math.min(base,Math.max(minimum,base-sympathyAmount500(s,p,c)));const countMinimum=c.g212CountDiscount?.minimum;if(countMinimum>=3)base=Math.min(base,Math.max(countMinimum,base-countDiscountMax499(s,p,c)));const amounts=floorOptions500(s,p,c),aura=c.g500Amount===undefined?amounts[0]:amounts.includes(c.g500Amount)?c.g500Amount:0,n=selectedOnce464(s,p,c).reduce((n,x)=>{const r=effective(x,s).g464OnceSummon;return n+(r.minimum===2?r.amount:0);},0)+aura+(c.g212CountDiscount?.minimum===2?countDiscountMax499(s,p,c):0)+(c.g211Sympathy?.minimum===2?sympathyAmount500(s,p,c):0);return n?Math.min(base,Math.max(2,base-n)):base;},
+ floorCost500(s,p,c,base){if(c.type!=='creature'||c.crossing)return base;const minimum=c.g211Sympathy?.minimum;if(minimum>=3)base=Math.min(base,Math.max(minimum,base-sympathyAmount500(s,p,c)));const countMinimum=c.g212CountDiscount?.minimum;if(countMinimum>=3)base=Math.min(base,Math.max(countMinimum,base-selectedCountDiscount1988(s,p,c)));const amounts=floorOptions500(s,p,c),aura=c.g500Amount===undefined?amounts[0]:amounts.includes(c.g500Amount)?c.g500Amount:0,n=selectedOnce464(s,p,c).reduce((n,x)=>{const r=effective(x,s).g464OnceSummon;return n+(r.minimum===2?r.amount:0);},0)+aura+(c.g212CountDiscount?.minimum===2?selectedCountDiscount1988(s,p,c):0)+(c.g211Sympathy?.minimum===2?sympathyAmount500(s,p,c):0);return n?Math.min(base,Math.max(2,base-n)):base;},
  beginPayment499(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g499Handled||c.type!=='creature'&&!c.g1537OptionalSpellDiscount||!c.g212CountDiscount?.optional||!countDiscountMax499(s,p,c)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PayCount499',p,c.id,{c:payment,args}));return true;},
  beginOverdrive1439(s,p,c,args){if(args[1]||args[4]?.g1439Handled||!c.g1439ODrive||c.g1977Kicker&&api.freeSpell1977(s,p,c))return false;put(s,task('g34_ODrive1439',p,c.id,{c,args}));return true;},
  beginPayment485(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g485Handled||!spellReductionMax485(s,p,c)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PaySpell485',p,c.id,{c:payment,args}));return true;},

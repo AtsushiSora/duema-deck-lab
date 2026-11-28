@@ -58868,5 +58868,289 @@
         }
       }
     }
+  },
+  "dmc43-003": {
+    "phase": 1988,
+    "faces": [
+      {
+        "name": "聖霊龍騎セイント・ボルシャック",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーを召喚するコストを、自分の墓地にあるエンジェル・コマンドまたはアーマード・ドラゴン１体につき１少なくしてもよい。ただし、コストは２より少なくならない。\nスピードアタッカー\nパワーアタッカー+4000\nW・ブレイカー",
+        "race": "エンジェル・コマンド/アーマード・ドラゴン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "attackBonus": 4000,
+      "breaker": 2,
+      "g212CountDiscount": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "エンジェル・コマンド",
+            "アーマード・ドラゴン"
+          ]
+        },
+        "amount": 1,
+        "optional": true,
+        "minimum": 2
+      }
+    }
+  },
+  "dmx22a-007": {
+    "phase": 1988,
+    "faces": [
+      {
+        "name": "聖霊龍騎セイント・ボルシャック",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n自分の墓地にあるエンジェル・コマンドまたはアーマード・ドラゴン１体につき、このクリーチャーの召喚コストを１少なくしてもよい。ただし、コストは１以下にならない\nスピードアタッカー\nパワーアタッカー+4000\nW・ブレイカー",
+        "race": "エンジェル・コマンド/アーマード・ドラゴン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "attackBonus": 4000,
+      "breaker": 2,
+      "g212CountDiscount": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "エンジェル・コマンド",
+            "アーマード・ドラゴン"
+          ]
+        },
+        "amount": 1,
+        "optional": true,
+        "minimum": 2
+      }
+    }
+  },
+  "dmbd16-007": {
+    "phase": 1988,
+    "faces": [
+      {
+        "name": "聖霊龍騎セイント・ボルシャック",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "このクリーチャーの召喚コストを、自分の墓地にあるエンジェル・コマンドまたはアーマード・ドラゴン１体につき１少なくしてもよい。ただし、コストは１以下にはならない。\nスピードアタッカー\nパワーアタッカー+4000\nW・ブレイカー",
+        "race": "エンジェル・コマンド/アーマード・ドラゴン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "attackBonus": 4000,
+      "breaker": 2,
+      "g212CountDiscount": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "エンジェル・コマンド",
+            "アーマード・ドラゴン"
+          ]
+        },
+        "amount": 1,
+        "optional": true,
+        "minimum": 2
+      }
+    }
+  },
+  "dm22-040": {
+    "phase": 1988,
+    "faces": [
+      {
+        "name": "封魔デミゴルン",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "フォートE：ドラゴン(このクリーチャーをバトルゾーンに出した時、ドラゴンを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\n山札を見る。その中からカードを１枚選び、相手に見せてから手札に加えてもよい。その後、山札をシャッフルする。",
+        "race": "グランド・デビル",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1738FortE": {
+        "race": "ドラゴン",
+        "defs": [
+          {
+            "op": "Look",
+            "n": "all",
+            "g201Search": true,
+            "g841DeckPeek": true,
+            "rest": "shuffle",
+            "stages": [
+              {
+                "n": 1,
+                "to": "hand",
+                "filter": {},
+                "reveal": true,
+                "optional": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dmr16g-030": {
+    "phase": 1988,
+    "faces": [
+      {
+        "name": "要塞目 フォトレザウルス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ガードマン（自分の他のクリーチャーが攻撃される時、このクリーチャーをタップしてもよい。そうした場合、攻撃クリーチャーはかわりにこのクリーチャーを攻撃する）\nバトルゾーンにある自分のフォートレス１枚につき、このクリーチャーのパワーは+4000され、シールドをさらに１枚ブレイクする。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "guardman": true,
+      "g207CountPower": {
+        "zone": "battle",
+        "amount": 4000,
+        "g561Elements": true,
+        "g1988Fortress": true
+      },
+      "g876BreakPerCount": true
+    }
+  },
+  "dmr16s-031": {
+    "phase": 1988,
+    "faces": [
+      {
+        "name": "要塞目 フォトレザウルス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ガードマン（自分の他のクリーチャーが攻撃される時、このクリーチャーをタップしてもよい。そうした場合、攻撃クリーチャーはかわりにこのクリーチャーを攻撃する）\nバトルゾーンにある自分のフォートレス１枚につき、このクリーチャーのパワーは+4000され、シールドをさらに１枚ブレイクする。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "guardman": true,
+      "g207CountPower": {
+        "zone": "battle",
+        "amount": 4000,
+        "g561Elements": true,
+        "g1988Fortress": true
+      },
+      "g876BreakPerCount": true
+    }
+  },
+  "dm25rp3-021": {
+    "phase": 1988,
+    "faces": [
+      {
+        "name": "轟速 ジャ・ヴェルデ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーが出たターンに攻撃する時、自分のマナゾーンにあるカードを２枚、アンタップする。\n自分のマナゾーンにあるカードを、すべての文明のカードとして扱う。",
+        "race": "ソニック・コマンド/侵略者",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "g51Courtney": true,
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 2,
+          "g210ManaUntap": true,
+          "g1286TriggerCondition": {
+            "g1988SourceEntryTurn": true
+          },
+          "title": "アンタップするマナを2枚選ぶ"
+        }
+      ]
+    }
+  },
+  "dm25rp3-Sec18": {
+    "phase": 1988,
+    "faces": [
+      {
+        "name": "轟速 ジャ・ヴェルデ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "マッハファイター\nこのクリーチャーが出たターンに攻撃する時、自分のマナゾーンのカードを２枚アンタップする。\n自分のマナゾーンにあるカードを、すべての文明のカードとして扱う。",
+        "race": "ソニック・コマンド/侵略者",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "g51Courtney": true,
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 2,
+          "g210ManaUntap": true,
+          "g1286TriggerCondition": {
+            "g1988SourceEntryTurn": true
+          },
+          "title": "アンタップするマナを2枚選ぶ"
+        }
+      ]
+    }
   }
 }
