@@ -11244,6 +11244,13 @@ export function createSixPhotoRules(api){
     queue(s,1-p,x,[{op:'SelfDestroy'}]);
  },
  execution1088(s,p){
+  if(ownCondition(s,p,{g603AttackThisTurn:true}))for(const x of creatures(s,p)){
+   if(x.sealed||x.faceDown)continue;
+   const c=effective(x,s);
+   if(c.g1950AfterAttackExecute)queue(s,p,x,c.g1950AfterAttackExecute);
+   for(const r of c.g404Inherited||[])if(r.grants.g1950AfterAttackExecute)
+    queue(s,p,x,r.grants.g1950AfterAttackExecute,r.source);
+  }
   const enemy=1-p;
   for(const x of creatures(s,enemy)){
    if(api.ignored(s,x))continue;
