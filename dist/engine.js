@@ -13,11 +13,11 @@ import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
 import {sinActions1432} from './aura1432-rules.js?v=0.722.3';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.3';
-import {createExtendedRules} from './extended-rules.js?v=0.722.130';
+import {createExtendedRules} from './extended-rules.js?v=0.722.131';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.21';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.487';
+export const ENGINE_VERSION='0.602.488';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -60,7 +60,7 @@ function printedCard1363(id){
   for(const c of defs)for(const [k,v] of Object.entries(c))if(v===true)base[k]=true;
   const completeHdm=['heavy','death','metal'].every(role=>defs.some(c=>c.g1334God===role));
   const breaker=completeHdm?'∞':Math.max(...defs.map(c=>c.g1922LinkedBreaker||c.g1081LinkedQuadBreaker?c.g1922LinkedBreaker||4:c.g1334God==='metal'?3:c.g1079LinkedDoubleBreaker?2:Number(c.breaker)||(c.breaker===0?0:1)));
-  return {...base,name:defs.map(c=>c.name).join('＋'),cost:defs.reduce((n,c)=>n+costValue(c),0),
+  return {...base,...Object.assign({},...defs.map(c=>c.g1964LinkedGrants||{})),name:defs.map(c=>c.name).join('＋'),cost:defs.reduce((n,c)=>n+costValue(c),0),
    power:defs.reduce((n,c)=>n+numeric(c.power),0),civilizations:union('civilizations'),civ:union('civilizations').join('/'),
    race:union('race').join('/'),g31GodHeavy:defs.some(c=>c.g31God==='left'&&!c.g1079GodPartner),
    breaker:breaker===1?undefined:breaker,...(defs.some(c=>c.g1922LinkedPlayerAttack)?{noPlayerAttack:defs.some(c=>c.noPlayerAttack&&!c.g1922LinkedPlayerAttack)}:{}),...(completeHdm||defs.some(c=>c.g1866LinkedUntargetable)?{untargetable:true}:{}),...((base.g1079LinkedAttackBonus||defs.some(c=>c.g1921LinkedAttackBonus))?{attackBonus:(base.attackBonus||0)+(base.g1079LinkedAttackBonus?4000:0)+defs.reduce((n,c)=>n+(c.g1921LinkedAttackBonus||0),0)}:{})};
@@ -129,8 +129,27 @@ function rawSixNamed(s,x){
  const monoMasked=s.players.some(p=>p.battle.some(y=>card(y).g32Momo&&y.g35Ignored!==s.turn&&!rawNumberIgnored(s,y)&&!rawTravelIgnored(s,y)&&!rawSixMute(s,y)));
  return s.players.some(p=>p.battle.some(y=>sourceMatches(y)&&!rawSixMute(s,y)&&!rawNumberIgnored(s,y)&&!rawTravelIgnored(s,y)&&!(monoMasked&&civilizations(card(y)).length<=1)));
 }
-export function momoActive(s){return !!s?.players.some(p=>p.battle.some(x=>card(x).g32Momo&&x.g35Ignored!==s.turn&&!rawNumberIgnored(s,x)&&!rawTravelIgnored(s,x)&&!rawSixMute(s,x)&&!rawSixNamed(s,x)));}
-export function genmuActive(s){return !!s?.players.some(p=>p.battle.some(x=>card(x).ignoreSmall&&!rawNumberIgnored(s,x)&&!rawTravelIgnored(s,x)));}
+const atariReading1964=new Set();
+const nameKey1964=name=>String(name||'').normalize('NFKC').replace(/\s/g,'');
+function creatureName1964(c){return c.spellFrontName||(c.spellFace?c.name.slice(0,-c.spellFace.name.length).replace(/[\s/／]+$/,''):c.name);}
+function rawAtariNamed1964(s,x){
+ if(!s||atariReading1964.has(x)||!s.players.some(own=>own.battle.some(y=>card(y).g1964Atari&&y.g34ChosenName))||
+  !s.players.some(own=>own.battle.includes(x))||!rawSixCreature(s,x))return false;
+ atariReading1964.add(x);
+ try{
+  const p=s.players.findIndex(own=>own.battle.includes(x)),identity=extra.gearIdentity(s,p,x,card(x)),
+   names=new Set([creatureName1964(identity),...(identity.additionalNames||[]),
+    ...[x,...(x.godLinks||[])].map(y=>creatureName1964(card({...y,godLinks:[]})))].map(nameKey1964));
+  const monoMasked=s.players.some(own=>own.battle.some(y=>card(y).g32Momo&&y.g35Ignored!==s.turn&&
+   !rawNumberIgnored(s,y)&&!rawTravelIgnored(s,y)&&!rawSixMute(s,y)));
+  return s.players.some(own=>own.battle.some(y=>card(y).g1964Atari&&!y.sealed&&!y.faceDown&&
+   y.g35Ignored!==s.turn&&names.has(nameKey1964(y.g34ChosenName))&&!rawSixMute(s,y)&&!rawSixNamed(s,y)&&
+   !rawNumberIgnored(s,y)&&!rawTravelIgnored(s,y)&&!(monoMasked&&civilizations(card(y)).length<=1)&&
+   !(costValue(card(y))<=5&&genmuActive(s))));
+ }finally{atariReading1964.delete(x);}
+}
+export function momoActive(s){return !!s?.players.some(p=>p.battle.some(x=>card(x).g32Momo&&x.g35Ignored!==s.turn&&!rawNumberIgnored(s,x)&&!rawTravelIgnored(s,x)&&!rawSixMute(s,x)&&!rawSixNamed(s,x)&&!rawAtariNamed1964(s,x)));}
+export function genmuActive(s){return !!s?.players.some(p=>p.battle.some(x=>card(x).ignoreSmall&&!rawNumberIgnored(s,x)&&!rawTravelIgnored(s,x)&&!rawAtariNamed1964(s,x)));}
 export function numberIgnored(s,x){return rawNumberIgnored(s,x)&&!genmuActive(s);}
 const checkingJoe1363=new WeakSet();
 function joeOrder1363(s){
@@ -329,7 +348,7 @@ function abilitiesIgnoredBeforeCivilization920(s,c){
  if(s&&borrowedDefinition1370.get(s)===c.uid)return false;
  if(c.auraTo1352&&s?.players.some(p=>p.battle.some(x=>x.uid===c.auraTo1352.uid&&
     (x.incarnation||0)===c.auraTo1352.incarnation&&x.sealed)))return true;
- return c.g35Ignored===s?.turn||!!c.sealed||rawSixMute(s,c)||rawSixNamed(s,c)||travelIgnored(s,c)||numberIgnored(s,c)||
+ return c.g35Ignored===s?.turn||!!c.sealed||rawSixMute(s,c)||rawSixNamed(s,c)||rawAtariNamed1964(s,c)||travelIgnored(s,c)||numberIgnored(s,c)||
   genmuActive(s)&&isCreature(s,c)&&costValue(card(c))<=5;
 }
 export function abilitiesIgnored(s,c){
@@ -8362,6 +8381,8 @@ function powerCleanup(s){
  if(s.winner===null)extra.utilityTop.flush(s);
  while(s.winner===null&&!s.leaving&&!s.decision&&!s.lossEvent){
   if(advanceSteinLinks1367(s)){if(s.decision)return;continue;}
+  for(const p of [s.active,1-s.active])for(const x of [...s.players[p].battle])
+   if(x.godLinks?.length&&!x.sealed&&rawAtariNamed1964(s,x)){splitCopiedGod1357(s,p,x);log(s,p,'godUnlink','名前による能力無視でG・リンクを解除',{cardId:x.cardId});}
   if(s.g1357CopyOrder)for(const p of [s.active,1-s.active])for(const x of s.players[p].battle)
    if(x.g1357Copies?.length&&x.godLinks?.length&&!x.sealed)splitCopiedGod1357(s,p,x);
   if(s.players.some(p=>p.battle.some(x=>card(x.cardId).g1356VictoryLink))){

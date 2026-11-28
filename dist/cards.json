@@ -330984,20 +330984,247 @@
       ],
       "supportBatch": "phase-1963",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26-s04",
+      "name": "究極神アク",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "ゴッド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\n自分のゴッドが破壊される時、そのゴッドを墓地に置くかわりに自分の手札に戻してもよい。\nG・リンク《超絶神ゼン》の左横。\nこのクリーチャーがリンクしていて攻撃する時、相手のクリーチャーを１体破壊してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26-s04",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          0
+        ],
+        "links": [
+          {
+            "name": "超絶神ゼン",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "breaker": 2,
+      "g720OptionalDestroyToHand": {
+        "creature": true,
+        "race": "ゴッド",
+        "g1923GodPartFirst": true
+      },
+      "g1878GodAttack": [
+        {
+          "op": "IfSource541",
+          "g1878Linked": true,
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true
+              },
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1964",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26-003",
+      "name": "超絶神ゼン",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "ゴッド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nブロッカー\nW・ブレイカー\nG・リンク《究極神アク》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「Q・ブレイカー」を得、自分のターンの終わりにアンタップされる。(「Q・ブレイカー」を得たクリーチャーはシールドを４枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26-003",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "究極神アク",
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "blocker": true,
+      "breaker": 2,
+      "g1922LinkedBreaker": 4,
+      "g174End": [
+        {
+          "op": "IfSource541",
+          "g1878Linked": true,
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1964",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25-008",
+      "name": "罪神イザナ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "リキッド・ピープル/ゴッド",
+      "text": "このクリーチャーは、このクリーチャーよりパワーの小さいクリーチャーからブロックされない。\nG・リンク 《罰神オルフェ》の左横。\nこのクリーチャーがリンクした時、バトルゾーンにある相手の、パワー2000以下のクリーチャーをすべて持ち主の手札に戻す。\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-008",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          0
+        ],
+        "links": [
+          {
+            "name": "罰神オルフェ",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g206NoBlock": {
+        "lessPower": true
+      },
+      "g1079LinkedDoubleBreaker": true,
+      "g1859LinkTasks": [
+        {
+          "op": "Sweep",
+          "to": "hand",
+          "toOwnerHand": true,
+          "filter": {
+            "creature": true,
+            "maxPower": 2000,
+            "g199Power": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1964",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25-016",
+      "name": "罰神オルフェ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5500,
+      "race": "ゴッド/アーク・セラフィム/グランド・デビル",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nG・リンク《罪神イザナ》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「ブロッカー」を得、バトルゾーンにある相手のクリーチャーすべてのパワーは-1000される。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-016",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "罪神イザナ",
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "g1964LinkedGrants": {
+        "blocker": true,
+        "g205Aura": {
+          "opponent": true,
+          "power": -1000,
+          "filter": {
+            "creature": true
+          }
+        }
+      },
+      "supportBatch": "phase-1964",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04m-s01",
+      "name": "あたりポンの助",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ジョーカーズ",
+      "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、《あたりポンの助》以外のクリーチャーのカード名を１つ選ぶ。\n選んだ名前を持つクリーチャーの能力をすべて無視する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04m-s01",
+      "limit": 4,
+      "breaker": 2,
+      "g1964Atari": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Custom",
+          "name": "declareName",
+          "g1964Atari": true
+        }
+      ],
+      "supportBatch": "phase-1964",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1963,
-    "checkedAt": "2026-11-28T15:17:35.504Z",
-    "baseCount": 10154,
-    "newEffectCards": 4,
+    "phase": 1964,
+    "checkedAt": "2026-11-28T15:25:28.364Z",
+    "baseCount": 10158,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10158,
+    "totalCount": 10163,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39752/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37297/",
-      "https://dm.takaratomy.co.jp/rule/qa/39974/"
+      "https://dm.takaratomy.co.jp/rule/qa/33269/",
+      "https://dm.takaratomy.co.jp/rule/qa/44102/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -362986,6 +363213,23 @@
           "https://dm.takaratomy.co.jp/rule/qa/45053/",
           "https://dm.takaratomy.co.jp/rule/qa/45054/",
           "https://dm.takaratomy.co.jp/rule/qa/49108/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1963,
+        "checkedAt": "2026-11-28T15:17:35.504Z",
+        "baseCount": 10154,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10158,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39752/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37297/",
+          "https://dm.takaratomy.co.jp/rule/qa/39974/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
