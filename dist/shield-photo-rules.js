@@ -4,10 +4,12 @@ export function createShieldPhotoRules(api){
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
  const armored=c=>String(c.race).includes('アーマード'),dragon=c=>String(c.race).includes('ドラゴン'),ad=c=>String(c.race).includes('アーマード・ドラゴン');
  const shields=(s,p)=>Array.isArray(s.players[p].shields)?s.players[p].shields.flatMap(api.shieldCards):(s.players[p].publicShields||[]);
- const up=(s,p)=>shields(s,p).filter(x=>x.faceUp);
+ // A fortified castle continues to exist until the shield's S-triggers finish (rule304.3).
+ const fallingCastles1970=(s,p)=>(s.g1968CastleFalls||[]).filter(r=>r.p===p).flatMap(r=>(s.players[p].g34Holding||[]).filter(x=>x.uid===r.uid&&x.g1968Fortified));
+ const up=(s,p)=>[...shields(s,p),...fallingCastles1970(s,p)].filter(x=>x.faceUp);
  const shieldAbilitiesMuted=(s,p)=>s.players[1-p].battle.some(x=>
   card(x).g1343ShieldMute&&!x.faceDown&&api.isCreature(s,x)&&!api.ignored(s,x));
- const activeUp=(s,p)=>shieldAbilitiesMuted(s,p)?[]:up(s,p);
+ const activeUp=(s,p)=>shieldAbilitiesMuted(s,p)?[]:up(s,p).filter(x=>!card(x).g1968TraditionalCastle||x.g1968Fortified);
  const castles=(s,p,flag)=>activeUp(s,p).filter(x=>card(x).gCastle&&card(x)[flag]);
  const shieldGoCount=(s,p)=>activeUp(s,p).filter(x=>card(x).shieldGo).length;
  const on=(s,p,x,op,more={})=>api.enqueue(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:task('g33_'+op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
@@ -127,6 +129,10 @@ export function createShieldPhotoRules(api){
   if(armored(c)&&castles(s,p,'g33Mai').length)c={...c,blocker:true,speedAttacker:true};
   if(colors(c).length>1&&s.players[p].battle.some(y=>card(y).g33Dogi&&!api.ignored(s,y)))c={...c,speedAttacker:true};
   const faceUpShields=activeUp(s,p);
+  if(String(c.race).includes('ハンター')&&faceUpShields.some(y=>card(y).g1970HunterSpeed))c={...c,speedAttacker:true};
+  const attackBonus=faceUpShields.reduce((n,y)=>n+(card(y).g1970CastleAttacker||0),0);
+  if(attackBonus)c={...c,attackBonus:(c.attackBonus||0)+attackBonus};
+
   if(!c.blocker&&faceUpShields.some(y=>card(y).g1850ShieldBlockers))c={...c,blocker:true};
   if(!c.g401ShieldSaver&&faceUpShields.some(y=>card(y).g663ShieldSaver))c={...c,g401ShieldSaver:true};
   if(c.g663ShieldGoAttackUntapped&&shieldGoCount(s,p))c={...c,attackUntapped:true};

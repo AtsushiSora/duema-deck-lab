@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10182,
-  "pendingNames": 1667,
-  "phase": 1969,
-  "added": 3,
+  "supportedNames": 10187,
+  "pendingNames": 1662,
+  "phase": 1970,
+  "added": 5,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -178,7 +178,7 @@
     "進化クリーチャー(手札進化)": 2,
     "ドラグハート・タマシード": 1,
     "タマシード": 18,
-    "城": 20,
+    "城": 15,
     "ドラグハート・フォートレス": 23,
     "禁断クリーチャー": 2,
     "進化クリーチャー（超無限進化）": 3,
@@ -219,7 +219,7 @@
   },
   "reasons": {
     "未対応の能力文": 1218,
-    "複数面・特殊カードタイプまたは情報不足": 371,
+    "複数面・特殊カードタイプまたは情報不足": 366,
     "未対応のG・ゼロ条件": 4,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -603912,18 +603912,206 @@
           "reason": "Initial paid SpellStar revealed an unimplemented combination in the existing Buzz branch: it called playCard with null base instead of native evolution choice. Added native base-choice step and preserved Buzz additional payment on evolve; both seats and normal/extra cost tests pass. Other focused failures were test fixtures: wrong base action field, object passed to UID helper, EternalBrain actually returns to hand rather than grave and its back face costs8, empty hand makes an optional spell choice finish immediately, SolarRay costs2 rather than1. Corrected real card/expectations (one-cost actual Zomenzan), final65 pass. No repeated long group or full npm test."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "c3ad1f350eb3132197111382c9bf72d5ec06e9f4"
+    },
+    {
+      "phase": 1970,
+      "checkedAt": "2026-11-28T16:57:33.163Z",
+      "baseline": "c3ad1f350eb3132197111382c9bf72d5ec06e9f4",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10182,
+      "currentNames": 10187,
+      "remainingNames": 668,
+      "added": [
+        {
+          "id": "dm30-035",
+          "name": "雪要塞 ダルマンディ"
+        },
+        {
+          "id": "dmr02-012",
+          "name": "反撃の城 ギャラクシー・ファルコン"
+        },
+        {
+          "id": "dm31-035",
+          "name": "大菜城パラダイスダンディ"
+        },
+        {
+          "id": "dm30-023",
+          "name": "セイント・キャッスル"
+        },
+        {
+          "id": "dm30-029",
+          "name": "ローズ・キャッスル"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 1970,
+        "baseline": "c3ad1f350eb3132197111382c9bf72d5ec06e9f4",
+        "originalDefinitionsUnchanged": 10182,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10187,
+        "uniqueIds": 10187,
+        "added": 5,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10182,
+        "existingImageReferenceRowsUnchanged": 12955,
+        "officialPrintsReviewed": 9,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-1970": {
+          "name": "official-1970-final",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1970.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.007,
+          "log": "tmp/duema-target-10000/official-1970-final.log",
+          "passed": 0,
+          "logSha256": "2adf640a74028d788134296807f432536b3516581669312ce410a0d31ca81425"
+        },
+        "focused-1970-final": {
+          "name": "focused-1970-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1970-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.485,
+          "log": "tmp/duema-target-10000/focused-1970-final.log",
+          "passed": 65,
+          "logSha256": "723c5bfd57f76305d90d27f43dc6febc75a09ee2af1ad932344ceb9be7887bb2"
+        },
+        "related-1970": {
+          "name": "related-1970",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related1970.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.565,
+          "log": "tmp/duema-target-10000/related-1970.log",
+          "passed": 90,
+          "logSha256": "c5a4d2c055459b4b70ee2413c5510fb8ad90f68acfa043bc7c2b3de595a78e4c"
+        },
+        "check-1970": {
+          "name": "check-1970",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.226,
+          "log": "tmp/duema-target-10000/check-1970.log",
+          "passed": 0,
+          "logSha256": "c0afb02f2ee06cef38d29ee6abf58f1f71f4de1f241349ca2c5ec1c9abef4722"
+        },
+        "audit-1970": {
+          "name": "audit-1970",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.564,
+          "log": "tmp/duema-target-10000/audit-1970.log",
+          "passed": 0,
+          "logSha256": "0040dea65fbcb31ab14a1fbceb4d655e12fc70623c2a1c3d2e330f9f2cae1a3c"
+        },
+        "invariants-1970": {
+          "name": "invariants-1970",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "1970"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.981,
+          "log": "tmp/duema-target-10000/invariants-1970.log",
+          "passed": 0,
+          "logSha256": "12d84cb5c584e05e4d14523db6f785bcbf714ecad3de3293eccbc2c86767059c"
+        },
+        "related-online-1970": {
+          "name": "related-online-1970",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.57,
+          "log": "tmp/duema-target-10000/related-online-1970.log",
+          "passed": 5,
+          "logSha256": "c2284581458e417b36f164eb9541d03d8163b683e4ce31ab06bfd736b6945ef7"
+        },
+        "related-seacastle-1970": {
+          "name": "related-seacastle-1970",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1968-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.263,
+          "log": "tmp/duema-target-10000/related-seacastle-1970.log",
+          "passed": 109,
+          "logSha256": "07ed74373af20248759c84025749d7bc789bdcaf4abfa6e8705dbc97d2ec89a6"
+        }
+      },
+      "totalTestsPassed": 269,
+      "manifest": "tools/support-phase-1970.json",
+      "supported": 10187,
+      "pending": 1662,
+      "engineVersion": "0.602.494",
+      "held": [],
+      "nextCandidates": [
+        "dmex03-015",
+        "dm34-023",
+        "dm34-029"
+      ],
+      "verificationScope": "Five complete traditional castle definitions, all nine exact-print images and all aliases reviewed. Native paid fortification preserves whole shield groups, does not add a shield, and drops the castle directly to grave only after S-trigger processing. Snow grants static3000 to every own creature, Saint static1000 plus Blocker, Paradise grants PowerAttacker3000, Falcon grants SpeedAttacker only to own Hunters, Rose applies static minus1000 to every enemy creature. Multiple sources stack, static power still applies to an ignored recipient while granted keyword/PowerAttacker disappear. Actual Zieg mutes the shield ability source. New active-shield view includes a fortified castle in the existing pending-fall holding area until S-triggers finish; this preserves Rose continuous reduction during actual PhantomBites and then stops it when castle falls. An ordinary face-up castle card not used to fortify has no castle ability. Exact native paid actions, both seats and encrypted-service conservation verified. Related face-up shields/crests/armor/discount90 and SeaCastle+Blue+Interllaire109 passed;65 focused and5 online passed. Fullsuite/old pending unchanged.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1969,
-    "nextPhase": 1970,
+    "lastVerifiedPhase": 1970,
+    "nextPhase": 1971,
     "workInProgress": null,
     "nextCandidates": [
-      "dm16-006",
-      "dm02-044",
-      "dmrp04s-006",
-      "dmr12-004"
+      "dmex03-015",
+      "dm34-023",
+      "dm34-029"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -604836,11 +605024,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1969,
-      "baseline": "0d340acd67f54518ee88c7f343f3a243063d00f4",
-      "supportedNames": 10182,
-      "artifact": "tools/target10000-registration-checkpoint-1969.json",
-      "checkedAt": "2026-11-28T16:50:10.123Z"
+      "phase": 1970,
+      "baseline": "c3ad1f350eb3132197111382c9bf72d5ec06e9f4",
+      "supportedNames": 10187,
+      "artifact": "tools/target10000-registration-checkpoint-1970.json",
+      "checkedAt": "2026-11-28T16:57:33.163Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -607959,8 +608147,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10182,
-      "remaining": 673,
+      "currentNames": 10187,
+      "remaining": 668,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -607968,17 +608156,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "0d340acd67f54518ee88c7f343f3a243063d00f4",
-      "lastVerifiedCommit": "0d340acd67f54518ee88c7f343f3a243063d00f4",
+      "lastVerifiedCodeCommit": "c3ad1f350eb3132197111382c9bf72d5ec06e9f4",
+      "lastVerifiedCommit": "c3ad1f350eb3132197111382c9bf72d5ec06e9f4",
       "nextCandidates": [
-        "dm16-006",
-        "dm02-044",
-        "dmrp04s-006",
-        "dmr12-004"
+        "dmex03-015",
+        "dm34-023",
+        "dm34-029"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1969,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1969.json"
+      "lastPhase": 1970,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1970.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -629345,6 +629532,98 @@
           }
         ],
         "completedManifest": "tools/support-phase-1969.json"
+      },
+      {
+        "phase": 1970,
+        "research": "tmp/duema-target-10000/research-dm30-035.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm30-035",
+          "dmr02-012",
+          "dm31-035",
+          "dm30-023",
+          "dm30-029"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm30-035",
+            "searchSha256": "e5e42b3d69c3b3d2bd58e02d1ef96693fd43258a8635e8cd091419dd1527ab57",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dm26rp1-077",
+              "dm30-035"
+            ],
+            "exactPrints": [
+              "dm30-035"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmr02-012",
+            "searchSha256": "e0abf515182c3f9f8e400b41c21b2974554c41e4fa5bea1b25610750a12e73f4",
+            "totalResults": 3,
+            "allSearchIds": [
+              "promoy10-040",
+              "dmr02-012",
+              "dmr02-012M"
+            ],
+            "exactPrints": [
+              "dmr02-012",
+              "promoy10-040",
+              "dmr02-012M"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm31-035",
+            "searchSha256": "e3f98caadb315892a3db621cfc81dfa3e625d53b5dd8b895e30bbcb671484aac",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm31-035"
+            ],
+            "exactPrints": [
+              "dm31-035"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm30-023",
+            "searchSha256": "2688fa8d59cedcaa56f78d694c699ce2fb990e1bf7bcb600841d31154e531f08",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dm30-023",
+              "dm26rp1-057"
+            ],
+            "exactPrints": [
+              "dm30-023"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm30-029",
+            "searchSha256": "47c062d02451897ddd0f133e4f6d71fceca78cab2e39c5bbb217899520bd9664",
+            "totalResults": 4,
+            "allSearchIds": [
+              "dm30-029",
+              "dmx01-022",
+              "dmx08-018",
+              "dm26rp1-039"
+            ],
+            "exactPrints": [
+              "dm30-029",
+              "dmx01-022",
+              "dmx08-018"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-1970.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -629731,8 +630010,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10182,
-      "remaining": 673,
+      "currentNames": 10187,
+      "remaining": 668,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -629740,17 +630019,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "0d340acd67f54518ee88c7f343f3a243063d00f4",
-      "lastVerifiedCommit": "0d340acd67f54518ee88c7f343f3a243063d00f4",
+      "lastVerifiedCodeCommit": "c3ad1f350eb3132197111382c9bf72d5ec06e9f4",
+      "lastVerifiedCommit": "c3ad1f350eb3132197111382c9bf72d5ec06e9f4",
       "nextCandidates": [
-        "dm16-006",
-        "dm02-044",
-        "dmrp04s-006",
-        "dmr12-004"
+        "dmex03-015",
+        "dm34-023",
+        "dm34-029"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1969,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1969.json"
+      "lastPhase": 1970,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1970.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -681657,10 +681935,10 @@
     }
   },
   "registrationStop": {
-    "phase": 1969,
+    "phase": 1970,
     "threshold": 10855,
-    "supportedNames": 10182,
-    "pendingNames": 1667,
+    "supportedNames": 10187,
+    "pendingNames": 1662,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -681669,7 +681947,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-1969.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-1970.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
