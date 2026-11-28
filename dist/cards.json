@@ -325797,15 +325797,136 @@
       },
       "supportBatch": "phase-1924",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-069",
+      "name": "コットピ・ルピア",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "ファイアー・バード/超化獣",
+      "text": "自分の、ドラゴン・クリーチャーと超化獣クリーチャーの召喚コストを１少なくする。ただしコストは０以下にならない。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\n自分の、ドラゴン・クリーチャーと超化獣クリーチャーの召喚コストを１少なくする。ただしコストは０以下にならない。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n自分の、ドラゴンと他の超化獣すべてに「スピードアタッカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-069",
+      "limit": 4,
+      "g290SummonAura": {
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "ドラゴン",
+            "超化獣"
+          ]
+        },
+        "amount": 1
+      },
+      "zRush": true,
+      "hyper": {
+        "power": 5000,
+        "g208Auras": [
+          {
+            "filter": {
+              "race": "ドラゴン"
+            },
+            "grants": {
+              "speedAttacker": true
+            }
+          },
+          {
+            "filter": {
+              "race": "超化獣"
+            },
+            "other": true,
+            "grants": {
+              "speedAttacker": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1925",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-054",
+      "name": "一神のI ガナストラ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 1,
+      "power": 2000,
+      "race": "ゴッド/超化獣",
+      "text": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nハイパーモード状態でなければ、このクリーチャーは相手プレイヤーを攻撃できない。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nハイパーモード状態でなければ、このクリーチャーは相手プレイヤーを攻撃できない。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-054",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "zRush": true,
+      "hyper": {
+        "power": 6000,
+        "breaker": 2,
+        "noPlayerAttack": false
+      },
+      "supportBatch": "phase-1925",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-030",
+      "name": "王神のO プロディジー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2500,
+      "race": "ゴッド/超化獣",
+      "text": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分の他のクリーチャーすべてに「ブロッカー」を与え、それらを自分のターンの終わりにアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-030",
+      "limit": 4,
+      "blocker": true,
+      "zRush": true,
+      "hyper": {
+        "power": 6500,
+        "breaker": 2,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "other": true,
+            "grants": {
+              "blocker": true
+            }
+          }
+        ],
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "g179Other": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1925",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1924,
-    "checkedAt": "2026-11-28T09:16:07.990Z",
-    "baseCount": 10019,
-    "newEffectCards": 5,
+    "phase": 1925,
+    "checkedAt": "2026-11-28T09:22:24.561Z",
+    "baseCount": 10024,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10024,
+    "totalCount": 10027,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -357180,6 +357301,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35577/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35573/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1924,
+        "checkedAt": "2026-11-28T09:16:07.990Z",
+        "baseCount": 10019,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10024,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
