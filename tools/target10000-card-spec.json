@@ -60094,5 +60094,92 @@
         ]
       }
     }
+  },
+  "promoy21-001": {
+    "phase": 1993,
+    "faces": [
+      {
+        "name": "ジョニーｰMAX",
+        "typeText": "S-MAX進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《ジョニーｰMAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+        "race": "ジョーカーズ/レクスターズ",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "sMax": true,
+      "breaker": 2,
+      "g34SmaxLoss": true
+    }
+  },
+  "dmrp06-079": {
+    "phase": 1993,
+    "faces": [
+      {
+        "name": "スキャット・ハンド",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nクリーチャーを１体選ぶ。このターン、そのクリーチャーに「スレイヤー」を与える。（「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nこのターンの終わりに、選んだクリーチャーがこのターン中に攻撃していたら、それを破壊する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "grant": {
+            "slayer": true
+          },
+          "g1993AttackedEnd": true
+        }
+      ]
+    }
+  },
+  "dmrp08-056": {
+    "phase": 1993,
+    "faces": [
+      {
+        "name": "シュトルム・シェキナー",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nこのターン、自分のクリーチャー１体のパワーを+4000し、それがバトルに勝った時、相手のシールドを１つブレイクする。相手のクリーチャーを１体選び、その２体をバトルさせる。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FightBuff241",
+          "power": 4000,
+          "g1993BattleBreak": true
+        }
+      ]
+    }
   }
 }

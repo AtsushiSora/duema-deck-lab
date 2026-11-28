@@ -334245,18 +334245,95 @@
       },
       "supportBatch": "phase-1992",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy21-001",
+      "name": "ジョニーｰMAX",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 9000,
+      "race": "ジョーカーズ/レクスターズ",
+      "text": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《ジョニーｰMAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy21-001",
+      "limit": 4,
+      "sMax": true,
+      "breaker": 2,
+      "supportBatch": "phase-1993",
+      "supportKind": "effect",
+      "g34SmaxLoss": true
+    },
+    {
+      "id": "dmrp06-079",
+      "name": "スキャット・ハンド",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nクリーチャーを１体選ぶ。このターン、そのクリーチャーに「スレイヤー」を与える。（「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nこのターンの終わりに、選んだクリーチャーがこのターン中に攻撃していたら、それを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp06-079",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "grant": {
+            "slayer": true
+          },
+          "g1993AttackedEnd": true
+        }
+      ],
+      "supportBatch": "phase-1993",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp08-056",
+      "name": "シュトルム・シェキナー",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nこのターン、自分のクリーチャー１体のパワーを+4000し、それがバトルに勝った時、相手のシールドを１つブレイクする。相手のクリーチャーを１体選び、その２体をバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-056",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FightBuff241",
+          "power": 4000,
+          "g1993BattleBreak": true
+        }
+      ],
+      "supportBatch": "phase-1993",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1992,
-    "checkedAt": "2026-11-28T21:10:54.963Z",
-    "baseCount": 10250,
-    "newEffectCards": 2,
+    "phase": 1993,
+    "checkedAt": "2026-11-28T21:18:18.055Z",
+    "baseCount": 10252,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10252,
+    "totalCount": 10255,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36295/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -366714,6 +366791,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/43353/",
           "https://dm.takaratomy.co.jp/rule/qa/43351/",
           "https://dm.takaratomy.co.jp/rule/qa/40499/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1992,
+        "checkedAt": "2026-11-28T21:10:54.963Z",
+        "baseCount": 10250,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10252,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36295/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
