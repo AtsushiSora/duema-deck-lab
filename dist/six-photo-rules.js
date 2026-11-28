@@ -11373,6 +11373,7 @@ export function createSixPhotoRules(api){
   if(creature)for(const watcher of creatures(s,1-p)){
    if(watcher.sealed)continue;
    const {g403Bloom,g600OverManaEntry,g601UnpaidDestroy,g601OffHandMana,g621NonSummon,g624EntryResponse,g1112UnpaidBounce,g1161OffHandDestroy}=effective(watcher,s);
+   if(!y.sealed&&!options.costPaid&&!options.paidMana&&effective(watcher,s).g1929UnpaidEntry)queue(s,1-p,watcher,effective(watcher,s).g1929UnpaidEntry);
    const bloomDestroys=options.execution===false&&g403Bloom&&(s.active===p||g403Bloom==='eitherTurn');
    const unpaidDestroys=g601UnpaidDestroy&&(g601UnpaidDestroy!=='opponentTurn'||s.active===p)&&
     !options.costPaid&&!options.paidMana;
@@ -11601,6 +11602,7 @@ export function createSixPhotoRules(api){
     if(y.sealed||api.ignored(s,y)||!api.isCreature(s,y))continue;
     const {g678OpponentTap,g681OpponentTapAnyTurn,g1131FirstOpponentTap}=card(y);
     if(g678OpponentTap&&(s.active===1-p||g681OpponentTapAnyTurn))queue(s,1-p,y,g678OpponentTap);
+    if(s.active===1-p&&effective(y,s).g1929EnemyTapDestroy)queue(s,1-p,y,[{op:'ExactMove',owner:p,to:'grave',target:x.uid,targetIncarnation:x.incarnation||0,g403Refs:[x,...(x.godLinks||[])].map(z=>({uid:z.uid,incarnation:z.incarnation||0})),followEvolution:'evolutionOnly',filter:{creature:true}}]);
     if(first&&g1131FirstOpponentTap)queue(s,1-p,y,g1131FirstOpponentTap);
    }
   }
