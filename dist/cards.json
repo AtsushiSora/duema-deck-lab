@@ -332527,18 +332527,120 @@
       "g1975JokerReturn": true,
       "supportBatch": "phase-1975",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr22-001",
+      "name": "P・P・P・P",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "エンジェル・コマンド/イニシャルズ",
+      "text": "ブロッカーブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n自分のターンのはじめに、自分の《P・P・P・P》がバトルゾーン、マナゾーン、墓地それぞれに１体あれば、自分の手札にある《P・P・P・P》を見せてもよい。そうしたら、自分はゲームに勝つ。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-001",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g174Start": [
+        {
+          "op": "PPP1976"
+        }
+      ],
+      "supportBatch": "phase-1976",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp03-007",
+      "name": "ラトリエ・ロブション",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "マフィ・ギャング",
+      "text": "W・ブレイカー\n自分のターンの終わりに、自分の山札の上から３枚を見てもよい。そうしたら、そのうちの１枚を手札に加え、残りを墓地に置く。\n自分のターンの終わりに、自分の墓地にコストが違うクリーチャーが８体以上あれば、それらをすべてバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp03-007",
+      "limit": 4,
+      "breaker": 2,
+      "g1976OwnEndAbilities": [
+        [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Look",
+                "n": 3,
+                "stages": [
+                  {
+                    "to": "hand",
+                    "n": 1,
+                    "filter": {}
+                  }
+                ],
+                "rest": "grave"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "op": "Latrie1976"
+          }
+        ]
+      ],
+      "supportBatch": "phase-1976",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp08-048",
+      "name": "サムライト",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "ジョーカーズ",
+      "text": "Jチェンジ８（このクリーチャーが攻撃する時、このクリーチャーと自分のマナゾーンにあるコスト８以下のジョーカーズ１体を入れ替えてもよい）\n自分のターンのはじめに、自分の山札の上から１枚目をマナゾーンに置いてもよい。それがクリーチャーなら、このターン、そのパワーをこのクリーチャーに追加する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-048",
+      "limit": 4,
+      "g393Change": {
+        "mana": 8
+      },
+      "g174Start": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "RampCheck411",
+              "kind": "power1976"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1976",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1975,
-    "checkedAt": "2026-11-28T17:38:59.220Z",
-    "baseCount": 10198,
-    "newEffectCards": 4,
+    "phase": 1976,
+    "checkedAt": "2026-11-28T17:51:02.805Z",
+    "baseCount": 10202,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10202,
+    "totalCount": 10205,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/38580/"
+      "https://dm.takaratomy.co.jp/rule/qa/31610/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -364720,6 +364822,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35762/",
           "https://dm.takaratomy.co.jp/rule/qa/40844/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1975,
+        "checkedAt": "2026-11-28T17:38:59.220Z",
+        "baseCount": 10198,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10202,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/38580/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

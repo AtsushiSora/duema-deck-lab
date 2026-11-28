@@ -56497,5 +56497,144 @@
     "spec": {
       "g1975JokerReturn": true
     }
+  },
+  "dmr22-001": {
+    "phase": 1976,
+    "faces": [
+      {
+        "name": "P・P・P・P",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ブロッカーブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n自分のターンのはじめに、自分の《P・P・P・P》がバトルゾーン、マナゾーン、墓地それぞれに１体あれば、自分の手札にある《P・P・P・P》を見せてもよい。そうしたら、自分はゲームに勝つ。",
+        "race": "エンジェル・コマンド/イニシャルズ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g174Start": [
+        {
+          "op": "PPP1976"
+        }
+      ]
+    }
+  },
+  "dmex08-143": {
+    "phase": 1976,
+    "faces": [
+      {
+        "name": "P・P・P・P",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ブロッカーブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n自分のターンのはじめに、自分の《P・P・P・P》がバトルゾーン、マナゾーン、墓地それぞれに１体あれば、自分の手札にある《P・P・P・P》を見せてもよい。そうしたら、自分はゲームに勝つ。",
+        "race": "エンジェル・コマンド/イニシャルズ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g174Start": [
+        {
+          "op": "PPP1976"
+        }
+      ]
+    }
+  },
+  "dmrp03-007": {
+    "phase": 1976,
+    "faces": [
+      {
+        "name": "ラトリエ・ロブション",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\n自分のターンの終わりに、自分の山札の上から３枚を見てもよい。そうしたら、そのうちの１枚を手札に加え、残りを墓地に置く。\n自分のターンの終わりに、自分の墓地にコストが違うクリーチャーが８体以上あれば、それらをすべてバトルゾーンに出してもよい。",
+        "race": "マフィ・ギャング",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1976OwnEndAbilities": [
+        [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Look",
+                "n": 3,
+                "stages": [
+                  {
+                    "to": "hand",
+                    "n": 1,
+                    "filter": {}
+                  }
+                ],
+                "rest": "grave"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "op": "Latrie1976"
+          }
+        ]
+      ]
+    }
+  },
+  "dmrp08-048": {
+    "phase": 1976,
+    "faces": [
+      {
+        "name": "サムライト",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "Jチェンジ８（このクリーチャーが攻撃する時、このクリーチャーと自分のマナゾーンにあるコスト８以下のジョーカーズ１体を入れ替えてもよい）\n自分のターンのはじめに、自分の山札の上から１枚目をマナゾーンに置いてもよい。それがクリーチャーなら、このターン、そのパワーをこのクリーチャーに追加する。",
+        "race": "ジョーカーズ",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g393Change": {
+        "mana": 8
+      },
+      "g174Start": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "RampCheck411",
+              "kind": "power1976"
+            }
+          ]
+        }
+      ]
+    }
   }
 }
