@@ -334427,17 +334427,198 @@
       },
       "supportBatch": "phase-1994",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm20-015",
+      "name": "闘竜勇士ナオヤ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 2000,
+      "race": "ヒューマノイド",
+      "text": "フォートE：ドラゴン(このクリーチャーをバトルゾーンに出した時、種族にドラゴンとあるクリーチャーを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nこのターンの終わりまで、バトルゾーンにある自分のクリーチャーすべてのパワーは+3000される。\nフォートE：ヒューマノイド\nパワー2000以下のクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-015",
+      "limit": 4,
+      "g1994FortE": [
+        {
+          "race": "ドラゴン",
+          "defs": [
+            {
+              "op": "GroupPower",
+              "owner": "self",
+              "filter": {
+                "creature": true
+              },
+              "power": 3000
+            }
+          ]
+        },
+        {
+          "race": "ヒューマノイド",
+          "defs": [
+            {
+              "op": "Sweep",
+              "both": true,
+              "filter": {
+                "creature": true,
+                "maxPower": 2000
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1995",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm20-s03",
+      "name": "覇竜凰ドルザバード",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 11000,
+      "race": "ティラノ・ドレイク",
+      "text": "進化-自分のティラノ・ドレイク１体の上に置く。\nフォートE：ブレイブ・スピリット(このクリーチャーをバトルゾーンに出した時、ブレイブ・スピリットを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る。\nこのターン、このクリーチャーがブレイクしたシールドの「S・トリガー」を相手は使えない。\nフォートE：ティラノ・ドレイク\nこのクリーチャーは、相手のシールドを１枚ブレイクする。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-s03",
+      "limit": 4,
+      "evolution": {
+        "race": "ティラノ・ドレイク"
+      },
+      "breaker": 2,
+      "g1994FortE": [
+        {
+          "race": "ブレイブ・スピリット",
+          "defs": [
+            {
+              "op": "SelfGrant754",
+              "g1106ExternalUntilEnd": true,
+              "g1058FollowUnit": true,
+              "grant": {
+                "g122NoST": true
+              }
+            }
+          ]
+        },
+        {
+          "race": "ティラノ・ドレイク",
+          "defs": [
+            {
+              "op": "Break497",
+              "n": 1,
+              "g747CreatureBreak": true,
+              "g913DepartedBreaker": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1995",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm20-006",
+      "name": "無敵巨兵ゴーマッハV",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 3500,
+      "race": "グレートメカオー",
+      "text": "進化-自分のグレートメカオー１体の上に置く。\nフォートE：キカイヒーロー (このクリーチャーをバトルゾーンに出した時、キカイヒーローを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nバトルゾーンにある相手のパワー3000以下のクリーチャーを１体選び、タップする。\nフォートE：グレートメカオー\nバトルゾーンにある相手のパワー4000以上のクリーチャーを１体選び、タップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-006",
+      "limit": 4,
+      "evolution": {
+        "race": "グレートメカオー"
+      },
+      "g1994FortE": [
+        {
+          "race": "キカイヒーロー",
+          "defs": [
+            {
+              "op": "Target",
+              "tap": true,
+              "filter": {
+                "creature": true,
+                "maxPower": 3000
+              }
+            }
+          ]
+        },
+        {
+          "race": "グレートメカオー",
+          "defs": [
+            {
+              "op": "Target",
+              "tap": true,
+              "filter": {
+                "creature": true,
+                "minPower": 4000
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1995",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm20-052",
+      "name": "霊騎ザファル・バニキス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "アーク・セラフィム",
+      "text": "フォートE：アーク・セラフィム(このクリーチャーをバトルゾーンに出した時、アーク・セラフィムを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\n《霊騎ザファル・バニキス》を１体、自分のマナゾーンからバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-052",
+      "limit": 4,
+      "g1994FortE": [
+        {
+          "race": "アーク・セラフィム",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "deploy": true,
+              "n": 1,
+              "filter": {
+                "exactId": "dm20-052"
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1995",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1994,
-    "checkedAt": "2026-11-28T21:26:27.551Z",
-    "baseCount": 10255,
-    "newEffectCards": 3,
+    "phase": 1995,
+    "checkedAt": "2026-11-28T21:32:41.559Z",
+    "baseCount": 10258,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10258,
+    "totalCount": 10262,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35457/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35458/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35447/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35448/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -366922,6 +367103,20 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 10255,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1994,
+        "checkedAt": "2026-11-28T21:26:27.551Z",
+        "baseCount": 10255,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10258,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],

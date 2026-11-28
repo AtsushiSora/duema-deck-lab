@@ -60347,5 +60347,231 @@
         ]
       }
     }
+  },
+  "dm20-015": {
+    "phase": 1995,
+    "faces": [
+      {
+        "name": "闘竜勇士ナオヤ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "フォートE：ドラゴン(このクリーチャーをバトルゾーンに出した時、種族にドラゴンとあるクリーチャーを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nこのターンの終わりまで、バトルゾーンにある自分のクリーチャーすべてのパワーは+3000される。\nフォートE：ヒューマノイド\nパワー2000以下のクリーチャーをすべて破壊する。",
+        "race": "ヒューマノイド",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1994FortE": [
+        {
+          "race": "ドラゴン",
+          "defs": [
+            {
+              "op": "GroupPower",
+              "owner": "self",
+              "filter": {
+                "creature": true
+              },
+              "power": 3000
+            }
+          ]
+        },
+        {
+          "race": "ヒューマノイド",
+          "defs": [
+            {
+              "op": "Sweep",
+              "both": true,
+              "filter": {
+                "creature": true,
+                "maxPower": 2000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm20-s03": {
+    "phase": 1995,
+    "faces": [
+      {
+        "name": "覇竜凰ドルザバード",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "進化-自分のティラノ・ドレイク１体の上に置く。\nフォートE：ブレイブ・スピリット(このクリーチャーをバトルゾーンに出した時、ブレイブ・スピリットを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る。\nこのターン、このクリーチャーがブレイクしたシールドの「S・トリガー」を相手は使えない。\nフォートE：ティラノ・ドレイク\nこのクリーチャーは、相手のシールドを１枚ブレイクする。\nW・ブレイカー",
+        "race": "ティラノ・ドレイク",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "ティラノ・ドレイク"
+      },
+      "breaker": 2,
+      "g1994FortE": [
+        {
+          "race": "ブレイブ・スピリット",
+          "defs": [
+            {
+              "op": "SelfGrant754",
+              "g1106ExternalUntilEnd": true,
+              "g1058FollowUnit": true,
+              "grant": {
+                "g122NoST": true
+              }
+            }
+          ]
+        },
+        {
+          "race": "ティラノ・ドレイク",
+          "defs": [
+            {
+              "op": "Break497",
+              "n": 1,
+              "g747CreatureBreak": true,
+              "g913DepartedBreaker": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm20-006": {
+    "phase": 1995,
+    "faces": [
+      {
+        "name": "無敵巨兵ゴーマッハV",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "進化-自分のグレートメカオー１体の上に置く。\nフォートE：キカイヒーロー (このクリーチャーをバトルゾーンに出した時、キカイヒーローを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nバトルゾーンにある相手のパワー3000以下のクリーチャーを１体選び、タップする。\nフォートE：グレートメカオー\nバトルゾーンにある相手のパワー4000以上のクリーチャーを１体選び、タップする。",
+        "race": "グレートメカオー",
+        "powerText": "3500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "グレートメカオー"
+      },
+      "g1994FortE": [
+        {
+          "race": "キカイヒーロー",
+          "defs": [
+            {
+              "op": "Target",
+              "tap": true,
+              "filter": {
+                "creature": true,
+                "maxPower": 3000
+              }
+            }
+          ]
+        },
+        {
+          "race": "グレートメカオー",
+          "defs": [
+            {
+              "op": "Target",
+              "tap": true,
+              "filter": {
+                "creature": true,
+                "minPower": 4000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm20-052": {
+    "phase": 1995,
+    "faces": [
+      {
+        "name": "霊騎ザファル・バニキス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "フォートE：アーク・セラフィム(このクリーチャーをバトルゾーンに出した時、アーク・セラフィムを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\n《霊騎ザファル・バニキス》を１体、自分のマナゾーンからバトルゾーンに出す。",
+        "race": "アーク・セラフィム",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1994FortE": [
+        {
+          "race": "アーク・セラフィム",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "deploy": true,
+              "n": 1,
+              "filter": {
+                "exactId": "dm20-052"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "promoy5-022": {
+    "phase": 1995,
+    "faces": [
+      {
+        "name": "霊騎ザファル・バニキス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "フォートE：アーク・セラフィム（このクリーチャーをバトルゾーンに出した時、アーク・セラフィムを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の {FE} 能力を得る）\n{FE} 《霊騎ザファル・バニキス》を１体、自分のマナゾーンからバトルゾーンに出す。",
+        "race": "アーク・セラフィム",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1994FortE": [
+        {
+          "race": "アーク・セラフィム",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "deploy": true,
+              "n": 1,
+              "filter": {
+                "exactId": "dm20-052"
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }
