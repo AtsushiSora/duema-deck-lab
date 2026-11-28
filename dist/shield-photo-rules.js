@@ -105,6 +105,16 @@ export function createShieldPhotoRules(api){
  default:throw Error('未実装の表向きシールド選択：'+t.op);
  }return true;}
  return{run,chosen,up,activeUp,shieldAbilitiesMuted,shieldGoCount,
+ fortifiedST1973(s,p,x){
+  if(x.g1968Fortified||shieldAbilitiesMuted(s,p))return false;
+  const root=s.players[p].shields.find(root=>api.shieldCards(root).some(y=>y.uid===x.uid));
+  return !!root&&api.shieldCards(root).some(y=>y.faceUp&&y.g1968Fortified&&card(y).g1973FortifiedST);
+ },
+ cannotBreak1973(s,p,root){return creatures(s,p).length>=5&&activeUp(s,p).some(x=>card(x).g1973PerfectCastle)&&api.shieldCards(root).some(x=>x.g1968Fortified);},
+ winBattle1973(s,p,x){return api.isCreature(s,x)&&activeUp(s,p).some(x=>card(x).g1973PerfectCastle);},
+ untappedGod1973(s,p,x,target){return dragon(effective(x,s,true))&&String(effective(target,s,true).race).includes('ゴッド')&&activeUp(s,p).some(x=>card(x).g1973NexCastle);},
+ battleTasks1973(s,p,x){return dragon(effective(x,s,true))?activeUp(s,p).filter(y=>card(y).g1973NexCastle).map(y=>({controller:p,source:y.cardId,player:p,ref:{uid:x.uid,incarnation:x.incarnation||0},amount:5000,untilEnd:true})):[];},
+
  forcesCreatureAttack:(s,p)=>activeUp(s,1-p).some(shield=>card(shield).g669ShieldForceCreatureAttack),
  execution(s,p){
   for(const shield of activeUp(s,p))if(card(shield).g668ShieldExecutionDraw)api.enqueue(s,p,shieldEffect(p,shield,[{op:'Draw',n:1,optional:true}]));
