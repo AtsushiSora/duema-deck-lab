@@ -334817,19 +334817,341 @@
       },
       "supportBatch": "phase-1997",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-057",
+      "name": "アカシック・ゼノン Mk.7 / 「攻めるか守るか…悩ましいわね」",
+      "civ": "光/水/火",
+      "civilizations": [
+        "光",
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "サイバーロード/ジ・アンサー",
+      "text": "ブロッカー ブロッカー\n各ターンに１度、相手が呪文を唱えた時、自分のツインパクトクリーチャー１体の呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい。\nこのクリーチャーが破壊された時、コスト７以下のツインパクトクリーチャーを１体、自分の手札から出してもよい。\n【呪文面】\nS・トリガー S・トリガー\n次の中から１回選ぶ。\n▶相手のクリーチャーを２体まで選び、タップする。\n▶自分のクリーチャーをすべてアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-057",
+      "limit": 4,
+      "blocker": true,
+      "g204SpellWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "CastBattleTwin1175",
+            "g792Once": "xenon1998"
+          }
+        ]
+      },
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "twin": true,
+            "max": 7
+          }
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "「攻めるか守るか…悩ましいわね」",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "相手を2体までタップ",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "battle",
+                    "n": 2,
+                    "filter": {
+                      "creature": true
+                    },
+                    "g173Targets": true,
+                    "optional": true,
+                    "g193Select": true,
+                    "g193Tap": true
+                  }
+                ]
+              },
+              {
+                "label": "自分のクリーチャーをすべてアンタップ",
+                "defs": [
+                  {
+                    "op": "GroupUntap",
+                    "owner": "self",
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1998",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-058",
+      "name": "アカシック・ゼノン Mk.7 / 「Q.白金の縛り？A.怪しい」",
+      "civ": "光/水/火",
+      "civilizations": [
+        "光",
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "サイバーロード/ジ・アンサー",
+      "text": "ブロッカー ブロッカー\n各ターンに１度、相手が呪文を唱えた時、自分のツインパクトクリーチャー１体の呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい。\nこのクリーチャーが破壊された時、コスト７以下のツインパクトクリーチャーを１体、自分の手札から出してもよい。\n【呪文面】\nS・トリガー S・トリガー\n次の中から１回選ぶ。\n▶相手のクリーチャーを３体まで選ぶ。このターンそれらは攻撃もブロックもできない。\n▶カードを２枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-058",
+      "limit": 4,
+      "blocker": true,
+      "g204SpellWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "CastBattleTwin1175",
+            "g792Once": "xenon1998"
+          }
+        ]
+      },
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "twin": true,
+            "max": 7
+          }
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "「Q.白金の縛り？A.怪しい」",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "相手を3体まで攻撃・ブロック不可にする",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "battle",
+                    "n": 3,
+                    "filter": {
+                      "creature": true
+                    },
+                    "g173Targets": true,
+                    "optional": true,
+                    "g190Freeze": "end",
+                    "spell": true
+                  }
+                ]
+              },
+              {
+                "label": "カードを2枚引く",
+                "defs": [
+                  {
+                    "op": "Draw",
+                    "n": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1998",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-059",
+      "name": "アカシック・ゼノン Mk.7 / 「勇気と愛があれば私たちは変わらない！」",
+      "civ": "光/水/火",
+      "civilizations": [
+        "光",
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "サイバーロード/ジ・アンサー",
+      "text": "ブロッカー ブロッカー\n各ターンに１度、相手が呪文を唱えた時、自分のツインパクトクリーチャー１体の呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい。\nこのクリーチャーが破壊された時、コスト７以下のツインパクトクリーチャーを１体、自分の手札から出してもよい。\n【呪文面】\nS・トリガー S・トリガー\n次の中から１回選ぶ。\n▶自分の手札を１枚捨て、カードを２枚引く。\n▶相手のパワー2000以下のクリーチャーを１体選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-059",
+      "limit": 4,
+      "blocker": true,
+      "g204SpellWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "CastBattleTwin1175",
+            "g792Once": "xenon1998"
+          }
+        ]
+      },
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "twin": true,
+            "max": 7
+          }
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "「勇気と愛があれば私たちは変わらない！」",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "手札を1枚捨てて2枚引く",
+                "defs": [
+                  {
+                    "op": "Discard",
+                    "owner": "self",
+                    "n": 1
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 2
+                  }
+                ]
+              },
+              {
+                "label": "パワー2000以下を1体破壊",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "creature": true,
+                      "maxPower": 2000,
+                      "g199Power": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1998",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-078",
+      "name": "闇鎧亜ジャック・アルカディアス / 執拗なる鎧亜の牢獄",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 1000,
+      "race": "スピリット・クォーツ/ロスト・クルセイダー",
+      "text": "S・トリガー S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nスレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nこのクリーチャーが出た時、バトルゾーンにある相手のコスト４以下のカードを１枚選び、破壊する。\n【呪文面】\n相手のクリーチャーを１体選び、持ち主の手札に戻す。その後、相手の手札を１枚見ないで選び、捨てさせる。その捨てたカードが手札に戻したクリーチャーと同じ名前なら、相手のシールドを１つ選び、持ち主の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-078",
+      "limit": 4,
+      "trigger": true,
+      "slayer": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BattleCardMove579",
+          "to": "grave",
+          "max": 4
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "執拗なる鎧亜の牢獄",
+        "civ": "水/闇/火",
+        "civilizations": [
+          "水",
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Prison1652"
+          }
+        ]
+      },
+      "supportBatch": "phase-1998",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1997,
-    "checkedAt": "2026-11-28T21:50:43.598Z",
-    "baseCount": 10266,
-    "newEffectCards": 2,
+    "phase": 1998,
+    "checkedAt": "2026-11-28T21:57:26.829Z",
+    "baseCount": 10268,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10268,
+    "totalCount": 10272,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35344/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35681/"
+      "https://dm.takaratomy.co.jp/rule/qa/49604/",
+      "https://dm.takaratomy.co.jp/rule/qa/49604/",
+      "https://dm.takaratomy.co.jp/rule/qa/49604/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -367362,6 +367684,22 @@
         "totalCount": 10266,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1997,
+        "checkedAt": "2026-11-28T21:50:43.598Z",
+        "baseCount": 10266,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10268,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35344/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35681/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -4201,9 +4201,10 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_CastBattleTwin1175':{
+  if(used792(s,t,t))break;
   const rows=creatures(s,t.p).flatMap(y=>{
    const spell=faces(card(y))[1];
-   return !y.sealed&&spell?.type==='spell'&&api.canCast(s,t.p,spell,'battle')?
+   return !y.sealed&&spell?.type==='spell'&&api.canCast(s,t.p,spell,'battle')&&(!t.g792Once||api.canExecuteUnpaid(s,t.p,spell))?
     [opt(spell.name+'を唱える',{uid:y.uid,incarnation:y.incarnation||0},spellScore555(s,t,spell),y.cardId)]:[];
   });
   if(rows.length)choice(s,t,'場に置いたまま唱えるツインパクトの呪文側を選ぶ（任意）',[...rows,skip()]);
@@ -5715,11 +5716,12 @@ export function createSixPhotoRules(api){
  case'g34_PrisonDiscard1652':{
   const p=1-t.p,y=s.players[p].hand[Math.floor(api.random(s)*s.players[p].hand.length)];
   if(!y)break;
-  const names=faces(api.zoneCard(s,p,y,'hand')).flatMap(c=>[...String(c.name||'').split(/\s*[/／]\s*/),...(c.additionalNames||[])]).map(exactName);
-  api.discardSelected(s,p,[y.uid],t.source,t.controller??t.p,null,{...t,op:'g34_PrisonFinish1652',matched:names.some(n=>t.names.includes(n))});
+  const options=faces(api.zoneCard(s,p,y,'hand')).map(c=>[creatureFaceName(c),...(c.additionalNames||[])].map(exactName));
+  const results=(t.nameOptions1998||[t.names]).flatMap(returned=>options.map(discarded=>returned.some(n=>discarded.includes(n))));
+  api.discardSelected(s,p,[y.uid],t.source,t.controller??t.p,null,{...t,op:'g34_PrisonFinish1652',matched:results.includes(true),nameMiss1998:results.includes(false)});
   break;
  }
- case'g34_PrisonFinish1652':if(t.discarded&&t.matched)start(s,t,[{op:'ShieldGrave588',n:1,required:true}]);break;
+ case'g34_PrisonFinish1652':if(t.discarded&&t.matched){if(t.nameMiss1998)choice(s,t,'参照するカード名を選ぶ',[opt('同じ名前を参照する',true,15),opt('異なる名前を参照する',false,0)]);else start(s,t,[{op:'ShieldGrave588',n:1,required:true}]);}break;
  case'g34_AttackGraveDeploy1652':{
   const host=sourceHost474(s,t.g399Attacker)?.x,ceiling=host?cost(effective(host,s)):t.g399Attacker.cost;
   if(ceiling!==undefined)start(s,t,[{op:'Select',origin:'grave',n:1,optional:true,deploy:true,
@@ -8671,8 +8673,10 @@ export function createSixPhotoRules(api){
  }
  case'g34_CastBattleTwin1175':{
   const unit=v&&live(s,{...t,...v});
-  if(unit&&!unit.sealed&&api.isCreature(s,unit))
+  if(unit&&!unit.sealed&&api.isCreature(s,unit)&&!used792(s,t,t)){
+   if(t.g792Once)(s.once??={})[onceKey792(t,t)]=s.turn;
    api.castBattleSpell(s,t.p,v.uid,v.incarnation,unit.cardId,{label:card(t.source).name+'の能力'});
+  }
   break;
  }
  case'g34_CrystalManaDown1175':if(v&&!used792(s,t,t)){
@@ -9831,7 +9835,8 @@ export function createSixPhotoRules(api){
   else start(s,t,[{op:'Draw',n:2}]);
   break;
  case'g34_BreakEither1612':if(v)start(s,t,[{op:'Break497',n:1,owner:v.p===t.p?'self':undefined,selected:[v.uid],...(t.g1645CreatureBreak?{g747CreatureBreak:true,g913DepartedBreaker:true}:{})}]);break;
- case'g34_Prison1652':{const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(y){put(s,{...t,op:'g34_PrisonDiscard1652',names:battleNames676(s,y)});move(s,[{player:1-t.p,uid:y.uid,to:'hand',destroy:false,controller:t.controller??t.p}]);}break;}
+ case'g34_PrisonFinish1652':if(v===true)start(s,t,[{op:'ShieldGrave588',n:1,required:true}]);break;
+ case'g34_Prison1652':{const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(y){const identity=api.zoneCard(s,1-t.p,y,'battle'),names=battleNames676(s,y),nameOptions1998=identity.spellFace&&!y.godLinks?.length?faces(identity).map(c=>[creatureFaceName(c),...(identity.additionalNames||[]),...(c.additionalNames||[])].map(exactName)):[names];put(s,{...t,op:'g34_PrisonDiscard1652',names,nameOptions1998});move(s,[{player:1-t.p,uid:y.uid,to:'hand',destroy:false,controller:t.controller??t.p}]);}break;}
  case'g34_NightmareOrder1651':if(v&&t.remaining.some(r=>r.uid===v.uid&&r.p===v.p&&r.serial===v.serial))put(s,{...t,p:v.p,op:'g34_Put',origin:'grave',target:v.uid,g1651Held:true,g1651Serial:v.serial,execution:false},{...t,op:'g34_NightmareRelease1651',owner1651:v.p,target:v.uid,serial:v.serial},{...t,remaining:t.remaining.filter(r=>r.uid!==v.uid)});break;
  case'g34_GetFuture1649':{
   const y=own.hand.find(y=>y.uid===v);
