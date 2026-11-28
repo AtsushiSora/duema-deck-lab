@@ -327071,17 +327071,78 @@
       },
       "supportBatch": "phase-1932",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm06-001",
+      "name": "銀界の守護者ル・ギラ・レシール",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ガーディアン",
+      "text": "ブロッカー(相手クリーチャーが攻撃するとき、このクリーチャーをタップして、その攻撃を阻止してよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーがバトルゾーンにある間、進化クリーチャーはタップされた状態でバトルゾーンに出る。\nこのクリーチャーは、相手プレイヤーを攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm06-001",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g1933EvolutionTap": true,
+      "supportBatch": "phase-1933",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm14-011",
+      "name": "光器ドミニカ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 9000,
+      "race": "メカ・デル・ソル",
+      "text": "このクリーチャーは、タップされた状態でバトルゾーンに出る。\nターンのはじめにアンタップする時、このクリーチャーはアンタップしない。\n相手のクリーチャーが攻撃した時、そのターンの終わりにこのクリーチャーをアンタップする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm14-011",
+      "limit": 4,
+      "breaker": 2,
+      "g295EnterTapped": true,
+      "g40StartNoUntap": true,
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "EndUntap562",
+            "creatureSource": true,
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1933",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1932,
-    "checkedAt": "2026-11-28T10:21:43.989Z",
-    "baseCount": 10052,
-    "newEffectCards": 4,
+    "phase": 1933,
+    "checkedAt": "2026-11-28T10:30:42.660Z",
+    "baseCount": 10056,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10056,
+    "totalCount": 10058,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35084/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -358570,6 +358631,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45902/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1932,
+        "checkedAt": "2026-11-28T10:21:43.989Z",
+        "baseCount": 10052,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10056,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

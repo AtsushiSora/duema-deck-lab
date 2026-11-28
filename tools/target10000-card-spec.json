@@ -46251,5 +46251,71 @@
         ]
       }
     }
+  },
+  "dm06-001": {
+    "phase": 1933,
+    "faces": [
+      {
+        "name": "銀界の守護者ル・ギラ・レシール",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ブロッカー(相手クリーチャーが攻撃するとき、このクリーチャーをタップして、その攻撃を阻止してよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーがバトルゾーンにある間、進化クリーチャーはタップされた状態でバトルゾーンに出る。\nこのクリーチャーは、相手プレイヤーを攻撃できない。",
+        "race": "ガーディアン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g1933EvolutionTap": true
+    }
+  },
+  "dm14-011": {
+    "phase": 1933,
+    "faces": [
+      {
+        "name": "光器ドミニカ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーは、タップされた状態でバトルゾーンに出る。\nターンのはじめにアンタップする時、このクリーチャーはアンタップしない。\n相手のクリーチャーが攻撃した時、そのターンの終わりにこのクリーチャーをアンタップする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "メカ・デル・ソル",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g295EnterTapped": true,
+      "g40StartNoUntap": true,
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "EndUntap562",
+            "creatureSource": true,
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      }
+    }
   }
 }
