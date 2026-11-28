@@ -612,7 +612,7 @@ export function createExtendedRules(api){
     const c=x&&card(origin==='extra'?{...x,g1085Awakened:true}:x);
     if(old&&x&&(origin==='extra'||revOrigin486(own,x,t.g486Serial))&&!own.battle.some(y=>y.uid===t.old)&&
      canEnter(s,t.p,c,{origin,execution:false})){
-     if(origin==='shields'){api.removeShieldCard(s,t.p,x.uid);clear(x,'battle');}
+     if(origin==='shields'){api.removeShieldCard(s,t.p,x.uid,{originalGroupLeft:!!t.g1930SingleShield});clear(x,'battle');}
      else remove(own[origin],x.uid);
      if(origin==='extra')x.g1085Awakened=true;
      enter(s,t.p,x,null,{origin,execution:false,revolution:t.revolution,tapped:origin==='extra'&&t.tapped});
@@ -763,7 +763,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   }
   if(card(old).starEvolution&&old.under?.length){log(s,t.p,'swapFailed','スター進化の構成カードすべては戻せないため入れ替えできない',{cardId:t.source});return;}
   const attack=s.attack&&[s.attack.attacker,s.attack.target,s.attack.blockUid].includes(uid)?structuredClone(s.attack):null;
-  put(s,{...t,op:'swapFinish',old:uid,tapped:old.tapped,attack,revolution,origin});
+  put(s,{...t,op:'swapFinish',old:uid,tapped:old.tapped,attack,revolution,origin,...(origin==='shields'?{g1930SingleShield:api.shieldCards(own.shields.find(root=>api.shieldCards(root).some(y=>y.uid===incoming.uid))).length===1}:{})});
   move(s,[{player:t.p,uid,exchange:true,to:origin,
    ...(origin==='shields'?{shieldAttach:api.shieldGroup(own.shields.find(root=>api.shieldCards(root).some(y=>y.uid===incoming.uid)))}:{}),destroy:false}]);
  }

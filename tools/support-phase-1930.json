@@ -1,0 +1,969 @@
+{
+  "phase": 1930,
+  "checkedAt": "2026-11-28T10:00:34.735Z",
+  "baseline": "4cee38ed72d6ebdb281c3ad491c313a47eddf5ef",
+  "baseCount": 10043,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/49074/"
+  ],
+  "cards": [
+    {
+      "id": "dm26ex2-067",
+      "name": "ボルシャック・マントラ",
+      "canonicalId": "dm26ex2-067",
+      "printId": "dm26ex2-067",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-067",
+      "faces": [
+        {
+          "name": "ボルシャック・マントラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "S・トリガー S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのクリーチャーが出た時、クリーチャーを３体まで選び、タップする。その後、相手のタップしているクリーチャー１体につき、カードを１枚引く。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+          "race": "メカ・アーマード・ドラゴン/シノビ/超化獣",
+          "powerText": "4500",
+          "missingFields": []
+        },
+        {
+          "name": "ボルシャック・マントラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "S・トリガー S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのクリーチャーが出た時、クリーチャーを３体まで選び、タップする。その後、相手のタップしているクリーチャー１体につき、カードを１枚引く。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+          "race": "メカ・アーマード・ドラゴン/シノビ/超化獣",
+          "powerText": "8500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "anyOwner": true,
+            "n": 3,
+            "optional": true,
+            "g173Targets": true,
+            "g193Select": true,
+            "g193Tap": true,
+            "filter": {
+              "creature": true
+            }
+          },
+          {
+            "op": "CountDraw",
+            "zone": "battle",
+            "owner": "opponent",
+            "amount": 1,
+            "filter": {
+              "creature": true,
+              "tapped": true
+            }
+          }
+        ],
+        "zRush": true,
+        "hyper": {
+          "power": 8500,
+          "breaker": 2,
+          "blocker": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-067a.jpg",
+      "imageSha256": "3acb607209cedf5d3d89f4fda356f174345a1fc9a8fd9680ceac15f0d4c0119c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex2-067-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26ex2-067"
+        ],
+        "allSearchIds": [
+          "dm26ex2-067"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:00:34.735Z",
+        "sha256": "7ce2a02807738bdfb9ccc93f1039a4d3e9ef79d9af858be5917e9969b00bc40b",
+        "facesMatched": true,
+        "imageSha256": "3acb607209cedf5d3d89f4fda356f174345a1fc9a8fd9680ceac15f0d4c0119c"
+      }
+    },
+    {
+      "id": "dm26ex2-083",
+      "name": "鬼覇 ザ=デッドジャオウガ",
+      "canonicalId": "dm26ex2-083",
+      "printId": "dm26ex2-083",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-083",
+      "faces": [
+        {
+          "name": "鬼覇 ザ=デッドジャオウガ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーが攻撃する時、自分のシールドを１つマナゾーンに置いてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+          "race": "デモニオ/鬼レクスターズ/超化獣",
+          "powerText": "4000",
+          "missingFields": []
+        },
+        {
+          "name": "鬼覇 ザ=デッドジャオウガ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーが攻撃する時、自分のシールドを１つマナゾーンに置いてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n相手のクリーチャーが攻撃するなら、可能ならこのクリーチャーを攻撃する。",
+          "race": "デモニオ/鬼レクスターズ/超化獣",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "machFighter": true,
+        "g34Attack": [
+          {
+            "op": "ShieldToMana980",
+            "ownOnly": true
+          }
+        ],
+        "zRush": true,
+        "hyper": {
+          "power": 9000,
+          "breaker": 2,
+          "g431AttackMe": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-083a.jpg",
+      "imageSha256": "98c2a471d57ff05b2e27d73d224052e9b0cb2261d8950705c370809636b08a02",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex2-083-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26ex2-083"
+        ],
+        "allSearchIds": [
+          "dm26ex2-083"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:00:34.735Z",
+        "sha256": "1688574240a57716e9c50535391e5863127bf331665bc53adcf0d2f4eb3ea735",
+        "facesMatched": true,
+        "imageSha256": "98c2a471d57ff05b2e27d73d224052e9b0cb2261d8950705c370809636b08a02"
+      }
+    },
+    {
+      "id": "dm26rp1-063",
+      "name": "腐食の炎 ボルメテウス・ザンジ",
+      "canonicalId": "dm26rp1-063",
+      "printId": "dm26rp1-063",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-063",
+      "faces": [
+        {
+          "name": "腐食の炎 ボルメテウス・ザンジ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このクリーチャーが出た時、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。（パワー０以下のクリーチャーは破壊される）\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+          "race": "ミリオン・フレイム/超化獣",
+          "powerText": "2000",
+          "missingFields": []
+        },
+        {
+          "name": "腐食の炎 ボルメテウス・ザンジ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このクリーチャーが出た時、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。（パワー０以下のクリーチャーは破壊される）\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+          "race": "ミリオン・フレイム/超化獣",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "power": -4000,
+            "g242PowerMinus": true
+          }
+        ],
+        "zRush": true,
+        "hyper": {
+          "power": 8000,
+          "breaker": 2,
+          "blocker": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp1-063a.jpg",
+      "imageSha256": "86a1665f8cf0da3b765aeb7a9385ee82b4df10bf8a7fe581225d3015f9920492",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp1-063-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26rp1-063",
+          "spdeck13-005"
+        ],
+        "allSearchIds": [
+          "dm26rp1-063",
+          "spdeck13-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:00:34.735Z",
+        "sha256": "03deeea77e979d824149f1df4418f7b70a5970c18b7c4ac5e19a7a87245d3175",
+        "facesMatched": true,
+        "imageSha256": "86a1665f8cf0da3b765aeb7a9385ee82b4df10bf8a7fe581225d3015f9920492"
+      }
+    },
+    {
+      "id": "dm26rp1-010",
+      "name": "魅神のG パロロ",
+      "canonicalId": "dm26rp1-010",
+      "printId": "dm26rp1-010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-010",
+      "faces": [
+        {
+          "name": "魅神のG パロロ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーが出た時、自分の山札の上から１枚をタップしてマナゾーンに置く。その後、カードを１枚、自分のマナゾーンから墓地に置く。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+          "race": "ゴッド/超化獣",
+          "powerText": "4000",
+          "missingFields": []
+        },
+        {
+          "name": "魅神のG パロロ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーが出た時、自分の山札の上から１枚をタップしてマナゾーンに置く。その後、カードを１枚、自分のマナゾーンから墓地に置く。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー\n自分のターンの終わりに、このクリーチャーがタップしていれば、自分のマナゾーンにあるカードの枚数以下のコストのクリーチャーを１体、自分の墓地から出してもよい。",
+          "race": "ゴッド/超化獣",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "machFighter": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Ramp",
+            "n": 1,
+            "tapped": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "to": "grave",
+            "n": 1,
+            "g187OwnPick": true
+          }
+        ],
+        "zRush": true,
+        "hyper": {
+          "power": 7000,
+          "breaker": 2,
+          "g174End": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g590SourceTapped": true
+              },
+              "defs": [
+                {
+                  "op": "ManaDeploy523",
+                  "origin": "grave",
+                  "optional": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp1-010a.jpg",
+      "imageSha256": "7c2bc154aee7c6f9b1219d92ef1cc5c244b639b6bac445499d1669055db2b711",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp1-010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26rp1-010"
+        ],
+        "allSearchIds": [
+          "dm25-020",
+          "dm26rp1-010"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:00:34.735Z",
+        "sha256": "0bccece58056fe44e3070004f4ecb89125293bc7a5c56f21db767ab927b7ca41",
+        "facesMatched": true,
+        "imageSha256": "7c2bc154aee7c6f9b1219d92ef1cc5c244b639b6bac445499d1669055db2b711"
+      }
+    },
+    {
+      "id": "dm26ex3-030",
+      "name": "熊田不死子＜かわいらしいわ～＞",
+      "canonicalId": "dm26ex3-030",
+      "printId": "dm26ex3-030",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-030",
+      "faces": [
+        {
+          "name": "熊田不死子＜かわいらしいわ～＞",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "スレイヤー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を墓地に置いてもよい。その後、コスト５以下のドラゴンを１つ、自分の墓地から出してもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "7000",
+          "missingFields": []
+        },
+        {
+          "name": "熊田不死子＜かわいらしいわ～＞",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "スレイヤー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を墓地に置いてもよい。その後、コスト５以下のドラゴンを１つ、自分の墓地から出してもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nT・ブレイカー\nこのクリーチャーが破壊された時、このクリーチャーを自分の墓地からタップして出してもよい。",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "slayer": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "title": "山札の上から2枚を墓地に置く？",
+            "defs": [
+              {
+                "op": "Mill",
+                "n": 2,
+                "g1042Together": true
+              }
+            ]
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "element": true,
+              "race": "ドラゴン",
+              "max": 5
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "title": "山札の上から2枚を墓地に置く？",
+            "defs": [
+              {
+                "op": "Mill",
+                "n": 2,
+                "g1042Together": true
+              }
+            ]
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "element": true,
+              "race": "ドラゴン",
+              "max": 5
+            }
+          }
+        ],
+        "zRush": true,
+        "hyper": {
+          "power": 12000,
+          "breaker": 3,
+          "g172Death": [
+            {
+              "op": "GraveReturn754",
+              "deploy": true,
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-030a.jpg",
+      "imageSha256": "869bbf1be7797ea728c3d446c270b83eb6751889228a094681364aadc1d83442",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-030-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26ex3-030",
+          "dm26ex3-SEC011",
+          "dm26ex3-SEC011CHO"
+        ],
+        "allSearchIds": [
+          "dm26ex3-SEC011",
+          "dm26ex3-SEC011CHO",
+          "dm26ex3-030"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:00:34.735Z",
+        "sha256": "9ee82bb94e2678bd545bb1d8da4cbabc1c0666c23a7ec60ef0dee77b68c760af",
+        "facesMatched": true,
+        "imageSha256": "869bbf1be7797ea728c3d446c270b83eb6751889228a094681364aadc1d83442"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "spdeck13-005",
+      "name": "腐食の炎 ボルメテウス・ザンジ",
+      "canonicalId": "dm26rp1-063",
+      "printId": "spdeck13-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=spdeck13-005",
+      "faces": [
+        {
+          "name": "腐食の炎 ボルメテウス・ザンジ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このクリーチャーが出た時、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。（パワー０以下のクリーチャーは破壊される）\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+          "race": "ミリオン・フレイム/超化獣",
+          "powerText": "2000",
+          "missingFields": []
+        },
+        {
+          "name": "腐食の炎 ボルメテウス・ザンジ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このクリーチャーが出た時、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。（パワー０以下のクリーチャーは破壊される）\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+          "race": "ミリオン・フレイム/超化獣",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "power": -4000,
+            "g242PowerMinus": true
+          }
+        ],
+        "zRush": true,
+        "hyper": {
+          "power": 8000,
+          "breaker": 2,
+          "blocker": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/spdeck13-005a.jpg",
+      "imageSha256": "5ae6e87a3a0aa570963b454f78d5ac37e39bb52bdc5323981f6bf3cc39796959",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/spdeck13-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "manaImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/spdeck13-005a.jpg",
+        "sha256": "5ae6e87a3a0aa570963b454f78d5ac37e39bb52bdc5323981f6bf3cc39796959",
+        "htmlManaValue": 0,
+        "printedManaValue": 1,
+        "reviewedAt": "2026-11-28T10:00:34.735Z",
+        "reason": "Full official image visibly prints mana 1, matching same-name original and current reprints. This printing HTML omits its mana value; keep raw HTML metadata and verify the exact official image hash."
+      },
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26rp1-063",
+          "spdeck13-005"
+        ],
+        "allSearchIds": [
+          "dm26rp1-063",
+          "spdeck13-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "manaVerification": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/spdeck13-005a.jpg",
+        "sha256": "5ae6e87a3a0aa570963b454f78d5ac37e39bb52bdc5323981f6bf3cc39796959",
+        "htmlManaValue": 0,
+        "printedManaValue": 1,
+        "reviewedAt": "2026-11-28T10:00:34.735Z",
+        "reason": "Full official image visibly prints mana 1, matching same-name original and current reprints. This printing HTML omits its mana value; keep raw HTML metadata and verify the exact official image hash.",
+        "checkedAt": "2026-11-28T10:00:34.735Z"
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:00:34.735Z",
+        "sha256": "27396069b2e9375bff3d4c850d668710b39c9cafba65aec217742765e9783c72",
+        "facesMatched": true,
+        "imageSha256": "5ae6e87a3a0aa570963b454f78d5ac37e39bb52bdc5323981f6bf3cc39796959"
+      }
+    },
+    {
+      "id": "dm26ex3-SEC011",
+      "name": "熊田不死子＜かわいらしいわ～＞",
+      "canonicalId": "dm26ex3-030",
+      "printId": "dm26ex3-SEC011",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-SEC011",
+      "faces": [
+        {
+          "name": "熊田不死子＜かわいらしいわ～＞",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "スレイヤー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を墓地に置いてもよい。その後、コスト５以下のドラゴンを１つ、自分の墓地から出してもよい。\nZラッシュ",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "7000",
+          "missingFields": []
+        },
+        {
+          "name": "熊田不死子＜かわいらしいわ～＞",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "スレイヤー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を墓地に置いてもよい。その後、コスト５以下のドラゴンを１つ、自分の墓地から出してもよい。\nZラッシュ\nT・ブレイカー\nこのクリーチャーが破壊された時、このクリーチャーを自分の墓地からタップして出してもよい。",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "slayer": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "title": "山札の上から2枚を墓地に置く？",
+            "defs": [
+              {
+                "op": "Mill",
+                "n": 2,
+                "g1042Together": true
+              }
+            ]
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "element": true,
+              "race": "ドラゴン",
+              "max": 5
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "title": "山札の上から2枚を墓地に置く？",
+            "defs": [
+              {
+                "op": "Mill",
+                "n": 2,
+                "g1042Together": true
+              }
+            ]
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "element": true,
+              "race": "ドラゴン",
+              "max": 5
+            }
+          }
+        ],
+        "zRush": true,
+        "hyper": {
+          "power": 12000,
+          "breaker": 3,
+          "g172Death": [
+            {
+              "op": "GraveReturn754",
+              "deploy": true,
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-SEC011a.jpg",
+      "imageSha256": "ca633da3a19a26930ad631092eee5e118d9265a404558dad54f3ef90581841bc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-SEC011-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26ex3-030",
+          "dm26ex3-SEC011",
+          "dm26ex3-SEC011CHO"
+        ],
+        "allSearchIds": [
+          "dm26ex3-SEC011",
+          "dm26ex3-SEC011CHO",
+          "dm26ex3-030"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:00:34.735Z",
+        "sha256": "71fbd75b70b7cefe4d177a627d484afe445330969baf34a0691f2833cc671638",
+        "facesMatched": true,
+        "imageSha256": "ca633da3a19a26930ad631092eee5e118d9265a404558dad54f3ef90581841bc"
+      }
+    },
+    {
+      "id": "dm26ex3-SEC011CHO",
+      "name": "熊田不死子＜かわいらしいわ～＞",
+      "canonicalId": "dm26ex3-030",
+      "printId": "dm26ex3-SEC011CHO",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-SEC011CHO",
+      "faces": [
+        {
+          "name": "熊田不死子＜かわいらしいわ～＞",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "スレイヤー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を墓地に置いてもよい。その後、コスト５以下のドラゴンを１つ、自分の墓地から出してもよい。\nZラッシュ",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "7000",
+          "missingFields": []
+        },
+        {
+          "name": "熊田不死子＜かわいらしいわ～＞",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "スレイヤー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を墓地に置いてもよい。その後、コスト５以下のドラゴンを１つ、自分の墓地から出してもよい。\nZラッシュ\nT・ブレイカー\nこのクリーチャーが破壊された時、このクリーチャーを自分の墓地からタップして出してもよい。",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "slayer": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "title": "山札の上から2枚を墓地に置く？",
+            "defs": [
+              {
+                "op": "Mill",
+                "n": 2,
+                "g1042Together": true
+              }
+            ]
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "element": true,
+              "race": "ドラゴン",
+              "max": 5
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "title": "山札の上から2枚を墓地に置く？",
+            "defs": [
+              {
+                "op": "Mill",
+                "n": 2,
+                "g1042Together": true
+              }
+            ]
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "element": true,
+              "race": "ドラゴン",
+              "max": 5
+            }
+          }
+        ],
+        "zRush": true,
+        "hyper": {
+          "power": 12000,
+          "breaker": 3,
+          "g172Death": [
+            {
+              "op": "GraveReturn754",
+              "deploy": true,
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-SEC011CHOa.jpg",
+      "imageSha256": "558aac3589b4c19fcc82ced7f47854bb1a6d2d4ec9662b1419245345fe286123",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-SEC011CHO-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26ex3-030",
+          "dm26ex3-SEC011",
+          "dm26ex3-SEC011CHO"
+        ],
+        "allSearchIds": [
+          "dm26ex3-SEC011",
+          "dm26ex3-SEC011CHO",
+          "dm26ex3-030"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:00:34.735Z",
+        "sha256": "5851f2b180f754e8fd47b9f4cbacebad61fd82cd08bd3436839e74c997c83280",
+        "facesMatched": true,
+        "imageSha256": "558aac3589b4c19fcc82ced7f47854bb1a6d2d4ec9662b1419245345fe286123"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49074/",
+      "sha256": "71b3dd976c08ee1729ae94872f2963a0b05217aee85e0740bef702136d78dbf2",
+      "checkedAt": "2026-11-28T10:00:34.735Z",
+      "reproduced": true,
+      "tests": "tests/standard1930-effects.test.mjs",
+      "reproduction": "tests/standard1930-effects.test.mjs Literal49074: actual registered dm26ex2-014 Kakumeijin exchanges faceupshield with attacking registered dm06-s08 ArmoredDragon. Existing Mantra ZRush unlocks immediately for originalsingletonshield; doesNOT for a card in two-cardshieldstack. Bothseats, legaldeclarationandresolve saved roundtrip, effectchecked BEFOREordinaryattackshieldbreak; allphysicalcards remainpresent.",
+      "result": "tests/standard1930-effects.test.mjs Literal49074: actual registered dm26ex2-014 Kakumeijin exchanges faceupshield with attacking registered dm06-s08 ArmoredDragon. Existing Mantra ZRush unlocks immediately for originalsingletonshield; doesNOT for a card in two-cardshieldstack. Bothseats, legaldeclarationandresolve saved roundtrip, effectchecked BEFOREordinaryattackshieldbreak; allphysicalcards remainpresent."
+    }
+  ],
+  "held": [],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T10:00:34.735Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm26ex2-067": 4,
+      "dm26ex2-083": 4,
+      "dm26rp1-063": 4,
+      "dm26rp1-010": 4,
+      "dm26ex3-030": 4,
+      "spdeck13-005": 4,
+      "dm26ex3-SEC011": 4,
+      "dm26ex3-SEC011CHO": 4
+    }
+  },
+  "incompleteVerification": [
+    {
+      "target": "Legacy screenshot simulations and all31 configured opponents group",
+      "registeredCardValidationAffected": false,
+      "status": "interrupted-no-verdict",
+      "log": "tmp/duema-target-10000/related-1930.log",
+      "seconds": 95.422,
+      "reason": "Accidentally admitted by generic filter; current owned group stopped, not rerun. Original fullSuite and longtest pending untouched. Necessary bounded SRev/shield/movement regressions pass in related-1930-final1 excluding these longcases.",
+      "replacementValidation": "tmp/duema-target-10000/related-1930-final1.log"
+    }
+  ],
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm26ex2-067",
+      "searchSha256": "0dc2b893a2f15fd1ac398de9807c28602337f782c6d8af932f4d731b6d4365af",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm26ex2-067"
+      ],
+      "exactPrints": [
+        "dm26ex2-067"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm26ex2-083",
+      "searchSha256": "034c075cc3b2ebe4ea50ec11ac72a757364713b33d402a6172850d72ce6ab51e",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm26ex2-083"
+      ],
+      "exactPrints": [
+        "dm26ex2-083"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm26rp1-063",
+      "searchSha256": "bb89504075108d2165ef32793c84aab134693f577e430d74236f580b0613bb55",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dm26rp1-063",
+        "spdeck13-005"
+      ],
+      "exactPrints": [
+        "dm26rp1-063",
+        "spdeck13-005"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm26rp1-010",
+      "searchSha256": "13da6a20b96a2eb1952ff05e54e99706c1f23fde2395aabc8b215df769afd714",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dm25-020",
+        "dm26rp1-010"
+      ],
+      "exactPrints": [
+        "dm26rp1-010"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm26ex3-030",
+      "searchSha256": "a3ee89a711d5d9888c617618139ca626b835dc70d1584fd76df9b320f59b32dd",
+      "totalResults": 3,
+      "allSearchIds": [
+        "dm26ex3-SEC011",
+        "dm26ex3-SEC011CHO",
+        "dm26ex3-030"
+      ],
+      "exactPrints": [
+        "dm26ex3-030",
+        "dm26ex3-SEC011",
+        "dm26ex3-SEC011CHO"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "All five full normal/ZRush/hyper ability texts/basic information/mana/limits and all8 exact official images reviewed. Mantra mandatoryCountDraw counts ALLenemy tapped creatures after optional0..3 anyowner creature tap; actualshield ST andnormalentry, hyperBlocker. DeadJaouga freshMach attack optionalwholeShieldGroup→Mana activatesitself BEFOREbattle and hypermandatory attacktarget uses legal-target set without forcingattack. Zanji mandatoryCIPenemy-4000 usesstate-based death andendexpiry, hyperBlocker. Paroro mandatorytappedRamp1 thenMana→Grave, hyperonlytappedOWNend optionalGRAVEcreature maxactualManaCARDcount including0-value card. Kumada Slayer/W2 exactoptionalMill2 THENindependentDragonELEMENT<=5gravePut (creature/tamaseed, Dragonspell andSamuraigear excluded), attackpayload andhyperoptionalselfreviveTAPPED modecleared/CIPagain. Allnormal/hyperbreakers, paidbodies, encryptedservicechoices, restore/UIDconservation, actualprintedMana charge. QA49074 actualregisteredKakumeijin single andstackedSRev tested beforeoriginalattackcontinuation. Narrowsharedfix records incoming originalsingletonshield beforeexchange andpasses departuregroupflag onlyforcompletedSRev; existinghandchange/card-onlydefault unchanged. CacheExt99/Six92/engine454. spdeck13-005 officialHTMLblankmana0 vsreviewedart1 explicitimageevidence. Older pending/fullsuite/IDs/formats retained; no publication.",
+    "resolvedAttempts": "First QAprobe used a VolcanoDragon, which does not meet Kakumeijin Armored eligibility; corrected to registered BolmeteusWhiteDragon. Next probe measured mode afterordinaryshieldbreak, so moved assertion to immediate swap. This reproduced real singletonshield group loss missing before originalattack. Fixed by recording pre-exchange single/group identity and reporting completed groupdeparture to existing shield hooks; singleton+stacked fourliteral cases pass. Other focusfixtures incorrectly expected freshMachFighterplayerattack and mistook Samurai-only Gear for Dragonrace; fixed negatives. Initial related1930 accidentally included screenshot simulations/all31 opponents despite general exclusions; stopped ONLYown verified processgroup after95.422sec and split out bounded relevant cases. It is INTERRUPTED/noverdict, never counted as passed or rerun. Final filteredrelated excludes both longnames andpasses249cases.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/49074/",
+        "reproduction": "tests/standard1930-effects.test.mjs Literal49074: actual registered dm26ex2-014 Kakumeijin exchanges faceupshield with attacking registered dm06-s08 ArmoredDragon. Existing Mantra ZRush unlocks immediately for originalsingletonshield; doesNOT for a card in two-cardshieldstack. Bothseats, legaldeclarationandresolve saved roundtrip, effectchecked BEFOREordinaryattackshieldbreak; allphysicalcards remainpresent.",
+        "reproduced": true
+      }
+    ],
+    "held": [],
+    "nextCandidates": [
+      "dm24rp1-009",
+      "dm24rp1-015",
+      "dm24ex1-025",
+      "dm24rp2-010",
+      "dm24rp2-008"
+    ]
+  }
+}
