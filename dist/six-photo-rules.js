@@ -7121,6 +7121,20 @@ export function createSixPhotoRules(api){
  }
  case'g34_DrawAfterDiscard1689':api.draw(s,t.p,t.n+1);break;
  case'g34_SealAll1689':api.resolveForbiddenSeal(s,t.p);break;
+ case'g34_JTornado1975':{
+  const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&!(x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0)));
+  if(rows.length)choice(s,t,'Jトルネードで戻すジョーカーズを選ぶ',[...rows.map(x=>opt(card(x).name,x.uid,cost(effective(x,s)),x.cardId)),skip()]);
+  break;
+ }
+ case'g34_JTornadoFinish1975':
+  if(t.untap){const host=sourceHost474(s,t);if(host&&!host.x.sealed)api.untap(s,t.p,host.x);}
+  else if(t.entries?.length)put(s,{...t,op:'g34_ReturnEntry1975',optional:false});
+  break;
+ case'g34_ReturnEntry1975':
+  if(t.entries?.length)choice(s,t,'戻したジョーカーズの「出た時」の能力を1つ使う',[
+   ...t.entries.map((entry,index)=>opt(entry.label,index,20,entry.original)),...(t.optional?[skip()]:[])
+  ]);
+  break;
  case'g34_JaguarUpkeep1974':{
   if(api.canPay(s,t.p,{cost:1,civilizations:['自然']}))choice(s,t,'自然1マナを支払う？（支払わなければ飛びかかるジャガーを破壊）',[opt('自然1マナを支払う',true,12),opt('支払わず破壊する',null,0)]);
   else start(s,t,[{op:'SelfDestroy'}]);
@@ -10412,6 +10426,15 @@ export function createSixPhotoRules(api){
   if(v){const y=own.grave.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);if(y&&t.refs?.some(r=>r.uid===v.uid&&r.serial===v.serial)&&matches(s,t.p,y,t.filter)&&api.canMoveZone(s,t.p,'grave'))zoneMove(s,t.p,'grave',y.uid,'hand',t);}
   else if(!t.g1785PureRecovery)start(s,t,[{op:'SpellFinish416',to:'hand'}]);
   break;
+ case'g34_JTornado1975':{
+  if(v===null)break;
+  const x=creatures(s,t.p).find(x=>x.uid===v&&!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&!(x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0)));
+  if(!x)break;
+  const entries=t.borrow?returnedEntry1975(s,t.p,x):[];
+  api.move(s,[{player:t.p,uid:x.uid,to:'hand',toOwnerHand:true,controller:t.p}],{kind:'g1975Tornado',task:{...t,op:'g34_JTornadoFinish1975',entries}});
+  break;
+ }
+ case'g34_ReturnEntry1975':if(v!==null&&t.entries?.[v])api.enqueue(s,t.p,t.entries[v]);break;
  case'g34_JaguarUpkeep1974':if(!v||!api.payDeferred(s,t.p,1,'自然'))start(s,t,[{op:'SelfDestroy'}]);break;
  case'g34_Fortify1968':{const x=own.g34Holding?.find(x=>x.uid===t.target);if(x&&own.shields.some(root=>root.uid===v)){remove(own.g34Holding,x.uid);clear(x,'shields');x.g1968Fortified=true;api.addShieldCard(s,t.p,v,x,{faceUp:true,fortified1746:true});}break;}
  case'g34_MagicSpells1969':if(v)put(s,{...t,selected1969:[...(t.selected1969||[]),v]});else start(s,t,(t.selected1969||[]).map(ref=>({op:'MagicCast1969',ref})));break;
@@ -10748,7 +10771,12 @@ export function createSixPhotoRules(api){
   return def.g1266UnlessAllyRace&&s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&
    exactRaces(effective(x,s)).includes(def.g1266UnlessAllyRace));
  }
-  const hooks={
+  const return1975=new WeakMap();
+ function returnedEntry1975(s,p,x){
+  const c=effective(x,s),literal=String(c.text||'').split('\n').filter(line=>/^このクリーチャーが(?:バトルゾーンに)?出た時/.test(line.normalize('NFKC').replace(/^\s*■?\s*/,''))).length;
+  return literal?api.entryAbilities(s,p,c.id,{uid:x.uid,incarnation:x.incarnation||0,source:c.id,literal,lastKnownPower:currentPower506(s,x)}):[];
+ }
+ const hooks={
  firstBlock1216(s,p,x){
   const blockHistory=s.g1216BlockHistory?.turn===s.turn?s.g1216BlockHistory:
    (s.g1216BlockHistory={turn:s.turn,refs:[]});
@@ -11154,6 +11182,11 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(!eligible.length)return;
   for(const watcher of creatures(s,p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g1968NonDeckSpellHand)
    for(const x of eligible)queue(s,p,watcher,[{op:'Execute',origin:'hand',spellOnly:true,optional:true,g1616Refs:[{uid:x.uid,serial:x.zoneSerial||0}]}]);
+ },
+ returnedJokers1975(s,p,cards){
+  for(const x of cards){const arrival=return1975.get(x);return1975.delete(x);if(!arrival||!arrival.entries.length)continue;
+   for(const watcher of arrival.watchers)if(!watcher.onlySelf||watcher.uid===x.uid)send(s,arrival.p,watcher,'ReturnEntry1975',{entries:arrival.entries,optional:true});
+  }
  },
  graveReturned1967(s,p,origins){
   const n=(origins||[]).filter(r=>r.zone==='grave'&&r.p===p).length;
@@ -12319,6 +12352,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   const g1256HandEvolutionWatch=s.players.map(own=>own.hand.filter(x=>card(x).g1256HandEvolutionDeath&&
    !api.handAbilityIgnored(s,x)).map(x=>({uid:x.uid,serial:x.zoneSerial||0})));
   const snapshot={
+  g1975JokerReturn:s.players.map((own,p)=>creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g1975JokerReturn).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,onlySelf:leaving.some(r=>r.player===p&&r.uid===x.uid)}))),
   g1818DeathDraw:(s.extLimits||[]).filter(l=>l.kind==='g1818DeathDraw'&&l.turn===s.turn).flatMap(l=>{
    const host=sourceHost474(s,l.ref);
    return host&&!host.x.sealed&&api.isCreature(s,host.x)?[{...l,target:{p:host.p,uid:host.x.uid,incarnation:host.x.incarnation||0}}]:[];
@@ -12374,6 +12408,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return snapshot;
  },
  leaving(s,p,x,snapshot,to,destroy){
+  if(to==='hand'&&!x.sealed&&api.isCreature(s,x)&&race(effective(x,s),'ジョーカーズ'))return1975.set(x,{p,entries:returnedEntry1975(s,p,x),watchers:snapshot?.g1975JokerReturn?.[p]||creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1975JokerReturn).map(y=>({uid:y.uid,incarnation:y.incarnation||0,cardId:y.cardId}))});
   // Leave-triggered abilities originate in battle even after the source has moved.
   const queueBattle=(s,owner,source,defs,id=source.cardId)=>queue(s,owner,source,defs,id,owner);
   // An ability that sees its own move to the graveyard looks back only for its own card.

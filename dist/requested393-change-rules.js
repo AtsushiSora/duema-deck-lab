@@ -13,7 +13,7 @@ export function createRequested393ChangeRules(api){
   const outgoing=api.allLayers(old).map(y=>({uid:y.uid,serial:y.zoneSerial||0})),attack=structuredClone(s.attack);put(s,{...t,op:'g393C_SwapFinish',outgoing,attack,tapped:old.tapped});
   move(s,[{player:t.p,uid:old.uid,to:t.origin,destroy:t.origin==='grave',exchange:true,controller:t.p}]);
  }
- function finish(s,t){const own=s.players[t.p],x=incoming(s,t);if(!x||!t.outgoing.every(r=>own[t.origin].some(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial+1))||own.battle.some(y=>y.uid===t.uid)||!eligible(s,t,x)||api.entryWouldReplace393?.(s,t.p,card(x),t.origin))return;
+ function finish(s,t){const own=s.players[t.p],x=incoming(s,t);if(!x||!t.outgoing.every(r=>own[t.origin].some(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial+1)||api.ruleReturnedGR1975?.(s,t.p,r,t.origin))||own.battle.some(y=>y.uid===t.uid)||!eligible(s,t,x)||api.entryWouldReplace393?.(s,t.p,card(x),t.origin))return;
   if(t.baseUid&&!api.evolutionBases(s,t.p,card(x)).some(y=>y.uid===t.baseUid))return;
   remove(own[t.origin],x.uid);clear(x,'battle');enter(s,t.p,x,t.baseUid||null,{origin:t.origin,execution:false});
   if(own.battle.includes(x)){x.tapped=t.tapped;s.attack={...t.attack};for(const k of['attacker','target','blockUid'])if(s.attack[k]===t.uid)s.attack[k]=x.uid;api.swapped393?.(s,t.uid,x);api.log(s,t.p,t.origin==='grave'?'jCrime':'jChange',card(t.source).name+'の'+(t.g1651Oni?'鬼タイム':t.origin==='grave'?'Jクライム':'Jチェンジ')+'で'+card(x).name+'と入れ替え、攻撃を続ける',{cardId:x.cardId});}
