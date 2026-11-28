@@ -2,7 +2,7 @@ import {buzzEntry1411} from './requested1411-rules.js?v=0.722.4';
 import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablished} from './element-entry-batch.js';
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
-import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.4';
+import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.5';
 import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.21';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.1';
 import {policyLook,policyTake} from './champion-zone-policy.js';
@@ -296,9 +296,9 @@ export function createSixPhotoRules(api){
    const payment={...base,...overdrivePayment1439(base,mask)};
    if(!api.canPay(s,t.p,payment))continue;
    const colors=payment.g1439TextColors.join('・');
-   choices.push(opt((mask?'O・ドライブ '+colors:'追加で支払わない')+'（'+api.summonCost(s,t.p,payment)+'マナ）',mask,mask?20:0,t.source));
+   choices.push(opt((mask?(t.c.g1439ODrive.label||'O・ドライブ')+' '+colors:'追加で支払わない')+'（'+api.summonCost(s,t.p,payment)+'マナ）',mask,mask?20:0,t.source));
   }
-  choice(s,t,'O・ドライブの追加コストを選ぶ',[...choices,opt('使用をやめる',false,-1000)]);
+  choice(s,t,(t.c.g1439ODrive.label||'O・ドライブ')+'の追加コストを選ぶ',[...choices,opt('使用をやめる',false,-1000)]);
  }
  function paySpell485(s,t){const max=spellReductionMax485(s,t.p,t.c),choices=[];for(let amount=max;amount>=0;amount--){const c={...t.c,g485Handled:true,g485Amount:amount};if(api.canPay(s,t.p,c)){const n=api.summonCost(s,t.p,c);choices.push(opt((amount?amount+'軽減する':'軽減しない')+'（'+n+'マナ）',amount,100-n*5,t.source));}}choice(s,t,t.c.type==='aura'?'オーラの軽減を使う量を選ぶ':'呪文の軽減を使う量を選ぶ',[...choices,opt('唱えるのをやめる',false,-1000)]);}
  // The card being summoned is in use, so a different physical hand card must be revealed.
@@ -7121,6 +7121,11 @@ export function createSixPhotoRules(api){
  }
  case'g34_DrawAfterDiscard1689':api.draw(s,t.p,t.n+1);break;
  case'g34_SealAll1689':api.resolveForbiddenSeal(s,t.p);break;
+ case'g34_FutureStart1977':{
+  const x=own.extra.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+  if(x&&card(x).g1977ExtraStart&&api.canCast(s,t.p,card(x),'extra'))cast(s,t.p,x.uid,true,null,0,null,'extra','フューチャー・スパーク');
+  break;
+ }
  case'g34_PPP1976':{
   if(!pppCondition1976(s,t.p))break;
   const rows=own.hand.filter(x=>faces(api.zoneCard(s,t.p,x,'hand')).some(c=>c.type==='creature'&&c.name==='P・P・P・P'));
@@ -10932,7 +10937,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   .map(x=>({uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',
    task:task('g34_DokindamSwitch1276',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0})}));
  const hand=s.players[p].hand.flatMap(x=>card(x).g1948HandStart&&!api.handAbilityIgnored(s,x)?[{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_NoguzoStart1948',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}]:[]);
- return [...delayed537,...generic,...grave,...mana,...dokindam,...hand,...active(s,p,'engels').filter(()=>!s.g7TerminalUsed?.[p]).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Custom',p,x.cardId,{name:'engelsTerminal',uid:x.uid,incarnation:x.incarnation||0})}))];},
+ const future=(s.players[p].extra||[]).filter(x=>!x.faceDown&&card(x).g1977ExtraStart).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_FutureStart1977',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}));
+ return [...delayed537,...generic,...grave,...mana,...dokindam,...hand,...future,...active(s,p,'engels').filter(()=>!s.g7TerminalUsed?.[p]).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Custom',p,x.cardId,{name:'engelsTerminal',uid:x.uid,incarnation:x.incarnation||0})}))];},
  active,
  decoyProtected1256(s,owner,x){
   const own=s.players[owner];
@@ -11062,7 +11068,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  beginPayment500(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g500Handled||!floorOptions500(s,p,c)[0]||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PayFloor500',p,c.id,{c:payment,args}));return true;},
  floorCost500(s,p,c,base){if(c.type!=='creature'||c.crossing)return base;const minimum=c.g211Sympathy?.minimum;if(minimum>=3)base=Math.min(base,Math.max(minimum,base-sympathyAmount500(s,p,c)));const countMinimum=c.g212CountDiscount?.minimum;if(countMinimum>=3)base=Math.min(base,Math.max(countMinimum,base-countDiscountMax499(s,p,c)));const amounts=floorOptions500(s,p,c),aura=c.g500Amount===undefined?amounts[0]:amounts.includes(c.g500Amount)?c.g500Amount:0,n=selectedOnce464(s,p,c).reduce((n,x)=>{const r=effective(x,s).g464OnceSummon;return n+(r.minimum===2?r.amount:0);},0)+aura+(c.g212CountDiscount?.minimum===2?countDiscountMax499(s,p,c):0)+(c.g211Sympathy?.minimum===2?sympathyAmount500(s,p,c):0);return n?Math.min(base,Math.max(2,base-n)):base;},
  beginPayment499(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g499Handled||c.type!=='creature'&&!c.g1537OptionalSpellDiscount||!c.g212CountDiscount?.optional||!countDiscountMax499(s,p,c)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PayCount499',p,c.id,{c:payment,args}));return true;},
- beginOverdrive1439(s,p,c,args){if(args[1]||args[4]?.g1439Handled||!c.g1439ODrive)return false;put(s,task('g34_ODrive1439',p,c.id,{c,args}));return true;},
+ beginOverdrive1439(s,p,c,args){if(args[1]||args[4]?.g1439Handled||!c.g1439ODrive||c.g1977Kicker&&api.freeSpell1977(s,p,c))return false;put(s,task('g34_ODrive1439',p,c.id,{c,args}));return true;},
  beginPayment485(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g485Handled||!spellReductionMax485(s,p,c)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PaySpell485',p,c.id,{c:payment,args}));return true;},
  beginPayment470(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g470Handled||!c.g470RevealReduction||!revealCards470(s,p,c).length)return false;put(s,task('g34_RevealPayment470',p,c.id,{c,args,revealed:null}));return true;},
  revealDiscount470(s,p,c){if(c.type!=='creature'||c.crossing||!c.g470RevealReduction)return 0;const rows=revealCards470(s,p,c);return c.g470Handled?rows.some(x=>x.uid===c.g470Revealed)?Math.max(0,Math.min(c.g470RevealReduction.amount,c.g470Amount||0)):0:rows.length?c.g470RevealReduction.amount:0;},
@@ -12794,6 +12800,8 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  summonTapDonors1293,projectSummonTap1293,
  mainActions(s,p){const own=s.players[p],out=graveActions1226(s,p);
+  for(const x of own.extra||[]){const c=card(x),n=c.g1977ExtraCost,payment={...c,cost:n,summonOrigin:'extra',executionUid:x.uid};if(n!==undefined&&api.canCast(s,p,c,'extra')&&api.canPay(s,p,payment))out.push({kind:'play',uid:x.uid,cardId:x.cardId,origin:'extra',face:0,alternative:'sixPhoto',role:'futureExtra1977',cost:api.summonCost(s,p,payment),label:c.name+'を超次元ゾーンから唱える（'+n+'マナ）'});}
+
   if(creatures(s,p).some(source=>!source.sealed&&!source.faceDown&&effective(source,s).g1792GraveSpell))
   for(const x of own.grave)for(const [face,c]of faces(api.zoneCard(s,p,x,'grave')).entries()){
    const permits=graveSpellPermits1792(s,p,x,c),payment={...c,summonOrigin:'grave',executionUid:x.uid};
@@ -12907,6 +12915,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
 for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand')||c.type==='creature'&&!api.canEnter(s,p,c,{origin:'hand',execution:true}))continue;let okay=false;if(r==='sirius')okay=creatures(s,p).filter(y=>angel(effective(y,s))&&!y.tapped&&api.canUntap(y)).length>=5;if(r==='zero')okay=own.hand.filter(y=>y!==x&&colors(card(y)).includes('闇')).length>=3&&creatures(s,p).filter(y=>colors(effective(y,s)).includes('闇')&&api.canLeave(s,p,y)).length>=3;if(r==='reiai')okay=own.battle.filter(y=>api.canLeave(s,p,y)).length>=2&&api.canPay(s,p,{...c,cost:5,civilizations:['光','闇','自然'],fixedPayment:true});if(okay)out.push({kind:'play',alternative:'sixPhoto',uid:x.uid,cardId:x.cardId,role:r,label:c.name+'を代替コストで使う',cost:r==='reiai'?5:0});}return out;},
  alternative(s,p,a){
+  if(a.role==='futureExtra1977'){const x=s.players[p].extra.find(x=>x.uid===a.uid),c=x&&card(x);if(c?.g1977ExtraCost!==undefined)cast(s,p,x.uid,false,null,0,{cost:c.g1977ExtraCost},'extra','超次元ゾーンから唱える');return;}
   if(a.role==='discardSummon1791'){put(s,task('g34_DiscardSummon1791',p,a.cardId,{uid:a.uid,serial:s.players[p][a.origin].find(x=>x.uid===a.uid)?.zoneSerial||0,origin:a.origin,permit:a.manaPermit,selected:[]}));return;}
   if(a.role==='summonTap1293'){
    cast(s,p,a.uid,false,null,0,{g39Reduction:card(a.cardId).g1293SummonTap,g976TapPayment:[a.tapUid]},

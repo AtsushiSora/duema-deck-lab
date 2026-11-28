@@ -332629,18 +332629,136 @@
       ],
       "supportBatch": "phase-1976",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-053",
+      "name": "フューチャー・スパーク",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "相手のクリーチャーを２体タップする。\nこの呪文を自分の手札から唱えた後、墓地に置くかわりに超次元ゾーンに置く。\n自分のターンのはじめに、この呪文が自分の超次元ゾーンにあれば、この呪文をコストを支払わずに唱える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-053",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g1977Future": true,
+      "g1977ExtraStart": true,
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 2,
+          "filter": {
+            "creature": true
+          },
+          "g193Select": true,
+          "g193Tap": true,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-1977",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-026",
+      "name": "フューチャー・スクラッパー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "この呪文を唱える時にマナゾーンでタップしたカードの枚数以下のコストを持つ相手のクリーチャーを１体破壊する。\nこの呪文を自分の手札から唱えた後、墓地に置くかわりに超次元ゾーンに置く。\n[ff06]を支払って、この呪文を自分の超次元ゾーンから唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-026",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g1977Future": true,
+      "g1977ManaCount": true,
+      "g1977ExtraCost": 6,
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "max": 0
+          },
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-1977",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-025",
+      "name": "ウルザの激怒",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "この呪文を唱えられなくする効果を無視する。\n相手のパワー3000以下のクリーチャーを１体破壊する。\nキッカー[ff09] （この呪文を唱える時、さらに[ff09]を支払ってもよい。そうしたら、この呪文は次の o能力を得る）\no相手のシールドを３つ選び、持ち主の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-025",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g1977IgnoreCastProhibitions": true,
+      "g1977Kicker": true,
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "maxPower": 3000,
+            "g199Power": true
+          },
+          "spell": true
+        }
+      ],
+      "g1439ODrive": {
+        "label": "キッカー",
+        "options": [
+          {
+            "colors": [
+              "火"
+            ],
+            "cost": 9,
+            "defs": [
+              {
+                "op": "ShieldGrave588",
+                "n": 3,
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1977",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1976,
-    "checkedAt": "2026-11-28T17:51:02.805Z",
-    "baseCount": 10202,
+    "phase": 1977,
+    "checkedAt": "2026-11-28T18:00:07.581Z",
+    "baseCount": 10205,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10205,
+    "totalCount": 10208,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/31610/"
+      "https://dm.takaratomy.co.jp/rule/qa/40879/",
+      "https://dm.takaratomy.co.jp/rule/qa/43954/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -364837,6 +364955,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/38580/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1976,
+        "checkedAt": "2026-11-28T17:51:02.805Z",
+        "baseCount": 10202,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10205,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/31610/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
