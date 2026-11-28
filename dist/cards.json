@@ -329902,17 +329902,164 @@
       },
       "supportBatch": "phase-1952",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr05-036",
+      "name": "夜ふかしベアっち",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ドリームメイト",
+      "text": "このクリーチャーが攻撃する時、相手とガチンコ・ジャッジする。自分が勝ったら、そのターン、このクリーチャーのパワーはバトルゾーンにある自分のドリームメイト１体につき+4000され、シールドをさらに１枚ブレイクする。(ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-036",
+      "limit": 4,
+      "g34Attack": [
+        {
+          "op": "Judge318",
+          "defs": [
+            {
+              "op": "CountPower561",
+              "zone": "battle",
+              "filter": {
+                "creature": true,
+                "race": "ドリームメイト"
+              },
+              "amount": 4000,
+              "defs": [
+                {
+                  "op": "SelfBoost313",
+                  "g536Source": true,
+                  "g561Scale": true
+                }
+              ]
+            },
+            {
+              "op": "SelfExtraBreak444",
+              "amount": 1,
+              "g969FollowControl": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1953",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy11-011",
+      "name": "独走状態！鬼無双・カイザー「真剣」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "レッド・コマンド・ドラゴン/ハンター",
+      "text": "このクリーチャーが攻撃する時、相手とガチンコ・ジャッジする。自分が勝ったら、このターン、このクリーチャーはブロックされず、このクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに自身の墓地に置く。（ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy11-011",
+      "limit": 4,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Judge318",
+          "defs": [
+            {
+              "op": "SelfGrant754",
+              "grant": {
+                "unblockable": true,
+                "shieldBurn": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1953",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr06-002",
+      "name": "合身巨兵エクスキュベーターMS",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "グレートメカオー",
+      "text": "進化ー自分のグレートメカオー１体の上に置く。\nこのクリーチャーが攻撃する時、相手とガチンコ・ジャッジする。自分が勝ったら、バトルゾーンにあるクリーチャーを１体選び、持ち主の手札に戻してもよい。その後、自分の山札の一番下のカードを、手札に加えてもよい。(ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-002",
+      "limit": 4,
+      "evolution": {
+        "race": "グレートメカオー"
+      },
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Judge318",
+          "defs": [
+            {
+              "op": "Target",
+              "anyOwner": true,
+              "optional": true,
+              "to": "hand",
+              "toOwnerHand": true,
+              "filter": {
+                "creature": true
+              }
+            },
+            {
+              "op": "BottomHand1953"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1953",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr07-011",
+      "name": "エクストリーム・ブレイン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "バトルゾーンにある相手のクリーチャーを１体選び、持ち主の手札に戻し、カードを１枚引く。その後、相手とガチンコ・ジャッジする。(ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする)\nこのようにして自分がガチンコ・ジャッジに勝つたび、この呪文のひとつめの効果をもう一度使ってもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-011",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ExtremeBrain1953"
+        }
+      ],
+      "supportBatch": "phase-1953",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1952,
-    "checkedAt": "2026-11-28T13:27:22.139Z",
-    "baseCount": 10122,
-    "newEffectCards": 3,
+    "phase": 1953,
+    "checkedAt": "2026-11-28T13:33:19.400Z",
+    "baseCount": 10125,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10125,
+    "totalCount": 10129,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36632/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36715/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -361726,6 +361873,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/44198/",
           "https://dm.takaratomy.co.jp/rule/qa/44200/",
           "https://dm.takaratomy.co.jp/rule/qa/44201/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1952,
+        "checkedAt": "2026-11-28T13:27:22.139Z",
+        "baseCount": 10122,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10125,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

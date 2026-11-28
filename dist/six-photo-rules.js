@@ -4509,6 +4509,14 @@ export function createSixPhotoRules(api){
   if(t.subject)api.singleJudge(s,t.p,t.source,t.uid,{...t,op:'g34_Sequence',defs:[{op:'ExactMove',owner:1-t.p,to:'hand',toOwnerHand:true,optional:true,filter:{creature:true},g403Refs:[t.subject],followEvolution:true}]});
   break;
  }
+ case'g34_ExtremeBrain1953':
+  start(s,t,[{op:'Target',to:'hand',toOwnerHand:true,filter:{creature:true}},{op:'Draw',n:1},
+   {op:'Judge318',defs:[{op:'Offer',title:'エクストリーム・ブレインの効果をもう一度使う？',defs:[{op:'ExtremeBrain1953'}]}]}]);
+  break;
+ case'g34_BottomHand1953':
+  if(own.deck.length)choice(s,t,'山札の一番下のカードを手札に加える？',[
+   opt('手札に加える',true,own.deck.length>1?12:-1000),opt('加えない',null,0)]);
+  break;
  case'g34_Judge318':api.singleJudge(s,t.p,t.source,t.uid,{...t,op:'g34_Sequence',defs:t.defs});break;
  case'g34_Thrill443':{const ids=look(s,{...t,n:3,public:true}),n=ids.filter(uid=>{const y=own.deck.find(y=>y.uid===uid);return y&&matches(s,t.p,y,{creature:true,raceAny:t.races});}).length,batch=String(s.g443Serial=(s.g443Serial||0)+1),defs=t.defs.map(d=>d.op==='Look'&&d.g201Search?{op:'ThrillSearch443',batch,ids,search:d}:d);for(const uid of ids)release(s,t.p,uid);put(s,...tasks(t.p,t.source,Array.from({length:n},(_,i)=>({op:'Offer',title:'スリリング・スリー '+(i+1)+'/'+n+'：能力を使う？',defs})),{uid:t.uid,incarnation:t.incarnation}),{...t,op:'g34_Order',g443Root:batch,ids,rest:'bottom',ordered:[]});break;}
  case'g34_ThrillSearch443':{const root=(s.extTasks||[]).find(q=>q.g443Root===t.batch),publicIds=root?.ids.length?t.ids:[];for(const uid of t.ids)release(s,t.p,uid);if(root)root.ids=[];start(s,t,[{...t.search,g443PublicIds:publicIds}]);break;}
@@ -9359,6 +9367,10 @@ export function createSixPhotoRules(api){
   break;
  case'g34_BlankyShield1946':put(s,{...t,op:'g34_BlankyOffer1946',selected:v});break;
  case'g34_BlankyOffer1946':if(v)start(s,t,[{op:'Break497',n:1,selected:hooks.defenderShieldChoice1659(s,1-t.p,{player:t.p})?[]:[t.selected],g747CreatureBreak:true,g913DepartedBreaker:true}]);else start(s,t,[{op:'Draw',n:2}]);break;
+ case'g34_BottomHand1953':
+  if(v&&own.deck.length)zoneMove(s,t.p,'deck',own.deck.at(-1).uid,'hand',t);
+  api.deckCheck(s,t.p);
+  break;
  case'g34_Offer':if(v){
   if(t.g792Once){
    if(used792(s,t,t))break;
