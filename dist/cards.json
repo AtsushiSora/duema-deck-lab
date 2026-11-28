@@ -334604,21 +334604,158 @@
       ],
       "supportBatch": "phase-1995",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm21-017",
+      "name": "ブレイズブレス・ドラグーン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 1000,
+      "race": "ティラノ・ドレイク",
+      "text": "フォートE：ティラノ・ドレイク(このクリーチャーをバトルゾーンに出した時、ティラノ・ドレイクを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nタップしたティラノ・ドレイクのいずれかよりパワーが小さい相手のクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm21-017",
+      "limit": 4,
+      "g1994FortE": [
+        {
+          "race": "ティラノ・ドレイク",
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "g1996PaidPower": true,
+              "filter": {
+                "creature": true,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1996",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm21-010",
+      "name": "封魔ゾルファス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "グランド・デビル",
+      "text": "フォートE：グランド・デビル(このクリーチャーをバトルゾーンに出した時、グランド・デビルを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nタップしたグランド・デビルのいずれかよりパワーが小さい相手のクリーチャーを１体、バトルゾーンから選ぶ。そのクリーチャーを持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm21-010",
+      "limit": 4,
+      "g1994FortE": [
+        {
+          "race": "グランド・デビル",
+          "defs": [
+            {
+              "op": "Target",
+              "to": "hand",
+              "toOwnerHand": true,
+              "g1996PaidPower": true,
+              "filter": {
+                "creature": true,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1996",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm20-021",
+      "name": "捜索甲冑ゴロンガー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "グレートメカオー",
+      "text": "ブロッカー\nフォートE：グレートメカオー(このクリーチャーをバトルゾーンに出した時、グレートメカオーを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nシールドを２枚選び、表向きにする。(選んだシールドは、シールドゾーンにある間、表向きにしておく)\nこのクリーチャーは、相手プレイヤーを攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-021",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g1994FortE": [
+        {
+          "race": "グレートメカオー",
+          "defs": [
+            {
+              "op": "RevealPair1996"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1996",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm20-009",
+      "name": "魔皇アスティマート",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 5000,
+      "race": "グランド・デビル",
+      "text": "進化-自分のグランド・デビル１体の上に置く。\nフォートE：ディープ・マリーン(このクリーチャーをバトルゾーンに出した時、ディープ・マリーンを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nバトルゾーンにあるクリーチャーを１体選び、持ち主の手札に戻す。\nフォートE：グランド・デビル\nプレイヤーをひとり選ぶ。そのプレイヤーは自分自身の手札を数え、山札に加えてシャッフルし、その後、同じ枚数のカードを引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-009",
+      "limit": 4,
+      "evolution": {
+        "race": "グランド・デビル"
+      },
+      "g1994FortE": [
+        {
+          "race": "ディープ・マリーン",
+          "defs": [
+            {
+              "op": "Target",
+              "anyOwner": true,
+              "to": "hand",
+              "toOwnerHand": true
+            }
+          ]
+        },
+        {
+          "race": "グランド・デビル",
+          "defs": [
+            {
+              "op": "AstiWheel1996"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1996",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1995,
-    "checkedAt": "2026-11-28T21:32:41.559Z",
-    "baseCount": 10258,
+    "phase": 1996,
+    "checkedAt": "2026-11-28T21:39:54.821Z",
+    "baseCount": 10262,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10262,
+    "totalCount": 10266,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35457/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35458/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35447/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35448/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -367119,6 +367256,24 @@
         "totalCount": 10258,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1995,
+        "checkedAt": "2026-11-28T21:32:41.559Z",
+        "baseCount": 10258,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10262,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35457/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35458/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35447/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35448/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

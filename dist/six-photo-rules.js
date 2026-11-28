@@ -2734,6 +2734,14 @@ export function createSixPhotoRules(api){
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_AstiWheel1996':
+  choice(s,t,'手札を山札に戻して引き直すプレイヤーを選ぶ',[opt('自分',t.p,10),opt('相手',1-t.p,0)]);break;
+ case'g34_RevealPair1996':{
+  const selected=t.selected||[],rows=[t.p,1-t.p].flatMap(p=>s.players[p].shields.flatMap((x,i)=>selected.some(r=>r.uid===x.uid)?[]:[{p,x,i}]));
+  if(selected.length<2&&rows.length){choice(s,t,'表向きにするシールドを2つ選ぶ（'+selected.length+'/2）',rows.map(({p,x,i})=>opt((p===t.p?'自分':'相手')+'のシールド '+(i+1),{p,uid:x.uid,serial:x.zoneSerial||0},5)));break;}
+  for(const ref of selected){const root=s.players[ref.p].shields.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);if(!root)continue;const cards=api.shieldCards(root);for(const x of cards)x.faceUp=true;api.log(s,t.p,'reveal',card(t.source).name+'でシールドを公開：'+cards.map(x=>card(x).name).join('、'),{cardId:t.source,cardIds:cards.map(x=>x.cardId)});}
+  break;
+ }
  case'g34_ScatEnd1993':{
   const ref=key(t.ref);
   if(s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.some(e=>e.refs.includes(ref)))break;
@@ -10674,6 +10682,8 @@ export function createSixPhotoRules(api){
  }
  case'g34_Latrie1976':if(v===true)put(s,{...t,op:'g34_LatrieChoose1976',selected:[]});break;
  case'g34_LatrieChoose1976':put(s,{...t,groups:t.groups.slice(1),selected:[...(t.selected||[]),v]});break;
+ case'g34_AstiWheel1996':if(v===0||v===1)start(s,{...t,p:v,controller:t.controller??t.p},[{op:'HandCycle460',to:'deck'}]);break;
+ case'g34_RevealPair1996':if(v&&s.players[v.p]?.shields.some(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial))put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_JTornado1975':{
   if(v===null)break;
   const x=creatures(s,t.p).find(x=>x.uid===v&&!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&!(x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0)));
