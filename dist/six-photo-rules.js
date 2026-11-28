@@ -10779,10 +10779,13 @@ export function createSixPhotoRules(api){
    return filter&&matches(s,p,x,filter);
   });
  },
- optionalDestroyToHand720(s,p,x){
+ optionalDestroyToHand720(s,p,x,godPartFirst=false){
   return creatures(s,p).some(source=>{
-   const filter=!source.sealed&&effective(source,s).g720OptionalDestroyToHand;
-   return filter&&(!filter.g1631Other||source.uid!==x.uid)&&matches(s,p,x,filter);
+   if(source.sealed)return false;
+   const filters=[effective(source,s).g720OptionalDestroyToHand,
+    ...(!api.ignored(s,source)?source.godLinks||[]:[]).map(part=>card({...part,godLinks:[]}).g720OptionalDestroyToHand)].filter(Boolean);
+   return filters.some(filter=>(!godPartFirst||filter.g1923GodPartFirst)&&(!filter.g1923SourceLinked||source.godLinks?.length)&&
+    (!filter.g1631Other||source.uid!==x.uid)&&matches(s,p,x,filter));
   });
  },
  // Held cards are outside their former zone; a shield stack still counts as one shield.
@@ -11551,6 +11554,11 @@ export function createSixPhotoRules(api){
   return [...(defs?.length?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',
    task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}]:[]),
    ...(c?.g404Inherited||[]).flatMap(r=>{const defs=r.grants.g189BattleWin?.filter(d=>!d.g752FirstOnly||w.g588FirstForUnit);return defs?.length?[{player:p,uid:x.uid,source:r.source,effect:'extended',task:task('g34_Sequence',p,r.source,{uid:x.uid,incarnation:x.incarnation||0,creatureOrigin:p,g1772CarrierCost:cost(c),defs})}]:[];}),
+   ...(x&&!api.ignored(s,x)?[x,...(x.godLinks||[])].flatMap(part=>{
+    const defs=card({...part,godLinks:[]}).g1923GodBattleWin;
+    return defs?.length?[{player:p,uid:part.uid,source:part.cardId,effect:'extended',
+     task:task('g34_Sequence',p,part.cardId,{uid:part.uid,incarnation:part.incarnation||0,defs})}]:[];
+   }):[]),
    ...winWatches252(s,p,w),...rondoWins946(s,x,w),...boomerangWins1645(s,x)];
  },
  mugenTapped415(s,p,x){const c=effective(x,s);if(!x.sealed&&c.g415MugenTapped)queue(s,p,x,c.g415MugenTapped);},
