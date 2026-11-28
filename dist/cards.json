@@ -327263,15 +327263,153 @@
       },
       "supportBatch": "phase-1934",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm29-014",
+      "name": "ＪＫヤミノグーデリアン",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 1000,
+      "race": "ダーク・モンスター",
+      "text": "このクリーチャーをバトルゾーンに出した時、相手とジャンケンで勝敗を決める。自分が勝った場合、コスト５以下のクリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。\n相手がジャンケンで「パー」を出した時、コスト４以下のクリーチャーを１体、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm29-014",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "max": 5
+              }
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 2,
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "max": 4
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1935",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm29-031",
+      "name": "JK軍曹チョキパン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "ドリームメイト",
+      "text": "このクリーチャーをバトルゾーンに出した時、相手とジャンケンで勝敗を決める。自分が勝った場合、そのターン、このクリーチャーは「スピードアタッカー」を得る。\n相手がジャンケンで「グー」を出した時、相手のパワー2000以下のクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm29-031",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "ShinkaGrant397",
+              "grant": {
+                "speedAttacker": true
+              }
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 0,
+        "defs": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true,
+              "maxPower": 2000,
+              "g199Power": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1935",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26-019",
+      "name": "鎧亜の魔術師グッチョッパ",
+      "civ": "水/闇/火",
+      "civilizations": [
+        "水",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 1000,
+      "race": "ロスト・クルセイダー",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、相手とジャンケンして勝敗を決める。自分が勝った場合、３枚までカードを引いてもよい。自分が負けた場合、自分の手札を１枚捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26-019",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "DrawUpTo",
+              "n": 3
+            }
+          ],
+          "loseDefs": [
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1935",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1934,
-    "checkedAt": "2026-11-28T10:37:33.213Z",
-    "baseCount": 10058,
+    "phase": 1935,
+    "checkedAt": "2026-11-28T10:40:31.909Z",
+    "baseCount": 10061,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10061,
+    "totalCount": 10064,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
@@ -358794,6 +358932,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35084/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1934,
+        "checkedAt": "2026-11-28T10:37:33.213Z",
+        "baseCount": 10058,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10061,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37339/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

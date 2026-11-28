@@ -46458,5 +46458,208 @@
         ]
       }
     }
+  },
+  "dm29-014": {
+    "phase": 1935,
+    "faces": [
+      {
+        "name": "ＪＫヤミノグーデリアン",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、相手とジャンケンで勝敗を決める。自分が勝った場合、コスト５以下のクリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。\n相手がジャンケンで「パー」を出した時、コスト４以下のクリーチャーを１体、自分の墓地から手札に戻してもよい。",
+        "race": "ダーク・モンスター",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "max": 5
+              }
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 2,
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "max": 4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmex08-171": {
+    "phase": 1935,
+    "faces": [
+      {
+        "name": "ＪＫヤミノグーデリアン",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーがバトルゾーンに出た時、相手とジャンケンする。自分が勝ったら、コスト５以下のクリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。\n相手がジャンケンでパーを出した時、コスト４以下のクリーチャーを１体、自分の墓地から手札に戻してもよい。",
+        "race": "ダーク・モンスター",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "max": 5
+              }
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 2,
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "max": 4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm29-031": {
+    "phase": 1935,
+    "faces": [
+      {
+        "name": "JK軍曹チョキパン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、相手とジャンケンで勝敗を決める。自分が勝った場合、そのターン、このクリーチャーは「スピードアタッカー」を得る。\n相手がジャンケンで「グー」を出した時、相手のパワー2000以下のクリーチャーを１体破壊する。",
+        "race": "ドリームメイト",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "ShinkaGrant397",
+              "grant": {
+                "speedAttacker": true
+              }
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 0,
+        "defs": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true,
+              "maxPower": 2000,
+              "g199Power": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm26-019": {
+    "phase": 1935,
+    "faces": [
+      {
+        "name": "鎧亜の魔術師グッチョッパ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇/火",
+        "civilizations": [
+          "水",
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、相手とジャンケンして勝敗を決める。自分が勝った場合、３枚までカードを引いてもよい。自分が負けた場合、自分の手札を１枚捨てる。",
+        "race": "ロスト・クルセイダー",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "DrawUpTo",
+              "n": 3
+            }
+          ],
+          "loseDefs": [
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ]
+    }
   }
 }
