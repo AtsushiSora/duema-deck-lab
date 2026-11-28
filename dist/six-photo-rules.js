@@ -11477,6 +11477,7 @@ export function createSixPhotoRules(api){
     const races=exactRaces(effective(y,s));
     if(races.length)queue(s,owner,x,[{op:'RaceRecovery1741',g1741Subject:{uid:y.uid,incarnation:y.incarnation||0},g1741Races:races,g1741EntrySelf:x.uid===y.uid}]);
    }
+   else if(watch.g1944EntrantManaLoss)send(s,owner,x,'ManaArrival1653',{affected:p,mode:'grave',controller:owner});
    else if(watch.g1632DestroyEntrant)queue(s,owner,x,[{op:'ExactMove',owner:p,to:'grave',target:y.uid,targetIncarnation:y.incarnation||0,g403Refs:api.allLayers(y).map(z=>({uid:z.uid,incarnation:z.incarnation||0})),followEvolution:true}]);
    else if(watch.g1770HasteDestroy)queue(s,owner,x,[{op:'Offer',defs:[{op:'EntryHasteDestroy1770',subject:{uid:y.uid,incarnation:y.incarnation||0}}]}]);
    else if(watch.g1740EntrantHaste)queue(s,owner,x,[{op:'ShieldGrave',optional:true,then:[{op:'EntryMach762',subject:{uid:y.uid,incarnation:y.incarnation||0},g1740Haste:true}]}]);
@@ -11700,6 +11701,9 @@ export function createSixPhotoRules(api){
   const x=s.players[context.player]?.battle.find(y=>y.uid===context.sourceUid&&
    (context.incarnation===undefined||(y.incarnation||0)===context.incarnation));
   return x&&!x.sealed&&api.isCreature(s,x)?api.allLayers(x).map(key):null;
+ },
+ faceUpBroken1944(s,p,n){
+  for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g1944FaceUpBreak)for(let i=0;i<n;i++)queue(s,p,x,[{op:'Target',to:'grave',filter:{creature:true,maxPower:6000,g199Power:true}}]);
  },
  defenderShieldChoice1659(s,p,context){
   return context?.player===1-p&&(s.active===p||!context.burn&&!context.reverse&&!context.qqBreak&&!context.g1577BottomBurn)&&

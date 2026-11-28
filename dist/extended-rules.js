@@ -64,7 +64,7 @@ import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.
 import {createChampionRules} from './champion-rules.js?v=0.722.3';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.102';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.103';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.24';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.0';
 import {createPhoenixRules} from './phoenix-rules.js?v=0.722.23';
@@ -1090,13 +1090,15 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   entryWouldReplace753:(s,p,c)=>galaxy.entryWouldReplace(s,p,c,'mana',false),swapped753:magic.swapped,
   requested393C,requested393D,requested393J,requested393P,photo160,photo159,utilityLightControl,utilityTwinSupport,utilityRaid,utilityGraveKnights,utilityRomano,utilityNatureSupport,utilityGuard,utilityDragon,utilityTide,utilityTop,utilityControl,spellTax:(s,p,c)=>utilityControl.spellTax(s,p,c)+samurai.spellTax(s,p,c),utilityExpansion,utilityWater,utilityNature,utilityDark,saga,control,seed,cyber,firebird,combat,junior,history,revisions,continuation,original,environment,recommended,six,photo,golgy,viride,originAllowed:viride.originAllowed,everSaver:viride.everSaver,virideDiscount:viride.discount,
   notifyHandDiscard848(s,p,x){notifyGraveDiscard1284(s,p,graveDiscardWatch1284(s,p).filter(r=>r.uid!==x?.uid));recordFirstDiscard1037(s,p);notifyDiscard848(s,p,discardWatchers848(s,p),1);if(x){discardCarol1700(s,p,x);discardByType1241(s,p,x);}},
-  abyss,abyssDiscount:abyss.discount,abyssPlayer:abyss.playerPermission,hasSB:(s,p,a)=>abyss.hasSB(s,p,a),beginSB:(s,p,a,w,escape)=>abyss.beginSB(s,p,a,w,escape),discardManaSource,forcedDiscard(s,p,uids,source,{allowTurnReplacement=false,replaceToMana=false}={}){
+  drawDiscardOptions1944(s,p,source,x){const t={p,source,causedBy:p};return cardDiscardMode(s,t,x)==='optional'&&canUseCardDiscardReplacement(s,t,x)?cardDiscardReplacementOptions(s,t,x).options.map(({label,value,cardId})=>({label,value,cardId})):[];},
+  abyss,abyssDiscount:abyss.discount,abyssPlayer:abyss.playerPermission,hasSB:(s,p,a)=>abyss.hasSB(s,p,a),beginSB:(s,p,a,w,escape)=>abyss.beginSB(s,p,a,w,escape),discardManaSource,forcedDiscard(s,p,uids,source,{allowTurnReplacement=false,replaceToMana=false,cardReplacement1944=undefined}={}){
    const event={p,source,n:1,causedBy:p,g848Grouped:true},watchers=discardWatchers848(s,p);
    const graveWatchers=graveDiscardWatch1284(s,p);
    let actual=0;
    for(const uid of uids){
     const x=s.players[p].hand.find(x=>x.uid===uid);if(!x)continue;
     if(allowTurnReplacement&&replaceToMana&&discardManaSource(s,p))replaceDiscard(s,event,x,{g1090Mana:true});
+    else if(allowTurnReplacement&&cardReplacement1944!==undefined&&cardDiscardMode(s,event,x)==='optional'&&canUseCardDiscardReplacement(s,event,x)){if(!cardDiscardReplacementOptions(s,event,x).options.some(o=>JSON.stringify(o.value)===JSON.stringify(cardReplacement1944)))throw Error('捨てるカードの置換を確認できません');replaceDiscard(s,event,x,cardReplacement1944);}
     else if(allowTurnReplacement&&cardDiscardMode(s,event,x)==='mandatory'&&canUseCardDiscardReplacement(s,event,x))replaceDiscard(s,event,x);
     else{discardCard(s,event,x,graveWatchers);actual++;}
    }

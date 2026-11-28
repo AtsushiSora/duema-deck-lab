@@ -13,11 +13,11 @@ import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
 import {sinActions1432} from './aura1432-rules.js?v=0.722.3';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.3';
-import {createExtendedRules} from './extended-rules.js?v=0.722.110';
+import {createExtendedRules} from './extended-rules.js?v=0.722.111';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.21';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.467';
+export const ENGINE_VERSION='0.602.468';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -3662,7 +3662,7 @@ function executeManaMove(s,action,baseDecision=s.decision,payments=[],randomTape
 function babyloniaDraw(s,p,firstDraw){
  if(!manaTransaction)return null;
  const sources=s.players[p].battle.filter(x=>!abilitiesIgnored(s,x)&&
-  (effectiveCard(x,s).g1929DoubleDraw&&isCreature(s,x)||card(x)?.g45Babylonia||firstDraw&&card(x)?.g1273FirstDrawReplacement&&isCreature(s,x)||card(x)?.g1826LastDrawReturn&&isCreature(s,x)&&s.players[p].deck.length===1&&canMoveZone(s,p,'grave')&&s.players[p].grave.length>0));
+  (effectiveCard(x,s).g1929DoubleDraw&&isCreature(s,x)||card(x)?.g45Babylonia||firstDraw&&card(x)?.g1273FirstDrawReplacement&&isCreature(s,x)&&(!card(x).g1944RainbowBonus||s.players[p].battle.some(y=>!y.sealed&&!y.faceDown&&isCreature(s,y)&&civilizations(effectiveCard(y,s)).length>1))||card(x)?.g1826LastDrawReturn&&isCreature(s,x)&&s.players[p].deck.length===1&&canMoveZone(s,p,'grave')&&s.players[p].grave.length>0));
  if(!sources.length)return null;
  const tx=manaTransaction,index=tx.drawIndex++,selected=tx.drawChoices[index],source=selected?.sourceUid?sources.find(x=>x.uid===selected.sourceUid):sources[0];
  if(!source)throw Error('ドローの置換元を確認できません');
@@ -3680,9 +3680,9 @@ function babyloniaDraw(s,p,firstDraw){
   return 0;
  }
  const drawn=draw(s,p,2,{unreplaceable:true});if(effectiveCard(source,s).g1929DoubleDraw||s.winner!==null||!s.players[p].hand.length)return drawn;
- if(!selected.discard)throw new DrawSelectionRequired({player:p,source:source.cardId,drawIndex:index,stage:'discard',manaSource:!effectiveCard(source,s).g1611DrawDiscardWithinReplacement?extra.discardManaSource(s,p)?.cardId:undefined,cards:s.players[p].hand.map(x=>({uid:x.uid,cardId:x.cardId}))});
+ if(!selected.discard)throw new DrawSelectionRequired({player:p,source:source.cardId,drawIndex:index,stage:'discard',manaSource:!effectiveCard(source,s).g1611DrawDiscardWithinReplacement?extra.discardManaSource(s,p)?.cardId:undefined,cards:s.players[p].hand.map(x=>({uid:x.uid,cardId:x.cardId,...(!effectiveCard(source,s).g1611DrawDiscardWithinReplacement?{replacements1944:extra.drawDiscardOptions1944(s,p,source.cardId,x)}:{})}))});
  if(!s.players[p].hand.some(x=>x.uid===selected.discard))throw Error('捨てる手札を確認できません');
- extra.forcedDiscard(s,p,[selected.discard],source.cardId,{allowTurnReplacement:!effectiveCard(source,s).g1611DrawDiscardWithinReplacement,replaceToMana:selected.discardMana});return drawn;
+ extra.forcedDiscard(s,p,[selected.discard],source.cardId,{allowTurnReplacement:!effectiveCard(source,s).g1611DrawDiscardWithinReplacement,replaceToMana:selected.discardMana,cardReplacement1944:selected.cardReplacement1944});return drawn;
 }
 
 // Move the whole batch together (400.7). Looking/revealing alone does not empty the library.
@@ -5588,6 +5588,7 @@ function commitShieldBreak(s,defender,uids,prepared1366=null){
    gs:extra.gsAllowed(s,defender)?all.filter(x=>!toMana&&!goesToGrave(x)).flatMap(x=>Array(gsCandidates.get(x.uid)||0).fill(x.uid)):[],
    handUids:all.filter(x=>!toMana&&!goesToGrave(x)).map(x=>x.uid)});return;
  }
+ const faceUpBroken1944=groups.filter(root=>shieldCards(root).some(x=>x.faceUp&&!card(x).gCastle)).length;
  const broken=[],mana=[];
  let shieldsToHand=0;
  for(const uid of uids){
@@ -5621,6 +5622,7 @@ function commitShieldBreak(s,defender,uids,prepared1366=null){
   extra.six.shieldRetaliate1236(s,defender,breakContext,count);
   extra.broken(s,breakContext,count,defender);
   if(count)extra.six.ownShieldBroken1012(s,defender,count);
+  if(count&&faceUpBroken1944)extra.six.faceUpBroken1944(s,defender,faceUpBroken1944);
   extra.six.recordBeastBreak1658(s,breakContext,defender,count);
  }
  s.players[defender].hand.push(...broken);
@@ -5935,7 +5937,8 @@ function legalActionsCore1363(s){
   if(d.type==='drawReplacement'&&d.stage==='graveReturn1826')return d.cards.map((x,id)=>({...option('returnDraw1826',card(x.cardId).name+'を墓地から手札に戻す',{uid:x.uid,cardId:x.cardId,score:costValue(card(x.cardId))}),id,player:p}));
   if(d.type==='drawReplacement')return (d.stage==='replace'?[...(d.replacementSources?.length>1||d.replacementSources?.some(x=>x.kind==='graveReturn1826'||x.kind==='doubleDraw1929')?d.replacementSources.map(x=>option('replaceDraw',card(x.cardId).name+(x.kind==='graveReturn1826'?'で墓地のカード1枚を手札に戻す':x.kind==='doubleDraw1929'?'で2枚引く':'で2枚引いて1枚捨てる'),{replace:true,sourceUid:x.uid,cardId:x.cardId,score:10})):[option('replaceDraw','2枚引いて1枚捨てる',{replace:true,score:10})]),option('replaceDraw','通常どおり1枚引く',{replace:false,score:0})]:d.cards.flatMap(x=>[
    option('discardDraw',card(x.cardId).name+'を捨てる',{uid:x.uid,cardId:x.cardId,score:-costValue(card(x.cardId))}),
-   ...(d.manaSource?[option('discardDraw',card(x.cardId).name+'を捨てるかわりにマナへ置く',{uid:x.uid,cardId:x.cardId,toMana:true,score:15})]:[])
+   ...(d.manaSource?[option('discardDraw',card(x.cardId).name+'を捨てるかわりにマナへ置く',{uid:x.uid,cardId:x.cardId,toMana:true,score:15})]:[]),
+   ...(x.replacements1944||[]).map(r=>option('discardDraw',card(x.cardId).name+'：'+r.label,{uid:x.uid,cardId:x.cardId,cardReplacement1944:r.value,score:20}))
   ])).map((a,id)=>({...a,id,player:p}));
   if(d.type==='manaPayment'){
    out=d.pool.filter(x=>!x.tapped).map(x=>option('selectMana',(d.selected.includes(x.uid)?'選択を解除：':'選ぶ：')+card(x).name,{uid:x.uid,cardId:x.cardId}));
@@ -6313,7 +6316,7 @@ function stepWithEffect1363(s,action,manualMana){return withEffect(s,s.decision?
  if(s.decision?.type==='deckMove1365'){const d=s.decision,opts=getLegalActions(s),a=typeof action==='number'?opts[action]:opts.find(x=>JSON.stringify(x)===JSON.stringify(action));if(!a)throw Error('選択できない行動です');const choices=[...d.deckChoices];choices[d.deckIndex]=a.choice;return executeManaMove(s,d.action,d.baseDecision,d.payments,d.randomTape,d.drawChoices,d.manualMana,choices);}
  if(s.decision?.type==='drawReplacement'){
   const d=s.decision,a=(typeof action==='number'?getLegalActions(s)[action]:getLegalActions(s).find(x=>JSON.stringify(x)===JSON.stringify(action)));if(!a)throw Error('選択できない行動です');
-  const choices=structuredClone(d.drawChoices);choices[d.drawIndex]=a.kind==='vividReveal'?{reveal:a.reveal}:a.kind==='replaceDraw'?{replace:a.replace,...(a.sourceUid?{sourceUid:a.sourceUid}:{})}:a.kind==='returnDraw1826'?{...choices[d.drawIndex],returnUid:a.uid}:{...choices[d.drawIndex],discard:a.uid,...(a.toMana?{discardMana:true}:{})};
+  const choices=structuredClone(d.drawChoices);choices[d.drawIndex]=a.kind==='vividReveal'?{reveal:a.reveal}:a.kind==='replaceDraw'?{replace:a.replace,...(a.sourceUid?{sourceUid:a.sourceUid}:{})}:a.kind==='returnDraw1826'?{...choices[d.drawIndex],returnUid:a.uid}:{...choices[d.drawIndex],discard:a.uid,...(a.toMana?{discardMana:true}:{}),...(a.cardReplacement1944!==undefined?{cardReplacement1944:a.cardReplacement1944}:{})};
   return executeManaMove(s,d.action,d.baseDecision,d.payments,d.randomTape,choices,d.manualMana,d.deckChoices||[]);
  }
  if(s.decision?.type==='manaPayment'){

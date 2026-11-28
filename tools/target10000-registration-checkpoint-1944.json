@@ -1,0 +1,204 @@
+{
+  "phase": 1944,
+  "checkedAt": "2026-11-28T12:03:16.946Z",
+  "baseline": "e34dcee0406e9f100f86993f10aa9cdf214822e0",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10093,
+  "currentNames": 10096,
+  "remainingNames": 759,
+  "added": [
+    {
+      "id": "dm13-010",
+      "name": "死皇帝ベルセバ"
+    },
+    {
+      "id": "dmex14-004",
+      "name": "伝説演者 カメヲロォル"
+    },
+    {
+      "id": "dmd11-006",
+      "name": "大焔団 フォルクス"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 1944,
+    "baseline": "e34dcee0406e9f100f86993f10aa9cdf214822e0",
+    "originalDefinitionsUnchanged": 10093,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10096,
+    "uniqueIds": 10096,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10093,
+    "existingImageReferenceRowsUnchanged": 12790,
+    "officialPrintsReviewed": 5,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-1944": {
+      "name": "official-1944",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-1944.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.469,
+      "log": "tmp/duema-target-10000/official-1944.log",
+      "passed": 0,
+      "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+    },
+    "focused-1944-final": {
+      "name": "focused-1944-final3",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1944-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.065,
+      "log": "tmp/duema-target-10000/focused-1944-final3.log",
+      "passed": 43,
+      "logSha256": "f14295b8f431aa8df3aa1b3dc86625629c5e3c51fd4ecfe913cfa1d77b01adbe"
+    },
+    "related-1944": {
+      "name": "related-1944",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related-1944.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.337,
+      "log": "tmp/duema-target-10000/related-1944.log",
+      "passed": 431,
+      "logSha256": "b9aa5ada27faaaaf06703f669b70f1c65e21c5337a8b4c029da0088a1ed2dd30"
+    },
+    "check-1944": {
+      "name": "check-1944",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.29,
+      "log": "tmp/duema-target-10000/check-1944.log",
+      "passed": 0,
+      "logSha256": "498f6089a6d5383f98097cf9854c924d372b2ddcadff3da6c65da792efefa1fd"
+    },
+    "audit-1944": {
+      "name": "audit-1944",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.677,
+      "log": "tmp/duema-target-10000/audit-1944.log",
+      "passed": 0,
+      "logSha256": "12ccec3507a400c78587cc1b0b56551e352312892d8613daf468a3c207aca24d"
+    },
+    "invariants-1944": {
+      "name": "invariants-1944",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "1944"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.102,
+      "log": "tmp/duema-target-10000/invariants-1944.log",
+      "passed": 0,
+      "logSha256": "2fc8079a644a240359be40f7ffde0c82613ae19a3f3a0627cd34ba42102c1cf4"
+    },
+    "related-online-1944": {
+      "name": "related-online-1944",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.705,
+      "log": "tmp/duema-target-10000/related-online-1944.log",
+      "passed": 5,
+      "logSha256": "0bbe93bfa9c2fc76dcf07db6cfae718d2a230cd0076719edc306ec045b5aa3b9"
+    }
+  },
+  "totalTestsPassed": 479,
+  "manifest": "tools/support-phase-1944.json",
+  "supported": 10096,
+  "pending": 1753,
+  "engineVersion": "0.602.468",
+  "held": [
+    {
+      "id": "sp-002",
+      "name": "魔刻の騎士オルゲイト",
+      "status": "未実装保留・加算なし",
+      "reason": "公式旧QA37297は複数クリーチャー同時墓地で1回のみアンタップと回答。現再録dmx21-039は破壊された時という各個体死亡監視の文面で、既存g303DeathWatchをそのまま使うと2体なら2待機になる。旧FAQの現在適用範囲と新旧文面・ルールの照合が未完のため断定して登録しない。原版sp画像は小さく、現再録大画像と全文は照合済み。",
+      "research": "tmp/duema-target-10000/research-sp-002.json",
+      "ruling": "https://dm.takaratomy.co.jp/rule/qa_old/37297/"
+    }
+  ],
+  "nextCandidates": [
+    "dm13-028",
+    "dm30-044",
+    "dmr17-011",
+    "dm39-007"
+  ],
+  "verificationScope": "Complete3abilitysets/all5officialexactprintimages/basicstats/reprints/restrictions. Berseva actualDarklordEvolution/W2, everyOTHERbothplayerCreatureentry mandatoryentrantOWNERchoosesownMana→Grave (faceDowneligible, notenemyMana), sourcecontrollerpreserved andencryptedchoice; selfentry/nonCreature/ignorednegative, 0Manaactualfreeentrystillworks. Camel ownSTARTmandatoryeachplayerDraw1+normaldraw, firstdrawonly conditionalOWNMULTICOLORCREATURE (notenemy/seed), optionalreplace1→2thenmandatoryANYhandDiscard1; declineconsumesfirstdraw, secondordinary, opponentturnworks. Literal39438 actualBaiken optionaldiscardREPLACEMENTtoBattle+bounce insteadGrave; bothseats plus4encryptedSERVICE cases withtrue/false legalchoice, privateopponentactionsnone, UIDpreserved. Fixeddraw-followupdiscard gateway toofferavailableOPTIONALcard-specificreplacements usingexisting cardDiscardMode/options/replaceDiscard (previouslyonlymandatoryandAmodegorasManaavailable), keptreplacement-within-replacement prohibition. Existingserializabledrawdecision/action shapes receiveoptionalreplacementmetadata; protocol/save/deckformats unchanged, oldpendingwithoutfieldkeepspriorlegalactions. Volx Haste/W2 mandatoryenemycurrentPOWER<=6000destroy forEACHactuallyBROKENownfaceUPshieldGROUP, notphysicalcard count, 6001negative, twofaceupcardsinONEgroup=oneability; twofaceupgroups=two, actualShieldHandwithoutbreaknegative/ignoredsourceoff. ActualBolmeteusWHITEburnREPLACESbreak soNOretaliation (40927), cardgrave. Sharedregressions1273/1611/1929drawreplacement, 1653Manaselection,1659burnchooser,1236shieldretaliation and1943entry/sourcebehavior passed, online5 passed, 43focusedincludingservices. Fullsuite notrerun andallolderpendingpreserved.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-1944",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1944-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.364,
+      "log": "tmp/duema-target-10000/focused-1944.log",
+      "reason": "Initial33of35focusedpassed andliteral39438 exposedmissingOPTIONALBaikendiscardreplacement inengineforcedDrawDiscard. Addedvalidatedcard-specificreplacement options toexistingdiscardDraw action andexistingforcedDiscard native replacementhandler; literalbothseatsnowpass. Correctedfixture ownSeed fromaMONOFireEvolution toactualmulticolorTamaseed. Addedencryptedservice choose/decline4cases plusactualturnstart2cases. NegativeBolmeteusfixtureinitiallyassumedburnstillbreak; official40927 confirmsbreakitselfreplaced, correctedassertion toNOretaliation, existingruntimealreadycorrect. All43finalfocused andrequiredregressionspass."
+    },
+    {
+      "name": "focused-1944-final2",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1944-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.273,
+      "log": "tmp/duema-target-10000/focused-1944-final2.log",
+      "reason": "Initial33of35focusedpassed andliteral39438 exposedmissingOPTIONALBaikendiscardreplacement inengineforcedDrawDiscard. Addedvalidatedcard-specificreplacement options toexistingdiscardDraw action andexistingforcedDiscard native replacementhandler; literalbothseatsnowpass. Correctedfixture ownSeed fromaMONOFireEvolution toactualmulticolorTamaseed. Addedencryptedservice choose/decline4cases plusactualturnstart2cases. NegativeBolmeteusfixtureinitiallyassumedburnstillbreak; official40927 confirmsbreakitselfreplaced, correctedassertion toNOretaliation, existingruntimealreadycorrect. All43finalfocused andrequiredregressionspass."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
+}
