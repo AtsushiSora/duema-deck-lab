@@ -64,8 +64,8 @@ import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.
 import {createChampionRules} from './champion-rules.js?v=0.722.5';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.126';
-import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.29';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.127';
+import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.30';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.0';
 import {createPhoenixRules} from './phoenix-rules.js?v=0.722.26';
 import {createBolshackRules} from './bolshack-rules.js?v=0.722.3';
@@ -1143,7 +1143,8 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   unblockedAttack(s,p,x){
    const creatureTriggered=six.unblocked482(s,p,x),gearTriggered=samurai.unblockedAttack(s,p,x);
    const godTriggered=s.attack.target==='player'&&!s.attack.g484Blocked&&phoenix.godCombat(s,p,x,'unblocked');
-   return creatureTriggered||gearTriggered||godTriggered;
+   const castleTriggered=shieldPhoto.unblocked1974(s,p,x);
+   return creatureTriggered||gearTriggered||godTriggered||castleTriggered;
   },
   attackTriggers(s,p,x){requested394.attack(s,p,x);requested393C.attack(s,p,x);requested393D.attack(s,p,x);requested393J.attack(s,p,x);photo160.attack(s,p,x);photo159.attack(s,p,x);utilityResource.attack(s,p,x);utilityFire.attack(s,p,x);utilityLightControl.attack(s,p,x);utilityRaid.attack(s,p,x);utilityGraveKnights.attack(s,p,x);utilityRomano.attack(s,p,x);utilityDragon.attack(s,p,x);utilityEvolution.attack(s,p,x);utilityDarkControl.attack(s,p,x);saga.attack(s,p,x);seed.attack(s,p,x);cyber.attack(s,p,x);firebird.attack(s,p,x);combat.attack(s,p,x);history.attack(s,p,x);continuation.attack(s,p,x);champion.attack(s,p,x);environment.attack(s,p,x);six.attack(s,p,x);shieldPhoto.attack(s,p,x);photo.attack(s,p,x);phoenix.attack(s,p,x);bolshack.attack(s,p,x);bande.attack(s,p,x);golgy.attack(s,p,x);viride.attack(s,p,x);abyss.attack(s,p,x);mado.attack(s,p,x);maruru.attack(s,p,x);grave.attack(s,p,x);travel.attack(s,p,x);kenji.attack(s,p,x);samurai.attack(s,p,x);gachi.attack(s,p,x);giant.attack(s,p,x);hunter.attack(s,p,x);armored.attack(s,p,x);mecha.attack(s,p,x);kiyo.attack(s,p,x);gran.attack(s,p,x);gate.attack(s,p,x);galaxy.attack(s,p,x);gospel.attack(s,p,x);const c=effective(x,s);if(c.attackEffect&&!api.selfStopped(s,p))enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task(c.effect==='graveRecycle'?'recyclePlayer':c.effect==='destroyMin'?'destroyMin':'tapAll',p,x.cardId)});},
   ninjaWindow(s,p){

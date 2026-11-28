@@ -105,6 +105,13 @@ export function createShieldPhotoRules(api){
  default:throw Error('未実装の表向きシールド選択：'+t.op);
  }return true;}
  return{run,chosen,up,activeUp,shieldAbilitiesMuted,shieldGoCount,
+ unblocked1974(s,p,x){
+  if(s.attack.g484Blocked)return false;
+  const sources=activeUp(s,1-p).filter(y=>card(y).g1974CastleUnblockedDeath);
+  for(const y of sources)api.enqueue(s,1-p,shieldEffect(1-p,y,[{op:'AfterAttackDestroy',g1197Attacker:true}]));
+  return sources.length>0;
+ },
+
  fortifiedST1973(s,p,x){
   if(x.g1968Fortified||shieldAbilitiesMuted(s,p))return false;
   const root=s.players[p].shields.find(root=>api.shieldCards(root).some(y=>y.uid===x.uid));
