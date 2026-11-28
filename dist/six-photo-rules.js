@@ -11467,6 +11467,7 @@ export function createSixPhotoRules(api){
     (!watch.g1324IncludeSelf||options.selfMuted||api.selfStopped(s,p))||watch.who!=='both'&&owner!==(watch.who==='opponent'?1-p:p))continue;
    if(watch.g1635FirstEvolution){const first=s.g1635EvolutionEntries?.[p];if(first?.turn!==s.turn||first.uid!==y.uid||first.incarnation!==(y.incarnation||0))continue;}
    if(watch.g1175OutsideHand&&(!options.origin||options.origin==='hand'))continue;
+   if(watch.g1943FirstOverall&&s.players.reduce((n,own)=>n+(own.enteredThisTurn||0),0)!==1)continue;
    if(watch.entryCount!==undefined&&s.players[p].enteredThisTurn!==watch.entryCount)continue;
    if(watch.minEntryCount!==undefined&&(s.players[p].enteredThisTurn||0)<watch.minEntryCount)continue;
    if(watch.ownTurn&&owner!==s.active||used792(s,x,watch.defs?.[0])||watch.filter&&!matches(s,p,y,watch.filter))continue;

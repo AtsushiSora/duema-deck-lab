@@ -328702,18 +328702,78 @@
       ],
       "supportBatch": "phase-1942",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm28-006",
+      "name": "黒神龍アマデウス",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 15000,
+      "race": "ドラゴン・ゾンビ",
+      "text": "自分のマナゾーンまたは墓地に、同じ名前を持つカードが２枚以上あれば、このクリーチャーを破壊する。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-006",
+      "limit": 4,
+      "breaker": 3,
+      "g1943DuplicateZones": true,
+      "supportBatch": "phase-1943",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23bd1-004",
+      "name": "頂災混成 セーゼン・ザ・フメイト",
+      "civ": "光/水/火",
+      "civilizations": [
+        "光",
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "ディスペクター/エンジェル・コマンド/ジ・アンサー",
+      "text": "EXライフ\nブロッカーブロッカー\nW・ブレイカー\n各ターン、はじめてクリーチャーが出た時、カードを１枚引いてもよい。\n誰もターンを追加できない。\n誰もクリーチャーで攻撃される以外の方法でゲームに負けない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd1-004",
+      "limit": 4,
+      "exLife": true,
+      "blocker": true,
+      "breaker": 2,
+      "g1943NoExtraTurn": true,
+      "g1805DirectOnly": true,
+      "g314OtherEntry": {
+        "who": "both",
+        "g1324IncludeSelf": true,
+        "g1943FirstOverall": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "DrawUpTo",
+            "n": 1
+          }
+        ]
+      },
+      "supportBatch": "phase-1943",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1942,
-    "checkedAt": "2026-11-28T11:39:45.481Z",
-    "baseCount": 10088,
-    "newEffectCards": 3,
+    "phase": 1943,
+    "checkedAt": "2026-11-28T11:49:39.590Z",
+    "baseCount": 10091,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10091,
+    "totalCount": 10093,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44202/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35648/",
+      "https://dm.takaratomy.co.jp/rule/qa/45552/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -360364,6 +360424,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39683/",
           "https://dm.takaratomy.co.jp/rule/qa/46616/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1942,
+        "checkedAt": "2026-11-28T11:39:45.481Z",
+        "baseCount": 10088,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10091,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44202/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
