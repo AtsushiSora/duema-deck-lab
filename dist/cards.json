@@ -327587,22 +327587,139 @@
       ],
       "supportBatch": "phase-1936",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24-102",
+      "name": "マッハ・ドライブ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 1,
+      "power": 0,
+      "race": "",
+      "text": "このターン、バトルゾーンにある自分のクリーチャー１体は「スピードアタッカー」を得る。\nO・ドライブ 自然x１(この呪文を唱える時、自分のマナゾーンで自然のカードをさらに１枚タップしてもよい。そうした場合、この呪文は次の能力を得る)\nこのターン、そのクリーチャーはさらに「パワーアタッカー+3000」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-102",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "grant": {
+            "speedAttacker": true
+          },
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "自然"
+            ],
+            "replaceBase": true,
+            "defs": [
+              {
+                "op": "Target",
+                "owner": "self",
+                "grant": {
+                  "speedAttacker": true,
+                  "attackBonus": 3000
+                },
+                "filter": {
+                  "creature": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1937",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24-029",
+      "name": "ボンバー・サツマゴワス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "ワイルド・ベジーズ",
+      "text": "O・ドライブ 光x２(このクリーチャーを召喚する時、自分のマナゾーンで光のカードをさらに２枚タップしてもよい。そうした場合、次の能力を得る)\nこのクリーチャーをバトルゾーンに出した時、相手の次のターン、相手のクリーチャーはクリーチャーを攻撃することができない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-029",
+      "limit": 4,
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "光",
+              "光"
+            ],
+            "defs": [
+              {
+                "op": "NextOpponentCreatureAttackStop1937"
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1937",
+      "supportKind": "effect"
+    },
+    {
+      "id": "sp-017",
+      "name": "轟竜凰ドラグランダー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "ティラノ・ドレイク",
+      "text": "進化-自分のティラノ・ドレイク１体の上に置く。\nW・ブレイカー\nこのクリーチャーは、タップされていないクリーチャーを攻撃できる。\nフォートE：ブレイブ・スピリット(このクリーチャーをバトルゾーンに出した時、ブレイブ・スピリットを自分でマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nパワーアタッカー+4000(攻撃中、このクリーチャーのパワーは+4000される)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=sp-017",
+      "limit": 4,
+      "evolution": {
+        "race": "ティラノ・ドレイク"
+      },
+      "breaker": 2,
+      "attackUntapped": true,
+      "g1738FortE": {
+        "race": "ブレイブ・スピリット",
+        "defs": [
+          {
+            "op": "ShinkaGrant397",
+            "grant": {
+              "g774Permanent": true,
+              "attackBonus": 4000
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1937",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1936,
-    "checkedAt": "2026-11-28T10:45:41.091Z",
-    "baseCount": 10064,
-    "newEffectCards": 4,
+    "phase": 1937,
+    "checkedAt": "2026-11-28T10:57:27.710Z",
+    "baseCount": 10068,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10068,
+    "totalCount": 10071,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
-      "https://dm.takaratomy.co.jp/rule/qa/33221/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37339/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -359153,6 +359270,25 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37339/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1936,
+        "checkedAt": "2026-11-28T10:45:41.091Z",
+        "baseCount": 10064,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10068,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+          "https://dm.takaratomy.co.jp/rule/qa/33221/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37339/"
         ],
         "next": [

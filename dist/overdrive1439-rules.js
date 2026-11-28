@@ -6,6 +6,7 @@ export function overdrivePayment1439(c,mask){
 }
 export function overdriveEntry1439(c,mask){
  if(!c?.g1439ODrive||!mask||c.g1439Compiled)return c;
- const tasks=[...(c.g34Tasks||[]),...c.g1439ODrive.options.flatMap((o,i)=>mask&(1<<i)?structuredClone(o.defs):[])];
+ const selected=c.g1439ODrive.options.filter((o,i)=>mask&(1<<i));
+ const tasks=[...(selected.some(o=>o.replaceBase)?[]:c.g34Tasks||[]),...selected.flatMap(o=>structuredClone(o.defs))];
  return {...c,g1439Compiled:true,effect:'sixPhoto',g34Tasks:tasks};
 }
