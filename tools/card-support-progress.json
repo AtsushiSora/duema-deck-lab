@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10004,
-  "pendingNames": 1845,
-  "phase": 1919,
+  "supportedNames": 10007,
+  "pendingNames": 1842,
+  "phase": 1920,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,12 +156,12 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 1058,
+    "クリーチャー": 1056,
     "呪文": 212,
     "G-NEOクリーチャー": 23,
     "デュエルメイト呪文": 8,
     "S-MAX進化クリーチャー": 8,
-    "進化クリーチャー": 143,
+    "進化クリーチャー": 142,
     "スター進化クリーチャー": 34,
     "NEOクリーチャー": 32,
     "オレガ・オーラ": 11,
@@ -219,7 +219,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1343,
+    "未対応の能力文": 1340,
     "複数面・特殊カードタイプまたは情報不足": 420,
     "未対応のG・ゼロ条件": 6,
     "未対応の召喚時能力": 12,
@@ -593370,17 +593370,256 @@
           "reason": "Initial focused1919 fixture counted civilizations array only; legacy L uses civ fallback. Corrected fixture. Funk Select deckTop requires existing g183Return flag; pinned spec corrected, no unrelated engine change. Initial check1919 found compatibility hash stale after registration-target metadata edit; regenerated compatibility and reran check. Final 39 focused tests pass."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "2e6b05673b13d780bd2874982fb4066b996d6510"
+    },
+    {
+      "phase": 1920,
+      "checkedAt": "2026-11-28T08:57:05.060Z",
+      "baseline": "2e6b05673b13d780bd2874982fb4066b996d6510",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10004,
+      "currentNames": 10007,
+      "remainingNames": 848,
+      "added": [
+        {
+          "id": "dmr20-s08",
+          "name": "超獣軍隊 ダディパイン"
+        },
+        {
+          "id": "dm25sp2-015",
+          "name": "伍代ドーラ"
+        },
+        {
+          "id": "dm10-007",
+          "name": "天動の化身"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 1920,
+        "baseline": "2e6b05673b13d780bd2874982fb4066b996d6510",
+        "originalDefinitionsUnchanged": 10004,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10007,
+        "uniqueIds": 10007,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10004,
+        "existingImageReferenceRowsUnchanged": 12647,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-1920": {
+          "name": "official-1920",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1920.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.039,
+          "log": "tmp/duema-target-10000/official-1920.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-1920-final": {
+          "name": "focused-1920-final4",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1920-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.763,
+          "log": "tmp/duema-target-10000/focused-1920-final4.log",
+          "passed": 69,
+          "logSha256": "e2677a81f4a1a01494328e8076d8b251b06006de957bd38da20135f6594ed952"
+        },
+        "related-1920": {
+          "name": "related-1920-final1",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related-1920.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.888,
+          "log": "tmp/duema-target-10000/related-1920-final1.log",
+          "passed": 571,
+          "logSha256": "11a857866fe99fce5edc529c7c250f641c29b89bc3a66a2f8950753b5f71d8f4"
+        },
+        "check-1920": {
+          "name": "check-1920",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.776,
+          "log": "tmp/duema-target-10000/check-1920.log",
+          "passed": 0,
+          "logSha256": "a51aba4b67fc7aaefbd1aad82a4ed3fb7607e4122a308ac6b8799a8ff2819e57"
+        },
+        "audit-1920": {
+          "name": "audit-1920",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.197,
+          "log": "tmp/duema-target-10000/audit-1920.log",
+          "passed": 0,
+          "logSha256": "d0f8f86e1063f294db622129c7f01b1c137450d95ac5804dc6fc66c51ec2e8ff"
+        },
+        "invariants-1920": {
+          "name": "invariants-1920",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "1920"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.877,
+          "log": "tmp/duema-target-10000/invariants-1920.log",
+          "passed": 0,
+          "logSha256": "918f9f9fc978154d90e674ba5bfe4a3b6f1b47440c30cdc269334010a7aed390"
+        },
+        "related-online-1920": {
+          "name": "related-online-1920",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.742,
+          "log": "tmp/duema-target-10000/related-online-1920.log",
+          "passed": 5,
+          "logSha256": "353ea154f012a76a799f079eb647dec2b41e04af2f7e98d161531a1daba37b3c"
+        }
+      },
+      "totalTestsPassed": 645,
+      "manifest": "tools/support-phase-1920.json",
+      "supported": 10007,
+      "pending": 1842,
+      "engineVersion": "0.602.444",
+      "held": [
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full research complete, image reviewed; existing mana provenance distinguishes zone but not exact top-deck placement vs arbitrary deck search. Need strict provenance extension, so not registered or counted."
+        },
+        {
+          "id": "dm02-044",
+          "name": "ギガスタンド",
+          "reason": "Official researched only. Discard-before-return replacement differs from existing return-then-discard; QA35021 needs ordered simultaneous Aqua Soldier/Sylphy sequence, so defer, not counted."
+        },
+        {
+          "id": "dm31-007",
+          "name": "陰陽の伝道士セイメイ",
+          "reason": "Official researched only; opponent spell-only grave->hand prohibition needs destination/card-aware movement check across recovery paths, not coarse grave lock. Deferred, not counted."
+        }
+      ],
+      "nextCandidates": [
+        "dm24-058",
+        "dm24-055",
+        "dm24-001",
+        "dm24-005"
+      ],
+      "verificationScope": "Complete Daddy Pine, Godai Dora and Carnival Totem: full original text, basic information, all 5 exact official print images, regulation, mana1. Daddy paid Nature evolution, HAND invasion from Nature cost>=5 ANY creature, under-card count3 after placement and optional0..5 vs mandatory1, W2. Godai own faceup Dragon CARDS including Dragon spells, physical one count, floor3 before other reduction, prevention of reduction, actual haste/attack optional fight/slayer/T3/GStrike. Carnival swaps ORIGINAL hand/mana snapshots, all incoming mana tapped, zero-hand/zero-mana, Apul prevention, W2. Both seats/save/encrypted service, UID conservation. New count minimum>=3 and under condition, hand/mana exchange; finite fight choice scores preserve JSON when target has infinite cost. Existing finite cost scores unchanged. No push/Pages/Netlify.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-1920",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1920-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.799,
+          "log": "tmp/duema-target-10000/focused-1920.log",
+          "reason": "Focused1920 first: fixed fixture use of nonexported e.allLayers, recursive nested-under assertion, mana0 Rhodonite payment fixture and explicit noBlock against blocker. Pinned Daddy invasion required anyCreature true because native default Command; Godai source-bound attack fight uses ShinkaHost544 mode fight. Save at infinite-cost fight exposed pre-existing Infinity heuristic score serializing to null; normalized only nonfinite printed cost to finite surrogate (normal finite costs unchanged), final69 pass."
+        },
+        {
+          "name": "focused-1920-final1",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1920-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.668,
+          "log": "tmp/duema-target-10000/focused-1920-final1.log",
+          "reason": "Focused1920 first: fixed fixture use of nonexported e.allLayers, recursive nested-under assertion, mana0 Rhodonite payment fixture and explicit noBlock against blocker. Pinned Daddy invasion required anyCreature true because native default Command; Godai source-bound attack fight uses ShinkaHost544 mode fight. Save at infinite-cost fight exposed pre-existing Infinity heuristic score serializing to null; normalized only nonfinite printed cost to finite surrogate (normal finite costs unchanged), final69 pass."
+        },
+        {
+          "name": "focused-1920-final2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1920-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.633,
+          "log": "tmp/duema-target-10000/focused-1920-final2.log",
+          "reason": "Focused1920 first: fixed fixture use of nonexported e.allLayers, recursive nested-under assertion, mana0 Rhodonite payment fixture and explicit noBlock against blocker. Pinned Daddy invasion required anyCreature true because native default Command; Godai source-bound attack fight uses ShinkaHost544 mode fight. Save at infinite-cost fight exposed pre-existing Infinity heuristic score serializing to null; normalized only nonfinite printed cost to finite surrogate (normal finite costs unchanged), final69 pass."
+        },
+        {
+          "name": "focused-1920-final3",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1920-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.748,
+          "log": "tmp/duema-target-10000/focused-1920-final3.log",
+          "reason": "Focused1920 first: fixed fixture use of nonexported e.allLayers, recursive nested-under assertion, mana0 Rhodonite payment fixture and explicit noBlock against blocker. Pinned Daddy invasion required anyCreature true because native default Command; Godai source-bound attack fight uses ShinkaHost544 mode fight. Save at infinite-cost fight exposed pre-existing Infinity heuristic score serializing to null; normalized only nonfinite printed cost to finite surrogate (normal finite costs unchanged), final69 pass."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1919,
-    "nextPhase": 1920,
+    "lastVerifiedPhase": 1920,
+    "nextPhase": 1921,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr20-s08",
-      "dmr18-007",
-      "dm25sp2-015"
+      "dm24-058",
+      "dm24-055",
+      "dm24-001",
+      "dm24-005"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -594293,11 +594532,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1919,
-      "baseline": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
-      "supportedNames": 10004,
-      "artifact": "tools/target10000-registration-checkpoint-1919.json",
-      "checkedAt": "2026-11-28T08:47:12.646Z"
+      "phase": 1920,
+      "baseline": "2e6b05673b13d780bd2874982fb4066b996d6510",
+      "supportedNames": 10007,
+      "artifact": "tools/target10000-registration-checkpoint-1920.json",
+      "checkedAt": "2026-11-28T08:57:05.060Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -597416,8 +597655,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10004,
-      "remaining": 851,
+      "currentNames": 10007,
+      "remaining": 848,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -597425,16 +597664,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
-      "lastVerifiedCommit": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
+      "lastVerifiedCodeCommit": "2e6b05673b13d780bd2874982fb4066b996d6510",
+      "lastVerifiedCommit": "2e6b05673b13d780bd2874982fb4066b996d6510",
       "nextCandidates": [
-        "dmr20-s08",
-        "dmr18-007",
-        "dm25sp2-015"
+        "dm24-058",
+        "dm24-055",
+        "dm24-001",
+        "dm24-005"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1919,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1919.json"
+      "lastPhase": 1920,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1920.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -615041,6 +615281,70 @@
           }
         ],
         "completedManifest": "tools/support-phase-1919.json"
+      },
+      {
+        "phase": 1920,
+        "research": "tmp/duema-target-10000/research-batch1920.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmr20-s08",
+          "dm25sp2-015",
+          "dm10-007"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmr20-s08",
+            "searchSha256": "16c2f7dfa004b8c05255c423df49f0616ef91a9504f736e621c74f362e9a2bcf",
+            "totalResults": 5,
+            "allSearchIds": [
+              "dmr17-s09",
+              "dmr20-s08",
+              "dmx20-006",
+              "dmr18-s08",
+              "dmex08-284"
+            ],
+            "exactPrints": [
+              "dmr20-s08"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm25sp2-015",
+            "searchSha256": "2d71a26cb906b672ae735729cc07ac108e7f852146c5e19cf50a12334f83582a",
+            "totalResults": 6,
+            "allSearchIds": [
+              "dm25sp2-TD5",
+              "dm25sp2-015",
+              "dm26ex3-091",
+              "dm26ex3-SEC007",
+              "dm26ex3-SEC007CHO",
+              "dm26ex3-017"
+            ],
+            "exactPrints": [
+              "dm25sp2-015",
+              "dm25sp2-TD5",
+              "dm26ex3-091"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm10-007",
+            "searchSha256": "43620e8d96e41aa37ef646e53bb13ae81eee37c0433fb0f186fbd902085d2a0a",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm10-007"
+            ],
+            "exactPrints": [
+              "dm10-007"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-1920.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -615427,8 +615731,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10004,
-      "remaining": 851,
+      "currentNames": 10007,
+      "remaining": 848,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -615436,16 +615740,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
-      "lastVerifiedCommit": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
+      "lastVerifiedCodeCommit": "2e6b05673b13d780bd2874982fb4066b996d6510",
+      "lastVerifiedCommit": "2e6b05673b13d780bd2874982fb4066b996d6510",
       "nextCandidates": [
-        "dmr20-s08",
-        "dmr18-007",
-        "dm25sp2-015"
+        "dm24-058",
+        "dm24-055",
+        "dm24-001",
+        "dm24-005"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1919,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1919.json"
+      "lastPhase": 1920,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1920.json"
     }
   },
   "registeredCardVerification": {
@@ -667319,10 +667624,10 @@
     }
   },
   "registrationStop": {
-    "phase": 1919,
+    "phase": 1920,
     "threshold": 10855,
-    "supportedNames": 10004,
-    "pendingNames": 1845,
+    "supportedNames": 10007,
+    "pendingNames": 1842,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -667331,7 +667636,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-1919.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-1920.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

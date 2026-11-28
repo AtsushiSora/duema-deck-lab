@@ -324904,18 +324904,133 @@
       },
       "supportBatch": "phase-1919",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-s08",
+      "name": "超獣軍隊 ダディパイン",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9000,
+      "race": "ゲリラ・コマンド/侵略者",
+      "text": "進化―自分の自然のクリーチャー１体の上に置く。\n侵略―自然のコスト５以上のクリーチャー（自分の自然のコスト５以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目をマナゾーンに置く。このクリーチャーの下にカードが３枚以上重ねてあれば、かわりに自分の山札の上から５枚まで、マナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-s08",
+      "limit": 4,
+      "evolution": {
+        "civilization": "自然"
+      },
+      "invasion": {
+        "colors": [
+          "自然"
+        ],
+        "min": 5,
+        "origins": [
+          "hand"
+        ],
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfSource541",
+          "g1920UnderMin": 3,
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 5,
+              "optional": "each"
+            }
+          ],
+          "elseDefs": [
+            {
+              "op": "Ramp",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1920",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25sp2-015",
+      "name": "伍代ドーラ",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 15,
+      "power": 15000,
+      "race": "レッド・コマンド・ドラゴン",
+      "text": "{GS} G・ストライク\nこのクリーチャーの召喚コストを、自分のマナゾーンにあるドラゴン・カード１枚につき１少なくする。ただし、コストは２以下にはならない。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nスレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nT・ブレイカー\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25sp2-015",
+      "limit": 4,
+      "gStrike": true,
+      "g212CountDiscount": {
+        "zone": "mana",
+        "amount": 1,
+        "minimum": 3,
+        "filter": {
+          "anyFaceRace": "ドラゴン"
+        }
+      },
+      "speedAttacker": true,
+      "slayer": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "ShinkaHost544",
+          "mode": "fight"
+        }
+      ],
+      "supportBatch": "phase-1920",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm10-007",
+      "name": "天動の化身",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "ミステリー・トーテム",
+      "text": "W・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nこのクリーチャーをバトルゾーンに出した時、自分のマナゾーンにあるカードをすべて自分の手札に戻し、同時に、自分の手札をすべて自分のマナゾーンにタップして置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm10-007",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandManaExchange1920"
+        }
+      ],
+      "supportBatch": "phase-1920",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1919,
-    "checkedAt": "2026-11-28T08:39:48.468Z",
-    "baseCount": 10001,
+    "phase": 1920,
+    "checkedAt": "2026-11-28T08:50:20.467Z",
+    "baseCount": 10004,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10004,
+    "totalCount": 10007,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36794/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35168/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -356217,6 +356332,21 @@
         ],
         "next": [
           "10,000種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1919,
+        "checkedAt": "2026-11-28T08:39:48.468Z",
+        "baseCount": 10001,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10004,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36794/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

@@ -41024,5 +41024,211 @@
         ]
       }
     }
+  },
+  "dmr20-s08": {
+    "phase": 1920,
+    "faces": [
+      {
+        "name": "超獣軍隊 ダディパイン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "進化―自分の自然のクリーチャー１体の上に置く。\n侵略―自然のコスト５以上のクリーチャー（自分の自然のコスト５以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目をマナゾーンに置く。このクリーチャーの下にカードが３枚以上重ねてあれば、かわりに自分の山札の上から５枚まで、マナゾーンに置く。",
+        "race": "ゲリラ・コマンド/侵略者",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "自然"
+      },
+      "invasion": {
+        "colors": [
+          "自然"
+        ],
+        "min": 5,
+        "origins": [
+          "hand"
+        ],
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfSource541",
+          "g1920UnderMin": 3,
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 5,
+              "optional": "each"
+            }
+          ],
+          "elseDefs": [
+            {
+              "op": "Ramp",
+              "n": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25sp2-015": {
+    "phase": 1920,
+    "faces": [
+      {
+        "name": "伍代ドーラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火/自然",
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 15,
+        "costText": "15",
+        "abilityText": "{GS} G・ストライク\nこのクリーチャーの召喚コストを、自分のマナゾーンにあるドラゴン・カード１枚につき１少なくする。ただし、コストは２以下にはならない。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nスレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nT・ブレイカー\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+        "race": "レッド・コマンド・ドラゴン",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "g212CountDiscount": {
+        "zone": "mana",
+        "amount": 1,
+        "minimum": 3,
+        "filter": {
+          "anyFaceRace": "ドラゴン"
+        }
+      },
+      "speedAttacker": true,
+      "slayer": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "ShinkaHost544",
+          "mode": "fight"
+        }
+      ]
+    }
+  },
+  "dm25sp2-TD5": {
+    "phase": 1920,
+    "faces": [
+      {
+        "name": "伍代ドーラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火/自然",
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 15,
+        "costText": "15",
+        "abilityText": "{GS} G・ストライク\nこのクリーチャーの召喚コストを、自分のマナゾーンにあるドラゴン・カード１枚につき１少なくする。ただし、コストは２以下にはならない。\nスピードアタッカー\nスレイヤー\nT・ブレイカー\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+        "race": "レッド・コマンド・ドラゴン",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "g212CountDiscount": {
+        "zone": "mana",
+        "amount": 1,
+        "minimum": 3,
+        "filter": {
+          "anyFaceRace": "ドラゴン"
+        }
+      },
+      "speedAttacker": true,
+      "slayer": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "ShinkaHost544",
+          "mode": "fight"
+        }
+      ]
+    }
+  },
+  "dm26ex3-091": {
+    "phase": 1920,
+    "faces": [
+      {
+        "name": "伍代ドーラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火/自然",
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 15,
+        "costText": "15",
+        "abilityText": "{GS} G・ストライク\nこのクリーチャーの召喚コストを、自分のマナゾーンにあるドラゴン・カード１枚につき１少なくする。ただしコストは２以下にならない。\nスピードアタッカー\nスレイヤー\nT・ブレイカー\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+        "race": "レッド・コマンド・ドラゴン",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "g212CountDiscount": {
+        "zone": "mana",
+        "amount": 1,
+        "minimum": 3,
+        "filter": {
+          "anyFaceRace": "ドラゴン"
+        }
+      },
+      "speedAttacker": true,
+      "slayer": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "ShinkaHost544",
+          "mode": "fight"
+        }
+      ]
+    }
+  },
+  "dm10-007": {
+    "phase": 1920,
+    "faces": [
+      {
+        "name": "天動の化身",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "W・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nこのクリーチャーをバトルゾーンに出した時、自分のマナゾーンにあるカードをすべて自分の手札に戻し、同時に、自分の手札をすべて自分のマナゾーンにタップして置く。",
+        "race": "ミステリー・トーテム",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandManaExchange1920"
+        }
+      ]
+    }
   }
 }

@@ -256,7 +256,7 @@ export function createSixPhotoRules(api){
   }
   if(t.zone==='shields'){const shields=s.players[owner].shields;return(typeof shields==='number'?shields:shields.length)*t.amount;}
   const count=owner=>(t.zones??[t.zone]).reduce((total,zone)=>total+(s.players[owner][zone]||[]).filter(x=>
-   !x.faceDown&&!((t.excludeExecutingCard||t.optional||t.minimum===2||t.minimum===0)&&owner===p&&c.summonOrigin===zone&&x.uid===c.executionUid)&&
+   !x.faceDown&&!((t.excludeExecutingCard||t.optional||t.minimum>=2||t.minimum===0)&&owner===p&&c.summonOrigin===zone&&x.uid===c.executionUid)&&
    (zone!=='battle'||!x.sealed&&(t.g557Elements?['creature','seed','gear','field','aura'].includes(api.zoneCard(s,owner,x).type):api.isCreature(s,x)))&&
    matches(s,owner,x,t.filter)).length,0);
   return Math.min(t.max??Infinity,(t.owner==='both'?count(p)+count(1-p):count(owner))*t.amount);
@@ -640,7 +640,7 @@ export function createSixPhotoRules(api){
   const source=s.players[p].battle.some(y=>!y.sealed&&!y.faceDown&&card(y).g1246AllyStay&&effective(y,s).g1246AllyStay);
   return source&&(battlePower??currentPower506(s,x))>0;
  }
- function fightScore240(s,a,b){const ap=api.battlePower(s,a,b,a.uid===s.attack?.attacker),bp=api.battlePower(s,b,a,b.uid===s.attack?.attacker),lose=(!hooks.battleSafe(s,a,b,bp)&&bp>=ap)||api.slayerCount(s,b,a)>0&&!hooks.destroySafe409(s,a),win=(!hooks.battleSafe(s,b,a,ap)&&ap>=bp)||api.slayerCount(s,a,b)>0&&!hooks.destroySafe409(s,b);return(win?10+4*cost(card(b)):0)-(lose?10+4*cost(card(a)):0);}
+ function fightScore240(s,a,b){const ap=api.battlePower(s,a,b,a.uid===s.attack?.attacker),bp=api.battlePower(s,b,a,b.uid===s.attack?.attacker),lose=(!hooks.battleSafe(s,a,b,bp)&&bp>=ap)||api.slayerCount(s,b,a)>0&&!hooks.destroySafe409(s,a),win=(!hooks.battleSafe(s,b,a,ap)&&ap>=bp)||api.slayerCount(s,a,b)>0&&!hooks.destroySafe409(s,b);const value=x=>{const n=cost(card(x));return 10+4*(Number.isFinite(n)?n:1000);};return(win?value(b):0)-(lose?value(a):0);}
  function fightPairRows586(s,t,owners){
   let cards=owners.flatMap(p=>creatures(s,p).filter(x=>!x.sealed&&x.uid!==t.first?.uid).map(x=>({p,x})));
   if(t.g1891Highest){const highest=Math.max(...cards.map(({x})=>api.power(x,false,s)));cards=cards.filter(({x})=>api.power(x,false,s)===highest);}
@@ -3298,7 +3298,10 @@ export function createSixPhotoRules(api){
  case'g34_IfNeo563':if(sourceNeo563(s,t)!==!!t.g1059Negate)start(s,t,t.defs);break;
  case'g34_IfSource541':{
   const host=sourceHost474(s,t);
-  if(t.g1878Linked){
+  if(t.g1920UnderMin!==undefined){
+   const n=host&&!host.x.sealed?(host.x.under||[]).flatMap(api.allLayers).length:0;
+   start(s,t,n>=t.g1920UnderMin?t.defs:t.elseDefs||[]);
+  }else if(t.g1878Linked){
    const linked=host&&!host.x.sealed?!!host.x.godLinks?.length:!!t.g1878LastLinked;
    start(s,t,linked?t.defs:t.elseDefs||[]);
   }else if(t.g1059NonEvolution||t.g1071Evolution){
@@ -4420,6 +4423,12 @@ export function createSixPhotoRules(api){
    break;
   }
   const xs=t.rows.flatMap(r=>{const y=s.players[r.p].battle.find(y=>y.uid===r.uid);return y?[y]:[];});choice(s,t,'選んだエレメントすべての移動先を選ぶ',[opt('すべてマナゾーンに置く','mana',xs.length*10),opt('すべて破壊する','grave',xs.reduce((n,y)=>n+(hooks.destroySafe409(s,y)?-5:30+cost(card(y))),0))]);break;
+ }
+ case'g34_HandManaExchange1920':{
+  const hand=own.hand.map(x=>x.uid),mana=own.mana.map(x=>x.uid);
+  for(const uid of mana)zoneMove(s,t.p,'mana',uid,'hand',t);
+  for(const uid of hand)zoneMove(s,t.p,'hand',uid,'mana',{...t,tapped:true,g182HandMana:true});
+  break;
  }
  case'g34_CountZoneSelect1919':{
   const n=countDraw(s,t.p,t);
@@ -10531,7 +10540,7 @@ export function createSixPhotoRules(api){
   return c.g1561UntapRequires&&!ownCondition(s,p,c.g1561UntapRequires,x.uid,x.incarnation||0)||s.players[p].grave.length<(c.g1016UntapMinGrave??0)||
    !mecha(c)&&(active(s,0,'shinGod').length||active(s,1,'shinGod').length)>0;
  },
- countDiscount212(s,p,c){if(c.g212CountDiscount?.minimum===2)return 0;const max=countDiscountMax499(s,p,c);return c.g212CountDiscount?.optional&&c.g499Reduction!==undefined?Math.min(max,Math.max(0,c.g499Reduction)):max;},
+ countDiscount212(s,p,c){if(c.g212CountDiscount?.minimum>=2)return 0;const max=countDiscountMax499(s,p,c);return c.g212CountDiscount?.optional&&c.g499Reduction!==undefined?Math.min(max,Math.max(0,c.g499Reduction)):max;},
  summonAuraDiscount290(s,p,c){
   const r=summonAuras560(s,p,c),selected=c.g560Amount===undefined?r.optional:Math.min(r.optional,Math.max(0,c.g560Amount));
   return {amount:r.mandatory+selected,zeroAmount:r.zeroMandatory+Math.min(selected,r.zeroOptional)};
@@ -10598,7 +10607,7 @@ export function createSixPhotoRules(api){
   return true;
  },
  beginPayment500(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g500Handled||!floorOptions500(s,p,c)[0]||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PayFloor500',p,c.id,{c:payment,args}));return true;},
- floorCost500(s,p,c,base){if(c.type!=='creature'||c.crossing)return base;const minimum=c.g211Sympathy?.minimum;if(minimum>=3)base=Math.min(base,Math.max(minimum,base-sympathyAmount500(s,p,c)));const amounts=floorOptions500(s,p,c),aura=c.g500Amount===undefined?amounts[0]:amounts.includes(c.g500Amount)?c.g500Amount:0,n=selectedOnce464(s,p,c).reduce((n,x)=>{const r=effective(x,s).g464OnceSummon;return n+(r.minimum===2?r.amount:0);},0)+aura+(c.g212CountDiscount?.minimum===2?countDiscountMax499(s,p,c):0)+(c.g211Sympathy?.minimum===2?sympathyAmount500(s,p,c):0);return n?Math.min(base,Math.max(2,base-n)):base;},
+ floorCost500(s,p,c,base){if(c.type!=='creature'||c.crossing)return base;const minimum=c.g211Sympathy?.minimum;if(minimum>=3)base=Math.min(base,Math.max(minimum,base-sympathyAmount500(s,p,c)));const countMinimum=c.g212CountDiscount?.minimum;if(countMinimum>=3)base=Math.min(base,Math.max(countMinimum,base-countDiscountMax499(s,p,c)));const amounts=floorOptions500(s,p,c),aura=c.g500Amount===undefined?amounts[0]:amounts.includes(c.g500Amount)?c.g500Amount:0,n=selectedOnce464(s,p,c).reduce((n,x)=>{const r=effective(x,s).g464OnceSummon;return n+(r.minimum===2?r.amount:0);},0)+aura+(c.g212CountDiscount?.minimum===2?countDiscountMax499(s,p,c):0)+(c.g211Sympathy?.minimum===2?sympathyAmount500(s,p,c):0);return n?Math.min(base,Math.max(2,base-n)):base;},
  beginPayment499(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g499Handled||c.type!=='creature'&&!c.g1537OptionalSpellDiscount||!c.g212CountDiscount?.optional||!countDiscountMax499(s,p,c)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PayCount499',p,c.id,{c:payment,args}));return true;},
  beginOverdrive1439(s,p,c,args){if(args[1]||args[4]?.g1439Handled||!c.g1439ODrive)return false;put(s,task('g34_ODrive1439',p,c.id,{c,args}));return true;},
  beginPayment485(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g485Handled||!spellReductionMax485(s,p,c)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PaySpell485',p,c.id,{c:payment,args}));return true;},
