@@ -330765,19 +330765,122 @@
       ],
       "supportBatch": "phase-1961",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23bd7-008",
+      "name": "偽衒学者の交渉",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nプレイヤーを２人選ぶ。それらのプレイヤーはカードを３枚まで引く。\nプレイヤーを２人選ぶ。それらのプレイヤーは自身の山札の上から１枚目をシールド化する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd7-008",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "PlayersDraw461",
+          "n": 3,
+          "upTo": true
+        },
+        {
+          "op": "BothShieldTop1703",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-1962",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-S05",
+      "name": "魔光神官ルドルフ・アルカディア",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "エンジェル・コマンド/ダークロード/ナイト",
+      "text": "{GS} G・ストライク\nブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から４枚を墓地に置いてもよい。その後、このクリーチャーから進化できるコスト８以下のクリーチャーを１体、自分の墓地からこのクリーチャーの上に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-S05",
+      "limit": 4,
+      "gStrike": true,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "op": "SelfHandEvolution1577",
+          "origin": "grave",
+          "max": 8
+        }
+      ],
+      "supportBatch": "phase-1962",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-027",
+      "name": "蒼狼の巫女 ツクヨミテラス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "ナイト/サムライ/オリジン",
+      "text": "ヨビニオン（このクリーチャーが召喚によって出た時、自分の山札の上から、これよりコストが小さいクリーチャーが出るまで表向きにしてもよい。そのクリーチャーを出す。残りをシャッフルし、山札の下に置く）\n各ターン、自分の２体目のクリーチャーが出た時、それよりコストが小さい呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-027",
+      "limit": 4,
+      "yobinion": true,
+      "g251EntryDraw": {
+        "selfAlways": true,
+        "g1198EntryScope": true,
+        "g1962Second": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": []
+      },
+      "supportBatch": "phase-1962",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1961,
-    "checkedAt": "2026-11-28T14:47:36.663Z",
-    "baseCount": 10148,
+    "phase": 1962,
+    "checkedAt": "2026-11-28T15:00:36.279Z",
+    "baseCount": 10151,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10151,
+    "totalCount": 10154,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47366/",
-      "https://dm.takaratomy.co.jp/rule/qa/47367/"
+      "https://dm.takaratomy.co.jp/rule/qa/45065/",
+      "https://dm.takaratomy.co.jp/rule/qa/46521/",
+      "https://dm.takaratomy.co.jp/rule/qa/45591/",
+      "https://dm.takaratomy.co.jp/rule/qa/45053/",
+      "https://dm.takaratomy.co.jp/rule/qa/45054/",
+      "https://dm.takaratomy.co.jp/rule/qa/49108/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -362730,6 +362833,22 @@
         "totalCount": 10148,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1961,
+        "checkedAt": "2026-11-28T14:47:36.663Z",
+        "baseCount": 10148,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10151,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47366/",
+          "https://dm.takaratomy.co.jp/rule/qa/47367/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
