@@ -331212,19 +331212,233 @@
       ],
       "supportBatch": "phase-1964",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm34-017",
+      "name": "神王オセロー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ゴッド/オリジン",
+      "text": "G・リンク《神王リア》の左横、《神王マクベス》の下側(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーがゴッドとリンクした時、そのターン中、このクリーチャーのパワーは+2000され、シールドをさらにもう１枚ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-017",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          1
+        ],
+        "links": [
+          {
+            "name": "神王リア",
+            "position": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "神王マクベス",
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "g1859LinkTasks": [
+        {
+          "op": "SelfBoost313",
+          "power": 2000,
+          "g536Source": true
+        },
+        {
+          "op": "SelfExtraBreak444",
+          "amount": 1,
+          "g969FollowControl": true
+        }
+      ],
+      "supportBatch": "phase-1965",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm33-017",
+      "name": "神王タイタス",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ゴッド/オリジン",
+      "text": "G・リンク《神王マクベス》の右横、《神王リア》の上側(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーがゴッドとリンクした時、相手のパワー2000以下のクリーチャーを１体破壊する。\nこのクリーチャーは、光のクリーチャーから攻撃またはブロックされない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm33-017",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "神王マクベス",
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "神王リア",
+            "position": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "g1859LinkTasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 2000,
+            "g199Power": true
+          }
+        }
+      ],
+      "g1965GodColorProtection": [
+        "光"
+      ],
+      "supportBatch": "phase-1965",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-019",
+      "name": "神王マクベス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ゴッド/オリジン",
+      "text": "W・ブレイカー\nG・リンク《神王タイタス》の左横、《神王オセロー》の上側(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーが４体神になった時、ゴッドを１体、自分のマナゾーンからバトルゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-019",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          0
+        ],
+        "links": [
+          {
+            "name": "神王タイタス",
+            "position": [
+              1,
+              0
+            ]
+          },
+          {
+            "name": "神王オセロー",
+            "position": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "breaker": 2,
+      "g1859LinkTasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "deploy": true,
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ゴッド"
+          },
+          "g1965QuadLink": true
+        }
+      ],
+      "supportBatch": "phase-1965",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm33-035",
+      "name": "神王リア",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 2000,
+      "race": "ゴッド/オリジン",
+      "text": "G・リンク《神王オセロー》の右横、《神王タイタス》の下側(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーがゴッドとリンクした時、自分の山札の上から１枚目をマナゾーンに置く。\nこのクリーチャーは、闇のクリーチャーから攻撃またはブロックされない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm33-035",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          1
+        ],
+        "links": [
+          {
+            "name": "神王オセロー",
+            "position": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "神王タイタス",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g1859LinkTasks": [
+        {
+          "op": "Ramp",
+          "n": 1
+        }
+      ],
+      "g1965GodColorProtection": [
+        "闇"
+      ],
+      "supportBatch": "phase-1965",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1964,
-    "checkedAt": "2026-11-28T15:25:28.364Z",
-    "baseCount": 10158,
-    "newEffectCards": 5,
+    "phase": 1965,
+    "checkedAt": "2026-11-28T15:35:54.563Z",
+    "baseCount": 10163,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10163,
+    "totalCount": 10167,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/33269/",
-      "https://dm.takaratomy.co.jp/rule/qa/44102/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35921/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35926/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -363230,6 +363444,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/39752/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37297/",
           "https://dm.takaratomy.co.jp/rule/qa/39974/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1964,
+        "checkedAt": "2026-11-28T15:25:28.364Z",
+        "baseCount": 10158,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10163,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/33269/",
+          "https://dm.takaratomy.co.jp/rule/qa/44102/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
