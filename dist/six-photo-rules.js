@@ -4155,6 +4155,21 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
   break;
  }
+ case'g34_JudgementTime2011':{
+  for(const kind of ['attack','block','g2011JudgementUntap'])(s.extLimits??=[]).push({kind,player:1-t.p,expires:'end',who:1-t.p,afterTurns:s.players[1-t.p].turns,spellSource:t.source,spellCost:cost(card(t.source))});
+  break;
+ }
+ case'g34_Whiteout2011':{
+  const rows=[0,1].flatMap(p=>creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&!api.isEvolution(x)&&!colors(effective(x,s)).includes('光')).map(x=>({player:p,uid:x.uid,to:'shields',toOwnerShields:true,destroy:false,controller:t.controller??t.p}))),refs=rows.map(r=>{const x=s.players[r.player].battle.find(x=>x.uid===r.uid);return{uid:r.uid,serial:(x.zoneSerial||0)+1};});
+  put(s,{...t,op:'g34_WhiteoutAfter2011',refs});
+  if(rows.length)move(s,rows);
+  break;
+ }
+ case'g34_WhiteoutAfter2011':{
+  const shielded=s.players.flatMap(p=>p.shields.flatMap(api.shieldCards)),n=t.refs.filter(r=>shielded.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)).length;
+  if(n)start(s,t,[{op:'ShieldTop',n,g779Simultaneous:true}]);
+  break;
+ }
  case'g34_NextShieldTrigger1945':(s.extLimits??=[]).push({kind:'g1945NextShieldTrigger',player:t.p,expires:'end',who:s.active});break;
  case'g34_SelfEntryAbility1949':{
   const host=sourceHost474(s,t);
@@ -11305,6 +11320,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  noUntap(s,x){
   const p=s.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid));
   if(p<0||!api.isCreature(s,x))return false;
+  if(s.extLimits?.some(l=>l.kind==='g2011JudgementUntap'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
   if(s.extLimits?.some(l=>l.kind==='g1116CreatureUntapLock'&&api.allLayers(x).some(y=>key(y)===l.ref)&&
    !api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
   // This resolved duration ends only when that exact D2 field leaves the battlefield.

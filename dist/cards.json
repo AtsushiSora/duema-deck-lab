@@ -336802,15 +336802,156 @@
       ],
       "supportBatch": "phase-2010",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr05-004",
+      "name": "サイバー・B・バック",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "サイバー・コマンド",
+      "text": "このクリーチャーが攻撃する時、カードを３枚引いてもよい。そうした場合、自分の手札を２枚捨てる。\nこのクリーチャーが破壊される時、かわりに「サイバー」と種族にあるクリーチャーを３体、自分の墓地から山札に加えてシャッフルしてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-004",
+      "limit": 4,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 3
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "g1202GraveBottomStay": 3,
+      "g1223DestroyOnlyStay": true,
+      "g2011GraveStayFilter": {
+        "creature": true,
+        "race": "サイバー"
+      },
+      "g2011GraveShuffle": true,
+      "supportBatch": "phase-2011",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr22-006",
+      "name": "ジャッジメント・タイム",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n次の相手のターンの終わりまで、相手のクリーチャーは攻撃もブロックもできず、アンタップしない。\n光のコスト４以下の呪文を１枚、コストを支払わずに自分の手札から唱えてもよい。\nこの呪文を唱えた後、自分の墓地に置くかわりに山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-006",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SpellFinish416",
+          "to": "deck"
+        },
+        {
+          "op": "JudgementTime2011"
+        },
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "max": 4,
+          "spellOnly": true,
+          "g556SpellColor": "光"
+        }
+      ],
+      "supportBatch": "phase-2011",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmpcd02-a03",
+      "name": "ボルバルザーク・紫電・ドラゴンP'S",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "アーマード・ドラゴン/サムライ",
+      "text": "W・ブレイカー\n侍流ジェネレート（このクリーチャーが出た時、クロスギアを１枚、自分の手札からコストを支払わずにジェネレートしてもよい）\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。その後、バトルゾーンに自分のサムライが５枚以上あれば、自分の他のクリーチャーをすべてアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmpcd02-a03",
+      "limit": 4,
+      "breaker": 2,
+      "samuraiGenerate": true,
+      "g219FirstTap": [
+        {
+          "op": "Untap",
+          "g191First": true
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "race": "サムライ",
+            "g258Civil": 5
+          },
+          "defs": [
+            {
+              "op": "GroupUntap",
+              "g179Other": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2011",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx21-034",
+      "name": "ホワイトアウト",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 10,
+      "power": 0,
+      "race": "",
+      "text": "バトルゾーンにある進化でも光でもないクリーチャーをすべて、新しいシールドとして持ち主のシールドゾーンに裏向きにして置く。その後、このようにしてシールドゾーンに置いたクリーチャー１体につき、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx21-034",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Whiteout2011"
+        }
+      ],
+      "supportBatch": "phase-2011",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2010,
-    "checkedAt": "2026-11-28T23:19:34.294Z",
-    "baseCount": 10303,
-    "newEffectCards": 2,
+    "phase": 2011,
+    "checkedAt": "2026-11-28T23:25:08.750Z",
+    "baseCount": 10305,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10305,
+    "totalCount": 10309,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -369552,6 +369693,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35153/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35154/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2010,
+        "checkedAt": "2026-11-28T23:19:34.294Z",
+        "baseCount": 10303,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10305,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

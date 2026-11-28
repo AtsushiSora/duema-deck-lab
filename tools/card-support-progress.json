@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10305,
-  "pendingNames": 1544,
-  "phase": 2010,
-  "added": 2,
+  "supportedNames": 10309,
+  "pendingNames": 1540,
+  "phase": 2011,
+  "added": 4,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,8 +156,8 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 841,
-    "呪文": 179,
+    "クリーチャー": 839,
+    "呪文": 177,
     "G-NEOクリーチャー": 18,
     "デュエルメイト呪文": 8,
     "S-MAX進化クリーチャー": 7,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1131,
+    "未対応の能力文": 1127,
     "複数面・特殊カードタイプまたは情報不足": 337,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -612140,18 +612140,202 @@
           "reason": "First Iine action-list fixtures queried attacks while still in main phase. Set attack phase before comparing legal targets; final43 passed. Moel private peek uses explicit owner-only inspection decision even when the inspected card cannot deploy. No old pending or interrupted suites cleared."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "68425985b543019d658342d2cce776f26c107ca1"
+    },
+    {
+      "phase": 2011,
+      "checkedAt": "2026-11-28T23:29:16.292Z",
+      "baseline": "68425985b543019d658342d2cce776f26c107ca1",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10305,
+      "currentNames": 10309,
+      "remainingNames": 546,
+      "added": [
+        {
+          "id": "dmr05-004",
+          "name": "サイバー・B・バック"
+        },
+        {
+          "id": "dmr22-006",
+          "name": "ジャッジメント・タイム"
+        },
+        {
+          "id": "dmpcd02-a03",
+          "name": "ボルバルザーク・紫電・ドラゴンP'S"
+        },
+        {
+          "id": "dmx21-034",
+          "name": "ホワイトアウト"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2011,
+        "baseline": "68425985b543019d658342d2cce776f26c107ca1",
+        "originalDefinitionsUnchanged": 10305,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10309,
+        "uniqueIds": 10309,
+        "added": 4,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10305,
+        "existingImageReferenceRowsUnchanged": 13159,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2011": {
+          "name": "official-2011",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2011.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.419,
+          "log": "tmp/duema-target-10000/official-2011.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2011-final": {
+          "name": "focused-2011-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2011-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.898,
+          "log": "tmp/duema-target-10000/focused-2011-final.log",
+          "passed": 61,
+          "logSha256": "c312a739f3dac52950fca46fb2a68398a69c797ae930a632299c8c44a4b9a47e"
+        },
+        "related-2011": {
+          "name": "related-2011",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2011.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.188,
+          "log": "tmp/duema-target-10000/related-2011.log",
+          "passed": 295,
+          "logSha256": "9566f4dea79e445036e4f7d06368a0fc902268c2fbff7e2cdeb36ac8344fa888"
+        },
+        "check-2011": {
+          "name": "check-2011",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.612,
+          "log": "tmp/duema-target-10000/check-2011.log",
+          "passed": 0,
+          "logSha256": "0a9cf975425b04a47968707d1d9c2b0cc12578fb6d09c773bfcb413617abf22a"
+        },
+        "audit-2011": {
+          "name": "audit-2011",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.03,
+          "log": "tmp/duema-target-10000/audit-2011.log",
+          "passed": 0,
+          "logSha256": "367c6a963fe2c297c06da630f1c2e410e1f6810eccccd5961e4aa2d8c5ef5b78"
+        },
+        "invariants-2011": {
+          "name": "invariants-2011",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2011"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.998,
+          "log": "tmp/duema-target-10000/invariants-2011.log",
+          "passed": 0,
+          "logSha256": "d088eb54c49da42871b4f532fd0472997edb3bc5a52c22191801fb968c18bb47"
+        },
+        "related-online-2011": {
+          "name": "related-online-2011",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.067,
+          "log": "tmp/duema-target-10000/related-online-2011.log",
+          "passed": 5,
+          "logSha256": "16566e7189fd3d131c1f6e04f4dfac872000e15dc68abff54ea5b5ba4df4ad32"
+        }
+      },
+      "totalTestsPassed": 361,
+      "manifest": "tools/support-phase-2011.json",
+      "supported": 10309,
+      "pending": 1540,
+      "engineVersion": "0.602.535",
+      "held": [],
+      "nextCandidates": [
+        "dm25rp4-S05",
+        "dmrp12-001",
+        "dmrp11-072"
+      ],
+      "verificationScope": "Four complete cards and4 exact official images reviewed (CyberBBack official old image is low resolution; full stats/text independently from official HTML). CyberBBack optional exact3 draw then exact2discard, Wbreak and destruction-only optional3 Cyber-creature grave payment followed by full-library shuffle; reserved payments cannot be reused during simultaneous destruction. JudgementTime entire current/future opposing creature attack/block/untap ban through next opponent end including casting during opponent turn via actual grantedST, laterGenmu-ignore metadata, optional Lightspell<=4 and physical parent finishes bottom. ShidenP samuraiGenerate, firsttap-only own untap followed by Samurai5 including gears condition/groupother untap, resets each turn/ignored source. Whiteout both-sided nonLight/nonEvolution whole units to owner facedown shields then exact actual-arrival count; EXlife/GR/Psychic/shield-addition bans/foreign owner do not inflate counts. Both seats,8 encrypted-service full normal plays, UID/schema1 preserved.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2011-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2011-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.504,
+          "log": "tmp/duema-target-10000/focused-2011-first.log",
+          "reason": "First fixtures expected single-card discard task for actual two-card discardSelect and mislabeled dm06-067 creature as a Lightspell. Corrected task assertion and used actual four-cost FinalStop dmr22-012. Final61 focused cases pass. No older pending or interrupted suite cleared."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2010,
-    "nextPhase": 2011,
+    "lastVerifiedPhase": 2011,
+    "nextPhase": 2012,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr05-004",
-      "dmr22-006",
-      "dmpcd02-a03",
-      "dmx21-034"
+      "dm25rp4-S05",
+      "dmrp12-001",
+      "dmrp11-072"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -613064,11 +613248,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2010,
-      "baseline": "4dd5e62bcad683a92117cdf6cd5239533ad20103",
-      "supportedNames": 10305,
-      "artifact": "tools/target10000-registration-checkpoint-2010.json",
-      "checkedAt": "2026-11-28T23:23:01.432Z"
+      "phase": 2011,
+      "baseline": "68425985b543019d658342d2cce776f26c107ca1",
+      "supportedNames": 10309,
+      "artifact": "tools/target10000-registration-checkpoint-2011.json",
+      "checkedAt": "2026-11-28T23:29:16.292Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -616187,8 +616371,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10305,
-      "remaining": 550,
+      "currentNames": 10309,
+      "remaining": 546,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -616196,17 +616380,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "4dd5e62bcad683a92117cdf6cd5239533ad20103",
-      "lastVerifiedCommit": "4dd5e62bcad683a92117cdf6cd5239533ad20103",
+      "lastVerifiedCodeCommit": "68425985b543019d658342d2cce776f26c107ca1",
+      "lastVerifiedCommit": "68425985b543019d658342d2cce776f26c107ca1",
       "nextCandidates": [
-        "dmr05-004",
-        "dmr22-006",
-        "dmpcd02-a03",
-        "dmx21-034"
+        "dm25rp4-S05",
+        "dmrp12-001",
+        "dmrp11-072"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2010,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2010.json"
+      "lastPhase": 2011,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2011.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -640451,6 +640634,73 @@
           }
         ],
         "completedManifest": "tools/support-phase-2010.json"
+      },
+      {
+        "phase": 2011,
+        "research": "tmp/duema-target-10000/research-batch2011.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmr05-004",
+          "dmr22-006",
+          "dmpcd02-a03",
+          "dmx21-034"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmr05-004",
+            "searchSha256": "e509ff3e1818385759b7c15b0db04ab0f59a224a95b3605fca3f012bad784f90",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmr05-004"
+            ],
+            "exactPrints": [
+              "dmr05-004"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmr22-006",
+            "searchSha256": "775acd66f368e84c69965f16593ed72c9d0736c25199e02bdb746a64ae3d7ca2",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmr22-006"
+            ],
+            "exactPrints": [
+              "dmr22-006"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmpcd02-a03",
+            "searchSha256": "4797f459bed389573dcdb9a0960568f4b819d6f127ba6193b3d65f3ab48c5afa",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmpcd02-a03"
+            ],
+            "exactPrints": [
+              "dmpcd02-a03"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmx21-034",
+            "searchSha256": "ead1f0fe16212adbf79d34e6b37f9d097da64168def67d73b9ed53c3bf9acb0f",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmx21-034"
+            ],
+            "exactPrints": [
+              "dmx21-034"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2011.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -640837,8 +641087,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10305,
-      "remaining": 550,
+      "currentNames": 10309,
+      "remaining": 546,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -640846,17 +641096,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "4dd5e62bcad683a92117cdf6cd5239533ad20103",
-      "lastVerifiedCommit": "4dd5e62bcad683a92117cdf6cd5239533ad20103",
+      "lastVerifiedCodeCommit": "68425985b543019d658342d2cce776f26c107ca1",
+      "lastVerifiedCommit": "68425985b543019d658342d2cce776f26c107ca1",
       "nextCandidates": [
-        "dmr05-004",
-        "dmr22-006",
-        "dmpcd02-a03",
-        "dmx21-034"
+        "dm25rp4-S05",
+        "dmrp12-001",
+        "dmrp11-072"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2010,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2010.json"
+      "lastPhase": 2011,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2011.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -692763,10 +693012,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2010,
+    "phase": 2011,
     "threshold": 10855,
-    "supportedNames": 10305,
-    "pendingNames": 1544,
+    "supportedNames": 10309,
+    "pendingNames": 1540,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -692775,7 +693024,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2010.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2011.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

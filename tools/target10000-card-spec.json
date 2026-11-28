@@ -64933,5 +64933,158 @@
         }
       ]
     }
+  },
+  "dmr05-004": {
+    "phase": 2011,
+    "faces": [
+      {
+        "name": "サイバー・B・バック",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーが攻撃する時、カードを３枚引いてもよい。そうした場合、自分の手札を２枚捨てる。\nこのクリーチャーが破壊される時、かわりに「サイバー」と種族にあるクリーチャーを３体、自分の墓地から山札に加えてシャッフルしてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "サイバー・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 3
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "g1202GraveBottomStay": 3,
+      "g1223DestroyOnlyStay": true,
+      "g2011GraveStayFilter": {
+        "creature": true,
+        "race": "サイバー"
+      },
+      "g2011GraveShuffle": true
+    }
+  },
+  "dmr22-006": {
+    "phase": 2011,
+    "faces": [
+      {
+        "name": "ジャッジメント・タイム",
+        "typeText": "呪文",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n次の相手のターンの終わりまで、相手のクリーチャーは攻撃もブロックもできず、アンタップしない。\n光のコスト４以下の呪文を１枚、コストを支払わずに自分の手札から唱えてもよい。\nこの呪文を唱えた後、自分の墓地に置くかわりに山札の一番下に置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SpellFinish416",
+          "to": "deck"
+        },
+        {
+          "op": "JudgementTime2011"
+        },
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "max": 4,
+          "spellOnly": true,
+          "g556SpellColor": "光"
+        }
+      ]
+    }
+  },
+  "dmpcd02-a03": {
+    "phase": 2011,
+    "faces": [
+      {
+        "name": "ボルバルザーク・紫電・ドラゴンP'S",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "W・ブレイカー\n侍流ジェネレート（このクリーチャーが出た時、クロスギアを１枚、自分の手札からコストを支払わずにジェネレートしてもよい）\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。その後、バトルゾーンに自分のサムライが５枚以上あれば、自分の他のクリーチャーをすべてアンタップする。",
+        "race": "アーマード・ドラゴン/サムライ",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "samuraiGenerate": true,
+      "g219FirstTap": [
+        {
+          "op": "Untap",
+          "g191First": true
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "race": "サムライ",
+            "g258Civil": 5
+          },
+          "defs": [
+            {
+              "op": "GroupUntap",
+              "g179Other": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmx21-034": {
+    "phase": 2011,
+    "faces": [
+      {
+        "name": "ホワイトアウト",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "バトルゾーンにある進化でも光でもないクリーチャーをすべて、新しいシールドとして持ち主のシールドゾーンに裏向きにして置く。その後、このようにしてシールドゾーンに置いたクリーチャー１体につき、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Whiteout2011"
+        }
+      ]
+    }
   }
 }
