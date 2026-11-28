@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10312,
-  "pendingNames": 1537,
-  "phase": 2012,
-  "added": 3,
+  "supportedNames": 10314,
+  "pendingNames": 1535,
+  "phase": 2013,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 837,
+    "クリーチャー": 835,
     "呪文": 176,
     "G-NEOクリーチャー": 18,
     "デュエルメイト呪文": 8,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1124,
+    "未対応の能力文": 1122,
     "複数面・特殊カードタイプまたは情報不足": 337,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -612520,18 +612520,237 @@
           "reason": "Initial repeated-attack fixture attempted null opponent choice when HeroMomoking mono-spell protection means no legal battle target and no choice exists. Corrected to select null only if actual optional decision exists. Replaced synthetic creature effect using spell source dm01-028 with actual DeathHands creature cast dmr17-020.49 focused tests pass. Older pending/full-suite interrupted unchanged."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "bcfee657dc6aabc4d12ad5e90e94d36a3584ea5b"
+    },
+    {
+      "phase": 2013,
+      "checkedAt": "2026-11-28T23:53:04.125Z",
+      "baseline": "bcfee657dc6aabc4d12ad5e90e94d36a3584ea5b",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10312,
+      "currentNames": 10314,
+      "remainingNames": 541,
+      "added": [
+        {
+          "id": "dmr19-s06",
+          "name": "革命魔龍 キル・ザ・ライブ"
+        },
+        {
+          "id": "dm10-s07",
+          "name": "不落の超人"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2013,
+        "baseline": "bcfee657dc6aabc4d12ad5e90e94d36a3584ea5b",
+        "originalDefinitionsUnchanged": 10312,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10314,
+        "uniqueIds": 10314,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10312,
+        "existingImageReferenceRowsUnchanged": 13166,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2013": {
+          "name": "official-2013",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2013.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.606,
+          "log": "tmp/duema-target-10000/official-2013.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2013-final": {
+          "name": "focused-2013-service-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2013-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.052,
+          "log": "tmp/duema-target-10000/focused-2013-service-final.log",
+          "passed": 53,
+          "logSha256": "04d8a078083f2aa0651d23f9c51c137d45aab4ce505c22c383bd4875c5ab69dd"
+        },
+        "related-2013": {
+          "name": "related-2013",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2013.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.775,
+          "log": "tmp/duema-target-10000/related-2013.log",
+          "passed": 309,
+          "logSha256": "beb2822c83bfa0ffa4e2c8901a071ebd0d999f19240c350dd2c73554e224f143"
+        },
+        "check-2013": {
+          "name": "check-2013",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.743,
+          "log": "tmp/duema-target-10000/check-2013.log",
+          "passed": 0,
+          "logSha256": "caead2a4825c79cd4b0bf2604744bdbeefe2d852bff49e603ed5686f6fbe5670"
+        },
+        "audit-2013": {
+          "name": "audit-2013",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.982,
+          "log": "tmp/duema-target-10000/audit-2013.log",
+          "passed": 0,
+          "logSha256": "4bd24664a2e7a3dddffaab6489f536ebc3edc41961eec56f00c1836975a5acee"
+        },
+        "invariants-2013": {
+          "name": "invariants-2013",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2013"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.139,
+          "log": "tmp/duema-target-10000/invariants-2013.log",
+          "passed": 0,
+          "logSha256": "5622714b99d84bc1f20f4d42925dfb5863f8d171aee63a0f2bbb57846642affc"
+        },
+        "related-online-2013": {
+          "name": "related-online-2013",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.784,
+          "log": "tmp/duema-target-10000/related-online-2013.log",
+          "passed": 5,
+          "logSha256": "e2692b8c1d79f37ed66b3fac9ba3ad39e56141d6f7e4bba13c232b8f1fb87283"
+        }
+      },
+      "totalTestsPassed": 367,
+      "manifest": "tools/support-phase-2013.json",
+      "supported": 10314,
+      "pending": 1535,
+      "engineVersion": "0.602.537",
+      "held": [
+        {
+          "id": "dmrp04s-006",
+          "name": "凶鬼04号 ビビム",
+          "reason": "Grave departure self-trigger requires per-visit observation across all movement paths and no false event on grave-to-grave replacement (officialQA31652). Full official image reviewed, including printed minus3000 despite HTML questionmark. No partial implementation/count.",
+          "imageReviewed": true
+        },
+        {
+          "id": "dmrp15-019",
+          "name": "鬼槍の一撃",
+          "reason": "Global ignore-leave-stay effects must cover all continuous protections and departure replacement choices including escape; exactQA34212 requires Liliang cannot pay escape shield. Full image reviewed; not implemented.",
+          "imageReviewed": true
+        },
+        {
+          "id": "dm31-007",
+          "name": "陰陽の伝道士セイメイ",
+          "reason": "Requires spell-only grave-to-own-hand prohibition at every direct/grouped recovery path plus legal selection filters; full image reviewed, no partial implementation/count.",
+          "imageReviewed": true
+        },
+        {
+          "id": "dmrp04s-051",
+          "name": "最終“罰怒”梵破",
+          "reason": "BADS paid reduction must cause mandatory discard as casting supplementary action even if spell effect ignored, with native timing/restore; existing optional fixed reduction reusable but complete supplementary action pending. Image not yet visually reviewed.",
+          "imageReviewed": false
+        },
+        {
+          "id": "dmx15-006",
+          "name": "夢幻界廊 ヴァリアント",
+          "reason": "Native fixed5 mill-stay cannot directly implement optional1 mill then race-conditioned stay and repeated zero-power SBA (QA36962); no partial implementation/count. Image not yet visually reviewed.",
+          "imageReviewed": false
+        },
+        {
+          "id": "dmrp03-042",
+          "name": "凶鬼68号 ボンスケ",
+          "reason": "Optional other-creature destruction must be chosen before turn-start untap, interact with silent/untap caps and replacements. Image not yet visually reviewed; no partial implementation/count.",
+          "imageReviewed": false
+        },
+        {
+          "id": "dm23-022",
+          "name": "機動要塞ピラミリオン",
+          "reason": "Full original image reviewed. Needs private selection up to3 shield groups and eligible physical card deployment, native shield replacements and actual-arrival conditional refill before CIP. Research complete; implementation next.",
+          "imageReviewed": true
+        }
+      ],
+      "nextCandidates": [
+        "dm23-022",
+        "dmx15-006",
+        "dmrp04s-051"
+      ],
+      "verificationScope": "Two complete creatures,2 exact official images reviewed, no direct card QAs on official pages. KillLive W2 and actual attack both players privately choose before discards, mandatory resurrection of actual dark creature face discarded to grave with shields<=2 at trigger and resolution, either turn, ignored/absent sources, exact UID/visit serial, repeated triggers, native evolution over source, movement lock, Joe global civilization removal, no milling and no dark spell half of water Twin. Giant12000/W2 and only first attack against each tapped creature in opponent turn; no attack permission or forced declaration, each copy/history independent, persists encrypted restore, resets by turn or departure/reentry. Existing discard watcher signature gains optional physical-card argument; existing watchers and forced target alternatives regression-tested. Schema1 and all older pending preserved.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2013-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2013-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.049,
+          "log": "tmp/duema-target-10000/focused-2013-first.log",
+          "reason": "First Giant reset fixture expected a creature that had untapped in its own turn to still be tapped at next opponent start. Corrected fixture to actually attack with Giant during its own turn before checking next opponent lure. Fixed initial implementation dark qualifying to creature face only (official analogousQA39423 already evidenced in phases744/1627), then used zoneCard for Joe civilization removal and added actual evolution/service regressions. No older pending cleared."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2012,
-    "nextPhase": 2013,
+    "lastVerifiedPhase": 2013,
+    "nextPhase": 2014,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr19-s06",
-      "dmrp04s-006",
-      "dmrp15-019",
-      "dm31-007"
+      "dm23-022",
+      "dmx15-006",
+      "dmrp04s-051"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -613444,11 +613663,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2012,
-      "baseline": "606e9a4ff04629f7e671285f76648cf4a846b0dc",
-      "supportedNames": 10312,
-      "artifact": "tools/target10000-registration-checkpoint-2012.json",
-      "checkedAt": "2026-11-28T23:41:57.800Z"
+      "phase": 2013,
+      "baseline": "bcfee657dc6aabc4d12ad5e90e94d36a3584ea5b",
+      "supportedNames": 10314,
+      "artifact": "tools/target10000-registration-checkpoint-2013.json",
+      "checkedAt": "2026-11-28T23:53:04.125Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -616567,8 +616786,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10312,
-      "remaining": 543,
+      "currentNames": 10314,
+      "remaining": 541,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -616576,17 +616795,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "606e9a4ff04629f7e671285f76648cf4a846b0dc",
-      "lastVerifiedCommit": "606e9a4ff04629f7e671285f76648cf4a846b0dc",
+      "lastVerifiedCodeCommit": "bcfee657dc6aabc4d12ad5e90e94d36a3584ea5b",
+      "lastVerifiedCommit": "bcfee657dc6aabc4d12ad5e90e94d36a3584ea5b",
       "nextCandidates": [
-        "dmr19-s06",
-        "dmrp04s-006",
-        "dmrp15-019",
-        "dm31-007"
+        "dm23-022",
+        "dmx15-006",
+        "dmrp04s-051"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2012,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2012.json"
+      "lastPhase": 2013,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2013.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -640951,6 +641169,45 @@
           }
         ],
         "completedManifest": "tools/support-phase-2012.json"
+      },
+      {
+        "phase": 2013,
+        "research": "tmp/duema-target-10000/research-batch2013.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmr19-s06",
+          "dm10-s07"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmr19-s06",
+            "searchSha256": "60674173ef43ddba50bf1cc6d2324c4876c8673369d347ec47353d7ac514bef9",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmr19-s06"
+            ],
+            "exactPrints": [
+              "dmr19-s06"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm10-s07",
+            "searchSha256": "9b052d07634d8d0c6f7cb13ee9896e5212378a23bb6502417d29942e5c85a4c2",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm10-s07"
+            ],
+            "exactPrints": [
+              "dm10-s07"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2013.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -641337,8 +641594,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10312,
-      "remaining": 543,
+      "currentNames": 10314,
+      "remaining": 541,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -641346,17 +641603,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "606e9a4ff04629f7e671285f76648cf4a846b0dc",
-      "lastVerifiedCommit": "606e9a4ff04629f7e671285f76648cf4a846b0dc",
+      "lastVerifiedCodeCommit": "bcfee657dc6aabc4d12ad5e90e94d36a3584ea5b",
+      "lastVerifiedCommit": "bcfee657dc6aabc4d12ad5e90e94d36a3584ea5b",
       "nextCandidates": [
-        "dmr19-s06",
-        "dmrp04s-006",
-        "dmrp15-019",
-        "dm31-007"
+        "dm23-022",
+        "dmx15-006",
+        "dmrp04s-051"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2012,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2012.json"
+      "lastPhase": 2013,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2013.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -693263,10 +693519,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2012,
+    "phase": 2013,
     "threshold": 10855,
-    "supportedNames": 10312,
-    "pendingNames": 1537,
+    "supportedNames": 10314,
+    "pendingNames": 1535,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -693275,7 +693531,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2012.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2013.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

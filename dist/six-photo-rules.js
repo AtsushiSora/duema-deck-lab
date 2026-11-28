@@ -3,11 +3,11 @@ import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablishe
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.5';
-import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.26';
+import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.27';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.1';
 import {policyLook,policyTake} from './champion-zone-policy.js';
 import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.119.0';
-import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.7';
+import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.8';
 import {afterEntry} from './entry-followup.js?v=0.722.3';
 import {hasKnightMagic} from './utility-knight-rules.js?v=0.124.0';
 // Six photographed deck lists: serializable effects, physical cards and explicit choices.
@@ -11363,8 +11363,12 @@ const grave=s.players[p].grave.flatMap(x=>{
   return discount;
  },
  untapDiscount472:(s,p,c)=>c.type==='creature'&&!c.crossing&&s.g472Untapped?.turn===s.turn?(c.g472UntapReduction||0)*s.g472Untapped.groups.length:0,
- discarded472(s,p){
+ discarded472(s,p,discarded){
   // This hook runs only for physical hand cards actually discarded after replacements.
+  if(discarded&&s.players[p].grave.includes(discarded)&&faces(api.zoneCard(s,p,discarded,'grave')).some(c=>c.type==='creature'&&colors(c).includes('闇'))&&s.players[p].shields.length<=2){
+   for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2013DarkDiscardRevive)
+    queue(s,p,source,[{op:'IfOwn',filter:{g334ZoneCount:{zone:'shields',max:2}},defs:[{op:'Put',origin:'grave',target:discarded.uid,g2002Serial:discarded.zoneSerial||0}]}]);
+  }
   const n=discardCount1235(s,p);
   (s.g1235Discards??=[null,null])[p]={turn:s.turn,n:n+1};
   for(const x of creatures(s,p)){const defs=!x.sealed&&effective(x,s).g1500SelfDiscard;if(defs)queue(s,p,x,defs);}
@@ -12316,6 +12320,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   });
  }
  const defender=s.attack?.target!=='player'&&s.players[1-p].battle.find(y=>y.uid===s.attack?.target);if(defender){
+  if(s.g2013Attacked?.turn!==s.turn)s.g2013Attacked={turn:s.turn,refs:[]};
+  s.g2013Attacked.refs=[...new Set([...s.g2013Attacked.refs,...api.allLayers(defender).map(key)])];
   const defs=effective(defender,s).g447Attacked;
   if(defs)queue(s,1-p,defender,defs);
   const ref={uid:defender.uid,incarnation:defender.incarnation||0};

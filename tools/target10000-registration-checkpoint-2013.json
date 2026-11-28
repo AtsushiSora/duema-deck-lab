@@ -1,0 +1,219 @@
+{
+  "phase": 2013,
+  "checkedAt": "2026-11-28T23:53:04.125Z",
+  "baseline": "bcfee657dc6aabc4d12ad5e90e94d36a3584ea5b",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10312,
+  "currentNames": 10314,
+  "remainingNames": 541,
+  "added": [
+    {
+      "id": "dmr19-s06",
+      "name": "革命魔龍 キル・ザ・ライブ"
+    },
+    {
+      "id": "dm10-s07",
+      "name": "不落の超人"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2013,
+    "baseline": "bcfee657dc6aabc4d12ad5e90e94d36a3584ea5b",
+    "originalDefinitionsUnchanged": 10312,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10314,
+    "uniqueIds": 10314,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10312,
+    "existingImageReferenceRowsUnchanged": 13166,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2013": {
+      "name": "official-2013",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2013.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.606,
+      "log": "tmp/duema-target-10000/official-2013.log",
+      "passed": 0,
+      "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+    },
+    "focused-2013-final": {
+      "name": "focused-2013-service-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2013-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.052,
+      "log": "tmp/duema-target-10000/focused-2013-service-final.log",
+      "passed": 53,
+      "logSha256": "04d8a078083f2aa0651d23f9c51c137d45aab4ce505c22c383bd4875c5ab69dd"
+    },
+    "related-2013": {
+      "name": "related-2013",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2013.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.775,
+      "log": "tmp/duema-target-10000/related-2013.log",
+      "passed": 309,
+      "logSha256": "beb2822c83bfa0ffa4e2c8901a071ebd0d999f19240c350dd2c73554e224f143"
+    },
+    "check-2013": {
+      "name": "check-2013",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.743,
+      "log": "tmp/duema-target-10000/check-2013.log",
+      "passed": 0,
+      "logSha256": "caead2a4825c79cd4b0bf2604744bdbeefe2d852bff49e603ed5686f6fbe5670"
+    },
+    "audit-2013": {
+      "name": "audit-2013",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.982,
+      "log": "tmp/duema-target-10000/audit-2013.log",
+      "passed": 0,
+      "logSha256": "4bd24664a2e7a3dddffaab6489f536ebc3edc41961eec56f00c1836975a5acee"
+    },
+    "invariants-2013": {
+      "name": "invariants-2013",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2013"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.139,
+      "log": "tmp/duema-target-10000/invariants-2013.log",
+      "passed": 0,
+      "logSha256": "5622714b99d84bc1f20f4d42925dfb5863f8d171aee63a0f2bbb57846642affc"
+    },
+    "related-online-2013": {
+      "name": "related-online-2013",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.784,
+      "log": "tmp/duema-target-10000/related-online-2013.log",
+      "passed": 5,
+      "logSha256": "e2692b8c1d79f37ed66b3fac9ba3ad39e56141d6f7e4bba13c232b8f1fb87283"
+    }
+  },
+  "totalTestsPassed": 367,
+  "manifest": "tools/support-phase-2013.json",
+  "supported": 10314,
+  "pending": 1535,
+  "engineVersion": "0.602.537",
+  "held": [
+    {
+      "id": "dmrp04s-006",
+      "name": "凶鬼04号 ビビム",
+      "reason": "Grave departure self-trigger requires per-visit observation across all movement paths and no false event on grave-to-grave replacement (officialQA31652). Full official image reviewed, including printed minus3000 despite HTML questionmark. No partial implementation/count.",
+      "imageReviewed": true
+    },
+    {
+      "id": "dmrp15-019",
+      "name": "鬼槍の一撃",
+      "reason": "Global ignore-leave-stay effects must cover all continuous protections and departure replacement choices including escape; exactQA34212 requires Liliang cannot pay escape shield. Full image reviewed; not implemented.",
+      "imageReviewed": true
+    },
+    {
+      "id": "dm31-007",
+      "name": "陰陽の伝道士セイメイ",
+      "reason": "Requires spell-only grave-to-own-hand prohibition at every direct/grouped recovery path plus legal selection filters; full image reviewed, no partial implementation/count.",
+      "imageReviewed": true
+    },
+    {
+      "id": "dmrp04s-051",
+      "name": "最終“罰怒”梵破",
+      "reason": "BADS paid reduction must cause mandatory discard as casting supplementary action even if spell effect ignored, with native timing/restore; existing optional fixed reduction reusable but complete supplementary action pending. Image not yet visually reviewed.",
+      "imageReviewed": false
+    },
+    {
+      "id": "dmx15-006",
+      "name": "夢幻界廊 ヴァリアント",
+      "reason": "Native fixed5 mill-stay cannot directly implement optional1 mill then race-conditioned stay and repeated zero-power SBA (QA36962); no partial implementation/count. Image not yet visually reviewed.",
+      "imageReviewed": false
+    },
+    {
+      "id": "dmrp03-042",
+      "name": "凶鬼68号 ボンスケ",
+      "reason": "Optional other-creature destruction must be chosen before turn-start untap, interact with silent/untap caps and replacements. Image not yet visually reviewed; no partial implementation/count.",
+      "imageReviewed": false
+    },
+    {
+      "id": "dm23-022",
+      "name": "機動要塞ピラミリオン",
+      "reason": "Full original image reviewed. Needs private selection up to3 shield groups and eligible physical card deployment, native shield replacements and actual-arrival conditional refill before CIP. Research complete; implementation next.",
+      "imageReviewed": true
+    }
+  ],
+  "nextCandidates": [
+    "dm23-022",
+    "dmx15-006",
+    "dmrp04s-051"
+  ],
+  "verificationScope": "Two complete creatures,2 exact official images reviewed, no direct card QAs on official pages. KillLive W2 and actual attack both players privately choose before discards, mandatory resurrection of actual dark creature face discarded to grave with shields<=2 at trigger and resolution, either turn, ignored/absent sources, exact UID/visit serial, repeated triggers, native evolution over source, movement lock, Joe global civilization removal, no milling and no dark spell half of water Twin. Giant12000/W2 and only first attack against each tapped creature in opponent turn; no attack permission or forced declaration, each copy/history independent, persists encrypted restore, resets by turn or departure/reentry. Existing discard watcher signature gains optional physical-card argument; existing watchers and forced target alternatives regression-tested. Schema1 and all older pending preserved.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2013-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2013-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.049,
+      "log": "tmp/duema-target-10000/focused-2013-first.log",
+      "reason": "First Giant reset fixture expected a creature that had untapped in its own turn to still be tapped at next opponent start. Corrected fixture to actually attack with Giant during its own turn before checking next opponent lure. Fixed initial implementation dark qualifying to creature face only (official analogousQA39423 already evidenced in phases744/1627), then used zoneCard for Joe civilization removal and added actual evolution/service regressions. No older pending cleared."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
+}
