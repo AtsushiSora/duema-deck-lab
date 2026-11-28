@@ -336061,19 +336061,167 @@
       ],
       "supportBatch": "phase-2005",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-S11",
+      "name": "魔誕の封殺ディアス Z",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 10000,
+      "race": "デーモン・コマンド",
+      "text": "D・D・D [dfn04]\nG-NEO進化：闇、火、または自然のクリーチャー１体の上に置いてもよい。\nマッハファイター\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、コスト５以下のクリーチャーを１体、自分の墓地またはマナゾーンから出す。このターン、そのクリーチャーに「スピードアタッカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-S11",
+      "limit": 4,
+      "ddd": {
+        "cost": 4,
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ]
+      },
+      "gNeo": true,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "machFighter": true,
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "Select",
+          "zones": [
+            "grave",
+            "mana"
+          ],
+          "n": 1,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "max": 5
+          },
+          "grant": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2006",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy24-spd1201",
+      "name": "至高の邪神 アビスベル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 7000,
+      "race": "アビスロイヤル",
+      "text": "D・D・D [dd03]（自分のクリーチャーが攻撃する時、このカードを [dd03]支払って自分の手札から実行してもよい）\nNEO進化：水、闇、または火のクリーチャー１体の上に置いてもよい。\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが破壊される時、かわりに自分の墓地にあるカードを５枚シャッフルし、山札の下に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy24-spd1201",
+      "limit": 4,
+      "ddd": {
+        "cost": 3,
+        "civilizations": [
+          "闇"
+        ]
+      },
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "blocker": true,
+      "breaker": 2,
+      "g1202GraveBottomStay": 5,
+      "g1223DestroyOnlyStay": true,
+      "g1202GraveBottomShuffle": true,
+      "supportBatch": "phase-2006",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-001",
+      "name": "三番龍 マンション&ドラゴン Parヒルズ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 8000,
+      "race": "ジャイアント・ドラゴン",
+      "text": "D・D・D [ll02]（自分のクリーチャーが攻撃する時、このカードを [ll02]支払って自分の手札から実行してもよい）\nG-NEO進化：光、水、または自然のクリーチャー１体の上に置いてもよい。\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーはタップして出て、自分のターンのはじめにアンタップしない。\nプレイヤーがクリーチャーではないカードを実行した時、このクリーチャーをアンタップする。その後、自分はカードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-001",
+      "limit": 4,
+      "ddd": {
+        "cost": 2,
+        "civilizations": [
+          "光"
+        ]
+      },
+      "gNeo": true,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "blocker": true,
+      "breaker": 2,
+      "g295EnterTapped": true,
+      "g40StartNoUntap": true,
+      "g2006NonCreatureUse": true,
+      "supportBatch": "phase-2006",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2005,
-    "checkedAt": "2026-11-28T22:49:19.931Z",
-    "baseCount": 10288,
-    "newEffectCards": 4,
+    "phase": 2006,
+    "checkedAt": "2026-11-28T22:54:45.427Z",
+    "baseCount": 10292,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10292,
+    "totalCount": 10295,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47357/",
-      "https://dm.takaratomy.co.jp/rule/qa/47899/"
+      "https://dm.takaratomy.co.jp/rule/qa/48037/",
+      "https://dm.takaratomy.co.jp/rule/qa/47353/",
+      "https://dm.takaratomy.co.jp/rule/qa/47362/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -368735,6 +368883,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43329/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36665/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2005,
+        "checkedAt": "2026-11-28T22:49:19.931Z",
+        "baseCount": 10288,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10292,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47357/",
+          "https://dm.takaratomy.co.jp/rule/qa/47899/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

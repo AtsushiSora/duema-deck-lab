@@ -11868,7 +11868,9 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(!x.sealed&&card(x).g1242TriggerUseWatch&&api.isCreature(s,x)&&effective(x,s).g1242TriggerUseWatch)
     queue(s,1-p,x,[{op:'SelfDestroy'}]);
  },
- execution1088(s,p){
+ execution1088(s,p,executed){
+  if(executed&&executed.type!=='creature')for(const owner of[s.active,1-s.active])for(const x of creatures(s,owner))
+   if(!x.sealed&&!x.faceDown&&effective(x,s).g2006NonCreatureUse)queue(s,owner,x,[{op:'Untap',g191First:true},{op:'Draw',n:1,optional:true}]);
   if(ownCondition(s,p,{g603AttackThisTurn:true}))for(const x of creatures(s,p)){
    if(x.sealed||x.faceDown)continue;
    const c=effective(x,s);

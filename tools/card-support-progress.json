@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10292,
-  "pendingNames": 1557,
-  "phase": 2005,
-  "added": 4,
+  "supportedNames": 10295,
+  "pendingNames": 1554,
+  "phase": 2006,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -158,12 +158,12 @@
   "pendingByType": {
     "クリーチャー": 846,
     "呪文": 181,
-    "G-NEOクリーチャー": 21,
+    "G-NEOクリーチャー": 19,
     "デュエルメイト呪文": 8,
     "S-MAX進化クリーチャー": 7,
     "進化クリーチャー": 128,
     "スター進化クリーチャー": 32,
-    "NEOクリーチャー": 31,
+    "NEOクリーチャー": 30,
     "デュエルメイト・クリーチャー": 4,
     "ルール・プラス": 1,
     "Mono Artifact": 1,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1143,
+    "未対応の能力文": 1140,
     "複数面・特殊カードタイプまたは情報不足": 338,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -611167,17 +611167,200 @@
           "reason": "QA47357 fixture first tried noBlock before declining attack-start DDD, then expected the before-break spell window before native selection of the two shields. Corrected the actual legal sequence without changing runtime; final47 pass. Generic extension and spell-ignore fixes covered by182 related cases and actual Genmu control. No old interrupted suites or pending cleared."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "e895e45a1b1642e275c15dd6ad5c768e05c0ceb4"
+    },
+    {
+      "phase": 2006,
+      "checkedAt": "2026-11-28T23:01:24.915Z",
+      "baseline": "e895e45a1b1642e275c15dd6ad5c768e05c0ceb4",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10292,
+      "currentNames": 10295,
+      "remainingNames": 560,
+      "added": [
+        {
+          "id": "dm25rp3-S11",
+          "name": "魔誕の封殺ディアス Z"
+        },
+        {
+          "id": "promoy24-spd1201",
+          "name": "至高の邪神 アビスベル"
+        },
+        {
+          "id": "dm25rp3-001",
+          "name": "三番龍 マンション&ドラゴン Parヒルズ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2006,
+        "baseline": "e895e45a1b1642e275c15dd6ad5c768e05c0ceb4",
+        "originalDefinitionsUnchanged": 10292,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10295,
+        "uniqueIds": 10295,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10292,
+        "existingImageReferenceRowsUnchanged": 13130,
+        "officialPrintsReviewed": 8,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2006": {
+          "name": "official-2006",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2006.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.837,
+          "log": "tmp/duema-target-10000/official-2006.log",
+          "passed": 0,
+          "logSha256": "2551af2faaa6bb8e9e169c87344d9e3ec3ebdbddf5e6dfa844f986807f0b746a"
+        },
+        "focused-2006-final": {
+          "name": "focused-2006-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2006-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.72,
+          "log": "tmp/duema-target-10000/focused-2006-final.log",
+          "passed": 53,
+          "logSha256": "a7610020954de5d6e94645d603b89587ea4276aa49a232e79ea8949adcb7b4ca"
+        },
+        "related-2006": {
+          "name": "related-2006",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2006.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.701,
+          "log": "tmp/duema-target-10000/related-2006.log",
+          "passed": 190,
+          "logSha256": "6dcd9d79560c840238e4444a12973458414e8e1cb81ae31c3e35d0c5bace9c39"
+        },
+        "check-2006": {
+          "name": "check-2006",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.329,
+          "log": "tmp/duema-target-10000/check-2006.log",
+          "passed": 0,
+          "logSha256": "664c4faa5e968190ff46aeaefa2c1840bc34580a9489f49daf0f37d33d13ecc8"
+        },
+        "audit-2006": {
+          "name": "audit-2006",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.098,
+          "log": "tmp/duema-target-10000/audit-2006.log",
+          "passed": 0,
+          "logSha256": "04bb8a2ef69645e962c2d212b2dc69a3a56b3e21a676b3abe723358a30a42cd3"
+        },
+        "invariants-2006": {
+          "name": "invariants-2006",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2006"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.961,
+          "log": "tmp/duema-target-10000/invariants-2006.log",
+          "passed": 0,
+          "logSha256": "537087560e5b308259c7a49fe813dbf789ac5257b7e75c1cdc1096c13f1138ea"
+        },
+        "related-online-2006": {
+          "name": "related-online-2006",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.527,
+          "log": "tmp/duema-target-10000/related-online-2006.log",
+          "passed": 5,
+          "logSha256": "ada732224695bb532c3d8b71853e8115dafdfec39aa6abcece341880484be0f0"
+        }
+      },
+      "totalTestsPassed": 248,
+      "manifest": "tools/support-phase-2006.json",
+      "supported": 10295,
+      "pending": 1554,
+      "engineVersion": "0.602.530",
+      "held": [],
+      "nextCandidates": [
+        "dm25rp3-S04",
+        "dm25rp4-032",
+        "dm25rp4-021",
+        "dm25rp4-S05"
+      ],
+      "verificationScope": "Three complete DDD/NEO creatures and eight exact official print images reviewed. Native normal/DDD color costs and base selection, Dias mandatory cost<=5 grave/mana deployment with haste at live attack end, Abyssbel optional exact-five shuffled-grave destruction-only replacement, Mansion tapped-entry/start-no-untap and either-player noncreature-use untap then optional draw, ignored sources, APUL/Tokoshie and six encrypted-service UID/schema1 cases verified. Generic grave-bottom replacement uses optional shuffle flag; execution watcher receives actual executed face.53 focused tests passed. Original IDs/save schema maintained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2006-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2006-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 14.039,
+          "log": "tmp/duema-target-10000/focused-2006-first.log",
+          "reason": "First tests incorrectly expected a second evolution decision after DDD summon (actual base is selected in DDD menu), expected zero opponent hand after a later shield break, and used creature Days as a seed fixture. Corrected actual legal sequence and registered Royal seed, without runtime changes; final53 passed. No older pending or interrupted-suite status cleared."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2005,
-    "nextPhase": 2006,
+    "lastVerifiedPhase": 2006,
+    "nextPhase": 2007,
     "workInProgress": null,
     "nextCandidates": [
-      "dm25rp3-S11",
-      "promoy24-spd1201",
-      "dm25rp3-001"
+      "dm25rp3-S04",
+      "dm25rp4-032",
+      "dm25rp4-021",
+      "dm25rp4-S05"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -612090,11 +612273,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2005,
-      "baseline": "ec8488f58a9c176c672711b19b772fcdd6c91f93",
-      "supportedNames": 10292,
-      "artifact": "tools/target10000-registration-checkpoint-2005.json",
-      "checkedAt": "2026-11-28T22:53:28.531Z"
+      "phase": 2006,
+      "baseline": "e895e45a1b1642e275c15dd6ad5c768e05c0ceb4",
+      "supportedNames": 10295,
+      "artifact": "tools/target10000-registration-checkpoint-2006.json",
+      "checkedAt": "2026-11-28T23:01:24.915Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -615213,8 +615396,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10292,
-      "remaining": 563,
+      "currentNames": 10295,
+      "remaining": 560,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -615222,16 +615405,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "ec8488f58a9c176c672711b19b772fcdd6c91f93",
-      "lastVerifiedCommit": "ec8488f58a9c176c672711b19b772fcdd6c91f93",
+      "lastVerifiedCodeCommit": "e895e45a1b1642e275c15dd6ad5c768e05c0ceb4",
+      "lastVerifiedCommit": "e895e45a1b1642e275c15dd6ad5c768e05c0ceb4",
       "nextCandidates": [
-        "dm25rp3-S11",
-        "promoy24-spd1201",
-        "dm25rp3-001"
+        "dm25rp3-S04",
+        "dm25rp4-032",
+        "dm25rp4-021",
+        "dm25rp4-S05"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2005,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2005.json"
+      "lastPhase": 2006,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2006.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -639034,6 +639218,218 @@
           }
         ],
         "completedManifest": "tools/support-phase-2005.json"
+      },
+      {
+        "phase": 2006,
+        "research": "tmp/duema-target-10000/research-batch2006.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm25rp3-S11",
+          "promoy24-spd1201",
+          "dm25rp3-001"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm25rp3-S11",
+            "searchSha256": "f838c6d6c760686031f3c1187edbed0108b39500ad8631b736708fe9dc514248",
+            "totalResults": 122,
+            "allSearchIds": [
+              "dm26ex2-045",
+              "dm23ex3-046",
+              "dm23ex3-TR14",
+              "dmr07-s01",
+              "dmex08-058",
+              "dmbd11-e04",
+              "dmrp11-062",
+              "dm25rp2-073",
+              "dm24ex3-rp3TR1",
+              "dm24rp3-TR01",
+              "dm23rp1-S3",
+              "dm23rp1-5B",
+              "dm23rp1-3A",
+              "dm22rp1-S3",
+              "dmart13-003",
+              "dm22rp1-3A",
+              "dm22rp1-5B",
+              "dmex07-m04",
+              "dm25ex3-TF03",
+              "dm25rp3-T01",
+              "dmex03-014",
+              "dmd35-004",
+              "dmr22-l02",
+              "dmr22-L2SEC1",
+              "dmr22-L2SEC2",
+              "dmr22-L2SEC3",
+              "dmrp11-g04",
+              "dmbd21-018",
+              "dmrp21-016",
+              "promoy15-036",
+              "dmr22-035",
+              "dmd35-011",
+              "dm25rp3-040",
+              "promoy25-046",
+              "dm26rp2-SEC022",
+              "dm26rp2-063",
+              "dm25rp4-022",
+              "dmrp13-081",
+              "dmx07-010",
+              "dmex08-007",
+              "dmrp08-031",
+              "dmrp08-047",
+              "dmrp08-032",
+              "dmsd07-004",
+              "promoy16-050",
+              "dmrp01-023",
+              "dm24ex2-Cho013",
+              "dm24rp4-SP2",
+              "dm23rp3-S02",
+              "dm23rp3-04B",
+              "dm23rp3-02A",
+              "dm25sp1-002",
+              "dm26sd1-q003",
+              "dm25ex3-rp4Sec08",
+              "dm25rp4-Sec08",
+              "dm25ex3-rp4S07",
+              "dm25rp4-S07",
+              "dm25ex3-030",
+              "dm25rp1-024",
+              "dmrp07-013",
+              "dm38-002",
+              "promoy21-045",
+              "dm22rp1-035",
+              "dm26ex5-006",
+              "dmrp07-064",
+              "dm24ex3-rp2Sec03",
+              "dm24rp2-Sec03",
+              "dm24ex3-rp2S04",
+              "dm24rp2-S04",
+              "dmd19-001",
+              "dmex17-w11",
+              "dm25ex4-TR15",
+              "dm39-s05",
+              "dmbd13-006",
+              "dm38-s02",
+              "dmrp17-s09",
+              "dm37-002",
+              "dm36-005",
+              "dmrp07-032",
+              "dm20-s02",
+              "dm23ex2-042",
+              "dm23rp2x-SPX",
+              "dmd27-014",
+              "dm26sd1-k004",
+              "dm25ex3-rp3Sec14",
+              "dm25rp3-Sec14",
+              "dm25ex3-rp3005",
+              "dm25rp3-005",
+              "promoy23-097",
+              "dm24ex3-010",
+              "dm24rp4-015",
+              "dm23ex2-027",
+              "dmex03-013",
+              "dmx22b-166",
+              "dm25ex3-003",
+              "dm25rp1-013",
+              "dm26rp1-TR009",
+              "dm23bd1-SE009",
+              "dmrp20-009",
+              "dm22bd3-010",
+              "dm22ex1-041",
+              "dmbd03-001",
+              "dmx22a-013",
+              "dmx10-020",
+              "dm32-017",
+              "dmrp07-063",
+              "promoy17-087",
+              "dmbd07-b-005",
+              "dmrp19-010",
+              "dm25ex4-T19",
+              "dm23ex2-085",
+              "dmrp07-003",
+              "dmex17-026",
+              "dm26ex4-CHO020",
+              "dm25ex3-rp3Sec12",
+              "dm25rp3-Sec12",
+              "dm25ex3-rp3S11",
+              "dm25rp3-S11",
+              "dm23ex3-T02",
+              "dmd12-011",
+              "dm38-044",
+              "dmr22-054"
+            ],
+            "exactPrints": [
+              "dm25rp3-S11",
+              "dm26ex4-CHO020",
+              "dm25ex3-rp3Sec12",
+              "dm25rp3-Sec12",
+              "dm25ex3-rp3S11"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "promoy24-spd1201",
+            "searchSha256": "a925af1c149987ffc8320ed877c6115a10bd538ce7b9e9fd58d5ea3c780740c4",
+            "totalResults": 33,
+            "allSearchIds": [
+              "promoy25-020",
+              "promoy22-062",
+              "promoy21-winjashin1",
+              "dm22rp1-OR1",
+              "dm23sp1-002",
+              "dm26sd1-m004",
+              "dm25sd1-002",
+              "dm22rp1-1B",
+              "promoy22-083",
+              "promoy22-084",
+              "promoy22-085",
+              "dm23rp3-OR1",
+              "dmart25-002",
+              "dm23rp3-01B",
+              "dm23rp3-01S",
+              "dm26sd1-m001",
+              "dm26sd1-m001SEC",
+              "dm26sd1-m001STAR",
+              "dm23ex3-OR2",
+              "dm23ex3-ORsec2",
+              "dm25ex2-024",
+              "dm25ex3-rp2Sec10",
+              "dm25rp2-Sec10",
+              "dm25ex3-rp2S09",
+              "dm25rp2-S09",
+              "promoy24-089",
+              "dm25rp4-ChoSec04",
+              "dm25rp4-018",
+              "promoy24-spd1201",
+              "dm25rp1-Sec01",
+              "promoy24-088",
+              "dm25ex3-OR3",
+              "dm25rp1-OR1"
+            ],
+            "exactPrints": [
+              "promoy24-spd1201"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm25rp3-001",
+            "searchSha256": "ae108cfecde0ab39a8c89b8f3d2474b883804dcc41fa85e706ce302ad22f3dd5",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dm25ex3-rp3001",
+              "dm25rp3-001"
+            ],
+            "exactPrints": [
+              "dm25rp3-001",
+              "dm25ex3-rp3001"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2006.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -639420,8 +639816,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10292,
-      "remaining": 563,
+      "currentNames": 10295,
+      "remaining": 560,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -639429,16 +639825,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "ec8488f58a9c176c672711b19b772fcdd6c91f93",
-      "lastVerifiedCommit": "ec8488f58a9c176c672711b19b772fcdd6c91f93",
+      "lastVerifiedCodeCommit": "e895e45a1b1642e275c15dd6ad5c768e05c0ceb4",
+      "lastVerifiedCommit": "e895e45a1b1642e275c15dd6ad5c768e05c0ceb4",
       "nextCandidates": [
-        "dm25rp3-S11",
-        "promoy24-spd1201",
-        "dm25rp3-001"
+        "dm25rp3-S04",
+        "dm25rp4-032",
+        "dm25rp4-021",
+        "dm25rp4-S05"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2005,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2005.json"
+      "lastPhase": 2006,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2006.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -691345,10 +691742,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2005,
+    "phase": 2006,
     "threshold": 10855,
-    "supportedNames": 10292,
-    "pendingNames": 1557,
+    "supportedNames": 10295,
+    "pendingNames": 1554,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -691357,7 +691754,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2005.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2006.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
