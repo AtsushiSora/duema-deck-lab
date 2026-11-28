@@ -334745,17 +334745,91 @@
       ],
       "supportBatch": "phase-1996",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm16-041",
+      "name": "ルナ・エクリプス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 6000,
+      "race": "サイバー・ムーン",
+      "text": "ブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーは攻撃することができない。\n自分の他のクリーチャーをバトルゾーンに出す時、このクリーチャーを自分の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm16-041",
+      "limit": 4,
+      "blocker": true,
+      "noAttack": true,
+      "g251EntryDraw": {
+        "other": true,
+        "g1198EntryScope": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "SelfHand299",
+            "toOwnerHand": true
+          }
+        ]
+      },
+      "supportBatch": "phase-1997",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm29-013",
+      "name": "邪眼皇弟アウグストIII世",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ダークロード/ナイト",
+      "text": "このクリーチャーまたは自分の他のクリーチャーをバトルゾーンに出した時、そのクリーチャーとパワーが同じ相手のクリーチャーを１体破壊する。\n自分が呪文を唱えた時、相手の手札を見てその中から自分が唱えた呪文とコストが同じ呪文を１枚選んでもよい。相手はそれを捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm29-013",
+      "limit": 4,
+      "g251EntryDraw": {
+        "selfAlways": true,
+        "g1198EntryScope": true,
+        "g1997EntrantPower": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "AugustePower1997"
+          }
+        ]
+      },
+      "g204SpellWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "AugusteSpell1997"
+          }
+        ]
+      },
+      "supportBatch": "phase-1997",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1996,
-    "checkedAt": "2026-11-28T21:39:54.821Z",
-    "baseCount": 10262,
-    "newEffectCards": 4,
+    "phase": 1997,
+    "checkedAt": "2026-11-28T21:50:43.598Z",
+    "baseCount": 10266,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10266,
+    "totalCount": 10268,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35344/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35681/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -367274,6 +367348,20 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/35458/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35447/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35448/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1996,
+        "checkedAt": "2026-11-28T21:39:54.821Z",
+        "baseCount": 10262,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10266,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

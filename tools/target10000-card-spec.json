@@ -60759,5 +60759,125 @@
         }
       ]
     }
+  },
+  "dm16-041": {
+    "phase": 1997,
+    "faces": [
+      {
+        "name": "ルナ・エクリプス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーは攻撃することができない。\n自分の他のクリーチャーをバトルゾーンに出す時、このクリーチャーを自分の手札に戻す。",
+        "race": "サイバー・ムーン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noAttack": true,
+      "g251EntryDraw": {
+        "other": true,
+        "g1198EntryScope": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "SelfHand299",
+            "toOwnerHand": true
+          }
+        ]
+      }
+    }
+  },
+  "dm29-013": {
+    "phase": 1997,
+    "faces": [
+      {
+        "name": "邪眼皇弟アウグストIII世",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーまたは自分の他のクリーチャーをバトルゾーンに出した時、そのクリーチャーとパワーが同じ相手のクリーチャーを１体破壊する。\n自分が呪文を唱えた時、相手の手札を見てその中から自分が唱えた呪文とコストが同じ呪文を１枚選んでもよい。相手はそれを捨てる。",
+        "race": "ダークロード/ナイト",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g251EntryDraw": {
+        "selfAlways": true,
+        "g1198EntryScope": true,
+        "g1997EntrantPower": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "AugustePower1997"
+          }
+        ]
+      },
+      "g204SpellWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "AugusteSpell1997"
+          }
+        ]
+      }
+    }
+  },
+  "dm29-013HC": {
+    "phase": 1997,
+    "faces": [
+      {
+        "name": "邪眼皇弟アウグストIII世",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーまたは自分の他のクリーチャーをバトルゾーンに出した時、そのクリーチャーとパワーが同じ相手のクリーチャーを１体破壊する。\n自分が呪文を唱えた時、相手の手札を見てその中から自分が唱えた呪文とコストが同じ呪文を１枚選んでもよい。相手はそれを捨てる。",
+        "race": "ダークロード/ナイト",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g251EntryDraw": {
+        "selfAlways": true,
+        "g1198EntryScope": true,
+        "g1997EntrantPower": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "AugustePower1997"
+          }
+        ]
+      },
+      "g204SpellWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "AugusteSpell1997"
+          }
+        ]
+      }
+    }
   }
 }
