@@ -4279,12 +4279,12 @@ export function createSixPhotoRules(api){
   const spell=t.spell?{spellSource:t.source,spellCost:cost(faces(card(t.source)).at(-1))}:{};
   const power=groupPowerAmount(s,t);
   for(const {p,y} of groupPowerRows(s,t)){
-   const amount=t.g561DarkMana?0:p===t.p&&t.ownPower!==undefined?t.ownPower:power;
+   const amount=t.g561DarkMana||t.g1939EnemyTappedMana?0:p===t.p&&t.ownPower!==undefined?t.ownPower:power;
    if(t.g446BattleOnly){
     grantBattlePower446(s,t,y,amount,duration);
    }else{
     (y.powerModifiers??=[]).push({amount,...duration,...spell,
-     ...(t.g561DarkMana?{g561DarkMana:t.p}:{}),...(t.g561AttackOnly?{attackOnly:true}:{})});
+     ...(t.g561DarkMana?{g561DarkMana:t.p}:{}),...(t.g1939EnemyTappedMana?{g1939TappedMana:1-t.p}:{}),...(t.g561AttackOnly?{attackOnly:true}:{})});
    }
    if(t.g947BlockBreak)(y.g34Grants??=[]).push(timedGrant335(s,t,{g947BlockBreak:true}));
   }

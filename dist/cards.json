@@ -327892,21 +327892,213 @@
       "g1603Kappa": true,
       "supportBatch": "phase-1938",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26-031",
+      "name": "勇猛機動ライオン・アームズ",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "アーマロイド/ホーン・ビースト",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nO・ドライブ- 火x１と自然x１:(このクリーチャーを召喚する時、自分のマナゾーンでさらに火１枚と自然１枚をタップしてもよい。そうした場合、次の能力を得る)\nこのクリーチャーをバトルゾーンに出した時、そのターン、バトルゾーンにある自分のクリーチャーすべてのパワーは+2000され、「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26-031",
+      "limit": 4,
+      "breaker": 2,
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "火",
+              "自然"
+            ],
+            "defs": [
+              {
+                "op": "GroupPower",
+                "owner": "self",
+                "power": 2000,
+                "filter": {
+                  "creature": true
+                }
+              },
+              {
+                "op": "GroupGrant364",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "grant": {
+                  "g313Breaker": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1939",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm27-016",
+      "name": "闘竜炎霊パイロン",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "ティラノ・ドレイク/ブレイブ・スピリット",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nパワーアタッカー +2000\nO・ドライブ-光x１と水x１と自然x１(このクリーチャーを召喚する時、自分のマナゾーンでさらに光１枚と水１枚と自然１枚をタップしてもよい。そうした場合、次の能力を得る)\nこのクリーチャーをバトルゾーンに出した時、相手のタップされているクリーチャー１体を破壊するか、このクリーチャーが相手のシールドを１枚ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27-016",
+      "limit": 4,
+      "attackBonus": 2000,
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "光",
+              "水",
+              "自然"
+            ],
+            "defs": [
+              {
+                "op": "Choose",
+                "modes": [
+                  {
+                    "label": "相手のタップされたクリーチャーを破壊する",
+                    "defs": [
+                      {
+                        "op": "Target",
+                        "to": "grave",
+                        "filter": {
+                          "creature": true,
+                          "tapped": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "相手のシールドを1つブレイクする",
+                    "defs": [
+                      {
+                        "op": "Break497",
+                        "n": 1,
+                        "g747CreatureBreak": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1939",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26-022",
+      "name": "大電導コンセント・バトラー",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "グレートメカオー",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nO・ドライブ- 光x１と水x１:(このクリーチャーを召喚する時、自分のマナゾーンでさらに光１枚と水１枚をタップしてもよい。そうした場合、次の能力を得る)\nこのターン、バトルゾーンにある自分の光のクリーチャーと水のクリーチャーすべてのパワーは、相手のマナゾーンでタップされているカード１枚につき+1000される。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26-022",
+      "limit": 4,
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "光",
+              "水"
+            ],
+            "defs": [
+              {
+                "op": "GroupPower",
+                "owner": "self",
+                "power": 0,
+                "g1939EnemyTappedMana": true,
+                "filter": {
+                  "creature": true,
+                  "any": [
+                    {
+                      "color": "光"
+                    },
+                    {
+                      "color": "水"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1939",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm20-048",
+      "name": "アイアンコマンド・ドラグーン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ティラノ・ドレイク",
+      "text": "フォートE：ブレイブ・スピリット(このクリーチャーをバトルゾーンに出した時、ブレイブ・スピリットを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nこのターンの終わりまで、バトルゾーンにある自分のティラノ・ドレイクはすべて「スピードアタッカー」と「このクリーチャーは可能であれば攻撃する」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-048",
+      "limit": 4,
+      "g1738FortE": {
+        "race": "ブレイブ・スピリット",
+        "defs": [
+          {
+            "op": "GroupGrant364",
+            "owner": "self",
+            "filter": {
+              "creature": true,
+              "race": "ティラノ・ドレイク"
+            },
+            "grant": {
+              "speedAttacker": true,
+              "mustAttack": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1939",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1938,
-    "checkedAt": "2026-11-28T11:04:36.685Z",
-    "baseCount": 10071,
-    "newEffectCards": 5,
+    "phase": 1939,
+    "checkedAt": "2026-11-28T11:12:41.566Z",
+    "baseCount": 10076,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10076,
+    "totalCount": 10080,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47369/",
-      "https://dm.takaratomy.co.jp/rule/qa/45214/",
-      "https://dm.takaratomy.co.jp/rule/qa/39673/",
-      "https://dm.takaratomy.co.jp/rule/qa/44597/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35572/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35451/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -359491,6 +359683,24 @@
         "totalCount": 10071,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1938,
+        "checkedAt": "2026-11-28T11:04:36.685Z",
+        "baseCount": 10071,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10076,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47369/",
+          "https://dm.takaratomy.co.jp/rule/qa/45214/",
+          "https://dm.takaratomy.co.jp/rule/qa/39673/",
+          "https://dm.takaratomy.co.jp/rule/qa/44597/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

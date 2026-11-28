@@ -47452,5 +47452,249 @@
       "g1938EvenEntry": true,
       "g1603Kappa": true
     }
+  },
+  "dm26-031": {
+    "phase": 1939,
+    "faces": [
+      {
+        "name": "勇猛機動ライオン・アームズ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nO・ドライブ- 火x１と自然x１:(このクリーチャーを召喚する時、自分のマナゾーンでさらに火１枚と自然１枚をタップしてもよい。そうした場合、次の能力を得る)\nこのクリーチャーをバトルゾーンに出した時、そのターン、バトルゾーンにある自分のクリーチャーすべてのパワーは+2000され、「W・ブレイカー」を得る。",
+        "race": "アーマロイド/ホーン・ビースト",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "火",
+              "自然"
+            ],
+            "defs": [
+              {
+                "op": "GroupPower",
+                "owner": "self",
+                "power": 2000,
+                "filter": {
+                  "creature": true
+                }
+              },
+              {
+                "op": "GroupGrant364",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "grant": {
+                  "g313Breaker": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm27-016": {
+    "phase": 1939,
+    "faces": [
+      {
+        "name": "闘竜炎霊パイロン",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nパワーアタッカー +2000\nO・ドライブ-光x１と水x１と自然x１(このクリーチャーを召喚する時、自分のマナゾーンでさらに光１枚と水１枚と自然１枚をタップしてもよい。そうした場合、次の能力を得る)\nこのクリーチャーをバトルゾーンに出した時、相手のタップされているクリーチャー１体を破壊するか、このクリーチャーが相手のシールドを１枚ブレイクする。",
+        "race": "ティラノ・ドレイク/ブレイブ・スピリット",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "attackBonus": 2000,
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "光",
+              "水",
+              "自然"
+            ],
+            "defs": [
+              {
+                "op": "Choose",
+                "modes": [
+                  {
+                    "label": "相手のタップされたクリーチャーを破壊する",
+                    "defs": [
+                      {
+                        "op": "Target",
+                        "to": "grave",
+                        "filter": {
+                          "creature": true,
+                          "tapped": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "相手のシールドを1つブレイクする",
+                    "defs": [
+                      {
+                        "op": "Break497",
+                        "n": 1,
+                        "g747CreatureBreak": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm26-022": {
+    "phase": 1939,
+    "faces": [
+      {
+        "name": "大電導コンセント・バトラー",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nO・ドライブ- 光x１と水x１:(このクリーチャーを召喚する時、自分のマナゾーンでさらに光１枚と水１枚をタップしてもよい。そうした場合、次の能力を得る)\nこのターン、バトルゾーンにある自分の光のクリーチャーと水のクリーチャーすべてのパワーは、相手のマナゾーンでタップされているカード１枚につき+1000される。",
+        "race": "グレートメカオー",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "光",
+              "水"
+            ],
+            "defs": [
+              {
+                "op": "GroupPower",
+                "owner": "self",
+                "power": 0,
+                "g1939EnemyTappedMana": true,
+                "filter": {
+                  "creature": true,
+                  "any": [
+                    {
+                      "color": "光"
+                    },
+                    {
+                      "color": "水"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm20-048": {
+    "phase": 1939,
+    "faces": [
+      {
+        "name": "アイアンコマンド・ドラグーン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "フォートE：ブレイブ・スピリット(このクリーチャーをバトルゾーンに出した時、ブレイブ・スピリットを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の能力を得る)\nこのターンの終わりまで、バトルゾーンにある自分のティラノ・ドレイクはすべて「スピードアタッカー」と「このクリーチャーは可能であれば攻撃する」を得る。",
+        "race": "ティラノ・ドレイク",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1738FortE": {
+        "race": "ブレイブ・スピリット",
+        "defs": [
+          {
+            "op": "GroupGrant364",
+            "owner": "self",
+            "filter": {
+              "creature": true,
+              "race": "ティラノ・ドレイク"
+            },
+            "grant": {
+              "speedAttacker": true,
+              "mustAttack": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "promoy5-040": {
+    "phase": 1939,
+    "faces": [
+      {
+        "name": "アイアンコマンド・ドラグーン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "フォートE：ブレイブ・スピリット（このクリーチャーをバトルゾーンに出した時、ブレイブ・スピリットを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の {FE} 能力を得る）\n{FE} このターンの終わりまで、バトルゾーンにある自分のティラノ・ドレイクはすべて「スピードアタッカー」と「このクリーチャーは可能であれば攻撃する」を得る。",
+        "race": "ティラノ・ドレイク",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1738FortE": {
+        "race": "ブレイブ・スピリット",
+        "defs": [
+          {
+            "op": "GroupGrant364",
+            "owner": "self",
+            "filter": {
+              "creature": true,
+              "race": "ティラノ・ドレイク"
+            },
+            "grant": {
+              "speedAttacker": true,
+              "mustAttack": true
+            }
+          }
+        ]
+      }
+    }
   }
 }
