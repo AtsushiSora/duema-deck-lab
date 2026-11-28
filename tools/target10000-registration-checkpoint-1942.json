@@ -1,0 +1,217 @@
+{
+  "phase": 1942,
+  "checkedAt": "2026-11-28T11:45:30.011Z",
+  "baseline": "975ec963b3314ba440afe098eecbde9ad303608c",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10088,
+  "currentNames": 10091,
+  "remainingNames": 764,
+  "added": [
+    {
+      "id": "dm23ex1-025",
+      "name": "無弦皇 ジャッキー"
+    },
+    {
+      "id": "dm22ex1-023",
+      "name": "白騎士の聖霊王 ℵHEAVEN"
+    },
+    {
+      "id": "dm23rp4-002",
+      "name": "暴徒-da-bummer"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 1942,
+    "baseline": "975ec963b3314ba440afe098eecbde9ad303608c",
+    "originalDefinitionsUnchanged": 10088,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10091,
+    "uniqueIds": 10091,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10088,
+    "existingImageReferenceRowsUnchanged": 12781,
+    "officialPrintsReviewed": 6,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-1942": {
+      "name": "official-1942",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-1942.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.387,
+      "log": "tmp/duema-target-10000/official-1942.log",
+      "passed": 0,
+      "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+    },
+    "focused-1942-final": {
+      "name": "focused-1942-final3",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1942-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.566,
+      "log": "tmp/duema-target-10000/focused-1942-final3.log",
+      "passed": 41,
+      "logSha256": "895761b19d6b3c161abdef31f5cfa625544e1e625912744d61950a7c4d87e601"
+    },
+    "related-1942": {
+      "name": "related-1942",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related-1942.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.641,
+      "log": "tmp/duema-target-10000/related-1942.log",
+      "passed": 176,
+      "logSha256": "99388468f685ad4fed25abcbd9d881ed3352b629d3d4b927c70285a64a1595d6"
+    },
+    "check-1942": {
+      "name": "check-1942",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.404,
+      "log": "tmp/duema-target-10000/check-1942.log",
+      "passed": 0,
+      "logSha256": "8e63f2962ade132e3a542a7e846fcb2dd9720217161865df5f4db0592b160905"
+    },
+    "audit-1942": {
+      "name": "audit-1942",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.888,
+      "log": "tmp/duema-target-10000/audit-1942.log",
+      "passed": 0,
+      "logSha256": "ea77d1bfa65163afcaeff2aa0869ab885122f6c3730d8f689a9c4df1981214cf"
+    },
+    "invariants-1942": {
+      "name": "invariants-1942",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "1942"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.001,
+      "log": "tmp/duema-target-10000/invariants-1942.log",
+      "passed": 0,
+      "logSha256": "2ccfbe547496f8b16f23cb3c9d6bd26c54f35042fa39b271a2081dd5acb1c241"
+    },
+    "related-online-1942": {
+      "name": "related-online-1942",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.722,
+      "log": "tmp/duema-target-10000/related-online-1942.log",
+      "passed": 5,
+      "logSha256": "6966a34d1bfe3dd56569c76c944d9ce4b381470784f760f8bc9f70c15e51f98c"
+    }
+  },
+  "totalTestsPassed": 222,
+  "manifest": "tools/support-phase-1942.json",
+  "supported": 10091,
+  "pending": 1758,
+  "engineVersion": "0.602.466",
+  "held": [
+    {
+      "id": "dm24rp3-002",
+      "name": "爆藍月 スケルハンター",
+      "status": "未実装保留・加算なし",
+      "reason": "公式全文/4再録画像/QA47904確認。ターン開始以外に相手クリーチャーをアンタップさせない常在効果が必要。現canUntap(c)は状態sを受けず全効果・コスト・ハイパーエナジー等の呼出経路を網羅できない。古い個体フラグで代用すると発生源の能力無視や除去、ターン開始の例外を誤るため部分登録しない。ハイパーエナジー/W2/任意2ドロー/出たターン攻撃禁止のみで対応済みにはしない。",
+      "research": "tmp/duema-target-10000/research-dm23ex1-025.json"
+    }
+  ],
+  "nextCandidates": [
+    "dm14-014",
+    "dmrp04s-006",
+    "dm28-006",
+    "dmrp13-013",
+    "dmex19-054"
+  ],
+  "verificationScope": "Complete3card abilitysets, all6officialexactprintimages/basicstats/reprints/restrictions. Jackie JustDiver/W2 CIPchoose mandatoryownDiscard1thenDraw2 (emptyhandstillDraw2) ORmandatoryenemyELEMENT<=4destroy, own/fivecostnegative. ATTACKprivateTOP3 OutrageMekraidinfinity accepts20costCreature, optionaldecline/exactremainderbottomorder; Twinpact eligibilityperFACE rejectsnonOutrageSpell, infinitytaskstoredasstring andencryptedrestore. Heaven actualAngelCommandEvolution/T3 CIPsimultaneousALLnonLIGHTCreaturesbothsidesOWNERfaceupshields includingevolutionlayers, multicolorLightunchanged. ANYturnEND faceupcontainingSHIELDGROUPS acrossbothplayers9negative10win, downrootwithfaceupunderqualifiesONCE andtwofaceupcardsingroupcountONCE; ignoredsourcecannotwin. Bummer privateTOP4 revealsupto2TWINPACTcards, remainderchosenBOTTOMorder. DynamicownTwinCreatureMLBauraonly, sourceignored/leavesremovesfuturegrant, oldandnewentrants; literal44202 SchoolTwinactualCIP simultaneouslydestroysBummerandSELF, lastknownaura queuesMLB despiteBummergone, exactphysicalgrave spellcast/ZombieCarnivalrecovery. Twoaura sources stillsingleMLB, actualHand/Mana/Grave removals alluseexactphysicalinstance withencryptedpendingrestore/UIDconservation. Sharedhelper changes narrow infinitycomparison andfiniteAIscore, faceupSweepflag, faceupGROUPcondition andTwinpactaurafilter. RequiredfiniteRaid/doubleRaid/MLB/shieldmovement/aura regressions andonline5 passed; fullsuite notrerun.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-1942",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1942-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.98,
+      "log": "tmp/duema-target-10000/focused-1942.log",
+      "reason": "Corrected Jackie's new Target spec to include native element:true at tasklevel (filteralone retainsCreature-only targetgateway). Corrected fixture fieldIDtoactualcost4, OutrageTwinspellhasNORACEandmustnotqualify, actualSchoolSelectop name andgraveZombieCarnival canrecoveritsownphysicalcard intoHAND. AddedactualNaturalTrap forMana removal andpriorgraveHedrian forHANDcast. All41finalfocusedpassed; noexistingcarddefinitionchanges."
+    },
+    {
+      "name": "focused-1942-final1",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1942-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.908,
+      "log": "tmp/duema-target-10000/focused-1942-final1.log",
+      "reason": "Corrected Jackie's new Target spec to include native element:true at tasklevel (filteralone retainsCreature-only targetgateway). Corrected fixture fieldIDtoactualcost4, OutrageTwinspellhasNORACEandmustnotqualify, actualSchoolSelectop name andgraveZombieCarnival canrecoveritsownphysicalcard intoHAND. AddedactualNaturalTrap forMana removal andpriorgraveHedrian forHANDcast. All41finalfocusedpassed; noexistingcarddefinitionchanges."
+    },
+    {
+      "name": "focused-1942-final2",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1942-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.41,
+      "log": "tmp/duema-target-10000/focused-1942-final2.log",
+      "reason": "Corrected Jackie's new Target spec to include native element:true at tasklevel (filteralone retainsCreature-only targetgateway). Corrected fixture fieldIDtoactualcost4, OutrageTwinspellhasNORACEandmustnotqualify, actualSchoolSelectop name andgraveZombieCarnival canrecoveritsownphysicalcard intoHAND. AddedactualNaturalTrap forMana removal andpriorgraveHedrian forHANDcast. All41finalfocusedpassed; noexistingcarddefinitionchanges."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
+}

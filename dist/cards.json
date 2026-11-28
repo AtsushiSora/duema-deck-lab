@@ -328523,19 +328523,197 @@
       ],
       "supportBatch": "phase-1941",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex1-025",
+      "name": "無弦皇 ジャッキー",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "マジック・アウトレイジMAX",
+      "text": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶自分の手札を１枚捨て、カードを２枚引く。\n▶相手のコスト４以下のエレメントを１つ選び、破壊する。\nこのクリーチャーが攻撃する時、アウトレイジ・メクレイド∞する。（アウトレイジ・メクレイド∞：自分の山札の上から３枚を見る。その中から、アウトレイジを１枚、コストを支払わずに使ってもよい。残りを好きな順序で山札の下に置く）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex1-025",
+      "limit": 4,
+      "justDiver": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "手札を1枚捨て、2枚引く",
+              "defs": [
+                {
+                  "op": "Discard",
+                  "owner": "self",
+                  "n": 1
+                },
+                {
+                  "op": "Draw",
+                  "n": 2
+                }
+              ]
+            },
+            {
+              "label": "相手のコスト4以下のエレメントを破壊",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "filter": {
+                    "element": true,
+                    "max": 4
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Raid767",
+          "race": "アウトレイジ",
+          "max": "∞"
+        }
+      ],
+      "supportBatch": "phase-1942",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex1-023",
+      "name": "白騎士の聖霊王 ℵHEAVEN",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 15000,
+      "race": "エンジェル・コマンド",
+      "text": "進化：エンジェル・コマンド１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時、光ではないクリーチャーをすべて、表向きにシールド化する。\n各ターンの終わりに、表向きのカードを含むシールドが10以上あれば、自分はゲームに勝つ。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-023",
+      "limit": 4,
+      "evolution": {
+        "race": "エンジェル・コマンド"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "shields",
+          "toOwnerShields": true,
+          "faceUp": true,
+          "g1660CreatureOnly": true,
+          "filter": {
+            "creature": true,
+            "notColor": "光"
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1942FaceUpShields": 10
+          },
+          "defs": [
+            {
+              "op": "Win871",
+              "reason": "表向きのカードを含むシールドが10以上"
+            }
+          ]
+        }
+      ],
+      "g565OpponentEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1942FaceUpShields": 10
+          },
+          "defs": [
+            {
+              "op": "Win871",
+              "reason": "表向きのカードを含むシールドが10以上"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1942",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp4-002",
+      "name": "暴徒-da-bummer",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "マジック・ドラゴン",
+      "text": "このクリーチャーが出た時、自分の山札の上から４枚を見る。その中からツインパクトカードを２枚まで、相手に見せてから手札に加える。残りを好きな順序で山札の下に置く。\n自分のツインパクト・クリーチャーすべてに「メガ・ラスト・バースト」を与える。（「メガ・ラスト・バースト」を持つクリーチャーが離れて、手札、マナゾーン、または墓地に置かれた時、そのカードの呪文側をコストを支払わずに唱えてもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-002",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "g841DeckPeek": true,
+          "g791OrderRest": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": 2,
+              "to": "hand",
+              "optional": true,
+              "filter": {
+                "twin": true
+              },
+              "reveal": true
+            }
+          ]
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "g1942Twin": true
+          },
+          "grants": {
+            "megaLastBurst": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1942",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1941,
-    "checkedAt": "2026-11-28T11:25:14.558Z",
-    "baseCount": 10083,
-    "newEffectCards": 5,
+    "phase": 1942,
+    "checkedAt": "2026-11-28T11:39:45.481Z",
+    "baseCount": 10088,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10088,
+    "totalCount": 10091,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39683/",
-      "https://dm.takaratomy.co.jp/rule/qa/46616/"
+      "https://dm.takaratomy.co.jp/rule/qa/44202/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -360170,6 +360348,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45593/",
           "https://dm.takaratomy.co.jp/rule/qa/45908/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1941,
+        "checkedAt": "2026-11-28T11:25:14.558Z",
+        "baseCount": 10083,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10088,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39683/",
+          "https://dm.takaratomy.co.jp/rule/qa/46616/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

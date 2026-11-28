@@ -1,0 +1,689 @@
+{
+  "phase": 1942,
+  "checkedAt": "2026-11-28T11:39:45.481Z",
+  "baseline": "975ec963b3314ba440afe098eecbde9ad303608c",
+  "baseCount": 10088,
+  "target": 10855,
+  "description": "Complete infinity Outrage Mekraid, both-player face-up shield group victory and Twinpact Mega Last Burst aura. Narrow native helpers retain old IDs and formats.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/44202/"
+  ],
+  "cards": [
+    {
+      "id": "dm23ex1-025",
+      "name": "無弦皇 ジャッキー",
+      "canonicalId": "dm23ex1-025",
+      "printId": "dm23ex1-025",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex1-025",
+      "faces": [
+        {
+          "name": "無弦皇 ジャッキー",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶自分の手札を１枚捨て、カードを２枚引く。\n▶相手のコスト４以下のエレメントを１つ選び、破壊する。\nこのクリーチャーが攻撃する時、アウトレイジ・メクレイド∞する。（アウトレイジ・メクレイド∞：自分の山札の上から３枚を見る。その中から、アウトレイジを１枚、コストを支払わずに使ってもよい。残りを好きな順序で山札の下に置く）",
+          "race": "マジック・アウトレイジMAX",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "justDiver": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "手札を1枚捨て、2枚引く",
+                "defs": [
+                  {
+                    "op": "Discard",
+                    "owner": "self",
+                    "n": 1
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 2
+                  }
+                ]
+              },
+              {
+                "label": "相手のコスト4以下のエレメントを破壊",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "element": true,
+                    "to": "grave",
+                    "filter": {
+                      "element": true,
+                      "max": 4
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Raid767",
+            "race": "アウトレイジ",
+            "max": "∞"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex1-025.jpg",
+      "imageSha256": "44589edf841f30dc0500f210861c3cf568fd351e68ab82c950a0cee9280d4218",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex1-025-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm23ex1-025"
+        ],
+        "allSearchIds": [
+          "dm23ex1-043",
+          "dm22ex1-065",
+          "dmbd17-001",
+          "promoy12-064",
+          "dm23ex1-025",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmr10-v02",
+          "dmex16-007"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T11:39:45.481Z",
+        "sha256": "c0e383c52138207949435dfb9feec0560f4d1f6fb876b1019957b5739213084b",
+        "facesMatched": true,
+        "imageSha256": "44589edf841f30dc0500f210861c3cf568fd351e68ab82c950a0cee9280d4218"
+      }
+    },
+    {
+      "id": "dm22ex1-023",
+      "name": "白騎士の聖霊王 ℵHEAVEN",
+      "canonicalId": "dm22ex1-023",
+      "printId": "dm22ex1-023",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-023",
+      "faces": [
+        {
+          "name": "白騎士の聖霊王 ℵHEAVEN",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化：エンジェル・コマンド１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時、光ではないクリーチャーをすべて、表向きにシールド化する。\n各ターンの終わりに、表向きのカードを含むシールドが10以上あれば、自分はゲームに勝つ。",
+          "race": "エンジェル・コマンド",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "エンジェル・コマンド"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Sweep",
+            "both": true,
+            "to": "shields",
+            "toOwnerShields": true,
+            "faceUp": true,
+            "g1660CreatureOnly": true,
+            "filter": {
+              "creature": true,
+              "notColor": "光"
+            }
+          }
+        ],
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1942FaceUpShields": 10
+            },
+            "defs": [
+              {
+                "op": "Win871",
+                "reason": "表向きのカードを含むシールドが10以上"
+              }
+            ]
+          }
+        ],
+        "g565OpponentEnd": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1942FaceUpShields": 10
+            },
+            "defs": [
+              {
+                "op": "Win871",
+                "reason": "表向きのカードを含むシールドが10以上"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex1-023.jpg",
+      "imageSha256": "ae64c1e3f2b4703109549aa0aa001108c5235883d78923dee0bfa4c7690b6e0d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm22ex1-023-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm22ex1-023",
+          "dm24ex2-025"
+        ],
+        "allSearchIds": [
+          "dm33-s01",
+          "dm22ex1-023",
+          "dm24ex2-025",
+          "dmex15-b004",
+          "dmx10-035",
+          "dm32-071",
+          "dm32-071HC",
+          "dm35-s01"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T11:39:45.481Z",
+        "sha256": "bb20d4a3ded0f79541ccf462bf2f26e8a37f0bf219c0fcb57e87ede80948e2f2",
+        "facesMatched": true,
+        "imageSha256": "ae64c1e3f2b4703109549aa0aa001108c5235883d78923dee0bfa4c7690b6e0d"
+      }
+    },
+    {
+      "id": "dm23rp4-002",
+      "name": "暴徒-da-bummer",
+      "canonicalId": "dm23rp4-002",
+      "printId": "dm23rp4-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-002",
+      "faces": [
+        {
+          "name": "暴徒-da-bummer",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "このクリーチャーが出た時、自分の山札の上から４枚を見る。その中からツインパクトカードを２枚まで、相手に見せてから手札に加える。残りを好きな順序で山札の下に置く。\n自分のツインパクト・クリーチャーすべてに「メガ・ラスト・バースト」を与える。（「メガ・ラスト・バースト」を持つクリーチャーが離れて、手札、マナゾーン、または墓地に置かれた時、そのカードの呪文側をコストを支払わずに唱えてもよい）",
+          "race": "マジック・ドラゴン",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 4,
+            "g841DeckPeek": true,
+            "g791OrderRest": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": 2,
+                "to": "hand",
+                "optional": true,
+                "filter": {
+                  "twin": true
+                },
+                "reveal": true
+              }
+            ]
+          }
+        ],
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "g1942Twin": true
+            },
+            "grants": {
+              "megaLastBurst": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-002.jpg",
+      "imageSha256": "1cb5576f5e44a747860db9b0b0f2952fe224e2ec48c48db86ee9161c26316253",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm23rp4-002",
+          "dm23rp4x-002",
+          "dm23rp4x-002X"
+        ],
+        "allSearchIds": [
+          "dm23rp4x-002",
+          "dm23rp4x-002X",
+          "dm23rp4-002",
+          "dm24rp4-057"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T11:39:45.481Z",
+        "sha256": "8c9b4bb985ff54d789f99b480cde4b9edb07e18e083001c3730c2686c17f76ce",
+        "facesMatched": true,
+        "imageSha256": "1cb5576f5e44a747860db9b0b0f2952fe224e2ec48c48db86ee9161c26316253"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm24ex2-025",
+      "name": "白騎士の聖霊王 ℵHEAVEN",
+      "canonicalId": "dm22ex1-023",
+      "printId": "dm24ex2-025",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-025",
+      "faces": [
+        {
+          "name": "白騎士の聖霊王 ℵHEAVEN",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化：エンジェル・コマンド・クリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時、光ではないクリーチャーをすべて、表向きにシールド化する。\n各ターンの終わりに、表向きのカードを含むシールドが10以上あれば、自分はゲームに勝つ。",
+          "race": "エンジェル・コマンド",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "エンジェル・コマンド"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Sweep",
+            "both": true,
+            "to": "shields",
+            "toOwnerShields": true,
+            "faceUp": true,
+            "g1660CreatureOnly": true,
+            "filter": {
+              "creature": true,
+              "notColor": "光"
+            }
+          }
+        ],
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1942FaceUpShields": 10
+            },
+            "defs": [
+              {
+                "op": "Win871",
+                "reason": "表向きのカードを含むシールドが10以上"
+              }
+            ]
+          }
+        ],
+        "g565OpponentEnd": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1942FaceUpShields": 10
+            },
+            "defs": [
+              {
+                "op": "Win871",
+                "reason": "表向きのカードを含むシールドが10以上"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex2-025.jpg",
+      "imageSha256": "6010f9237dfa426efec2feb73c53d08ea493e2df26beb3a4201ebfba5bd16007",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex2-025-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm22ex1-023",
+          "dm24ex2-025"
+        ],
+        "allSearchIds": [
+          "dm33-s01",
+          "dm22ex1-023",
+          "dm24ex2-025",
+          "dmex15-b004",
+          "dmx10-035",
+          "dm32-071",
+          "dm32-071HC",
+          "dm35-s01"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T11:39:45.481Z",
+        "sha256": "75fb1912a312befacbd7d8f825e5691d656eeb7773eaf996ec6dc7ee1c07d6e8",
+        "facesMatched": true,
+        "imageSha256": "6010f9237dfa426efec2feb73c53d08ea493e2df26beb3a4201ebfba5bd16007"
+      }
+    },
+    {
+      "id": "dm23rp4x-002",
+      "name": "暴徒-da-bummer",
+      "canonicalId": "dm23rp4-002",
+      "printId": "dm23rp4x-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-002",
+      "faces": [
+        {
+          "name": "暴徒-da-bummer",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "このクリーチャーが出た時、自分の山札の上から４枚を見る。その中からツインパクトカードを２枚まで、相手に見せてから手札に加える。残りを好きな順序で山札の下に置く。\n自分のツインパクト・クリーチャーすべてに「メガ・ラスト・バースト」を与える。（「メガ・ラスト・バースト」を持つクリーチャーが離れて、手札、マナゾーン、または墓地に置かれた時、そのカードの呪文側をコストを支払わずに唱えてもよい）",
+          "race": "マジック・ドラゴン",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 4,
+            "g841DeckPeek": true,
+            "g791OrderRest": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": 2,
+                "to": "hand",
+                "optional": true,
+                "filter": {
+                  "twin": true
+                },
+                "reveal": true
+              }
+            ]
+          }
+        ],
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "g1942Twin": true
+            },
+            "grants": {
+              "megaLastBurst": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-002.jpg",
+      "imageSha256": "e95f9a982a7a4f996f02f81a41c7147bc9b7abfa6876efcb1a8a115602e78d7f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm23rp4-002",
+          "dm23rp4x-002",
+          "dm23rp4x-002X"
+        ],
+        "allSearchIds": [
+          "dm23rp4x-002",
+          "dm23rp4x-002X",
+          "dm23rp4-002",
+          "dm24rp4-057"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T11:39:45.481Z",
+        "sha256": "681aaf45734330b31035a7b4db69355cc29ca98ea6c87745d19e03257c6141e9",
+        "facesMatched": true,
+        "imageSha256": "e95f9a982a7a4f996f02f81a41c7147bc9b7abfa6876efcb1a8a115602e78d7f"
+      }
+    },
+    {
+      "id": "dm23rp4x-002X",
+      "name": "暴徒-da-bummer",
+      "canonicalId": "dm23rp4-002",
+      "printId": "dm23rp4x-002X",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-002X",
+      "faces": [
+        {
+          "name": "暴徒-da-bummer",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "このクリーチャーが出た時、自分の山札の上から４枚を見る。その中からツインパクトカードを２枚まで、相手に見せてから手札に加える。残りを好きな順序で山札の下に置く。\n自分のツインパクト・クリーチャーすべてに「メガ・ラスト・バースト」を与える。（「メガ・ラスト・バースト」を持つクリーチャーが離れて、手札、マナゾーン、または墓地に置かれた時、そのカードの呪文側をコストを支払わずに唱えてもよい）",
+          "race": "マジック・ドラゴン",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 4,
+            "g841DeckPeek": true,
+            "g791OrderRest": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": 2,
+                "to": "hand",
+                "optional": true,
+                "filter": {
+                  "twin": true
+                },
+                "reveal": true
+              }
+            ]
+          }
+        ],
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "g1942Twin": true
+            },
+            "grants": {
+              "megaLastBurst": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-002X.jpg",
+      "imageSha256": "98d7a26f4e330d36e01110bfe661eda90415dca71a14cd195eb6006ed211182f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-002X-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm23rp4-002",
+          "dm23rp4x-002",
+          "dm23rp4x-002X"
+        ],
+        "allSearchIds": [
+          "dm23rp4x-002",
+          "dm23rp4x-002X",
+          "dm23rp4-002",
+          "dm24rp4-057"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T11:39:45.481Z",
+        "sha256": "14dbcbd20ff3182872d53d99d830c7fbda82482657233b3ee1fa5a62b420c6af",
+        "facesMatched": true,
+        "imageSha256": "98d7a26f4e330d36e01110bfe661eda90415dca71a14cd195eb6006ed211182f"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44202/",
+      "sha256": "f614c64d621b8858c6200a33a1e47c272a610719f961c07cb8747027cde7d39b",
+      "checkedAt": "2026-11-28T11:39:45.481Z",
+      "reproduced": true,
+      "tests": "tests/standard1942-effects.test.mjs",
+      "reproduction": "tests/standard1942-effects.test.mjs literal44202 actualdm22ex1-081SchoolTwinCIPselectsBummerandSELFsimultaneously, bothgrave then exactg21Megaeligible afterBummergone. EncryptedrestoreatsecondSchoolchoiceandMLB; castZombieCarnivalfromgrave, chooseHedrianrecoverSchoolphysicalinstancehand. Bothseats.",
+      "result": "tests/standard1942-effects.test.mjs literal44202 actualdm22ex1-081SchoolTwinCIPselectsBummerandSELFsimultaneously, bothgrave then exactg21Megaeligible afterBummergone. EncryptedrestoreatsecondSchoolchoiceandMLB; castZombieCarnivalfromgrave, chooseHedrianrecoverSchoolphysicalinstancehand. Bothseats."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm24rp3-002",
+      "name": "爆藍月 スケルハンター",
+      "status": "未実装保留・加算なし",
+      "reason": "公式全文/4再録画像/QA47904確認。ターン開始以外に相手クリーチャーをアンタップさせない常在効果が必要。現canUntap(c)は状態sを受けず全効果・コスト・ハイパーエナジー等の呼出経路を網羅できない。古い個体フラグで代用すると発生源の能力無視や除去、ターン開始の例外を誤るため部分登録しない。ハイパーエナジー/W2/任意2ドロー/出たターン攻撃禁止のみで対応済みにはしない。",
+      "research": "tmp/duema-target-10000/research-dm23ex1-025.json"
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T11:39:45.481Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm23ex1-025": 4,
+      "dm22ex1-023": 4,
+      "dm23rp4-002": 4,
+      "dm24ex2-025": 4,
+      "dm23rp4x-002": 4,
+      "dm23rp4x-002X": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm23ex1-025",
+      "searchSha256": "6c932a82274475ca9eab7204bb6706167bf34c4bac5e41d4937e20a028eb33de",
+      "totalResults": 10,
+      "allSearchIds": [
+        "dm23ex1-043",
+        "dm22ex1-065",
+        "dmbd17-001",
+        "promoy12-064",
+        "dm23ex1-025",
+        "dmr10-SECV2A",
+        "dmr10-SECV2B",
+        "dmr10-SECV2C",
+        "dmr10-v02",
+        "dmex16-007"
+      ],
+      "exactPrints": [
+        "dm23ex1-025"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm22ex1-023",
+      "searchSha256": "cb3b2945c80b5fa96a2946d9e52ab7f9ae9a42be3abee16c24f3609d26d6578a",
+      "totalResults": 8,
+      "allSearchIds": [
+        "dm33-s01",
+        "dm22ex1-023",
+        "dm24ex2-025",
+        "dmex15-b004",
+        "dmx10-035",
+        "dm32-071",
+        "dm32-071HC",
+        "dm35-s01"
+      ],
+      "exactPrints": [
+        "dm22ex1-023",
+        "dm24ex2-025"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm23rp4-002",
+      "searchSha256": "39f0f537533009576157c4ebbc15bdf738f4c22754d6b957eefc7439bb8b3617",
+      "totalResults": 4,
+      "allSearchIds": [
+        "dm23rp4x-002",
+        "dm23rp4x-002X",
+        "dm23rp4-002",
+        "dm24rp4-057"
+      ],
+      "exactPrints": [
+        "dm23rp4-002",
+        "dm23rp4x-002",
+        "dm23rp4x-002X"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Complete3card abilitysets, all6officialexactprintimages/basicstats/reprints/restrictions. Jackie JustDiver/W2 CIPchoose mandatoryownDiscard1thenDraw2 (emptyhandstillDraw2) ORmandatoryenemyELEMENT<=4destroy, own/fivecostnegative. ATTACKprivateTOP3 OutrageMekraidinfinity accepts20costCreature, optionaldecline/exactremainderbottomorder; Twinpact eligibilityperFACE rejectsnonOutrageSpell, infinitytaskstoredasstring andencryptedrestore. Heaven actualAngelCommandEvolution/T3 CIPsimultaneousALLnonLIGHTCreaturesbothsidesOWNERfaceupshields includingevolutionlayers, multicolorLightunchanged. ANYturnEND faceupcontainingSHIELDGROUPS acrossbothplayers9negative10win, downrootwithfaceupunderqualifiesONCE andtwofaceupcardsingroupcountONCE; ignoredsourcecannotwin. Bummer privateTOP4 revealsupto2TWINPACTcards, remainderchosenBOTTOMorder. DynamicownTwinCreatureMLBauraonly, sourceignored/leavesremovesfuturegrant, oldandnewentrants; literal44202 SchoolTwinactualCIP simultaneouslydestroysBummerandSELF, lastknownaura queuesMLB despiteBummergone, exactphysicalgrave spellcast/ZombieCarnivalrecovery. Twoaura sources stillsingleMLB, actualHand/Mana/Grave removals alluseexactphysicalinstance withencryptedpendingrestore/UIDconservation. Sharedhelper changes narrow infinitycomparison andfiniteAIscore, faceupSweepflag, faceupGROUPcondition andTwinpactaurafilter. RequiredfiniteRaid/doubleRaid/MLB/shieldmovement/aura regressions andonline5 passed; fullsuite notrerun.",
+    "resolvedAttempts": "Corrected Jackie's new Target spec to include native element:true at tasklevel (filteralone retainsCreature-only targetgateway). Corrected fixture fieldIDtoactualcost4, OutrageTwinspellhasNORACEandmustnotqualify, actualSchoolSelectop name andgraveZombieCarnival canrecoveritsownphysicalcard intoHAND. AddedactualNaturalTrap forMana removal andpriorgraveHedrian forHANDcast. All41finalfocusedpassed; noexistingcarddefinitionchanges.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/44202/",
+        "reproduction": "tests/standard1942-effects.test.mjs literal44202 actualdm22ex1-081SchoolTwinCIPselectsBummerandSELFsimultaneously, bothgrave then exactg21Megaeligible afterBummergone. EncryptedrestoreatsecondSchoolchoiceandMLB; castZombieCarnivalfromgrave, chooseHedrianrecoverSchoolphysicalinstancehand. Bothseats.",
+        "reproduced": true
+      }
+    ],
+    "held": [
+      {
+        "id": "dm24rp3-002",
+        "name": "爆藍月 スケルハンター",
+        "status": "未実装保留・加算なし",
+        "reason": "公式全文/4再録画像/QA47904確認。ターン開始以外に相手クリーチャーをアンタップさせない常在効果が必要。現canUntap(c)は状態sを受けず全効果・コスト・ハイパーエナジー等の呼出経路を網羅できない。古い個体フラグで代用すると発生源の能力無視や除去、ターン開始の例外を誤るため部分登録しない。ハイパーエナジー/W2/任意2ドロー/出たターン攻撃禁止のみで対応済みにはしない。",
+        "research": "tmp/duema-target-10000/research-dm23ex1-025.json"
+      }
+    ],
+    "nextCandidates": [
+      "dm14-014",
+      "dmrp04s-006",
+      "dm28-006",
+      "dmrp13-013",
+      "dmex19-054"
+    ]
+  }
+}
