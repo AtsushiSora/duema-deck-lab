@@ -50743,5 +50743,593 @@
       ],
       "g1950PowerDestroyAtLeast": 12000
     }
+  },
+  "dm26rp3-057": {
+    "phase": 1951,
+    "faces": [
+      {
+        "name": "クリスタの輝影",
+        "typeText": "タマシード",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "ササゲール２（自分のディスペクター・クリーチャーの召喚コストを２少なくしてもよい。そうしたら、このエレメントを破壊する。ただしコストは０以下にならない）",
+        "race": "メタリカ/ディスタス",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "シディアン・ニーラム",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n相手のクリーチャーを１体選び、シールド化する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "sasage": 2,
+      "spellFace": {
+        "name": "シディアン・ニーラム",
+        "type": "spell",
+        "cost": 4,
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "shields",
+            "toOwnerShields": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm23rp4-007": {
+    "phase": 1951,
+    "faces": [
+      {
+        "name": "芸魔獅子 レオジンロ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "革命チェンジ：マジック\nこのクリーチャーが出た時、いずれかのプレイヤーの墓地からカードを３枚選び、そのプレイヤーはそれらを好きな順序で山札の下に置く。その後、コスト３以下の相手のエレメントを１つ選び、破壊する。\nメガ・ラスト・バースト",
+        "race": "マジック・モンスター/ゲーム・コマンド",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "♪限りなく 透明に近い このワタシ",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもされず、相手の呪文によって選ばれない。",
+        "race": "マジック・ソング",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "race": "マジック"
+      },
+      "megaLastBurst": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GravePick598",
+          "mode": "bottom",
+          "n": 3,
+          "selected": [],
+          "g1828OwnerOrder": true,
+          "g1951RequiredPlayer": true
+        },
+        {
+          "op": "Target",
+          "element": true,
+          "to": "grave",
+          "filter": {
+            "element": true,
+            "max": 3
+          }
+        }
+      ],
+      "spellFace": {
+        "name": "♪限りなく 透明に近い このワタシ",
+        "type": "spell",
+        "cost": 2,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "マジック・ソング",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g521UntilStart": true,
+            "grant": {
+              "unblockable": true,
+              "cannotBeAttacked": true,
+              "spellUntargetable": true
+            },
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm23rp4x-007": {
+    "phase": 1951,
+    "faces": [
+      {
+        "name": "芸魔獅子 レオジンロ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "革命チェンジ：マジック\nこのクリーチャーが出た時、いずれかのプレイヤーの墓地からカードを３枚選び、そのプレイヤーはそれらを好きな順序で山札の下に置く。その後、コスト３以下の相手のエレメントを１つ選び、破壊する。\nメガ・ラスト・バースト",
+        "race": "マジック・モンスター/ゲーム・コマンド",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "♪限りなく 透明に近い このワタシ",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもされず、相手の呪文によって選ばれない。",
+        "race": "マジック・ソング",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "race": "マジック"
+      },
+      "megaLastBurst": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GravePick598",
+          "mode": "bottom",
+          "n": 3,
+          "selected": [],
+          "g1828OwnerOrder": true,
+          "g1951RequiredPlayer": true
+        },
+        {
+          "op": "Target",
+          "element": true,
+          "to": "grave",
+          "filter": {
+            "element": true,
+            "max": 3
+          }
+        }
+      ],
+      "spellFace": {
+        "name": "♪限りなく 透明に近い このワタシ",
+        "type": "spell",
+        "cost": 2,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "マジック・ソング",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g521UntilStart": true,
+            "grant": {
+              "unblockable": true,
+              "cannotBeAttacked": true,
+              "spellUntargetable": true
+            },
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm23rp4x-007X": {
+    "phase": 1951,
+    "faces": [
+      {
+        "name": "芸魔獅子 レオジンロ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "革命チェンジ：マジック\nこのクリーチャーが出た時、いずれかのプレイヤーの墓地からカードを３枚選び、そのプレイヤーはそれらを好きな順序で山札の下に置く。その後、コスト３以下の相手のエレメントを１つ選び、破壊する。\nメガ・ラスト・バースト",
+        "race": "マジック・モンスター/ゲーム・コマンド",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "♪限りなく 透明に近い このワタシ",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもされず、相手の呪文によって選ばれない。",
+        "race": "マジック・ソング",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "race": "マジック"
+      },
+      "megaLastBurst": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GravePick598",
+          "mode": "bottom",
+          "n": 3,
+          "selected": [],
+          "g1828OwnerOrder": true,
+          "g1951RequiredPlayer": true
+        },
+        {
+          "op": "Target",
+          "element": true,
+          "to": "grave",
+          "filter": {
+            "element": true,
+            "max": 3
+          }
+        }
+      ],
+      "spellFace": {
+        "name": "♪限りなく 透明に近い このワタシ",
+        "type": "spell",
+        "cost": 2,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "マジック・ソング",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g521UntilStart": true,
+            "grant": {
+              "unblockable": true,
+              "cannotBeAttacked": true,
+              "spellUntargetable": true
+            },
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmex15-b023": {
+    "phase": 1951,
+    "faces": [
+      {
+        "name": "黒神龍アマデウス",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "T・ブレイカー\n自分のマナゾーンまたは墓地に、同じ名前を持つカードが２枚以上あれば、このクリーチャーを破壊する。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "15000",
+        "missingFields": []
+      },
+      {
+        "name": "「ぼくだって！決闘者なんだ」",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー\n自分の山札の上から１枚目をマナゾーンに置く。その後、それと同じコストを持つ他のカードが自分のマナゾーンになければ、自分の山札の上から１枚目をマナゾーンに置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g1943DuplicateZones": true,
+      "spellFace": {
+        "name": "「ぼくだって！決闘者なんだ」",
+        "type": "spell",
+        "cost": 4,
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "RampCheck411",
+            "kind": "uniqueCost1951"
+          }
+        ]
+      }
+    }
+  },
+  "dm24ex1-081": {
+    "phase": 1951,
+    "faces": [
+      {
+        "name": "完璧妖精オチャッピィX",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "スノーフェアリー・フレンド・バースト（このクリーチャーが出た時、自分の他のスノーフェアリー・クリーチャーを１体タップしてもよい。そうしたら、このクリーチャーの呪文側を、バトルゾーンに置いたままコストを支払わずに唱える）",
+        "race": "スノーフェアリー",
+        "powerText": "3000",
+        "missingFields": []
+      },
+      {
+        "name": "「ちょこっトラップ！」",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置く。\nカードを１枚、自分の墓地からマナゾーンに置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FriendBurst1210",
+          "race": "スノーフェアリー"
+        }
+      ],
+      "spellFace": {
+        "name": "「ちょこっトラップ！」",
+        "type": "spell",
+        "cost": 5,
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true,
+            "filter": {
+              "creature": true,
+              "untapped": true
+            }
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "mana",
+            "n": 1,
+            "filter": {}
+          }
+        ]
+      }
+    }
+  },
+  "dm24ex4-PR055": {
+    "phase": 1951,
+    "faces": [
+      {
+        "name": "完璧妖精オチャッピィX",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "スノーフェアリー・フレンド・バースト（このクリーチャーが出た時、自分の他のスノーフェアリー・クリーチャーを１体タップしてもよい。そうしたら、このクリーチャーの呪文側を、バトルゾーンに置いたままコストを支払わずに唱える）",
+        "race": "スノーフェアリー",
+        "powerText": "3000",
+        "missingFields": []
+      },
+      {
+        "name": "「ちょこっトラップ！」",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置く。\nカードを１枚、自分の墓地からマナゾーンに置く。",
+        "race": "",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FriendBurst1210",
+          "race": "スノーフェアリー"
+        }
+      ],
+      "spellFace": {
+        "name": "「ちょこっトラップ！」",
+        "type": "spell",
+        "cost": 5,
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true,
+            "filter": {
+              "creature": true,
+              "untapped": true
+            }
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "mana",
+            "n": 1,
+            "filter": {}
+          }
+        ]
+      }
+    }
+  },
+  "dm24ex4-095": {
+    "phase": 1951,
+    "faces": [
+      {
+        "name": "完璧妖精オチャッピィX",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "スノーフェアリー・フレンド・バースト（このクリーチャーが出た時、自分の他のスノーフェアリー・クリーチャーを１体タップしてもよい。そうしたら、このクリーチャーの呪文側を、バトルゾーンに置いたままコストを支払わずに唱える）",
+        "race": "スノーフェアリー",
+        "powerText": "3000",
+        "missingFields": []
+      },
+      {
+        "name": "「ちょこっトラップ！」",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置く。\nカードを１枚、自分の墓地からマナゾーンに置く。",
+        "race": "",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FriendBurst1210",
+          "race": "スノーフェアリー"
+        }
+      ],
+      "spellFace": {
+        "name": "「ちょこっトラップ！」",
+        "type": "spell",
+        "cost": 5,
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true,
+            "filter": {
+              "creature": true,
+              "untapped": true
+            }
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "mana",
+            "n": 1,
+            "filter": {}
+          }
+        ]
+      }
+    }
   }
 }

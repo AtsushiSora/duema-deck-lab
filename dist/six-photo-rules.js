@@ -2991,7 +2991,13 @@ export function createSixPhotoRules(api){
   choice(s,t,'参照するツインパクトのコストを選ぶ',t.costs.map(n=>opt('コスト'+n,n,Number(n)||99)));
   break;
  }
- case'g34_RampCheck411':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}const c=api.zoneCard(s,t.p,y),creature=faces(c).some(f=>f.type==='creature'),hit=t.kind==='match'&&(t.filter.g583PrintedMinPower!==undefined?faces(c).some(f=>f.type==='creature'&&(f.power==='∞'||Number(f.power)>=t.filter.g583PrintedMinPower)):matches(s,t.p,y,t.filter)),costs=[...new Set(faces(c).map(cost))].map(n=>n===Infinity?'∞':n),to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');clear(y,to);if(to==='mana'&&t.tapped)y.tapped=true;api.addZone(s,t.p,to,y);if(api.deckWasShuffled1365(s,y)){api.deckCheck(s,t.p);break;}if(t.kind==='selfUnlessCreature'&&!creature)start(s,t,[{op:'SelfMana297'}]);else if(hit)start(s,t,[{op:'Ramp',n:1,...(t.tapped?{tapped:true}:{})}]);else if(t.kind==='costSweep')put(s,{...t,op:'g34_RampCost411',costs});api.deckCheck(s,t.p);break;}
+ case'g34_RampCheck411':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}const c=api.zoneCard(s,t.p,y),creature=faces(c).some(f=>f.type==='creature'),hit=t.kind==='match'&&(t.filter.g583PrintedMinPower!==undefined?faces(c).some(f=>f.type==='creature'&&(f.power==='∞'||Number(f.power)>=t.filter.g583PrintedMinPower)):matches(s,t.p,y,t.filter)),costs=[...new Set(faces(c).map(cost))].map(n=>n===Infinity?'∞':n),to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');clear(y,to);if(to==='mana'&&t.tapped)y.tapped=true;api.addZone(s,t.p,to,y);if(api.deckWasShuffled1365(s,y)){api.deckCheck(s,t.p);break;}if(t.kind==='selfUnlessCreature'&&!creature)start(s,t,[{op:'SelfMana297'}]);else if(hit)start(s,t,[{op:'Ramp',n:1,...(t.tapped?{tapped:true}:{})}]);else if(t.kind==='uniqueCost1951')put(s,{...t,op:'g34_UniqueManaCost1951',costs,target:y.uid});else if(t.kind==='costSweep')put(s,{...t,op:'g34_RampCost411',costs});api.deckCheck(s,t.p);break;}
+ case'g34_UniqueManaCost1951':{
+  if(t.costs.length>1){choice(s,t,'マナに置いたカードのどちらのコストを参照する？',t.costs.map(n=>opt('コスト'+n,n,5)));break;}
+  const n=t.costs[0]==='∞'?Infinity:t.costs[0];
+  if(!own.mana.some(y=>y.uid!==t.target&&!y.faceDown&&faces(api.zoneCard(s,t.p,y,'mana')).some(c=>cost(c)===n)))start(s,t,[{op:'Ramp',n:1}]);
+  break;
+ }
  case'g34_RampCost411':{if(t.costs.length===1){start(s,t,[{op:'Sweep',both:true,to:'mana',filter:{creature:true,...(t.costs[0]==='∞'?{}:{max:t.costs[0]})}}]);break;}choice(s,t,'マナに置いたツインパクトのどちらのコストを参照する？',t.costs.map(n=>{const cap=n==='∞'?Infinity:n,score=[t.p,1-t.p].reduce((sum,p)=>sum+creatures(s,p).filter(y=>!y.sealed&&cost(effective(y,s))<=cap).reduce((v,y)=>v+(p===t.p?-1:1)*(5+cost(effective(y,s))*2),0),0);return opt('コスト'+n,n,score);}));break;}
  case'g34_OnlyAttacker677':{
   const player=t.own?t.p:1-t.p;
@@ -7906,7 +7912,7 @@ export function createSixPhotoRules(api){
   if(t.owner===undefined){
    const options=[t.p,1-t.p].filter(p=>t.g1109RequiredShuffle||s.players[p].grave.length&&(!t.upTo||api.canMoveZone(s,p,'grave')))
     .map(p=>opt(p===t.p?'自分の墓地':'相手の墓地',p,gravePickPlayerScore598(s,t,p)));
-   if(options.length)choice(s,t,'山札に戻すカードを選ぶ墓地',t.mode==='destroy'||t.g1109RequiredShuffle?options:[...options,skip()]);
+   if(options.length)choice(s,t,'山札に戻すカードを選ぶ墓地',t.mode==='destroy'||t.g1109RequiredShuffle||t.g1951RequiredPlayer?options:[...options,skip()]);
    else if(t.mode==='destroy')finishGravePick598(s,{...t,selected:[]});
    break;
   }
@@ -9228,6 +9234,7 @@ export function createSixPhotoRules(api){
   else put(s,{...t,op:'g34_TopCostFace1892'});
   break;
  case'g34_TopCostFace1892':start(s,t,[{op:'Target',to:'mana',spell:true,filter:{belowCost:v}},...(t.ids?[{op:'RevealRelease514',ids:t.ids}]:[])]);break;
+ case'g34_UniqueManaCost1951':put(s,{...t,costs:[v]});break;
  case'g34_RampCost411':start(s,t,[{op:'Sweep',both:true,to:'mana',filter:{creature:true,...(v==='∞'?{}:{max:v})}}]);break;
  case'g34_AttackOtherMana409':if(v){const y=own.battle.find(y=>y.uid===v.uid&&(y.incarnation||0)===v.incarnation);if(y&&y!==attackHost408(s,t)){move(s,[{player:t.p,uid:y.uid,to:'mana'}]);start(s,t,[{op:'OpponentSelect',n:1,to:'mana'}]);}}break;
  case'g34_MarshalTouch558':{

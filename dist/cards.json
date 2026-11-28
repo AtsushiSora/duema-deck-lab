@@ -329540,18 +329540,224 @@
       "g1950PowerDestroyAtLeast": 12000,
       "supportBatch": "phase-1950",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp3-057",
+      "name": "クリスタの輝影 / シディアン・ニーラム",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 2,
+      "power": 0,
+      "race": "メタリカ/ディスタス",
+      "text": "ササゲール２（自分のディスペクター・クリーチャーの召喚コストを２少なくしてもよい。そうしたら、このエレメントを破壊する。ただしコストは０以下にならない）\n【呪文面】\nS・トリガー S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n相手のクリーチャーを１体選び、シールド化する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp3-057",
+      "limit": 4,
+      "sasage": 2,
+      "spellFace": {
+        "name": "シディアン・ニーラム",
+        "type": "spell",
+        "cost": 4,
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "shields",
+            "toOwnerShields": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1951",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp4-007",
+      "name": "芸魔獅子 レオジンロ / ♪限りなく 透明に近い このワタシ",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "マジック・モンスター/ゲーム・コマンド",
+      "text": "革命チェンジ：マジック\nこのクリーチャーが出た時、いずれかのプレイヤーの墓地からカードを３枚選び、そのプレイヤーはそれらを好きな順序で山札の下に置く。その後、コスト３以下の相手のエレメントを１つ選び、破壊する。\nメガ・ラスト・バースト\n【呪文面】\n自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもされず、相手の呪文によって選ばれない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-007",
+      "limit": 4,
+      "rev": {
+        "race": "マジック"
+      },
+      "megaLastBurst": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GravePick598",
+          "mode": "bottom",
+          "n": 3,
+          "selected": [],
+          "g1828OwnerOrder": true,
+          "g1951RequiredPlayer": true
+        },
+        {
+          "op": "Target",
+          "element": true,
+          "to": "grave",
+          "filter": {
+            "element": true,
+            "max": 3
+          }
+        }
+      ],
+      "spellFace": {
+        "name": "♪限りなく 透明に近い このワタシ",
+        "type": "spell",
+        "cost": 2,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "マジック・ソング",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g521UntilStart": true,
+            "grant": {
+              "unblockable": true,
+              "cannotBeAttacked": true,
+              "spellUntargetable": true
+            },
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-1951",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex15-b023",
+      "name": "黒神龍アマデウス /「ぼくだって！決闘者なんだ」",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 15000,
+      "race": "ドラゴン・ゾンビ",
+      "text": "T・ブレイカー\n自分のマナゾーンまたは墓地に、同じ名前を持つカードが２枚以上あれば、このクリーチャーを破壊する。\n【呪文面】\nS・トリガー S・トリガー\n自分の山札の上から１枚目をマナゾーンに置く。その後、それと同じコストを持つ他のカードが自分のマナゾーンになければ、自分の山札の上から１枚目をマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-b023",
+      "limit": 4,
+      "breaker": 3,
+      "g1943DuplicateZones": true,
+      "spellFace": {
+        "name": "「ぼくだって！決闘者なんだ」",
+        "type": "spell",
+        "cost": 4,
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "RampCheck411",
+            "kind": "uniqueCost1951"
+          }
+        ]
+      },
+      "supportBatch": "phase-1951",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex1-081",
+      "name": "完璧妖精オチャッピィX / 「ちょこっトラップ！」",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "スノーフェアリー",
+      "text": "スノーフェアリー・フレンド・バースト（このクリーチャーが出た時、自分の他のスノーフェアリー・クリーチャーを１体タップしてもよい。そうしたら、このクリーチャーの呪文側を、バトルゾーンに置いたままコストを支払わずに唱える）\n【呪文面】\nS・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置く。\nカードを１枚、自分の墓地からマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex1-081",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FriendBurst1210",
+          "race": "スノーフェアリー"
+        }
+      ],
+      "spellFace": {
+        "name": "「ちょこっトラップ！」",
+        "type": "spell",
+        "cost": 5,
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true,
+            "filter": {
+              "creature": true,
+              "untapped": true
+            }
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "mana",
+            "n": 1,
+            "filter": {}
+          }
+        ]
+      },
+      "supportBatch": "phase-1951",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1950,
-    "checkedAt": "2026-11-28T13:07:55.443Z",
-    "baseCount": 10115,
-    "newEffectCards": 3,
+    "phase": 1951,
+    "checkedAt": "2026-11-28T13:16:31.043Z",
+    "baseCount": 10118,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10118,
+    "totalCount": 10122,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/31755/"
+      "https://dm.takaratomy.co.jp/rule/qa/44199/",
+      "https://dm.takaratomy.co.jp/rule/qa/44198/",
+      "https://dm.takaratomy.co.jp/rule/qa/44200/",
+      "https://dm.takaratomy.co.jp/rule/qa/44201/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -361332,6 +361538,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/46530/",
           "https://dm.takaratomy.co.jp/rule/qa/46529/",
           "https://dm.takaratomy.co.jp/rule/qa/43059/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1950,
+        "checkedAt": "2026-11-28T13:07:55.443Z",
+        "baseCount": 10115,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10118,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/31755/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
