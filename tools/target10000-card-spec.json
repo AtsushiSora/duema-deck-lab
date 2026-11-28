@@ -56762,5 +56762,140 @@
         ]
       }
     }
+  },
+  "dmex18-020": {
+    "phase": 1978,
+    "faces": [
+      {
+        "name": "ルナ・デイブレイクΣ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "バトルゾーンにある、自分のカードが持つカードタイプ１つにつき、このクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。（カードタイプ：クリーチャー、フィールド、クロスギア、オーラ、Artifact、タマシードなど）\nこのクリーチャーが出た時または攻撃する時、カードを１枚引く。",
+        "race": "サイバー・ムーン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g1978TypeDiscount": true,
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ]
+    }
+  },
+  "dm36-020": {
+    "phase": 1978,
+    "faces": [
+      {
+        "name": "ルナ・ミステリーマンション",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、次のうちいずれかひとつを選んでもよい。\nシールドを要塞化している城を１枚選び、その城を持ち主の手札に戻す。\n自分のマナゾーンにある(M・ソウル)クリーチャーの数と同じまたはそれ以下のコストを持つカードをバトルゾーンから１枚選び、持ち主の手札に戻す。",
+        "race": "サイバー・ムーン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "要塞化している城を手札に戻す",
+                  "defs": [
+                    {
+                      "op": "MysteryCastle1978"
+                    }
+                  ]
+                },
+                {
+                  "label": "Mソウルの枚数以下のカードを手札に戻す",
+                  "defs": [
+                    {
+                      "op": "MysteryBattle1978"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex08-223": {
+    "phase": 1978,
+    "faces": [
+      {
+        "name": "ルナ・ミステリーマンション",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーがバトルゾーンに出た時、次のうちいずれか１つを選んでもよい。\n▶シールドを要塞化している城を１枚選び、その城を持ち主の手札に戻す。\n▶自分のマナゾーンにある(M・ソウル)クリーチャーの枚数以下のコストを持つカードをバトルゾーンから１枚選び、持ち主の手札に戻す。",
+        "race": "サイバー・ムーン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "要塞化している城を手札に戻す",
+                  "defs": [
+                    {
+                      "op": "MysteryCastle1978"
+                    }
+                  ]
+                },
+                {
+                  "label": "Mソウルの枚数以下のカードを手札に戻す",
+                  "defs": [
+                    {
+                      "op": "MysteryBattle1978"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

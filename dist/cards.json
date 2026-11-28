@@ -332746,19 +332746,100 @@
       },
       "supportBatch": "phase-1977",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-020",
+      "name": "ルナ・デイブレイクΣ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "サイバー・ムーン",
+      "text": "バトルゾーンにある、自分のカードが持つカードタイプ１つにつき、このクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。（カードタイプ：クリーチャー、フィールド、クロスギア、オーラ、Artifact、タマシードなど）\nこのクリーチャーが出た時または攻撃する時、カードを１枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-020",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g1978TypeDiscount": true,
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-1978",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm36-020",
+      "name": "ルナ・ミステリーマンション",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "サイバー・ムーン",
+      "text": "このクリーチャーをバトルゾーンに出した時、次のうちいずれかひとつを選んでもよい。\nシールドを要塞化している城を１枚選び、その城を持ち主の手札に戻す。\n自分のマナゾーンにある(M・ソウル)クリーチャーの数と同じまたはそれ以下のコストを持つカードをバトルゾーンから１枚選び、持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-020",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "要塞化している城を手札に戻す",
+                  "defs": [
+                    {
+                      "op": "MysteryCastle1978"
+                    }
+                  ]
+                },
+                {
+                  "label": "Mソウルの枚数以下のカードを手札に戻す",
+                  "defs": [
+                    {
+                      "op": "MysteryBattle1978"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1978",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1977,
-    "checkedAt": "2026-11-28T18:00:07.581Z",
-    "baseCount": 10205,
-    "newEffectCards": 3,
+    "phase": 1978,
+    "checkedAt": "2026-11-28T18:20:55.943Z",
+    "baseCount": 10208,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10208,
+    "totalCount": 10210,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40879/",
-      "https://dm.takaratomy.co.jp/rule/qa/43954/"
+      "https://dm.takaratomy.co.jp/rule/qa/40916/",
+      "https://dm.takaratomy.co.jp/rule/qa/40917/",
+      "https://dm.takaratomy.co.jp/rule/qa/40918/",
+      "https://dm.takaratomy.co.jp/rule/qa/40920/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -364970,6 +365051,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/31610/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1977,
+        "checkedAt": "2026-11-28T18:00:07.581Z",
+        "baseCount": 10205,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10208,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40879/",
+          "https://dm.takaratomy.co.jp/rule/qa/43954/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

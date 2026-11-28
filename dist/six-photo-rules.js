@@ -536,6 +536,29 @@ export function createSixPhotoRules(api){
   const p=t.fighterOwner??t.p,x=fightUnit240(s,p,t.fighter,t.g745FollowFighter);
   return x?{p,x}:null;
  }
+ // Count printed card types, not special types (rule204); buried twins keep both faces.
+ function battleTypeCount1978(s,p){
+  const types=new Set(),walk=(x,buried=false)=>{
+   if(x.sealed||x.faceDown||x.sealOf)return;
+   const c=api.zoneCard(s,p,x,'battle'),base=card(x.cardId);
+   const add=c=>{
+    if(c.ritual||c.startCard?.kind==='zeroryu'){types.add(x.startFlipped?'creature':c.ritual?'nebula':'ritual');return;}
+    if(c.startCard?.kind==='dokindam'&&!x.startFlipped){types.add('heartbeat');return;}
+    if(c.forbiddenCore){types.add('core');return;}
+    if(c.seedCreature||c.natureAce4||c.aceCivilization){types.add('seed');if(buried||api.isCreature(s,x))types.add('creature');return;}
+    types.add(c.dragheart&&c.type==='field'?'fortress':c.type);
+   };
+   if(buried)for(const f of faces(base))add(f);else add(c);
+   for(const y of x.under||[])walk(y,true);
+   for(const y of [...(x.godLinks||[]),...(x.psychicLinks||[])])walk(y,buried);
+  };
+  for(const x of s.players[p].battle)walk(x);
+  types.delete(undefined);return types.size;
+ }
+ function mysteryCastles1978(s){return s.players.flatMap((own,p)=>[
+  ...own.shields.flatMap(api.shieldCards),
+  ...(s.g1968CastleFalls||[]).filter(r=>r.p===p).flatMap(r=>(own.g34Holding||[]).filter(x=>x.uid===r.uid))
+ ].filter(x=>x.faceUp&&x.g1968Fortified&&card(x).type==='castle').map(x=>({p,x})));}
  function cardMoveRows579(s,t){
   const rows=new Map();
   const zones=t.zones||['battle'];
@@ -7121,6 +7144,12 @@ export function createSixPhotoRules(api){
  }
  case'g34_DrawAfterDiscard1689':api.draw(s,t.p,t.n+1);break;
  case'g34_SealAll1689':api.resolveForbiddenSeal(s,t.p);break;
+ case'g34_MysteryCastle1978':
+  choice(s,t,'手札に戻す要塞化している城を1枚選ぶ',mysteryCastles1978(s).map(({p,x})=>opt((p===t.p?'自分の':'相手の')+card(x).name,{p,uid:x.uid},p===t.p?-5:5,x.cardId)));break;
+ case'g34_MysteryBattle1978':{
+  const n=own.mana.filter(x=>!x.faceDown&&matches(s,t.p,x,{creature:true,g853Soul:'M'})).length;
+  put(s,{...t,op:'g34_BattleCardMove579',anyOwner:true,to:'hand',toOwnerHand:true,max:n,title:'コスト'+n+'以下のカードを1枚手札に戻す'});break;
+ }
  case'g34_FutureStart1977':{
   const x=own.extra.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
   if(x&&card(x).g1977ExtraStart&&api.canCast(s,t.p,card(x),'extra'))cast(s,t.p,x.uid,true,null,0,null,'extra','フューチャー・スパーク');
@@ -10061,6 +10090,10 @@ export function createSixPhotoRules(api){
   if(group)api.linkPsychic1355(s,t.p,host,...group);
   break;
  }
+ case'g34_MysteryCastle1978':if(v){
+  const row=mysteryCastles1978(s).find(r=>r.p===v.p&&r.x.uid===v.uid);
+  if(row){const x=api.removeShieldCard(s,row.p,v.uid)||api.remove(s.players[row.p].g34Holding||[],v.uid);if(x){clear(x,'hand');api.addZone(s,x.cardOwner??row.p,'hand',x);}}
+ }break;
  case'g34_BattleCardDestination580':api.moveBattleCard(s,t.p,t.target,v,{controller:t.controller});break;
  case'g34_BattleCardBounce578':
  case'g34_BattleCardMove579':if(v){
@@ -11085,7 +11118,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  conditionalDiscount261(s,p,c){return c.g261Discount&&ownCondition(s,p,c.g261Discount.filter)?c.g261Discount.amount:0;},
  sympathyDiscount211:(s,p,c)=>c.g211Sympathy?.minimum>=2?0:sympathyAmount500(s,p,c),
- discount(s,p,c){const next=nextReduction456(s,p,c),castles=c.type==='creature'||api.shieldAbilitiesMuted(s,p)?0:s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g1866NonCreatureReduction&&!api.ignored(s,x)).length;return {...next,amount:next.amount+castles+(c.g34Role==='shinGod'?s.players[p].battle.filter(x=>!x.sealed&&mecha(effective(x,s))).length:0)+(c.type==='creature'&&colors(c).includes('自然')&&Number(c.power)>=12000?(s.g34Discounts||[]).filter(x=>x.p===p&&x.turn===s.turn).reduce((n,x)=>n+x.amount,0):0)};},
+ discount(s,p,c){const next=nextReduction456(s,p,c),castles=c.type==='creature'||api.shieldAbilitiesMuted(s,p)?0:s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g1866NonCreatureReduction&&!api.ignored(s,x)).length;return {...next,amount:next.amount+castles+(c.g1978TypeDiscount?battleTypeCount1978(s,p):0)+(c.g34Role==='shinGod'?s.players[p].battle.filter(x=>!x.sealed&&mecha(effective(x,s))).length:0)+(c.type==='creature'&&colors(c).includes('自然')&&Number(c.power)>=12000?(s.g34Discounts||[]).filter(x=>x.p===p&&x.turn===s.turn).reduce((n,x)=>n+x.amount,0):0)};},
  allowsNonLightSpells687(s,c,pendingBreak){
   if(c.type!=='spell'||colors(c).includes('光'))return true;
   return !s.players.some((_,p)=>{
