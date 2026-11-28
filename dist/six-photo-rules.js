@@ -384,10 +384,10 @@ export function createSixPhotoRules(api){
   const cards=t.origin==='deck'?[api.peekTop(s,t.p)].filter(Boolean):s.players[t.p].hand;
   return cards.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial&&card(y).g795Revenge&&!api.handAbilityIgnored(s,y));
  }
- function revengeDraws910(s,p,filter){return (s.players[1-p].drawsThisTurn||0)>=filter.opponentDraws;}
+ function revengeDraws910(s,p,filter){return filter.g1958DeckShield?s.g1958DeckShieldTurns?.[1-p]===s.turn:(s.players[1-p].drawsThisTurn||0)>=filter.opponentDraws;}
  function revengeReady795(s,p,x,origin='hand'){
   const c=card(x),filter=c.g795Revenge;
-  const condition=filter.opponentDraws===undefined?
+  const condition=filter.opponentDraws===undefined&&!filter.g1958DeckShield?
    creatures(s,1-p).some(y=>!y.sealed&&matches(s,1-p,y,filter)):revengeDraws910(s,p,filter);
   return condition&&api.canCast(s,p,c,origin)&&api.canEnter(s,p,c,{origin,execution:true});
  }
@@ -3834,6 +3834,7 @@ export function createSixPhotoRules(api){
   const chooseTitle=t.g822OpponentDiscardChoice?'相手の手札からカードを1枚指定する':'捨てさせる相手の手札を1枚選ぶ';
   const options=t.chooseOne&&ids.length?eligible.map(y=>opt(card(y).name+(t.g822OpponentDiscardChoice?'を指定する':'を捨てさせる'),y.uid,10+cost(card(y))*3,y.cardId)):
    [opt(t.discard&&!t.chooseOne?'確認して、条件に合う'+ids.length+'枚をすべて捨てさせる':'確認を終える',t.chooseOne?null:true,10)];
+  if(t.g1958Garl&&t.chooseOne&&ids.length)options.push(opt('捨てさせない',null,0));
   choice(s,{...t,seen,...(t.g1891FullInspect?{g585Peek:hand.map(y=>({id:y.cardId,label:ids.includes(y.uid)?'選択可能':'選択不可'}))}:{}),discardIds:ids,discardSeen:hand.map(y=>ids.includes(y.uid))},t.chooseOne&&ids.length?chooseTitle:'相手の手札を確認',options);
   break;
  }
@@ -4200,7 +4201,7 @@ export function createSixPhotoRules(api){
    if(y.sealed)continue;
    for(const name of new Set(exactRaces(effective(y,s))))scores.set(name,(scores.get(name)||0)+1);
   }
-  const names=[...new Set([...RECOVERY_RACES,...scores.keys(),...(t.g1875Fols||t.g1956RaceExceptTap?api.allCards().flatMap(c=>faces(c).flatMap(f=>String(f.race||'').split('/').filter(Boolean))):[])])];
+  const names=[...new Set([...RECOVERY_RACES,...scores.keys(),...(t.g1875Fols||t.g1956RaceExceptTap||t.g1958Garl?api.allCards().flatMap(c=>faces(c).flatMap(f=>String(f.race||'').split('/').filter(Boolean))):[])])];
   choice(s,t,'種族を1つ選ぶ',names.map(name=>opt(name,name,scores.get(name)||0)).sort((a,b)=>b.score-a.score),t.g1875Fols||t.g1956RaceExceptTap?1-t.p:t.p);
   break;
  }
@@ -4493,7 +4494,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_RevengeDeclare795':{
   const y=revengeCard795(s,t);
-  if(y&&(card(y).g795Revenge.opponentDraws===undefined||revengeDraws910(s,t.p,card(y).g795Revenge)))
+  if(y&&(card(y).g795Revenge.opponentDraws===undefined&&!card(y).g795Revenge.g1958DeckShield||revengeDraws910(s,t.p,card(y).g795Revenge)))
    choice(s,t,card(y).name+'のリベンジ・チャンスを宣言する？',
     [opt('宣言する',true,revengeReady795(s,t.p,y,t.origin)?25:-5,y.cardId),skip()]);
   break;
@@ -9246,7 +9247,7 @@ export function createSixPhotoRules(api){
    if(y)put(s,task('g34_DesignatedDiscard822',1-t.p,t.source,{controller:t.p,target:y.uid,serial:y.zoneSerial||0}));
    break;
   }
-  if(t.chooseOne){if(t.discardIds.includes(v))api.discardSelected(s,1-t.p,[v],t.source,t.p);}
+  if(t.chooseOne){if(t.discardIds.includes(v)){api.discardSelected(s,1-t.p,[v],t.source,t.p);if(t.g1958Garl)start(s,{...t,p:1-t.p,controller:t.p},[{op:'ShieldGrave',optional:false}]);}}
   else if(v&&t.discard)api.discardSelected(s,1-t.p,t.discardIds,t.source,t.p);
   if(t.after)start(s,t,t.after);
   break;
@@ -9553,6 +9554,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_ChooseRace724':{
   if(t.g1956RaceExceptTap){start(s,t,[{op:'TapAll',g218Tap:true,filter:{creature:true,notRace:v}}]);break;}
+  if(t.g1958Garl){start(s,t,[{op:'InspectHand',discard:true,chooseOne:true,g1958Garl:true,g1891FullInspect:true,filter:v==='ドラゴン'?{anyFaceRace:v}:{g819AnyFaceRace:v}}]);break;}
   if(t.g1875Fols){const host=sourceHost474(s,t);if(host)host.x.g1875ChosenRace=v;break;}
   const filter={creature:true,g724ExactRace:v};
   // Dragon is a legal declaration and refers to the category (QA42400).
@@ -11263,6 +11265,7 @@ export function createSixPhotoRules(api){
    shieldAdds918.set(s.leaving,counts);
   }else triggerShieldAdded918(s,p,count);
  },
+ recordDeckShield1958(s,p,origins){if(origins.some(o=>o?.zone==='deck'&&o.p===p))(s.g1958DeckShieldTurns??=[null,null])[p]=s.turn;},
  shieldAdded1737(s,p){
   if(s.g20LeavingUids&&s.leaving){
    const counts=shieldAdds1737.get(s.leaving)||[0,0];
@@ -11764,6 +11767,7 @@ export function createSixPhotoRules(api){
    (!d.g1286TriggerCondition||ownCondition(s,p,d.g1286TriggerCondition,x.uid)));
   if(defs.length)queue(s,p,x,defs);
  }
+ if(c.g756TurboRush==='peek1958'&&!api.selfStopped(s,p)&&turboReady756(s,p,x))queue(s,p,x,[{op:'Peek585',who:'opponent',n:2,g1078Exact:true}]);
  if(c.g756TurboRush==='discard'&&!api.selfStopped(s,p)&&turboReady756(s,p,x))queue(s,p,x,[{op:'Discard',g756All:true}]);if(defender&&c.g691AttackCreature&&!api.selfStopped(s,p)&&(c.g714AttackMinPower===undefined||currentPower506(s,defender)>=c.g714AttackMinPower)&&(!c.g801DefenderFilter||matches(s,1-p,defender,c.g801DefenderFilter)))queue(s,p,x,c.g691AttackCreature.map(d=>d.op==='DestroyDefender1650'?{...d,defender1650:{p:1-p,uid:defender.uid,incarnation:defender.incarnation||0}}:d));if(!api.selfStopped(s,p))for(const {source,grants:g}of c.g404Inherited||[])if(g.g34Attack)queue(s,p,x,g.g34Attack,source);if(!api.selfStopped(s,p))for(const {source,grants:g}of c.g406Inherited||[])if(g.g34Attack)queue(s,p,x,g.g34Attack,source);if(c.g34Role==='emrakul')queue(s,p,x,[C('emrakulSix')]);if(c.g34Role==='minogami')queue(s,p,x,[E('Offer',{defs:[E('Look',{n:3,public:true,stages:[{to:'mana',n:'all',filter:{twin:true}}],after:[C('minogamiBuff')]})]})]);if(card(x).neoEvolution)for(const y of active(s,p,'grasper'))queue(s,p,y,[select('mana',null,1,{creature:true,belowPower:api.power(x,false,s)},{deploy:true,optional:true})]);if(!api.ignored(s,x))for(const layer of api.layers(x))if(card(layer).g34SoulDiscard)queue(s,p,x,[E('Discard',{n:1,random:true})]);if(ninja(c))for(const y of active(s,p,'happou')){if(s.attack?.target==='player')queue(s,p,y,[E('Discard',{n:1,random:true})]);else(x.g34Grants??=[]).push({turn:s.turn,slayer:true,g34BattleSafe:true});}if(api.isEvolution(x)&&cost(c)>=2)for(const y of own.hand.filter(y=>card(y).g34Role==='baromreizu'))queue(s,p,y,[C('reizuCast')]);},
  attackStart(s,p,x){
   if(s.attack?.target==='player'){
@@ -12365,11 +12369,12 @@ export function createSixPhotoRules(api){
    const filter=card(y).g795Revenge;
    if(!filter||api.handAbilityIgnored(s,y))return [];
    const declaration=revengeDeclare795(p,y);
+   if(filter.g1958DeckShield)return p===active&&revengeDraws910(s,p,filter)?[declaration]:[];
    if(filter.opponentDraws===undefined)return [declaration];
    return p===active&&revengeDraws910(s,p,filter)?[declaration]:[];
   }));
   const top=api.peekTop(s,active),filter=top&&card(top).g795Revenge;
-  if(filter?.opponentDraws!==undefined&&revengeDraws910(s,active,filter))
+  if((filter?.opponentDraws!==undefined||filter?.g1958DeckShield)&&revengeDraws910(s,active,filter))
    declarations.push(revengeDeclare795(active,top,'deck'));
   if(declarations.length)put(s,...declarations);
  },
@@ -12380,7 +12385,7 @@ export function createSixPhotoRules(api){
   end.g910RevengeChecked=true;
   const p=1-s.active,ready=s.players[p].hand.flatMap(y=>{
    const filter=card(y).g795Revenge;
-   return filter?.opponentDraws!==undefined&&revengeDraws910(s,p,filter)&&!api.handAbilityIgnored(s,y)?[revengeDeclare795(p,y)]:[];
+   return (filter?.opponentDraws!==undefined||filter?.g1958DeckShield)&&revengeDraws910(s,p,filter)&&!api.handAbilityIgnored(s,y)?[revengeDeclare795(p,y)]:[];
   });
   if(ready.length)put(s,...ready);
   return !!ready.length;
