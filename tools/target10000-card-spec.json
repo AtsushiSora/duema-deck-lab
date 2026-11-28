@@ -65086,5 +65086,133 @@
         }
       ]
     }
+  },
+  "dmrp01-088": {
+    "phase": 2012,
+    "faces": [
+      {
+        "name": "ブトカカ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにする。それがパワー12000以上のクリーチャーなら、このターン、このクリーチャーのパワーを+8000し、「T・ブレイカー」を与える。それ以外なら、表向きにしたカードを自分の山札の一番下に置く。（「T・ブレイカー」を持つクリーチャーはシールドを３つブレイクする）",
+        "race": "グランセクト",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g34Attack": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "minPower": 12000
+          },
+          "elseTo": "deck",
+          "g2012MatchedDefs": [
+            {
+              "op": "SelfBoost313",
+              "g536Source": true,
+              "power": 8000,
+              "breaker": 3
+            }
+          ],
+          "g1826PublicReveal": true
+        }
+      ]
+    }
+  },
+  "dm24bd3-014": {
+    "phase": 2012,
+    "faces": [
+      {
+        "name": "モモからうまれたモモキング",
+        "typeText": "呪文",
+        "civilizationText": "光/火/自然",
+        "civilizations": [
+          "光",
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー\nカードを１枚引く。その後、コスト８以下の、名前に《モモキング》とあるクリーチャーを１体、自分の手札から出してもよい。そうしたら、それをタップしてもよい。\n次の自分のターンのはじめまで、相手のクリーチャーが攻撃する時、そのクリーチャーは可能なら自分の、名前に《モモキング》とあるクリーチャーを攻撃する。",
+        "race": "ジョーカーズ/ドラゴン",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 8,
+            "g2012Momoking": true
+          },
+          "tapAfterEntry": true
+        },
+        {
+          "op": "MomokingLure2012"
+        }
+      ]
+    }
+  },
+  "dm22rp1-004": {
+    "phase": 2012,
+    "faces": [
+      {
+        "name": "暗刻 クロック＝クロニクル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "アビスラッシュ：このクリーチャーを自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、ターンの終わりに山札の下に置かれる。\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手の手札を見ないで３枚選び、捨てさせる。\n相手の呪文によって、自分のアビスは離れない。",
+        "race": "アビスロイヤル",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "abyssRush": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Discard",
+          "n": 3,
+          "random": true
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "アビス"
+          },
+          "grants": {
+            "g1262OpponentSpellStay": true
+          }
+        }
+      ]
+    }
   }
 }

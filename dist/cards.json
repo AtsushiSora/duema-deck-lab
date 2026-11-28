@@ -336943,17 +336943,139 @@
       ],
       "supportBatch": "phase-2011",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp01-088",
+      "name": "ブトカカ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "グランセクト",
+      "text": "このクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにする。それがパワー12000以上のクリーチャーなら、このターン、このクリーチャーのパワーを+8000し、「T・ブレイカー」を与える。それ以外なら、表向きにしたカードを自分の山札の一番下に置く。（「T・ブレイカー」を持つクリーチャーはシールドを３つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp01-088",
+      "limit": 4,
+      "g34Attack": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "minPower": 12000
+          },
+          "elseTo": "deck",
+          "g2012MatchedDefs": [
+            {
+              "op": "SelfBoost313",
+              "g536Source": true,
+              "power": 8000,
+              "breaker": 3
+            }
+          ],
+          "g1826PublicReveal": true
+        }
+      ],
+      "supportBatch": "phase-2012",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24bd3-014",
+      "name": "モモからうまれたモモキング",
+      "civ": "光/火/自然",
+      "civilizations": [
+        "光",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "ジョーカーズ/ドラゴン",
+      "text": "S・トリガー S・トリガー\nカードを１枚引く。その後、コスト８以下の、名前に《モモキング》とあるクリーチャーを１体、自分の手札から出してもよい。そうしたら、それをタップしてもよい。\n次の自分のターンのはじめまで、相手のクリーチャーが攻撃する時、そのクリーチャーは可能なら自分の、名前に《モモキング》とあるクリーチャーを攻撃する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd3-014",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 8,
+            "g2012Momoking": true
+          },
+          "tapAfterEntry": true
+        },
+        {
+          "op": "MomokingLure2012"
+        }
+      ],
+      "supportBatch": "phase-2012",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22rp1-004",
+      "name": "暗刻 クロック＝クロニクル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "アビスロイヤル",
+      "text": "アビスラッシュ：このクリーチャーを自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、ターンの終わりに山札の下に置かれる。\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手の手札を見ないで３枚選び、捨てさせる。\n相手の呪文によって、自分のアビスは離れない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22rp1-004",
+      "limit": 4,
+      "abyssRush": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Discard",
+          "n": 3,
+          "random": true
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "アビス"
+          },
+          "grants": {
+            "g1262OpponentSpellStay": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2012",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2011,
-    "checkedAt": "2026-11-28T23:25:08.750Z",
-    "baseCount": 10305,
-    "newEffectCards": 4,
+    "phase": 2012,
+    "checkedAt": "2026-11-28T23:34:03.515Z",
+    "baseCount": 10309,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10309,
+    "totalCount": 10312,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/45796/",
+      "https://dm.takaratomy.co.jp/rule/qa/45797/",
+      "https://dm.takaratomy.co.jp/rule/qa/42143/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -369705,6 +369827,20 @@
         "newEffectCards": 2,
         "newVanillaCards": 0,
         "totalCount": 10305,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2011,
+        "checkedAt": "2026-11-28T23:25:08.750Z",
+        "baseCount": 10305,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10309,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
