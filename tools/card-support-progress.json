@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10229,
-  "pendingNames": 1620,
-  "phase": 1985,
+  "supportedNames": 10233,
+  "pendingNames": 1616,
+  "phase": 1986,
   "added": 4,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -48,7 +48,7 @@
     },
     {
       "ability": "GR召喚",
-      "pendingNames": 20,
+      "pendingNames": 19,
       "examples": [
         {
           "id": "dmex07-m09",
@@ -156,12 +156,12 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 892,
+    "クリーチャー": 889,
     "呪文": 191,
     "G-NEOクリーチャー": 22,
     "デュエルメイト呪文": 8,
     "S-MAX進化クリーチャー": 8,
-    "進化クリーチャー": 132,
+    "進化クリーチャー": 131,
     "スター進化クリーチャー": 32,
     "NEOクリーチャー": 31,
     "デュエルメイト・クリーチャー": 4,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1188,
+    "未対応の能力文": 1185,
     "複数面・特殊カードタイプまたは情報不足": 355,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -239,7 +239,7 @@
     "未対応の被攻撃・被選択能力": 1,
     "独立した誘発能力の順序対応が必要": 2,
     "未対応の革命誘発効果": 1,
-    "未対応のアクセル能力": 2,
+    "未対応のアクセル能力": 1,
     "重複パワー修整": 1
   },
   "reasonExamples": {
@@ -481,10 +481,6 @@
       {
         "id": "dm28-035",
         "name": "白虎神テンセイ"
-      },
-      {
-        "id": "dm15-018",
-        "name": "緑神龍ダグラドルグラン"
       }
     ],
     "重複パワー修整": [
@@ -607228,18 +607224,243 @@
           "reason": "Initial focused failures were fixture conditions: the native decision type is evolution (action evolve); seals must be applied through native Target/seal rather than merely appending a seal row; native optional decline value is null rather than false; after a direct custom task the fixture must return to main before a normal paid play. Corrected these fixtures. No production workaround added. All final83 focused cases and305 affected related cases pass. Public observation now includes only the optional successful KingP'S turn counter needed for CPU planning; encrypted stored schema remains1."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "4c3ee38461b3398112fd9bba194cd63c07f10d2a"
+    },
+    {
+      "phase": 1986,
+      "checkedAt": "2026-11-28T20:07:53.891Z",
+      "baseline": "4c3ee38461b3398112fd9bba194cd63c07f10d2a",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10229,
+      "currentNames": 10233,
+      "remainingNames": 622,
+      "added": [
+        {
+          "id": "dmbd01-001",
+          "name": "闇鎧亜キング・アルカディアス"
+        },
+        {
+          "id": "dm10-s10",
+          "name": "根絶のデクロワゾー"
+        },
+        {
+          "id": "dmrp12-035",
+          "name": "音奏 サプラクション"
+        },
+        {
+          "id": "dm15-018",
+          "name": "緑神龍ダグラドルグラン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 1986,
+        "baseline": "4c3ee38461b3398112fd9bba194cd63c07f10d2a",
+        "originalDefinitionsUnchanged": 10229,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10233,
+        "uniqueIds": 10233,
+        "added": 4,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10229,
+        "existingImageReferenceRowsUnchanged": 13042,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-1986": {
+          "name": "official-1986-final",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1986.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.412,
+          "log": "tmp/duema-target-10000/official-1986-final.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-1986-final": {
+          "name": "focused-1986-final4",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1986-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.226,
+          "log": "tmp/duema-target-10000/focused-1986-final4.log",
+          "passed": 85,
+          "logSha256": "e9386f4734922e2f17674e5a1262c3c9930b23622ff6ca78467a769400583132"
+        },
+        "related-1986": {
+          "name": "related-1986",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related1986.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 18.373,
+          "log": "tmp/duema-target-10000/related-1986.log",
+          "passed": 210,
+          "logSha256": "f00a6c69f9b7a7258aa8b119c7d1afa21e44d14951862f1c3fe3d8a195904580"
+        },
+        "check-1986": {
+          "name": "check-1986",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.22,
+          "log": "tmp/duema-target-10000/check-1986.log",
+          "passed": 0,
+          "logSha256": "ad886ecf8ff5f534a0a626e3f52980bb1124774ea86abecdb2308cf4875b7286"
+        },
+        "audit-1986": {
+          "name": "audit-1986",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.331,
+          "log": "tmp/duema-target-10000/audit-1986.log",
+          "passed": 0,
+          "logSha256": "9a862bdbdf7999124ae84208c28583b741b4a2389f0ef3885cc92d07a0d9b14d"
+        },
+        "invariants-1986": {
+          "name": "invariants-1986",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "1986"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.06,
+          "log": "tmp/duema-target-10000/invariants-1986.log",
+          "passed": 0,
+          "logSha256": "294d8b825dd1260a8f1c41d2931a7b37efb4b03fa99a87832dc88ad12d2a425e"
+        },
+        "related-online-1986": {
+          "name": "related-online-1986",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.071,
+          "log": "tmp/duema-target-10000/related-online-1986.log",
+          "passed": 5,
+          "logSha256": "c5526fd28b34e66275eb10227d9df6dd9a4ea3cb8cb05b36c8cc1d496a1f3843"
+        }
+      },
+      "totalTestsPassed": 300,
+      "manifest": "tools/support-phase-1986.json",
+      "supported": 10233,
+      "pending": 1616,
+      "engineVersion": "0.602.510",
+      "held": [],
+      "nextCandidates": [
+        "dmx16-051",
+        "dm32-093",
+        "dmx23-039",
+        "dmd07-023"
+      ],
+      "verificationScope": "Four complete cards and all four exact official print images reviewed. DarkKing uses native multicolor evolution/W2, all-turn enemy unpaid-entry destruction (CIP still triggers), plus the existing nonmulticolor tax restricted to creature executions. Native Gzero, actual PitDel hand-discard replacement summon, actual shield-trigger DreamSilver, direct non-summon and true colorless zero-mana reduced YattareMan all are punished; normal paid/GR-paid entries survive. A colored numerical zero that actually taps one civilization mana is the paid negative control. Dekuro reuses simultaneous all-player current-power Sweep then privately shows all opposing hand cards and uses native grouped discard on printed hand-creature power<=3000, including actual twinpact Alice. Actual Sunfist Madness can replace the discard;6000Baiken is not discarded. Own hand, spells and sealed battlefield creatures retain normal behavior. Sapraktion uses native single GR summon and a new narrowly gated turn-start stage only when its own live GR-creature count>=3. More than two eligible creatures are chosen by the untapping player before any ordinary untap; native finishStart applies the two-creature ceiling while preserving mana and noncreature untaps, freezes, Silent Skill choices/trigger timing, later effect untaps, schema1 and all UIDs. Encrypted-service cases resume each of the two picks independently. Dagra reuses native physical-crossed-gear condition and native W-break-to-mana replacement, full shield stacks and no S-trigger. A scoped physical-owner destination handles borrowed shields; muted physical gear still satisfies Accel, while stale/detached gear and ignored host do not. No older pending cleared.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-1986-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1986-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.953,
+          "log": "tmp/duema-target-10000/focused-1986-first.log",
+          "reason": "Corrected the initial Sapraktion specification to existing native AuraGr1353 (GR477 is not an implemented op), and synchronized config/pins/manifest/definition. Focused fixtures initially misidentified KONAGONA-Gyaring as GR, DimensionGate as BronzeArm, a two-spell card as a3000 twin creature, and Baiken's original ID; replaced them with verified actual Clioneck, BronzeArm, Alice and dm29-s02. The ignored-source turn-start negative control now uses persistent actual Atari name-ignore; temporary g35Ignored correctly expires at turn end. The zero-cost test now separates colored numeric-zero (still pays one actual civilization mana) from colorless genuine-zero, and supplies optional:true required by the existing zero-floor reduction. No production workaround for fixture facts. All final focused85 pass, related210 pass, npm run check and online5 pass."
+        },
+        {
+          "name": "focused-1986-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1986-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.616,
+          "log": "tmp/duema-target-10000/focused-1986-final.log",
+          "reason": "Corrected the initial Sapraktion specification to existing native AuraGr1353 (GR477 is not an implemented op), and synchronized config/pins/manifest/definition. Focused fixtures initially misidentified KONAGONA-Gyaring as GR, DimensionGate as BronzeArm, a two-spell card as a3000 twin creature, and Baiken's original ID; replaced them with verified actual Clioneck, BronzeArm, Alice and dm29-s02. The ignored-source turn-start negative control now uses persistent actual Atari name-ignore; temporary g35Ignored correctly expires at turn end. The zero-cost test now separates colored numeric-zero (still pays one actual civilization mana) from colorless genuine-zero, and supplies optional:true required by the existing zero-floor reduction. No production workaround for fixture facts. All final focused85 pass, related210 pass, npm run check and online5 pass."
+        },
+        {
+          "name": "focused-1986-final2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1986-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.921,
+          "log": "tmp/duema-target-10000/focused-1986-final2.log",
+          "reason": "Corrected the initial Sapraktion specification to existing native AuraGr1353 (GR477 is not an implemented op), and synchronized config/pins/manifest/definition. Focused fixtures initially misidentified KONAGONA-Gyaring as GR, DimensionGate as BronzeArm, a two-spell card as a3000 twin creature, and Baiken's original ID; replaced them with verified actual Clioneck, BronzeArm, Alice and dm29-s02. The ignored-source turn-start negative control now uses persistent actual Atari name-ignore; temporary g35Ignored correctly expires at turn end. The zero-cost test now separates colored numeric-zero (still pays one actual civilization mana) from colorless genuine-zero, and supplies optional:true required by the existing zero-floor reduction. No production workaround for fixture facts. All final focused85 pass, related210 pass, npm run check and online5 pass."
+        },
+        {
+          "name": "focused-1986-final3",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1986-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 9.566,
+          "log": "tmp/duema-target-10000/focused-1986-final3.log",
+          "reason": "Corrected the initial Sapraktion specification to existing native AuraGr1353 (GR477 is not an implemented op), and synchronized config/pins/manifest/definition. Focused fixtures initially misidentified KONAGONA-Gyaring as GR, DimensionGate as BronzeArm, a two-spell card as a3000 twin creature, and Baiken's original ID; replaced them with verified actual Clioneck, BronzeArm, Alice and dm29-s02. The ignored-source turn-start negative control now uses persistent actual Atari name-ignore; temporary g35Ignored correctly expires at turn end. The zero-cost test now separates colored numeric-zero (still pays one actual civilization mana) from colorless genuine-zero, and supplies optional:true required by the existing zero-floor reduction. No production workaround for fixture facts. All final focused85 pass, related210 pass, npm run check and online5 pass."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1985,
-    "nextPhase": 1986,
+    "lastVerifiedPhase": 1986,
+    "nextPhase": 1987,
     "workInProgress": null,
     "nextCandidates": [
-      "dmbd01-001",
-      "dm10-s10",
-      "dmrp12-035",
-      "dm15-018"
+      "dmx16-051",
+      "dm32-093",
+      "dmx23-039",
+      "dmd07-023"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -608152,11 +608373,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1985,
-      "baseline": "d0e4b2baf2a8f60d6a88664d6c2515d0e781ff01",
-      "supportedNames": 10229,
-      "artifact": "tools/target10000-registration-checkpoint-1985.json",
-      "checkedAt": "2026-11-28T19:55:43.793Z"
+      "phase": 1986,
+      "baseline": "4c3ee38461b3398112fd9bba194cd63c07f10d2a",
+      "supportedNames": 10233,
+      "artifact": "tools/target10000-registration-checkpoint-1986.json",
+      "checkedAt": "2026-11-28T20:07:53.891Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -611275,8 +611496,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10229,
-      "remaining": 626,
+      "currentNames": 10233,
+      "remaining": 622,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -611284,17 +611505,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "d0e4b2baf2a8f60d6a88664d6c2515d0e781ff01",
-      "lastVerifiedCommit": "d0e4b2baf2a8f60d6a88664d6c2515d0e781ff01",
+      "lastVerifiedCodeCommit": "4c3ee38461b3398112fd9bba194cd63c07f10d2a",
+      "lastVerifiedCommit": "4c3ee38461b3398112fd9bba194cd63c07f10d2a",
       "nextCandidates": [
-        "dmbd01-001",
-        "dm10-s10",
-        "dmrp12-035",
-        "dm15-018"
+        "dmx16-051",
+        "dm32-093",
+        "dmx23-039",
+        "dmd07-023"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1985,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1985.json"
+      "lastPhase": 1986,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1986.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -633611,6 +633832,112 @@
           }
         ],
         "completedManifest": "tools/support-phase-1985.json"
+      },
+      {
+        "phase": 1986,
+        "research": "tmp/duema-target-10000/research-batch1986.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmbd01-001",
+          "dm10-s10",
+          "dmrp12-035",
+          "dm15-018"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmbd01-001",
+            "searchSha256": "9b337270e32b891188d031018053c7bbd6a052d04cbb20cd3d2dae05d52bcba4",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmbd01-001"
+            ],
+            "exactPrints": [
+              "dmbd01-001"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm10-s10",
+            "searchSha256": "389d113aa5d1f17d870eb58146664fa4dea67e10a0ac1dae176c69bfc6c41a93",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm10-s10"
+            ],
+            "exactPrints": [
+              "dm10-s10"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmrp12-035",
+            "searchSha256": "8a5ffdb32e2826466a7909478f5f4771dfe6c5511bc1f33b340506d08ef7d3e3",
+            "totalResults": 39,
+            "allSearchIds": [
+              "dmrp12-002",
+              "dmex05-022",
+              "dmrp09-002",
+              "dmrp11-002",
+              "dmex08-001",
+              "dmrp12-036",
+              "dmrp11-036",
+              "dmex05-065",
+              "dmsd10-018",
+              "dmrp09-067",
+              "dmrp11-034",
+              "dmrp12-035",
+              "dmsd10-014",
+              "dmrp10-037",
+              "dmex05-043",
+              "dmrp09-034",
+              "dmrp11-033",
+              "dmex05-042",
+              "dmrp09-033",
+              "dmrp11-067",
+              "dmrp12-067",
+              "dmrp11-014",
+              "dmsd10-006",
+              "dmrp10-036",
+              "dmex05-027",
+              "dmsd10-011",
+              "dmrp09-012",
+              "dm26ex4-CHO029",
+              "dmex05-021",
+              "dmrp09-001",
+              "dmrp12-016",
+              "dmrp10-015",
+              "promoy18-063",
+              "promoy18-066",
+              "dm23ex2-Cho027",
+              "dmex05-044",
+              "dmex19-041",
+              "dmrp09-035",
+              "dmex05-004"
+            ],
+            "exactPrints": [
+              "dmrp12-035"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm15-018",
+            "searchSha256": "725da9d6fa3723487f36dfadf53992bcee86bcc547b632b607cb214a684e364c",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dm15-018",
+              "dmex15-b033"
+            ],
+            "exactPrints": [
+              "dm15-018"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-1986.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -633997,8 +634324,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10229,
-      "remaining": 626,
+      "currentNames": 10233,
+      "remaining": 622,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -634006,17 +634333,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "d0e4b2baf2a8f60d6a88664d6c2515d0e781ff01",
-      "lastVerifiedCommit": "d0e4b2baf2a8f60d6a88664d6c2515d0e781ff01",
+      "lastVerifiedCodeCommit": "4c3ee38461b3398112fd9bba194cd63c07f10d2a",
+      "lastVerifiedCommit": "4c3ee38461b3398112fd9bba194cd63c07f10d2a",
       "nextCandidates": [
-        "dmbd01-001",
-        "dm10-s10",
-        "dmrp12-035",
-        "dm15-018"
+        "dmx16-051",
+        "dm32-093",
+        "dmx23-039",
+        "dmd07-023"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1985,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1985.json"
+      "lastPhase": 1986,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1986.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -685923,10 +686250,10 @@
     }
   },
   "registrationStop": {
-    "phase": 1985,
+    "phase": 1986,
     "threshold": 10855,
-    "supportedNames": 10229,
-    "pendingNames": 1620,
+    "supportedNames": 10233,
+    "pendingNames": 1616,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -685935,7 +686262,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-1985.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-1986.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

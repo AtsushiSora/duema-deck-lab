@@ -333429,20 +333429,131 @@
       ],
       "supportBatch": "phase-1985",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmbd01-001",
+      "name": "闇鎧亜キング・アルカディアス",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "エンジェル・コマンド/ロスト・クルセイダー",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化：自分の多色クリーチャー１体の上に置く。\nW・ブレイカー\n相手がコストを支払わずにクリーチャーをバトルゾーンに出した時、そのクリーチャーを破壊する。\n相手の多色ではないクリーチャーを召喚するコストは５多くなる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd01-001",
+      "limit": 4,
+      "evolution": {
+        "multicolor": true
+      },
+      "breaker": 2,
+      "g601UnpaidDestroy": true,
+      "g619Tax": {
+        "kind": "nonMulticolor",
+        "types": [
+          "creature"
+        ],
+        "amount": 5
+      },
+      "supportBatch": "phase-1986",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm10-s10",
+      "name": "根絶のデクロワゾー",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "スピリット・クォーツ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーで攻撃するかわりに、タップして次の能力を使ってもよい。\nパワー3000以下のクリーチャーをすべて破壊する。その後、相手の手札を見る。相手は自分自身の手札からパワー3000以下のクリーチャーをすべて捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm10-s10",
+      "limit": 4,
+      "g736AttackInstead": true,
+      "g439Tap": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "filter": {
+            "creature": true,
+            "maxPower": 3000
+          }
+        },
+        {
+          "op": "DekuroHand1986"
+        }
+      ],
+      "supportBatch": "phase-1986",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp12-035",
+      "name": "音奏 サプラクション",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "メタリカ/ワンダフォース",
+      "text": "このクリーチャーがバトルゾーンに出た時、GR召喚する。（GR召喚：自分の超GRの上から１枚目を、コストを支払ったものとして召喚する）\nバトルゾーンに自分のGRクリーチャーが３体以上あれば、相手は自身のターンのはじめに、クリーチャーを２体までしかアンタップできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-035",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "AuraGr1353"
+        }
+      ],
+      "g1986GrUntapCap": true,
+      "supportBatch": "phase-1986",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm15-018",
+      "name": "緑神龍ダグラドルグラン",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アース・ドラゴン",
+      "text": "W・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nアクセル(このクリーチャーにクロスギアがクロスされている時、このクリーチャーは次の能力を得る)\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札ではなく持ち主のマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm15-018",
+      "limit": 4,
+      "breaker": 2,
+      "g1279ShieldBreakMana": {
+        "g436Crossed": true
+      },
+      "supportBatch": "phase-1986",
+      "supportKind": "effect",
+      "g1986BreakOwnerMana": true
     }
   ],
   "supportExpansion": {
-    "phase": 1985,
-    "checkedAt": "2026-11-28T19:51:17.675Z",
-    "baseCount": 10225,
+    "phase": 1986,
+    "checkedAt": "2026-11-28T19:58:42.449Z",
+    "baseCount": 10229,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10229,
+    "totalCount": 10233,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35582/",
-      "https://dm.takaratomy.co.jp/rule/qa/45220/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35547/"
+      "https://dm.takaratomy.co.jp/rule/qa/31576/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35333/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -365788,6 +365899,23 @@
         "totalCount": 10225,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1985,
+        "checkedAt": "2026-11-28T19:51:17.675Z",
+        "baseCount": 10225,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10229,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35582/",
+          "https://dm.takaratomy.co.jp/rule/qa/45220/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35547/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

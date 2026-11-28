@@ -2713,6 +2713,14 @@ export function createSixPhotoRules(api){
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_DekuroHand1986':
+  if(opp.hand.length)choice(s,{...t,g585Peek:opp.hand.map(x=>({id:x.cardId,label:'相手の手札：'+card(x).name}))},'相手の手札を確認：パワー3000以下のクリーチャーをすべて捨てさせる',[opt('確認した',true,10)]);
+  break;
+ case'g34_StartUntap1986':{
+  const selected=t.selected||[],rows=own.battle.filter(x=>!selected.includes(x.uid)&&t.refs.some(r=>r.uid===x.uid&&r.incarnation===(x.incarnation||0)));
+  if(selected.length>=2||!rows.length){api.limitedStartUntap1986(s,t.chosen,selected);break;}
+  choice(s,t,'ターン開始：アンタップするクリーチャーを2体まで選ぶ（'+selected.length+'/2）',rows.map(x=>opt(card(x).name,x.uid,10+cost(card(x)),x.cardId)));break;
+ }
  case'g34_GodBringer1984':{
   const n=own.battle.filter(y=>!y.sealed&&!y.faceDown&&race(effective(y,s),'ゴッド')).length;
   put(s,{...t,op:'g34_GodBringerPick1984',selected:[]});if(n)api.shieldTop(s,t.p,card(t.source),null,{count:n});break;
@@ -8447,6 +8455,13 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_DekuroHand1986':{
+  const p=1-t.p,ids=s.players[p].hand.filter(x=>{const c=api.zoneCard(s,p,x,'hand');return c.type==='creature'&&c.power!=='∞'&&Number(c.power)<=3000;}).map(x=>x.uid);
+  if(ids.length)api.discardSelected(s,p,ids,t.source,t.controller??t.p);break;
+ }
+ case'g34_StartUntap1986':
+  if(v&&!(t.selected||[]).includes(v)&&t.refs.some(r=>r.uid===v))put(s,{...t,selected:[...(t.selected||[]),v]});
+  else if(!v)api.limitedStartUntap1986(s,t.chosen,t.selected||[]);break;
  case'g34_GodBringerPick1984':
   if(v&&godBringerRows1984(s,t).some(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial))put(s,{...t,op:'g34_GodBringerPick1984',selected:[...(t.selected||[]),v]});
   else if(!v)put(s,...(t.selected||[]).map(r=>({...t,op:'g34_GodBringerPut1984',target:r.uid,serial:r.serial})));break;
