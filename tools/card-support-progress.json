@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10167,
-  "pendingNames": 1682,
-  "phase": 1965,
-  "added": 4,
+  "supportedNames": 10172,
+  "pendingNames": 1677,
+  "phase": 1966,
+  "added": 5,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 929,
+    "クリーチャー": 924,
     "呪文": 196,
     "G-NEOクリーチャー": 22,
     "デュエルメイト呪文": 8,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1231,
+    "未対応の能力文": 1226,
     "複数面・特殊カードタイプまたは情報不足": 372,
     "未対応のG・ゼロ条件": 5,
     "未対応の召喚時能力": 12,
@@ -602864,19 +602864,300 @@
           "reason": "Initial two failures were Apul fixtures: optional unusable Macbeth effect is omitted by native effect ordering while mana is locked. Fixed fixture to resolve remaining Othello/Ria effects and assert God stays in mana, preserving Tokoshie explicit selection case. Final117 focused and517 related all pass."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "6a1d3df8ac908671cf079621b0f7f24a0af9df86"
+    },
+    {
+      "phase": 1966,
+      "checkedAt": "2026-11-28T15:56:28.558Z",
+      "baseline": "6a1d3df8ac908671cf079621b0f7f24a0af9df86",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10167,
+      "currentNames": 10172,
+      "remainingNames": 683,
+      "added": [
+        {
+          "id": "dm35-024",
+          "name": "起源神エレクトロン"
+        },
+        {
+          "id": "dm35-042",
+          "name": "起源神クォーク"
+        },
+        {
+          "id": "dm35-045",
+          "name": "起源神ニュートロン"
+        },
+        {
+          "id": "dm35-021",
+          "name": "起源神プロトン"
+        },
+        {
+          "id": "dm35-037",
+          "name": "起源神レプトン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 1966,
+        "baseline": "6a1d3df8ac908671cf079621b0f7f24a0af9df86",
+        "originalDefinitionsUnchanged": 10167,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10172,
+        "uniqueIds": 10172,
+        "added": 5,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10167,
+        "existingImageReferenceRowsUnchanged": 12935,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-1966": {
+          "name": "official-1966-final",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1966.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.255,
+          "log": "tmp/duema-target-10000/official-1966-final.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-1966-final": {
+          "name": "focused-1966-final4",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1966-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 85.599,
+          "log": "tmp/duema-target-10000/focused-1966-final4.log",
+          "passed": 119,
+          "logSha256": "1fe21c304cbd867ff7a9255184ea2ac253223eed673f3fb47941646533840f64"
+        },
+        "related-1966": {
+          "name": "related-1966-final",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related-1966.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 59.187,
+          "log": "tmp/duema-target-10000/related-1966-final.log",
+          "passed": 467,
+          "logSha256": "f1933d4214cdd82abdcac31837204f7b14f4519022ae32cd5390ad59386dcb07"
+        },
+        "check-1966": {
+          "name": "check-1966-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.295,
+          "log": "tmp/duema-target-10000/check-1966-final.log",
+          "passed": 0,
+          "logSha256": "91d8f7d30ae5d238dd5fc9988cc9958efe965d35819e1e67f918f672af53fabf"
+        },
+        "audit-1966": {
+          "name": "audit-1966",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.882,
+          "log": "tmp/duema-target-10000/audit-1966.log",
+          "passed": 0,
+          "logSha256": "407fda810bfad700e970671ac8d5aaa25ccafe775fa45e6815f0857a724181a8"
+        },
+        "invariants-1966": {
+          "name": "invariants-1966",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "1966"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.202,
+          "log": "tmp/duema-target-10000/invariants-1966.log",
+          "passed": 0,
+          "logSha256": "3c984f8da3ff9fd375dd40a8cb13c7e7ab3a45389af5c9aa606474645f87ed2a"
+        },
+        "related-online-1966": {
+          "name": "related-online-1966",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.752,
+          "log": "tmp/duema-target-10000/related-online-1966.log",
+          "passed": 5,
+          "logSha256": "f938caf00fce8402ec7367a8974b9ff02da0028891f0526d8ab8c7a4964a3b4e"
+        }
+      },
+      "totalTestsPassed": 591,
+      "manifest": "tools/support-phase-1966.json",
+      "supported": 10172,
+      "pending": 1677,
+      "engineVersion": "0.602.490",
+      "held": [],
+      "nextCandidates": [
+        "dm35-003",
+        "dm25-017",
+        "dm25-014"
+      ],
+      "verificationScope": "Five full official Origin Gods and all exact print images verified; native named six-position grid with missing top center until Atom addition, five-part linked chain in multiple arrival orders both seats. All printed abilities: Electron optional each draw replaced by two then any hand discard, any turn/normal or ability draw; Quark own-turn end optional draw up to actual owned whole-shield hand arrivals this turn, including before entry and after Neutron in same end step, stacked shield counted once, opponent excluded, previous turns excluded. Neutron linked extra break plus optional own-end shield return allowing printed S-trigger. Proton mandatory entry shield top and linked extra break. Lepton linked-only own Origin-name S-trigger grant for both effect shield return and actual attack breaks; source ignored/unlinked, non-Origin, opponent shields and explicit no-ST excluded. Native connected-component unlink after every five-part departure in both root orders and seats preserves UIDs and tapped state; encrypted round trips/service cases. No fullsuite or oldlonggroup rerun.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "official-1966",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1966.json"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.148,
+          "log": "tmp/duema-target-10000/official-1966.log",
+          "reason": "Official gate initial sandbox DNS failure resolved by permitted official network verification. Initial fixtures used nonexistent trigger action instead of native useTrigger, and generic mana payment exhausted Light before Proton; corrected action and fixture mana. SolarRay was initially mistaken for draw spell; corrected to actual targeted tap and inspect before next-turn untap, holding Quark end ability pending. Supplemental break fixture initially placed target shield last while native default breaks first; corrected actual selected shield. Implementation fixes: native grid partner name must read each physical cardId rather than combined root name; Origin grid departure now preserves each connected component; Lepton grant explicitly captured on both effect-return and attack-break declaration paths. All final evidence is recorded from actual executions."
+        },
+        {
+          "name": "focused-1966-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1966-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 33.41,
+          "log": "tmp/duema-target-10000/focused-1966-first.log",
+          "reason": "Official gate initial sandbox DNS failure resolved by permitted official network verification. Initial fixtures used nonexistent trigger action instead of native useTrigger, and generic mana payment exhausted Light before Proton; corrected action and fixture mana. SolarRay was initially mistaken for draw spell; corrected to actual targeted tap and inspect before next-turn untap, holding Quark end ability pending. Supplemental break fixture initially placed target shield last while native default breaks first; corrected actual selected shield. Implementation fixes: native grid partner name must read each physical cardId rather than combined root name; Origin grid departure now preserves each connected component; Lepton grant explicitly captured on both effect-return and attack-break declaration paths. All final evidence is recorded from actual executions."
+        },
+        {
+          "name": "focused-1966-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1966-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 37.43,
+          "log": "tmp/duema-target-10000/focused-1966-final.log",
+          "reason": "Official gate initial sandbox DNS failure resolved by permitted official network verification. Initial fixtures used nonexistent trigger action instead of native useTrigger, and generic mana payment exhausted Light before Proton; corrected action and fixture mana. SolarRay was initially mistaken for draw spell; corrected to actual targeted tap and inspect before next-turn untap, holding Quark end ability pending. Supplemental break fixture initially placed target shield last while native default breaks first; corrected actual selected shield. Implementation fixes: native grid partner name must read each physical cardId rather than combined root name; Origin grid departure now preserves each connected component; Lepton grant explicitly captured on both effect-return and attack-break declaration paths. All final evidence is recorded from actual executions."
+        },
+        {
+          "name": "focused-1966-final2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1966-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 84.338,
+          "log": "tmp/duema-target-10000/focused-1966-final2.log",
+          "reason": "Official gate initial sandbox DNS failure resolved by permitted official network verification. Initial fixtures used nonexistent trigger action instead of native useTrigger, and generic mana payment exhausted Light before Proton; corrected action and fixture mana. SolarRay was initially mistaken for draw spell; corrected to actual targeted tap and inspect before next-turn untap, holding Quark end ability pending. Supplemental break fixture initially placed target shield last while native default breaks first; corrected actual selected shield. Implementation fixes: native grid partner name must read each physical cardId rather than combined root name; Origin grid departure now preserves each connected component; Lepton grant explicitly captured on both effect-return and attack-break declaration paths. All final evidence is recorded from actual executions."
+        },
+        {
+          "name": "supplemental-1966-break",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Lepton actualENEMYattackBREAK",
+            "tests/standard1966-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.205,
+          "log": "tmp/duema-target-10000/supplemental-1966-break.log",
+          "reason": "Official gate initial sandbox DNS failure resolved by permitted official network verification. Initial fixtures used nonexistent trigger action instead of native useTrigger, and generic mana payment exhausted Light before Proton; corrected action and fixture mana. SolarRay was initially mistaken for draw spell; corrected to actual targeted tap and inspect before next-turn untap, holding Quark end ability pending. Supplemental break fixture initially placed target shield last while native default breaks first; corrected actual selected shield. Implementation fixes: native grid partner name must read each physical cardId rather than combined root name; Origin grid departure now preserves each connected component; Lepton grant explicitly captured on both effect-return and attack-break declaration paths. All final evidence is recorded from actual executions."
+        },
+        {
+          "name": "supplemental-1966-break-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Lepton actualENEMYattackBREAK",
+            "tests/standard1966-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.019,
+          "log": "tmp/duema-target-10000/supplemental-1966-break-final.log",
+          "reason": "Official gate initial sandbox DNS failure resolved by permitted official network verification. Initial fixtures used nonexistent trigger action instead of native useTrigger, and generic mana payment exhausted Light before Proton; corrected action and fixture mana. SolarRay was initially mistaken for draw spell; corrected to actual targeted tap and inspect before next-turn untap, holding Quark end ability pending. Supplemental break fixture initially placed target shield last while native default breaks first; corrected actual selected shield. Implementation fixes: native grid partner name must read each physical cardId rather than combined root name; Origin grid departure now preserves each connected component; Lepton grant explicitly captured on both effect-return and attack-break declaration paths. All final evidence is recorded from actual executions."
+        },
+        {
+          "name": "focused-1966-final3",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1966-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 93.959,
+          "log": "tmp/duema-target-10000/focused-1966-final3.log",
+          "reason": "Official gate initial sandbox DNS failure resolved by permitted official network verification. Initial fixtures used nonexistent trigger action instead of native useTrigger, and generic mana payment exhausted Light before Proton; corrected action and fixture mana. SolarRay was initially mistaken for draw spell; corrected to actual targeted tap and inspect before next-turn untap, holding Quark end ability pending. Supplemental break fixture initially placed target shield last while native default breaks first; corrected actual selected shield. Implementation fixes: native grid partner name must read each physical cardId rather than combined root name; Origin grid departure now preserves each connected component; Lepton grant explicitly captured on both effect-return and attack-break declaration paths. All final evidence is recorded from actual executions."
+        },
+        {
+          "name": "supplemental-1966-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Lepton actualENEMYattackBREAK|Neutron ownEND",
+            "tests/standard1966-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.839,
+          "log": "tmp/duema-target-10000/supplemental-1966-corrected.log",
+          "reason": "Official gate initial sandbox DNS failure resolved by permitted official network verification. Initial fixtures used nonexistent trigger action instead of native useTrigger, and generic mana payment exhausted Light before Proton; corrected action and fixture mana. SolarRay was initially mistaken for draw spell; corrected to actual targeted tap and inspect before next-turn untap, holding Quark end ability pending. Supplemental break fixture initially placed target shield last while native default breaks first; corrected actual selected shield. Implementation fixes: native grid partner name must read each physical cardId rather than combined root name; Origin grid departure now preserves each connected component; Lepton grant explicitly captured on both effect-return and attack-break declaration paths. All final evidence is recorded from actual executions."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1965,
-    "nextPhase": 1966,
+    "lastVerifiedPhase": 1966,
+    "nextPhase": 1967,
     "workInProgress": null,
     "nextCandidates": [
-      "dm35-024",
-      "dm35-042",
-      "dm35-045",
-      "dm35-021",
-      "dm35-037"
+      "dm35-003",
+      "dm25-017",
+      "dm25-014"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -603789,11 +604070,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1965,
-      "baseline": "94b00c2bd02bac045a95139412ee4b08acc7c221",
-      "supportedNames": 10167,
-      "artifact": "tools/target10000-registration-checkpoint-1965.json",
-      "checkedAt": "2026-11-28T15:44:28.604Z"
+      "phase": 1966,
+      "baseline": "6a1d3df8ac908671cf079621b0f7f24a0af9df86",
+      "supportedNames": 10172,
+      "artifact": "tools/target10000-registration-checkpoint-1966.json",
+      "checkedAt": "2026-11-28T15:56:28.558Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -606912,8 +607193,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10167,
-      "remaining": 688,
+      "currentNames": 10172,
+      "remaining": 683,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -606921,18 +607202,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "94b00c2bd02bac045a95139412ee4b08acc7c221",
-      "lastVerifiedCommit": "94b00c2bd02bac045a95139412ee4b08acc7c221",
+      "lastVerifiedCodeCommit": "6a1d3df8ac908671cf079621b0f7f24a0af9df86",
+      "lastVerifiedCommit": "6a1d3df8ac908671cf079621b0f7f24a0af9df86",
       "nextCandidates": [
-        "dm35-024",
-        "dm35-042",
-        "dm35-045",
-        "dm35-021",
-        "dm35-037"
+        "dm35-003",
+        "dm25-017",
+        "dm25-014"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1965,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1965.json"
+      "lastPhase": 1966,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1966.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -628032,6 +628311,87 @@
           }
         ],
         "completedManifest": "tools/support-phase-1965.json"
+      },
+      {
+        "phase": 1966,
+        "research": "tmp/duema-target-10000/research-dm35-024.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm35-024",
+          "dm35-042",
+          "dm35-045",
+          "dm35-021",
+          "dm35-037"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm35-024",
+            "searchSha256": "a1e3b05a773f646b80b015d26946bc15c808dbfb9a6f9d412b490d3aa3dc3625",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm35-024"
+            ],
+            "exactPrints": [
+              "dm35-024"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm35-042",
+            "searchSha256": "18c8bbf72d2e9f7acda4b9badf5c201ebe6db49874f77eceb2cf860ada84084b",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm35-042"
+            ],
+            "exactPrints": [
+              "dm35-042"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm35-045",
+            "searchSha256": "a4bea7efb47d000d4ecfdcf34e3eec5cd5d0c27ec62021311bad11d0b7d4a1be",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm35-045"
+            ],
+            "exactPrints": [
+              "dm35-045"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm35-021",
+            "searchSha256": "ff8a303cf07589b6abc9c424d3481b509e94a1af8545b3f1be74f856eed1bc68",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm35-021"
+            ],
+            "exactPrints": [
+              "dm35-021"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm35-037",
+            "searchSha256": "d95883c2dfa34a58bc995626805a6ffb7f09c586e96f12b004e680f6400fb21a",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm35-037"
+            ],
+            "exactPrints": [
+              "dm35-037"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-1966.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -628418,8 +628778,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10167,
-      "remaining": 688,
+      "currentNames": 10172,
+      "remaining": 683,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -628427,18 +628787,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "94b00c2bd02bac045a95139412ee4b08acc7c221",
-      "lastVerifiedCommit": "94b00c2bd02bac045a95139412ee4b08acc7c221",
+      "lastVerifiedCodeCommit": "6a1d3df8ac908671cf079621b0f7f24a0af9df86",
+      "lastVerifiedCommit": "6a1d3df8ac908671cf079621b0f7f24a0af9df86",
       "nextCandidates": [
-        "dm35-024",
-        "dm35-042",
-        "dm35-045",
-        "dm35-021",
-        "dm35-037"
+        "dm35-003",
+        "dm25-017",
+        "dm25-014"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1965,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1965.json"
+      "lastPhase": 1966,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1966.json"
     }
   },
   "registeredCardVerification": {
@@ -680312,10 +680670,10 @@
     }
   },
   "registrationStop": {
-    "phase": 1965,
+    "phase": 1966,
     "threshold": 10855,
-    "supportedNames": 10167,
-    "pendingNames": 1682,
+    "supportedNames": 10172,
+    "pendingNames": 1677,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -680324,7 +680682,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-1965.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-1966.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

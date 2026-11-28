@@ -17,7 +17,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.132';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.21';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.489';
+export const ENGINE_VERSION='0.602.490';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -92,6 +92,18 @@ function copyCreature1357(s,p,host,target,thisTurn=false){
   order:s.g1357CopyOrder=(s.g1357CopyOrder||0)+1,
   ...(grantsCivilizations1363(definition)?{g1363ColorOrder:nextColorOrder1363(s)}:{})});
  log(s,p,'copy',card(host.cardId).name+'が'+definition.name+'になる',{cardId:host.cardId,uid:host.uid});
+}
+// Preserve each connected subunit when an Origin God linking the groups leaves.
+function gridComponents1966(parts){
+ const groups=[],remaining=new Set(parts);
+ for(const first of parts){if(!remaining.delete(first))continue;const group=[first];
+  for(let i=0;i<group.length;i++)for(const x of [...remaining]){
+   const a=card(group[i].cardId).g1859GodGrid.position,b=card(x.cardId).g1859GodGrid.position;
+   if(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])===1){remaining.delete(x);group.push(x);}
+  }
+  groups.push(group);
+ }
+ return groups;
 }
 function splitCopiedGod1357(s,p,x){
  // One copy effect covers the linked creature. Both parts inherit it when
@@ -1974,6 +1986,8 @@ function allShieldTrigger1303(s,p){
  return s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&card(x).g1303AllShieldTrigger&&
   !s.g20LeavingUids?.includes(x.uid)&&isCreature(s,x)&&!abilitiesIgnored(s,x));
 }
+// Lepton grants to shield-to-hand cards, independently of printed S-trigger.
+function originShieldTrigger1966(s,p,c){return String(c.name||'').includes('起源神')&&s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&x.godLinks?.length&&!s.g20LeavingUids?.includes(x.uid)&&isCreature(s,x)&&effectiveCard(x,s).g1966OriginShieldTrigger);}
 function allShieldTriggersToHand(s,p){
  return allShieldTrigger1303(s,p)||faceUpShieldTriggers1761(s,p)||s.extLimits?.some(row=>row.kind==='g1339ShieldTriggers'&&row.who===p||row.kind==='g1945NextShieldTrigger'&&row.player===p);
 }
@@ -2096,7 +2110,7 @@ function shieldHasTrigger1162(s,p,x){
 }
 function shieldFaceHasTrigger1162(s,p,x,c){
  if(faceUpShieldTriggerBlocked1343(s,p,x))return false;
- return allShieldTrigger1303(s,p)||faceUpShieldTriggers1761(s,p)||dgGrant1366(s,p,c)||c.trigger||c.triggerPlus||c.superTrigger||x.g19ShieldST!==undefined||x.g1698ShieldST===s.turn||
+ return originShieldTrigger1966(s,p,c)||allShieldTrigger1303(s,p)||faceUpShieldTriggers1761(s,p)||dgGrant1366(s,p,c)||c.trigger||c.triggerPlus||c.superTrigger||x.g19ShieldST!==undefined||x.g1698ShieldST===s.turn||
   c.type==='spell'&&extra.spellShieldTrigger(s,p)||
   c.g26Viride&&s.players[1-p].battle.filter(y=>isCreature(s,y)).length>=3||
   c.graveTotalTrigger&&s.players.reduce((n,own)=>n+own.grave.length,0)>=c.graveTotalTrigger||
@@ -2113,6 +2127,8 @@ function recordShieldHand1313(s,p,groups,hand){
  if(!count)return;
  if(s.g1313ShieldHand?.turn!==s.turn)s.g1313ShieldHand={turn:s.turn,count:0};
  s.g1313ShieldHand.count+=count;
+ if(s.g1966ShieldHand?.turn!==s.turn)s.g1966ShieldHand={turn:s.turn,counts:[0,0]};
+ s.g1966ShieldHand.counts[p]+=count;
 }
 // Select every shield first, move all physical cards, then enqueue hand-entry effects.
 function moveShields535(s,p,uids,to,options={}){
@@ -2140,7 +2156,7 @@ function moveShields535(s,p,uids,to,options={}){
  const gsCounts=new Map(leaving.map(x=>[x.uid,shieldGStrikes(s,p,x)]));
  const mutedTriggers=new Set(leaving.filter(x=>faceUpShieldTriggerBlocked1343(s,p,x)).map(x=>x.uid));
  const grantedFaces=leaving.length?Object.fromEntries(leaving.filter(x=>!mutedTriggers.has(x.uid)).flatMap(x=>{
-  const faces=playFaces(card(x)).flatMap((face,i)=>(!noST||crestPermission1348(s,p,face))&&(allShieldTriggersToHand(s,p)||dgGrant1366(s,p,face)||allowPrintedST&&shieldFaceHasTrigger1162(s,p,x,face))&&canUseTrigger(s,p,face,null)?[i]:[]);
+  const faces=playFaces(card(x)).flatMap((face,i)=>(!noST||crestPermission1348(s,p,face))&&(allShieldTriggersToHand(s,p)||originShieldTrigger1966(s,p,face)||dgGrant1366(s,p,face)||allowPrintedST&&shieldFaceHasTrigger1162(s,p,x,face))&&canUseTrigger(s,p,face,null)?[i]:[]);
   return faces.length?[[x.uid,faces]]:[];
  })):{};
  const roots=selected.map(uid=>cardOnly?removeShieldCard(s,p,uid):removeShield(s,p,uid)),all=roots.flatMap(shieldCards),hand=[];
@@ -3103,8 +3119,11 @@ function advanceLeaving(s){if(s.lossEvent)return;
     rememberEvolutionGraveSources(s,row.player,top,out===top?(out.under||[]).flatMap(layers):layers(out),batch);
    delete top.godLinks;
    remove(own.battle,top.uid);
-   const split=extra.phoenix.splitDeath(s,row.player,out,remaining);
-   if(remaining.length>1&&!split)next.godLinks=remaining.slice(1);
+   const gridGroups=remaining.some(x=>card(x.cardId).g1966OriginGod)?gridComponents1966(remaining):null;
+   const split=gridGroups?gridGroups.length>1:extra.phoenix.splitDeath(s,row.player,out,remaining);
+   if(gridGroups){for(const group of gridGroups)if(group.length>1)group[0].godLinks=group.slice(1);}
+   else if(remaining.length>1&&!split)next.godLinks=remaining.slice(1);
+   if(gridGroups?.length>1&&s.attack&&parts.some(x=>s.attack.attacker===x.uid))s.attack=null;
    if(next!==top)for(const aura of attachedAuras1352(s,row.player,top))aura.auraTo1352={uid:next.uid,incarnation:next.incarnation||0};
    const shared=['tapped','entered','buff','unblocked','powerModifiers','tapLocks','gospelSpeed'];
    if(next!==top){
@@ -3112,8 +3131,7 @@ function advanceLeaving(s){if(s.lossEvent)return;
     extra.inherit(s,top,next);
    }
    own.battle.push(next);
-   if(split){
-    const other=remaining[1];
+   if(split)for(const other of gridGroups?gridGroups.slice(1).map(g=>g[0]):[remaining[1]]){
     for(const key of shared)if(next[key]!==undefined)other[key]=structuredClone(next[key]);
     own.battle.push(other);
    }
@@ -5626,7 +5644,7 @@ function commitShieldBreak(s,defender,uids,prepared1366=null){
   {uid:breaker.uid,incarnation:breaker.incarnation??0,player:breakContext.player,source:breakContext.source}:null;
  // Pending broken shields are excluded from Duelangel's threshold at declaration.
  const pendingBreak={defender,remaining},allTrigger=allShieldTriggersToHand(s,defender);
- const eligibleFaces=prepared1366?.eligibleFaces??Object.fromEntries((toMana?[]:all).flatMap(x=>{if(goesToGrave(x)||mutedTriggers.has(x.uid))return [];const faces=extra.triggersAllowed(s,defender)?playFaces(card(x)).flatMap((c,face)=>(!breakContext?.noST||crestPermission1348(s,defender,c))&&(allTrigger||dgGrant1366(s,defender,c)||c.g26Viride&&s.players[1-defender].battle.filter(x=>isCreature(s,x)).length>=3||extra.six.shieldTrigger(s,defender,x,c)||lightShieldTrigger1019(s,defender,c,handRemaining)||extra.requested393J.shieldTrigger(s,defender,x,c)||c.trigger||c.triggerPlus||c.superTrigger||c.graveTotalTrigger&&s.players.reduce((n,p)=>n+p.grave.length,0)>=c.graveTotalTrigger||c.rev2Trigger&&s.players[defender].shields.length-count<=2||x.g19ShieldST!==undefined||x.g1698ShieldST===s.turn||c.type==='spell'&&extra.spellShieldTrigger(s,defender,true)||c.shieldConditionalTrigger&&s.players[defender].grave.filter(x=>playFaces(card(x)).some(c=>c.type==='spell')).length>=(c.g1509GraveSpellTrigger||2))&&(!summonLocked||c.type!=='creature')&&extra.triggersAllowed(s,defender,c)&&!extra.triggerLocked597(s,defender,c,remaining,breaker)&&canCastSpell(s,defender,c,null,defender,pendingBreak)&&(crestPermission1348(s,defender,c)||extra.spellPermission(s,defender,c)||extra.six.allowsNonLightSpells687(s,c,pendingBreak))?[face]:[]):[];return faces.length?[[x.uid,faces]]:[];})),eligible=Object.keys(eligibleFaces);
+ const eligibleFaces=prepared1366?.eligibleFaces??Object.fromEntries((toMana?[]:all).flatMap(x=>{if(goesToGrave(x)||mutedTriggers.has(x.uid))return [];const faces=extra.triggersAllowed(s,defender)?playFaces(card(x)).flatMap((c,face)=>(!breakContext?.noST||crestPermission1348(s,defender,c))&&(allTrigger||originShieldTrigger1966(s,defender,c)||dgGrant1366(s,defender,c)||c.g26Viride&&s.players[1-defender].battle.filter(x=>isCreature(s,x)).length>=3||extra.six.shieldTrigger(s,defender,x,c)||lightShieldTrigger1019(s,defender,c,handRemaining)||extra.requested393J.shieldTrigger(s,defender,x,c)||c.trigger||c.triggerPlus||c.superTrigger||c.graveTotalTrigger&&s.players.reduce((n,p)=>n+p.grave.length,0)>=c.graveTotalTrigger||c.rev2Trigger&&s.players[defender].shields.length-count<=2||x.g19ShieldST!==undefined||x.g1698ShieldST===s.turn||c.type==='spell'&&extra.spellShieldTrigger(s,defender,true)||c.shieldConditionalTrigger&&s.players[defender].grave.filter(x=>playFaces(card(x)).some(c=>c.type==='spell')).length>=(c.g1509GraveSpellTrigger||2))&&(!summonLocked||c.type!=='creature')&&extra.triggersAllowed(s,defender,c)&&!extra.triggerLocked597(s,defender,c,remaining,breaker)&&canCastSpell(s,defender,c,null,defender,pendingBreak)&&(crestPermission1348(s,defender,c)||extra.spellPermission(s,defender,c)||extra.six.allowsNonLightSpells687(s,c,pendingBreak))?[face]:[]):[];return faces.length?[[x.uid,faces]]:[];})),eligible=Object.keys(eligibleFaces);
  // QA35246: reveal the cards in the actual break before they enter the hand.
  if(!handOnly&&breakContext?.player===1-defender&&
   (breakContext.g756Breaker?.length||breakContext.g913DepartedBreaker)){

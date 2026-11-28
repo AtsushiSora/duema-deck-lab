@@ -301,7 +301,7 @@ export function createPhoenixRules(api){
   api.enqueue(s,p,{uid:x.uid,source,effect:'extended',task:task('g34_Sequence',p,source,{uid:x.uid,incarnation:x.incarnation||0,defs:[{op:'Offer',title:'4神帝をアンタップする？',defs:[{op:'Untap',g191First:true}]}]})});
  }
  function gridOptions1859(s,p,c){
-  const rule=c.g1859GodGrid,pool=creatures(s,p).filter(x=>!x.sealed&&!api.ignored(s,x)&&godParts(x).every(y=>card(y).g1859GodGrid)&&godParts(x).some(y=>rule.links.some(l=>l.name===card(y).name)));
+  const rule=c.g1859GodGrid,pool=creatures(s,p).filter(x=>!x.sealed&&!api.ignored(s,x)&&godParts(x).every(y=>card(y).g1859GodGrid)&&godParts(x).some(y=>rule.links.some(l=>l.name===card(y.cardId).name)));
   const valid=rows=>{const slots=[rule.position,...rows.flatMap(x=>godParts(x).map(y=>card(y).g1859GodGrid.position))].map(x=>x.join(','));return new Set(slots).size===slots.length;},out=[];
   function visit(i,chosen){if(i===pool.length){if(chosen.length&&valid(chosen))out.push(opt(chosen.map(x=>card(x).name).join('と')+'とリンク',chosen.length===1?chosen[0].uid:chosen.map(x=>x.uid),40+chosen.length,chosen[0].cardId));return;}visit(i+1,chosen);if(valid([...chosen,pool[i]]))visit(i+1,[...chosen,pool[i]]);}
   visit(0,[]);return out;
