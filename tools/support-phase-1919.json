@@ -1,0 +1,372 @@
+{
+  "phase": 1919,
+  "checkedAt": "2026-11-28T08:39:48.468Z",
+  "baseline": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
+  "baseCount": 10001,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36794/"
+  ],
+  "cards": [
+    {
+      "id": "dm04-s01",
+      "name": "彗星の精霊リムエル",
+      "canonicalId": "dm04-s01",
+      "printId": "dm04-s01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm04-s01",
+      "faces": [
+        {
+          "name": "彗星の精霊リムエル",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "W(ダブル)・ブレイカー(シールドを攻撃したとき、このクリーチャーはシールドを２枚ブレイクする)\nこのクリーチャーがバトルゾーンに出たとき、自分のマナゾーンにあるタップされていない光のカード１枚につき、バトルゾーンにある相手のクリーチャーを１体選んでタップしてもよい。",
+          "race": "エンジェル・コマンド",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "CountZoneSelect1919",
+            "zone": "mana",
+            "filter": {
+              "color": "光",
+              "untapped": true,
+              "faceUp": true
+            },
+            "def": {
+              "op": "Select",
+              "origin": "battle",
+              "owner": "opponent",
+              "n": 1,
+              "optional": true,
+              "g193Select": true,
+              "g173Targets": true,
+              "g193Tap": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm04-s01.jpg",
+      "imageSha256": "6a033e0e3e87368681fd13bbad35d616c32ff024856e1ddf742a9c9b30416e6b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm04-s01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm04-s01"
+        ],
+        "allSearchIds": [
+          "dm04-s01"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T08:39:48.468Z",
+        "sha256": "7e479699e1563b3ab44dd8b68da1f11f3707b7f7108e04d5438fd5f1ffd94e84",
+        "facesMatched": true,
+        "imageSha256": "6a033e0e3e87368681fd13bbad35d616c32ff024856e1ddf742a9c9b30416e6b"
+      }
+    },
+    {
+      "id": "dmr07-034",
+      "name": "駱駝の御輿",
+      "canonicalId": "dmr07-034",
+      "printId": "dmr07-034",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-034",
+      "faces": [
+        {
+          "name": "駱駝の御輿",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 1,
+          "costText": "1",
+          "abilityText": "ガードマン(自分の他のクリーチャーが攻撃される時、このクリーチャーをタップしてもよい。そうした場合、攻撃クリーチャーはかわりにこのクリーチャーを攻撃する)\nこのクリーチャーは攻撃することができない。\nコスト３以上で、カードに能力が書かれていないクリーチャーの召喚コストを２少なくしてもよい。ただし、コストは１より少なくならない。",
+          "race": "ビーストフォーク/ハンター",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "guardman": true,
+        "noAttack": true,
+        "g290SummonAura": {
+          "filter": {
+            "creature": true,
+            "min": 3,
+            "g990PrintedNoAbilities": true
+          },
+          "amount": 2,
+          "g560Optional": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr07-034.jpg",
+      "imageSha256": "e10b8178352ee6ffa7eef924baa0fc20fb5c733e46c0fc9e1a5985677a5a8d13",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr07-034-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr07-034",
+          "dmx16-073"
+        ],
+        "allSearchIds": [
+          "dmx16-073",
+          "dmr07-034"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T08:39:48.468Z",
+        "sha256": "fd9bf4b4aea14778da69e0e29a901db994bc99d1fcbe1c07afc208f13db4eff3",
+        "facesMatched": true,
+        "imageSha256": "e10b8178352ee6ffa7eef924baa0fc20fb5c733e46c0fc9e1a5985677a5a8d13"
+      }
+    },
+    {
+      "id": "dmr08-014",
+      "name": "絆の戦士ファンク",
+      "canonicalId": "dmr08-014",
+      "printId": "dmr08-014",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08-014",
+      "faces": [
+        {
+          "name": "絆の戦士ファンク",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "自分のクリーチャーが攻撃する時、クリーチャーを１体、自分の墓地から山札の一番上に置いてもよい。そうした場合、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-3000される。(パワー０以下のクリーチャーは破壊される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "デーモン・コマンド/ハンター/エイリアン",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g252AttackWatch": {
+          "who": "self",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "deckTop",
+              "n": 1,
+              "optional": true,
+              "g183Return": true,
+              "filter": {
+                "creature": true
+              },
+              "g583OnMove": [
+                {
+                  "op": "Target",
+                  "power": -3000,
+                  "g242PowerMinus": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr08-014.jpg",
+      "imageSha256": "6e011685d93f21ff0a92cb1703c7231bf9655da920d7eefb7915b1ad84ee6453",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr08-014-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr08-014"
+        ],
+        "allSearchIds": [
+          "dmr08-014"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T08:39:48.468Z",
+        "sha256": "ae9d6298e652eb12251173b7150f04442b9251471f9f16cb934367758075be62",
+        "facesMatched": true,
+        "imageSha256": "6e011685d93f21ff0a92cb1703c7231bf9655da920d7eefb7915b1ad84ee6453"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmx16-073",
+      "name": "駱駝の御輿",
+      "canonicalId": "dmr07-034",
+      "printId": "dmx16-073",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx16-073",
+      "faces": [
+        {
+          "name": "駱駝の御輿",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 1,
+          "costText": "1",
+          "abilityText": "ガードマン（自分の他のクリーチャーが攻撃される時、このクリーチャーをタップしてもよい。そうした場合、攻撃クリーチャーはかわりにこのクリーチャーを攻撃する）\nこのクリーチャーは攻撃することができない。\nコスト３以上で、カードに能力が書かれていないクリーチャーの召喚コストを２少なくしてもよい。ただし、コストは１より少なくならない。",
+          "race": "ビーストフォーク/ハンター",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "guardman": true,
+        "noAttack": true,
+        "g290SummonAura": {
+          "filter": {
+            "creature": true,
+            "min": 3,
+            "g990PrintedNoAbilities": true
+          },
+          "amount": 2,
+          "g560Optional": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx16-073.jpg",
+      "imageSha256": "b43c10a321503b7142929254eb84074df99bd17ebe7c10855ab9f8c437c64940",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx16-073-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr07-034",
+          "dmx16-073"
+        ],
+        "allSearchIds": [
+          "dmx16-073",
+          "dmr07-034"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T08:39:48.468Z",
+        "sha256": "d0990366f14ffd1379669f3f8052800d684755defa373c9de5b20709fcc39385",
+        "facesMatched": true,
+        "imageSha256": "b43c10a321503b7142929254eb84074df99bd17ebe7c10855ab9f8c437c64940"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36794/",
+      "sha256": "0ff6a008cac81c61f18f521482692681d6a1c44ddcfcee7f2ae835943f401bff",
+      "checkedAt": "2026-11-28T08:39:48.468Z",
+      "reproduced": true,
+      "tests": "tests/standard1919-effects.test.mjs",
+      "reproduction": "Both seats: actual Funk own attack and own other creature attack; optionally return own grave evolution creature to deck TOP when NO enemy creatures; if enemy exists choose -3000; decline and Apul prevention; restore after choice.",
+      "result": "Both seats: actual Funk own attack and own other creature attack; optionally return own grave evolution creature to deck TOP when NO enemy creatures; if enemy exists choose -3000; decline and Apul prevention; restore after choice."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex18-067",
+      "name": "ケングレンオー 〜出発〜",
+      "reason": "Same card as registered dm32-101 ケングレンオー ～出発～ with Unicode wave variation; reprint, NOT new type. Excluded from additions."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T08:39:48.468Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm04-s01": 4,
+      "dmr07-034": 4,
+      "dmr08-014": 4,
+      "dmx16-073": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm04-s01",
+      "searchSha256": "9cc0510e66082a2c87488a5c9db1dc198d0641c96633aa67846dee620d430ef8",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm04-s01"
+      ],
+      "exactPrints": [
+        "dm04-s01"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmr07-034",
+      "searchSha256": "5904ccf8da402a92f2192d399c05ecd2c24630ec1d8375e02511a01eb47cb532",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dmx16-073",
+        "dmr07-034"
+      ],
+      "exactPrints": [
+        "dmr07-034",
+        "dmx16-073"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmr08-014",
+      "searchSha256": "3decbabd5ceae0202ef1cd86400331dd85549162ca96afc41fc7cb0c1e5f57dc",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmr08-014"
+      ],
+      "exactPrints": [
+        "dmr08-014"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Full 3 card abilities/basic information/art/limits and all exact official reprints verified. Rimuel counts faceup untapped OWN Light mana CARDS at resolution after payment, multicolor ONE; optional distinct enemy tapping via CountZoneSelect1919. Camel optional 2 reduction for printed abilityless creatures >=3; Guardman and cannot attack both tested. Funk own any creature attack optional grave creature top then enemy -3000 turn; W2; grave exit protection. Both seats, save/encrypted service, physical UID conservation. Existing IDs and formats preserved; older pending/fullsuite untouched.",
+    "resolvedAttempts": "Initial focused1919 fixture counted civilizations array only; legacy L uses civ fallback. Corrected fixture. Funk Select deckTop requires existing g183Return flag; pinned spec corrected, no unrelated engine change. Initial check1919 found compatibility hash stale after registration-target metadata edit; regenerated compatibility and reran check. Final 39 focused tests pass.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/36794/",
+        "tests": "tests/standard1919-effects.test.mjs",
+        "reproduction": "Both seats: actual Funk own attack and own other creature attack; optionally return own grave evolution creature to deck TOP when NO enemy creatures; if enemy exists choose -3000; decline and Apul prevention; restore after choice.",
+        "reproduced": true
+      }
+    ],
+    "held": [
+      {
+        "id": "dmex18-067",
+        "name": "ケングレンオー 〜出発〜",
+        "reason": "Same card as registered dm32-101 ケングレンオー ～出発～ with Unicode wave variation; reprint, NOT new type. Excluded from additions."
+      }
+    ],
+    "nextCandidates": [
+      "dmr20-s08",
+      "dmr18-007",
+      "dm25sp2-015"
+    ]
+  }
+}

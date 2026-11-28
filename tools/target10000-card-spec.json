@@ -40868,5 +40868,161 @@
         ]
       }
     }
+  },
+  "dm04-s01": {
+    "phase": 1919,
+    "faces": [
+      {
+        "name": "彗星の精霊リムエル",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W(ダブル)・ブレイカー(シールドを攻撃したとき、このクリーチャーはシールドを２枚ブレイクする)\nこのクリーチャーがバトルゾーンに出たとき、自分のマナゾーンにあるタップされていない光のカード１枚につき、バトルゾーンにある相手のクリーチャーを１体選んでタップしてもよい。",
+        "race": "エンジェル・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountZoneSelect1919",
+          "zone": "mana",
+          "filter": {
+            "color": "光",
+            "untapped": true,
+            "faceUp": true
+          },
+          "def": {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "opponent",
+            "n": 1,
+            "optional": true,
+            "g193Select": true,
+            "g173Targets": true,
+            "g193Tap": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "dmr07-034": {
+    "phase": 1919,
+    "faces": [
+      {
+        "name": "駱駝の御輿",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 1,
+        "costText": "1",
+        "abilityText": "ガードマン(自分の他のクリーチャーが攻撃される時、このクリーチャーをタップしてもよい。そうした場合、攻撃クリーチャーはかわりにこのクリーチャーを攻撃する)\nこのクリーチャーは攻撃することができない。\nコスト３以上で、カードに能力が書かれていないクリーチャーの召喚コストを２少なくしてもよい。ただし、コストは１より少なくならない。",
+        "race": "ビーストフォーク/ハンター",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "guardman": true,
+      "noAttack": true,
+      "g290SummonAura": {
+        "filter": {
+          "creature": true,
+          "min": 3,
+          "g990PrintedNoAbilities": true
+        },
+        "amount": 2,
+        "g560Optional": true
+      }
+    }
+  },
+  "dmx16-073": {
+    "phase": 1919,
+    "faces": [
+      {
+        "name": "駱駝の御輿",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 1,
+        "costText": "1",
+        "abilityText": "ガードマン（自分の他のクリーチャーが攻撃される時、このクリーチャーをタップしてもよい。そうした場合、攻撃クリーチャーはかわりにこのクリーチャーを攻撃する）\nこのクリーチャーは攻撃することができない。\nコスト３以上で、カードに能力が書かれていないクリーチャーの召喚コストを２少なくしてもよい。ただし、コストは１より少なくならない。",
+        "race": "ビーストフォーク/ハンター",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "guardman": true,
+      "noAttack": true,
+      "g290SummonAura": {
+        "filter": {
+          "creature": true,
+          "min": 3,
+          "g990PrintedNoAbilities": true
+        },
+        "amount": 2,
+        "g560Optional": true
+      }
+    }
+  },
+  "dmr08-014": {
+    "phase": 1919,
+    "faces": [
+      {
+        "name": "絆の戦士ファンク",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のクリーチャーが攻撃する時、クリーチャーを１体、自分の墓地から山札の一番上に置いてもよい。そうした場合、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-3000される。(パワー０以下のクリーチャーは破壊される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "デーモン・コマンド/ハンター/エイリアン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "deckTop",
+            "n": 1,
+            "optional": true,
+            "g183Return": true,
+            "filter": {
+              "creature": true
+            },
+            "g583OnMove": [
+              {
+                "op": "Target",
+                "power": -3000,
+                "g242PowerMinus": true
+              }
+            ]
+          }
+        ]
+      }
+    }
   }
 }

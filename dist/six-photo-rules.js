@@ -4421,6 +4421,11 @@ export function createSixPhotoRules(api){
   }
   const xs=t.rows.flatMap(r=>{const y=s.players[r.p].battle.find(y=>y.uid===r.uid);return y?[y]:[];});choice(s,t,'選んだエレメントすべての移動先を選ぶ',[opt('すべてマナゾーンに置く','mana',xs.length*10),opt('すべて破壊する','grave',xs.reduce((n,y)=>n+(hooks.destroySafe409(s,y)?-5:30+cost(card(y))),0))]);break;
  }
+ case'g34_CountZoneSelect1919':{
+  const n=countDraw(s,t.p,t);
+  if(n)start(s,t,[{...t.def,n}]);
+  break;
+ }
  case'g34_CountOwn538':{
   const n=countDraw(s,t.p,{zone:'battle',filter:t.filter,g262Elements:t.g262Elements});
   if(t.mode==='maxCost')start(s,t,[{...t.def,max:n}]);

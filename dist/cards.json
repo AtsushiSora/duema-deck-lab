@@ -324789,30 +324789,136 @@
       },
       "supportBatch": "phase-1918",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm04-s01",
+      "name": "彗星の精霊リムエル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 6000,
+      "race": "エンジェル・コマンド",
+      "text": "W(ダブル)・ブレイカー(シールドを攻撃したとき、このクリーチャーはシールドを２枚ブレイクする)\nこのクリーチャーがバトルゾーンに出たとき、自分のマナゾーンにあるタップされていない光のカード１枚につき、バトルゾーンにある相手のクリーチャーを１体選んでタップしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm04-s01",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountZoneSelect1919",
+          "zone": "mana",
+          "filter": {
+            "color": "光",
+            "untapped": true,
+            "faceUp": true
+          },
+          "def": {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "opponent",
+            "n": 1,
+            "optional": true,
+            "g193Select": true,
+            "g173Targets": true,
+            "g193Tap": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        }
+      ],
+      "supportBatch": "phase-1919",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr07-034",
+      "name": "駱駝の御輿",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 1,
+      "power": 3000,
+      "race": "ビーストフォーク/ハンター",
+      "text": "ガードマン(自分の他のクリーチャーが攻撃される時、このクリーチャーをタップしてもよい。そうした場合、攻撃クリーチャーはかわりにこのクリーチャーを攻撃する)\nこのクリーチャーは攻撃することができない。\nコスト３以上で、カードに能力が書かれていないクリーチャーの召喚コストを２少なくしてもよい。ただし、コストは１より少なくならない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-034",
+      "limit": 4,
+      "guardman": true,
+      "noAttack": true,
+      "g290SummonAura": {
+        "filter": {
+          "creature": true,
+          "min": 3,
+          "g990PrintedNoAbilities": true
+        },
+        "amount": 2,
+        "g560Optional": true
+      },
+      "supportBatch": "phase-1919",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr08-014",
+      "name": "絆の戦士ファンク",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "デーモン・コマンド/ハンター/エイリアン",
+      "text": "自分のクリーチャーが攻撃する時、クリーチャーを１体、自分の墓地から山札の一番上に置いてもよい。そうした場合、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-3000される。(パワー０以下のクリーチャーは破壊される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08-014",
+      "limit": 4,
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "deckTop",
+            "n": 1,
+            "optional": true,
+            "g183Return": true,
+            "filter": {
+              "creature": true
+            },
+            "g583OnMove": [
+              {
+                "op": "Target",
+                "power": -3000,
+                "g242PowerMinus": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1919",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1918,
-    "checkedAt": "2026-11-28T07:46:14.336Z",
-    "baseCount": 10000,
-    "newEffectCards": 1,
+    "phase": 1919,
+    "checkedAt": "2026-11-28T08:39:48.468Z",
+    "baseCount": 10001,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10001,
+    "totalCount": 10004,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45584/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36012/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36013/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36014/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36015/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36016/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36017/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36018/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36019/",
-      "https://dm.takaratomy.co.jp/rule/qa/42517/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36794/"
     ],
     "next": [
-      "10,000種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -356084,6 +356190,30 @@
           "https://dm.takaratomy.co.jp/rule/qa/39777/",
           "https://dm.takaratomy.co.jp/rule/qa/43062/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37204/"
+        ],
+        "next": [
+          "10,000種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1918,
+        "checkedAt": "2026-11-28T07:46:14.336Z",
+        "baseCount": 10000,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10001,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45584/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36012/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36013/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36014/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36015/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36016/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36017/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36018/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36019/",
+          "https://dm.takaratomy.co.jp/rule/qa/42517/"
         ],
         "next": [
           "10,000種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

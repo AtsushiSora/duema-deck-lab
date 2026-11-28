@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10001,
-  "pendingNames": 1848,
-  "phase": 1918,
-  "added": 1,
+  "supportedNames": 10004,
+  "pendingNames": 1845,
+  "phase": 1919,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 1061,
+    "クリーチャー": 1058,
     "呪文": 212,
     "G-NEOクリーチャー": 23,
     "デュエルメイト呪文": 8,
@@ -219,7 +219,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1346,
+    "未対応の能力文": 1343,
     "複数面・特殊カードタイプまたは情報不足": 420,
     "未対応のG・ゼロ条件": 6,
     "未対応の召喚時能力": 12,
@@ -593170,14 +593170,218 @@
         }
       ],
       "next": "通常登録と自動登録は停止を維持。ユーザー指定カードのみ追加。GitHub push要求あり、Netlify更新なし。",
-      "verifiedCodeCommit": "f775b0482a0706514315558c85538429c9cbe6b5"
+      "verifiedCodeCommit": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f"
+    },
+    {
+      "phase": 1919,
+      "checkedAt": "2026-11-28T08:47:12.646Z",
+      "baseline": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10001,
+      "currentNames": 10004,
+      "remainingNames": 851,
+      "added": [
+        {
+          "id": "dm04-s01",
+          "name": "彗星の精霊リムエル"
+        },
+        {
+          "id": "dmr07-034",
+          "name": "駱駝の御輿"
+        },
+        {
+          "id": "dmr08-014",
+          "name": "絆の戦士ファンク"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 1919,
+        "baseline": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
+        "originalDefinitionsUnchanged": 10001,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10004,
+        "uniqueIds": 10004,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10001,
+        "existingImageReferenceRowsUnchanged": 12643,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-1919": {
+          "name": "official-1919",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1919.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.335,
+          "log": "tmp/duema-target-10000/official-1919.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-1919-final": {
+          "name": "focused-1919-final1",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1919-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.237,
+          "log": "tmp/duema-target-10000/focused-1919-final1.log",
+          "passed": 39,
+          "logSha256": "43ff75ddf5d382a62d8d256c27e9dce2beaa4de6f3adb7d471cb23110640401c"
+        },
+        "related-1919": {
+          "name": "related-1919",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related-1919.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.8,
+          "log": "tmp/duema-target-10000/related-1919.log",
+          "passed": 316,
+          "logSha256": "78d99a5b31e05926e7bb81b8f06a16135d104736a7701af6f78a458bc080b438"
+        },
+        "check-1919": {
+          "name": "check-1919-final1",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 19.843,
+          "log": "tmp/duema-target-10000/check-1919-final1.log",
+          "passed": 0,
+          "logSha256": "874af031ecfafb2431a4be6fc9cc4915fe455d5d15f72a6722bb16f9e8e1b7f8"
+        },
+        "audit-1919": {
+          "name": "audit-1919",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.89,
+          "log": "tmp/duema-target-10000/audit-1919.log",
+          "passed": 0,
+          "logSha256": "eada39021cee0656128ed411fc608c638102444c8bef7912c957d08a0fd55250"
+        },
+        "invariants-1919": {
+          "name": "invariants-1919",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "1919"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.887,
+          "log": "tmp/duema-target-10000/invariants-1919.log",
+          "passed": 0,
+          "logSha256": "d3a4e6073f261b50c20e4fddc03d9007c28fc9811a54502f143207150af43c28"
+        },
+        "related-online-1919": {
+          "name": "related-online-1919",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.596,
+          "log": "tmp/duema-target-10000/related-online-1919.log",
+          "passed": 5,
+          "logSha256": "ab71c4eb6084859fc8854b952eecb5a382e5fcfb82d42dc85d697b84705d6d77"
+        }
+      },
+      "totalTestsPassed": 360,
+      "manifest": "tools/support-phase-1919.json",
+      "supported": 10004,
+      "pending": 1845,
+      "engineVersion": "0.602.443",
+      "held": [
+        {
+          "id": "dmex18-067",
+          "name": "ケングレンオー 〜出発〜",
+          "reason": "Same card as registered dm32-101 ケングレンオー ～出発～ with Unicode wave variation; reprint, NOT new type. Excluded from additions."
+        }
+      ],
+      "nextCandidates": [
+        "dmr20-s08",
+        "dmr18-007",
+        "dm25sp2-015"
+      ],
+      "verificationScope": "Full 3 card abilities/basic information/art/limits and all exact official reprints verified. Rimuel counts faceup untapped OWN Light mana CARDS at resolution after payment, multicolor ONE; optional distinct enemy tapping via CountZoneSelect1919. Camel optional 2 reduction for printed abilityless creatures >=3; Guardman and cannot attack both tested. Funk own any creature attack optional grave creature top then enemy -3000 turn; W2; grave exit protection. Both seats, save/encrypted service, physical UID conservation. Existing IDs and formats preserved; older pending/fullsuite untouched.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-1919",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1919-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.055,
+          "log": "tmp/duema-target-10000/focused-1919.log",
+          "reason": "Initial focused1919 fixture counted civilizations array only; legacy L uses civ fallback. Corrected fixture. Funk Select deckTop requires existing g183Return flag; pinned spec corrected, no unrelated engine change. Initial check1919 found compatibility hash stale after registration-target metadata edit; regenerated compatibility and reran check. Final 39 focused tests pass."
+        },
+        {
+          "name": "check-1919",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 20.614,
+          "log": "tmp/duema-target-10000/check-1919.log",
+          "reason": "Initial focused1919 fixture counted civilizations array only; legacy L uses civ fallback. Corrected fixture. Funk Select deckTop requires existing g183Return flag; pinned spec corrected, no unrelated engine change. Initial check1919 found compatibility hash stale after registration-target metadata edit; regenerated compatibility and reran check. Final 39 focused tests pass."
+        }
+      ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1918,
-    "nextPhase": 1919,
+    "lastVerifiedPhase": 1919,
+    "nextPhase": 1920,
     "workInProgress": null,
-    "nextCandidates": [],
+    "nextCandidates": [
+      "dmr20-s08",
+      "dmr18-007",
+      "dm25sp2-015"
+    ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
       "最強CPUの密な革命チェンジへの対策候補と、軽減役が8枚以上いる相手への登場時除去候補を認識するよう修正。回帰失敗を修正し、個別再検証を集約した102件とcheckが通過。初戦28対戦の比較では総合勝率は変わらず、別条件では勝てる先攻後攻が入れ替わる。元の初戦2敗は残るが、既存の敗北学習で再構築した次の対戦は2条件とも勝利。詳細はtools/ai-revolution-verification.json。9,500種類・ID・保存形式と過去の未検証を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -593265,7 +593469,7 @@
       "通常登録・10分ごとの自動実行はPAUSEDを維持。次の個別追加や公開は新しいユーザー指示に従う。",
       "過去のカード・再録・長時間検証の保留は既存記録を維持し、一括npm testや中断した長時間群を再実行しない。"
     ],
-    "registrationStatus": "stopped-after-explicit-addition",
+    "registrationStatus": "manual-grouped-registration-active",
     "verificationMode": "ガイアール・ホールの合計8は実カードで確認済み。今回の5種類は既存の超次元展開でも条件を満たす面を選べる。従来のサイキックの他の展開元については、選択肢の順序と旧対戦の再現を展開元ごとに検証する。破壊されない対象の選択、QA 38717とQA 36348の指定カードは依存カードの対応後に確認する。ツインパクト混成100戦はシード1〜100を分割して検証済み。 QA 38714は実カードで確認済み。QA 40363はアシッド・テクノで確認済み。希望のジョー星を必要とする2件は依存カードへの対応後に確認する。 QA 44192はタンクリオ-L8・パトファール-P4・シェケダン・ドメチアーレで確認済み。QA 44196は偽りの嘘 ネメシスの対応後に実カードで確認する。 快速のハッチャキのシールド・ゴー単独の置換は確認済み。ザハ・エルハの対応後に競合を実カードで確認する。",
     "nextRequestedCards": [],
     "printVerificationPending": [
@@ -594089,11 +594293,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1918,
-      "baseline": "f2f36fb5fdc44c2b642016656099a44cc772bfe2",
-      "supportedNames": 10001,
-      "artifact": "tools/target10000-registration-checkpoint-1918.json",
-      "checkedAt": "2026-11-28T07:52:01.983Z"
+      "phase": 1919,
+      "baseline": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
+      "supportedNames": 10004,
+      "artifact": "tools/target10000-registration-checkpoint-1919.json",
+      "checkedAt": "2026-11-28T08:47:12.646Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -597208,327 +597412,29 @@
       "automaticNetlifyUpdates": false
     },
     "activeUserRegistrationGoal": {
-      "status": "complete",
-      "startNames": 9506,
-      "target": 10000,
-      "currentNames": 10000,
-      "remaining": 0,
-      "startedAt": "2026-11-27T07:25:07.421Z",
-      "userInstruction": "昨日の一気に追加で目標10000種類までお願い",
-      "method": "Preselect groups, share official research and scaffolding, verify and commit 3–5 types per batch.",
+      "status": "active",
+      "startNames": 10001,
+      "additionalNamesRequested": 854,
+      "target": 10855,
+      "currentNames": 10004,
+      "remaining": 851,
+      "startedAt": "2026-11-28T08:38:38.933Z",
+      "userInstruction": "854種類追加して",
+      "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
       "automaticRegistrationPaused": true,
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 1917,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1917.json",
-      "nextCandidates": [],
-      "resumeProcedure": "新規登録は目標到達で停止。追加・push・公開・Netlify更新は次のユーザー指示を待つ。過去の保留・未確認事項は維持。",
-      "heldCandidates": [
-        {
-          "id": "promoy19-065",
-          "name": "「祝え！この物語の終幕を！」",
-          "reason": "Official four print images and full text verified; QA40940 depends on unsupported dmex18-014 paid hand/grave execution after attack with Vivid alternative cost. Held without adding a partial card or incrementing name count.",
-          "manifest": "tools/support-phase-1776.json"
-        },
-        {
-          "id": "dm23ex3-005",
-          "name": "偽りの名 リベルラ",
-          "reason": "Full first opposing used-card effect identity and crystal all-color spell payment require more shared tracking; no partial definition or count.",
-          "officialEvidence": "tmp/duema-target-10000/research-dm23ex3-007.json"
-        },
-        {
-          "id": "dm23ex3-008",
-          "name": "偽りの名 ワスプメリサ",
-          "reason": "Official QAs44657/44658/44659 stop the entire starts-with-entry clause, including Xanadu attack, both Wasp own starts, and Dolfadirom EX-life departure; native entry-only silence cannot cover this. No partial definition or count.",
-          "officialRulings": [
-            "https://dm.takaratomy.co.jp/rule/qa/45055/",
-            "https://dm.takaratomy.co.jp/rule/qa/44657/",
-            "https://dm.takaratomy.co.jp/rule/qa/44658/",
-            "https://dm.takaratomy.co.jp/rule/qa/44659/",
-            "https://dm.takaratomy.co.jp/rule/qa/44600/"
-          ],
-          "officialEvidence": "tmp/duema-target-10000/research-dm23ex3-007.json",
-          "rulingEvidence": [
-            {
-              "source": "https://dm.takaratomy.co.jp/rule/qa/45055/",
-              "sha256": "8d185212c0e7d2b85b586ba1c9f43000065f2be5893dd56797629cb69b62f93f",
-              "body": "よくある質問 Q自分のマナゾーンに裏向きのカードが４枚あり、自分の《偽りの名 ワスプメリサ》がバトルゾーンにいる状況です。 この状況で相手の《ボルシャック・ヴォルジャアク》の「各ターンに一度、クリーチャーが出た時」の能力はトリガーしますか？ それとも、《偽りの名 ワスプメリサ》の「水晶武装４」によってトリガーしなくなりますか？ Aトリガーします。《偽りの名 ワスプメリサ》の「水晶武装４」でかわりにトリガーしなくなるのは、「このクリーチャーが（バトルゾーンに）出た時」でテキストが始まる能力だけです。 "
-            },
-            {
-              "source": "https://dm.takaratomy.co.jp/rule/qa/44657/",
-              "body": "よくある質問 Q自分のマナゾーンに裏向きのカードが４枚あり、自分の《偽りの名 ワスプメリサ》がバトルゾーンにいる状況です。 この状況で相手の《電磁魔天イエス・ザナドゥ》の「攻撃する時」の能力はトリガーしますか？ それとも、《偽りの名 ワスプメリサ》の「水晶武装４」によってトリガーしなくなりますか？ A《偽りの名 ワスプメリサ》の「水晶武装４」により、《電磁魔天イエス・ザナドゥ》の「攻撃する時」の能力はトリガーしません。 《偽りの名 ワスプメリサ》の「水晶武装４」でかわりにトリガーしなくなるのは、「このクリーチャーが出た時」でテキストが始まる能力すべてです。そのクリーチャーが出たことによってその能力がトリガーしたかどうかは関係ありません。そのため、攻撃する時にも能力がトリガーしません。 ",
-              "sha256": "671732b4f3db0f8efbc0fbda8ec1afa4b1dab439ece7e01d8cf2cbe46877a0c7"
-            },
-            {
-              "source": "https://dm.takaratomy.co.jp/rule/qa/44658/",
-              "body": "よくある質問 Q自分と相手のマナゾーンに裏向きのカードが４枚ずつあり、自分と相手の《偽りの名 ワスプメリサ》がバトルゾーンにいる状況です。 自分のターンのはじめや、相手のターンのはじめに《偽りの名 ワスプメリサ》の能力はトリガーしますか？ Aいいえ、《偽りの名 ワスプメリサ》の「水晶武装４」により、お互いの《偽りの名 ワスプメリサ》の「自分のターンのはじめに」の能力はトリガーしません。 《偽りの名 ワスプメリサ》の「水晶武装４」でかわりにトリガーしなくなるのは、「このクリーチャーが出た時」でテキストが始まる能力すべてです。そのクリーチャーが出たことによってその能力がトリガーしたかどうかは関係ありません。そのため、ターンのはじめにも能力がトリガーしません。 ",
-              "sha256": "d4a5e3e5357445f4b5ae64c4d473281bac7a7299a1987ee500aeac2d3cf0ef43"
-            },
-            {
-              "source": "https://dm.takaratomy.co.jp/rule/qa/44659/",
-              "body": "よくある質問 Q自分のマナゾーンに裏向きのカードが４枚あり、自分の《偽りの名 ワスプメリサ》がバトルゾーンにいる状況です。 この状況で相手の《聖魔連結王 ドルファディロム》の「EXライフ」シールドが墓地に置かれたのですが、《聖魔連結王 ドルファディロム》の「このクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時」の能力はトリガーしますか？ それとも、《偽りの名 ワスプメリサ》の「水晶武装４」によってトリガーしなくなりますか？ A《偽りの名 ワスプメリサ》の「水晶武装４」により、《聖魔連結王 ドルファディロム》の「「EXライフ」シールドが自分のシールドゾーンを離れた時」の能力はトリガーしません。 《偽りの名 ワスプメリサ》の「水晶武装４」でかわりにトリガーしなくなるのは、「このクリーチャーが出た時」でテキストが始まる能力すべてです。そのクリーチャーが出たことによってその能力がトリガーしたかどうかは関係ありません。そのため、「EXライフ」シールドが離れた時も能力はトリガーしません。 ",
-              "sha256": "c047f73d25ea24f70e458a4356704b234b51aac112bdf972dfdeb3bf855caf42"
-            },
-            {
-              "source": "https://dm.takaratomy.co.jp/rule/qa/44600/",
-              "body": "よくある質問 Q自分のマナゾーンに裏向きのカードが２枚ある状況で、自分は《偽りの名 ワスプメリサ》を出し、その「出た時」の能力で自分のマナゾーンにある《天災 デドダム》を裏向きにしました。 《天災 デドダム》を含めて自分のマナゾーンの裏向きのカードが３枚ある状況ですが、そのうちどれが《天災 デドダム》であるかは、常に相手に教える必要がありますか？ Aいいえ、裏向きのカード３枚のうちどれが《天災 デドダム》であるかは、相手に伝える必要がありません。 マナゾーンにある裏向きのカードの順番は好きに並び替えることができます。そのため、一度《天災 デドダム》を裏向きにした後、複数ある裏向きカードのうちどれが《天災 デドダム》であるかを相手に伝える必要はありません。 ただし、《偽りの名 ワスプメリサ》の「出た時」の能力で《天災 デドダム》を裏向きにしたことは相手に伝える必要があるので注意してください。 ",
-              "sha256": "f426e8d2fb5e8e33653119d841de8191ef2f948853fa4fa02569776b74942669"
-            }
-          ]
-        },
-        {
-          "id": "dmrp12-035",
-          "name": "音奏 サプラクション",
-          "reason": "Requires the affected player to choose up to two creatures for start-turn untapping while other creatures remain tapped; an unconditional untap lock is not equivalent. Full official research saved; no partial definition or count.",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-035"
-        },
-        {
-          "id": "promoy15-078",
-          "name": "終断デルタ ドルハカバ",
-          "status": "duplicate-print-excluded",
-          "canonicalId": "dmr23-043",
-          "canonicalName": "終断Δ ドルハカバ",
-          "reason": "Official promotional image prints the same Delta symbol, stats and ability as the registered Delta card. Old HTML spells its reading as デルタ, so a plain name search separates it. Do not add a new definition/count or alter saved IDs.",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy15-078"
-        },
-        {
-          "id": "dm02-044",
-          "name": "ギガスタンド",
-          "reason": "Official QA_old35021 permits paying another simultaneously hand-returned Aqua Soldier from an initially empty hand. Native returnDiscard1156 returns the source first and then discards, which would also allow paying with Gigastand itself. Full distinct payment eligibility/reservation and competing same-batch replacements need dedicated handling. No partial definition or count.",
-          "officialRulings": [
-            "https://dm.takaratomy.co.jp/rule/qa_old/35021/"
-          ],
-          "research": "tmp/duema-target-10000/research-dm02-044.json"
-        },
-        {
-          "id": "dm07-009",
-          "name": "キャバリア・シャーク",
-          "reason": "Both official full images reviewed. Original DM07 says up to2/optional; DM18 prints exactly2. Need authoritative current wording reconciliation plus one selected hand batch then same-number complete shield-group return without triggers. Reusing a one-card exchange twice would allow an incorrect intermediate reuse. No partial definition or count.",
-          "officialPrints": [
-            "https://dm.takaratomy.co.jp/card/detail/?id=dm07-009",
-            "https://dm.takaratomy.co.jp/card/detail/?id=dm18-024"
-          ],
-          "research": "tmp/duema-target-10000/research-dm02-044.json"
-        },
-        {
-          "id": "dmrp13-013",
-          "name": "「古の守護者」",
-          "reason": "Official QA40539 requires defending controller shield selection even against Sapphire burn. Text replaces any opposing selection of its shields, not only attack breaks. Native g1659ShieldChoose is limited to creature breaks and has active-player/burn exclusions, so setting that flag would be partial. Need general optional shield-selection interception across effects. No partial definition or count.",
-          "officialRulings": [
-            "https://dm.takaratomy.co.jp/rule/qa/40539/"
-          ],
-          "research": "tmp/duema-target-10000/research-dm02-044.json"
-        },
-        {
-          "id": "dmex05-s04",
-          "name": "極幻罪 バグ・アード",
-          "reason": "Official HTML says このターンにブレイクしたシールド but the original official image visibly says その攻撃中にブレイクしたシールド. Official card page and errata searches found no explicit resolution. Hold without a partial definition or count.",
-          "officialEvidence": "tmp/duema-target-10000/research-dmrp11-060.json",
-          "sources": [
-            "https://dm.takaratomy.co.jp/card/detail/?id=dmex05-s04",
-            "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex05-s04.jpg"
-          ],
-          "imageSha256": "9c78e805b0c952f68547e518f45c0a7a836144eff491783d72b90892a7522601",
-          "htmlSha256": "6b10f40b0c024068e7351b8fb6c2edf9a28bc8e58306d487c01128344e787fed",
-          "checkedAt": "2026-11-27T15:09:39.339Z"
-        },
-        {
-          "id": "dmrp12-s12",
-          "name": "ダンゴ武者",
-          "reason": "Official image is Giga Orega Aura, with the additional optional GR summon/combine instruction absent from ordinary HTML type/ability metadata. Native ordinary Aura attachment does not implement the complete Giga two-GR combined host behavior or QA33058. Held with no partial definition and no name increment.",
-          "officialEvidence": "tmp/duema-target-10000/research-dmrp10-s04.json",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-s12",
-          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp12-s12.jpg",
-          "imageSha256": "6adf82be4e1c6e75f19dacfd288946f4b49094f63576ce93c4419ab2df0b3ed1",
-          "rulings": [
-            "https://dm.takaratomy.co.jp/rule/qa/33058/"
-          ],
-          "checkedAt": "2026-11-27T15:38:29.408Z"
-        },
-        {
-          "id": "dmrp05-s09",
-          "name": "ハイパー・ギガタック/ギガタック・ハイパー・トラップ",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp05-s09",
-          "status": "unimplemented-not-counted",
-          "reason": "Full physical battle-card-to-mana sweep must cover buried cards, seals, linked roots, replacement and same-batch triggers. QA41320 says Inferno Seiju that leaves with another own creature does not draw twice. Existing creature-only Sweep cannot be presumed to cover all physical cards and seals. Defer whole card; do not add only its mana-summon/front recovery abilities.",
-          "research": "tmp/duema-target-10000/research-dmrp05-s09.json",
-          "officialImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp05-s09a.jpg",
-          "imageSha256": "4415fc602de1fc4817228601e87cc7d8079030b7e0e48f84e088c394c7e70894",
-          "imageReviewed": true,
-          "searchSha256": "b1a762426e438f8b5c8362c472aa8c0540d8b23d24f057813ac3b2d5b04c604d",
-          "exactPrintIds": [
-            "dmrp05-s09"
-          ],
-          "rulings": [
-            {
-              "source": "https://dm.takaratomy.co.jp/rule/qa/41320/",
-              "sha256": "c2d4d25647ddf52c3319f5d133bc280e248ed261392f97641bf07ac82694d201"
-            }
-          ],
-          "checkedAt": "2026-11-27T20:59:08.556Z"
-        },
-        {
-          "id": "promoy17-047",
-          "name": "S.Q.QX/5.S.U.",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy17-047",
-          "status": "unimplemented-not-counted",
-          "reason": "Opponent library-to-grave prohibition must cover all direct mills, private revealed/remainder moves, draw/replacement paths and prevention versus replacement. Existing deckLocked prohibits broader inspection and cannot substitute for this full ability. Do not register only the spell or selected mill call sites.",
-          "searchSha256": "0a4250fba2520dd25a6edca97b94a77d5383341021e0517a75cb6c153d6114a2",
-          "exactPrintIds": [
-            "promoy17-047"
-          ],
-          "allImagesReviewed": true,
-          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy17-047a.jpg",
-          "imageSha256": "45308950e2811d554285b096be407c3c370828b7c9fd6448264f6c77f1b1a1e1",
-          "checkedAt": "2026-11-27T21:05:17.719Z"
-        },
-        {
-          "id": "dmrp12-s04",
-          "name": "堕悪の覇王 シャークウガ/闇の魔改造",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-s04",
-          "status": "unimplemented-not-counted",
-          "reason": "Up-to2 OTHER physical battle cards must be selected before either moves, including both players seals, buried cards and linked roots, simultaneous replacement and unsealing. Existing single physical-card bounce or creature-only multi-select is insufficient; do not implement sequential choices or only the spell.",
-          "searchSha256": "7a639568ab6d953264a17c8cbba53aa7d31972fcaaf02ae615437cbbb8715c89",
-          "exactPrintIds": [
-            "dmrp12-s04"
-          ],
-          "allImagesReviewed": true,
-          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp12-s04a.jpg",
-          "imageSha256": "268ffc2cef753d63b102e91d8d4e6f5b8226af0d63ac01754724e2ad02841b21",
-          "checkedAt": "2026-11-27T21:05:17.719Z"
-        },
-        {
-          "id": "dmrp04m-s01",
-          "name": "あたりポンの助",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04m-s01",
-          "status": "unimplemented-not-counted",
-          "reason": "Complete name-based global suppression requires rule608.5 timestamp priority for mutually suppressing elements (including MomoMugen/Emotional/Genmu and restored undercards), full creature-front/additional-name selection, and safe nonrecursive shared helpers. Existing rawSixNamed/genmuActive are insufficient; do not copy Emotional role because that would wrongly grant Oracle untargetability. Do not partially register only ordinary targets.",
-          "searchSha256": "52b12118182cca9cc0169f598553a2dd5cdc5f361cf68bdbcd8d3d02c607c387",
-          "exactPrintIds": [
-            "dmrp04m-s01",
-            "dmex03-s01"
-          ],
-          "allImagesReviewed": true,
-          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp04m-s01.jpg",
-          "imageSha256": "b06f54275c4828dd8d9910b6cd3b313d2c45719a930c742da039f8bc9ea83314",
-          "ruleEvidence": {
-            "source": "https://dm.takaratomy.co.jp/rule/rulechange/316688/",
-            "sha256": "ae321381485fc6be3aa854bd70c142d1cbd965c8b518fb51f3875fde5bffc15a",
-            "path": "tmp/duema-target-10000/research/rule-316688.html",
-            "text": "608.4. カードの効果や能力を無視する継続的効果が、その効果を生成している能力を持つエレメント自身の効果や能力を無視する場合、そのエレメントの能力を無視した状態でゲームを進行します。 例：《MAX-Gジョラゴン》の「召喚によって出た時」の能力で≪切札電融 モモムゲン≫をマナゾーンに置き、その能力を得た場合、次の相手のターンの終わりに「召喚によって出た時」の効果が失われるまでの間《MAX-Gジョラゴン》の能力がすべて無視されます。 608.5. カードの効果や能力を無視する継続的効果が２つ存在し、それによって効果や能力を無視しあうループが発生してしまう場合、先にバトルゾーンに置かれていたカードの能力、または、先に解決されていた呪文能力が生成した効果を優先して適用し、もう片方の継続的効果は無視した状態でゲームを進行します。これにより、お互いの効果でお互いの能力を無視しあうループは発生しません。 例：「出た時」の能力で≪切札電融 モモムゲン≫のカード名を選んだ《神聖龍 エモーショナル・ハードコア》がいる状況で、新たに≪切札電融 モモムゲン≫をバトルゾーンに出した場合、先にバトルゾーンに出ていたエレメントは《神聖龍 エモーショナル・ハードコア》なので、≪切札電融 モモムゲン≫の能力がすべて無視された状態でゲームを進行します。 その後、《神聖龍 エモーショナル・ハードコア》がバトルゾーンを離れた場合はその能力も失われ、≪切札電融 モモムゲン≫の能力も無視されなくなります。 例：≪切札電融 モモムゲン≫を進化元に《死神術士デスマーチ》を墓地進化で召喚している状況で、新たに《神聖龍 エモーショナル・ハードコア》が出て、その「出た時」の能力で≪切札電融 モモムゲン≫のカード名を選んだ。 その後で《死神術士デスマーチ》のカードのみが離れて、再構築で≪切札電融 モモムゲン≫が表出し能力が有効になった場合、先にバトルゾーンに置かれていたのは≪切札電融 モモムゲン≫なので、《神聖龍 エモーショナル・ハードコア》の能力がすべて無視された状態でゲームを進行します。 総合ルールのトップに戻る カードの種類 文明 レアリティ パワー コスト マナ 種族 イラストレーター 特殊能力 フレーバー 商品情報 このカードのよくある質問 Twitter LINE share LINEポスト LINELINEで送る PAGE TOP &copy;ANYCOLOR, Inc. TM and &copy;2026 Wizards of the Coast/Shogakukan/WHC/ShoPro &copy;TOMY FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト トップページ 商品情報 商品情報トップ 商品リリース 商品一覧 新商品一覧 シーズンサイト おもちゃショー2024 クリスマスのおもちゃ2024 ブランドからさがす ブランドからさがすトップ トミカ プラレール アニア リカちゃん トランスフォーマー デュエル・マスターズ ディズニー ポケットモンスター ZOIDS ベイブレード パウ・パトロール ひみつのアイプリ プリンセッション・オーケストラ ぷにるんず 新幹線変形ロボ シンカリオン ダイアクロン T-SPARK 黒ひげ危機一発 人生ゲーム ゴー!ゴー!びーくるずー タカラトミーベビー きかんしゃトーマス 名探偵コナン ギャビーのドールハウス ボトルマン バトル昆虫カブトボーグ マジカルプレイタイム オムニボット wixoss すみっコぐらし ジュラシック・ワールド 鬼滅の刃 人機一体ブットバスター マジカパーティ 「好き」をさがす ジャンルからさがす ジャンルからさがすトップ くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ プログラミング ブロック 対戦 エデュテイメント なりきりアイテム おままごと 変形・合体 おせわ おえかき メイキングトイ シール トレーディングカード（TCG） アプリゲーム コミュニケーション コレクション 英語 ごっこ遊び ミニカー パーティー スマホトイ パソコントイ 共遊玩具：盲導犬マーク 共遊玩具：うさぎマーク エコトイ 対象年齢からさがす 対象年齢からさがすトップ ベビー・プリスクール 3歳以上 4歳以上 5歳以上 6歳以上 10歳以上 小学生 中学生 15歳以上 18歳以上 50音順からさがす 50音順からさがすトップ あ行 か行 さ行 た行 な行 は行 ま行 や行 ら行 わ行 会社情報 会社情報トップ 会社概要 採用情報 サステナビリティ 社会貢献活動 エコトイ 共遊玩具 法人のお客様 公式ショッピングサイト・店舗のご紹介 投資家情報 投資家情報トップ トップメッセージ 中期経営計画 個人投資家の皆様へ タカラトミーの紹介 財務・業績情報 IRライブラリー お客様相談室 お"
-          },
-          "checkedAt": "2026-11-27T21:48:17.362Z"
-        },
-        {
-          "id": "dmex19-054",
-          "name": "終わりポンの助",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-054",
-          "status": "unimplemented-not-counted",
-          "reason": "Global BOTH players ALL Breaker keyword suppression must cover normal/World/Infinity/G/Powered/Crew/Civilization/Null/Taboo/Dragon/Master variants and granted abilities, preserving ordinary single break and independent extra-break effects. Existing modules have separate Master before-break and Dragon shield hooks. A count-only reduction would be partial; keep unimplemented until the full shared path and interactions can be validated.",
-          "searchSha256": "9a457adfc7894bcd780603932d0c611c0c8799f15c58289f8019c2a82818bdf8",
-          "exactPrintIds": [
-            "dmex19-054"
-          ],
-          "allImagesReviewed": true,
-          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex19-054.jpg",
-          "imageSha256": "791762216ac711c9156df03620efc8518297c8e00d76025bb0c453be4ed5098c",
-          "checkedAt": "2026-11-27T21:48:17.362Z"
-        },
-        {
-          "id": "dmex02-072",
-          "name": "貝獣 パウアー",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex02-072",
-          "status": "unimplemented-not-counted",
-          "reason": "Official linked QA47460 requires full literal Raikou Knight break-replacement provenance: discarding Pauaa for ordinary attack break is NOT opponent creature-effect discard, whereas effect-caused break can qualify through replacement. Original/mid reprints abbreviate opponent modifier but current Cho015 explicitly says opponent creature. Raikou dmrp13-s06 is itself unimplemented and needs full Galaxyshield4/summon from faceup shield/entry enemy shield-down/both battle and faceup-shield single-card break replacement. Need that complete official-verified implementation and actual attack/effect-break literal reproduction before counting Pauaa; no partial entry-only or opponentTurn-only hook. All41 official search results enumerated,3 exact prints and all3 full images reviewed, linked QA47460 cached. No manifest/pins/runtime registered.",
-          "searchSha256": "7639820b41a49982828c02f268cc70241a24cba83fca17131f085ad0628416b8",
-          "exactPrintIds": [
-            "dmex02-072",
-            "promoy22-026",
-            "dm23ex2-Cho015"
-          ],
-          "allImagesReviewed": true,
-          "rules": [
-            {
-              "source": "https://dm.takaratomy.co.jp/rule/qa/47460/",
-              "sha256": "0a726742c375e547565bdb5893132964b1479c341cba51837a1682087b66273b"
-            }
-          ],
-          "checkedAt": "2026-11-27T22:22:34.893Z"
-        }
+      "lastVerifiedCodeCommit": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
+      "lastVerifiedCommit": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
+      "nextCandidates": [
+        "dmr20-s08",
+        "dmr18-007",
+        "dm25sp2-015"
       ],
-      "lastVerifiedCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
-      "observedExistingInteractions": [
-        {
-          "id": "existing-genmu-synthetic-g35Ignored",
-          "status": "unverified-existing-interaction-not-caused-by-phase1839",
-          "source": "dist/engine.js genmuActive/spellIgnored",
-          "observed": "A pre-existing synthetic fixture with Genmu on battlefield and g35Ignored=current turn has no effective creature abilities, but genmuActive still suppresses cost4 spell. Need official legal suppression-source/timing reproduction before deciding correction. No unrelated core change made; Unknown Program infinity+1 verified using actual Infinity Sirius instead.",
-          "log": "tmp/duema-target-10000/extra-1839.log",
-          "next": "Reproduce through a registered legal ability-ignore action, then classify expected Genmu behavior. Preserve separately from the fully passed new-card gates."
-        }
-      ],
-      "lastVerifiedCodeCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
-      "researchedHolds": [
-        {
-          "id": "dm31-007",
-          "name": "陰陽の伝道士セイメイ",
-          "reason": "Full official image/basic/text/one exact print/no linked QA checked. Opponent spell-only grave->hand prohibition must cover all native and legacy direct move paths, distinguish physical twinpact vs executed face and not block creature recovery/casting/other destinations. No partial untargetable-only registration; needs shared movement preflight architecture review and affected regressions."
-        },
-        {
-          "id": "dm23-023",
-          "name": "光波の守護者テルス・ルース",
-          "reason": "All3 exact prints/images and official QA_old35505 checked. Latestprint mandatory mana->grave stay replaces old optional-return wording; cause is opponent EFFECT CONTROLLER, independent of selecting player per literal QA. Must cover legacy mana destruction, generic six.zoneMove and simultaneous physical-card sweep using same pre-move board, without affecting own sacrifice/deployment/other destinations. Full coverage not yet implemented; do not count."
-        },
-        {
-          "id": "dm02-044",
-          "name": "ギガスタンド",
-          "reason": "Official2 prints/full text and QA downloaded as alternate candidate. Discard happens BEFORE return and cannot discard returning self, unlike existing g1608GraveReturnDiscard (return THEN mandatory discard including self). Need resource-reserved pre-discard replacement and exact QA reproduction; no partial registration. Images not visually reviewed yet."
-        },
-        {
-          "id": "dm01-024",
-          "name": "ギガベロス",
-          "reason": "Both exact original/promo full images/basic/text/limits/search inspected, no linked QA; full ability requires mandatory TWO OTHER battlefield-to-grave placements, otherwise self-to-grave. Existing SacrificeAlly413 is destruction/attempt payoff and cannot be reused blindly for non-destruction placement or incomplete two-card branch. Need confirm precise partial-count/placement-replacement behavior and extend exact atomic move continuation with genuine tests; no partial W-breaker/entry registration."
-        },
-        {
-          "id": "dm26ex2-SPR005",
-          "name": "CRY-S-MAX ジャオウガ",
-          "reason": "Research downloaded all3 exact prints and QA49608. Need full CRY-S-MAX leave/loss replacement (three own face-up destroyed OR1 shieldgrave), S-MAX uniqueness/SBA priority and actual GreatestJaouga/deep-reversal QA49608, plus printed MachFighter/Slayer/W2/OniEnd untap. No images reviewed or implementation yet; not counted. Exact Atom49079 example pending separately, validated timing with real supported CRYMAX recorded as mechanism only."
-        }
-      ],
-      "baselineRegressionPending": [
-        {
-          "kind": "pre-existing-regression",
-          "target": "tests/standard166-effects.test.mjs:50 blocker removal uses current granted abilities, excludes ignored blockers and does not affect other creatures",
-          "reason": "Synthetic g35Ignored blocker remains an eligible choice under native Silly Taicho. Same exact dm01-084 fixture returns3 choices against baseline b1527377 and new data; engine source identical except ENGINE_VERSION. New Ruby/Mighty use old complete native rules and dedicated ignored-source cases pass. Existing issue held for actual official ability-ignore interaction reproduction before changing shared behavior.",
-          "baseline": "b1527377c816f8fd73a54acc6505f4692cce7567",
-          "evidence": "tmp/duema-target-10000/baseline-1853.log",
-          "registeredNewCardVerificationPending": false
-        }
-      ],
-      "registeredCardVerificationPending": [
-        {
-          "id": "dm26ex2-051",
-          "name": "鬼核アトム・ジャオウガ",
-          "scope": "literal official QA49079 example with actual CRY-S-MAX Jaouga",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/49079/",
-          "reason": "All Atom printed abilities and actual same-race/non-GStrike shield timing mechanism pass; exact named shield CRY-S-MAX is not registered. Its all3 prints/QA49608 have been researched but images/full implementation pending, so no fake partial reproduction or claim of exact literal pass.",
-          "mechanismVerified": true,
-          "fullPrintedAbilitiesVerified": true,
-          "requiredCard": "dm26ex2-SPR005"
-        },
-        {
-          "id": "dm22ex1-048",
-          "name": "俺神豚 ブリタニア / 「カツキング、俺とお前の勝負だ！」",
-          "scope": "identify actual target in linked official QA45512",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/45512/",
-          "reason": "Official Q and A omit target name, actual href card/detail/?id= is empty. Full card abilities/physical mana color and actual CrystalDesign outside-battle exclusion tested; cannot claim exact literal named interaction until official missing subject is clarified.",
-          "mechanismVerified": true,
-          "fullPrintedAbilitiesVerified": true
-        }
-      ],
-      "completedAt": "2026-11-28T07:41:21.150Z",
-      "completionArtifact": "tools/target10000-completion.json"
+      "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
+      "lastPhase": 1919,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1919.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -615080,6 +614986,61 @@
           }
         ],
         "completedManifest": "tools/support-phase-1918.json"
+      },
+      {
+        "phase": 1919,
+        "research": "tmp/duema-target-10000/research-batch1919.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm04-s01",
+          "dmr07-034",
+          "dmr08-014"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm04-s01",
+            "searchSha256": "9cc0510e66082a2c87488a5c9db1dc198d0641c96633aa67846dee620d430ef8",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm04-s01"
+            ],
+            "exactPrints": [
+              "dm04-s01"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmr07-034",
+            "searchSha256": "5904ccf8da402a92f2192d399c05ecd2c24630ec1d8375e02511a01eb47cb532",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dmx16-073",
+              "dmr07-034"
+            ],
+            "exactPrints": [
+              "dmr07-034",
+              "dmx16-073"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmr08-014",
+            "searchSha256": "3decbabd5ceae0202ef1cd86400331dd85549162ca96afc41fc7cb0c1e5f57dc",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmr08-014"
+            ],
+            "exactPrints": [
+              "dmr08-014"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-1919.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -615137,6 +615098,354 @@
       "pushRequested": true,
       "verifiedCodeCommit": "f775b0482a0706514315558c85538429c9cbe6b5",
       "publication": "tools/phase-1918-publication.json"
+    },
+    "previousUserRegistrationGoal": {
+      "status": "complete",
+      "startNames": 9506,
+      "target": 10000,
+      "currentNames": 10000,
+      "remaining": 0,
+      "startedAt": "2026-11-27T07:25:07.421Z",
+      "userInstruction": "昨日の一気に追加で目標10000種類までお願い",
+      "method": "Preselect groups, share official research and scaffolding, verify and commit 3–5 types per batch.",
+      "automaticRegistrationPaused": true,
+      "push": false,
+      "pages": false,
+      "netlify": false,
+      "lastPhase": 1917,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1917.json",
+      "nextCandidates": [],
+      "resumeProcedure": "新規登録は目標到達で停止。追加・push・公開・Netlify更新は次のユーザー指示を待つ。過去の保留・未確認事項は維持。",
+      "heldCandidates": [
+        {
+          "id": "promoy19-065",
+          "name": "「祝え！この物語の終幕を！」",
+          "reason": "Official four print images and full text verified; QA40940 depends on unsupported dmex18-014 paid hand/grave execution after attack with Vivid alternative cost. Held without adding a partial card or incrementing name count.",
+          "manifest": "tools/support-phase-1776.json"
+        },
+        {
+          "id": "dm23ex3-005",
+          "name": "偽りの名 リベルラ",
+          "reason": "Full first opposing used-card effect identity and crystal all-color spell payment require more shared tracking; no partial definition or count.",
+          "officialEvidence": "tmp/duema-target-10000/research-dm23ex3-007.json"
+        },
+        {
+          "id": "dm23ex3-008",
+          "name": "偽りの名 ワスプメリサ",
+          "reason": "Official QAs44657/44658/44659 stop the entire starts-with-entry clause, including Xanadu attack, both Wasp own starts, and Dolfadirom EX-life departure; native entry-only silence cannot cover this. No partial definition or count.",
+          "officialRulings": [
+            "https://dm.takaratomy.co.jp/rule/qa/45055/",
+            "https://dm.takaratomy.co.jp/rule/qa/44657/",
+            "https://dm.takaratomy.co.jp/rule/qa/44658/",
+            "https://dm.takaratomy.co.jp/rule/qa/44659/",
+            "https://dm.takaratomy.co.jp/rule/qa/44600/"
+          ],
+          "officialEvidence": "tmp/duema-target-10000/research-dm23ex3-007.json",
+          "rulingEvidence": [
+            {
+              "source": "https://dm.takaratomy.co.jp/rule/qa/45055/",
+              "sha256": "8d185212c0e7d2b85b586ba1c9f43000065f2be5893dd56797629cb69b62f93f",
+              "body": "よくある質問 Q自分のマナゾーンに裏向きのカードが４枚あり、自分の《偽りの名 ワスプメリサ》がバトルゾーンにいる状況です。 この状況で相手の《ボルシャック・ヴォルジャアク》の「各ターンに一度、クリーチャーが出た時」の能力はトリガーしますか？ それとも、《偽りの名 ワスプメリサ》の「水晶武装４」によってトリガーしなくなりますか？ Aトリガーします。《偽りの名 ワスプメリサ》の「水晶武装４」でかわりにトリガーしなくなるのは、「このクリーチャーが（バトルゾーンに）出た時」でテキストが始まる能力だけです。 "
+            },
+            {
+              "source": "https://dm.takaratomy.co.jp/rule/qa/44657/",
+              "body": "よくある質問 Q自分のマナゾーンに裏向きのカードが４枚あり、自分の《偽りの名 ワスプメリサ》がバトルゾーンにいる状況です。 この状況で相手の《電磁魔天イエス・ザナドゥ》の「攻撃する時」の能力はトリガーしますか？ それとも、《偽りの名 ワスプメリサ》の「水晶武装４」によってトリガーしなくなりますか？ A《偽りの名 ワスプメリサ》の「水晶武装４」により、《電磁魔天イエス・ザナドゥ》の「攻撃する時」の能力はトリガーしません。 《偽りの名 ワスプメリサ》の「水晶武装４」でかわりにトリガーしなくなるのは、「このクリーチャーが出た時」でテキストが始まる能力すべてです。そのクリーチャーが出たことによってその能力がトリガーしたかどうかは関係ありません。そのため、攻撃する時にも能力がトリガーしません。 ",
+              "sha256": "671732b4f3db0f8efbc0fbda8ec1afa4b1dab439ece7e01d8cf2cbe46877a0c7"
+            },
+            {
+              "source": "https://dm.takaratomy.co.jp/rule/qa/44658/",
+              "body": "よくある質問 Q自分と相手のマナゾーンに裏向きのカードが４枚ずつあり、自分と相手の《偽りの名 ワスプメリサ》がバトルゾーンにいる状況です。 自分のターンのはじめや、相手のターンのはじめに《偽りの名 ワスプメリサ》の能力はトリガーしますか？ Aいいえ、《偽りの名 ワスプメリサ》の「水晶武装４」により、お互いの《偽りの名 ワスプメリサ》の「自分のターンのはじめに」の能力はトリガーしません。 《偽りの名 ワスプメリサ》の「水晶武装４」でかわりにトリガーしなくなるのは、「このクリーチャーが出た時」でテキストが始まる能力すべてです。そのクリーチャーが出たことによってその能力がトリガーしたかどうかは関係ありません。そのため、ターンのはじめにも能力がトリガーしません。 ",
+              "sha256": "d4a5e3e5357445f4b5ae64c4d473281bac7a7299a1987ee500aeac2d3cf0ef43"
+            },
+            {
+              "source": "https://dm.takaratomy.co.jp/rule/qa/44659/",
+              "body": "よくある質問 Q自分のマナゾーンに裏向きのカードが４枚あり、自分の《偽りの名 ワスプメリサ》がバトルゾーンにいる状況です。 この状況で相手の《聖魔連結王 ドルファディロム》の「EXライフ」シールドが墓地に置かれたのですが、《聖魔連結王 ドルファディロム》の「このクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時」の能力はトリガーしますか？ それとも、《偽りの名 ワスプメリサ》の「水晶武装４」によってトリガーしなくなりますか？ A《偽りの名 ワスプメリサ》の「水晶武装４」により、《聖魔連結王 ドルファディロム》の「「EXライフ」シールドが自分のシールドゾーンを離れた時」の能力はトリガーしません。 《偽りの名 ワスプメリサ》の「水晶武装４」でかわりにトリガーしなくなるのは、「このクリーチャーが出た時」でテキストが始まる能力すべてです。そのクリーチャーが出たことによってその能力がトリガーしたかどうかは関係ありません。そのため、「EXライフ」シールドが離れた時も能力はトリガーしません。 ",
+              "sha256": "c047f73d25ea24f70e458a4356704b234b51aac112bdf972dfdeb3bf855caf42"
+            },
+            {
+              "source": "https://dm.takaratomy.co.jp/rule/qa/44600/",
+              "body": "よくある質問 Q自分のマナゾーンに裏向きのカードが２枚ある状況で、自分は《偽りの名 ワスプメリサ》を出し、その「出た時」の能力で自分のマナゾーンにある《天災 デドダム》を裏向きにしました。 《天災 デドダム》を含めて自分のマナゾーンの裏向きのカードが３枚ある状況ですが、そのうちどれが《天災 デドダム》であるかは、常に相手に教える必要がありますか？ Aいいえ、裏向きのカード３枚のうちどれが《天災 デドダム》であるかは、相手に伝える必要がありません。 マナゾーンにある裏向きのカードの順番は好きに並び替えることができます。そのため、一度《天災 デドダム》を裏向きにした後、複数ある裏向きカードのうちどれが《天災 デドダム》であるかを相手に伝える必要はありません。 ただし、《偽りの名 ワスプメリサ》の「出た時」の能力で《天災 デドダム》を裏向きにしたことは相手に伝える必要があるので注意してください。 ",
+              "sha256": "f426e8d2fb5e8e33653119d841de8191ef2f948853fa4fa02569776b74942669"
+            }
+          ]
+        },
+        {
+          "id": "dmrp12-035",
+          "name": "音奏 サプラクション",
+          "reason": "Requires the affected player to choose up to two creatures for start-turn untapping while other creatures remain tapped; an unconditional untap lock is not equivalent. Full official research saved; no partial definition or count.",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-035"
+        },
+        {
+          "id": "promoy15-078",
+          "name": "終断デルタ ドルハカバ",
+          "status": "duplicate-print-excluded",
+          "canonicalId": "dmr23-043",
+          "canonicalName": "終断Δ ドルハカバ",
+          "reason": "Official promotional image prints the same Delta symbol, stats and ability as the registered Delta card. Old HTML spells its reading as デルタ, so a plain name search separates it. Do not add a new definition/count or alter saved IDs.",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy15-078"
+        },
+        {
+          "id": "dm02-044",
+          "name": "ギガスタンド",
+          "reason": "Official QA_old35021 permits paying another simultaneously hand-returned Aqua Soldier from an initially empty hand. Native returnDiscard1156 returns the source first and then discards, which would also allow paying with Gigastand itself. Full distinct payment eligibility/reservation and competing same-batch replacements need dedicated handling. No partial definition or count.",
+          "officialRulings": [
+            "https://dm.takaratomy.co.jp/rule/qa_old/35021/"
+          ],
+          "research": "tmp/duema-target-10000/research-dm02-044.json"
+        },
+        {
+          "id": "dm07-009",
+          "name": "キャバリア・シャーク",
+          "reason": "Both official full images reviewed. Original DM07 says up to2/optional; DM18 prints exactly2. Need authoritative current wording reconciliation plus one selected hand batch then same-number complete shield-group return without triggers. Reusing a one-card exchange twice would allow an incorrect intermediate reuse. No partial definition or count.",
+          "officialPrints": [
+            "https://dm.takaratomy.co.jp/card/detail/?id=dm07-009",
+            "https://dm.takaratomy.co.jp/card/detail/?id=dm18-024"
+          ],
+          "research": "tmp/duema-target-10000/research-dm02-044.json"
+        },
+        {
+          "id": "dmrp13-013",
+          "name": "「古の守護者」",
+          "reason": "Official QA40539 requires defending controller shield selection even against Sapphire burn. Text replaces any opposing selection of its shields, not only attack breaks. Native g1659ShieldChoose is limited to creature breaks and has active-player/burn exclusions, so setting that flag would be partial. Need general optional shield-selection interception across effects. No partial definition or count.",
+          "officialRulings": [
+            "https://dm.takaratomy.co.jp/rule/qa/40539/"
+          ],
+          "research": "tmp/duema-target-10000/research-dm02-044.json"
+        },
+        {
+          "id": "dmex05-s04",
+          "name": "極幻罪 バグ・アード",
+          "reason": "Official HTML says このターンにブレイクしたシールド but the original official image visibly says その攻撃中にブレイクしたシールド. Official card page and errata searches found no explicit resolution. Hold without a partial definition or count.",
+          "officialEvidence": "tmp/duema-target-10000/research-dmrp11-060.json",
+          "sources": [
+            "https://dm.takaratomy.co.jp/card/detail/?id=dmex05-s04",
+            "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex05-s04.jpg"
+          ],
+          "imageSha256": "9c78e805b0c952f68547e518f45c0a7a836144eff491783d72b90892a7522601",
+          "htmlSha256": "6b10f40b0c024068e7351b8fb6c2edf9a28bc8e58306d487c01128344e787fed",
+          "checkedAt": "2026-11-27T15:09:39.339Z"
+        },
+        {
+          "id": "dmrp12-s12",
+          "name": "ダンゴ武者",
+          "reason": "Official image is Giga Orega Aura, with the additional optional GR summon/combine instruction absent from ordinary HTML type/ability metadata. Native ordinary Aura attachment does not implement the complete Giga two-GR combined host behavior or QA33058. Held with no partial definition and no name increment.",
+          "officialEvidence": "tmp/duema-target-10000/research-dmrp10-s04.json",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-s12",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp12-s12.jpg",
+          "imageSha256": "6adf82be4e1c6e75f19dacfd288946f4b49094f63576ce93c4419ab2df0b3ed1",
+          "rulings": [
+            "https://dm.takaratomy.co.jp/rule/qa/33058/"
+          ],
+          "checkedAt": "2026-11-27T15:38:29.408Z"
+        },
+        {
+          "id": "dmrp05-s09",
+          "name": "ハイパー・ギガタック/ギガタック・ハイパー・トラップ",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp05-s09",
+          "status": "unimplemented-not-counted",
+          "reason": "Full physical battle-card-to-mana sweep must cover buried cards, seals, linked roots, replacement and same-batch triggers. QA41320 says Inferno Seiju that leaves with another own creature does not draw twice. Existing creature-only Sweep cannot be presumed to cover all physical cards and seals. Defer whole card; do not add only its mana-summon/front recovery abilities.",
+          "research": "tmp/duema-target-10000/research-dmrp05-s09.json",
+          "officialImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp05-s09a.jpg",
+          "imageSha256": "4415fc602de1fc4817228601e87cc7d8079030b7e0e48f84e088c394c7e70894",
+          "imageReviewed": true,
+          "searchSha256": "b1a762426e438f8b5c8362c472aa8c0540d8b23d24f057813ac3b2d5b04c604d",
+          "exactPrintIds": [
+            "dmrp05-s09"
+          ],
+          "rulings": [
+            {
+              "source": "https://dm.takaratomy.co.jp/rule/qa/41320/",
+              "sha256": "c2d4d25647ddf52c3319f5d133bc280e248ed261392f97641bf07ac82694d201"
+            }
+          ],
+          "checkedAt": "2026-11-27T20:59:08.556Z"
+        },
+        {
+          "id": "promoy17-047",
+          "name": "S.Q.QX/5.S.U.",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy17-047",
+          "status": "unimplemented-not-counted",
+          "reason": "Opponent library-to-grave prohibition must cover all direct mills, private revealed/remainder moves, draw/replacement paths and prevention versus replacement. Existing deckLocked prohibits broader inspection and cannot substitute for this full ability. Do not register only the spell or selected mill call sites.",
+          "searchSha256": "0a4250fba2520dd25a6edca97b94a77d5383341021e0517a75cb6c153d6114a2",
+          "exactPrintIds": [
+            "promoy17-047"
+          ],
+          "allImagesReviewed": true,
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy17-047a.jpg",
+          "imageSha256": "45308950e2811d554285b096be407c3c370828b7c9fd6448264f6c77f1b1a1e1",
+          "checkedAt": "2026-11-27T21:05:17.719Z"
+        },
+        {
+          "id": "dmrp12-s04",
+          "name": "堕悪の覇王 シャークウガ/闇の魔改造",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-s04",
+          "status": "unimplemented-not-counted",
+          "reason": "Up-to2 OTHER physical battle cards must be selected before either moves, including both players seals, buried cards and linked roots, simultaneous replacement and unsealing. Existing single physical-card bounce or creature-only multi-select is insufficient; do not implement sequential choices or only the spell.",
+          "searchSha256": "7a639568ab6d953264a17c8cbba53aa7d31972fcaaf02ae615437cbbb8715c89",
+          "exactPrintIds": [
+            "dmrp12-s04"
+          ],
+          "allImagesReviewed": true,
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp12-s04a.jpg",
+          "imageSha256": "268ffc2cef753d63b102e91d8d4e6f5b8226af0d63ac01754724e2ad02841b21",
+          "checkedAt": "2026-11-27T21:05:17.719Z"
+        },
+        {
+          "id": "dmrp04m-s01",
+          "name": "あたりポンの助",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04m-s01",
+          "status": "unimplemented-not-counted",
+          "reason": "Complete name-based global suppression requires rule608.5 timestamp priority for mutually suppressing elements (including MomoMugen/Emotional/Genmu and restored undercards), full creature-front/additional-name selection, and safe nonrecursive shared helpers. Existing rawSixNamed/genmuActive are insufficient; do not copy Emotional role because that would wrongly grant Oracle untargetability. Do not partially register only ordinary targets.",
+          "searchSha256": "52b12118182cca9cc0169f598553a2dd5cdc5f361cf68bdbcd8d3d02c607c387",
+          "exactPrintIds": [
+            "dmrp04m-s01",
+            "dmex03-s01"
+          ],
+          "allImagesReviewed": true,
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp04m-s01.jpg",
+          "imageSha256": "b06f54275c4828dd8d9910b6cd3b313d2c45719a930c742da039f8bc9ea83314",
+          "ruleEvidence": {
+            "source": "https://dm.takaratomy.co.jp/rule/rulechange/316688/",
+            "sha256": "ae321381485fc6be3aa854bd70c142d1cbd965c8b518fb51f3875fde5bffc15a",
+            "path": "tmp/duema-target-10000/research/rule-316688.html",
+            "text": "608.4. カードの効果や能力を無視する継続的効果が、その効果を生成している能力を持つエレメント自身の効果や能力を無視する場合、そのエレメントの能力を無視した状態でゲームを進行します。 例：《MAX-Gジョラゴン》の「召喚によって出た時」の能力で≪切札電融 モモムゲン≫をマナゾーンに置き、その能力を得た場合、次の相手のターンの終わりに「召喚によって出た時」の効果が失われるまでの間《MAX-Gジョラゴン》の能力がすべて無視されます。 608.5. カードの効果や能力を無視する継続的効果が２つ存在し、それによって効果や能力を無視しあうループが発生してしまう場合、先にバトルゾーンに置かれていたカードの能力、または、先に解決されていた呪文能力が生成した効果を優先して適用し、もう片方の継続的効果は無視した状態でゲームを進行します。これにより、お互いの効果でお互いの能力を無視しあうループは発生しません。 例：「出た時」の能力で≪切札電融 モモムゲン≫のカード名を選んだ《神聖龍 エモーショナル・ハードコア》がいる状況で、新たに≪切札電融 モモムゲン≫をバトルゾーンに出した場合、先にバトルゾーンに出ていたエレメントは《神聖龍 エモーショナル・ハードコア》なので、≪切札電融 モモムゲン≫の能力がすべて無視された状態でゲームを進行します。 その後、《神聖龍 エモーショナル・ハードコア》がバトルゾーンを離れた場合はその能力も失われ、≪切札電融 モモムゲン≫の能力も無視されなくなります。 例：≪切札電融 モモムゲン≫を進化元に《死神術士デスマーチ》を墓地進化で召喚している状況で、新たに《神聖龍 エモーショナル・ハードコア》が出て、その「出た時」の能力で≪切札電融 モモムゲン≫のカード名を選んだ。 その後で《死神術士デスマーチ》のカードのみが離れて、再構築で≪切札電融 モモムゲン≫が表出し能力が有効になった場合、先にバトルゾーンに置かれていたのは≪切札電融 モモムゲン≫なので、《神聖龍 エモーショナル・ハードコア》の能力がすべて無視された状態でゲームを進行します。 総合ルールのトップに戻る カードの種類 文明 レアリティ パワー コスト マナ 種族 イラストレーター 特殊能力 フレーバー 商品情報 このカードのよくある質問 Twitter LINE share LINEポスト LINELINEで送る PAGE TOP &copy;ANYCOLOR, Inc. TM and &copy;2026 Wizards of the Coast/Shogakukan/WHC/ShoPro &copy;TOMY FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト トップページ 商品情報 商品情報トップ 商品リリース 商品一覧 新商品一覧 シーズンサイト おもちゃショー2024 クリスマスのおもちゃ2024 ブランドからさがす ブランドからさがすトップ トミカ プラレール アニア リカちゃん トランスフォーマー デュエル・マスターズ ディズニー ポケットモンスター ZOIDS ベイブレード パウ・パトロール ひみつのアイプリ プリンセッション・オーケストラ ぷにるんず 新幹線変形ロボ シンカリオン ダイアクロン T-SPARK 黒ひげ危機一発 人生ゲーム ゴー!ゴー!びーくるずー タカラトミーベビー きかんしゃトーマス 名探偵コナン ギャビーのドールハウス ボトルマン バトル昆虫カブトボーグ マジカルプレイタイム オムニボット wixoss すみっコぐらし ジュラシック・ワールド 鬼滅の刃 人機一体ブットバスター マジカパーティ 「好き」をさがす ジャンルからさがす ジャンルからさがすトップ くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ プログラミング ブロック 対戦 エデュテイメント なりきりアイテム おままごと 変形・合体 おせわ おえかき メイキングトイ シール トレーディングカード（TCG） アプリゲーム コミュニケーション コレクション 英語 ごっこ遊び ミニカー パーティー スマホトイ パソコントイ 共遊玩具：盲導犬マーク 共遊玩具：うさぎマーク エコトイ 対象年齢からさがす 対象年齢からさがすトップ ベビー・プリスクール 3歳以上 4歳以上 5歳以上 6歳以上 10歳以上 小学生 中学生 15歳以上 18歳以上 50音順からさがす 50音順からさがすトップ あ行 か行 さ行 た行 な行 は行 ま行 や行 ら行 わ行 会社情報 会社情報トップ 会社概要 採用情報 サステナビリティ 社会貢献活動 エコトイ 共遊玩具 法人のお客様 公式ショッピングサイト・店舗のご紹介 投資家情報 投資家情報トップ トップメッセージ 中期経営計画 個人投資家の皆様へ タカラトミーの紹介 財務・業績情報 IRライブラリー お客様相談室 お"
+          },
+          "checkedAt": "2026-11-27T21:48:17.362Z"
+        },
+        {
+          "id": "dmex19-054",
+          "name": "終わりポンの助",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-054",
+          "status": "unimplemented-not-counted",
+          "reason": "Global BOTH players ALL Breaker keyword suppression must cover normal/World/Infinity/G/Powered/Crew/Civilization/Null/Taboo/Dragon/Master variants and granted abilities, preserving ordinary single break and independent extra-break effects. Existing modules have separate Master before-break and Dragon shield hooks. A count-only reduction would be partial; keep unimplemented until the full shared path and interactions can be validated.",
+          "searchSha256": "9a457adfc7894bcd780603932d0c611c0c8799f15c58289f8019c2a82818bdf8",
+          "exactPrintIds": [
+            "dmex19-054"
+          ],
+          "allImagesReviewed": true,
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex19-054.jpg",
+          "imageSha256": "791762216ac711c9156df03620efc8518297c8e00d76025bb0c453be4ed5098c",
+          "checkedAt": "2026-11-27T21:48:17.362Z"
+        },
+        {
+          "id": "dmex02-072",
+          "name": "貝獣 パウアー",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex02-072",
+          "status": "unimplemented-not-counted",
+          "reason": "Official linked QA47460 requires full literal Raikou Knight break-replacement provenance: discarding Pauaa for ordinary attack break is NOT opponent creature-effect discard, whereas effect-caused break can qualify through replacement. Original/mid reprints abbreviate opponent modifier but current Cho015 explicitly says opponent creature. Raikou dmrp13-s06 is itself unimplemented and needs full Galaxyshield4/summon from faceup shield/entry enemy shield-down/both battle and faceup-shield single-card break replacement. Need that complete official-verified implementation and actual attack/effect-break literal reproduction before counting Pauaa; no partial entry-only or opponentTurn-only hook. All41 official search results enumerated,3 exact prints and all3 full images reviewed, linked QA47460 cached. No manifest/pins/runtime registered.",
+          "searchSha256": "7639820b41a49982828c02f268cc70241a24cba83fca17131f085ad0628416b8",
+          "exactPrintIds": [
+            "dmex02-072",
+            "promoy22-026",
+            "dm23ex2-Cho015"
+          ],
+          "allImagesReviewed": true,
+          "rules": [
+            {
+              "source": "https://dm.takaratomy.co.jp/rule/qa/47460/",
+              "sha256": "0a726742c375e547565bdb5893132964b1479c341cba51837a1682087b66273b"
+            }
+          ],
+          "checkedAt": "2026-11-27T22:22:34.893Z"
+        }
+      ],
+      "lastVerifiedCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
+      "observedExistingInteractions": [
+        {
+          "id": "existing-genmu-synthetic-g35Ignored",
+          "status": "unverified-existing-interaction-not-caused-by-phase1839",
+          "source": "dist/engine.js genmuActive/spellIgnored",
+          "observed": "A pre-existing synthetic fixture with Genmu on battlefield and g35Ignored=current turn has no effective creature abilities, but genmuActive still suppresses cost4 spell. Need official legal suppression-source/timing reproduction before deciding correction. No unrelated core change made; Unknown Program infinity+1 verified using actual Infinity Sirius instead.",
+          "log": "tmp/duema-target-10000/extra-1839.log",
+          "next": "Reproduce through a registered legal ability-ignore action, then classify expected Genmu behavior. Preserve separately from the fully passed new-card gates."
+        }
+      ],
+      "lastVerifiedCodeCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
+      "researchedHolds": [
+        {
+          "id": "dm31-007",
+          "name": "陰陽の伝道士セイメイ",
+          "reason": "Full official image/basic/text/one exact print/no linked QA checked. Opponent spell-only grave->hand prohibition must cover all native and legacy direct move paths, distinguish physical twinpact vs executed face and not block creature recovery/casting/other destinations. No partial untargetable-only registration; needs shared movement preflight architecture review and affected regressions."
+        },
+        {
+          "id": "dm23-023",
+          "name": "光波の守護者テルス・ルース",
+          "reason": "All3 exact prints/images and official QA_old35505 checked. Latestprint mandatory mana->grave stay replaces old optional-return wording; cause is opponent EFFECT CONTROLLER, independent of selecting player per literal QA. Must cover legacy mana destruction, generic six.zoneMove and simultaneous physical-card sweep using same pre-move board, without affecting own sacrifice/deployment/other destinations. Full coverage not yet implemented; do not count."
+        },
+        {
+          "id": "dm02-044",
+          "name": "ギガスタンド",
+          "reason": "Official2 prints/full text and QA downloaded as alternate candidate. Discard happens BEFORE return and cannot discard returning self, unlike existing g1608GraveReturnDiscard (return THEN mandatory discard including self). Need resource-reserved pre-discard replacement and exact QA reproduction; no partial registration. Images not visually reviewed yet."
+        },
+        {
+          "id": "dm01-024",
+          "name": "ギガベロス",
+          "reason": "Both exact original/promo full images/basic/text/limits/search inspected, no linked QA; full ability requires mandatory TWO OTHER battlefield-to-grave placements, otherwise self-to-grave. Existing SacrificeAlly413 is destruction/attempt payoff and cannot be reused blindly for non-destruction placement or incomplete two-card branch. Need confirm precise partial-count/placement-replacement behavior and extend exact atomic move continuation with genuine tests; no partial W-breaker/entry registration."
+        },
+        {
+          "id": "dm26ex2-SPR005",
+          "name": "CRY-S-MAX ジャオウガ",
+          "reason": "Research downloaded all3 exact prints and QA49608. Need full CRY-S-MAX leave/loss replacement (three own face-up destroyed OR1 shieldgrave), S-MAX uniqueness/SBA priority and actual GreatestJaouga/deep-reversal QA49608, plus printed MachFighter/Slayer/W2/OniEnd untap. No images reviewed or implementation yet; not counted. Exact Atom49079 example pending separately, validated timing with real supported CRYMAX recorded as mechanism only."
+        }
+      ],
+      "baselineRegressionPending": [
+        {
+          "kind": "pre-existing-regression",
+          "target": "tests/standard166-effects.test.mjs:50 blocker removal uses current granted abilities, excludes ignored blockers and does not affect other creatures",
+          "reason": "Synthetic g35Ignored blocker remains an eligible choice under native Silly Taicho. Same exact dm01-084 fixture returns3 choices against baseline b1527377 and new data; engine source identical except ENGINE_VERSION. New Ruby/Mighty use old complete native rules and dedicated ignored-source cases pass. Existing issue held for actual official ability-ignore interaction reproduction before changing shared behavior.",
+          "baseline": "b1527377c816f8fd73a54acc6505f4692cce7567",
+          "evidence": "tmp/duema-target-10000/baseline-1853.log",
+          "registeredNewCardVerificationPending": false
+        }
+      ],
+      "registeredCardVerificationPending": [
+        {
+          "id": "dm26ex2-051",
+          "name": "鬼核アトム・ジャオウガ",
+          "scope": "literal official QA49079 example with actual CRY-S-MAX Jaouga",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49079/",
+          "reason": "All Atom printed abilities and actual same-race/non-GStrike shield timing mechanism pass; exact named shield CRY-S-MAX is not registered. Its all3 prints/QA49608 have been researched but images/full implementation pending, so no fake partial reproduction or claim of exact literal pass.",
+          "mechanismVerified": true,
+          "fullPrintedAbilitiesVerified": true,
+          "requiredCard": "dm26ex2-SPR005"
+        },
+        {
+          "id": "dm22ex1-048",
+          "name": "俺神豚 ブリタニア / 「カツキング、俺とお前の勝負だ！」",
+          "scope": "identify actual target in linked official QA45512",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/45512/",
+          "reason": "Official Q and A omit target name, actual href card/detail/?id= is empty. Full card abilities/physical mana color and actual CrystalDesign outside-battle exclusion tested; cannot claim exact literal named interaction until official missing subject is clarified.",
+          "mechanismVerified": true,
+          "fullPrintedAbilitiesVerified": true
+        }
+      ],
+      "completedAt": "2026-11-28T07:41:21.150Z",
+      "completionArtifact": "tools/target10000-completion.json"
+    },
+    "goal10855": {
+      "status": "active",
+      "startNames": 10001,
+      "additionalNamesRequested": 854,
+      "target": 10855,
+      "currentNames": 10004,
+      "remaining": 851,
+      "startedAt": "2026-11-28T08:38:38.933Z",
+      "userInstruction": "854種類追加して",
+      "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
+      "automaticRegistrationPaused": true,
+      "push": false,
+      "pages": false,
+      "netlify": false,
+      "lastVerifiedCodeCommit": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
+      "lastVerifiedCommit": "5bb43ba2759c24f2f2176f7b686f23f59f243f3f",
+      "nextCandidates": [
+        "dmr20-s08",
+        "dmr18-007",
+        "dm25sp2-015"
+      ],
+      "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
+      "lastPhase": 1919,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1919.json"
     }
   },
   "registeredCardVerification": {
@@ -667010,43 +667319,74 @@
     }
   },
   "registrationStop": {
-    "phase": 1917,
-    "threshold": 10000,
-    "supportedNames": 10000,
-    "pendingNames": 1849,
+    "phase": 1919,
+    "threshold": 10855,
+    "supportedNames": 10004,
+    "pendingNames": 1845,
     "checkedAt": "2026-11-28T07:41:21.150Z",
-    "registrationStopped": true,
-    "status": "target-reached",
+    "registrationStopped": false,
+    "status": "manual-current-session",
     "automationId": "duema-deck-lab",
     "automationStatus": "PAUSED",
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
-    "mode": "manual-target10000-complete",
-    "userInstruction": "昨日の一気に追加で目標10000種類までお願い",
-    "checkpoint": "tools/target10000-registration-checkpoint-1917.json",
-    "resume": "新規登録は目標到達で停止。追加・push・公開・Netlify更新は次のユーザー指示を待つ。過去の保留・未確認事項は維持。",
+    "mode": "manual-add854",
+    "userInstruction": "854種類追加して",
+    "checkpoint": "tools/target10000-registration-checkpoint-1919.json",
+    "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
-      "phase": 1660,
-      "threshold": 9500,
-      "supportedNames": 9219,
-      "pendingNames": 2606,
-      "checkedAt": "2026-11-22T11:26:42.593Z",
-      "registrationStopped": false,
+      "phase": 1917,
+      "threshold": 10000,
+      "supportedNames": 10000,
+      "pendingNames": 1849,
+      "checkedAt": "2026-11-28T07:41:21.150Z",
+      "registrationStopped": true,
+      "status": "target-reached",
       "automationId": "duema-deck-lab",
       "automationStatus": "PAUSED",
-      "mode": "manual-current-session",
-      "userInstruction": "9500種類までカードを増やして",
+      "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
+      "mode": "manual-target10000-complete",
+      "userInstruction": "昨日の一気に追加で目標10000種類までお願い",
+      "checkpoint": "tools/target10000-registration-checkpoint-1917.json",
+      "resume": "新規登録は目標到達で停止。追加・push・公開・Netlify更新は次のユーザー指示を待つ。過去の保留・未確認事項は維持。",
       "previousStop": {
-        "phase": 1324,
-        "threshold": 8001,
-        "supportedNames": 8001,
-        "pendingNames": 3826,
-        "checkedAt": "2026-11-15",
-        "registrationStopped": true,
+        "phase": 1660,
+        "threshold": 9500,
+        "supportedNames": 9219,
+        "pendingNames": 2606,
+        "checkedAt": "2026-11-22T11:26:42.593Z",
+        "registrationStopped": false,
         "automationId": "duema-deck-lab",
-        "registrationCommit": "321f79fe0a07f6115583906f8392aaf2085fb8ea",
         "automationStatus": "PAUSED",
-        "automationStatusVerifiedAt": "2026-11-15"
-      }
+        "mode": "manual-current-session",
+        "userInstruction": "9500種類までカードを増やして",
+        "previousStop": {
+          "phase": 1324,
+          "threshold": 8001,
+          "supportedNames": 8001,
+          "pendingNames": 3826,
+          "checkedAt": "2026-11-15",
+          "registrationStopped": true,
+          "automationId": "duema-deck-lab",
+          "registrationCommit": "321f79fe0a07f6115583906f8392aaf2085fb8ea",
+          "automationStatus": "PAUSED",
+          "automationStatusVerifiedAt": "2026-11-15"
+        }
+      },
+      "resumedOn": "2026-11-27T07:25:07.421Z",
+      "resumeInstruction": "昨日の一気に追加で目標10000種類までお願い",
+      "previousRegistrationCommit": "f570428c6a39c70e954861dc8f26c2297433c111",
+      "registrationCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
+      "reachedCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
+      "latestExplicitAddition": {
+        "phase": 1918,
+        "ids": [
+          "dm36-s02"
+        ],
+        "currentNames": 10001,
+        "normalRegistrationStillStopped": true,
+        "pushRequested": true
+      },
+      "currentNames": 10001
     },
     "resumedOn": "2026-11-27T07:25:07.421Z",
     "resumeInstruction": "昨日の一気に追加で目標10000種類までお願い",
