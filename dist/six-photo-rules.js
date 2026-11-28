@@ -490,7 +490,7 @@ export function createSixPhotoRules(api){
   if(f.g1813LinkedGod&&(!x.godLinks?.length||!race(d,'ゴッド')))return false;
   if(f.g1705CreatureNameIncludes&&!faces(c).some(face=>face.type==='creature'&&[face.name,...(face.g1705RubyNameParts||[])].some(name=>name.includes(f.g1705CreatureNameIncludes))))return false;
   if(f.g1705ExactBattleName&&!battleNames676(s,x).includes(exactName(f.g1705ExactBattleName)))return false;
-  if(f.g1490Exile&&!c.g1490Exile)return false;
+  if(f.g1490Exile&&!c.g1490Exile||f.g1979NonExile&&c.g1490Exile)return false;
   if(f.g1579AnyFaceTrigger&&!faces(c).some(face=>face.trigger||face.triggerPlus||face.superTrigger))return false;
   if(f.g1537LinkedGod&&(!race(d,'ゴッド')||!x.godLinks?.length))return false;
   if(f.g1535Duelist&&!c.g1367Duelist&&c.type!=='duelist')return false;
@@ -6823,6 +6823,13 @@ export function createSixPhotoRules(api){
   choice(s,{...t,...deckPeek841(own,ids),target:top.uid},'山札の上のカードをコストを支払って使う？',[...options,skip()]);
   break;
  }
+ case'g34_Virginia1979':{
+  if(api.canMoveZone(s,t.p,'grave'))choice(s,t,'手札に戻す自分の墓地のクリーチャーを1体選ぶ',own.grave.filter(x=>matches(s,t.p,x,{creature:true})).map(x=>opt(card(x).name,x.uid,10,x.cardId)));break;
+ }
+ case'g34_VirginiaDeploy1979':{
+  const y=own.hand.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);
+  if(y&&canPut(s,t.p,y,'hand'))choice(s,t,'戻した進化クリーチャーを出す？',[opt('出す',true,20,y.cardId),skip()]);break;
+ }
  case'g34_SearchSharedRaceEvolution1184':{
   const host=sourceHost474(s,t);
   const races=host&&!host.x.sealed?exactRaces(effective(host.x,s)):t.g1184LastRaces??exactRaces(card(t.source));
@@ -10094,6 +10101,14 @@ export function createSixPhotoRules(api){
   const row=mysteryCastles1978(s).find(r=>r.p===v.p&&r.x.uid===v.uid);
   if(row){const x=api.removeShieldCard(s,row.p,v.uid)||api.remove(s.players[row.p].g34Holding||[],v.uid);if(x){clear(x,'hand');api.addZone(s,x.cardOwner??row.p,'hand',x);}}
  }break;
+ case'g34_Virginia1979':if(v){
+  const y=own.grave.find(x=>x.uid===v);if(!y||!api.canMoveZone(s,t.p,'grave'))break;
+  const host=sourceHost474(s,t),races=host&&!host.x.sealed?exactRaces(effective(host.x,s)):t.g1184LastRaces??exactRaces(card(t.source));
+  zoneMove(s,t.p,'grave',y.uid,'hand',t);
+  if(own.hand.includes(y)&&api.isEvolution(y)&&exactRaces(api.zoneCard(s,t.p,y,'hand')).some(r=>races.includes(r)))
+   put(s,{...t,op:'g34_VirginiaDeploy1979',target:y.uid,serial:y.zoneSerial||0});
+ }break;
+ case'g34_VirginiaDeploy1979':if(v===true){const y=own.hand.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);if(y)put(s,{...t,op:'g34_Put',origin:'hand'});}break;
  case'g34_BattleCardDestination580':api.moveBattleCard(s,t.p,t.target,v,{controller:t.controller});break;
  case'g34_BattleCardBounce578':
  case'g34_BattleCardMove579':if(v){

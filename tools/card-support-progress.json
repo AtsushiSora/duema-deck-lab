@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10210,
-  "pendingNames": 1639,
-  "phase": 1978,
+  "supportedNames": 10212,
+  "pendingNames": 1637,
+  "phase": 1979,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 907,
+    "クリーチャー": 905,
     "呪文": 193,
     "G-NEOクリーチャー": 22,
     "デュエルメイト呪文": 8,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1206,
+    "未対応の能力文": 1204,
     "複数面・特殊カードタイプまたは情報不足": 355,
     "未対応のG・ゼロ条件": 4,
     "未対応の召喚時能力": 12,
@@ -605805,17 +605805,217 @@
           "reason": "The setup assertion matched two occurrences of a native case label; only the unexecuted tail was resumed with an exact chosen-handler match, without duplicating configuration or pins. First focused failures were fixtures: the proposed Nature ACE supports were actually Light tamaseeds, corrected to official existing Nature Helicopta; test used a non-exported shieldCards helper, corrected to the public saved shieldStack representation. A supposed gear fixture was actually a power0 creature and correctly died, corrected to actual EmeraldClaw gear. Final focused tests pass; no shared behavior was changed to accommodate these fixture mistakes."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "ec062390cfba500e06a9d7e2e8772a0fa73a9823"
+    },
+    {
+      "phase": 1979,
+      "checkedAt": "2026-11-28T18:35:00.074Z",
+      "baseline": "ec062390cfba500e06a9d7e2e8772a0fa73a9823",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10210,
+      "currentNames": 10212,
+      "remainingNames": 643,
+      "added": [
+        {
+          "id": "dmx15-012",
+          "name": "無法のレイジ・エッグ"
+        },
+        {
+          "id": "dm30-044",
+          "name": "魔光蟲ヴィルジニア卿"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 1979,
+        "baseline": "ec062390cfba500e06a9d7e2e8772a0fa73a9823",
+        "originalDefinitionsUnchanged": 10210,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10212,
+        "uniqueIds": 10212,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10210,
+        "existingImageReferenceRowsUnchanged": 12993,
+        "officialPrintsReviewed": 8,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-1979": {
+          "name": "official-1979",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-1979.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.88,
+          "log": "tmp/duema-target-10000/official-1979.log",
+          "passed": 0,
+          "logSha256": "2551af2faaa6bb8e9e169c87344d9e3ec3ebdbddf5e6dfa844f986807f0b746a"
+        },
+        "focused-1979-final": {
+          "name": "focused-1979-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1979-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.463,
+          "log": "tmp/duema-target-10000/focused-1979-final.log",
+          "passed": 51,
+          "logSha256": "4e02c4987b044fddda6b51a7667ee21f970d896315053da892292063277d38ec"
+        },
+        "related-1979": {
+          "name": "related-1979",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related1979.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.91,
+          "log": "tmp/duema-target-10000/related-1979.log",
+          "passed": 144,
+          "logSha256": "60bd13555deecbbe983d93ed386d11695b4267fd1e18662f1f42a3b7ef4769a9"
+        },
+        "check-1979": {
+          "name": "check-1979",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.411,
+          "log": "tmp/duema-target-10000/check-1979.log",
+          "passed": 0,
+          "logSha256": "86fc174a2b0e979a3c13ce8a128548cd15a57ec27d52b7c613a2284eabfd3f9c"
+        },
+        "audit-1979": {
+          "name": "audit-1979",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.382,
+          "log": "tmp/duema-target-10000/audit-1979.log",
+          "passed": 0,
+          "logSha256": "9ac1567cd5d707b74f11f1a88fd04a992c55bce2ca14a2fa276088ac3a97b4b6"
+        },
+        "invariants-1979": {
+          "name": "invariants-1979",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "1979"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.05,
+          "log": "tmp/duema-target-10000/invariants-1979.log",
+          "passed": 0,
+          "logSha256": "d7efdca77709cc81e4370ca37f2e643b48194ed576e762a9a6bd4456e38f7770"
+        },
+        "related-online-1979": {
+          "name": "related-online-1979",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.804,
+          "log": "tmp/duema-target-10000/related-online-1979.log",
+          "passed": 5,
+          "logSha256": "5bae73f2e07a997bd511a7e8f5366c4d38a208d3cf7b5c0f214ec12d74eafec1"
+        }
+      },
+      "totalTestsPassed": 200,
+      "manifest": "tools/support-phase-1979.json",
+      "supported": 10212,
+      "pending": 1637,
+      "engineVersion": "0.602.503",
+      "held": [
+        {
+          "id": "dmrp03-042",
+          "name": "凶鬼68号 ボンスケ",
+          "reason": "Full own-start untap requires destroying another own creature before the normal untap event, including prohibited untapping, sacrifice replacements, multiple sources and deferred triggers. A start-triggered sacrifice after normal untapping would change rules; preserve for a dedicated native untap-step extension. Exact official image was visually reviewed, but no partial registration."
+        }
+      ],
+      "nextCandidates": [
+        "dmx11-027",
+        "dmx11-025",
+        "dmrp15-021",
+        "dmr09-025",
+        "dm22rp1-024"
+      ],
+      "verificationScope": "Two complete creatures, eight distinct official print images visually reviewed; six Virginia reprints are aliases, not extra card types. RageEgg reuses the native top-card MillHatch841 transaction with an explicit exclusion of Exile creatures. Own-start mandatory mill, nonevolution Outrage qualification, wrong race/spell/evolution/Exile negatives, source destruction (including actual Panzer destruction-to-mana replacement), actual Kikuchi shuffle and Tokoshie grave-entry redirection, Genm suppression, no-attack and opponent-start negatives all covered. Virginia mandatorily returns one own grave creature, then optionally deploys only that same physical returned evolution sharing a current exact race with the reference creature, using native hand deployment/evolution-base selection without mana payment. No eligible base/return, wrong race, non-evolution, grave locks, Genm and optional decline remain native. The returned UID/zoneSerial is rechecked before the native Put continuation. Existing LastKnownRaces capture is extended specifically to the new task so an actual MagnumLupia killing the ST-Sign-deployed Virginia before its entry resolves still leaves its last known ParasiteWorm/Knight races; restored decision deploys the recovered GenocideWorm on another actual Virginia base and MagnumLupia then correctly destroys the new evolution as well. Native copied-entry source identity is demonstrated by actual registered Orugate borrowing Virginia: its DemonCommand race permits recovered Barom, while recovered ParasiteWorm remains only in hand. Eight print hashes/restrictions/canonical IDs, encrypted native room/service and restore preserve schema1 and physical IDs. Prior pending/fullsuite retained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-1979-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1979-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.281,
+          "log": "tmp/duema-target-10000/focused-1979-first.log",
+          "reason": "The setup exact-match assertion also found a shared substring inside another LastKnownRaces condition; only the unexecuted engine/cache tail was resumed using the full unique condition, without duplicating config/pins. First focused failures used a guessed Kikuchi printID; corrected to official existing dmx12b-010. The real MagnumLupia LKI fixture initially expected the recovered evolution to survive, but MagnumLupia correctly destroys every creature exceeding the owner's zero mana, including that evolution; asserted both its successful optional evolution/base selection and the subsequent physical evolution/base grave result. Final focused tests pass. No old longgroup/fullsuite rerun."
+        },
+        {
+          "name": "focused-1979-third",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1979-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.453,
+          "log": "tmp/duema-target-10000/focused-1979-third.log",
+          "reason": "The setup exact-match assertion also found a shared substring inside another LastKnownRaces condition; only the unexecuted engine/cache tail was resumed using the full unique condition, without duplicating config/pins. First focused failures used a guessed Kikuchi printID; corrected to official existing dmx12b-010. The real MagnumLupia LKI fixture initially expected the recovered evolution to survive, but MagnumLupia correctly destroys every creature exceeding the owner's zero mana, including that evolution; asserted both its successful optional evolution/base selection and the subsequent physical evolution/base grave result. Final focused tests pass. No old longgroup/fullsuite rerun."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 1978,
-    "nextPhase": 1979,
+    "lastVerifiedPhase": 1979,
+    "nextPhase": 1980,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr22-006",
-      "dmr23-023",
-      "dm12-009"
+      "dmx11-027",
+      "dmx11-025",
+      "dmrp15-021",
+      "dmr09-025",
+      "dm22rp1-024"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -606728,11 +606928,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 1978,
-      "baseline": "5534c7fbf9ab981afa70cfc7571561ffd8f4b6f1",
-      "supportedNames": 10210,
-      "artifact": "tools/target10000-registration-checkpoint-1978.json",
-      "checkedAt": "2026-11-28T18:24:59.663Z"
+      "phase": 1979,
+      "baseline": "ec062390cfba500e06a9d7e2e8772a0fa73a9823",
+      "supportedNames": 10212,
+      "artifact": "tools/target10000-registration-checkpoint-1979.json",
+      "checkedAt": "2026-11-28T18:35:00.074Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -609851,8 +610051,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10210,
-      "remaining": 645,
+      "currentNames": 10212,
+      "remaining": 643,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -609860,16 +610060,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "5534c7fbf9ab981afa70cfc7571561ffd8f4b6f1",
-      "lastVerifiedCommit": "5534c7fbf9ab981afa70cfc7571561ffd8f4b6f1",
+      "lastVerifiedCodeCommit": "ec062390cfba500e06a9d7e2e8772a0fa73a9823",
+      "lastVerifiedCommit": "ec062390cfba500e06a9d7e2e8772a0fa73a9823",
       "nextCandidates": [
-        "dmr22-006",
-        "dmr23-023",
-        "dm12-009"
+        "dmx11-027",
+        "dmx11-025",
+        "dmrp15-021",
+        "dmr09-025",
+        "dm22rp1-024"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1978,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1978.json"
+      "lastPhase": 1979,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1979.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -631765,6 +631967,57 @@
           }
         ],
         "completedManifest": "tools/support-phase-1978.json"
+      },
+      {
+        "phase": 1979,
+        "research": "tmp/duema-target-10000/research-batch1979.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmx15-012",
+          "dm30-044"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmx15-012",
+            "searchSha256": "a03a30e4b7a3709ce2ca1365b8fad495604ee67b0414793b9197e654687ea041",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmx15-012"
+            ],
+            "exactPrints": [
+              "dmx15-012"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm30-044",
+            "searchSha256": "c4476672e45833df7ea257dc3dabd617cf54a88fdc32ee8a463dfb211b976b54",
+            "totalResults": 7,
+            "allSearchIds": [
+              "dmpcd03-b10",
+              "dm26ex2-076",
+              "dmc55-076",
+              "dm30-044",
+              "dm30-044HC",
+              "dmd25-015",
+              "dmex17-123"
+            ],
+            "exactPrints": [
+              "dm30-044",
+              "dmpcd03-b10",
+              "dm26ex2-076",
+              "dmc55-076",
+              "dm30-044HC",
+              "dmd25-015",
+              "dmex17-123"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-1979.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -632151,8 +632404,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10210,
-      "remaining": 645,
+      "currentNames": 10212,
+      "remaining": 643,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -632160,16 +632413,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "5534c7fbf9ab981afa70cfc7571561ffd8f4b6f1",
-      "lastVerifiedCommit": "5534c7fbf9ab981afa70cfc7571561ffd8f4b6f1",
+      "lastVerifiedCodeCommit": "ec062390cfba500e06a9d7e2e8772a0fa73a9823",
+      "lastVerifiedCommit": "ec062390cfba500e06a9d7e2e8772a0fa73a9823",
       "nextCandidates": [
-        "dmr22-006",
-        "dmr23-023",
-        "dm12-009"
+        "dmx11-027",
+        "dmx11-025",
+        "dmrp15-021",
+        "dmr09-025",
+        "dm22rp1-024"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 1978,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-1978.json"
+      "lastPhase": 1979,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-1979.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -684076,10 +684331,10 @@
     }
   },
   "registrationStop": {
-    "phase": 1978,
+    "phase": 1979,
     "threshold": 10855,
-    "supportedNames": 10210,
-    "pendingNames": 1639,
+    "supportedNames": 10212,
+    "pendingNames": 1637,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -684088,7 +684343,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-1978.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-1979.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
