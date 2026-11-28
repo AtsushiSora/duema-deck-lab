@@ -330864,23 +330864,140 @@
       },
       "supportBatch": "phase-1962",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex19-054",
+      "name": "終わりポンの助",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ジョーカーズ",
+      "text": "「ブレイカー」能力を無視する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-054",
+      "limit": 4,
+      "g1963IgnoreBreakers": true,
+      "supportBatch": "phase-1963",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr18-007",
+      "name": "禁断",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9999,
+      "race": "",
+      "text": "クリーチャーは攻撃できない。\nクリーチャーは封印を外せない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr18-007",
+      "limit": 4,
+      "g1963Forbidden": true,
+      "supportBatch": "phase-1963",
+      "supportKind": "effect"
+    },
+    {
+      "id": "sp-002",
+      "name": "魔刻の騎士オルゲイト",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "デーモン・コマンド",
+      "text": "W・ブレイカー\n自分のクリーチャーが破壊された時、このクリーチャーをアンタップしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=sp-002",
+      "limit": 4,
+      "breaker": 2,
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-1963",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-s09",
+      "name": "禁断の轟速 レッドゾーンX",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "ソニック・コマンド/S級侵略者/イニシャルズ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化―自分の闇または火のクリーチャー１体の上に置く。\nS級侵略 [轟速]―闇または火のコマンド（自分の闇または火のコマンドが攻撃する時、自分の手札か墓地、またはバトルゾーンにあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、相手はそれに封印をひとつ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く。コマンドがバトルゾーンに出た時、その持ち主はそのコマンドと同じ文明を持つ自身のカードから封印をひとつ、墓地に置く。クリーチャーが封印されている間、両プレイヤーはそのクリーチャーを無視する）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-s09",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "invasion": {
+        "colors": [
+          "闇",
+          "火"
+        ],
+        "origins": [
+          "hand",
+          "grave",
+          "battle"
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "seal": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-1963",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1962,
-    "checkedAt": "2026-11-28T15:00:36.279Z",
-    "baseCount": 10151,
-    "newEffectCards": 3,
+    "phase": 1963,
+    "checkedAt": "2026-11-28T15:17:35.504Z",
+    "baseCount": 10154,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10154,
+    "totalCount": 10158,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45065/",
-      "https://dm.takaratomy.co.jp/rule/qa/46521/",
-      "https://dm.takaratomy.co.jp/rule/qa/45591/",
-      "https://dm.takaratomy.co.jp/rule/qa/45053/",
-      "https://dm.takaratomy.co.jp/rule/qa/45054/",
-      "https://dm.takaratomy.co.jp/rule/qa/49108/"
+      "https://dm.takaratomy.co.jp/rule/qa/39752/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37297/",
+      "https://dm.takaratomy.co.jp/rule/qa/39974/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -362849,6 +362966,26 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47366/",
           "https://dm.takaratomy.co.jp/rule/qa/47367/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1962,
+        "checkedAt": "2026-11-28T15:00:36.279Z",
+        "baseCount": 10151,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10154,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45065/",
+          "https://dm.takaratomy.co.jp/rule/qa/46521/",
+          "https://dm.takaratomy.co.jp/rule/qa/45591/",
+          "https://dm.takaratomy.co.jp/rule/qa/45053/",
+          "https://dm.takaratomy.co.jp/rule/qa/45054/",
+          "https://dm.takaratomy.co.jp/rule/qa/49108/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -1,0 +1,205 @@
+{
+  "phase": 1963,
+  "checkedAt": "2026-11-28T15:22:38.137Z",
+  "baseline": "2e4c03a8a7292835c9e72f7eda26e74423b923e5",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10154,
+  "currentNames": 10158,
+  "remainingNames": 697,
+  "added": [
+    {
+      "id": "dmex19-054",
+      "name": "終わりポンの助"
+    },
+    {
+      "id": "dmr18-007",
+      "name": "禁断"
+    },
+    {
+      "id": "sp-002",
+      "name": "魔刻の騎士オルゲイト"
+    },
+    {
+      "id": "dmr20-s09",
+      "name": "禁断の轟速 レッドゾーンX"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 1963,
+    "baseline": "2e4c03a8a7292835c9e72f7eda26e74423b923e5",
+    "originalDefinitionsUnchanged": 10154,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10158,
+    "uniqueIds": 10158,
+    "added": 4,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10154,
+    "existingImageReferenceRowsUnchanged": 12912,
+    "officialPrintsReviewed": 9,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-1963": {
+      "name": "official-1963-final",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-1963.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.719,
+      "log": "tmp/duema-target-10000/official-1963-final.log",
+      "passed": 0,
+      "logSha256": "2adf640a74028d788134296807f432536b3516581669312ce410a0d31ca81425"
+    },
+    "focused-1963-final": {
+      "name": "focused-1963-final2",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1963-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.68,
+      "log": "tmp/duema-target-10000/focused-1963-final2.log",
+      "passed": 91,
+      "logSha256": "00882b024724ef96e7884ae197d3b52cd59bab2f4cff6439e96c3f60d4832db3"
+    },
+    "related-1963": {
+      "name": "related-1963",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related-1963.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.441,
+      "log": "tmp/duema-target-10000/related-1963.log",
+      "passed": 405,
+      "logSha256": "153b77e2a08206fd92b762bb404ab4387a76fe0fa8e38627d35c06c6e632d477"
+    },
+    "check-1963": {
+      "name": "check-1963",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.945,
+      "log": "tmp/duema-target-10000/check-1963.log",
+      "passed": 0,
+      "logSha256": "f322201bd27786495830965729a1ba48c3fa744771b88355ea0206ac38e8f9ee"
+    },
+    "audit-1963": {
+      "name": "audit-1963",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.202,
+      "log": "tmp/duema-target-10000/audit-1963.log",
+      "passed": 0,
+      "logSha256": "8b39c2ec971dffc85ea15c473d91b029633eb7813e05ad473af75c3e3df868dd"
+    },
+    "invariants-1963": {
+      "name": "invariants-1963",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "1963"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.992,
+      "log": "tmp/duema-target-10000/invariants-1963.log",
+      "passed": 0,
+      "logSha256": "2b06c4228c52436f0e2ec2392f4b7ea37886166648213ecfd991bb8ca7b02dff"
+    },
+    "related-online-1963": {
+      "name": "related-online-1963",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.647,
+      "log": "tmp/duema-target-10000/related-online-1963.log",
+      "passed": 5,
+      "logSha256": "c3c560e1ed623b81bc4ae183c375cfdb8a08044e9d32954f2ab8eb5c91d5f52d"
+    }
+  },
+  "totalTestsPassed": 501,
+  "manifest": "tools/support-phase-1963.json",
+  "supported": 10158,
+  "pending": 1691,
+  "engineVersion": "0.602.487",
+  "held": [
+    {
+      "ids": [
+        "dmrp13-013",
+        "dm12-009"
+      ],
+      "reason": "Full shield-selection replacement includes spell/ability selections such as LuckyDarts and shield-burn replacement (QA40539, old35244). Existing g1659 supports only a narrower defender-break replacement; do not register a partial attack-only approximation. Images not visually reviewed."
+    },
+    {
+      "ids": [
+        "dm14-014"
+      ],
+      "reason": "Metstapo forbids looking at both libraries while direct reveals and shuffling remain distinct. Existing QQQX also prohibits shuffling; do not alias it. Full permissions integration and Magibomber QA33394 reproduction required. Images not visually reviewed."
+    },
+    {
+      "ids": [
+        "dm31-007"
+      ],
+      "reason": "Seimei needs spell-specific own-grave-to-hand destination prohibition on opponent plus untargetability; existing whole-grave lock is too broad. Need full movement-path coverage. Images not visually reviewed."
+    }
+  ],
+  "nextCandidates": [
+    "dm26-s04",
+    "dm26-003",
+    "dm25-008",
+    "dm25-016"
+  ],
+  "verificationScope": "All 4 full abilities plus all9 exact print images, basic data, restrictions, canonical IDs and reprints verified. Owari ignores all breaker keyword fields after native grants while preserving independent extraBreak; Genm suppresses Owari normally, source sealed/ignored disables global rule, recipient ability-ignore does not remove external rule. Forbidden bans attacks on both sides, native ignore-opponents permission bypasses enemy source only; blocks remain legal; creature seals cannot move while noncreature FORBIDDEN STAR corner seals remain removable. Native mayMoveSeal gate covers normal command and card-based seal movement. Orlgate uses latest DMX21 destroy wording under comprehensive109.1, original ID/raw old text retained, native optional self-inclusive deathwatch. RedzoneX full native S-invasion hand/grave/battle, proper evolution, mandatory enemyseal on entry, no battle-origin CIP. All literal direct QAs reproduced with registered actual fixtures. Encrypted service8 cases both seats manual mana and evolution preserve UIDs. No full-suite or old long-group rerun.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-1963-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1963-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.291,
+      "log": "tmp/duema-target-10000/focused-1963-first.log",
+      "reason": "Initial6 failures only declaration fixture assumed a UID choice; native g23_Declare asks boolean per declared card. Corrected fixture verifies exact remaining UID and accepts true. Strengthened every breaker test to verify native unsuppressed breaker really exists before suppression. Final91focused +405related +5online PASS."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
+}
