@@ -62205,5 +62205,280 @@
         ]
       }
     }
+  },
+  "dm23ex1-045": {
+    "phase": 2002,
+    "faces": [
+      {
+        "name": "運命の親衛隊シウバ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーが出た時、自分の山札の上から１枚目をタップしてマナゾーンに置く。それがコスト７以上のカードであれば、カードを１枚引く。",
+        "race": "ジャイアント/ジャイアント・ハンター/エイリアン",
+        "powerText": "4000",
+        "missingFields": []
+      },
+      {
+        "name": "「その運命、我らもそれに従おう」",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー\nカードを１枚引き、自分の手札を１枚捨てる。相手のクリーチャーを、コストの合計がその捨てた手札のコスト以下になるように好きな数選び、持ち主の手札に戻す。",
+        "race": "ジャイアント・スキル",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 1,
+          "tapped": true,
+          "g603Draw": {
+            "filter": {
+              "anyFaceMinCost": 7
+            }
+          }
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "「その運命、我らもそれに従おう」",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "race": "ジャイアント・スキル",
+        "effect": "sixPhoto",
+        "trigger": true,
+        "g34Tasks": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "DiscardCost1961",
+            "mode": "evil",
+            "g1989ZeroMinute": true
+          }
+        ]
+      }
+    }
+  },
+  "dm25ex4-054": {
+    "phase": 2002,
+    "faces": [
+      {
+        "name": "蹴韻の閃き マトリクス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（このカードをシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが出た時、カードを２枚引く。",
+        "race": "マジック・アウトレイジ",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "周到な踏襲",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "相手のクリーチャーを１体選び、持ち主の超次元ゾーンに置く。このターンの終わりに、その持ち主はそのクリーチャーを自身の超次元ゾーンから出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 2
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "周到な踏襲",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "g2002ExtraReturn": true
+          }
+        ]
+      }
+    }
+  },
+  "dm22ex1-014": {
+    "phase": 2002,
+    "faces": [
+      {
+        "name": "地龍仙ロマネアース",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ガードマン\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から４枚まで、タップしてマナゾーンに置く。\n自分のターンの終わりに、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい。",
+        "race": "アース・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      },
+      {
+        "name": "仙なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分のクリーチャーを１体マナゾーンに置く。そうしたら、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分の手札から出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "guardman": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 4,
+          "optional": true,
+          "tapped": true,
+          "g809Together": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Smash320",
+          "battleOnly": true
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "仙なる大地",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g2002ManaSwap": true
+          }
+        ]
+      }
+    }
+  },
+  "dm23bd5-014": {
+    "phase": 2002,
+    "faces": [
+      {
+        "name": "地龍仙ロマネアース",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ガードマン\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から４枚まで、タップしてマナゾーンに置く。\n自分のターンの終わりに、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい。",
+        "race": "アース・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      },
+      {
+        "name": "仙なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分のクリーチャーを１体マナゾーンに置く。そうしたら、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分の手札から出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "guardman": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 4,
+          "optional": true,
+          "tapped": true,
+          "g809Together": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Smash320",
+          "battleOnly": true
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "仙なる大地",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g2002ManaSwap": true
+          }
+        ]
+      }
+    }
   }
 }

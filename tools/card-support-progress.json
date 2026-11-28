@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-28",
   "catalogueNames": 11849,
-  "supportedNames": 10281,
-  "pendingNames": 1568,
-  "phase": 2001,
+  "supportedNames": 10284,
+  "pendingNames": 1565,
+  "phase": 2002,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 852,
+    "クリーチャー": 849,
     "呪文": 185,
     "G-NEOクリーチャー": 21,
     "デュエルメイト呪文": 8,
@@ -219,7 +219,7 @@
   },
   "reasons": {
     "未対応の能力文": 1149,
-    "複数面・特殊カードタイプまたは情報不足": 343,
+    "複数面・特殊カードタイプまたは情報不足": 340,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
     "複雑な進化条件": 7,
@@ -610409,17 +610409,227 @@
           "reason": "First fixtures expected generic Look rather than native LookPick, reused already-chosen Look UID, and measured a draw after an empty enemyfield had already resolved it; corrected the native choice name, remaining UID selection and precast hand baseline. A named ignore of the shared creature-face name correctly disabled both Baraghiara variants, so isolated the other body using the valid native g35Ignored turn state. Replaced an unsupported log-type assumption with actual spell counter/physical state evidence. Final57 focused pass; data-only definitions use existing common rules and no runtime implementation defect was hidden."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "a8a421825f51698eae3b706d110bbe16343bcede"
+    },
+    {
+      "phase": 2002,
+      "checkedAt": "2026-11-28T22:34:53.762Z",
+      "baseline": "a8a421825f51698eae3b706d110bbe16343bcede",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10281,
+      "currentNames": 10284,
+      "remainingNames": 571,
+      "added": [
+        {
+          "id": "dm23ex1-045",
+          "name": "運命の親衛隊シウバ / 「その運命、我らもそれに従おう」"
+        },
+        {
+          "id": "dm25ex4-054",
+          "name": "蹴韻の閃き マトリクス / 周到な踏襲"
+        },
+        {
+          "id": "dm22ex1-014",
+          "name": "地龍仙ロマネアース / 仙なる大地"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2002,
+        "baseline": "a8a421825f51698eae3b706d110bbe16343bcede",
+        "originalDefinitionsUnchanged": 10281,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10284,
+        "uniqueIds": 10284,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10281,
+        "existingImageReferenceRowsUnchanged": 13118,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2002": {
+          "name": "official-2002",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2002.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.355,
+          "log": "tmp/duema-target-10000/official-2002.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2002-final": {
+          "name": "focused-2002-final3",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2002-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.827,
+          "log": "tmp/duema-target-10000/focused-2002-final3.log",
+          "passed": 63,
+          "logSha256": "a369972f813758a4f5e5e516fe8c4effb6afca339e527b741a6483f17715394f"
+        },
+        "related-2002": {
+          "name": "related-2002",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2002.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.806,
+          "log": "tmp/duema-target-10000/related-2002.log",
+          "passed": 170,
+          "logSha256": "7129c6da315454f0e28b0272bcf7bb117b43634031fb74ef11432ec1e94b0d0d"
+        },
+        "check-2002": {
+          "name": "check-2002",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.778,
+          "log": "tmp/duema-target-10000/check-2002.log",
+          "passed": 0,
+          "logSha256": "3c6f94a1456677df003cabc8f87d32ec0ce9e7ce139d84df9083b2965c170214"
+        },
+        "audit-2002": {
+          "name": "audit-2002",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.161,
+          "log": "tmp/duema-target-10000/audit-2002.log",
+          "passed": 0,
+          "logSha256": "e64e48f2d08df102c4d9f87b4af5ea8485ee71f0c3387ab6aeec6e971c3b26e6"
+        },
+        "invariants-2002": {
+          "name": "invariants-2002",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2002"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.982,
+          "log": "tmp/duema-target-10000/invariants-2002.log",
+          "passed": 0,
+          "logSha256": "7a6a87a5b1ca833ee52e1b9ff7617ffd5a076af6e66d0ff4e1f6b820f5386304"
+        },
+        "related-online-2002-final": {
+          "name": "related-online-2002-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.614,
+          "log": "tmp/duema-target-10000/related-online-2002-final.log",
+          "passed": 5,
+          "logSha256": "55a64b604babb756ca559bb6e167ae9257c984687e88e37b1a6561764b9aeac9"
+        }
+      },
+      "totalTestsPassed": 238,
+      "manifest": "tools/support-phase-2002.json",
+      "supported": 10284,
+      "pending": 1565,
+      "engineVersion": "0.602.526",
+      "held": [],
+      "nextCandidates": [
+        "dm23bd7-004",
+        "dm23sp1-003",
+        "dmex08-266"
+      ],
+      "verificationScope": "Three complete Twinpacts, four exact official original/reprint images visually reviewed. Siuva paid4 entry MachFighter/tapped1mana with draw1 only if the placed card has a cost>=7, either Twin face; spellWater7ST draws1 then mandatorily discards1 through real replacements before an optional total-cost-budget simultaneous owner bounce. Matrix paid6/ST blocker draws2; Water2 spell sends a selected enemy unit to physical owner extra then mandatory current-turn-end return follows its exact zone visit. Real evolution stack, normal creatures, owner/controller difference, stale extra re-entry, EXlife, Psychic back reset and Release, Tokoshie replacement, actual CIP and saved encrypted state covered. RomanEarth paid8 guardman/T3 chooses0-4 before simultaneous tapped ramp; optional ownend native free battle spell may send itself or another own creature to mana then obligatorily deploys hand creature bounded by updated actual mana count including facedown. Zero body and real Ningyo replacing actual placement suppress deployment. Native physical UID/schema1 maintained; six full encrypted-service cases pass. All linked official rulings reproduced with actual cards.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2002-second",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2002-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.8,
+          "log": "tmp/duema-target-10000/focused-2002-second.log",
+          "reason": "Exception fixtures initially used an unregistered Psychic ID and incorrectly used KareikoBlackImage as a battle-to-mana replacement. Replaced with real AquaCutlass Psychic and actual Ningyo. The initial BolshackMevius fixture correctly applied Release rather than leaving, so now assert that independently and use AquaCutlass for the genuine extra departure/reset/return. Online regression initially named a nonexistent test file; corrected to actual online-server and all five targeted cases pass. No prior pending or interrupted long tests cleared."
+        },
+        {
+          "name": "focused-2002-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2002-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.764,
+          "log": "tmp/duema-target-10000/focused-2002-final.log",
+          "reason": "Exception fixtures initially used an unregistered Psychic ID and incorrectly used KareikoBlackImage as a battle-to-mana replacement. Replaced with real AquaCutlass Psychic and actual Ningyo. The initial BolshackMevius fixture correctly applied Release rather than leaving, so now assert that independently and use AquaCutlass for the genuine extra departure/reset/return. Online regression initially named a nonexistent test file; corrected to actual online-server and all five targeted cases pass. No prior pending or interrupted long tests cleared."
+        },
+        {
+          "name": "related-online-2002",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+            "tests/online-duel.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.049,
+          "log": "tmp/duema-target-10000/related-online-2002.log",
+          "reason": "Exception fixtures initially used an unregistered Psychic ID and incorrectly used KareikoBlackImage as a battle-to-mana replacement. Replaced with real AquaCutlass Psychic and actual Ningyo. The initial BolshackMevius fixture correctly applied Release rather than leaving, so now assert that independently and use AquaCutlass for the genuine extra departure/reset/return. Online regression initially named a nonexistent test file; corrected to actual online-server and all five targeted cases pass. No prior pending or interrupted long tests cleared."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2001,
-    "nextPhase": 2002,
+    "lastVerifiedPhase": 2002,
+    "nextPhase": 2003,
     "workInProgress": null,
     "nextCandidates": [
-      "dm23ex1-045",
-      "dm25ex4-054",
-      "dm22ex1-014"
+      "dm23bd7-004",
+      "dm23sp1-003",
+      "dmex08-266"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -611332,11 +611542,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2001,
-      "baseline": "162dd84d035d6b4e80400e691dd3f0822abbb719",
-      "supportedNames": 10281,
-      "artifact": "tools/target10000-registration-checkpoint-2001.json",
-      "checkedAt": "2026-11-28T22:27:29.421Z"
+      "phase": 2002,
+      "baseline": "a8a421825f51698eae3b706d110bbe16343bcede",
+      "supportedNames": 10284,
+      "artifact": "tools/target10000-registration-checkpoint-2002.json",
+      "checkedAt": "2026-11-28T22:34:53.762Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -614455,8 +614665,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10281,
-      "remaining": 574,
+      "currentNames": 10284,
+      "remaining": 571,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -614464,16 +614674,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "162dd84d035d6b4e80400e691dd3f0822abbb719",
-      "lastVerifiedCommit": "162dd84d035d6b4e80400e691dd3f0822abbb719",
+      "lastVerifiedCodeCommit": "a8a421825f51698eae3b706d110bbe16343bcede",
+      "lastVerifiedCommit": "a8a421825f51698eae3b706d110bbe16343bcede",
       "nextCandidates": [
-        "dm23ex1-045",
-        "dm25ex4-054",
-        "dm22ex1-014"
+        "dm23bd7-004",
+        "dm23sp1-003",
+        "dmex08-266"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2001,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2001.json"
+      "lastPhase": 2002,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2002.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -638056,6 +638266,63 @@
           }
         ],
         "completedManifest": "tools/support-phase-2001.json"
+      },
+      {
+        "phase": 2002,
+        "research": "tmp/duema-target-10000/research-batch2002.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm23ex1-045",
+          "dm25ex4-054",
+          "dm22ex1-014"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm23ex1-045",
+            "searchSha256": "f487704bca3b02a3593d28a6eaa119363fb139b5f3e083673f41d63770600818",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm23ex1-045"
+            ],
+            "exactPrints": [
+              "dm23ex1-045"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm25ex4-054",
+            "searchSha256": "b96e1d7993c343fdd8ff9a5ddfc9749deed61812201234d79b3ab7c734b86719",
+            "totalResults": 3,
+            "allSearchIds": [
+              "dm23ex3-037",
+              "dmr09-006",
+              "dm25ex4-054"
+            ],
+            "exactPrints": [
+              "dm25ex4-054"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm22ex1-014",
+            "searchSha256": "8348c9d187508a3504fab34d0b830eb5747c5f1040e128da8b2fe0f907d21b8c",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dm23bd5-014",
+              "dm22ex1-014"
+            ],
+            "exactPrints": [
+              "dm22ex1-014",
+              "dm23bd5-014"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2002.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -638442,8 +638709,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10281,
-      "remaining": 574,
+      "currentNames": 10284,
+      "remaining": 571,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -638451,16 +638718,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "162dd84d035d6b4e80400e691dd3f0822abbb719",
-      "lastVerifiedCommit": "162dd84d035d6b4e80400e691dd3f0822abbb719",
+      "lastVerifiedCodeCommit": "a8a421825f51698eae3b706d110bbe16343bcede",
+      "lastVerifiedCommit": "a8a421825f51698eae3b706d110bbe16343bcede",
       "nextCandidates": [
-        "dm23ex1-045",
-        "dm25ex4-054",
-        "dm22ex1-014"
+        "dm23bd7-004",
+        "dm23sp1-003",
+        "dmex08-266"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2001,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2001.json"
+      "lastPhase": 2002,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2002.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -690367,10 +690634,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2001,
+    "phase": 2002,
     "threshold": 10855,
-    "supportedNames": 10281,
-    "pendingNames": 1568,
+    "supportedNames": 10284,
+    "pendingNames": 1565,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -690379,7 +690646,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2001.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2002.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

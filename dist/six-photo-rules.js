@@ -2573,7 +2573,7 @@ export function createSixPhotoRules(api){
  function seedReviveValue547(s,t,v,canDie){const d=t.defs?.[0];if(!d||!api.canMoveZone(s,t.p,'grave'))return-1000;const rows=list(s,{...t,...d,selected:[]}).map(r=>r.x);if(canDie&&matches(s,t.p,v,d.filter)&&canPut(s,t.p,v,'grave'))rows.push(v);if(!rows.length)return-1000;return Math.max(...rows.map(y=>{const c=card(y),entry=modeScore(s,{...t,source:y.cardId},c.g34Tasks||[]);return entry<=-900?-1000:10+cost(c)*3+entry;}));}
  function sacrificeValue413(s,t,defs){let score=modeScore(s,t,defs);if(score<=-900)return score;for(const d of defs){if(d.op==='Untap'&&d.g191First)score+=selfUntapValue542(s,t);else if(d.op==='OpponentSelect'){const xs=creatures(s,1-t.p).filter(y=>!y.sealed&&matches(s,1-t.p,y,d.filter));if(xs.length)score+=Math.min(...xs.map(y=>12+cost(effective(y,s))*2+api.power(y,false,s)/3000));}else if(d.op==='Select'&&d.owner==='opponent'&&d.origin==='battle'&&d.to==='grave'&&d.n===1)score+=modeScore(s,t,[{...d,op:'Target'}])-modeScore(s,t,[d]);else if(d.op==='DrawUpTo')score+=Math.min(d.n,Math.max(0,s.players[t.p].deck.length-1))*(s.players[t.p].hand.length<3?12:8);else if(d.op==='Look'&&d.g201Search&&!api.deckLocked(s,t.p)&&s.players[t.p].deck.length>1){const xs=s.players[t.p].deck.filter(y=>matches(s,t.p,y,d.stages[0].filter));if(xs.length)score+=10+Math.min(10,Math.max(...xs.map(y=>cost(card(y)))));}}return score;}
  const putSource1294=(s,t)=>t.g1651Held?(s.players[t.owner??t.p].g34Holding||[]).find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.g1651Serial):t.g1294FaceUpShield?s.players[t.p].shields.flatMap(api.shieldCards)
-  .find(x=>x.uid===t.target&&(x.faceUp||t.g1984ShieldGod)&&!x.g37ShieldHeld):s.players[t.owner??t.p][t.origin]?.find(x=>x.uid===t.target);
+  .find(x=>x.uid===t.target&&(x.faceUp||t.g1984ShieldGod)&&!x.g37ShieldHeld):s.players[t.owner??t.p][t.origin]?.find(x=>x.uid===t.target&&(t.g2002Serial===undefined||(x.zoneSerial||0)===t.g2002Serial));
  function hasBouncer1294(s,p){
   return s.active===p&&s.players[p].battle.some(y=>!y.faceDown&&card(y).g1294Bouncer&&api.isCreature(s,y)&&!api.ignored(s,y));
  }
@@ -2761,6 +2761,19 @@ export function createSixPhotoRules(api){
   if(s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.some(e=>e.refs.includes(ref)))break;
   const rows=[0,1].flatMap(player=>s.players[player].battle.filter(x=>api.allLayers(x).some(y=>key(y)===ref)).map(x=>({player,uid:x.uid,to:'grave',destroy:true,controller:t.controller??t.p})));
   if(rows.length)move(s,rows);break;
+ }
+ // A delayed return follows the exact visit to the extra zone, never a later copy or re-entry.
+ case'g34_ExtraReturn2002':{
+  for(const ref of [...t.refs].reverse()){
+   const y=s.players[ref.owner].extra.find(y=>y.uid===ref.uid&&(y.zoneSerial||0)===ref.serial);
+   if(y)put(s,task('g34_Put',ref.owner,t.source,{origin:'extra',target:y.uid,g2002Serial:ref.serial}));
+  }
+  break;
+ }
+ case'g34_ManaSwap2002':{
+  if(own.mana.some(y=>y.uid===t.ref.uid&&(y.zoneSerial||0)===t.ref.serial))
+   start(s,t,[{op:'Select',origin:'hand',n:1,deploy:true,filter:{creature:true,max:own.mana.length}}]);
+  break;
  }
  case'g34_ExtraPower1992':
   start(s,t,[{op:'Target',power:-1000*opp.extra.length,g242PowerMinus:true}]);break;
@@ -10581,6 +10594,19 @@ export function createSixPhotoRules(api){
    move(s,[{player:v.p,uid:y.uid,to:'grave',destroy:true,controller:t.controller??t.p}]);
    if(another)start(s,t,[{op:'Target',to:'grave',spell:t.spell,optional:true,g810Excluded,
     title:'破壊する別の相手クリーチャーを選ぶ'}]);
+   break;
+  }
+  if(t.g2002ExtraReturn||t.g2002ManaSwap){
+   const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid&&!x.sealed);
+   if(!y)break;
+   if(t.g2002ExtraReturn){
+    const refs=[y,...(y.godLinks||[])].map(x=>({owner:x.cardOwner??v.p,uid:x.uid,serial:(x.zoneSerial||0)+1}));
+    (s.g537Delays??=[]).push({p:t.p,source:t.source,turn:s.turn,when:'turnEnd',defs:[{op:'ExtraReturn2002',refs}]});
+    move(s,[{player:v.p,uid:y.uid,to:'extra',destroy:false,toOwnerExtra:true,controller:t.p}]);
+   }else{
+    put(s,{...t,op:'g34_ManaSwap2002',ref:{uid:y.uid,serial:(y.zoneSerial||0)+1}});
+    move(s,[{player:v.p,uid:y.uid,to:'mana',destroy:false,controller:t.p}]);
+   }
    break;
   }
   if(t.g1330ExtraCostLock){

@@ -335580,21 +335580,172 @@
       },
       "supportBatch": "phase-2001",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex1-045",
+      "name": "運命の親衛隊シウバ / 「その運命、我らもそれに従おう」",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ジャイアント/ジャイアント・ハンター/エイリアン",
+      "text": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーが出た時、自分の山札の上から１枚目をタップしてマナゾーンに置く。それがコスト７以上のカードであれば、カードを１枚引く。\n【呪文面】\nS・トリガー S・トリガー\nカードを１枚引き、自分の手札を１枚捨てる。相手のクリーチャーを、コストの合計がその捨てた手札のコスト以下になるように好きな数選び、持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex1-045",
+      "limit": 4,
+      "machFighter": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 1,
+          "tapped": true,
+          "g603Draw": {
+            "filter": {
+              "anyFaceMinCost": 7
+            }
+          }
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "「その運命、我らもそれに従おう」",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "race": "ジャイアント・スキル",
+        "effect": "sixPhoto",
+        "trigger": true,
+        "g34Tasks": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "DiscardCost1961",
+            "mode": "evil",
+            "g1989ZeroMinute": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2002",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-054",
+      "name": "蹴韻の閃き マトリクス / 周到な踏襲",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "マジック・アウトレイジ",
+      "text": "S・トリガー S・トリガー（このカードをシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが出た時、カードを２枚引く。\n【呪文面】\n相手のクリーチャーを１体選び、持ち主の超次元ゾーンに置く。このターンの終わりに、その持ち主はそのクリーチャーを自身の超次元ゾーンから出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-054",
+      "limit": 4,
+      "trigger": true,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 2
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "周到な踏襲",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "g2002ExtraReturn": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2002",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex1-014",
+      "name": "地龍仙ロマネアース / 仙なる大地",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12000,
+      "race": "アース・ドラゴン",
+      "text": "ガードマン\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から４枚まで、タップしてマナゾーンに置く。\n自分のターンの終わりに、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい。\n【呪文面】\n自分のクリーチャーを１体マナゾーンに置く。そうしたら、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分の手札から出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-014",
+      "limit": 4,
+      "guardman": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 4,
+          "optional": true,
+          "tapped": true,
+          "g809Together": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Smash320",
+          "battleOnly": true
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "仙なる大地",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g2002ManaSwap": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2002",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2001,
-    "checkedAt": "2026-11-28T22:19:12.763Z",
-    "baseCount": 10278,
+    "phase": 2002,
+    "checkedAt": "2026-11-28T22:29:38.020Z",
+    "baseCount": 10281,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10281,
+    "totalCount": 10284,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40408/",
-      "https://dm.takaratomy.co.jp/rule/qa/40934/",
-      "https://dm.takaratomy.co.jp/rule/qa/40466/",
-      "https://dm.takaratomy.co.jp/rule/qa/39864/"
+      "https://dm.takaratomy.co.jp/rule/qa/42521/",
+      "https://dm.takaratomy.co.jp/rule/qa/42376/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -368191,6 +368342,24 @@
           "https://dm.takaratomy.co.jp/rule/qa/40948/",
           "https://dm.takaratomy.co.jp/rule/qa/49018/",
           "https://dm.takaratomy.co.jp/rule/qa/39862/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2001,
+        "checkedAt": "2026-11-28T22:19:12.763Z",
+        "baseCount": 10278,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10281,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40408/",
+          "https://dm.takaratomy.co.jp/rule/qa/40934/",
+          "https://dm.takaratomy.co.jp/rule/qa/40466/",
+          "https://dm.takaratomy.co.jp/rule/qa/39864/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
