@@ -62609,5 +62609,83 @@
         ]
       }
     }
+  },
+  "dm22ex1-103": {
+    "phase": 2004,
+    "faces": [
+      {
+        "name": "王家の秘宝",
+        "typeText": "タマシード",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このタマシードが出た時、相手の、クリーチャー１体またはタマシードを１枚選び、持ち主の超次元ゾーンに置く。\nこのタマシードが離れた時、相手は、このタマシードの効果で超次元ゾーンに置いたクリーチャーまたはタマシードを、超次元ゾーンから出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "element": true,
+          "filter": {
+            "creatureOrSeed": true
+          },
+          "g2004RoyalBanish": true
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "RoyalReturn2004"
+        }
+      ]
+    }
+  },
+  "dmx11-024": {
+    "phase": 2004,
+    "faces": [
+      {
+        "name": "偽りの星夜 ブーケトス",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のシールドがふたつ以下であれば、バトルゾーンにある自分の闇のエンジェル・コマンドはすべて「ブロッカー」を得る。\n自分の墓地にシールドが置かれた時、カードを１枚引いてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "エンジェル・コマンド/アンノウン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g2004Bouquet": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "闇",
+            "race": "エンジェル・コマンド"
+          },
+          "g557Condition": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "max": 2
+            }
+          },
+          "grants": {
+            "blocker": true
+          }
+        }
+      ]
+    }
   }
 }

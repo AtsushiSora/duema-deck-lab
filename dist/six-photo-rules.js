@@ -17,6 +17,7 @@ export function createSixPhotoRules(api){
  const attackConditionReading481=new WeakSet(),playerStopReading567=new WeakSet();
  const yagyuConditionReading1899=new WeakSet(),battleColorReading1905=new WeakSet();
  const shieldAdds918=new WeakMap();
+ const shieldGrave2004=new WeakMap();
  const shieldAdds1737=new WeakMap();
  const secondManaAdds1205=new WeakMap();
  const civilizations805=['光','水','闇','火','自然'];
@@ -2777,6 +2778,12 @@ export function createSixPhotoRules(api){
  case'g34_Yukadan2003':
   start(s,t,[{op:'Target',to:'grave',filter:{creature:true,max:opp.grave.length}},{op:'YukadanShuffle2003'}]);break;
  case'g34_YukadanShuffle2003':put(s,task('g22Shuffle',1-t.p,t.source,{owner:'self'}));break;
+ case'g34_RoyalReturn2004':{
+  const host=key(t),rows=(s.extLimits||[]).filter(r=>r.kind==='g2004Royal'&&r.host===host);
+  s.extLimits=(s.extLimits||[]).filter(r=>!rows.includes(r));
+  for(const r of rows)start(s,t,[{op:'ExtraReturn2002',refs:r.refs}]);
+  break;
+ }
  case'g34_ExtraReturn2002':{
   for(const ref of [...t.refs].reverse()){
    const y=s.players[ref.owner].extra.find(y=>y.uid===ref.uid&&(y.zoneSerial||0)===ref.serial);
@@ -10611,12 +10618,13 @@ export function createSixPhotoRules(api){
     title:'破壊する別の相手クリーチャーを選ぶ'}]);
    break;
   }
-  if(t.g2002ExtraReturn||t.g2002ManaSwap){
+  if(t.g2004RoyalBanish||t.g2002ExtraReturn||t.g2002ManaSwap){
    const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid&&!x.sealed);
    if(!y)break;
-   if(t.g2002ExtraReturn){
+   if(t.g2004RoyalBanish||t.g2002ExtraReturn){
     const refs=[y,...(y.godLinks||[])].map(x=>({owner:x.cardOwner??v.p,uid:x.uid,serial:(x.zoneSerial||0)+1}));
-    (s.g537Delays??=[]).push({p:t.p,source:t.source,turn:s.turn,when:'turnEnd',defs:[{op:'ExtraReturn2002',refs}]});
+    if(t.g2004RoyalBanish)(s.extLimits??=[]).push({kind:'g2004Royal',host:key(t),refs});
+    else(s.g537Delays??=[]).push({p:t.p,source:t.source,turn:s.turn,when:'turnEnd',defs:[{op:'ExtraReturn2002',refs}]});
     move(s,[{player:v.p,uid:y.uid,to:'extra',destroy:false,toOwnerExtra:true,controller:t.p}]);
    }else{
     put(s,{...t,op:'g34_ManaSwap2002',ref:{uid:y.uid,serial:(y.zoneSerial||0)+1}});
@@ -12589,7 +12597,12 @@ const grave=s.players[p].grave.flatMap(x=>{
      queue(s,owner,other,[{op:'Untap',g191First:true}]);
    }
  },
- shieldLeft(s,p,shield,group){s.g34ShieldLeftTurn=s.turn;if(s.leaving)(s.g536ShieldDepartures??=[]).push(p);else shieldDeparture536(s,p);if(group==null)return;for(const x of s.players[p].battle){if(!api.layers(x).some(z=>(z.exLifeShieldUids||[z.exLifeShieldUid]).includes(group))||api.ignored(s,x))continue;const role=card(x).g34Role;if(role==='doll')queue(s,p,x,[C('dollModes')]);if(role==='romaion')queue(s,p,x,[exec('hand',8,{spellOnly:true})]);if(role==='godtime')queue(s,p,x,[E('Offer',{defs:[C('endTurn')]})]);
+ shieldLeft(s,p,shield,group){
+  if(group!==null&&group!==undefined){
+   let refs=shieldGrave2004.get(s);if(!refs){refs=new Map();shieldGrave2004.set(s,refs);}
+   const event={p,done:false};for(const x of api.shieldCards(shield))refs.set(x.uid,{event,serial:(x.zoneSerial||0)+1});
+  }
+  s.g34ShieldLeftTurn=s.turn;if(s.leaving)(s.g536ShieldDepartures??=[]).push(p);else shieldDeparture536(s,p);if(group==null)return;for(const x of s.players[p].battle){if(!api.layers(x).some(z=>(z.exLifeShieldUids||[z.exLifeShieldUid]).includes(group))||api.ignored(s,x))continue;const role=card(x).g34Role;if(role==='doll')queue(s,p,x,[C('dollModes')]);if(role==='romaion')queue(s,p,x,[exec('hand',8,{spellOnly:true})]);if(role==='godtime')queue(s,p,x,[E('Offer',{defs:[C('endTurn')]})]);
   const defs=effective(x,s).g1133ExLifeLeft;
   if(defs)queue(s,p,x,defs);
  }},
@@ -12694,6 +12707,13 @@ const grave=s.players[p].grave.flatMap(x=>{
   const watchers=s.leaving?.snapshot?.six?.scarlet?.[p]||active(s,p,'scarlet').map(x=>({uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0}));for(const x of watchers)if(!used(s,'g34Scarlet',x))for(const y of all)if(card(y).type==='creature'&&cost(card(y))<=5)queue(s,p,x,[C('scarletRevive',{target:y.uid,targetSerial:y.zoneSerial||0})]);},
  flushGrave838,
  recordShieldGrave1980(s,p,cards,origins){
+  for(const r of origins||[]){
+   const x=cards.find(x=>x.uid===r.uid),record=shieldGrave2004.get(s)?.get(r.uid);
+   if(r.zone!=='shields'||!x||!record||record.serial!==(x.zoneSerial||0)||record.event.done)continue;
+   record.event.done=true;
+   for(const watcher of creatures(s,record.event.p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2004Bouquet)
+    queue(s,record.event.p,watcher,[{op:'Draw',n:1,optional:true}]);
+  }
   for(const r of origins||[]){if(r.zone!=='shields'||![0,1].includes(r.p))continue;
    const x=cards.find(x=>x.uid===r.uid);if(!x)continue;
    if(s.g1980ShieldGrave?.turn!==s.turn)s.g1980ShieldGrave={turn:s.turn,any:[false,false],darkCommand:[false,false]};

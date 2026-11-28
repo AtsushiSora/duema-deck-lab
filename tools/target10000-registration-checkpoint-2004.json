@@ -1,0 +1,170 @@
+{
+  "phase": 2004,
+  "checkedAt": "2026-11-28T22:46:59.690Z",
+  "baseline": "b447ec94121300898fa21e6bb588490771eca228",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10286,
+  "currentNames": 10288,
+  "remainingNames": 567,
+  "added": [
+    {
+      "id": "dm22ex1-103",
+      "name": "王家の秘宝"
+    },
+    {
+      "id": "dmx11-024",
+      "name": "偽りの星夜 ブーケトス"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2004,
+    "baseline": "b447ec94121300898fa21e6bb588490771eca228",
+    "originalDefinitionsUnchanged": 10286,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10288,
+    "uniqueIds": 10288,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10286,
+    "existingImageReferenceRowsUnchanged": 13124,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2004": {
+      "name": "official-2004",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2004.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.255,
+      "log": "tmp/duema-target-10000/official-2004.log",
+      "passed": 0,
+      "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+    },
+    "focused-2004-final": {
+      "name": "focused-2004-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2004-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.216,
+      "log": "tmp/duema-target-10000/focused-2004-final.log",
+      "passed": 41,
+      "logSha256": "f7b5641fcbf848e37f373520f8f753b6386b61d14ef2271f88c91f3ca81f7337"
+    },
+    "related-2004": {
+      "name": "related-2004",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2004.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.152,
+      "log": "tmp/duema-target-10000/related-2004.log",
+      "passed": 139,
+      "logSha256": "03f786547575dcf02677bf39a59bbed84ce9c38c131afe195bafdb7df6d08746"
+    },
+    "check-2004": {
+      "name": "check-2004",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.243,
+      "log": "tmp/duema-target-10000/check-2004.log",
+      "passed": 0,
+      "logSha256": "8cbbfe2c4828e6a76d3daaf0e22c45985e09e98c90b80740c42e1f18b7498279"
+    },
+    "audit-2004": {
+      "name": "audit-2004",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.217,
+      "log": "tmp/duema-target-10000/audit-2004.log",
+      "passed": 0,
+      "logSha256": "a9a72eb95d88033fcb0e67dbe574f629dfcc8bddcd05b3bdcbfca2e355d82d27"
+    },
+    "invariants-2004": {
+      "name": "invariants-2004",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2004"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.077,
+      "log": "tmp/duema-target-10000/invariants-2004.log",
+      "passed": 0,
+      "logSha256": "299de8028f0293cc9cd98df74831cd33876048e65629ed30c58b11673ed26b17"
+    },
+    "related-online-2004": {
+      "name": "related-online-2004",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.392,
+      "log": "tmp/duema-target-10000/related-online-2004.log",
+      "passed": 6,
+      "logSha256": "4356afd3f9813a3db829c200e6155566e26313f42414aef350f5d5b19bc77874"
+    }
+  },
+  "totalTestsPassed": 186,
+  "manifest": "tools/support-phase-2004.json",
+  "supported": 10288,
+  "pending": 1561,
+  "engineVersion": "0.602.528",
+  "held": [
+    {
+      "id": "dmx17-006",
+      "name": "龍素記号 Og アマテ・ラジアル",
+      "reason": "Full original/reprint official abilities and exact two images reviewed. QA47358 requires unregistered ShisanFairy dm25rp3-029 and states a deck-cast spell forbidden to reach grave remains in a chosen library position after the pre-cast shuffle. Next batch will verify and implement the necessary fairy and the original entire ability, not register an incomplete search/cast.",
+      "research": "tmp/duema-target-10000/research-dmx17-006.json",
+      "imageReviewed": true
+    }
+  ],
+  "nextCandidates": [
+    "dmx17-006",
+    "dm25rp3-029"
+  ],
+  "verificationScope": "Two complete original cards, exact official images reviewed. RoyalTreasure3mana seed banishes one enemy creature or seed into physical owner's extra and records the exact source incarnation and extra-zone visit. Its any-departure trigger returns that selected card to its physical owner through native deployment. Multiple sources, source bounce/resummon, actual seed targets, owner/controller differences, stale extra re-entry, EXlife, Tokoshie redirect, ability ignoring and full encrypted-service cases covered. Bouquet7mana9000/W2 continuously grants blocker to own Dark AngelCommands (including itself) only at<=2 own shield groups. Optional draw triggers once per actual own shield group reaching grave, with exact physical visit and group deduplication kept transiently outside saved card objects; one2/4-card stack draws1, two groups draw2, two watchers each draw1. Hand movement, ignored source, enemy shield and real shield re-entry do not falsely trigger. All41 focused,139 related,6 online regressions and check pass; original IDs/schema1/decks remain compatible.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
+}

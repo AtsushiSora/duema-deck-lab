@@ -335828,18 +335828,91 @@
       },
       "supportBatch": "phase-2003",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex1-103",
+      "name": "王家の秘宝",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "このタマシードが出た時、相手の、クリーチャー１体またはタマシードを１枚選び、持ち主の超次元ゾーンに置く。\nこのタマシードが離れた時、相手は、このタマシードの効果で超次元ゾーンに置いたクリーチャーまたはタマシードを、超次元ゾーンから出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-103",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "element": true,
+          "filter": {
+            "creatureOrSeed": true
+          },
+          "g2004RoyalBanish": true
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "RoyalReturn2004"
+        }
+      ],
+      "supportBatch": "phase-2004",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx11-024",
+      "name": "偽りの星夜 ブーケトス",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "エンジェル・コマンド/アンノウン",
+      "text": "自分のシールドがふたつ以下であれば、バトルゾーンにある自分の闇のエンジェル・コマンドはすべて「ブロッカー」を得る。\n自分の墓地にシールドが置かれた時、カードを１枚引いてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-024",
+      "limit": 4,
+      "breaker": 2,
+      "g2004Bouquet": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "闇",
+            "race": "エンジェル・コマンド"
+          },
+          "g557Condition": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "max": 2
+            }
+          },
+          "grants": {
+            "blocker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2004",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2003,
-    "checkedAt": "2026-11-28T22:36:53.123Z",
-    "baseCount": 10284,
+    "phase": 2004,
+    "checkedAt": "2026-11-28T22:43:00.352Z",
+    "baseCount": 10286,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10286,
+    "totalCount": 10288,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43250/"
+      "https://dm.takaratomy.co.jp/rule/qa/43329/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36665/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -368470,6 +368543,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/42521/",
           "https://dm.takaratomy.co.jp/rule/qa/42376/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2003,
+        "checkedAt": "2026-11-28T22:36:53.123Z",
+        "baseCount": 10284,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10286,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43250/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
