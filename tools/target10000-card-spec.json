@@ -46317,5 +46317,146 @@
         ]
       }
     }
+  },
+  "dm28-103": {
+    "phase": 1934,
+    "faces": [
+      {
+        "name": "JKパーネイチャー",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが攻撃する時、相手とジャンケンで勝敗を決めてもよい。自分が勝った場合、バトルゾーンにある相手のパワー5000以下のクリーチャーを１体選び、持ち主のマナゾーンに置く。\n相手がジャンケンで「チョキ」を出した時、自分の山札の上から１枚目を自分のマナゾーンに置いてもよい。",
+        "race": "エメラルド・モンスター",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "title": "相手とジャンケンする？",
+          "defs": [
+            {
+              "op": "Rps1934",
+              "winDefs": [
+                {
+                  "op": "Target",
+                  "to": "mana",
+                  "toOwnerMana": true,
+                  "filter": {
+                    "creature": true,
+                    "maxPower": 5000,
+                    "g199Power": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 1,
+        "defs": [
+          {
+            "op": "Ramp",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      }
+    }
+  },
+  "dm28-060": {
+    "phase": 1934,
+    "faces": [
+      {
+        "name": "JK野朗チョッキー",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーがバトルする時、相手とジャンケンして勝敗を決める。自分が勝った場合、そのターン、このクリーチャーのパワーは+5000される。\n相手がジャンケンで「グー」を出した時、相手は自分自身のマナゾーンからカードを１枚選び、墓地に置く。",
+        "race": "ヒューマノイド",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1305BattleTasks": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "SelfBoost313",
+              "g536Source": true,
+              "power": 5000
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 0,
+        "defs": [
+          {
+            "op": "ManaChoose582",
+            "who": "opponent",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      }
+    }
+  },
+  "dm28-056": {
+    "phase": 1934,
+    "faces": [
+      {
+        "name": "JK人形ボッコグー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーで攻撃するかわりに、タップして次の 能力を使ってもよい。\n相手とジャンケンで勝敗を決める。自分が勝った場合、バトルゾーンにある相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーは-3000される。(パワーが０以下のクリーチャーは破壊される)\n相手がジャンケンで「パー」を出した時、相手は自分自身の手札を１枚選び、捨てる。",
+        "race": "デスパペット",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g736AttackInstead": true,
+      "g439Tap": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "Target",
+              "power": -3000,
+              "g242PowerMinus": true
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 2,
+        "defs": [
+          {
+            "op": "Discard",
+            "n": 1
+          }
+        ]
+      }
+    }
   }
 }

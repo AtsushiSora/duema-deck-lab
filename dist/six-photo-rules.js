@@ -4297,6 +4297,10 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_SelfExtraBreak444':if(t.g969FollowControl?sourceHost474(s,t):own.battle.some(y=>api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0))))(s.extLimits??=[]).push({kind:'g412ExtraBreak',player:t.p,ref:{uid:t.uid,incarnation:t.incarnation||0},source:t.source,amount:t.amount,expires:'end',who:s.active,...(t.g969FollowControl?{g969FollowControl:true}:{})});break;
+ case'g34_Rps1934':
+  choice(s,t,'ジャンケンの手を選ぶ（両者の決定まで相手には非公開）',[
+   opt('グー',0,api.random(s)),opt('チョキ',1,api.random(s)),opt('パー',2,api.random(s))]);
+  break;
  case'g34_MultiplyPower1147':{
   const y=sourceHost474(s,t)?.x;
   if(y&&!y.sealed)(y.powerModifiers??=[]).push({amount:0,multiplier:t.multiplier,expires:'end',who:s.active});
@@ -8160,6 +8164,22 @@ export function createSixPhotoRules(api){
   if(v)api.interruptBreak(s,t.p,[v],{...t,op:'g34_Untap',g191First:true},
    {g842Hand:true,controller:t.p,source:t.source});
   break;
+ case'g34_Rps1934':{
+  if(t.g1934First===undefined){put(s,{...t,p:1-t.p,g1934Controller:t.p,g1934First:v});break;}
+  const p=t.g1934Controller,first=t.g1934First,throws=[];
+  throws[p]=first;throws[1-p]=v;
+  const labels=['グー','チョキ','パー'];
+  api.log(s,p,'janken',card(t.source).name+'でジャンケン：自分 '+labels[first]+' / 相手 '+labels[v]+(first===v?'（あいこ）':(first+1)%3===v?'（勝ち）':'（負け）'),{cardId:t.source});
+  // Every revealed throw triggers all matching JK watchers, including throws in a tied round.
+  // The pending triggers wait until the current rock-paper-scissors ability finishes.
+  for(const owner of[s.active,1-s.active])for(const watcher of creatures(s,owner)){
+   const rule=!watcher.sealed&&effective(watcher,s).g1934ThrowWatch;
+   if(rule&&rule.hand===throws[1-owner])queue(s,owner,watcher,rule.defs);
+  }
+  if(first===v){const {g1934First,g1934Controller,...next}=t;put(s,{...next,p});}
+  else start(s,{...t,p},(first+1)%3===v?t.winDefs:t.loseDefs);
+  break;
+ }
  case'g34_FaceDownShieldHand1932':
   if(own.shields.some(root=>root.uid===v&&api.shieldCards(root).every(y=>!y.faceUp)))api.moveShield(s,t.p,v,'hand',{noST:true});
   break;

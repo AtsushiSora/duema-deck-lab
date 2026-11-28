@@ -327131,18 +327131,152 @@
       },
       "supportBatch": "phase-1933",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm28-103",
+      "name": "JKパーネイチャー",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "エメラルド・モンスター",
+      "text": "このクリーチャーが攻撃する時、相手とジャンケンで勝敗を決めてもよい。自分が勝った場合、バトルゾーンにある相手のパワー5000以下のクリーチャーを１体選び、持ち主のマナゾーンに置く。\n相手がジャンケンで「チョキ」を出した時、自分の山札の上から１枚目を自分のマナゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-103",
+      "limit": 4,
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "title": "相手とジャンケンする？",
+          "defs": [
+            {
+              "op": "Rps1934",
+              "winDefs": [
+                {
+                  "op": "Target",
+                  "to": "mana",
+                  "toOwnerMana": true,
+                  "filter": {
+                    "creature": true,
+                    "maxPower": 5000,
+                    "g199Power": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 1,
+        "defs": [
+          {
+            "op": "Ramp",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-1934",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm28-060",
+      "name": "JK野朗チョッキー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 2000,
+      "race": "ヒューマノイド",
+      "text": "このクリーチャーがバトルする時、相手とジャンケンして勝敗を決める。自分が勝った場合、そのターン、このクリーチャーのパワーは+5000される。\n相手がジャンケンで「グー」を出した時、相手は自分自身のマナゾーンからカードを１枚選び、墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-060",
+      "limit": 4,
+      "g1305BattleTasks": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "SelfBoost313",
+              "g536Source": true,
+              "power": 5000
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 0,
+        "defs": [
+          {
+            "op": "ManaChoose582",
+            "who": "opponent",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      },
+      "supportBatch": "phase-1934",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm28-056",
+      "name": "JK人形ボッコグー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "デスパペット",
+      "text": "このクリーチャーで攻撃するかわりに、タップして次の 能力を使ってもよい。\n相手とジャンケンで勝敗を決める。自分が勝った場合、バトルゾーンにある相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーは-3000される。(パワーが０以下のクリーチャーは破壊される)\n相手がジャンケンで「パー」を出した時、相手は自分自身の手札を１枚選び、捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-056",
+      "limit": 4,
+      "g736AttackInstead": true,
+      "g439Tap": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "Target",
+              "power": -3000,
+              "g242PowerMinus": true
+            }
+          ]
+        }
+      ],
+      "g1934ThrowWatch": {
+        "hand": 2,
+        "defs": [
+          {
+            "op": "Discard",
+            "n": 1
+          }
+        ]
+      },
+      "supportBatch": "phase-1934",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1933,
-    "checkedAt": "2026-11-28T10:30:42.660Z",
-    "baseCount": 10056,
-    "newEffectCards": 2,
+    "phase": 1934,
+    "checkedAt": "2026-11-28T10:37:33.213Z",
+    "baseCount": 10058,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10058,
+    "totalCount": 10061,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35084/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37339/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -358645,6 +358779,21 @@
         "totalCount": 10056,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1933,
+        "checkedAt": "2026-11-28T10:30:42.660Z",
+        "baseCount": 10056,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10058,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35084/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
