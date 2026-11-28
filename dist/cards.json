@@ -325019,18 +325019,205 @@
       ],
       "supportBatch": "phase-1920",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24-058",
+      "name": "千呪の魔象ギリメノアイル",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ゴッド",
+      "text": "G・リンク《千刃の武象ギリトラワンガ》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性(パワーや能力)を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-058",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "千刃の武象ギリトラワンガ",
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "g1079LinkedDoubleBreaker": true,
+      "supportBatch": "phase-1921",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24-055",
+      "name": "千刃の武象ギリトラワンガ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ゴッド",
+      "text": "G・リンク《千呪の魔象ギリメノアイル》の左横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性(パワーや能力)を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「パワーアタッカー+3000」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-055",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          0
+        ],
+        "links": [
+          {
+            "name": "千呪の魔象ギリメノアイル",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g1921LinkedAttackBonus": 3000,
+      "supportBatch": "phase-1921",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24-001",
+      "name": "G・A・ペガサス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "ゴッド/アポロニア・ドラゴン",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札を見る。その中から自然の呪文を１枚選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。\nG・リンク《G・E・レオパルド》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性(パワーや能力)を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーがリンクしていて、相手がクリーチャーを選ぶ時、相手はこのクリーチャーを選ぶことはできない。(ただし、このクリーチャーを攻撃またはブロックしてもよい)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-001",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "G・E・レオパルド",
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "g1866LinkedUntargetable": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": "all",
+          "g201Search": true,
+          "g841DeckPeek": true,
+          "rest": "shuffle",
+          "stages": [
+            {
+              "n": 1,
+              "to": "hand",
+              "optional": true,
+              "filter": {
+                "g228Face": {
+                  "type": "spell",
+                  "color": "自然"
+                }
+              },
+              "reveal": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1921",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24-005",
+      "name": "G・E・レオパルド",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "ゴッド/アース・ドラゴン",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札を見る。その中から光のクリーチャーを１体選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。\nG・リンク《G・A・ペガサス》の左横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性(パワーや能力)を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-005",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          0
+        ],
+        "links": [
+          {
+            "name": "G・A・ペガサス",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g1079LinkedDoubleBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": "all",
+          "g201Search": true,
+          "g841DeckPeek": true,
+          "rest": "shuffle",
+          "stages": [
+            {
+              "n": 1,
+              "to": "hand",
+              "optional": true,
+              "filter": {
+                "g228Face": {
+                  "type": "creature",
+                  "color": "光"
+                }
+              },
+              "reveal": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-1921",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1920,
-    "checkedAt": "2026-11-28T08:50:20.467Z",
-    "baseCount": 10004,
-    "newEffectCards": 3,
+    "phase": 1921,
+    "checkedAt": "2026-11-28T08:57:45.862Z",
+    "baseCount": 10007,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10007,
+    "totalCount": 10011,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35168/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -356344,6 +356531,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36794/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1920,
+        "checkedAt": "2026-11-28T08:50:20.467Z",
+        "baseCount": 10004,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10007,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35168/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
