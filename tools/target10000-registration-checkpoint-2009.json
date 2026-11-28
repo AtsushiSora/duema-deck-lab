@@ -1,0 +1,189 @@
+{
+  "phase": 2009,
+  "checkedAt": "2026-11-28T23:17:16.860Z",
+  "baseline": "5e73d2a23f1eea2abff188eff12f4c52ebe301b1",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10301,
+  "currentNames": 10303,
+  "remainingNames": 552,
+  "added": [
+    {
+      "id": "dm25rp4-015",
+      "name": "～その怪物、害悪なり～"
+    },
+    {
+      "id": "dm09-009",
+      "name": "エンペラー・マロル"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2009,
+    "baseline": "5e73d2a23f1eea2abff188eff12f4c52ebe301b1",
+    "originalDefinitionsUnchanged": 10301,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10303,
+    "uniqueIds": 10303,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10301,
+    "existingImageReferenceRowsUnchanged": 13153,
+    "officialPrintsReviewed": 4,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2009": {
+      "name": "official-2009",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2009.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.258,
+      "log": "tmp/duema-target-10000/official-2009.log",
+      "passed": 0,
+      "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+    },
+    "focused-2009-final": {
+      "name": "focused-2009-final2",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2009-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.403,
+      "log": "tmp/duema-target-10000/focused-2009-final2.log",
+      "passed": 37,
+      "logSha256": "499fe88e0208174af78c9357c9ad42138546c32f3c680259ce407026a486de33"
+    },
+    "related-2009": {
+      "name": "related-2009",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2009.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 10.649,
+      "log": "tmp/duema-target-10000/related-2009.log",
+      "passed": 274,
+      "logSha256": "7551b0b0bef8a8a87296393e1170281e69fe97749536bc0086d5e8b576d77d12"
+    },
+    "check-2009": {
+      "name": "check-2009",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.322,
+      "log": "tmp/duema-target-10000/check-2009.log",
+      "passed": 0,
+      "logSha256": "7eff0c96411f7977f1df4b983cd683265ffb2e7f47b704265d58457ded6330f7"
+    },
+    "audit-2009": {
+      "name": "audit-2009",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.051,
+      "log": "tmp/duema-target-10000/audit-2009.log",
+      "passed": 0,
+      "logSha256": "aa34946ad8a0ef56130aafd2a1bc660e2b8fad1fca903d33ccceb4974f64c11f"
+    },
+    "invariants-2009": {
+      "name": "invariants-2009",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2009"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.034,
+      "log": "tmp/duema-target-10000/invariants-2009.log",
+      "passed": 0,
+      "logSha256": "6eb3554bd93254122cb145935a9b8086fde600a2cd228a22df07bfae530c5b09"
+    },
+    "related-online-2009": {
+      "name": "related-online-2009",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.664,
+      "log": "tmp/duema-target-10000/related-online-2009.log",
+      "passed": 5,
+      "logSha256": "5a7349e696c0077dd8c3fe8ee2bb6a244c9d99ac3e71c9af3d8d1aa5c1632f89"
+    }
+  },
+  "totalTestsPassed": 316,
+  "manifest": "tools/support-phase-2009.json",
+  "supported": 10303,
+  "pending": 1546,
+  "engineVersion": "0.602.533",
+  "held": [],
+  "nextCandidates": [
+    "dmrp11-057",
+    "dmrp12-001",
+    "dm25rp4-S05"
+  ],
+  "verificationScope": "Two complete creatures and4 exact official print images reviewed. Gaia normal2 versus actual DDD6, hand/grave <=6 optional unpaid summon, only selected entrant native CIP doubles, no effect leakage after decline/replacement/noCIP, normal later summons, actual evolution, MistRias external observer once, Svernir unpaid observer once, APUL/Tokoshie, both-turn opponent-spell optional draw/ignored source. Marol actual CyberLord evolution3, own other creature entry returns full stack, excludes seeds/enemy/ignored, blocked original blocker reference returns to owner with attack battle skipped even under EXlife. Encrypted-service actualDDD saves all physical UIDs/schema1. Generic per-execution entry doubling passed through existing native priority/replacement queue; blocked effect snapshots original physical blocker.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2009-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2009-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.651,
+      "log": "tmp/duema-target-10000/focused-2009-first.log",
+      "reason": "New scoped doubling initially assumed an extLimits array existed; fixed native queue consumption to initialize missing list, then all focused cases passed. Fixtures corrected APUL no-choice by providing an eligible hand card and its retained hand count, and actual EXlife blocker Spirigalia replaced nonblocker Aritha. No old pending or interrupted suite cleared."
+    },
+    {
+      "name": "focused-2009-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2009-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.415,
+      "log": "tmp/duema-target-10000/focused-2009-final.log",
+      "reason": "New scoped doubling initially assumed an extLimits array existed; fixed native queue consumption to initialize missing list, then all focused cases passed. Fixtures corrected APUL no-choice by providing an eligible hand card and its retained hand count, and actual EXlife blocker Spirigalia replaced nonblocker Aritha. No old pending or interrupted suite cleared."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
+}

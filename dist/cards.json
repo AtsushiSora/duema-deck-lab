@@ -336645,18 +336645,116 @@
       ],
       "supportBatch": "phase-2008",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-015",
+      "name": "～その怪物、害悪なり～",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "アースイーター/スチーム・ナイト",
+      "text": "D・D・D [lwd06]（自分のクリーチャーが攻撃する時、このカードを [lwd06]支払って自分の手札から実行してもよい）\nブロッカー ブロッカー\nこのクリーチャーが「D・D・D」によって出た時、コスト６以下のクリーチャーを１体、自分の、手札または墓地からコストを支払わずに召喚してもよい。そのクリーチャーの、出た時にトリガーする能力は、１度のかわりに２度トリガーする。\n相手が呪文を唱えた時、自分はカードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-015",
+      "limit": 4,
+      "ddd": {
+        "cost": 6,
+        "civilizations": [
+          "光",
+          "水",
+          "闇"
+        ]
+      },
+      "blocker": true,
+      "g2007DDDEntry": [
+        {
+          "op": "Select",
+          "zones": [
+            "hand",
+            "grave"
+          ],
+          "n": 1,
+          "deploy": true,
+          "execution": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 6
+          },
+          "g2009DoubleEntry": true
+        }
+      ],
+      "g204SpellWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2009",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm09-009",
+      "name": "エンペラー・マロル",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 5000,
+      "race": "サイバーロード",
+      "text": "進化-自分のサイバーロード１体の上に置く。\nこのクリーチャーがバトルゾーンにある間、自分の他のクリーチャーがバトルゾーンに出たとき、このクリーチャーを自分の手札に戻す。\nこのクリーチャーがブロックされたとき、バトルは行われない。ブロックしたクリーチャーを持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm09-009",
+      "limit": 4,
+      "evolution": {
+        "category": "サイバーロード"
+      },
+      "g314OtherEntry": {
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "SelfHand299"
+          }
+        ]
+      },
+      "g559Blocked": [
+        {
+          "op": "SkipBlockedBattle694"
+        },
+        {
+          "op": "ExactMove",
+          "g2009Blocker": true,
+          "to": "hand",
+          "toOwnerHand": true
+        }
+      ],
+      "supportBatch": "phase-2009",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2008,
-    "checkedAt": "2026-11-28T23:07:38.662Z",
-    "baseCount": 10298,
-    "newEffectCards": 3,
+    "phase": 2009,
+    "checkedAt": "2026-11-28T23:13:26.781Z",
+    "baseCount": 10301,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10301,
+    "totalCount": 10303,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45462/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35153/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35154/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -369365,6 +369463,21 @@
         "totalCount": 10298,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2008,
+        "checkedAt": "2026-11-28T23:07:38.662Z",
+        "baseCount": 10298,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10301,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45462/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
