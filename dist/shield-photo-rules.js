@@ -11,6 +11,7 @@ export function createShieldPhotoRules(api){
   card(x).g1343ShieldMute&&!x.faceDown&&api.isCreature(s,x)&&!api.ignored(s,x));
  const activeUp=(s,p)=>shieldAbilitiesMuted(s,p)?[]:up(s,p).filter(x=>!card(x).g1968TraditionalCastle||x.g1968Fortified);
  const castles=(s,p,flag)=>activeUp(s,p).filter(x=>card(x).gCastle&&card(x)[flag]);
+ const namedCastle1971=(s,p,c)=>activeUp(s,p).map(x=>card(x).g1971NamedCastle).filter(r=>r&&[c.name,...(c.additionalNames||[])].some(n=>String(n).includes(r.nameIncludes)));
  const shieldGoCount=(s,p)=>activeUp(s,p).filter(x=>card(x).shieldGo).length;
  const on=(s,p,x,op,more={})=>api.enqueue(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:task('g33_'+op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
  const shieldEffect=(p,x,defs)=>({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{defs})});
@@ -108,27 +109,28 @@ export function createShieldPhotoRules(api){
  execution(s,p){
   for(const shield of activeUp(s,p))if(card(shield).g668ShieldExecutionDraw)api.enqueue(s,p,shieldEffect(p,shield,[{op:'Draw',n:1,optional:true}]));
  },
- powerModifier(s,x){
+ powerModifier(s,x,c=card(x)){
   const p=s.players.findIndex(owner=>owner.battle.some(y=>y.uid===x.uid));
   if(p<0)return 0;
   const allyPower=activeUp(s,p).reduce((power,shield)=>{
    const c=card(shield);
    return power+(c.g1030ShieldAllyPower&&activeCrest(s,c)?c.g1030ShieldAllyPower:0);
   },0);
-  return allyPower+activeUp(s,1-p).reduce((power,shield)=>power+(card(shield).g668ShieldEnemyPower||0),0);
+  return allyPower+namedCastle1971(s,p,c).reduce((n,r)=>n+(r.power||0),0)+activeUp(s,1-p).reduce((power,shield)=>power+(card(shield).g668ShieldEnemyPower||0),0);
  },
  effect(s,p,c,uid){const effects={shieldFaceTop:'FaceTop',shieldDogi:'Dogi',shieldResolve:'Resolve',shieldBounce:'Bounce',shieldMirror:'Mirror',shieldMirrorSpell:'Mirror',shieldD4:'D4',shieldParfe:'Parfe',shieldDeka:'Deka'};if(!effects[c.effect])return false;put(s,task('g33_'+effects[c.effect],p,c.id,{uid,optional:c.effect==='shieldMirror'}));return true;},
  discount(s,p,c){
   if(c.type!=='creature'||c.crossing)return 0;
   const n=up(s,p).length;if(!n)return 0;
   const sources=(c.summonOrigin||'hand')==='hand'?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&effective(x,s).g1759HandShieldSympathy).length:0;
-  return (c.g33FaceDiscount||0)+sources*n*2;
+  return (c.g33FaceDiscount||0)+sources*n*2+namedCastle1971(s,p,c).reduce((n,r)=>n+(r.reduction||0),0);
  },
  decorate(s,p,x,c){
   if(c.type!=='creature')return c;
   if(armored(c)&&castles(s,p,'g33Mai').length)c={...c,blocker:true,speedAttacker:true};
   if(colors(c).length>1&&s.players[p].battle.some(y=>card(y).g33Dogi&&!api.ignored(s,y)))c={...c,speedAttacker:true};
   const faceUpShields=activeUp(s,p);
+  if(namedCastle1971(s,p,c).some(r=>r.blocker))c={...c,blocker:true};
   if(String(c.race).includes('ハンター')&&faceUpShields.some(y=>card(y).g1970HunterSpeed))c={...c,speedAttacker:true};
   const attackBonus=faceUpShields.reduce((n,y)=>n+(card(y).g1970CastleAttacker||0),0);
   if(attackBonus)c={...c,attackBonus:(c.attackBonus||0)+attackBonus};
@@ -152,6 +154,7 @@ export function createShieldPhotoRules(api){
   if(!x.faceUp)return;
   for(const y of creatures(s,p))if(!y.sealed&&!y.faceDown&&!api.ignored(s,y)&&effective(y,s).g1759FaceUpDraw)api.enqueue(s,p,shieldEffect(p,y,[{op:'Draw',n:1,optional:true}]));
   const active=!shieldAbilitiesMuted(s,p);
+  if(active&&options.fortified1746&&x.g1968Fortified&&card(x).g1971Fortify)api.enqueue(s,p,shieldEffect(p,x,card(x).g1971Fortify));
   if(active&&card(x).g657FaceUpEntry)api.enqueue(s,p,{
    uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Select',p,x.cardId,{
     owner:'opponent',origin:'battle',to:'hand',n:2,optional:true,filter:{creature:true},
@@ -182,7 +185,8 @@ export function createShieldPhotoRules(api){
  });},
  handMana(s,p,x){if(card(x).g33ChargeReveal)on(s,p,x,'Charge',{serial:x.zoneSerial||0});},
  end(s){
-  const out=[0,1].flatMap(p=>castles(s,p,'g33Mai').map(x=>({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g33_UntapArmored',p,x.cardId)})));
+  const ownCastles=activeUp(s,s.active).filter(x=>card(x).g1971CastleEnd).map(x=>shieldEffect(s.active,x,card(x).g1971CastleEnd));
+  const out=[...ownCastles,...[0,1].flatMap(p=>castles(s,p,'g33Mai').map(x=>({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g33_UntapArmored',p,x.cardId)})))];
   if(s.g481Attackers?.turn===s.turn&&s.g481Attackers.events.length)return out;
   const p=1-s.active;
   for(const shield of activeUp(s,p)){

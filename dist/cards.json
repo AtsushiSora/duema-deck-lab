@@ -332133,18 +332133,107 @@
       "g668ShieldEnemyPower": -1000,
       "supportBatch": "phase-1970",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex03-015",
+      "name": "サタン・キャッスル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 6,
+      "power": 0,
+      "race": "スペシャルズ",
+      "text": "城：自分のシールドを１つ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。（「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う）\n自分のターンの終わりに、闇のコスト８以下の、進化ではないクリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-015",
+      "limit": 4,
+      "g1968TraditionalCastle": true,
+      "g1971CastleEnd": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "deploy": true,
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "color": "闇",
+            "max": 8
+          }
+        }
+      ],
+      "supportBatch": "phase-1971",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-023",
+      "name": "白騎士城ピラー・オブ・フェザー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "城 - 自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\n自分の、名前に《白騎士》とあるクリーチャーを召喚するコストを１少なくしてもよい。ただし、コストは１より少なくならない。\nバトルゾーンにある自分の、名前に《白騎士》とあるクリーチャーすべてのパワーは+3000され、「ブロッカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-023",
+      "limit": 4,
+      "g1968TraditionalCastle": true,
+      "g1971NamedCastle": {
+        "nameIncludes": "白騎士",
+        "reduction": 1,
+        "power": 3000,
+        "blocker": true
+      },
+      "supportBatch": "phase-1971",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-029",
+      "name": "死神城 XENOM",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "城 - 自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\nこの城を自分のシールドゾーンに置いて、シールドを１枚要塞化した時、相手の手札を１枚見ないで選び、捨てさせる。\n自分の、名前に《死神》とあるクリーチャーを召喚するコストを１少なくしてもよい。ただし、コストは１より少なくならない。\nバトルゾーンにある自分の、名前に《死神》とあるクリーチャーすべてのパワーは+2000される。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-029",
+      "limit": 4,
+      "g1968TraditionalCastle": true,
+      "g1971Fortify": [
+        {
+          "op": "Discard",
+          "n": 1,
+          "random": true
+        }
+      ],
+      "g1971NamedCastle": {
+        "nameIncludes": "死神",
+        "reduction": 1,
+        "power": 2000
+      },
+      "supportBatch": "phase-1971",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 1970,
-    "checkedAt": "2026-11-28T16:53:08.300Z",
-    "baseCount": 10182,
-    "newEffectCards": 5,
+    "phase": 1971,
+    "checkedAt": "2026-11-28T16:58:53.575Z",
+    "baseCount": 10187,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10187,
+    "totalCount": 10190,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35738/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -364252,6 +364341,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/33616/",
           "https://dm.takaratomy.co.jp/rule/qa/33615/",
           "https://dm.takaratomy.co.jp/rule/qa/43294/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 1970,
+        "checkedAt": "2026-11-28T16:53:08.300Z",
+        "baseCount": 10182,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10187,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35738/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
