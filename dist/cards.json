@@ -340976,18 +340976,125 @@
       "g2069Defense": true,
       "supportBatch": "phase-2069",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm34-022",
+      "name": "神星の守護者アルト・コロニス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ガーディアン/オリジン",
+      "text": "自分の他のクリーチャーが破壊された時、または自分の進化クリーチャーの下にあるカードが墓地に置かれた時、自分の山札の上から１枚目を見る。そのカードが呪文であれば、相手に見せてから自分の手札に加えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-022",
+      "limit": 4,
+      "g303DeathWatch": {
+        "self": false,
+        "defs": [
+          {
+            "op": "AltoPeek2070"
+          }
+        ]
+      },
+      "g2070EvoUnderGrave": [
+        {
+          "op": "AltoPeek2070"
+        }
+      ],
+      "supportBatch": "phase-2070",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-014",
+      "name": "呪言人形ワヤ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 1000,
+      "race": "デスパペット",
+      "text": "自分の他のクリーチャーが破壊された時、または自分の進化クリーチャーの下にあるカードが墓地に置かれた時、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは - 1000される。(パワー０以下のクリーチャーは破壊される)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-014",
+      "limit": 4,
+      "g303DeathWatch": {
+        "self": false,
+        "defs": [
+          {
+            "op": "Target",
+            "power": -1000
+          }
+        ]
+      },
+      "g2070EvoUnderGrave": [
+        {
+          "op": "Target",
+          "power": -1000
+        }
+      ],
+      "supportBatch": "phase-2070",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-032",
+      "name": "惑星の勇者ドリッピー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 1000,
+      "race": "マシン・イーター/オリジン",
+      "text": "自分の他のクリーチャーが破壊された時、または自分の進化クリーチャーの下にあるカードが墓地に置かれた時、好きな数字をひとつ選んでもよい。そうした場合、自分の山札の上から１枚目を表向きにする。そのカードのコストが選んだ数字と同じであれば、相手のパワー5000以下のクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-032",
+      "limit": 4,
+      "g303DeathWatch": {
+        "self": false,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Drippy2070"
+              }
+            ]
+          }
+        ]
+      },
+      "g2070EvoUnderGrave": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Drippy2070"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2070",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2069,
-    "checkedAt": "2026-11-29T09:28:37.371Z",
-    "baseCount": 10423,
-    "newEffectCards": 1,
+    "phase": 2070,
+    "checkedAt": "2026-11-29T09:34:12.705Z",
+    "baseCount": 10424,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10424,
+    "totalCount": 10427,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40603/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35930/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35936/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35940/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -374670,6 +374777,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45093/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2069,
+        "checkedAt": "2026-11-29T09:28:37.371Z",
+        "baseCount": 10423,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10424,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40603/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

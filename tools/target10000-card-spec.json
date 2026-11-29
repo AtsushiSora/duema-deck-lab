@@ -74478,5 +74478,119 @@
       ],
       "g2069Defense": true
     }
+  },
+  "dm34-022": {
+    "phase": 2070,
+    "faces": [
+      {
+        "name": "神星の守護者アルト・コロニス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の他のクリーチャーが破壊された時、または自分の進化クリーチャーの下にあるカードが墓地に置かれた時、自分の山札の上から１枚目を見る。そのカードが呪文であれば、相手に見せてから自分の手札に加えてもよい。",
+        "race": "ガーディアン/オリジン",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g303DeathWatch": {
+        "self": false,
+        "defs": [
+          {
+            "op": "AltoPeek2070"
+          }
+        ]
+      },
+      "g2070EvoUnderGrave": [
+        {
+          "op": "AltoPeek2070"
+        }
+      ]
+    }
+  },
+  "dm34-014": {
+    "phase": 2070,
+    "faces": [
+      {
+        "name": "呪言人形ワヤ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分の他のクリーチャーが破壊された時、または自分の進化クリーチャーの下にあるカードが墓地に置かれた時、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは - 1000される。(パワー０以下のクリーチャーは破壊される)",
+        "race": "デスパペット",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g303DeathWatch": {
+        "self": false,
+        "defs": [
+          {
+            "op": "Target",
+            "power": -1000
+          }
+        ]
+      },
+      "g2070EvoUnderGrave": [
+        {
+          "op": "Target",
+          "power": -1000
+        }
+      ]
+    }
+  },
+  "dm34-032": {
+    "phase": 2070,
+    "faces": [
+      {
+        "name": "惑星の勇者ドリッピー",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分の他のクリーチャーが破壊された時、または自分の進化クリーチャーの下にあるカードが墓地に置かれた時、好きな数字をひとつ選んでもよい。そうした場合、自分の山札の上から１枚目を表向きにする。そのカードのコストが選んだ数字と同じであれば、相手のパワー5000以下のクリーチャーを１体破壊する。",
+        "race": "マシン・イーター/オリジン",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g303DeathWatch": {
+        "self": false,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Drippy2070"
+              }
+            ]
+          }
+        ]
+      },
+      "g2070EvoUnderGrave": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Drippy2070"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

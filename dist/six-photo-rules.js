@@ -3967,6 +3967,18 @@ export function createSixPhotoRules(api){
   choice(s,t,'宣言するカード名を選ぶ',options);
   break;
  }
+ case'g34_AltoPeek2070':{
+  const ids=look(s,{...t,n:1}),top=own.deck.find(x=>x.uid===ids[0]);
+  if(top)choice(s,{...t,ids,...deckPeek841(own,ids)},'山札の上を確認。呪文なら公開して手札に加えてもよい',[...(matches(s,t.p,top,{spell:true})?[opt('公開して手札に加える',top.uid,15,top.cardId)]:[]),opt('山札の上に残す',null,0)]);
+  break;
+ }
+ case'g34_Drippy2070':put(s,task('g9Number',t.p,t.source,{family:'drippy2070'}));break;
+ case'g34_DrippyReveal2070':{
+  const ids=look(s,{...t,n:1,public:true}),top=own.deck.find(x=>x.uid===ids[0]);
+  for(const uid of ids)release(s,t.p,uid);
+  if(top&&faces(card(top)).some(c=>cost(c)===(t.number==='∞'?Infinity:t.number)))start(s,t,[{op:'Target',to:'grave',filter:{maxPower:5000}}]);
+  break;
+ }
  case'g34_DeclareSearchCost1134':
   put(s,task('g9Number',t.p,t.source,{family:'searchCost1134',minNumber:t.min}));
   break;
@@ -8836,6 +8848,12 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_AltoPeek2070':{
+  for(const uid of t.ids)release(s,t.p,uid);
+  const top=own.deck.find(x=>x.uid===v&&t.ids.includes(x.uid));
+  if(top&&matches(s,t.p,top,{spell:true})){api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(top).name,{cardId:top.cardId});zoneMove(s,t.p,'deck',top.uid,'hand',t);}
+  break;
+ }
  case'g34_GrulName2049':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[{op:'Look',n:5,public:true,stages:[{n:'all',to:'hand',allMatches:true,filter:{g2049DeclaredName:v}}],rest:'grave'}]);break;
  case'g34_NazoMino2046':if(v&&sourceHost474(s,t))start(s,t,[{op:'SelfMana297',g536Source:true,tapped:true},{op:'NazoDeploy2046'}]);break;
  case'g34_AthenaShield2045':if(v>0&&v<=2)api.shieldTop(s,t.p,card(t.source),null,{count:v});break;
