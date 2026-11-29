@@ -477,6 +477,7 @@ export function createSixPhotoRules(api){
   if(c.g2047Giant&&!same&&ev.execution)send(s,p,watcher,'GiantEcho2047',{names:ev.names,g792Once:'giant2047'});
   if(c.g2047Caman&&(same||ev.darkHunter))queue(s,p,watcher,[{op:'Target',optional:true,g546Force:'nextOpponent',filter:{creature:true}}]);
  }
+ const bottomPending2051=new WeakMap();
  function tapSource748(s,t){
   const host=sourceHost474(s,t);
   return host?.p===t.p&&!host.x.tapped&&!host.x.sealed&&api.isCreature(s,host.x)?host.x:null;
@@ -11698,6 +11699,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    (!l.nextOnly||s.active===p&&s.players[p].turns>l.afterTurns)&&(!l.color||colors(c).includes(l.color))))return false;
   if(c.type==='spell'&&!colors(c).includes('光')&&(active(s,0,'alca').length||active(s,1,'alca').length))return false;if(c.type==='creature'||c.type==='spell'){if(active(s,1-p,'perfect').length&&s.g34Executions?.[p]?.turn===s.turn&&s.g34Executions[p].n>=3)return false;if(!colors(c).includes('光')&&(active(s,0,'alphadios').length||active(s,1,'alphadios').length))return false;}return c.type!=='spell'||!active(s,1-p,'hAlka').some(x=>x.hyperActive&&creatures(s,1-p).some(y=>y.tapped));},
  allowedEntry(s,p,c,options){if(!decoEntry2041(s,p,c,options.origin))return false;if(['creature','seed','gear','field','aura','weapon','duelist','artifact'].includes(c.type)&&options.origin!=='hand'&&options.origin!=='battle'&&[0,1].some(q=>s.players[q].battle.some(x=>!x.sealed&&!x.faceDown&&elementEntrySourceEstablished(s,x)&&effective(x,s).g1821ElementHandOnly)))return false;if(c.type==='creature'&&(s.players[p].enteredThisTurn||0)>=2&&creatures(s,1-p).some(x=>!x.sealed&&effective(x,s).g320Next))return false;if(c.g298NoHandSummon&&options.execution&&options.origin==='hand')return false;if(c.type==='creature'&&s.active===1-p&&colors(c).length===1&&active(s,1-p,'superRoma').length)return false;return !options.execution||c.type!=='creature'||colors(c).includes('光')||!(active(s,0,'alphadios').length||active(s,1,'alphadios').length);},
+ bottomArrived2051(s,p,cards){for(const x of cards){const r=bottomPending2051.get(x);bottomPending2051.delete(x);if(r&&r.serial===(x.zoneSerial||0)&&s.players[p].deck.includes(x))for(const source of r.watchers[p])queue(s,p,source,[{op:'Draw',n:1}]);}},
  rainbowShield2045(s,p,x){return !!x?.faceUp&&s.active!==p&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&!s.g20LeavingUids?.includes(y.uid)&&effective(y,s).g2045Dog)&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&colors(effective(y,s,true)).length>1);},
  battleNames1664:battleNames676,
  namedEntryLocked1643:(s,p,c)=>namedLock1643(s,p,[exactName(creatureFaceName(c))])||(s.extLimits||[]).some(l=>l.kind==='g2025NamedEntryLock'&&l.player===p&&l.names.includes(exactName(creatureFaceName(c)))),
@@ -13038,6 +13040,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   const g1256HandEvolutionWatch=s.players.map(own=>own.hand.filter(x=>card(x).g1256HandEvolutionDeath&&
    !api.handAbilityIgnored(s,x)).map(x=>({uid:x.uid,serial:x.zoneSerial||0})));
   const snapshot={
+  g2051BottomDraw:s.players.map((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).g2051BottomDraw).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId}))),
   g2033InferWatchers:inferWatchers2033(s),
   g1980FirstOwnDeath:[0,1].map(p=>s.g393DDestroyed?.turn!==s.turn||!s.g393DDestroyed.byPlayer?.[p]),
   g1975JokerReturn:s.players.map((own,p)=>creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g1975JokerReturn).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,onlySelf:leaving.some(r=>r.player===p&&r.uid===x.uid)}))),
@@ -13096,6 +13099,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return snapshot;
  },
  leaving(s,p,x,snapshot,to,destroy){
+  if(to==='deck'&&s.leaving?.after?.kind!=='allDelete1347'&&!s.leaving?.rows.some(r=>r.uid===x.uid&&r.g731Shuffling)&&snapshot?.g2051BottomDraw?.some(xs=>xs.length))for(const part of api.allLayers(x))bottomPending2051.set(part,{serial:(part.zoneSerial||0)+1,watchers:snapshot.g2051BottomDraw});
   if(to==='hand'&&!x.sealed&&api.isCreature(s,x)&&race(effective(x,s),'ジョーカーズ'))return1975.set(x,{p,entries:returnedEntry1975(s,p,x),watchers:snapshot?.g1975JokerReturn?.[p]||creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1975JokerReturn).map(y=>({uid:y.uid,incarnation:y.incarnation||0,cardId:y.cardId}))});
   // Leave-triggered abilities originate in battle even after the source has moved.
   const queueBattle=(s,owner,source,defs,id=source.cardId)=>queue(s,owner,source,defs,id,owner);
