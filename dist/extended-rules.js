@@ -64,7 +64,7 @@ import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.
 import {createChampionRules} from './champion-rules.js?v=0.722.6';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.263';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.264';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.30';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.2';
 import {createPhoenixRules} from './phoenix-rules.js?v=0.722.32';
@@ -352,6 +352,15 @@ export function createExtendedRules(api){
  const bande=createBandeRules({...api,creatures,put,task,choice,opt,skip,targetOptions});
  const golgy=createGolgyRules({...api,creatures,put,task,choice,opt,skip,targetOptions,manaPermits:(s,p,x)=>[...galaxy.manaPermits(s,p,x),...kenji.manaPermits(s,p,x),...gran.manaPermits(s,p,x),...girls.manaPermits(s,p,x),...six.manaPermits297(s,p,x)]});
  const ninjaAllowed=(s,p,c)=>s.players[p].mana.length>=(c.ninjaMin??3)&&(c.ninjaColors??['水']).every(color=>s.players[p].mana.some(y=>api.manaColors(card(y),s,p).includes(color)));
+ function ninjaZoneRows2094(s,p){
+  return ['mana','grave'].flatMap(origin=>s.players[p][origin].flatMap(x=>{
+   const c=card(x);
+   if(x.faceDown||!c.ninjaStrike||!ninjaAllowed(s,p,c)||api.handAbilityIgnored(s,x)||
+    !canCast(s,p,c,origin)||!canEnter(s,p,c,{origin,execution:true})||!api.canExecuteUnpaid(s,p,c))return [];
+   return costAltPermits568(s,p,x,c,origin).map(permit=>({uid:x.uid,serial:x.zoneSerial||0,origin,permit,cardId:x.cardId}));
+  }));
+ }
+
  const entryTask=(s,p,c,uid,entry)=>{
   if(requested394.effect(s,p,c,uid,entry))return true;
   if([requested393D.effect(s,p,c,uid,entry),requested393J.effect(s,p,c,uid,entry),requested393P.effect(s,p,c,uid,entry)].some(Boolean))return true;
@@ -534,6 +543,18 @@ export function createExtendedRules(api){
    case 'destroyPower':choice(s,t,'破壊するパワー'+t.max+'以下の相手を選ぶ',targetOptions(s,t.p,creatures(s,1-t.p).filter(x=>power(x,x.uid===s.attack?.attacker,s)<=(t.max==='∞'?Infinity:t.max))));break;
   case 'attackBlock':choice(s,t,'攻撃もブロックもできなくする相手を選ぶ',targetOptions(s,t.p,creatures(s,1-t.p)));break;
    case 'shieldCreature':choice(s,t,'シールド化するクリーチャーを選ぶ',targetOptions(s,t.p,[...creatures(s,t.p),...creatures(s,1-t.p)]));break;
+   case 'ninjaZoneDeclare2094':{
+    const x=own[t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+    if(x&&ninjaZoneRows2094(s,t.p).some(r=>r.uid===t.uid&&r.permit===t.permit))
+     choice(s,t,card(x).name+'のニンジャ・ストライクを宣言する？',[opt('宣言する',true,10,x.cardId),skip()]);
+    break;
+   }
+   case 'ninjaZoneResolve2094':{
+    const x=own[t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+    if(x&&s.attack&&!s.attack.ninjaUsed?.[t.p]?.strike&&ninjaZoneRows2094(s,t.p).some(r=>r.uid===t.uid&&r.permit===t.permit))
+     choice(s,t,'ニンジャ・ストライクで召喚する？',[opt('召喚する',true,30,x.cardId),skip()]);
+    break;
+   }
    case 'ninjaDeclare':if(t.remaining.length){const uid=t.remaining[0],x=own.hand.find(x=>x.uid===uid);if(x)choice(s,t,card(x).name+'の使用を宣言する？',[opt('宣言する',true,10,x.cardId),skip()]);else put(s,{...t,remaining:t.remaining.slice(1)});}else for(const uid of t.declared){
     const x=own.hand.find(x=>x.uid===uid);
     if(!x)continue;
@@ -1092,6 +1113,16 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   case 'waveGraveCast':if(value)api.cast(s,t.p,value.uid,true,null,value.face,null,'grave','Wave ウェイブ',true);break;
   case 'attackBlock':{const x=nowCreature(s,1-t.p,value);if(x)for(const kind of ['attack','block'])lock(s,t.p,{kind,player:1-t.p,uid:x.uid,incarnation:x.incarnation||0,...(t.spellCost===undefined?{}:{spellCost:t.spellCost,spellSource:t.spellSource||t.source})});break;}
   case 'shieldCreature':{const owner=s.players.findIndex(p=>p.battle.some(x=>x.uid===value));move(s,[{player:owner,uid:value,to:'shields'}]);break;}
+  case 'ninjaZoneDeclare2094':if(value)enqueue(s,t.p,{uid:t.uid,source:t.source,effect:'extended',task:{...t,op:'ninjaZoneResolve2094'}});break;
+  case 'ninjaZoneResolve2094':if(value){
+   const x=own[t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+   if(!x||!s.attack||s.attack.ninjaUsed?.[t.p]?.strike||!ninjaZoneRows2094(s,t.p).some(r=>r.uid===t.uid&&r.permit===t.permit))break;
+   (s.attack.ninjaUsed??={})[t.p]={any:true,strike:true};
+   cast(s,t.p,x.uid,true,null,0,null,t.origin,'ニンジャ・ストライク',false,t.permit);
+   const entered=nowCreature(s,t.p,t.uid);if(entered)entered.uraNinja={turn:s.turn,incarnation:entered.incarnation};
+   for(const y of creatures(s,t.p))if(effective(y,s).ninjaDraw)enqueue(s,t.p,{uid:y.uid,source:y.cardId,effect:'extended',task:task('optionalDrawOne',t.p,y.cardId)});
+   break;
+  }
   case 'ninjaDeclare':case 'revDeclare':{
    const [uid,...remaining]=t.remaining;
    if(value&&t.g1232HandDefend?.includes(uid)){
@@ -1188,9 +1219,10 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
     ?hand.filter(x=>card(x).g1232HandDefend&&!api.handAbilityIgnored(s,x)).map(x=>x.uid):[];
    const remaining=hand.filter(x=>card(x).ninjaChange||
     card(x).ninjaStrike&&ninjaAllowed(s,p,card(x))&&canEnter(s,p,card(x))||g1232HandDefend.includes(x.uid)).map(x=>x.uid);
-   if(!remaining.length)return false;
-   put(s,task('ninjaDeclare',p,hand.find(x=>x.uid===remaining[0]).cardId,{remaining,declared:[],
-    ...(g1232HandDefend.length?{g1232HandDefend}:{})}));
+   const zoneRows=ninjaZoneRows2094(s,p);
+   if(!remaining.length&&!zoneRows.length)return false;
+   put(s,...zoneRows.map(r=>task('ninjaZoneDeclare2094',p,r.cardId,r)),...(remaining.length?[task('ninjaDeclare',p,hand.find(x=>x.uid===remaining[0]).cardId,{remaining,declared:[],
+    ...(g1232HandDefend.length?{g1232HandDefend}:{})})]:[]));
    return true;
   },
   tapped(s,p,x){if(effective(x,s).g1366DG)enqueue(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:task('g1366_DG',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0})});seed.tapped(s,p,x);junior.tapped(s,p,x);six.tapped(s,p,x);if(effective(x,s).tapLoot)enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('optionalLoot',p,x.cardId,{n:2})});},

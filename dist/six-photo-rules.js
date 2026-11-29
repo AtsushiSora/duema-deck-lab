@@ -60,7 +60,7 @@ export function createSixPhotoRules(api){
  const hasSoul=(c,soul)=>c.g558Souls?.includes(soul)||c.text?.includes('【'+soul+'・ソウル】');
  const race=(c,q)=>String(c.race).includes(q),mecha=c=>race(c,'メカ'),ninja=c=>race(c,'シノビ'),demon=c=>race(c,'デーモン・コマンド'),angel=c=>race(c,'エンジェル・コマンド');
  // A restricted origin permission belongs to one incarnation of its provider.
- function zonePermits450(s,p,x,c,origin){if(s.active!==p||!['creature','seed'].includes(c.type)||origin==='mana'&&x.faceDown||!api.canMoveZone(s,p,origin))return[];return s.players[p].battle.filter(y=>api.isCreature(s,y)||card(y).type==='seed'&&card(y).g450ZoneSummon?.emptyHand).flatMap(y=>{const r=!y.sealed&&!y.faceDown&&effective(y,s).g450ZoneSummon,k='g450:'+y.uid+'@'+(y.incarnation||0);return r&&(c.type==='creature'||r.seed&&c.type==='seed')&&r.origin===origin&&(!r.emptyHand||s.players[p].hand.length===0)&&(!r.entryTurn||(y.originalEntryTurn??y.entered)===s.turn)&&(r.unlimited||s.g450ZoneUses?.[p]?.[k]!==s.turn)&&(r.anyShieldsMax===undefined||s.players.some(w=>w.shields.length<=r.anyShieldsMax))&&(!r.filter.evolution||api.isEvolution(x)||!!c.g48HandEvolution)&&matches(s,p,x,r.filter.evolution?{...r.filter,evolution:false}:r.filter)?[k]:[];});}
+ function zonePermits450(s,p,x,c,origin){if(!['creature','seed'].includes(c.type)||origin==='mana'&&x.faceDown||!api.canMoveZone(s,p,origin))return[];return s.players[p].battle.filter(y=>api.isCreature(s,y)||card(y).type==='seed'&&card(y).g450ZoneSummon?.emptyHand).flatMap(y=>{const r=!y.sealed&&!y.faceDown&&effective(y,s).g450ZoneSummon,k='g450:'+y.uid+'@'+(y.incarnation||0);return r&&(s.active===p||r.g2094AnyTurn)&&(c.type==='creature'||r.seed&&c.type==='seed')&&r.origin===origin&&(!r.emptyHand||s.players[p].hand.length===0)&&(!r.entryTurn||(y.originalEntryTurn??y.entered)===s.turn)&&(r.unlimited||s.g450ZoneUses?.[p]?.[k]!==s.turn)&&(r.anyShieldsMax===undefined||s.players.some(w=>w.shields.length<=r.anyShieldsMax))&&(!r.filter.evolution||api.isEvolution(x)||!!c.g48HandEvolution)&&matches(s,p,x,r.filter.evolution?{...r.filter,evolution:false}:r.filter)?[k]:[];});}
  // Count visible Joker cards in both zones; a twinpact is one mana card.
  function jokerCount539(s,p){return s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&race(effective(y,s),'ジョーカーズ')).length+s.players[p].mana.filter(y=>!y.faceDown&&faces(card(y)).some(c=>race(c,'ジョーカーズ'))).length;}
  const graveAuraUse1816=(s,p,x)=>(s.extLimits||[]).some(l=>l.kind==='g1816AuraGraveUse'&&l.player===p&&
@@ -72,7 +72,7 @@ export function createSixPhotoRules(api){
   ...zonePermits450(s,p,x,c,'grave')
  ];
  // Mana characteristics include both twinpact faces and live Courtney effects.
- const manaPermits297=(s,p,x,c=card(x))=>c.type==='seed'?(!x.faceDown&&s.players[p].mana.includes(x)?zonePermits450(s,p,x,c,'mana'):[]):c.type==='aura'?(s.active===p&&!x.faceDown&&c.g1436ZoneUse==='mana'&&s.players[p].mana.includes(x)&&!api.handAbilityIgnored(s,x)&&api.canMoveZone(s,p,'mana')?['g1436:mana']:[]):s.active!==p||x.faceDown||!s.players[p].mana.includes(x)||c.type!=='creature'||!api.canMoveZone(s,p,'mana')?[]:[
+ const manaPermits297=(s,p,x,c=card(x))=>c.type==='seed'?(!x.faceDown&&s.players[p].mana.includes(x)?zonePermits450(s,p,x,c,'mana'):[]):c.type==='aura'?(s.active===p&&!x.faceDown&&c.g1436ZoneUse==='mana'&&s.players[p].mana.includes(x)&&!api.handAbilityIgnored(s,x)&&api.canMoveZone(s,p,'mana')?['g1436:mana']:[]):x.faceDown||!s.players[p].mana.includes(x)||c.type!=='creature'||!api.canMoveZone(s,p,'mana')?[]:s.active!==p?zonePermits450(s,p,x,c,'mana'):[
   ...(c.g297SelfManaSummon&&ownCondition(s,p,c.g297SelfManaSummon)?['g297:self']:[]),
   ...(s.extLimits||[]).filter(l=>l.kind==='g1288ManaSummon'&&!l.used&&l.player===p&&l.turn===s.turn&&
    l.refs.some(ref=>ref.uid===x.uid&&ref.serial===(x.zoneSerial||0))&&!spellGrantIgnored(s,l)).map(l=>l.permit),
@@ -7573,6 +7573,21 @@ export function createSixPhotoRules(api){
    expires:'end',who:1-s.active});
   api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
   break;
+ case'g34_CarrotRecover2094':{
+  const refs=s.g2094BattleCards?.turn===s.turn?s.g2094BattleCards.refs.filter(r=>r.p===t.p):[];
+  start(s,t,[{op:'Select',zones:['grave','mana'],n:99,optional:true,to:'hand',g1976Refs:refs}]);
+  break;
+ }
+ case'g34_CarrotEnd2094':{
+  const y=own[t.origin]?.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  const history=s.g2094CreatureDepartures;
+  if(!y||api.handAbilityIgnored(s,y)||t.p===s.active||history?.turn!==s.turn||history.n[t.p]<4)break;
+  const permits=api.costAltPermits568(s,t.p,y,card(y),t.origin);
+  if(permits.length&&api.canExecuteUnpaid(s,t.p,card(y))&&api.canCast(s,t.p,card(y),t.origin)&&canPut(s,t.p,y,t.origin,true))
+   choice(s,t,'プロフェッサー・キャロットをコストを支払わず召喚する？',[
+    ...permits.map(permit=>opt(permit?'召喚する（ゾーン使用許可を使う）':'召喚する',{permit},30,y.cardId)),skip()]);
+  break;
+ }
  case'g34_BulletEnd2074':{
   const x=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
   const history=s.g463Summons?.[s.active];
@@ -10198,6 +10213,12 @@ export function createSixPhotoRules(api){
  }
  case'g34_DiscardSummon1791':if(v)put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_DiscardCost655':if(t.costs.includes(v))start(s,t,[destroyBelowCost655(v,t)]);break;
+ case'g34_CarrotEnd2094':if(v){
+  const y=own[t.origin]?.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(y&&api.costAltPermits568(s,t.p,y,card(y),t.origin).includes(v.permit))
+   cast(s,t.p,y.uid,true,null,0,null,t.origin,'プロフェッサー・キャロット',false,v.permit);
+  break;
+ }
  case'g34_Kiribai2091':if(t.costs.includes(v))start(s,t,[{op:'Target',anyOwner:true,to:'hand',optional:true,filter:{belowCost:v}}]);break;
  case'g34_RevFist2093':{
   const y=v&&t.ids.includes(v.uid)&&own.deck.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
@@ -13436,7 +13457,11 @@ const grave=s.players[p].grave.flatMap(x=>{
      (s.g537Delays??=[]).push({p,source:source.cardId,uid:x.uid,incarnation:x.incarnation||0,when:'turnEnd',turn:s.turn,
       defs:[{op:'SelfGraveRevive644',serial:(x.zoneSerial||0)+1,g1069AllowEvolution:true}]});
    }
-   if(victim.creature)s.players[p].creatureLeftTurn=s.turn;
+   if(victim.creature){
+    s.players[p].creatureLeftTurn=s.turn;
+    if(s.g2094CreatureDepartures?.turn!==s.turn)s.g2094CreatureDepartures={turn:s.turn,n:[0,0]};
+    s.g2094CreatureDepartures.n[p]++;
+   }
    if(to==='grave'&&destroy&&victim.creature&&victim.g1256Evolution){
     // The hand card must already be present when the destruction occurs (QA 39985).
     const declarations=snapshot.g1256HandEvolutionWatch[p].flatMap(ref=>{
@@ -13583,6 +13608,10 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(n&&summons.n>=n&&!api.handAbilityIgnored(s,y))
     ready.push(task('g34_BulletEnd2074',p,y.cardId,{uid:y.uid,serial:y.zoneSerial||0}));
   }
+  if(s.g2094CreatureDepartures?.turn===s.turn&&s.g2094CreatureDepartures.n[p]>=4)
+   for(const origin of ['hand','mana','grave'])for(const y of s.players[p][origin])
+    if(!y.faceDown&&card(y).g2094Carrot&&api.costAltPermits568(s,p,y,card(y),origin).length)
+     ready.push(task('g34_CarrotEnd2094',p,y.cardId,{uid:y.uid,serial:y.zoneSerial||0,origin}));
   if(ready.length)put(s,...ready);
   return !!ready.length;
  },

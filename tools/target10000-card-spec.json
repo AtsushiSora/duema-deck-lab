@@ -79989,5 +79989,495 @@
         }
       ]
     }
+  },
+  "dm24bd5-005": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "執着妖精クロッカス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ガードマン（このクリーチャーをタップして、相手クリーチャーの攻撃先を、自分の他のクリーチャーからこのクリーチャーに変更してもよい）\n各ターンに一度、自分のマナゾーンからスノーフェアリー・クリーチャーを１体召喚してもよい。そうしたら、自分の山札の上から１枚目をマナゾーンに置く。\n自分のスノーフェアリーが５つ以上あれば、自分のクリーチャーすべてのパワーを+6000し、「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+        "race": "スノーフェアリー",
+        "powerText": "5000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "guardman": true,
+      "g450ZoneSummon": {
+        "origin": "mana",
+        "g2094AnyTurn": true,
+        "filter": {
+          "race": "スノーフェアリー"
+        },
+        "afterUse": [
+          {
+            "op": "Ramp",
+            "n": 1
+          }
+        ]
+      },
+      "g260Self": {
+        "filter": {
+          "g258Civil": 5,
+          "race": "スノーフェアリー"
+        },
+        "grants": {
+          "g205Aura": {
+            "power": 6000,
+            "filter": {}
+          }
+        }
+      },
+      "g208Auras": [
+        {
+          "filter": {},
+          "g557Condition": {
+            "g258Civil": 5,
+            "race": "スノーフェアリー"
+          },
+          "grants": {
+            "poweredBreaker": true
+          }
+        }
+      ]
+    }
+  },
+  "dm24bd5-003": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "幼夢妖精プロフェッサー・キャロット",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "相手のターンの終わりに、そのターン、自分のクリーチャーが４体以上離れていれば、このクリーチャーをコストを支払わずに召喚してもよい。\nブロッカー ブロッカー\nこのクリーチャーが出た時、このターン中にバトルゾーンから、墓地またはマナゾーンに置かれた自分のカードを好きな枚数、手札に戻す。\nこのクリーチャーが攻撃する時、コストの合計が４以下になるようクリーチャーを好きな数、自分の手札から出す。",
+        "race": "スノーフェアリー",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g2094Carrot": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CarrotRecover2094"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 99,
+          "optional": true,
+          "deploy": true,
+          "g550CostBudget": 4,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dmx04-016": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "父なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nバトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。その後、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はこれをバトルゾーンに出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "n": 1,
+          "deploy": true,
+          "g803DeployForOwner": true,
+          "optional": false,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ]
+    }
+  },
+  "promoy13-059": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "父なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nバトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。その後、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はこれをバトルゾーンに出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "n": 1,
+          "deploy": true,
+          "g803DeployForOwner": true,
+          "optional": false,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ]
+    }
+  },
+  "dmex02-020": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "父なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、進化ではないクリーチャーを１体、相手のマナゾーンから選び、相手はこれをバトルゾーンに出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "n": 1,
+          "deploy": true,
+          "g803DeployForOwner": true,
+          "optional": false,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ]
+    }
+  },
+  "dmex13-039": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "父なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、進化ではないクリーチャーを１体、相手のマナゾーンから選び、相手はこれをバトルゾーンに出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "n": 1,
+          "deploy": true,
+          "g803DeployForOwner": true,
+          "optional": false,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ]
+    }
+  },
+  "dmr18-042": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "父なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、進化ではないクリーチャーを１体、相手のマナゾーンから選び、相手はこれをバトルゾーンに出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "n": 1,
+          "deploy": true,
+          "g803DeployForOwner": true,
+          "optional": false,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ]
+    }
+  },
+  "dmsd12-013": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "父なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、進化ではないクリーチャーを１体、相手のマナゾーンから選び、相手はこれをバトルゾーンに出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "n": 1,
+          "deploy": true,
+          "g803DeployForOwner": true,
+          "optional": false,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ]
+    }
+  },
+  "dmx16-077": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "父なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nバトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。その後、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はこれをバトルゾーンに出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "n": 1,
+          "deploy": true,
+          "g803DeployForOwner": true,
+          "optional": false,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ]
+    }
+  },
+  "dmx09-053": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "父なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nバトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。その後、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はこれをバトルゾーンに出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "n": 1,
+          "deploy": true,
+          "g803DeployForOwner": true,
+          "optional": false,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ]
+    }
+  },
+  "dmbd07-a-013": {
+    "phase": 2094,
+    "faces": [
+      {
+        "name": "父なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、進化ではないクリーチャーを１体、相手のマナゾーンから選び、相手はこれをバトルゾーンに出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "n": 1,
+          "deploy": true,
+          "g803DeployForOwner": true,
+          "optional": false,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ]
+    }
   }
 }

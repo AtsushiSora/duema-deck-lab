@@ -4,6 +4,10 @@ const positions=new WeakMap(),lists=new WeakMap(),graveStates2088=new WeakMap(),
 const physical=x=>[x,...['under','godLinks','psychicLinks','shieldStack'].flatMap(k=>(x[k]||[]).flatMap(physical))];
 export function noteZone1653(s,p,zone,...cards){const map=positions.get(s);if(!map)return;for(const x of cards)if(x?.uid)for(const y of physical(x)){
  const previous=map.get(y.uid),before=graveStates2088.get(s)?.get(y.uid);
+ if(previous?.zone==='battle'&&['grave','mana'].includes(zone)){
+  if(s.g2094BattleCards?.turn!==s.turn)s.g2094BattleCards={turn:s.turn,refs:[]};
+  s.g2094BattleCards.refs.push({p,zone,uid:y.uid,serial:y.zoneSerial||0});
+ }
  if(previous?.zone==='grave'&&zone!=='grave'&&before)graveExit2089.get(s)?.(previous.p,before.state,zone);
  map.set(y.uid,{zone,p});if(zone==='grave')graveStates2088.get(s)?.set(y.uid,{p,state:structuredClone(y)});else graveStates2088.get(s)?.delete(y.uid);
 }}

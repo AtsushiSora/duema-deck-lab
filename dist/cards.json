@@ -343397,22 +343397,159 @@
       ],
       "supportBatch": "phase-2093",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24bd5-005",
+      "name": "執着妖精クロッカス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "スノーフェアリー",
+      "text": "ガードマン（このクリーチャーをタップして、相手クリーチャーの攻撃先を、自分の他のクリーチャーからこのクリーチャーに変更してもよい）\n各ターンに一度、自分のマナゾーンからスノーフェアリー・クリーチャーを１体召喚してもよい。そうしたら、自分の山札の上から１枚目をマナゾーンに置く。\n自分のスノーフェアリーが５つ以上あれば、自分のクリーチャーすべてのパワーを+6000し、「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd5-005",
+      "limit": 4,
+      "guardman": true,
+      "g450ZoneSummon": {
+        "origin": "mana",
+        "g2094AnyTurn": true,
+        "filter": {
+          "race": "スノーフェアリー"
+        },
+        "afterUse": [
+          {
+            "op": "Ramp",
+            "n": 1
+          }
+        ]
+      },
+      "g260Self": {
+        "filter": {
+          "g258Civil": 5,
+          "race": "スノーフェアリー"
+        },
+        "grants": {
+          "g205Aura": {
+            "power": 6000,
+            "filter": {}
+          }
+        }
+      },
+      "g208Auras": [
+        {
+          "filter": {},
+          "g557Condition": {
+            "g258Civil": 5,
+            "race": "スノーフェアリー"
+          },
+          "grants": {
+            "poweredBreaker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2094",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24bd5-003",
+      "name": "幼夢妖精プロフェッサー・キャロット",
+      "civ": "光/水/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 5500,
+      "race": "スノーフェアリー",
+      "text": "相手のターンの終わりに、そのターン、自分のクリーチャーが４体以上離れていれば、このクリーチャーをコストを支払わずに召喚してもよい。\nブロッカー ブロッカー\nこのクリーチャーが出た時、このターン中にバトルゾーンから、墓地またはマナゾーンに置かれた自分のカードを好きな枚数、手札に戻す。\nこのクリーチャーが攻撃する時、コストの合計が４以下になるようクリーチャーを好きな数、自分の手札から出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd5-003",
+      "limit": 4,
+      "blocker": true,
+      "g2094Carrot": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CarrotRecover2094"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 99,
+          "optional": true,
+          "deploy": true,
+          "g550CostBudget": 4,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2094",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx04-016",
+      "name": "父なる大地",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nバトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。その後、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はこれをバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx04-016",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "n": 1,
+          "deploy": true,
+          "g803DeployForOwner": true,
+          "optional": false,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2094",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2093,
-    "checkedAt": "2026-11-29T16:58:15.468Z",
-    "baseCount": 10482,
+    "phase": 2094,
+    "checkedAt": "2026-11-29T17:15:55.531Z",
+    "baseCount": 10485,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10485,
+    "totalCount": 10488,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48920/",
-      "https://dm.takaratomy.co.jp/rule/qa/39662/",
-      "https://dm.takaratomy.co.jp/rule/qa/48921/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37238/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37239/"
+      "https://dm.takaratomy.co.jp/rule/qa/46142/",
+      "https://dm.takaratomy.co.jp/rule/qa/46142/",
+      "https://dm.takaratomy.co.jp/rule/qa/46126/",
+      "https://dm.takaratomy.co.jp/rule/qa/46127/",
+      "https://dm.takaratomy.co.jp/rule/qa/46143/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -377477,6 +377614,25 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40413/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37112/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2093,
+        "checkedAt": "2026-11-29T16:58:15.468Z",
+        "baseCount": 10482,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10485,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48920/",
+          "https://dm.takaratomy.co.jp/rule/qa/39662/",
+          "https://dm.takaratomy.co.jp/rule/qa/48921/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37238/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37239/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
