@@ -82480,5 +82480,265 @@
         }
       ]
     }
+  },
+  "dm23ex2-038": {
+    "phase": 2100,
+    "faces": [
+      {
+        "name": "魔神頂上 ”密愛流”9th",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "シンパシー：火のクリーチャー（自分の火のクリーチャー１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは０以下にはならない）\n各ターン、このクリーチャーがはじめて攻撃する時、このターン中に自分の火のクリーチャーを５体以上出していれば、自分のクリーチャーをすべてアンタップする。\nスピードアタッカー\nW・ブレイカー",
+        "race": "ビートジョッキー/ワンダフォース",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "「パーフェクト！パーフェクト!!」",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "S・トリガー S・トリガー\n相手のクリーチャーを２体まで選ぶ。または自分の墓地に呪文が４枚以上あれば相手のクリーチャーを４体まで選ぶ。選ばれたクリーチャーを相手の手札に戻す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "amount": 1,
+        "filter": {
+          "creature": true,
+          "color": "火"
+        }
+      },
+      "speedAttacker": true,
+      "breaker": 2,
+      "g540FirstAttack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1823FireEntries": 5
+          },
+          "defs": [
+            {
+              "op": "GroupUntap",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "「パーフェクト！パーフェクト!!」",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "manaValue": 1,
+        "cost": 8,
+        "power": 0,
+        "race": "",
+        "text": "S・トリガー S・トリガー\n相手のクリーチャーを２体まで選ぶ。または自分の墓地に呪文が４枚以上あれば相手のクリーチャーを４体まで選ぶ。選ばれたクリーチャーを相手の手札に戻す。",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "MitsuiBounce2100"
+          }
+        ]
+      }
+    }
+  },
+  "dmx22b-030": {
+    "phase": 2100,
+    "faces": [
+      {
+        "name": "メガ・メイキング・ドラゴン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分のドラゴン以外のクリーチャーをすべて破壊する。その後、それと同じ数の進化ではないドラゴンが出るまで、自分の山札の上からカードを表向きにする。こうして見せた進化ではないドラゴンをすべてバトルゾーンに出し、残りを自分の墓地に置く。",
+        "race": "メガ・コマンド・ドラゴン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MegaMaking2100"
+        }
+      ]
+    }
+  },
+  "dm25rp2-TD5": {
+    "phase": 2100,
+    "faces": [
+      {
+        "name": "メガ・メイキング・ドラゴン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時、自分の、ドラゴンではないクリーチャーをすべて破壊する。その後、自分の山札の上から、こうして破壊したクリーチャーと同じ数の、進化ではないドラゴンが出るまで表向きにする。こうして表向きにした進化ではないドラゴンをすべて出し、残りを墓地に置く。",
+        "race": "メガ・コマンド・ドラゴン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MegaMaking2100"
+        }
+      ]
+    }
+  },
+  "dm26ex3-061": {
+    "phase": 2100,
+    "faces": [
+      {
+        "name": "メガ・メイキング・ドラゴン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時、自分の、ドラゴンではないクリーチャーをすべて破壊する。その後、自分の山札の上から、こうして破壊したクリーチャーと同じ数の、進化ではないドラゴンが出るまで表向きにする。こうして表向きにした進化ではないドラゴンをすべて出し、残りを墓地に置く。",
+        "race": "メガ・コマンド・ドラゴン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MegaMaking2100"
+        }
+      ]
+    }
+  },
+  "dmx22b-031": {
+    "phase": 2100,
+    "faces": [
+      {
+        "name": "メガ・メイキング・ドラゴン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分のドラゴン以外のクリーチャーをすべて破壊する。その後、それと同じ数の進化ではないドラゴンが出るまで、自分の山札の上からカードを表向きにする。こうして見せた進化ではないドラゴンをすべてバトルゾーンに出し、残りを自分の墓地に置く。",
+        "race": "メガ・コマンド・ドラゴン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MegaMaking2100"
+        }
+      ]
+    }
+  },
+  "dmx22b-032": {
+    "phase": 2100,
+    "faces": [
+      {
+        "name": "メガ・メイキング・ドラゴン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分のドラゴン以外のクリーチャーをすべて破壊する。その後、それと同じ数の進化ではないドラゴンが出るまで、自分の山札の上からカードを表向きにする。こうして見せた進化ではないドラゴンをすべてバトルゾーンに出し、残りを自分の墓地に置く。",
+        "race": "メガ・コマンド・ドラゴン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MegaMaking2100"
+        }
+      ]
+    }
+  },
+  "dmrp08-s09": {
+    "phase": 2100,
+    "faces": [
+      {
+        "name": "闇の花カオスヒマワリ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 11,
+        "costText": "11",
+        "abilityText": "マッハファイター\nT・ブレイカー\nこのクリーチャーがバトルに勝った時、相手のクリーチャーを２体まで選び、持ち主のマナゾーンに置いてもよい。こうして相手のマナゾーンに置いたクリーチャー１体につき、自分のマナゾーンにあるクリーチャーを１体相手が選び、自分がバトルゾーンに出す。",
+        "race": "スペシャルズ/グランセクト",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "breaker": 3,
+      "g189BattleWin": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g2100Chaos": true
+        }
+      ]
+    }
   }
 }

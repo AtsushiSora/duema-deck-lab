@@ -344183,15 +344183,140 @@
       },
       "supportBatch": "phase-2099",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-038",
+      "name": "魔神頂上 ”密愛流”9th / 「パーフェクト！パーフェクト!!」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ビートジョッキー/ワンダフォース",
+      "text": "シンパシー：火のクリーチャー（自分の火のクリーチャー１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは０以下にはならない）\n各ターン、このクリーチャーがはじめて攻撃する時、このターン中に自分の火のクリーチャーを５体以上出していれば、自分のクリーチャーをすべてアンタップする。\nスピードアタッカー\nW・ブレイカー\n【呪文面】\nS・トリガー S・トリガー\n相手のクリーチャーを２体まで選ぶ。または自分の墓地に呪文が４枚以上あれば相手のクリーチャーを４体まで選ぶ。選ばれたクリーチャーを相手の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-038",
+      "limit": 4,
+      "g211Sympathy": {
+        "amount": 1,
+        "filter": {
+          "creature": true,
+          "color": "火"
+        }
+      },
+      "speedAttacker": true,
+      "breaker": 2,
+      "g540FirstAttack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1823FireEntries": 5
+          },
+          "defs": [
+            {
+              "op": "GroupUntap",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "「パーフェクト！パーフェクト!!」",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "manaValue": 1,
+        "cost": 8,
+        "power": 0,
+        "race": "",
+        "text": "S・トリガー S・トリガー\n相手のクリーチャーを２体まで選ぶ。または自分の墓地に呪文が４枚以上あれば相手のクリーチャーを４体まで選ぶ。選ばれたクリーチャーを相手の手札に戻す。",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "MitsuiBounce2100"
+          }
+        ]
+      },
+      "supportBatch": "phase-2100",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx22b-030",
+      "name": "メガ・メイキング・ドラゴン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 11000,
+      "race": "メガ・コマンド・ドラゴン",
+      "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分のドラゴン以外のクリーチャーをすべて破壊する。その後、それと同じ数の進化ではないドラゴンが出るまで、自分の山札の上からカードを表向きにする。こうして見せた進化ではないドラゴンをすべてバトルゾーンに出し、残りを自分の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-030",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MegaMaking2100"
+        }
+      ],
+      "supportBatch": "phase-2100",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp08-s09",
+      "name": "闇の花カオスヒマワリ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 11,
+      "power": 15000,
+      "race": "スペシャルズ/グランセクト",
+      "text": "マッハファイター\nT・ブレイカー\nこのクリーチャーがバトルに勝った時、相手のクリーチャーを２体まで選び、持ち主のマナゾーンに置いてもよい。こうして相手のマナゾーンに置いたクリーチャー１体につき、自分のマナゾーンにあるクリーチャーを１体相手が選び、自分がバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-s09",
+      "limit": 4,
+      "machFighter": true,
+      "breaker": 3,
+      "g189BattleWin": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g2100Chaos": true
+        }
+      ],
+      "supportBatch": "phase-2100",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2099,
-    "checkedAt": "2026-11-29T18:04:03.462Z",
-    "baseCount": 10499,
+    "phase": 2100,
+    "checkedAt": "2026-11-29T18:11:59.918Z",
+    "baseCount": 10502,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10502,
+    "totalCount": 10505,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -378361,6 +378486,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/40454/",
           "https://dm.takaratomy.co.jp/rule/qa/40452/",
           "https://dm.takaratomy.co.jp/rule/qa/40453/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2099,
+        "checkedAt": "2026-11-29T18:04:03.462Z",
+        "baseCount": 10499,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10502,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

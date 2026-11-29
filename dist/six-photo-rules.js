@@ -1784,7 +1784,7 @@ export function createSixPhotoRules(api){
    choice(s,t,'確認したカード',[opt('確認を終える',null,0)]);
    return;
   }
-  if((t.selected?.length||0)>=n||!rows.length){if(t.selected?.length||t.g891BouncePair&&!t.g891OwnStage)finishSelect(s,t);else if(t.after)start(s,t,t.after);return;}const scores550=t.g550CostBudget===undefined?null:budgetScores550(s,t,rows,n);choice(s,t,t.title||('カードを'+n+'枚'+(t.optional?'まで':'')+'選ぶ'),[...rows.map(({x,origin,p})=>opt((t.anyOwner?(p===t.p?'自分：':'相手：'):'')+(t.zones?.length>1?({mana:'マナ：',grave:'墓地：',hand:'手札：',...(t.g1114HandAndDeck?{deck:'山札：'}:{})}[origin]||''):'')+(x.faceDown?'裏向きのカード':card(x).name)+((t.g210ManaUntap||t.g806MultiUntap)?(x.tapped?(api.canUntap(x)?'（タップ中）':'（タップ中・アンタップ不可）'):'（アンタップ）'):''),{uid:x.uid,origin,p,...(t.g1991FutureEvolution?{serial1991:x.zoneSerial||0}:{}),...(t.g1989ColorSlots?{colors1989:colors(api.zoneCard(s,p,x,origin)),serial1669:x.zoneSerial||0}:{}),...(t.g1956NameSlots?{g1956Names:battleNames676(s,x)}:{}),...(t.g1669CostSlots?{cost1669:costKey1669(cost(api.zoneCard(s,p,x,origin))),serial1669:x.zoneSerial||0}:{}),...(origin==='extra'&&x.g1085Awakened?{g1104Back:true}:{}),...(scores550?{cost550:cost(api.zoneCard(s,p,x,origin)),serial550:x.zoneSerial||0}:{})},scores550?scores550.get(selectionKey1104(x)):t.g583DrawMoved?contractScore583(s.players[p],x,t.selected.length):t.g405Search&&origin==='deck'&&s.players[t.p].deck.length<=1?-1000:(t.g210ManaUntap||t.g806MultiUntap)?(x.tapped&&api.canUntap(x)?25:-1):x.faceDown?15:t.g530Ids&&origin==='deck'&&(t.selected?.length||0)+1>=s.players[t.p].deck.length?-1000:t.score??(t.g899RampTapped?(s.players[t.p].deck.length>t.selected.length+1?12:-1000):t.g193Select?selectedBattleScore(s,t,x,candidates,n):t.g187OwnPick?-cost(card(x))-api.power(x,false,s)/10000:t.g182HandMana||t.g183Return||t.g184ManaLoss?15-cost(card(x)):t.to==='grave'?-cost(card(x)):15+cost(card(x))),x.faceDown?null:x.cardId)),...(t.optional&&(!t.g1735ExactBudget||spent550(t)===t.g550CostBudget)&&t.selected.length>=(t.minimum??0)&&(!t.g626DistinctEvolution||!t.selected.length)?[opt(t.exactOptional?'使わない':t.g837Reikon&&n>1?'返霊を使わない':t.g626DistinctEvolution?'戻さない':'ここまでで確定',null,0)]:[])]);}
+  if((t.selected?.length||0)>=n||!rows.length){if(t.selected?.length||t.g891BouncePair&&!t.g891OwnStage)finishSelect(s,t);else if(t.after)start(s,t,t.after);return;}const scores550=t.g550CostBudget===undefined?null:budgetScores550(s,t,rows,n);choice(s,t,t.title||('カードを'+n+'枚'+(t.optional?'まで':'')+'選ぶ'),[...rows.map(({x,origin,p})=>opt((t.anyOwner?(p===t.p?'自分：':'相手：'):'')+(t.zones?.length>1?({mana:'マナ：',grave:'墓地：',hand:'手札：',...(t.g1114HandAndDeck?{deck:'山札：'}:{})}[origin]||''):'')+(x.faceDown?'裏向きのカード':card(x).name)+((t.g210ManaUntap||t.g806MultiUntap)?(x.tapped?(api.canUntap(x)?'（タップ中）':'（タップ中・アンタップ不可）'):'（アンタップ）'):''),{uid:x.uid,origin,p,...(t.g1991FutureEvolution?{serial1991:x.zoneSerial||0}:{}),...(t.g1989ColorSlots?{colors1989:colors(api.zoneCard(s,p,x,origin)),serial1669:x.zoneSerial||0}:{}),...(t.g1956NameSlots?{g1956Names:battleNames676(s,x)}:{}),...(t.g1669CostSlots?{cost1669:costKey1669(cost(api.zoneCard(s,p,x,origin))),serial1669:x.zoneSerial||0}:{}),...(origin==='extra'&&x.g1085Awakened?{g1104Back:true}:{}),...(scores550?{cost550:cost(api.zoneCard(s,p,x,origin)),serial550:x.zoneSerial||0}:{})},scores550?scores550.get(selectionKey1104(x)):t.g583DrawMoved?contractScore583(s.players[p],x,t.selected.length):t.g405Search&&origin==='deck'&&s.players[t.p].deck.length<=1?-1000:(t.g210ManaUntap||t.g806MultiUntap)?(x.tapped&&api.canUntap(x)?25:-1):x.faceDown?15:t.g530Ids&&origin==='deck'&&(t.selected?.length||0)+1>=s.players[t.p].deck.length?-1000:t.score??(t.g899RampTapped?(s.players[t.p].deck.length>t.selected.length+1?12:-1000):t.g193Select?selectedBattleScore(s,t,x,candidates,n):t.g187OwnPick?-cost(card(x))-api.power(x,false,s)/10000:t.g182HandMana||t.g183Return||t.g184ManaLoss?15-cost(card(x)):t.to==='grave'?-cost(card(x)):15+cost(card(x))),x.faceDown?null:x.cardId)),...(t.optional&&(!t.g1735ExactBudget||spent550(t)===t.g550CostBudget)&&t.selected.length>=(t.minimum??0)&&(!t.g626DistinctEvolution||!t.selected.length)?[opt(t.exactOptional?'使わない':t.g837Reikon&&n>1?'返霊を使わない':t.g626DistinctEvolution?'戻さない':'ここまでで確定',null,0)]:[])],t.g2100OpponentChooser?1-t.p:t.p);}
  function freeze(s,t,p,y){
   if(!y||y.sealed)return;
   const ref={uid:y.uid,incarnation:y.incarnation||0},end=t.g190Freeze==='end';
@@ -1952,6 +1952,12 @@ export function createSixPhotoRules(api){
   });
  }
  function finishSelect(s,{g585Peek,...t}){
+  if(t.g2100Chaos){
+   const refs=(t.rows||[]).flatMap(r=>{const x=s.players[r.p].battle.find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];});
+   finishSelect(s,{...t,g2100Chaos:false,after:[{op:'ChaosAfter2100',refs}]});
+   return;
+  }
+
   if(t.g1871Sword){
    const host=sourceHost474(s,t),power=host&&!host.x.sealed?currentPower506(s,host.x):t.g692LastPower;
    const limit=power==='∞'?Infinity:power==='-∞'?-Infinity:power;
@@ -7574,6 +7580,35 @@ export function createSixPhotoRules(api){
   api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
   break;
  // These continuations count committed creature destructions, after replacements.
+ case'g34_MitsuiBounce2100':{
+  const n=own.grave.filter(x=>!x.faceDown&&faces(card(x)).some(c=>c.type==='spell')).length>=4?4:2;
+  start(s,t,[{op:'Select',owner:'opponent',origin:'battle',to:'hand',toOwnerHand:true,n,optional:true,
+   filter:{creature:true},g173Targets:true,g193Select:true}]);break;
+ }
+ case'g34_MegaMaking2100':{
+  const before=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].length:0;
+  start(s,t,[{op:'Sweep',owner:'self',to:'grave',filter:{creature:true,notRace:'ドラゴン'}},
+   {op:'MegaReveal2100',before}]);break;
+ }
+ case'g34_MegaReveal2100':{
+  const n=(s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].length:0)-t.before;
+  if(n<=0||api.deckLocked(s,t.p))break;
+  const available=own.deck.filter(y=>!reserved(own).has(y.uid));let dragons=0,count=0;
+  for(const y of available){count++;if(matches(s,t.p,y,{creature:true,race:'ドラゴン',nonEvolution:true})&&++dragons>=n)break;}
+  const ids=look(s,{...t,n:count,public:true,g1826PublicReveal:true});
+  const targets=own.deck.filter(y=>ids.includes(y.uid)&&matches(s,t.p,y,{creature:true,race:'ドラゴン',nonEvolution:true})).map(y=>y.uid);
+  start(s,t,[{op:'Select',origin:'deck',n:targets.length,deploy:true,g530Ids:targets,
+   filter:{creature:true,nonEvolution:true,race:'ドラゴン'},after:[{op:'MegaRest2100',ids}]}]);break;
+ }
+ case'g34_MegaRest2100':
+  for(const uid of t.ids){if(own.deck.some(y=>y.uid===uid))zoneMove(s,t.p,'deck',uid,'grave',t);release(s,t.p,uid);}
+  api.deckCheck(s,t.p);break;
+ case'g34_ChaosAfter2100':{
+  const arrivals=s.g2094BattleCards?.turn===s.turn?s.g2094BattleCards.refs:[];
+  const n=t.refs.filter(ref=>arrivals.some(r=>r.p===1-t.p&&r.zone==='mana'&&r.uid===ref.uid&&r.serial===ref.serial)).length;
+  if(n)start(s,t,[{op:'Select',origin:'mana',n,deploy:true,filter:{creature:true},g1991FutureEvolution:true,
+   g2100OpponentChooser:true,title:'相手のマナから、バトルゾーンに出すクリーチャーを選ぶ'}]);break;
+ }
  case'g34_FukkiTap2099':{
   const host=sourceHost474(s,t);if(!host||host.x.tapped)break;
   const selected=t.selected||[],rows=creatures(s,t.p).filter(y=>y.uid!==host.x.uid&&!y.sealed&&!y.faceDown&&!y.tapped&&!selected.some(r=>r.uid===y.uid));
