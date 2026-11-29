@@ -14,7 +14,8 @@
   },
   "implementationNotes": [
     "新しいキユリはコスト軽減が任意ではないため、旧版の任意軽減を保ったまま新フラグで最低軽減量を強制する。",
-    "アルカディア・エッグの展開先に必要な魔光大帝ネロ・グリフィスも全能力を公式照合し、ナイト破壊時の条件付き手札呪文実行まで検証して登録する。"
+    "アルカディア・エッグの展開先に必要な魔光大帝ネロ・グリフィスも全能力を公式照合し、ナイト破壊時の条件付き手札呪文実行まで検証して登録する。",
+    "phase2092: QA40395 official name-contains correction preserves all physical IDs; previous specification and complete new evidence recorded in tools/support-phase-2092.json."
   ],
   "cards": [
     {
@@ -192,7 +193,8 @@
                   "deploy": true,
                   "optional": true,
                   "filter": {
-                    "g201ExactName": "魔光大帝ネロ・グリフィス"
+                    "creature": true,
+                    "g819CreatureNameIncludes": "魔光大帝ネロ・グリフィス"
                   },
                   "spell": true
                 }

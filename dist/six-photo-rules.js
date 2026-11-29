@@ -6756,6 +6756,7 @@ export function createSixPhotoRules(api){
  }
  // A failed deployment must not be confused with a failed printed condition.
  case'g34_RevealTop514':{
+  if(t.g2092Bell&&api.deckLocked(s,t.p)){start(s,t,t.elseDefs||[]);break;}
   if((t.g1010DestroyBelowPower||t.g1014BlindBottom)&&api.deckLocked(s,t.p)){
    // QA 31654: a fixed top card still moves when it cannot be revealed.
    const held=reserved(own),top=own.deck.find(y=>!held.has(y.uid));
@@ -8945,6 +8946,7 @@ export function createSixPhotoRules(api){
      if(t.g1650VividOnly&&c.g1335VividDraw===undefined)return [];
      if(t.g1962BelowCost!==undefined&&!(cost(c)<(t.g1962BelowCost==='∞'?Infinity:t.g1962BelowCost)))return [];
      if(t.g1568KnightMagic&&!hasKnightMagic(c))return [];
+     if(t.g2092KnightTrigger&&!(type==='spell'&&(race(c,'ナイト')||c.trigger||c.triggerPlus||c.superTrigger)))return [];
      if(t.g1324ExecuteRace&&!race(c,t.g1324ExecuteRace)&&!(type==='spell'&&cost(c)<=t.g1324SpellMax))return [];
      if(t.spellOnly&&type!=='spell'||t.g1225SeedOnly&&!(type==='seed'||c.seedCreature||c.natureAce4)||t.g985FaceNameIncludes&&!c.name.includes(t.g985FaceNameIncludes)||
         t.g556SpellColor&&!colors(c).includes(t.g556SpellColor)||

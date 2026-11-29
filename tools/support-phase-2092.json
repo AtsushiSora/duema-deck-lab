@@ -1,0 +1,1068 @@
+{
+  "phase": 2092,
+  "checkedAt": "2026-11-29T12:54:30.779Z",
+  "baseline": "054f8c5b66bf9a38b18f2d8e053b131577891418",
+  "baseCount": 10479,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40413/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37112/",
+    "https://dm.takaratomy.co.jp/rule/qa/40411/",
+    "https://dm.takaratomy.co.jp/rule/qa/40412/",
+    "https://dm.takaratomy.co.jp/rule/qa/40395/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37113/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp18-084",
+      "name": "爆衆 ボルカ-１",
+      "canonicalId": "dmrp18-084",
+      "printId": "dmrp18-084",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp18-084",
+      "faces": [
+        {
+          "name": "爆衆 ボルカ-１",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "このクリーチャーが破壊された時、相手のパワー5000以下のクリーチャーを１体破壊してもよい。そうしたら自分のシールドを１つ墓地に置く。\nササゲール１（ディスペクターを召喚する時、コストを１少なくしてもよい。そうしたら、このクリーチャーを破壊する。そのディスペクターのコストは０以下にはならない）",
+          "race": "ビートジョッキー/ディスタス",
+          "powerText": "1000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "sasage": 1,
+        "g172Death": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "optional": true,
+            "filter": {
+              "maxPower": 5000,
+              "g199Power": true
+            },
+            "g587AfterSelection": true,
+            "after": [
+              {
+                "op": "ShieldGrave",
+                "owner": "self",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp18-084.jpg",
+      "imageSha256": "911d7f69f2f9f0e5f54ab890bf270a43c7bd23b97b660893ffb89806909647c9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp18-084-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp18-084"
+        ],
+        "allSearchIds": [
+          "dmrp18-084",
+          "dm26rp3-044",
+          "dm26rp3-043",
+          "dmex14-103"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T12:54:30.779Z",
+        "sha256": "1b96776bb97abf157e38edf71b89bf3692b52eecb121e204eedb247452256927",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmex17-042",
+      "name": "魔光大帝ネロ・グリフィスⅡ世",
+      "canonicalId": "dmex17-042",
+      "printId": "dmex17-042",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-042",
+      "faces": [
+        {
+          "name": "魔光大帝ネロ・グリフィスⅡ世",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "ブロッカーブロッカー\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から５枚を表向きにしてもよい。そうしたら、その中から呪文をすべて手札に加え、残りを墓地に置く。\n自分のナイトが破壊された時、自分の手札からナイト呪文または「S・トリガー」付き呪文を１枚、コストを支払わずに唱えてもよい。",
+          "race": "エンジェル・コマンド/ダークロード/ナイト",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Look",
+                "n": 5,
+                "public": true,
+                "g1826PublicReveal": true,
+                "stages": [
+                  {
+                    "n": "all",
+                    "to": "hand",
+                    "filter": {
+                      "spell": true
+                    }
+                  }
+                ],
+                "rest": "grave"
+              }
+            ]
+          }
+        ],
+        "g303DeathWatch": {
+          "race": "ナイト",
+          "self": true,
+          "selfFilter": true,
+          "defs": [
+            {
+              "op": "Execute",
+              "origin": "hand",
+              "spellOnly": true,
+              "g2092KnightTrigger": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex17-042.jpg",
+      "imageSha256": "ae1055a3fda0d96851003ed241b41cc7539ef7965bd2053d3cb5bf8f07f331cb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex17-042-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex17-042",
+          "dm23ex2-029"
+        ],
+        "allSearchIds": [
+          "dmex17-042",
+          "dm23ex2-029"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T12:54:30.779Z",
+        "sha256": "e754c3a3240856656c43392731d9aa6e2db1a091badfd725fa7dae77d6a70a88",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmx17-002",
+      "name": "邪蹄の悪魔龍 ベル・ヘル・デ・リンネ",
+      "canonicalId": "dmx17-002",
+      "printId": "dmx17-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx17-002",
+      "faces": [
+        {
+          "name": "邪蹄の悪魔龍 ベル・ヘル・デ・リンネ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "相手のクリーチャーが破壊された時、自分の山札をシャッフルする。その後、上から１枚目をすべてのプレイヤーに見せる。そのカードが進化ではないドラゴンであれば、バトルゾーンに出す。それ以外であれば、相手は自身の手札から１枚選び、捨てる。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g303DeathWatch": {
+          "opponent": true,
+          "self": true,
+          "defs": [
+            {
+              "op": "Shuffle405"
+            },
+            {
+              "op": "RevealTop514",
+              "g1826PublicReveal": true,
+              "g2092Bell": true,
+              "filter": {
+                "creature": true,
+                "nonEvolution": true,
+                "race": "ドラゴン"
+              },
+              "to": "battle",
+              "elseDefs": [
+                {
+                  "op": "Discard",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx17-002.jpg",
+      "imageSha256": "8b080ac6a5fce5e008fce354cc378ccea861fab6e1a1e928484cb58ac1991c09",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx17-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx17-002"
+        ],
+        "allSearchIds": [
+          "dmx17-002"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T12:54:30.779Z",
+        "sha256": "1567e46176619ee44a37d4e9108c79df102cc17845eeabf9da5f3c46cebeb36d",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm23ex2-029",
+      "name": "魔光大帝ネロ・グリフィスⅡ世",
+      "canonicalId": "dmex17-042",
+      "printId": "dm23ex2-029",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-029",
+      "faces": [
+        {
+          "name": "魔光大帝ネロ・グリフィスⅡ世",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "ブロッカーブロッカー\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から５枚を表向きにしてもよい。そうしたら、その中から呪文をすべて手札に加え、残りを墓地に置く。\n自分のナイトが破壊された時、自分の手札からナイト呪文または「S・トリガー」を持つ呪文を１枚、コストを支払わずに唱えてもよい。",
+          "race": "エンジェル・コマンド/ダークロード/ナイト",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Look",
+                "n": 5,
+                "public": true,
+                "g1826PublicReveal": true,
+                "stages": [
+                  {
+                    "n": "all",
+                    "to": "hand",
+                    "filter": {
+                      "spell": true
+                    }
+                  }
+                ],
+                "rest": "grave"
+              }
+            ]
+          }
+        ],
+        "g303DeathWatch": {
+          "race": "ナイト",
+          "self": true,
+          "selfFilter": true,
+          "defs": [
+            {
+              "op": "Execute",
+              "origin": "hand",
+              "spellOnly": true,
+              "g2092KnightTrigger": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-029.jpg",
+      "imageSha256": "2032bec139c7085d2e25ead4b832d5bddc54d964575a003058a1a717cc890edb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex2-029-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex17-042",
+          "dm23ex2-029"
+        ],
+        "allSearchIds": [
+          "dmex17-042",
+          "dm23ex2-029"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T12:54:30.779Z",
+        "sha256": "2091ef90aac9d8fb13bb10b99db504992745d545cdc91eac0b9700de6ab20307",
+        "facesMatched": true
+      }
+    }
+  ],
+  "existingCards": [
+    {
+      "id": "dmex17-070",
+      "name": "天雷の導士アヴァラルド公 / 魔弾アルカディア・エッグ",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-070",
+      "faces": [
+        {
+          "name": "天雷の導士アヴァラルド公",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中から呪文を好きな枚数手札に加え、残りを好きな順序で山札の下に置く。",
+          "race": "アーク・セラフィム/ナイト",
+          "powerText": "1000",
+          "missingFields": []
+        },
+        {
+          "name": "魔弾アルカディア・エッグ",
+          "typeText": "呪文",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "S・トリガー S・トリガー\n相手のアンタップしているクリーチャーを１体破壊する。\n《魔弾グローリー・ゲート》が自分の墓地にあれば、《魔光大帝ネロ・グリフィス》を１体、自分の手札から出してもよい。",
+          "race": "ナイト",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "status": "complete",
+      "parserVersion": 2,
+      "canonicalId": "dmex17-070",
+      "printedManaValue": 1,
+      "htmlSha256": "fac56c18edbe239ad92a12728f2c77d7554ecb78a9ed26cb798810a9d4c6127b",
+      "images": [
+        {
+          "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex17-070a.jpg",
+          "file": "tmp/duema-target-10000/research/dmex17-070-0.jpg",
+          "sha256": "2be90d16632bc1ca40fd17db6a64432bcee00dd44bd9a14cf45aa8837c6c8107"
+        }
+      ],
+      "qa": [],
+      "printId": "dmex17-070",
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "stages": [
+              {
+                "to": "hand",
+                "n": "all",
+                "optional": true,
+                "filter": {
+                  "spell": true
+                }
+              }
+            ]
+          }
+        ],
+        "spellFace": {
+          "type": "spell",
+          "name": "魔弾アルカディア・エッグ",
+          "cost": 5,
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "race": "ナイト",
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "untapped": true
+              },
+              "spell": true
+            },
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g273Grave": {
+                  "n": 1,
+                  "filter": {
+                    "g201ExactName": "魔弾グローリー・ゲート"
+                  }
+                }
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": true,
+                  "filter": {
+                    "creature": true,
+                    "g819CreatureNameIncludes": "魔光大帝ネロ・グリフィス"
+                  },
+                  "spell": true
+                }
+              ],
+              "spell": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex17-070a.jpg",
+      "imageSha256": "2be90d16632bc1ca40fd17db6a64432bcee00dd44bd9a14cf45aa8837c6c8107",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex17-070-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex17-070",
+          "dm23ex2-Cho026",
+          "dm23bd7-044"
+        ],
+        "allSearchIds": [
+          "dmex02-049",
+          "dmx01-016",
+          "dm28-043",
+          "dm23ex2-Cho026",
+          "dm23bd7-044",
+          "dmex17-070"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T12:54:30.779Z",
+        "sha256": "fac56c18edbe239ad92a12728f2c77d7554ecb78a9ed26cb798810a9d4c6127b",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23ex2-Cho026",
+      "name": "天雷の導士アヴァラルド公 / 魔弾アルカディア・エッグ",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-Cho026",
+      "faces": [
+        {
+          "name": "天雷の導士アヴァラルド公",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中から呪文を好きな枚数手札に加え、残りを好きな順序で山札の下に置く。",
+          "race": "アーク・セラフィム/ナイト",
+          "powerText": "1000",
+          "missingFields": []
+        },
+        {
+          "name": "魔弾アルカディア・エッグ",
+          "typeText": "呪文",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "S・トリガー S・トリガー\n相手のアンタップしているクリーチャーを１体選び、破壊する。\n《魔弾グローリー・ゲート》が自分の墓地にあれば、《魔光大帝ネロ・グリフィス》を１体、自分の手札から出してもよい。",
+          "race": "ナイト",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "status": "complete",
+      "parserVersion": 2,
+      "canonicalId": "dmex17-070",
+      "printedManaValue": 1,
+      "htmlSha256": "aad40dae24bfe63e02e072c399ad1093dac7a2cafa079deaca8a2b7dc3adafaf",
+      "images": [
+        {
+          "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-Cho026a.jpg",
+          "file": "tmp/duema-target-10000/research/dm23ex2-Cho026-0.jpg",
+          "sha256": "4d7e5388f4fc26ee18556d6f4dd188ef6704bf270869d40325d573881b1b25a9"
+        }
+      ],
+      "qa": [],
+      "printId": "dm23ex2-Cho026",
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "stages": [
+              {
+                "to": "hand",
+                "n": "all",
+                "optional": true,
+                "filter": {
+                  "spell": true
+                }
+              }
+            ]
+          }
+        ],
+        "spellFace": {
+          "type": "spell",
+          "name": "魔弾アルカディア・エッグ",
+          "cost": 5,
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "race": "ナイト",
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "untapped": true
+              },
+              "spell": true
+            },
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g273Grave": {
+                  "n": 1,
+                  "filter": {
+                    "g201ExactName": "魔弾グローリー・ゲート"
+                  }
+                }
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": true,
+                  "filter": {
+                    "creature": true,
+                    "g819CreatureNameIncludes": "魔光大帝ネロ・グリフィス"
+                  },
+                  "spell": true
+                }
+              ],
+              "spell": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-Cho026a.jpg",
+      "imageSha256": "4d7e5388f4fc26ee18556d6f4dd188ef6704bf270869d40325d573881b1b25a9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex2-Cho026-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex17-070",
+          "dm23ex2-Cho026",
+          "dm23bd7-044"
+        ],
+        "allSearchIds": [
+          "dmex02-049",
+          "dmx01-016",
+          "dm28-043",
+          "dm23ex2-Cho026",
+          "dm23bd7-044",
+          "dmex17-070"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T12:54:30.779Z",
+        "sha256": "aad40dae24bfe63e02e072c399ad1093dac7a2cafa079deaca8a2b7dc3adafaf",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23bd7-044",
+      "name": "天雷の導士アヴァラルド公 / 魔弾アルカディア・エッグ",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd7-044",
+      "faces": [
+        {
+          "name": "天雷の導士アヴァラルド公",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中から呪文を好きな枚数手札に加え、残りを好きな順序で山札の下に置く。",
+          "race": "アーク・セラフィム/ナイト",
+          "powerText": "1000",
+          "missingFields": []
+        },
+        {
+          "name": "魔弾アルカディア・エッグ",
+          "typeText": "呪文",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "S・トリガー S・トリガー\n相手のアンタップしているクリーチャーを１体選び、破壊する。\n《魔弾グローリー・ゲート》が自分の墓地にあれば、《魔光大帝ネロ・グリフィス》を１体、自分の手札から出してもよい。",
+          "race": "ナイト",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "status": "complete",
+      "parserVersion": 2,
+      "canonicalId": "dmex17-070",
+      "printedManaValue": 1,
+      "htmlSha256": "99ac95fdb9337c456962cf2230ff9147d08d54935a7392dcd818edd55e9d7e1e",
+      "images": [
+        {
+          "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23bd7-044a.jpg",
+          "file": "tmp/duema-target-10000/research/dm23bd7-044-0.jpg",
+          "sha256": "5131ea363015a93d912b4569ba116648a3542a2de76f251019a1452eb87cdf3b"
+        }
+      ],
+      "qa": [],
+      "printId": "dm23bd7-044",
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "stages": [
+              {
+                "to": "hand",
+                "n": "all",
+                "optional": true,
+                "filter": {
+                  "spell": true
+                }
+              }
+            ]
+          }
+        ],
+        "spellFace": {
+          "type": "spell",
+          "name": "魔弾アルカディア・エッグ",
+          "cost": 5,
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "race": "ナイト",
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "untapped": true
+              },
+              "spell": true
+            },
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g273Grave": {
+                  "n": 1,
+                  "filter": {
+                    "g201ExactName": "魔弾グローリー・ゲート"
+                  }
+                }
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": true,
+                  "filter": {
+                    "creature": true,
+                    "g819CreatureNameIncludes": "魔光大帝ネロ・グリフィス"
+                  },
+                  "spell": true
+                }
+              ],
+              "spell": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23bd7-044a.jpg",
+      "imageSha256": "5131ea363015a93d912b4569ba116648a3542a2de76f251019a1452eb87cdf3b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23bd7-044-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex17-070",
+          "dm23ex2-Cho026",
+          "dm23bd7-044"
+        ],
+        "allSearchIds": [
+          "dmex02-049",
+          "dmx01-016",
+          "dm28-043",
+          "dm23ex2-Cho026",
+          "dm23bd7-044",
+          "dmex17-070"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T12:54:30.779Z",
+        "sha256": "99ac95fdb9337c456962cf2230ff9147d08d54935a7392dcd818edd55e9d7e1e",
+        "facesMatched": true
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40413/",
+      "sha256": "455a7c7d5c14fb50c361cdc4755c2ead423517993840e6e783020a35c7926ffa",
+      "checkedAt": "2026-11-29T12:54:30.779Z",
+      "reproduced": true,
+      "tests": "tests/standard2092-effects.test.mjs",
+      "reproduction": "Actual NeroII and actual BloodyShadow simultaneously destroyed by native Sweep: exactly one free-spell offer for its own destruction, no offer for the other Knight; both seats/AES.",
+      "result": "Actual NeroII and actual BloodyShadow simultaneously destroyed by native Sweep: exactly one free-spell offer for its own destruction, no offer for the other Knight; both seats/AES."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37112/",
+      "sha256": "97b9f22b272eb993828852cb5e984f32f79680e843ef0fd0b1f5dd9c0b7ad3f7",
+      "checkedAt": "2026-11-29T12:54:30.779Z",
+      "reproduced": true,
+      "tests": "tests/standard2092-effects.test.mjs",
+      "reproduction": "Actual Bell enemy-death shuffle/reveal with nonDragon and evolutionDragon decks: revealed exact physical top stays deck top, enemy chooses one actual hand card to discard.",
+      "result": "Actual Bell enemy-death shuffle/reveal with nonDragon and evolutionDragon decks: revealed exact physical top stays deck top, enemy chooses one actual hand card to discard."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40411/",
+      "sha256": "84b405c4ee1479e73fe6bf797ab0d2312d5ba1e6274e73d730b7eb22e08f0433",
+      "checkedAt": "2026-11-29T12:56:41.366Z",
+      "reproduced": true,
+      "tests": "tests/standard2092-effects.test.mjs",
+      "reproduction": "Actual Aragonite creature destroyed while NeroII lives: no Knight-death free spell offer.",
+      "result": "Actual Aragonite creature destroyed while NeroII lives: no Knight-death free spell offer."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40412/",
+      "sha256": "ae0d8a557263cd63e23a2a8928914d708684617ca3d1dae95c07b8a46bc35b5e",
+      "checkedAt": "2026-11-29T12:56:41.367Z",
+      "reproduced": true,
+      "tests": "tests/standard2092-effects.test.mjs",
+      "reproduction": "Actual Chokirabi FunkyNightmare destroyed: native Knight category triggers NeroII once; own Chokirabi optional draw co-trigger ordered separately.",
+      "result": "Actual Chokirabi FunkyNightmare destroyed: native Knight category triggers NeroII once; own Chokirabi optional draw co-trigger ordered separately."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40395/",
+      "sha256": "c5b11d1df7d72ae6f9d7f1d1cb611ba4f4f050b7694b04f3ab1d851439fd056a",
+      "checkedAt": "2026-11-29T12:56:41.367Z",
+      "reproduced": true,
+      "tests": "tests/standard2092-effects.test.mjs",
+      "reproduction": "Actual GloryGate in grave; actual AvallardTwin spell face ArcadiaEgg paid5 destroys untapped enemy, then native name-containing selection deploys actual NeroII hand card without its9-mana cost. Existing exact-name filter corrected and original1531/reprint1680 regressions passed.",
+      "result": "Actual GloryGate in grave; actual AvallardTwin spell face ArcadiaEgg paid5 destroys untapped enemy, then native name-containing selection deploys actual NeroII hand card without its9-mana cost. Existing exact-name filter corrected and original1531/reprint1680 regressions passed."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37113/",
+      "sha256": "9f0136e9a8607e8790c3e8d57f77430a6beb76c7217561fec5f7682f2f099c76",
+      "checkedAt": "2026-11-29T12:56:41.367Z",
+      "reproduced": true,
+      "tests": "tests/standard2092-effects.test.mjs",
+      "reproduction": "Actual Bell reveal nonEvolution BolshackDragon: automatically puts it, never offers discard alternative, opposing hand untouched.",
+      "result": "Actual Bell reveal nonEvolution BolshackDragon: automatically puts it, never offers discard alternative, opposing hand untouched."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm23-023",
+      "reason": "Unregistered/not counted. Official3 image URLs/fulltext/QA35505 obtained, images not visually reviewed. Optional opponent-caused mana->grave replacement must use cause/controller independent of chooser, preserve same-zone no-departure event across all native modules."
+    },
+    {
+      "id": "dm02-044",
+      "reason": "Unregistered/not counted. Official2 images/QA35021 obtained, images not viewed. Needs discard-before-self-return with simultaneous AquaSoldier replacement ordering."
+    },
+    {
+      "id": "dmrp03-042",
+      "reason": "Unregistered/not counted. Officialfulltext/soleimage URL obtained, image not viewed. Own start untap-step destruction payment must interact correctly with silent/GRcap/untap locks."
+    },
+    {
+      "id": "dm22rp2-007",
+      "reason": "Still unregistered/not counted; universal verified ruby-aware name containment unresolved."
+    },
+    {
+      "id": "dmx04-016",
+      "reason": "Unregistered/not counted. All9 official full print images/search/text/basic/limits and QA46143 examined. Current reprints make first mana move mandatory versus original optional wording. Literal QA46143 needs unregistered ProfessorCarrot dm24bd5-003. Carrot fulltext/sole image URL/QA46142 researched but image not viewed; needs exact this-turn battle-to-mana/grave physical serial history and optional end summon. Do not mark Father Earth verified without its real QA reproduction."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T12:54:30.779Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp18-084": 4,
+      "dmex17-042": 4,
+      "dmx17-002": 4,
+      "dm23ex2-029": 4,
+      "dmex17-070": 4,
+      "dm23ex2-Cho026": 4,
+      "dm23bd7-044": 4
+    }
+  },
+  "existingDefinitionCorrections": [
+    {
+      "id": "dmex17-070",
+      "kind": "named-creature-contains",
+      "reason": "QA40395 explicitly permits NeroGriffithII when ArcadiaEgg names NeroGriffith. Existing exact-name filter rejected II; replace only that hand-creature filter with native creature-name-contains, retaining every ID and saved format.",
+      "officialEvidenceManifest": "tools/support-phase-2092.json",
+      "previousSpec": {
+        "spellFace": {
+          "type": "spell",
+          "name": "魔弾アルカディア・エッグ",
+          "cost": 5,
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "race": "ナイト",
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "untapped": true
+              },
+              "spell": true
+            },
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g273Grave": {
+                  "n": 1,
+                  "filter": {
+                    "g201ExactName": "魔弾グローリー・ゲート"
+                  }
+                }
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": true,
+                  "filter": {
+                    "g201ExactName": "魔光大帝ネロ・グリフィス"
+                  },
+                  "spell": true
+                }
+              ],
+              "spell": true
+            }
+          ]
+        }
+      },
+      "updatedSpec": {
+        "spellFace": {
+          "type": "spell",
+          "name": "魔弾アルカディア・エッグ",
+          "cost": 5,
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "race": "ナイト",
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "untapped": true
+              },
+              "spell": true
+            },
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g273Grave": {
+                  "n": 1,
+                  "filter": {
+                    "g201ExactName": "魔弾グローリー・ゲート"
+                  }
+                }
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": true,
+                  "filter": {
+                    "creature": true,
+                    "g819CreatureNameIncludes": "魔光大帝ネロ・グリフィス"
+                  },
+                  "spell": true
+                }
+              ],
+              "spell": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmrp18-084",
+      "searchSha256": "26a2bac93596fdd851127ff3e91bb92be46f34525e3bcbd02f3fc34a00c2c895",
+      "totalResults": 4,
+      "allSearchIds": [
+        "dmrp18-084",
+        "dm26rp3-044",
+        "dm26rp3-043",
+        "dmex14-103"
+      ],
+      "exactPrints": [
+        "dmrp18-084"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmex17-042",
+      "searchSha256": "88d20a49103228dd4a6aa85877d00098736b883e225158b5cd80a316eb239098",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dmex17-042",
+        "dm23ex2-029"
+      ],
+      "exactPrints": [
+        "dmex17-042",
+        "dm23ex2-029"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmx17-002",
+      "searchSha256": "3dc429944fed3b6f662c8dd7fe48820e06f7a6ea77cd2e50078c856477542602",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmx17-002"
+      ],
+      "exactPrints": [
+        "dmx17-002"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Three complete distinct new names and one verified existing definition correction. All4 new-card/reprint full official images plus3 existing AvallardTwin print images reviewed with full official faces/basic/mana/limits/search/reprint identities. Volca2/1000 native Sasage1, optional death destroy enemy currentPower<=5000 then mandatory ownShieldGrave, no shield-trigger on grave placement. NeroII9/12000/block/T3 optional public top5 all spells including Twins to hand/rest grave, native death-watch including own self only when dying in same batch; Knight is a contained race category (FunkyNightmare YES) while card name Aragonite does not confer Knight. Free Execute only eligible spell face: Knight OR actual STrigger, no cost/color ceiling, creature front Knight alone insufficient. Existing ArcadiaEgg dmex17-070 had exact-name hand filter; official QA40395 allows NeroII, so only the spell-face hand-creature filter changed to existing native creature-name-contains. Old target9000 pin and phase1531 current specification updated with correction cross-reference; prior definition retained in this manifest. All original IDs, original image URLs, catalogue aliases/decks/history/schema unchanged. Bell7/6000/W2 native enemy death mandatory shuffle/public top: nonEvoDragon mandatory Put; all other cards remain exact shuffled top and opponent chooses discard; matched Dragon prevented by actual Decoroze extra-name entry restriction does not instead discard; QX no-reveal uses else. Both seats, AES and real encrypted service, source ignored/sealed/own death/simultaneous dying negative, native costs and restoration verified. 61 focused+381 related+6 online passed and npm run check passed. No newly registered pending; older pending preserved.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/40413/",
+        "reproduction": "Actual NeroII and actual BloodyShadow simultaneously destroyed by native Sweep: exactly one free-spell offer for its own destruction, no offer for the other Knight; both seats/AES."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/40411/",
+        "reproduction": "Actual Aragonite creature destroyed while NeroII lives: no Knight-death free spell offer."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/40412/",
+        "reproduction": "Actual Chokirabi FunkyNightmare destroyed: native Knight category triggers NeroII once; own Chokirabi optional draw co-trigger ordered separately."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/40395/",
+        "reproduction": "Actual GloryGate in grave; actual AvallardTwin spell face ArcadiaEgg paid5 destroys untapped enemy, then native name-containing selection deploys actual NeroII hand card without its9-mana cost. Existing exact-name filter corrected and original1531/reprint1680 regressions passed."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/37112/",
+        "reproduction": "Actual Bell enemy-death shuffle/reveal with nonDragon and evolutionDragon decks: revealed exact physical top stays deck top, enemy chooses one actual hand card to discard."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/37113/",
+        "reproduction": "Actual Bell reveal nonEvolution BolshackDragon: automatically puts it, never offers discard alternative, opposing hand untouched."
+      }
+    ],
+    "held": [
+      {
+        "id": "dm23-023",
+        "reason": "Unregistered/not counted. Official3 image URLs/fulltext/QA35505 obtained, images not visually reviewed. Optional opponent-caused mana->grave replacement must use cause/controller independent of chooser, preserve same-zone no-departure event across all native modules."
+      },
+      {
+        "id": "dm02-044",
+        "reason": "Unregistered/not counted. Official2 images/QA35021 obtained, images not viewed. Needs discard-before-self-return with simultaneous AquaSoldier replacement ordering."
+      },
+      {
+        "id": "dmrp03-042",
+        "reason": "Unregistered/not counted. Officialfulltext/soleimage URL obtained, image not viewed. Own start untap-step destruction payment must interact correctly with silent/GRcap/untap locks."
+      },
+      {
+        "id": "dm22rp2-007",
+        "reason": "Still unregistered/not counted; universal verified ruby-aware name containment unresolved."
+      },
+      {
+        "id": "dmx04-016",
+        "reason": "Unregistered/not counted. All9 official full print images/search/text/basic/limits and QA46143 examined. Current reprints make first mana move mandatory versus original optional wording. Literal QA46143 needs unregistered ProfessorCarrot dm24bd5-003. Carrot fulltext/sole image URL/QA46142 researched but image not viewed; needs exact this-turn battle-to-mana/grave physical serial history and optional end summon. Do not mark Father Earth verified without its real QA reproduction."
+      }
+    ],
+    "nextCandidates": [
+      "dmr17-022",
+      "dmr17-025",
+      "dmr17-015",
+      "dmrp03-042"
+    ],
+    "resolvedAttempts": "Official related QA40412 corrected draft exact Knight race assumption before verification: FunkyNightmare does contain Knight. Initial53 pass/8 failures included Chokirabi co-trigger requiring source order, CyberBrain really has STrigger (use actual nonST EnergyLight negative), and Apul blocks grave/mana rather than deck entry (use actual Decoroze with matching extra-zone Dragon for entry prohibition). QA40395 identified real existing ArcadiaEgg exact-name bug; complete official3-print proof and explicit correction added, both sides test passes. Remaining2 failures only log metadata: native HELL spell log uses text, not cardId; assert actual spell name plus physical grave destination and zero mana. Final61 passed."
+  }
+}

@@ -274669,7 +274669,8 @@
                 "deploy": true,
                 "optional": true,
                 "filter": {
-                  "g201ExactName": "魔光大帝ネロ・グリフィス"
+                  "creature": true,
+                  "g819CreatureNameIncludes": "魔光大帝ネロ・グリフィス"
                 },
                 "spell": true
               }
@@ -343165,18 +343166,160 @@
       "g2091DiscardBounce": true,
       "supportBatch": "phase-2091",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp18-084",
+      "name": "爆衆 ボルカ-１",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "ビートジョッキー/ディスタス",
+      "text": "このクリーチャーが破壊された時、相手のパワー5000以下のクリーチャーを１体破壊してもよい。そうしたら自分のシールドを１つ墓地に置く。\nササゲール１（ディスペクターを召喚する時、コストを１少なくしてもよい。そうしたら、このクリーチャーを破壊する。そのディスペクターのコストは０以下にはならない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp18-084",
+      "limit": 4,
+      "sasage": 1,
+      "g172Death": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "optional": true,
+          "filter": {
+            "maxPower": 5000,
+            "g199Power": true
+          },
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "ShieldGrave",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2092",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex17-042",
+      "name": "魔光大帝ネロ・グリフィスⅡ世",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "エンジェル・コマンド/ダークロード/ナイト",
+      "text": "ブロッカーブロッカー\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から５枚を表向きにしてもよい。そうしたら、その中から呪文をすべて手札に加え、残りを墓地に置く。\n自分のナイトが破壊された時、自分の手札からナイト呪文または「S・トリガー」付き呪文を１枚、コストを支払わずに唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-042",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 5,
+              "public": true,
+              "g1826PublicReveal": true,
+              "stages": [
+                {
+                  "n": "all",
+                  "to": "hand",
+                  "filter": {
+                    "spell": true
+                  }
+                }
+              ],
+              "rest": "grave"
+            }
+          ]
+        }
+      ],
+      "g303DeathWatch": {
+        "race": "ナイト",
+        "self": true,
+        "selfFilter": true,
+        "defs": [
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "spellOnly": true,
+            "g2092KnightTrigger": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2092",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx17-002",
+      "name": "邪蹄の悪魔龍 ベル・ヘル・デ・リンネ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "デーモン・コマンド・ドラゴン",
+      "text": "相手のクリーチャーが破壊された時、自分の山札をシャッフルする。その後、上から１枚目をすべてのプレイヤーに見せる。そのカードが進化ではないドラゴンであれば、バトルゾーンに出す。それ以外であれば、相手は自身の手札から１枚選び、捨てる。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx17-002",
+      "limit": 4,
+      "breaker": 2,
+      "g303DeathWatch": {
+        "opponent": true,
+        "self": true,
+        "defs": [
+          {
+            "op": "Shuffle405"
+          },
+          {
+            "op": "RevealTop514",
+            "g1826PublicReveal": true,
+            "g2092Bell": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true,
+              "race": "ドラゴン"
+            },
+            "to": "battle",
+            "elseDefs": [
+              {
+                "op": "Discard",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2092",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2091,
-    "checkedAt": "2026-11-29T12:46:18.388Z",
-    "baseCount": 10476,
+    "phase": 2092,
+    "checkedAt": "2026-11-29T12:54:30.779Z",
+    "baseCount": 10479,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10479,
+    "totalCount": 10482,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/38611/"
+      "https://dm.takaratomy.co.jp/rule/qa/40413/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37112/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -377210,6 +377353,21 @@
         "totalCount": 10476,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2091,
+        "checkedAt": "2026-11-29T12:46:18.388Z",
+        "baseCount": 10476,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10479,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/38611/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
