@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10334,
-  "pendingNames": 1515,
-  "phase": 2022,
+  "supportedNames": 10336,
+  "pendingNames": 1513,
+  "phase": 2023,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,8 +156,8 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 824,
-    "呪文": 171,
+    "クリーチャー": 823,
+    "呪文": 170,
     "G-NEOクリーチャー": 18,
     "デュエルメイト呪文": 8,
     "S-MAX進化クリーチャー": 7,
@@ -218,8 +218,8 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1103,
-    "複数面・特殊カードタイプまたは情報不足": 336,
+    "未対応の能力文": 1102,
+    "複数面・特殊カードタイプまたは情報不足": 335,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
     "複雑な進化条件": 7,
@@ -614678,16 +614678,238 @@
       },
       "incompleteVerification": [],
       "resolvedAttempts": [],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "219709a2cc82377d8417b73b956ed5b9b716c70c"
+    },
+    {
+      "phase": 2023,
+      "checkedAt": "2026-11-29T01:39:03.197Z",
+      "baseline": "219709a2cc82377d8417b73b956ed5b9b716c70c",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10334,
+      "currentNames": 10336,
+      "remainingNames": 519,
+      "added": [
+        {
+          "id": "dmrp18-027",
+          "name": "調和と暴動の混乱"
+        },
+        {
+          "id": "dm24bd5-008",
+          "name": "魔力妖精バーベナ / 「これは…失われし記憶」"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2023,
+        "baseline": "219709a2cc82377d8417b73b956ed5b9b716c70c",
+        "originalDefinitionsUnchanged": 10334,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10336,
+        "uniqueIds": 10336,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10334,
+        "existingImageReferenceRowsUnchanged": 13207,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2023": {
+          "name": "official-2023",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2023.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.681,
+          "log": "tmp/duema-target-10000/official-2023.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2023-final": {
+          "name": "focused-2023-final-lki-corrected",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2023-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.966,
+          "log": "tmp/duema-target-10000/focused-2023-final-lki-corrected.log",
+          "passed": 47,
+          "logSha256": "3cd8e65f4c3070747cfe62883fb5bf7c4bdd77a9436300ff96db718f01dce8f3"
+        },
+        "related-2023": {
+          "name": "related-2023-final-lki",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2023.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.858,
+          "log": "tmp/duema-target-10000/related-2023-final-lki.log",
+          "passed": 240,
+          "logSha256": "689ab4680b26df25aea4a29f89c57d8330eb4d965985f238a5b034acc9aff1ae"
+        },
+        "check-2023": {
+          "name": "check-2023-final-lki",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.499,
+          "log": "tmp/duema-target-10000/check-2023-final-lki.log",
+          "passed": 0,
+          "logSha256": "9071e5c0d22c4fb2cd6046470a04e205b5ee24816fc0c7993c2af6028370f73e"
+        },
+        "audit-2023": {
+          "name": "audit-2023",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.197,
+          "log": "tmp/duema-target-10000/audit-2023.log",
+          "passed": 0,
+          "logSha256": "789fab7cf1331138b7282af67c372dfd5b7a043069f269dd8fe71dcf3c9373a6"
+        },
+        "invariants-2023": {
+          "name": "invariants-2023",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2023"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.026,
+          "log": "tmp/duema-target-10000/invariants-2023.log",
+          "passed": 0,
+          "logSha256": "062c354087de8fd5d1f1afac932718fb8febd2e8f1012a3e4daf5fe67182084b"
+        },
+        "related-online-2023-final-lki": {
+          "name": "related-online-2023-final-lki",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.728,
+          "log": "tmp/duema-target-10000/related-online-2023-final-lki.log",
+          "passed": 6,
+          "logSha256": "1a35cb3b96e8906731bd1cbe2842ac88c0c2cf8345ae9e7acc8f17d58677443e"
+        }
+      },
+      "totalTestsPassed": 293,
+      "manifest": "tools/support-phase-2023.json",
+      "supported": 10336,
+      "pending": 1513,
+      "engineVersion": "0.602.547",
+      "held": [
+        {
+          "id": "dmx15-006",
+          "name": "夢幻界廊 ヴァリアント",
+          "reason": "Exact sole official print image reviewed and QA36962 researched. Optional leave replacement mills top1 and stays only if Outrage. Requires actual mill outcome before choosing subsequent replacements and power-zero repeating resolution; native millStay1351 chooses all leave plans before milling. Do not partially reuse five-card unconditional stay or count this card.",
+          "imageReviewed": true
+        }
+      ],
+      "nextCandidates": [
+        "dmex14-013",
+        "dmrp13-028"
+      ],
+      "verificationScope": "Two full cards; all3 exact print images visually reviewed. Chaos Light/Fire5 ST adds a facedown shield then watches all attacks for this turn, original-attacker current/true last-known power controls strictly-smaller enemy destruction; native untargetability, Genmu suppression and expiry. Verbena Light/Nature2/2000 responds only on opponent turn and only when no mana-zone card tapped, including mana-bird-paid summons and noncreature elements. Mandatory draw1 then optional creature deployment up to actual entrant current outer evolution cost or updated last-known cost. Spell Light5 draw2 then optional single creature<=3. Effective copied ability watches fields. Both seats;4 complete encrypted service paths and schema1/UID preservation. Scoped engine last-known entrant-cost update covers an under-evolution card when entire unit leaves before response.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2023-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2023-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.772,
+          "log": "tmp/duema-target-10000/focused-2023-first.log",
+          "reason": "Corrected only newly added fixtures: unsupported Snowfield replaced with actual supported NewWorld field; Brakkio belongs entrant owner and does not suppress opponent Verbena response; corrected guessed cost6 to actual DG6; final effect auto-resolves when only one remains; attack action identified by UID not absent cardId. Final LKI fixture initially used DeathHands7 above limit6, corrected to actual AbayoShabayo4. Runtime strengthened with native original-attacker true-LKI power tracking, effective copied entry watchers and scoped entrant-cost last-known updates. Final focused47, related, online6 and npm check pass. All protected older pending/full-suite interrupted remain untouched."
+        },
+        {
+          "name": "focused-2023-third",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2023-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.245,
+          "log": "tmp/duema-target-10000/focused-2023-third.log",
+          "reason": "Corrected only newly added fixtures: unsupported Snowfield replaced with actual supported NewWorld field; Brakkio belongs entrant owner and does not suppress opponent Verbena response; corrected guessed cost6 to actual DG6; final effect auto-resolves when only one remains; attack action identified by UID not absent cardId. Final LKI fixture initially used DeathHands7 above limit6, corrected to actual AbayoShabayo4. Runtime strengthened with native original-attacker true-LKI power tracking, effective copied entry watchers and scoped entrant-cost last-known updates. Final focused47, related, online6 and npm check pass. All protected older pending/full-suite interrupted remain untouched."
+        },
+        {
+          "name": "focused-2023-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2023-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.641,
+          "log": "tmp/duema-target-10000/focused-2023-final.log",
+          "reason": "Corrected only newly added fixtures: unsupported Snowfield replaced with actual supported NewWorld field; Brakkio belongs entrant owner and does not suppress opponent Verbena response; corrected guessed cost6 to actual DG6; final effect auto-resolves when only one remains; attack action identified by UID not absent cardId. Final LKI fixture initially used DeathHands7 above limit6, corrected to actual AbayoShabayo4. Runtime strengthened with native original-attacker true-LKI power tracking, effective copied entry watchers and scoped entrant-cost last-known updates. Final focused47, related, online6 and npm check pass. All protected older pending/full-suite interrupted remain untouched."
+        },
+        {
+          "name": "focused-2023-final-lki",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2023-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.956,
+          "log": "tmp/duema-target-10000/focused-2023-final-lki.log",
+          "reason": "Corrected only newly added fixtures: unsupported Snowfield replaced with actual supported NewWorld field; Brakkio belongs entrant owner and does not suppress opponent Verbena response; corrected guessed cost6 to actual DG6; final effect auto-resolves when only one remains; attack action identified by UID not absent cardId. Final LKI fixture initially used DeathHands7 above limit6, corrected to actual AbayoShabayo4. Runtime strengthened with native original-attacker true-LKI power tracking, effective copied entry watchers and scoped entrant-cost last-known updates. Final focused47, related, online6 and npm check pass. All protected older pending/full-suite interrupted remain untouched."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2022,
-    "nextPhase": 2023,
+    "lastVerifiedPhase": 2023,
+    "nextPhase": 2024,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp18-027",
-      "dmx15-006"
+      "dmex14-013",
+      "dmrp13-028"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -615600,11 +615822,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2022,
-      "baseline": "99c2100676da37aae2e10c0999028d8d9569169e",
-      "supportedNames": 10334,
-      "artifact": "tools/target10000-registration-checkpoint-2022.json",
-      "checkedAt": "2026-11-29T01:22:13.123Z"
+      "phase": 2023,
+      "baseline": "219709a2cc82377d8417b73b956ed5b9b716c70c",
+      "supportedNames": 10336,
+      "artifact": "tools/target10000-registration-checkpoint-2023.json",
+      "checkedAt": "2026-11-29T01:39:03.197Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -618723,8 +618945,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10334,
-      "remaining": 521,
+      "currentNames": 10336,
+      "remaining": 519,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -618732,15 +618954,15 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "99c2100676da37aae2e10c0999028d8d9569169e",
-      "lastVerifiedCommit": "99c2100676da37aae2e10c0999028d8d9569169e",
+      "lastVerifiedCodeCommit": "219709a2cc82377d8417b73b956ed5b9b716c70c",
+      "lastVerifiedCommit": "219709a2cc82377d8417b73b956ed5b9b716c70c",
       "nextCandidates": [
-        "dmrp18-027",
-        "dmx15-006"
+        "dmex14-013",
+        "dmrp13-028"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2022,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2022.json"
+      "lastPhase": 2023,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2023.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -643621,6 +643843,47 @@
           }
         ],
         "completedManifest": "tools/support-phase-2022.json"
+      },
+      {
+        "phase": 2023,
+        "research": "tmp/duema-target-10000/research-batch2023.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmrp18-027",
+          "dm24bd5-008"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmrp18-027",
+            "searchSha256": "2ba808d61c02878e773b7e0804a7cb93b69961e2323c6819f271a8c9611b0e50",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dmrp18-027",
+              "dm24bd6-040"
+            ],
+            "exactPrints": [
+              "dmrp18-027",
+              "dm24bd6-040"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm24bd5-008",
+            "searchSha256": "f4cdeeacba65c7366acb48e1053cd079417cba2ca261122d833d984ab8f91c40",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm24bd5-008"
+            ],
+            "exactPrints": [
+              "dm24bd5-008"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2023.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -644007,8 +644270,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10334,
-      "remaining": 521,
+      "currentNames": 10336,
+      "remaining": 519,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -644016,15 +644279,15 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "99c2100676da37aae2e10c0999028d8d9569169e",
-      "lastVerifiedCommit": "99c2100676da37aae2e10c0999028d8d9569169e",
+      "lastVerifiedCodeCommit": "219709a2cc82377d8417b73b956ed5b9b716c70c",
+      "lastVerifiedCommit": "219709a2cc82377d8417b73b956ed5b9b716c70c",
       "nextCandidates": [
-        "dmrp18-027",
-        "dmx15-006"
+        "dmex14-013",
+        "dmrp13-028"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2022,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2022.json"
+      "lastPhase": 2023,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2023.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -695931,10 +696194,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2022,
+    "phase": 2023,
     "threshold": 10855,
-    "supportedNames": 10334,
-    "pendingNames": 1515,
+    "supportedNames": 10336,
+    "pendingNames": 1513,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -695943,7 +696206,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2022.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2023.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
