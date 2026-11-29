@@ -3,14 +3,14 @@ export function strikeBackVariants2097(s,p,x,api){
  const original=api.card(x),granted=!!original.spellFace&&api.creatures(s,p).some(y=>
   !y.sealed&&!y.faceDown&&api.effective(y,s).g2097TwinStrikeBack);
  return api.faces(original).flatMap((c,face)=>{
-  const rules=[...(c.strikeBack?[{race:c.strikeBackRace,races:c.strikeBackRaces,
+  const rules=[...(c.strikeBack?[{race:c.strikeBackRace,races:c.strikeBackRaces,multi:!!c.strikeBackMulti,
    colors:c.strikeBackColors||[c.strikeBackColor||'闇']}]:[]),...(granted?[{twin:true}]:[])];
   return rules.length&&api.canCast(s,p,c)?[{c,face,rules}]:[];
  });
 }
 export function strikeBackPayment2097(y,variant,api){
  const c=api.card(y);
- return variant.rules.some(r=>r.twin?!!c.spellFace:api.faces(c).some(f=>
+ return variant.rules.some(r=>r.twin?!!c.spellFace:r.multi?new Set(api.faces(c).flatMap(api.colors)).size>1:api.faces(c).some(f=>
   r.race||r.races?.length?(r.races||[r.race]).some(name=>String(f.race).includes(name)):
    api.colors(f).some(color=>r.colors.includes(color))));
 }

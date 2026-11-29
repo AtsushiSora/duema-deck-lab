@@ -1,4 +1,4 @@
-import {strikeBackVariants2097,strikeBackPayment2097} from './strikeback2097-rules.js?v=0.722.2';
+import {strikeBackVariants2097,strikeBackPayment2097} from './strikeback2097-rules.js?v=0.722.3';
 import {forceAttackTargets} from './forced-attack-targets.js?v=0.722.7';
 import {policyRemove,policyTake,policyLook} from './champion-zone-policy.js';
 // No.13: grave summons, delayed returns, private Mekraid and borrowed entry abilities.

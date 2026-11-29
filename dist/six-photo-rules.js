@@ -4,11 +4,11 @@ import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablishe
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.5';
-import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.32';
+import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.33';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.1';
 import {policyLook,policyTake} from './champion-zone-policy.js';
 import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.119.0';
-import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.10';
+import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.11';
 import {afterEntry} from './entry-followup.js?v=0.722.3';
 import {hasKnightMagic} from './utility-knight-rules.js?v=0.124.0';
 // Six photographed deck lists: serializable effects, physical cards and explicit choices.
@@ -2860,6 +2860,7 @@ export function createSixPhotoRules(api){
    const rows=t.refs.flatMap(r=>{const x=r.owner===p&&s.players[p].deck.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);return x?[{uid:x.uid,label:card(x).name,cardId:x.cardId}]:[];});
    if(rows.length>1)put(s,task('g78_BottomOrder',p,t.source,{rows,ordered:[],newCards:true}));
   }break;
+ case'g34_DynamoWindow2135':api.openDynamoWindow2135(s);break;
  case'g34_NamedStay2133':
   (s.extLimits??=[]).push({kind:'g2133NamedStay',player:t.p,name:t.name,source:t.source,spellCost:cost(card(t.source)),expires:'start',who:t.p});break;
  case'g34_JoeReveal2133':{
@@ -13526,6 +13527,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  mugenTapped415(s,p,x){const c=effective(x,s);if(!x.sealed&&c.g415MugenTapped)queue(s,p,x,c.g415MugenTapped);},
  tapped(s,p,x){
+  if(!x.sealed&&!x.faceDown&&api.isCreature(s,x))for(const defs of effective(x,s).g2135TappedAbilities||[])queue(s,p,x,defs);
   if(!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&s.players[p].battle.includes(x)&&(api.isEvolution(x)||race(effective(x,s),'アビス'))){const history=s.g1862EvoAbyssTapTurns??=[null,null],first=history[p]!==s.turn;history[p]=s.turn;if(first)for(const source of s.players[p].battle)if(!source.sealed&&!source.faceDown&&effective(source,s).g1862FirstEvoAbyssUntap)send(s,p,source,'Untap',{g904Refs:api.allLayers(x).map(key)});}
   if(!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&s.players[p].battle.includes(x)){
    for(const limit of s.extLimits||[])if(limit.kind==='g1597TapDraw'&&limit.player===p&&!api.spellIgnored(s,{type:'spell',cost:limit.spellCost,spellSource:limit.spellSource}))

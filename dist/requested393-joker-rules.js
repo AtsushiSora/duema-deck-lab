@@ -4,8 +4,13 @@ const characterKeys=new Set(['id','name','type','cost','printedCost','power','ma
 export function wdDefinition393(x,base){return base?.g393JWDFaces&&typeof x!=='string'?{...base,...base.g393JWDFaces[x.g393JWDBack?1:0],id:base.id,g393JWDFaces:base.g393JWDFaces}:base;}
 export function copiedDefinition393(x,base,lookup){
  if(!x?.g393JCopies?.length)return base;let out={...base},maxCount=base.g393JMaxG?1:0,sigmaCount=base.g393JSigma?1:0;
- for(const row of x.g393JCopies){const copied=lookup(row.cardId);if(!copied)continue;for(const[k,v]of Object.entries(copied)){
+ for(const row of x.g393JCopies){const copied=row.g2135Definition||lookup(row.cardId);if(!copied)continue;for(const[k,v]of Object.entries(copied)){
   if(characterKeys.has(k)||k==='effect')continue;
+  if(row.g2135Definition&&k==='slayer'){if(v){out.g208SlayerCount=(out.slayer?(out.g208SlayerCount||1):0)+(copied.g208SlayerCount||1);out.slayer=true;}continue;}
+  if(row.g2135Definition&&k==='g208SlayerCount')continue;
+  if(row.g2135Definition&&k==='g166Hunting'){if(v){out.g2135HuntingCount=(out.g166Hunting?(out.g2135HuntingCount||1):0)+(copied.g2135HuntingCount||1);out.g166Hunting=true;}continue;}
+  if(row.g2135Definition&&k==='g2135HuntingCount')continue;
+
   if(k==='g393JMaxG'){if(v)maxCount++;out[k]=!!v||out[k];}
   else if(k==='g393JSigma'){if(v)sigmaCount++;out[k]=!!v||out[k];}
   else if(k==='breaker')out.breaker=out.breaker==='∞'||v==='∞'?'∞':Math.max(out.breaker||1,v);
