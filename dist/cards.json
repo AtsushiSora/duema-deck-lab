@@ -341325,17 +341325,136 @@
       },
       "supportBatch": "phase-2071",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-S07",
+      "name": "炎怒の夜 アゲブロム",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "デーモン・コマンド/超化獣",
+      "text": "スピードアタッカー\n各ターン、はじめてこのクリーチャーが攻撃する時、アンタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。\n【ハイパーモード】\nスピードアタッカー\n各ターン、はじめてこのクリーチャーが攻撃する時、アンタップする。\nハイパー化：自分の他のクリーチャーを１体タップする。\nW・ブレイカー\n自分がゲームに負ける時、かわりにこのクリーチャーを破壊する。\nこのクリーチャーが破壊された時、このターン、自分はゲームに負けない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-S07",
+      "limit": 4,
+      "speedAttacker": true,
+      "g2072FirstAttackUntap": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 11000,
+        "breaker": 2,
+        "g1681LossDestroy": true,
+        "g172Death": [
+          {
+            "op": "Lock",
+            "g746Self": true,
+            "g1740UntilEnd": true,
+            "limit": {
+              "kind": "g34NoLose"
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2072",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23bd6-004",
+      "name": "クック・ポロッチ＆ドラッケン / スクランブル・チャージャー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ファイアー・バード炎",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\n各ターンに一度、このクリーチャーが相手のシールドをブレイクした時、他の各相手のシールドを１つずつブレイクする。\n【呪文面】\nこのターン、次に自分が召喚するクリーチャーのコストを１少なくする。ただし、コストは０以下にはならない。そのクリーチャーが出た時、このターン、そのクリーチャーに「スピードアタッカー」を与える。\nチャージャー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd6-004",
+      "limit": 4,
+      "speedAttacker": true,
+      "spellFace": {
+        "name": "スクランブル・チャージャー",
+        "type": "spell",
+        "cost": 3,
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "race": "",
+        "normalCharger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "NextReduction456",
+            "type": "creature",
+            "amount": 1,
+            "g1305Speed": true,
+            "g2072SpellEffect": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2072",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp08-068",
+      "name": "ソー☆ジェ/ジェミニ・バインド",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ムートピア/ムーゲッツ",
+      "text": "自分の「無月の門」能力を使った時、このクリーチャーを自分の手札または墓地からバトルゾーンにタップして出してもよい。\nスマッシュ・バースト（このクリーチャーが攻撃する時、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい）\n【呪文面】\n相手のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-068",
+      "limit": 4,
+      "g4Tin": {
+        "origins": [
+          "hand",
+          "grave"
+        ]
+      },
+      "smashBurst": true,
+      "spellFace": {
+        "name": "ジェミニ・バインド",
+        "type": "spell",
+        "cost": 1,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "g190Freeze": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2072",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2071,
-    "checkedAt": "2026-11-29T09:47:56.655Z",
-    "baseCount": 10427,
-    "newEffectCards": 4,
+    "phase": 2072,
+    "checkedAt": "2026-11-29T09:58:27.273Z",
+    "baseCount": 10431,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10431,
+    "totalCount": 10434,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/44823/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -375050,6 +375169,20 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/35930/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35936/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35940/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2071,
+        "checkedAt": "2026-11-29T09:47:56.655Z",
+        "baseCount": 10427,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10431,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

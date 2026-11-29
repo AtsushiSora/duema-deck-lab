@@ -187,7 +187,7 @@ export function createSixPhotoRules(api){
  function recordUntap472(s,p,x){if(x.sealed||!api.isCreature(s,x)||!s.players[p].battle.includes(x))return;const refs=api.allLayers(x).map(key),h=s.g472Untapped?.turn===s.turn?s.g472Untapped:(s.g472Untapped={turn:s.turn,groups:[]}),seen=h.groups.filter(xs=>xs.some(k=>refs.includes(k)));if(seen.length){for(const xs of seen)for(const k of refs)if(!xs.includes(k))xs.push(k);}else h.groups.push(refs);}
  // These resolved reductions expire on the next matching use, including free uses.
  function reductionMatches456(c,r){const f=r.filter||{};return !c.crossing&&(!r.type||c.type===r.type)&&(!f.race||race(c,f.race))&&(!f.color||colors(c).includes(f.color))&&(!f.g756Colorless||colors(c).length===0)&&(f.minPower===undefined||c.power==='∞'||Number(c.power)>=f.minPower);}
- const reductionActive2024=(s,r)=>!r.g2024Duelist||!api.spellIgnored(s,{type:'spell',cost:cost(card(r.source)),spellSource:r.source});
+ const reductionActive2024=(s,r)=>r.g2072SpellEffect?!api.spellIgnored(s,{type:'spell',cost:cost(faces(card(r.source)).find(c=>c.type==='spell')||card(r.source)),spellSource:r.source}):!r.g2024Duelist||!api.spellIgnored(s,{type:'spell',cost:cost(card(r.source)),spellSource:r.source});
  const reductions456=(s,p,c)=>(s.extLimits||[]).filter(r=>r.kind==='g456NextReduction'&&r.player===p&&r.turn===s.turn&&reductionActive2024(s,r)&&reductionMatches456(c,r));
  function reductionRange456(s,p,c){
   let min=0,max=0,zero=0;
@@ -3207,7 +3207,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_EachPlayer459':eachPlayer459(s,t);break;
- case'g34_NextReduction456':(s.extLimits??=[]).push({kind:'g456NextReduction',player:t.p,turn:s.turn,type:t.type,amount:t.amount,optional:!!t.optional,filter:t.filter||{},source:t.source,expires:'end',who:s.active,...(t.g1113ZeroFloor?{g1113ZeroFloor:true}:{}),...(t.g1305Speed?{g1305Speed:true}:{}),...(t.g2024Duelist?{g2024Duelist:true}:{})});break;
+ case'g34_NextReduction456':(s.extLimits??=[]).push({kind:'g456NextReduction',player:t.p,turn:s.turn,type:t.type,amount:t.amount,optional:!!t.optional,filter:t.filter||{},source:t.source,expires:'end',who:s.active,...(t.g1113ZeroFloor?{g1113ZeroFloor:true}:{}),...(t.g1305Speed?{g1305Speed:true}:{}),...(t.g2024Duelist?{g2024Duelist:true}:{}),...(t.g2072SpellEffect?{g2072SpellEffect:true}:{})});break;
  case'g34_SpaceCharge454':{
   if(t.rules.length===1&&t.rules[0].g792Once){start(s,t,t.rules[0].defs);break;}
   const choices=[];for(let mask=1;mask<2**t.rules.length;mask++){const selected=t.rules.flatMap((r,i)=>mask&(2**i)?[i]:[]);choices.push(opt(selected.map(i=>t.rules[i].color).join('・')+'の効果を使う',selected,selected.reduce((v,i)=>v+spaceScore455(s,t,t.rules[i].defs),0)));}choice(s,t,'スペース・チャージ：使う効果を選ぶ（記載順に解決）',[...choices,skip()]);break;}
