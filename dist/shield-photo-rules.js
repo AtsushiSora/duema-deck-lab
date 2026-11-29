@@ -14,7 +14,7 @@ export function createShieldPhotoRules(api){
  const namedCastle1971=(s,p,c)=>activeUp(s,p).map(x=>card(x).g1971NamedCastle).filter(r=>r&&[c.name,...(c.additionalNames||[])].some(n=>String(n).includes(r.nameIncludes)));
  const shieldGoCount=(s,p)=>activeUp(s,p).filter(x=>card(x).shieldGo).length;
  const on=(s,p,x,op,more={})=>api.enqueue(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:task('g33_'+op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
- const shieldEffect=(p,x,defs)=>({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{defs})});
+ const shieldEffect=(p,x,defs)=>({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{defs:defs.map(d=>d.g2134OtherShield?{...d,g2134ShieldUid:x.uid}:d)})});
  const crestEffect=(p,x,defs)=>({player:p,uid:x.uid,source:x.cardId,effect:'extended',
   task:task('g33_Crest1030',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0,defs})});
  const activeCrest=(s,c)=>!api.spellIgnored(s,c);

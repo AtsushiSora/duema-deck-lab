@@ -1667,6 +1667,7 @@ export function createSixPhotoRules(api){
  function peekRows585(s,t){
   const owners=t.who==='both'?[t.p,1-t.p]:[t.who==='self'?t.p:1-t.p];
   return owners.flatMap(p=>s.players[p].shields.flatMap((root,i)=>{
+   if(t.g2134OtherShield&&api.shieldCards(root).some(x=>x.uid===t.g2134ShieldUid))return [];
    const group=api.shieldCards(root).filter(x=>{
     if(t.g1166RevealShield||t.g1262GroupSwap)return !x.faceUp||card(x).type!=='castle'||card(x).gCastle;
     return !t.g962ShieldContents||!x.faceUp||!card(x).gCastle;
@@ -12708,7 +12709,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if((s.extLimits||[]).some(l=>l.kind==='g2008AllShieldTriggers'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
   if(c.type==='creature'&&(c.evolution||c.neoEvolution)&&s.players[p].battle.some(y=>
    !y.sealed&&!y.faceDown&&!s.g20LeavingUids?.includes(y.uid)&&api.isCreature(s,y)&&effective(y,s).g1949EvoShieldTrigger))return true;
-  if(s.players[p].battle.some(y=>{if(y.sealed||y.faceDown||s.g20LeavingUids?.includes(y.uid)||!api.isCreature(s,y))return false;const rules=[effective(y,s).g1557ShieldTrigger,...(!api.ignored(s,y)?(y.godLinks||[]).map(part=>card({...part,godLinks:[]}).g1557ShieldTrigger):[])];return rules.some(r=>{if(!r)return false;const subject=r.g2056WholeCard?card(x):c;return (!r.condition||ownCondition(s,p,r.condition,y.uid))&&(!r.creature||subject.type==='creature')&&(!r.types||r.types.includes(subject.type))&&(!r.blocker||subject.blocker)&&(!r.civs||r.civs.some(color=>colors(subject).includes(color)))&&(!r.nameIncludes||String(subject.name).includes(r.nameIncludes))&&(!r.race||race(subject,r.race))&&(r.min===undefined||cost(subject)>=r.min)&&(r.max===undefined||cost(subject)<=r.max);});}))return true;
+  if(s.players[p].battle.some(y=>{if(y.sealed||y.faceDown||s.g20LeavingUids?.includes(y.uid)||!api.isCreature(s,y))return false;const rules=[effective(y,s).g1557ShieldTrigger,...(!api.ignored(s,y)?(y.godLinks||[]).map(part=>card({...part,godLinks:[]}).g1557ShieldTrigger):[])];return rules.some(r=>{if(!r)return false;const subject=r.g2056WholeCard?card(x):c;return (!r.faceUp||x.faceUp)&&(!r.condition||ownCondition(s,p,r.condition,y.uid))&&(!r.creature||subject.type==='creature')&&(!r.types||r.types.includes(subject.type))&&(!r.blocker||subject.blocker)&&(!r.civs||r.civs.some(color=>colors(subject).includes(color)))&&(!r.nameIncludes||String(subject.name).includes(r.nameIncludes))&&(!r.race||race(subject,r.race))&&(r.min===undefined||cost(subject)>=r.min)&&(r.max===undefined||cost(subject)<=r.max);});}))return true;
   if(colors(c).includes('光')&&(s.extLimits||[]).some(l=>l.kind==='g1538LightShieldTriggers'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
   if(c.type==='creature'&&colors(c).includes('光')&&s.players[p].battle.some(y=>{
    if(y.sealed||y.faceDown||!card(y).g1266LightCreatureShieldTrigger||s.g20LeavingUids?.includes(y.uid))return false;
