@@ -337285,21 +337285,132 @@
       ],
       "supportBatch": "phase-2016",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm14-014",
+      "name": "巡霊者メスタポ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 1000,
+      "race": "コスモ・ウォーカー",
+      "text": "誰も山札を見ることはできない。\nこのクリーチャーが破壊される時、墓地に置くかわりに自分の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm14-014",
+      "limit": 4,
+      "g2017NoLibraryLook": true,
+      "g390DestroyToHand": {
+        "self": true,
+        "onlySelf": true,
+        "toOwner": true
+      },
+      "supportBatch": "phase-2017",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-026",
+      "name": "MAX鬼無双",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "自分のクリーチャー１体またはタマシードを１枚破壊する。その後、その破壊したカードよりコストが１大きい、クリーチャー１体またはタマシードを１枚、自分の墓地から出す。こうして出したカードがクリーチャーなら、このターン「スピードアタッカー」を与え、タマシードならカードを１枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-026",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SacrificeAlly413",
+          "mandatory": true,
+          "g1894CreatureOrSeed": true,
+          "g1839CostPlusOne": true,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "optional": false,
+              "filter": {
+                "creatureOrSeed": true
+              },
+              "g2017Max": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2017",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex3-016",
+      "name": "ローゼス・イノベーション",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー\n相手のクリーチャーを２体まで選び、持ち主の手札に戻す。\n水晶武装４：自分のマナゾーンに裏向きのカードが４枚以上あれば、自分の手札からコスト５以下の呪文を３枚まで捨てる。それらの呪文を自分の墓地からコストを支払わずに唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex3-016",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "to": "hand",
+          "toOwnerHand": true,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "spell": true
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g286FaceDownMana": 4
+          },
+          "defs": [
+            {
+              "op": "Rose2017"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2017",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2016,
-    "checkedAt": "2026-11-29T00:20:17.344Z",
-    "baseCount": 10318,
-    "newEffectCards": 2,
+    "phase": 2017,
+    "checkedAt": "2026-11-29T00:29:04.114Z",
+    "baseCount": 10320,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10320,
+    "totalCount": 10323,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41564/",
-      "https://dm.takaratomy.co.jp/rule/qa/41428/",
-      "https://dm.takaratomy.co.jp/rule/qa/31615/",
-      "https://dm.takaratomy.co.jp/rule/qa/34397/"
+      "https://dm.takaratomy.co.jp/rule/qa/33394/",
+      "https://dm.takaratomy.co.jp/rule/qa/44606/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -370127,6 +370238,24 @@
         "totalCount": 10318,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2016,
+        "checkedAt": "2026-11-29T00:20:17.344Z",
+        "baseCount": 10318,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10320,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41564/",
+          "https://dm.takaratomy.co.jp/rule/qa/41428/",
+          "https://dm.takaratomy.co.jp/rule/qa/31615/",
+          "https://dm.takaratomy.co.jp/rule/qa/34397/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

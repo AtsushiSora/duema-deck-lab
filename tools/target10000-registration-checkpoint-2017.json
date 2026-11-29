@@ -1,0 +1,206 @@
+{
+  "phase": 2017,
+  "checkedAt": "2026-11-29T00:34:23.715Z",
+  "baseline": "6fec798f77ff3df01807f392be1c6a5179090066",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10320,
+  "currentNames": 10323,
+  "remainingNames": 532,
+  "added": [
+    {
+      "id": "dm14-014",
+      "name": "巡霊者メスタポ"
+    },
+    {
+      "id": "dmrp21-026",
+      "name": "MAX鬼無双"
+    },
+    {
+      "id": "dm23ex3-016",
+      "name": "ローゼス・イノベーション"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2017,
+    "baseline": "6fec798f77ff3df01807f392be1c6a5179090066",
+    "originalDefinitionsUnchanged": 10320,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10323,
+    "uniqueIds": 10323,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10320,
+    "existingImageReferenceRowsUnchanged": 13180,
+    "officialPrintsReviewed": 4,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2017": {
+      "name": "official-2017-final-linked-ruling",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2017.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.424,
+      "log": "tmp/duema-target-10000/official-2017-final-linked-ruling.log",
+      "passed": 0,
+      "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+    },
+    "focused-2017-final": {
+      "name": "focused-2017-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2017-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.421,
+      "log": "tmp/duema-target-10000/focused-2017-final.log",
+      "passed": 65,
+      "logSha256": "00d8b0ee7aa5b3640bf404f35c2d8d5383fac2e64948a0091251881c05e4d0a1"
+    },
+    "related-2017": {
+      "name": "related-2017",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2017.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 12.283,
+      "log": "tmp/duema-target-10000/related-2017.log",
+      "passed": 447,
+      "logSha256": "92cfc3234c138625fc81af87585b64f43fa092e6b5018966868736c8f7611741"
+    },
+    "check-2017": {
+      "name": "check-2017",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.532,
+      "log": "tmp/duema-target-10000/check-2017.log",
+      "passed": 0,
+      "logSha256": "d96a1fb68812614e0bb4216dae990259d03f56442d13ff3c7dfc95f4ee867f53"
+    },
+    "audit-2017": {
+      "name": "audit-2017",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.007,
+      "log": "tmp/duema-target-10000/audit-2017.log",
+      "passed": 0,
+      "logSha256": "341fa7996503a31827660e48a615acedc28730175b105ef30aadb1eef50e65fe"
+    },
+    "invariants-2017": {
+      "name": "invariants-2017",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2017"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.057,
+      "log": "tmp/duema-target-10000/invariants-2017.log",
+      "passed": 0,
+      "logSha256": "581ea402c8f9bb4aa1047286db74a4c6567c3fb0c2365c97e2b687854aef7928"
+    },
+    "related-online-2017": {
+      "name": "related-online-2017",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.946,
+      "log": "tmp/duema-target-10000/related-online-2017.log",
+      "passed": 6,
+      "logSha256": "5889aa751236e1de941e89b2f8753b1fc25fefe4ba157f1bb08d3983ef46b25e"
+    }
+  },
+  "totalTestsPassed": 518,
+  "manifest": "tools/support-phase-2017.json",
+  "supported": 10323,
+  "pending": 1526,
+  "engineVersion": "0.602.541",
+  "held": [
+    {
+      "id": "dmex18-049",
+      "name": "大雪原だョ！全員集合！",
+      "reason": "Official full text and QA40853 researched; sole image not visually reviewed. Need distinguish numeric0 printed mana from mana-number-absent forbidden core and correctly combine all mana-number continuous effects before full support. No implementation/count.",
+      "imageReviewed": false
+    },
+    {
+      "id": "dmr11-001",
+      "name": "神聖鬼 デトロイト・テクノ",
+      "reason": "Official full text,2 prints and QA44588 researched; images not yet reviewed. Requires per-card optional colorless mana1/2 choice through manual/automatic payment and interactions with exact-payment mechanics; fixed unconditional2 would be partial. No implementation/count.",
+      "imageReviewed": false
+    }
+  ],
+  "nextCandidates": [
+    "dmrp14-008",
+    "dmrp12-043",
+    "dmrp04s-050"
+  ],
+  "verificationScope": "Three complete cards, all4 exact print images reviewed. Mestapo globally prevents private library looks for both players while live, retains ordinary draw/public reveal, and mandatory self-destruction replacement returns only itself to owner hand. Actual Magibomber cannot use known/unseen library top under lock, including actual Gokiin placing known cost3 top. MAX uses native mandatory own creature/tamaseed sacrifice and current-cost+1 grave deployment, native evolution and entry prevention; actual creature receives end-of-turn speed, actual tamaseed draws1 before its queued entry triggers. Rose real STrigger and optional0..2 enemy creature bounce then crystal4 checks facedown mana, preselects0..3 physical hand cards with any <=5 spell face, finishes whole discard batch before choosing casts; exact UID+grave serial excludes old copies/reentered visits. Native Execute allows any legal spell face after discard, each physical card at most once, optional remaining casts, ignores selected creature face and no longer applies original <=5 cap. Actual Prayer3/CrystalDoom11, actual Genmu, both seats, direct schema1 restore and6 encrypted full service plays. Original IDs/definitions/schema preserved.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2017-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2017-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.392,
+      "log": "tmp/duema-target-10000/focused-2017-first.log",
+      "reason": "Initial fixture used cost2 KibaSen as cost3 grave target; replaced with actual cost3 OUTBreak NEO. Single eligible Rose hand spell auto-confirms before casting, so removed extra null that incorrectly declined native cast. Genmu negative control now explicitly declines initial optional bounce. Gokiin deck endpoint uses native deckTop value. All65 focused,447 related,6 online and check pass; official linked QA33395 verified separately after evidence expansion. Prior unverified items and full-suite interrupted retained."
+    },
+    {
+      "name": "focused-2017-expanded",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2017-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.649,
+      "log": "tmp/duema-target-10000/focused-2017-expanded.log",
+      "reason": "Initial fixture used cost2 KibaSen as cost3 grave target; replaced with actual cost3 OUTBreak NEO. Single eligible Rose hand spell auto-confirms before casting, so removed extra null that incorrectly declined native cast. Genmu negative control now explicitly declines initial optional bounce. Gokiin deck endpoint uses native deckTop value. All65 focused,447 related,6 online and check pass; official linked QA33395 verified separately after evidence expansion. Prior unverified items and full-suite interrupted retained."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
+}
