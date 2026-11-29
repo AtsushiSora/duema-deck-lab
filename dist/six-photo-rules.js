@@ -1306,6 +1306,20 @@ export function createSixPhotoRules(api){
     api.isCreature(s,y)&&!api.ignored(s,y));
  }
  function battleSafe466(s,x,y,opponentPower){const c=effective(x,s);return !!c.g34BattleSafe||!!(c.g1697FireBattleSafe&&y&&colors(effective(y,s)).includes('火'))||!!(c.g1879BattleSafeColor&&y&&colors(effective(y,s)).includes(c.g1879BattleSafeColor))||hooks.destroySafe409(s,x)||!!(c.g466BattleSafe&&y&&opponentPower<=c.g466BattleSafe.maxOpponentPower)||!!(y&&effective(y,s).g466ProtectOpponent)||battleAuras466(s,x).some(r=>r.protect);}
+ function protegereSubject2114(s,p,ref){
+  return creatures(s,p).find(y=>!y.sealed&&!y.faceDown&&api.allLayers(y).some(z=>key(z)===key(ref)));
+ }
+ function protegereReady2114(s,t){
+  const x=s.players[t.p].hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial),host=protegereSubject2114(s,t.p,t.subject);
+  return x&&host&&card(x).g2114Protegere&&!api.handAbilityIgnored(s,x)&&api.canMoveZone(s,t.p,'hand')&&
+   api.canEnter(s,t.p,card(x),{origin:'hand',execution:false})&&
+   api.evolutionBases(s,t.p,card(x)).some(y=>y.uid===host.uid)?{x,host}:null;
+ }
+ function watchProtegere2114(s,p,base){
+  if(base.sealed||base.faceDown||!api.isCreature(s,base)||!colors(effective(base,s)).includes('光'))return;
+  for(const x of s.players[p].hand)if(card(x).g2114Protegere&&!api.handAbilityIgnored(s,x))
+   send(s,p,x,'Protegere2114',{serial:x.zoneSerial||0,subject:{uid:base.uid,incarnation:base.incarnation||0}});
+ }
  const reserved=own=>new Set(Object.entries(own).filter(([k,v])=>Array.isArray(v)&&/Protected$|Reveals$/.test(k)).flatMap(([,v])=>v));
  function look(s,t,owner=t.p){
   if(!t.g1826PublicReveal&&api.deckLocked(s,t.p))return [];
@@ -3321,6 +3335,9 @@ export function createSixPhotoRules(api){
   if(t.attempted===10&&api.canAddTurn(s,t.p)){queueExtraTurn(s,t.p,{source:t.source});api.log(s,t.p,'extraTurn','このターンの後、もう一度自分のターンを行う',{cardId:t.source});}
   break;
  case'g34_OpponentExtra1746':{const opponent=1-t.p;if(api.canAddTurn(s,opponent)){queueExtraTurn(s,opponent,{source:t.source});api.log(s,opponent,'extraTurn','正体不明の効果で相手が追加ターンを得る',{cardId:t.source});}break;}
+ case'g34_Protegere2114':
+  if(protegereReady2114(s,t))choice(s,t,'プロテジェレをこのクリーチャーの上に置く？',[opt('手札から重ねる',true,25,t.source),skip()]);
+  break;
  case'g34_MiradaSF2112':{
   if(s.finalUsed?.[t.p])break;
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
@@ -10977,6 +10994,11 @@ export function createSixPhotoRules(api){
   if(y)start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,filter:{creature:true,race:'ジョーカーズ',g2043CreatureNames:battleNames676(s,y)}}]);
   break;
  }
+ case'g34_Protegere2114':{
+  const ready=v&&protegereReady2114(s,t);
+  if(ready){remove(own.hand,ready.x.uid);clear(ready.x,'battle');enter(s,t.p,ready.x,ready.host.uid,{origin:'hand',execution:false,g31Force:true});}
+  break;
+ }
  case'g34_LookPick':if(v)put(s,{...t,chosen:[...(t.chosen||[]),v]});else put(s,{...t,stages:t.stages.map((q,i)=>i===t.stage?{...q,n:(t.chosen||[]).length}:q)});break;
  case'g34_GuardOrder834':
  case'g34_Order':put(s,{...t,ids:t.ids.filter(uid=>uid!==v),ordered:[...(t.ordered||[]),v]});break;
@@ -11947,6 +11969,7 @@ export function createSixPhotoRules(api){
   return !!triggered;
  },
  block(s,p,x){
+  watchProtegere2114(s,p,x);
   const blocker=effective(x,s),defs=blocker.g178Block;
   const owner=1-p,a=s.players[owner].battle.find(y=>y.uid===s.attack?.attacker);
   const triggers=defs?.flatMap(d=>{
@@ -13154,6 +13177,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  const defender=s.attack?.target!=='player'&&s.players[1-p].battle.find(y=>y.uid===s.attack?.target);if(defender){
   if(s.g2013Attacked?.turn!==s.turn)s.g2013Attacked={turn:s.turn,refs:[]};
   s.g2013Attacked.refs=[...new Set([...s.g2013Attacked.refs,...api.allLayers(defender).map(key)])];
+  watchProtegere2114(s,1-p,defender);
   const defs=effective(defender,s).g447Attacked;
   if(defs)queue(s,1-p,defender,defs);
   const ref={uid:defender.uid,incarnation:defender.incarnation||0};
