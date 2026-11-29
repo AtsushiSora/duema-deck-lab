@@ -774,6 +774,7 @@ export function createSixPhotoRules(api){
    d.op==='DiscardPower1282'?{...d,power:card(y).power==='∞'?'-infinity':-card(y).power}:d);
  }
  function discardScore248(s,t,y){const own=s.players[t.p],enemy=creatures(s,1-t.p).filter(x=>!x.sealed),d=t.defs[0];
+  if(d.op==='AttackPaid2129')return 80-Math.min(50,cost(card(y)));
   if(d.op==='DiscardPower1282'){
    const [effect]=discardDefs248(s,t,y),rows=targetOptions(s,t.p,enemy);
    if(!rows.length)return -100;
@@ -2477,6 +2478,7 @@ export function createSixPhotoRules(api){
   return options;
  }
  function modeScore(s,t,defs){const own=s.players[t.p],opp=s.players[1-t.p],deckCount=own.deck?.length??own.deckCount??0;let score=0,drainCount=0;for(const d of defs){
+  if(d.op==='AttackPaid2129'){score+=80;continue;}
   if(d.op==='BattleColors1630'){score+=modeScore(s,t,battleColorDefs1630(s,{...t,...d}));continue;}
   if(d.op==='HatchHunter841'){
    const x=own.grave.find(y=>y.uid===d.target&&(y.zoneSerial||0)===d.serial);
@@ -7807,6 +7809,22 @@ export function createSixPhotoRules(api){
   const n=t.refs.filter(ref=>arrivals.some(r=>r.p===1-t.p&&r.zone==='mana'&&r.uid===ref.uid&&r.serial===ref.serial)).length;
   if(n)start(s,t,[{op:'Select',origin:'mana',n,deploy:true,filter:{creature:true},g1991FutureEvolution:true,
    g2100OpponentChooser:true,title:'相手のマナから、バトルゾーンに出すクリーチャーを選ぶ'}]);break;
+ }
+ case'g34_AttackCost2129':{
+  const host=sourceHost474(s,t);if(!host||host.x.tapped)break;
+  const rule=effective(host.x,s),after={op:'AttackPaid2129',attack2129:t.attack2129};
+  if(rule.g2129AttackCost==='discard')
+   start(s,t,[{op:'DiscardFor248',n:1,g770DiscardAttempt:true,
+    title:'攻撃するために手札を1枚墓地へ置く（やめる場合はキャンセル）',defs:[after]}]);
+  else if(rule.g2129AttackCost==='sacrifice')
+   start(s,t,[{op:'SacrificeAlly413',other:true,defs:[after]}]);
+  break;
+ }
+ case'g34_AttackPaid2129':{
+  const host=sourceHost474(s,t),a=t.attack2129;
+  if(host&&!host.x.tapped&&(a.target==='player'||creatures(s,1-t.p).some(y=>y.uid===a.target)))
+   api.declareAttack2129(s,t.p,a);
+  break;
  }
  case'g34_FukkiTap2099':{
   const host=sourceHost474(s,t);if(!host||host.x.tapped)break;
@@ -14530,7 +14548,13 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
  };
  combined.snapshot=(s,leaving)=>({...hooks.snapshot(s,leaving),fifteen:fifteen.snapshot(s)});
  combined.leaving=(s,p,x,snapshot,to,destroy)=>{hooks.leaving(s,p,x,snapshot,to,destroy);fifteen.leaving(s,p,x,snapshot?.fifteen,to,destroy);};
- return{...combined,fifteen,turboReady756, hyperEntry781(s,p,x,source){
+ function attackCostAvailable2129(s,p,x,c){
+  if(c.g2129AttackCost==='discard')return s.players[p].hand.length>0;
+  if(c.g2129AttackCost==='sacrifice')return targetOptions(s,p,creatures(s,p).filter(y=>
+   !y.sealed&&!y.faceDown&&!api.allLayers(y).some(z=>z.uid===x.uid&&(z.incarnation||0)===(x.incarnation||0)))).length>0;
+  return true;
+ }
+ return{...combined,fifteen,attackCostAvailable2129,turboReady756, hyperEntry781(s,p,x,source){
   releaseHyper781(s,p,x);
   applyGrant(s,{p,source,spell:true,g521UntilStart:true,grant:{blocker:true}},x);
  }, deploymentGrant791(s,p,x,grant,source,fight){
