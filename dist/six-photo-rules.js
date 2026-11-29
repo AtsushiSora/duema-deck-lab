@@ -12808,6 +12808,10 @@ const grave=s.players[p].grave.flatMap(x=>{
   firstSummonOrSpell1247(s,1);
   qualifyingUse1224(s,p,c,null,owner);
   useBlockers524(s,p);consumeReduction456(s,p,c);noncreatureUse448(s,p,c,owner??p);countExecution(s,p,c);
+  if(inst&&origin==='hand'&&owner===p&&c.g2126Rensatsu)
+   send(s,p,inst,'Sequence',{defs:[{op:'DiscardFor248',n:2,g488DiscardFilter:{anyFaceColor:'闇'},g770DiscardAttempt:true,
+    title:'闇の手札を2枚捨てて同じ呪文を墓地から唱える？',
+    defs:[{op:'RecastFromGrave1245',target:inst.uid,serial:(inst.zoneSerial||0)+1,face}]}]});
   // Capture the cast before it resolves, and require its first physical grave arrival.
   if(inst&&origin==='hand'&&owner===p)for(const x of creatures(s,p)){
    if(x.sealed||!card(x).g1245HandSpellRecast&&!card(x).g1250RecastSacrifice)continue;
