@@ -1,0 +1,335 @@
+{
+  "phase": 2120,
+  "checkedAt": "2026-11-29T21:03:25.359Z",
+  "baseline": "9a9042deaec3b54eaa8e5e5786d28ea1e7fed725",
+  "baseCount": 10549,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/39675/"
+  ],
+  "cards": [
+    {
+      "id": "dmex03-011",
+      "name": "爆弾魔オーバスト",
+      "canonicalId": "dmex03-011",
+      "printId": "dmex03-011",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-011",
+      "faces": [
+        {
+          "name": "爆弾魔オーバスト",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "墓地進化：闇のクリーチャーを１体自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nG・ブレイカー（このクリーチャーは、相手のシールドをすべてブレイクし、その攻撃の後、自分のシールドをすべてブレイクする）\nこのクリーチャーが破壊された時、クリーチャーをすべて破壊する。",
+          "race": "マフィ・ギャング/スペシャルズ",
+          "powerText": "10000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "grave",
+          "conditions": [
+            {
+              "civilization": "闇"
+            }
+          ]
+        },
+        "gBreaker": true,
+        "g172Death": [
+          {
+            "op": "Sweep",
+            "both": true,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex03-011.jpg",
+      "imageSha256": "8e3ee7ed660c58b2cbce552997c0c5f3b695bcfcc6df189affe5f85987213211",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex03-011-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex03-011"
+        ],
+        "allSearchIds": [
+          "dmex03-011"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:03:25.359Z",
+        "sha256": "2b2913be83eae133336b000fd9a92ba94e24f26cad0850401d64d2fa67c4597b",
+        "facesMatched": true,
+        "imageSha256": "8e3ee7ed660c58b2cbce552997c0c5f3b695bcfcc6df189affe5f85987213211"
+      }
+    },
+    {
+      "id": "dmrp19-026",
+      "name": "斬皇接続 ガラムシッド",
+      "canonicalId": "dmrp19-026",
+      "printId": "dmrp19-026",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-026",
+      "faces": [
+        {
+          "name": "斬皇接続 ガラムシッド",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nこのクリーチャーが出た時または攻撃する時、自分のディスタスを１体破壊してもよい。そうしたら、ディスタスを１体、自分の墓地またはマナゾーンから出す。",
+          "race": "ディスペクター/ダークロード/オラクリオン",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "exLife": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SacrificeAlly413",
+            "filter": {
+              "creature": true,
+              "race": "ディスタス"
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "zones": [
+                  "grave",
+                  "mana"
+                ],
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "race": "ディスタス"
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "SacrificeAlly413",
+            "filter": {
+              "creature": true,
+              "race": "ディスタス"
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "zones": [
+                  "grave",
+                  "mana"
+                ],
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "race": "ディスタス"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp19-026.jpg",
+      "imageSha256": "25266f3b4ec2f227f0241ef50ae46edcd1661cad8c3b4fa45cfa1150f842aba9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp19-026-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp19-026"
+        ],
+        "allSearchIds": [
+          "dmrp19-026"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:03:25.359Z",
+        "sha256": "3aa90ce918e2a0be3ec074c2aa5353b259b51e2e8eba3c2a595c098516db919e",
+        "facesMatched": true,
+        "imageSha256": "25266f3b4ec2f227f0241ef50ae46edcd1661cad8c3b4fa45cfa1150f842aba9"
+      }
+    },
+    {
+      "id": "dm32-068",
+      "name": "式神セメタリアン",
+      "canonicalId": "dm32-068",
+      "printId": "dm32-068",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-068",
+      "faces": [
+        {
+          "name": "式神セメタリアン",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手の、コスト４以下の進化ではないクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。\nこのクリーチャーがバトルゾーンを離れた時、相手は自分自身のマナゾーンからコスト４以下のクリーチャーを１体選び、バトルゾーンに出してもよい。",
+          "race": "ワンダー・トリック",
+          "powerText": "1000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true,
+              "max": 4
+            }
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "OpponentMana2120"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm32-068.jpg",
+      "imageSha256": "8303d14ee25259cf3d59f374340b1b1578de083990c0663573108aa68bc9c90b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm32-068-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm32-068"
+        ],
+        "allSearchIds": [
+          "dm32-068"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:03:25.359Z",
+        "sha256": "efaebb988c1a33d655c4b9412f1bd9b01c6698b793ea5ce15e0dc1f07b1e3dd5",
+        "facesMatched": true,
+        "imageSha256": "8303d14ee25259cf3d59f374340b1b1578de083990c0663573108aa68bc9c90b"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39675/",
+      "sha256": "66f424de43c196487886397ef0ad0fddd227253456d7bdb67f6ce35aadf9b359",
+      "checkedAt": "2026-11-29T21:03:25.359Z",
+      "reproduced": true,
+      "tests": "tests/standard2120-effects.test.mjs",
+      "result": "Actual Death March dm32-054 and Tokoshie dmrp17-025 on both seats: grave evolution selects the dark grave creature underneath, while physical evolving creature enters from hand. Obust same condition also tested; underlying card never treated as independent creature entry.",
+      "reproduction": "Actual Death March dm32-054 and Tokoshie dmrp17-025 on both seats: grave evolution selects the dark grave creature underneath, while physical evolving creature enters from hand. Obust same condition also tested; underlying card never treated as independent creature entry."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmrp05-041",
+      "reason": "Full official text, sole image and metadata checked; not registered. Need correct count of other spells cast this turn, including cast versus copied-effect distinction, before full implementation."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T21:03:25.359Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmex03-011": 4,
+      "dmrp19-026": 4,
+      "dm32-068": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmex03-011",
+      "searchSha256": "245fa41874c1e2ca37031a4166ef4b0d4ac485cbb41de5137894fa6d7e06b5af",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmex03-011"
+      ],
+      "exactPrints": [
+        "dmex03-011"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmrp19-026",
+      "searchSha256": "0d8f31d4978aae60a2c95edc4246aee85294958ba091822a51fa26a4386c0aef",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmrp19-026"
+      ],
+      "exactPrints": [
+        "dmrp19-026"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm32-068",
+      "searchSha256": "2f8b84d5c1ffd30a275fe8720ab9c896318502cb236216dfa560a17ca296d422",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm32-068"
+      ],
+      "exactPrints": [
+        "dm32-068"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Three complete unique names, all three sole official print images visually reviewed. Native Obust grave evolution, all shields G-breaker and actual-death simultaneous creature destruction; native Garamcid EX-life, optional Distas destruction attempt then grave/mana Distas deployment on entry/attack; Semetarian optional non-evolution enemy cost4 owner-mana and every-zone leave opponent optional cost4 mana creature deployment including legal evolution. New task changes acting player while preserving original controller. Both seats, AES save/reload and encrypted room actor handoff verified. Original IDs/schema1/older pending retained, full suite interrupted and unknown. No push/Pages/Netlify.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/39675/",
+        "reproduction": "Actual Death March dm32-054 and Tokoshie dmrp17-025 on both seats: grave evolution selects the dark grave creature underneath, while physical evolving creature enters from hand. Obust same condition also tested; underlying card never treated as independent creature entry."
+      }
+    ],
+    "held": [
+      {
+        "id": "dmrp05-041",
+        "reason": "Full official text, sole image and metadata checked; not registered. Need correct count of other spells cast this turn, including cast versus copied-effect distinction, before full implementation."
+      }
+    ],
+    "nextCandidates": [
+      "dmrp05-041",
+      "dmrp12-001",
+      "dm23rp4-032"
+    ],
+    "resolvedAttempts": "Fixture fixes: grave evolution uses extended pick, selector values are already UID strings. Replaced invalid synthetic EX-life protection with actual Downforce spell prevention. G-breaker break metric correctly counts both sides (10 total), not just opponent shields. Final 39 focused tests pass; no unresolved runtime failures."
+  }
+}

@@ -6649,6 +6649,8 @@ export function createSixPhotoRules(api){
    filter:t.min==='∞'?{exactCost:'∞'}:{min:t.min},
    title:'コストを支払わずに召喚する自分のクリーチャーを選ぶ'}]);
   break;
+ case'g34_OpponentMana2120':put(s,{...t,op:'g34_Select',p:1-t.p,controller:t.controller??t.p,
+  origin:'mana',deploy:true,n:1,optional:true,filter:{creature:true,max:4}});break;
  case'g34_OpponentDeploy779':put(s,{...t,op:'g34_Select',p:1-t.p,controller:t.controller??t.p,
   origin:'hand',deploy:true,n:1,optional:true,filter:{creature:true,max:3}});break;
  case'g34_OpponentOffer777':put(s,{...t,op:'g34_Offer',p:1-t.p});break;
