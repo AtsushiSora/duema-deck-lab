@@ -469,6 +469,14 @@ export function createSixPhotoRules(api){
  }
  // Delayed effects retain the attacking creature, independently of the watcher.
  const attackHost408=(s,t)=>t.g399Attacker&&s.players[t.p].battle.find(y=>api.allLayers(y).some(z=>z.uid===t.g399Attacker.uid&&(z.incarnation||0)===t.g399Attacker.incarnation));
+ // These entry watchers also see earlier members of their simultaneous group.
+ function entryWatch2047(s,p,watcher,ev){
+  if(ev.p!==p||watcher.sealed||watcher.faceDown||!api.isCreature(s,watcher)||ev.allMuted)return;
+  const same=watcher.uid===ev.uid&&(watcher.incarnation||0)===ev.incarnation,c=effective(watcher,s);
+  if(same&&(ev.selfMuted||api.selfStopped(s,p)))return;
+  if(c.g2047Giant&&!same&&ev.execution)send(s,p,watcher,'GiantEcho2047',{names:ev.names,g792Once:'giant2047'});
+  if(c.g2047Caman&&(same||ev.darkHunter))queue(s,p,watcher,[{op:'Target',optional:true,g546Force:'nextOpponent',filter:{creature:true}}]);
+ }
  function tapSource748(s,t){
   const host=sourceHost474(s,t);
   return host?.p===t.p&&!host.x.tapped&&!host.x.sealed&&api.isCreature(s,host.x)?host.x:null;
@@ -8568,6 +8576,7 @@ export function createSixPhotoRules(api){
  case'g34_Baron2027':{
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
+ case'g34_GiantEcho2047':if(!used792(s,t,t))start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:true,g792Once:t.g792Once,filter:{creature:true,g2043CreatureNames:t.names}}]);break;
  case'g34_NazoMino2046':{const host=sourceHost474(s,t);if(host?.p===t.p&&!host.x.sealed&&!host.x.faceDown&&api.isCreature(s,host.x))choice(s,t,'このクリーチャーをタップしてマナに置き、マナからクリーチャーを出す？',[opt('マナに置く',true,10,host.x.cardId),skip()]);break;}
  case'g34_NazoDeploy2046':start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,filter:{creature:true,nonEvolution:true,max:own.mana.length}}]);break;
  case'g34_TotemLure2046':{const host=sourceHost474(s,t);if(host?.p===t.p)(s.g42Lures??=[]).push({p:t.p,uid:host.x.uid,incarnation:host.x.incarnation||0,source:t.source,creatureEffect:true});break;}
@@ -12312,6 +12321,13 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
+  if(creature&&!y.sealed&&!y.faceDown){
+   const data=effective(y,s,true),ev={p,uid:y.uid,incarnation:y.incarnation||0,names:decoNames2041(data),darkHunter:colors(data).includes('闇')&&race(data,'ハンター'),execution:options.execution===true,selfMuted:!!options.selfMuted,allMuted:!!options.allEntryMuted};
+   for(const watcher of creatures(s,p))entryWatch2047(s,p,watcher,ev);
+   if(data.g2047Giant||data.g2047Caman){const seen=new Set();for(const rows of Object.values(s.g2047EntryBatch||{}))for(const prior of rows){const k=prior.uid+'@'+prior.incarnation;if(!seen.has(k)){seen.add(k);entryWatch2047(s,p,y,prior);}}}
+   for(const rows of Object.values(s.g2047EntryBatch||{}))rows.push(ev);
+  }
+
   if(creature&&options.g1900ManaPermit){const r=s.extLimits?.find(r=>r.kind==='g1288ManaSummon'&&r.permit===options.g1900ManaPermit);if(r?.g1900Mach)applyGrant(s,{p,source:r.source,grant:{machFighter:true},spell:true},y);}
   if(creature&&!y.sealed&&options.execution===true)for(const watcher of creatures(s,p)){
    if(watcher.uid!==y.uid&&!watcher.sealed&&!watcher.faceDown&&
