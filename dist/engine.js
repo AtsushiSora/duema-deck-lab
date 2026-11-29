@@ -4,7 +4,7 @@ import {borrowedAttackAbilities} from './borrowed-attack-abilities.js';
 import {replacementSacrifices} from './kenji-rules.js?v=0.722.8';
 import {decorateSurvivor406} from './survivor-rules.js?v=0.722.3';
 import {inheritSoul404} from './super-soul.js?v=0.722.5';
-import {wdDefinition393,copiedDefinition393} from './requested393-joker-rules.js?v=0.722.8';
+import {wdDefinition393,copiedDefinition393} from './requested393-joker-rules.js?v=0.722.9';
 import {displayTurn,completeDisplayTurn} from './turn-count.js';
 export {displayTurn} from './turn-count.js';
 import {ADVANCE,deckFormat,sameDeckFormat,extraDeckErrors,extraDeckZone,EXTRA_DECK_ZONES} from './deck-format.js';
@@ -13,11 +13,11 @@ import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
 import {sinActions1432} from './aura1432-rules.js?v=0.722.3';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.4';
-import {createExtendedRules} from './extended-rules.js?v=0.722.260';
+import {createExtendedRules} from './extended-rules.js?v=0.722.261';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.22';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.601';
+export const ENGINE_VERSION='0.602.602';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1136,24 +1136,25 @@ const evolutionGraveSources=new WeakSet(),battleGraveSources1122=new WeakSet();
 const battleGraveWatchers1126=new WeakMap(),leaveWatchers1126=new WeakMap();
 function graveWatchers1126(s,p){
  return s.players[p].battle.flatMap(x=>{
-  const underMado=!!card(x).g1677MadoUnderGrave,c=effectiveCard(x,s),underEvolution2070=!!c.g2070EvoUnderGrave;
-  const defs=!x.faceDown&&!x.sealed&&(c.g1126OwnBattleCardGrave||c.g2070EvoUnderGrave||underMado&&c.g1677MadoUnderGrave&&[{op:'DrawUpTo',n:1}]);
-  return defs?[{x,defs,underMado,underEvolution2070}]:[];
+  const underMado=!!card(x).g1677MadoUnderGrave,c=effectiveCard(x,s),underEvolution2070=!!c.g2070EvoUnderGrave,underCreature2078=!!c.g2078UnderGrave;
+  const defs=!x.faceDown&&!x.sealed&&(!underCreature2078||isCreature(s,x))&&(c.g1126OwnBattleCardGrave||c.g2070EvoUnderGrave||c.g2078UnderGrave||underMado&&c.g1677MadoUnderGrave&&[{op:'DrawUpTo',n:1}]);
+  return defs?[{x,defs,underMado,underEvolution2070,underCreature2078}]:[];
  });
 }
-function rememberBattleGrave(s,p,cards,batch=null,departures=null,underMado=new Set(),underEvolution2070=new Set()){
+function rememberBattleGrave(s,p,cards,batch=null,departures=null,underMado=new Set(),underEvolution2070=new Set(),underCreature2078=new Set()){
  const snapshot=leaveWatchers1126.get(batch);
  const watchers=snapshot?.watchers[p]??graveWatchers1126(s,p),leaving=snapshot?.departures??departures;
  for(const x of cards){
   if(card(x.cardId)?.g1122BattleGrave)battleGraveSources1122.add(x);
-  const triggered=watchers.filter(w=>(!leaving?.has(w.x.uid)||w.x===x)&&(!w.underMado||underMado.has(x))&&(!w.underEvolution2070||underEvolution2070.has(x)));
+  const triggered=watchers.filter(w=>(!leaving?.has(w.x.uid)||w.x===x)&&(!w.underMado||underMado.has(x))&&(!w.underEvolution2070||underEvolution2070.has(x))&&(!w.underCreature2078||underCreature2078.has(x)));
   if(triggered.length)battleGraveWatchers1126.set(x,{p,triggered});
  }
 }
 function rememberEvolutionGraveSources(s,p,host,cards,batch=null,departures=null){
  const madoUnder=!host.sealed&&isCreature(s,host)?new Set([host,...(host.godLinks||[])].flatMap(x=>(x.under||[]).flatMap(layers)).filter(x=>String(card(x).race||'').split('/').includes('魔導具'))):new Set();
  const evolutionUnder2070=!host.sealed&&isCreature(s,host)&&isEvolution(host)?new Set([host,...(host.godLinks||[])].flatMap(x=>(x.under||[]).flatMap(layers))):new Set();
- rememberBattleGrave(s,p,cards,batch,departures,madoUnder,evolutionUnder2070);
+ const creatureUnder2078=!host.sealed&&isCreature(s,host)?new Set([host,...(host.godLinks||[])].flatMap(x=>(x.under||[]).flatMap(layers))):new Set();
+ rememberBattleGrave(s,p,cards,batch,departures,madoUnder,evolutionUnder2070,creatureUnder2078);
  const watchers=cards.filter(x=>card(x.cardId)?.g823EvolutionGraveDraw);
  if(!watchers.length||host.sealed||!isEvolution(host))return;
  const under=[host,...(host.godLinks||[])].flatMap(x=>(x.under||[]).flatMap(layers));
@@ -1290,7 +1291,7 @@ function addZone(s,player,zone,...cards){if(!cards.length)return;if(zone==='deck
    const observed=battleGraveWatchers1126.get(x);
    if(!observed)continue;
    battleGraveWatchers1126.delete(x);
-   for(const {x:watcher,defs} of observed.triggered)extra.six.battleCardDestroyed1126(s,observed.p,watcher,defs);
+   for(const {x:watcher,defs} of observed.triggered)extra.six.battleCardDestroyed1126(s,observed.p,watcher,defs,x);
   }
  }if(zone==='mana')zoneArrival2058(s,()=>{extra.six.manaAdded449(s,p,cards);extra.six.manaAdded1653(s,p,cards,origins1653);extra.revisions.manaAdded(s,p,cards);extra.photo159.manaAdded(s,p,cards);});if(zone==='extra')extra.extraAdded(s,p,cards);
  if(zone==='deck')extra.six.bottomArrived2051(s,p,cards);
@@ -4206,6 +4207,10 @@ function typedTapOnEntry720(s,p,c){
   return rule.colors.some(color=>colors.includes(color));
  }));
 }
+function lowerPowerTapOnEntry2078(s,p,inst){
+ return s.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&
+  effectiveCard(x,s).g2078LowerPowerEntryTap&&power(inst,false,s)<power(x,x.uid===s.attack?.attacker,s));
+}
 function evolutionPlaced849(s,p,entrant,battleBase=true){
  if(!isEvolution(entrant)||!isCreature(s,entrant))return;
  if(battleBase)for(const x of s.players[p].battle){
@@ -4362,7 +4367,7 @@ function enterCreature(s,p,inst,baseUid=null,entryOptions={}){
  const placementTapped=opponentTapsPlacement1038(s,p);
  const asCreature=wouldEnterCreature(s,p,c);
  // Entry state can refer to the printed creature type before an ACE becomes a Tamaseed (QA 41990, 42928).
- const typedTap=placementTapped||typedTapOnEntry720(s,p,c)||asCreature&&c.speedAttacker&&
+ const typedTap=placementTapped||typedTapOnEntry720(s,p,c)||asCreature&&lowerPowerTapOnEntry2078(s,p,inst)||asCreature&&c.speedAttacker&&
   s.players.some(owner=>owner.battle.some(x=>card(x).g847SpeedTap&&isCreature(s,x)&&!abilitiesIgnored(s,x)));
  const firstCreatureTap=c.type==='creature'&&extra.tapEntry(s,p);
  const baseIds=Array.isArray(baseUid)?baseUid:[baseUid];

@@ -19,6 +19,11 @@ export function forceAttackTargets(s,p,actions,api){
  const attackers=new Set(actions.filter(a=>a.kind==='attack'&&isTarget(a)).map(a=>a.uid));
  const requiredAttackers=new Set(actions.filter(a=>a.kind==='attack'&&requiredTargets.has(a.target)).map(a=>a.uid));
  const creatureAttackers=new Set(actions.filter(a=>a.kind==='attack'&&creatureOnlyTargets.has(a.target)).map(a=>a.uid));
+ // This restriction forbids player attacks, but still allows other creatures (QA36085).
+ const unattackedGuards=new Set(s.active===p?s.players[1-p].battle.filter(x=>!x.sealed&&x.tapped&&
+  api.effective(x,s).g2078UnattackedPlayerGuard&&!(s.g2013Attacked?.turn===s.turn&&
+   api.layers(x).some(y=>s.g2013Attacked.refs.includes(y.uid+'@'+(y.incarnation||0))))).map(x=>x.uid):[]);
+ const guardedAttackers=new Set(actions.filter(a=>a.kind==='attack'&&unattackedGuards.has(a.target)).map(a=>a.uid));
  // A player-attack obligation applies only when that creature can legally attack the player.
  // Competing compulsory targets remain alternatives; neither grants an attack permission.
  const forcePlayer=(s.extLimits||[]).some(l=>l.kind==='g546Force'&&l.g1834PlayerOnly&&l.player===p&&
@@ -49,6 +54,7 @@ export function forceAttackTargets(s,p,actions,api){
   if(a.kind==='tapAbility')return !requiredAttackers.has(a.uid)&&
    (!a.requiresUnforcedAttack||!attackers.has(a.uid)&&!players.has(a.uid));
   if(a.kind!=='attack')return true;
+  if(a.target==='player'&&guardedAttackers.has(a.uid))return false;
   if(scores.has(a))return scores.get(a)===best.get(a.uid);
   if(a.target==='player')return !attackers.has(a.uid)||players.has(a.uid);
   const forced=attackers.has(a.uid)||creatureAttackers.has(a.uid);

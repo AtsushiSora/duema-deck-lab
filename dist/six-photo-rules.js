@@ -4,11 +4,11 @@ import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablishe
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.5';
-import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.29';
+import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.30';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.1';
 import {policyLook,policyTake} from './champion-zone-policy.js';
 import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.119.0';
-import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.8';
+import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.9';
 import {afterEntry} from './entry-followup.js?v=0.722.3';
 import {hasKnightMagic} from './utility-knight-rules.js?v=0.124.0';
 // Six photographed deck lists: serializable effects, physical cards and explicit choices.
@@ -3966,6 +3966,11 @@ export function createSixPhotoRules(api){
   const seen=new Set([...opp.battle,...opp.grave.filter(y=>!y.faceDown)].flatMap(y=>faces(card(y)).map(face=>exactName(creatureFaceName(face)))));
   const options=[...names].map(([name,option])=>({...option,score:seen.has(name)?10:0}));
   choice(s,t,'宣言するカード名を選ぶ',options);
+  break;
+ }
+ case'g34_RecoverUnder2078':{
+  const x=own.grave.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.g2078Serial);
+  if(x&&api.canMoveZone(s,t.p,'grave'))choice(s,t,'下から墓地に置かれたカードを手札に戻す？',[opt(card(x).name,true,10,x.cardId),skip()]);
   break;
  }
  case'g34_AltoPeek2070':{
@@ -8894,6 +8899,9 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_RecoverUnder2078':
+  if(v&&own.grave.some(x=>x.uid===t.target&&(x.zoneSerial||0)===t.g2078Serial))zoneMove(s,t.p,'grave',t.target,'hand',t);
+  break;
  case'g34_AltoPeek2070':{
   for(const uid of t.ids)release(s,t.p,uid);
   const top=own.deck.find(x=>x.uid===v&&t.ids.includes(x.uid));
@@ -13092,7 +13100,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     queue(s,1-p,y,[{op:'Draw',n:1}]);
   }
  },
- battleCardDestroyed1126(s,p,x,defs){queue(s,p,x,defs);},
+ battleCardDestroyed1126(s,p,x,defs,arrived){queue(s,p,x,defs.map(d=>d.op==='RecoverUnder2078'?{...d,target:arrived.uid,g2078Serial:arrived.zoneSerial||0}:d));},
  sealDrawWatchers1156(s,p){
   return s.players[p].battle.filter(source=>!source.sealed&&!source.faceDown&&
    card(source).g1156SealDraw&&effective(source,s).g1156SealDraw&&api.isCreature(s,source));

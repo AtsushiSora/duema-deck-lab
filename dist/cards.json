@@ -342127,20 +342127,118 @@
       "g2077KnightShieldTrigger": true,
       "supportBatch": "phase-2077",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm36-038",
+      "name": "返討ちの化身",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "ミステリー・トーテム",
+      "text": "バトルゾーンに出す時、このクリーチャーはタップして置く。\n相手のターン中、このクリーチャーがタップされていて、このクリーチャーがそのターンまだ一度も攻撃されていない場合、このクリーチャーを攻撃できるクリーチャーは、自分を攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-038",
+      "limit": 4,
+      "g295EnterTapped": true,
+      "g2078UnattackedPlayerGuard": true,
+      "supportBatch": "phase-2078",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-016",
+      "name": "トートロット＝シャルロット",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "アビスロイヤル",
+      "text": "G-NEO進化：水、闇、または火のクリーチャー１体の上に置いてもよい。（カードが下にあれば、NEO進化クリーチャーとして扱い、離れる時、かわりに下のカードすべてが離れる）\nW・ブレイカー\nこのクリーチャーが出た時、このクリーチャーよりパワーが小さい相手のクリーチャーを１体選び、破壊する。\nこのクリーチャーよりパワーが小さい相手のクリーチャーはタップして出る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-016",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "gNeo": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "TargetBelowSource692",
+          "to": "grave"
+        }
+      ],
+      "g2078LowerPowerEntryTap": true,
+      "supportBatch": "phase-2078",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-033",
+      "name": "～アクア・ナイトの不死身な根性～",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "リキッド・ピープル/スチーム・ナイト",
+      "text": "G-NEO進化：光、水、または闇のクリーチャー１体の上に置いてもよい。（カードが下にあれば、NEO進化クリーチャーとして扱い、離れる時、かわりに下のカードすべてが離れる）\nカードが自分のクリーチャーの下から墓地に置かれた時、そのカードを自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-033",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "gNeo": true,
+      "g2078UnderGrave": [
+        {
+          "op": "RecoverUnder2078"
+        }
+      ],
+      "supportBatch": "phase-2078",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2077,
-    "checkedAt": "2026-11-29T10:49:14.668Z",
-    "baseCount": 10448,
+    "phase": 2078,
+    "checkedAt": "2026-11-29T11:00:22.970Z",
+    "baseCount": 10451,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10451,
+    "totalCount": 10454,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46509/",
-      "https://dm.takaratomy.co.jp/rule/qa/46510/",
-      "https://dm.takaratomy.co.jp/rule/qa/47922/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36085/",
+      "https://dm.takaratomy.co.jp/rule/qa/46505/",
+      "https://dm.takaratomy.co.jp/rule/qa/47903/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -375953,6 +376051,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/46500/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37247/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2077,
+        "checkedAt": "2026-11-29T10:49:14.668Z",
+        "baseCount": 10448,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10451,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46509/",
+          "https://dm.takaratomy.co.jp/rule/qa/46510/",
+          "https://dm.takaratomy.co.jp/rule/qa/47922/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
