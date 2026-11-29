@@ -66858,5 +66858,172 @@
         ]
       }
     }
+  },
+  "dmbd06-012": {
+    "phase": 2022,
+    "faces": [
+      {
+        "name": "極頂秘伝ゼニス・シンフォニー",
+        "typeText": "呪文",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "アタック・チャンス：アンノウン（自分のアンノウンが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\n自分のアンノウン/ゼニスを１体、コストを支払わずに召喚してもよい。そのターンの終わりに、そのクリーチャーをバトルゾーンから自分の手札に戻す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g417Chance": {
+        "race": "アンノウン"
+      },
+      "g34Tasks": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "creatureOnly": true,
+          "filter": {
+            "g228Face": {
+              "type": "creature",
+              "raceAll": [
+                "アンノウン",
+                "ゼニス"
+              ]
+            }
+          },
+          "optional": true,
+          "g1832ReturnHand": true
+        }
+      ]
+    }
+  },
+  "dm23ex3-T01": {
+    "phase": 2022,
+    "faces": [
+      {
+        "name": "極頂秘伝ゼニス・シンフォニー",
+        "typeText": "呪文",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "アタック・チャンス：アンノウン（自分のアンノウンが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\n自分の、アンノウンとゼニス両方を種族に持つクリーチャーを１体、コストを支払わずに自分の手札から召喚してもよい。そのターンの終わりに、そのクリーチャーを手札に戻す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g417Chance": {
+        "race": "アンノウン"
+      },
+      "g34Tasks": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "creatureOnly": true,
+          "filter": {
+            "g228Face": {
+              "type": "creature",
+              "raceAll": [
+                "アンノウン",
+                "ゼニス"
+              ]
+            }
+          },
+          "optional": true,
+          "g1832ReturnHand": true
+        }
+      ]
+    }
+  },
+  "dmr06-SEC1": {
+    "phase": 2022,
+    "faces": [
+      {
+        "name": "極頂秘伝ゼニス・シンフォニー",
+        "typeText": "呪文",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "アタック・チャンス：アンノウン（自分のアンノウンが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\n自分のアンノウンとゼニスを種族に持つクリーチャーを１体、コストを支払わずに召喚してもよい。そのターンの終わりに、そのクリーチャーをバトルゾーンから自分の手札に戻す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g417Chance": {
+        "race": "アンノウン"
+      },
+      "g34Tasks": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "creatureOnly": true,
+          "filter": {
+            "g228Face": {
+              "type": "creature",
+              "raceAll": [
+                "アンノウン",
+                "ゼニス"
+              ]
+            }
+          },
+          "optional": true,
+          "g1832ReturnHand": true
+        }
+      ]
+    }
+  },
+  "promoy13-012": {
+    "phase": 2022,
+    "faces": [
+      {
+        "name": "熱血デュエ魂 切札勝太",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "進化-自分の火のクリーチャー１体の上に置く。\n自分のドラゴンが攻撃する時、「ガイギンガ、龍解せよ！」と叫び、バトルゾーンにある相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "ヒューマノイド爆/レッド・コマンド・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "火"
+      },
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "AttackFight408"
+          }
+        ]
+      }
+    }
   }
 }

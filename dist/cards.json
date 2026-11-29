@@ -337780,18 +337780,91 @@
       },
       "supportBatch": "phase-2021",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmbd06-012",
+      "name": "極頂秘伝ゼニス・シンフォニー",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 9,
+      "power": 0,
+      "race": "",
+      "text": "アタック・チャンス：アンノウン（自分のアンノウンが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\n自分のアンノウン/ゼニスを１体、コストを支払わずに召喚してもよい。そのターンの終わりに、そのクリーチャーをバトルゾーンから自分の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd06-012",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g417Chance": {
+        "race": "アンノウン"
+      },
+      "g34Tasks": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "creatureOnly": true,
+          "filter": {
+            "g228Face": {
+              "type": "creature",
+              "raceAll": [
+                "アンノウン",
+                "ゼニス"
+              ]
+            }
+          },
+          "optional": true,
+          "g1832ReturnHand": true
+        }
+      ],
+      "supportBatch": "phase-2022",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy13-012",
+      "name": "熱血デュエ魂 切札勝太",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ヒューマノイド爆/レッド・コマンド・ドラゴン",
+      "text": "進化-自分の火のクリーチャー１体の上に置く。\n自分のドラゴンが攻撃する時、「ガイギンガ、龍解せよ！」と叫び、バトルゾーンにある相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy13-012",
+      "limit": 4,
+      "evolution": {
+        "civilization": "火"
+      },
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "AttackFight408"
+          }
+        ]
+      },
+      "supportBatch": "phase-2022",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2021,
-    "checkedAt": "2026-11-29T01:07:50.303Z",
-    "baseCount": 10329,
-    "newEffectCards": 3,
+    "phase": 2022,
+    "checkedAt": "2026-11-29T01:19:19.074Z",
+    "baseCount": 10332,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10332,
+    "totalCount": 10334,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46140/"
+      "https://dm.takaratomy.co.jp/rule/qa/39320/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -370701,6 +370774,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44588/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36485/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2021,
+        "checkedAt": "2026-11-29T01:07:50.303Z",
+        "baseCount": 10329,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10332,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46140/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
