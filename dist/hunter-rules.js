@@ -1,3 +1,4 @@
+import {queueExtraTurn} from './extra-turns.js?v=0.722.1';
 import {policyLook} from './champion-zone-policy.js';
 // No.12: one-shot Gachinko judges, Hunter deployment and loss replacements.
 export function createHunterRules(api){
@@ -24,7 +25,7 @@ export function createHunterRules(api){
   case'g12Use':{const x=own[t.origin||'deck'].find(x=>x.uid===t.uid),c=x&&faces(card(x))[t.face||0];if(!c||!usable(s,t.p,c,t.origin||'deck'))break;if(c.evolution||c.neoEvolution)choice(s,t,'召喚する方法・進化元を選ぶ',[...(c.neoEvolution?[opt('進化させずに召喚',false,1)]:[]),...api.evolutionBases(s,t.p,c).map(b=>opt(card(b).name+'の上に召喚',b.uid,2,b.cardId))]);else use(s,t);break;}
   case'g12Bottom':bottom(s,t);break;
   case'g12Onimaru':judge(s,t,task('g12ExtraTurn',t.p,t.source));break;
-  case'g12ExtraTurn':(s.extraTurns??=[]).unshift({player:t.p,source:t.source});api.log(s,t.p,'extraTurn','鬼丸「覇」でこのターンの後に追加ターン',{cardId:t.source});break;
+  case'g12ExtraTurn':queueExtraTurn(s,t.p,{source:t.source});api.log(s,t.p,'extraTurn','鬼丸「覇」でこのターンの後に追加ターン',{cardId:t.source});break;
   case'g12Ouga':judge(s,t,task('g12DragonLook',t.p,t.source));break;
   case'g12DragonLook':{const uids=reveal(s,t,3);put(s,task('g12Dragon',t.p,t.source,{uids}),task('g12Bottom',t.p,t.source,{uids}));break;}
   case'g12Dragon':choice(s,t,'上3枚から出すドラゴンを1体まで選ぶ',[...t.uids.flatMap(uid=>{const x=own.deck.find(x=>x.uid===uid);return x&&dragon(card(x))&&api.canEnter(s,t.p,card(x),{origin:'deck',execution:false})&&(!card(x).evolution||api.evolutionBases(s,t.p,card(x)).length)?[opt(card(x).name,uid,20+cost(card(x)),x.cardId)]:[];}),skip()]);break;

@@ -1,9 +1,10 @@
+import {queueExtraTurn} from './extra-turns.js?v=0.722.1';
 import {buzzEntry1411} from './requested1411-rules.js?v=0.722.4';
 import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablished} from './element-entry-batch.js';
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.5';
-import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.27';
+import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.28';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.1';
 import {policyLook,policyTake} from './champion-zone-policy.js';
 import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.119.0';
@@ -3259,9 +3260,9 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_ExtraTurn1795':
-  if(t.attempted===10&&api.canAddTurn(s,t.p)){(s.extraTurns??=[]).push({player:t.p,source:t.source});api.log(s,t.p,'extraTurn','このターンの後、もう一度自分のターンを行う',{cardId:t.source});}
+  if(t.attempted===10&&api.canAddTurn(s,t.p)){queueExtraTurn(s,t.p,{source:t.source});api.log(s,t.p,'extraTurn','このターンの後、もう一度自分のターンを行う',{cardId:t.source});}
   break;
- case'g34_OpponentExtra1746':{const opponent=1-t.p;if(api.canAddTurn(s,opponent)){(s.extraTurns??=[]).push({player:opponent,source:t.source});api.log(s,opponent,'extraTurn','正体不明の効果で相手が追加ターンを得る',{cardId:t.source});}break;}
+ case'g34_OpponentExtra1746':{const opponent=1-t.p;if(api.canAddTurn(s,opponent)){queueExtraTurn(s,opponent,{source:t.source});api.log(s,opponent,'extraTurn','正体不明の効果で相手が追加ターンを得る',{cardId:t.source});}break;}
  case'g34_DogiradisFinal1744':{
   if(s.finalUsed?.[t.p])break;
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
@@ -4141,6 +4142,7 @@ export function createSixPhotoRules(api){
   if(opp.shields.some(x=>x.uid===t.selected))choice(s,t,'選ばれたシールドをブレイクさせる？',[opt('ブレイクさせる',true,10),opt('ブレイクさせず、相手は2枚引く',null,5)],1-t.p);
   break;
  case'g34_AllShieldsTrigger2008':(s.extLimits??=[]).push({kind:'g2008AllShieldTriggers',player:t.p,expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});break;
+ case'g34_BadsFinish2016':{const x=remove(own.g34Holding||[],t.uid);if(x)api.resumeBads2016(s,t.p,x,t.c,t.execution);break;}
  case'g34_Zexy2015':{
   const selected=t.selected||[],rows=own.shields.filter(x=>!api.shieldCards(x).some(y=>y.g37ShieldHeld));
   if(!t.done&&rows.length>selected.length){choice(s,t,'墓地に置く自分のシールドを好きな数選ぶ（'+selected.length+'つ選択済み）',[
@@ -8091,7 +8093,7 @@ export function createSixPhotoRules(api){
    const order=api.shuffled(picked,Math.floor(api.random(s)*4294967296));
    for(const uid of order)api.moveBattleCard(s,t.p,uid,'deck',{controller:t.p});
    if(api.canAddTurn(s,t.p)){
-    (s.extraTurns??=[]).push({player:t.p,source:t.source});
+    queueExtraTurn(s,t.p,{source:t.source});
     api.log(s,t.p,'extraTurn','このターンの後、もう一度自分のターンを行う',{cardId:t.source});
    }
   }else choice(s,t,'山札の下に置くカードを6枚選ぶ（'+picked.length+'枚選択済み）',[
@@ -11083,7 +11085,7 @@ export function createSixPhotoRules(api){
  case'endTurn':if(!t.ownTurnOnly||s.active===t.p)api.skipTurn(s,t.p,t.source);break;
  case'emrakulMove':api.moveBattleCard(s,t.p,t.target,'grave');break;
  case'engelsTerminal':if(!s.g7TerminalUsed?.[t.p])choice(s,t,'終極宣言を使う？（ゲーム中1回）',[opt('宣言する',true,own.deck.length>4?30:-100),skip()]);break;
- case'extraTurn':if(api.canAddTurn(s,t.p))(s.extraTurns??=[]).push({player:t.p,source:t.source});api.log(s,t.p,'extraTurn','このターンの後、もう一度自分のターンを行う',{cardId:t.source});break;
+ case'extraTurn':if(api.canAddTurn(s,t.p))queueExtraTurn(s,t.p,{source:t.source});api.log(s,t.p,'extraTurn','このターンの後、もう一度自分のターンを行う',{cardId:t.source});break;
  case'soilDiscount':(s.g34Discounts??=[]).push({p:t.p,turn:s.turn,amount:8});break;
  case'kusabi12':if(own.mana.length>=12)start(s,t,[select('battle','mana',2,{creature:true},{owner:1-t.p,p:1-t.p,controller:t.p}),select('mana',null,2,{creature:true},{deploy:true,optional:true})]);break;
  case'dollModes':start(s,t,[E('Choose',{modes:[{label:'相手の闇以外の手札をすべて捨てさせる',score:opp.hand.length*4,defs:[C('discardNonDark')]},{label:'闇以外のクリーチャーをすべて破壊',score:[0,1].reduce((n,p)=>n+creatures(s,p).filter(y=>!colors(effective(y,s)).includes('闇')).reduce((n,y)=>n+(p===t.p?-1:1)*(10+Math.min(20,cost(card(y)))*3),0),0),defs:[E('Sweep',{filter:{creature:true,notColor:'闇'},both:true})]},{label:'相手の闇以外のマナは次の自分のターンまでアンタップしない',score:opp.mana.filter(y=>!api.manaColors(card(y),s,1-t.p).includes('闇')).length*3,defs:[C('dollManaLock')]}]})]);break;

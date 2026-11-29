@@ -337207,17 +337207,99 @@
       ],
       "supportBatch": "phase-2015",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04s-051",
+      "name": "最終“罰怒”梵破",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "B・A・D・S ２ （この呪文を、コストを２少なくして唱えてもよい。そうしたら、自分の手札を１枚捨てる）\nこのターン、自分のクリーチャー１体のパワーをバトル中+10000し、そのクリーチャーがバトルに勝った時、アンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-051",
+      "limit": 4,
+      "g2016Bads": true,
+      "g1537OptionalSpellDiscount": true,
+      "g212CountDiscount": {
+        "fixed": 2,
+        "optional": true,
+        "fullOrNone": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g446BattleOnly": 10000,
+          "g946BattleWinUntap": true,
+          "g962EveryWin": true,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2016",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp03-024",
+      "name": "“必駆”蛮触礼亞",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "B・A・D・S ２ （この呪文を、コストを２少なくして唱えてもよい。そうしたら、自分の手札を１枚捨てる）\nビートジョッキーを１体、自分の手札からバトルゾーンに出してもよい。そうしたら、相手のクリーチャーを１体選ぶ。その２体をバトルさせる。そのターンの終わりに、その出したビートジョッキーを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp03-024",
+      "limit": 4,
+      "g2016Bads": true,
+      "g1537OptionalSpellDiscount": true,
+      "g212CountDiscount": {
+        "fixed": 2,
+        "optional": true,
+        "fullOrNone": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ビートジョッキー"
+          },
+          "g1173FightAfterDeploy": true,
+          "g1842MandatoryFight": true,
+          "delayed": "grave"
+        }
+      ],
+      "supportBatch": "phase-2016",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2015,
-    "checkedAt": "2026-11-29T00:06:10.273Z",
-    "baseCount": 10317,
-    "newEffectCards": 1,
+    "phase": 2016,
+    "checkedAt": "2026-11-29T00:20:17.344Z",
+    "baseCount": 10318,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10318,
+    "totalCount": 10320,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/41564/",
+      "https://dm.takaratomy.co.jp/rule/qa/41428/",
+      "https://dm.takaratomy.co.jp/rule/qa/31615/",
+      "https://dm.takaratomy.co.jp/rule/qa/34397/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -370031,6 +370113,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36762/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2015,
+        "checkedAt": "2026-11-29T00:06:10.273Z",
+        "baseCount": 10317,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10318,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -64,7 +64,7 @@ import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.
 import {createChampionRules} from './champion-rules.js?v=0.722.5';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.165';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.167';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.30';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.0';
 import {createPhoenixRules} from './phoenix-rules.js?v=0.722.28';
@@ -88,7 +88,7 @@ import {createGachiroboRules} from './gachirobo-rules.js?v=0.104.1';
 import {createGiantRules} from './giant-rules.js?v=0.722.7';
 import {createJaouRules} from './jaou-rules.js?v=0.722.4';
 import {createZardRules} from './zard-rules.js?v=0.104.1';
-import {createHunterRules} from './hunter-rules.js?v=0.722.16';
+import {createHunterRules} from './hunter-rules.js?v=0.722.17';
 import {createArmoredRules} from './armored-rules.js?v=0.104.0';
 import {createMagicRules} from './magic-rules.js?v=0.91.1';
 import {createMechaRules} from './mecha-rules.js?v=0.104.0';
@@ -96,7 +96,7 @@ import {createKiyonagaRules} from './kiyonaga-rules.js?v=0.722.6';
 import {createGransectRules} from './gransect-rules.js?v=0.722.7';
 import {createGateRules} from './gate-rules.js?v=0.104.1';
 import {createGalaxyRules} from './galaxy-rules.js?v=0.722.19';
-import {createGospelRules} from './gospel-rules.js?v=0.722.8';
+import {createGospelRules} from './gospel-rules.js?v=0.722.9';
 import {createStarterRules} from './starter-rules.js?v=0.722.3';
 // Serializable continuations for the verified tournament-card effects.
 export function createExtendedRules(api){

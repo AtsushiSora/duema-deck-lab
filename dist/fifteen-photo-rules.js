@@ -1,3 +1,4 @@
+import {queueExtraTurn} from './extra-turns.js?v=0.722.1';
 import {afterEntry} from './entry-followup.js?v=0.722.3';
 import {hasCopiedRole393,copiedRoles393} from './requested393-joker-rules.js?v=0.722.8';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
@@ -239,7 +240,7 @@ export function createFifteenPhotoRules(api){
  case'hyperBolshackUntap':if(creatures(s,t.p).filter(y=>y.tapped).length>=5){const xs=creatures(s,t.p).filter(y=>y.tapped&&api.canUntap(y));for(const y of xs)y.tapped=false;for(const y of xs)api.notifyUntapped(s,t.p,y);api.log(s,t.p,'untap',card(t.source).name+'：自分のクリーチャーをすべてアンタップ',{cardId:t.source});}break;
  case'terminal':if(!s.g7TerminalUsed?.[t.p])offer(s,t,'ファイナル・エンド（終極宣言）を使う？',{score:creatures(s,t.p).filter(y=>effective(y,s).blocker).length>=12||own.hand.some(y=>api.matches(s,t.p,y,{creature:true,blocker:true})&&canPut(s,t.p,y,'hand'))?30:-5});break;
  case'terminalCount':{const n=creatures(s,t.p).filter(y=>effective(y,s).blocker).length;api.log(s,t.p,'ability',card(t.source).name+'：ブロッカー'+n+'体'+(n>=12?'。追加ターンの条件を達成':'（追加ターンには12体必要）'),{cardId:t.source});if(n>=12)pending(s,t,'extraTurn');break;}
- case'extraTurn':if(api.canAddTurn(s,t.p))(s.extraTurns??=[]).push({player:t.p,source:t.source});break;
+ case'extraTurn':if(api.canAddTurn(s,t.p))queueExtraTurn(s,t.p,{source:t.source});break;
  case'infinity':if(x){api.shuffleLibrary(s,t.p);const ids=reveal(s,t,own.battle.filter(y=>['creature','seed','gear','field','duelist'].includes(effective(y,s).type)).length);pending(s,t,'infinityPick',{ids});}break;
  case'infinityPick':pickExecute(s,t,{origin:'deck',ids:t.ids,optional:true});break;
  case'untapOther':target(s,t,'アンタップする自分の他のクリーチャーを選ぶ',creatures(s,t.p).filter(y=>y.uid!==t.uid),false);break;
