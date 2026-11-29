@@ -585,6 +585,10 @@ export function createSixPhotoRules(api){
   ...own.shields.flatMap(api.shieldCards),
   ...(s.g1968CastleFalls||[]).filter(r=>r.p===p).flatMap(r=>(own.g34Holding||[]).filter(x=>x.uid===r.uid))
  ].filter(x=>x.faceUp&&x.g1968Fortified&&card(x).type==='castle').map(x=>({p,x})));}
+ function physicalRows2033(s,t){return [...cardMoveRows579(s,{...t,owner:t.owner==='self'?t.p:t.owner,zones:['battle']}).values()].filter(r=>!(t.rows||[]).some(v=>v.uid===r.x.uid)&&api.targetable(s,t.p,r.p,r.x)).filter(r=>{if(!t.nonCreature)return true;const top=s.players[r.p].battle.find(x=>api.allLayers(x).some(y=>y.uid===r.x.uid));return !(top&&api.isCreature(s,top)&&card(r.x.cardId).forbiddenCore&&!r.x.forbiddenCoreSpent);});}
+ function finishPhysical2033(s,t){const rows=t.rows||[];if(t.g2033Phoenix)put(s,{...t,op:'g34_PhoenixRevive2033'});if(rows.length)api.moveBattleCardSweep(s,rows.map(r=>({player:r.p,uid:r.uid})),t.controller??t.p,{g2033PhysicalMove:true,g2033To:t.to,g2033Tapped:!!t.tapped,g1805NotDestroyed:t.to!=='grave'});}
+ function inferWatchers2033(s){return s.players.flatMap((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).g2033Infer).map(x=>({p,uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId})));}
+ function inferMana2033(s,events,watchers=inferWatchers2033(s)){for(const source of watchers)for(const e of events)if(e.destination===source.p&&['battle','seals'].includes(e.zone)&&e.uid!==source.uid)queue(s,source.p,source,[{op:'Draw',n:1}]);}
  function cardMoveRows579(s,t){
   const rows=new Map();
   const zones=t.zones||['battle'];
@@ -8552,6 +8556,12 @@ export function createSixPhotoRules(api){
  case'g34_Baron2027':{
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
+ case'g34_PhysicalPick2033':{
+  const rows=physicalRows2033(s,t),selected=t.rows||[];
+  if(selected.length>=t.n||!rows.length){finishPhysical2033(s,t);break;}
+  choice(s,t,(t.to==='grave'?'墓地に置く':t.to==='mana'?'マナに置く':'手札に戻す')+'場のカードを選ぶ（'+selected.length+'/'+t.n+'）',[...rows.map(r=>opt(r.label,r.x.uid,r.p===t.p?-5:10,r.x.faceDown?null:r.x.cardId)),...(t.optional?[skip()]:[])]);break;
+ }
+ case'g34_PhoenixRevive2033':{const rows=own.grave.filter(x=>t.rows.some(r=>r.p===t.p&&r.uid===x.uid&&r.serial+1===(x.zoneSerial||0))&&faces(card(x)).some(f=>f.type==='creature'&&!f.evolution&&colors(f).includes('火'))&&canPut(s,t.p,x,'grave'));if(rows.length)choice(s,t,'墓地に置いたカードから火の進化でないクリーチャーを1体出す',rows.map(x=>opt(card(x).name,x.uid,15+cost(card(x)),x.cardId)));break;}
  case'g34_TrainElement2032':{const x=trainSource2032(s,t);if(!x)break;const rows=trainDonors2032(s,t.p,x,t.origin);if(rows.length)choice(s,t,'召喚前にマナゾーンに置く自分のエレメントを1つ選ぶ（2軽減）',[...rows.map(y=>opt(card(y).name,y.uid,5-cost(effective(y,s)),y.cardId)),opt('召喚をやめる',null,-1000)]);break;}
  case'g34_TrainPay2032':{const x=trainSource2032(s,t);if(x)cast(s,t.p,x.uid,false,null,0,{g39Reduction:2},t.origin,'エレメントをマナに置いて召喚',false,t.permit);break;}
  case'g34_PuupanShield2031':{const x=own[t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);if(!x||!card(x).g2031Puupan||api.handAbilityIgnored(s,x))break;const rows=puupanShields2031(s,t.p);if(rows.length)choice(s,t,'召喚コスト：手札に加える自分のシールドを1つ選ぶ（S・トリガー不可）',rows.map((root,i)=>opt('シールド'+(i+1),root.uid,5)));break;}
@@ -10285,6 +10295,8 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_PhysicalPick2033':{if(v===null){finishPhysical2033(s,t);break;}const r=physicalRows2033(s,t).find(r=>r.x.uid===v);if(r)put(s,{...t,rows:[...(t.rows||[]),{p:r.p,uid:r.x.uid,serial:r.x.zoneSerial||0}]});break;}
+ case'g34_PhoenixRevive2033':{const x=own.grave.find(x=>x.uid===v&&t.rows.some(r=>r.p===t.p&&r.uid===x.uid&&r.serial+1===(x.zoneSerial||0)));if(x)start(s,t,[{op:'Put',origin:'grave',target:x.uid}]);break;}
  case'g34_TrainElement2032':{const x=trainSource2032(s,t);if(x&&v&&trainDonors2032(s,t.p,x,t.origin).some(y=>y.uid===v)){put(s,{...t,op:'g34_TrainPay2032'});move(s,[{player:t.p,uid:v,to:'mana',destroy:false,controller:t.p}]);}break;}
  case'g34_PuupanShield2031':if(puupanShields2031(s,t.p).some(root=>root.uid===v)){put(s,{...t,op:'g34_PuupanPay2031'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;
  case'g34_CottonName2029':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[{op:'CottonReveal2029',g2029Name:v}]);break;
@@ -11833,8 +11845,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(root&&c.g876ShieldTriggerCondition&&ownCondition(s,p,c.g876ShieldTriggerCondition))return true;
   if(root&&c.type==='creature'&&c.g433SeedTrigger&&s.players[p].battle.some(y=>!y.sealed&&matches(s,p,y,{g295Tamaseed:true})))return true;return active(s,p,'fourJustice').length>0&&s.players[p].battle.some(y=>api.layers(y).some(z=>(z.exLifeShieldUids||[z.exLifeShieldUid]).includes(group)));},
  // Mana entry is independent of casting or battlefield entry (QA39403/39404).
- manaAdded1653(s,p,cards,origins){const events=cards.flatMap((x,i)=>{const o=origins?.[i];return o?.zone&&!(o.zone==='mana'&&o.p===p)?[{...o,destination:p,cardOwner:x.cardOwner??o.p??p}]:[];});if(s.leaving&&s.g20LeavingUids)(s.leaving.g1653ManaArrivals??=[]).push(...events);else manaWatch1653(s,events);},
- flushMana1653(s,batch){manaWatch1653(s,batch.g1653ManaArrivals||[]);secondManaPenalty1654(s,batch.g1654ManaArrivals||[]);},
+ manaAdded1653(s,p,cards,origins){const events=cards.flatMap((x,i)=>{const o=origins?.[i];return o?.zone&&!(o.zone==='mana'&&o.p===p)?[{...o,destination:p,cardOwner:x.cardOwner??o.p??p}]:[];});if(s.leaving&&s.g20LeavingUids)(s.leaving.g1653ManaArrivals??=[]).push(...events);else{manaWatch1653(s,events);inferMana2033(s,events);}},
+ flushMana1653(s,batch){manaWatch1653(s,batch.g1653ManaArrivals||[]);inferMana2033(s,batch.g1653ManaArrivals||[],batch.snapshot?.six?.g2033InferWatchers||[]);secondManaPenalty1654(s,batch.g1654ManaArrivals||[]);},
  manaAdded449(s,p,cards){
   if(s.g1205ManaPlacements?.turn!==s.turn)s.g1205ManaPlacements={turn:s.turn,counts:[0,0]};
   const counts=s.g1205ManaPlacements.counts,before=counts[p];
@@ -12949,6 +12961,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   const g1256HandEvolutionWatch=s.players.map(own=>own.hand.filter(x=>card(x).g1256HandEvolutionDeath&&
    !api.handAbilityIgnored(s,x)).map(x=>({uid:x.uid,serial:x.zoneSerial||0})));
   const snapshot={
+  g2033InferWatchers:inferWatchers2033(s),
   g1980FirstOwnDeath:[0,1].map(p=>s.g393DDestroyed?.turn!==s.turn||!s.g393DDestroyed.byPlayer?.[p]),
   g1975JokerReturn:s.players.map((own,p)=>creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g1975JokerReturn).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,onlySelf:leaving.some(r=>r.player===p&&r.uid===x.uid)}))),
   g1818DeathDraw:(s.extLimits||[]).filter(l=>l.kind==='g1818DeathDraw'&&l.turn===s.turn).flatMap(l=>{
