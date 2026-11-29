@@ -1685,6 +1685,9 @@ export function createSixPhotoRules(api){
   const swap=uid&&(t.g1262GroupSwap?api.canSwapShieldGroup1262(s,t.p,uid):api.canSwapShield585(s,t.p,uid));
   const zone=t.opponentDeckTop?(t.hand?'相手の山札の上と手札':'相手の山札の上'):t.hand?'手札とシールド':'シールド';
   api.log(s,t.p,'look',card(t.source).name+'で'+zone+'を確認（内容は非公開）',{cardId:t.source});
+  if(t.g2139DeckBottom){
+   choice(s,{...t,op:'g34_PeekRead585',g585Peek:seen},'確認した相手の山札のカードを一番下に戻しますか？',[opt('山札の一番下に戻す',true,3),opt('そのまま山札の上に戻す',null,0)]);return;
+  }
   if(t.g1893HappyLucky){
    choice(s,{...t,op:'g34_PeekRead585',g585Peek:seen,shieldUid:uid},'確認したシールドを手札に加えますか？（S・トリガーは使えません）',[
     opt('手札に加え、新しいシールドを置く',true,8),opt('加えずにカードを1枚引く',null,6)]);
@@ -6423,7 +6426,7 @@ export function createSixPhotoRules(api){
  case'g34_Peek585':{
   if(t.opponentDeckTop){
    const held=reserved(opp),top=opp.deck.find(x=>!held.has(x.uid));
-   showPeek585(s,t,top?[{seen:[top],label:'相手の山札の上'}]:[]);
+   showPeek585(s,{...t,...(t.g2139DeckBottom&&top?{g2139DeckUid:top.uid,g2139DeckSerial:top.zoneSerial||0}:{})},top?[{seen:[top],label:'相手の山札の上'}]:[]);
    break;
   }
   const rows=peekRows585(s,t);
@@ -10274,6 +10277,7 @@ export function createSixPhotoRules(api){
   else if(v){const row=peekRows585(s,t).find(r=>r.p===v.player&&r.x.uid===v.uid);if(row)showPeek585(s,{...t,viewed:[...(t.viewed||[]),v.uid]},[row]);}
   break;
  case'g34_PeekRead585':
+  if(t.g2139DeckBottom){if(v){const deck=s.players[1-t.p].deck,i=deck.findIndex(x=>x.uid===t.g2139DeckUid&&(x.zoneSerial||0)===t.g2139DeckSerial);if(i>=0){const[x]=deck.splice(i,1);deck.push(x);api.log(s,t.p,'deckOrder',card(t.source).name+'：確認した相手の山札のカードを一番下に戻した',{cardId:t.source});}}break;}
   if(t.g1893HappyLucky){const moved=v?api.moveShield(s,t.p,t.shieldUid,'hand',{noST:true}):[];start(s,t,moved.length?[{op:'ShieldTop',n:1}]:[{op:'Draw',n:1}]);break;}
   if(t.g1682MiniRobo){if(v)put(s,{...t,op:'g34_MiniOrder1682',ordered:[]});break;}
   if(t.g1166RevealShield){

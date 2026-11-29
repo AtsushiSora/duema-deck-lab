@@ -347725,18 +347725,102 @@
       ],
       "supportBatch": "phase-2138",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm19-021",
+      "name": "魚雷ロボ・ミサイル・オーシャン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "グレートメカオー/ダイナモ",
+      "text": "ダイナモ(バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうした場合、そのターンの終わりまで、このクリーチャーのパワーと能力をバトルゾーンにある自分の他のダイナモ１体に加える)\nこのクリーチャーが攻撃する時、相手の山札の上から１枚目を見る。そのカードを、持ち主の山札の一番下に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm19-021",
+      "limit": 4,
+      "g2135Dynamo": true,
+      "g1547ExtraAttacks": [
+        [
+          {
+            "op": "Peek585",
+            "opponentDeckTop": true,
+            "g2139DeckBottom": true
+          }
+        ]
+      ],
+      "supportBatch": "phase-2139",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm20-016",
+      "name": "風使いのシャイアン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 2000,
+      "race": "ドリームメイト/ダイナモ",
+      "text": "ダイナモ(バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうした場合、そのターンの終わりまで、このクリーチャーのパワーと能力をバトルゾーンにある自分の他のダイナモ１体に加える)\nこのクリーチャーが相手プレイヤーを攻撃してブロックされなかった時、相手のパワー3000以下のクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-016",
+      "limit": 4,
+      "g2135Dynamo": true,
+      "g2138UnblockedAbilities": [
+        [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "maxPower": 3000
+            }
+          }
+        ]
+      ],
+      "supportBatch": "phase-2139",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm20-007",
+      "name": "乱射砲機バルマガン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "グレートメカオー/ダイナモ",
+      "text": "ダイナモ(バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうした場合、そのターンの終わりまで、このクリーチャーのパワーと能力をバトルゾーンにある自分の他のダイナモ１体に加える)\nこのクリーチャーが攻撃する時、バトルゾーンにある相手のクリーチャーを１体選び、タップする。(まず何を攻撃するかを選んでから、タップするクリーチャーを選ぶ)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-007",
+      "limit": 4,
+      "g2135Dynamo": true,
+      "g1547ExtraAttacks": [
+        [
+          {
+            "op": "Target",
+            "tap": true
+          }
+        ]
+      ],
+      "supportBatch": "phase-2139",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2138,
-    "checkedAt": "2026-11-29T23:47:11.179Z",
-    "baseCount": 10591,
-    "newEffectCards": 5,
+    "phase": 2139,
+    "checkedAt": "2026-11-29T23:53:09.199Z",
+    "baseCount": 10596,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10596,
+    "totalCount": 10599,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45081/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -382516,6 +382600,21 @@
         "totalCount": 10591,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2138,
+        "checkedAt": "2026-11-29T23:47:11.179Z",
+        "baseCount": 10591,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10596,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45081/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
