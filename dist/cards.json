@@ -338651,17 +338651,82 @@
       "g2035Rekko": true,
       "supportBatch": "phase-2035",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm21-s03",
+      "name": "封魔の戦慄ジュマゾール",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "デーモン・コマンド",
+      "text": "バトルゾーンと墓地にある自分のグランド・デビルはすべて、種族にデーモン・コマンドを追加する。\nこのクリーチャーが破壊される時、自分の他のデーモン・コマンド１体をかわりに破壊してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm21-s03",
+      "limit": 4,
+      "breaker": 2,
+      "g2036Jumazoll": true,
+      "g1645DestroyGuard": "デーモン・コマンド",
+      "supportBatch": "phase-2036",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm33-030",
+      "name": "変身人形イルルカ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 3000,
+      "race": "デスパペット/オリジン",
+      "text": "このクリーチャーが攻撃する時、攻撃の後、このクリーチャーを破壊する。\nこのクリーチャーが破壊された時、自分の山札の上から４枚を表向きにする。その中から、「墓地進化」を持つクリーチャーを１体、自分の手札に加える。その後、残りのカードを好きな順序で自分の山札の一番下に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm33-030",
+      "limit": 4,
+      "g34Attack": [
+        {
+          "op": "AfterAttackDestroy"
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "Look",
+          "n": 4,
+          "public": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "filter": {
+                "creature": true,
+                "g2036GraveEvolution": true
+              }
+            }
+          ],
+          "rest": "bottom",
+          "g1660PublicReveal": true,
+          "g1826PublicReveal": true
+        }
+      ],
+      "supportBatch": "phase-2036",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2035,
-    "checkedAt": "2026-11-29T04:02:52.162Z",
-    "baseCount": 10360,
-    "newEffectCards": 1,
+    "phase": 2036,
+    "checkedAt": "2026-11-29T04:06:49.276Z",
+    "baseCount": 10361,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10361,
+    "totalCount": 10363,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35876/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -371806,6 +371871,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/31711/",
           "https://dm.takaratomy.co.jp/rule/qa/47936/",
           "https://dm.takaratomy.co.jp/rule/qa/47936/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2035,
+        "checkedAt": "2026-11-29T04:02:52.162Z",
+        "baseCount": 10360,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10361,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

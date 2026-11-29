@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10361,
-  "pendingNames": 1488,
-  "phase": 2035,
-  "added": 1,
+  "supportedNames": 10363,
+  "pendingNames": 1486,
+  "phase": 2036,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 805,
+    "クリーチャー": 803,
     "呪文": 167,
     "G-NEOクリーチャー": 18,
     "デュエルメイト呪文": 8,
@@ -217,7 +217,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1081,
+    "未対応の能力文": 1079,
     "複数面・特殊カードタイプまたは情報不足": 331,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -617393,18 +617393,228 @@
       },
       "incompleteVerification": [],
       "resolvedAttempts": [],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "4785a6392b414668afb9aa73b398f2237a157473"
+    },
+    {
+      "phase": 2036,
+      "checkedAt": "2026-11-29T04:12:21.252Z",
+      "baseline": "4785a6392b414668afb9aa73b398f2237a157473",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10361,
+      "currentNames": 10363,
+      "remainingNames": 492,
+      "added": [
+        {
+          "id": "dm21-s03",
+          "name": "封魔の戦慄ジュマゾール"
+        },
+        {
+          "id": "dm33-030",
+          "name": "変身人形イルルカ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2036,
+        "baseline": "4785a6392b414668afb9aa73b398f2237a157473",
+        "originalDefinitionsUnchanged": 10361,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10363,
+        "uniqueIds": 10363,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10361,
+        "existingImageReferenceRowsUnchanged": 13262,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2036": {
+          "name": "official-2036",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2036.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.239,
+          "log": "tmp/duema-target-10000/official-2036.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2036-final": {
+          "name": "focused-2036-final-service",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2036-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.244,
+          "log": "tmp/duema-target-10000/focused-2036-final-service.log",
+          "passed": 33,
+          "logSha256": "15a5fa0aabd8db280b2e169cc2699561b7c843a124d4bfff2e893eb880e5d415"
+        },
+        "related-2036": {
+          "name": "related-2036",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2036.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.72,
+          "log": "tmp/duema-target-10000/related-2036.log",
+          "passed": 190,
+          "logSha256": "2a6db9c2b7e60a0a0df98d590f7cc07c9425aba34dd3b4acfad97c5dd37bdbe5"
+        },
+        "check-2036": {
+          "name": "check-2036-final-compat",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.485,
+          "log": "tmp/duema-target-10000/check-2036-final-compat.log",
+          "passed": 0,
+          "logSha256": "26f6b00e4b44aeed3e6ee2edcdc32d7641c46e1a9fe249ea40f32e4bb01b575a"
+        },
+        "audit-2036": {
+          "name": "audit-2036",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.867,
+          "log": "tmp/duema-target-10000/audit-2036.log",
+          "passed": 0,
+          "logSha256": "3fa5a975e490690312bfa9483affb6c0ad8c379192395ba364c58170df4b63bd"
+        },
+        "invariants-2036": {
+          "name": "invariants-2036",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2036"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.094,
+          "log": "tmp/duema-target-10000/invariants-2036.log",
+          "passed": 0,
+          "logSha256": "d3bdb6ebc5c5ee980efad4b6bfc04425e13c83f5793bec90f6dbb839c56b5733"
+        },
+        "related-online-2036": {
+          "name": "related-online-2036",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.657,
+          "log": "tmp/duema-target-10000/related-online-2036.log",
+          "passed": 6,
+          "logSha256": "323a1884f0bcc4d8a6354020c115f48742191e048b04bf625d9430a69de78cd6"
+        }
+      },
+      "totalTestsPassed": 229,
+      "manifest": "tools/support-phase-2036.json",
+      "supported": 10363,
+      "pending": 1486,
+      "engineVersion": "0.602.560",
+      "held": [
+        {
+          "id": "dm23bd1-008",
+          "name": "真槍電融 ソウル・ヴァイラックス",
+          "reason": "All official full text/basic,2 exact prints/images downloaded, linked43763 read. Requires summon-before return cost combine with native Sasage order and Birds mana production before same donor returns per linked43761/43762; cannot implement return-first only or reuse Train order blindly. Images not yet visually reviewed, no registration/count."
+        }
+      ],
+      "nextCandidates": [
+        "dm23bd1-008",
+        "dm11-033",
+        "dm25ex1-032",
+        "dm19-s07"
+      ],
+      "verificationScope": "Two complete cards; Jumazoll all2 official exact images and Ilruka sole image visually reviewed, all full official printed text/basic/limits/reprint IDs verified. Jumazoll adds DemonCommand only to own GrandDevils in battle/grave through native zoneCard, keeping immutable definitions, hidden cards, other zones/enemy unchanged. Native race-filtered destroy guard can sacrifice another original or newly granted DemonCommand, decline optional replacement, ignored/sealed source inactive, stops on bounce; printed7/8000 W2. Ilruka printedDark2/3000 attack-after destruction, native true death trigger reveals4 (not private LOOK), mandatory one exact GraveEvolution keyword creature if eligible, all remaining ordered bottom, no trigger on bounce; exact quoted keyword excludes differently named V/GV/UltraInfiniteGraveEvolution. Uses g31Evolution zone plus literal keyword text rather than misleading native graveEvolution flag (which only represented Doom). Public result visible both seats and Mesta private-look restriction does not block actual reveal. Four complete paid encrypted schema1 service paths, both seats, explicit native target and guard donor, public candidate selection and manual payment, physical UID and restore preserved.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2036-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2036-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.667,
+          "log": "tmp/duema-target-10000/focused-2036-final.log",
+          "reason": "Initial fixtures expected log type look instead of native reveal, task Look instead of native LookPick and tried selecting final one-card ordered-bottom choice after native automatic completion. Corrected assertions to actual native interfaces; strengthened four encrypted service paths with explicit actual candidates/donor and prearranged two normal turn draws. Added proper public-reveal flags so Mesta and both-player public inspection work. Runtime filter changed from narrow misleading native graveEvolution flag to exact printed GraveEvolution keyword/native grave-zone evolution. No old baseline pending cleared, no full npm test or historical interrupted groups rerun. Public-visibility metadata changed card data after online compatibility was generated; check correctly rejected stale rulesHash. Regenerated compatibility from final cards and check-2036-final-compat passed."
+        },
+        {
+          "name": "focused-2036-final-public",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2036-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.252,
+          "log": "tmp/duema-target-10000/focused-2036-final-public.log",
+          "reason": "Initial fixtures expected log type look instead of native reveal, task Look instead of native LookPick and tried selecting final one-card ordered-bottom choice after native automatic completion. Corrected assertions to actual native interfaces; strengthened four encrypted service paths with explicit actual candidates/donor and prearranged two normal turn draws. Added proper public-reveal flags so Mesta and both-player public inspection work. Runtime filter changed from narrow misleading native graveEvolution flag to exact printed GraveEvolution keyword/native grave-zone evolution. No old baseline pending cleared, no full npm test or historical interrupted groups rerun. Public-visibility metadata changed card data after online compatibility was generated; check correctly rejected stale rulesHash. Regenerated compatibility from final cards and check-2036-final-compat passed."
+        },
+        {
+          "name": "check-2036",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 22.529,
+          "log": "tmp/duema-target-10000/check-2036.log",
+          "reason": "Initial fixtures expected log type look instead of native reveal, task Look instead of native LookPick and tried selecting final one-card ordered-bottom choice after native automatic completion. Corrected assertions to actual native interfaces; strengthened four encrypted service paths with explicit actual candidates/donor and prearranged two normal turn draws. Added proper public-reveal flags so Mesta and both-player public inspection work. Runtime filter changed from narrow misleading native graveEvolution flag to exact printed GraveEvolution keyword/native grave-zone evolution. No old baseline pending cleared, no full npm test or historical interrupted groups rerun. Public-visibility metadata changed card data after online compatibility was generated; check correctly rejected stale rulesHash. Regenerated compatibility from final cards and check-2036-final-compat passed."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2035,
-    "nextPhase": 2036,
+    "lastVerifiedPhase": 2036,
+    "nextPhase": 2037,
     "workInProgress": null,
     "nextCandidates": [
-      "dm24ex2-039",
-      "dmex18-051",
-      "dmrp19-008",
-      "dmrp19-009"
+      "dm23bd1-008",
+      "dm11-033",
+      "dm25ex1-032",
+      "dm19-s07"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -618317,11 +618527,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2035,
-      "baseline": "7de4282888939cac0a6dbdff37809c04212c6246",
-      "supportedNames": 10361,
-      "artifact": "tools/target10000-registration-checkpoint-2035.json",
-      "checkedAt": "2026-11-29T04:05:33.739Z"
+      "phase": 2036,
+      "baseline": "4785a6392b414668afb9aa73b398f2237a157473",
+      "supportedNames": 10363,
+      "artifact": "tools/target10000-registration-checkpoint-2036.json",
+      "checkedAt": "2026-11-29T04:12:21.252Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -621440,8 +621650,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10361,
-      "remaining": 494,
+      "currentNames": 10363,
+      "remaining": 492,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -621449,17 +621659,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "7de4282888939cac0a6dbdff37809c04212c6246",
-      "lastVerifiedCommit": "7de4282888939cac0a6dbdff37809c04212c6246",
+      "lastVerifiedCodeCommit": "4785a6392b414668afb9aa73b398f2237a157473",
+      "lastVerifiedCommit": "4785a6392b414668afb9aa73b398f2237a157473",
       "nextCandidates": [
-        "dm24ex2-039",
-        "dmex18-051",
-        "dmrp19-008",
-        "dmrp19-009"
+        "dm23bd1-008",
+        "dm11-033",
+        "dm25ex1-032",
+        "dm19-s07"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2035,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2035.json"
+      "lastPhase": 2036,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2036.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -646964,6 +647174,47 @@
           }
         ],
         "completedManifest": "tools/support-phase-2035.json"
+      },
+      {
+        "phase": 2036,
+        "research": "tmp/duema-target-10000/research-dm23bd1-008.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm21-s03",
+          "dm33-030"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm21-s03",
+            "searchSha256": "64674edbc2827104373d0dcdc85c4522963b67bca0f7e6f2297eef6089a1a47e",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dm21-s03",
+              "dmc38-008"
+            ],
+            "exactPrints": [
+              "dm21-s03",
+              "dmc38-008"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm33-030",
+            "searchSha256": "7fa67a1dd6bf3d3128853d57ab5fcc0e9d98fe561e21a330c56932d2416bfe0c",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm33-030"
+            ],
+            "exactPrints": [
+              "dm33-030"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2036.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -647350,8 +647601,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10361,
-      "remaining": 494,
+      "currentNames": 10363,
+      "remaining": 492,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -647359,17 +647610,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "7de4282888939cac0a6dbdff37809c04212c6246",
-      "lastVerifiedCommit": "7de4282888939cac0a6dbdff37809c04212c6246",
+      "lastVerifiedCodeCommit": "4785a6392b414668afb9aa73b398f2237a157473",
+      "lastVerifiedCommit": "4785a6392b414668afb9aa73b398f2237a157473",
       "nextCandidates": [
-        "dm24ex2-039",
-        "dmex18-051",
-        "dmrp19-008",
-        "dmrp19-009"
+        "dm23bd1-008",
+        "dm11-033",
+        "dm25ex1-032",
+        "dm19-s07"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2035,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2035.json"
+      "lastPhase": 2036,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2036.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -699288,10 +699539,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2035,
+    "phase": 2036,
     "threshold": 10855,
-    "supportedNames": 10361,
-    "pendingNames": 1488,
+    "supportedNames": 10363,
+    "pendingNames": 1486,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -699300,7 +699551,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2035.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2036.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

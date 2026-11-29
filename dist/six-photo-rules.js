@@ -502,6 +502,7 @@ export function createSixPhotoRules(api){
   if(f.g951ManaCivilizationCost&&cost(effective(x,s))>manaCivilizationCount(s,p))return false;
   const c=api.zoneCard(s,p,x),d=s.players[p].battle.includes(x)?effective(x,s):c;
   if(f.g1838MulticolorCard&&new Set(faces(c).flatMap(colors)).size<2)return false;
+  if(f.g2036GraveEvolution&&!faces(c).some(face=>face.type==='creature'&&face.g31Evolution?.zone==='grave'&&/(?:^|\n)墓地進化\s*[:：―－-]/.test(face.text||'')))return false;
   if(f.g1826Element&&!['creature','seed','field','gear','aura','weapon','duelist','artifact'].includes(d.type))return false;
   if(f.g1878Omg&&!String(d.race||'').replace(/\s/g,'').includes('ゴッド・ノヴァOMG'))return false;
   if(f.g1813LinkedGod&&(!x.godLinks?.length||!race(d,'ゴッド')))return false;
