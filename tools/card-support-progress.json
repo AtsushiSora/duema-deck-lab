@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10317,
-  "pendingNames": 1532,
-  "phase": 2014,
-  "added": 3,
+  "supportedNames": 10318,
+  "pendingNames": 1531,
+  "phase": 2015,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 832,
+    "クリーチャー": 831,
     "呪文": 176,
     "G-NEOクリーチャー": 18,
     "デュエルメイト呪文": 8,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1119,
+    "未対応の能力文": 1118,
     "複数面・特殊カードタイプまたは情報不足": 337,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -612921,17 +612921,247 @@
           "reason": "Setup script assertion found two MoelPeek switch cases; resumed only the unexecuted six-photo tail and cache bump, without duplicating configuration/pins/preparation. Initial focused helper incorrectly called non-exported e.shieldCards; corrected fixture to explicit root+shieldStack. Expanded source detection to effective copied O-Holy and actual Akashic-copy regression. Final63 focused and relevant draw/shield/copy/online regressions pass. Older pending and full-suite interrupted unchanged."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "4942c581b64447b7f7343b04065efcce8fa97365"
+    },
+    {
+      "phase": 2015,
+      "checkedAt": "2026-11-29T00:17:06.804Z",
+      "baseline": "4942c581b64447b7f7343b04065efcce8fa97365",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10317,
+      "currentNames": 10318,
+      "remainingNames": 537,
+      "added": [
+        {
+          "id": "dmx22a-003",
+          "name": "告白の堕天 ゼクシィ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2015,
+        "baseline": "4942c581b64447b7f7343b04065efcce8fa97365",
+        "originalDefinitionsUnchanged": 10317,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10318,
+        "uniqueIds": 10318,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10317,
+        "existingImageReferenceRowsUnchanged": 13171,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2015": {
+          "name": "official-2015",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2015.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.288,
+          "log": "tmp/duema-target-10000/official-2015.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2015-final": {
+          "name": "focused-2015-final-fixed",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2015-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.956,
+          "log": "tmp/duema-target-10000/focused-2015-final-fixed.log",
+          "passed": 29,
+          "logSha256": "5dcf2e84b734ad4e3b1f51dd8fc419dd0568f6fafd271d1ad6b1f770f76f628a"
+        },
+        "related-2015": {
+          "name": "related-2015",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2015.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 12.827,
+          "log": "tmp/duema-target-10000/related-2015.log",
+          "passed": 270,
+          "logSha256": "366eb9279ced3511b4f73b7f383f0fe85fac08a7a723e72d6fda10999d9d3859"
+        },
+        "check-2015": {
+          "name": "check-2015",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.924,
+          "log": "tmp/duema-target-10000/check-2015.log",
+          "passed": 0,
+          "logSha256": "0e585f986c8f12f0dd0e9681583c3c419a1a1b0c2e060aefdd33de9b7fbae535"
+        },
+        "audit-2015": {
+          "name": "audit-2015",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.933,
+          "log": "tmp/duema-target-10000/audit-2015.log",
+          "passed": 0,
+          "logSha256": "708a3e01a7ed191801e18148bd7b2e1f0498f48c4a003dbd32fca2fe8c3af427"
+        },
+        "invariants-2015": {
+          "name": "invariants-2015",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2015"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.158,
+          "log": "tmp/duema-target-10000/invariants-2015.log",
+          "passed": 0,
+          "logSha256": "d5cbbc61d4e84c3ea6704e0601c894f8a1683e8a4100a23e603db0859c5f7897"
+        },
+        "related-online-2015": {
+          "name": "related-online-2015",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.263,
+          "log": "tmp/duema-target-10000/related-online-2015.log",
+          "passed": 6,
+          "logSha256": "94f0406733e677674128b94bdcbbf93973f9acf054d740774f486b814a09f00f"
+        }
+      },
+      "totalTestsPassed": 305,
+      "manifest": "tools/support-phase-2015.json",
+      "supported": 10318,
+      "pending": 1531,
+      "engineVersion": "0.602.539",
+      "held": [
+        {
+          "id": "dmex18-s09",
+          "name": "生ける屍",
+          "reason": "Both players must enter simultaneously from extra zone. Prototype native sequential per-owner deployment incorrectly lets first-side resurrected Tokoshie redirect other-side entrants to mana. Concrete both-seat reproduction failed. Removed card definition, support pin, catalogue support, image reference and all prototype runtime changes. Not counted. Need complete simultaneous-entry replacement/source snapshot across both owners before support.",
+          "imageReviewed": true,
+          "baseline": "4942c581",
+          "evidence": "tmp/duema-target-10000/living-2015-simultaneous-audit.log",
+          "reproduction": "tmp/duema-target-10000/held-living2015-effects.test.mjs",
+          "savedDefinition": "tmp/duema-target-10000/held-living2015-definition.json",
+          "replayPrerequisite": "Held card is intentionally absent from supported cards. Replay in isolated fixture/worktree with saved definition and full simultaneous-entry implementation; do not restore obsolete sequential runtime to supported build."
+        },
+        {
+          "id": "dmr23-017",
+          "name": "爆流忍法 不死鳥の術",
+          "reason": "Needs full physical-card battle selection including seals and exact selected-card grave-arrival resurrection eligibility. Existing moveBattleCardSweep omits seals. Linked QA37925 not yet fetched and four exact print images not yet visually reviewed. No implementation or support count.",
+          "imageReviewed": false
+        }
+      ],
+      "nextCandidates": [
+        "dmrp04s-051",
+        "dmrp03-024"
+      ],
+      "verificationScope": "Zexy Dark7/8000/W2 full entry and attack optional0..all own shield groups then enemy chooses one creature to destroy per group actually arriving in grave. Actual-arrival event tracking counts stacked shields once and records before GR automatic return; native Zaha stay and ShieldGo competing replacements defer follow-up across encrypted schema1 restore. Both seats; EXlife sacrifice replacement does not select again; ignored attack does not trigger. All original IDs, old definitions, image URLs and storage formats preserved. One exact official print image visually reviewed. No direct official Q&A linked to Zexy.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2015-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2015-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.631,
+          "log": "tmp/duema-target-10000/focused-2015-first.log",
+          "reason": "Initial LivingDead prototype exposed true simultaneous-entry bug and was entirely removed/held, not counted. New Zexy deferred ShieldGo fixture used Paranormal face-up shield (-3000 enemy power), which correctly destroyed 2000 enemy before tested ability; changed only fixture enemy to actual 12000 HasaSaku. Final 29 focused tests pass; relevant270 and online6 pass; npm run check passes. Older pending and full-suite interrupted status remain unchanged."
+        },
+        {
+          "name": "living-2015-simultaneous-audit",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=bothSIDESenterSIMULTANEOUS",
+            "tests/standard2015-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.683,
+          "log": "tmp/duema-target-10000/living-2015-simultaneous-audit.log",
+          "reason": "Initial LivingDead prototype exposed true simultaneous-entry bug and was entirely removed/held, not counted. New Zexy deferred ShieldGo fixture used Paranormal face-up shield (-3000 enemy power), which correctly destroyed 2000 enemy before tested ability; changed only fixture enemy to actual 12000 HasaSaku. Final 29 focused tests pass; relevant270 and online6 pass; npm run check passes. Older pending and full-suite interrupted status remain unchanged."
+        },
+        {
+          "name": "focused-2015-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2015-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 12.351,
+          "log": "tmp/duema-target-10000/focused-2015-final.log",
+          "reason": "Initial LivingDead prototype exposed true simultaneous-entry bug and was entirely removed/held, not counted. New Zexy deferred ShieldGo fixture used Paranormal face-up shield (-3000 enemy power), which correctly destroyed 2000 enemy before tested ability; changed only fixture enemy to actual 12000 HasaSaku. Final 29 focused tests pass; relevant270 and online6 pass; npm run check passes. Older pending and full-suite interrupted status remain unchanged."
+        },
+        {
+          "name": "focused-2015-debug",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=ZEXY encryptedRESTOREduringZAHAvsSHIELDGOchoice ACTUALgroupCOUNT 0,",
+            "tests/standard2015-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.518,
+          "log": "tmp/duema-target-10000/focused-2015-debug.log",
+          "reason": "Initial LivingDead prototype exposed true simultaneous-entry bug and was entirely removed/held, not counted. New Zexy deferred ShieldGo fixture used Paranormal face-up shield (-3000 enemy power), which correctly destroyed 2000 enemy before tested ability; changed only fixture enemy to actual 12000 HasaSaku. Final 29 focused tests pass; relevant270 and online6 pass; npm run check passes. Older pending and full-suite interrupted status remain unchanged."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2014,
-    "nextPhase": 2015,
+    "lastVerifiedPhase": 2015,
+    "nextPhase": 2016,
     "workInProgress": null,
     "nextCandidates": [
-      "dmx22a-003",
-      "dmr23-017",
-      "dmex18-s09"
+      "dmrp04s-051",
+      "dmrp03-024"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -613844,11 +614074,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2014,
-      "baseline": "80dceac124791dd75884383da52cd94966a176b0",
-      "supportedNames": 10317,
-      "artifact": "tools/target10000-registration-checkpoint-2014.json",
-      "checkedAt": "2026-11-29T00:03:54.822Z"
+      "phase": 2015,
+      "baseline": "4942c581b64447b7f7343b04065efcce8fa97365",
+      "supportedNames": 10318,
+      "artifact": "tools/target10000-registration-checkpoint-2015.json",
+      "checkedAt": "2026-11-29T00:17:06.804Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -616967,8 +617197,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10317,
-      "remaining": 538,
+      "currentNames": 10318,
+      "remaining": 537,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -616976,16 +617206,15 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "80dceac124791dd75884383da52cd94966a176b0",
-      "lastVerifiedCommit": "80dceac124791dd75884383da52cd94966a176b0",
+      "lastVerifiedCodeCommit": "4942c581b64447b7f7343b04065efcce8fa97365",
+      "lastVerifiedCommit": "4942c581b64447b7f7343b04065efcce8fa97365",
       "nextCandidates": [
-        "dmx22a-003",
-        "dmr23-017",
-        "dmex18-s09"
+        "dmrp04s-051",
+        "dmrp03-024"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2014,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2014.json"
+      "lastPhase": 2015,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2015.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -641475,6 +641704,31 @@
           }
         ],
         "completedManifest": "tools/support-phase-2014.json"
+      },
+      {
+        "phase": 2015,
+        "research": "tmp/duema-target-10000/research-batch2015.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmx22a-003"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmx22a-003",
+            "searchSha256": "3ba2bc561a42678984c4841e8f085b46408740bff6e187eb22d3e7c3d9f7415d",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmx22a-003"
+            ],
+            "exactPrints": [
+              "dmx22a-003"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2015.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -641861,8 +642115,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10317,
-      "remaining": 538,
+      "currentNames": 10318,
+      "remaining": 537,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -641870,16 +642124,15 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "80dceac124791dd75884383da52cd94966a176b0",
-      "lastVerifiedCommit": "80dceac124791dd75884383da52cd94966a176b0",
+      "lastVerifiedCodeCommit": "4942c581b64447b7f7343b04065efcce8fa97365",
+      "lastVerifiedCommit": "4942c581b64447b7f7343b04065efcce8fa97365",
       "nextCandidates": [
-        "dmx22a-003",
-        "dmr23-017",
-        "dmex18-s09"
+        "dmrp04s-051",
+        "dmrp03-024"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2014,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2014.json"
+      "lastPhase": 2015,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2015.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -693786,10 +694039,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2014,
+    "phase": 2015,
     "threshold": 10855,
-    "supportedNames": 10317,
-    "pendingNames": 1532,
+    "supportedNames": 10318,
+    "pendingNames": 1531,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -693798,7 +694051,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2014.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2015.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
