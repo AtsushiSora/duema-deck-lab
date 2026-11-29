@@ -10,6 +10,8 @@ export function copiedDefinition393(x,base,lookup){
   if(row.g2135Definition&&k==='g208SlayerCount')continue;
   if(row.g2135Definition&&k==='g166Hunting'){if(v){out.g2135HuntingCount=(out.g166Hunting?(out.g2135HuntingCount||1):0)+(copied.g2135HuntingCount||1);out.g166Hunting=true;}continue;}
   if(row.g2135Definition&&k==='g2135HuntingCount')continue;
+  if(row.g2135Definition&&k==='endUntap'){if(v){out.g2137EndUntapCount=(out.endUntap?(out.g2137EndUntapCount||1):0)+(copied.g2137EndUntapCount||1);out.endUntap=true;}continue;}
+  if(row.g2135Definition&&k==='g2137EndUntapCount')continue;
 
   if(k==='g393JMaxG'){if(v)maxCount++;out[k]=!!v||out[k];}
   else if(k==='g393JSigma'){if(v)sigmaCount++;out[k]=!!v||out[k];}
