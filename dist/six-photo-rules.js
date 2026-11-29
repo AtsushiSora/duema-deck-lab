@@ -6906,6 +6906,7 @@ export function createSixPhotoRules(api){
   ]);
   break;
  }
+ case'g34_Maten2058':api.swapHandMana2058(s,t.p,t.source);break;
  case'g34_KinBase2055':{
   const refs=t.refs??creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown).map(x=>({uid:x.uid,incarnation:x.incarnation||0}));
   const rows=refs.flatMap(ref=>{const host=kinHost2055(s,t.p,ref);return host&&kinMana2055(s,t.p,ref).length?[opt(card(host).name,ref,10,host.cardId)]:[];});
