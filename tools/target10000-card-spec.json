@@ -82211,5 +82211,274 @@
         }
       ]
     }
+  },
+  "dmrp12-014": {
+    "phase": 2099,
+    "faces": [
+      {
+        "name": "奇石 バリアン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーが破壊される時、墓地に置くかわりに裏向きにして、新しいシールドとして自分のシールドゾーンに置く。",
+        "race": "メタリカ",
+        "powerText": "2000",
+        "missingFields": []
+      },
+      {
+        "name": "背理の振り子鎌",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のアンタップしているクリーチャーを１体破壊する。その後、相手は自身のアンタップしているクリーチャーを１体選び、破壊する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g842DestroyShield": true,
+      "spellFace": {
+        "type": "spell",
+        "name": "背理の振り子鎌",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "manaValue": 1,
+        "cost": 4,
+        "power": 0,
+        "race": "",
+        "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のアンタップしているクリーチャーを１体破壊する。その後、相手は自身のアンタップしているクリーチャーを１体選び、破壊する。",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "to": "grave",
+            "filter": {
+              "untapped": true
+            }
+          },
+          {
+            "op": "OpponentSelect",
+            "to": "grave",
+            "filter": {
+              "untapped": true
+            }
+          }
+        ],
+        "trigger": true
+      }
+    }
+  },
+  "dmrp09-011": {
+    "phase": 2099,
+    "faces": [
+      {
+        "name": "奇石 スタジェム",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "シンパシー：クリーチャー（このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のクリーチャー１体につき１少なくなる。ただしコストは０以下にならない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを２体、タップしてもよい。そうしたら、このターン、このクリーチャーはすべてのバトルに勝つ。",
+        "race": "メタリカ",
+        "powerText": "6500",
+        "missingFields": []
+      },
+      {
+        "name": "マッハ・ナックル",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 1,
+        "costText": "1",
+        "abilityText": "このターン中、次に自分のクリーチャーを召喚する時、その召喚コストを１少なくしてもよい。ただし、コストは０以下にならない。このターン、そのクリーチャーに「マッハファイター」を与える。（「マッハファイター」を持つクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "amount": 1,
+        "filter": {
+          "creature": true
+        }
+      },
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "exactOptional": true,
+          "filter": {
+            "creature": true,
+            "untapped": true
+          },
+          "g179Other": true,
+          "g193Tap": true,
+          "after": [
+            {
+              "op": "SelfGrant754",
+              "grant": {
+                "g34AlwaysWin": true
+              }
+            }
+          ]
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "マッハ・ナックル",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "manaValue": 1,
+        "cost": 1,
+        "power": 0,
+        "race": "",
+        "text": "このターン中、次に自分のクリーチャーを召喚する時、その召喚コストを１少なくしてもよい。ただし、コストは０以下にならない。このターン、そのクリーチャーに「マッハファイター」を与える。（「マッハファイター」を持つクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "NextReduction456",
+            "type": "creature",
+            "amount": 1,
+            "optional": true
+          },
+          {
+            "op": "NextCreatureGrant1218",
+            "grant": {
+              "machFighter": true
+            },
+            "g2099SummonOnly": true
+          }
+        ]
+      }
+    }
+  },
+  "dmrp08-013": {
+    "phase": 2099,
+    "faces": [
+      {
+        "name": "三身の歩み 復器",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分の他のアンタップしているクリーチャーを２体タップしなければ、このクリーチャーは攻撃できない。\nスマッシュ・バースト（このクリーチャーが攻撃する時、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+        "race": "メタリカ",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "フッキード・リカバリー",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分の山札の上から２枚を見る。そのうちの１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに置き、もう１枚を表向きにしてその上に置く。（そのシールドの束は１つと数える）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2099AttackTap2": true,
+      "smashBurst": true,
+      "breaker": 2,
+      "spellFace": {
+        "type": "spell",
+        "name": "フッキード・リカバリー",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "manaValue": 1,
+        "cost": 6,
+        "power": 0,
+        "race": "",
+        "text": "自分の山札の上から２枚を見る。そのうちの１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに置き、もう１枚を表向きにしてその上に置く。（そのシールドの束は１つと数える）",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "FukkiShield2099"
+          }
+        ]
+      }
+    },
+    "rawOfficialDetail": {
+      "status": "partial",
+      "faces": [
+        {
+          "name": "三身の歩み 復器",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "自分の他のアンタップしているクリーチャーを２体タップしなければ、このクリーチャーは攻撃できない。\nスマッシュ・バースト（このクリーチャーが攻撃する時、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+          "race": "メタリカ",
+          "powerText": "6000",
+          "missingFields": []
+        },
+        {
+          "name": "フッキード・リカバリー",
+          "typeText": "呪文",
+          "civilizationText": "",
+          "civilizations": [],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "自分の山札の上から２枚を見る。そのうちの１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに置き、もう１枚を表向きにしてその上に置く。（そのシールドの束は１つと数える）",
+          "race": "",
+          "powerText": "",
+          "missingFields": [
+            "civilization"
+          ]
+        }
+      ]
+    },
+    "faceImageEvidence": {
+      "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp08-013a.jpg",
+      "sha256": "3e0096ab01f35bbe3e516804579a8a21c748888b88f32092368017087e59de27",
+      "reviewedAt": "2026-11-29T18:04:03.462Z",
+      "reason": "Complete official image visually reviewed: spell civilization is 光. Only its HTML civilization field is blank; all original metadata and ability text retained.",
+      "faces": [
+        {
+          "index": 1,
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ]
+        }
+      ]
+    }
   }
 }

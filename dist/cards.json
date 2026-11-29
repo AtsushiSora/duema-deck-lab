@@ -344013,21 +344013,187 @@
       ],
       "supportBatch": "phase-2098",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp12-014",
+      "name": "奇石 バリアン/背理の振り子鎌",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "メタリカ",
+      "text": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーが破壊される時、墓地に置くかわりに裏向きにして、新しいシールドとして自分のシールドゾーンに置く。\n【呪文面】\nS・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のアンタップしているクリーチャーを１体破壊する。その後、相手は自身のアンタップしているクリーチャーを１体選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-014",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g842DestroyShield": true,
+      "spellFace": {
+        "type": "spell",
+        "name": "背理の振り子鎌",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "manaValue": 1,
+        "cost": 4,
+        "power": 0,
+        "race": "",
+        "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のアンタップしているクリーチャーを１体破壊する。その後、相手は自身のアンタップしているクリーチャーを１体選び、破壊する。",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "to": "grave",
+            "filter": {
+              "untapped": true
+            }
+          },
+          {
+            "op": "OpponentSelect",
+            "to": "grave",
+            "filter": {
+              "untapped": true
+            }
+          }
+        ],
+        "trigger": true
+      },
+      "supportBatch": "phase-2099",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp09-011",
+      "name": "奇石 スタジェム/マッハ・ナックル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6500,
+      "race": "メタリカ",
+      "text": "シンパシー：クリーチャー（このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のクリーチャー１体につき１少なくなる。ただしコストは０以下にならない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを２体、タップしてもよい。そうしたら、このターン、このクリーチャーはすべてのバトルに勝つ。\n【呪文面】\nこのターン中、次に自分のクリーチャーを召喚する時、その召喚コストを１少なくしてもよい。ただし、コストは０以下にならない。このターン、そのクリーチャーに「マッハファイター」を与える。（「マッハファイター」を持つクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp09-011",
+      "limit": 4,
+      "g211Sympathy": {
+        "amount": 1,
+        "filter": {
+          "creature": true
+        }
+      },
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "exactOptional": true,
+          "filter": {
+            "creature": true,
+            "untapped": true
+          },
+          "g179Other": true,
+          "g193Tap": true,
+          "after": [
+            {
+              "op": "SelfGrant754",
+              "grant": {
+                "g34AlwaysWin": true
+              }
+            }
+          ]
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "マッハ・ナックル",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "manaValue": 1,
+        "cost": 1,
+        "power": 0,
+        "race": "",
+        "text": "このターン中、次に自分のクリーチャーを召喚する時、その召喚コストを１少なくしてもよい。ただし、コストは０以下にならない。このターン、そのクリーチャーに「マッハファイター」を与える。（「マッハファイター」を持つクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "NextReduction456",
+            "type": "creature",
+            "amount": 1,
+            "optional": true
+          },
+          {
+            "op": "NextCreatureGrant1218",
+            "grant": {
+              "machFighter": true
+            },
+            "g2099SummonOnly": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2099",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp08-013",
+      "name": "三身の歩み 復器/フッキード・リカバリー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 6000,
+      "race": "メタリカ",
+      "text": "自分の他のアンタップしているクリーチャーを２体タップしなければ、このクリーチャーは攻撃できない。\nスマッシュ・バースト（このクリーチャーが攻撃する時、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n【呪文面】\n自分の山札の上から２枚を見る。そのうちの１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに置き、もう１枚を表向きにしてその上に置く。（そのシールドの束は１つと数える）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-013",
+      "limit": 4,
+      "g2099AttackTap2": true,
+      "smashBurst": true,
+      "breaker": 2,
+      "spellFace": {
+        "type": "spell",
+        "name": "フッキード・リカバリー",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "manaValue": 1,
+        "cost": 6,
+        "power": 0,
+        "race": "",
+        "text": "自分の山札の上から２枚を見る。そのうちの１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに置き、もう１枚を表向きにしてその上に置く。（そのシールドの束は１つと数える）",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "FukkiShield2099"
+          }
+        ]
+      },
+      "supportBatch": "phase-2099",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2098,
-    "checkedAt": "2026-11-29T17:55:25.944Z",
-    "baseCount": 10496,
+    "phase": 2099,
+    "checkedAt": "2026-11-29T18:04:03.462Z",
+    "baseCount": 10499,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10499,
+    "totalCount": 10502,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/34243/",
-      "https://dm.takaratomy.co.jp/rule/qa/40454/",
-      "https://dm.takaratomy.co.jp/rule/qa/40452/",
-      "https://dm.takaratomy.co.jp/rule/qa/40453/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -378177,6 +378343,24 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43366/",
           "https://dm.takaratomy.co.jp/rule/qa/43367/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2098,
+        "checkedAt": "2026-11-29T17:55:25.944Z",
+        "baseCount": 10496,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10499,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/34243/",
+          "https://dm.takaratomy.co.jp/rule/qa/40454/",
+          "https://dm.takaratomy.co.jp/rule/qa/40452/",
+          "https://dm.takaratomy.co.jp/rule/qa/40453/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -4239,7 +4239,7 @@ export function createSixPhotoRules(api){
  case'g34_IfHand246':if(own.hand.length<=t.max)start(s,t,t.defs);else if(t.elseDefs)start(s,t,t.elseDefs);break;
  case'g34_NextCreatureGrant1218':
   (s.extLimits??=[]).push({kind:'g1218NextCreatureGrant',player:t.p,source:t.source,
-   turn:s.turn,who:s.active,expires:'end',grant:t.grant});
+   turn:s.turn,who:s.active,expires:'end',grant:t.grant,...(t.g2099SummonOnly?{g2099SummonOnly:true}:{})});
   break;
  case'g34_OniClock1303':(s.g1303OniClock??=[null,null])[t.p]=s.turn;break;
  case'g34_NightScream1865':
@@ -7574,6 +7574,26 @@ export function createSixPhotoRules(api){
   api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
   break;
  // These continuations count committed creature destructions, after replacements.
+ case'g34_FukkiTap2099':{
+  const host=sourceHost474(s,t);if(!host||host.x.tapped)break;
+  const selected=t.selected||[],rows=creatures(s,t.p).filter(y=>y.uid!==host.x.uid&&!y.sealed&&!y.faceDown&&!y.tapped&&!selected.some(r=>r.uid===y.uid));
+  if(selected.length>=2){
+   const paid=selected.map(r=>own.battle.find(y=>y.uid===r.uid&&(y.incarnation||0)===r.incarnation&&!y.sealed&&!y.faceDown&&!y.tapped));
+   if(paid.some(y=>!y))break;
+   for(const y of paid)api.tap(s,t.p,y);
+   api.declareAttack2099(s,t.p,t.attack2099);break;
+  }
+  if(rows.length>=2-selected.length)choice(s,t,'攻撃のため、他のアンタップ中のクリーチャーを2体選ぶ',[
+   ...rows.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},10-Math.min(100,cost(card(y)))/1000,y.cardId)),opt('攻撃をやめる',null,-100)
+  ]);break;
+ }
+ case'g34_FukkiShield2099':{
+  if(!api.canAddShield(s,t.p))break;
+  const ids=look(s,{...t,n:2});
+  if(ids.length)choice(s,{...t,ids},'新しいシールドの下側に裏向きで置くカードを選ぶ',
+   own.deck.filter(y=>ids.includes(y.uid)).map(y=>opt(card(y).name,y.uid,0,y.cardId)));
+  break;
+ }
  case'g34_Begoma2098':{
   const before=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[1-t.p].length:0;
   start(s,t,[{op:'Target',to:'grave'},{op:'BegomaAfter2098',before}]);break;
@@ -9966,6 +9986,20 @@ export function createSixPhotoRules(api){
  case'g34_HauntedMill833':
   if(v&&zoneMove(s,t.owner,'deck',t.target,'grave',t))api.deckCheck(s,t.owner);
   break;
+ case'g34_FukkiTap2099':if(v)put(s,{...t,selected:[...t.selected,v]});break;
+ case'g34_FukkiShield2099':{
+  if(!t.ids.includes(v)||!api.canAddShield(s,t.p))break;
+  const rest=t.ids.filter(uid=>uid!==v);
+  const placed=zoneMove(s,t.p,'deck',v,'shields',t)&&own.shields.some(y=>y.uid===v);
+  for(const uid of rest){
+   const y=own.deck.find(y=>y.uid===uid);if(!y)continue;
+   if(!placed){if(own.grave.some(y=>y.uid===v))zoneMove(s,t.p,'deck',uid,'shields',t);continue;}
+   remove(own.deck,uid);release(s,t.p,uid);clear(y,'shields');
+   api.addShieldCard(s,t.p,v,y,{faceUp:true});
+  }
+  for(const uid of t.ids)release(s,t.p,uid);
+  api.deckCheck(s,t.p);break;
+ }
  case'g34_AliceReturn2097':if(v&&own.hand.some(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial)&&['top','bottom'].includes(v.to))
   put(s,{...t,rows2097:[...(t.rows2097||[]),v]});break;
  case'g34_HandShield832':{
@@ -12626,7 +12660,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(s.extLimits?.some(l=>l.kind==='g1218NextCreatureGrant'&&l.player===p&&l.turn===s.turn)&&
      !y.sealed&&!y.faceDown&&api.isCreature(s,y)){
    s.extLimits=s.extLimits.filter(l=>{
-    if(l.kind!=='g1218NextCreatureGrant'||l.player!==p||l.turn!==s.turn)return true;
+    if(l.kind!=='g1218NextCreatureGrant'||l.player!==p||l.turn!==s.turn||l.g2099SummonOnly&&!options.execution)return true;
     applyGrant(s,{p,source:l.source,spell:true,grant:l.grant},y);
     return false;
    });
