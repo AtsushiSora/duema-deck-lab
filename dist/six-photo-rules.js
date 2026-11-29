@@ -5807,11 +5807,11 @@ export function createSixPhotoRules(api){
    [opt('タップする',true,s.attack?40:-5,t.source),skip()]);
   break;
  case'g34_TapManaColors698':{
-  const selected=t.selected||[],n=t.n??t.colors.length;
+  const selected=t.selected||[],n=t.n??t.colors.length,host=t.g2062JackUntap&&sourceHost474(s,t),score=t.g2062JackUntap?(host?.x.tapped&&api.canUntap(host.x)?6:-1):6;
   const pool=t.colors?null:own.mana.filter(x=>!x.tapped&&!selected.includes(x.uid));
   const options=pool?(pool.length<n-selected.length?[]:pool.map((x,i)=>
-   opt(x.faceDown?'裏向きのマナ '+(i+1):card(x).name,x.uid,6,x.faceDown?undefined:x.cardId))):manaColorOptions698(s,t);
-  const title=t.colors?[t.colors[selected.length]].flat().join('または')+'のマナを選ぶ':'攻撃を続けるためにタップするマナを選ぶ';
+   opt(x.faceDown?'裏向きのマナ '+(i+1):card(x).name,x.uid,score,x.faceDown?undefined:x.cardId))):manaColorOptions698(s,t);
+  const title=t.title||(t.colors?[t.colors[selected.length]].flat().join('または')+'のマナを選ぶ':'攻撃を続けるためにタップするマナを選ぶ');
   if(options.length)choice(s,t,title+'（'+selected.length+'/'+n+'枚選択済み）',[...options,skip()]);
   else if(t.elseDefs)start(s,t,t.elseDefs);
   break;

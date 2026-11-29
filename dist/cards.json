@@ -340352,17 +340352,89 @@
       "g2061FirstDrawUntap": 2,
       "supportBatch": "phase-2061",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr23-005",
+      "name": "ベイB ジャック",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 1,
+      "power": 6000,
+      "race": "ミルクボーイ/イニシャルズ",
+      "text": "バトルゾーンに置く時、このカードはタップして置く。\nW・ブレイカー\nこのクリーチャーは、自分のターンのはじめにアンタップしない。\n自分がカードを引いた時、自分のマナゾーンにあるカードを３枚タップしてもよい。そうしたら、このクリーチャーをアンタップする。\nバトルゾーンにある自分のクリーチャーを、自分のマナゾーンにあるかのようにタップしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-005",
+      "limit": 0,
+      "g295EnterTapped": true,
+      "breaker": 2,
+      "g40StartNoUntap": true,
+      "g1528OwnDraw": [
+        {
+          "op": "TapManaColors698",
+          "n": 3,
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ],
+          "g2062JackUntap": true,
+          "title": "ジャックをアンタップするためにタップするマナを選ぶ"
+        }
+      ],
+      "g2062JackMana": true,
+      "supportBatch": "phase-2062",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr23-007",
+      "name": "大革命のD ワイルド・サファリ・チャンネル",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nマナゾーンで多色カードをタップする時、そのうちの好きな枚数のカードのマナを２にしてもよい。（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）**Dスイッチ：自分のターンのはじめに、このD２フィールドをゲーム中で一度上下逆さまにしてもよい。そうしたら、そのターン、クリーチャーを自分のマナゾーンから召喚してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-007",
+      "limit": 4,
+      "d2Field": true,
+      "g2062MultiMana": true,
+      "g1669D2Start": true,
+      "g174Start": [
+        {
+          "op": "DSwitch1669",
+          "defs": [
+            {
+              "op": "ManaTurn297"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2062",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2061,
-    "checkedAt": "2026-11-29T07:42:33.319Z",
-    "baseCount": 10404,
-    "newEffectCards": 3,
+    "phase": 2062,
+    "checkedAt": "2026-11-29T07:53:41.335Z",
+    "baseCount": 10407,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10407,
+    "totalCount": 10409,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37919/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37920/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37922/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37921/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -373908,6 +373980,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47918/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2061,
+        "checkedAt": "2026-11-29T07:42:33.319Z",
+        "baseCount": 10404,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10407,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
