@@ -2708,6 +2708,11 @@ export function createSixPhotoRules(api){
  }
  function finishCycle460(s,t,ids){
   const selected=ids.filter(uid=>s.players[t.p].hand.some(x=>x.uid===uid));
+  if(t.g2050DiscardFollow){
+   const after=t.g2050DiscardFollow==='blind'?task('g34_BlindDiscard773',t.p,t.source):task('g34_Select',t.p,t.source,{origin:'battle',owner:'opponent',n:0,to:'grave',toOwnerGrave:true,filter:{creature:true,maxPower:9000,g199Power:true},g173Targets:true,g193Select:true});
+   api.discardSelected(s,t.p,selected,t.source,t.p,null,null,after);return;
+  }
+
   if(t.afterDiscardSelect){
    if(selected.length)api.discardSelected(s,t.p,selected,t.source,t.p,null,null,
     task(t.afterDiscardSelect.g1670VictimChooses?'g34_VenomicDestroy1670':'g34_Select',t.p,t.source,t.afterDiscardSelect));
@@ -8577,6 +8582,7 @@ export function createSixPhotoRules(api){
  case'g34_Baron2027':{
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
+ case'g34_MotherBudget2050':start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,filter:{creature:true,color:t.color,max:own.mana.length}}]);break;
  case'g34_GrulName2049':{const names=new Map();for(const c of api.allCards())for(const f of faces(c)){const name=creatureFaceName(f),key=exactName(name);if(!names.has(key))names.set(key,{name,id:c.id});}choice(s,t,'実在するカード名を1つ宣言する',[...names.values()].map(c=>opt(c.name,c.name,0,c.id)));break;}
  case'g34_GiantEcho2047':if(!used792(s,t,t))start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:true,g792Once:t.g792Once,filter:{creature:true,g2043CreatureNames:t.names}}]);break;
  case'g34_NazoMino2046':{const host=sourceHost474(s,t);if(host?.p===t.p&&!host.x.sealed&&!host.x.faceDown&&api.isCreature(s,host.x))choice(s,t,'このクリーチャーをタップしてマナに置き、マナからクリーチャーを出す？',[opt('マナに置く',true,10,host.x.cardId),skip()]);break;}
