@@ -342225,20 +342225,96 @@
       ],
       "supportBatch": "phase-2078",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx06-014",
+      "name": "無頼勇騎ビャッコ",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ヒューマノイド/ビーストフォーク",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンに自分の他の火のクリーチャーがあれば、このクリーチャーは「スピードアタッカー」を得る。\nバトルゾーンに自分の他の自然のクリーチャーがあれば、このクリーチャーのパワーは+2000され、「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-014",
+      "limit": 4,
+      "g268ManaGrants": [
+        {
+          "filter": {
+            "g370BattleCount": {
+              "other": true,
+              "min": 1,
+              "filter": {
+                "creature": true,
+                "color": "火"
+              }
+            }
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        },
+        {
+          "filter": {
+            "g370BattleCount": {
+              "other": true,
+              "min": 1,
+              "filter": {
+                "creature": true,
+                "color": "自然"
+              }
+            }
+          },
+          "grants": {
+            "power": 2000,
+            "breaker": 2
+          }
+        }
+      ],
+      "supportBatch": "phase-2079",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-016",
+      "name": "天才のビッグアンサー",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主の手札に戻す。バトルゾーンに自分の???かジ・アンサーが合計２体以上あれば、相手のクリーチャー１体のかわりにすべてを持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-016",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BigAnswer2079"
+        }
+      ],
+      "supportBatch": "phase-2079",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2078,
-    "checkedAt": "2026-11-29T11:00:22.970Z",
-    "baseCount": 10451,
-    "newEffectCards": 3,
+    "phase": 2079,
+    "checkedAt": "2026-11-29T11:05:15.741Z",
+    "baseCount": 10454,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10454,
+    "totalCount": 10456,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36085/",
-      "https://dm.takaratomy.co.jp/rule/qa/46505/",
-      "https://dm.takaratomy.co.jp/rule/qa/47903/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36499/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37808/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -376068,6 +376144,23 @@
           "https://dm.takaratomy.co.jp/rule/qa/46509/",
           "https://dm.takaratomy.co.jp/rule/qa/46510/",
           "https://dm.takaratomy.co.jp/rule/qa/47922/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2078,
+        "checkedAt": "2026-11-29T11:00:22.970Z",
+        "baseCount": 10451,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10454,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36085/",
+          "https://dm.takaratomy.co.jp/rule/qa/46505/",
+          "https://dm.takaratomy.co.jp/rule/qa/47903/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

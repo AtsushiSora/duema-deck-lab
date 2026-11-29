@@ -3968,6 +3968,15 @@ export function createSixPhotoRules(api){
   choice(s,t,'宣言するカード名を選ぶ',options);
   break;
  }
+ case'g34_BigAnswer2079':{
+  const allies=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&matches(s,t.p,x,{any:[{race:'???'},{race:'ジ・アンサー'}]}));
+  if(allies.length>=2){
+   // Replacing one return with all returns has already used the replacement (QA37808).
+   const rows=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown).map(x=>({player:1-t.p,uid:x.uid,to:'hand',toOwnerHand:true,replacement:true,controller:t.p}));
+   if(rows.length)move(s,rows);
+  }else start(s,t,[{op:'Target',to:'hand',toOwnerHand:true}]);
+  break;
+ }
  case'g34_RecoverUnder2078':{
   const x=own.grave.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.g2078Serial);
   if(x&&api.canMoveZone(s,t.p,'grave'))choice(s,t,'下から墓地に置かれたカードを手札に戻す？',[opt(card(x).name,true,10,x.cardId),skip()]);
