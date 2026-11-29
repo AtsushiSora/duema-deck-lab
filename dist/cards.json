@@ -346849,19 +346849,91 @@
       ],
       "supportBatch": "phase-2130",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp06-s10",
+      "name": "ドルツヴァイ・アステリオ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 1000,
+      "race": "グランセクト",
+      "text": "マッハファイター（このクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nW・ブレイカー\n自分のマナゾーンにあるカード１枚につき、このクリーチャーのパワーを+1000する。\nこのクリーチャーのパワーが12000以上なら、このクリーチャーに「T・ブレイカー」を与える。\nこのクリーチャーがバトルに勝った時、自分のマナゾーンにあるカードを数える。それと同じ枚数を自分の山札の上からタップしてマナゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp06-s10",
+      "limit": 4,
+      "machFighter": true,
+      "breaker": 2,
+      "g207CountPower": {
+        "zone": "mana",
+        "amount": 1000
+      },
+      "g207Breakers": [
+        {
+          "power": 12000,
+          "breaker": 3
+        }
+      ],
+      "g189BattleWin": [
+        {
+          "op": "ManaCountRamp529"
+        }
+      ],
+      "supportBatch": "phase-2131",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmsd14-001",
+      "name": "勝熱龍 モモキング",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11000,
+      "race": "ヒーロー・ドラゴン/ジョーカーズ/チーム切札",
+      "text": "キリフダッシュ [fn05]（自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを [fn05]支払って召喚してもよい）\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nマッハファイター（このクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\n各ターン、このクリーチャーがはじめてバトルに勝った時、カードを１枚引き、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsd14-001",
+      "limit": 4,
+      "kirifudaDash": 5,
+      "g402DashColors": [
+        "火",
+        "自然"
+      ],
+      "speedAttacker": true,
+      "machFighter": true,
+      "breaker": 2,
+      "g588FirstSelfWin": true,
+      "g189BattleWin": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Untap"
+        }
+      ],
+      "supportBatch": "phase-2131",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2130,
-    "checkedAt": "2026-11-29T22:14:46.991Z",
-    "baseCount": 10565,
+    "phase": 2131,
+    "checkedAt": "2026-11-29T22:22:11.177Z",
+    "baseCount": 10567,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10567,
+    "totalCount": 10569,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48757/",
-      "https://dm.takaratomy.co.jp/rule/qa/41151/"
+      "https://dm.takaratomy.co.jp/rule/qa/31744/",
+      "https://dm.takaratomy.co.jp/rule/qa/33323/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -381512,6 +381584,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35095/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35096/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2130,
+        "checkedAt": "2026-11-29T22:14:46.991Z",
+        "baseCount": 10565,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10567,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48757/",
+          "https://dm.takaratomy.co.jp/rule/qa/41151/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
