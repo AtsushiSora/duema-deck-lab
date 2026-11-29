@@ -13670,6 +13670,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    ((!s.attack.g484Blocked&&attacker.g482AnyUnblocked)||(playerAttack&&attacker.g482Unblocked));
   if(defs)queue(s,p,x,defs);
   let triggered=!!defs;
+  if(playerAttack&&!s.attack.g484Blocked&&!api.selfStopped(s,p))for(const ability of attacker.g2138UnblockedAbilities||[]){queue(s,p,x,ability);triggered=true;}
   if(playerAttack&&!s.attack.g484Blocked){
    const ids=s.players[p].hand.filter(y=>{
     const c=card(y),requiredRace=c.g953BioK?.race??(c.g951BioK?'グレートメカオー':null);

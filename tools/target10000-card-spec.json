@@ -90064,5 +90064,287 @@
         ]
       }
     }
+  },
+  "dm23ex2-110": {
+    "phase": 2138,
+    "faces": [
+      {
+        "name": "早食王のリンパオ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nダイナモ（バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうしたら、そのターンの終わりまで、このクリーチャーのパワーと能力を自分の他のダイナモ１体に加える）",
+        "race": "ドリームメイト/ダイナモ",
+        "powerText": "1000",
+        "missingFields": []
+      },
+      {
+        "name": "ライク・ア・ローリング・ストーム",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分の山札の上から３枚を墓地に置く。その後、クリーチャーを１体、自分の墓地から手札に戻す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2135Dynamo": true,
+      "speedAttacker": true,
+      "spellFace": {
+        "name": "ライク・ア・ローリング・ストーム",
+        "type": "spell",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Mill",
+            "n": 3
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 1,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm23ex2-102": {
+    "phase": 2138,
+    "faces": [
+      {
+        "name": "韋駄天モー",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ダイナモ（バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうしたら、そのターンの終わりまで、このクリーチャーのパワーと能力を自分の他のダイナモ１体に加える）\nこのクリーチャーは、このクリーチャーよりパワーが小さいクリーチャーにブロックされない。",
+        "race": "ドリームメイト/ダイナモ",
+        "powerText": "2000",
+        "missingFields": []
+      },
+      {
+        "name": "鼓動する石版",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "自分の山札の上から１枚目をマナゾーンに置く。そのカードがクリーチャーなら、このターン、自分のクリーチャーすべてのパワーを+2000する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2135Dynamo": true,
+      "g408LessPowerBlock": true,
+      "spellFace": {
+        "name": "鼓動する石版",
+        "type": "spell",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "race": "",
+        "effect": "champion",
+        "g63Effect": "Stone"
+      }
+    }
+  },
+  "dm19-050": {
+    "phase": 2138,
+    "faces": [
+      {
+        "name": "大鉄漢シルバスターズ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ダイナモ(バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうした場合、そのターンの終わりまで、このクリーチャーのパワーと能力をバトルゾーンにある自分の他のダイナモ１体に加える)\nこのクリーチャーが相手プレイヤーを攻撃してブロックされなかった時、カードを１枚引いてもよい。",
+        "race": "グレートメカオー/ダイナモ",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2135Dynamo": true,
+      "g2138UnblockedAbilities": [
+        [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      ]
+    }
+  },
+  "promoy5-002": {
+    "phase": 2138,
+    "faces": [
+      {
+        "name": "大鉄漢シルバスターズ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ダイナモ（バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうした場合、そのターンの終わりまで、このクリーチャーのパワーと能力をバトルゾーンにある自分の他のダイナモ１体に加える）\nこのクリーチャーが相手プレイヤーを攻撃してブロックされなかった時、カードを１枚引いてもよい。",
+        "race": "グレートメカオー/ダイナモ",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2135Dynamo": true,
+      "g2138UnblockedAbilities": [
+        [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      ]
+    }
+  },
+  "dm23ex2-112": {
+    "phase": 2138,
+    "faces": [
+      {
+        "name": "大鉄漢シルバスターズ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ダイナモ（バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうしたら、そのターンの終わりまで、このクリーチャーのパワーと能力を自分の他のダイナモ１体に加える）\nこのクリーチャーが相手プレイヤーを攻撃してブロックされなかった時、カードを１枚引いてもよい。",
+        "race": "グレートメカオー/ダイナモ",
+        "powerText": "1000",
+        "missingFields": []
+      },
+      {
+        "name": "スクリーム・チャージャー",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の山札の上から４枚を墓地に置く。その後、闇のカードを１枚、自分の墓地から手札に戻す。\nチャージャー（この呪文を唱えた後、墓地に置くかわりにマナゾーンに置く）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2135Dynamo": true,
+      "g2138UnblockedAbilities": [
+        [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      ],
+      "spellFace": {
+        "name": "スクリーム・チャージャー",
+        "type": "spell",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "race": "",
+        "normalCharger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Mill",
+            "n": 4
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 1,
+            "filter": {
+              "anyFaceColor": "闇"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm19-069": {
+    "phase": 2138,
+    "faces": [
+      {
+        "name": "食いしん坊チャロック",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ダイナモ(バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうした場合、そのターンの終わりまで、このクリーチャーのパワーと能力をバトルゾーンにある自分の他のダイナモ１体に加える)\nこのクリーチャーが相手プレイヤーを攻撃してブロックされなかった時、自分の山札の上から１枚目を自分のマナゾーンに置いてもよい。",
+        "race": "ドリームメイト/ダイナモ",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2135Dynamo": true,
+      "g2138UnblockedAbilities": [
+        [
+          {
+            "op": "Offer",
+            "title": "山札の上から1枚目をマナゾーンに置く？",
+            "defs": [
+              {
+                "op": "Ramp",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
   }
 }
