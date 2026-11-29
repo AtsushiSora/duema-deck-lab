@@ -3969,6 +3969,17 @@ export function createSixPhotoRules(api){
   choice(s,t,'宣言するカード名を選ぶ',options);
   break;
  }
+ case'g34_KRamp2082':{
+  const held=reserved(own),refs=own.deck.filter(x=>!held.has(x.uid)).slice(0,3).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
+  start(s,t,[{op:'Ramp',n:3,g809Together:true},{op:'KPick2082',refs}]);break;
+ }
+ case'g34_KPick2082':{
+  const rows=['mana','grave','hand','deck','extra'].flatMap(origin=>(own[origin]||[]).filter(x=>t.refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0)))
+   .filter(x=>{const c=api.zoneCard(s,t.p,x,origin);return c.type==='creature'&&cost(c)<own.mana.length&&canPut(s,t.p,x,origin);}).map(x=>({x,origin})));
+  if(rows.length)choice(s,t,'この能力で移動した3枚から、マナの枚数よりコストの小さいクリーチャーを出す？',[
+   ...rows.map(({x,origin})=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0,origin},15+cost(card(x)),x.cardId)),skip()]);
+  break;
+ }
  case'g34_BigAnswer2079':{
   const allies=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&matches(s,t.p,x,{any:[{race:'???'},{race:'ジ・アンサー'}]}));
   if(allies.length>=2){
@@ -8909,6 +8920,12 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_KPick2082':{
+  const x=v&&(own[v.origin]||[]).find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial&&t.refs.some(r=>r.uid===x.uid&&r.serial===v.serial));
+  if(x&&api.zoneCard(s,t.p,x,v.origin).type==='creature'&&cost(api.zoneCard(s,t.p,x,v.origin))<own.mana.length&&canPut(s,t.p,x,v.origin))
+   put(s,{...t,op:'g34_Put',origin:v.origin,target:x.uid,face:0});
+  break;
+ }
  case'g34_RecoverUnder2078':
   if(v&&own.grave.some(x=>x.uid===t.target&&(x.zoneSerial||0)===t.g2078Serial))zoneMove(s,t.p,'grave',t.target,'hand',t);
   break;
