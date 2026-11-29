@@ -341864,19 +341864,125 @@
       },
       "supportBatch": "phase-2075",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-021",
+      "name": "死罪非HARUSA-863",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 9000,
+      "race": "ジャイアント/テクノ・サムライ",
+      "text": "G-NEO進化：光、火、または自然のクリーチャー１体の上に置いてもよい。（カードが下にあれば、NEO進化クリーチャーとして扱い、離れる時、かわりに下のカードすべてが離れる）\nW・ブレイカー\nこのクリーチャーが出た時、クリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。\n相手のクリーチャーが攻撃する時、可能ならこのクリーチャーを攻撃する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-021",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "火"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "gNeo": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true
+        }
+      ],
+      "g431AttackMe": true,
+      "supportBatch": "phase-2076",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-048",
+      "name": "次世代龍覇 サソリスJr.",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 5000,
+      "race": "ジュラシック・コマンド・ドラゴン/ビーストフォーク號/ドラグナー",
+      "text": "S・トリガー S・トリガー\nこのクリーチャーをタップして出してもよい。\n相手のクリーチャーが攻撃する時、可能ならこのクリーチャーを攻撃する。\nこのクリーチャーが出た時、自分のマナゾーンにあるカードと同じ文明を持つ、コスト４以下のドラグハート・ウエポンを１つ、自分の超次元ゾーンから出し、このクリーチャーに装備する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-048",
+      "limit": 4,
+      "trigger": true,
+      "g432EntryTap": true,
+      "g431AttackMe": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DeployDragheart1361",
+          "weaponOnly": true
+        }
+      ],
+      "supportBatch": "phase-2076",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr17-s09",
+      "name": "超獣軍隊 ゲリランチャー",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 11000,
+      "race": "ゲリラ・コマンド/侵略者",
+      "text": "進化―自分の自然のクリーチャー１体の上に置く。\n侵略―自然のコマンド（自分の自然のコマンドが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーが、相手のターン中にタップしていて、そのターンまだ攻撃されていなければ、相手のクリーチャーは可能ならこのクリーチャーを攻撃する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr17-s09",
+      "limit": 4,
+      "evolution": {
+        "civilization": "自然"
+      },
+      "invasion": {
+        "origins": [
+          "hand"
+        ],
+        "colors": [
+          "自然"
+        ],
+        "categories": [
+          "コマンド"
+        ]
+      },
+      "breaker": 2,
+      "g2013FirstAttackedLure": true,
+      "supportBatch": "phase-2076",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2075,
-    "checkedAt": "2026-11-29T10:30:24.772Z",
-    "baseCount": 10441,
-    "newEffectCards": 4,
+    "phase": 2076,
+    "checkedAt": "2026-11-29T10:41:33.245Z",
+    "baseCount": 10445,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10445,
+    "totalCount": 10448,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40414/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36335/"
+      "https://dm.takaratomy.co.jp/rule/qa/46500/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37247/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -375657,6 +375763,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/39609/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35749/",
           "https://dm.takaratomy.co.jp/rule/qa/43330/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2075,
+        "checkedAt": "2026-11-29T10:30:24.772Z",
+        "baseCount": 10441,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10445,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40414/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36335/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
