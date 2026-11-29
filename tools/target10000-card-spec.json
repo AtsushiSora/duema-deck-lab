@@ -77653,5 +77653,75 @@
         ]
       }
     }
+  },
+  "dmrp10-027": {
+    "phase": 2081,
+    "faces": [
+      {
+        "name": "龍装車 ニドギュリオン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分のターン中に、相手が自身の手札からカードを使った時、このクリーチャーをアンタップする。\n相手がこのクリーチャーを選んだ時、自分はカードを２枚引いてもよい。",
+        "race": "ドラゴンギルド/ビートジョッキー",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g2081OpponentHandUntap": true,
+      "g447Selected": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex01-027": {
+    "phase": 2081,
+    "faces": [
+      {
+        "name": "世紀末ゼンアク",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/闇",
+        "civilizations": [
+          "光",
+          "水",
+          "闇"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nブロッカーブロッカー\nT・ブレイカー\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体破壊する。\n自分のターンの終わりに、このクリーチャーをアンタップする。\n自分のクリーチャーが破壊される時、墓地に置くかわりに手札に戻してもよい。",
+        "race": "クリエイター",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave"
+        }
+      ],
+      "g166EndUntap": true,
+      "g720OptionalDestroyToHand": {
+        "creature": true
+      }
+    }
   }
 }

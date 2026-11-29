@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10460,
-  "pendingNames": 1389,
-  "phase": 2080,
-  "added": 4,
+  "supportedNames": 10462,
+  "pendingNames": 1387,
+  "phase": 2081,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 741,
+    "クリーチャー": 739,
     "G-NEOクリーチャー": 12,
     "デュエルメイト呪文": 8,
     "呪文": 154,
@@ -217,7 +217,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 999,
+    "未対応の能力文": 997,
     "複数面・特殊カードタイプまたは情報不足": 317,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 8,
@@ -626434,18 +626434,213 @@
           "reason": "Initial2 fixture failures used g35Ignored tied to the old turn, which correctly expires before next-turn untapping. Replaced with actual persistent name-ignore provider dmrp04m-s01 using current Starlead name, as existing1986 fixture. No runtime correction needed for these failures; all61 focused final passed."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "726c2a9d22eeb673a9db4c65d2fb2f93630b36b5"
+    },
+    {
+      "phase": 2081,
+      "checkedAt": "2026-11-29T11:23:44.020Z",
+      "baseline": "726c2a9d22eeb673a9db4c65d2fb2f93630b36b5",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10460,
+      "currentNames": 10462,
+      "remainingNames": 393,
+      "added": [
+        {
+          "id": "dmrp10-027",
+          "name": "龍装車 ニドギュリオン"
+        },
+        {
+          "id": "dmex01-027",
+          "name": "世紀末ゼンアク"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2081,
+        "baseline": "726c2a9d22eeb673a9db4c65d2fb2f93630b36b5",
+        "originalDefinitionsUnchanged": 10460,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10462,
+        "uniqueIds": 10462,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10460,
+        "existingImageReferenceRowsUnchanged": 13447,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2081": {
+          "name": "official-2081",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2081.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.331,
+          "log": "tmp/duema-target-10000/official-2081.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2081-final": {
+          "name": "focused-2081-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2081-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.948,
+          "log": "tmp/duema-target-10000/focused-2081-final.log",
+          "passed": 73,
+          "logSha256": "1aac614e3766a815101fc4d3239f03a8aa41587dedd6ac279485a8c92c191fa4"
+        },
+        "related-2081": {
+          "name": "related-2081",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2081.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.021,
+          "log": "tmp/duema-target-10000/related-2081.log",
+          "passed": 275,
+          "logSha256": "b35127513f3b10e554d4596185d13a2349a513dc9fc139524e1b0c8f521ee005"
+        },
+        "check-2081": {
+          "name": "check-2081",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.124,
+          "log": "tmp/duema-target-10000/check-2081.log",
+          "passed": 0,
+          "logSha256": "686074c3f54e698ce3280f1b5029828b3e704e55157d505f6a734512572c2929"
+        },
+        "audit-2081": {
+          "name": "audit-2081",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.411,
+          "log": "tmp/duema-target-10000/audit-2081.log",
+          "passed": 0,
+          "logSha256": "839e87b118273b35704f3cca0604557dc1dcc4eaf895228af51f11c46c66ac9a"
+        },
+        "invariants-2081": {
+          "name": "invariants-2081",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2081"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.053,
+          "log": "tmp/duema-target-10000/invariants-2081.log",
+          "passed": 0,
+          "logSha256": "c4e55b4e3acfe34d57623206eabd482f30848a3d9cd2626f16d1aa2392dc261d"
+        },
+        "related-online-2081": {
+          "name": "related-online-2081",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.925,
+          "log": "tmp/duema-target-10000/related-online-2081.log",
+          "passed": 6,
+          "logSha256": "bbed1bc46c112516f23c1fdac9dbe19bb79b903d2d0adf2ceeef5d3be0623770"
+        }
+      },
+      "totalTestsPassed": 354,
+      "manifest": "tools/support-phase-2081.json",
+      "supported": 10462,
+      "pending": 1387,
+      "engineVersion": "0.602.605",
+      "held": [
+        {
+          "id": "promoy5-036",
+          "reason": "Unregistered/not counted. Full original ability/sole image URL obtained, image not visually reviewed. Optional replacement for opponent losing battle requires Paladeen controller choice rather than victim controller. Native g708 optional hand-return chooser is victim; do not approximate by ordinary owner-return flag."
+        },
+        {
+          "id": "dmrp11-s05",
+          "reason": "Unregistered/not counted. Complete full text/sole image and QA40610 obtained, image not visually reviewed. Requires optional creature tapping spell-cost reduction floor1 with exact payment choices, not creature-as-mana approximation. QA40610 actual assembled Volzeos must count one creature despite three physical cells; older King-cell pending remains unchanged."
+        },
+        {
+          "id": "dmx13-014",
+          "reason": "Unregistered/not counted. Full official text/five print image URLs and QA43584 obtained, images not visually reviewed. QA43584 requires full actual ColorlessRainbow/TenjoTenkaRinneTenchou currently unregistered, and original pending zero-rinne summon-trigger LKI after Mixel/bounce. Must implement and test prerequisite normally before counting Scratch."
+        },
+        {
+          "id": "promoy1-011",
+          "reason": "Unregistered/not counted. Three exact official print URLs and QA37305 obtained, images not visually reviewed. Original reminder says first shield break per turn; confirm current keyword rules/errata and related37306 break-count timing against native g444Crew before registration. Do not silently treat reminder as unrestricted recurring breaker."
+        }
+      ],
+      "nextCandidates": [
+        "dm25rp3-S05",
+        "dm25rp4-S02",
+        "dm25rp1-S11",
+        "dm08-s05"
+      ],
+      "verificationScope": "Two distinct full names, both sole exact official images reviewed, complete print search/full abilities/basic metadata/restrictions checked. NidoFire7/9000 SA/W2, new scoped native played hook observes opponent actual card use from hand only during Nido owner's turn, queues exact host mandatory untap. Full table covers creature/spell/gear/Tamaseed/field uses from hand versus grave/mana, wrong turn/own use/ignored source excluded. Actual opponent DemonHand shield trigger used from hand after breaking Nido W2 shields untaps Nido and permits second attack. Native g447Selected gives optional ALL2 draw on opponent actual selection even if source bounced before effect resolves; own selection, nonchoosing sweep and attack target do not trigger. ZenakLightWaterDark9/17000 blocker/T3, mandatory attack destroy, own-end untap only, native g720OptionalDestroyToHand all own creatures including self. Actual optional acceptance/decline and simultaneous source+evolution destruction keep pre-batch replacement availability and return every physical stack card. NonDestroy put-in-grave, bounce, enemy destruction, ignored/sealed source excluded. Both seats, AES restore and real encrypted duel service replacement choice/schema1 and physical UID conservation checked. No newly registered pending; older pending preserved.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2081",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2081-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.769,
+          "log": "tmp/duema-target-10000/focused-2081.log",
+          "reason": "Initial12 Zenak fixture assertions used nonexistent decision.type leave instead of native leaveReplace, so counting helper bypassed decisions. Corrected to native leaveReplace/replaceOmega/allowLeave. Improved opponent-end-only negative by locking next own-start untap via native skipUntap, preventing unrelated ordinary own-start from masking an unwanted end untap. All73 focused final passed, no gameplay corrections for fixture failures."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2080,
-    "nextPhase": 2081,
+    "lastVerifiedPhase": 2081,
+    "nextPhase": 2082,
     "workInProgress": null,
     "nextCandidates": [
-      "promoy5-036",
-      "dmrp10-027",
-      "dmrp11-s05",
-      "dmex01-027"
+      "dm25rp3-S05",
+      "dm25rp4-S02",
+      "dm25rp1-S11",
+      "dm08-s05"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -627358,11 +627553,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2080,
-      "baseline": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
-      "supportedNames": 10460,
-      "artifact": "tools/target10000-registration-checkpoint-2080.json",
-      "checkedAt": "2026-11-29T11:16:19.162Z"
+      "phase": 2081,
+      "baseline": "726c2a9d22eeb673a9db4c65d2fb2f93630b36b5",
+      "supportedNames": 10462,
+      "artifact": "tools/target10000-registration-checkpoint-2081.json",
+      "checkedAt": "2026-11-29T11:23:44.020Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -630481,8 +630676,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10460,
-      "remaining": 395,
+      "currentNames": 10462,
+      "remaining": 393,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -630490,17 +630685,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
-      "lastVerifiedCommit": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
+      "lastVerifiedCodeCommit": "726c2a9d22eeb673a9db4c65d2fb2f93630b36b5",
+      "lastVerifiedCommit": "726c2a9d22eeb673a9db4c65d2fb2f93630b36b5",
       "nextCandidates": [
-        "promoy5-036",
-        "dmrp10-027",
-        "dmrp11-s05",
-        "dmex01-027"
+        "dm25rp3-S05",
+        "dm25rp4-S02",
+        "dm25rp1-S11",
+        "dm08-s05"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2080,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2080.json"
+      "lastPhase": 2081,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2081.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -658448,6 +658643,53 @@
           }
         ],
         "completedManifest": "tools/support-phase-2080.json"
+      },
+      {
+        "phase": 2081,
+        "research": "tmp/duema-target-10000/research-suite2081.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmrp10-027",
+          "dmex01-027"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmrp10-027",
+            "searchSha256": "626ca3f81ff0a6f574f2c9c1937ae99c57ffc9151fe76a358f60a969bec0096e",
+            "totalResults": 9,
+            "allSearchIds": [
+              "dm26rp3-072",
+              "dmrp05-027",
+              "dmrp10-027",
+              "dmrp03-046",
+              "dmrp11-029",
+              "dmrp02-023",
+              "dmrp01-047",
+              "dmrp06-007",
+              "dmrp10-031"
+            ],
+            "exactPrints": [
+              "dmrp10-027"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmex01-027",
+            "searchSha256": "98f1c99c3416790ff0441893fbfd88720f29f71c026c0b1446bf4492ab868137",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmex01-027"
+            ],
+            "exactPrints": [
+              "dmex01-027"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2081.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -658834,8 +659076,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10460,
-      "remaining": 395,
+      "currentNames": 10462,
+      "remaining": 393,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -658843,17 +659085,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
-      "lastVerifiedCommit": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
+      "lastVerifiedCodeCommit": "726c2a9d22eeb673a9db4c65d2fb2f93630b36b5",
+      "lastVerifiedCommit": "726c2a9d22eeb673a9db4c65d2fb2f93630b36b5",
       "nextCandidates": [
-        "promoy5-036",
-        "dmrp10-027",
-        "dmrp11-s05",
-        "dmex01-027"
+        "dm25rp3-S05",
+        "dm25rp4-S02",
+        "dm25rp1-S11",
+        "dm08-s05"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2080,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2080.json"
+      "lastPhase": 2081,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2081.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -710785,10 +711027,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2080,
+    "phase": 2081,
     "threshold": 10855,
-    "supportedNames": 10460,
-    "pendingNames": 1389,
+    "supportedNames": 10462,
+    "pendingNames": 1387,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -710797,7 +711039,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2080.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2081.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

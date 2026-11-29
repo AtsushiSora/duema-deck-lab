@@ -12116,6 +12116,9 @@ const grave=s.players[p].grave.flatMap(x=>{
  recordGRSummon2074(s,p,c){recordSummon463(s,p,c);},
  alchemistSummoned1670(s,p){alchemistUse1670(s,p);},
  played(s,p,c,x,origin,permit){
+  if(origin==='hand'&&s.active===1-p)for(const watcher of creatures(s,1-p))
+   if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2081OpponentHandUntap)
+    queue(s,1-p,watcher,[{op:'Untap',g191First:true}]);
   if(c.type==='creature')for(const l of s.extLimits||[])if(l.kind==='g2043Tablet'&&l.player===p&&l.turn===s.turn)api.enqueue(s,p,{source:l.source,effect:'extended',task:task('g34_TabletSearch2043',p,l.source,{names:decoNames2041(c),g2027DelayedSpell:true})});
   if(c.g1990Vivid&&c.type==='creature')for(const source of creatures(s,p))
    if(!source.sealed&&effective(source,s).g1990Shasseroa)send(s,p,source,'VividGrant1990',{target1990:x.uid,entry1990:(x.incarnation||0)+1});
