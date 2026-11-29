@@ -344428,17 +344428,97 @@
       },
       "supportBatch": "phase-2101",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp10-s06",
+      "name": "黒神龍装 ダフトファントマ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "ドラゴンギルド/マフィ・ギャング",
+      "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体破壊する。\n他のクリーチャーが破壊された時、自分の山札の上から１枚目を墓地に置いてもよい。\nこのクリーチャーが破壊される時、かわりにカードを４枚、自分の墓地から山札の一番下に、好きな順序で置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp10-s06",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave"
+        }
+      ],
+      "g303DeathWatch": {
+        "both": true,
+        "defs": [
+          {
+            "op": "Mill",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "g1202GraveBottomStay": 4,
+      "g1223DestroyOnlyStay": true,
+      "supportBatch": "phase-2102",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22-015",
+      "name": "インフィニティ・ドラゴン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "アーマード・ドラゴン",
+      "text": "自分のドラゴンがバトルゾーンを離れる時、自分の山札の一枚目を墓地に置く。そのカードがドラゴンまたはファイアー・バードであれば、自分のドラゴンはバトルゾーンを離れずにとどまる。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22-015",
+      "limit": 1,
+      "breaker": 2,
+      "g2102DragonMillStay": true,
+      "supportBatch": "phase-2102",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx15-006",
+      "name": "夢幻界廊 ヴァリアント",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "アウトレイジ",
+      "text": "このクリーチャーがバトルゾーンを離れる時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードがアウトレイジであれば、このクリーチャーはバトルゾーンを離れるかわりにとどまる。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx15-006",
+      "limit": 4,
+      "breaker": 2,
+      "g2102MillRaceStay": "アウトレイジ",
+      "supportBatch": "phase-2102",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2101,
-    "checkedAt": "2026-11-29T18:24:32.653Z",
-    "baseCount": 10505,
-    "newEffectCards": 2,
+    "phase": 2102,
+    "checkedAt": "2026-11-29T18:35:09.354Z",
+    "baseCount": 10507,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10507,
+    "totalCount": 10510,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/39036/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36962/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -378632,6 +378712,20 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 10505,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2101,
+        "checkedAt": "2026-11-29T18:24:32.653Z",
+        "baseCount": 10505,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10507,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],

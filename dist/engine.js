@@ -14,11 +14,11 @@ import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
 import {sinActions1432} from './aura1432-rules.js?v=0.722.3';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.4';
-import {createExtendedRules} from './extended-rules.js?v=0.722.285';
+import {createExtendedRules} from './extended-rules.js?v=0.722.286';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.22';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.625';
+export const ENGINE_VERSION='0.602.626';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -2551,6 +2551,16 @@ function graveBottomPayment1202(s,row,selected=[],hand=false){
  const reserved=new Set([...selected,...held]);
  return s.players[row.player][zone].filter(x=>!reserved.has(x.uid)&&(!row.g2011GraveStayFilter||extra.six.matches(s,row.player,x,row.g2011GraveStayFilter))&&(!row.g1745HyperdimensionalStay||playFaces(card(x)).some(c=>c.type==='spell'&&c.name.includes('超次元'))));
 }
+// Read only public board characteristics while offering a conditional replacement.
+function raceMillChoices2102(s,row){
+ if(row.replacement)return [];
+ const x=ownCardForRow(s,row);if(!x||x.sealed||x.faceDown)return [];
+ const c=effectiveCard(x,s),self=c.g2102MillRaceStay;
+ const sources=String(c.race||'').includes('ドラゴン')?s.players[row.player].battle.filter(y=>
+  !y.sealed&&!y.faceDown&&effectiveCard(y,s).g2102DragonMillStay):[];
+ return [...sources.map(y=>({source:y.cardId,races:['ドラゴン','ファイアー・バード'],mandatory:true})),
+  ...(self&&deckTopIndex(s,row.player)>=0?[{source:x.cardId,races:[self]}]:[])];
+}
 function graveMillAvailable1351(s,p){
  if(handOnly1275(s)||deckTopIndex(s,p)<0)return 0;
  const own=s.players[p],held=new Set(Object.entries(own).filter(([k,v])=>Array.isArray(v)&&(/Protected$|Reveals$/.test(k))).flatMap(([,v])=>v));
@@ -2658,7 +2668,7 @@ function leaveOptions(s,row){
   (!current.g1691DestroyMill||row.to==='grave'&&row.destroy!==false&&(row.battlePower??power(host,host.uid===s.attack?.attacker,s))>0)&&
   graveMillAvailable1351(s,row.player)>=(alreadyMilling+1)*current.g1351MillStay;
  const meteor1741=!row.replacement&&!host.sealed&&!host.faceDown&&isCreature(s,host)&&current.g1741MeteorStay?(host.under||[]).flatMap(layers):[];
- return {desperado2028:!!row.g2028Desperado,selfTappedMana,meteor1741,auraStay1807:auraStayChoices1807(s,row),soulSacrifice:[...extra.samuraiSoulSacrifices(s,row,host,sacrifices),...auraSoulSacrifices1807(s,row,host,sacrifices)],saga:extra.samuraiSagaSources(s,row,host,sacrifices),jinnai,neoUnder:neoDeathHosts1661(s,row,sacrifices),kappaMana:kappaMana1603(s,row),millStay1351,millStayMandatory1691:!!(millStay1351&&current.g1691DestroyMill),graveBottomStay:graveBottomChoices1202(row).some(r=>graveBottomPayment1202(s,row,[],r.g1969HandShuffle).length>=r.n),skullMoon,battleBottomSource:row.battleBottomSource,battleTapSource1682:row.battleTapSource1682,ninjaToMana,hachi:hunterSavers1138(s,row,host,sacrifices),psychicRelease:row.psychicRelease,psychicAwaken2021:row.g2021AwakenLeave,lGate:lGateOptions955(s,row),g393J:extra.requested393J.leaveOptions(s,row,batch),g47:extra.seed.leaveOptions(s,row,batch),g49:extra.firebird.leaveOptions(s,row,batch,sacrifices),deathShield:!zoneLocked&&!!row.g842DestroyShield,deathDeck:!!row.destroyToDeck,optionalDeck1745:!!row.g1745LooksRevive,deathShuffle:!!row.g731DestroyShuffle,deathMana:!zoneLocked&&!!(row.destroyToMana||row.g575TappedMana),crystalMana:!zoneLocked&&!!row.crystalMana,tappedMana:row.g575TappedMana,yamata:!zoneLocked&&(row.yamata||row.destroyToMana||row.g575OptionalMana),omega:row.omega||row.destroyToHand,optionalHand:row.g708OptionalGraveToHand||row.g1088LeaveToHand||!row.replacement&&row.g2085BattleHand?.controller===row.player,foreignBattleHand2085:!row.replacement&&!row.g47StratoDeclined&&row.g2085BattleHand?.controller!==row.player?row.g2085BattleHand:null,allyLeaveHand:row.g1294AllyLeaveHand,
+ return {raceMill2102:raceMillChoices2102(s,row),desperado2028:!!row.g2028Desperado,selfTappedMana,meteor1741,auraStay1807:auraStayChoices1807(s,row),soulSacrifice:[...extra.samuraiSoulSacrifices(s,row,host,sacrifices),...auraSoulSacrifices1807(s,row,host,sacrifices)],saga:extra.samuraiSagaSources(s,row,host,sacrifices),jinnai,neoUnder:neoDeathHosts1661(s,row,sacrifices),kappaMana:kappaMana1603(s,row),millStay1351,millStayMandatory1691:!!(millStay1351&&current.g1691DestroyMill),graveBottomStay:graveBottomChoices1202(row).some(r=>graveBottomPayment1202(s,row,[],r.g1969HandShuffle).length>=r.n),skullMoon,battleBottomSource:row.battleBottomSource,battleTapSource1682:row.battleTapSource1682,ninjaToMana,hachi:hunterSavers1138(s,row,host,sacrifices),psychicRelease:row.psychicRelease,psychicAwaken2021:row.g2021AwakenLeave,lGate:lGateOptions955(s,row),g393J:extra.requested393J.leaveOptions(s,row,batch),g47:extra.seed.leaveOptions(s,row,batch),g49:extra.firebird.leaveOptions(s,row,batch,sacrifices),deathShield:!zoneLocked&&!!row.g842DestroyShield,deathDeck:!!row.destroyToDeck,optionalDeck1745:!!row.g1745LooksRevive,deathShuffle:!!row.g731DestroyShuffle,deathMana:!zoneLocked&&!!(row.destroyToMana||row.g575TappedMana),crystalMana:!zoneLocked&&!!row.crystalMana,tappedMana:row.g575TappedMana,yamata:!zoneLocked&&(row.yamata||row.destroyToMana||row.g575OptionalMana),omega:row.omega||row.destroyToHand,optionalHand:row.g708OptionalGraveToHand||row.g1088LeaveToHand||!row.replacement&&row.g2085BattleHand?.controller===row.player,foreignBattleHand2085:!row.replacement&&!row.g47StratoDeclined&&row.g2085BattleHand?.controller!==row.player?row.g2085BattleHand:null,allyLeaveHand:row.g1294AllyLeaveHand,
   attachShields,takonchu1274:row.takonchu1274,dokindamSeal,driverMana,returnDiscard1156:row.g1156ReturnDiscard,handSave1157:handSaveOptions1157(s,row,batch),
   kent:[...shieldSavers,...(!row.replacement&&String(effectiveCard(host,s).race).includes('ジョーカーズ')?
    own.battle.flatMap(x=>{
@@ -2845,7 +2855,7 @@ function advanceLeaving(s){if(s.lossEvent)return;
   const coreChoices=finalForbiddenCoreChoices(s,who,ownCardForRow(s,row),row);
   // A mandatory replacement with a choice of shield groups uses the same prompt as competing replacements.
   if(opts.attachShields?.length){s.decision={type:'leaveReplace',player:who,uid:row.uid,mandatory:true};return;}
-  const mandatory=!!(opts.saga?.length||opts.millStayMandatory1691||opts.ater.length&&effectiveCard(ownCardForRow(s,row),s).g1367Super||opts.dokindamSeal||opts.takonchu1274||opts.ultra.some(x=>card(x).g571Saver?.mandatory)||opts.deathShield&&!optionalShield||opts.deathMana||opts.crystalMana||opts.omega||opts.ex||opts.psychicRelease||opts.psychicAwaken2021||opts.stay577||opts.desperado2028||opts.allUnderGrave||opts.gneo||opts.star||opts.ningyo||opts.hawk&&!opts.optionalDeck1745||opts.deathShuffle&&!row.g1614OptionalShuffle||opts.mandatoryTop||ownSeed.some(x=>x.mandatory)),optional=opts.auraStay1807?.length||opts.optionalDeck1745||opts.meteor1741?.length||opts.saga?.length||opts.soulSacrifice?.length||opts.deathShuffle&&row.g1614OptionalShuffle||opts.kappaMana.length>=3||opts.millStay1351||coreChoices.length||opts.skullMoon?.length||opts.graveBottomStay||optionalShield||ownSeed.length||opts.lGate.length||opts.g393J.length||opts.g49.length||opts.kent.length||opts.hachi.length||optionalManaChoice||opts.optionalHand||opts.allyLeaveHand||opts.returnDiscard1156||opts.handSave1157?.length||opts.optionalTop||opts.muku.length||opts.g33.length||(opts.hawk&&!opts.deathDeck)||opts.exChoices.length>1||opts.ever.length>=2||opts.jashin.length>=leaveDiscardCount(row)||opts.savak.length||opts.ura.length>=5||opts.oni.length>=3||opts.escape.length||opts.mana.length>=Math.min(...leaveManaCounts2066(row))||opts.fuutaMana.length||opts.arctic.length||opts.ater.length||opts.ultra.length;
+  const mandatory=!!(opts.raceMill2102.some(x=>x.mandatory)||opts.saga?.length||opts.millStayMandatory1691||opts.ater.length&&effectiveCard(ownCardForRow(s,row),s).g1367Super||opts.dokindamSeal||opts.takonchu1274||opts.ultra.some(x=>card(x).g571Saver?.mandatory)||opts.deathShield&&!optionalShield||opts.deathMana||opts.crystalMana||opts.omega||opts.ex||opts.psychicRelease||opts.psychicAwaken2021||opts.stay577||opts.desperado2028||opts.allUnderGrave||opts.gneo||opts.star||opts.ningyo||opts.hawk&&!opts.optionalDeck1745||opts.deathShuffle&&!row.g1614OptionalShuffle||opts.mandatoryTop||ownSeed.some(x=>x.mandatory)),optional=opts.raceMill2102.length||opts.auraStay1807?.length||opts.optionalDeck1745||opts.meteor1741?.length||opts.saga?.length||opts.soulSacrifice?.length||opts.deathShuffle&&row.g1614OptionalShuffle||opts.kappaMana.length>=3||opts.millStay1351||coreChoices.length||opts.skullMoon?.length||opts.graveBottomStay||optionalShield||ownSeed.length||opts.lGate.length||opts.g393J.length||opts.g49.length||opts.kent.length||opts.hachi.length||optionalManaChoice||opts.optionalHand||opts.allyLeaveHand||opts.returnDiscard1156||opts.handSave1157?.length||opts.optionalTop||opts.muku.length||opts.g33.length||(opts.hawk&&!opts.deathDeck)||opts.exChoices.length>1||opts.ever.length>=2||opts.jashin.length>=leaveDiscardCount(row)||opts.savak.length||opts.ura.length>=5||opts.oni.length>=3||opts.escape.length||opts.mana.length>=Math.min(...leaveManaCounts2066(row))||opts.fuutaMana.length||opts.arctic.length||opts.ater.length||opts.ultra.length;
   if(!optional&&Number(!!opts.desperado2028)+Number(!!opts.dokindamSeal)+Number(!!opts.takonchu1274)+Number(!!opts.ex)+Number(!!opts.allUnderGrave)+Number(!!opts.gneo)+Number(!!opts.psychicRelease)+Number(!!opts.psychicAwaken2021)+Number(!!opts.stay577)+Number(!!opts.star)+Number(!!opts.ningyo)+Number(!!opts.omega)+Number(!!opts.deathMana)+Number(!!opts.deathDeck)+Number(!!opts.deathShuffle)+Number(!!opts.deathShield)+Number(!!opts.crystalMana)+Number(!!opts.mandatoryTop)<=1)row.plan=opts.desperado2028?{kind:'desperado2028'}:opts.dokindamSeal?{kind:'dokindam1276'}:opts.takonchu1274?{kind:'takonchu1274'}:opts.mandatoryTop?{kind:'deckTop846'}:opts.deathShield?{kind:'shield842'}:opts.crystalMana?{kind:'yamata',faceDown:true}:opts.deathMana?{kind:'yamata',...(opts.tappedMana?{tapped:true}:{})}:opts.deathDeck?{kind:'hawk'}:opts.deathShuffle?{kind:'shuffle731'}:opts.omega?{kind:'omega'}:opts.ningyo?{kind:'ningyo'}:opts.ex?{kind:'ex',shield:opts.ex}:opts.stay577?{kind:'stay577'}:opts.psychicRelease?{kind:'psychicRelease'}:opts.psychicAwaken2021?{kind:'psychicAwaken2021'}:opts.allUnderGrave?{kind:'gneo',toGrave:true}:opts.gneo?{kind:'gneo'}:opts.star?{kind:'star'}:{kind:'leave'};
   else{s.decision={type:'leaveReplace',player:who,uid:row.uid,mandatory};return;}
   if(row.plan?.kind==='leave'&&foreign.length&&!row.g47StratoDeclined){delete row.plan;s.decision={type:'leaveReplace',player:1-who,owner:who,uid:row.uid,foreignOnly:true,ownerPassed:true};return;}
@@ -2896,6 +2906,26 @@ function advanceLeaving(s){if(s.lossEvent)return;
  for(const player of[s.active,1-s.active]){
   const groups=s.leaving.rows.filter(r=>r.player===player&&r.plan.kind==='auraStay1807'&&r.plan.to==='deck').map(r=>r.uid);
   if(groups.length>1&&!s.leaving.auraOrder1807?.[player]){s.decision={type:'auraGroups1807',player,groups,chosen:[]};return;}
+ }
+ // Resolve conditional mills only after the native exchange-failure check.
+ // For simultaneous departures, the owner chooses which mill applies first.
+ for(const player of[s.active,1-s.active]){
+  const rows=s.leaving.rows.filter(r=>r.player===player&&r.plan.kind==='raceMill2102');
+  if(rows.length>1&&!s.leaving.raceMillOrder2102?.[player]){
+   s.decision={type:'raceMillOrder2102',player,uids:rows.map(r=>r.uid),chosen:[],title:'先に山札の上のカードを使うクリーチャーを選ぶ'};return;
+  }
+ }
+ const raceMillBatch2102=s.leaving;
+ for(const player of[s.active,1-s.active]){
+  const rows=raceMillBatch2102.rows.filter(r=>r.player===player&&r.plan.kind==='raceMill2102');
+  for(const uid of raceMillBatch2102.raceMillOrder2102?.[player]||rows.map(r=>r.uid)){
+   const row=rows.find(r=>r.uid===uid),rule=row.plan;
+   const moved=mill(s,player,1,{together:true,replacement:true});
+   const stays=moved.some(x=>playFaces(zoneCard(s,player,x,'grave')).some(c=>rule.races.some(r=>String(c.race||'').includes(r))));
+   row.plan={kind:stays?'stay577':'leave'};
+   log(s,player,'raceMillStay',card(rule.source).name+'で山札の上の1枚を墓地へ置き、'+(stays?'バトルゾーンに残る':'元の移動を行う'),{cardId:rule.source});
+   if(s.winner!==null||s.lossEvent)return;
+  }
  }
  const batch=s.leaving,fourth=[0,1].map(p=>({p,uids:batchRows(s,p)}));
  // Exchange failure is checked before any Kappa payment (QA45513, 701.26b).
@@ -6291,6 +6321,7 @@ function legalActionsCore1363(s){
   else if(d.type==='entryReplacement1364')
    out=d.options.map((x,choice)=>option('entryReplacement1364',x.label,{choice,...(x.cardId?{cardId:x.cardId}:{})}));
   else if(d.type==='extended')out=extra.actions(s,d);
+  if(d.type==='raceMillOrder2102')out=d.uids.filter(uid=>!d.chosen.includes(uid)).map(uid=>option('raceMillOrder2102',card(own.battle.find(x=>x.uid===uid)).name+'（自分の場'+(own.battle.findIndex(x=>x.uid===uid)+1)+'）の置換を先に適用する',{uid,cardId:own.battle.find(x=>x.uid===uid).cardId}));
   if(d.type==='auraGroups1807')out=d.groups.filter(uid=>!d.chosen.includes(uid)).map(uid=>{
    const row=s.leaving.rows.find(r=>r.player===p&&r.uid===uid);
    return option('orderAuraGroups1807',row.plan.cards.map(ref=>card(own.battle.find(a=>a.uid===ref.uid)).name).join('・')+'の組を先に山札の下へ置く',{uid,cardId:'dmrp10-006'});
@@ -6320,6 +6351,7 @@ function legalActionsCore1363(s){
     else out.push(option('g47Decline','ストラトバッグの置換を使わない'));
     return out.map(a=>({...a,player:p}));
    }
+   for(const rule of v.raceMill2102)out.push(option('replaceRaceMill2102',card(rule.source).name+'で山札の上の1枚を墓地へ置き、指定種族なら残す',{cardId:rule.source,source:rule.source,races:rule.races}));
    for(const x of v.g393J)out.push(option('g393JWD',x.label,{choice:x.value,cardId:x.cardId}));
    for(const x of v.g49)out.push(option('g49Replace',x.label,{choice:x.value,cardId:x.cardId}));
    for(const r of v.auraStay1807||[])out.push(option('replaceAuraStay1807',name+'を残し、'+(r.only?card(s.players[p].battle.find(x=>x.uid===r.only)).name+'を墓地へ':'装着中のオーラ2枚を好きな順で山札の下へ'),{to:r.to,n:r.n,source:r.source,...(r.only?{auraUid:r.only}:{}),cardId:r.source}));
@@ -6826,6 +6858,8 @@ function applyStepCore1363(s,action){
  if(a.kind==='replaceFinalForbiddenCore'){
   s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'finalForbiddenCore',cores:a.cores,shield:a.shield};s.decision=null;
  }
+ if(a.kind==='raceMillOrder2102'){d.chosen.push(a.uid);if(d.chosen.length===d.uids.length){(s.leaving.raceMillOrder2102??={})[p]=d.chosen;s.decision=null;}}
+ if(a.kind==='replaceRaceMill2102'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'raceMill2102',source:a.source,races:a.races};s.decision=null;}
  if(a.kind==='replaceMillStay1351'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'millStay1351'};s.decision=null;}
  if(a.kind==='replaceTakonchu1274'){
   s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'takonchu1274'};
@@ -7927,6 +7961,7 @@ export function rankHeuristicActions(s){
   if(a.kind==='replaceTakonchu1274')return them.deckCount<=5?1000:30;
   if(a.kind==='replaceDokindam1276')return me.deckCount<=1?-1000:10;
   if(a.kind==='replaceEscape'){const x=find(p,s.decision?.uid);return x&&power(x,false,v)<=0?-1:30;}
+  if(a.kind==='replaceRaceMill2102'){const x=find(p,s.decision?.uid);return me.deckCount>1&&x&&power(x,false,v)>0?38:-100;}
   if(a.kind==='replaceMillStay1351'){const x=find(p,s.decision?.uid);return me.deckCount>6&&x&&power(x,false,v)>0?38:-100;}
   if(a.kind==='replaceGraveBottom1202')return 30;
   if(a.kind==='graveBottomStayPick1202')return 12-aiCost(c);
