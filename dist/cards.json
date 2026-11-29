@@ -339685,20 +339685,106 @@
       "g2051BottomDraw": true,
       "supportBatch": "phase-2051",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx22b-167",
+      "name": "右神のイザナイ ゾロスター",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "ゴッド・ノヴァ OMG/オラクル",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nW・ブレイカー\n光臨―自分のターンの終わりに、このクリーチャーがタップされていれば、自分の山札を見る。その中からコスト７以下のオラクリオンを１体、バトルゾーンに出してもよい。その後、山札をシャッフルする。\n右G・リンク",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-167",
+      "limit": 4,
+      "breaker": 2,
+      "g31God": "right",
+      "g174End": [
+        {
+          "op": "IfSource541",
+          "g1064Tapped": true,
+          "defs": [
+            {
+              "op": "LookDeploy530",
+              "g201Search": true,
+              "g841DeckPeek": true,
+              "limit": 1,
+              "rest": "shuffle",
+              "filter": {
+                "creature": true,
+                "race": "オラクリオン",
+                "max": 7
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2052",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr03-014",
+      "name": "永遠のプリンプリン",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "エイリアン/ハンター",
+      "text": "バトルゾーン、マナゾーン、墓地にある自分のエイリアンはすべて、種族にハンターを追加する。\nバトルゾーン、マナゾーン、墓地にある自分のハンターはすべて、種族にエイリアンを追加する。\nこのクリーチャーがバトルに負けて破壊される時、墓地に置くかわりにバトルゾーンにとどまる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr03-014",
+      "limit": 4,
+      "g2052EternalRaces": true,
+      "g2052BattleStay": true,
+      "supportBatch": "phase-2052",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04s-038",
+      "name": "永遠の少女 ワカメチャ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 1,
+      "power": 1000,
+      "race": "ムートピア",
+      "text": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーは攻撃できない。\nこのクリーチャーがどこからでも自分の墓地に置かれた時、自分の墓地にあるカードをすべてシャッフルし、山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-038",
+      "limit": 4,
+      "blocker": true,
+      "noAttack": true,
+      "g675GraveEntry": [
+        {
+          "op": "GraveBottom589",
+          "self": true
+        }
+      ],
+      "supportBatch": "phase-2052",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2051,
-    "checkedAt": "2026-11-29T06:11:49.091Z",
-    "baseCount": 10387,
-    "newEffectCards": 1,
+    "phase": 2052,
+    "checkedAt": "2026-11-29T06:25:00.601Z",
+    "baseCount": 10388,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10388,
+    "totalCount": 10391,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/32439/",
-      "https://dm.takaratomy.co.jp/rule/qa/31661/",
-      "https://dm.takaratomy.co.jp/rule/qa/31662/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36460/",
+      "https://dm.takaratomy.co.jp/rule/qa/31663/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -373091,6 +373177,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37054/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2051,
+        "checkedAt": "2026-11-29T06:11:49.091Z",
+        "baseCount": 10387,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10388,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/32439/",
+          "https://dm.takaratomy.co.jp/rule/qa/31661/",
+          "https://dm.takaratomy.co.jp/rule/qa/31662/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
