@@ -1,0 +1,181 @@
+{
+  "phase": 2110,
+  "checkedAt": "2026-11-29T19:58:33.858Z",
+  "baseline": "0945998a38628e3f942cd91044aeb80afb9ded78",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10527,
+  "currentNames": 10528,
+  "remainingNames": 327,
+  "added": [
+    {
+      "id": "dmrp03-042",
+      "name": "凶鬼68号 ボンスケ"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2110,
+    "baseline": "0945998a38628e3f942cd91044aeb80afb9ded78",
+    "originalDefinitionsUnchanged": 10527,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10528,
+    "uniqueIds": 10528,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10527,
+    "existingImageReferenceRowsUnchanged": 13597,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2110": {
+      "name": "official-2110-final3",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2110.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.15,
+      "log": "tmp/duema-target-10000/official-2110-final3.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2110-final": {
+      "name": "focused-2110-final3",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2110-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.815,
+      "log": "tmp/duema-target-10000/focused-2110-final3.log",
+      "passed": 39,
+      "logSha256": "336a37e072769e2b3fea5b09696b4864eebdaf60568895d726c15fc68b0edbb8"
+    },
+    "related-2110": {
+      "name": "related-2110",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2110.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 14.255,
+      "log": "tmp/duema-target-10000/related-2110.log",
+      "passed": 310,
+      "logSha256": "47df98639d50f4435d72558f53708e0bcf8142d505da87d0d780a1b5325e6f27"
+    },
+    "check-2110": {
+      "name": "check-2110",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 28.302,
+      "log": "tmp/duema-target-10000/check-2110.log",
+      "passed": 0,
+      "logSha256": "3704c4f88173b435befaad9e36485263482742786a9da9f7a0cbd2f2667e89ea"
+    },
+    "audit-2110": {
+      "name": "audit-2110",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.407,
+      "log": "tmp/duema-target-10000/audit-2110.log",
+      "passed": 0,
+      "logSha256": "fb9eee89a154d4f6ec63137a2aaabaf267d4e29d159bc11272efc2f768c9e006"
+    },
+    "invariants-2110": {
+      "name": "invariants-2110",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2110"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.101,
+      "log": "tmp/duema-target-10000/invariants-2110.log",
+      "passed": 0,
+      "logSha256": "14dd81e3e9776ca79f2bf7b1b002fbb8fbfe025dd075fc165c5434d5526d51ed"
+    },
+    "related-online-2110": {
+      "name": "related-online-2110",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.747,
+      "log": "tmp/duema-target-10000/related-online-2110.log",
+      "passed": 6,
+      "logSha256": "b08a9a594170791b558c1155a5bc7f4816f8050da1a31b252b5ecc82329ad251"
+    }
+  },
+  "totalTestsPassed": 355,
+  "manifest": "tools/support-phase-2110.json",
+  "supported": 10528,
+  "pending": 1321,
+  "engineVersion": "0.602.634",
+  "held": [
+    {
+      "id": "dm16-006",
+      "reason": "Official image/text/QA35342 reviewed. QA35343 requires offer before opponent selects hidden hand card, QA34833 allows self-destruction even with zero hand. Needs complete whole-discard-event interception across native/modules before selection, rather than late batch-only replacement; proposal removed before registration, not counted."
+    },
+    {
+      "id": "dm02-044",
+      "reason": "Official two prints/QA35021 researched; images not yet visually reviewed. Must discard before self-return and permit AquaSoldier return resolution first after simultaneous destruction. Current batch leave-replacement planning requires ordering extension; unimplemented/not counted."
+    }
+  ],
+  "nextCandidates": [
+    "dmex04-021",
+    "dmex04-061"
+  ],
+  "verificationScope": "One complete distinct Bonsuke. Sole full official print/image, text/stats/restrictions/reprints verified. Mandatory tapped entry and W2; at own start each eligible tapped Bonsuke requires destroying another own creature before any ordinary untap/draw. Owner chooses source ordering and may decline; current UID/incarnation/ignore/seals, silent skills and untap caps retained. Native destruction attempt pays even if replaced, using official rulechange31661. Both seats, staged encrypted service/actor/privacy/UID and save/resume verified. 39 focused+310 related+6 online passed; npmcheck passed. Older pending, original IDs and schema1 retained; no push/Pages/Netlify.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2110-final2",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2110-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 8.265,
+      "log": "tmp/duema-target-10000/focused-2110-final2.log",
+      "reason": "Initial31 focused passed. Added untap-cap/actual Genmu/SilentSkill tests; two fixture failures assumed GigaMente draws, corrected to its actual grave-creature recovery including itself after Bonsuke sacrifice. Runtime unchanged for those corrections. Final39 focused passed1.815s, related310 passed14.255s, online6 passed3.747s, check28.302s. No unresolved new failure."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
+}

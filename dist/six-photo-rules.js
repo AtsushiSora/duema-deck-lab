@@ -7604,6 +7604,24 @@ export function createSixPhotoRules(api){
    else if(t.mode==='tiger')start(s,t,[{op:'Select',origin:'hand',n:t.wins,optional:true,deploy:true,noEvolve:true,
     filter:{creature:true,color:'光',blocker:true,nonEvolution:true}}]);}
   break;
+ case'g34_Bonsuke2110':{
+  const eligible=t.refs.filter(r=>!t.done.includes(r.uid)&&own.battle.some(y=>y.uid===r.uid&&(y.incarnation||0)===r.incarnation&&!y.sealed&&effective(y,s).g2110Bonsuke));
+  if(!eligible.length){
+   const kept=own.battle.filter(y=>y.tapped&&!y.sealed&&effective(y,s).g2110Bonsuke&&!t.paid.some(r=>r.uid===y.uid&&r.incarnation===(y.incarnation||0)))
+    .map(y=>({uid:y.uid,incarnation:y.incarnation||0,source:y.cardId,defs:[]}));
+   api.finishBonsuke2110(s,[...t.chosen,...kept],t.selected1986);break;
+  }
+  if(!t.bonsuke){choice(s,{...t,stage:'source'},'先にアンタップのための破壊を行うボンスケを選ぶ',eligible.map(r=>opt('場のボンスケ '+(own.battle.findIndex(y=>y.uid===r.uid)+1),r,5)));break;}
+  const donor=own.battle.find(y=>y.uid===t.bonsuke.uid&&(y.incarnation||0)===t.bonsuke.incarnation&&!y.sealed&&effective(y,s).g2110Bonsuke);
+  const victims=creatures(s,t.p).filter(y=>y.uid!==donor?.uid&&!y.sealed&&!y.faceDown);
+  if(!donor){put(s,{...t,bonsuke:null});break;}
+  choice(s,{...t,stage:'victim'},'他のクリーチャーを1体破壊してボンスケをアンタップしますか？',[
+   ...victims.map(y=>opt(card(y).name+'を破壊する',{uid:y.uid,incarnation:y.incarnation||0,serial:y.zoneSerial||0},5-cost(effective(y,s)),y.cardId)),skip()]);break;
+ }
+ case'g34_BonsukeAfter2110':{
+  // Destruction means attempting the grave move, including a replacement (rulechange31661).
+  put(s,{...t,op:'g34_Bonsuke2110',done:[...t.done,t.bonsuke.uid],paid:[...t.paid,t.bonsuke],bonsuke:null});break;
+ }
  case'g34_DangerSpell2109':{
   const options=[];
   if(targetOptions(s,t.p,creatures(s,1-t.p).filter(y=>!y.sealed&&!y.faceDown)).length)options.push(opt('相手のクリーチャーをマナに置く','creature',15));
@@ -10581,6 +10599,13 @@ export function createSixPhotoRules(api){
  case'g34_LauncherShields1956':
   put(s,{...t,selected:[...t.selected,v]});
   break;
+ case'g34_Bonsuke2110':{
+  if(t.stage==='source'){put(s,{...t,bonsuke:v});break;}
+  const y=v&&own.battle.find(y=>y.uid===v.uid&&(y.incarnation||0)===v.incarnation);
+  if(y){put(s,{...t,op:'g34_BonsukeAfter2110',victim:v});move(s,[{player:t.p,uid:y.uid,to:'grave',destroy:true,controller:t.p}]);}
+  else put(s,{...t,done:[...t.done,t.bonsuke.uid],bonsuke:null});
+  break;
+ }
  case'g34_DangerSpell2109':start(s,t,[v==='creature'?{op:'Target',to:'mana',toOwnerMana:true}:{op:'ShieldMana557',toOwnerMana:true}]);break;
  case'g34_RepeatContinue2105':put(s,{...t,op:v?'g34_RepeatJudge2105':'g34_RepeatFinish2105'});break;
  case'g34_VivaPick2106':{const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(y)put(s,{...t,remaining:t.remaining-1,selected:[...t.selected,{uid:y.uid,incarnation:y.incarnation||0}]});break;}
