@@ -8119,6 +8119,10 @@ export function createSixPhotoRules(api){
   if(t.costs.length===1)start(s,t,[destroyBelowCost655(t.costs[0],t)]);
   else if(t.costs.length>1)choice(s,t,'捨てたカードの参照するコストを選ぶ',t.costs.map(n=>opt('コスト '+n,n,t.stage1961==='lock'?(n==='∞'?-100:100-n):(n==='∞'?100:n))));
   break;
+ case'g34_Kiribai2091':
+  if(t.costs.length===1)start(s,t,[{op:'Target',anyOwner:true,to:'hand',optional:true,filter:{belowCost:t.costs[0]}}]);
+  else if(t.costs.length>1)choice(s,t,'捨てたクリーチャーの参照するコストを選ぶ',t.costs.map(n=>opt('コスト '+n,n,n==='∞'?1000:n)));
+  break;
  case'g34_HydroAfter1871':{
   const hand=new Set(s.players.flatMap(p=>p.hand.map(x=>x.uid)).filter(uid=>!t.handBefore.includes(uid)));
   const n=t.refs.filter(r=>r.cards.some(uid=>hand.has(uid))).length;
@@ -10174,6 +10178,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_DiscardSummon1791':if(v)put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_DiscardCost655':if(t.costs.includes(v))start(s,t,[destroyBelowCost655(v,t)]);break;
+ case'g34_Kiribai2091':if(t.costs.includes(v))start(s,t,[{op:'Target',anyOwner:true,to:'hand',optional:true,filter:{belowCost:v}}]);break;
  case'g34_DiscardDraw':if(v&&own.hand.some(y=>y.uid===v&&(!t.filter||matches(s,t.p,y,t.filter)))){put(s,task('draw',t.p,t.source,{n:t.n}));api.discardSelected(s,t.p,[v],t.source,t.p);}break;
  case'g34_HandArmy716':
   if(v){
@@ -11857,6 +11862,10 @@ const grave=s.players[p].grave.flatMap(x=>{
  untapDiscount472:(s,p,c)=>c.type==='creature'&&!c.crossing&&s.g472Untapped?.turn===s.turn?(c.g472UntapReduction||0)*s.g472Untapped.groups.length:0,
  discarded472(s,p,discarded){
   // This hook runs only for physical hand cards actually discarded after replacements.
+  if(discarded){const costs=discardCosts655(s,p,discarded,true);
+   if(costs.length)for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2091DiscardBounce)
+    queue(s,p,source,[{op:'Kiribai2091',costs}]);
+  }
   if(discarded&&s.players[p].grave.includes(discarded)&&faces(api.zoneCard(s,p,discarded,'grave')).some(c=>c.type==='creature'&&colors(c).includes('闇'))&&s.players[p].shields.length<=2){
    for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2013DarkDiscardRevive)
     queue(s,p,source,[{op:'IfOwn',filter:{g334ZoneCount:{zone:'shields',max:2}},defs:[{op:'Put',origin:'grave',target:discarded.uid,g2002Serial:discarded.zoneSerial||0}]}]);
@@ -12777,6 +12786,10 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(watch.g2023Verbena&&(s.active!==p||options.paidMana))continue;
    if(watch.g1635FirstEvolution){const first=s.g1635EvolutionEntries?.[p];if(first?.turn!==s.turn||first.uid!==y.uid||first.incarnation!==(y.incarnation||0))continue;}
    if(watch.g1175OutsideHand&&(!options.origin||options.origin==='hand'))continue;
+   if(watch.g2091FirstOther){const ordinal=options.g1962EntryOrdinal??s.players[p].enteredThisTurn;
+    const self=x.g1096CountedEntryTurn===s.turn&&(x.g2091EntryOrdinal??0)<=ordinal?1:0;
+    if(ordinal-self!==1)continue;
+   }
    if(watch.g1943FirstOverall&&s.players.reduce((n,own)=>n+(own.enteredThisTurn||0),0)!==1)continue;
    if(watch.entryCount!==undefined&&s.players[p].enteredThisTurn!==watch.entryCount)continue;
    if(watch.minEntryCount!==undefined&&(s.players[p].enteredThisTurn||0)<watch.minEntryCount)continue;
