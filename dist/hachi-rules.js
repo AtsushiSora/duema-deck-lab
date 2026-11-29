@@ -9,7 +9,7 @@ export function createHachiRules(api){
   const selectedPayable=t.variable&&api.canPay(s,t.p,{...card(t.source),summonOrigin:t.origin,executionUid:t.uid,g1240DiscardPaid:selected.length*t.amount});
   const cards=s.players[t.p].hand.filter(y=>y.uid!==t.uid&&!selected.includes(y.uid)).filter(y=>!card(t.source).g2048Mgg||api.canPay(s,t.p,{...card(t.source),summonOrigin:t.origin,executionUid:t.uid,g1240DiscardPaid:2*((s.g1235Discards?.[t.p]?.turn===s.turn?s.g1235Discards[t.p].n:0)+Number(!card(y).carolReturns||!api.carolReturns(s,t.p,y)||api.handAbilityIgnored(s,y)))}));
   choice(s,t,card(t.source).name+'：手札を'+count+(t.variable?'枚まで':'枚')+(spell?'捨てて唱えるコストを軽減する？':'捨てて召喚コストを軽減する？')+(selected.length?'（'+selected.length+'枚選択済み）':''),[
-   ...cards.map(y=>opt(card(y).name,y.uid,15-cost(card(y))*.1,y.cardId)),
+   ...cards.flatMap(y=>card(t.source).g2098DiscardCost?api.faces(card(y)).map(f=>({f,amount:Math.min(Number.MAX_SAFE_INTEGER,cost(f))})).filter(({amount})=>api.canPay(s,t.p,{...card(t.source),summonOrigin:t.origin,executionUid:t.uid,g1240DiscardPaid:amount})).map(({f,amount})=>opt(f.name,{uid:y.uid,amount},15-amount*.1,y.cardId)):[opt(card(y).name,y.uid,15-cost(card(y))*.1,y.cardId)]),
    ...(t.variable?selectedPayable?[opt(selected.length+'枚で召喚する',null,14)]:[]:t.full?[opt(spell?'捨てずに唱える':'捨てずに召喚する',null,14)]:[]),opt(spell?'唱えるのを取りやめる':'召喚を取りやめる',false,-100)
   ]);
  }
@@ -43,11 +43,11 @@ export function createHachiRules(api){
  function chosen(s,t,v){if(!t.op.startsWith('g11_'))return false;const own=s.players[t.p];switch(t.op){
  case'g11_ChooseDiscard1240':{
   if(v===false)break;
-  const selected=v?[...(t.selected||[]),v]:t.variable?t.selected||[]:[],count=t.count||1;
+  const selected=v?[...(t.selected||[]),v.uid||v]:t.variable?t.selected||[]:[],count=t.count||1;
   // Reserve distinct physical cards, then discard the complete selection together.
   // A Carol replacement may return a selected card, but cannot select it twice.
   if(v&&selected.length<count&&(!t.variable||own.hand.some(y=>y.uid!==t.uid&&!selected.includes(y.uid)))){chooseDiscard1240(s,{...t,selected});break;}
-  const paid=t.variable?selected.length*t.amount:v?t.amount:0;
+  const paid=t.variable?selected.length*t.amount:v?(card(t.source).g2098DiscardCost?v.amount:t.amount):0;
   put(s,{...t,op:'g11_ResumeDiscard1240',paid});
   if(selected.length)api.discardSelected(s,task('discard',t.p,t.source,{n:t.variable?selected.length:count,causedBy:t.p}),selected);
   break;

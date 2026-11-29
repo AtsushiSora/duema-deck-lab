@@ -64,7 +64,7 @@ import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.
 import {createChampionRules} from './champion-rules.js?v=0.722.6';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.267';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.268';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.30';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.2';
 import {createPhoenixRules} from './phoenix-rules.js?v=0.722.32';
@@ -73,7 +73,7 @@ import {createBandeRules} from './bande-rules.js';
 import {blockedLibraryTask} from './library-policy.js?v=0.89';
 import {createGolgyRules} from './golgy-rules.js?v=0.722.3.1';
 import {createVirideRules} from './viride-rules.js';
-import {createHachiRules} from './hachi-rules.js?v=0.722.20';
+import {createHachiRules} from './hachi-rules.js?v=0.722.21';
 import {createAbyssRules} from './abyss-rules.js?v=0.722.10';
 import {createRedzoneRules} from './redzone-rules.js?v=0.722.20';
 import {createMadoRules} from './mado-rules.js?v=0.104.2';

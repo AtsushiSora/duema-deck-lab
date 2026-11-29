@@ -7573,6 +7573,27 @@ export function createSixPhotoRules(api){
    expires:'end',who:1-s.active});
   api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
   break;
+ // These continuations count committed creature destructions, after replacements.
+ case'g34_Begoma2098':{
+  const before=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[1-t.p].length:0;
+  start(s,t,[{op:'Target',to:'grave'},{op:'BegomaAfter2098',before}]);break;
+ }
+ case'g34_BegomaAfter2098':{
+  const after=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[1-t.p].length:0;
+  if(after<=t.before)start(s,t,[{op:'Mill',opponent:true,n:5,g1042Together:true}]);break;
+ }
+ case'g34_Zabi2098':{
+  const before=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].length:0;
+  start(s,t,[{op:'Select',origin:'battle',to:'grave',n:99,optional:true,filter:{creature:true},g179Other:true,
+   after:[{op:'ZabiAfter2098',before}]}]);break;
+ }
+ case'g34_ZabiAfter2098':{
+  const n=(s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].length:0)-t.before;
+  if(n>0)start(s,t,[{op:'Choose',g1045Preselect:n,modes:[
+   {label:'カードを1枚引き、相手は手札を1枚捨てる',defs:[{op:'Draw',n:1},{op:'Discard',n:1}]},
+   {label:'墓地からコスト4以下のクリーチャーを出す',defs:[{op:'Select',origin:'grave',n:1,deploy:true,filter:{creature:true,max:4}}]}
+  ]}]);break;
+ }
  case'g34_AliceReturn2097':{
   const selected=t.rows2097||[],rows=own.hand.filter(y=>!selected.some(r=>r.uid===y.uid));
   if(selected.length>=2||!rows.length){
