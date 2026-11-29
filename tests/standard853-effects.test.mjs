@@ -57,7 +57,7 @@ test('Phase 853 validates whole abilities and resolves the promo to the original
  assert.deepEqual(m.printAliases.map(({id,canonicalId})=>[id,canonicalId]),[[PROMO,ANALYSIS]]);
  assert.equal(m.regulationVerification.limits[PROMO],4);
  assert.deepEqual(registry.resolveRows([{id:PROMO,count:2},{id:ANALYSIS,count:2}]),[{id:ANALYSIS,count:4}]);
- assert.ok(!data.cards.some(x=>x.id===PROMO||x.id==='dm26ex4-054'));
+ assert.ok(!data.cards.some(x=>x.id===PROMO));const later=data.cards.find(x=>x.id==='dm26ex4-054');if(later)assert.ok(Number(later.supportBatch?.match(/^phase-(\d+)$/)?.[1])>853,'the formerly held card was independently registered after phase853');
 });
 
 test('Seakai must return itself when it is the only eligible creature',()=>{

@@ -340823,35 +340823,103 @@
       },
       "supportBatch": "phase-2066",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm37-017",
+      "name": "大神砕オーガ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 8000,
+      "race": "ガイア・コマンド",
+      "text": "進化-自分の(K・ソウル)または(W・ソウル)クリーチャー１体の上に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nこのクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、マナゾーンに置く。\n自分の他の(K・ソウル)または(W・ソウル)クリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、そのクリーチャーをマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm37-017",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "g853Soul": "K"
+          },
+          {
+            "g853Soul": "W"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g558Souls": [
+        "K",
+        "W"
+      ],
+      "g2067OgaMana": true,
+      "supportBatch": "phase-2067",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm36-024",
+      "name": "黒神龍ゲーブキブザ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ドラゴン・ゾンビ",
+      "text": "返霊５(このクリーチャーが攻撃する時、自分の墓地からカードを５枚、好きな順序で山札の一番下に置いてもよい。そうした場合、このクリーチャーの能力を使う。)\nこのターン、バトルゾーンにある自分の他の(E・ソウル)クリーチャーすべてのパワーは+5000され、シールドをさらに１枚ブレイクする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-024",
+      "limit": 4,
+      "breaker": 2,
+      "g558Souls": [
+        "E"
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "deck",
+          "n": 5,
+          "optional": true,
+          "g837Reikon": [
+            {
+              "op": "GroupPower",
+              "owner": "self",
+              "other": true,
+              "filter": {
+                "g853Soul": "E"
+              },
+              "power": 5000
+            },
+            {
+              "op": "GroupLasting412",
+              "owner": "self",
+              "other": true,
+              "filter": {
+                "g853Soul": "E"
+              },
+              "extraBreak": 1
+            }
+          ],
+          "title": "返霊5：山札の下に置く順に墓地のカードを5枚選ぶ"
+        }
+      ],
+      "supportBatch": "phase-2067",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2066,
-    "checkedAt": "2026-11-29T08:46:46.674Z",
-    "baseCount": 10416,
-    "newEffectCards": 4,
+    "phase": 2067,
+    "checkedAt": "2026-11-29T09:05:42.553Z",
+    "baseCount": 10420,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10420,
+    "totalCount": 10422,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47460/",
-      "https://dm.takaratomy.co.jp/rule/qa/43243/",
-      "https://dm.takaratomy.co.jp/rule/qa/41645/",
-      "https://dm.takaratomy.co.jp/rule/qa/41144/",
-      "https://dm.takaratomy.co.jp/rule/qa/41145/",
-      "https://dm.takaratomy.co.jp/rule/qa/41146/",
-      "https://dm.takaratomy.co.jp/rule/qa/41147/",
-      "https://dm.takaratomy.co.jp/rule/qa/41148/",
-      "https://dm.takaratomy.co.jp/rule/qa/40538/",
-      "https://dm.takaratomy.co.jp/rule/qa/33415/",
-      "https://dm.takaratomy.co.jp/rule/qa/47460/",
-      "https://dm.takaratomy.co.jp/rule/qa/44108/",
-      "https://dm.takaratomy.co.jp/rule/qa/43084/",
-      "https://dm.takaratomy.co.jp/rule/qa/43081/",
-      "https://dm.takaratomy.co.jp/rule/qa/41144/",
-      "https://dm.takaratomy.co.jp/rule/qa/40028/",
-      "https://dm.takaratomy.co.jp/rule/qa/31743/",
-      "https://dm.takaratomy.co.jp/rule/qa/40029/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -374473,6 +374541,38 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35169/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2066,
+        "checkedAt": "2026-11-29T08:46:46.674Z",
+        "baseCount": 10416,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10420,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47460/",
+          "https://dm.takaratomy.co.jp/rule/qa/43243/",
+          "https://dm.takaratomy.co.jp/rule/qa/41645/",
+          "https://dm.takaratomy.co.jp/rule/qa/41144/",
+          "https://dm.takaratomy.co.jp/rule/qa/41145/",
+          "https://dm.takaratomy.co.jp/rule/qa/41146/",
+          "https://dm.takaratomy.co.jp/rule/qa/41147/",
+          "https://dm.takaratomy.co.jp/rule/qa/41148/",
+          "https://dm.takaratomy.co.jp/rule/qa/40538/",
+          "https://dm.takaratomy.co.jp/rule/qa/33415/",
+          "https://dm.takaratomy.co.jp/rule/qa/47460/",
+          "https://dm.takaratomy.co.jp/rule/qa/44108/",
+          "https://dm.takaratomy.co.jp/rule/qa/43084/",
+          "https://dm.takaratomy.co.jp/rule/qa/43081/",
+          "https://dm.takaratomy.co.jp/rule/qa/41144/",
+          "https://dm.takaratomy.co.jp/rule/qa/40028/",
+          "https://dm.takaratomy.co.jp/rule/qa/31743/",
+          "https://dm.takaratomy.co.jp/rule/qa/40029/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
