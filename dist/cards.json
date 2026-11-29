@@ -342302,19 +342302,210 @@
       ],
       "supportBatch": "phase-2079",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd28-007",
+      "name": "革命聖龍 ローゼンスター",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 12500,
+      "race": "エンジェル・コマンド・ドラゴン/革命軍",
+      "text": "進化―自分の光のクリーチャー１体の上に置く。\nT・ブレイカー\nバトルゾーンにある自分の他の光のドラゴンすべてに「ブロッカー」を与える。\n革命２―自分の他の光のドラゴンがバトルゾーンを離れる時、自分のシールドが２つ以下なら、そのドラゴンはバトルゾーンを離れるかわりにとどまる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd28-007",
+      "limit": 4,
+      "evolution": {
+        "civilization": "光"
+      },
+      "breaker": 3,
+      "g208Auras": [
+        {
+          "other": true,
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "race": "ドラゴン"
+          },
+          "grants": {
+            "blocker": true
+          }
+        },
+        {
+          "other": true,
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "race": "ドラゴン"
+          },
+          "g557Condition": {
+            "g265ShieldsMax": 2
+          },
+          "grants": {
+            "g577Stay": {
+              "anyPower": true
+            }
+          }
+        }
+      ],
+      "supportBatch": "phase-2080",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx20-001",
+      "name": "聖霊龍王 スタルリード",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8500,
+      "race": "エンジェル・コマンド・ドラゴン/革命軍",
+      "text": "進化―自分の光のクリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、相手のクリーチャーを１体選んでタップする。\n革命２―自分のシールドが２つ以下なら、相手のターンのはじめに、相手は自身のクリーチャーを１体しかアンタップできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx20-001",
+      "limit": 4,
+      "evolution": {
+        "civilization": "光"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "tap": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "tap": true
+        }
+      ],
+      "g2080Rev2UntapCap": true,
+      "supportBatch": "phase-2080",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp13-km2",
+      "name": "鬼ヶ覇王 ジャオウガ",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 17000,
+      "race": "デモニオ/鬼札王国",
+      "text": "鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、このクリーチャーの召喚コストを５少なくする。\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーは、召喚されたターン、バトルゾーンを離れない。\nこのクリーチャーがバトルゾーンに出た時、クリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp13-km2",
+      "limit": 4,
+      "g261Discount": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "sumBoth": true,
+            "max": 6
+          }
+        },
+        "amount": 5
+      },
+      "speedAttacker": true,
+      "breaker": 3,
+      "g2080SummonedStay": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2080",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-003",
+      "name": "超神龍ダーク・オブ・ザ・ルナー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 11000,
+      "race": "ドラゴン・ゾンビ",
+      "text": "墓地進化V：闇のクリーチャーを２体墓地から選び、このクリーチャーをその上に重ねつつ出す。\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から６枚を墓地に置く。\n自分のドラゴンが攻撃する時、そのクリーチャーよりコストが小さい闇のクリーチャーを１体、自分の墓地から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-003",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 6
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "AttackGraveDeploy1652",
+            "filter": {
+              "creature": true,
+              "color": "闇"
+            },
+            "title": "攻撃したドラゴンよりコストの小さい闇のクリーチャーを墓地から出す？"
+          }
+        ]
+      },
+      "supportBatch": "phase-2080",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2079,
-    "checkedAt": "2026-11-29T11:05:15.741Z",
-    "baseCount": 10454,
-    "newEffectCards": 2,
+    "phase": 2080,
+    "checkedAt": "2026-11-29T11:12:22.874Z",
+    "baseCount": 10456,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10456,
+    "totalCount": 10460,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36499/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37808/"
+      "https://dm.takaratomy.co.jp/rule/qa/33429/",
+      "https://dm.takaratomy.co.jp/rule/qa/33436/",
+      "https://dm.takaratomy.co.jp/rule/qa/33437/",
+      "https://dm.takaratomy.co.jp/rule/qa/33418/",
+      "https://dm.takaratomy.co.jp/rule/qa/33419/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -376161,6 +376352,22 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/36085/",
           "https://dm.takaratomy.co.jp/rule/qa/46505/",
           "https://dm.takaratomy.co.jp/rule/qa/47903/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2079,
+        "checkedAt": "2026-11-29T11:05:15.741Z",
+        "baseCount": 10454,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10456,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36499/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37808/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

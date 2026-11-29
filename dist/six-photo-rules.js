@@ -2879,8 +2879,9 @@ export function createSixPhotoRules(api){
   break;
  case'g34_StartUntap1986':{
   const selected=t.selected||[],rows=own.battle.filter(x=>!selected.includes(x.uid)&&t.refs.some(r=>r.uid===x.uid&&r.incarnation===(x.incarnation||0)));
-  if(selected.length>=2||!rows.length){api.limitedStartUntap1986(s,t.chosen,selected);break;}
-  choice(s,t,'ターン開始：アンタップするクリーチャーを2体まで選ぶ（'+selected.length+'/2）',rows.map(x=>opt(card(x).name,x.uid,10+cost(card(x)),x.cardId)));break;
+  const limit=t.g2080Limit??2;
+  if(selected.length>=limit||!rows.length){api.limitedStartUntap1986(s,t.chosen,selected);break;}
+  choice(s,t,'ターン開始：アンタップするクリーチャーを'+limit+'体まで選ぶ（'+selected.length+'/'+limit+'）',rows.map(x=>opt(card(x).name,x.uid,10+cost(card(x)),x.cardId)));break;
  }
  case'g34_GodBringer1984':{
   const n=own.battle.filter(y=>!y.sealed&&!y.faceDown&&race(effective(y,s),'ゴッド')).length;
@@ -5925,7 +5926,7 @@ export function createSixPhotoRules(api){
  case'g34_AttackGraveDeploy1652':{
   const host=sourceHost474(s,t.g399Attacker)?.x,ceiling=host?cost(effective(host,s)):t.g399Attacker.cost;
   if(ceiling!==undefined)start(s,t,[{op:'Select',origin:'grave',n:1,optional:true,deploy:true,
-   filter:{creatureOrSeed:true,belowCost:ceiling},title:'最初の攻撃：よりコストが小さいクリーチャーかタマシードを墓地から出す？'}]);
+   filter:{creatureOrSeed:true,belowCost:ceiling,...t.filter},title:t.title||'最初の攻撃：よりコストが小さいクリーチャーかタマシードを墓地から出す？'}]);
   break;
  }
  case'g34_NightmareBoth1651':{
@@ -11834,6 +11835,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  namedCombatLocked1643:(s,p,x)=>creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&y.tapped&&card(y).g1822TappedCombatLock&&!api.ignored(s,y))||!!card(x).psychic&&creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1734PsychicCombatLock)||namedLock1643(s,p,battleNames676(s,x)),
  canLeave(s,p,x,context={}){
   const c=effective(x,s);
+  if(c.g2080SummonedStay&&x.summonedTurn===s.turn)return false;
   if(c.g1882FreshStay&&(x.originalEntryTurn??x.entered)===s.turn)return false;
   if(c.g1780ExceptBattleLoss&&!context.battleLoss)return false;
   if(context.to==='hand'&&!x.sealed&&api.isCreature(s,x)&&s.players[p].battle.some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1651BounceStopRace&&race(c,effective(y,s).g1651BounceStopRace)))return false;

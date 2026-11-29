@@ -77193,5 +77193,465 @@
         }
       ]
     }
+  },
+  "dmd28-007": {
+    "phase": 2080,
+    "faces": [
+      {
+        "name": "革命聖龍 ローゼンスター",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化―自分の光のクリーチャー１体の上に置く。\nT・ブレイカー\nバトルゾーンにある自分の他の光のドラゴンすべてに「ブロッカー」を与える。\n革命２―自分の他の光のドラゴンがバトルゾーンを離れる時、自分のシールドが２つ以下なら、そのドラゴンはバトルゾーンを離れるかわりにとどまる。",
+        "race": "エンジェル・コマンド・ドラゴン/革命軍",
+        "powerText": "12500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "光"
+      },
+      "breaker": 3,
+      "g208Auras": [
+        {
+          "other": true,
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "race": "ドラゴン"
+          },
+          "grants": {
+            "blocker": true
+          }
+        },
+        {
+          "other": true,
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "race": "ドラゴン"
+          },
+          "g557Condition": {
+            "g265ShieldsMax": 2
+          },
+          "grants": {
+            "g577Stay": {
+              "anyPower": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "dmx20-001": {
+    "phase": 2080,
+    "faces": [
+      {
+        "name": "聖霊龍王 スタルリード",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "進化―自分の光のクリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、相手のクリーチャーを１体選んでタップする。\n革命２―自分のシールドが２つ以下なら、相手のターンのはじめに、相手は自身のクリーチャーを１体しかアンタップできない。",
+        "race": "エンジェル・コマンド・ドラゴン/革命軍",
+        "powerText": "8500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "光"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "tap": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "tap": true
+        }
+      ],
+      "g2080Rev2UntapCap": true
+    }
+  },
+  "dmrp13-km2": {
+    "phase": 2080,
+    "faces": [
+      {
+        "name": "鬼ヶ覇王 ジャオウガ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、このクリーチャーの召喚コストを５少なくする。\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーは、召喚されたターン、バトルゾーンを離れない。\nこのクリーチャーがバトルゾーンに出た時、クリーチャーをすべて破壊する。",
+        "race": "デモニオ/鬼札王国",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g261Discount": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "sumBoth": true,
+            "max": 6
+          }
+        },
+        "amount": 5
+      },
+      "speedAttacker": true,
+      "breaker": 3,
+      "g2080SummonedStay": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "promoy25-100": {
+    "phase": 2080,
+    "faces": [
+      {
+        "name": "鬼ヶ覇王 ジャオウガ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "鬼タイム ：自分と相手のシールドが合計６つ以下なら、このクリーチャーの召喚コストを５少なくする。\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーは、召喚されたターン、離れない。\nこのクリーチャーが出た時、クリーチャーをすべて破壊する。",
+        "race": "デモニオ/鬼札王国",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g261Discount": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "sumBoth": true,
+            "max": 6
+          }
+        },
+        "amount": 5
+      },
+      "speedAttacker": true,
+      "breaker": 3,
+      "g2080SummonedStay": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "promoy19-005": {
+    "phase": 2080,
+    "faces": [
+      {
+        "name": "鬼ヶ覇王 ジャオウガ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、このクリーチャーの召喚コストを５少なくする。\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーは、召喚されたターン、バトルゾーンを離れない。\nこのクリーチャーがバトルゾーンに出た時、クリーチャーをすべて破壊する。",
+        "race": "デモニオ/鬼札王国",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g261Discount": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "sumBoth": true,
+            "max": 6
+          }
+        },
+        "amount": 5
+      },
+      "speedAttacker": true,
+      "breaker": 3,
+      "g2080SummonedStay": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dmex19-m8": {
+    "phase": 2080,
+    "faces": [
+      {
+        "name": "鬼ヶ覇王 ジャオウガ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、このクリーチャーの召喚コストを５少なくする。\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーは、召喚されたターン、離れない。\nこのクリーチャーが出た時、クリーチャーをすべて破壊する。",
+        "race": "デモニオ/鬼札王国",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g261Discount": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "sumBoth": true,
+            "max": 6
+          }
+        },
+        "amount": 5
+      },
+      "speedAttacker": true,
+      "breaker": 3,
+      "g2080SummonedStay": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dm22ex2-003": {
+    "phase": 2080,
+    "faces": [
+      {
+        "name": "超神龍ダーク・オブ・ザ・ルナー",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "墓地進化V：闇のクリーチャーを２体墓地から選び、このクリーチャーをその上に重ねつつ出す。\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から６枚を墓地に置く。\n自分のドラゴンが攻撃する時、そのクリーチャーよりコストが小さい闇のクリーチャーを１体、自分の墓地から出してもよい。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 6
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "AttackGraveDeploy1652",
+            "filter": {
+              "creature": true,
+              "color": "闇"
+            },
+            "title": "攻撃したドラゴンよりコストの小さい闇のクリーチャーを墓地から出す？"
+          }
+        ]
+      }
+    }
+  },
+  "dm22ex2-9A": {
+    "phase": 2080,
+    "faces": [
+      {
+        "name": "超神龍ダーク・オブ・ザ・ルナー",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "墓地進化V：闇のクリーチャーを２体墓地から選び、このクリーチャーをその上に重ねつつ出す。\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から６枚を墓地に置く。\n自分のドラゴンが攻撃する時、そのクリーチャーよりコストが小さい闇のクリーチャーを１体、自分の墓地から出してもよい。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 6
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "AttackGraveDeploy1652",
+            "filter": {
+              "creature": true,
+              "color": "闇"
+            },
+            "title": "攻撃したドラゴンよりコストの小さい闇のクリーチャーを墓地から出す？"
+          }
+        ]
+      }
+    }
+  },
+  "dm22ex2-9B": {
+    "phase": 2080,
+    "faces": [
+      {
+        "name": "超神龍ダーク・オブ・ザ・ルナー",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "墓地進化V：闇のクリーチャーを２体墓地から選び、このクリーチャーをその上に重ねつつ出す。\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から６枚を墓地に置く。\n自分のドラゴンが攻撃する時、そのクリーチャーよりコストが小さい闇のクリーチャーを１体、自分の墓地から出してもよい。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 6
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "AttackGraveDeploy1652",
+            "filter": {
+              "creature": true,
+              "color": "闇"
+            },
+            "title": "攻撃したドラゴンよりコストの小さい闇のクリーチャーを墓地から出す？"
+          }
+        ]
+      }
+    }
   }
 }

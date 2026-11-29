@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10456,
-  "pendingNames": 1393,
-  "phase": 2079,
-  "added": 2,
+  "supportedNames": 10460,
+  "pendingNames": 1389,
+  "phase": 2080,
+  "added": 4,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,12 +156,12 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 742,
+    "クリーチャー": 741,
     "G-NEOクリーチャー": 12,
     "デュエルメイト呪文": 8,
     "呪文": 154,
     "S-MAX進化クリーチャー": 7,
-    "進化クリーチャー": 115,
+    "進化クリーチャー": 112,
     "スター進化クリーチャー": 30,
     "NEOクリーチャー": 29,
     "デュエルメイト・クリーチャー": 4,
@@ -217,7 +217,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1003,
+    "未対応の能力文": 999,
     "複数面・特殊カードタイプまたは情報不足": 317,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 8,
@@ -626248,18 +626248,204 @@
           "reason": "Initial metadata test detected two normalized-name gear duplicates with whitespace differences despite exact-name official search returning only original print. Removed only this batch's uncommitted duplicate rows and pins, restored their previous catalogue/image reference state and changed gear tests to existing canonical IDs. New count is two, not four. Added local preparation nameKey guard for every future batch. Native DemonHand uses decision.type effect/action kind effect with targets array, not extended g34_Target or target kind; corrected actual shield-trigger fixture. All55 final passed."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a"
+    },
+    {
+      "phase": 2080,
+      "checkedAt": "2026-11-29T11:16:19.162Z",
+      "baseline": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10456,
+      "currentNames": 10460,
+      "remainingNames": 395,
+      "added": [
+        {
+          "id": "dmd28-007",
+          "name": "革命聖龍 ローゼンスター"
+        },
+        {
+          "id": "dmx20-001",
+          "name": "聖霊龍王 スタルリード"
+        },
+        {
+          "id": "dmrp13-km2",
+          "name": "鬼ヶ覇王 ジャオウガ"
+        },
+        {
+          "id": "dm22ex2-003",
+          "name": "超神龍ダーク・オブ・ザ・ルナー"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2080,
+        "baseline": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
+        "originalDefinitionsUnchanged": 10456,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10460,
+        "uniqueIds": 10460,
+        "added": 4,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10456,
+        "existingImageReferenceRowsUnchanged": 13438,
+        "officialPrintsReviewed": 9,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2080": {
+          "name": "official-2080",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2080.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.773,
+          "log": "tmp/duema-target-10000/official-2080.log",
+          "passed": 0,
+          "logSha256": "2adf640a74028d788134296807f432536b3516581669312ce410a0d31ca81425"
+        },
+        "focused-2080-final": {
+          "name": "focused-2080-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2080-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.504,
+          "log": "tmp/duema-target-10000/focused-2080-final.log",
+          "passed": 61,
+          "logSha256": "b0ac00f1c0a6195b0198ae01e63f193072d79c437b28f1e5d37ab1afe8850f7e"
+        },
+        "related-2080": {
+          "name": "related-2080",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2080.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.013,
+          "log": "tmp/duema-target-10000/related-2080.log",
+          "passed": 293,
+          "logSha256": "ac9fbbbb1cadd38ccb0f05c802aefe87d849c4c62e9ead46c4574dfde4e91829"
+        },
+        "check-2080": {
+          "name": "check-2080",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.357,
+          "log": "tmp/duema-target-10000/check-2080.log",
+          "passed": 0,
+          "logSha256": "e45a8697e7973c215efbf2df054361f16d14bf9293513dbdcc7e25e6441085cc"
+        },
+        "audit-2080": {
+          "name": "audit-2080",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.437,
+          "log": "tmp/duema-target-10000/audit-2080.log",
+          "passed": 0,
+          "logSha256": "5778930f3518b7aae275dfadb42fce85fec577718bc4e85bad1dada32d138f04"
+        },
+        "invariants-2080": {
+          "name": "invariants-2080",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2080"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.052,
+          "log": "tmp/duema-target-10000/invariants-2080.log",
+          "passed": 0,
+          "logSha256": "792f92903b6470dba8c8bb703e5c69c0418c7d7a503f6b66a31a84f553d29c0e"
+        },
+        "related-online-2080": {
+          "name": "related-online-2080",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.19,
+          "log": "tmp/duema-target-10000/related-online-2080.log",
+          "passed": 6,
+          "logSha256": "9d18ef260d15e563c3cfff4ccb630c443f67963565153b23778f4a36366303ce"
+        }
+      },
+      "totalTestsPassed": 360,
+      "manifest": "tools/support-phase-2080.json",
+      "supported": 10460,
+      "pending": 1389,
+      "engineVersion": "0.602.604",
+      "held": [],
+      "nextCandidates": [
+        "promoy5-036",
+        "dmrp10-027",
+        "dmrp11-s05",
+        "dmex01-027"
+      ],
+      "verificationScope": "Four distinct full names, all nine exact official images reviewed (Rozen1/Starlead1/Jaouga4/Lunar3), full print text/basic metadata/restrictions matched. Rozen Light7/12500 evolution Light/T3: only OTHER own Light Dragons get blocker, and at current own<=2 shield groups native g577Stay replacement anyPower; self/nonLight/nonDragon/enemy excluded, source ignored removes aura, replacement cannot chain with BigAnswer. StarleadLight6/8500 evolution/W2 mandatory enemy tap CIP and attack, current Revolution2 enemy-start untap cap1. Extend native1986 exact refs/start selection with parameterized limit, retain old GRcap2, stricter1 when both; mana/noncreatures unaffected, own start uncapped, encrypted AES choice/schema1. JaougaDarkFire10/17000 OniTime mandatory discount5 at combined<=6 shields, SA/T3/CIP destroy ALL both sides including self; static hard cannot-leave applies only when summonedTurn=current, remains effective after already-replaced BigAnswer, expires next turn and disappears if abilities ignored. NonSummon actual Put destroys Jaouga itself. Actual InfernoSign cannot choose printed10, actual Rabilipito sees10 despite payment5. LunarDark6/11000 GraveEvolutionV exactly2 Dark creatures (not dark spell or Nature), W2, mandatory top6 mill. Each own Dragon attack including self grants optional lower-cost Dark creature grave PUT. Extend native AttackGraveDeploy1652 with optional filter/title, preserve default existing behavior and existing current attacker cost/LKI capture. Full both-seat tests, original IDs/physical UID conservation/save schema1 preserved. No new registered pending, older pending retained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2080",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2080-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.443,
+          "log": "tmp/duema-target-10000/focused-2080.log",
+          "reason": "Initial2 fixture failures used g35Ignored tied to the old turn, which correctly expires before next-turn untapping. Replaced with actual persistent name-ignore provider dmrp04m-s01 using current Starlead name, as existing1986 fixture. No runtime correction needed for these failures; all61 focused final passed."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2079,
-    "nextPhase": 2080,
+    "lastVerifiedPhase": 2080,
+    "nextPhase": 2081,
     "workInProgress": null,
     "nextCandidates": [
-      "dmd28-007",
-      "dmx20-001",
-      "dmrp13-km2",
-      "dm22ex2-003"
+      "promoy5-036",
+      "dmrp10-027",
+      "dmrp11-s05",
+      "dmex01-027"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -627172,11 +627358,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2079,
-      "baseline": "cd1824f755cad3c36050f256785a4e7c3cd229f2",
-      "supportedNames": 10456,
-      "artifact": "tools/target10000-registration-checkpoint-2079.json",
-      "checkedAt": "2026-11-29T11:10:28.077Z"
+      "phase": 2080,
+      "baseline": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
+      "supportedNames": 10460,
+      "artifact": "tools/target10000-registration-checkpoint-2080.json",
+      "checkedAt": "2026-11-29T11:16:19.162Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -630295,8 +630481,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10456,
-      "remaining": 399,
+      "currentNames": 10460,
+      "remaining": 395,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -630304,17 +630490,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "cd1824f755cad3c36050f256785a4e7c3cd229f2",
-      "lastVerifiedCommit": "cd1824f755cad3c36050f256785a4e7c3cd229f2",
+      "lastVerifiedCodeCommit": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
+      "lastVerifiedCommit": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
       "nextCandidates": [
-        "dmd28-007",
-        "dmx20-001",
-        "dmrp13-km2",
-        "dm22ex2-003"
+        "promoy5-036",
+        "dmrp10-027",
+        "dmrp11-s05",
+        "dmex01-027"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2079,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2079.json"
+      "lastPhase": 2080,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2080.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -658115,6 +658301,153 @@
           }
         ],
         "completedManifest": "tools/support-phase-2079.json"
+      },
+      {
+        "phase": 2080,
+        "research": "tmp/duema-target-10000/research-dmd28-007.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmd28-007",
+          "dmx20-001",
+          "dmrp13-km2",
+          "dm22ex2-003"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmd28-007",
+            "searchSha256": "bc7f998851ae774a8e753586c6e00b6a2279d0abf10aa15d8158c72ea0ec25b0",
+            "totalResults": 2,
+            "allSearchIds": [
+              "dmr19-s01",
+              "dmd28-007"
+            ],
+            "exactPrints": [
+              "dmd28-007"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmx20-001",
+            "searchSha256": "ccb80be0f87e1a4d0af3abae4ae64cce32a9ccf08494e31b78831c15b2f4e983",
+            "totalResults": 13,
+            "allSearchIds": [
+              "dmx17-001",
+              "dmd16-001",
+              "dmr13-s01",
+              "dmr14-006",
+              "dmx20-001",
+              "dmd23-002",
+              "dmx26-v01",
+              "dmx16-008",
+              "dmr20-026",
+              "dmd23-001",
+              "dm24ex4-ChoSec004",
+              "dm24ex4-Sec004",
+              "dm24ex4-016"
+            ],
+            "exactPrints": [
+              "dmx20-001"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmrp13-km2",
+            "searchSha256": "a3a977ccd03989bc57005c28aa7169f0d108a840fdfe97ce53887a88604539d1",
+            "totalResults": 61,
+            "allSearchIds": [
+              "dm26ex2-SPRSEC005",
+              "dm26ex2-SPRSEC005CHO",
+              "dm26ex2-SPR005",
+              "promoy23-068",
+              "promoy23-071",
+              "dm25ex2-ChoG01",
+              "dm23rp4-SP1",
+              "dm23rp4x-SP1",
+              "dmrp22-KM2",
+              "dm23bd7-011",
+              "dm26ex2-MC002",
+              "dm26bd1-ex001",
+              "dm23bd3-002",
+              "dm26sd1-a003",
+              "dm26sd1-y001",
+              "dm26sd1-y001STAR",
+              "dmrp22-2B",
+              "dm22ex2-072",
+              "dm26ex2-012",
+              "dm26ex2-002",
+              "dmsd21-001",
+              "dm25ex2-DM2",
+              "dm25ex2-SecDM2",
+              "dm24ex3-rp4TR2",
+              "dm24rp4-TR02",
+              "dm24ex1-SP3",
+              "dmex19-ms05",
+              "dmex13-km2",
+              "dmart01-001",
+              "dm23bd2-002",
+              "dm26sd1-c005",
+              "dm25ex2-002",
+              "dmrp16-km2",
+              "dm23bd2-006",
+              "dmex16-066",
+              "dm22ex2-10A",
+              "dm22ex2-10B",
+              "dm22ex2-009",
+              "dm23bd2-009",
+              "dm25ex2-037",
+              "promoy25-100",
+              "promoy19-005",
+              "dmex19-m8",
+              "dmrp13-km2",
+              "dm26ex4-CHOG006",
+              "dm24ex3-rp4DM1",
+              "dm24ex3-rp4DMSec1",
+              "dm24rp4-DM1",
+              "dm24rp4-SecDM1",
+              "dm25ex2-Cho014",
+              "dmex19-s19",
+              "dm23bd2-004",
+              "dmex15-a015",
+              "dmsd15-001",
+              "dm26ex1-SECN012",
+              "dm26ex1-N012",
+              "promoy19-spd801",
+              "dm26ex2-051",
+              "dm26ex2-078",
+              "dm26ex2-083",
+              "dm26ex2-016"
+            ],
+            "exactPrints": [
+              "dmrp13-km2",
+              "promoy25-100",
+              "promoy19-005",
+              "dmex19-m8"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm22ex2-003",
+            "searchSha256": "440b5add417c31dbd6a6598053f561525f00407295e2e8694f4270d9b24ea2c5",
+            "totalResults": 3,
+            "allSearchIds": [
+              "dm22ex2-9A",
+              "dm22ex2-9B",
+              "dm22ex2-003"
+            ],
+            "exactPrints": [
+              "dm22ex2-003",
+              "dm22ex2-9A",
+              "dm22ex2-9B"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2080.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -658501,8 +658834,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10456,
-      "remaining": 399,
+      "currentNames": 10460,
+      "remaining": 395,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -658510,17 +658843,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "cd1824f755cad3c36050f256785a4e7c3cd229f2",
-      "lastVerifiedCommit": "cd1824f755cad3c36050f256785a4e7c3cd229f2",
+      "lastVerifiedCodeCommit": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
+      "lastVerifiedCommit": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
       "nextCandidates": [
-        "dmd28-007",
-        "dmx20-001",
-        "dmrp13-km2",
-        "dm22ex2-003"
+        "promoy5-036",
+        "dmrp10-027",
+        "dmrp11-s05",
+        "dmex01-027"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2079,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2079.json"
+      "lastPhase": 2080,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2080.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -710452,10 +710785,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2079,
+    "phase": 2080,
     "threshold": 10855,
-    "supportedNames": 10456,
-    "pendingNames": 1393,
+    "supportedNames": 10460,
+    "pendingNames": 1389,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -710464,7 +710797,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2079.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2080.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
