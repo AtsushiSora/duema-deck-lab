@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10488,
-  "pendingNames": 1361,
-  "phase": 2094,
-  "added": 3,
+  "supportedNames": 10490,
+  "pendingNames": 1359,
+  "phase": 2095,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,11 +156,11 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 725,
+    "クリーチャー": 724,
     "デュエルメイト呪文": 8,
     "呪文": 149,
     "S-MAX進化クリーチャー": 7,
-    "進化クリーチャー": 111,
+    "進化クリーチャー": 110,
     "スター進化クリーチャー": 30,
     "NEOクリーチャー": 29,
     "デュエルメイト・クリーチャー": 4,
@@ -216,11 +216,11 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 975,
+    "未対応の能力文": 974,
     "複数面・特殊カードタイプまたは情報不足": 313,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 8,
-    "複雑な進化条件": 6,
+    "複雑な進化条件": 5,
     "未対応のスリリング・スリー効果": 2,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 4,
@@ -306,8 +306,8 @@
         "name": "激竜ガイアール・Ｂ"
       },
       {
-        "id": "dm35-s03",
-        "name": "死神明王バロム・モナーク"
+        "id": "dmd12-006",
+        "name": "聖忌祀ニューウェイヴ"
       }
     ],
     "未対応のスリリング・スリー効果": [
@@ -629312,17 +629312,212 @@
           "reason": "Initial native aura condition recursed; replaced with existing guarded g258Civil race count, retaining Tamaseed eligibility. Test fixtures corrected: shield/UID fields after AES must reference restored card, native end advances to next turn and draws one; actual CrystalPaladin rather than nonEvolution AquaSniper for negative; selecting all recovery candidates auto-finishes without extra null. Actual Apul leaves no legal deploy candidates, so assert physical no-entry outcome rather than demand an unavailable choice. Shared helper/provenance/origin changes covered by 388 related tests and encrypted schema1 service. All failures resolved; final57 pass."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "b08dbc9365eb554d74d8ab92cd0934be899bf752"
+    },
+    {
+      "phase": 2095,
+      "checkedAt": "2026-11-29T17:31:43.142Z",
+      "baseline": "b08dbc9365eb554d74d8ab92cd0934be899bf752",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10488,
+      "currentNames": 10490,
+      "remainingNames": 365,
+      "added": [
+        {
+          "id": "dmrp19-022",
+          "name": "祈跡連結 ミルザビ・ミラ"
+        },
+        {
+          "id": "dm35-s03",
+          "name": "死神明王バロム・モナーク"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2095,
+        "baseline": "b08dbc9365eb554d74d8ab92cd0934be899bf752",
+        "originalDefinitionsUnchanged": 10488,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10490,
+        "uniqueIds": 10490,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10488,
+        "existingImageReferenceRowsUnchanged": 13506,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2095": {
+          "name": "official-2095",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2095.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.458,
+          "log": "tmp/duema-target-10000/official-2095.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2095-final": {
+          "name": "focused-2095-final2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2095-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.044,
+          "log": "tmp/duema-target-10000/focused-2095-final2.log",
+          "passed": 43,
+          "logSha256": "6d60a4fbd23244a193699124fd2b9c724d6b5dbed8ece6420adfb15557a70817"
+        },
+        "related-2095": {
+          "name": "related-2095",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2095.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.323,
+          "log": "tmp/duema-target-10000/related-2095.log",
+          "passed": 153,
+          "logSha256": "29a6c8ee24fc52f615c07b42cfc4fe6c337d6b782242167f7507a3eb8b3cbd96"
+        },
+        "check-2095": {
+          "name": "check-2095",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.606,
+          "log": "tmp/duema-target-10000/check-2095.log",
+          "passed": 0,
+          "logSha256": "b73e3a4db30017a8c0fbe1c9588bb7c164234658f058c1804e544246d9ffaf19"
+        },
+        "audit-2095": {
+          "name": "audit-2095",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.387,
+          "log": "tmp/duema-target-10000/audit-2095.log",
+          "passed": 0,
+          "logSha256": "a607bdad58eec03bc8aba928dfbcf36c70e416a4e6843ca3dc59d7159ca9264f"
+        },
+        "invariants-2095": {
+          "name": "invariants-2095",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2095"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.111,
+          "log": "tmp/duema-target-10000/invariants-2095.log",
+          "passed": 0,
+          "logSha256": "453107c83505c78948ce9b3e99d01baa06c6cdc0874ed13be433282f5b218e37"
+        },
+        "related-online-2095": {
+          "name": "related-online-2095",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.571,
+          "log": "tmp/duema-target-10000/related-online-2095.log",
+          "passed": 6,
+          "logSha256": "6740cf46abba6089163c0e229cf617bf2d8decbce830459393b0fda5711e12c8"
+        }
+      },
+      "totalTestsPassed": 202,
+      "manifest": "tools/support-phase-2095.json",
+      "supported": 10490,
+      "pending": 1359,
+      "engineVersion": "0.602.619",
+      "held": [
+        {
+          "id": "dm23-023",
+          "reason": "Unregistered/not counted. Official3 image URLs/fulltext/QA35505 obtained, images not visually reviewed. Optional opponent-caused mana->grave replacement must use cause/controller independent of chooser, preserve same-zone no-departure event across all native modules."
+        },
+        {
+          "id": "dm02-044",
+          "reason": "Unregistered/not counted. Official2 images/QA35021 obtained, images not viewed. Needs discard-before-self-return with simultaneous AquaSoldier replacement ordering."
+        },
+        {
+          "id": "dmrp03-042",
+          "reason": "Unregistered/not counted. Officialfulltext/soleimage URL obtained, image not viewed. Own start untap-step destruction payment must interact correctly with silent/GRcap/untap locks."
+        },
+        {
+          "id": "dm22rp2-007",
+          "reason": "Still unregistered/not counted; universal verified ruby-aware name containment unresolved."
+        }
+      ],
+      "nextCandidates": [
+        "dmbd11-a08",
+        "dmbd22-015",
+        "dmrp11-029"
+      ],
+      "verificationScope": "Two complete distinct types; four full official original/reprint images, fulltext/basic/limits/all-search results reviewed. Mirzabi7/11000/EXlife/W2 paid summon actual shield and mandatory replacement; native globally recorded destroyed physical UID+grave serial used at own end to put ALL current-grave Distus destroyed this turn, never same-name substitute or non-destroyed/old-incarnation cards. Source may enter later via real Sasage. Monarch7/12000/T3 exact evolution union DemonCommand OR creature name contains Death; native any-own eligible battle win watch includes itself, defense/attack and other matching creatures, optional any-cost grave creature deployment including legal evolution. Existing common evolution, battle win, Select/entry order, ignored/sealed and actual old cards reused. 43 focused tests and related/online regressions plus npm run check passed. All original IDs/decks/history/schema preserved, older pending untouched. No new pending; no push/publication/Netlify.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2095",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2095-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.097,
+          "log": "tmp/duema-target-10000/focused-2095.log",
+          "reason": "Initial35 pass6 failures were fixture expectations: sole EXlife replacement automatically resolves without a choice; native Select grave evolution uses extended base choice; granted Believer Yobinion must be explicitly accepted before checking QA45942. Corrected native operations; actual Sasage required rather than fallback. Final43 pass including actual defending Monarch battle win. No implementation changes after runtime checks."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2094,
-    "nextPhase": 2095,
+    "lastVerifiedPhase": 2095,
+    "nextPhase": 2096,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp19-022",
-      "dm35-s03",
-      "dm02-044"
+      "dmbd11-a08",
+      "dmbd22-015",
+      "dmrp11-029"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -630235,11 +630430,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2094,
-      "baseline": "2ed1fecfb66fe252919db674c73e9779a9a927c0",
-      "supportedNames": 10488,
-      "artifact": "tools/target10000-registration-checkpoint-2094.json",
-      "checkedAt": "2026-11-29T17:24:45.172Z"
+      "phase": 2095,
+      "baseline": "b08dbc9365eb554d74d8ab92cd0934be899bf752",
+      "supportedNames": 10490,
+      "artifact": "tools/target10000-registration-checkpoint-2095.json",
+      "checkedAt": "2026-11-29T17:31:43.142Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -633358,8 +633553,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10488,
-      "remaining": 367,
+      "currentNames": 10490,
+      "remaining": 365,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -633367,16 +633562,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "2ed1fecfb66fe252919db674c73e9779a9a927c0",
-      "lastVerifiedCommit": "2ed1fecfb66fe252919db674c73e9779a9a927c0",
+      "lastVerifiedCodeCommit": "b08dbc9365eb554d74d8ab92cd0934be899bf752",
+      "lastVerifiedCommit": "b08dbc9365eb554d74d8ab92cd0934be899bf752",
       "nextCandidates": [
-        "dmrp19-022",
-        "dm35-s03",
-        "dm02-044"
+        "dmbd11-a08",
+        "dmbd22-015",
+        "dmrp11-029"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2094,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2094.json"
+      "lastPhase": 2095,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2095.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -661997,6 +662192,49 @@
           }
         ],
         "completedManifest": "tools/support-phase-2094.json"
+      },
+      {
+        "phase": 2095,
+        "research": "tmp/duema-target-10000/research-dmrp19-022.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmrp19-022",
+          "dm35-s03"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmrp19-022",
+            "searchSha256": "9017cca9c53431d40f7f75410050bd49962a62dbbda8d4b12fe015c63ba54299",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmrp19-022"
+            ],
+            "exactPrints": [
+              "dmrp19-022"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm35-s03",
+            "searchSha256": "df32b6f5a98cd3af535a47097173c6f1062146d026eedfc61a9cedd01d6603d2",
+            "totalResults": 3,
+            "allSearchIds": [
+              "dm24rp4-TD2",
+              "dm35-s03",
+              "dmd33-006"
+            ],
+            "exactPrints": [
+              "dm35-s03",
+              "dm24rp4-TD2",
+              "dmd33-006"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2095.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -662383,8 +662621,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10488,
-      "remaining": 367,
+      "currentNames": 10490,
+      "remaining": 365,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -662392,16 +662630,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "2ed1fecfb66fe252919db674c73e9779a9a927c0",
-      "lastVerifiedCommit": "2ed1fecfb66fe252919db674c73e9779a9a927c0",
+      "lastVerifiedCodeCommit": "b08dbc9365eb554d74d8ab92cd0934be899bf752",
+      "lastVerifiedCommit": "b08dbc9365eb554d74d8ab92cd0934be899bf752",
       "nextCandidates": [
-        "dmrp19-022",
-        "dm35-s03",
-        "dm02-044"
+        "dmbd11-a08",
+        "dmbd22-015",
+        "dmrp11-029"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2094,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2094.json"
+      "lastPhase": 2095,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2095.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -714333,10 +714571,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2094,
+    "phase": 2095,
     "threshold": 10855,
-    "supportedNames": 10488,
-    "pendingNames": 1361,
+    "supportedNames": 10490,
+    "pendingNames": 1359,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -714345,7 +714583,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2094.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2095.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,

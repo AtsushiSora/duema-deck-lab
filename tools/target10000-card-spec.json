@@ -80479,5 +80479,202 @@
         }
       ]
     }
+  },
+  "dmrp19-022": {
+    "phase": 2095,
+    "faces": [
+      {
+        "name": "祈跡連結 ミルザビ・ミラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分のターンの終わりに、このターン中に破壊された自分のディスタスをすべて、墓地から出す。",
+        "race": "ディスペクター/デーモン・コマンド/エンジェル・コマンド",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "Mirzabi2095"
+        }
+      ]
+    }
+  },
+  "dm35-s03": {
+    "phase": 2095,
+    "faces": [
+      {
+        "name": "死神明王バロム・モナーク",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化-自分のデーモン・コマンドまたは名前に《死神》とあるクリーチャー１体の上に置く。\n自分のデーモン・コマンドまたは名前に《死神》とあるクリーチャーがバトルに勝った時、クリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+        "race": "デーモン・コマンド",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "race": "デーモン・コマンド"
+          },
+          {
+            "nameIncludes": "死神"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g252WinWatch": {
+        "filter": {
+          "any": [
+            {
+              "race": "デーモン・コマンド"
+            },
+            {
+              "g819CreatureNameIncludes": "死神"
+            }
+          ]
+        },
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm24rp4-TD2": {
+    "phase": 2095,
+    "faces": [
+      {
+        "name": "死神明王バロム・モナーク",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化：デーモン・コマンド・クリーチャーまたは名前に《死神》とあるクリーチャー１体の上に置く。\nT・ブレイカー\n自分のデーモン・コマンド・クリーチャーまたは名前に《死神》とあるクリーチャーがバトルに勝った時、クリーチャーを１体、自分の墓地から出してもよい。",
+        "race": "デーモン・コマンド",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "race": "デーモン・コマンド"
+          },
+          {
+            "nameIncludes": "死神"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g252WinWatch": {
+        "filter": {
+          "any": [
+            {
+              "race": "デーモン・コマンド"
+            },
+            {
+              "g819CreatureNameIncludes": "死神"
+            }
+          ]
+        },
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmd33-006": {
+    "phase": 2095,
+    "faces": [
+      {
+        "name": "死神明王バロム・モナーク",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化：自分のデーモン・コマンドまたは名前に《死神》とあるクリーチャー１体の上に置く。\nT・ブレイカー\n自分のデーモン・コマンドまたは名前に《死神》とあるクリーチャーがバトルに勝った時、クリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。",
+        "race": "デーモン・コマンド",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "race": "デーモン・コマンド"
+          },
+          {
+            "nameIncludes": "死神"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g252WinWatch": {
+        "filter": {
+          "any": [
+            {
+              "race": "デーモン・コマンド"
+            },
+            {
+              "g819CreatureNameIncludes": "死神"
+            }
+          ]
+        },
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      }
+    }
   }
 }

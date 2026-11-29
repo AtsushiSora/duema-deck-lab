@@ -343534,22 +343534,98 @@
       ],
       "supportBatch": "phase-2094",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp19-022",
+      "name": "祈跡連結 ミルザビ・ミラ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "ディスペクター/デーモン・コマンド/エンジェル・コマンド",
+      "text": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分のターンの終わりに、このターン中に破壊された自分のディスタスをすべて、墓地から出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-022",
+      "limit": 4,
+      "exLife": true,
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "Mirzabi2095"
+        }
+      ],
+      "supportBatch": "phase-2095",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm35-s03",
+      "name": "死神明王バロム・モナーク",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 12000,
+      "race": "デーモン・コマンド",
+      "text": "進化-自分のデーモン・コマンドまたは名前に《死神》とあるクリーチャー１体の上に置く。\n自分のデーモン・コマンドまたは名前に《死神》とあるクリーチャーがバトルに勝った時、クリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm35-s03",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "デーモン・コマンド"
+          },
+          {
+            "nameIncludes": "死神"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g252WinWatch": {
+        "filter": {
+          "any": [
+            {
+              "race": "デーモン・コマンド"
+            },
+            {
+              "g819CreatureNameIncludes": "死神"
+            }
+          ]
+        },
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2095",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2094,
-    "checkedAt": "2026-11-29T17:15:55.531Z",
-    "baseCount": 10485,
-    "newEffectCards": 3,
+    "phase": 2095,
+    "checkedAt": "2026-11-29T17:25:29.995Z",
+    "baseCount": 10488,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10488,
+    "totalCount": 10490,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46142/",
-      "https://dm.takaratomy.co.jp/rule/qa/46142/",
-      "https://dm.takaratomy.co.jp/rule/qa/46126/",
-      "https://dm.takaratomy.co.jp/rule/qa/46127/",
-      "https://dm.takaratomy.co.jp/rule/qa/46143/"
+      "https://dm.takaratomy.co.jp/rule/qa/40254/",
+      "https://dm.takaratomy.co.jp/rule/qa/45942/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -377633,6 +377709,25 @@
           "https://dm.takaratomy.co.jp/rule/qa/48921/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37238/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37239/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2094,
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "baseCount": 10485,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10488,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46142/",
+          "https://dm.takaratomy.co.jp/rule/qa/46142/",
+          "https://dm.takaratomy.co.jp/rule/qa/46126/",
+          "https://dm.takaratomy.co.jp/rule/qa/46127/",
+          "https://dm.takaratomy.co.jp/rule/qa/46143/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

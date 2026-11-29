@@ -7573,6 +7573,11 @@ export function createSixPhotoRules(api){
    expires:'end',who:1-s.active});
   api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
   break;
+ case'g34_Mirzabi2095':{
+  const refs=s.g1225Destroyed?.turn===s.turn?s.g1225Destroyed.cards[t.p]:[];
+  start(s,t,[{op:'Select',origin:'grave',n:'all',deploy:true,optional:false,filter:{race:'ディスタス'},g1976Refs:refs}]);
+  break;
+ }
  case'g34_CarrotRecover2094':{
   const refs=s.g2094BattleCards?.turn===s.turn?s.g2094BattleCards.refs.filter(r=>r.p===t.p):[];
   start(s,t,[{op:'Select',zones:['grave','mana'],n:99,optional:true,to:'hand',g1976Refs:refs}]);
