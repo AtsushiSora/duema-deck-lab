@@ -1,0 +1,419 @@
+{
+  "phase": 2117,
+  "checkedAt": "2026-11-29T20:44:07.264Z",
+  "baseline": "767f120a054c9e4fa85ee1e9f7ce23eb5a761412",
+  "baseCount": 10544,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/46501/"
+  ],
+  "cards": [
+    {
+      "id": "dmpcd03-b06",
+      "name": "邪眼獣ヤミノオーダー",
+      "canonicalId": "dmpcd03-b06",
+      "printId": "dmpcd03-b06",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmpcd03-b06",
+      "faces": [
+        {
+          "name": "邪眼獣ヤミノオーダー",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "名前に《ロマノフ》とあるカードが自分の墓地にあれば、このクリーチャーに「S・トリガー」を与える。\nこのクリーチャーが出た時、自分の山札の上から２枚を墓地に置く。その後、自分の墓地にある闇と火のカードの枚数以下のコストを持つ相手のクリーチャーを１体破壊する。",
+          "race": "ダーク・モンスター/ゴースト/ナイト",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g876ShieldTriggerCondition": {
+          "g273Grave": {
+            "n": 1,
+            "filter": {
+              "g220NameAny": [
+                "ロマノフ"
+              ]
+            }
+          }
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Mill",
+            "n": 2
+          },
+          {
+            "op": "CountCost553",
+            "zone": "grave",
+            "filter": {
+              "any": [
+                {
+                  "anyFaceColor": "闇"
+                },
+                {
+                  "anyFaceColor": "火"
+                }
+              ]
+            },
+            "g1626TargetCost": true,
+            "def": {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true
+              }
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmpcd03-b06.jpg",
+      "imageSha256": "142723c8b767b2d69a7acf4121195c4be9b6d566201d1af8c877b2bcc4e3f221",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmpcd03-b06-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmpcd03-b06"
+        ],
+        "allSearchIds": [
+          "dmpcd03-b06"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:44:07.264Z",
+        "sha256": "f22c779b3ce404771c2d440e26afe29d295ecec8f4ac622dbfe2670a2615a523",
+        "facesMatched": true,
+        "imageSha256": "142723c8b767b2d69a7acf4121195c4be9b6d566201d1af8c877b2bcc4e3f221"
+      }
+    },
+    {
+      "id": "dm25rp1-008",
+      "name": "粋と雨衣 ケローラ",
+      "canonicalId": "dm25rp1-008",
+      "printId": "dm25rp1-008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-008",
+      "faces": [
+        {
+          "name": "粋と雨衣 ケローラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、または自分の手札から捨てられた時、自分のマナゾーンに火文明があれば、相手のパワー3000以下のクリーチャーを１体選び、破壊する。\nこのクリーチャーが攻撃する時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引く。",
+          "race": "マジック・アウトレイジ",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g267Mana": {
+                "color": "火",
+                "n": 1
+              }
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true,
+                  "maxPower": 3000,
+                  "g199Power": true
+                }
+              }
+            ]
+          }
+        ],
+        "g2117DiscardTasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g267Mana": {
+                "color": "火",
+                "n": 1
+              }
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true,
+                  "maxPower": 3000,
+                  "g199Power": true
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "DiscardFor248",
+            "g770DiscardAttempt": true,
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp1-008.jpg",
+      "imageSha256": "6bbb405429c403c2a506bb789f95eb80f6354e50763aea948cd923598fa1c6a4",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp1-008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm25rp1-008",
+          "dm25ex3-rp1008"
+        ],
+        "allSearchIds": [
+          "dm24ex3-057",
+          "dm24rp4-035",
+          "dm24ex2-Cho036",
+          "dm23rp3-030",
+          "dm23sd3-007",
+          "dm25ex3-rp1008",
+          "dm25rp1-008",
+          "dm23ex3-068",
+          "dmx22a-049",
+          "dm26ex2-080"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:44:07.264Z",
+        "sha256": "ddae28ee028533d8951351d5bedde5c01469f1790394ab12e506dfedd71015cd",
+        "facesMatched": true,
+        "imageSha256": "6bbb405429c403c2a506bb789f95eb80f6354e50763aea948cd923598fa1c6a4"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm25ex3-rp1008",
+      "name": "粋と雨衣 ケローラ",
+      "canonicalId": "dm25rp1-008",
+      "printId": "dm25ex3-rp1008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp1008",
+      "faces": [
+        {
+          "name": "粋と雨衣 ケローラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、または自分の手札から捨てられた時、自分のマナゾーンに火文明があれば、相手のパワー3000以下のクリーチャーを１体選び、破壊する。\nこのクリーチャーが攻撃する時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引く。",
+          "race": "マジック・アウトレイジ",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g267Mana": {
+                "color": "火",
+                "n": 1
+              }
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true,
+                  "maxPower": 3000,
+                  "g199Power": true
+                }
+              }
+            ]
+          }
+        ],
+        "g2117DiscardTasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g267Mana": {
+                "color": "火",
+                "n": 1
+              }
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true,
+                  "maxPower": 3000,
+                  "g199Power": true
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "DiscardFor248",
+            "g770DiscardAttempt": true,
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-rp1008.jpg",
+      "imageSha256": "f74d963c4964b91ccfeeb35bfd5f6c4236ddaa2831c096ee3dacc63accad1457",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex3-rp1008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm25rp1-008",
+          "dm25ex3-rp1008"
+        ],
+        "allSearchIds": [
+          "dm24ex3-057",
+          "dm24rp4-035",
+          "dm24ex2-Cho036",
+          "dm23rp3-030",
+          "dm23sd3-007",
+          "dm25ex3-rp1008",
+          "dm25rp1-008",
+          "dm23ex3-068",
+          "dmx22a-049",
+          "dm26ex2-080"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:44:07.264Z",
+        "sha256": "d572732463978939824aa1a7a8907f941cc0e19b98dc4cbb004bae07277ee9a3",
+        "facesMatched": true,
+        "imageSha256": "f74d963c4964b91ccfeeb35bfd5f6c4236ddaa2831c096ee3dacc63accad1457"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46501/",
+      "sha256": "8b96e6c659f90b0119e3a8a33e3bb8a8a058d859688fee3c74f6235e804e104e",
+      "checkedAt": "2026-11-29T20:44:07.264Z",
+      "reproduced": true,
+      "tests": "tests/standard2117-effects.test.mjs",
+      "reproduction": "Bothseats actualTesta dm23ex1-074 optionaldiscard actualKeroola -> drawsTWO beforeKeroola3000targetchoice; thennativeDestroy. AES andtwoencryptedservice continuations ensurehandcounts/UIDs/actor correct.",
+      "result": "Bothseats actualTesta dm23ex1-074 optionaldiscard actualKeroola -> drawsTWO beforeKeroola3000targetchoice; thennativeDestroy. AES andtwoencryptedservice continuations ensurehandcounts/UIDs/actor correct."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr09-040",
+      "reason": "Fullofficialtext/fourexactprints/QA43749 researched, imagesnotviewed. QA requiresliteralProjectGod withtwoGIzumos centrallyunlink/relinktwice; centralGframework andothernamedcards stillunregistered. NativeleftGod+Ramp alone wouldnotcoverfullruling; unregistered/notcounted."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T20:44:07.264Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmpcd03-b06": 4,
+      "dm25rp1-008": 4,
+      "dm25ex3-rp1008": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmpcd03-b06",
+      "searchSha256": "de8a4dc5918bf8620c525a9db423c04da550d40ae6bd5c5b71e7010dfdd062fb",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmpcd03-b06"
+      ],
+      "exactPrints": [
+        "dmpcd03-b06"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm25rp1-008",
+      "searchSha256": "2b4414ea57e06bd0e61595ebe55d5428c405205486914a8db64e11a5f1f40894",
+      "totalResults": 10,
+      "allSearchIds": [
+        "dm24ex3-057",
+        "dm24rp4-035",
+        "dm24ex2-Cho036",
+        "dm23rp3-030",
+        "dm23sd3-007",
+        "dm25ex3-rp1008",
+        "dm25rp1-008",
+        "dm23ex3-068",
+        "dmx22a-049",
+        "dm26ex2-080"
+      ],
+      "exactPrints": [
+        "dm25rp1-008",
+        "dm25ex3-rp1008"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Two complete distinct names; allthreeexactimagesviewed. Yamino4/2000multiManaTapped conditionalS-trigger whenownGrave anyRomanovCARD (inclnoncreature), nativeMill2thenCountCost553 nativeinclusivecurrentmax countsDarkorFireCARDS once evenTwins/bothcolors, excludesothercolors/otherseat. Correct3vs4boundary fullgameactions andrealST noMana. Keroola5/7000SAW2 nativecurrentFireMana gate -> mandatory3000currentpowerDestroyCIP; addedgeneralselfdiscardTasks hook afteractualsuccessfulHANDdiscard beforequeuedcontinuation. Bothown/foe causeddiscard; notmill/manaGrave; queuedhandability persistsGenmu whereasbattleCIP ignored. Attack nativeDiscardFor248 optionalattemptthenDraw2, actualCarolreplacementkeepsHandstillDraw2; discardedcopytriggerwaitsattackDraw2. QA46501 actualTestaRosSa draws2BEFOREdiscardedKeroola targeting. Bothseats/AES/physicalUID/twoencryptedservice actorprivacy. CoreSixcodeunchanged, extendeddiscardhook onlynewflag. ExistingIDs/schema1/oldpending preserved; fullsuite remains interruptedunknown. No push/Pages/Netlify.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/46501/",
+        "reproduction": "Bothseats actualTesta dm23ex1-074 optionaldiscard actualKeroola -> drawsTWO beforeKeroola3000targetchoice; thennativeDestroy. AES andtwoencryptedservice continuations ensurehandcounts/UIDs/actor correct."
+      }
+    ],
+    "held": [
+      {
+        "id": "dmr09-040",
+        "reason": "Fullofficialtext/fourexactprints/QA43749 researched, imagesnotviewed. QA requiresliteralProjectGod withtwoGIzumos centrallyunlink/relinktwice; centralGframework andothernamedcards stillunregistered. NativeleftGod+Ramp alone wouldnotcoverfullruling; unregistered/notcounted."
+      }
+    ],
+    "nextCandidates": [
+      "dm13-002",
+      "dm13-034",
+      "dmex15-b020"
+    ],
+    "resolvedAttempts": "Initial31/39 fixturefailures only: misidentifiedcolorlessSlotTwin asDark/Fire count, attemptedpaidFireKeroola withnofireMana (nowactualfreeeffectPut), enemyDiscard string'opponent' invalidnativeDiscardowner (numericseat used). Final39pass1.764s. AddedfullcoloredTwin andmax3vs4boundary, ownattackdiscardedcopy+noFirediscard+twoencryptedservice, final45pass2.357s; actualnewruntimehookpassedallcases."
+  }
+}

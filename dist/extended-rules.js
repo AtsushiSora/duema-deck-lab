@@ -953,6 +953,8 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   const count=(t.discarded||0)+(discarded?1:0);if(t.batchId&&s.extDiscardBatches?.[t.batchId])s.extDiscardBatches[t.batchId].actual+=discarded?1:0;
   if(discarded){
    noteSmallSpellDiscard2066(s,t.p,x,group);
+   const selfDiscardTasks2117=card(x).g2117DiscardTasks;
+   if(selfDiscardTasks2117&&!api.handAbilityIgnored(s,x))enqueue(s,t.p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',t.p,x.cardId,{uid:x.uid,defs:selfDiscardTasks2117})});
    const discardTasks=card(x).g1864EnemyDiscardTasks;
    if(discardTasks&&(!card(x).g1897DiscardCreatureSpell||enemyDiscardEffect(s,t))&&!api.handAbilityIgnored(s,x)&&!t.selfDiscard&&(t.causedBy??t.controller??s.active)===1-t.p&&
     ['spell','creature','seed','gear','field','aura','duelist','artifact'].includes(card(t.source)?.type))

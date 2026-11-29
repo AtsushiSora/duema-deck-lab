@@ -86996,5 +86996,226 @@
         }
       ]
     }
+  },
+  "dmpcd03-b06": {
+    "phase": 2117,
+    "faces": [
+      {
+        "name": "邪眼獣ヤミノオーダー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "名前に《ロマノフ》とあるカードが自分の墓地にあれば、このクリーチャーに「S・トリガー」を与える。\nこのクリーチャーが出た時、自分の山札の上から２枚を墓地に置く。その後、自分の墓地にある闇と火のカードの枚数以下のコストを持つ相手のクリーチャーを１体破壊する。",
+        "race": "ダーク・モンスター/ゴースト/ナイト",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g876ShieldTriggerCondition": {
+        "g273Grave": {
+          "n": 1,
+          "filter": {
+            "g220NameAny": [
+              "ロマノフ"
+            ]
+          }
+        }
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 2
+        },
+        {
+          "op": "CountCost553",
+          "zone": "grave",
+          "filter": {
+            "any": [
+              {
+                "anyFaceColor": "闇"
+              },
+              {
+                "anyFaceColor": "火"
+              }
+            ]
+          },
+          "g1626TargetCost": true,
+          "def": {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "dm25rp1-008": {
+    "phase": 2117,
+    "faces": [
+      {
+        "name": "粋と雨衣 ケローラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、または自分の手札から捨てられた時、自分のマナゾーンに火文明があれば、相手のパワー3000以下のクリーチャーを１体選び、破壊する。\nこのクリーチャーが攻撃する時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引く。",
+        "race": "マジック・アウトレイジ",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "color": "火",
+              "n": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 3000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "g2117DiscardTasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "color": "火",
+              "n": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 3000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25ex3-rp1008": {
+    "phase": 2117,
+    "faces": [
+      {
+        "name": "粋と雨衣 ケローラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、または自分の手札から捨てられた時、自分のマナゾーンに火文明があれば、相手のパワー3000以下のクリーチャーを１体選び、破壊する。\nこのクリーチャーが攻撃する時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引く。",
+        "race": "マジック・アウトレイジ",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "color": "火",
+              "n": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 3000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "g2117DiscardTasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "color": "火",
+              "n": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 3000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
   }
 }

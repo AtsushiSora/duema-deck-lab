@@ -345925,19 +345925,153 @@
       ],
       "supportBatch": "phase-2116",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmpcd03-b06",
+      "name": "邪眼獣ヤミノオーダー",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 2000,
+      "race": "ダーク・モンスター/ゴースト/ナイト",
+      "text": "名前に《ロマノフ》とあるカードが自分の墓地にあれば、このクリーチャーに「S・トリガー」を与える。\nこのクリーチャーが出た時、自分の山札の上から２枚を墓地に置く。その後、自分の墓地にある闇と火のカードの枚数以下のコストを持つ相手のクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmpcd03-b06",
+      "limit": 4,
+      "g876ShieldTriggerCondition": {
+        "g273Grave": {
+          "n": 1,
+          "filter": {
+            "g220NameAny": [
+              "ロマノフ"
+            ]
+          }
+        }
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 2
+        },
+        {
+          "op": "CountCost553",
+          "zone": "grave",
+          "filter": {
+            "any": [
+              {
+                "anyFaceColor": "闇"
+              },
+              {
+                "anyFaceColor": "火"
+              }
+            ]
+          },
+          "g1626TargetCost": true,
+          "def": {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          }
+        }
+      ],
+      "supportBatch": "phase-2117",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-008",
+      "name": "粋と雨衣 ケローラ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "マジック・アウトレイジ",
+      "text": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、または自分の手札から捨てられた時、自分のマナゾーンに火文明があれば、相手のパワー3000以下のクリーチャーを１体選び、破壊する。\nこのクリーチャーが攻撃する時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-008",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "color": "火",
+              "n": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 3000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "g2117DiscardTasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "color": "火",
+              "n": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 3000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2117",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2116,
-    "checkedAt": "2026-11-29T20:38:20.993Z",
-    "baseCount": 10542,
+    "phase": 2117,
+    "checkedAt": "2026-11-29T20:44:07.264Z",
+    "baseCount": 10544,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10544,
+    "totalCount": 10546,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39340/",
-      "https://dm.takaratomy.co.jp/rule/qa/38568/"
+      "https://dm.takaratomy.co.jp/rule/qa/46501/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -380376,6 +380510,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44379/",
           "https://dm.takaratomy.co.jp/rule/qa/44346/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2116,
+        "checkedAt": "2026-11-29T20:38:20.993Z",
+        "baseCount": 10542,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10544,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39340/",
+          "https://dm.takaratomy.co.jp/rule/qa/38568/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
