@@ -505,6 +505,7 @@ export function createSixPhotoRules(api){
   if(f.g939ShieldForce&&(api.ignored(s,x)||!effective(x,s).g1304ShieldForce&&!effective(x,s).g1486ShieldForce&&!hasCopiedRole393(card(x),'g35Role','galaxy')))return false;
   if(f.g951ManaCivilizationCost&&cost(effective(x,s))>manaCivilizationCount(s,p))return false;
   const c=api.zoneCard(s,p,x),d=s.players[p].battle.includes(x)?effective(x,s):c;
+  if(f.g2043CreatureNames&&(c.type!=='creature'||!decoNames2041(c).some(n=>f.g2043CreatureNames.includes(n))))return false;
   if(f.g1838MulticolorCard&&new Set(faces(c).flatMap(colors)).size<2)return false;
   if(f.g2036GraveEvolution&&!faces(c).some(face=>face.type==='creature'&&face.g31Evolution?.zone==='grave'&&/(?:^|\n)墓地進化\s*[:：―－-]/.test(face.text||'')))return false;
   if(f.g1826Element&&!['creature','seed','field','gear','aura','weapon','duelist','artifact'].includes(d.type))return false;
@@ -5425,6 +5426,9 @@ export function createSixPhotoRules(api){
   break;
  }
 
+ case'g34_TabletWatch2043':(s.extLimits??=[]).push({kind:'g2043Tablet',player:t.p,source:t.source,turn:s.turn,expires:'end',who:s.active});break;
+ case'g34_TabletSearch2043':{if(api.spellIgnored(s,{type:'spell',cost:cost(card(t.source)),spellSource:t.source}))break;const ids=look(s,{...t,n:own.deck.length});start(s,t,[{op:'Select',origin:'deck',g530Ids:ids,g405Search:true,n:1,optional:true,deploy:true,filter:{creature:true,g2043CreatureNames:t.names},after:[{op:'TabletShuffle2043',ids}]}]);break;}
+ case'g34_TabletShuffle2043':for(const uid of t.ids)release(s,t.p,uid);api.shuffleLibrary(s,t.p);api.deckCheck(s,t.p);break;
  case'g34_DynaBomber2042':{const ids=look(s,{...t,n:2});start(s,t,[{op:'Select',zones:['hand','deck'],n:2,optional:true,deploy:true,g1114HandAndDeck:true,g530Ids:ids,g1991FutureEvolution:true,g745Magibomber:true,filter:{creature:true,max:t.n},title:'W・マジボンバー：手札または見た山札から2体まで選ぶ',after:[{op:'Order',ids,rest:'top',g259OrderTop:true}]}]);break;}
  case'g34_Magibomber321':{const ids=look(s,{...t,n:1}),rows=[...own.hand.map(y=>({y,origin:'hand'})),...own.deck.filter(y=>ids.includes(y.uid)).map(y=>({y,origin:'deck'}))].filter(({y,origin})=>card(y).type==='creature'&&cost(card(y))<=t.n&&canPut(s,t.p,y,origin));choice(s,{...t,ids},'マジボンバー：手札または山札の上から1体出す？',[...rows.map(({y,origin})=>opt((origin==='hand'?'手札：':'山札：')+card(y).name,{uid:y.uid,origin},own.deck.length<=1&&(origin==='deck'||card(y).exLife)?-1000:20+cost(card(y)),y.cardId)),skip()]);break;}
  case'g34_EntryFight624':{
@@ -11944,6 +11948,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  alchemistSummoned1670(s,p){alchemistUse1670(s,p);},
  played(s,p,c,x,origin,permit){
+  if(c.type==='creature')for(const l of s.extLimits||[])if(l.kind==='g2043Tablet'&&l.player===p&&l.turn===s.turn)api.enqueue(s,p,{source:l.source,effect:'extended',task:task('g34_TabletSearch2043',p,l.source,{names:decoNames2041(c),g2027DelayedSpell:true})});
   if(c.g1990Vivid&&c.type==='creature')for(const source of creatures(s,p))
    if(!source.sealed&&effective(source,s).g1990Shasseroa)send(s,p,source,'VividGrant1990',{target1990:x.uid,entry1990:(x.incarnation||0)+1});
   if(c.type==='spell'&&origin==='grave'&&typeof permit==='string'&&permit.startsWith('g1792:')){((s.g450ZoneUses??=[{},{}])[p]??={})[permit]=s.turn;x.finishTo='deck';}

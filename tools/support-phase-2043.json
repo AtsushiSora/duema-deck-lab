@@ -1,0 +1,268 @@
+{
+  "phase": 2043,
+  "checkedAt": "2026-11-29T04:57:38.088Z",
+  "baseline": "973dd2c1d76ea82d04da4ba4be8d3acbe3a66dac",
+  "baseCount": 10370,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35205/",
+    "https://dm.takaratomy.co.jp/rule/rulechange/31641/"
+  ],
+  "cards": [
+    {
+      "id": "dm11-035",
+      "name": "神秘と創造の石碑",
+      "canonicalId": "dm11-035",
+      "printId": "dm11-035",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm11-035",
+      "faces": [
+        {
+          "name": "神秘と創造の石碑",
+          "typeText": "呪文",
+          "civilizationText": "光/自然",
+          "civilizations": [
+            "光",
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのターン、自分のクリーチャーを召喚した時、自分の山札を見る。その中から、召喚したクリーチャーと同じ名前のクリーチャーを１体選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "spell",
+        "power": 0,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "TabletWatch2043"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm11-035.jpg",
+      "imageSha256": "e4fa20c7a37a28ceeb259a7b6a4ee84778f88b836866fd8749fa71dd37762d15",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm11-035-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm11-035"
+        ],
+        "allSearchIds": [
+          "dm11-035"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T04:57:38.088Z",
+        "sha256": "f91ecb4f13c2cc1167f399f82ecaee78f499a7fd615d36904b972212be8ae567",
+        "facesMatched": true,
+        "imageSha256": "e4fa20c7a37a28ceeb259a7b6a4ee84778f88b836866fd8749fa71dd37762d15"
+      }
+    },
+    {
+      "id": "dmx21-046",
+      "name": "偉大なる大地",
+      "canonicalId": "dmx21-046",
+      "printId": "dmx21-046",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx21-046",
+      "faces": [
+        {
+          "name": "偉大なる大地",
+          "typeText": "呪文",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンにある自分のクリーチャーを１体、マナゾーンに置いてもよい。そうしたら、名前に《ボルベルグ》とあるクリーチャーを１体と進化ではないクロスギアを１枚、自分のマナゾーンからバトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "spell",
+        "power": 0,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "to": "mana",
+            "toOwnerMana": true,
+            "optional": true,
+            "filter": {
+              "creature": true
+            },
+            "g587AfterSelection": true,
+            "after": [
+              {
+                "op": "Select",
+                "origin": "mana",
+                "n": 2,
+                "deploy": true,
+                "filter": {
+                  "any": [
+                    {
+                      "creature": true,
+                      "g819CreatureNameIncludes": "ボルベルグ"
+                    },
+                    {
+                      "g201Gear": true,
+                      "nonEvolution": true
+                    }
+                  ]
+                },
+                "g1316DeployPair": [
+                  {
+                    "creature": true,
+                    "g819CreatureNameIncludes": "ボルベルグ"
+                  },
+                  {
+                    "g201Gear": true,
+                    "nonEvolution": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx21-046.jpg",
+      "imageSha256": "3346df467567469555f0fa702830c3f5c558b5fcd5975a2b9e208aec3d92d0f5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx21-046-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx21-046"
+        ],
+        "allSearchIds": [
+          "dmx21-046"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T04:57:38.088Z",
+        "sha256": "6bf1dd1dc642435d471580b17ad965e53f04e645dd3af7da2d19add29f635cef",
+        "facesMatched": true,
+        "imageSha256": "3346df467567469555f0fa702830c3f5c558b5fcd5975a2b9e208aec3d92d0f5"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35205/",
+      "sha256": "7f4a9fa46364a5d5a6106f86e468f67ff79c5f065f7003aacadab3dc29b5beaa",
+      "checkedAt": "2026-11-29T04:57:38.088Z",
+      "reproduced": true,
+      "tests": "tests/standard2043-effects.test.mjs",
+      "reproduction": "Actual paid Tablet followed by actual paid BronzeHair summon searches/deploys one same-name creature and stops. Remaining same-name library creature stays library; one look only, no copy-entry recursion. Both seats, encrypted service, stacked independent Tablet casts search twice only.",
+      "result": "Actual paid Tablet followed by actual paid BronzeHair summon searches/deploys one same-name creature and stops. Remaining same-name library creature stays library; one look only, no copy-entry recursion. Both seats, encrypted service, stacked independent Tablet casts search twice only."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/rulechange/31641/",
+      "sha256": "1fa387493f2696e7505e882669b91cc4ddde8ba4507df29b91710ab017767f16",
+      "checkedAt": "2026-11-29T04:57:38.088Z",
+      "tests": "tests/standard2043-effects.test.mjs",
+      "reproduced": true,
+      "reproduction": "Actual Tablet sees entire library and deploys searched actual Zamaroba. The originally hand-summoned Zamaroba had its normal EXLife before the search; the searched copy receives no EXLife shield because every other library card remains protected. After entry completes, all protections release and the library shuffles. Both seats.",
+      "result": "Actual Tablet sees entire library and deploys searched actual Zamaroba. The originally hand-summoned Zamaroba had its normal EXLife before the search; the searched copy receives no EXLife shield because every other library card remains protected. After entry completes, all protections release and the library shuffles. Both seats."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm20-055",
+      "name": "ドリームフェスタ・エナジー",
+      "reason": "Full original researched; official33708 requires actual unregistered KaeruBJack dmrp11-s05 pre-cast tap-reduction distinct from LauncherE taps. Full prerequisite global payment/first-spell draw not implemented. Not registered/count; prior hold preserved."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All five official prints downloaded but images not visually reviewed. Official42474 requires ruby-name information across mana candidates (Tron within DonJungleS7 ruby). Catalogue lacks complete ruby reading names; comparator-only special case would be partial. Not registered/count."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T04:57:38.088Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm11-035": 4,
+      "dmx21-046": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm11-035",
+      "searchSha256": "21a556436199fdf0e63a1fb31985b9c017fd48c0660f1f7e59177412fc695919",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm11-035"
+      ],
+      "exactPrints": [
+        "dm11-035"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmx21-046",
+      "searchSha256": "eb2f94523ab0cad4d669e7fa4cf43a4827d62048cc145838840c388dffc9936e",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmx21-046"
+      ],
+      "exactPrints": [
+        "dmx21-046"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Both sole official prints/images full spell text/basic/limits verified, original IDs and catalogue names preserved. Tablet LN3 registers independent current-turn summon-only delayed search, captures actual creature-face names and additional names, native private full-library look keeps every looked card protected until native optional exact-name creature deployment finishes, then releases and shuffles. Native evolution is legal, while an EXLife copy cannot shield any of that fully looked library; copy entry does not recursively count as summon. Original/Twinpact creature names agree; private-look restriction, zero match, decline, stacked casts, real turn expiry and both-seat encrypted paid3+paid2/search/restore verified. GreatEarth FN8 uses existing optional own creature owner-mana Target with native after-selected semantics, then existing typed g1316DeployPair exactly one Bolberg-name creature and one non-evolution gear from own mana as available. Either selection order, chosen original Bolberg itself returning, partial available pair, ignored irrelevant mana cards, evolution gear exclusion and EXLife replacing initial move all verified; simultaneous entry native batch and existing free-cross abilities retained. Four paid/manual-mana encrypted service paths preserve all physical UIDs/schema1.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35205/",
+        "reproduction": "Actual paid Tablet followed by actual paid BronzeHair summon searches/deploys one same-name creature and stops. Remaining same-name library creature stays library; one look only, no copy-entry recursion. Both seats, encrypted service, stacked independent Tablet casts search twice only."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/rulechange/31641/",
+        "reproduction": "Actual Tablet sees entire library and deploys searched actual Zamaroba. The originally hand-summoned Zamaroba had its normal EXLife before the search; the searched copy receives no EXLife shield because every other library card remains protected. After entry completes, all protections release and the library shuffles. Both seats."
+      }
+    ],
+    "held": [
+      {
+        "id": "dm20-055",
+        "name": "ドリームフェスタ・エナジー",
+        "reason": "Full original researched; official33708 requires actual unregistered KaeruBJack dmrp11-s05 pre-cast tap-reduction distinct from LauncherE taps. Full prerequisite global payment/first-spell draw not implemented. Not registered/count; prior hold preserved."
+      },
+      {
+        "id": "dm22rp2-007",
+        "name": "あるまじきモンジロー",
+        "reason": "All five official prints downloaded but images not visually reviewed. Official42474 requires ruby-name information across mana candidates (Tron within DonJungleS7 ruby). Catalogue lacks complete ruby reading names; comparator-only special case would be partial. Not registered/count."
+      }
+    ],
+    "nextCandidates": [
+      "dm22-003",
+      "dm29-s03",
+      "dm25rp3-029"
+    ],
+    "resolvedAttempts": "Initial assertion assumed nonexistent shuffle log; verify native library array replacement and unchanged physical UID set. Further fixtures attempted source evolution before native base selection and guessed wrong effect-order action kind; now explicitly resolve native evolution selection and use native AI for effect-order selection. Final35 focused passed including both evolution and two independent casts. Runtime unchanged from initial implementation; no full suite or previous interrupted groups rerun. Additional authoritative rulechange31641 explicitly confirms a creature deployed from a full-library look has no EXLife shield. Corrected initially premature protection release and its incorrect assertion before publication, retaining all looked cards until after deployment. Final35 plus related/online/check rerun after the runtime correction; amend only this immediately preceding local batch commit."
+  }
+}

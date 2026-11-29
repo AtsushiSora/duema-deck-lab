@@ -338972,18 +338972,106 @@
       ],
       "supportBatch": "phase-2042",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm11-035",
+      "name": "神秘と創造の石碑",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのターン、自分のクリーチャーを召喚した時、自分の山札を見る。その中から、召喚したクリーチャーと同じ名前のクリーチャーを１体選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm11-035",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "TabletWatch2043"
+        }
+      ],
+      "supportBatch": "phase-2043",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx21-046",
+      "name": "偉大なる大地",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 8,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンにある自分のクリーチャーを１体、マナゾーンに置いてもよい。そうしたら、名前に《ボルベルグ》とあるクリーチャーを１体と進化ではないクロスギアを１枚、自分のマナゾーンからバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx21-046",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true,
+          "filter": {
+            "creature": true
+          },
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 2,
+              "deploy": true,
+              "filter": {
+                "any": [
+                  {
+                    "creature": true,
+                    "g819CreatureNameIncludes": "ボルベルグ"
+                  },
+                  {
+                    "g201Gear": true,
+                    "nonEvolution": true
+                  }
+                ]
+              },
+              "g1316DeployPair": [
+                {
+                  "creature": true,
+                  "g819CreatureNameIncludes": "ボルベルグ"
+                },
+                {
+                  "g201Gear": true,
+                  "nonEvolution": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2043",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2042,
-    "checkedAt": "2026-11-29T04:49:29.442Z",
-    "baseCount": 10369,
-    "newEffectCards": 1,
+    "phase": 2043,
+    "checkedAt": "2026-11-29T04:57:38.088Z",
+    "baseCount": 10370,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10370,
+    "totalCount": 10372,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42408/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35205/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -372235,6 +372323,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/46968/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2042,
+        "checkedAt": "2026-11-29T04:49:29.442Z",
+        "baseCount": 10369,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10370,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42408/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
