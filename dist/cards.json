@@ -340128,18 +340128,81 @@
       },
       "supportBatch": "phase-2056",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22bd1-011",
+      "name": "炎龍覇 グレンアイラ / 「助けて！モルト!!」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "S・トリガー S・トリガー\nこのクリーチャーが出た時、相手のクリーチャーを１体を選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\n各ターン、このクリーチャーがはじめてバトルに勝った時、火のコスト４以下のドラグハート・ウエポンを１枚、自分の超次元ゾーンから出す。（このクリーチャーに装備する）\n【呪文面】\nドラグナーを１体、自分の手札から出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22bd1-011",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Fight240",
+          "self": true,
+          "optional": true
+        }
+      ],
+      "g189BattleWin": [
+        {
+          "op": "DeployDragheart1361",
+          "options": [
+            {
+              "max": 4,
+              "color": "火",
+              "type": "weapon"
+            }
+          ],
+          "g752FirstOnly": true
+        }
+      ],
+      "spellFace": {
+        "name": "「助けて！モルト!!」",
+        "type": "spell",
+        "cost": 5,
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "race": "ドラグナー"
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2057",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2056,
-    "checkedAt": "2026-11-29T06:50:34.588Z",
-    "baseCount": 10397,
-    "newEffectCards": 3,
+    "phase": 2057,
+    "checkedAt": "2026-11-29T06:57:25.688Z",
+    "baseCount": 10400,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 10400,
+    "totalCount": 10401,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/38015/"
+      "https://dm.takaratomy.co.jp/rule/qa/49150/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -373610,6 +373673,21 @@
         "totalCount": 10397,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2056,
+        "checkedAt": "2026-11-29T06:50:34.588Z",
+        "baseCount": 10397,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10400,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/38015/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

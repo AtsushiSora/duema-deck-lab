@@ -1723,7 +1723,7 @@ export function createSixPhotoRules(api){
   return own.extra.flatMap(x=>card(x).g1824DoubleFortress?[x,{...x,dragheartFlipped:true}]:[x]).filter(x=>{
    const c=api.zoneCard(s,t.p,x,'extra');
    if(!c.dragheart)return false;
-   if(t.options)return t.options.some(r=>cost(c)<=r.max&&(!r.color||colors(c).includes(r.color)));
+   if(t.options)return t.options.some(r=>cost(c)<=r.max&&(!r.color||colors(c).includes(r.color))&&(!r.type||c.type===r.type));
    if(t.max!==undefined)return cost(c)<=t.max;
    return t.weaponOnly?c.type==='weapon'&&cost(c)<=(t.weaponMax??4)&&colors(c).some(color=>mana.has(color)):
     cost(c)<=3||cost(c)<=5&&colors(c).includes('光');
