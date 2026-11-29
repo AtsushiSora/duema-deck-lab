@@ -346324,17 +346324,86 @@
       "trigger": true,
       "supportBatch": "phase-2121",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp4-032",
+      "name": "助招！ノラテップvs.ミモザスター",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ノワールアビス/メカ・デル・ステラ",
+      "text": "このクリーチャーを召喚する時、自分のシールドを１つ墓地に置いてもよい。そうしたら、このクリーチャーの召喚コストを２少なくする。\nアビスラッシュ：このクリーチャーを自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、ターンの終わりに山札の下に置かれる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-032",
+      "limit": 4,
+      "abyssRush": true,
+      "g2122ShieldDiscount": true,
+      "supportBatch": "phase-2122",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp12-001",
+      "name": "キング・ジャックポットン",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ジョーカーズ/ワンダフォース",
+      "text": "マナドライブ７（J）：このクリーチャーがバトルゾーンに出た時、自分のマナゾーンのカードが７枚以上でジョーカーズがあれば、このクリーチャーを破壊してもよい。そうしたら、このクリーチャーの◇能力を使う。\n◇相手はバトルゾーンと手札から自身のカードを１枚ずつ選び、好きな順序で山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-001",
+      "limit": 4,
+      "gr": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "all": [
+              {
+                "g272ManaCount": 7
+              },
+              {
+                "g267Mana": {
+                  "n": 1,
+                  "filter": {
+                    "race": "ジョーカーズ"
+                  }
+                }
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "SelfSacrifice407",
+              "defs": [
+                {
+                  "op": "Jackpot2122"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2122",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2121,
-    "checkedAt": "2026-11-29T21:13:10.859Z",
-    "baseCount": 10552,
-    "newEffectCards": 1,
+    "phase": 2122,
+    "checkedAt": "2026-11-29T21:17:58.252Z",
+    "baseCount": 10553,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10553,
+    "totalCount": 10555,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/33060/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -380851,6 +380920,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39675/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2121,
+        "checkedAt": "2026-11-29T21:13:10.859Z",
+        "baseCount": 10552,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10553,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

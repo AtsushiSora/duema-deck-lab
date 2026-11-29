@@ -87735,5 +87735,105 @@
       ],
       "trigger": true
     }
+  },
+  "dm23rp4-032": {
+    "phase": 2122,
+    "faces": [
+      {
+        "name": "助招！ノラテップvs.ミモザスター",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーを召喚する時、自分のシールドを１つ墓地に置いてもよい。そうしたら、このクリーチャーの召喚コストを２少なくする。\nアビスラッシュ：このクリーチャーを自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、ターンの終わりに山札の下に置かれる。",
+        "race": "ノワールアビス/メカ・デル・ステラ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "abyssRush": true,
+      "g2122ShieldDiscount": true
+    }
+  },
+  "dm23rp4x-032": {
+    "phase": 2122,
+    "faces": [
+      {
+        "name": "助招！ノラテップvs.ミモザスター",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーを召喚する時、自分のシールドを１つ墓地に置いてもよい。そうしたら、このクリーチャーの召喚コストを２少なくする。\nアビスラッシュ：このクリーチャーを自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、ターンの終わりに山札の下に置かれる。",
+        "race": "ノワールアビス/メカ・デル・ステラ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "abyssRush": true,
+      "g2122ShieldDiscount": true
+    }
+  },
+  "dmrp12-001": {
+    "phase": 2122,
+    "faces": [
+      {
+        "name": "キング・ジャックポットン",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "マナドライブ７（J）：このクリーチャーがバトルゾーンに出た時、自分のマナゾーンのカードが７枚以上でジョーカーズがあれば、このクリーチャーを破壊してもよい。そうしたら、このクリーチャーの◇能力を使う。\n◇相手はバトルゾーンと手札から自身のカードを１枚ずつ選び、好きな順序で山札の一番下に置く。",
+        "race": "ジョーカーズ/ワンダフォース",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gr": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "all": [
+              {
+                "g272ManaCount": 7
+              },
+              {
+                "g267Mana": {
+                  "n": 1,
+                  "filter": {
+                    "race": "ジョーカーズ"
+                  }
+                }
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "SelfSacrifice407",
+              "defs": [
+                {
+                  "op": "Jackpot2122"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

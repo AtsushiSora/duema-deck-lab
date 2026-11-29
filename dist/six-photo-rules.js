@@ -6649,6 +6649,40 @@ export function createSixPhotoRules(api){
    filter:t.min==='∞'?{exactCost:'∞'}:{min:t.min},
    title:'コストを支払わずに召喚する自分のクリーチャーを選ぶ'}]);
   break;
+
+ case'g34_Jackpot2122':put(s,{...t,op:'g34_JackpotPick2122',p:1-t.p,controller:t.controller??t.p,stage:0,selected:[]});break;
+ case'g34_JackpotPick2122':{
+  if(t.stage>=2){put(s,{...t,op:'g34_JackpotOrder2122',ordered:[]});break;}
+  const origin=t.stage===0?'battle':'hand',rows=cardMoveOptions579(s,{...t,owner:'self',zones:[origin]});
+  if(rows.length)choice(s,t,'山札の下に置く自分の'+(origin==='battle'?'場のカード':'手札')+'を1枚選ぶ',rows);
+  else put(s,{...t,stage:t.stage+1});
+  break;
+ }
+ case'g34_JackpotOrder2122':{
+  const remaining=t.selected.filter(r=>!t.ordered.some(q=>q.uid===r.uid));
+  if(remaining.length<2){const ordered=[...t.ordered,...remaining];put(s,...ordered.map(row=>({...t,op:'g34_JackpotMove2122',row})));break;}
+  choice(s,t,'先に山札の下に置くカードを選ぶ（相手には非公開）',remaining.map(r=>{
+   const y=cardMoveRows579(s,{...t,owner:'self',zones:[r.origin]}).get(r.uid)?.x;
+   return opt(y&&!y.faceDown?card(y).name:'裏向きのカード',r.uid,0,y&&!y.faceDown?y.cardId:undefined);
+  }));break;
+ }
+ case'g34_JackpotMove2122':{
+  const row=cardMoveRows579(s,{...t,owner:'self',zones:[t.row.origin]}).get(t.row.uid);
+  if(row&&(row.x.zoneSerial||0)===t.row.serial)moveSelectedCard581(s,{...t,toOwnerDeck:true},row,'deck');
+  break;
+ }
+ case'g34_NoraShield2122':{
+  const x=noraSource2122(s,t);if(!x)break;
+  const rows=noraShields2122(s,t.p,x,t.origin);
+  if(rows.length)choice(s,t,'2軽減して召喚：墓地に置く自分のシールドを1つ選ぶ',[
+   ...rows.map(root=>opt('シールド'+(own.shields.indexOf(root)+1),root.uid,5)),opt('召喚をやめる',null,-1000)]);
+  break;
+ }
+ case'g34_NoraPay2122':{
+  const x=noraSource2122(s,t);
+  if(x)cast(s,t.p,x.uid,false,null,0,{g39Reduction:2},t.origin,'シールドを墓地に置いて2軽減',false,t.permit);
+  break;
+ }
  case'g34_Mitama2121':{
   const count=s.g37Spells?.[t.p]?.turn===s.turn?s.g37Spells[t.p].n:0;
   // The ongoing spell counts itself; resolving an uncast copied body does not.
@@ -10962,6 +10996,19 @@ export function createSixPhotoRules(api){
  case'g34_PhysicalPick2033':{if(v===null){finishPhysical2033(s,t);break;}const r=physicalRows2033(s,t).find(r=>r.x.uid===v);if(r)put(s,{...t,rows:[...(t.rows||[]),{p:r.p,uid:r.x.uid,serial:r.x.zoneSerial||0}]});break;}
  case'g34_PhoenixRevive2033':{const x=own.grave.find(x=>x.uid===v&&t.rows.some(r=>r.p===t.p&&r.uid===x.uid&&r.serial+1===(x.zoneSerial||0)));if(x)start(s,t,[{op:'Put',origin:'grave',target:x.uid}]);break;}
  case'g34_TrainElement2032':{const x=trainSource2032(s,t);if(x&&v&&trainDonors2032(s,t.p,x,t.origin).some(y=>y.uid===v)){put(s,{...t,op:'g34_TrainPay2032'});move(s,[{player:t.p,uid:v,to:'mana',destroy:false,controller:t.p}]);}break;}
+
+ case'g34_JackpotPick2122':{
+  const origin=t.stage===0?'battle':'hand',row=cardMoveRows579(s,{...t,owner:'self',zones:[origin]}).get(v);
+  if(row)put(s,{...t,stage:t.stage+1,selected:[...t.selected,{uid:v,origin,serial:row.x.zoneSerial||0}]});
+  break;
+ }
+ case'g34_JackpotOrder2122':{const row=t.selected.find(r=>r.uid===v);if(row&&!t.ordered.some(r=>r.uid===v))put(s,{...t,ordered:[...t.ordered,row]});break;}
+ case'g34_NoraShield2122':{
+  const x=noraSource2122(s,t);
+  if(v!==null&&x&&noraShields2122(s,t.p,x,t.origin).some(root=>root.uid===v)){
+   put(s,{...t,op:'g34_NoraPay2122'});api.moveShield(s,t.p,v,'grave',{controller:t.controller??t.p});
+  }break;
+ }
  case'g34_RekkoShield2035':{const x=rekkoSource2035(s,t);if(v!==null&&x&&rekkoShields2035(s,t.p,x,t.origin).some(root=>root.uid===v)){put(s,{...t,op:'g34_RekkoPay2035'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;}
  case'g34_PuupanShield2031':if(puupanShields2031(s,t.p).some(root=>root.uid===v)){put(s,{...t,op:'g34_PuupanPay2031'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;
  case'g34_CottonName2029':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[{op:'CottonReveal2029',g2029Name:v}]);break;
@@ -11840,7 +11887,10 @@ export function createSixPhotoRules(api){
  function puupanShields2031(s,p){return s.players[p].shields.filter(root=>api.shieldCards(root).every(x=>!x.g37ShieldHeld));}
  function puupanPayment2031(){return{cost:3,civilizations:['火'],fixedPayment:true};}
  function ladyPayment2030(c,n=0){return{cost:2,civilizations:['光'],fixedPayment:true,...(n?{g1411BuzzN:n}:{})};}
- function ladyPermits2030(s,p,x,c,origin){return origin==='deck'?(api.visionUse2030(s,p,x,c)?[null]:[]):api.costAltPermits568(s,p,x,c,origin);}
+
+ function noraSource2122(s,t){const x=s.players[t.p][t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);return x&&!x.faceDown&&card(x).g2122ShieldDiscount&&!api.handAbilityIgnored(s,x)&&api.canMoveZone(s,t.p,t.origin)&&ladyPermits2030(s,t.p,x,card(x),t.origin).includes(t.permit)?x:null;}
+ function noraShields2122(s,p,x,origin){const c=api.zoneCard(s,p,x,origin);if(!api.canCast(s,p,c,origin)||!api.canEnter(s,p,c,{origin,execution:true}))return[];return puupanShields2031(s,p).filter(root=>{const view=structuredClone(s);api.moveShield(view,p,root.uid,'grave',{controller:p});return api.canPay(view,p,{...c,g39Reduction:2,summonOrigin:origin,executionUid:x.uid});});}
+  function ladyPermits2030(s,p,x,c,origin){return origin==='deck'?(api.visionUse2030(s,p,x,c)?[null]:[]):api.costAltPermits568(s,p,x,c,origin);}
  function blockerAura1226(s,p){
   let bonus=0;
   for(const source of s.players[p].battle){
@@ -12035,7 +12085,7 @@ export function createSixPhotoRules(api){
  function alternativePick(s,t){const own=s.players[t.p],selected=t.selected||[],role=t.role;let rows,title,n;if(role==='sirius'){rows=creatures(s,t.p).filter(y=>angel(effective(y,s))&&!y.tapped);title='タップするエンジェル・コマンド5体';n=5;}else if(role==='zero'&&t.stage!=='destroy'){rows=own.hand.filter(y=>y.uid!==t.uid&&colors(card(y)).includes('闇'));title='捨てる闇の手札3枚';n=3;}else{rows=own.battle.filter(y=>(role==='reiai'||api.isCreature(s,y)&&colors(effective(y,s)).includes('闇'))&&api.canLeave(s,t.p,y));title='破壊する'+(role==='zero'?'闇のクリーチャー3体':'エレメント2つ');n=role==='zero'?3:2;}rows=rows.filter(y=>!selected.includes(y.uid));if(selected.length>=n){if(role==='zero'&&t.stage!=='destroy'){put(s,{...t,stage:'destroy',hand:selected,selected:[]});return;}const spell=own.hand.find(y=>y.uid===t.uid);if(!spell)return;if(role==='sirius')for(const uid of selected){const y=own.battle.find(y=>y.uid===uid);if(y)api.tap(s,t.p,y);}else{if(role==='zero'&&!t.discardPaid){put(s,{...t,discardPaid:true});api.discardSelected(s,t.p,t.hand,t.source,t.p);return;}api.destroyReplacementCards(s,t.p,selected,api.snapshot(s,selected.map(uid=>({player:t.p,uid}))));}const payment=role==='reiai'?{cost:5,civilizations:['光','闇','自然'],fixedPayment:true}:{cost:0,civilizations:[],fixedPayment:true};cast(s,t.p,t.uid,false,null,0,payment,'hand',role==='sirius'?'代替召喚':'代替コスト');return;}if(rows.length<n-selected.length)return;choice(s,t,title+'を選ぶ（'+selected.length+'/'+n+'）',rows.map(y=>opt(card(y).name,y.uid,-cost(card(y)),y.cardId)));}
  function alternativeChosen(s,t,v){put(s,{...t,selected:[...(t.selected||[]),v]});}
 
- 
+
  function hasExemptingAlly1266(s,p,def){
   return def.g1266UnlessAllyRace&&s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&
    exactRaces(effective(x,s)).includes(def.g1266UnlessAllyRace));
@@ -14176,6 +14226,13 @@ const grave=s.players[p].grave.flatMap(x=>{
  mainActions(s,p){const own=s.players[p],out=graveActions1226(s,p);
   for(const origin of ['hand','mana','grave','deck'])for(const x of origin==='deck'?[api.peekTop(s,p)].filter(Boolean):own[origin]){const c=api.zoneCard(s,p,x,origin);if(!c.g2032Train||x.faceDown||api.handAbilityIgnored(s,x))continue;const permits=ladyPermits2030(s,p,x,c,origin);if(!permits.length)continue;const donors=trainDonors2032(s,p,x,origin);if(!donors.length)continue;const costs=donors.map(y=>api.summonCost(api.previewManaElement2032(s,p,y.uid),p,{...c,g39Reduction:2,summonOrigin:origin,executionUid:x.uid}));for(const permit of new Set(permits))out.push({kind:'play',alternative:'sixPhoto',role:'train2032',uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,cost:Math.min(...costs),label:c.name+'をエレメント1つをマナに置いて召喚'});
   }
+
+  if(puupanShields2031(s,p).length)for(const origin of ['hand','mana','grave','deck'])for(const x of origin==='deck'?[api.peekTop(s,p)].filter(Boolean):own[origin]){
+   const c=api.zoneCard(s,p,x,origin);if(!c.g2122ShieldDiscount||x.faceDown||api.handAbilityIgnored(s,x)||!api.canMoveZone(s,p,origin))continue;
+   const permits=ladyPermits2030(s,p,x,c,origin);if(!permits.length||!noraShields2122(s,p,x,origin).length)continue;
+   for(const permit of new Set(permits))out.push({kind:'play',alternative:'sixPhoto',role:'nora2122',uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,
+    cost:api.summonCost(s,p,{...c,g39Reduction:2,summonOrigin:origin,executionUid:x.uid}),label:c.name+'をシールド1つを墓地に置いて2軽減して召喚'});
+  }
   if(puupanShields2031(s,p).length)for(const origin of ['hand','mana','grave','deck'])for(const x of origin==='deck'?[api.peekTop(s,p)].filter(Boolean):own[origin]){const c=api.zoneCard(s,p,x,origin);if(!c.g2035Rekko||x.faceDown||api.handAbilityIgnored(s,x)||!api.canMoveZone(s,p,origin))continue;const permits=ladyPermits2030(s,p,x,c,origin);if(!permits.length||!rekkoShields2035(s,p,x,origin).length)continue;for(const permit of new Set(permits))out.push({kind:'play',alternative:'sixPhoto',role:'rekko2035',uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,cost:api.summonCost(s,p,{...c,g39Reduction:3,summonOrigin:origin,executionUid:x.uid}),label:c.name+'をシールド1つを手札に加えて3軽減して召喚'});}
   if(puupanShields2031(s,p).length)for(const origin of ['hand','mana','grave','deck'])for(const x of origin==='deck'?[api.peekTop(s,p)].filter(Boolean):own[origin]){const c=api.zoneCard(s,p,x,origin);if(!c.g2031Puupan||x.faceDown||api.handAbilityIgnored(s,x)||!api.canMoveZone(s,p,origin))continue;const permits=ladyPermits2030(s,p,x,c,origin);if(!permits.length||!api.canCast(s,p,c,origin)||!api.canEnter(s,p,c,{origin,execution:true})||!api.canPay(s,p,{...c,...puupanPayment2031(),summonOrigin:origin,executionUid:x.uid}))continue;for(const permit of new Set(permits))out.push({kind:'play',alternative:'sixPhoto',role:'puupan2031',uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,cost:3,label:c.name+'をシールド1つと火を含む3マナで召喚'});
   }
@@ -14305,7 +14362,14 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
  alternative(s,p,a){
   if(a.role==='futureExtra1977'){const x=s.players[p].extra.find(x=>x.uid===a.uid),c=x&&card(x);if(c?.g1977ExtraCost!==undefined)cast(s,p,x.uid,false,null,0,{cost:c.g1977ExtraCost},'extra','超次元ゾーンから唱える');return;}
   if(a.role==='train2032'){const origin=a.origin||'hand',x=s.players[p][origin].find(x=>x.uid===a.uid);const t=task('g34_TrainElement2032',p,a.cardId,{uid:a.uid,serial:x?.zoneSerial||0,origin,permit:a.manaPermit});if(!trainSource2032(s,t)||!trainDonors2032(s,p,x,origin).length)throw Error('召喚前にマナに置くエレメントを選べません');put(s,t);return;}
-  if(a.role==='rekko2035'){const origin=a.origin||'hand',x=s.players[p][origin]?.find(x=>x.uid===a.uid);if(!x||!card(x).g2035Rekko||!ladyPermits2030(s,p,x,card(x),origin).includes(a.manaPermit)||!rekkoShields2035(s,p,x,origin).length)throw Error('レッコパブロウの召喚コスト軽減を使えません');put(s,task('g34_RekkoShield2035',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0,origin,permit:a.manaPermit}));return;}
+
+  if(a.role==='nora2122'){
+   const origin=a.origin||'hand',x=s.players[p][origin]?.find(x=>x.uid===a.uid);
+   const t={p,uid:x?.uid,serial:x?.zoneSerial||0,origin,permit:a.manaPermit};
+   if(!noraSource2122(s,t)||!noraShields2122(s,p,x,origin).length)throw Error('ノラテップの召喚コスト軽減を使えません');
+   put(s,task('g34_NoraShield2122',p,x.cardId,t));return;
+  }
+   if(a.role==='rekko2035'){const origin=a.origin||'hand',x=s.players[p][origin]?.find(x=>x.uid===a.uid);if(!x||!card(x).g2035Rekko||!ladyPermits2030(s,p,x,card(x),origin).includes(a.manaPermit)||!rekkoShields2035(s,p,x,origin).length)throw Error('レッコパブロウの召喚コスト軽減を使えません');put(s,task('g34_RekkoShield2035',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0,origin,permit:a.manaPermit}));return;}
   if(a.role==='puupan2031'){const origin=a.origin||'hand',x=s.players[p][origin].find(x=>x.uid===a.uid);if(!x||!card(x).g2031Puupan||!puupanShields2031(s,p).length||!ladyPermits2030(s,p,x,card(x),origin).includes(a.manaPermit))throw Error('プーパンの代替コストを使えません');put(s,task('g34_PuupanShield2031',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0,origin,permit:a.manaPermit}));return;}
   if(a.role==='lady2030'){const origin=a.origin||'hand',x=s.players[p][origin].find(x=>x.uid===a.uid),c=x&&faces(api.zoneCard(s,p,x,origin))[a.face||0];if(!c||!ladySources2030(s,p).length||!['creature','seed'].includes(c.type)||cost(c)>4||!ladyPermits2030(s,p,x,c,origin).includes(a.manaPermit))throw Error('レディゴの代替コストを使えません');cast(s,p,a.uid,false,a.baseUid??null,a.face||0,ladyPayment2030(c,a.g1411BuzzN||0),origin,'レディゴの代替コスト',false,a.manaPermit);return;}
   if(a.role==='discardSummon1791'){put(s,task('g34_DiscardSummon1791',p,a.cardId,{uid:a.uid,serial:s.players[p][a.origin].find(x=>x.uid===a.uid)?.zoneSerial||0,origin:a.origin,permit:a.manaPermit,selected:[]}));return;}
