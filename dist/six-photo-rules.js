@@ -7580,6 +7580,14 @@ export function createSixPhotoRules(api){
   api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
   break;
  // These continuations count committed creature destructions, after replacements.
+ case'g34_OreoReveal2104':start(s,t,[{op:'Look',n:own.deck.length,public:true,g1603UntilFilter:{creature:true,blocker:true},rest:'shuffle',stages:[{n:1,to:'battle',filter:{creature:true,blocker:true},optional:true}]}]);break;
+ case'g34_TripleJudge2104':{
+  if(t.remaining>0)api.singleJudge(s,t.p,t.source,t.uid,
+   {...t,remaining:t.remaining-1,wins:t.wins+1},{...t,remaining:t.remaining-1});
+  else if(t.wins>=2)start(s,t,[{op:'Execute',origin:'hand',creatureOnly:true,optional:true,
+   max:t.wins===3?12:8,noEvolve:true,filter:{creature:true,nonEvolution:true,race:'ハンター'}}]);
+  break;
+ }
  case'g34_Elborom2103':{
   const ids=look(s,{...t,n:3}),refs=own.deck.filter(x=>ids.includes(x.uid)).map(x=>({uid:x.uid,serial:x.zoneSerial||0}));
   start(s,t,[{op:'Select',origin:'deck',n:'all',optional:true,deploy:true,g530Ids:ids,

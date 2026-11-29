@@ -344593,20 +344593,230 @@
       },
       "supportBatch": "phase-2103",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr08-s05",
+      "name": "希望の絆 鬼修羅",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "レッド・コマンド・ドラゴン/ヒューマノイド",
+      "text": "このクリーチャーをバトルゾーンに出した時、またはこのクリーチャーがバトルゾーンを離れた時、相手とガチンコ・ジャッジする。自分が勝ったら、次のうちいずれかひとつを選ぶ。\n▼(ビクトリー)を持つクリーチャーを１体、またはコスト10以上のクリーチャーを１体、自分の手札からバトルゾーンに出す。\n▼自分の山札を見る。その中から(ビクトリー)を持つクリーチャー１体、またはコスト10以上のクリーチャーを１体選び、相手に見せてから自分の手札に加える。その後、山札をシャッフルする。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08-s05",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Judge318",
+          "defs": [
+            {
+              "op": "Choose",
+              "g184Modes": true,
+              "modes": [
+                {
+                  "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "origin": "hand",
+                      "n": 1,
+                      "deploy": true,
+                      "filter": {
+                        "creature": true,
+                        "any": [
+                          {
+                            "g1686Victory": true
+                          },
+                          {
+                            "min": 10
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                  "defs": [
+                    {
+                      "op": "Look",
+                      "n": "all",
+                      "g201Search": true,
+                      "g841DeckPeek": true,
+                      "rest": "shuffle",
+                      "stages": [
+                        {
+                          "n": 1,
+                          "to": "hand",
+                          "filter": {
+                            "creature": true,
+                            "any": [
+                              {
+                                "g1686Victory": true
+                              },
+                              {
+                                "min": 10
+                              }
+                            ]
+                          },
+                          "reveal": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Judge318",
+          "defs": [
+            {
+              "op": "Choose",
+              "g184Modes": true,
+              "modes": [
+                {
+                  "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "origin": "hand",
+                      "n": 1,
+                      "deploy": true,
+                      "filter": {
+                        "creature": true,
+                        "any": [
+                          {
+                            "g1686Victory": true
+                          },
+                          {
+                            "min": 10
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                  "defs": [
+                    {
+                      "op": "Look",
+                      "n": "all",
+                      "g201Search": true,
+                      "g841DeckPeek": true,
+                      "rest": "shuffle",
+                      "stages": [
+                        {
+                          "n": 1,
+                          "to": "hand",
+                          "filter": {
+                            "creature": true,
+                            "any": [
+                              {
+                                "g1686Victory": true
+                              },
+                              {
+                                "min": 10
+                              }
+                            ]
+                          },
+                          "reveal": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2104",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr05-s03",
+      "name": "偽りの名オレオレ・ライオネル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8500,
+      "race": "エンジェル・コマンド/アンノウン",
+      "text": "ブロッカー\nこのクリーチャーが攻撃する時、相手とガチンコ・ジャッジする。自分が勝ったら、「ブロッカー」を持つクリーチャーが出るまで自分の山札の上からカードをすべてのプレイヤーに見せ、そのクリーチャーをバトルゾーンに出してもよい。その後山札をシャッフルする。(ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする)\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-s03",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Judge318",
+          "defs": [
+            {
+              "op": "OreoReveal2104"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2104",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr07-014",
+      "name": "獣鬼装甲トラマルGGG",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ヒューマノイド/ハンター/エイリアン",
+      "text": "進化-自分のヒューマノイド１体の上に置く。\nこのクリーチャーが攻撃する時、相手と３回ガチンコ・ジャッジする。自分が３回勝ったら、コスト12以下の進化ではないハンターを１体、召喚してもよい。自分が２回だけ勝ったら、コスト８以下の進化ではないハンターを１体、召喚してもよい。(ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-014",
+      "limit": 4,
+      "evolution": {
+        "race": "ヒューマノイド"
+      },
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "TripleJudge2104",
+          "remaining": 3,
+          "wins": 0
+        }
+      ],
+      "supportBatch": "phase-2104",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2103,
-    "checkedAt": "2026-11-29T18:44:28.565Z",
-    "baseCount": 10510,
-    "newEffectCards": 2,
+    "phase": 2104,
+    "checkedAt": "2026-11-29T18:54:53.085Z",
+    "baseCount": 10512,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10512,
+    "totalCount": 10515,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49402/",
-      "https://dm.takaratomy.co.jp/rule/qa/49214/",
-      "https://dm.takaratomy.co.jp/rule/qa/39383/"
+      "https://dm.takaratomy.co.jp/rule/qa/39799/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36575/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36576/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36718/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -378832,6 +379042,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39036/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36962/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2103,
+        "checkedAt": "2026-11-29T18:44:28.565Z",
+        "baseCount": 10510,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10512,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49402/",
+          "https://dm.takaratomy.co.jp/rule/qa/49214/",
+          "https://dm.takaratomy.co.jp/rule/qa/39383/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
