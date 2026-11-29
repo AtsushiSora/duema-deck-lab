@@ -23,12 +23,13 @@ export function createPhoenixRules(api){
   return rows.length===selected.length&&baseCardCount(rows)>=definition(c).minCards;
  }
  function candidates(s,p,c,options={}){
-  const d=definition(c),zones=d.zones??(d.zone==='grave'?['grave']:d.zone==='deck'?[]:
+  const d=definition(c),zones=d.zones??(d.zone==='mana'?['mana']:d.zone==='grave'?['grave']:d.zone==='deck'?[]:
    options.execution!==false&&phoenix(c)&&poppo(s,p)?['battle','grave']:['battle']);
   return zones.filter(zone=>api.canMoveZone(s,p,zone)).flatMap(zone=>s.players[p][zone].filter(x=>
-   zone==='battle'?(d.minCards?!x.sealed&&(api.isCreature(s,x)||effective(x,s).shinkalize):
+   !(zone==='mana'&&((s.players[p].g34ManaHeld||[]).includes(x.uid)||(s.players[p].g20Holding||[]).includes(x)))&&
+   (zone==='battle'?(d.minCards?!x.sealed&&(api.isCreature(s,x)||effective(x,s).shinkalize):
     (!d.zones||!x.sealed&&!x.faceDown)&&(api.isCreature(s,x)||d.allowShinkalize&&!x.sealed&&!x.faceDown&&effective(x,s).shinkalize)):
-    (zone==='grave'&&!d.zones||!x.faceDown)&&card(x).type==='creature').map(x=>({x,zone})));
+    (zone==='grave'&&!d.zones||!x.faceDown)&&card(x).type==='creature')).map(x=>({x,zone})));
  }
  const matches=(s,x,condition,c)=>condition.creature||api.matchesEvolution(x,condition,s,c);
  const baseZoneLabel={battle:'場',grave:'墓地',mana:'マナ'};
@@ -46,7 +47,7 @@ export function createPhoenixRules(api){
  function finishBases(s,t){const own=s.players[t.p];if(t.mode==='cast'){const a=[...t.args];a[2]=t.selected;cast(s,t.p,...a);}else if(t.mode==='sasage'){put(s,{...t.payment,base:t.selected});}else{const x=remove(own.g31Holding,t.uid);if(x)enter(s,t.p,x,t.selected,t.options);}}
  function attach(s,p,x,ids,options={}){const c=card(x),d=definition(c),own=s.players[p];if(options.g31Force){const b=own.battle.find(y=>y.uid===ids);if(!b)throw Error('強制進化元がありません');ids=[ids];}
  if(d.zone==='deck'&&!options.g31Force){x.under=[];for(let i=0;i<d.count;i++){const y=api.takeTop(s,p);if(!y)break;y.faceDown=true;x.under.push(y);}api.deckCheck(s,p);return;}
- const rows=ids.map(uid=>{for(const zone of d.zones??['battle','grave']){const y=own[zone].find(y=>y.uid===uid);if(y)return{x:y,zone};}return null;});if(!options.g31Force&&(!completions(s,p,c,ids,{...options,exclude:x.uid})||!d.variable&&ids.length!==(d.g1803BaseCount??(d.zones??d.conditions).length))||rows.some(r=>!r)||new Set(ids).size!==ids.length)throw Error('進化元が正しくありません');x.under=rows.map(r=>r.x);
+ const rows=ids.map(uid=>{for(const zone of d.zones??(d.zone==='mana'?['mana']:['battle','grave'])){const y=own[zone].find(y=>y.uid===uid);if(y)return{x:y,zone};}return null;});if(!options.g31Force&&(!completions(s,p,c,ids,{...options,exclude:x.uid})||!d.variable&&ids.length!==(d.g1803BaseCount??(d.zones??d.conditions).length))||rows.some(r=>!r)||new Set(ids).size!==ids.length)throw Error('進化元が正しくありません');x.under=rows.map(r=>r.x);
  const field=rows.filter(r=>r.zone==='battle').map(r=>r.x);for(const b of field){api.evolutionBase(s,p,b);api.inherit(s,b,x);if(s.attack?.attacker===b.uid)s.attack.attacker=x.uid;if(s.attack?.target===b.uid)s.attack.target=x.uid;}
  x.tapped=x.tapped||field.some(b=>b.tapped);x.buff=field.reduce((n,b)=>n+(b.buff||0),0);x.powerModifiers=field.flatMap(b=>structuredClone(b.powerModifiers||[]));x.tapLocks=field.flatMap(b=>b.tapLocks||[]);x.unblocked=field.some(b=>b.unblocked);x.buffSources=field.flatMap(b=>structuredClone(b.buffSources||[]));for(const key of ['justDiverActive','skipUntap','g19Protected'])if(field.some(b=>b[key]))x[key]=true;if(field.some(b=>b.gospelSpeed===s.turn))x.gospelSpeed=s.turn;for(const b of field)if(b.g19Blocker!==undefined)x.g19Blocker=b.g19Blocker;for(const r of rows){remove(own[r.zone],r.x.uid);if(r.zone!=='battle'){clear(r.x,'battle');if(r.zone==='grave')r.x.g1236GraveArrival=s.turn;}}api.log(s,p,'evolve',rows.length+'体から'+c.name+'へ進化',{cardId:c.id});
  }

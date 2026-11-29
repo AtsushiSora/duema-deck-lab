@@ -64,10 +64,10 @@ import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.
 import {createChampionRules} from './champion-rules.js?v=0.722.6';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.259';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.260';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.30';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.2';
-import {createPhoenixRules} from './phoenix-rules.js?v=0.722.31';
+import {createPhoenixRules} from './phoenix-rules.js?v=0.722.32';
 import {createBolshackRules} from './bolshack-rules.js?v=0.722.3';
 import {createBandeRules} from './bande-rules.js';
 import {blockedLibraryTask} from './library-policy.js?v=0.89';
