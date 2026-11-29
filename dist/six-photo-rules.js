@@ -7174,6 +7174,12 @@ export function createSixPhotoRules(api){
    after:[{op:'LookRest530',ids:t.ids,rest:'bottom',g1660PublicPeek:t.g1660PublicPeek}]});
   break;
  }
+ // Copy a selected current creature name; the mana card must itself be a Joker creature.
+ case'g34_WanCopy2111':{
+  const rows=targetOptions(s,t.p,creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&cost(effective(y,s))<=7));
+  if(rows.length)choice(s,t,'同じ名前のジョーカーズをマナから出す自分のクリーチャーを選ぶ',[...rows,skip()]);
+  break;
+ }
  case'g34_LookDeploy530':{
   const ids=look(s,t.g201Search?{...t,n:own.deck.length}:t);
   let eligible=ids;
@@ -10957,6 +10963,11 @@ export function createSixPhotoRules(api){
  case'g34_ChoosePile1257':{
   const g255Plans=t.ids.filter(uid=>t.first.includes(uid)===(v===0)).map(uid=>({uid,to:'hand'}));
   distribute255(s,{...t,g255Plans,ids:t.ids.filter(uid=>!g255Plans.some(r=>r.uid===uid)),rest:'grave'});
+  break;
+ }
+ case'g34_WanCopy2111':{
+  const y=own.battle.find(y=>y.uid===v&&!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&cost(effective(y,s))<=7);
+  if(y)start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,filter:{creature:true,race:'ジョーカーズ',g2043CreatureNames:battleNames676(s,y)}}]);
   break;
  }
  case'g34_LookPick':if(v)put(s,{...t,chosen:[...(t.chosen||[]),v]});else put(s,{...t,stages:t.stages.map((q,i)=>i===t.stage?{...q,n:(t.chosen||[]).length}:q)});break;

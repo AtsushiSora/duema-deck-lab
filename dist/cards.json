@@ -345195,18 +345195,156 @@
       "g295EnterTapped": true,
       "supportBatch": "phase-2110",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex04-021",
+      "name": "名犬機 ワンコピー/ 101匹コピット大冒険",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "ジョーカーズ",
+      "text": "マッハファイター\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目をタップしてマナゾーンに置く。その後、自分のコスト７以下のクリーチャーを１体選んでもよい。そうしたら、それと同じ名前のジョーカーズを１体、自分のマナゾーンからバトルゾーンに出す。\n【呪文面】\nS・トリガー S・トリガー\n自分の山札の上から４枚を見る。その中から１枚をマナゾーンに、１枚を山札の一番上に置き、残りを好きな順序で山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex04-021",
+      "limit": 4,
+      "machFighter": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 1,
+          "tapped": true
+        },
+        {
+          "op": "WanCopy2111"
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "101匹コピット大冒険",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "manaValue": 1,
+        "cost": 4,
+        "power": 0,
+        "race": "",
+        "text": "S・トリガー S・トリガー\n自分の山札の上から４枚を見る。その中から１枚をマナゾーンに、１枚を山札の一番上に置き、残りを好きな順序で山札の一番下に置く。",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 4,
+            "g841DeckPeek": true,
+            "g183Return": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": 1,
+                "to": "mana",
+                "filter": {}
+              },
+              {
+                "n": 1,
+                "to": "deckTop",
+                "filter": {}
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2111",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex04-061",
+      "name": "金剛の断ち 那暮/ダイヤモンド・カッター",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11500,
+      "race": "メタリカ",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、バトルゾーンにある自分のクリーチャーの数が相手より多ければ、自分の山札の上から４枚を表向きにする。その中から、コスト４以下のメタリカをすべてバトルゾーンに出し、残りを好きな順序で山札の一番下に置く。\n【呪文面】\nこのターン、相手プレイヤーを攻撃することができない効果をすべて無視する。（召喚酔いや、「このクリーチャーは攻撃できない」または「このクリーチャーは相手プレイヤーを攻撃できない」などの効果を無視する）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex04-061",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g413MoreCreatures": "self"
+          },
+          "defs": [
+            {
+              "op": "LookDeploy530",
+              "n": 4,
+              "public": true,
+              "g1826PublicReveal": true,
+              "g1660PublicReveal": true,
+              "g749Required": true,
+              "g1991FutureEvolution": true,
+              "filter": {
+                "race": "メタリカ",
+                "max": 4
+              },
+              "rest": "bottom"
+            }
+          ]
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "ダイヤモンド・カッター",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "manaValue": 1,
+        "cost": 5,
+        "power": 0,
+        "race": "",
+        "text": "このターン、相手プレイヤーを攻撃することができない効果をすべて無視する。（召喚酔いや、「このクリーチャーは攻撃できない」または「このクリーチャーは相手プレイヤーを攻撃できない」などの効果を無視する）",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "GroupGrant364",
+            "owner": "self",
+            "grant": {
+              "g1331Diamond": true
+            },
+            "g1106ExternalUntilEnd": true,
+            "spell": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2111",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2110,
-    "checkedAt": "2026-11-29T19:46:13.504Z",
-    "baseCount": 10527,
-    "newEffectCards": 1,
+    "phase": 2111,
+    "checkedAt": "2026-11-29T20:00:15.262Z",
+    "baseCount": 10528,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10528,
+    "totalCount": 10530,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
+      "https://dm.takaratomy.co.jp/rule/qa/31889/",
+      "https://dm.takaratomy.co.jp/rule/qa/40181/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -379551,6 +379689,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39793/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2110,
+        "checkedAt": "2026-11-29T19:46:13.504Z",
+        "baseCount": 10527,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10528,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

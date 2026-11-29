@@ -12,9 +12,12 @@ export function target10000OfficialFaces(row,phase){
  assert.equal(new URL(evidence.source).hostname,'dm.takaratomy.co.jp');
  assert.ok(evidence.faces?.length);const faces=structuredClone(row.faces),seen=new Set();
  for(const entry of evidence.faces){
-  assert.deepEqual(Object.keys(entry).sort(),['index','civilizationText','civilizations'].sort());
+  const hasType=Object.hasOwn(entry,'typeText');
+  assert.deepEqual(Object.keys(entry).sort(),['index','civilizationText','civilizations',...(hasType?['typeText']:[])].sort());
   assert.ok(Number.isInteger(entry.index)&&entry.index>0&&!seen.has(entry.index));seen.add(entry.index);
-  const face=faces[entry.index];assert.equal(face?.typeText,'呪文');
+  const face=faces[entry.index];assert.ok(face);
+  if(hasType){assert.equal(entry.typeText,'呪文');assert.equal(face.typeText,'');assert.deepEqual(face.missingFields,['type','civilization']);face.typeText='呪文';face.missingFields=['civilization'];}
+  assert.equal(face.typeText,'呪文');
   assert.equal(face.civilizationText,'');assert.deepEqual(face.civilizations,[]);assert.deepEqual(face.missingFields,['civilization']);
   assert.ok(entry.civilizations.length>0&&entry.civilizations.every(c=>['光','水','闇','火','自然'].includes(c)));
   assert.equal(new Set(entry.civilizations).size,entry.civilizations.length);
