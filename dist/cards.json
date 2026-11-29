@@ -346060,18 +346060,92 @@
       ],
       "supportBatch": "phase-2117",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex15-b020",
+      "name": "「ちくしょおおおおおおっー!!」",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "相手のターンの終わりに、そのターン自分のクリーチャーが破壊されていて、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、この呪文をコストを支払わずに唱えてもよい。\n相手のクリーチャーを１体破壊する。\n自分の手札をすべて捨ててもよい。そうしたら、カードを３枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-b020",
+      "limit": 4,
+      "g2118HandEndSpell": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "DiscardAll244",
+          "optional": true,
+          "draw": 3
+        }
+      ],
+      "supportBatch": "phase-2118",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-014",
+      "name": "バサラ",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9000,
+      "race": "",
+      "text": "侵略ZERO：相手のターンの終わりに、そのターン相手がコストを支払わずにクリーチャーをバトルゾーンに出していたら、このクリーチャーを自分の手札からバトルゾーンに出してもよい。\nスピードアタッカー\nW・ブレイカー\n革命０：このクリーチャーがバトルゾーンに出た時、自分のシールドが０枚なら、相手の一番パワーが大きいクリーチャーをすべて破壊する。こうして破壊された相手のクリーチャー１体につき、相手は自身のシールドを１つ選んで墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-014",
+      "limit": 4,
+      "g1315InvasionZero": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Basara2118"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2118",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2117,
-    "checkedAt": "2026-11-29T20:44:07.264Z",
-    "baseCount": 10544,
+    "phase": 2118,
+    "checkedAt": "2026-11-29T20:51:52.017Z",
+    "baseCount": 10546,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10546,
+    "totalCount": 10548,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46501/"
+      "https://dm.takaratomy.co.jp/rule/qa/39741/",
+      "https://dm.takaratomy.co.jp/rule/qa/39742/",
+      "https://dm.takaratomy.co.jp/rule/qa/39345/",
+      "https://dm.takaratomy.co.jp/rule/qa/40500/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -380526,6 +380600,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39340/",
           "https://dm.takaratomy.co.jp/rule/qa/38568/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2117,
+        "checkedAt": "2026-11-29T20:44:07.264Z",
+        "baseCount": 10544,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10546,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46501/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
