@@ -4143,6 +4143,12 @@ export function createSixPhotoRules(api){
   if(opp.shields.some(x=>x.uid===t.selected))choice(s,t,'選ばれたシールドをブレイクさせる？',[opt('ブレイクさせる',true,10),opt('ブレイクさせず、相手は2枚引く',null,5)],1-t.p);
   break;
  case'g34_AllShieldsTrigger2008':(s.extLimits??=[]).push({kind:'g2008AllShieldTriggers',player:t.p,expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});break;
+ case'g34_GoldozaBoost2018':{
+  const a=s.attackLifecycle,host=sourceHost474(s,t);if(!a||!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x))break;
+  const token=s.g2018AttackSerial=(s.g2018AttackSerial||0)+1;
+  (host.x.powerModifiers??=[]).push({amount:7000,g2018AttackToken:token});
+  (a.g2018Goldoza??=[]).push({p:t.p,source:t.source,token,refs:api.allLayers(host.x).map(x=>({uid:x.uid,incarnation:x.incarnation||0}))});break;
+ }
  case'g34_MaxGrant2017':{const x=sourceHost474(s,t)?.x;if(!x)break;if(api.isCreature(s,x))applyGrant(s,{...t,spell:true,grant:{speedAttacker:true}},x);if(matches(s,t.p,x,{g295Tamaseed:true}))api.draw(s,t.p,1);break;}
  case'g34_Rose2017':{
   const selected=t.selected||[],rows=own.hand.filter(x=>!selected.includes(x.uid)&&faces(api.zoneCard(s,t.p,x,'hand')).some(c=>c.type==='spell'&&cost(c)<=5));
@@ -13131,6 +13137,11 @@ const grave=s.players[p].grave.flatMap(x=>{
    queue(s,t.p,x,[{op:'HellReikon1271',repeat:true}]);
  },
  attackEnd(s,a,x){
+  for(const boost of a.g2018Goldoza||[]){
+   for(const y of api.physicalCards(s))if(y.powerModifiers?.some(m=>m.g2018AttackToken===boost.token))y.powerModifiers=y.powerModifiers.filter(m=>m.g2018AttackToken!==boost.token);
+   const host=s.players[boost.p].battle.find(y=>api.allLayers(y).some(z=>boost.refs.some(r=>r.uid===z.uid&&r.incarnation===(z.incarnation||0))));
+   if(host)api.enqueue(s,boost.p,{uid:host.uid,source:boost.source,effect:'extended',task:task('g34_ExactMove',boost.p,boost.source,{owner:boost.p,target:host.uid,targetIncarnation:host.incarnation||0,to:'grave'})});
+  }
   if(x&&!x.sealed&&api.isCreature(s,x)){
    const targets=api.allLayers(x).map(layer=>({uid:layer.uid,incarnation:layer.incarnation||0}));
    // The watcher and current attacker are determined at attack end, after any Revolution Change.
