@@ -1316,6 +1316,10 @@ export function createSixPhotoRules(api){
   const fromBottom=t.fromBottom&&!replaced;
   const available=own.deck.filter(x=>!held.has(x.uid));
   let rows=fromBottom?available.slice(Math.max(0,available.length-n)):available.slice(0,n);
+  if(t.g2084UntilPair){const seen=new Set();let end=rows.length;for(let i=0;i<rows.length;i++){
+   const names=faces(card(rows[i])).flatMap(c=>[creatureFaceName(c),...(c.additionalNames||[])]).map(exactName);
+   if(names.some(name=>seen.has(name))){end=i+1;break;}for(const name of names)seen.add(name);
+  }rows=rows.slice(0,end);}
   if(t.g1603UntilFilter){const stop=rows.findIndex(x=>matches(s,owner,x,t.g1603UntilFilter));if(stop>=0)rows=rows.slice(0,stop+1);}
   if(t.g1794UntilName){const stop=rows.findIndex(x=>faces(card(x)).some(face=>[creatureFaceName(face),...(face.additionalNames||[])].some(name=>exactName(name)===t.g1794UntilName)));if(stop>=0)rows=rows.slice(0,stop+1);}
   if(t.g1013ThroughNonMulti){
@@ -3973,6 +3977,19 @@ export function createSixPhotoRules(api){
   // Borrowing makes the spell the source; it is not "this creature" (QA49217/49220).
   if(card(t.source).type==='creature')start(s,t,[{op:'Break497',n:1,g747CreatureBreak:true,g913DepartedBreaker:true}]);
   break;
+ case'g34_Neuron2084':{
+  const ids=look(s,{...t,n:own.deck.length,public:true,g2084UntilPair:true}),seen=new Map();let pair=[];
+  for(const uid of ids){const x=own.deck.find(x=>x.uid===uid);if(!x)continue;
+   const names=faces(card(x)).flatMap(c=>[creatureFaceName(c),...(c.additionalNames||[])]).map(exactName),match=names.find(name=>seen.has(name));
+   if(match!==undefined){pair=[seen.get(match),uid];break;}for(const name of names)seen.set(name,uid);
+  }
+  start(s,t,[...(pair.length?[{op:'Select',origin:'deck',to:'hand',n:2,g530Ids:pair}]:[]),{op:'NeuronShuffle2084',ids}]);break;
+ }
+ case'g34_NeuronShuffle2084':for(const uid of t.ids)release(s,t.p,uid);api.shuffleLibrary(s,t.p);api.deckCheck(s,t.p);break;
+ case'g34_RinneDeploy2084':{
+  if(own.mana.some(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial))start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,filter:{creature:true,race:'エイリアン',max:t.max}}]);
+  break;
+ }
  case'g34_KRamp2082':{
   const held=reserved(own),refs=own.deck.filter(x=>!held.has(x.uid)).slice(0,3).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
   start(s,t,[{op:'Ramp',n:3,g809Together:true},{op:'KPick2082',refs}]);break;
@@ -11081,6 +11098,12 @@ export function createSixPhotoRules(api){
    move(s,[{player:t.p,uid:y.uid,to:'grave',destroy:true,controller:t.controller??t.p}]);
    if(n)start(s,t,[{op:'Ramp',n,g809Together:true}]);
    break;
+  }
+  if(t.g2084AlienExchange){
+   const y=v&&own.battle.find(x=>x.uid===v.uid);if(!y)break;
+   const max=cost(effective(y,s)),serial=(y.zoneSerial||0)+1;
+   put(s,{...t,op:'g34_RinneDeploy2084',target:y.uid,serial,max:max===Infinity?'∞':max});
+   move(s,[{player:t.p,uid:y.uid,to:'mana',toOwnerMana:true,controller:t.p}]);break;
   }
   if(t.g1301ManaDeploy){
    const y=v&&own.battle.find(x=>x.uid===v.uid);
