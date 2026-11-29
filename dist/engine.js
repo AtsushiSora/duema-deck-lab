@@ -13,11 +13,11 @@ import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
 import {sinActions1432} from './aura1432-rules.js?v=0.722.3';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.4';
-import {createExtendedRules} from './extended-rules.js?v=0.722.188';
+import {createExtendedRules} from './extended-rules.js?v=0.722.189';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.21';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.550';
+export const ENGINE_VERSION='0.602.551';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -2599,6 +2599,7 @@ function addDepartingCards(s,row,to,cards){if(to==='shields'&&(row.replacement||
 // A spell can be cast out of the other player's zone (QA35384).
 function resolvingSpellPlayer(s){
  let source=s.g35ChoosingSource;
+ const delayed=delayedSpellContexts2027.get(s);if(delayed&&delayed.source===source)return delayed.player;
  if(borrowedAttackSource1370(source)){let c=card(source);for(let i=0;c?.referenceId&&i<12;i++){source=c.referenceId;c=card(source);}}
  if(!source)return undefined;
  const judge=s.resolvingSpell;
@@ -3832,6 +3833,7 @@ function choosingCardCost1772(s){
  return choosingEffectCost(s);
 }
 function choosingSpell996(s){
+ const delayed=delayedSpellContexts2027.get(s);if(delayed&&delayed.source===s.g35ChoosingSource)return delayed.spell;
  const copied=card(s.g35ChoosingSource);if(copied?.type==='spell'&&borrowedAttackSource1370(s.g35ChoosingSource))return copied;
  const source=s.g35ChoosingSource,frame=s.extSpells?.findLast(x=>!source||x.spell.id===source);
  if(frame)return frame.spell;
@@ -3859,6 +3861,7 @@ function inheritedElementOrigin1411(s,source){
 }
 const creatureAbilityOrigins1362=new WeakMap();
 const cardAbilityContexts1772=new WeakMap();
+const delayedSpellContexts2027=new WeakMap();
 function battlefieldAbilityOrigin1362(s,source,uid){
  if(!uid)return;
  const p=s.players.findIndex(own=>own.battle.some(x=>x.uid===uid&&
@@ -3872,6 +3875,9 @@ function inheritedAbilityOrigin1362(s,source){
 function withAbilitySource(s,source,fn,creatureOrigin,elementOrigin1411,context){
  const previous=s.g35ChoosingSource,previousOrigin=creatureAbilityOrigins1362.get(s),decision=s.decision;
  const previousCardContext=cardAbilityContexts1772.get(s);
+ const previousDelayed2027=delayedSpellContexts2027.get(s);
+ if(context?.g2027DelayedSpell){const spell=playFaces(card(source)).find(c=>c.type==='spell');if(spell)delayedSpellContexts2027.set(s,{source,spell,player:context.controller??context.p});}
+ else if(previousDelayed2027?.source!==source)delayedSpellContexts2027.delete(s);
  if(context?.uid)cardAbilityContexts1772.set(s,{...context,source});
  else if(previousCardContext?.source!==source)cardAbilityContexts1772.delete(s);
  const previousElement=elementAbilityOrigins1411.get(s);
@@ -3896,6 +3902,7 @@ function withAbilitySource(s,source,fn,creatureOrigin,elementOrigin1411,context)
    for(const rigel of rigels)extra.six.rigel1358(s,p,rigel);
   return result;
  }finally{
+  if(previousDelayed2027)delayedSpellContexts2027.set(s,previousDelayed2027);else delayedSpellContexts2027.delete(s);
   if(previousCardContext)cardAbilityContexts1772.set(s,previousCardContext);
   else cardAbilityContexts1772.delete(s);
   if(previousElement)elementAbilityOrigins1411.set(s,previousElement);
@@ -4957,7 +4964,9 @@ function attackTargetAllowed(s,attacker,target){
 }
 // Check the current characteristics before declaring a blocker. Battle-only
 // bonuses (including Hunting) have not started; attack and continuous bonuses have.
+function mindBlockRefs2027(s,attacker){return s.attack?.attacker===attacker?.uid?(s.attack.g2027Mind||[]).filter(r=>!spellIgnored(s,{type:'spell',cost:r.spellCost,spellSource:r.spellSource})):[];}
 function blockAttackerAllowed(s,attacker,blocker){
+ if(mindBlockRefs2027(s,attacker).some(r=>!layers(blocker).some(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation)))return false;
  if(!extra.samuraiNobleBlockAllowed(s,attacker,blocker))return false;
  // The prohibition affects block declarations, while the Blocker ability remains.
  for(const {battle} of s.players)for(const source of battle){
@@ -5017,7 +5026,7 @@ function defenseOptions(s,p){
   }
   if(c.blocker&&s.attack.target!==x.uid&&blockAttackerAllowed(s,a,x)&&
      (!effectiveCard(a,s).flying||c.flying)&&!extra.locked(s,p,x,'block'))
-   list.push({kind:'block',uid:x.uid,cardId:x.cardId,label:card(x).name+'でブロック',...(c.mustBlock||extra.six.giantForcedBlock1825(s,1-p,a)?{required:true}:{})});
+   list.push({kind:'block',uid:x.uid,cardId:x.cardId,label:card(x).name+'でブロック',...(c.mustBlock||mindBlockRefs2027(s,a).length>0||extra.six.giantForcedBlock1825(s,1-p,a)?{required:true}:{})});
   if(c.guardman&&!c.cannotBeAttacked&&attackTargetAllowed(s,a,x)&&s.attack.target!==x.uid&&
      s.players[p].battle.some(y=>y.uid===s.attack.target&&isCreature(s,y)))
    list.push({kind:'guardman',uid:x.uid,cardId:x.cardId,label:card(x).name+'でガードマン'});

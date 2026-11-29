@@ -518,6 +518,7 @@ export function createSixPhotoRules(api){
     api.manaColors(card(y),s,p)));
    if(!colors(c).every(color=>present.has(color)))return false;
   }
+  if(f.g2027ExceptName&&exactName(creatureFaceName(d))===exactName(f.g2027ExceptName))return false;
   if(f.g990PrintedNoAbilities){
    const printed=card(x).text;
    if(typeof printed!=='string')return false;
@@ -953,6 +954,9 @@ export function createSixPhotoRules(api){
   (l.refs?x&&api.allLayers(x).some(y=>l.refs.includes(key(y))):l.player===p)&&
   (l.spell===false||!api.spellIgnored(s,{type:'spell',spellSource:l.source,cost:cost(card(l.source))})));
  function attackWatches252(s,p,attacker){
+  for(const l of s.extLimits||[])if(l.kind==='g2027MindWatch'&&l.player===p&&l.turn===s.turn&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))
+   api.enqueue(s,p,{source:l.source,effect:'extended',task:task('g34_MindChoose2027',p,l.source)});
+
   for(const l of s.extLimits||[])if(l.kind==='g2023ChaosWatch'&&l.turn===s.turn&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source})){
    const n=api.power(attacker,true,s);
    api.enqueue(s,l.player,{source:l.source,effect:'extended',task:task('g34_ChaosDestroy2023',l.player,l.source,{spellCost:l.spellCost,g1997Entrant:{uid:attacker.uid,incarnation:attacker.incarnation||0},g1997LastPower:n===Infinity?'∞':n})});
@@ -1315,6 +1319,11 @@ export function createSixPhotoRules(api){
  }
  const release=(s,p,uid)=>{for(const k of['g34Protected','g35Protected'])s.players[p][k]=(s.players[p][k]||[]).filter(x=>x!==uid);};
  function zoneMove(s,p,from,uid,to,t={}){if(!api.canMoveZone(s,p,from)||from==='hand'&&to==='mana'&&!api.canHandMana(s,p))return;const shieldOwner=t.g904ShieldOwner??p;if(to==='shields'&&!api.canAddShield(s,shieldOwner)){if(from==='deck')release(s,p,uid);return;}const own=s.players[p];if(from==='battle'){move(s,[{player:p,uid,to,destroy:to==='grave',controller:t.controller??p}]);return;}if(from==='mana'&&to==='grave')api.markCarolFromMana(s,p,own.mana.find(x=>x.uid===uid));const x=remove(own[from],uid);if(!x)return;if(from==='deck')release(s,p,uid);let dest=to;if(from==='deck'&&['mana','shields'].includes(to)&&api.deckRedirect(s,p))dest='grave';if(to==='mana'&&!(from==='hand'&&t.g182HandMana)&&api.manaRedirect(s,p))dest='grave';if(from==='deck')dest=api.deckDestination1365(s,p,to,dest);clear(x,dest);if(dest==='shields'&&t.g657FaceUp)x.faceUp=true;if(dest==='mana'){if(t.faceDown){x.faceDown=true;x.tapped=!!t.tapped;}else if(t.tapped)x.tapped=true;}if(t.g183Return&&dest==='deckTop')own.deck.unshift(x);else api.addZone(s,dest==='shields'?shieldOwner:dest==='hand'&&t.toOwnerHand?(x.cardOwner??p):p,dest,x);if(from==='hand'&&dest==='mana')api.handMana(s,p,x);if(dest==='shields')api.notifyShieldAdded(s,shieldOwner,x);return dest!=='grave'||own.grave.includes(x);}
+ function finishMirackle2027(s,t,hand,top){
+  const own=s.players[t.p];if(hand)zoneMove(s,t.p,'deck',hand,'hand',t);
+  for(const uid of t.ids)release(s,t.p,uid);
+  const x=top&&remove(own.deck,top);api.shuffleLibrary(s,t.p,[],t.source);if(x)own.deck.unshift(x);api.deckCheck(s,t.p);
+ }
  const attacking587=(s,x)=>x.uid===s.attack?.attacker||x.uid===s.attackLifecycle?.uid&&(x.incarnation||0)===(s.attackLifecycle.incarnation||0);
  const currentPower506=(s,x)=>api.power(x,attacking587(s,x),s);
  function lowestPower741(s,rows,extreme='min'){
@@ -8528,6 +8537,25 @@ export function createSixPhotoRules(api){
   if(r.multicolor)(s.extLimits??=[]).push({kind:'g2025NamedEntryLock',player:1-t.p,names:r.names,expires:'start',who:t.p});
   break;
  }
+ case'g34_Mirackle2027':{
+  const ids=look(s,{...t,n:own.deck.length});put(s,{...t,...deckPeek841(own,ids),op:'g34_MiracklePick2027',ids,selected:[]});break;
+ }
+ case'g34_MiracklePick2027':{
+  const selected=t.selected.filter(uid=>own.deck.some(x=>x.uid===uid)),rows=own.deck.filter(x=>t.ids.includes(x.uid)&&!selected.includes(x.uid)&&faces(api.zoneCard(s,t.p,x,'deck')).some(c=>c.type==='creature'&&race(c,'ゴッド')));
+  if(t.done||selected.length===2||!rows.length){
+   for(const uid of selected){const y=own.deck.find(x=>x.uid===uid);api.log(s,t.p,'reveal',card(y).name+'を公開した',{cardId:y.cardId});}
+   if(selected.length===2)choice(s,{...t,op:'g34_MirackleHand2027',selected},'公開したゴッドから手札に加える1体を選ぶ',selected.map(uid=>{const x=own.deck.find(x=>x.uid===uid);return opt(card(x).name,uid,cost(card(x)),x.cardId);}));
+   else finishMirackle2027(s,t,selected[0]);
+  }else choice(s,{...t,selected},'山札から公開するゴッドを2体まで選ぶ',[...rows.map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);
+  break;
+ }
+ case'g34_Baron2027':{
+  const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
+ }
+ case'g34_MindWatch2027':(s.extLimits??=[]).push({kind:'g2027MindWatch',player:t.p,turn:s.turn,source:t.source,spellCost:cost(card(t.source)),expires:'end',who:s.active});break;
+ case'g34_MindChoose2027':
+  if(s.attack&&!api.spellIgnored(s,{type:'spell',cost:cost(card(t.source)),spellSource:t.source}))start(s,t,[{op:'Target',optional:true,spell:true,g2027DelayedSpell:true,g2027Mind:true,filter:{creature:true,blocker:true,untapped:true}}]);
+  break;
  case'g34_ToppaOffer2026':{
   const host=sourceHost474(s,t),fighter=sourceHost474(s,t.fighter);
   if(host&&fighter&&host.p===t.p&&fighter.p===t.p)start(s,t,[{op:'SelfSacrifice407',defs:[{op:'ToppaWin2026',fighter:t.fighter,battleToken:t.battleToken}]}]);
@@ -8555,7 +8583,7 @@ export function createSixPhotoRules(api){
  case'g34_ChaosDestroy2023':{
   if(api.spellIgnored(s,{type:'spell',cost:t.spellCost,spellSource:t.source}))break;
   const live=sourceHost474(s,t.g1997Entrant),n=live?api.power(live.x,true,s):t.g1997LastPower;
-  start(s,t,[{op:'Target',to:'grave',spell:true,filter:{belowPower:n===Infinity?'∞':n,g199Power:true}}]);break;
+  start(s,t,[{op:'Target',to:'grave',spell:true,g2027DelayedSpell:true,filter:{belowPower:n===Infinity?'∞':n,g199Power:true}}]);break;
  }
  case'g34_VerbenaResponse2023':{
   const ref=t.entrant2023,host=sourceHost474(s,ref),n=host?cost(effective(host.x,s)):ref.cost;
@@ -10248,6 +10276,14 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_MiracklePick2027':if(v===null)put(s,{...t,done:true});else if(!t.selected.includes(v)&&t.ids.includes(v))put(s,{...t,selected:[...t.selected,v]});break;
+ case'g34_MirackleHand2027':if(t.selected.includes(v))finishMirackle2027(s,t,v,t.selected.find(uid=>uid!==v));break;
+ case'g34_Baron2027':{
+  if(v===null){start(s,t,[{op:'LookRest530',ids:t.ids,rest:'shuffle'}]);break;}
+  if(!t.ids.includes(v)||!own.deck.some(x=>x.uid===v))break;
+  zoneMove(s,t.p,'deck',v,'mana',t);
+  start(s,t,[{op:'Select',origin:'mana',n:1,to:'grave'},{op:'Select',origin:'mana',n:1,deploy:true,filter:{creature:true,race:'ワイルド・ベジーズ',nonEvolution:true,g2027ExceptName:'バロン・ゴーヤマ'}},{op:'LookRest530',ids:t.ids,rest:'shuffle'}]);break;
+ }
  case'g34_SearchCast1641':{
   const y=v&&own.deck.find(y=>y.uid===v.uid),c=y&&faces(card(y))[v.face||0];
   const allowed=c&&c.type===t.kind&&(t.g2025SameSpell?exactName(c.name)===exactName(t.g2025SpellName):cost(c)<=4)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')&&
@@ -10850,6 +10886,7 @@ export function createSixPhotoRules(api){
   if(v){const y=s.players[v.p].battle.find(y=>y.uid===v.uid);if(y){if(t.g2025Shuff){
     put(s,task('g34_ShuffReturned2025',t.p,t.source,{target:y.uid,owner:y.cardOwner??v.p,refs:api.allLayers(y).map(key)}));
     move(s,[{player:v.p,uid:y.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.controller??t.p}]);break;
+   }if(t.g2027Mind){if(s.attack)(s.attack.g2027Mind??=[]).push({uid:y.uid,incarnation:y.incarnation||0,spellSource:t.source,spellCost:cost(card(t.source))});break;
    }if(t.g1945Miskyu){const owner=y.cardOwner??v.p;put(s,task('g34_Sequence',owner,t.source,{controller:t.controller??t.p,defs:[{op:'Shuffle405'},{op:'RevealTop514',filter:{creature:true},to:'battle',optional:true}]}));move(s,[{player:v.p,uid:v.uid,to:'mana',destroy:false,toOwnerMana:true,controller:t.controller??t.p}]);break;}if(t.g1899ManaThenEnemy){const n=cost(effective(y,s));move(s,[{player:v.p,uid:y.uid,to:'mana',tapped:true,toOwnerMana:true,destroy:false}]);start(s,t,[{op:'Target',to:'mana',toOwnerMana:true,filter:{max:n===Infinity?'∞':n}}]);break;}if(t.g1458DrawCost){start(s,t,[{op:'Draw',n:cost(effective(y,s))}]);break;}if(t.g627StayTarget)stayUntilStart627(s,t,y);if(t.g792Once)(s.once??={})[onceKey792(t,t)]=s.turn;if(t.g805AddCivilization){put(s,{...t,op:'g34_ChooseCivilization805',target:{...v,incarnation:y.incarnation||0}});break;}if(t.g503Stack){const n=api.allLayers(y).length;const effect=t.g503Stack==='opponentDestroy'?{op:'OpponentSelect',n,to:'grave'}:t.g503Stack==='opponentMinus'?{op:'Target',power:-2000*n,g242PowerMinus:true}:t.g503Stack==='shield'?{op:'ShieldTop',n,g779Simultaneous:true}:{op:t.g503Stack==='draw'?'DrawUpTo':'Ramp',n};start(s,t,[effect,...(t.after||[])]);break;}if(t.g467Destinations){put(s,{...t,op:'g34_TargetDestination467',target:{...v,incarnation:y.incarnation||0}});break;}if(t.g235TapOrUntap){put(s,{...t,op:'g34_TapState235',target:{...v,incarnation:y.incarnation||0}});break;}if(t.g565AttackLock)(y.g35NoAttack??=[]).push({turn:s.turn});if(t.g569WeakerBlock)(s.extLimits??=[]).push({kind:'g569WeakerBlock',ref:{uid:y.uid,incarnation:y.incarnation||0},spellSource:t.source,spellCost:cost(faces(card(t.source)).at(-1)),expires:'end',who:s.active});if(t.g567PlayerStop)stopPlayerAttack567(s,t,y);if(t.g190Freeze)freeze(s,t,v.p,y);if(t.g546Force)force546(s,t,v.p,y);if(t.g1438ExtraBreak)(s.extLimits??=[]).push({kind:'g412ExtraBreak',player:v.p,ref:{uid:y.uid,incarnation:y.incarnation||0},amount:t.g1438ExtraBreak,expires:'end',who:s.active});if(t.g547OwnerShield)put(s,task('g34_ShieldTop',v.p,t.source,{n:1,controller:t.controller??t.p}));if(t.g631MillCost){const amount=cost(effective(y,s));start(s,t,[{op:'Mill',n:Number.isFinite(amount)?amount:'∞',...(t.g638OptionalMill?{optional:true}:{}),...(t.g1253MillTogether?{g1042Together:true}:{})}]);}if(t.g1643NameLock)(s.extLimits??=[]).push({kind:'g1643NamedCreatureLock',player:v.p,names:battleNames676(s,y),expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});if(t.to)move(s,[{player:v.p,uid:v.uid,to:t.to,destroy:t.to==='grave',tapped:!!t.tapped,...(t.g1739Shuffle?{g731Shuffling:true}:{}),...(t.moveByTargetController?{controller:v.p}:{}),...(t.g1133AlreadyReplaced?{replacement:true}:{}),...(t.toOwnerMana?{toOwnerMana:true}:{}),...(t.toOwnerShields?{toOwnerShields:true}:{}),...(t.toOwnerHand?{toOwnerHand:true}:{}),...(t.toOwnerDeck?{toOwnerDeck:true}:{}),...(t.toOwnerExtra?{toOwnerExtra:true}:{}),...(t.toOwnerGrave?{toOwnerGrave:true}:{}),...(t.to==='deckTop'?{orderDeckTop:true}:{}),...(t.faceUp?{faceUp:true}:{})}]);const wasTapped=y.tapped;if(t.tap)api.tap(s,v.p,y);const newlyTapped=!wasTapped&&y.tapped;
    if(t.g988Lure)(s.g42Lures??=[]).push({p:t.p,uid:y.uid,incarnation:y.incarnation||0,source:t.source,cost:cost(card(t.source))});
    if(t.g1257NoAttackUntilStart)(s.extLimits??=[]).push({kind:'g1257AttackCreatureLock',
