@@ -1,3 +1,4 @@
+import {strikeBackVariants2097,strikeBackPayment2097} from './strikeback2097-rules.js?v=0.722.2';
 import {trackManaOrigins1653,noteZone1653,removedZone1653,manaOrigins1653,graveState2088,observeGraveExits2089} from './mana-origin1653.js?v=0.602.614';
 import {overdriveEntry1439} from './overdrive1439-rules.js?v=0.722.5';
 import {borrowedAttackAbilities} from './borrowed-attack-abilities.js';
@@ -13,11 +14,11 @@ import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
 import {sinActions1432} from './aura1432-rules.js?v=0.722.3';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.4';
-import {createExtendedRules} from './extended-rules.js?v=0.722.280';
+import {createExtendedRules} from './extended-rules.js?v=0.722.281';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.22';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.620';
+export const ENGINE_VERSION='0.602.621';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -5789,10 +5790,15 @@ function dgShieldCard1366(s,p,uid){return s.players[p].shields.flatMap(shieldCar
 function dgWindow1366(s,plan){return {player:plan.defender,undeclared:Object.keys(plan.eligibleFaces),declared:[],entries:[],eligibleFaces:plan.eligibleFaces,faceByUid:{},gsUndeclared:plan.gs,gsDeclared:[],sbDeclared:[],sbSerials:{},g1366Window:true,g1366Costs:plan.handUids,g1366UsedCosts:[],breaker:plan.breaker};}
 function dgSBOptions1366(s,w){
  const p=w.player,entering=new Set(w.g1366Costs),used=new Set(w.g1366UsedCosts);
- return s.players[p].hand.flatMap(x=>{const c=card(x);if(!c.strikeBack||entering.has(x.uid)||w.sbDeclared.includes(x.uid)||!canCastSpell(s,p,c))return [];
- return w.g1366Costs.flatMap(uid=>{const y=dgShieldCard1366(s,p,uid);if(!y||used.has(uid)||y.uid===x.uid)return [];
- const hit=playFaces(card(y)).some(f=>c.strikeBackRace||c.strikeBackRaces?.length?(c.strikeBackRaces||[c.strikeBackRace]).some(race=>String(f.race).includes(race)):civilizations(f).some(color=>(c.strikeBackColors||[c.strikeBackColor||'闇']).includes(color)));
- return hit?[{label:c.name+'：'+card(y).name+'を捨ててS・バック',value:{uid:x.uid,cost:uid},score:35,cardId:x.cardId}]:[];});});
+ const api2097={card,faces:playFaces,colors:civilizations,effective:effectiveCard,canCast:canCastSpell,
+  creatures:(s,p)=>s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&isCreature(s,y))};
+ return s.players[p].hand.flatMap(x=>{
+  if(entering.has(x.uid)||w.sbDeclared.includes(x.uid))return [];
+  return strikeBackVariants2097(s,p,x,api2097).flatMap(variant=>w.g1366Costs.flatMap(uid=>{
+   const y=dgShieldCard1366(s,p,uid);if(!y||used.has(uid)||y.uid===x.uid||!strikeBackPayment2097(y,variant,api2097))return [];
+   return [{label:variant.c.name+'：'+card(y).name+'を捨ててS・バック',value:{uid:x.uid,cost:uid,...(variant.face?{face:variant.face}:{})},score:35,cardId:x.cardId}];
+  }));
+ });
 }
 function chooseDGBreak1366(s,t,v){
  const w=s.triggers,p=w.player;
@@ -5801,7 +5807,7 @@ function chooseDGBreak1366(s,t,v){
  if(!v){w.g1366SBDone=true;return;}
  const y=removeShieldCard(s,p,v.cost),x=s.players[p].hand.find(x=>x.uid===v.uid);if(!x||!y)throw Error('S・バックの宣言を確認できません');
  (w.gsSBSource??={})[y.uid]=y.cardId;w.g1366UsedCosts.push(y.uid);w.undeclared=w.undeclared.filter(uid=>uid!==y.uid);
- clearBattleState(y,'hand');addZone(s,p,'hand',y);w.declared.push(x.uid);w.sbDeclared.push(x.uid);w.sbSerials[x.uid]=x.zoneSerial||0;w.faceByUid[x.uid]=0;
+ clearBattleState(y,'hand');addZone(s,p,'hand',y);w.declared.push(x.uid);w.sbDeclared.push(x.uid);w.sbSerials[x.uid]=x.zoneSerial||0;w.faceByUid[x.uid]=v.face||0;
  log(s,p,'declare',card(x).name+'のS・バックを宣言',{cardId:x.cardId});extra.forcedDiscard(s,p,[y.uid],x.cardId);return;
  }
 }

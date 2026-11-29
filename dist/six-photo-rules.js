@@ -6655,8 +6655,8 @@ export function createSixPhotoRules(api){
   const origin=t.origin||'battle',battle=origin==='battle';
   if(battle&&t.g741MinPower)t={...t,g530Ids:lowestPower741(s,creatures(s,1-t.p).filter(x=>matches(s,1-t.p,x,t.filter))).map(x=>x.uid)};
   const action=t.tap?'タップする':t.to==='grave'?'破壊する':t.to==='hand'?'手札に戻す':'マナに置く';
-  const title=t.title||action+(battle?'自分のクリーチャーを'+(t.n??1)+'体':'自分の'+origin+'のカードを'+(t.n??1)+'枚')+'選ぶ';
-  put(s,{...t,op:'g34_Select',p:1-t.p,controller:t.controller??t.p,origin,filter:{...(battle?{creature:true}:{}),...t.filter},g187OwnPick:!t.deploy,title});
+  const title=t.title||action+(battle?'自分の'+(t.element?'エレメントを':'クリーチャーを')+(t.n??1)+(t.element?'つ':'体'):'自分の'+origin+'のカードを'+(t.n??1)+'枚')+'選ぶ';
+  put(s,{...t,op:'g34_Select',p:1-t.p,controller:t.controller??t.p,origin,filter:{...(battle&&!t.element?{creature:true}:{}),...t.filter},g187OwnPick:!t.deploy,title});
   break;
  }
  case'g34_OpponentManaLoss478':put(s,{...t,op:'g34_Select',p:1-t.p,controller:t.controller??t.p,origin:'mana',to:'grave',n:1,g184ManaLoss:true,title:'墓地に置く自分のマナを1枚選ぶ'});break;
@@ -7573,6 +7573,18 @@ export function createSixPhotoRules(api){
    expires:'end',who:1-s.active});
   api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
   break;
+ case'g34_AliceReturn2097':{
+  const selected=t.rows2097||[],rows=own.hand.filter(y=>!selected.some(r=>r.uid===y.uid));
+  if(selected.length>=2||!rows.length){
+   const valid=selected.filter(r=>own.hand.some(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial));
+   for(const r of valid.filter(r=>r.to==='top').reverse())zoneMove(s,t.p,'hand',r.uid,'deckTop',{...t,g183Return:true});
+   for(const r of valid.filter(r=>r.to==='bottom'))zoneMove(s,t.p,'hand',r.uid,'deck',t);
+   break;
+  }
+  choice(s,t,'手札を2枚、山札の上・下に置く（先に選んだ順）',rows.flatMap(y=>['top','bottom'].map(to=>
+   opt(card(y).name+'を山札の'+(to==='top'?'上':'下')+'へ',{uid:y.uid,serial:y.zoneSerial||0,to},-cost(card(y)),y.cardId))));
+  break;
+ }
  case'g34_PotpieBounce2096':{
   const n=creatures(s,t.p).filter(y=>!y.sealed&&card(y).gr).length;
   if(n)start(s,t,[{op:'PhysicalPick2033',n,to:'hand',optional:false}]);
@@ -9933,10 +9945,12 @@ export function createSixPhotoRules(api){
  case'g34_HauntedMill833':
   if(v&&zoneMove(s,t.owner,'deck',t.target,'grave',t))api.deckCheck(s,t.owner);
   break;
+ case'g34_AliceReturn2097':if(v&&own.hand.some(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial)&&['top','bottom'].includes(v.to))
+  put(s,{...t,rows2097:[...(t.rows2097||[]),v]});break;
  case'g34_HandShield832':{
   const owner=t.owner==='opponent'?1-t.p:t.p;
   if(v&&zoneMove(s,owner,'hand',v,'shields',t))
-   put(s,{...t,op:'g55_ShieldHand',g238ShieldHand:true,g832ShieldOwner:owner});
+   put(s,t.g2097ShieldMana?{...t,op:'g34_ShieldToMana980',ownOnly:true,required:true}:{...t,op:'g55_ShieldHand',g238ShieldHand:true,g832ShieldOwner:owner});
   break;
  }
  case'g34_SoulburnBird832':

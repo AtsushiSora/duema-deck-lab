@@ -343764,18 +343764,189 @@
       },
       "supportBatch": "phase-2096",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp4-008",
+      "name": "宙番龍 オービーメイカー Par001 / 奇跡の一打",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ジャイアント・ドラゴン",
+      "text": "革命チェンジ：ジャイアント\nこのクリーチャーが出た時、カードを１枚引く。その後、自分の手札を１枚、シールド化してもよい。そうしたら、自分のシールドを１つマナゾーンに置く。\nメガ・ラスト・バースト（このクリーチャーが離れて、手札、マナゾーン、または墓地に置かれた時、このカードの呪文側をコストを支払わずに唱えてもよい）\n【呪文面】\n相手は自身のエレメントを１つ選び、マナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-008",
+      "limit": 4,
+      "rev": {
+        "race": "ジャイアント"
+      },
+      "megaLastBurst": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "HandShield832",
+          "g2097ShieldMana": true
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "奇跡の一打",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "manaValue": 1,
+        "cost": 2,
+        "power": 0,
+        "race": "ジャイアント・スキル",
+        "text": "相手は自身のエレメントを１つ選び、マナゾーンに置く。",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "OpponentSelect",
+            "element": true,
+            "to": "mana",
+            "filter": {
+              "g1826Element": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2097",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex1-034",
+      "name": "戦慄の魔女 アリス / 神にも届く旋律",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "マジック・アウトレイジMAX",
+      "text": "このクリーチャーが出た時、カードを３枚引いてもよい。そうしたら、自分の手札を２枚、山札の上または下に好きな順序で置く。\nラスト・バースト（このクリーチャーが破壊された時、このカードの呪文側をコストを支払わずに唱えてもよい）\n【呪文面】\nストライク・バック S・バック：アウトレイジ（アウトレイジを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうしたら、コストを支払わずにこの呪文を唱える）\nアウトレイジ・メクレイド８する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex1-034",
+      "limit": 4,
+      "g40LastBurst": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 3
+            },
+            {
+              "op": "AliceReturn2097"
+            }
+          ]
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "神にも届く旋律",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "manaValue": 1,
+        "cost": 6,
+        "power": 0,
+        "race": "マジック・ソング",
+        "text": "ストライク・バック S・バック：アウトレイジ（アウトレイジを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうしたら、コストを支払わずにこの呪文を唱える）\nアウトレイジ・メクレイド８する。",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Raid767",
+            "race": "アウトレイジ",
+            "max": 8
+          }
+        ],
+        "strikeBack": true,
+        "strikeBackRace": "アウトレイジ"
+      },
+      "supportBatch": "phase-2097",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp2-S02",
+      "name": "マジック・H・コレクター / ♪マジソンを 集めて早し ストリーム",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "マジック・サイバー・コマンド",
+      "text": "ジャストダイバー\nW・ブレイカー\n自分の手札にあるツインパクトカードに、「S・バック：ツインパクト」を与える。（ツインパクトカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうしたら、自分の手札からツインパクトカード１枚の片側を、コストを支払わずに使う)\n【呪文面】\n自分の山札の上から３枚を見る。その中からツインパクトカードを好きな枚数選んで相手に見せ、手札に加える。残りを好きな順序で山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp2-S02",
+      "limit": 4,
+      "justDiver": true,
+      "breaker": 2,
+      "g2097TwinStrikeBack": true,
+      "spellFace": {
+        "type": "spell",
+        "name": "♪マジソンを 集めて早し ストリーム",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "manaValue": 1,
+        "cost": 3,
+        "power": 0,
+        "race": "マジック・ソング",
+        "text": "自分の山札の上から３枚を見る。その中からツインパクトカードを好きな枚数選んで相手に見せ、手札に加える。残りを好きな順序で山札の下に置く。",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "g841DeckPeek": true,
+            "g791OrderRest": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": 3,
+                "optional": true,
+                "to": "hand",
+                "filter": {
+                  "twin": true
+                },
+                "reveal": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2097",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2096,
-    "checkedAt": "2026-11-29T17:33:34.696Z",
-    "baseCount": 10490,
+    "phase": 2097,
+    "checkedAt": "2026-11-29T17:44:01.429Z",
+    "baseCount": 10493,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10493,
+    "totalCount": 10496,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49070/"
+      "https://dm.takaratomy.co.jp/rule/qa/43366/",
+      "https://dm.takaratomy.co.jp/rule/qa/43367/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -377894,6 +378065,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40254/",
           "https://dm.takaratomy.co.jp/rule/qa/45942/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2096,
+        "checkedAt": "2026-11-29T17:33:34.696Z",
+        "baseCount": 10490,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10493,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49070/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

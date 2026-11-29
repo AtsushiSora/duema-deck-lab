@@ -1,3 +1,4 @@
+import {strikeBackVariants2097,strikeBackPayment2097} from './strikeback2097-rules.js?v=0.722.2';
 import {forceAttackTargets} from './forced-attack-targets.js?v=0.722.7';
 import {policyRemove,policyTake,policyLook} from './champion-zone-policy.js';
 // No.13: grave summons, delayed returns, private Mekraid and borrowed entry abilities.
@@ -19,21 +20,19 @@ export function createAbyssRules(api){
   const declared=new Set(t.declared??[]);
   if(t.escapeSBDeclaration)for(const pending of s.extTasks??[])
    if(pending.escapeSBResolution&&pending.p===t.p)declared.add(pending.uid);
-  const sources=own.hand.filter(x=>!entering.has(x.uid)&&card(x).strikeBack&&api.canCast(s,t.p,card(x))&&!declared.has(x.uid));
-  return sources.flatMap(x=>{
-   const c=card(x),eligibleColors=c.strikeBackColors||[c.strikeBackColor||'闇'];
-   const payments=t.costs.map(uid=>own.hand.find(y=>y.uid===uid)).filter(y=>y&&y.uid!==x.uid&&faces(card(y)).some(f=>
-    c.strikeBackRace||c.strikeBackRaces?.length?(c.strikeBackRaces||[c.strikeBackRace]).some(race=>String(f.race).includes(race)):colors(f).some(color=>eligibleColors.includes(color))
-   ));
-   return payments.map(y=>opt(c.name+'：'+card(y).name+'を捨ててS・バック',{uid:x.uid,cost:y.uid},35,x.cardId));
-  });
+  const sources=own.hand.filter(x=>!entering.has(x.uid)&&!declared.has(x.uid));
+  return sources.flatMap(x=>strikeBackVariants2097(s,t.p,x,api).flatMap(variant=>{
+   const payments=t.costs.map(uid=>own.hand.find(y=>y.uid===uid)).filter(y=>y&&y.uid!==x.uid&&strikeBackPayment2097(y,variant,api));
+   return payments.map(y=>opt(variant.c.name+'：'+card(y).name+'を捨ててS・バック',
+    {uid:x.uid,cost:y.uid,...(variant.face?{face:variant.face}:{})},35,x.cardId));
+  }));
  }
  function finishSB(s,t){
   if(t.window)return;
   put(s,...(t.declared??[]).map(uid=>{
-   if(!t.escapeSBDeclaration)return task('g13_SBCast',t.p,t.source,{uid});
+   if(!t.escapeSBDeclaration)return task('g13_SBCast',t.p,t.source,{uid,...(t.faces2097?.[uid]?{face:t.faces2097[uid]}:{})});
    const source=s.players[t.p].hand.find(x=>x.uid===uid);
-   return source&&task('g13_SBCast',t.p,source.cardId,{uid,serial:source.zoneSerial||0,escapeSBResolution:true});
+   return source&&task('g13_SBCast',t.p,source.cardId,{uid,serial:source.zoneSerial||0,escapeSBResolution:true,...(t.faces2097?.[uid]?{face:t.faces2097[uid]}:{})});
   }));
  }
  function run(s,t){if(!t.op.startsWith('g13_'))return false;const own=s.players[t.p];switch(t.op){
@@ -74,7 +73,7 @@ export function createAbyssRules(api){
   else finishSB(s,t);
   break;
  }
- case'g13_SBCast':{const x=own.hand.find(x=>x.uid===t.uid&&(t.serial===undefined||(x.zoneSerial||0)===t.serial));if(x&&api.canCast(s,t.p,card(x))){if(card(x).evolution)put(s,task('g32_SBBase',t.p,x.cardId,{target:x.uid}));else cast(s,t.p,x.uid,true,null,0,null,'hand','S・バック');}break;}
+ case'g13_SBCast':{const x=own.hand.find(x=>x.uid===t.uid&&(t.serial===undefined||(x.zoneSerial||0)===t.serial)),c=x&&faces(card(x))[t.face||0];if(c&&api.canCast(s,t.p,c)){if(c.evolution)put(s,task('g32_SBBase',t.p,x.cardId,{target:x.uid}));else cast(s,t.p,x.uid,true,null,t.face||0,null,'hand','S・バック');}break;}
  default:throw Error('未実装のアビス効果：'+t.op);
  }return true;}
  function chosen(s,t,v){if(!t.op.startsWith('g13_'))return false;const own=s.players[t.p];switch(t.op){
@@ -118,9 +117,9 @@ export function createAbyssRules(api){
    window.declared.push(v.uid);
    (window.sbDeclared??=[]).push(v.uid);
    (window.sbSerials??={})[v.uid]=source.zoneSerial||0;
-   window.faceByUid[v.uid]=0;
+   window.faceByUid[v.uid]=v.face||0;
   }
-  put(s,{...t,costs:t.costs.filter(uid=>uid!==v.cost),declared:[...(t.declared||[]),source.uid]});
+  put(s,{...t,costs:t.costs.filter(uid=>uid!==v.cost),declared:[...(t.declared||[]),source.uid],...(v.face?{faces2097:{...t.faces2097,[source.uid]:v.face}}:{})});
   api.discardSelected(s,task('discard',t.p,source.cardId,{n:1,causedBy:t.p,...(t.escapeSBDeclaration?{escapeSBDeclaration:true}:{})}),[v.cost]);
  }
  return {run(s,t){if(t.op==='g13_BellaRamp'){api.resolveEffect(s,t.p,{...card(t.source),effect:'ramp1'});return true;}return run(s,t);},chosen,
