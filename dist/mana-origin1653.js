@@ -1,10 +1,11 @@
 // Transient zone provenance. Rebuilt for each action, including after JSON restore.
 // Kept out of card objects, saved decks and serialized game state.
-const positions=new WeakMap(),lists=new WeakMap();
+const positions=new WeakMap(),lists=new WeakMap(),graveStates2088=new WeakMap();
 const physical=x=>[x,...['under','godLinks','psychicLinks','shieldStack'].flatMap(k=>(x[k]||[]).flatMap(physical))];
-export function noteZone1653(s,p,zone,...cards){const map=positions.get(s);if(!map)return;for(const x of cards)if(x?.uid)for(const y of physical(x))map.set(y.uid,{zone,p});}
+export function noteZone1653(s,p,zone,...cards){const map=positions.get(s);if(!map)return;for(const x of cards)if(x?.uid)for(const y of physical(x)){map.set(y.uid,{zone,p});if(zone==='grave')graveStates2088.get(s)?.set(y.uid,{p,state:structuredClone(y)});else graveStates2088.get(s)?.delete(y.uid);}}
+export const graveState2088=(s,x)=>graveStates2088.get(s)?.get(x.uid);
 export function trackManaOrigins1653(s){
- const map=new Map();positions.set(s,map);
+ const map=new Map();positions.set(s,map);graveStates2088.set(s,new Map());
  for(const[p,own]of s.players.entries()){
   for(const zone of['deck','hand','grave','mana','battle','shields','extra','gr','seals','abyss']){
    const rows=own[zone]||[];if(!Array.isArray(rows))continue;lists.set(rows,{s,p,zone});noteZone1653(s,p,zone,...rows);
