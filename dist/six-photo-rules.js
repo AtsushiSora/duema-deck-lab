@@ -5425,6 +5425,7 @@ export function createSixPhotoRules(api){
   break;
  }
 
+ case'g34_DynaBomber2042':{const ids=look(s,{...t,n:2});start(s,t,[{op:'Select',zones:['hand','deck'],n:2,optional:true,deploy:true,g1114HandAndDeck:true,g530Ids:ids,g1991FutureEvolution:true,g745Magibomber:true,filter:{creature:true,max:t.n},title:'W・マジボンバー：手札または見た山札から2体まで選ぶ',after:[{op:'Order',ids,rest:'top',g259OrderTop:true}]}]);break;}
  case'g34_Magibomber321':{const ids=look(s,{...t,n:1}),rows=[...own.hand.map(y=>({y,origin:'hand'})),...own.deck.filter(y=>ids.includes(y.uid)).map(y=>({y,origin:'deck'}))].filter(({y,origin})=>card(y).type==='creature'&&cost(card(y))<=t.n&&canPut(s,t.p,y,origin));choice(s,{...t,ids},'マジボンバー：手札または山札の上から1体出す？',[...rows.map(({y,origin})=>opt((origin==='hand'?'手札：':'山札：')+card(y).name,{uid:y.uid,origin},own.deck.length<=1&&(origin==='deck'||card(y).exLife)?-1000:20+cost(card(y)),y.cardId)),skip()]);break;}
  case'g34_EntryFight624':{
   const pair=entryFight624(s,t);
