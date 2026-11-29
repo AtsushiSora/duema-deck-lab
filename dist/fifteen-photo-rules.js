@@ -183,6 +183,11 @@ export function createFifteenPhotoRules(api){
  case'hulcusLock':target(s,t,'次の自分のターンまで攻撃・ブロックを止める相手を選ぶ',creatures(s,1-t.p));break;
  case'shuramaru':offer(s,t,'パワー・ガチンコ・ジャッジする？');break;
  case'shuraJudge':{const {first,second,a,won}=powerJudge(s,t);order(s,t,second,1-t.p);if(won&&a&&card(a).type==='creature')choice(s,{...t,target:a.uid},'勝ったクリーチャーを無料で召喚する？',[opt('召喚する',true,20,a.cardId),skip()]);else order(s,t,first);break;}
+ case'yukime2108':{
+  const {first,second,won}=powerJudge(s,t);
+  if(!won)give(s,t,[E('ExactMove',{owner:t.p,target:t.uid,targetIncarnation:t.incarnation||0,to:'grave'})]);
+  order(s,t,second,1-t.p);order(s,t,first);break;
+ }
  case'startPowerJudge':offer(s,t,'パワー・ガチンコ・ジャッジする？');break;
  case'repeatPowerJudge':{
   const {first,second,won}=powerJudge(s,t);
