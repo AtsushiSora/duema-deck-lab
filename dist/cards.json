@@ -346582,17 +346582,78 @@
       ],
       "supportBatch": "phase-2126",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmbd18-001",
+      "name": "神歌の歌姫 アマテラス・キリコ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 13000,
+      "race": "サイバー・コマンド/オリジン",
+      "text": "進化：サイバーまたはオリジン１体の上に置く。\nT・ブレイカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーをすべて山札に加えてシャッフルする。その後、自分の山札の上から10枚を表向きにし、その中からコストが10以上のクリーチャーをすべて出す。残りをシャッフルして山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd18-001",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "category": "サイバー"
+          },
+          {
+            "race": "オリジン"
+          }
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Attack": [
+        {
+          "op": "Sweep",
+          "owner": "self",
+          "to": "deck",
+          "toOwnerDeck": true,
+          "g179Other": true,
+          "filter": {
+            "creature": true
+          },
+          "g731Shuffling": true,
+          "g1614DeferShuffle": true
+        },
+        {
+          "op": "Shuffle405"
+        },
+        {
+          "op": "LookDeploy530",
+          "n": 10,
+          "public": true,
+          "g1660PublicReveal": true,
+          "filter": {
+            "creature": true,
+            "min": 10
+          },
+          "limit": "all",
+          "g749Required": true,
+          "rest": "randomBottom1520"
+        }
+      ],
+      "supportBatch": "phase-2127",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2126,
-    "checkedAt": "2026-11-29T21:41:08.219Z",
-    "baseCount": 10559,
+    "phase": 2127,
+    "checkedAt": "2026-11-29T21:47:32.782Z",
+    "baseCount": 10560,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 10560,
+    "totalCount": 10561,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/40545/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -381183,6 +381244,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35454/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35455/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2126,
+        "checkedAt": "2026-11-29T21:41:08.219Z",
+        "baseCount": 10559,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10560,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

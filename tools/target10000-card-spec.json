@@ -88091,5 +88091,131 @@
         }
       ]
     }
+  },
+  "dmbd18-001": {
+    "phase": 2127,
+    "faces": [
+      {
+        "name": "神歌の歌姫 アマテラス・キリコ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "進化：サイバーまたはオリジン１体の上に置く。\nT・ブレイカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーをすべて山札に加えてシャッフルする。その後、自分の山札の上から10枚を表向きにし、その中からコストが10以上のクリーチャーをすべて出す。残りをシャッフルして山札の下に置く。",
+        "race": "サイバー・コマンド/オリジン",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "category": "サイバー"
+          },
+          {
+            "race": "オリジン"
+          }
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Attack": [
+        {
+          "op": "Sweep",
+          "owner": "self",
+          "to": "deck",
+          "toOwnerDeck": true,
+          "g179Other": true,
+          "filter": {
+            "creature": true
+          },
+          "g731Shuffling": true,
+          "g1614DeferShuffle": true
+        },
+        {
+          "op": "Shuffle405"
+        },
+        {
+          "op": "LookDeploy530",
+          "n": 10,
+          "public": true,
+          "g1660PublicReveal": true,
+          "filter": {
+            "creature": true,
+            "min": 10
+          },
+          "limit": "all",
+          "g749Required": true,
+          "rest": "randomBottom1520"
+        }
+      ]
+    }
+  },
+  "dmbd18-be01": {
+    "phase": 2127,
+    "faces": [
+      {
+        "name": "神歌の歌姫 アマテラス・キリコ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "進化：サイバーまたはオリジン１体の上に置く。\nT・ブレイカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーをすべて山札に加えてシャッフルする。その後、自分の山札の上から10枚を表向きにし、その中からコストが10以上のクリーチャーをすべて出す。残りをシャッフルして山札の下に置く。",
+        "race": "サイバー・コマンド/オリジン",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "category": "サイバー"
+          },
+          {
+            "race": "オリジン"
+          }
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Attack": [
+        {
+          "op": "Sweep",
+          "owner": "self",
+          "to": "deck",
+          "toOwnerDeck": true,
+          "g179Other": true,
+          "filter": {
+            "creature": true
+          },
+          "g731Shuffling": true,
+          "g1614DeferShuffle": true
+        },
+        {
+          "op": "Shuffle405"
+        },
+        {
+          "op": "LookDeploy530",
+          "n": 10,
+          "public": true,
+          "g1660PublicReveal": true,
+          "filter": {
+            "creature": true,
+            "min": 10
+          },
+          "limit": "all",
+          "g749Required": true,
+          "rest": "randomBottom1520"
+        }
+      ]
+    }
   }
 }

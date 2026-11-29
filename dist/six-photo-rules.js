@@ -8409,6 +8409,7 @@ export function createSixPhotoRules(api){
     ...(t.toOwnerHand?{toOwnerHand:true}:{}),
     ...(t.toOwnerShields?{toOwnerShields:true}:{}),
     ...(t.toOwnerDeck?{toOwnerDeck:true}:{}),
+    ...(t.g731Shuffling?{g731Shuffling:true,g1614DeferShuffle:!!t.g1614DeferShuffle}:{}),
     ...(t.g1803GroupedTop?{g1803GroupedTop:true}:{}),
     ...(t.toOwnerMana?{toOwnerMana:true}:{}),...(to==='mana'&&t.tapped?{tapped:true}:{}),
     ...(t.faceUp?{faceUp:true}:{}),...(t.g1117ShieldDraw?{faceUp:true,toOwnerShields:true}:{})})));
