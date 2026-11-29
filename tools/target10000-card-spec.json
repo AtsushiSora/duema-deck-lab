@@ -86421,5 +86421,271 @@
       ],
       "discardDeploy": true
     }
+  },
+  "dmd13-003": {
+    "phase": 2113,
+    "faces": [
+      {
+        "name": "裂竜の鉄槌 ヨルムンガルド",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の、エグザイルではないクリーチャーを２体選び、マナゾーンに置く。その後、相手はバトルゾーンにある自身の、エグザイルではないクリーチャーを２体選び、マナゾーンに置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "アウトレイジMAX",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "to": "mana",
+          "n": 2,
+          "filter": {
+            "creature": true,
+            "g1979NonExile": true
+          },
+          "after": [
+            {
+              "op": "OpponentSelect",
+              "to": "mana",
+              "n": 2,
+              "filter": {
+                "g1979NonExile": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26-033": {
+    "phase": 2113,
+    "faces": [
+      {
+        "name": "霊菌樹ニョキタリス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーが破壊された時、次のうちのいずれかを行ってもよい。バトルゾーンにある相手のクリーチャーを２体まで選んでタップする。 または、バトルゾーンにある相手のクリーチャーを２体まで選んで持ち主の手札に戻す。または、自分の山札からコストが３以下のクリーチャーを２体まで選んで相手に見せてから手札に加え、その後山札をシャッフルする。",
+        "race": "グレートメカオー/サイバー・ウイルス/ミステリー・トーテム",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g172Death": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Choose",
+              "g184Modes": true,
+              "modes": [
+                {
+                  "label": "相手のクリーチャーを2体までタップ",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "owner": "opponent",
+                      "origin": "battle",
+                      "n": 2,
+                      "optional": true,
+                      "g173Targets": true,
+                      "g193Select": true,
+                      "g193Tap": true,
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "相手のクリーチャーを2体まで持ち主の手札へ",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "owner": "opponent",
+                      "origin": "battle",
+                      "n": 2,
+                      "optional": true,
+                      "g173Targets": true,
+                      "g193Select": true,
+                      "to": "hand",
+                      "toOwnerHand": true,
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "山札からコスト3以下のクリーチャーを2体まで手札へ",
+                  "defs": [
+                    {
+                      "op": "Look",
+                      "n": "all",
+                      "g201Search": true,
+                      "g841DeckPeek": true,
+                      "rest": "shuffle",
+                      "stages": [
+                        {
+                          "n": 2,
+                          "to": "hand",
+                          "optional": true,
+                          "filter": {
+                            "creature": true,
+                            "max": 3
+                          },
+                          "reveal": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm13-004": {
+    "phase": 2113,
+    "faces": [
+      {
+        "name": "霊樹海嶺ガウルザガンタ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nシンパシー:ゲル・フィッシュおよびスノーフェアリー(このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のゲル・フィッシュまたはスノーフェアリー１体につき１少なくなる。ただしコストは２より少なくならない)\n進化クリーチャーがバトルゾーンに出た時、バトルゾーンにある進化クリーチャーをすべてタップする。",
+        "race": "リヴァイアサン/ミステリー・トーテム",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "amount": 1,
+        "minimum": 2,
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "ゲル・フィッシュ",
+            "スノーフェアリー"
+          ]
+        }
+      },
+      "g314OtherEntry": {
+        "who": "both",
+        "filter": {
+          "creature": true,
+          "evolution": true
+        },
+        "defs": [
+          {
+            "op": "TapAll",
+            "both": true,
+            "g218Tap": true,
+            "filter": {
+              "evolution": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmrp21-001": {
+    "phase": 2113,
+    "faces": [
+      {
+        "name": "僥倖！キンキラ・シャン・メリー",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ブロッカー ブロッカー\nW・ブレイカー\n自分のタマシードがあれば、このクリーチャーは離れず、自分のターンの終わりにアンタップする。\nこのクリーチャーが出た時、自分の光のクリーチャー１体または光のタマシード１枚につき、タマシードまたは呪文を１枚、自分の墓地から手札に戻す。",
+        "race": "シャイニング・コマンド・ドラゴン/ハンター",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g619Stay": {
+        "g295Tamaseed": true
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g295Tamaseed": true
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ],
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountOwn538",
+          "g262Elements": true,
+          "filter": {
+            "color": "光",
+            "any": [
+              {
+                "creature": true
+              },
+              {
+                "g295Tamaseed": true
+              }
+            ]
+          },
+          "mode": "select",
+          "def": {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "filter": {
+              "any": [
+                {
+                  "g295Tamaseed": true
+                },
+                {
+                  "spell": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
   }
 }

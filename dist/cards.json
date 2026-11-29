@@ -345501,20 +345501,273 @@
       "discardDeploy": true,
       "supportBatch": "phase-2112",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd13-003",
+      "name": "裂竜の鉄槌 ヨルムンガルド",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 6000,
+      "race": "アウトレイジMAX",
+      "text": "このクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の、エグザイルではないクリーチャーを２体選び、マナゾーンに置く。その後、相手はバトルゾーンにある自身の、エグザイルではないクリーチャーを２体選び、マナゾーンに置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd13-003",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "to": "mana",
+          "n": 2,
+          "filter": {
+            "creature": true,
+            "g1979NonExile": true
+          },
+          "after": [
+            {
+              "op": "OpponentSelect",
+              "to": "mana",
+              "n": 2,
+              "filter": {
+                "g1979NonExile": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2113",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26-033",
+      "name": "霊菌樹ニョキタリス",
+      "civ": "光/水/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5500,
+      "race": "グレートメカオー/サイバー・ウイルス/ミステリー・トーテム",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーが破壊された時、次のうちのいずれかを行ってもよい。バトルゾーンにある相手のクリーチャーを２体まで選んでタップする。 または、バトルゾーンにある相手のクリーチャーを２体まで選んで持ち主の手札に戻す。または、自分の山札からコストが３以下のクリーチャーを２体まで選んで相手に見せてから手札に加え、その後山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26-033",
+      "limit": 4,
+      "g172Death": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Choose",
+              "g184Modes": true,
+              "modes": [
+                {
+                  "label": "相手のクリーチャーを2体までタップ",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "owner": "opponent",
+                      "origin": "battle",
+                      "n": 2,
+                      "optional": true,
+                      "g173Targets": true,
+                      "g193Select": true,
+                      "g193Tap": true,
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "相手のクリーチャーを2体まで持ち主の手札へ",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "owner": "opponent",
+                      "origin": "battle",
+                      "n": 2,
+                      "optional": true,
+                      "g173Targets": true,
+                      "g193Select": true,
+                      "to": "hand",
+                      "toOwnerHand": true,
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "山札からコスト3以下のクリーチャーを2体まで手札へ",
+                  "defs": [
+                    {
+                      "op": "Look",
+                      "n": "all",
+                      "g201Search": true,
+                      "g841DeckPeek": true,
+                      "rest": "shuffle",
+                      "stages": [
+                        {
+                          "n": 2,
+                          "to": "hand",
+                          "optional": true,
+                          "filter": {
+                            "creature": true,
+                            "max": 3
+                          },
+                          "reveal": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2113",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm13-004",
+      "name": "霊樹海嶺ガウルザガンタ",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "リヴァイアサン/ミステリー・トーテム",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nシンパシー:ゲル・フィッシュおよびスノーフェアリー(このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のゲル・フィッシュまたはスノーフェアリー１体につき１少なくなる。ただしコストは２より少なくならない)\n進化クリーチャーがバトルゾーンに出た時、バトルゾーンにある進化クリーチャーをすべてタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm13-004",
+      "limit": 4,
+      "g211Sympathy": {
+        "amount": 1,
+        "minimum": 2,
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "ゲル・フィッシュ",
+            "スノーフェアリー"
+          ]
+        }
+      },
+      "g314OtherEntry": {
+        "who": "both",
+        "filter": {
+          "creature": true,
+          "evolution": true
+        },
+        "defs": [
+          {
+            "op": "TapAll",
+            "both": true,
+            "g218Tap": true,
+            "filter": {
+              "evolution": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2113",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-001",
+      "name": "僥倖！キンキラ・シャン・メリー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "シャイニング・コマンド・ドラゴン/ハンター",
+      "text": "ブロッカー ブロッカー\nW・ブレイカー\n自分のタマシードがあれば、このクリーチャーは離れず、自分のターンの終わりにアンタップする。\nこのクリーチャーが出た時、自分の光のクリーチャー１体または光のタマシード１枚につき、タマシードまたは呪文を１枚、自分の墓地から手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-001",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g619Stay": {
+        "g295Tamaseed": true
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g295Tamaseed": true
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ],
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountOwn538",
+          "g262Elements": true,
+          "filter": {
+            "color": "光",
+            "any": [
+              {
+                "creature": true
+              },
+              {
+                "g295Tamaseed": true
+              }
+            ]
+          },
+          "mode": "select",
+          "def": {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "filter": {
+              "any": [
+                {
+                  "g295Tamaseed": true
+                },
+                {
+                  "spell": true
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "supportBatch": "phase-2113",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2112,
-    "checkedAt": "2026-11-29T20:06:42.496Z",
-    "baseCount": 10530,
+    "phase": 2113,
+    "checkedAt": "2026-11-29T20:13:36.923Z",
+    "baseCount": 10534,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10534,
+    "totalCount": 10538,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39073/",
-      "https://dm.takaratomy.co.jp/rule/qa/40836/",
-      "https://dm.takaratomy.co.jp/rule/qa/45217/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36969/",
+      "https://dm.takaratomy.co.jp/rule/qa/41181/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -379890,6 +380143,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/31889/",
           "https://dm.takaratomy.co.jp/rule/qa/40181/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2112,
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "baseCount": 10530,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10534,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39073/",
+          "https://dm.takaratomy.co.jp/rule/qa/40836/",
+          "https://dm.takaratomy.co.jp/rule/qa/45217/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
