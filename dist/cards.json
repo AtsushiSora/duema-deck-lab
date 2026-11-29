@@ -344308,15 +344308,135 @@
       ],
       "supportBatch": "phase-2100",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-005",
+      "name": "光喜神官 ジョナス",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 6000,
+      "race": "メカ・ブレインジャッカー/超化獣",
+      "text": "W・ブレイカー\nエスケープ\nこのクリーチャーが出た時、相手のアンタップしているクリーチャーを１体選び、破壊する。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nW・ブレイカー\nエスケープ\nこのクリーチャーが出た時、相手のアンタップしているクリーチャーを１体選び、破壊する。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nこのクリーチャーが攻撃する時、コスト３以下のクリーチャーを最大１体ずつ、自分の手札と墓地から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-005",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "untapped": true
+          }
+        }
+      ],
+      "hyperTap": true,
+      "hyper": {
+        "power": 9000,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "zones": [
+              "hand",
+              "grave"
+            ],
+            "n": 2,
+            "optional": true,
+            "deploy": true,
+            "g2007OriginSlots": true,
+            "g1991FutureEvolution": true,
+            "filter": {
+              "creature": true,
+              "max": 3
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2101",
+      "supportKind": "effect",
+      "escape": true
+    },
+    {
+      "id": "dm26ex3-050",
+      "name": "江戸素・Q・真理＜計算通り！＞",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "クリスタル・コマンド・ドラゴン",
+      "text": "ブロッカー ブロッカー\nこのクリーチャーが出た時または攻撃する時、カードを２枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\nブロッカー ブロッカー\nこのクリーチャーが出た時または攻撃する時、カードを２枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー\n自分のドラゴンは、呪文によって相手に選ばれない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-050",
+      "limit": 4,
+      "blocker": true,
+      "zRush": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "hyper": {
+        "power": 9000,
+        "breaker": 2,
+        "g208Auras": [
+          {
+            "filter": {
+              "race": "ドラゴン"
+            },
+            "grants": {
+              "spellUntargetable": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2101",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2100,
-    "checkedAt": "2026-11-29T18:11:59.918Z",
-    "baseCount": 10502,
-    "newEffectCards": 3,
+    "phase": 2101,
+    "checkedAt": "2026-11-29T18:24:32.653Z",
+    "baseCount": 10505,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10505,
+    "totalCount": 10507,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -378498,6 +378618,20 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 10502,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2100,
+        "checkedAt": "2026-11-29T18:11:59.918Z",
+        "baseCount": 10502,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10505,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
