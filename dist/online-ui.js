@@ -89,7 +89,7 @@ function onlineManaPaymentHTML(payment,actions,revision,disabled,context,art,vis
   ${payment.source?`<p>${esc(payment.source)}</p>`:''}
   <div role="status"><strong>選択 ${payment.amount} / 必要 ${payment.cost}マナ</strong>
   ${payment.colors.length?`<p class="small">必要な文明 ${payment.colors.map(c=>`${c.paid?'✓':'○'} ${esc(c.name)}`).join('　')}</p>`:''}</div>
-  <div class="online-actions">${cards}</div>
+  <div class="online-actions">${cards}</div>${actions.filter(a=>a.kind==='manaValue2020').map(a=>button('online-pay-mana',esc(a.label),disabled,attributes(a))).join('')}
   <div class="row wrap gap12">${button('online-pay-mana','このマナで使う',disabled||!confirm,attributes(confirm),true)}
   ${cancel?button('online-pay-mana','キャンセル',disabled,attributes(cancel)):''}</div>
  </section>`;

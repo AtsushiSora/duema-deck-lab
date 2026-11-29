@@ -17,7 +17,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.183';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.21';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.543';
+export const ENGINE_VERSION='0.602.544';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -3483,11 +3483,11 @@ export function manaPayment(mana,c){
  const zoneBit=c.requireZoneMana?1<<colors.length:0,goal=((1<<colors.length)-1)|zoneBit;
  if(zoneBit&&(!pool.some(x=>!x.paymentBird)||cost===0&&!colors.length))return null;
  const exact=mana.some(x=>x.paymentExact423),max=exact?Math.max(cost,2*colors.length):cost;
- if(pool.reduce((n,x)=>n+(x.paymentValue??manaValue(card(x))),0)<cost)return null;
- if(!zoneBit&&colors.length===1&&pool.every(x=>(x.paymentValue??manaValue(card(x)))===1)){const same=pool.find(x=>paymentColors(x).includes(colors[0]));return same?[same,...pool.filter(x=>x!==same).slice(0,Math.max(0,cost-1))].map(x=>x.uid):null;}
+ if(pool.reduce((n,x)=>n+(x.paymentOptional2020?Math.max(2,x.paymentBase2020):(x.paymentValue??manaValue(card(x)))),0)<cost)return null;
+ if(!zoneBit&&!pool.some(x=>x.paymentOptional2020)&&colors.length===1&&pool.every(x=>(x.paymentValue??manaValue(card(x)))===1)){const same=pool.find(x=>paymentColors(x).includes(colors[0]));return same?[same,...pool.filter(x=>x!==same).slice(0,Math.max(0,cost-1))].map(x=>x.uid):null;}
  let states=new Map([['0:0',{mask:0,amount:0,ids:[]}]]);
  for(const x of pool){const next=new Map(states),value=x.paymentValue??manaValue(card(x)),bits=[0,...colors.flatMap((v,i)=>paymentColors(x).includes(v)?[1<<i]:[])];
-  for(const st of states.values())for(const bit of bits){const amount=exact?st.amount+value:Math.min(cost,st.amount+value);if(amount>max)continue;const mask=st.mask|bit|(!x.paymentBird&&(value>0||bit)?zoneBit:0),key=mask+':'+amount,ids=[...st.ids,x.uid],old=next.get(key);if(!old||ids.length<old.ids.length)next.set(key,{mask,amount,ids});}
+  for(const st of states.values())for(const bit of bits)for(const paidValue of x.paymentOptional2020?[value,x.paymentBase2020===value?2:x.paymentBase2020]:[value]){const amount=exact?st.amount+paidValue:Math.min(cost,st.amount+paidValue);if(amount>max)continue;const mask=st.mask|bit|(!x.paymentBird&&(value>0||bit)?zoneBit:0),key=mask+':'+amount,ids=[...st.ids,x.uid],old=next.get(key);if(!old||ids.length<old.ids.length)next.set(key,{mask,amount,ids});}
   states=next;
  }
  return states.get(goal+':'+cost)?.ids||(exact&&cost<colors.length?[...states.values()].find(st=>st.mask===goal&&st.amount>cost&&st.ids.length===colors.length)?.ids:null)||null;
@@ -3609,6 +3609,7 @@ export function manaColors(c,s=null,p=null,forPower=false){
 }
 export function paymentPool(s,p,exclude=[],c=null){
  const fairy=extra.six.manaValue1282(s,p);
+ const optionalMana=s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)).map(x=>effectiveCard(x,s).g2020OptionalMana).filter(Boolean);
  const origin=!fairy&&(c?.type==='creature'&&c.g423OriginMana||c?.type==='spell'&&c.g826OriginSpellMana);
  const joe=joeOrder1363(s);
  const crystal=c?.g434CrystalSoul,all=s.players[p].battle.some(x=>
@@ -3629,9 +3630,11 @@ export function paymentPool(s,p,exclude=[],c=null){
   const anyColor=all||summonColors||x.faceDown&&crystalManaColors1822(s,p,joe)||twins&&c.spellFace||jokerPayment||!x.faceDown&&raceManaColors(s,p,c);
   const colors=x.faceDown||anyColor?null:joe===null?natureManaColors1261(s,p,c):[];
   const changedColors=colors&&(joe!==null||colors.length>manaCivilizations(c).length);
-  return zero||fairy||origin||crystal||anyColor||changedColors?{...x,
+  const base=boost?crystal:double?2:value,optional=!c.forbiddenCore&&!c.startCard&&!c.ritual&&!c.psychic&&!c.dragheart&&optionalMana.some(mode=>mode==='all'||!manaColors(c,s,p).length)&&base!==2;
+  return zero||fairy||origin||crystal||anyColor||changedColors||optional?{...x,
    ...(changedColors?{paymentColors:colors}:{}),
-   ...(zero||fairy||double||boost?{paymentValue:boost?crystal:double?2:value}:{}),
+   ...(zero||fairy||double||boost||optional?{paymentValue:optional?Math.max(2,base):base}:{}),
+   ...(optional?{paymentOptional2020:true,paymentBase2020:base}:{}),
    ...(fairy?{paymentFairy1282:true}:{}),
    ...(origin?{paymentExact423:true}:{}),...(crystal?{paymentCrystal434:true}:{}),
    ...(anyColor?{paymentAllColors:true}:{})
@@ -3719,17 +3722,28 @@ export function manaSelectionStatus(d){
    selected.every(x=>!x.tapped)&&amountValid&&masks.has(goal)};
  // A needed two-mana card may overpay by one (Q&A 44611 and 42509),
  // but an extra card that can be removed without losing payment is not.
- if(status.valid&&d.pool.some(x=>x.paymentCrystal434||x.paymentFairy1282)){
-  const pool=d.pool.map(x=>({...x,paymentCrystal434:false,paymentFairy1282:false}));
+ if(status.valid&&d.pool.some(x=>x.paymentCrystal434||x.paymentFairy1282||x.paymentOptional2020)){
+  const pool=d.pool.map(x=>({...x,paymentCrystal434:false,paymentFairy1282:false,paymentOptional2020:false}));
   status.valid=!selected.some(x=>manaSelectionStatus({...d,pool,selected:d.selected.filter(uid=>uid!==x.uid)}).valid);
  }
  return status;
+}
+// Optional mana-number effects apply to the tap being paid, never to the stored card.
+function optionalManaPlan2020(d,ids){
+ let states=new Map([[0,{}]]);
+ for(const x of d.pool.filter(x=>ids.includes(x.uid))){const next=new Map();for(const [amount,values]of states)for(const value of x.paymentOptional2020?[2,x.paymentBase2020]:[x.paymentValue??manaValue(card(x))]){const n=amount+value;if(!next.has(n))next.set(n,{...values,...(x.paymentOptional2020?{[x.uid]:value}:{})});}states=next;}
+ for(const values of states.values()){const pool=d.pool.map(x=>values[x.uid]===undefined?x:{...x,paymentValue:values[x.uid]});if(manaSelectionStatus({...d,pool,selected:ids}).valid)return values;}return null;
 }
 function paymentIds(s,p,c,exclude=[],fixed=false){
  c=paymentCard297(s,p,c);if(!fixed&&freeSpell(s,p,c)&&!c.g40PayNormally)return [];
  const pool=paymentPool(s,p,exclude,c),cost=fixed?costValue(c):summonCost(s,p,c),request={cost,colors:c.g568PaymentColors??civilizations(c),pool:pool.map(x=>({...x})),...(needsZoneMana1359(s,p,c)?{requireZoneMana:true}:{}),selected:[],source:c.id||null,use:{name:c.name||null,type:c.type||null,origin:c.summonOrigin||null,baseUids:Array.isArray(c.g27BaseUid)?[...c.g27BaseUid]:c.g27BaseUid?[c.g27BaseUid]:[]}};
  const automatic=manaPayment(pool,{...c,cost,requireZoneMana:request.requireZoneMana});if(!automatic)return null;
- if(manaTransaction?.manualMana&&p===manaTransaction.player&&automatic.length){const t=manaTransaction,selected=t.payments[t.paymentIndex++];if(!selected)throw new ManaSelectionRequired(request);if(!manaSelectionStatus({...request,selected}).valid)throw Error('選んだマナでは支払えません');return selected;}
+ if(manaTransaction?.manualMana&&p===manaTransaction.player&&automatic.length){
+  const t=manaTransaction,entry=t.payments[t.paymentIndex++];if(!entry)throw new ManaSelectionRequired(request);
+  const selected=Array.isArray(entry)?entry:entry.ids,values=Array.isArray(entry)?[]:entry.values2020||[];
+  for(const [uid,value]of values){const row=request.pool.find(x=>x.uid===uid);if(!row?.paymentOptional2020||![2,row.paymentBase2020].includes(value))throw Error('マナの数字を確認できません');row.paymentValue=value;}
+  if(!manaSelectionStatus({...request,selected}).valid)throw Error('選んだマナでは支払えません');return selected;
+ }
  return automatic;
 }
 function tapPayment(s,p,ids){let real=false;for(const x of s.players[p].mana)if(ids.includes(x.uid)){x.tapped=true;real=true;}for(const x of s.players[p].battle)if(ids.includes(x.uid))tapCard(s,p,x);return real;}
@@ -6084,6 +6098,7 @@ function legalActionsCore1363(s){
   ])).map((a,id)=>({...a,id,player:p}));
   if(d.type==='manaPayment'){
    out=d.pool.filter(x=>!x.tapped).map(x=>option('selectMana',(d.selected.includes(x.uid)?'選択を解除：':'選ぶ：')+card(x).name,{uid:x.uid,cardId:x.cardId}));
+   out.push(...d.pool.filter(x=>!x.tapped&&x.paymentOptional2020).map(x=>option('manaValue2020',card(x).name+'：'+(x.paymentValue===2?x.paymentBase2020:2)+'マナにする',{uid:x.uid,value:x.paymentValue===2?x.paymentBase2020:2,cardId:x.cardId})));
    if(manaSelectionStatus(d).valid)out.push(option('confirmMana','このマナで使う'));if(d.cancellable)out.push(option('cancelMana','キャンセル'));
    return out.map((a,i)=>({...a,...(a.kind==='play'&&typeof a.manaPermit==='string'?{label:a.label+extra.six.permitLabel450(s,p,a.manaPermit)}:{}),id:i,player:d?.player??p})).filter(a=>!(d?.g1369Resolver!==undefined&&['cancelEvolution','cancelDeploy'].includes(a.kind)));
   }
@@ -6464,8 +6479,9 @@ function stepWithEffect1363(s,action,manualMana){return withEffect(s,s.decision?
  if(s.decision?.type==='manaPayment'){
   const d=s.decision,opts=getLegalActions(s),a=typeof action==='number'?opts[action]:opts.find(x=>JSON.stringify(x)===JSON.stringify(action));if(!a)throw Error('選択できない行動です');
   if(a.kind==='selectMana'){d.selected=d.selected.includes(a.uid)?d.selected.filter(x=>x!==a.uid):[...d.selected,a.uid];return;}
+  if(a.kind==='manaValue2020'){d.pool.find(x=>x.uid===a.uid).paymentValue=a.value;return;}
   if(a.kind==='cancelMana'){s.decision=d.baseDecision;return;}
-  if(a.kind==='confirmMana')return executeManaMove(s,d.action,d.baseDecision,[...d.payments,[...d.selected]],d.randomTape,d.drawChoices||[],d.manualMana??true,d.deckChoices||[]);
+  if(a.kind==='confirmMana')return executeManaMove(s,d.action,d.baseDecision,[...d.payments,d.pool.some(x=>x.paymentOptional2020)?{ids:[...d.selected],values2020:d.pool.filter(x=>x.paymentOptional2020).map(x=>[x.uid,x.paymentValue])}:[...d.selected]],d.randomTape,d.drawChoices||[],d.manualMana??true,d.deckChoices||[]);
  }
  if(!manualMana&&(s.g1365DeckRules||s.players.some(own=>[...own.battle,...own.hand,...own.grave].some(x=>card(x).g1365DeckShuffle))||s.players.some(p=>p.deck.some(x=>card(x).g1335VividDraw))||
   physicalCards(s).some(x=>x.g1357Copies?.length&&effectiveCard(x,s).g2014FirstDrawSearch||card(x)?.g2014FirstDrawSearch||card(x)?.g45Babylonia||card(x)?.g1273FirstDrawReplacement||card(x)?.g1826LastDrawReturn||card(x)?.hyper?.g1929DoubleDraw)))
@@ -8433,7 +8449,10 @@ export function chooseAI(s){
   // Hidden shield identities are not available to the chooser; retain only the public EX Life preference.
   return getLegalActions(s).reduce((best,a)=>!best||(a.score||0)>(best.score||0)?a:best,null);
  }
- if(s.decision?.type==='manaPayment'){const d=s.decision,actions=getLegalActions(s),target=manaPayment(d.pool,{cost:d.cost,civilizations:d.colors,requireZoneMana:d.requireZoneMana})||[],remove=d.selected.find(uid=>!target.includes(uid)),add=target.find(uid=>!d.selected.includes(uid));return actions.find(a=>a.kind==='selectMana'&&a.uid===(remove||add))||actions.find(a=>a.kind==='confirmMana')||actions[0];}
+ if(s.decision?.type==='manaPayment'){const d=s.decision,actions=getLegalActions(s),target=manaPayment(d.pool,{cost:d.cost,civilizations:d.colors,requireZoneMana:d.requireZoneMana})||[],remove=d.selected.find(uid=>!target.includes(uid)),add=target.find(uid=>!d.selected.includes(uid));if(manaSelectionStatus(d).valid)return actions.find(a=>a.kind==='confirmMana');
+  if(remove||add)return actions.find(a=>a.kind==='selectMana'&&a.uid===(remove||add));
+  const plan=optionalManaPlan2020(d,target),change=plan&&d.pool.find(x=>plan[x.uid]!==undefined&&plan[x.uid]!==x.paymentValue);
+  return change?actions.find(a=>a.kind==='manaValue2020'&&a.uid===change.uid):actions.find(a=>a.kind==='confirmMana')||actions[0];}
  return s.g1363JoePlayed?withCivilizationContext1363(s,()=>strategicAI.choose(s)):strategicAI.choose(s);
 }
 export function runGame(decks,options={}){const s=createGame(decks,options);while(!gameFinished(s)&&s.actions<2500&&s.turn<160){const a=chooseAI(s);if(!a)break;step(s,a);}return s;}
