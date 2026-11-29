@@ -7967,6 +7967,38 @@ export function createSixPhotoRules(api){
   choice(s,t,'コスト'+group.cost+'のクリーチャーを1体選ぶ（各コスト1体ずつすべて出す）',rows.map(ref=>opt(card(ref.cardId).name,ref,20,ref.cardId)));
   break;
  }
+ case'g34_Tornado2116':{
+  const master=t.master,source=master&&own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+  if(master&&(!source||api.handAbilityIgnored(s,source)||!api.canCast(s,t.p,card(source),'hand')||!api.canExecuteUnpaid(s,t.p,card(source))))break;
+  const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&
+   (master?cost(effective(x,s))>=4:!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))));
+  if(rows.length)choice(s,t,master?'マスター必殺トルネードで戻すコスト4以上のジョーカーズを選ぶ':'Jトルネードで戻すジョーカーズを選ぶ（'+((t.done||0)+1)+'/2）',[
+   ...rows.map(x=>opt(card(x).name,x.uid,cost(effective(x,s)),x.cardId)),skip()]);
+  else if(!master&&t.done)put(s,{...t,op:'g34_SmanSpells2116',chosen:[]});
+  break;
+ }
+ case'g34_TornadoPaid2116':{
+  // The returned GR card goes back to GR by rule before this continuation.
+  const paid=s.players[t.returned.owner].hand.some(x=>x.uid===t.returned.uid)||s.players[t.returned.owner].gr.some(x=>x.uid===t.returned.uid);
+  if(t.master){if(paid)put(s,{...t,op:'g34_SmanCast2116',ref:{uid:t.uid,serial:t.serial,face:0}});break;}
+  const done=(t.done||0)+(paid?1:0),attempts=(t.attempts||0)+1;
+  if(attempts<t.limit)put(s,{...t,op:'g34_Tornado2116',done,attempts});
+  else if(done)put(s,{...t,op:'g34_SmanSpells2116',done,chosen:[]});
+  break;
+ }
+ case'g34_SmanSpells2116':{
+  const chosen=t.chosen||[],rows=own.hand.flatMap(x=>chosen.some(r=>r.uid===x.uid)?[]:faces(card(x)).flatMap((c,face)=>
+   c.type==='spell'&&cost(c)<=6&&api.canCast(s,t.p,c,'hand')&&api.canExecuteUnpaid(s,t.p,c)?[{x,c,face}]:[]));
+  if(chosen.length<t.done&&rows.length)choice(s,t,'唱える呪文を先に選んで公開する（'+(chosen.length+1)+'/'+t.done+'）',[
+   ...rows.map(({x,c,face})=>opt(c.name,{uid:x.uid,serial:x.zoneSerial||0,face},10+cost(c),x.cardId)),skip()]);
+  else start(s,t,chosen.map(ref=>({op:'SmanCast2116',ref})));
+  break;
+ }
+ case'g34_SmanCast2116':{
+  const ref=t.ref,x=own.hand.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial),c=x&&faces(card(x))[ref.face];
+  if(c?.type==='spell'&&api.canCast(s,t.p,c,'hand')&&api.canExecuteUnpaid(s,t.p,c))cast(s,t.p,x.uid,true,null,ref.face,null,'hand',card(t.source).name);
+  break;
+ }
  case'g34_JTornado1975':{
   const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&!(x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0))&&(!t.g2026Four||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))));
   if(rows.length)choice(s,t,'Jトルネードで戻すジョーカーズを選ぶ'+(t.g2026Four?'（'+((t.g2026Done||0)+1)+'/4）':''),[...rows.map(x=>opt(card(x).name,x.uid,cost(effective(x,s)),x.cardId)),...(!t.g2026Four||!t.g2026Done?[skip()]:[])]);
@@ -11600,6 +11632,22 @@ export function createSixPhotoRules(api){
  case'g34_PaidChoice2000':{const y=v&&own[v.origin]?.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);if(y)cast(s,t.p,y.uid,false,null,v.face,null,v.origin,card(t.source).name);break;}
  case'g34_AstiWheel1996':if(v===0||v===1)start(s,{...t,p:v,controller:t.controller??t.p},[{op:'HandCycle460',to:'deck'}]);break;
  case'g34_RevealPair1996':if(v&&s.players[v.p]?.shields.some(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial))put(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'g34_Tornado2116':{
+  if(v===null){if(!t.master&&t.done)put(s,{...t,op:'g34_SmanSpells2116',chosen:[]});break;}
+  const x=creatures(s,t.p).find(x=>x.uid===v&&!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&
+   (t.master?cost(effective(x,s))>=4:!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))));
+  if(!x)break;
+  api.move(s,[{player:t.p,uid:x.uid,to:'hand',toOwnerHand:true,controller:t.p}],{kind:'g1975Tornado',task:{...t,op:'g34_TornadoPaid2116',returned:{owner:x.cardOwner??t.p,uid:x.uid}}});
+  break;
+ }
+ case'g34_SmanSpells2116':
+  if(v===null)start(s,t,(t.chosen||[]).map(ref=>({op:'SmanCast2116',ref})));
+  else{const x=own.hand.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=x&&faces(card(x))[v.face];
+   if(c?.type==='spell'&&cost(c)<=6&&!(t.chosen||[]).some(r=>r.uid===v.uid)){
+    api.log(s,t.p,'reveal',card(t.source).name+'で唱える呪文を公開：'+c.name,{cardId:x.cardId});
+    put(s,{...t,chosen:[...(t.chosen||[]),v]});
+   }}
+  break;
  case'g34_JTornado1975':{
   if(v===null)break;
   const x=creatures(s,t.p).find(x=>x.uid===v&&!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&!(x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0))&&(!t.g2026Four||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))));
@@ -13902,6 +13950,9 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  end(s){if(s.extLimits)s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&s.active===1-l.controller&&s.turn>l.turn));const out=[...collect537(s,'turnEnd',s.active),...collect537(s,'nextOwnEnd',s.active)];
   // Capture the graveyard at the end-step event; a later discard cannot add a trigger (QA44346).
+  for(const p of [0,1])if(p!==s.active)for(const x of s.players[p].hand)
+   if(!x.faceDown&&card(x).g2116MasterTornado&&!api.handAbilityIgnored(s,x))
+    out.push({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Tornado2116',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0,master:true})});
   for(const p of [0,1])if(p!==s.active)for(const x of s.players[p].grave)
    if(!x.faceDown&&card(x).g2115LostMemory&&!api.handAbilityIgnored(s,x))
     out.push({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_LostEnd2115',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})});

@@ -86931,5 +86931,70 @@
         }
       ]
     }
+  },
+  "dmex07-m05": {
+    "phase": 2116,
+    "faces": [
+      {
+        "name": "ジョルネード・グランドライン",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "マスター必殺トルネード：相手のターンの終わりに、自分のコスト４以上のジョーカーズ・クリーチャーを１体、手札に戻してもよい。そうしたら、この呪文をコストを支払わずに唱える。\n相手のクリーチャーを１体選び、持ち主の手札に戻す。\nGR召喚する。",
+        "race": "ジョーカーズ/ワンダフォース",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2116MasterTornado": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "AuraGr1353"
+        }
+      ]
+    }
+  },
+  "dmrp11-004": {
+    "phase": 2116,
+    "faces": [
+      {
+        "name": "名探偵 スマントガワ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが攻撃する時、Jトルネードを最大２回する。そのJトルネード１回につき、自分の手札からコスト６以下の呪文を１枚選んで相手に見せ、コストを支払わずに唱えてもよい。（Jトルネード：自分の他のジョーカーズを１体、手札に戻す）",
+        "race": "ジョーカーズ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Tornado2116",
+          "limit": 2,
+          "done": 0
+        }
+      ]
+    }
   }
 }

@@ -345866,19 +345866,78 @@
       ],
       "supportBatch": "phase-2115",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex07-m05",
+      "name": "ジョルネード・グランドライン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "ジョーカーズ/ワンダフォース",
+      "text": "マスター必殺トルネード：相手のターンの終わりに、自分のコスト４以上のジョーカーズ・クリーチャーを１体、手札に戻してもよい。そうしたら、この呪文をコストを支払わずに唱える。\n相手のクリーチャーを１体選び、持ち主の手札に戻す。\nGR召喚する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex07-m05",
+      "limit": 4,
+      "g2116MasterTornado": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "AuraGr1353"
+        }
+      ],
+      "supportBatch": "phase-2116",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp11-004",
+      "name": "名探偵 スマントガワ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ジョーカーズ",
+      "text": "W・ブレイカー\nこのクリーチャーが攻撃する時、Jトルネードを最大２回する。そのJトルネード１回につき、自分の手札からコスト６以下の呪文を１枚選んで相手に見せ、コストを支払わずに唱えてもよい。（Jトルネード：自分の他のジョーカーズを１体、手札に戻す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp11-004",
+      "limit": 4,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Tornado2116",
+          "limit": 2,
+          "done": 0
+        }
+      ],
+      "supportBatch": "phase-2116",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2115,
-    "checkedAt": "2026-11-29T20:29:04.100Z",
-    "baseCount": 10540,
+    "phase": 2116,
+    "checkedAt": "2026-11-29T20:38:20.993Z",
+    "baseCount": 10542,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10542,
+    "totalCount": 10544,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44379/",
-      "https://dm.takaratomy.co.jp/rule/qa/44346/"
+      "https://dm.takaratomy.co.jp/rule/qa/39340/",
+      "https://dm.takaratomy.co.jp/rule/qa/38568/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -380301,6 +380360,22 @@
         "totalCount": 10540,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2115,
+        "checkedAt": "2026-11-29T20:29:04.100Z",
+        "baseCount": 10540,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10542,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44379/",
+          "https://dm.takaratomy.co.jp/rule/qa/44346/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
