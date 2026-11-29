@@ -4,11 +4,11 @@ import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablishe
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.5';
-import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.30';
+import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.31';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.1';
 import {policyLook,policyTake} from './champion-zone-policy.js';
 import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.119.0';
-import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.9';
+import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.10';
 import {afterEntry} from './entry-followup.js?v=0.722.3';
 import {hasKnightMagic} from './utility-knight-rules.js?v=0.124.0';
 // Six photographed deck lists: serializable effects, physical cards and explicit choices.
@@ -4324,6 +4324,11 @@ export function createSixPhotoRules(api){
   if(n)start(s,t,[{op:'ShieldTop',n,g779Simultaneous:true}]);
   break;
  }
+ case'g34_StardomLure2085':{
+  const host=sourceHost474(s,t)?.x;if(host&&!host.sealed&&api.isCreature(s,host))
+   (s.extLimits??=[]).push({kind:'g2085StardomLure',player:1-t.p,target:key(host),refs:creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown).flatMap(x=>api.allLayers(x).map(key)),expires:'start',who:t.p});
+  break;
+ }
  case'g34_MomokingLure2012':
   (s.extLimits??=[]).push({kind:'g2012MomokingLure',player:1-t.p,refs:creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown).flatMap(x=>api.allLayers(x).map(key)),expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});
   break;
@@ -7388,7 +7393,7 @@ export function createSixPhotoRules(api){
   const to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');
   clear(y,to);api.addZone(s,t.p,to,y);const serial=y.zoneSerial||0;
   if(!api.deckWasShuffled1365(s,y)&&own[to]?.some(x=>x.uid===y.uid)&&matches(s,t.p,y,t.filter))
-   start(s,t,[{op:'Select',origin:to,n:1,deploy:true,optional:true,filter:{...t.filter,exactUid:y.uid,g1928ZoneSerial:serial}}]);
+   start(s,t,[{op:'Select',origin:to,n:1,...(t.g2085ToHand?{to:'hand'}:{deploy:true}),optional:true,filter:{...t.filter,exactUid:y.uid,g1928ZoneSerial:serial}}]);
   api.deckCheck(s,t.p);break;
  }
  case'g34_RampMatch516':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}const dest=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');clear(y,dest);if(dest==='mana')y.tapped=true;api.addZone(s,t.p,dest,y);const matched=!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter);api.deckCheck(s,t.p);if(s.winner===null)start(s,t,[...(matched?(t.g1864ReturnSpellOnHit?[{op:'SpellFinish416',uid:t.uid,to:'hand'}]:[{op:'Ramp',n:1,tapped:true}]):t.elseDraw?[{op:'Draw',n:1}]:[]),...(t.after||[])]);break;}

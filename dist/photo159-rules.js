@@ -1,6 +1,6 @@
 import{createPhoto159ResourceRules}from'./photo159-resource-rules.js?v=0.722.4';
 import{createPhoto159ShieldRules}from'./photo159-shield-rules.js?v=0.722.3';
-import{createPhoto159CombatRules}from'./photo159-combat-rules.js?v=0.722.9';
+import{createPhoto159CombatRules}from'./photo159-combat-rules.js?v=0.722.10';
 import{createPhoto159DispectorRules}from'./photo159-dispector-rules.js?v=0.227.1';
 // Keep the photographed-card families independent while using normal engine hooks.
 export function createPhoto159Rules(api){

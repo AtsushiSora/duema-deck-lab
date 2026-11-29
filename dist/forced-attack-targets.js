@@ -15,7 +15,12 @@ export function forceAttackTargets(s,p,actions,api){
  const momoking=(s.extLimits||[]).filter(l=>l.kind==='g2012MomokingLure'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}));
  const momokingTargets=new Set(momoking.length?s.players[1-p].battle.filter(x=>!x.sealed).filter(x=>{const c=api.effective(x,s),spell=c.spellFace?.name,name=String(c.name||'');return (spell&&name.endsWith(spell)?name.slice(0,-spell.length):name).includes('モモキング');}).map(x=>x.uid):[]);
  const affected=new Set(s.players[p].battle.filter(x=>momoking.some(l=>api.layers(x).some(y=>l.refs.includes(y.uid+'@'+(y.incarnation||0))))).map(x=>x.uid));
- const isTarget=a=>targets.has(a.target)||affected.has(a.uid)&&momokingTargets.has(a.target);
+ const stardom=(s.extLimits||[]).filter(l=>l.kind==='g2085StardomLure'&&l.player===p);
+ const stardomTarget=a=>stardom.some(l=>{
+  const attacker=s.players[p].battle.find(x=>x.uid===a.uid),target=s.players[1-p].battle.find(x=>x.uid===a.target);
+  return attacker&&target&&api.layers(attacker).some(x=>l.refs.includes(x.uid+'@'+(x.incarnation||0)))&&api.layers(target).some(x=>l.target===x.uid+'@'+(x.incarnation||0));
+ });
+ const isTarget=a=>targets.has(a.target)||affected.has(a.uid)&&momokingTargets.has(a.target)||stardomTarget(a);
  const attackers=new Set(actions.filter(a=>a.kind==='attack'&&isTarget(a)).map(a=>a.uid));
  const requiredAttackers=new Set(actions.filter(a=>a.kind==='attack'&&requiredTargets.has(a.target)).map(a=>a.uid));
  const creatureAttackers=new Set(actions.filter(a=>a.kind==='attack'&&creatureOnlyTargets.has(a.target)).map(a=>a.uid));
