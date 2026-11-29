@@ -338009,18 +338009,120 @@
       ],
       "supportBatch": "phase-2024",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp22-006",
+      "name": "カンゼン邪器 ＜不明.鬼＞",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "デモニオ/鬼レクスターズ",
+      "text": "スター進化：レクスターズまたは自然のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー\n相手のクリーチャーが出た時、そのクリーチャーのコスト以下の、クリーチャー１体またはタマシードを１枚、自分のマナゾーンから出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-006",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g314OtherEntry": {
+        "who": "opponent",
+        "g2025Kanzen": true
+      },
+      "supportBatch": "phase-2025",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-032",
+      "name": "シャッフの海幻",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 3,
+      "power": 0,
+      "race": "マジック・コマンド/レクスターズ",
+      "text": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、相手のクリーチャーを１体選び、持ち主の手札に戻す。それが多色クリーチャーなら、次の自分のターンのはじめまで、相手は戻したクリーチャーと同じ名前のクリーチャーを出せない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-032",
+      "limit": 4,
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "g2025Shuff": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2025",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx07-s02",
+      "name": "ガロウズ・極楽・カイザー",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "レインボー・コマンド・ドラゴン/エイリアン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n自分のターン中、水または火の呪文を自分の手札から唱えた時、自分の山札を見る。その呪文と同じ名前の呪文を１枚選び、山札をシャッフルしてから、コストを支払わずに唱えてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx07-s02",
+      "limit": 4,
+      "breaker": 2,
+      "g204SpellWatch": {
+        "who": "self",
+        "ownTurn": true,
+        "origin": "hand",
+        "colorsAny": [
+          "水",
+          "火"
+        ],
+        "defs": [
+          {
+            "op": "SearchCast1641",
+            "kind": "spell",
+            "g2025SameSpell": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2025",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2024,
-    "checkedAt": "2026-11-29T01:41:10.984Z",
-    "baseCount": 10336,
-    "newEffectCards": 2,
+    "phase": 2025,
+    "checkedAt": "2026-11-29T01:49:24.198Z",
+    "baseCount": 10338,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10338,
+    "totalCount": 10341,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39431/"
+      "https://dm.takaratomy.co.jp/rule/qa/41161/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36500/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -370978,6 +371080,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/46137/",
           "https://dm.takaratomy.co.jp/rule/qa/46138/",
           "https://dm.takaratomy.co.jp/rule/qa/46139/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2024,
+        "checkedAt": "2026-11-29T01:41:10.984Z",
+        "baseCount": 10336,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10338,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39431/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
