@@ -339772,19 +339772,146 @@
       ],
       "supportBatch": "phase-2052",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd14-008",
+      "name": "精霊聖邪ライジング・サン",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "ゴッド・ノヴァ OMG/エンジェル・コマンド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n自分の手札に加える、種族がゴッド・ノヴァ OMGのシールドカードはすべて、「S・トリガー」を得る。\nW・ブレイカー\n左G・リンク\nこのクリーチャーがリンクしている間、このクリーチャーはシールドをさらに１枚ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd14-008",
+      "limit": 4,
+      "breaker": 2,
+      "g31God": "left",
+      "g1875LinkedExtra": 1,
+      "g1557ShieldTrigger": {
+        "race": "ゴッド・ノヴァ OMG"
+      },
+      "supportBatch": "phase-2053",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr12-010",
+      "name": "邪帝右神 ブロック・パーティー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9000,
+      "race": "ゴッド・ノヴァ OMG/エンジェル・コマンド",
+      "text": "このクリーチャーをバトルゾーンに出した時、このクリーチャーは自分のシールドを１枚ブレイクする。\nW・ブレイカー\n右G・リンク（このクリーチャーをバトルゾーンに出す時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、その中の１枚を選ぶ）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr12-010",
+      "limit": 4,
+      "breaker": 2,
+      "g31God": "right",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "g747CreatureBreak": true
+        }
+      ],
+      "supportBatch": "phase-2053",
+      "supportKind": "effect",
+      "effect": "sixPhoto"
+    },
+    {
+      "id": "promoy12-023",
+      "name": "真滅右神ブラー",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "ゴッド・ノヴァ/ドラゴン・ゾンビ",
+      "text": "このクリーチャーがバトルで勝った時、相手は自身の手札を１枚選んで捨てる。自分はカードを１枚引いてもよい。\nW・ブレイカー\n右G・リンク（このクリーチャーをバトルゾーンに出す時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、その中の１枚を選ぶ）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy12-023",
+      "limit": 4,
+      "breaker": 2,
+      "g31God": "right",
+      "g189BattleWin": [
+        {
+          "op": "Discard",
+          "n": 1
+        },
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2053",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex17-075",
+      "name": "極限左神クロス・ジャスティス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ゴッド・ノヴァ OMG/エンジェル・コマンド",
+      "text": "このクリーチャーが出た時、自分の山札の上から３枚を表向きにしてもよい。そうしたら、その中から呪文を１枚手札に加え、残りを墓地に置く。\n左G・リンク（このクリーチャーが出る時、「中央G・リンク」または「右G・リンク」を持つゴッドの左側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。離れる時は、その中の１枚を選ぶ）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-075",
+      "limit": 4,
+      "g31God": "left",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "g359RevealAll": true,
+          "defs": [
+            {
+              "op": "Look",
+              "g255Search": true,
+              "n": 3,
+              "public": true,
+              "stages": [
+                {
+                  "n": 1,
+                  "to": "hand",
+                  "filter": {
+                    "spell": true
+                  },
+                  "reveal": true
+                }
+              ],
+              "rest": "grave"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2053",
+      "supportKind": "effect",
+      "effect": "sixPhoto"
     }
   ],
   "supportExpansion": {
-    "phase": 2052,
-    "checkedAt": "2026-11-29T06:25:00.601Z",
-    "baseCount": 10388,
-    "newEffectCards": 3,
+    "phase": 2053,
+    "checkedAt": "2026-11-29T06:29:49.019Z",
+    "baseCount": 10391,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10391,
+    "totalCount": 10395,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36460/",
-      "https://dm.takaratomy.co.jp/rule/qa/31663/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37031/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -373194,6 +373321,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/32439/",
           "https://dm.takaratomy.co.jp/rule/qa/31661/",
           "https://dm.takaratomy.co.jp/rule/qa/31662/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2052,
+        "checkedAt": "2026-11-29T06:25:00.601Z",
+        "baseCount": 10388,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10391,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36460/",
+          "https://dm.takaratomy.co.jp/rule/qa/31663/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

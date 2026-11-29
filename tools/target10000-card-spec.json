@@ -71725,5 +71725,147 @@
         }
       ]
     }
+  },
+  "dmd14-008": {
+    "phase": 2053,
+    "faces": [
+      {
+        "name": "精霊聖邪ライジング・サン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n自分の手札に加える、種族がゴッド・ノヴァ OMGのシールドカードはすべて、「S・トリガー」を得る。\nW・ブレイカー\n左G・リンク\nこのクリーチャーがリンクしている間、このクリーチャーはシールドをさらに１枚ブレイクする。",
+        "race": "ゴッド・ノヴァ OMG/エンジェル・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g31God": "left",
+      "g1875LinkedExtra": 1,
+      "g1557ShieldTrigger": {
+        "race": "ゴッド・ノヴァ OMG"
+      }
+    }
+  },
+  "dmr12-010": {
+    "phase": 2053,
+    "faces": [
+      {
+        "name": "邪帝右神 ブロック・パーティー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、このクリーチャーは自分のシールドを１枚ブレイクする。\nW・ブレイカー\n右G・リンク（このクリーチャーをバトルゾーンに出す時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、その中の１枚を選ぶ）",
+        "race": "ゴッド・ノヴァ OMG/エンジェル・コマンド",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g31God": "right",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "g747CreatureBreak": true
+        }
+      ],
+      "effect": "sixPhoto"
+    }
+  },
+  "promoy12-023": {
+    "phase": 2053,
+    "faces": [
+      {
+        "name": "真滅右神ブラー",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーがバトルで勝った時、相手は自身の手札を１枚選んで捨てる。自分はカードを１枚引いてもよい。\nW・ブレイカー\n右G・リンク（このクリーチャーをバトルゾーンに出す時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、その中の１枚を選ぶ）",
+        "race": "ゴッド・ノヴァ/ドラゴン・ゾンビ",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g31God": "right",
+      "g189BattleWin": [
+        {
+          "op": "Discard",
+          "n": 1
+        },
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dmex17-075": {
+    "phase": 2053,
+    "faces": [
+      {
+        "name": "極限左神クロス・ジャスティス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から３枚を表向きにしてもよい。そうしたら、その中から呪文を１枚手札に加え、残りを墓地に置く。\n左G・リンク（このクリーチャーが出る時、「中央G・リンク」または「右G・リンク」を持つゴッドの左側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。離れる時は、その中の１枚を選ぶ）",
+        "race": "ゴッド・ノヴァ OMG/エンジェル・コマンド",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "left",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "g359RevealAll": true,
+          "defs": [
+            {
+              "op": "Look",
+              "g255Search": true,
+              "n": 3,
+              "public": true,
+              "stages": [
+                {
+                  "n": 1,
+                  "to": "hand",
+                  "filter": {
+                    "spell": true
+                  },
+                  "reveal": true
+                }
+              ],
+              "rest": "grave"
+            }
+          ]
+        }
+      ],
+      "effect": "sixPhoto"
+    }
   }
 }
