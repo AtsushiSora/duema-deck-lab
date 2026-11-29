@@ -7580,6 +7580,29 @@ export function createSixPhotoRules(api){
   api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
   break;
  // These continuations count committed creature destructions, after replacements.
+ case'g34_Baki2105':put(s,{...t,op:'g34_BakiRounds2105',remaining:s.players[1-t.p].shields.length,wins:0});break;
+ case'g34_BakiRounds2105':
+  if(t.remaining>0)api.singleJudge(s,t.p,t.source,t.uid,
+   {...t,remaining:t.remaining-1,wins:t.wins+1},{...t,remaining:t.remaining-1});
+  else if(t.wins)start(s,t,[{op:'Select',zones:['grave','mana','hand'],n:t.wins,deploy:true,
+   filter:{race:'ハンター'},g1991FutureEvolution:true}]);
+  break;
+ case'g34_RepeatJudge2105':
+  api.singleJudge(s,t.p,t.source,t.uid,{...t,op:'g34_RepeatContinue2105',wins:t.wins+1},
+   {...t,op:'g34_RepeatFinish2105'});break;
+ case'g34_RepeatContinue2105':{
+  const need=t.mode==='curry'?Math.min(3,Math.max(0,own.deck.length-1)):
+   own.hand.filter(x=>matches(s,t.p,x,{creature:true,color:'光',blocker:true,nonEvolution:true})).length;
+  choice(s,t,'現在'+t.wins+'勝。ガチンコ・ジャッジを続ける？',[
+   opt('もう一度行う',true,t.wins<need?12:-5),opt('中止して効果を解決する',null,t.wins>=need?20:0)]);break;
+ }
+ case'g34_RepeatFinish2105':
+  if(t.wins){if(t.mode==='curry')put(s,{...t,op:'g34_CurryCount2105'});
+   else start(s,t,[{op:'Select',origin:'hand',n:t.wins,optional:true,deploy:true,noEvolve:true,
+    filter:{creature:true,color:'光',blocker:true,nonEvolution:true}}]);}
+  break;
+ case'g34_CurryCount2105':choice(s,t,'山札からマナに置く枚数を選ぶ（'+t.wins+'枚まで）',
+  Array.from({length:t.wins+1},(_,n)=>opt(n+'枚置く',n,n<own.deck.length?n*8:-1000)));break;
  case'g34_OreoReveal2104':start(s,t,[{op:'Look',n:own.deck.length,public:true,g1603UntilFilter:{creature:true,blocker:true},rest:'shuffle',stages:[{n:1,to:'battle',filter:{creature:true,blocker:true},optional:true}]}]);break;
  case'g34_TripleJudge2104':{
   if(t.remaining>0)api.singleJudge(s,t.p,t.source,t.uid,
@@ -10529,6 +10552,8 @@ export function createSixPhotoRules(api){
  case'g34_LauncherShields1956':
   put(s,{...t,selected:[...t.selected,v]});
   break;
+ case'g34_RepeatContinue2105':put(s,{...t,op:v?'g34_RepeatJudge2105':'g34_RepeatFinish2105'});break;
+ case'g34_CurryCount2105':if(v)start(s,t,[{op:'Ramp',n:v}]);break;
  case'g34_Launcher1955':
   put(s,v?{...t,selected:[...t.selected,v]}:{...t,op:'g34_LauncherFinish1955'});
   break;
