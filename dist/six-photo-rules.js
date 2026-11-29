@@ -7588,19 +7588,34 @@ export function createSixPhotoRules(api){
    filter:{race:'ハンター'},g1991FutureEvolution:true}]);
   break;
  case'g34_RepeatJudge2105':
-  api.singleJudge(s,t.p,t.source,t.uid,{...t,op:'g34_RepeatContinue2105',wins:t.wins+1},
+  api.singleJudge(s,t.p,t.source,t.uid,{...t,op:t.mode==='kaikatsu'?'g34_KaikatsuWin2106':'g34_RepeatContinue2105',wins:t.wins+1},
    {...t,op:'g34_RepeatFinish2105'});break;
  case'g34_RepeatContinue2105':{
-  const need=t.mode==='curry'?Math.min(3,Math.max(0,own.deck.length-1)):
+  const need=t.mode==='kaikatsu'?Math.min(5,Math.max(1,opp.shields.length-2)):
+   t.mode==='viva'?Math.min(5,Math.max(1,...creatures(s,1-t.p).map(y=>Math.ceil(currentPower506(s,y)/4000)))):
+   t.mode==='curry'?Math.min(3,Math.max(0,own.deck.length-1)):
    own.hand.filter(x=>matches(s,t.p,x,{creature:true,color:'光',blocker:true,nonEvolution:true})).length;
   choice(s,t,'現在'+t.wins+'勝。ガチンコ・ジャッジを続ける？',[
    opt('もう一度行う',true,t.wins<need?12:-5),opt('中止して効果を解決する',null,t.wins>=need?20:0)]);break;
  }
  case'g34_RepeatFinish2105':
   if(t.wins){if(t.mode==='curry')put(s,{...t,op:'g34_CurryCount2105'});
-   else start(s,t,[{op:'Select',origin:'hand',n:t.wins,optional:true,deploy:true,noEvolve:true,
+   else if(t.mode==='viva')put(s,{...t,op:'g34_VivaPick2106',remaining:t.wins,selected:[]});
+   else if(t.mode==='tiger')start(s,t,[{op:'Select',origin:'hand',n:t.wins,optional:true,deploy:true,noEvolve:true,
     filter:{creature:true,color:'光',blocker:true,nonEvolution:true}}]);}
   break;
+ case'g34_KaikatsuWin2106':start(s,t,[
+  {op:'SelfBoost313',power:6000,g536Source:true},
+  {op:'SelfExtraBreak444',amount:1,g969FollowControl:true},
+  {op:'OpponentSelect',to:'grave',n:1,filter:{blocker:true}},
+  {op:'RepeatContinue2105',mode:t.mode,wins:t.wins}]);break;
+ case'g34_VivaPick2106':{
+  const options=targetOptions(s,t.p,creatures(s,1-t.p).filter(y=>!y.sealed&&!y.faceDown));
+  if(t.remaining>0&&options.length){choice(s,t,'パワーを－4000する相手のクリーチャーを選ぶ（残り'+t.remaining+'回）',options);break;}
+  const counts=new Map();for(const ref of t.selected){const y=opp.battle.find(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation);if(y)counts.set(y,(counts.get(y)||0)+1);}
+  for(const[y,n]of counts)(y.powerModifiers??=[]).push({amount:-4000*n,expires:'end',who:s.active});
+  break;
+ }
  case'g34_CurryCount2105':choice(s,t,'山札からマナに置く枚数を選ぶ（'+t.wins+'枚まで）',
   Array.from({length:t.wins+1},(_,n)=>opt(n+'枚置く',n,n<own.deck.length?n*8:-1000)));break;
  case'g34_OreoReveal2104':start(s,t,[{op:'Look',n:own.deck.length,public:true,g1603UntilFilter:{creature:true,blocker:true},rest:'shuffle',stages:[{n:1,to:'battle',filter:{creature:true,blocker:true},optional:true}]}]);break;
@@ -10553,6 +10568,7 @@ export function createSixPhotoRules(api){
   put(s,{...t,selected:[...t.selected,v]});
   break;
  case'g34_RepeatContinue2105':put(s,{...t,op:v?'g34_RepeatJudge2105':'g34_RepeatFinish2105'});break;
+ case'g34_VivaPick2106':{const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(y)put(s,{...t,remaining:t.remaining-1,selected:[...t.selected,{uid:y.uid,incarnation:y.incarnation||0}]});break;}
  case'g34_CurryCount2105':if(v)start(s,t,[{op:'Ramp',n:v}]);break;
  case'g34_Launcher1955':
   put(s,v?{...t,selected:[...t.selected,v]}:{...t,op:'g34_LauncherFinish1955'});

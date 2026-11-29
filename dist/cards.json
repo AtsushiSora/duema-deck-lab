@@ -344879,20 +344879,122 @@
       ],
       "supportBatch": "phase-2105",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr05-v02",
+      "name": "鬼無双 カイザー「勝」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "レッド・コマンド・ドラゴン/ハンター/エイリアン",
+      "text": "このクリーチャーが攻撃する時、自分が負けるか中止するまで、相手とガチンコ・ジャッジする。こうして自分が勝つたび、そのターン、このクリーチャーのパワーは+6000され、シールドをさらに１枚ブレイクし、相手は自身の「ブロッカー」を持つクリーチャーを１体選んで破壊する。(ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-v02",
+      "limit": 4,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "RepeatJudge2105",
+          "wins": 0,
+          "mode": "kaikatsu"
+        }
+      ],
+      "supportBatch": "phase-2106",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmd07-002",
+      "name": "超無双 ヤマタヘッド 8th G",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 12000,
+      "race": "レッド・コマンド・ドラゴン/ハンター/エイリアン",
+      "text": "進化-自分のドラゴン１体の上に置く。\nこのクリーチャーが攻撃する時、相手とガチンコ・ジャッジする。自分が勝ったら、バトルゾーンにある相手のパワー12000以下のクリーチャーを１体破壊する。(ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする)\nガチンコ・ジャッジ中、自分の見せるドラゴンすべてのコストを８多くする。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd07-002",
+      "limit": 4,
+      "evolution": {
+        "race": "ドラゴン"
+      },
+      "breaker": 3,
+      "g2106DragonJudgeBonus": 8,
+      "g34Attack": [
+        {
+          "op": "Judge318",
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "maxPower": 12000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2106",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr08-s04",
+      "name": "真実の名 ビバ・ラ・レヴォリューション",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "ドラゴン・ゾンビ/アンノウン",
+      "text": "このクリーチャーをバトルゾーンに出した時、またはこのクリーチャーがバトルゾーンを離れた時、自分が負けるか中止するまで、相手とガチンコ・ジャッジする。その後、こうして自分がガチンコ・ジャッジに勝った数、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-4000される。(パワー０以下のクリーチャーは破壊される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08-s04",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RepeatJudge2105",
+          "wins": 0,
+          "mode": "viva"
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "RepeatJudge2105",
+          "wins": 0,
+          "mode": "viva"
+        }
+      ],
+      "supportBatch": "phase-2106",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2105,
-    "checkedAt": "2026-11-29T19:03:06.264Z",
-    "baseCount": 10515,
+    "phase": 2106,
+    "checkedAt": "2026-11-29T19:17:58.731Z",
+    "baseCount": 10518,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10518,
+    "totalCount": 10521,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43489/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36797/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36798/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36567/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36568/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36569/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36570/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36686/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36785/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36786/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -379153,6 +379255,23 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/36575/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36576/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36718/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2105,
+        "checkedAt": "2026-11-29T19:03:06.264Z",
+        "baseCount": 10515,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10518,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43489/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36797/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36798/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
