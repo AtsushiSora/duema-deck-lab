@@ -8552,6 +8552,8 @@ export function createSixPhotoRules(api){
  case'g34_Baron2027':{
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
+ case'g34_Lagoon2028':choice(s,t,'山札の一番上を下に置くプレイヤーを選ぶ',[opt('自分',t.p,5),opt('相手',1-t.p,8)]);break;
+ case'g34_LagoonMove2028':{const q=t.g2028Player,own=s.players[q];if(s.players[1-q].battle.some(y=>!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&(effective(y,s).qqLock||effective(y,s).g42QX)))break;const top=own.deck.find(x=>!reserved(own).has(x.uid));if(top){zoneMove(s,q,'deck',top.uid,'deck');api.log(s,q,'deckBottom',card(top).name+'を山札の一番下に置いた',{cardId:t.source});}api.deckCheck(s,q);break;}
  case'g34_MindWatch2027':(s.extLimits??=[]).push({kind:'g2027MindWatch',player:t.p,turn:s.turn,source:t.source,spellCost:cost(card(t.source)),expires:'end',who:s.active});break;
  case'g34_MindChoose2027':
   if(s.attack&&!api.spellIgnored(s,{type:'spell',cost:cost(card(t.source)),spellSource:t.source}))start(s,t,[{op:'Target',optional:true,spell:true,g2027DelayedSpell:true,g2027Mind:true,filter:{creature:true,blocker:true,untapped:true}}]);
@@ -10276,6 +10278,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_Lagoon2028':start(s,t,[{op:'LagoonMove2028',g2028Player:v}]);break;
  case'g34_MiracklePick2027':if(v===null)put(s,{...t,done:true});else if(!t.selected.includes(v)&&t.ids.includes(v))put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_MirackleHand2027':if(t.selected.includes(v))finishMirackle2027(s,t,v,t.selected.find(uid=>uid!==v));break;
  case'g34_Baron2027':{
@@ -11430,7 +11433,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    return !!rule&&manaCondition267(s,owner,rule);
   });
  },
- decorate(s,p,x,c){if(!s||p<0||c.type!=='creature')return c;const d={},own=s.players[p];if(c.g1878UnlinkedNoAttack&&!x.godLinks?.length)d.noAttack=true;if(c.g756TurboRush==='unblockable'&&turboReady756(s,p,x))d.unblockable=true;for(const l of s.extLimits||[])if(l.kind==='g521Grant'&&l.active!==false&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation))Object.assign(d,l.grant);if(c.g225AttackRequires&&!attackConditionReading481.has(s)){let ready;attackConditionReading481.add(s);try{ready=attackCondition225(s,p,c.g225AttackRequires,x);}finally{attackConditionReading481.delete(s);}if(!ready)d.noAttack=true;}if(race(c,'コマンド')&&active(s,p,'scarlet').length)d.speedAttacker=true;if(ninja(c)&&active(s,p,'dororon').length)d.blocker=true;if(active(s,p,'fallenMantra').length)d.slayer=true;if(c.g899AttackSlayerMax!==undefined&&s.attack?.attacker===x.uid){
+ decorate(s,p,x,c){if(!s||p<0||c.type!=='creature')return c;const d={},own=s.players[p];if(race(c,'ハンター')&&own.battle.some(y=>!y.sealed&&!y.faceDown&&card(y).g2028Mother&&!api.ignored(s,y)&&api.isCreature(s,y)))d.unblockable=true;if(c.g1878UnlinkedNoAttack&&!x.godLinks?.length)d.noAttack=true;if(c.g756TurboRush==='unblockable'&&turboReady756(s,p,x))d.unblockable=true;for(const l of s.extLimits||[])if(l.kind==='g521Grant'&&l.active!==false&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation))Object.assign(d,l.grant);if(c.g225AttackRequires&&!attackConditionReading481.has(s)){let ready;attackConditionReading481.add(s);try{ready=attackCondition225(s,p,c.g225AttackRequires,x);}finally{attackConditionReading481.delete(s);}if(!ready)d.noAttack=true;}if(race(c,'コマンド')&&active(s,p,'scarlet').length)d.speedAttacker=true;if(ninja(c)&&active(s,p,'dororon').length)d.blocker=true;if(active(s,p,'fallenMantra').length)d.slayer=true;if(c.g899AttackSlayerMax!==undefined&&s.attack?.attacker===x.uid){
   // QA39683: blocking replaces the creature being attacked for this continuous ability.
   const target=s.players[1-p].battle.find(y=>y.uid===(s.attack.blockUid||s.attack.target));
   if(target&&!target.sealed&&api.isCreature(s,target)&&cost(effective(target,s))<=c.g899AttackSlayerMax){d.g208SlayerCount=(c.g208SlayerCount||Number(!!(c.slayer||d.slayer)))+1;d.slayer=true;}
