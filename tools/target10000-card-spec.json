@@ -72821,5 +72821,109 @@
       },
       "speedAttacker": true
     }
+  },
+  "dmr22-064": {
+    "phase": 2061,
+    "faces": [
+      {
+        "name": "ベイB ソーター",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 1,
+        "costText": "1",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、このクリーチャーをタップする。\n自分のターンのはじめに、このクリーチャーはアンタップしない。\n自分のターン、１枚目のカードを引く時、自分のマナゾーンのカードを３枚タップしてもよい。そうしたら、このクリーチャーをアンタップする。",
+        "race": "ミルクボーイ/イニシャルズ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SelfTap314",
+          "g536Source": true
+        }
+      ],
+      "g40StartNoUntap": true,
+      "g2061FirstDrawUntap": 3
+    }
+  },
+  "dmex08-207": {
+    "phase": 2061,
+    "faces": [
+      {
+        "name": "ベイB アカリンヒオリン",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 1,
+        "costText": "1",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、このクリーチャーをタップする。\n自分のターンのはじめに、このクリーチャーはアンタップしない。\n自分のターン、１枚目のカードを引く時、自分のマナゾーンのカードを３枚タップしてもよい。そうしたら、このクリーチャーをアンタップする。",
+        "race": "ミルクガール",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SelfTap314",
+          "g536Source": true
+        }
+      ],
+      "g40StartNoUntap": true,
+      "g2061FirstDrawUntap": 3
+    }
+  },
+  "dmr22-038": {
+    "phase": 2061,
+    "faces": [
+      {
+        "name": "ベイB ポレポレ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 1,
+        "costText": "1",
+        "abilityText": "このクリーチャーがバトルゾーンに出た時、D２フィールドを１枚、自分のマナゾーンから手札に戻し、このクリーチャーをタップする。\n自分のターンのはじめに、このクリーチャーはアンタップしない。\n自分のターン、１枚目のカードを引く時、自分のマナゾーンのカードを２枚タップしてもよい。そうしたら、このクリーチャーをアンタップする。",
+        "race": "ミルクボーイ/イニシャルズ",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "hand",
+          "n": 1,
+          "filter": {
+            "g228Face": {
+              "type": "field",
+              "d2": true
+            }
+          }
+        },
+        {
+          "op": "SelfTap314",
+          "g536Source": true
+        }
+      ],
+      "g40StartNoUntap": true,
+      "g2061FirstDrawUntap": 2
+    }
   }
 }

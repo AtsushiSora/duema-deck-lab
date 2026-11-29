@@ -340257,18 +340257,112 @@
       "supportBatch": "phase-2060",
       "supportKind": "effect",
       "speedAttacker": true
+    },
+    {
+      "id": "dmr22-064",
+      "name": "ベイB ソーター",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 1,
+      "power": 6000,
+      "race": "ミルクボーイ/イニシャルズ",
+      "text": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、このクリーチャーをタップする。\n自分のターンのはじめに、このクリーチャーはアンタップしない。\n自分のターン、１枚目のカードを引く時、自分のマナゾーンのカードを３枚タップしてもよい。そうしたら、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-064",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SelfTap314",
+          "g536Source": true
+        }
+      ],
+      "g40StartNoUntap": true,
+      "g2061FirstDrawUntap": 3,
+      "supportBatch": "phase-2061",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-207",
+      "name": "ベイB アカリンヒオリン",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 1,
+      "power": 6000,
+      "race": "ミルクガール",
+      "text": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、このクリーチャーをタップする。\n自分のターンのはじめに、このクリーチャーはアンタップしない。\n自分のターン、１枚目のカードを引く時、自分のマナゾーンのカードを３枚タップしてもよい。そうしたら、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-207",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SelfTap314",
+          "g536Source": true
+        }
+      ],
+      "g40StartNoUntap": true,
+      "g2061FirstDrawUntap": 3,
+      "supportBatch": "phase-2061",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr22-038",
+      "name": "ベイB ポレポレ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 1,
+      "power": 4000,
+      "race": "ミルクボーイ/イニシャルズ",
+      "text": "このクリーチャーがバトルゾーンに出た時、D２フィールドを１枚、自分のマナゾーンから手札に戻し、このクリーチャーをタップする。\n自分のターンのはじめに、このクリーチャーはアンタップしない。\n自分のターン、１枚目のカードを引く時、自分のマナゾーンのカードを２枚タップしてもよい。そうしたら、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-038",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "hand",
+          "n": 1,
+          "filter": {
+            "g228Face": {
+              "type": "field",
+              "d2": true
+            }
+          }
+        },
+        {
+          "op": "SelfTap314",
+          "g536Source": true
+        }
+      ],
+      "g40StartNoUntap": true,
+      "g2061FirstDrawUntap": 2,
+      "supportBatch": "phase-2061",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2060,
-    "checkedAt": "2026-11-29T07:30:37.286Z",
-    "baseCount": 10403,
-    "newEffectCards": 1,
+    "phase": 2061,
+    "checkedAt": "2026-11-29T07:42:33.319Z",
+    "baseCount": 10404,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10404,
+    "totalCount": 10407,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47918/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -373799,6 +373893,21 @@
         "totalCount": 10403,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2060,
+        "checkedAt": "2026-11-29T07:30:37.286Z",
+        "baseCount": 10403,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10404,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47918/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
