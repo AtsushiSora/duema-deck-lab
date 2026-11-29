@@ -73073,5 +73073,186 @@
         }
       ]
     }
+  },
+  "dmex01-063": {
+    "phase": 2063,
+    "faces": [
+      {
+        "name": "新・天命王 ネオエンド",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "ブロッカーブロッカー\nT・ブレイカー\n自分のドラゴンが攻撃する時、相手のクリーチャーを１体選び、タップする。次の相手のターンのはじめに、そのクリーチャーはアンタップしない。\n自分のドラゴンがバトルゾーンを離れる時、かわりに自分のシールドを２つ、手札に加えてもよい。ただし、その「S・トリガー」は使えない.",
+        "race": "エンジェル・コマンド・ドラゴン",
+        "powerText": "14500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 3,
+      "g2063DragonGuard": true,
+      "g253AttackWatches": [
+        {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "race": "ドラゴン"
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "tap": true,
+              "lock": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmx23-025": {
+    "phase": 2063,
+    "faces": [
+      {
+        "name": "若き日の族長 ヘンザ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/自然",
+        "civilizations": [
+          "光",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：光または自然のコスト５以上のドラゴン（自分の光または自然のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\n自分のクリーチャーがバトルゾーンを離れる時、かわりに自分のシールドを２つ手札に戻してもよい。ただし、その「S・トリガー」は使えない。",
+        "race": "ジュラシック・コマンド・ドラゴン/革命軍/ダママ団",
+        "powerText": "11500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "rev": {
+        "race": "ドラゴン",
+        "colors": [
+          "光",
+          "自然"
+        ],
+        "min": 5,
+        "g486Current": true
+      },
+      "g1698OwenGuard": true
+    }
+  },
+  "dm24bd5-004": {
+    "phase": 2063,
+    "faces": [
+      {
+        "name": "聖霊妖精オーデマリー",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を見る。そのうちの１枚をシールド化し、もう１枚を手札に加える。\n自分のシールドゾーンにあるスノーフェアリーすべてに「S・トリガー」を与える。\n真・エスケープ（このクリーチャーが離れる時、かわりに自分のシールドを２つ手札に加えてもよい。ただし、その「S・トリガー」は使えない）",
+        "race": "スノーフェアリー/エンジェル・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "n": 1,
+              "to": "shields"
+            }
+          ],
+          "rest": "hand"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "n": 1,
+              "to": "shields"
+            }
+          ],
+          "rest": "hand"
+        }
+      ],
+      "g1557ShieldTrigger": {
+        "race": "スノーフェアリー",
+        "g2056WholeCard": true
+      },
+      "trueEscape": true
+    }
+  },
+  "promoy24-037": {
+    "phase": 2063,
+    "faces": [
+      {
+        "name": "聖霊妖精オーデマリー",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を見る。そのうちの１枚をシールド化し、もう１枚を手札に加える。\n自分のシールドゾーンにあるスノーフェアリー・カードすべてに「S・トリガー」を与える。\n真・エスケープ（このクリーチャーが離れる時、かわりに自分のシールドを２つ手札に加えてもよい。ただし、その「S・トリガー」は使えない）",
+        "race": "スノーフェアリー/エンジェル・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "n": 1,
+              "to": "shields"
+            }
+          ],
+          "rest": "hand"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "n": 1,
+              "to": "shields"
+            }
+          ],
+          "rest": "hand"
+        }
+      ],
+      "g1557ShieldTrigger": {
+        "race": "スノーフェアリー",
+        "g2056WholeCard": true
+      },
+      "trueEscape": true
+    }
   }
 }

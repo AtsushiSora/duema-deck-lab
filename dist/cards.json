@@ -340420,21 +340420,135 @@
       ],
       "supportBatch": "phase-2062",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex01-063",
+      "name": "新・天命王 ネオエンド",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 14500,
+      "race": "エンジェル・コマンド・ドラゴン",
+      "text": "ブロッカーブロッカー\nT・ブレイカー\n自分のドラゴンが攻撃する時、相手のクリーチャーを１体選び、タップする。次の相手のターンのはじめに、そのクリーチャーはアンタップしない。\n自分のドラゴンがバトルゾーンを離れる時、かわりに自分のシールドを２つ、手札に加えてもよい。ただし、その「S・トリガー」は使えない.",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex01-063",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 3,
+      "g2063DragonGuard": true,
+      "g253AttackWatches": [
+        {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "race": "ドラゴン"
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "tap": true,
+              "lock": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2063",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx23-025",
+      "name": "若き日の族長 ヘンザ",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11500,
+      "race": "ジュラシック・コマンド・ドラゴン/革命軍/ダママ団",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：光または自然のコスト５以上のドラゴン（自分の光または自然のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\n自分のクリーチャーがバトルゾーンを離れる時、かわりに自分のシールドを２つ手札に戻してもよい。ただし、その「S・トリガー」は使えない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx23-025",
+      "limit": 4,
+      "breaker": 2,
+      "rev": {
+        "race": "ドラゴン",
+        "colors": [
+          "光",
+          "自然"
+        ],
+        "min": 5,
+        "g486Current": true
+      },
+      "g1698OwenGuard": true,
+      "supportBatch": "phase-2063",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24bd5-004",
+      "name": "聖霊妖精オーデマリー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "スノーフェアリー/エンジェル・コマンド",
+      "text": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を見る。そのうちの１枚をシールド化し、もう１枚を手札に加える。\n自分のシールドゾーンにあるスノーフェアリーすべてに「S・トリガー」を与える。\n真・エスケープ（このクリーチャーが離れる時、かわりに自分のシールドを２つ手札に加えてもよい。ただし、その「S・トリガー」は使えない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd5-004",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "n": 1,
+              "to": "shields"
+            }
+          ],
+          "rest": "hand"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "n": 1,
+              "to": "shields"
+            }
+          ],
+          "rest": "hand"
+        }
+      ],
+      "g1557ShieldTrigger": {
+        "race": "スノーフェアリー",
+        "g2056WholeCard": true
+      },
+      "trueEscape": true,
+      "supportBatch": "phase-2063",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2062,
-    "checkedAt": "2026-11-29T07:53:41.335Z",
-    "baseCount": 10407,
-    "newEffectCards": 2,
+    "phase": 2063,
+    "checkedAt": "2026-11-29T08:05:26.317Z",
+    "baseCount": 10409,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10409,
+    "totalCount": 10412,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37919/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37920/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37922/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37921/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -373994,6 +374108,24 @@
         "totalCount": 10407,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2062,
+        "checkedAt": "2026-11-29T07:53:41.335Z",
+        "baseCount": 10407,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10409,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37919/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37920/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37922/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37921/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
