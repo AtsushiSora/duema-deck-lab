@@ -337658,19 +337658,140 @@
       "g2020OptionalMana": "all",
       "supportBatch": "phase-2020",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmc68-001",
+      "name": "時空の不滅ギャラクシー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 5000,
+      "race": "エンジェル・コマンド",
+      "text": "覚醒-このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、コストの大きいほうに裏返す。\n【呪文面】\nバトルゾーンにある、自分の他のクリーチャーはすべて「ブロッカー」を得る。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc68-001",
+      "limit": 4,
+      "psychic": true,
+      "g2021AwakenLeave": true,
+      "g1085Back": {
+        "name": "撃滅の覚醒者キング・オブ・ギャラクシー",
+        "cost": 9,
+        "power": 11500,
+        "race": "エンジェル・コマンド",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc68-001b.jpg",
+        "g2021AwakenLeave": false,
+        "breaker": 2,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "other": true,
+            "grants": {
+              "blocker": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2021",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-S08",
+      "name": "刀志猫のプワソン",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ドリームメイト",
+      "text": "{GS} G・ストライク\nブロッカー ブロッカー\n各ターンに１度、自分のクリーチャーが出た時、そのクリーチャーのコスト以下の、光または自然のクリーチャーを１体、自分の手札または超次元ゾーンから出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S08",
+      "limit": 4,
+      "gStrike": true,
+      "blocker": true,
+      "g314OtherEntry": {
+        "who": "self",
+        "g1324IncludeSelf": true,
+        "g2021Poisson": true,
+        "defs": [
+          {
+            "op": "Poisson2021",
+            "g792Once": "poisson2021"
+          }
+        ]
+      },
+      "supportBatch": "phase-2021",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24bd5-007",
+      "name": "秘密妖精ウツギ",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "スノーフェアリー",
+      "text": "各ターン、クリーチャーがはじめて自分以外のプレイヤーを攻撃する時、そのクリーチャーの持ち主は、自身の山札の上から１枚目を見て、手札に加えるかマナゾーンに置いてもよい。\n相手はこのクリーチャーを選べない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd5-007",
+      "limit": 4,
+      "untargetable": true,
+      "g252AttackWatch": {
+        "who": "self",
+        "g799FirstPlayer": true,
+        "filter": {
+          "creature": true
+        },
+        "g2021AttackerOwner": true,
+        "defs": [
+          {
+            "op": "Look",
+            "n": 1,
+            "g467RequireLook": true,
+            "rest": "top",
+            "stages": [
+              {
+                "n": 1,
+                "optional": true,
+                "g467Destinations": [
+                  "hand",
+                  "mana"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2021",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2020,
-    "checkedAt": "2026-11-29T00:58:35.796Z",
-    "baseCount": 10327,
-    "newEffectCards": 2,
+    "phase": 2021,
+    "checkedAt": "2026-11-29T01:07:50.303Z",
+    "baseCount": 10329,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10329,
+    "totalCount": 10332,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44588/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36485/"
+      "https://dm.takaratomy.co.jp/rule/qa/46140/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -370564,6 +370685,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/38765/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2020,
+        "checkedAt": "2026-11-29T00:58:35.796Z",
+        "baseCount": 10327,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10329,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44588/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36485/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -66712,5 +66712,151 @@
       "breaker": 3,
       "g2020OptionalMana": "all"
     }
+  },
+  "dmc68-001": {
+    "phase": 2021,
+    "faces": [
+      {
+        "name": "時空の不滅ギャラクシー",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "覚醒-このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、コストの大きいほうに裏返す。",
+        "race": "エンジェル・コマンド",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "撃滅の覚醒者キング・オブ・ギャラクシー",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "バトルゾーンにある、自分の他のクリーチャーはすべて「ブロッカー」を得る。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "エンジェル・コマンド",
+        "powerText": "11500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g2021AwakenLeave": true,
+      "g1085Back": {
+        "name": "撃滅の覚醒者キング・オブ・ギャラクシー",
+        "cost": 9,
+        "power": 11500,
+        "race": "エンジェル・コマンド",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc68-001b.jpg",
+        "g2021AwakenLeave": false,
+        "breaker": 2,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "other": true,
+            "grants": {
+              "blocker": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm25ex4-S08": {
+    "phase": 2021,
+    "faces": [
+      {
+        "name": "刀志猫のプワソン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/自然",
+        "civilizations": [
+          "光",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "{GS} G・ストライク\nブロッカー ブロッカー\n各ターンに１度、自分のクリーチャーが出た時、そのクリーチャーのコスト以下の、光または自然のクリーチャーを１体、自分の手札または超次元ゾーンから出してもよい。",
+        "race": "ドリームメイト",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "blocker": true,
+      "g314OtherEntry": {
+        "who": "self",
+        "g1324IncludeSelf": true,
+        "g2021Poisson": true,
+        "defs": [
+          {
+            "op": "Poisson2021",
+            "g792Once": "poisson2021"
+          }
+        ]
+      }
+    }
+  },
+  "dm24bd5-007": {
+    "phase": 2021,
+    "faces": [
+      {
+        "name": "秘密妖精ウツギ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "各ターン、クリーチャーがはじめて自分以外のプレイヤーを攻撃する時、そのクリーチャーの持ち主は、自身の山札の上から１枚目を見て、手札に加えるかマナゾーンに置いてもよい。\n相手はこのクリーチャーを選べない。",
+        "race": "スノーフェアリー",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "untargetable": true,
+      "g252AttackWatch": {
+        "who": "self",
+        "g799FirstPlayer": true,
+        "filter": {
+          "creature": true
+        },
+        "g2021AttackerOwner": true,
+        "defs": [
+          {
+            "op": "Look",
+            "n": 1,
+            "g467RequireLook": true,
+            "rest": "top",
+            "stages": [
+              {
+                "n": 1,
+                "optional": true,
+                "g467Destinations": [
+                  "hand",
+                  "mana"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
   }
 }

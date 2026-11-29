@@ -1006,7 +1006,7 @@ export function createSixPhotoRules(api){
     if(watch.g814ShieldBroken&&!s.players[owner].brokenThisTurn)continue;
     if((watch.who==='both'||(watch.who==='self'?owner===p:owner!==p))&&!(x.uid===attacker.uid&&(watch.other||api.selfStopped(s,p)))&&(!watch.first||first)&&(!watch.g768AttackNumber||watch.g768AttackNumber===number)&&(!watch.g764FirstCostSix||firstCostSix)&&(!watch.g1222FirstDragon||firstDragon)&&(!watch.g1236FirstAbyss||firstAbyss)&&(!watch.entryTurn||attacker.entered===s.turn)&&(!watch.playerAttack||s.attack?.target==='player')&&(!watch.g799FirstPlayer||firstPlayer)&&(!watch.defs.some(d=>d.g747Once)||!parottaUsed747(s,x))&&!used792(s,x,watch.defs[0])&&matches(s,p,attacker,watch.filter)){
      if(watch.defs.some(d=>d.g1197Attacker)&&s.attack)s.attack.g1197Watched=true;
-     if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
+     if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
    }
   }
  }
@@ -3448,6 +3448,11 @@ export function createSixPhotoRules(api){
    choice(s,t,'ソウルバーン・ドラゴンの上に進化させる？',[opt(card(x).name,base.uid,20,x.cardId),skip()]);
   else release(s,t.p,t.target);
   break;
+ }
+ case'g34_Poisson2021':{
+  if(used792(s,t,t))break;
+  const host=sourceHost474(s,t.g2021Entrant),n=host&&api.isCreature(s,host.x)?cost(effective(host.x,s)):t.g2021Entrant.cost;
+  start(s,t,[{op:'Select',zones:['hand','extra'],n:1,deploy:true,optional:true,g792Once:'poisson2021',filter:{creature:true,...(n==='∞'||n===Infinity?{}:{max:n}),any:[{color:'光'},{color:'自然'}]}}]);break;
  }
  case'g34_ManaEntryResponse1268':
  case'g34_HandEntryResponse1261':
@@ -12327,6 +12332,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     subject:{uid:y.uid,incarnation:y.incarnation||0},power:watch.g755EntrantPower
    });
    else if(watch.g762EntrantMach)send(s,owner,x,'EntryMach762',{subject:{uid:y.uid,incarnation:y.incarnation||0}});
+   else if(watch.g2021Poisson){const n=cost(effective(y,s));send(s,owner,x,'Poisson2021',{g2021Entrant:{uid:y.uid,incarnation:y.incarnation||0,cost:n===Infinity?'∞':n},g792Once:'poisson2021'});}
    else if(watch.g831DeathRecovery||watch.g1268ManaDeploy){
     const value=cost(effective(y,s));
     send(s,owner,x,watch.g1268ManaDeploy?'ManaEntryResponse1268':'DeathRecovery831',{

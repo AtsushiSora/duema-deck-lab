@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10329,
-  "pendingNames": 1520,
-  "phase": 2020,
-  "added": 2,
+  "supportedNames": 10332,
+  "pendingNames": 1517,
+  "phase": 2021,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -120,7 +120,7 @@
     },
     {
       "ability": "覚醒",
-      "pendingNames": 66,
+      "pendingNames": 65,
       "examples": [
         {
           "id": "dmx07-v01",
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 826,
+    "クリーチャー": 824,
     "呪文": 172,
     "G-NEOクリーチャー": 18,
     "デュエルメイト呪文": 8,
@@ -172,7 +172,7 @@
     "禁断フィールド": 1,
     "進化クリーチャー(進化GV)": 6,
     "タマシード/クリーチャー": 2,
-    "サイキック・クリーチャー": 83,
+    "サイキック・クリーチャー": 82,
     "オレガ・オーラ": 10,
     "進化クロスギア": 1,
     "進化クリーチャー(手札進化)": 2,
@@ -218,8 +218,8 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1107,
-    "複数面・特殊カードタイプまたは情報不足": 337,
+    "未対応の能力文": 1105,
+    "複数面・特殊カードタイプまたは情報不足": 336,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
     "複雑な進化条件": 7,
@@ -614195,19 +614195,313 @@
           "reason": "Initial official verification sandbox DNS unavailable; reran with authorized network and full official + linked rulings passed. Initial focused expected AI to confirm already-valid optional values; improved AI to confirm immediately rather than rearrange equivalent numbers. Literal BronzeArmor fixture originally wrong dm01-110 corrected to actual dm01-106. Added solver maximum-availability guard and fastpath exclusion for optional values after player chooses1; exhaustive finite payment cases and re-enable AI regression pass. Last focused46 tests, relevant mana/UI/online regression and check pass; older pending/fullsuite interrupted preserved."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "29f71f5e5d4bccfb9f7206b8936298a304575a42"
+    },
+    {
+      "phase": 2021,
+      "checkedAt": "2026-11-29T01:15:17.633Z",
+      "baseline": "29f71f5e5d4bccfb9f7206b8936298a304575a42",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10329,
+      "currentNames": 10332,
+      "remainingNames": 523,
+      "added": [
+        {
+          "id": "dmc68-001",
+          "name": "時空の不滅ギャラクシー"
+        },
+        {
+          "id": "dm25ex4-S08",
+          "name": "刀志猫のプワソン"
+        },
+        {
+          "id": "dm24bd5-007",
+          "name": "秘密妖精ウツギ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2021,
+        "baseline": "29f71f5e5d4bccfb9f7206b8936298a304575a42",
+        "originalDefinitionsUnchanged": 10329,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10332,
+        "uniqueIds": 10332,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10329,
+        "existingImageReferenceRowsUnchanged": 13200,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2021": {
+          "name": "official-2021",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2021.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.367,
+          "log": "tmp/duema-target-10000/official-2021.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2021-final": {
+          "name": "focused-2021-final-verified",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2021-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.02,
+          "log": "tmp/duema-target-10000/focused-2021-final-verified.log",
+          "passed": 71,
+          "logSha256": "44ada9aa092f5aa45a50acef612704bd5ad78b67f4e0d8a7b69cda40a0dbf952"
+        },
+        "related-2021": {
+          "name": "related-2021",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2021.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 12.438,
+          "log": "tmp/duema-target-10000/related-2021.log",
+          "passed": 490,
+          "logSha256": "55577d38c8f68f9ebc41039b6291e2b13abbf11287cbad3960ea5a403eca0ce5"
+        },
+        "check-2021": {
+          "name": "check-2021",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.669,
+          "log": "tmp/duema-target-10000/check-2021.log",
+          "passed": 0,
+          "logSha256": "0a02a6bd11ce73901d9b6d05dfa629762e5c46c49861204e4e0f43b5eca247b1"
+        },
+        "audit-2021": {
+          "name": "audit-2021",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.851,
+          "log": "tmp/duema-target-10000/audit-2021.log",
+          "passed": 0,
+          "logSha256": "624546f4778c930a414ec97bd62f693a9e56e26a384efa92559e676ecaaa8932"
+        },
+        "invariants-2021": {
+          "name": "invariants-2021",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2021"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.033,
+          "log": "tmp/duema-target-10000/invariants-2021.log",
+          "passed": 0,
+          "logSha256": "55dfb75237eb04484ff773020ad4d1449476368538c3e098a4b9383ef322ef71"
+        },
+        "related-online-2021": {
+          "name": "related-online-2021",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.719,
+          "log": "tmp/duema-target-10000/related-online-2021.log",
+          "passed": 6,
+          "logSha256": "f9e2c4e414a99351862ebf5f0d9a4771d4342f12a4a6baca1666a9b4b8781214"
+        }
+      },
+      "totalTestsPassed": 567,
+      "manifest": "tools/support-phase-2021.json",
+      "supported": 10332,
+      "pending": 1517,
+      "engineVersion": "0.602.545",
+      "held": [
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Full official card abilities/basic stats/exact print search researched. Official current product pages lack the complete six-result gacha effect table, so no inferred effect table or random distribution implemented. Card images not yet visually reviewed. No partial registration/count.",
+          "imageReviewed": false
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Full official card abilities/basic stats/exact print search researched. Official current product pages lack the complete six-result gacha effect table, so no inferred effect table or random distribution implemented. Card images not yet visually reviewed. No partial registration/count.",
+          "imageReviewed": false
+        },
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Full official card abilities/basic stats/exact print search researched. Official current product pages lack the complete six-result gacha effect table, so no inferred effect table or random distribution implemented. Card images not yet visually reviewed. No partial registration/count.",
+          "imageReviewed": false
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Full official card abilities/basic stats/exact print search researched. Official current product pages lack the complete six-result gacha effect table, so no inferred effect table or random distribution implemented. Card images not yet visually reviewed. No partial registration/count.",
+          "imageReviewed": false
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Full official card abilities/basic stats/exact print search researched. Official current product pages lack the complete six-result gacha effect table, so no inferred effect table or random distribution implemented. Card images not yet visually reviewed. No partial registration/count.",
+          "imageReviewed": false
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Full official card abilities/basic stats/exact print search researched. Official current product pages lack the complete six-result gacha effect table, so no inferred effect table or random distribution implemented. Card images not yet visually reviewed. No partial registration/count.",
+          "imageReviewed": false
+        }
+      ],
+      "nextCandidates": [
+        "dm02-044",
+        "dmx15-006",
+        "dm13-035"
+      ],
+      "verificationScope": "Three full cards,4 images visually reviewed incl both Galaxy faces. Galaxy physical Psychic front7/5000 replaces own departure by awakening to9/11500/W2 and gives all other own creatures Blocker; no entry trigger and awakening removes summoning sickness, preserved power modifiers; back leaves to extra. Ignored source cannot awaken, sealed cards are ignored and cannot be moved through ordinary exact creature effects. Explicit physical-Psychic identity prevents ordinary Akashic copied ability from flipping. Competing actual Filmiers Saver vs awakening chooser verified. Utsugi WaterNature2/2000 untargetable, native first-player-attack counter includes previous attacks before source entry and does not consume on creature attack. Only attacks against noncontroller player qualify in two-player game; actual attacker owner receives private top1 hand/mana/decline; native Mestapo look-lock honored. Poisson LightNature4/4000 blocker/GStrike, own creature entry including self optional Light/Nature <=entrant currentcost from hand/extra at mostonce per turn per source. Native scoped once marker checked again when multiple entry responses queued; decline preserves use, next turn resets, native suppression and Tokoshie replacement honored. All both seats;6 complete encrypted schema1 service action paths and physical UID conservation. All existing IDs/definitions/formats retained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2021-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2021-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.725,
+          "log": "tmp/duema-target-10000/focused-2021-first.log",
+          "reason": "Fixtures corrected: enemy attacking Utsugi controller adds a broken shield to hand independently of Utsugi; Psychic redirected to mana by Tokoshie immediately returns extra, not mana. Sealed-body fixture now includes actual seal and asserts ignored/nonmoving body, rather than incorrectly expecting creature effects to move an ignored sealed card. Added explicit sealed/facedown guard to new awakening flag. Removed nonexistent replacement task flag fixture and replaced with real competing Filmiers Saver choices. GStrike-only shield declaration is automatic, without ST useTrigger. Actual Akashic copies only enemy creatures, fixture corrected to enemy Galaxy. Final71 focused, related regression,6 online and check pass; all old pending preserved."
+        },
+        {
+          "name": "focused-2021-second",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2021-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.667,
+          "log": "tmp/duema-target-10000/focused-2021-second.log",
+          "reason": "Fixtures corrected: enemy attacking Utsugi controller adds a broken shield to hand independently of Utsugi; Psychic redirected to mana by Tokoshie immediately returns extra, not mana. Sealed-body fixture now includes actual seal and asserts ignored/nonmoving body, rather than incorrectly expecting creature effects to move an ignored sealed card. Added explicit sealed/facedown guard to new awakening flag. Removed nonexistent replacement task flag fixture and replaced with real competing Filmiers Saver choices. GStrike-only shield declaration is automatic, without ST useTrigger. Actual Akashic copies only enemy creatures, fixture corrected to enemy Galaxy. Final71 focused, related regression,6 online and check pass; all old pending preserved."
+        },
+        {
+          "name": "focused-2021-third",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2021-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.862,
+          "log": "tmp/duema-target-10000/focused-2021-third.log",
+          "reason": "Fixtures corrected: enemy attacking Utsugi controller adds a broken shield to hand independently of Utsugi; Psychic redirected to mana by Tokoshie immediately returns extra, not mana. Sealed-body fixture now includes actual seal and asserts ignored/nonmoving body, rather than incorrectly expecting creature effects to move an ignored sealed card. Added explicit sealed/facedown guard to new awakening flag. Removed nonexistent replacement task flag fixture and replaced with real competing Filmiers Saver choices. GStrike-only shield declaration is automatic, without ST useTrigger. Actual Akashic copies only enemy creatures, fixture corrected to enemy Galaxy. Final71 focused, related regression,6 online and check pass; all old pending preserved."
+        },
+        {
+          "name": "focused-2021-fourth",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2021-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.941,
+          "log": "tmp/duema-target-10000/focused-2021-fourth.log",
+          "reason": "Fixtures corrected: enemy attacking Utsugi controller adds a broken shield to hand independently of Utsugi; Psychic redirected to mana by Tokoshie immediately returns extra, not mana. Sealed-body fixture now includes actual seal and asserts ignored/nonmoving body, rather than incorrectly expecting creature effects to move an ignored sealed card. Added explicit sealed/facedown guard to new awakening flag. Removed nonexistent replacement task flag fixture and replaced with real competing Filmiers Saver choices. GStrike-only shield declaration is automatic, without ST useTrigger. Actual Akashic copies only enemy creatures, fixture corrected to enemy Galaxy. Final71 focused, related regression,6 online and check pass; all old pending preserved."
+        },
+        {
+          "name": "focused-2021-fifth",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2021-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.837,
+          "log": "tmp/duema-target-10000/focused-2021-fifth.log",
+          "reason": "Fixtures corrected: enemy attacking Utsugi controller adds a broken shield to hand independently of Utsugi; Psychic redirected to mana by Tokoshie immediately returns extra, not mana. Sealed-body fixture now includes actual seal and asserts ignored/nonmoving body, rather than incorrectly expecting creature effects to move an ignored sealed card. Added explicit sealed/facedown guard to new awakening flag. Removed nonexistent replacement task flag fixture and replaced with real competing Filmiers Saver choices. GStrike-only shield declaration is automatic, without ST useTrigger. Actual Akashic copies only enemy creatures, fixture corrected to enemy Galaxy. Final71 focused, related regression,6 online and check pass; all old pending preserved."
+        },
+        {
+          "name": "focused-2021-final-complete",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2021-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.861,
+          "log": "tmp/duema-target-10000/focused-2021-final-complete.log",
+          "reason": "Fixtures corrected: enemy attacking Utsugi controller adds a broken shield to hand independently of Utsugi; Psychic redirected to mana by Tokoshie immediately returns extra, not mana. Sealed-body fixture now includes actual seal and asserts ignored/nonmoving body, rather than incorrectly expecting creature effects to move an ignored sealed card. Added explicit sealed/facedown guard to new awakening flag. Removed nonexistent replacement task flag fixture and replaced with real competing Filmiers Saver choices. GStrike-only shield declaration is automatic, without ST useTrigger. Actual Akashic copies only enemy creatures, fixture corrected to enemy Galaxy. Final71 focused, related regression,6 online and check pass; all old pending preserved."
+        },
+        {
+          "name": "focused-2021-final-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2021-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.065,
+          "log": "tmp/duema-target-10000/focused-2021-final-all.log",
+          "reason": "Fixtures corrected: enemy attacking Utsugi controller adds a broken shield to hand independently of Utsugi; Psychic redirected to mana by Tokoshie immediately returns extra, not mana. Sealed-body fixture now includes actual seal and asserts ignored/nonmoving body, rather than incorrectly expecting creature effects to move an ignored sealed card. Added explicit sealed/facedown guard to new awakening flag. Removed nonexistent replacement task flag fixture and replaced with real competing Filmiers Saver choices. GStrike-only shield declaration is automatic, without ST useTrigger. Actual Akashic copies only enemy creatures, fixture corrected to enemy Galaxy. Final71 focused, related regression,6 online and check pass; all old pending preserved."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2020,
-    "nextPhase": 2021,
+    "lastVerifiedPhase": 2021,
+    "nextPhase": 2022,
     "workInProgress": null,
     "nextCandidates": [
-      "dmd34-008",
-      "dmd35-006",
-      "dmd34-003",
-      "dmd34-004",
-      "dmd35-005"
+      "dm02-044",
+      "dmx15-006",
+      "dm13-035"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -615120,11 +615414,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2020,
-      "baseline": "738bb152a4d0e20238a20da228ad3038aa99b91e",
-      "supportedNames": 10329,
-      "artifact": "tools/target10000-registration-checkpoint-2020.json",
-      "checkedAt": "2026-11-29T01:04:01.946Z"
+      "phase": 2021,
+      "baseline": "29f71f5e5d4bccfb9f7206b8936298a304575a42",
+      "supportedNames": 10332,
+      "artifact": "tools/target10000-registration-checkpoint-2021.json",
+      "checkedAt": "2026-11-29T01:15:17.633Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -618243,8 +618537,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10329,
-      "remaining": 526,
+      "currentNames": 10332,
+      "remaining": 523,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -618252,18 +618546,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "738bb152a4d0e20238a20da228ad3038aa99b91e",
-      "lastVerifiedCommit": "738bb152a4d0e20238a20da228ad3038aa99b91e",
+      "lastVerifiedCodeCommit": "29f71f5e5d4bccfb9f7206b8936298a304575a42",
+      "lastVerifiedCommit": "29f71f5e5d4bccfb9f7206b8936298a304575a42",
       "nextCandidates": [
-        "dmd34-008",
-        "dmd35-006",
-        "dmd34-003",
-        "dmd34-004",
-        "dmd35-005"
+        "dm02-044",
+        "dmx15-006",
+        "dm13-035"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2020,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2020.json"
+      "lastPhase": 2021,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2021.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -643025,6 +643317,59 @@
           }
         ],
         "completedManifest": "tools/support-phase-2020.json"
+      },
+      {
+        "phase": 2021,
+        "research": "tmp/duema-target-10000/research-batch2021.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmc68-001",
+          "dm24bd5-007",
+          "dm25ex4-S08"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmc68-001",
+            "searchSha256": "d08cc5f7855248e80ebceb86fefc9048522b54c7cefa39101e927afca08730f1",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dmc68-001"
+            ],
+            "exactPrints": [
+              "dmc68-001"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm25ex4-S08",
+            "searchSha256": "1febe0fe6a8a9f8ccd97ba1c0ec0e717535a4fcaa348220127b4f3b829cfc385",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm25ex4-S08"
+            ],
+            "exactPrints": [
+              "dm25ex4-S08"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dm24bd5-007",
+            "searchSha256": "1a709963b4efece78726ffcbf7f33e5d725aafec68a685498a62b515384cbb6b",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm24bd5-007"
+            ],
+            "exactPrints": [
+              "dm24bd5-007"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2021.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -643411,8 +643756,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10329,
-      "remaining": 526,
+      "currentNames": 10332,
+      "remaining": 523,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -643420,18 +643765,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "738bb152a4d0e20238a20da228ad3038aa99b91e",
-      "lastVerifiedCommit": "738bb152a4d0e20238a20da228ad3038aa99b91e",
+      "lastVerifiedCodeCommit": "29f71f5e5d4bccfb9f7206b8936298a304575a42",
+      "lastVerifiedCommit": "29f71f5e5d4bccfb9f7206b8936298a304575a42",
       "nextCandidates": [
-        "dmd34-008",
-        "dmd35-006",
-        "dmd34-003",
-        "dmd34-004",
-        "dmd35-005"
+        "dm02-044",
+        "dmx15-006",
+        "dm13-035"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2020,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2020.json"
+      "lastPhase": 2021,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2021.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -695338,10 +695681,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2020,
+    "phase": 2021,
     "threshold": 10855,
-    "supportedNames": 10329,
-    "pendingNames": 1520,
+    "supportedNames": 10332,
+    "pendingNames": 1517,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -695350,7 +695693,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2020.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2021.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
