@@ -181,7 +181,8 @@ export function createSixPhotoRules(api){
  function recordUntap472(s,p,x){if(x.sealed||!api.isCreature(s,x)||!s.players[p].battle.includes(x))return;const refs=api.allLayers(x).map(key),h=s.g472Untapped?.turn===s.turn?s.g472Untapped:(s.g472Untapped={turn:s.turn,groups:[]}),seen=h.groups.filter(xs=>xs.some(k=>refs.includes(k)));if(seen.length){for(const xs of seen)for(const k of refs)if(!xs.includes(k))xs.push(k);}else h.groups.push(refs);}
  // These resolved reductions expire on the next matching use, including free uses.
  function reductionMatches456(c,r){const f=r.filter||{};return !c.crossing&&(!r.type||c.type===r.type)&&(!f.race||race(c,f.race))&&(!f.color||colors(c).includes(f.color))&&(!f.g756Colorless||colors(c).length===0)&&(f.minPower===undefined||c.power==='∞'||Number(c.power)>=f.minPower);}
- const reductions456=(s,p,c)=>(s.extLimits||[]).filter(r=>r.kind==='g456NextReduction'&&r.player===p&&r.turn===s.turn&&reductionMatches456(c,r));
+ const reductionActive2024=(s,r)=>!r.g2024Duelist||!api.spellIgnored(s,{type:'spell',cost:cost(card(r.source)),spellSource:r.source});
+ const reductions456=(s,p,c)=>(s.extLimits||[]).filter(r=>r.kind==='g456NextReduction'&&r.player===p&&r.turn===s.turn&&reductionActive2024(s,r)&&reductionMatches456(c,r));
  function reductionRange456(s,p,c){
   let min=0,max=0,zero=0;
   for(const r of reductions456(s,p,c)){
@@ -196,7 +197,7 @@ export function createSixPhotoRules(api){
   const amount=c.g456Reduction===undefined?max:Math.min(max,Math.max(min,c.g456Reduction));
   return {amount,zeroAmount:Math.min(zero,amount-min)};
  }
- function consumeReduction456(s,p,c){if(!s.extLimits?.some(r=>r.kind==='g456NextReduction'))return;s.extLimits=(s.extLimits||[]).filter(r=>!(r.kind==='g456NextReduction'&&r.player===p&&r.turn===s.turn&&reductionMatches456(c,r)));}
+ function consumeReduction456(s,p,c){if(!s.extLimits?.some(r=>r.kind==='g456NextReduction'))return;s.extLimits=(s.extLimits||[]).filter(r=>!(r.kind==='g456NextReduction'&&r.player===p&&r.turn===s.turn&&reductionActive2024(s,r)&&reductionMatches456(c,r)));}
  // New optional auras choose their combined reduction independently for each summon.
  function summonAuras560(s,p,c){const out={mandatory:0,optional:0,zeroMandatory:0,zeroOptional:0};if(c.type!=='creature'||c.crossing)return out;const fits=f=>
   (!f.g990PrintedNoAbilities||matches(s,p,{cardId:c.id,uid:c.executionUid},{g990PrintedNoAbilities:true}))&&(!f.g1123ManaBirthFromMana||c.summonOrigin==='mana'&&c.g296ManaBirth!==undefined&&cost(c)>0)&&(!f.g836NameIds||f.g836NameIds.includes(c.id)||c.g1059DoubleCross)&&(!f.g832NameIncludes||exactName(creatureFaceName(c)).includes(f.g832NameIncludes))&&(!f.g756Colorless||colors(c).length===0)&&(!f.any||f.any.some(fits))&&(!f.race||race(c,f.race))&&(!f.raceAny||f.raceAny.some(q=>race(c,q)))&&(!f.color||colors(c).includes(f.color))&&(!f.evolution||api.isEvolution({cardId:c.id})||!!c.neoEvolution&&!!c.g27BaseUid)&&(f.minPower===undefined||c.power==='∞'||Number(c.power)>=f.minPower)&&(f.min===undefined||cost({...c,cost:c.printedCost??c.cost})>=f.min)&&(f.max===undefined||cost({...c,cost:c.printedCost??c.cost})<=f.max);
@@ -3166,7 +3167,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_EachPlayer459':eachPlayer459(s,t);break;
- case'g34_NextReduction456':(s.extLimits??=[]).push({kind:'g456NextReduction',player:t.p,turn:s.turn,type:t.type,amount:t.amount,optional:!!t.optional,filter:t.filter||{},source:t.source,expires:'end',who:s.active,...(t.g1113ZeroFloor?{g1113ZeroFloor:true}:{}),...(t.g1305Speed?{g1305Speed:true}:{})});break;
+ case'g34_NextReduction456':(s.extLimits??=[]).push({kind:'g456NextReduction',player:t.p,turn:s.turn,type:t.type,amount:t.amount,optional:!!t.optional,filter:t.filter||{},source:t.source,expires:'end',who:s.active,...(t.g1113ZeroFloor?{g1113ZeroFloor:true}:{}),...(t.g1305Speed?{g1305Speed:true}:{}),...(t.g2024Duelist?{g2024Duelist:true}:{})});break;
  case'g34_SpaceCharge454':{
   if(t.rules.length===1&&t.rules[0].g792Once){start(s,t,t.rules[0].defs);break;}
   const choices=[];for(let mask=1;mask<2**t.rules.length;mask++){const selected=t.rules.flatMap((r,i)=>mask&(2**i)?[i]:[]);choices.push(opt(selected.map(i=>t.rules[i].color).join('・')+'の効果を使う',selected,selected.reduce((v,i)=>v+spaceScore455(s,t,t.rules[i].defs),0)));}choice(s,t,'スペース・チャージ：使う効果を選ぶ（記載順に解決）',[...choices,skip()]);break;}
@@ -8519,6 +8520,7 @@ export function createSixPhotoRules(api){
    who,startsPlayer:who,active:false,expires:'end'});
   break;
  }
+ case'g34_PoliceLock2024':(s.extLimits??=[]).push({kind:'summon',player:1-t.p,max:2,startsPlayer:1-t.p,active:false,expires:'end',who:1-t.p});break;
  case'g34_ChaosWatch2023':
   (s.extLimits??=[]).push({kind:'g2023ChaosWatch',player:t.p,source:t.source,spellCost:cost(card(t.source)),turn:s.turn,expires:'end',who:s.active});break;
  case'g34_ChaosDestroy2023':{
@@ -13590,6 +13592,13 @@ externalProtection565,
   (s.players[p].g34Holding??=[]).push(x);
   put(s,task('g34_EntryTap432',p,x.cardId,{target:x.uid,baseUid,entryOptions:structuredClone(entryOptions)}));
   return true;
+ },
+ reductionDuelists2024:(s,p,c)=>reductions456(s,p,c).filter(r=>r.g2024Duelist).map(r=>r.source),
+ duelistEntry2024(s,p,x,sources){
+  for(const source of sources){
+   applyGrant(s,{p,source,spell:true,g521UntilStart:true,g1058FollowUnit:true,grant:{speedAttacker:true,blocker:true}},x);
+   if(!s.endStep)(s.g537Delays??=[]).push({p,source,uid:x.uid,incarnation:x.incarnation||0,turn:s.turn,when:'turnEnd',spellCost:cost(card(source)),defs:[{op:'Untap',g191First:true}]});
+  }
  },
  reductionSpeedSources1305:(s,p,c)=>reductions456(s,p,c).filter(r=>r.g1305Speed).map(r=>r.source),
  entryShieldForce1304(s,p,x,baseUid,entryOptions){

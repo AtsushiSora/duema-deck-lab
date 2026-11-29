@@ -337935,21 +337935,92 @@
       },
       "supportBatch": "phase-2023",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex14-013",
+      "name": "「敬虔なる警官」",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "メタリカ/チーム銀河",
+      "text": "ギャラクシールド [ww02]（このカードを使うコストの代わりに、 [ww02]を支払ってもよい。そうしたら、このカードを表向きにし、新しいシールドとしてシールドゾーンに置く）\n自分のターンのはじめに、このクリーチャーが表向きで自分のシールドゾーンにあれば、コストを支払ったものとして召喚する。\nこのクリーチャーが表向きで自分のシールドゾーンに置かれた時、相手のコスト２以下のクリーチャーを１体選び、持ち主の手札に戻す。次の相手のターン中、相手はコスト２以下のクリーチャーを召喚できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-013",
+      "limit": 4,
+      "g1412GalaxyShield": {
+        "cost": 2,
+        "civilizations": [
+          "水"
+        ]
+      },
+      "g660ShieldEntry": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "filter": {
+            "creature": true,
+            "max": 2
+          }
+        },
+        {
+          "op": "PoliceLock2024"
+        }
+      ],
+      "supportBatch": "phase-2024",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex15-b034",
+      "name": "オレは決闘者!!",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "このターン、次に召喚する自分のドラゴンの召喚コストを最大３少なくする。ただし、コストは０以下にならない。次の自分のターンのはじめまで、そのドラゴンに「スピードアタッカー」と「ブロッカー」を与える。このターンの終わりに、そのドラゴンをアンタップする。\nカードを１枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-b034",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "NextReduction456",
+          "type": "creature",
+          "amount": 3,
+          "optional": true,
+          "filter": {
+            "race": "ドラゴン"
+          },
+          "g2024Duelist": true
+        },
+        {
+          "op": "Draw",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2024",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2023,
-    "checkedAt": "2026-11-29T01:24:45.216Z",
-    "baseCount": 10334,
+    "phase": 2024,
+    "checkedAt": "2026-11-29T01:41:10.984Z",
+    "baseCount": 10336,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10336,
+    "totalCount": 10338,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45547/",
-      "https://dm.takaratomy.co.jp/rule/qa/46137/",
-      "https://dm.takaratomy.co.jp/rule/qa/46138/",
-      "https://dm.takaratomy.co.jp/rule/qa/46139/"
+      "https://dm.takaratomy.co.jp/rule/qa/39431/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -370889,6 +370960,24 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39320/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2023,
+        "checkedAt": "2026-11-29T01:24:45.216Z",
+        "baseCount": 10334,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10336,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45547/",
+          "https://dm.takaratomy.co.jp/rule/qa/46137/",
+          "https://dm.takaratomy.co.jp/rule/qa/46138/",
+          "https://dm.takaratomy.co.jp/rule/qa/46139/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
