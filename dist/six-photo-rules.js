@@ -6755,7 +6755,25 @@ export function createSixPhotoRules(api){
   break;
  }
  // A failed deployment must not be confused with a failed printed condition.
+ case'g34_RevWall2093':{
+  const ids=api.deckLocked(s,t.p)?[]:look(s,{...t,n:1,public:true,g1826PublicReveal:true});
+  const y=own.deck.find(y=>y.uid===ids[0])||api.deckLocked(s,t.p)&&own.deck.find(y=>!reserved(own).has(y.uid));
+  if(!y){api.deckCheck(s,t.p);break;}
+  const matched=ids.length&&faces(api.zoneCard(s,t.p,y,'deck')).some(c=>c.type==='creature'&&colors(c).includes('光'));
+  put(s,{...t,op:'g34_Order',ids:[y.uid],ordered:[],rest:'bottom',after:matched?[{op:'ShieldTop',n:1}]:[]});
+  break;
+ }
+ case'g34_RevFist2093':{
+  if(api.deckLocked(s,t.p))break;
+  const ids=look(s,{...t,n:4,public:true,g1826PublicReveal:true});
+  const rows=ids.flatMap(uid=>{const x=own.deck.find(y=>y.uid===uid);return x&&faces(api.zoneCard(s,t.p,x,'deck')).some(c=>c.type==='creature'&&colors(c).includes('火'))?[x]:[];});
+  if(rows.length)choice(s,{...t,ids,g1660PublicPeek:ids.map(uid=>({id:own.deck.find(y=>y.uid===uid).cardId,label:'公開した山札'}))},'公開した火のクリーチャーを1体選ぶ',
+   rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},10+Math.min(20,api.revealedPower(x,s)/1000),x.cardId)));
+  else for(const uid of ids)release(s,t.p,uid);
+  break;
+ }
  case'g34_RevealTop514':{
+  if(t.g2093NoRevealLocked&&api.deckLocked(s,t.p))break;
   if(t.g2092Bell&&api.deckLocked(s,t.p)){start(s,t,t.elseDefs||[]);break;}
   if((t.g1010DestroyBelowPower||t.g1014BlindBottom)&&api.deckLocked(s,t.p)){
    // QA 31654: a fixed top card still moves when it cannot be revealed.
@@ -10181,6 +10199,13 @@ export function createSixPhotoRules(api){
  case'g34_DiscardSummon1791':if(v)put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_DiscardCost655':if(t.costs.includes(v))start(s,t,[destroyBelowCost655(v,t)]);break;
  case'g34_Kiribai2091':if(t.costs.includes(v))start(s,t,[{op:'Target',anyOwner:true,to:'hand',optional:true,filter:{belowCost:v}}]);break;
+ case'g34_RevFist2093':{
+  const y=v&&t.ids.includes(v.uid)&&own.deck.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
+  const power=y&&api.revealedPower(y,s);
+  for(const uid of t.ids)release(s,t.p,uid);
+  if(y)start(s,t,[{op:'Target',to:'grave',filter:{...(power===Infinity?{}:{maxPower:power}),g199Power:true}}]);
+  break;
+ }
  case'g34_DiscardDraw':if(v&&own.hand.some(y=>y.uid===v&&(!t.filter||matches(s,t.p,y,t.filter)))){put(s,task('draw',t.p,t.source,{n:t.n}));api.discardSelected(s,t.p,[v],t.source,t.p);}break;
  case'g34_HandArmy716':
   if(v){

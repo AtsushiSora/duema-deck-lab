@@ -55,7 +55,7 @@ import {createControlChampionRules} from './champion-control-rules.js?v=0.104.0'
 import {createSeedChampionRules} from './champion-seed-rules.js?v=0.722.7';
 import {createChampionCyberRules} from './champion-cyber-rules.js?v=0.722.18';
 import {createChampionFirebirdRules} from './champion-firebird-rules.js?v=0.722.4';
-import {createCombatChampionRules} from './champion-combat-rules.js?v=0.722.24';
+import {createCombatChampionRules} from './champion-combat-rules.js?v=0.722.25';
 import {createJuniorChampionRules} from './champion-junior-rules.js?v=0.104.0';
 import {createChampion2025Rules} from './champion-2025-rules.js?v=0.104.4';
 import {createPhotoRevisionRules} from './photo-revisions-rules.js?v=0.103.0';
@@ -64,7 +64,7 @@ import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.
 import {createChampionRules} from './champion-rules.js?v=0.722.6';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.262';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.263';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.30';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.2';
 import {createPhoenixRules} from './phoenix-rules.js?v=0.722.32';
@@ -636,6 +636,13 @@ export function createExtendedRules(api){
     break;
    }
    case 'finishSpell':{const i=(s.extSpells||[]).findIndex(x=>x.inst.uid===t.uid);if(i>=0){const f=s.extSpells[i];
+    if(!f.g1647EarlyMoved&&!f.g2093FinishResolved&&f.spell?.g2093FinishShuffle&&(!f.virtual||f.shieldCast)&&!api.spellIgnored(s,f.spell)){
+     const charger=f.spell.g1746GrantedCharger&&!(f.spell.summonOrigin==='hand'&&!api.canHandMana(s,f.caster));
+     if(charger&&!t.g2093FinishChoice){choice(s,{...t,op:'g2093SpellFinish'},'唱え終えた呪文の移動先を選ぶ',[
+      opt('自身の能力で山札に加えてシャッフルする','shuffle',20),opt('チャージャーでマナに置く','mana',15)],f.caster);break;}
+     if(t.g2093FinishChoice==='mana'){f.to='mana';f.g416SelfFinish=true;f.g1746Finish=true;f.g2093FinishResolved=true;}
+     else api.moveSpellShuffle1938(s,f.caster,f.inst.uid);
+    }
     if(f.g1647EarlyMoved){s.extSpells.splice(i,1);combat.finishSpell(s,f);six.afterSpell566(s,f);break;}
     if(f.to==='mana'&&f.spell?.summonOrigin==='hand'&&!api.canHandMana(s,f.caster)){f.to='grave';delete f.inst.normalFinish;delete f.inst.crystalFinish;f.g416SelfFinish=false;}
     if(api.duelistSpellFinish1367(s,f,t))break;
@@ -1045,6 +1052,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    if(f){delete f.inst.g795CycleFinish;f.to=value;put(s,task('finishSpell',t.p,t.source,{uid:t.uid}));}
    break;
   }
+  case 'g2093SpellFinish':if(['shuffle','mana'].includes(value))put(s,{...t,op:'finishSpell',g2093FinishChoice:value});break;
   case 'g1746SpellFinish':{const f=s.extSpells?.find(f=>f.inst.uid===t.uid);if(f){f.g1746Finish=value;f.to=value;f.g416SelfFinish=true;put(s,{...t,op:'finishSpell'});}break;}
   case 'photo159FinishSpell':{const f=s.extSpells?.find(f=>f.inst.uid===t.uid);if(f){f.g159FinishResolved=true;f.to=value;put(s,task('finishSpell',t.p,t.source,{uid:t.uid}));}break;}
   case 'g1338ClanFinish':put(s,{...t,op:'finishSpell',g1338Choice:value});break;
