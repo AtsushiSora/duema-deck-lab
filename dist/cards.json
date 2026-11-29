@@ -340538,17 +340538,85 @@
       "trueEscape": true,
       "supportBatch": "phase-2063",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx04-s04",
+      "name": "世紀末ヘヴィ・デス・メタル",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 13,
+      "power": 39000,
+      "race": "クリエイター/ハンター",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、召喚せずに出していれば、自分の山札に加えてシャッフルする。\nスピードアタッカー(このクリーチャーは召喚酔いしない)\nワールド・ブレイカー(このクリーチャーは相手のシールドをすべてブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx04-s04",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": "∞",
+      "worldBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "NonSummonShuffle1452"
+        }
+      ],
+      "supportBatch": "phase-2064",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm36-007",
+      "name": "熱風竜機ゴールデン・イーグル",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12000,
+      "race": "アーマード・ドラゴン/フェザーノイド",
+      "text": "自分の(K・ソウル)クリーチャーの召喚コストを最大２少なくしてもよい。ただし、コストは１より少なくならない。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nこのクリーチャーまたは自分の他のドラゴンが破壊された時、相手の最もパワーの小さいクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-007",
+      "limit": 4,
+      "g558Souls": [
+        "K"
+      ],
+      "breaker": 3,
+      "g290SummonAura": {
+        "filter": {
+          "g853Soul": "K"
+        },
+        "amount": 2,
+        "g560Optional": true
+      },
+      "g303DeathWatch": {
+        "race": "ドラゴン",
+        "self": true,
+        "g891LookBackSelf": true,
+        "defs": [
+          {
+            "op": "DestroyLowestEnemy945"
+          }
+        ]
+      },
+      "supportBatch": "phase-2064",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2063,
-    "checkedAt": "2026-11-29T08:05:26.317Z",
-    "baseCount": 10409,
-    "newEffectCards": 3,
+    "phase": 2064,
+    "checkedAt": "2026-11-29T08:26:18.183Z",
+    "baseCount": 10412,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10412,
+    "totalCount": 10414,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36399/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -374126,6 +374194,20 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/37920/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37922/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37921/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2063,
+        "checkedAt": "2026-11-29T08:05:26.317Z",
+        "baseCount": 10409,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10412,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

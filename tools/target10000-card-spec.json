@@ -73254,5 +73254,109 @@
       },
       "trueEscape": true
     }
+  },
+  "dmx04-s04": {
+    "phase": 2064,
+    "faces": [
+      {
+        "name": "世紀末ヘヴィ・デス・メタル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 13,
+        "costText": "13",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、召喚せずに出していれば、自分の山札に加えてシャッフルする。\nスピードアタッカー(このクリーチャーは召喚酔いしない)\nワールド・ブレイカー(このクリーチャーは相手のシールドをすべてブレイクする)",
+        "race": "クリエイター/ハンター",
+        "powerText": "39000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": "∞",
+      "worldBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "NonSummonShuffle1452"
+        }
+      ]
+    }
+  },
+  "dmx22b-052": {
+    "phase": 2064,
+    "faces": [
+      {
+        "name": "世紀末ヘヴィ・デス・メタル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 13,
+        "costText": "13",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー\nワールド・ブレイカー\nこのクリーチャーが召喚されずにバトルゾーンに出た時、自分の山札に加えてシャッフルする。",
+        "race": "クリエイター/ハンター",
+        "powerText": "39000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": "∞",
+      "worldBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "NonSummonShuffle1452"
+        }
+      ]
+    }
+  },
+  "dm36-007": {
+    "phase": 2064,
+    "faces": [
+      {
+        "name": "熱風竜機ゴールデン・イーグル",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "自分の(K・ソウル)クリーチャーの召喚コストを最大２少なくしてもよい。ただし、コストは１より少なくならない。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nこのクリーチャーまたは自分の他のドラゴンが破壊された時、相手の最もパワーの小さいクリーチャーを１体破壊する。",
+        "race": "アーマード・ドラゴン/フェザーノイド",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g558Souls": [
+        "K"
+      ],
+      "breaker": 3,
+      "g290SummonAura": {
+        "filter": {
+          "g853Soul": "K"
+        },
+        "amount": 2,
+        "g560Optional": true
+      },
+      "g303DeathWatch": {
+        "race": "ドラゴン",
+        "self": true,
+        "g891LookBackSelf": true,
+        "defs": [
+          {
+            "op": "DestroyLowestEnemy945"
+          }
+        ]
+      }
+    }
   }
 }
