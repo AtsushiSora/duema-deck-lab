@@ -13351,6 +13351,9 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  battleWins(s,p,w){
   const x=s.players[p].battle.find(x=>x.uid===w?.uid),c=x&&effective(x,s);
+  const victory=w.g2119Aegis,history=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[victory?.p]:[];
+  const aegis=c?.g2119Aegis&&victory?.races.length&&victory.refs.some(r=>history?.some(h=>h.uid===r.uid&&h.serial===r.serial));
+  const aegisEffects=aegis?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:[{op:'Sweep',both:true,to:'grave',filter:{creature:true,raceAny:victory.races}}]})}]:[];
   const defs=c&&(!c.g588FirstSelfWin||w.g588FirstForUnit)&&c.g189BattleWin?.filter(d=>!d.g752FirstOnly||w.g588FirstForUnit).map(d=>d.g1932LoserCost?{...d,n:w.g1932LoserCost??0}:d);
   return [...(defs?.length?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',
    task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}]:[]),
@@ -13360,7 +13363,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     return defs?.length?[{player:p,uid:part.uid,source:part.cardId,effect:'extended',
      task:task('g34_Sequence',p,part.cardId,{uid:part.uid,incarnation:part.incarnation||0,defs})}]:[];
    }):[]),
-   ...winWatches252(s,p,w),...rondoWins946(s,x,w),...boomerangWins1645(s,x)];
+   ...aegisEffects,...winWatches252(s,p,w),...rondoWins946(s,x,w),...boomerangWins1645(s,x)];
  },
  mugenTapped415(s,p,x){const c=effective(x,s);if(!x.sealed&&c.g415MugenTapped)queue(s,p,x,c.g415MugenTapped);},
  tapped(s,p,x){
