@@ -70693,5 +70693,191 @@
         }
       ]
     }
+  },
+  "dmex17-098": {
+    "phase": 2049,
+    "faces": [
+      {
+        "name": "大地門ライフ・ゲート",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガーS・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、そのクリーチャーよりコストが小さい進化ではないクリーチャーを１体、自分のマナゾーンから出してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "spell",
+      "power": 0,
+      "race": "",
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          },
+          "g2049LifeGate": true
+        }
+      ]
+    }
+  },
+  "promoy21-072": {
+    "phase": 2049,
+    "faces": [
+      {
+        "name": "大地門ライフ・ゲート",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガーS・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、そのクリーチャーよりコストが小さい進化ではないクリーチャーを１体、自分のマナゾーンから出してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "spell",
+      "power": 0,
+      "race": "",
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          },
+          "g2049LifeGate": true
+        }
+      ]
+    }
+  },
+  "dm23bd1-016": {
+    "phase": 2049,
+    "faces": [
+      {
+        "name": "大地門ライフ・ゲート",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガーS・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、そのクリーチャーよりコストが小さい進化ではないクリーチャーを１体、自分のマナゾーンから出してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "spell",
+      "power": 0,
+      "race": "",
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          },
+          "g2049LifeGate": true
+        }
+      ]
+    }
+  },
+  "dmx12a-001": {
+    "phase": 2049,
+    "faces": [
+      {
+        "name": "真実の王 ヴィヴァルディ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーが攻撃する時、そのターン、バトルゾーンにある相手のクリーチャーすべてのパワーは、バトルゾーンにある自分のコマンドとドラゴン１体につき-2000される。（パワー０以下のクリーチャーは破壊される）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "キング・コマンド・ドラゴン/アンノウン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "CountPower561",
+          "zone": "battle",
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "コマンド",
+              "ドラゴン"
+            ]
+          },
+          "amount": -2000,
+          "defs": [
+            {
+              "op": "GroupPower",
+              "owner": "opponent",
+              "filter": {
+                "creature": true
+              },
+              "power": 0,
+              "g561Scale": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr16g-012": {
+    "phase": 2049,
+    "faces": [
+      {
+        "name": "原罪の悪魔龍 グルデムボウ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、カード名をひとつ選んで言う。その後、自分の山札の上から５枚をすべてのプレイヤーに見せる。その中から、選んだ名前を持つカードをすべて手札に加え、残りを自分の墓地に置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GrulName2049"
+        }
+      ]
+    }
   }
 }
