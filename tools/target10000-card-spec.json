@@ -75585,5 +75585,373 @@
         }
       ]
     }
+  },
+  "dmrp02-s01": {
+    "phase": 2074,
+    "faces": [
+      {
+        "name": "バレット・ザ・シルバー",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "相手のターンの終わりに、そのターン相手がクリーチャーを３体以上召喚していれば、このクリーチャーを手札からバトルゾーンに出してもよい。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、自分の山札の上から１枚目を表向きにする。それがジョーカーズ・クリーチャーなら、バトルゾーンに出す。それ以外なら、手札に加える。",
+        "race": "ジョーカーズ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "race": "ジョーカーズ"
+          },
+          "to": "battle",
+          "elseTo": "hand"
+        }
+      ],
+      "g2074OpponentEndSummons": 3,
+      "g34Attack": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "race": "ジョーカーズ"
+          },
+          "to": "battle",
+          "elseTo": "hand"
+        }
+      ]
+    }
+  },
+  "promoy17-099": {
+    "phase": 2074,
+    "faces": [
+      {
+        "name": "バレット・ザ・シルバー",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "相手のターンの終わりに、そのターン相手がクリーチャーを３体以上召喚していれば、このクリーチャーを手札からバトルゾーンに出してもよい。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、自分の山札の上から１枚目を表向きにする。それがジョーカーズ・クリーチャーなら、バトルゾーンに出す。それ以外なら、手札に加える。",
+        "race": "ジョーカーズ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "race": "ジョーカーズ"
+          },
+          "to": "battle",
+          "elseTo": "hand"
+        }
+      ],
+      "g2074OpponentEndSummons": 3,
+      "g34Attack": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "race": "ジョーカーズ"
+          },
+          "to": "battle",
+          "elseTo": "hand"
+        }
+      ]
+    }
+  },
+  "dm31-006": {
+    "phase": 2074,
+    "faces": [
+      {
+        "name": "ピュアザル",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のクロスギアを１枚、コストを支払わずにこのクリーチャーにクロスしてもよい。\nこのクリーチャーを自分のシールドゾーンから手札に加える時、バトルゾーンに自分のクロスギアがあれば、このクリーチャーは「S・トリガー」を得る。",
+        "race": "シャイン・モンスター/サムライ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g876ShieldTriggerCondition": {
+        "g201Gear": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BazagaCross1707"
+        }
+      ]
+    }
+  },
+  "dmx19-s19": {
+    "phase": 2074,
+    "faces": [
+      {
+        "name": "ハイドロ・フォーメーション",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 12,
+        "costText": "12",
+        "abilityText": "シンパシー:リキッド・ピープル（この呪文を唱える時支払うコストは、バトルゾーンにある自分のリキッド・ピープル１体につき１少なくなる。ただしコストは１より少なくならない）\nバトルゾーンにある相手のカードをすべて、持ち主の手札に戻す。このようにして相手の手札に戻したカード１枚につき、カードを１枚引く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "race": "リキッド・ピープル"
+        },
+        "amount": 1
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HydroFormation2074"
+        }
+      ]
+    }
+  },
+  "dmrp05-s08": {
+    "phase": 2074,
+    "faces": [
+      {
+        "name": "アイアン・マンハッタン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のシールドを２つ選ぶ。このクリーチャーは、相手のそれ以外のシールドをすべてブレイクする。その後、自分の手札を１枚捨ててもよい。そうしたら、次のターン、相手は２体以上クリーチャーをバトルゾーンに出せない。",
+        "race": "ジョーカーズ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "joeDiscount": 2,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "keep": 2,
+          "g747CreatureBreak": true,
+          "g913DepartedBreaker": true
+        },
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "ManhattanLimit2074"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "promoy17-054": {
+    "phase": 2074,
+    "faces": [
+      {
+        "name": "アイアン・マンハッタン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のシールドを２つ選ぶ。このクリーチャーは、相手のそれ以外のシールドをすべてブレイクする。その後、自分の手札を１枚捨ててもよい。そうしたら、次のターン、相手は２体以上クリーチャーをバトルゾーンに出せない。",
+        "race": "ジョーカーズ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "joeDiscount": 2,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "keep": 2,
+          "g747CreatureBreak": true,
+          "g913DepartedBreaker": true
+        },
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "ManhattanLimit2074"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24ex3-rp3TR4": {
+    "phase": 2074,
+    "faces": [
+      {
+        "name": "アイアン・マンハッタン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーの召喚コストを２少なくしてもよい。そうしたら、このターンの終わりに、これを自分の山札の下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のシールドを２つ選ぶ。このクリーチャーは、相手のそれ以外のシールドをすべてブレイクする。その後、自分の手札を１枚捨ててもよい。そうしたら、次のターン、相手は２体以上クリーチャーを出せない。",
+        "race": "ジョーカーズ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "joeDiscount": 2,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "keep": 2,
+          "g747CreatureBreak": true,
+          "g913DepartedBreaker": true
+        },
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "ManhattanLimit2074"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24rp3-TR04": {
+    "phase": 2074,
+    "faces": [
+      {
+        "name": "アイアン・マンハッタン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーの召喚コストを２少なくしてもよい。そうしたら、このターンの終わりに、これを自分の山札の下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のシールドを２つ選ぶ。このクリーチャーは、相手のそれ以外のシールドをすべてブレイクする。その後、自分の手札を１枚捨ててもよい。そうしたら、次のターン、相手は２体以上クリーチャーを出せない。",
+        "race": "ジョーカーズ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "joeDiscount": 2,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "keep": 2,
+          "g747CreatureBreak": true,
+          "g913DepartedBreaker": true
+        },
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "ManhattanLimit2074"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex19-s12": {
+    "phase": 2074,
+    "faces": [
+      {
+        "name": "アイアン・マンハッタン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーの召喚コストを２少なくしてもよい。そうしたら、このターンの終わりに、これを自分の山札の下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のシールドを２つ選ぶ。このクリーチャーは、相手のそれ以外のシールドをすべてブレイクする。その後、自分の手札を１枚捨ててもよい。そうしたら、次のターン、相手は２体以上クリーチャーを出せない。",
+        "race": "ジョーカーズ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "joeDiscount": 2,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "keep": 2,
+          "g747CreatureBreak": true,
+          "g913DepartedBreaker": true
+        },
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "ManhattanLimit2074"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

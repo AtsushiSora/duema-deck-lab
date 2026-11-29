@@ -341549,23 +341549,160 @@
       ],
       "supportBatch": "phase-2073",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp02-s01",
+      "name": "バレット・ザ・シルバー",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "ジョーカーズ",
+      "text": "相手のターンの終わりに、そのターン相手がクリーチャーを３体以上召喚していれば、このクリーチャーを手札からバトルゾーンに出してもよい。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、自分の山札の上から１枚目を表向きにする。それがジョーカーズ・クリーチャーなら、バトルゾーンに出す。それ以外なら、手札に加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp02-s01",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "race": "ジョーカーズ"
+          },
+          "to": "battle",
+          "elseTo": "hand"
+        }
+      ],
+      "g2074OpponentEndSummons": 3,
+      "supportBatch": "phase-2074",
+      "supportKind": "effect",
+      "g34Attack": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "race": "ジョーカーズ"
+          },
+          "to": "battle",
+          "elseTo": "hand"
+        }
+      ]
+    },
+    {
+      "id": "dm31-006",
+      "name": "ピュアザル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "シャイン・モンスター/サムライ",
+      "text": "ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のクロスギアを１枚、コストを支払わずにこのクリーチャーにクロスしてもよい。\nこのクリーチャーを自分のシールドゾーンから手札に加える時、バトルゾーンに自分のクロスギアがあれば、このクリーチャーは「S・トリガー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm31-006",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g876ShieldTriggerCondition": {
+        "g201Gear": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BazagaCross1707"
+        }
+      ],
+      "supportBatch": "phase-2074",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx19-s19",
+      "name": "ハイドロ・フォーメーション",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 12,
+      "power": 0,
+      "race": "",
+      "text": "シンパシー:リキッド・ピープル（この呪文を唱える時支払うコストは、バトルゾーンにある自分のリキッド・ピープル１体につき１少なくなる。ただしコストは１より少なくならない）\nバトルゾーンにある相手のカードをすべて、持ち主の手札に戻す。このようにして相手の手札に戻したカード１枚につき、カードを１枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx19-s19",
+      "limit": 4,
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "race": "リキッド・ピープル"
+        },
+        "amount": 1
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HydroFormation2074"
+        }
+      ],
+      "supportBatch": "phase-2074",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp05-s08",
+      "name": "アイアン・マンハッタン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 8000,
+      "race": "ジョーカーズ",
+      "text": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のシールドを２つ選ぶ。このクリーチャーは、相手のそれ以外のシールドをすべてブレイクする。その後、自分の手札を１枚捨ててもよい。そうしたら、次のターン、相手は２体以上クリーチャーをバトルゾーンに出せない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp05-s08",
+      "limit": 4,
+      "joeDiscount": 2,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "keep": 2,
+          "g747CreatureBreak": true,
+          "g913DepartedBreaker": true
+        },
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "ManhattanLimit2074"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2074",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2073,
-    "checkedAt": "2026-11-29T10:10:30.005Z",
-    "baseCount": 10434,
-    "newEffectCards": 3,
+    "phase": 2074,
+    "checkedAt": "2026-11-29T10:19:40.211Z",
+    "baseCount": 10437,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10437,
+    "totalCount": 10441,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35208/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35209/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35210/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35211/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35212/",
-      "https://dm.takaratomy.co.jp/rule/qa/45224/"
+      "https://dm.takaratomy.co.jp/rule/qa/39609/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35749/",
+      "https://dm.takaratomy.co.jp/rule/qa/43330/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -375309,6 +375446,26 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44823/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2073,
+        "checkedAt": "2026-11-29T10:10:30.005Z",
+        "baseCount": 10434,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10437,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35208/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35209/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35210/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35211/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35212/",
+          "https://dm.takaratomy.co.jp/rule/qa/45224/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -7409,6 +7409,34 @@ export function createSixPhotoRules(api){
  case'g34_EachRamp1532':
   put(s,...[s.active,1-s.active].map(p=>({...t,op:'g34_Ramp',p,controller:t.controller??t.p})));
   break;
+ case'g34_HydroFormation2074':{
+  const rows=[...cardMoveRows579(s,{...t,owner:1-t.p,g2034NoChoice:true}).values()];
+  if(!rows.length)break;
+  put(s,{...t,op:'g34_HydroDraw2074',ids:rows.map(r=>r.x.uid),
+   handBefore:s.players.flatMap(p=>p.hand.map(x=>x.uid))});
+  api.moveBattleCardSweep(s,rows.map(r=>({player:r.p,uid:r.x.uid})),t.controller??t.p,
+   {g2033PhysicalMove:true,g2033To:'hand',g1805NotDestroyed:true});
+  break;
+ }
+ case'g34_HydroDraw2074':{
+  const before=new Set(t.handBefore),ids=new Set(t.ids);
+  const n=s.players.flatMap(p=>p.hand).filter(x=>ids.has(x.uid)&&!before.has(x.uid)).length;
+  if(n)api.draw(s,t.p,n);
+  break;
+ }
+ case'g34_ManhattanLimit2074':
+  (s.extLimits??=[]).push({kind:'g2074EntryCap',player:1-t.p,turn:s.turn+1,
+   expires:'end',who:1-s.active});
+  api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
+  break;
+ case'g34_BulletEnd2074':{
+  const x=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  const history=s.g463Summons?.[s.active];
+  if(x&&!api.handAbilityIgnored(s,x)&&t.p!==s.active&&history?.turn===s.turn&&
+   history.n>=card(x).g2074OpponentEndSummons)
+   start(s,t,[{op:'Offer',defs:[{op:'Put',origin:'hand',target:x.uid}]}]);
+  break;
+ }
  case'g34_NaturalAlien2073':{
   const n=own.mana.length;
   if(n)start(s,t,[{op:'Offer',defs:[{op:'Ramp',n,tapped:true}]}]);
@@ -11766,7 +11794,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    (c.type==='spell'||l.g937Summon)&&
    (!l.nextOnly||s.active===p&&s.players[p].turns>l.afterTurns)&&(!l.color||colors(c).includes(l.color))))return false;
   if(c.type==='spell'&&!colors(c).includes('光')&&(active(s,0,'alca').length||active(s,1,'alca').length))return false;if(c.type==='creature'||c.type==='spell'){if(active(s,1-p,'perfect').length&&s.g34Executions?.[p]?.turn===s.turn&&s.g34Executions[p].n>=3)return false;if(!colors(c).includes('光')&&(active(s,0,'alphadios').length||active(s,1,'alphadios').length))return false;}return c.type!=='spell'||!active(s,1-p,'hAlka').some(x=>x.hyperActive&&creatures(s,1-p).some(y=>y.tapped));},
- allowedEntry(s,p,c,options){if(!decoEntry2041(s,p,c,options.origin))return false;if(['creature','seed','gear','field','aura','weapon','duelist','artifact'].includes(c.type)&&options.origin!=='hand'&&options.origin!=='battle'&&[0,1].some(q=>s.players[q].battle.some(x=>!x.sealed&&!x.faceDown&&elementEntrySourceEstablished(s,x)&&effective(x,s).g1821ElementHandOnly)))return false;if(c.type==='creature'&&(s.players[p].enteredThisTurn||0)>=2&&creatures(s,1-p).some(x=>!x.sealed&&effective(x,s).g320Next))return false;if(c.g298NoHandSummon&&options.execution&&options.origin==='hand')return false;if(c.type==='creature'&&s.active===1-p&&colors(c).length===1&&active(s,1-p,'superRoma').length)return false;return !options.execution||c.type!=='creature'||colors(c).includes('光')||!(active(s,0,'alphadios').length||active(s,1,'alphadios').length);},
+ allowedEntry(s,p,c,options){if(c.type==='creature'&&(s.players[p].enteredThisTurn||0)>=1&&(s.extLimits||[]).some(l=>l.kind==='g2074EntryCap'&&l.player===p&&l.turn===s.turn))return false;if(!decoEntry2041(s,p,c,options.origin))return false;if(['creature','seed','gear','field','aura','weapon','duelist','artifact'].includes(c.type)&&options.origin!=='hand'&&options.origin!=='battle'&&[0,1].some(q=>s.players[q].battle.some(x=>!x.sealed&&!x.faceDown&&elementEntrySourceEstablished(s,x)&&effective(x,s).g1821ElementHandOnly)))return false;if(c.type==='creature'&&(s.players[p].enteredThisTurn||0)>=2&&creatures(s,1-p).some(x=>!x.sealed&&effective(x,s).g320Next))return false;if(c.g298NoHandSummon&&options.execution&&options.origin==='hand')return false;if(c.type==='creature'&&s.active===1-p&&colors(c).length===1&&active(s,1-p,'superRoma').length)return false;return !options.execution||c.type!=='creature'||colors(c).includes('光')||!(active(s,0,'alphadios').length||active(s,1,'alphadios').length);},
  bottomArrived2051(s,p,cards){for(const x of cards){const r=bottomPending2051.get(x);bottomPending2051.delete(x);if(r&&r.serial===(x.zoneSerial||0)&&s.players[p].deck.includes(x))for(const source of r.watchers[p])queue(s,p,source,[{op:'Draw',n:1}]);}},
  rainbowShield2045(s,p,x){return !!x?.faceUp&&s.active!==p&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&!s.g20LeavingUids?.includes(y.uid)&&effective(y,s).g2045Dog)&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&colors(effective(y,s,true)).length>1);},
  battleNames1664:battleNames676,
@@ -12050,6 +12078,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    }
   }
  },
+ recordGRSummon2074(s,p,c){recordSummon463(s,p,c);},
  alchemistSummoned1670(s,p){alchemistUse1670(s,p);},
  played(s,p,c,x,origin,permit){
   if(c.type==='creature')for(const l of s.extLimits||[])if(l.kind==='g2043Tablet'&&l.player===p&&l.turn===s.turn)api.enqueue(s,p,{source:l.source,effect:'extended',task:task('g34_TabletSearch2043',p,l.source,{names:decoNames2041(c),g2027DelayedSpell:true})});
@@ -13347,6 +13376,12 @@ const grave=s.players[p].grave.flatMap(x=>{
    const filter=card(y).g795Revenge;
    return (filter?.opponentDraws!==undefined||filter?.g1958DeckShield)&&revengeDraws910(s,p,filter)&&!api.handAbilityIgnored(s,y)?[revengeDeclare795(p,y)]:[];
   });
+  const summons=s.g463Summons?.[s.active];
+  if(summons?.turn===s.turn)for(const y of s.players[p].hand){
+   const n=card(y).g2074OpponentEndSummons;
+   if(n&&summons.n>=n&&!api.handAbilityIgnored(s,y))
+    ready.push(task('g34_BulletEnd2074',p,y.cardId,{uid:y.uid,serial:y.zoneSerial||0}));
+  }
   if(ready.length)put(s,...ready);
   return !!ready.length;
  },
