@@ -1,0 +1,164 @@
+{
+  "phase": 2037,
+  "checkedAt": "2026-11-29T04:13:11.844Z",
+  "baseline": "0d6d758012c20ab905d7bd1438463c7540e9be86",
+  "baseCount": 10363,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/46954/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex1-032",
+      "name": "献身の決闘",
+      "canonicalId": "dm25ex1-032",
+      "printId": "dm25ex1-032",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex1-032",
+      "faces": [
+        {
+          "name": "献身の決闘",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "{GS} G・ストライク\nこの呪文の「G・ストライク」を使った時、相手のパワー3000以下のクリーチャーをすべて、持ち主のマナゾーンに置いてもよい。\n自分のマナゾーンにあるカードと同じ枚数のカードを、自分の山札の上からマナゾーンにタップして置いてもよい。",
+          "race": "グランセクト・ワード",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "g545GS": [
+          {
+            "op": "Offer",
+            "title": "相手のパワー3000以下のクリーチャーをすべてマナに置く？",
+            "defs": [
+              {
+                "op": "Sweep",
+                "to": "mana",
+                "toOwnerMana": true,
+                "filter": {
+                  "creature": true,
+                  "maxPower": 3000,
+                  "g199Power": true
+                },
+                "g1805NotDestroyed": true
+              }
+            ]
+          }
+        ],
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "DevotionRamp2037"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex1-032.jpg",
+      "imageSha256": "a38d8b19d47cb4461c8042afc0d02bf4f230a144177566ee1d447d7c0353ba41",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex1-032-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm25ex1-032"
+        ],
+        "allSearchIds": [
+          "dm25ex1-032"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T04:13:11.844Z",
+        "sha256": "bc6a9f3885ee97fbb67156c662a868a487a5dcaed50fd0d91324225102e84106",
+        "facesMatched": true,
+        "imageSha256": "a38d8b19d47cb4461c8042afc0d02bf4f230a144177566ee1d447d7c0353ba41"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46954/",
+      "sha256": "1c608bdc4a81f441132aa2d68dfeb9ba9abef6d2529664b8fd24f606b89a8e0a",
+      "checkedAt": "2026-11-29T04:13:11.844Z",
+      "reproduced": true,
+      "tests": "tests/standard2037-effects.test.mjs",
+      "reproduction": "Actual ShieldHand returns Devotion while enemy has only actual untargetable Onikamas (dmrp01-041), or no creatures. Normal GS has null-only choice but own GS-used trigger still offers all-small-creature mana sweep; accepting moves untargetable Onikamas. Both seats. Full encrypted actual enemy attack/GS declaration independently locks attacker, then sweeps attacker and Onikamas with no mana or spell cast.",
+      "result": "Actual ShieldHand returns Devotion while enemy has only actual untargetable Onikamas (dmrp01-041), or no creatures. Normal GS has null-only choice but own GS-used trigger still offers all-small-creature mana sweep; accepting moves untargetable Onikamas. Both seats. Full encrypted actual enemy attack/GS declaration independently locks attacker, then sweeps attacker and Onikamas with no mana or spell cast."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm11-033",
+      "name": "崩壊と灼熱の牙",
+      "reason": "Official full sole print/image downloaded and QA35215 read; requires whole-turn genuine enemy destruction watcher, multiple simultaneous triggers, enemy own mana/shield choice and death-replacement non-event distinction per related ShamanBroccoli. Image not yet visually reviewed; not registered/count."
+    },
+    {
+      "id": "dm19-s07",
+      "name": "爆竜凰ドラギリアス",
+      "reason": "Full sole print/image downloaded and QA35440 read; needs continuous multiplicative power for all own TyrannoDrakes including self, stacking sources and external power while recipient ignored, plus live >=6000 W2. Image not yet visually reviewed; not registered/count."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T04:13:11.844Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm25ex1-032": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm25ex1-032",
+      "searchSha256": "0e7462f2f7ddfb4a62255f90a8b3119a72761dcbbe2770a80787d2c55711cbc8",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm25ex1-032"
+      ],
+      "exactPrints": [
+        "dm25ex1-032"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Complete sole official image/basic/full text/one exact print/limits verified. Nature8 GransectWord G-strike spell; native own-source G-strike revealed hook optionally moves ALL enemy current-power<=3000 creatures to owner mana simultaneously, not destruction and not target selection. Native ordinary G-strike lock is independent; actual Onikamas-only or empty enemy board may use it even no ordinary target. Native spell cost8 asks yes/no once to ramp exactly current mana-count ALL tapped, not up-to selection; counts actual mana at effect resolution. Both seats, true Onikamas QA,3000 vs3500 current-power boundary, own creatures/seeds excluded, actual AppoChuris no death draw, optional decline, real shield declarations and paid8 executions through four encrypted schema1 service paths, UID preservation and restore.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/46954/",
+        "reproduction": "Actual ShieldHand returns Devotion while enemy has only actual untargetable Onikamas (dmrp01-041), or no creatures. Normal GS has null-only choice but own GS-used trigger still offers all-small-creature mana sweep; accepting moves untargetable Onikamas. Both seats. Full encrypted actual enemy attack/GS declaration independently locks attacker, then sweeps attacker and Onikamas with no mana or spell cast."
+      }
+    ],
+    "held": [
+      {
+        "id": "dm11-033",
+        "name": "崩壊と灼熱の牙",
+        "reason": "Official full sole print/image downloaded and QA35215 read; requires whole-turn genuine enemy destruction watcher, multiple simultaneous triggers, enemy own mana/shield choice and death-replacement non-event distinction per related ShamanBroccoli. Image not yet visually reviewed; not registered/count."
+      },
+      {
+        "id": "dm19-s07",
+        "name": "爆竜凰ドラギリアス",
+        "reason": "Full sole print/image downloaded and QA35440 read; needs continuous multiplicative power for all own TyrannoDrakes including self, stacking sources and external power while recipient ignored, plus live >=6000 W2. Image not yet visually reviewed; not registered/count."
+      }
+    ],
+    "nextCandidates": [
+      "dm11-033",
+      "dm19-s07",
+      "dmrp19-008",
+      "dmrp19-009"
+    ],
+    "resolvedAttempts": "Initial fixture used wrong Onikamas ID (dmrp01-040 is Jimmyshi); corrected using actual supported catalogue dm rp01-041 and asserted real name. W2 attacker needed both shield groups to break without a separate breakChoice, changed to actual2shield setup. Native GS decline uses false, ordinary optional Offer uses null; corrected these exact interfaces. No runtime failure, no old pending cleared, no full suite or old interrupted group restarted."
+  }
+}

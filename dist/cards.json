@@ -338715,18 +338715,62 @@
       ],
       "supportBatch": "phase-2036",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex1-032",
+      "name": "献身の決闘",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 8,
+      "power": 0,
+      "race": "グランセクト・ワード",
+      "text": "{GS} G・ストライク\nこの呪文の「G・ストライク」を使った時、相手のパワー3000以下のクリーチャーをすべて、持ち主のマナゾーンに置いてもよい。\n自分のマナゾーンにあるカードと同じ枚数のカードを、自分の山札の上からマナゾーンにタップして置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex1-032",
+      "limit": 4,
+      "gStrike": true,
+      "g545GS": [
+        {
+          "op": "Offer",
+          "title": "相手のパワー3000以下のクリーチャーをすべてマナに置く？",
+          "defs": [
+            {
+              "op": "Sweep",
+              "to": "mana",
+              "toOwnerMana": true,
+              "filter": {
+                "creature": true,
+                "maxPower": 3000,
+                "g199Power": true
+              },
+              "g1805NotDestroyed": true
+            }
+          ]
+        }
+      ],
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DevotionRamp2037"
+        }
+      ],
+      "supportBatch": "phase-2037",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2036,
-    "checkedAt": "2026-11-29T04:06:49.276Z",
-    "baseCount": 10361,
-    "newEffectCards": 2,
+    "phase": 2037,
+    "checkedAt": "2026-11-29T04:13:11.844Z",
+    "baseCount": 10363,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 10363,
+    "totalCount": 10364,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35876/"
+      "https://dm.takaratomy.co.jp/rule/qa/46954/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -371885,6 +371929,21 @@
         "totalCount": 10361,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2036,
+        "checkedAt": "2026-11-29T04:06:49.276Z",
+        "baseCount": 10361,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10363,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35876/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

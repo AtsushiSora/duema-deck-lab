@@ -68969,5 +68969,52 @@
         }
       ]
     }
+  },
+  "dm25ex1-032": {
+    "phase": 2037,
+    "faces": [
+      {
+        "name": "献身の決闘",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "{GS} G・ストライク\nこの呪文の「G・ストライク」を使った時、相手のパワー3000以下のクリーチャーをすべて、持ち主のマナゾーンに置いてもよい。\n自分のマナゾーンにあるカードと同じ枚数のカードを、自分の山札の上からマナゾーンにタップして置いてもよい。",
+        "race": "グランセクト・ワード",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "g545GS": [
+        {
+          "op": "Offer",
+          "title": "相手のパワー3000以下のクリーチャーをすべてマナに置く？",
+          "defs": [
+            {
+              "op": "Sweep",
+              "to": "mana",
+              "toOwnerMana": true,
+              "filter": {
+                "creature": true,
+                "maxPower": 3000,
+                "g199Power": true
+              },
+              "g1805NotDestroyed": true
+            }
+          ]
+        }
+      ],
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DevotionRamp2037"
+        }
+      ]
+    }
   }
 }

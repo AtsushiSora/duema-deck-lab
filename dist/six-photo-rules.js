@@ -8558,6 +8558,7 @@ export function createSixPhotoRules(api){
  case'g34_Baron2027':{
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
+ case'g34_DevotionRamp2037':start(s,t,[{op:'Offer',title:'現在のマナ枚数と同じ枚数をタップしてマナに置く？',defs:[{op:'Ramp',n:own.mana.length,tapped:true}]}]);break;
  case'g34_PhysicalAllMana2034':{const rows=[...cardMoveRows579(s,{...t,anyOwner:true,g2034NoChoice:true,zones:['battle']}).values()].map(r=>({player:r.p,uid:r.x.uid}));if(rows.length)api.moveBattleCardSweep(s,rows,t.controller??t.p,{g2033PhysicalMove:true,g2033To:'mana',g1805NotDestroyed:true});break;}
  case'g34_LotusSeal2034':{const host=sourceHost474(s,t);if(host&&!host.x.faceDown&&card(host.x.cardId).g2034Lotus)api.seal(s,host.p,[host.x.uid],3);break;}
  case'g34_LotusUpkeep2034':{const host=sourceHost474(s,t);if(!host||host.x.faceDown||!card(host.x.cardId).g2034Lotus)break;const rows=(s.players[host.p].seals||[]).filter(x=>x.sealOf===host.x.uid);if(rows.length)choice(s,t,'山札の一番下に置くBlack Lotusの封印を1つ選ぶ',rows.map((x,i)=>opt('封印 '+(i+1),x.uid,5)));break;}
