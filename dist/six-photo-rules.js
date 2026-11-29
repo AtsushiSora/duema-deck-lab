@@ -806,6 +806,7 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g2086ShieldDepartures!==undefined)return(s.g2086ShieldDepartures?.turn===s.turn?s.g2086ShieldDepartures.n:0)>=f.g2086ShieldDepartures;
   if(f.g2045NoUse){const use=s.g1224Uses?.[p];return use?.turn!==s.turn||!use.usedByPlayer;}
   if(f.g1967OriginFive){const ids=['dm35-024','dm35-042','dm35-045','dm35-021','dm35-037'];return s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&x.godLinks?.length===4&&ids.every(id=>[x,...x.godLinks].some(y=>y.cardId===id)));}
   if(f.g1942FaceUpShields!==undefined)return s.players.reduce((n,own)=>n+own.shields.filter(root=>api.shieldCards(root).some(x=>x.faceUp)).length,0)>=f.g1942FaceUpShields;
@@ -3977,6 +3978,28 @@ export function createSixPhotoRules(api){
   // Borrowing makes the spell the source; it is not "this creature" (QA49217/49220).
   if(card(t.source).type==='creature')start(s,t,[{op:'Break497',n:1,g747CreatureBreak:true,g913DepartedBreaker:true}]);
   break;
+ case'g34_DaijagenChoose2086':{
+  const picks=t.picks||[],rows=picks.length>=3?[]:own.hand.filter(x=>!picks.some(r=>r.uid===x.uid)).flatMap(x=>faces(card(x)).flatMap((c,face)=>cost(c)<=6?[opt(c.name,{uid:x.uid,serial:x.zoneSerial||0,face},10+cost(c),x.cardId)]:[]));
+  if(rows.length){choice(s,t,'先に実行するカードと面を指定する（3枚まで）',[...rows,skip()]);break;}
+  put(s,{...t,op:'g34_DaijagenReserve2086',picks});break;
+ }
+ case'g34_DaijagenReserve2086':{
+  const refs=[];for(const r of t.picks||[]){const x=own.hand.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);if(!x)continue;
+   remove(own.hand,x.uid);x.g5Origin='hand';(own.g34Holding??=[]).push(x);refs.push(r);
+   api.log(s,t.p,'reveal',card(t.source).name+'で実行を指定：'+faces(card(x))[r.face].name,{cardId:x.cardId});
+  }put(s,{...t,op:'g34_DaijagenOrder2086',refs});break;
+ }
+ case'g34_DaijagenOrder2086':{
+  const refs=t.refs.filter(r=>own.g34Holding?.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial));
+  if(refs.length===1)put(s,{...t,op:'g34_DaijagenUse2086',ref:refs[0],refs:[]});
+  else if(refs.length)choice(s,{...t,refs},'指定したカードをどの順で実行する？',refs.map(r=>{const x=own.g34Holding.find(x=>x.uid===r.uid);return opt(faces(card(x))[r.face].name,r.uid,10+cost(faces(card(x))[r.face]),x.cardId);}));
+  break;
+ }
+ case'g34_DaijagenUse2086':{
+  const r=t.ref,x=own.g34Holding?.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);
+  if(x){remove(own.g34Holding,x.uid);delete x.g5Origin;own.hand.push(x);}
+  start(s,t,[...(x?[{op:'Execute',origin:'hand',max:6,optional:false,g1244NoEmptyOffer:true,g1616Refs:[r],g2086Face:r.face}]:[]),{op:'DaijagenOrder2086',refs:t.refs}]);break;
+ }
  case'g34_Neuron2084':{
   const ids=look(s,{...t,n:own.deck.length,public:true,g2084UntilPair:true}),seen=new Map();let pair=[];
   for(const uid of ids){const x=own.deck.find(x=>x.uid===uid);if(!x)continue;
@@ -8867,6 +8890,7 @@ export function createSixPhotoRules(api){
     if(t.g1616Refs&&!t.g1616Refs.some(r=>r.uid===y.uid&&r.serial===(y.zoneSerial||0)))return [];
     if(!matches(s,t.p,{...y,cardId:y.cardId},t.filter))return [];
     return faces(card(y)).flatMap((c,face)=>{
+     if(t.g2086Face!==undefined&&face!==t.g2086Face)return [];
      const type=c.type;
      if(t.g2029Name&&exactName(creatureFaceName(c))!==exactName(t.g2029Name))return [];
      if(!api.canExecuteUnpaid(s,t.p,c)||t.g1672ManaCivilizations&&!manaCivilizations1672(s,t.p,c))return [];
@@ -8946,6 +8970,11 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_DaijagenChoose2086':
+  if(v)put(s,{...t,picks:[...(t.picks||[]),v]});else put(s,{...t,op:'g34_DaijagenReserve2086',picks:t.picks||[]});break;
+ case'g34_DaijagenOrder2086':{
+  const ref=t.refs.find(r=>r.uid===v);if(ref)put(s,{...t,op:'g34_DaijagenUse2086',ref,refs:t.refs.filter(r=>r!==ref)});break;
+ }
  case'g34_KPick2082':{
   const x=v&&(own[v.origin]||[]).find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial&&t.refs.some(r=>r.uid===x.uid&&r.serial===v.serial));
   if(x&&api.zoneCard(s,t.p,x,v.origin).type==='creature'&&cost(api.zoneCard(s,t.p,x,v.origin))<own.mana.length&&canPut(s,t.p,x,v.origin))

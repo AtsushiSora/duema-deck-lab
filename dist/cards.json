@@ -342788,18 +342788,86 @@
       "g2085BattleHand": true,
       "supportBatch": "phase-2085",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-S02",
+      "name": "～大邪眼は称えすぎる～",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 17000,
+      "race": "ダークロード/スチーム・ナイト",
+      "text": "G-NEO進化：光、水、または闇のクリーチャー１体の上に置いてもよい。\nブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーはブロックされない。\n各ターンの終わりに、そのターン、シールドが離れていれば、カードを１枚引く。その後、そのターン、シールドが３つ以上離れていれば、コスト６以下のカードを３枚まで、自分の手札からコストを支払わずに実行してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-S02",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "gNeo": true,
+      "blocker": true,
+      "breaker": 3,
+      "unblockable": true,
+      "g1037ConditionalAnyEnd": {
+        "filter": {
+          "g2086ShieldDepartures": 1
+        },
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2086ShieldDepartures": 1
+            },
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "IfOwn",
+                "filter": {
+                  "g2086ShieldDepartures": 3
+                },
+                "defs": [
+                  {
+                    "op": "DaijagenChoose2086"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2086",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2085,
-    "checkedAt": "2026-11-29T11:51:53.404Z",
-    "baseCount": 10466,
-    "newEffectCards": 2,
+    "phase": 2086,
+    "checkedAt": "2026-11-29T11:59:44.895Z",
+    "baseCount": 10468,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 10468,
+    "totalCount": 10469,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40269/"
+      "https://dm.takaratomy.co.jp/rule/qa/47930/",
+      "https://dm.takaratomy.co.jp/rule/qa/47929/",
+      "https://dm.takaratomy.co.jp/rule/qa/47931/",
+      "https://dm.takaratomy.co.jp/rule/qa/47932/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -376741,6 +376809,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35814/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35815/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2085,
+        "checkedAt": "2026-11-29T11:51:53.404Z",
+        "baseCount": 10466,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10468,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40269/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
