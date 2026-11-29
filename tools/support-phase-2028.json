@@ -183,10 +183,10 @@
       "source": "https://dm.takaratomy.co.jp/rule/qa/40963/",
       "sha256": "a6d614cf715f7533df4c53f92e15b593fe33100d869df64d8e2c2153a4701c14",
       "checkedAt": "2026-11-29T02:29:15.843Z",
-      "reproduced": false,
-      "tests": "tests/standard2028-effects.test.mjs",
-      "pendingReason": "Literal Cotton first-draw name-declaration comparison requires unregistered dmex18-002. Full official research/images prepared for next batch; Lagoon public top during decisions verified, but actual Cotton combo not yet reproduced.",
-      "result": "Literal Cotton first-draw name-declaration comparison requires unregistered dmex18-002. Full official research/images prepared for next batch; Lagoon public top during decisions verified, but actual Cotton combo not yet reproduced."
+      "reproduced": true,
+      "tests": "tests/standard2029-effects.test.mjs",
+      "result": "Literal actual Cotton+Lagoon and Cotton+Orochi board states passed at both seats; top visible before name and chosen card free-used.",
+      "resolvedBy": "tools/support-phase-2029.json"
     },
     {
       "source": "https://dm.takaratomy.co.jp/rule/qa_old/35811/",
@@ -248,15 +248,7 @@
       "dm32-048": 4
     }
   },
-  "registeredCardVerificationPending": [
-    {
-      "id": "dm17-010",
-      "source": "https://dm.takaratomy.co.jp/rule/qa/40963/",
-      "reason": "Literal Cotton first-draw name-declaration comparison requires unregistered dmex18-002. Full official research/images prepared for next batch; Lagoon public top during decisions verified, but actual Cotton combo not yet reproduced.",
-      "requiredCard": "dmex18-002",
-      "next": "Implement full Cotton in next verified batch and reproduce literal first draw/name choice both seats."
-    }
-  ],
+  "registeredCardVerificationPending": [],
   "officialPrintSearchEvidence": [
     {
       "id": "dmr02-004",
@@ -338,6 +330,12 @@
       "dmx22b-030",
       "dmx12b-020"
     ],
-    "resolvedAttempts": "Pre-expansion helper tap flag g402TapDefs corrected to native g439Tap consistently in config/manifest/spec; expand guard stopped before card writes, then corrected expand succeeded. Fixed test fixtures that used cannot-attack Hunter, string Discard owner instead of numeric, and Genmu against cost6 (Genmu ignores <=5 only); ignored Desperado now tested by actual Dokindante CIP. Replacement test waits actual no-block window before inspecting stay/Savak choices. Added real paid service DemonHand rather than injected task and actual Castle/owner-chosen spell ruling cases. All49 focused and related/online/check pass. QA40963 literal Cotton comparison explicitly pending because Cotton not yet registered; official full Cotton research prepared for next batch, top visibility itself verified both seats."
+    "resolvedAttempts": "Pre-expansion helper tap flag g402TapDefs corrected to native g439Tap consistently in config/manifest/spec; expand guard stopped before card writes, then corrected expand succeeded. Fixed test fixtures that used cannot-attack Hunter, string Discard owner instead of numeric, and Genmu against cost6 (Genmu ignores <=5 only); ignored Desperado now tested by actual Dokindante CIP. Replacement test waits actual no-block window before inspecting stay/Savak choices. Added real paid service DemonHand rather than injected task and actual Castle/owner-chosen spell ruling cases. All49 focused and related/online/check pass. QA40963 literal Cotton comparison explicitly pending because Cotton not yet registered; official full Cotton research prepared for next batch, top visibility itself verified both seats.",
+    "laterResolvedBy": {
+      "phase": 2029,
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40963/",
+      "tests": "tests/standard2029-effects.test.mjs",
+      "result": "Literal actual Cotton+Lagoon and Cotton+Orochi board states passed at both seats; top visible before name and chosen card free-used."
+    }
   }
 }

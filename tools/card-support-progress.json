@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10350,
-  "pendingNames": 1499,
-  "phase": 2028,
-  "added": 3,
+  "supportedNames": 10351,
+  "pendingNames": 1498,
+  "phase": 2029,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 814,
+    "クリーチャー": 813,
     "呪文": 168,
     "G-NEOクリーチャー": 18,
     "デュエルメイト呪文": 8,
@@ -218,7 +218,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1089,
+    "未対応の能力文": 1088,
     "複数面・特殊カードタイプまたは情報不足": 334,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -615956,15 +615956,213 @@
           "reason": "Pre-expansion helper tap flag g402TapDefs corrected to native g439Tap consistently in config/manifest/spec; expand guard stopped before card writes, then corrected expand succeeded. Fixed test fixtures that used cannot-attack Hunter, string Discard owner instead of numeric, and Genmu against cost6 (Genmu ignores <=5 only); ignored Desperado now tested by actual Dokindante CIP. Replacement test waits actual no-block window before inspecting stay/Savak choices. Added real paid service DemonHand rather than injected task and actual Castle/owner-chosen spell ruling cases. All49 focused and related/online/check pass. QA40963 literal Cotton comparison explicitly pending because Cotton not yet registered; official full Cotton research prepared for next batch, top visibility itself verified both seats."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "853b625132c901ea1c11c19c88168dc295252b29"
+    },
+    {
+      "phase": 2029,
+      "checkedAt": "2026-11-29T02:44:49.312Z",
+      "baseline": "853b625132c901ea1c11c19c88168dc295252b29",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10350,
+      "currentNames": 10351,
+      "remainingNames": 504,
+      "added": [
+        {
+          "id": "dmex18-002",
+          "name": "予言のイザナイ コットン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2029,
+        "baseline": "853b625132c901ea1c11c19c88168dc295252b29",
+        "originalDefinitionsUnchanged": 10350,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10351,
+        "uniqueIds": 10351,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10350,
+        "existingImageReferenceRowsUnchanged": 13233,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2029": {
+          "name": "official-2029",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2029.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.323,
+          "log": "tmp/duema-target-10000/official-2029.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2029-final": {
+          "name": "focused-2029-final-service-mana",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2029-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.932,
+          "log": "tmp/duema-target-10000/focused-2029-final-service-mana.log",
+          "passed": 51,
+          "logSha256": "a79f8412df712a758103e4f3c61529146e080febc167ae3d5d3c30fa16fdfe79"
+        },
+        "related-2029": {
+          "name": "related-2029",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2029.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.682,
+          "log": "tmp/duema-target-10000/related-2029.log",
+          "passed": 372,
+          "logSha256": "d225c59bc556e26db65f0ef745e36c186fe29345652d59a274fdcc33e0e77fae"
+        },
+        "check-2029": {
+          "name": "check-2029",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.939,
+          "log": "tmp/duema-target-10000/check-2029.log",
+          "passed": 0,
+          "logSha256": "83a63f356f2b61d77a818b13c9bf771adc9e7e170b8a90421d8a9dfdaff5b51a"
+        },
+        "audit-2029": {
+          "name": "audit-2029",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.854,
+          "log": "tmp/duema-target-10000/audit-2029.log",
+          "passed": 0,
+          "logSha256": "e6bc2ba0bd289c346eee69e0443dac5fd2e55626ee437fc463192aea6dfb86d3"
+        },
+        "invariants-2029": {
+          "name": "invariants-2029",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2029"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.99,
+          "log": "tmp/duema-target-10000/invariants-2029.log",
+          "passed": 0,
+          "logSha256": "a02cdaee1c3335678deca394f7120dbe5f321b01d960381603ee1ef7b137ff3c"
+        },
+        "related-online-2029": {
+          "name": "related-online-2029",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.067,
+          "log": "tmp/duema-target-10000/related-online-2029.log",
+          "passed": 6,
+          "logSha256": "1941d9c5d759d25dcdc484b023c7ad878dfb240d075617fd5e93a05c6af5dc07"
+        }
+      },
+      "totalTestsPassed": 429,
+      "manifest": "tools/support-phase-2029.json",
+      "supported": 10351,
+      "pending": 1498,
+      "engineVersion": "0.602.553",
+      "held": [],
+      "nextCandidates": [
+        "dm22rp2-S1",
+        "dmx22b-030",
+        "dmx12b-020"
+      ],
+      "verificationScope": "Cotton added as one-card verification prerequisite to fully reproduce prior phase2028 pending QA40963; all full abilities and sole exact official image reviewed. Light5/2000 native Escape. Every own-turn FIRST actual draw triggers each activeCotton independently; native draw transaction declares Vivid BEFORE trigger resolution. Mandatory single card-face name declaration, including separate Twin faces and normalized names, then public top reveal and optional free USE ONLY matching face. All other face of same physical Twin disallowed per40966. Native Execute reuses actual creature/gear/field/seed/hand-evolution/spell execution/permissions and Tokoshie replacement. Names chosen without hidden-top AI hints unless existing peek/public visibility allows it. Actual Lagoon and Orochi board reveal top BEFORE name. Two complete paid encrypted service paths include manual mana payments, name actions, free use, exact UIDs/schema1; compressed name-decision storage measured below native750000 limit. Previous pending40963 resolved explicitly by this batch; all older pending untouched.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2029-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2029-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.587,
+          "log": "tmp/duema-target-10000/focused-2029-final.log",
+          "reason": "Corrected Cotton name generation/comparison to existing creatureFaceName helper because native playFaces front may retain full Twin title; declared matching face now filters Execute both options and reply. Corrected actual OrochiID dmrp17-s11, public look log text/source assertion, EternalBrain self-return-to-hand fixture. Full service fixture now completes native manual mana decisions between paid casts. Original failed runs retained; only corrected current cases/related/check tested, no whole npm test."
+        },
+        {
+          "name": "focused-2029-final-face-names",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2029-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.897,
+          "log": "tmp/duema-target-10000/focused-2029-final-face-names.log",
+          "reason": "Corrected Cotton name generation/comparison to existing creatureFaceName helper because native playFaces front may retain full Twin title; declared matching face now filters Execute both options and reply. Corrected actual OrochiID dmrp17-s11, public look log text/source assertion, EternalBrain self-return-to-hand fixture. Full service fixture now completes native manual mana decisions between paid casts. Original failed runs retained; only corrected current cases/related/check tested, no whole npm test."
+        },
+        {
+          "name": "focused-2029-final-service",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2029-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 10.182,
+          "log": "tmp/duema-target-10000/focused-2029-final-service.log",
+          "reason": "Corrected Cotton name generation/comparison to existing creatureFaceName helper because native playFaces front may retain full Twin title; declared matching face now filters Execute both options and reply. Corrected actual OrochiID dmrp17-s11, public look log text/source assertion, EternalBrain self-return-to-hand fixture. Full service fixture now completes native manual mana decisions between paid casts. Original failed runs retained; only corrected current cases/related/check tested, no whole npm test."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2028,
-    "nextPhase": 2029,
+    "lastVerifiedPhase": 2029,
+    "nextPhase": 2030,
     "workInProgress": null,
     "nextCandidates": [
-      "dmex18-002",
       "dm22rp2-S1",
       "dmx22b-030",
       "dmx12b-020"
@@ -616880,11 +617078,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2028,
-      "baseline": "ae490c21f34f15383ee49345c2c37597ec01567c",
-      "supportedNames": 10350,
-      "artifact": "tools/target10000-registration-checkpoint-2028.json",
-      "checkedAt": "2026-11-29T02:37:51.694Z"
+      "phase": 2029,
+      "baseline": "853b625132c901ea1c11c19c88168dc295252b29",
+      "supportedNames": 10351,
+      "artifact": "tools/target10000-registration-checkpoint-2029.json",
+      "checkedAt": "2026-11-29T02:44:49.312Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -620003,8 +620201,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10350,
-      "remaining": 505,
+      "currentNames": 10351,
+      "remaining": 504,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -620012,17 +620210,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "ae490c21f34f15383ee49345c2c37597ec01567c",
-      "lastVerifiedCommit": "ae490c21f34f15383ee49345c2c37597ec01567c",
+      "lastVerifiedCodeCommit": "853b625132c901ea1c11c19c88168dc295252b29",
+      "lastVerifiedCommit": "853b625132c901ea1c11c19c88168dc295252b29",
       "nextCandidates": [
-        "dmex18-002",
         "dm22rp2-S1",
         "dmx22b-030",
         "dmx12b-020"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2028,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2028.json"
+      "lastPhase": 2029,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2029.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -645214,6 +645411,46 @@
           }
         ],
         "completedManifest": "tools/support-phase-2028.json"
+      },
+      {
+        "phase": 2029,
+        "research": "tmp/duema-target-10000/research-batch2029.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dmex18-002"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dmex18-002",
+            "searchSha256": "38bd8c1b11ff6ea7e697627c090d03909e82dfc721141e95d2fb9cdfe1acb284",
+            "totalResults": 16,
+            "allSearchIds": [
+              "promoy23-010",
+              "dm24ex2-Cho040",
+              "dm26rp2-T008",
+              "dm23bd1-BE010",
+              "dm23bd1-017",
+              "dmex18-002",
+              "dmex12-083",
+              "dmr09-075",
+              "promoy25-117",
+              "dm26rp2-T001",
+              "dm23ex3-012",
+              "dm24bd6-029",
+              "dm26bd1-ex020",
+              "dm26rp2-055",
+              "dmrp21-048",
+              "dm23ex1-048"
+            ],
+            "exactPrints": [
+              "dmex18-002"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2029.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -645600,8 +645837,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10350,
-      "remaining": 505,
+      "currentNames": 10351,
+      "remaining": 504,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -645609,17 +645846,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "ae490c21f34f15383ee49345c2c37597ec01567c",
-      "lastVerifiedCommit": "ae490c21f34f15383ee49345c2c37597ec01567c",
+      "lastVerifiedCodeCommit": "853b625132c901ea1c11c19c88168dc295252b29",
+      "lastVerifiedCommit": "853b625132c901ea1c11c19c88168dc295252b29",
       "nextCandidates": [
-        "dmex18-002",
         "dm22rp2-S1",
         "dmx22b-030",
         "dmx12b-020"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2028,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2028.json"
+      "lastPhase": 2029,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2029.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -645635,15 +645871,6 @@
         "baselineLog": "tmp/duema-target-10000/baseline-1967-frozen.log",
         "log": "tmp/duema-target-10000/related-1967.log",
         "phase": 1967
-      },
-      {
-        "id": "dm17-010",
-        "source": "https://dm.takaratomy.co.jp/rule/qa/40963/",
-        "reason": "Literal Cotton first-draw name-declaration comparison requires unregistered dmex18-002. Full official research/images prepared for next batch; Lagoon public top during decisions verified, but actual Cotton combo not yet reproduced.",
-        "requiredCard": "dmex18-002",
-        "next": "Implement full Cotton in next verified batch and reproduce literal first draw/name choice both seats.",
-        "phase": 2028,
-        "status": "official-comparison-card-not-yet-supported"
       }
     ],
     "additionalRegisteredCardVerificationResolved": [
@@ -645661,6 +645888,18 @@
         "status": "literal-prerequisites-fully-implemented-and-reproduced",
         "tests": "tests/standard1969-effects.test.mjs",
         "resolvedPhase": 1969
+      },
+      {
+        "id": "dm17-010",
+        "source": "https://dm.takaratomy.co.jp/rule/qa/40963/",
+        "reason": "Literal Cotton first-draw name-declaration comparison requires unregistered dmex18-002. Full official research/images prepared for next batch; Lagoon public top during decisions verified, but actual Cotton combo not yet reproduced.",
+        "requiredCard": "dmex18-002",
+        "next": "Implement full Cotton in next verified batch and reproduce literal first draw/name choice both seats.",
+        "phase": 2028,
+        "status": "resolved",
+        "resolvedByPhase": 2029,
+        "tests": "tests/standard2029-effects.test.mjs",
+        "result": "Literal actual Cotton+Lagoon and Cotton+Orochi board states passed at both seats; top visible before name and chosen card free-used."
       }
     ]
   },
@@ -697535,10 +697774,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2028,
+    "phase": 2029,
     "threshold": 10855,
-    "supportedNames": 10350,
-    "pendingNames": 1499,
+    "supportedNames": 10351,
+    "pendingNames": 1498,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -697547,7 +697786,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2028.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2029.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
