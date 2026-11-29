@@ -8,7 +8,7 @@ export function createChampionFirebirdRules(api){
  const send=(s,p,x,op,more={})=>api.enqueue(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:task('g49_'+op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
  const queue=(s,t,op,more={})=>put(s,{...t,op:'g49_'+op,...more});
  const canMove=(s,p,z)=>!api.canMoveZone||api.canMoveZone(s,p,z);
- const canPut=(s,p,x,origin)=>canMove(s,p,origin)&&['creature','seed','field','gear'].includes(card(x).type)&&api.canEnter(s,p,card(x),{origin,execution:false})&&(!card(x).evolution||api.evolutionBases(s,p,card(x)).length);
+ const canPut=(s,p,x,origin)=>canMove(s,p,origin)&&['creature','seed','field','gear','artifact'].includes(card(x).type)&&api.canEnter(s,p,card(x),{origin,execution:false})&&(!card(x).evolution||api.evolutionBases(s,p,card(x)).length);
  const deploy=(s,t,origin,filter,title,more={})=>{const own=s.players[t.p],rows=own[origin].filter(x=>filter(card(x))&&canPut(s,t.p,x,origin));choice(s,{...t,op:'g49_Deploy',origin,...more},title,[...rows.map(x=>opt(card(x).name,x.uid,20+cost(card(x)),x.cardId)),skip()]);};
  function discardChoice(s,t,op,owner=t.p){choice(s,{...t,op:'g49_'+op,owner},owner===t.p?'捨てる手札を1枚選ぶ':'相手の手札から捨てさせるカードを1枚選ぶ',s.players[owner].hand.map(x=>opt(card(x).name,x.uid,owner===t.p?-cost(card(x)):cost(card(x))*3,x.cardId)));}
  function doDiscard(s,t,uid,after){const owner=t.owner??t.p,x=s.players[owner].hand.find(x=>x.uid===uid);if(!x)return;put(s,{...t,op:'g49_'+after,discardedBird:bird(card(x)),discardedCosts:[...new Set(faces(card(x)).map(c=>cost(c)===Infinity?'∞':cost(c)))]});api.discardSelected(s,{p:owner,source:t.source,n:1,causedBy:t.p,controller:t.p},[uid]);}

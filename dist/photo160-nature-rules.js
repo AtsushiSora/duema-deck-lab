@@ -7,7 +7,7 @@ export function createPhoto160NatureRules(api){
  const event=(p,x,op,more={})=>({player:p,uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:task('g160N_'+op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
  const on=(s,p,x,op,more={})=>api.enqueue(s,p,event(p,x,op,more));
  const find=(s,p,uid,incarnation)=>living(s,p).find(x=>x.uid===uid&&(incarnation===undefined||(x.incarnation||0)===incarnation));
- const elements=(s,p)=>s.players[p].battle.filter(x=>!x.sealed&&['creature','seed','field','gear'].includes(effective(x,s).type));
+ const elements=(s,p)=>s.players[p].battle.filter(x=>!x.sealed&&['creature','seed','field','gear','artifact'].includes(effective(x,s).type));
  const attacks=(s,p)=>s.g160NAttacks?.[p]?.turn===s.turn?s.g160NAttacks[p].n:0;
  function run(s,t){if(!t.op.startsWith('g160N_'))return false;switch(t.op){
  case'g160N_Guard':{const selected=t.selected||[],index=t.index||0;if(index===2){const rows=selected.filter(r=>s.players[r.player].battle.some(x=>key(x)===key(r))).map(r=>({player:r.player,uid:r.uid,to:'mana',destroy:false,controller:t.p}));if(rows.length)api.move(s,rows);break;}const owner=index===0?t.p:1-t.p;choice(s,{...t,index,selected,owner},'クサビ＝護＝ノヌシ：'+(owner===t.p?'自分':'相手')+'のエレメントを1つまでマナに置く',[...api.targetOptions(s,t.p,elements(s,owner)).map(o=>({...o,score:owner===t.p?-cost(card(o.cardId)):20+cost(card(o.cardId))})),opt('選ばずに進む',null,0)]);break;}

@@ -68612,5 +68612,245 @@
         }
       ]
     }
+  },
+  "dmrp05-s09": {
+    "phase": 2034,
+    "faces": [
+      {
+        "name": "ハイパー・ギガタック",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "W・ブレイカー\nこのクリーチャーを自分のマナゾーンから召喚してもよい。\nこのクリーチャーがバトルゾーンに出た時、クリーチャーを１体、自分の墓地からマナゾーンに置く。",
+        "race": "グランセクト",
+        "powerText": "9000",
+        "missingFields": []
+      },
+      {
+        "name": "ギガタック・ハイパー・トラップ",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "各プレイヤーは、バトルゾーンにある自身のカードをすべてマナゾーンに置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "manaSummon": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "to": "mana",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "spellFace": {
+        "name": "ギガタック・ハイパー・トラップ",
+        "type": "spell",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalAllMana2034"
+          }
+        ]
+      }
+    }
+  },
+  "dmex08-020": {
+    "phase": 2034,
+    "faces": [
+      {
+        "name": "Black Lotus",
+        "typeText": "Mono Artifact",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 0,
+        "costText": "0",
+        "abilityText": "このArtifactがバトルゾーンに出た時、封印を３つ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く）\n自分のターンのはじめに、このArtifactに付けた封印を１つ、自分の山札の一番下に置く。\nこのArtifactの封印がすべてなくなった時、これを自分の墓地に置く。このターン中、次にカードを使う時、そのコストを最大３少なくしてもよい。ただし、コストは０より少なくはならない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "artifact",
+      "g2034Lotus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LotusSeal2034"
+        }
+      ]
+    }
+  },
+  "dmex18-s01": {
+    "phase": 2034,
+    "faces": [
+      {
+        "name": "Black Lotus",
+        "typeText": "Mono Artifact",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 0,
+        "costText": "0",
+        "abilityText": "このArtifactが出た時、封印を３つ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く）\n自分のターンのはじめに、このArtifactに付けた封印を１つ、自分の山札の下に置く。\nこのArtifactの封印がすべてなくなった時、これを墓地に置く。このターン中、次にカードを使う時、そのコストを最大３少なくしてもよい。ただし、コストは０以下にはならない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "artifact",
+      "g2034Lotus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LotusSeal2034"
+        }
+      ]
+    }
+  },
+  "dm25rp4-018": {
+    "phase": 2034,
+    "faces": [
+      {
+        "name": "禁忌の昇淵 アビスベル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "スレイヤー\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から３枚を墓地に置いてもよい。それがすべてアビス・カードなら、自分の山札の上からもう３枚を墓地に置いてもよい。\nこのクリーチャーは、可能なら毎ターン攻撃する。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、自分の墓地にカードが13枚以上あり、このクリーチャーの名前が《アビスラブ=ジャシン帝》であれば、相手のエレメントと手札をすべて深淵送りにする。",
+        "race": "アビスロイヤル/フュージョナー",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "slayer": true,
+      "breaker": 2,
+      "mustAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "AbyssMill2034"
+            }
+          ]
+        }
+      ],
+      "g2034Abyssbel": true,
+      "g404Soul": {
+        "g2034Abyssbel": true
+      }
+    }
+  },
+  "promoy24-089": {
+    "phase": 2034,
+    "faces": [
+      {
+        "name": "禁忌の昇淵 アビスベル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "スレイヤー\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から３枚を墓地に置いてもよい。それがすべてアビス・カードなら、自分の山札の上からもう３枚を墓地に置いてもよい。\nこのクリーチャーは、可能なら毎ターン攻撃する。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、自分の墓地にカードが13枚以上あり、このクリーチャーの名前が《アビスラブ=ジャシン帝》であれば、相手のエレメントと手札をすべて深淵送りにする。",
+        "race": "アビスロイヤル/フュージョナー",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "slayer": true,
+      "breaker": 2,
+      "mustAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "AbyssMill2034"
+            }
+          ]
+        }
+      ],
+      "g2034Abyssbel": true,
+      "g404Soul": {
+        "g2034Abyssbel": true
+      }
+    }
+  },
+  "dm25rp4-ChoSec04": {
+    "phase": 2034,
+    "faces": [
+      {
+        "name": "禁忌の昇淵 アビスベル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "スレイヤー\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から３枚を墓地に置いてもよい。それがすべてアビス・カードなら、自分の山札の上からもう３枚を墓地に置いてもよい。\nこのクリーチャーは、可能なら毎ターン攻撃する。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、自分の墓地にカードが13枚以上あり、このクリーチャーの名前が《アビスラブ=ジャシン帝》であれば、相手のエレメントと手札をすべて深淵送りにする。",
+        "race": "アビスロイヤル/フュージョナー",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "slayer": true,
+      "breaker": 2,
+      "mustAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "AbyssMill2034"
+            }
+          ]
+        }
+      ],
+      "g2034Abyssbel": true,
+      "g404Soul": {
+        "g2034Abyssbel": true
+      }
+    }
   }
 }

@@ -343,7 +343,7 @@ export function analyzeStrongestTarget(deck){
    if(f.faces.some(face=>face.type==='spell'&&civilizations(face).some(color=>color==='光'||color==='自然')))counts.repeatedLightNatureSpells+=r.count;
   }
   if(creatures.some(face=>civilizations(face).length>1&&finite(face.cost)<=4&&finite(face.power)<=5000))counts.smallMultiBody+=r.count;
-  if(f.faces.some(face=>['creature','seed','gear','field'].includes(face.type)&&finite(face.cost)<=2))counts.lowCostElements+=r.count;
+  if(f.faces.some(face=>['creature','seed','gear','field','artifact'].includes(face.type)&&finite(face.cost)<=2))counts.lowCostElements+=r.count;
   if(creatures.some(face=>finite(face.cost)<=2))counts.lowCostBodies+=r.count;
   if(creatures.some(face=>finite(face.power)<=2000))counts.lowPowerBodies+=r.count;
   if(creatures.some(face=>finite(face.power)<=4000))counts.under4000+=r.count;

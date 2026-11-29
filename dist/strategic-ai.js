@@ -215,7 +215,7 @@ export function createStrategicAI(api){
   return {...r,value:x?(useful?100:0)+creatureValue(s,x):0};
  }).sort((a,b)=>b.value-a.value||a.a.id-b.a.id)[0].a;}
  function creatureValue(s,x){
-  const c=effective(x,s);if(!isCreature(s,x))return c.type==='field'?20:c.type==='gear'?12:8;
+  const c=effective(x,s);if(!isCreature(s,x))return c.type==='field'||c.type==='artifact'?20:c.type==='gear'?12:8;
   return 24+cap(c.cost)*1.8+Math.min(12,power(x,false,s)/2000)+Math.min(8,damage(c)*2)+
    (c.blocker?5:0)+(c.speedAttacker?4:0)+(c.unblockable?4:0)+(c.effect?3:0)+
    (c.spellLockMaxCost||c.g473OpponentSpellLock||c.entrySilence||c.ignoreSmall?10:0)+(c.exLife||c.starEvolution||c.gNeo?5:0);

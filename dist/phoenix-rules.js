@@ -84,7 +84,7 @@ export function createPhoenixRules(api){
   else if(t.follow825==='destroy')put(s,task('g34_Target',t.p,t.source,{to:'grave'}));
   else put(s,task('g34_Target',t.p,t.source,{anyOwner:true,to:'hand'}));
  }
- function marsCount(s,p){const fits=c=>/ファイアー・バード|フェニックス/.test(String(c.race));return s.players[p].mana.filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,'mana')).some(fits)).length+s.players[p].battle.filter(x=>!x.sealed&&['creature','seed','gear','field','aura'].includes(card(x).type)&&fits(effective(x,s))).length;}
+ function marsCount(s,p){const fits=c=>/ファイアー・バード|フェニックス/.test(String(c.race));return s.players[p].mana.filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,'mana')).some(fits)).length+s.players[p].battle.filter(x=>!x.sealed&&['creature','seed','gear','field','aura','artifact'].includes(card(x).type)&&fits(effective(x,s))).length;}
  function marsActions(s,p){return marsCount(s,p)>=5?s.players[p].hand.filter(x=>card(x).g213Mars&&bases(s,p,card(x)).length&&api.canCast(s,p,card(x),'hand')&&api.canEnter(s,p,card(x),{origin:'hand',execution:true})&&api.canPay(s,p,{...card(x),cost:3,printedCost:5,civilizations:['火']})).map(x=>({kind:'play',uid:x.uid,cardId:x.cardId,cost:api.summonCost(s,p,{...card(x),cost:3,printedCost:5,civilizations:['火']}),alternative:'phoenixMars',label:card(x).name+'を代替コスト（火を含む3マナ・軽減可）で召喚'})):[];}
  function zeroCanRise(s,p,x){
   const own=s.players[p],c=card(x),options={origin:'grave',execution:false,exclude:x.uid};

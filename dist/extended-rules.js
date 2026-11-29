@@ -21,7 +21,7 @@ import {createUtilityWaterChain} from './utility-water-chain.js?v=0.138.0';
 import {createUtilityNatureSupport} from './utility-nature-support.js?v=0.165.0';
 import {createUtilityManaSearch} from './utility-mana-search.js?v=0.163.0';
 import {createUtilityGuardRules} from './utility-guard-rules.js?v=0.135.0';
-import {createUtilityDragonSearch} from './utility-dragon-search.js?v=0.134.0';
+import {createUtilityDragonSearch} from './utility-dragon-search.js?v=0.134.1';
 import {createUtilityEvolutionRules} from './utility-evolution-rules.js?v=0.133.0';
 import {createUtilityDarkControl} from './utility-dark-control.js?v=0.167.0';
 import {createUtilityGrowthRules} from './utility-growth-rules.js?v=0.131.0';
@@ -54,20 +54,20 @@ import {createSagaChampionRules} from './champion-saga-rules.js?v=0.105.1';
 import {createControlChampionRules} from './champion-control-rules.js?v=0.104.0';
 import {createSeedChampionRules} from './champion-seed-rules.js?v=0.722.7';
 import {createChampionCyberRules} from './champion-cyber-rules.js?v=0.722.18';
-import {createChampionFirebirdRules} from './champion-firebird-rules.js?v=0.722.3';
-import {createCombatChampionRules} from './champion-combat-rules.js?v=0.722.23';
+import {createChampionFirebirdRules} from './champion-firebird-rules.js?v=0.722.4';
+import {createCombatChampionRules} from './champion-combat-rules.js?v=0.722.24';
 import {createJuniorChampionRules} from './champion-junior-rules.js?v=0.104.0';
 import {createChampion2025Rules} from './champion-2025-rules.js?v=0.104.2';
 import {createPhotoRevisionRules} from './photo-revisions-rules.js?v=0.103.0';
 import {createChampionContinuationRules} from './champion-continuation-rules.js?v=0.722.3';
-import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.4';
-import {createChampionRules} from './champion-rules.js?v=0.722.5';
+import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.5';
+import {createChampionRules} from './champion-rules.js?v=0.722.6';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.182';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.184';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.30';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.0';
-import {createPhoenixRules} from './phoenix-rules.js?v=0.722.28';
+import {createPhoenixRules} from './phoenix-rules.js?v=0.722.29';
 import {createBolshackRules} from './bolshack-rules.js?v=0.722.3';
 import {createBandeRules} from './bande-rules.js';
 import {blockedLibraryTask} from './library-policy.js?v=0.89';
@@ -914,7 +914,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   if(discarded){
    const discardTasks=card(x).g1864EnemyDiscardTasks;
    if(discardTasks&&(!card(x).g1897DiscardCreatureSpell||enemyDiscardEffect(s,t))&&!api.handAbilityIgnored(s,x)&&!t.selfDiscard&&(t.causedBy??t.controller??s.active)===1-t.p&&
-    ['spell','creature','seed','gear','field','aura','duelist'].includes(card(t.source)?.type))
+    ['spell','creature','seed','gear','field','aura','duelist','artifact'].includes(card(t.source)?.type))
     enqueue(s,t.p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',t.p,x.cardId,{uid:x.uid,defs:discardTasks})});
    discardCarol1700(s,t.p,x);
    if(card(x).g1686DiscardGaia&&t.p!==s.active&&!api.handAbilityIgnored(s,x))enqueue(s,t.p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Select',t.p,x.cardId,{origin:'extra',n:1,deploy:true,optional:true,filter:{creature:true,g1085Psychic:true,exactId:'dmr01-v02'},title:'元のガイアール・カイザーを1体まで出す'})});

@@ -338524,20 +338524,130 @@
       ],
       "supportBatch": "phase-2033",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp05-s09",
+      "name": "ハイパー・ギガタック/ギガタック・ハイパー・トラップ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9000,
+      "race": "グランセクト",
+      "text": "W・ブレイカー\nこのクリーチャーを自分のマナゾーンから召喚してもよい。\nこのクリーチャーがバトルゾーンに出た時、クリーチャーを１体、自分の墓地からマナゾーンに置く。\n【呪文面】\n各プレイヤーは、バトルゾーンにある自身のカードをすべてマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp05-s09",
+      "limit": 4,
+      "breaker": 2,
+      "manaSummon": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "to": "mana",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "spellFace": {
+        "name": "ギガタック・ハイパー・トラップ",
+        "type": "spell",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalAllMana2034"
+          }
+        ]
+      },
+      "supportBatch": "phase-2034",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-020",
+      "name": "Black Lotus",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "artifact",
+      "cost": 0,
+      "power": 0,
+      "race": "",
+      "text": "このArtifactがバトルゾーンに出た時、封印を３つ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く）\n自分のターンのはじめに、このArtifactに付けた封印を１つ、自分の山札の一番下に置く。\nこのArtifactの封印がすべてなくなった時、これを自分の墓地に置く。このターン中、次にカードを使う時、そのコストを最大３少なくしてもよい。ただし、コストは０より少なくはならない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-020",
+      "limit": 4,
+      "g2034Lotus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LotusSeal2034"
+        }
+      ],
+      "supportBatch": "phase-2034",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-018",
+      "name": "禁忌の昇淵 アビスベル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 7000,
+      "race": "アビスロイヤル/フュージョナー",
+      "text": "スレイヤー\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から３枚を墓地に置いてもよい。それがすべてアビス・カードなら、自分の山札の上からもう３枚を墓地に置いてもよい。\nこのクリーチャーは、可能なら毎ターン攻撃する。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、自分の墓地にカードが13枚以上あり、このクリーチャーの名前が《アビスラブ=ジャシン帝》であれば、相手のエレメントと手札をすべて深淵送りにする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-018",
+      "limit": 4,
+      "slayer": true,
+      "breaker": 2,
+      "mustAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "AbyssMill2034"
+            }
+          ]
+        }
+      ],
+      "g2034Abyssbel": true,
+      "g404Soul": {
+        "g2034Abyssbel": true
+      },
+      "supportBatch": "phase-2034",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2033,
-    "checkedAt": "2026-11-29T03:20:15.578Z",
-    "baseCount": 10354,
+    "phase": 2034,
+    "checkedAt": "2026-11-29T03:34:04.493Z",
+    "baseCount": 10357,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10357,
+    "totalCount": 10360,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37924/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37925/",
-      "https://dm.takaratomy.co.jp/rule/qa/44664/"
+      "https://dm.takaratomy.co.jp/rule/qa/41320/",
+      "https://dm.takaratomy.co.jp/rule/qa/40843/",
+      "https://dm.takaratomy.co.jp/rule/qa/32406/",
+      "https://dm.takaratomy.co.jp/rule/qa/31711/",
+      "https://dm.takaratomy.co.jp/rule/qa/47936/",
+      "https://dm.takaratomy.co.jp/rule/qa/47936/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -371645,6 +371755,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44189/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2033,
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "baseCount": 10354,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10357,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37924/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37925/",
+          "https://dm.takaratomy.co.jp/rule/qa/44664/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

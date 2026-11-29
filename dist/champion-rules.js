@@ -38,7 +38,7 @@ export function createChampionRules(api){
  case'g38_Done':break;
  case'g38_Sycrill':choice(s,t,'サイクリル：コスト4以下の呪文を墓地から手札に戻す？',[...own.grave.filter(x=>faces(card(x)).some(c=>c.type==='spell'&&cost(c)<=4)).map(x=>opt(card(x).name,x.uid,15,x.cardId)),skip()]);break;
  case'g38_Mantis':{const p=t.owner,rows=creatures(s,p),selected=(t.selected||[]).filter(uid=>rows.some(x=>x.uid===uid));if(selected.length===Math.min(2,rows.length)){move(s,rows.filter(x=>!selected.includes(x.uid)).map(x=>({player:p,uid:x.uid,to:'mana',destroy:false,controller:t.p})));break;}choice(s,{...t,p,controller:t.p,selected},'マンティス：場に残す自分のクリーチャーを2体選ぶ',rows.filter(x=>!selected.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(effective(x,s)),x.cardId)));break;}
- case'g38_Land':{const rows=own.mana.filter(x=>['creature','seed','field','gear'].includes(card(x).type)&&!card(x).evolution&&!card(x).sMax&&String(card(x).race).includes('ジャイアント')&&cost(card(x))<=8&&api.canEnter(s,t.p,card(x),{origin:'mana',execution:false}));choice(s,t,'輝跡の大地：マナから出すコスト8以下のジャイアントを選ぶ',rows.map(x=>opt(card(x).name,x.uid,20+cost(card(x)),x.cardId)));break;}
+ case'g38_Land':{const rows=own.mana.filter(x=>['creature','seed','field','gear','artifact'].includes(card(x).type)&&!card(x).evolution&&!card(x).sMax&&String(card(x).race).includes('ジャイアント')&&cost(card(x))<=8&&api.canEnter(s,t.p,card(x),{origin:'mana',execution:false}));choice(s,t,'輝跡の大地：マナから出すコスト8以下のジャイアントを選ぶ',rows.map(x=>opt(card(x).name,x.uid,20+cost(card(x)),x.cardId)));break;}
  case'g38_LandFight':{const x=live(s,t);if(x&&api.isCreature(s,x))choice(s,t,'出したジャイアントとバトルさせる相手を選ぶ？',[...targetOptions(s,t.p,creatures(s,1-t.p)),skip()]);break;}
  default:throw Error('未実装の優勝デッキ効果：'+t.op);
  }return true;}

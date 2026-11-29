@@ -8,7 +8,7 @@ export function createOriginalChampionRules(api){
   return s.players[p].battle.flatMap(x=>{
    if(x.sealed)return [];
    const donor=effective(x,s);
-   if(!['creature','seed','field','gear'].includes(donor.type))return [];
+   if(!['creature','seed','field','gear','artifact'].includes(donor.type))return [];
    const amounts=String(c.race).includes('ディスペクター')&&donor.sasage?
     [...(donor.sasageAmounts??[donor.sasage])]:[];
    if(String(c.race).includes('アビス')&&api.isCreature(s,x)&&donor.g1880AbyssSacrifice)amounts.push(donor.g1880AbyssSacrifice);
