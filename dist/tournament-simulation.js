@@ -1,4 +1,4 @@
-import {runGame,runSummary} from './engine.js?v=0.722.139';
+import {runGame,runSummary} from './engine.js?v=0.722.140';
 export function simulateTournamentMatch(decks,{seed,first},simulate=runGame){
  let unresolved=0;
  for(let attempt=0;attempt<3;attempt++){

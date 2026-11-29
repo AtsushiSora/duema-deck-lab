@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10402,
-  "pendingNames": 1447,
-  "phase": 2058,
+  "supportedNames": 10403,
+  "pendingNames": 1446,
+  "phase": 2059,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 776,
+    "クリーチャー": 775,
     "G-NEOクリーチャー": 18,
     "デュエルメイト呪文": 8,
     "呪文": 159,
@@ -217,7 +217,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1046,
+    "未対応の能力文": 1045,
     "複数面・特殊カードタイプまたは情報不足": 326,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -622017,17 +622017,232 @@
           "reason": "Corrected new card specification/fixture before final verification: TapLock flag, sequential shield allocation, public look representation, UID-shaped target values, JSON omission of undefined and second real entry after Galaxyshield."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "3060d98b336b6de97ee0fbce237cced14be4d2ad"
+    },
+    {
+      "phase": 2059,
+      "checkedAt": "2026-11-29T07:30:19.680Z",
+      "baseline": "3060d98b336b6de97ee0fbce237cced14be4d2ad",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10402,
+      "currentNames": 10403,
+      "remainingNames": 452,
+      "added": [
+        {
+          "id": "dm08-034",
+          "name": "竜舞の化身"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2059,
+        "baseline": "3060d98b336b6de97ee0fbce237cced14be4d2ad",
+        "originalDefinitionsUnchanged": 10402,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10403,
+        "uniqueIds": 10403,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10402,
+        "existingImageReferenceRowsUnchanged": 13345,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2059": {
+          "name": "official-2059-final",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2059.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.233,
+          "log": "tmp/duema-target-10000/official-2059-final.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2059-final": {
+          "name": "focused-2059-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2059-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.017,
+          "log": "tmp/duema-target-10000/focused-2059-final.log",
+          "passed": 25,
+          "logSha256": "7da14eeb98bdb2ce2fb47a5e90f14a9cdd188cc188c8673c693056428019380c"
+        },
+        "related-2059": {
+          "name": "related-2059-final",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2059.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.129,
+          "log": "tmp/duema-target-10000/related-2059-final.log",
+          "passed": 167,
+          "logSha256": "0d97bbe6b618b2e9b6b24838ba76a068c039e74d3452756e4bd6bca95209bcc7"
+        },
+        "check-2059": {
+          "name": "check-2059",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.03,
+          "log": "tmp/duema-target-10000/check-2059.log",
+          "passed": 0,
+          "logSha256": "199ac41914df48214f5bae78ff399fc2e449221c3fcbd03eeadb0177221d6664"
+        },
+        "audit-2059": {
+          "name": "audit-2059",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.586,
+          "log": "tmp/duema-target-10000/audit-2059.log",
+          "passed": 0,
+          "logSha256": "c4f5ca5db820b732265929930ad1e3b9192ee97f1c66bd87fb39f3ab4767c131"
+        },
+        "invariants-2059": {
+          "name": "invariants-2059",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2059"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.028,
+          "log": "tmp/duema-target-10000/invariants-2059.log",
+          "passed": 0,
+          "logSha256": "5022c3b660e56fbd0ed4702f720d9d6f67f62ab1137f72ad5280e262486ef9a3"
+        },
+        "related-online-2059": {
+          "name": "related-online-2059",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.39,
+          "log": "tmp/duema-target-10000/related-online-2059.log",
+          "passed": 6,
+          "logSha256": "5dee8a085a9d1c04869e2a3331c92fc8245b477dc2f2c407b54abcf6184a529a"
+        }
+      },
+      "totalTestsPassed": 198,
+      "manifest": "tools/support-phase-2059.json",
+      "supported": 10403,
+      "pending": 1446,
+      "engineVersion": "0.602.583",
+      "held": [
+        {
+          "id": "dmrp13-013",
+          "reason": "Optional shield-owner selection replacement requires consistent treatment of attack breaks and all effect-driven shield choices, including simultaneous shield groups and public/private projections. Not partially registered."
+        },
+        {
+          "id": "dm12-009",
+          "reason": "Mandatory shield chooser replacement both players, including actual LuckyDarts35244, requires same complete global chooser framework. Not partially registered."
+        },
+        {
+          "id": "dm16-006",
+          "reason": "Opponent-turn whole-discard replacement must sacrifice once for an entire simultaneous discard batch, preserve costs and suppressed discard triggers; current per-card discard replacement is insufficient. Not registered."
+        },
+        {
+          "id": "dm02-044",
+          "reason": "35021 requires AquaSoldier own simultaneous replacement to finish returning before choosing the Gigastand hand payment. Existing leave pipeline reserves all replacements before any movement, so neither return-then-discard nor a static per-card approximation is sufficient. Not registered."
+        }
+      ],
+      "nextCandidates": [
+        "dm25rp4-070",
+        "dmrp03-042",
+        "dm13-034"
+      ],
+      "verificationScope": "DragonTotem full official soleprint image/basic/limit verified. Conditional own battle->own grave replacement applies to destruction AND nondestruction grave moves only while own faceup mana contains an actual Dragon creature. Uses native yamata mana departure and Rapia recovery boundary, parametrized mandatory exactDragon recovery instead of Rapia optional. Moves/source/other destinations/ignored/noDragon/hiddenDragon/opponentDragon checked both seats. Actual battle loss and actual paid Totem followed by opponent paid DemonHand through encrypted service, native manual mana, mandatory recovery and schema1. All original rows and physical UIDs preserved. No registered QA on official soleprint. Related native1663/575/1242/753; full historical metadata assertion in1663 had assumed an unimplemented deferred card would remain absent forever, but it was already added in1686 before this batch; baseline3060d98b contains same definition. Repaired only this stale absence assertion to require a later registration phase and no duplicate game name, retaining historical manifest deferral evidence. Initial stale-test failure was unrelated to runtime changes; final all pass.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "official-2059",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/official.mjs",
+            "2059"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.049,
+          "log": "tmp/duema-target-10000/official-2059.log",
+          "reason": "Corrected new card specification/fixture before final verification: TapLock flag, sequential shield allocation, public look representation, UID-shaped target values, JSON omission of undefined and second real entry after Galaxyshield."
+        },
+        {
+          "name": "focused-2059-development",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2059-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.077,
+          "log": "tmp/duema-target-10000/focused-2059-development.log",
+          "reason": "Corrected new card specification/fixture before final verification: TapLock flag, sequential shield allocation, public look representation, UID-shaped target values, JSON omission of undefined and second real entry after Galaxyshield."
+        },
+        {
+          "name": "related-2059",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2059.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.222,
+          "log": "tmp/duema-target-10000/related-2059.log",
+          "reason": "Corrected new card specification/fixture before final verification: TapLock flag, sequential shield allocation, public look representation, UID-shaped target values, JSON omission of undefined and second real entry after Galaxyshield."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2058,
-    "nextPhase": 2059,
+    "lastVerifiedPhase": 2059,
+    "nextPhase": 2060,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp13-013",
-      "dm12-009",
-      "dm16-006"
+      "dm25rp4-070",
+      "dmrp03-042",
+      "dm13-034"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -622940,11 +623155,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2058,
-      "baseline": "c1332ef493246950b071970bf8c794ab0e9962cc",
-      "supportedNames": 10402,
-      "artifact": "tools/target10000-registration-checkpoint-2058.json",
-      "checkedAt": "2026-11-29T07:22:08.120Z"
+      "phase": 2059,
+      "baseline": "3060d98b336b6de97ee0fbce237cced14be4d2ad",
+      "supportedNames": 10403,
+      "artifact": "tools/target10000-registration-checkpoint-2059.json",
+      "checkedAt": "2026-11-29T07:30:19.680Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -626063,8 +626278,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10402,
-      "remaining": 453,
+      "currentNames": 10403,
+      "remaining": 452,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -626072,16 +626287,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "c1332ef493246950b071970bf8c794ab0e9962cc",
-      "lastVerifiedCommit": "c1332ef493246950b071970bf8c794ab0e9962cc",
+      "lastVerifiedCodeCommit": "3060d98b336b6de97ee0fbce237cced14be4d2ad",
+      "lastVerifiedCommit": "3060d98b336b6de97ee0fbce237cced14be4d2ad",
       "nextCandidates": [
-        "dmrp13-013",
-        "dm12-009",
-        "dm16-006"
+        "dm25rp4-070",
+        "dmrp03-042",
+        "dm13-034"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2058,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2058.json"
+      "lastPhase": 2059,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2059.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -652553,6 +652768,31 @@
           }
         ],
         "completedManifest": "tools/support-phase-2058.json"
+      },
+      {
+        "phase": 2059,
+        "research": "tmp/duema-target-10000/research-dmrp03-042.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm08-034"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm08-034",
+            "searchSha256": "57f17fa405f9db7ed78b8ecc195a1fbdd26bd2c0cb677af3618a0fc7a8a6e226",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm08-034"
+            ],
+            "exactPrints": [
+              "dm08-034"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2059.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -652939,8 +653179,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10402,
-      "remaining": 453,
+      "currentNames": 10403,
+      "remaining": 452,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -652948,16 +653188,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "c1332ef493246950b071970bf8c794ab0e9962cc",
-      "lastVerifiedCommit": "c1332ef493246950b071970bf8c794ab0e9962cc",
+      "lastVerifiedCodeCommit": "3060d98b336b6de97ee0fbce237cced14be4d2ad",
+      "lastVerifiedCommit": "3060d98b336b6de97ee0fbce237cced14be4d2ad",
       "nextCandidates": [
-        "dmrp13-013",
-        "dm12-009",
-        "dm16-006"
+        "dm25rp4-070",
+        "dmrp03-042",
+        "dm13-034"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2058,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2058.json"
+      "lastPhase": 2059,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2059.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -704889,10 +705129,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2058,
+    "phase": 2059,
     "threshold": 10855,
-    "supportedNames": 10402,
-    "pendingNames": 1447,
+    "supportedNames": 10403,
+    "pendingNames": 1446,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -704901,7 +705141,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2058.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2059.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
