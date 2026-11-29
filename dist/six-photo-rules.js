@@ -3978,6 +3978,29 @@ export function createSixPhotoRules(api){
   // Borrowing makes the spell the source; it is not "this creature" (QA49217/49220).
   if(card(t.source).type==='creature')start(s,t,[{op:'Break497',n:1,g747CreatureBreak:true,g913DepartedBreaker:true}]);
   break;
+ case'g34_ZenithScratch2087':{
+  const ids=look(s,{...t,n:1,public:true,g1826PublicReveal:true}),x=own.deck.find(x=>ids.includes(x.uid));for(const uid of ids)release(s,t.p,uid);
+  if(x){const ref={uid:x.uid,serial:x.zoneSerial||0},zenith=faces(card(x)).some(c=>c.type==='creature'&&race(c,'ゼニス'));
+   start(s,t,[zenith?{op:'Execute',origin:'deck',creatureOnly:true,g1324ExecuteRace:'ゼニス',optional:true,g1616Refs:[ref]}:{op:'Select',origin:'deck',to:'hand',n:1,g530Ids:[x.uid]}]);
+  }api.deckCheck(s,t.p);break;
+ }
+ case'g34_ZeroRinne2087':{
+  if(card(t.source).type!=='creature')break;
+  const spell=faces(card(t.source))[1];if(spell&&api.canCast(s,t.p,spell,'battle')&&api.canExecuteUnpaid(s,t.p,spell))choice(s,t,'ゼロ輪廻∞：呪文側を唱え、その後5枚マナに置く？',[opt('呪文側を唱える',true,25,t.source),skip()]);break;
+ }
+ case'g34_ZeroRinneCast2087':api.castBattleSpell(s,t.p,t.uid,t.incarnation||0,t.source,{label:'ゼロ輪廻∞'});break;
+ case'g34_RainbowRecover2087':{
+  if(!api.canMoveZone(s,t.p,'grave'))break;
+  const selected=t.selected||[],pending=t.remainingColors||civilizations805,rows=own.grave.filter(x=>!selected.includes(x.uid)).map(x=>({x,civilizations:[...new Set(faces(api.zoneCard(s,t.p,x,'grave')).flatMap(colors))]})),first=pending.findIndex(color=>rows.some(row=>row.civilizations.includes(color)));
+  if(first<0){
+   const xs=own.grave.filter(x=>selected.includes(x.uid)),creatures=xs.filter(x=>faces(api.zoneCard(s,t.p,x,'grave')).some(c=>c.type==='creature'||c.seedCreature||c.natureAce4)),hand=xs.filter(x=>!creatures.includes(x)).map(x=>x.uid),refs=creatures.map(x=>({p:t.p,uid:x.uid,serial:x.zoneSerial||0}));
+   for(const x of creatures){remove(own.grave,x.uid);x.g5Origin='grave';(own.g34Holding??=[]).push(x);}
+   if(refs.length)beginElementEntryBatch(s,'g34DeployBatch');
+   start(s,t,[...(refs.length?[{op:'NightmareOrder1651',refs,remaining:refs,order:[t.p],index:0}]:[]),...(hand.length?[{op:'Select',origin:'grave',to:'hand',n:'all',g530Ids:hand}]:[])]);break;
+  }
+  const [color,...rest]=pending.slice(first),needed=manaColorMatchCount1054(rows,[color,...rest])-1,eligible=rows.filter(row=>row.civilizations.includes(color)&&manaColorMatchCount1054(rows.filter(other=>other!==row),rest)===needed);
+  choice(s,{...t,remainingColors:rest},color+'の墓地のカードを1枚選ぶ',eligible.map(({x})=>opt(card(x).name,x.uid,10+cost(card(x)),x.cardId)));break;
+ }
  case'g34_DaijagenChoose2086':{
   const picks=t.picks||[],rows=picks.length>=3?[]:own.hand.filter(x=>!picks.some(r=>r.uid===x.uid)).flatMap(x=>faces(card(x)).flatMap((c,face)=>cost(c)<=6?[opt(c.name,{uid:x.uid,serial:x.zoneSerial||0,face},10+cost(c),x.cardId)]:[]));
   if(rows.length){choice(s,t,'先に実行するカードと面を指定する（3枚まで）',[...rows,skip()]);break;}
@@ -8970,6 +8993,8 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_ZeroRinne2087':if(v)start(s,t,[{op:'ZeroRinneCast2087'},{op:'Ramp',n:5,g809Together:true}]);break;
+ case'g34_RainbowRecover2087':put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_DaijagenChoose2086':
   if(v)put(s,{...t,picks:[...(t.picks||[]),v]});else put(s,{...t,op:'g34_DaijagenReserve2086',picks:t.picks||[]});break;
  case'g34_DaijagenOrder2086':{
