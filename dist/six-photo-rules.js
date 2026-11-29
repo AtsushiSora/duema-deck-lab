@@ -7573,6 +7573,11 @@ export function createSixPhotoRules(api){
    expires:'end',who:1-s.active});
   api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
   break;
+ case'g34_PotpieBounce2096':{
+  const n=creatures(s,t.p).filter(y=>!y.sealed&&card(y).gr).length;
+  if(n)start(s,t,[{op:'PhysicalPick2033',n,to:'hand',optional:false}]);
+  break;
+ }
  case'g34_Mirzabi2095':{
   const refs=s.g1225Destroyed?.turn===s.turn?s.g1225Destroyed.cards[t.p]:[];
   start(s,t,[{op:'Select',origin:'grave',n:'all',deploy:true,optional:false,filter:{race:'ディスタス'},g1976Refs:refs}]);
@@ -11980,7 +11985,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  conditionalDiscount261(s,p,c){return c.g261Discount&&ownCondition(s,p,c.g261Discount.filter)?c.g261Discount.amount:0;},
  sympathyDiscount211:(s,p,c)=>c.g211Sympathy?.minimum>=2?0:sympathyAmount500(s,p,c),
- discount(s,p,c){const next=nextReduction456(s,p,c),castles=c.type==='creature'||api.shieldAbilitiesMuted(s,p)?0:s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g1866NonCreatureReduction&&!api.ignored(s,x)).length;return {...next,amount:next.amount+castles+(c.g1978TypeDiscount?battleTypeCount1978(s,p):0)+(c.g34Role==='shinGod'?s.players[p].battle.filter(x=>!x.sealed&&mecha(effective(x,s))).length:0)+(c.type==='creature'&&colors(c).includes('自然')&&Number(c.power)>=12000?(s.g34Discounts||[]).filter(x=>x.p===p&&x.turn===s.turn).reduce((n,x)=>n+x.amount,0):0)};},
+ discount(s,p,c){const next=nextReduction456(s,p,c),castles=c.type==='creature'||api.shieldAbilitiesMuted(s,p)?0:s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g1866NonCreatureReduction&&!api.ignored(s,x)).length;return {...next,amount:next.amount+castles+(c.type==='creature'&&c.g2096GraveReduction?s.players[p].grave.filter(x=>!x.faceDown&&!(c.summonOrigin==='grave'&&x.uid===c.executionUid)&&faces(api.zoneCard(s,p,x,'grave')).some(f=>colors(f).some(color=>color==='水'||color==='闇'))).length:0)+(c.g1978TypeDiscount?battleTypeCount1978(s,p):0)+(c.g34Role==='shinGod'?s.players[p].battle.filter(x=>!x.sealed&&mecha(effective(x,s))).length:0)+(c.type==='creature'&&colors(c).includes('自然')&&Number(c.power)>=12000?(s.g34Discounts||[]).filter(x=>x.p===p&&x.turn===s.turn).reduce((n,x)=>n+x.amount,0):0)};},
  allowsNonLightSpells687(s,c,pendingBreak){
   if(c.type!=='spell'||colors(c).includes('光'))return true;
   return !s.players.some((_,p)=>{
@@ -14096,7 +14101,18 @@ attackPower593(s,p,x,playerOnly){
   return !!host&&!host.sealed&&api.isCreature(s,host)&&attackerPower<api.power(host,false,s);
  });
 },
-playerStop567(s,p,x){if(playerStopReading567.has(s))return false;const locks=(s.extLimits||[]).filter(l=>l.kind==='g567PlayerStop'&&(l.ref?api.allLayers(x).some(y=>key(y)===key(l.ref)):l.player===p)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})));if(!locks.length)return false;playerStopReading567.add(s);try{return locks.some(l=>(l.g1843MaxPower===undefined||currentPower506(s,x)<=l.g1843MaxPower)&&(!l.g1660Color||colors(effective(x,s)).includes(l.g1660Color))&&(l.controller===p||!creatures(s,p).some(y=>effective(y,s).ignoreAttackLocks)));}finally{playerStopReading567.delete(s);}},
+playerStop567(s,p,x){
+ if(playerStopReading567.has(s))return false;
+ playerStopReading567.add(s);
+ try{
+  const locks=(s.extLimits||[]).filter(l=>l.kind==='g567PlayerStop'&&(l.ref?api.allLayers(x).some(y=>key(y)===key(l.ref)):l.player===p)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})));
+  // The restriction is continuous and covers creatures entering on either turn.
+  if((x.originalEntryTurn??x.entered)===s.turn)for(const owner of[0,1])
+   for(const source of creatures(s,owner))if(!source.sealed&&!source.faceDown&&effective(source,s).g2096FreshPlayerStop)
+    locks.push({controller:owner,player:p});
+  return locks.some(l=>(l.g1843MaxPower===undefined||currentPower506(s,x)<=l.g1843MaxPower)&&(!l.g1660Color||colors(effective(x,s)).includes(l.g1660Color))&&(l.controller===p||!creatures(s,p).some(y=>effective(y,s).ignoreAttackLocks)));
+ }finally{playerStopReading567.delete(s);}
+},
 externalProtection565,
  manaValue1282(s,p){
   return s.players[p].battle.some(x=>{
