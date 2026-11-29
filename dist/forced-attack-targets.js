@@ -3,7 +3,7 @@
 export function forceAttackTargets(s,p,actions,api){
  const previous=s.g23Attacks?.[p],first=previous?.turn!==s.turn||!previous.count;
  const firstEnoki=s.g160NAttacks?.[p]?.turn!==s.turn||!s.g160NAttacks[p].n;
- const lures=(s.g42Lures||[]).filter(l=>l.p!==p&&!api.spellIgnored(s,{type:'spell',cost:l.cost,spellSource:l.source}));
+ const lures=(s.g42Lures||[]).filter(l=>l.p!==p&&(l.creatureEffect||!api.spellIgnored(s,{type:'spell',cost:l.cost,spellSource:l.source})));
  const totems=s.players[1-p].battle.some(x=>!x.sealed&&api.effective(x,s).g477TotemLure);
  const requiredTargets=new Set(),creatureOnlyTargets=new Set();
  const targets=new Set(s.players[1-p].battle.filter(x=>!x.sealed).filter(x=>{

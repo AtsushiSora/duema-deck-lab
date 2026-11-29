@@ -8568,6 +8568,9 @@ export function createSixPhotoRules(api){
  case'g34_Baron2027':{
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
+ case'g34_NazoMino2046':{const host=sourceHost474(s,t);if(host?.p===t.p&&!host.x.sealed&&!host.x.faceDown&&api.isCreature(s,host.x))choice(s,t,'このクリーチャーをタップしてマナに置き、マナからクリーチャーを出す？',[opt('マナに置く',true,10,host.x.cardId),skip()]);break;}
+ case'g34_NazoDeploy2046':start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,filter:{creature:true,nonEvolution:true,max:own.mana.length}}]);break;
+ case'g34_TotemLure2046':{const host=sourceHost474(s,t);if(host?.p===t.p)(s.g42Lures??=[]).push({p:t.p,uid:host.x.uid,incarnation:host.x.incarnation||0,source:t.source,creatureEffect:true});break;}
  case'g34_AthenaShield2045':{const n=Math.min(2,own.deck.filter(x=>!reserved(own).has(x.uid)).length);if(api.canAddShield(s,t.p))choice(s,t,'山札の上から新しいシールドにする枚数を選ぶ',Array.from({length:n+1},(_,n)=>opt(n+'枚',n,n===2?12:n===1?8:0)));break;}
  case'g34_BabelPlayer2044':choice(s,t,'バベルギヌスの効果でクリーチャーを選ぶプレイヤーを選ぶ',[opt('自分',t.p,10),opt('相手',1-t.p,10)]);break;
  case'g34_DecoLowest2041':{const rows=decoLowest2041(s,1-t.p);if(rows.length)choice(s,t,'相手の超次元ゾーンでコストが一番小さいクリーチャーを選ぶ',rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},cost(card(x)),x.cardId)));break;}
@@ -8788,6 +8791,7 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_NazoMino2046':if(v&&sourceHost474(s,t))start(s,t,[{op:'SelfMana297',g536Source:true,tapped:true},{op:'NazoDeploy2046'}]);break;
  case'g34_AthenaShield2045':if(v>0&&v<=2)api.shieldTop(s,t.p,card(t.source),null,{count:v});break;
  case'g34_BabelPlayer2044':if(v===0||v===1)start(s,t,[{op:'Target',owner:v,to:'grave',optional:true,filter:{creature:true},g587AfterSelection:true,after:[{op:'Select',owner:v,origin:'grave',n:1,deploy:true,g803DeployForOwner:true,filter:{creature:true,nonEvolution:true,g2027ExceptName:'魔龍バベルギヌス'}}]}]);break;
  case'g34_DecoLowest2041':if(v)start(s,{...t,p:1-t.p,controller:t.p},[{op:'DecoOffer2041',target:v.uid,serial:v.serial}]);break;
