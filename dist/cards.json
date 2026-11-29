@@ -341970,19 +341970,177 @@
       "g2013FirstAttackedLure": true,
       "supportBatch": "phase-2076",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-022",
+      "name": "真聖霊王アルカヴァイン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 9500,
+      "race": "エンジェル・コマンド",
+      "text": "G-NEO進化：光のクリーチャー１体の上に置いてもよい。（カードが下にあれば、NEO進化クリーチャーとして扱い、離れる時、かわりに下のカードすべてが離れる）\nW・ブレイカー\nプレイヤーは手札以外からエレメントを出せない。\n自分の光のクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-022",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "gNeo": true,
+      "breaker": 2,
+      "g1821ElementHandOnly": true,
+      "g290SummonAura": {
+        "color": "光",
+        "amount": 1
+      },
+      "supportBatch": "phase-2077",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-S09",
+      "name": "暴覇斬空SHIDEN-410",
+      "civ": "光/火/自然",
+      "civilizations": [
+        "光",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "アーマード・ドラゴン/テクノ・サムライ",
+      "text": "G-NEO進化：光、火、または自然のクリーチャー１体の上に置いてもよい。\nパワード・ブレイカー\nこのクリーチャーの下にあるカード１枚につき、このクリーチャーのパワーを+2000する。\nこのクリーチャーが攻撃する時、自分の山札の上から２枚を表向きにし、このクリーチャーの下に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-S09",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "火"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "gNeo": true,
+      "poweredBreaker": true,
+      "g207CountPower": {
+        "zone": "under",
+        "amount": 2000
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 2,
+              "public": true,
+              "g1660PublicReveal": true,
+              "stages": [
+                {
+                  "n": 2,
+                  "to": "under",
+                  "g1801Under": true
+                }
+              ],
+              "rest": "keep"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2077",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-S06",
+      "name": "～そして覚醒へ…～",
+      "civ": "光/水/闇",
+      "civilizations": [
+        "光",
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8500,
+      "race": "アーマード・ドラゴン/ドラゴン・ゾンビ/スチーム・ナイト",
+      "text": "G-NEO進化：光、水、または闇のクリーチャー１体の上に置いてもよい。\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から１枚をシールド化する。その後、このクリーチャーは自分のシールドを１つブレイクしてもよい。\n自分のシールドゾーンにあるコスト９以下の、呪文またはナイト・カードすべてに「S・トリガー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-S06",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "gNeo": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        },
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "optional": true,
+          "g747CreatureBreak": true,
+          "g913DepartedBreaker": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        },
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "optional": true,
+          "g747CreatureBreak": true,
+          "g913DepartedBreaker": true
+        }
+      ],
+      "g2077KnightShieldTrigger": true,
+      "supportBatch": "phase-2077",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2076,
-    "checkedAt": "2026-11-29T10:41:33.245Z",
-    "baseCount": 10445,
+    "phase": 2077,
+    "checkedAt": "2026-11-29T10:49:14.668Z",
+    "baseCount": 10448,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10448,
+    "totalCount": 10451,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46500/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37247/"
+      "https://dm.takaratomy.co.jp/rule/qa/46509/",
+      "https://dm.takaratomy.co.jp/rule/qa/46510/",
+      "https://dm.takaratomy.co.jp/rule/qa/47922/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -375779,6 +375937,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40414/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36335/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2076,
+        "checkedAt": "2026-11-29T10:41:33.245Z",
+        "baseCount": 10445,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10448,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46500/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37247/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
