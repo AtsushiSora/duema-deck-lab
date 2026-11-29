@@ -74405,5 +74405,47 @@
         }
       ]
     }
+  },
+  "dmex08-186": {
+    "phase": 2068,
+    "faces": [
+      {
+        "name": "マキシマムザ亮君(暴天覚醒MAXIMUM神羅曼象)",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "NEO進化：自分の、名前に《・》を含まないクリーチャー１体の上に置いてもよい。\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、名前に《・》とあるクリーチャーをすべて破壊する。\n相手は名前に《・》とある呪文を唱えられない。",
+        "race": "デーモン・コマンド/ヒューマノイド",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "nameExcludes": "・"
+          }
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2068MiddleDot": true
+          }
+        }
+      ],
+      "g2068MiddleDotSpellLock": true
+    }
   }
 }
