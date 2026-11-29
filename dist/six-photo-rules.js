@@ -1145,7 +1145,7 @@ export function createSixPhotoRules(api){
    (!f.g220NameAny||f.g220NameAny.some(q=>String(c.name).normalize('NFKC').includes(q.normalize('NFKC'))))&&
    (!f.any||f.any.some(fits))&&(!f.evolution||api.isEvolution(x))&&(f.min===undefined||cost(c)>=f.min)&&
    (!f.tapped||x.tapped)&&(!f.g436Crossed||ownCondition(s,owner,{g436Crossed:true},x.uid));
-  let bonus=0;
+  let bonus=4000*ladyAura2030(s,owner);
   for(const sourceOwner of [0,1])for(const source of s.players[sourceOwner].battle){
    const raw=api.zoneCard(s,sourceOwner,source);
    if(source.sealed||source.faceDown||(!raw.g205Aura&&!raw.g260Self?.grants?.g205Aura&&
@@ -11091,6 +11091,10 @@ export function createSixPhotoRules(api){
   if(s.g1226GraveUse?.turn===s.turn)
    s.g1226GraveUse.permits[p]=s.g1226GraveUse.permits[p].filter(r=>r.uid!==x.uid);
  }
+ function ladySources2030(s,p){return s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&card(x).g2030Lady&&!api.ignored(s,x));}
+ function ladyAura2030(s,p){if(civilAuraReading.has(s))return 0;civilAuraReading.add(s);try{return ladySources2030(s,p).filter(x=>ownCondition(s,p,{creatureOrSeed:true,color:'光',faceUp:true,g258Civil:5},x.uid)).length;}finally{civilAuraReading.delete(s);}}
+ function ladyPayment2030(c,n=0){return{cost:2,civilizations:['光'],fixedPayment:true,...(n?{g1411BuzzN:n}:{})};}
+ function ladyPermits2030(s,p,x,c,origin){return origin==='deck'?(api.visionUse2030(s,p,x,c)?[null]:[]):api.costAltPermits568(s,p,x,c,origin);}
  function blockerAura1226(s,p){
   let bonus=0;
   for(const source of s.players[p].battle){
@@ -13356,8 +13360,17 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   return score;
  },
- summonTapDonors1293,projectSummonTap1293,
+ summonTapDonors1293,projectSummonTap1293,ladyAura2030,
  mainActions(s,p){const own=s.players[p],out=graveActions1226(s,p);
+  if(ladySources2030(s,p).length)for(const origin of ['hand','mana','grave','deck'])for(const x of origin==='deck'?[api.peekTop(s,p)].filter(Boolean):own[origin])for(const [face,c]of faces(api.zoneCard(s,p,x,origin)).entries()){
+   if(x.faceDown||!['creature','seed'].includes(c.type)||cost(c)>4||!api.canMoveZone(s,p,origin))continue;
+   const permits=ladyPermits2030(s,p,x,c,origin);if(!permits.length||!api.canCast(s,p,c,origin)||!api.canEnter(s,p,c,{origin,execution:true}))continue;const bases=api.evolutionBases(s,p,c),complex=!!c.g31Evolution;
+   if(c.evolution&&!bases.length)continue;
+   for(const permit of new Set(permits))for(const base of complex?[undefined]:c.evolution?bases:c.neoEvolution?[null,...bases]:[undefined])for(let n=0;;n++){
+    if(n&&!c.g1411BuzzRenda)break;const payment={...c,...ladyPayment2030(c,n),summonOrigin:origin,executionUid:x.uid,...(base?{g27BaseUid:base.uid}:{})};if(!api.canPay(s,p,payment))break;
+    out.push({kind:'play',alternative:'sixPhoto',role:'lady2030',uid:x.uid,cardId:x.cardId,face,origin,manaPermit:permit,baseUid:base?.uid??null,g1411BuzzN:n,cost:api.summonCost(s,p,payment),label:creatureFaceName(c)+'をレディゴの光を含む2マナで使う'+(n?'・バズレンダ追加'+n+'回':'')});
+   }
+  }
   for(const x of own.extra||[]){const c=card(x),n=c.g1977ExtraCost,payment={...c,cost:n,summonOrigin:'extra',executionUid:x.uid};if(n!==undefined&&api.canCast(s,p,c,'extra')&&api.canPay(s,p,payment))out.push({kind:'play',uid:x.uid,cardId:x.cardId,origin:'extra',face:0,alternative:'sixPhoto',role:'futureExtra1977',cost:api.summonCost(s,p,payment),label:c.name+'を超次元ゾーンから唱える（'+n+'マナ）'});}
 
   if(creatures(s,p).some(source=>!source.sealed&&!source.faceDown&&effective(source,s).g1792GraveSpell))
@@ -13474,6 +13487,7 @@ const grave=s.players[p].grave.flatMap(x=>{
 for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand')||c.type==='creature'&&!api.canEnter(s,p,c,{origin:'hand',execution:true}))continue;let okay=false;if(r==='sirius')okay=creatures(s,p).filter(y=>angel(effective(y,s))&&!y.tapped&&api.canUntap(y)).length>=5;if(r==='zero')okay=own.hand.filter(y=>y!==x&&colors(card(y)).includes('闇')).length>=3&&creatures(s,p).filter(y=>colors(effective(y,s)).includes('闇')&&api.canLeave(s,p,y)).length>=3;if(r==='reiai')okay=own.battle.filter(y=>api.canLeave(s,p,y)).length>=2&&api.canPay(s,p,{...c,cost:5,civilizations:['光','闇','自然'],fixedPayment:true});if(okay)out.push({kind:'play',alternative:'sixPhoto',uid:x.uid,cardId:x.cardId,role:r,label:c.name+'を代替コストで使う',cost:r==='reiai'?5:0});}return out;},
  alternative(s,p,a){
   if(a.role==='futureExtra1977'){const x=s.players[p].extra.find(x=>x.uid===a.uid),c=x&&card(x);if(c?.g1977ExtraCost!==undefined)cast(s,p,x.uid,false,null,0,{cost:c.g1977ExtraCost},'extra','超次元ゾーンから唱える');return;}
+  if(a.role==='lady2030'){const origin=a.origin||'hand',x=s.players[p][origin].find(x=>x.uid===a.uid),c=x&&faces(api.zoneCard(s,p,x,origin))[a.face||0];if(!c||!ladySources2030(s,p).length||!['creature','seed'].includes(c.type)||cost(c)>4||!ladyPermits2030(s,p,x,c,origin).includes(a.manaPermit))throw Error('レディゴの代替コストを使えません');cast(s,p,a.uid,false,a.baseUid??null,a.face||0,ladyPayment2030(c,a.g1411BuzzN||0),origin,'レディゴの代替コスト',false,a.manaPermit);return;}
   if(a.role==='discardSummon1791'){put(s,task('g34_DiscardSummon1791',p,a.cardId,{uid:a.uid,serial:s.players[p][a.origin].find(x=>x.uid===a.uid)?.zoneSerial||0,origin:a.origin,permit:a.manaPermit,selected:[]}));return;}
   if(a.role==='summonTap1293'){
    cast(s,p,a.uid,false,null,0,{g39Reduction:card(a.cardId).g1293SummonTap,g976TapPayment:[a.tapUid]},
