@@ -1,0 +1,811 @@
+{
+  "phase": 2071,
+  "checkedAt": "2026-11-29T09:47:56.655Z",
+  "baseline": "c131f78d22905444499abe191c5ee2a371cc00c7",
+  "baseCount": 10427,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex2-068",
+      "name": "転生の炎 ボルメテウス・ストライク / ボルメテウス・チャージャー",
+      "canonicalId": "dm25ex2-068",
+      "printId": "dm25ex2-068",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-068",
+      "faces": [
+        {
+          "name": "転生の炎 ボルメテウス・ストライク",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが破壊された時、名前に《ボルメテウス》とあるエレメントを１つ、自分の手札から出してもよい。",
+          "race": "ミリオン・フレイム",
+          "powerText": "1000",
+          "missingFields": []
+        },
+        {
+          "name": "ボルメテウス・チャージャー",
+          "typeText": "呪文",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "自分の山札の上から１枚を墓地に置く。そのカードが呪文または名前に《ボルメテウス》とあるカードなら、手札に加える。\nチャージャー（この呪文を唱えた後、墓地のかわりにマナゾーンに置く）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g172Death": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "g1826Element": true,
+              "g220NameAny": [
+                "ボルメテウス"
+              ]
+            }
+          }
+        ],
+        "spellFace": {
+          "name": "ボルメテウス・チャージャー",
+          "type": "spell",
+          "cost": 3,
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "race": "",
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "MillRecover545",
+              "filter": {
+                "any": [
+                  {
+                    "spell": true
+                  },
+                  {
+                    "g220NameAny": [
+                      "ボルメテウス"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "normalCharger": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-068a.jpg",
+      "imageSha256": "ab44ec4437267f26b2d5052af80e6312b96aa1d0d16610b051b8aa22709102b9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex2-068-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm25ex2-068",
+          "dm26bd1-030"
+        ],
+        "allSearchIds": [
+          "dm26bd1-030",
+          "dm25ex2-068"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T09:47:56.655Z",
+        "sha256": "3cac3c52bebc61ca2d5460b52cb86e01c7519dc18c012bf84abcfe45c9a37ec7",
+        "facesMatched": true,
+        "imageSha256": "ab44ec4437267f26b2d5052af80e6312b96aa1d0d16610b051b8aa22709102b9"
+      }
+    },
+    {
+      "id": "dmex15-b026",
+      "name": "勝舞の機神装甲ヴァルボーグ / 火炎ヴァルバスター",
+      "canonicalId": "dmex15-b026",
+      "printId": "dmex15-b026",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-b026",
+      "faces": [
+        {
+          "name": "勝舞の機神装甲ヴァルボーグ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "進化：ヒューマノイド１体の上に置く。\n攻撃中、このクリーチャーのパワーを、バトルゾーンにある他の火のクリーチャー１体につき+1000する。\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+          "race": "ヒューマノイド",
+          "powerText": "5000",
+          "missingFields": []
+        },
+        {
+          "name": "火炎ヴァルバスター",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーを１体破壊する。\n▶バトルゾーンにある相手のクリーチャーではないカードを１枚選び、持ち主の墓地に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "ヒューマノイド"
+        },
+        "g207CountPower": {
+          "zone": "battle",
+          "both": true,
+          "other": true,
+          "filter": {
+            "creature": true,
+            "color": "火"
+          },
+          "amount": 1000,
+          "attackOnly": true
+        },
+        "poweredBreaker": true,
+        "spellFace": {
+          "name": "火炎ヴァルバスター",
+          "type": "spell",
+          "cost": 2,
+          "civ": "火",
+          "civilizations": [
+            "火"
+          ],
+          "race": "",
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Choose",
+              "g184Modes": true,
+              "modes": [
+                {
+                  "label": "パワー3000以下を破壊",
+                  "defs": [
+                    {
+                      "op": "Target",
+                      "to": "grave",
+                      "filter": {
+                        "maxPower": 3000
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "クリーチャーではないカードを墓地へ",
+                  "defs": [
+                    {
+                      "op": "BattleCardMove579",
+                      "nonCreature": true,
+                      "to": "grave",
+                      "toOwnerGrave": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex15-b026a.jpg",
+      "imageSha256": "d77b337f7107d51187b9fc51cbb35ebd96a3b8d23537cba81305c3415ca661f6",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex15-b026-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex15-b026"
+        ],
+        "allSearchIds": [
+          "dmex15-b026"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T09:47:56.655Z",
+        "sha256": "1c1c9183ec447e4c03d1829d0902c17d3087d3ae2318d78e0547ccb6abfafd46",
+        "facesMatched": true,
+        "imageSha256": "d77b337f7107d51187b9fc51cbb35ebd96a3b8d23537cba81305c3415ca661f6"
+      }
+    },
+    {
+      "id": "dmbd21-012",
+      "name": "D２V３ 終断のデッドトロン / デッドリー・ビッグバン",
+      "canonicalId": "dmbd21-012",
+      "printId": "dmbd21-012",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd21-012",
+      "faces": [
+        {
+          "name": "D２V３ 終断のデッドトロン",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分の墓地にある闇または火のカード１枚につき、このクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。\n相手がマナゾーンのカードをタップせずにクリーチャーを出した時、相手は自身のクリーチャーを１体破壊する。",
+          "race": "ソニック・コマンド/マスター・イニシャルズX",
+          "powerText": "8000",
+          "missingFields": []
+        },
+        {
+          "name": "デッドリー・ビッグバン",
+          "typeText": "呪文",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "自分の山札の上から１枚目を墓地に置く。\n自分のフィールドがあれば、カードを１枚引く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g211Sympathy": {
+          "zone": "grave",
+          "amount": 1,
+          "filter": {
+            "any": [
+              {
+                "anyFaceColor": "闇"
+              },
+              {
+                "anyFaceColor": "火"
+              }
+            ]
+          }
+        },
+        "g2071Deadtron": true,
+        "spellFace": {
+          "name": "デッドリー・ビッグバン",
+          "type": "spell",
+          "cost": 2,
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "race": "",
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Mill",
+              "n": 1
+            },
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g228Face": {
+                  "type": "field"
+                }
+              },
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd21-012a.jpg",
+      "imageSha256": "a2ccc72b6d66e5a9ec7f65410791b4b28c06fd4a9ce7703e24249f5185dc6d42",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd21-012-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmbd21-012"
+        ],
+        "allSearchIds": [
+          "dmbd21-012",
+          "dmart16-004",
+          "dm26sd1-k008",
+          "dmbd21-014"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T09:47:56.655Z",
+        "sha256": "90b8d8b98cb2bd4a90c155052e25db2a2ef3d1fafeb15ce115b4c0bb164258cf",
+        "facesMatched": true,
+        "imageSha256": "a2ccc72b6d66e5a9ec7f65410791b4b28c06fd4a9ce7703e24249f5185dc6d42"
+      }
+    },
+    {
+      "id": "dmrp08-003",
+      "name": "奇石 ベイブレンラ/スーパー・エターナル・スパーク",
+      "canonicalId": "dmrp08-003",
+      "printId": "dmrp08-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-003",
+      "faces": [
+        {
+          "name": "奇石 ベイブレンラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "スマッシュ・バースト（このクリーチャーが攻撃する時、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい）\n相手の呪文の効果やクリーチャーの能力によって、自分の手札は捨てられない。",
+          "race": "メタリカ",
+          "powerText": "3500",
+          "missingFields": []
+        },
+        {
+          "name": "スーパー・エターナル・スパーク",
+          "typeText": "呪文",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "S・トリガー S・トリガー\nバトルゾーンにある、コスト６以下の進化ではないカードを１枚選び、裏向きにして、新しいシールドとして持ち主のシールドゾーンに置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "smashBurst": true,
+        "g591HandShield": true,
+        "spellFace": {
+          "name": "スーパー・エターナル・スパーク",
+          "type": "spell",
+          "cost": 5,
+          "civ": "光",
+          "civilizations": [
+            "光"
+          ],
+          "race": "",
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "BattleCardMove579",
+              "anyOwner": true,
+              "max": 6,
+              "g813NonEvolution": true,
+              "to": "shields"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp08-003a.jpg",
+      "imageSha256": "c91c51da528d7b1c35ac5be318472ebddc0dd886768fb0434ff2f566dcc40a9b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp08-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "faceImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp08-003a.jpg",
+        "sha256": "c91c51da528d7b1c35ac5be318472ebddc0dd886768fb0434ff2f566dcc40a9b",
+        "reviewedAt": "2026-11-29T09:47:56.655Z",
+        "reason": "Complete official image visually reviewed: spell civilization is 光. Only its HTML civilization field is blank; all original metadata and ability text retained.",
+        "faces": [
+          {
+            "index": 1,
+            "civilizationText": "光",
+            "civilizations": [
+              "光"
+            ]
+          }
+        ]
+      },
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp08-003"
+        ],
+        "allSearchIds": [
+          "dmex18-052",
+          "dmrp01-062",
+          "dmsd02-010",
+          "dmrp08-063",
+          "dmrp08-030",
+          "dmrp19-061",
+          "dmrp07-030",
+          "dmrp06-035",
+          "dm22rp2-028",
+          "dm22rp2x-028",
+          "dmrp12-017",
+          "dmrp03-063",
+          "dmrp02-064",
+          "dmrp04s-062",
+          "dmsp01-011",
+          "dmbd07-b-008",
+          "dmrp08-012",
+          "dmrp03-062",
+          "dmrp02-032",
+          "dmrp15-060",
+          "dmrp04s-030",
+          "dmrp06-012",
+          "dmrp10-035",
+          "dmrp11-069",
+          "dmrp09-011",
+          "dmsd07-006",
+          "dmsd02-004",
+          "dmrp02-063",
+          "dmex07-033",
+          "dmrp01-032",
+          "dmrp02-060",
+          "dmbd04-014",
+          "dmrp06-002",
+          "dmex19-004",
+          "dmrp12-014",
+          "dmrp07-061",
+          "dmsd02-006",
+          "dmrp04s-029",
+          "dmrp20-coro03",
+          "dmrp20-060",
+          "dmrp08-003",
+          "dmrp05-063",
+          "dm26bd1-ex019",
+          "promoy24-108",
+          "promoy18-016",
+          "promoy18-019",
+          "promoy17-003",
+          "promoy17-015",
+          "dm23ex2-ChoG011",
+          "dmrp21-TF5",
+          "dmrp22-TF7",
+          "dmrp21-T5",
+          "dmrp22-T7",
+          "dmbd15-se9",
+          "dmbd15-be9",
+          "dmrp05-011",
+          "dm22bd2-015",
+          "dmex12-026",
+          "dmbd07-b-011",
+          "dmex04-065",
+          "dmrp04m-008",
+          "dmrp02-031",
+          "dmrp04s-058",
+          "dmrp01-064",
+          "dmrp04m-043",
+          "dmrp04m-041",
+          "promoy17-075",
+          "dmsd10-008",
+          "dmsd02-002",
+          "dmex02-025",
+          "dmbd04-006"
+        ],
+        "allImagesReviewed": true
+      },
+      "rawOfficialDetail": {
+        "status": "partial",
+        "faces": [
+          {
+            "name": "奇石 ベイブレンラ",
+            "typeText": "クリーチャー",
+            "civilizationText": "光",
+            "civilizations": [
+              "光"
+            ],
+            "cost": 4,
+            "costText": "4",
+            "abilityText": "スマッシュ・バースト（このクリーチャーが攻撃する時、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい）\n相手の呪文の効果やクリーチャーの能力によって、自分の手札は捨てられない。",
+            "race": "メタリカ",
+            "powerText": "3500",
+            "missingFields": []
+          },
+          {
+            "name": "スーパー・エターナル・スパーク",
+            "typeText": "呪文",
+            "civilizationText": "",
+            "civilizations": [],
+            "cost": 5,
+            "costText": "5",
+            "abilityText": "S・トリガー S・トリガー\nバトルゾーンにある、コスト６以下の進化ではないカードを１枚選び、裏向きにして、新しいシールドとして持ち主のシールドゾーンに置く。",
+            "race": "",
+            "powerText": "",
+            "missingFields": [
+              "civilization"
+            ]
+          }
+        ]
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T09:47:56.655Z",
+        "sha256": "de8b73a0d6bc9a6efbcb3636fddda5a3a98d94420334fbdc70e5fc67f0a0ac20",
+        "facesMatched": true,
+        "imageSha256": "c91c51da528d7b1c35ac5be318472ebddc0dd886768fb0434ff2f566dcc40a9b"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm26bd1-030",
+      "name": "転生の炎 ボルメテウス・ストライク / ボルメテウス・チャージャー",
+      "canonicalId": "dm25ex2-068",
+      "printId": "dm26bd1-030",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26bd1-030",
+      "faces": [
+        {
+          "name": "転生の炎 ボルメテウス・ストライク",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが破壊された時、名前に《ボルメテウス》とあるエレメントを１つ、自分の手札から出してもよい。",
+          "race": "ミリオン・フレイム",
+          "powerText": "1000",
+          "missingFields": []
+        },
+        {
+          "name": "ボルメテウス・チャージャー",
+          "typeText": "呪文",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "自分の山札の上から１枚を墓地に置く。そのカードが呪文または名前に《ボルメテウス》とあるカードなら、手札に加える。\nチャージャー（この呪文を唱えた後、墓地のかわりにマナゾーンに置く）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g172Death": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "g1826Element": true,
+              "g220NameAny": [
+                "ボルメテウス"
+              ]
+            }
+          }
+        ],
+        "spellFace": {
+          "name": "ボルメテウス・チャージャー",
+          "type": "spell",
+          "cost": 3,
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "race": "",
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "MillRecover545",
+              "filter": {
+                "any": [
+                  {
+                    "spell": true
+                  },
+                  {
+                    "g220NameAny": [
+                      "ボルメテウス"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "normalCharger": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26bd1-030a.jpg",
+      "imageSha256": "bde67381485248bfc2c715cf01a699f9ef1a9d45d73f11f5edd738b37c524e89",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26bd1-030-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm25ex2-068",
+          "dm26bd1-030"
+        ],
+        "allSearchIds": [
+          "dm26bd1-030",
+          "dm25ex2-068"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T09:47:56.655Z",
+        "sha256": "a0c02652fe6b5172626c37ed4fd63dbc6ae042e1238dd1a0fb8d188d669c9827",
+        "facesMatched": true,
+        "imageSha256": "bde67381485248bfc2c715cf01a699f9ef1a9d45d73f11f5edd738b37c524e89"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [],
+  "held": [],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T09:47:56.655Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm25ex2-068": 4,
+      "dmex15-b026": 4,
+      "dmbd21-012": 4,
+      "dmrp08-003": 4,
+      "dm26bd1-030": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm25ex2-068",
+      "searchSha256": "a3aa3b070c111d9c4ea4f6796e1fa900423999aa5cd4923e4ad01e6c061b717f",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dm26bd1-030",
+        "dm25ex2-068"
+      ],
+      "exactPrints": [
+        "dm25ex2-068",
+        "dm26bd1-030"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmex15-b026",
+      "searchSha256": "c518a5a1cefab8d76c176bf51cee95a09e2b6c0471bd2bbb23dc0fcb4a4f9b9d",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmex15-b026"
+      ],
+      "exactPrints": [
+        "dmex15-b026"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmbd21-012",
+      "searchSha256": "afef8d7f48ae24988f02ea66ed1f03512fe69605f47e38324882ab2e809652a4",
+      "totalResults": 4,
+      "allSearchIds": [
+        "dmbd21-012",
+        "dmart16-004",
+        "dm26sd1-k008",
+        "dmbd21-014"
+      ],
+      "exactPrints": [
+        "dmbd21-012"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmrp08-003",
+      "searchSha256": "ba773aa33711339e4fe8393a5eeb29cafeebfbac54e5b818d93ac5949d23db9e",
+      "totalResults": 71,
+      "allSearchIds": [
+        "dmex18-052",
+        "dmrp01-062",
+        "dmsd02-010",
+        "dmrp08-063",
+        "dmrp08-030",
+        "dmrp19-061",
+        "dmrp07-030",
+        "dmrp06-035",
+        "dm22rp2-028",
+        "dm22rp2x-028",
+        "dmrp12-017",
+        "dmrp03-063",
+        "dmrp02-064",
+        "dmrp04s-062",
+        "dmsp01-011",
+        "dmbd07-b-008",
+        "dmrp08-012",
+        "dmrp03-062",
+        "dmrp02-032",
+        "dmrp15-060",
+        "dmrp04s-030",
+        "dmrp06-012",
+        "dmrp10-035",
+        "dmrp11-069",
+        "dmrp09-011",
+        "dmsd07-006",
+        "dmsd02-004",
+        "dmrp02-063",
+        "dmex07-033",
+        "dmrp01-032",
+        "dmrp02-060",
+        "dmbd04-014",
+        "dmrp06-002",
+        "dmex19-004",
+        "dmrp12-014",
+        "dmrp07-061",
+        "dmsd02-006",
+        "dmrp04s-029",
+        "dmrp20-coro03",
+        "dmrp20-060",
+        "dmrp08-003",
+        "dmrp05-063",
+        "dm26bd1-ex019",
+        "promoy24-108",
+        "promoy18-016",
+        "promoy18-019",
+        "promoy17-003",
+        "promoy17-015",
+        "dm23ex2-ChoG011",
+        "dmrp21-TF5",
+        "dmrp22-TF7",
+        "dmrp21-T5",
+        "dmrp22-T7",
+        "dmbd15-se9",
+        "dmbd15-be9",
+        "dmrp05-011",
+        "dm22bd2-015",
+        "dmex12-026",
+        "dmbd07-b-011",
+        "dmex04-065",
+        "dmrp04m-008",
+        "dmrp02-031",
+        "dmrp04s-058",
+        "dmrp01-064",
+        "dmrp04m-043",
+        "dmrp04m-041",
+        "promoy17-075",
+        "dmsd10-008",
+        "dmsd02-002",
+        "dmex02-025",
+        "dmbd04-006"
+      ],
+      "exactPrints": [
+        "dmrp08-003"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Four complete Twins: BolmetheusStrike L4/1000 blocker + mandatory death trigger optional ownHand Bolmetheus-named element put at any cost, only creature deaths, ignored source no effect; D3 spell MillRecover545 exactly top1 actualgrave then recover if spell or whole-card Bolmetheus name, Apul prohibits recovery, normalCharger printed physical Twin enters tappedMana. Both exact normal/26BD1 full images verified. ShobuValborg F3/5000 regularHumanoid EVO, dynamic attack-only +1000 for each OTHERfirecreature bothplayers and native poweredBreaker, correct5000/6000/12000 break thresholds; F2 spell choose destroy enemy<=3000 creature OR one enemy noncreature physical card toownergrave, native buried/seal selection machinery retained. Deadtron D8/8000W2 own grave darkORfire physical cards count once including Twin spell face, mandatory floor1 reduction via generic sympathy grave path and noCostReduction; enemyCREATUREentry withoutrealManaTap causes executor to choose own creature destroy, source owner entries/freeGear excluded, actual battleManaBird paid summon still triggers (no real mana tap), ignored source off. D2 spell mill1 then draw1 only with currentown ANYfield including nonD2, noenemy-only condition. Beibrenra L4/3500 nativeSmashBurst and g591HandShield whole-hand protection against only enemyCreature/Spell effects, selfDiscard and enemyField ability allowed, ignoredsource no protection; L5 ST spell native either-player physical battle card <=6 nonEvolution tofaceDownnewShield, selectedowner preserved, bodySmash attacker remains/no mana cost. Four encrypted native paid spell workflows both seats preserve physicalUID/schema1. All exact reprints and images reviewed, missing spell civilization on Bei HTML corrected only to image-backed Light with rawmetadata retained. No direct official QA links for these cards. Related regression found real prior2068 name lock bug for synthetic nameless spell descriptor, corrected String(name||empty). All MaximumRyo and existing1372 exact-cost prohibition tests now pass. No new registered pending.",
+    "rulings": [],
+    "held": [],
+    "nextCandidates": [
+      "dm23bd7-004",
+      "dm24rp1-S07",
+      "dm23bd6-004",
+      "dmrp08-068"
+    ],
+    "resolvedAttempts": "Preparation attempt failed before mutation due shell UTF8; successful prepare preceded verified official-final run. Before tests normalCharger was selected instead of unsupported charger flag for generic Twin effect and synchronized to canonical+alias pins/manifest. Initial focused failures corrected alias still charger, native shieldCards import, actual noCostReduction dmrp22-027 and gear dm28-033 IDs, actual nonD2field dmrp08-005 (no empty placeholder test); complete focused final3 passed. Related1372 failed because earlier2068 names.includes accessed undefined on synthetic nameless spell; runtime guarded String(), cache/onlinecompat regenerated and MaximumRyo added to full related rerun. Final focused/related/check/online passed after correction."
+  }
+}

@@ -341081,20 +341081,261 @@
       ],
       "supportBatch": "phase-2070",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-068",
+      "name": "転生の炎 ボルメテウス・ストライク / ボルメテウス・チャージャー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 1000,
+      "race": "ミリオン・フレイム",
+      "text": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが破壊された時、名前に《ボルメテウス》とあるエレメントを１つ、自分の手札から出してもよい。\n【呪文面】\n自分の山札の上から１枚を墓地に置く。そのカードが呪文または名前に《ボルメテウス》とあるカードなら、手札に加える。\nチャージャー（この呪文を唱えた後、墓地のかわりにマナゾーンに置く）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-068",
+      "limit": 4,
+      "blocker": true,
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g1826Element": true,
+            "g220NameAny": [
+              "ボルメテウス"
+            ]
+          }
+        }
+      ],
+      "spellFace": {
+        "name": "ボルメテウス・チャージャー",
+        "type": "spell",
+        "cost": 3,
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "MillRecover545",
+            "filter": {
+              "any": [
+                {
+                  "spell": true
+                },
+                {
+                  "g220NameAny": [
+                    "ボルメテウス"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "normalCharger": true
+      },
+      "supportBatch": "phase-2071",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex15-b026",
+      "name": "勝舞の機神装甲ヴァルボーグ / 火炎ヴァルバスター",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 5000,
+      "race": "ヒューマノイド",
+      "text": "進化：ヒューマノイド１体の上に置く。\n攻撃中、このクリーチャーのパワーを、バトルゾーンにある他の火のクリーチャー１体につき+1000する。\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\n【呪文面】\n次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーを１体破壊する。\n▶バトルゾーンにある相手のクリーチャーではないカードを１枚選び、持ち主の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-b026",
+      "limit": 4,
+      "evolution": {
+        "race": "ヒューマノイド"
+      },
+      "g207CountPower": {
+        "zone": "battle",
+        "both": true,
+        "other": true,
+        "filter": {
+          "creature": true,
+          "color": "火"
+        },
+        "amount": 1000,
+        "attackOnly": true
+      },
+      "poweredBreaker": true,
+      "spellFace": {
+        "name": "火炎ヴァルバスター",
+        "type": "spell",
+        "cost": 2,
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "パワー3000以下を破壊",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "maxPower": 3000
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "クリーチャーではないカードを墓地へ",
+                "defs": [
+                  {
+                    "op": "BattleCardMove579",
+                    "nonCreature": true,
+                    "to": "grave",
+                    "toOwnerGrave": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2071",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd21-012",
+      "name": "D２V３ 終断のデッドトロン / デッドリー・ビッグバン",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "ソニック・コマンド/マスター・イニシャルズX",
+      "text": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分の墓地にある闇または火のカード１枚につき、このクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。\n相手がマナゾーンのカードをタップせずにクリーチャーを出した時、相手は自身のクリーチャーを１体破壊する。\n【呪文面】\n自分の山札の上から１枚目を墓地に置く。\n自分のフィールドがあれば、カードを１枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd21-012",
+      "limit": 4,
+      "breaker": 2,
+      "g211Sympathy": {
+        "zone": "grave",
+        "amount": 1,
+        "filter": {
+          "any": [
+            {
+              "anyFaceColor": "闇"
+            },
+            {
+              "anyFaceColor": "火"
+            }
+          ]
+        }
+      },
+      "g2071Deadtron": true,
+      "spellFace": {
+        "name": "デッドリー・ビッグバン",
+        "type": "spell",
+        "cost": 2,
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Mill",
+            "n": 1
+          },
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g228Face": {
+                "type": "field"
+              }
+            },
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2071",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp08-003",
+      "name": "奇石 ベイブレンラ/スーパー・エターナル・スパーク",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3500,
+      "race": "メタリカ",
+      "text": "スマッシュ・バースト（このクリーチャーが攻撃する時、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい）\n相手の呪文の効果やクリーチャーの能力によって、自分の手札は捨てられない。\n【呪文面】\nS・トリガー S・トリガー\nバトルゾーンにある、コスト６以下の進化ではないカードを１枚選び、裏向きにして、新しいシールドとして持ち主のシールドゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-003",
+      "limit": 4,
+      "smashBurst": true,
+      "g591HandShield": true,
+      "spellFace": {
+        "name": "スーパー・エターナル・スパーク",
+        "type": "spell",
+        "cost": 5,
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BattleCardMove579",
+            "anyOwner": true,
+            "max": 6,
+            "g813NonEvolution": true,
+            "to": "shields"
+          }
+        ]
+      },
+      "supportBatch": "phase-2071",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2070,
-    "checkedAt": "2026-11-29T09:34:12.705Z",
-    "baseCount": 10424,
-    "newEffectCards": 3,
+    "phase": 2071,
+    "checkedAt": "2026-11-29T09:47:56.655Z",
+    "baseCount": 10427,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10427,
+    "totalCount": 10431,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35930/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35936/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35940/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -374792,6 +375033,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40603/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2070,
+        "checkedAt": "2026-11-29T09:34:12.705Z",
+        "baseCount": 10424,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10427,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35930/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35936/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35940/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

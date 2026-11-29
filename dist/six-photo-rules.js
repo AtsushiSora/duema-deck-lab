@@ -277,6 +277,7 @@ export function createSixPhotoRules(api){
  function sympathyAmount500(s,p,c){
   const r=c.g211Sympathy;
   if(!r)return 0;
+  if(r.zone==='grave')return s.players[p].grave.filter(x=>matches(s,p,x,r.filter)).length*r.amount;
   if(r.zone==='seals')return (s.players[p].seals||[]).length*r.amount;
   if(r.zone==='shields')return s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp).length*r.amount;
   if(r.g1632SameRace)return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&sharesRace(effective(x,s,true),c)).length*r.amount;
@@ -12204,9 +12205,9 @@ const grave=s.players[p].grave.flatMap(x=>{
     task:task('g34_Target',executor,x.cardId,{owner:'self',element:true,to:'grave',controller,g1372OpponentSacrifice:true,
      title:'ロッカ・マグナム：破壊する自分のエレメントを1つ選ぶ'})});
  },
- magnum1087(s,executor){
+ magnum1087(s,executor,eventType){
   for(const p of [s.active,1-s.active])for(const x of s.players[p].battle){
-   if(card(x).g1087Magnum&&api.isCreature(s,x)&&!api.ignored(s,x))
+   if((card(x).g1087Magnum||eventType==='creature'&&p!==executor&&card(x).g2071Deadtron)&&api.isCreature(s,x)&&!api.ignored(s,x))
     api.enqueue(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',
      task:task('g34_Target',executor,x.cardId,{owner:'self',to:'grave',controller:p,title:'百発人形マグナム：破壊する自分のクリーチャーを1体選ぶ'})});
   }
@@ -12339,7 +12340,7 @@ const grave=s.players[p].grave.flatMap(x=>{
      send(s,1-p,watcher,'SelfSacrifice407',{g1281SelfSeed:true,defs});
    }
   }
-  if(!options.ignoreEntry&&!options.paidMana&&['creature','gear'].includes(eventType))hooks.magnum1087(s,p);
+  if(!options.ignoreEntry&&!options.paidMana&&['creature','gear'].includes(eventType))hooks.magnum1087(s,p,eventType);
   const trackRace=s.g936DreamOrVehicleEntryTurn!==s.turn;
   const trackBlocker=s.players[p].blockerEnteredTurn!==s.turn;
   if(p===s.active&&(trackRace||trackBlocker)&&!y.sealed&&api.isCreature(s,y)){
