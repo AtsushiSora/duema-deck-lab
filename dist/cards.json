@@ -346392,18 +346392,110 @@
       ],
       "supportBatch": "phase-2122",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-056",
+      "name": "戦略と芸術の世界 ゲイマ",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "自分の最初のターンのはじめに、このフィールドが自分の手札にあれば、自分の手札にある他の水または火のカードを１枚表向きにしてもよい。そうしたら、このフィールドを出す。\n自分の水のコマンドはブロックされない。\n自分の火のコマンドは攻撃されない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-056",
+      "limit": 4,
+      "g2123FirstField": {
+        "colorsAny": [
+          "水",
+          "火"
+        ]
+      },
+      "g1458FieldAura": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "color": "水",
+            "race": "コマンド"
+          },
+          "grants": {
+            "unblockable": true
+          }
+        },
+        {
+          "filter": {
+            "color": "火",
+            "race": "コマンド"
+          },
+          "grants": {
+            "cannotBeAttacked": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2123",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-053",
+      "name": "記憶の遺跡 ロストメモリ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "自分の最初のターンのはじめに、このフィールドが自分の手札にあれば、自分の手札にある他の光または闇のカードを１枚表向きにしてもよい。そうしたら、このフィールドを出す。\n自分のターンの終わりに、自分の光のコマンドをすべてアンタップする。\n自分の闇のコマンドすべてに「スレイヤー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-053",
+      "limit": 4,
+      "g2123FirstField": {
+        "colorsAny": [
+          "光",
+          "闇"
+        ]
+      },
+      "g1458FieldAura": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "color": "闇",
+            "race": "コマンド"
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "GroupUntap",
+          "creaturesOrSeeds": true,
+          "filter": {
+            "color": "光",
+            "race": "コマンド"
+          }
+        }
+      ],
+      "supportBatch": "phase-2123",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2122,
-    "checkedAt": "2026-11-29T21:17:58.252Z",
-    "baseCount": 10553,
+    "phase": 2123,
+    "checkedAt": "2026-11-29T21:24:21.122Z",
+    "baseCount": 10555,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10555,
+    "totalCount": 10557,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/33060/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -380934,6 +381026,21 @@
         "totalCount": 10553,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2122,
+        "checkedAt": "2026-11-29T21:17:58.252Z",
+        "baseCount": 10553,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10555,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/33060/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

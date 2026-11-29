@@ -87835,5 +87835,106 @@
         }
       ]
     }
+  },
+  "dm25ex2-056": {
+    "phase": 2123,
+    "faces": [
+      {
+        "name": "戦略と芸術の世界 ゲイマ",
+        "typeText": "ヒストリック・フィールド",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分の最初のターンのはじめに、このフィールドが自分の手札にあれば、自分の手札にある他の水または火のカードを１枚表向きにしてもよい。そうしたら、このフィールドを出す。\n自分の水のコマンドはブロックされない。\n自分の火のコマンドは攻撃されない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "g2123FirstField": {
+        "colorsAny": [
+          "水",
+          "火"
+        ]
+      },
+      "g1458FieldAura": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "color": "水",
+            "race": "コマンド"
+          },
+          "grants": {
+            "unblockable": true
+          }
+        },
+        {
+          "filter": {
+            "color": "火",
+            "race": "コマンド"
+          },
+          "grants": {
+            "cannotBeAttacked": true
+          }
+        }
+      ]
+    }
+  },
+  "dm25ex2-053": {
+    "phase": 2123,
+    "faces": [
+      {
+        "name": "記憶の遺跡 ロストメモリ",
+        "typeText": "ヒストリック・フィールド",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の最初のターンのはじめに、このフィールドが自分の手札にあれば、自分の手札にある他の光または闇のカードを１枚表向きにしてもよい。そうしたら、このフィールドを出す。\n自分のターンの終わりに、自分の光のコマンドをすべてアンタップする。\n自分の闇のコマンドすべてに「スレイヤー」を与える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "g2123FirstField": {
+        "colorsAny": [
+          "光",
+          "闇"
+        ]
+      },
+      "g1458FieldAura": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "color": "闇",
+            "race": "コマンド"
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "GroupUntap",
+          "creaturesOrSeeds": true,
+          "filter": {
+            "color": "光",
+            "race": "コマンド"
+          }
+        }
+      ]
+    }
   }
 }

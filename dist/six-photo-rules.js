@@ -6650,6 +6650,16 @@ export function createSixPhotoRules(api){
    title:'コストを支払わずに召喚する自分のクリーチャーを選ぶ'}]);
   break;
 
+
+ case'g34_FirstField2123':{
+  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+  const rule=x&&!x.faceDown&&!api.handAbilityIgnored(s,x)&&card(x).g2123FirstField;
+  if(!rule||!api.canMoveZone(s,t.p,'hand'))break;
+  const rows=own.hand.filter(y=>y.uid!==x.uid&&!y.faceDown&&faces(card(y)).some(c=>colors(c).some(color=>rule.colorsAny.includes(color))));
+  if(rows.length)choice(s,t,'手札を1枚表向きにしてフィールドを出す？',[
+   ...rows.map(y=>opt(card(y).name,{uid:y.uid,serial:y.zoneSerial||0},10,y.cardId)),skip()]);
+  break;
+ }
  case'g34_Jackpot2122':put(s,{...t,op:'g34_JackpotPick2122',p:1-t.p,controller:t.controller??t.p,stage:0,selected:[]});break;
  case'g34_JackpotPick2122':{
   if(t.stage>=2){put(s,{...t,op:'g34_JackpotOrder2122',ordered:[]});break;}
@@ -10997,6 +11007,15 @@ export function createSixPhotoRules(api){
  case'g34_PhoenixRevive2033':{const x=own.grave.find(x=>x.uid===v&&t.rows.some(r=>r.p===t.p&&r.uid===x.uid&&r.serial+1===(x.zoneSerial||0)));if(x)start(s,t,[{op:'Put',origin:'grave',target:x.uid}]);break;}
  case'g34_TrainElement2032':{const x=trainSource2032(s,t);if(x&&v&&trainDonors2032(s,t.p,x,t.origin).some(y=>y.uid===v)){put(s,{...t,op:'g34_TrainPay2032'});move(s,[{player:t.p,uid:v,to:'mana',destroy:false,controller:t.p}]);}break;}
 
+
+ case'g34_FirstField2123':{
+  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial),rule=x&&!x.faceDown&&!api.handAbilityIgnored(s,x)&&card(x).g2123FirstField;
+  const y=v&&own.hand.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial&&y.uid!==t.uid&&!y.faceDown);
+  if(rule&&y&&api.canMoveZone(s,t.p,'hand')&&faces(card(y)).some(c=>colors(c).some(color=>rule.colorsAny.includes(color)))){
+   api.log(s,t.p,'g2123FieldReveal',card(x).name+'で手札を公開：'+card(y).name,{cardId:y.cardId});
+   put(s,{...t,op:'g34_Put',origin:'hand',target:x.uid});
+  }break;
+ }
  case'g34_JackpotPick2122':{
   const origin=t.stage===0?'battle':'hand',row=cardMoveRows579(s,{...t,owner:'self',zones:[origin]}).get(v);
   if(row)put(s,{...t,stage:t.stage+1,selected:[...t.selected,{uid:v,origin,serial:row.x.zoneSerial||0}]});
@@ -12190,6 +12209,12 @@ export function createSixPhotoRules(api){
     title:'マナゾーンに置く自分の手札を1枚選ぶ（任意）'});
   }
  },
+
+ firstFields2123(s,p){
+  if(s.players[p].turns!==1)return[];
+  return s.players[p].hand.filter(x=>!x.faceDown&&card(x).g2123FirstField&&!api.handAbilityIgnored(s,x)).map(x=>({
+   player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_FirstField2123',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}));
+ },
  turnStart(s,p,tappedBefore){if(s.extLimits){s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&l.activeTurn!==undefined&&l.activeTurn!==s.turn));for(const l of s.extLimits)if(l.kind==='g546Force'&&l.when==='nextOpponent'&&p===1-l.controller&&s.turn>l.turn)l.activeTurn=s.turn;}const delayed537=collect537(s,'nextOwnStart',p),generic=[p,1-p].flatMap(controller=>s.players[controller].battle.filter(x=>!x.sealed&&(api.isCreature(s,x)||card(x).g2034Lotus||card(x).type==='aura'||card(x).type==='field'&&(card(x).dragheart||effective(x,s).g1651BounceStopRace||effective(x,s).g1669D2Start)||effective(x,s).g461TurnPlayer)).flatMap(x=>{const c=effective(x,s),defs=c[controller===p?'g174Start':'g179OpponentStart']||(controller===p&&c.g2034Lotus?[{op:'LotusUpkeep2034'}]:undefined);if(defs?.[0]?.op==='PsychicLink1355'&&!psychicLinkChoices1358(s,controller,x,defs[0]).length)return [];if(c.g754StartTapped&&!(controller===p?tappedBefore?.has(x.uid):x.tapped))return [];const abilities=[...(defs?[{defs}]:[]),...(controller===p?c.g1730OwnStartAbilities||[]:[]),...(controller===p&&c.g1974Jaguar&&x.g1974Entry?.active===p&&x.g1974Entry.ownTurn===s.players[p].turns-1?[{defs:[{op:'JaguarUpkeep1974'}]}]:[])];
  return abilities.map(({defs,label})=>({player:controller,uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',...(label?{label}:{}),task:task('g34_Sequence',controller,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}));})); for(const host of s.players[p].battle)if(!host.sealed&&!host.faceDown&&host.godLinks?.length&&!api.ignored(s,host))for(const part of[host,...host.godLinks]){
   const defs=card(part.cardId).g1967LinkedStart;
@@ -12225,7 +12250,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    task:task('g34_DokindamSwitch1276',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0})}));
  const hand=s.players[p].hand.flatMap(x=>card(x).g1948HandStart&&!api.handAbilityIgnored(s,x)?[{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_NoguzoStart1948',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}]:[]);
  const future=(s.players[p].extra||[]).filter(x=>!x.faceDown&&card(x).g1977ExtraStart).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_FutureStart1977',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}));
- return [...delayed537,...generic,...grave,...mana,...dokindam,...hand,...future,...active(s,p,'engels').filter(()=>!s.g7TerminalUsed?.[p]).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Custom',p,x.cardId,{name:'engelsTerminal',uid:x.uid,incarnation:x.incarnation||0})}))];},
+ return [...hooks.firstFields2123(s,p),...delayed537,...generic,...grave,...mana,...dokindam,...hand,...future,...active(s,p,'engels').filter(()=>!s.g7TerminalUsed?.[p]).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Custom',p,x.cardId,{name:'engelsTerminal',uid:x.uid,incarnation:x.incarnation||0})}))];},
  active,
  decoyProtected1256(s,owner,x){
   const own=s.players[owner];

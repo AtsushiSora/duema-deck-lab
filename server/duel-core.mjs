@@ -88,7 +88,14 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
  async function create(b,user,token){requestId(b);const {row:existing,sessionVersion}=await active(user,token,true);if(existing){if(existing.state.requests.some(x=>x.uid===user.uid&&x.id===b.requestId))return projectRoom(existing.state,user,now());fail('room/active','進行中のルームがあります。「対戦を再開」から戻ってください。',409);}const deck=deckInput(b.deck),time=now(),s={schemaVersion:PROTOCOL,engineVersion:ENGINE_VERSION,code:roomCode(code()),hostUid:user.uid,guestUid:'',phase:'waiting',revision:0,expiresAt:time+ROOM_LIFETIME,updatedAt:time,profiles:[profile(user),null],decks:[deck,null],game:null,requests:[{uid:user.uid,id:b.requestId}],events:[]};return save(s,null,user,token,{previous:sessionVersion});}
  async function join(b,user,token){const row=await load(b.code,user,token),s=row.state;if(indexOf(s,user)>=0){if(s.hostUid===user.uid)fail('room/self','同じアカウント同士では対戦できません。友達にコードを共有してください。',409);return projectRoom(s,user,now());}writable(s);if(s.phase!=='waiting'||s.guestUid)fail('room/full','このルームは既に対戦を開始しています。',409);const {row:existing,sessionVersion}=await active(user,token,true);if(existing)fail('room/active','進行中のルームを終了してから参加してください。',409);requestId(b);const deck=deckInput(b.deck);
  if(!sameDeckFormat(s.decks[0],deck))fail('deck/format','ルームと同じフォーマットのデッキを選んでください。',409);
- s.decks[1]=deck;s.guestUid=user.uid;s.profiles[1]=profile(user);s.phase='playing';s.game=createGame(s.decks,{seed:seed(),first:seed()%2});for(const p of s.game.players)for(const zone of ['deck','hand','shields','extra','gr','seals'])for(const x of p[zone]||[])x.uid=uid();s.events.push({player:s.game.first,turn:1,text:'対戦開始。先攻の最初のドローはありません。'});remember(s,b,user);return save(s,row.version,user,token,{previous:sessionVersion});}
+ s.decks[1]=deck;s.guestUid=user.uid;s.profiles[1]=profile(user);s.phase='playing';s.game=createGame(s.decks,{seed:seed(),first:seed()%2});
+ const openingUids=new Map();
+ for(const p of s.game.players)for(const zone of ['deck','hand','shields','extra','gr','seals'])for(const x of p[zone]||[]){const prior=x.uid;x.uid=uid();openingUids.set(prior,x.uid);}
+ // Opening hand abilities are queued before private instance IDs are randomized.
+ for(const entry of s.game.pendingEffects||[])if(entry.task?.op==='g34_FirstField2123'){
+  entry.uid=openingUids.get(entry.uid)??entry.uid;entry.task.uid=openingUids.get(entry.task.uid)??entry.task.uid;
+ }
+ s.events.push({player:s.game.first,turn:1,text:'対戦開始。先攻の最初のドローはありません。'});remember(s,b,user);return save(s,row.version,user,token,{previous:sessionVersion});}
  async function mutate(b,user,token,kind){const row=await load(b.code,user,token),s=row.state,seat=indexOf(s,user);if(seat<0)fail('room/forbidden','参加者だけが操作できます。',403);if(already(s,b,user))return projectRoom(s,user,now());writable(s);if(!Number.isSafeInteger(b.revision)||b.revision!==s.revision)fail('room/conflict','盤面が更新されました。最新の状態を確認してください。',409);
   if(kind==='cancel'){if(s.phase!=='waiting'||seat!==0)fail('room/phase','待機中の自分のルームだけを閉じられます。',409);s.phase='cancelled';}
   else{if(s.phase!=='playing')fail('room/phase','この対戦は終了しています。',409);
@@ -105,7 +112,7 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
     const actionTurn=s.game.turn,actionRound=displayTurn(s.game),logStart=s.game.log.length,actionsBefore=s.game.actions;
     step(s.game,chosen,{manualMana:true});
     for(const entry of s.game.log.slice(logStart)){
-     if(['g1333PublicHandReturn','vividDraw','g1686ZeroReveal'].includes(entry.type))
+     if(['g1333PublicHandReturn','vividDraw','g1686ZeroReveal','g2123FieldReveal'].includes(entry.type))
       s.events.push({player:entry.player,turn:entry.turn,round:entry.round,text:entry.text});
     }
     // Pending payments and their selections are private. Record the operation only after it commits.
