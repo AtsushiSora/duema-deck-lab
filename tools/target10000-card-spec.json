@@ -85153,5 +85153,86 @@
         }
       ]
     }
+  },
+  "dmx22a-008": {
+    "phase": 2107,
+    "faces": [
+      {
+        "name": "別格の超人",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nW・ブレイカー\n相手のクリーチャーがバトルゾーンに出た時、相手とガチンコ・ジャッジする。自分が勝ったら、そのクリーチャーを相手のマナゾーンに置く。（ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする）\n相手が呪文を唱えた時、相手とガチンコ・ジャッジする。自分が勝ったら、カードを２枚引く。",
+        "race": "ジャイアント/キカイヒーロー",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g314OtherEntry": {
+        "who": "opponent",
+        "g2107JudgeEntry": "mana"
+      },
+      "g204SpellWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dmex12-013": {
+    "phase": 2107,
+    "faces": [
+      {
+        "name": "特攻隊長 鬼流院 刃",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マッハファイター\nW・ブレイカー\n相手のクリーチャーがバトルゾーンに出た時、相手とガチンコ・ジャッジする。自分が勝ったら、そのクリーチャーとこのクリーチャーをバトルさせてもよい。（ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする）\nこのクリーチャーがバトルに勝った時、自分の山札の上から１枚目をマナゾーンに置く。その後、カードを１枚、自分のマナゾーンから手札に戻してもよい。",
+        "race": "ビーストフォーク/ジャイアント/ハンター",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "breaker": 2,
+      "g314OtherEntry": {
+        "who": "opponent",
+        "g2107JudgeEntry": "fight"
+      },
+      "g189BattleWin": [
+        {
+          "op": "Ramp",
+          "n": 1
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "hand",
+          "n": 1,
+          "optional": true
+        }
+      ]
+    }
   }
 }

@@ -7604,6 +7604,12 @@ export function createSixPhotoRules(api){
    else if(t.mode==='tiger')start(s,t,[{op:'Select',origin:'hand',n:t.wins,optional:true,deploy:true,noEvolve:true,
     filter:{creature:true,color:'光',blocker:true,nonEvolution:true}}]);}
   break;
+ case'g34_JudgeEntry2107':api.singleJudge(s,t.p,t.source,t.uid,{...t,op:'g34_JudgeEntryWin2107'});break;
+ case'g34_JudgeEntryWin2107':
+  if(t.mode==='fight')start(s,t,[{op:'FightAttacker798',g399Attacker:t.entrant}]);
+  else start(s,t,[{op:'ExactMove',owner:t.entrantOwner,target:t.entrant.uid,targetIncarnation:t.entrant.incarnation,
+   to:'mana',g403Refs:[t.entrant],followEvolution:'evolutionOnly',filter:{creature:true}}]);
+  break;
  case'g34_KaikatsuWin2106':start(s,t,[
   {op:'SelfBoost313',power:6000,g536Source:true},
   {op:'SelfExtraBreak444',amount:1,g969FollowControl:true},
@@ -13059,6 +13065,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     ...(watch.g1275FollowEntrant?{g403Refs:[{uid:y.uid,incarnation:y.incarnation||0}],followEvolution:'evolutionOnly',
      filter:{creature:true}}:{})
    });
+   else if(watch.g2107JudgeEntry)send(s,owner,x,'JudgeEntry2107',{mode:watch.g2107JudgeEntry,entrant:{uid:y.uid,incarnation:y.incarnation||0},entrantOwner:p});
    else if(watch.g765CopyPower)send(s,owner,x,'CopyPower765',{g765Subject:{uid:y.uid,incarnation:y.incarnation||0}});
    else queue(s,owner,x,watch.defs);
   }

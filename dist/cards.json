@@ -344977,24 +344977,93 @@
       ],
       "supportBatch": "phase-2106",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx22a-008",
+      "name": "別格の超人",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "ジャイアント/キカイヒーロー",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nW・ブレイカー\n相手のクリーチャーがバトルゾーンに出た時、相手とガチンコ・ジャッジする。自分が勝ったら、そのクリーチャーを相手のマナゾーンに置く。（ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする）\n相手が呪文を唱えた時、相手とガチンコ・ジャッジする。自分が勝ったら、カードを２枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22a-008",
+      "limit": 4,
+      "breaker": 2,
+      "g314OtherEntry": {
+        "who": "opponent",
+        "g2107JudgeEntry": "mana"
+      },
+      "g204SpellWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2107",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex12-013",
+      "name": "特攻隊長 鬼流院 刃",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "ビーストフォーク/ジャイアント/ハンター",
+      "text": "マッハファイター\nW・ブレイカー\n相手のクリーチャーがバトルゾーンに出た時、相手とガチンコ・ジャッジする。自分が勝ったら、そのクリーチャーとこのクリーチャーをバトルさせてもよい。（ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする）\nこのクリーチャーがバトルに勝った時、自分の山札の上から１枚目をマナゾーンに置く。その後、カードを１枚、自分のマナゾーンから手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex12-013",
+      "limit": 4,
+      "machFighter": true,
+      "breaker": 2,
+      "g314OtherEntry": {
+        "who": "opponent",
+        "g2107JudgeEntry": "fight"
+      },
+      "g189BattleWin": [
+        {
+          "op": "Ramp",
+          "n": 1
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "hand",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2107",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2106,
-    "checkedAt": "2026-11-29T19:17:58.731Z",
-    "baseCount": 10518,
-    "newEffectCards": 3,
+    "phase": 2107,
+    "checkedAt": "2026-11-29T19:23:06.815Z",
+    "baseCount": 10521,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10521,
+    "totalCount": 10523,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36567/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36568/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36569/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36570/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36686/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36785/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36786/"
+      "https://dm.takaratomy.co.jp/rule/qa/38625/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -379272,6 +379341,27 @@
           "https://dm.takaratomy.co.jp/rule/qa/43489/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36797/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36798/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2106,
+        "checkedAt": "2026-11-29T19:17:58.731Z",
+        "baseCount": 10518,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10521,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36567/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36568/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36569/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36570/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36686/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36785/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36786/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
