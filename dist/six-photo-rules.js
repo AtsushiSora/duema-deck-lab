@@ -9386,6 +9386,7 @@ export function createSixPhotoRules(api){
  }return true;}
  function ramp(s,t,n){
   const batch=t.g809Together?[]:null;
+  let returnSame2130=0;
   const destTogether=batch?(api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana')):null;
   for(let i=0;i<n;i++){
    const y=api.takeTop(s,t.p);
@@ -9398,6 +9399,7 @@ export function createSixPhotoRules(api){
    }
    if(batch){batch.push(y);continue;}
    api.addZone(s,t.p,dest,y);
+   if(t.g2130ReturnSame&&dest==='mana'&&!api.deckWasShuffled1365(s,y)&&s.players[t.p].mana.some(x=>x.uid===y.uid))returnSame2130++;
    if(dest==='mana'&&t.g603Draw&&matches(s,t.p,y,t.g603Draw.filter))start(s,t,[{op:'Draw',n:1,optional:!!t.g603Draw.optional}]);
    if(t.g1673DreamStop&&dest==='mana'&&!api.deckWasShuffled1365(s,y)&&
       s.players[t.p].mana.some(x=>x.uid===y.uid)&&race(api.zoneCard(s,t.p,y,'mana'),'ドリームメイト')){
@@ -9415,6 +9417,8 @@ export function createSixPhotoRules(api){
     title:'パワーアタッカー+2000を与える自分のクリーチャーを選ぶ'});
    if(defs.length)start(s,t,defs);
   }
+  if(t.g2130ReturnSame&&batch&&destTogether==='mana')returnSame2130=batch.filter(y=>!api.deckWasShuffled1365(s,y)&&s.players[t.p].mana.some(x=>x.uid===y.uid)).length;
+  if(returnSame2130)start(s,t,[{op:'Select',origin:'mana',to:'hand',n:returnSame2130,optional:false,filter:{},title:'マナに置いた枚数と同じ枚数を手札に戻す'}]);
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }

@@ -346758,19 +346758,110 @@
       "g2129AttackCost": "sacrifice",
       "supportBatch": "phase-2129",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm30-004",
+      "name": "戦極竜ヴァルキリアス・ムサシ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 11000,
+      "race": "ヒューマノイド/アーマード・ドラゴン/サムライ",
+      "text": "進化V-自分のサムライ・クリーチャー２体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、進化ではないサムライ・クリーチャーを２体まで、自分の手札からバトルゾーンに出してもよい。そのクリーチャーは「スピードアタッカー」を得る。そのターンの終わりに、そのクリーチャーを破壊する。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm30-004",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "race": "サムライ"
+          },
+          {
+            "race": "サムライ"
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 2,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "race": "サムライ"
+          },
+          "grant": {
+            "speedAttacker": true
+          },
+          "delayed": "grave"
+        }
+      ],
+      "supportBatch": "phase-2130",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-7A",
+      "name": "バラギアラ-MAX",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 17000,
+      "race": "マスター・ハザード/グランセクト/レクスターズ",
+      "text": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《バラギアラ-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nマッハファイター\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から３枚まで、タップしてマナゾーンに置く。その後、それと同じ枚数のカードを自分のマナゾーンから手札に戻す。\nこのクリーチャーがバトルに勝った時、次の自分のターンのはじめまで、自分は相手のパワー6000以下のクリーチャーに攻撃されない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-7A",
+      "limit": 4,
+      "sMax": true,
+      "g34SmaxLoss": true,
+      "machFighter": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 3,
+          "optional": true,
+          "tapped": true,
+          "g2130ReturnSame": true
+        }
+      ],
+      "g189BattleWin": [
+        {
+          "op": "PlayerStop567",
+          "g1843MaxPower": 6000,
+          "g567PlayerStop": "start"
+        }
+      ],
+      "supportBatch": "phase-2130",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2129,
-    "checkedAt": "2026-11-29T22:07:10.097Z",
-    "baseCount": 10563,
+    "phase": 2130,
+    "checkedAt": "2026-11-29T22:14:46.991Z",
+    "baseCount": 10565,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10565,
+    "totalCount": 10567,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35095/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35096/"
+      "https://dm.takaratomy.co.jp/rule/qa/48757/",
+      "https://dm.takaratomy.co.jp/rule/qa/41151/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -381405,6 +381496,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44111/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2129,
+        "checkedAt": "2026-11-29T22:07:10.097Z",
+        "baseCount": 10563,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10565,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35095/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35096/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

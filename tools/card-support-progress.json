@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10565,
-  "pendingNames": 1284,
-  "phase": 2129,
+  "supportedNames": 10567,
+  "pendingNames": 1282,
+  "phase": 2130,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -159,7 +159,7 @@
     "クリーチャー": 663,
     "デュエルメイト呪文": 8,
     "呪文": 144,
-    "S-MAX進化クリーチャー": 7,
+    "S-MAX進化クリーチャー": 6,
     "進化クリーチャー": 104,
     "スター進化クリーチャー": 30,
     "NEOクリーチャー": 29,
@@ -181,7 +181,7 @@
     "城": 5,
     "進化クリーチャー（超無限進化）": 3,
     "ドラグハート・ウエポン": 33,
-    "進化クリーチャー(進化V)": 7,
+    "進化クリーチャー(進化V)": 6,
     "キング・セル": 2,
     "NEO GRクリーチャー": 1,
     "進化クリーチャー(墓地進化V)": 1,
@@ -217,7 +217,7 @@
   },
   "reasons": {
     "未対応の能力文": 920,
-    "複数面・特殊カードタイプまたは情報不足": 293,
+    "複数面・特殊カードタイプまたは情報不足": 292,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
     "複雑な進化条件": 5,
@@ -226,7 +226,7 @@
     "未対応のスペース・チャージ条件": 4,
     "未対応の選択能力": 4,
     "未対応のスーパー・S・トリガー能力": 1,
-    "未対応の進化V能力": 7,
+    "未対応の進化V能力": 6,
     "未対応のスペース・チャージ効果": 2,
     "既存名の別表記": 2,
     "未対応のアバレチェーン": 3,
@@ -370,12 +370,12 @@
         "name": "暗黒皇グレイテスト・シーザー"
       },
       {
-        "id": "dm30-004",
-        "name": "戦極竜ヴァルキリアス・ムサシ"
-      },
-      {
         "id": "dm26-s05",
         "name": "双流星キリン・レガシー"
+      },
+      {
+        "id": "dm12-005",
+        "name": "太陽王ソウル・フェニックス"
       }
     ],
     "未対応のスペース・チャージ効果": [
@@ -636338,17 +636338,224 @@
           "reason": "Initial31 had4 fixture failures: sealed flag without a physical seal was automatically cleared, fixed by adding real seal; Aqua Soldier uses legacy direct death destination rather than deferred Draw, replaced timing fixture with actual Appo Churis death Draw and assert attack log precedes Draw. No change to old Aqua Soldier implementation. Final39 pass includes added real Portal target-scope checks and paid printed-cost summoning. Related and encrypted tests pass; no unresolved new implementation failure."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "4f1a0f9305a352bd88eda87d4ad1daac369a0d73"
+    },
+    {
+      "phase": 2130,
+      "checkedAt": "2026-11-29T22:21:47.210Z",
+      "baseline": "4f1a0f9305a352bd88eda87d4ad1daac369a0d73",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10565,
+      "currentNames": 10567,
+      "remainingNames": 288,
+      "added": [
+        {
+          "id": "dm30-004",
+          "name": "戦極竜ヴァルキリアス・ムサシ"
+        },
+        {
+          "id": "dmrp21-7A",
+          "name": "バラギアラ-MAX"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2130,
+        "baseline": "4f1a0f9305a352bd88eda87d4ad1daac369a0d73",
+        "originalDefinitionsUnchanged": 10565,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10567,
+        "uniqueIds": 10567,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10565,
+        "existingImageReferenceRowsUnchanged": 13663,
+        "officialPrintsReviewed": 6,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2130": {
+          "name": "official-2130-final",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2130.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.32,
+          "log": "tmp/duema-target-10000/official-2130-final.log",
+          "passed": 0,
+          "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+        },
+        "focused-2130-final": {
+          "name": "focused-2130-final2",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "EncryptedSERVICE MUSASHI|SamuraiCATEGORY",
+            "tests/standard2130-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.803,
+          "log": "tmp/duema-target-10000/focused-2130-final2.log",
+          "passed": 4,
+          "logSha256": "96c98a92744ebc4b8e16a1320006abf8063084f9d132f8108d86175c9cad1d7b"
+        },
+        "related-2130": {
+          "name": "related-2130",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2130.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.77,
+          "log": "tmp/duema-target-10000/related-2130.log",
+          "passed": 115,
+          "logSha256": "99458d68ccd07ea2daa8bb5a44ccb0589ab620abfdf8247ce98346ab6c1c902c"
+        },
+        "check-2130": {
+          "name": "check-2130",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.973,
+          "log": "tmp/duema-target-10000/check-2130.log",
+          "passed": 0,
+          "logSha256": "f25398460f48aa7a6ef5aa9fb6a9632f5a78b7bb346bfd813bac62eb28ef52db"
+        },
+        "audit-2130": {
+          "name": "audit-2130",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.417,
+          "log": "tmp/duema-target-10000/audit-2130.log",
+          "passed": 0,
+          "logSha256": "65b10f317f52896ed4532066315a83319d6a7e0f6f846b373997117c949c30df"
+        },
+        "invariants-2130": {
+          "name": "invariants-2130",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2130"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.312,
+          "log": "tmp/duema-target-10000/invariants-2130.log",
+          "passed": 0,
+          "logSha256": "e3589c9813597bb2509679d3f463e2008ce83856cc580a4a51b69e70a51a4a8c"
+        },
+        "related-online-2130": {
+          "name": "related-online-2130",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.078,
+          "log": "tmp/duema-target-10000/related-online-2130.log",
+          "passed": 6,
+          "logSha256": "57b08d343828f291181c597bc1bb067f81f7d8f3f5606a2f8fb0e2a2a71c8951"
+        },
+        "additional:focused-2130-final": {
+          "name": "focused-2130-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2130-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.008,
+          "log": "tmp/duema-target-10000/focused-2130-final.log",
+          "logSha256": "f3c5c6a3cff1fd819a2c4a9cc558c12aa7bb5c9ff94cf78a63ba66289b9069f1",
+          "passed": 31
+        }
+      },
+      "totalTestsPassed": 156,
+      "manifest": "tools/support-phase-2130.json",
+      "supported": 10567,
+      "pending": 1282,
+      "engineVersion": "0.602.654",
+      "held": [],
+      "nextCandidates": [
+        "dmrp06-s10",
+        "dmsd14-001",
+        "dmrp14-s10"
+      ],
+      "verificationScope": "Two complete unique names, six official original/reprint images fully viewed. Musashi native exact Samurai-creature V evolution, upto2 nonEvolution Samurai hand deployment with current-turn SA and native end-destruction; zero/one/two choices, armor-samurai category, original physical bases and leave/reentry reset validated. Baraghiara MAX existing S-MAX native loss replacement/single survivor/Mach/T3; optional0..3 tapped ramp plus new scoped return-exact-actual-arrivals flag. Actual new spell/tamaseed mana or old mana may return; Ningyo replacement tograve returns0. Native battleWin<=6000 player lock next own start includes later actual6000SA, allows7000 and creature targets, independent of departed source. Both seats AES and two encrypted service cases for each card. Printed IDs/presets/schema1/protected old pending kept. No publication.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "official-2130",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2130.json"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.134,
+          "log": "tmp/duema-target-10000/official-2130.log",
+          "reason": "Initial absent-detailS7 prepare failed before writing pins or manifest; canonical7A retained to preserve existing catalogue IDs, then official verification passed. First31 focused had6 fixture issues: actual Zangeki gear reduces Samurai cost1 (paid5 rather than6); after single available deploy native Select auto-completes, no extra skip; Mach attack must use actual entered-this-turn source. Corrected fixtures and passed31 plus4 added encrypted Musashi/category checks. No unresolved implementation failure."
+        },
+        {
+          "name": "focused-2130",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2130-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.746,
+          "log": "tmp/duema-target-10000/focused-2130.log",
+          "reason": "Initial absent-detailS7 prepare failed before writing pins or manifest; canonical7A retained to preserve existing catalogue IDs, then official verification passed. First31 focused had6 fixture issues: actual Zangeki gear reduces Samurai cost1 (paid5 rather than6); after single available deploy native Select auto-completes, no extra skip; Mach attack must use actual entered-this-turn source. Corrected fixtures and passed31 plus4 added encrypted Musashi/category checks. No unresolved implementation failure."
+        }
+      ],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2129,
-    "nextPhase": 2130,
+    "lastVerifiedPhase": 2130,
+    "nextPhase": 2131,
     "workInProgress": null,
     "nextCandidates": [
-      "dm30-004",
-      "dmrp21-7A",
-      "dm13-034"
+      "dmrp06-s10",
+      "dmsd14-001",
+      "dmrp14-s10"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -637261,11 +637468,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2129,
-      "baseline": "664667a9b662852f0a530123ad5518752787efd0",
-      "supportedNames": 10565,
-      "artifact": "tools/target10000-registration-checkpoint-2129.json",
-      "checkedAt": "2026-11-29T22:13:34.036Z"
+      "phase": 2130,
+      "baseline": "4f1a0f9305a352bd88eda87d4ad1daac369a0d73",
+      "supportedNames": 10567,
+      "artifact": "tools/target10000-registration-checkpoint-2130.json",
+      "checkedAt": "2026-11-29T22:21:47.210Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -640384,8 +640591,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10565,
-      "remaining": 290,
+      "currentNames": 10567,
+      "remaining": 288,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -640393,16 +640600,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "664667a9b662852f0a530123ad5518752787efd0",
-      "lastVerifiedCommit": "664667a9b662852f0a530123ad5518752787efd0",
+      "lastVerifiedCodeCommit": "4f1a0f9305a352bd88eda87d4ad1daac369a0d73",
+      "lastVerifiedCommit": "4f1a0f9305a352bd88eda87d4ad1daac369a0d73",
       "nextCandidates": [
-        "dm30-004",
-        "dmrp21-7A",
-        "dm13-034"
+        "dmrp06-s10",
+        "dmsd14-001",
+        "dmrp14-s10"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2129,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2129.json"
+      "lastPhase": 2130,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2130.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -671466,6 +671673,53 @@
           }
         ],
         "completedManifest": "tools/support-phase-2129.json"
+      },
+      {
+        "phase": 2130,
+        "research": "tmp/duema-target-10000/research-dm30-004.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm30-004",
+          "dmrp21-7A"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm30-004",
+            "searchSha256": "0d84985cb18e2d72bd435f869162f92571ecd0b0002f8b87b17de91482ca463c",
+            "totalResults": 3,
+            "allSearchIds": [
+              "dm30-004",
+              "dm26ex1-038",
+              "dmc53-018"
+            ],
+            "exactPrints": [
+              "dm30-004",
+              "dm26ex1-038",
+              "dmc53-018"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          },
+          {
+            "id": "dmrp21-7A",
+            "searchSha256": "18be03b57c2049725cc7fbd610b08af76876b01477a60af4baad1f69b23262a1",
+            "totalResults": 3,
+            "allSearchIds": [
+              "dmrp21-S7",
+              "dmrp21-7A",
+              "dmrp21-9B"
+            ],
+            "exactPrints": [
+              "dmrp21-7A",
+              "dmrp21-S7",
+              "dmrp21-9B"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2130.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -671852,8 +672106,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10565,
-      "remaining": 290,
+      "currentNames": 10567,
+      "remaining": 288,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -671861,16 +672115,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "664667a9b662852f0a530123ad5518752787efd0",
-      "lastVerifiedCommit": "664667a9b662852f0a530123ad5518752787efd0",
+      "lastVerifiedCodeCommit": "4f1a0f9305a352bd88eda87d4ad1daac369a0d73",
+      "lastVerifiedCommit": "4f1a0f9305a352bd88eda87d4ad1daac369a0d73",
       "nextCandidates": [
-        "dm30-004",
-        "dmrp21-7A",
-        "dm13-034"
+        "dmrp06-s10",
+        "dmsd14-001",
+        "dmrp14-s10"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2129,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2129.json"
+      "lastPhase": 2130,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2130.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -723802,10 +724056,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2129,
+    "phase": 2130,
     "threshold": 10855,
-    "supportedNames": 10565,
-    "pendingNames": 1284,
+    "supportedNames": 10567,
+    "pendingNames": 1282,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -723814,7 +724068,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2129.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2130.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
