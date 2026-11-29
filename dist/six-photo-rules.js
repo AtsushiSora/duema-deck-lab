@@ -8558,6 +8558,8 @@ export function createSixPhotoRules(api){
  case'g34_Baron2027':{
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
+ case'g34_TeethWatch2038':(s.extLimits??=[]).push({kind:'g2038Teeth',player:t.p,source:t.source,turn:s.turn,expires:'end',who:s.active});break;
+ case'g34_TeethResolve2038':if(!api.spellIgnored(s,{type:'spell',cost:cost(card(t.source)),spellSource:t.source}))start(s,t,[{op:'Select',origin:'mana',to:'grave',n:1},{op:'ShieldGrave',optional:false}]);break;
  case'g34_DevotionRamp2037':start(s,t,[{op:'Offer',title:'現在のマナ枚数と同じ枚数をタップしてマナに置く？',defs:[{op:'Ramp',n:own.mana.length,tapped:true}]}]);break;
  case'g34_PhysicalAllMana2034':{const rows=[...cardMoveRows579(s,{...t,anyOwner:true,g2034NoChoice:true,zones:['battle']}).values()].map(r=>({player:r.p,uid:r.x.uid}));if(rows.length)api.moveBattleCardSweep(s,rows,t.controller??t.p,{g2033PhysicalMove:true,g2033To:'mana',g1805NotDestroyed:true});break;}
  case'g34_LotusSeal2034':{const host=sourceHost474(s,t);if(host&&!host.x.faceDown&&card(host.x.cardId).g2034Lotus)api.seal(s,host.p,[host.x.uid],3);break;}
@@ -13064,6 +13066,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const source=s.players[p].grave.find(y=>y.uid===ref.uid&&(y.zoneSerial||0)===ref.serial);
    if(source&&(card(source).g1745GraveDragon==='allMandatory'||victim.name!=='黒神龍グールジェネレイド'))send(s,p,source,card(source).g1745GraveDragon==='allMandatory'?'SelfGraveRevive644':'GraveSummonWatch766',{serial:ref.serial});
   }
+  if(to==='grave'&&destroy&&victim?.creature)for(const l of s.extLimits||[])if(l.kind==='g2038Teeth'&&l.turn===s.turn&&l.player===1-p)api.enqueue(s,l.player,{source:l.source,effect:'extended',task:task('g34_TeethResolve2038',p,l.source,{controller:l.player,g2027DelayedSpell:true})});
   if(victim){
    // Battle-result destruction is finalized before victory effects and Slayer (Q&A 42495–42496).
    if(to==='grave'&&destroy&&victim.creature&&

@@ -1,0 +1,163 @@
+{
+  "phase": 2038,
+  "checkedAt": "2026-11-29T04:21:49.487Z",
+  "baseline": "a81741e298654477183fa93b6935cf00259f988f",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10364,
+  "currentNames": 10366,
+  "remainingNames": 489,
+  "added": [
+    {
+      "id": "dm11-033",
+      "name": "崩壊と灼熱の牙"
+    },
+    {
+      "id": "dm19-s07",
+      "name": "爆竜凰ドラギリアス"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2038,
+    "baseline": "a81741e298654477183fa93b6935cf00259f988f",
+    "originalDefinitionsUnchanged": 10364,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10366,
+    "uniqueIds": 10366,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10364,
+    "existingImageReferenceRowsUnchanged": 13266,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2038": {
+      "name": "official-2038",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2038.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.251,
+      "log": "tmp/duema-target-10000/official-2038.log",
+      "passed": 0,
+      "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+    },
+    "focused-2038-final": {
+      "name": "focused-2038-final-service",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2038-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.609,
+      "log": "tmp/duema-target-10000/focused-2038-final-service.log",
+      "passed": 27,
+      "logSha256": "5970f5bbe3297c902623359eef8a3ff714c3738acb50891929cc2f205f8b2d3b"
+    },
+    "related-2038": {
+      "name": "related-2038",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2038.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.971,
+      "log": "tmp/duema-target-10000/related-2038.log",
+      "passed": 213,
+      "logSha256": "c49708c3954cc919ad7474afa3fa9f5f4166f603ac2c5988589eb6411a77076d"
+    },
+    "check-2038": {
+      "name": "check-2038",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.736,
+      "log": "tmp/duema-target-10000/check-2038.log",
+      "passed": 0,
+      "logSha256": "cf603a09c4d8556b1e1b852accdf8875bc6f2a31d8ffad70c12523544188ce76"
+    },
+    "audit-2038": {
+      "name": "audit-2038",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.749,
+      "log": "tmp/duema-target-10000/audit-2038.log",
+      "passed": 0,
+      "logSha256": "6077fdd64eb5df7298d595910be0c8f3f18e799bed4f04ab2a899191e9301fc0"
+    },
+    "invariants-2038": {
+      "name": "invariants-2038",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2038"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.068,
+      "log": "tmp/duema-target-10000/invariants-2038.log",
+      "passed": 0,
+      "logSha256": "9f673975c444c80e1f5b7e5e37eb61a47b4320d7f6bc6cc65d981dca0ec85acb"
+    },
+    "related-online-2038": {
+      "name": "related-online-2038",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.53,
+      "log": "tmp/duema-target-10000/related-online-2038.log",
+      "passed": 6,
+      "logSha256": "9971d70fefaf0d07efb92899e9a2724587c91a3fab4053fb7b91c1eec0e7f9e0"
+    }
+  },
+  "totalTestsPassed": 246,
+  "manifest": "tools/support-phase-2038.json",
+  "supported": 10366,
+  "pending": 1483,
+  "engineVersion": "0.602.562",
+  "held": [],
+  "nextCandidates": [
+    "dmrp14-km1",
+    "dmrp19-008",
+    "dmrp19-009",
+    "dmex18-051"
+  ],
+  "verificationScope": "Two complete cards; both sole official images/full text/basic/limits and no extra reprints verified. Teeth creates native whole-turn persistent spell effect; every genuine enemy creature destruction to grave generates separate controller-owned trigger with opponent-actor mandatory own mana then own shield grave choices. Counts simultaneous3 separately, stacks multiple spells, ignores own deaths, ordinary bounce, underlying evolution sources and actual ShamanBroccoli replacement-to-mana; source spell in grave and turn expiry preserved. Delayed source/chooser ownership explicit using established native delayed-spell controller context. Dragilias printedFire5/5000 TyrannoDrake evolution, continuous all-own exact-race factor2 including self; factors stack4 and apply after additions/debuffs. Grants W2 only live>=6000, external power remains on ignored recipient but granted W2 does not; ignored source loses aura, zero still dies. Native power multiplier hook reused; fast non-Drake return and existing calculated card metadata avoid extra reads for other creatures. Both seats, four complete paid encrypted schema1/manual-mana service paths, real evolution base and attack, explicit opponent choice ownership, JSON restore and physical UID invariants.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
+}
