@@ -8323,6 +8323,7 @@ export function createSixPhotoRules(api){
   else put(s,{...t,op:'g34_AuraReattach1353'});
   break;
  }
+ case'g34_EstolShield2065':if(own.shields.length<s.players[1-t.p].shields.length)start(s,t,[{op:'ShieldTop',n:1}]);break;
  case'g34_NonSummonShuffle1452':{const host=sourceHost474(s,t);if(host&&host.x.summonedTurn!==s.turn)move(s,[{player:host.p,uid:host.x.uid,to:'deckShuffle1365',controller:t.p}]);break;}
  case'g34_TopZoneLook1450':{
   if(!t.zone){
