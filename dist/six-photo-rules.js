@@ -11916,6 +11916,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   });
  },
  lossOptions(s,p,context=s.lossEvent){const out=s.players[p].mana.length>=8?active(s,p,'minogami').map(x=>opt(card(x).name+'：マナ8枚を山札の下に置く',{kind:'g34Mino',uid:x.uid},60,x.cardId)):[];
+  if(context?.g2069AbilityWin)for(const x of s.players[p].hand){const c=card(x);if(c.g2069Defense&&!api.handAbilityIgnored(s,x)&&!api.spellIgnored(s,c)&&api.canMoveZone(s,p,'hand'))out.push(opt(c.name+'を捨て、攻撃以外の勝利を置換',{kind:'defense2069',uid:x.uid},70,x.cardId));}
   if((context?.attackWin||context?.condition==='directAttack')&&s.players[p].deck.length>=10)
    for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g1983Lemon)out.push(opt(card(x).name+'：山札の上10枚を墓地に置き、この攻撃による勝利を防ぐ',{kind:'lemon1983',uid:x.uid},70,x.cardId));return out;
  },
