@@ -6649,6 +6649,15 @@ export function createSixPhotoRules(api){
    filter:t.min==='∞'?{exactCost:'∞'}:{min:t.min},
    title:'コストを支払わずに召喚する自分のクリーチャーを選ぶ'}]);
   break;
+ case'g34_Mitama2121':{
+  const count=s.g37Spells?.[t.p]?.turn===s.turn?s.g37Spells[t.p].n:0;
+  // The ongoing spell counts itself; resolving an uncast copied body does not.
+  const self=(s.extSpells||[]).some(f=>f.caster===t.p&&f.inst.uid===t.uid&&f.spell?.id===t.source)||
+   s.resolvingSpell?.player===t.p&&s.resolvingSpell.inst.uid===t.uid&&s.resolvingSpell.source===t.source;
+  start(s,t,[{op:'Select',owner:'opponent',origin:'battle',n:count+1-(self?1:0),
+   filter:{creature:true},g173Targets:true,g193Select:true,g190Freeze:'self',spell:true}]);
+  break;
+ }
  case'g34_OpponentMana2120':put(s,{...t,op:'g34_Select',p:1-t.p,controller:t.controller??t.p,
   origin:'mana',deploy:true,n:1,optional:true,filter:{creature:true,max:4}});break;
  case'g34_OpponentDeploy779':put(s,{...t,op:'g34_Select',p:1-t.p,controller:t.controller??t.p,
