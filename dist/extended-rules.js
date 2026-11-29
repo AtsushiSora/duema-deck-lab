@@ -64,7 +64,7 @@ import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.
 import {createChampionRules} from './champion-rules.js?v=0.722.6';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.19';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.232';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.234';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.30';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.227.0';
 import {createPhoenixRules} from './phoenix-rules.js?v=0.722.29';
@@ -81,7 +81,7 @@ import {createGirlsRules} from './girls-rules.js?v=0.104.1';
 import {createMaruruRules} from './maruru-rules.js?v=0.104.1';
 import {createGraveRules} from './grave-rules.js?v=0.104.1';
 import {createTravelRules} from './travel-rules.js?v=0.722.4';
-import {createKenjiRules} from './kenji-rules.js?v=0.722.7';
+import {createKenjiRules} from './kenji-rules.js?v=0.722.8';
 import {createLionelRules} from './lionel-rules.js?v=0.722.4';
 import {createSamuraiRules} from './samurai-rules.js?v=0.722.40';
 import {createGachiroboRules} from './gachirobo-rules.js?v=0.104.1';
@@ -398,7 +398,7 @@ export function createExtendedRules(api){
     if(!b.uids.length){
      delete s.extDiscardBatches[t.batchId];
      notifyDiscard848(s,b.p,b.g848Watchers,b.actual);
-     queueFirstDiscardUses1268(s,b.p,b.firstDiscardUse);
+     queueFirstDiscardUses1268(s,b.p,b.firstDiscardUse);queueFirstSmallSpell2066(s,b.p,b.firstSmallSpell2066);
      if(b.actual&&t.afterDiscard248)put(s,t.afterDiscard248);
      if(t.afterDiscard321)put(s,{...t.afterDiscard321,discarded:!!b.actual,
       ...(t.afterDiscard321.g1223PowerPerDiscard?{actualDiscards:b.actual}:{})});
@@ -424,7 +424,7 @@ export function createExtendedRules(api){
       afterDiscard(s,{...t,n:1,g848Grouped:true},x,true,group);
      }
      notifyDiscard848(s,t.p,watchers,all.length);
-     queueFirstDiscardUses1268(s,t.p,group.firstDiscardUse);
+     queueFirstDiscardUses1268(s,t.p,group.firstDiscardUse);queueFirstSmallSpell2066(s,t.p,group.firstSmallSpell2066);
      log(s,t.p,'discard',`手札${all.length}枚をすべて捨てる`,{cardId:t.source});break;
     }
     const candidates=t.random?[own.hand[Math.floor(random(s)*own.hand.length)]]:own.hand;
@@ -900,6 +900,18 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    }
   }
  }
+ function queueFirstSmallSpell2066(s,p,first){
+  if(!first)return;
+  for(const {uid,incarnation,source} of first.sources)enqueue(s,p,{uid,incarnation,source,effect:'extended',task:task('g34_Execute',p,source,{uid,incarnation,origin:'grave',max:5,spellOnly:true,g1616Refs:first.refs,title:'このターンはじめて捨てたコスト5以下の呪文を1つ唱える？'})});
+ }
+ function noteSmallSpellDiscard2066(s,p,x,group){
+  if(!faces(card(x)).some(c=>c.type==='spell'&&cost(c)<=5))return;
+  const ref={uid:x.uid,serial:x.zoneSerial||0},own=s.players[p];
+  if(own.g2066FirstSmallSpellTurn===s.turn){group?.firstSmallSpell2066?.refs.push(ref);return;}
+  own.g2066FirstSmallSpellTurn=s.turn;
+  const sources=creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2066FirstSmallSpell).map(y=>({uid:y.uid,incarnation:y.incarnation||0,source:y.cardId}));
+  const first={sources,refs:[ref]};if(group)group.firstSmallSpell2066=first;else queueFirstSmallSpell2066(s,p,first);
+ }
  function queueFirstDiscardUses1268(s,p,first){
   if(!first)return;
   for(const {uid,incarnation,source} of first.sources)
@@ -908,10 +920,11 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
  function discardCarol1700(s,p,x){
   if(card(x).g1700DiscardCarol&&!api.handAbilityIgnored(s,x))six.send(s,p,x,'IfOwn',{filter:{all:[{g568ManaColors:['水','火']},{g1485BattleName:{name:'世露詞駆 キャロル',absent:true}}]},defs:[{op:'GraveSummonWatch766',serial:x.zoneSerial||0}]});
  }
- function afterDiscard(s,t,x,discarded,group=s.extDiscardBatches?.[t.batchId],graveWatchers=group?.g1284Watchers){saga.discarded(s,t,x,discarded);environment.discarded(s,t,x,discarded);six.fifteen.discarded(s,t,x,discarded);
+ function afterDiscard(s,t,x,discarded,group=t.g2066DiscardGroup??s.extDiscardBatches?.[t.batchId],graveWatchers=group?.g1284Watchers){saga.discarded(s,t,x,discarded);environment.discarded(s,t,x,discarded);six.fifteen.discarded(s,t,x,discarded);
   travel.discarded(s,t,x,discarded);zard.discarded(s,t,x,discarded);magic.discarded(s,t,x,discarded);galaxy.discarded(s,t,x,discarded);gospel.discarded(s,t,x,discarded);photo160.discarded(s,t,x,discarded);
   const count=(t.discarded||0)+(discarded?1:0);if(t.batchId&&s.extDiscardBatches?.[t.batchId])s.extDiscardBatches[t.batchId].actual+=discarded?1:0;
   if(discarded){
+   noteSmallSpellDiscard2066(s,t.p,x,group);
    const discardTasks=card(x).g1864EnemyDiscardTasks;
    if(discardTasks&&(!card(x).g1897DiscardCreatureSpell||enemyDiscardEffect(s,t))&&!api.handAbilityIgnored(s,x)&&!t.selfDiscard&&(t.causedBy??t.controller??s.active)===1-t.p&&
     ['spell','creature','seed','gear','field','aura','duelist','artifact'].includes(card(t.source)?.type))
@@ -1093,14 +1106,14 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   entryWouldReplace753:(s,p,c)=>galaxy.entryWouldReplace(s,p,c,'mana',false),swapped753:magic.swapped,
   requested393C,requested393D,requested393J,requested393P,photo160,photo159,utilityLightControl,utilityTwinSupport,utilityRaid,utilityGraveKnights,utilityRomano,utilityNatureSupport,utilityGuard,utilityDragon,utilityTide,utilityTop,utilityControl,spellTax:(s,p,c)=>utilityControl.spellTax(s,p,c)+samurai.spellTax(s,p,c),utilityExpansion,utilityWater,utilityNature,utilityDark,saga,control,seed,cyber,firebird,combat,junior,history,revisions,continuation,original,environment,recommended,six,photo,golgy,viride,originAllowed:viride.originAllowed,everSaver:viride.everSaver,virideDiscount:viride.discount,
   replacementDiscard2065(s,p,uids,context){
-   const t={p,...context,n:1,replacement:true,g848Grouped:true},watchers=discardWatchers848(s,p),grave=graveDiscardWatch1284(s,p);let count=0;
+   const group={},t={p,...context,n:1,replacement:true,g848Grouped:true,g2066DiscardGroup:group},watchers=discardWatchers848(s,p),grave=graveDiscardWatch1284(s,p);let count=0;
    for(const uid of uids){const x=s.players[p].hand.find(x=>x.uid===uid);if(x){discardCard(s,t,x,grave);count++;}}
-   notifyDiscard848(s,p,watchers,count);
+   notifyDiscard848(s,p,watchers,count);queueFirstSmallSpell2066(s,p,group.firstSmallSpell2066);
   },
-  notifyHandDiscard848(s,p,x){notifyGraveDiscard1284(s,p,graveDiscardWatch1284(s,p).filter(r=>r.uid!==x?.uid));recordFirstDiscard1037(s,p);notifyDiscard848(s,p,discardWatchers848(s,p),1);if(x){discardCarol1700(s,p,x);discardByType1241(s,p,x);}},
+  notifyHandDiscard848(s,p,x){if(x&&s.players[p].grave.includes(x))noteSmallSpellDiscard2066(s,p,x);notifyGraveDiscard1284(s,p,graveDiscardWatch1284(s,p).filter(r=>r.uid!==x?.uid));recordFirstDiscard1037(s,p);notifyDiscard848(s,p,discardWatchers848(s,p),1);if(x){discardCarol1700(s,p,x);discardByType1241(s,p,x);}},
   drawDiscardOptions1944(s,p,source,x){const t={p,source,causedBy:p};return cardDiscardMode(s,t,x)==='optional'&&canUseCardDiscardReplacement(s,t,x)?cardDiscardReplacementOptions(s,t,x).options.map(({label,value,cardId})=>({label,value,cardId})):[];},
   abyss,abyssDiscount:abyss.discount,abyssPlayer:abyss.playerPermission,hasSB:(s,p,a)=>abyss.hasSB(s,p,a),beginSB:(s,p,a,w,escape)=>abyss.beginSB(s,p,a,w,escape),discardManaSource,forcedDiscard(s,p,uids,source,{allowTurnReplacement=false,replaceToMana=false,cardReplacement1944=undefined}={}){
-   const event={p,source,n:1,causedBy:p,g848Grouped:true},watchers=discardWatchers848(s,p);
+   const group={},event={p,source,n:1,causedBy:p,g848Grouped:true,g2066DiscardGroup:group},watchers=discardWatchers848(s,p);
    const graveWatchers=graveDiscardWatch1284(s,p);
    let actual=0;
    for(const uid of uids){
@@ -1110,7 +1123,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
     else if(allowTurnReplacement&&cardDiscardMode(s,event,x)==='mandatory'&&canUseCardDiscardReplacement(s,event,x))replaceDiscard(s,event,x);
     else{discardCard(s,event,x,graveWatchers);actual++;}
    }
-   notifyDiscard848(s,p,watchers,actual);
+   notifyDiscard848(s,p,watchers,actual);queueFirstSmallSpell2066(s,p,group.firstSmallSpell2066);
   },
   shieldPhoto,phoenix,bolshack,redzone,manaTap:(s,p)=>utilityExpansion.manaTap(s,p)||redzone.manaTap(s,p),extraAdded:(s,p,x)=>redzone.extraAdded(s,p,x),command:(s,p,x)=>redzone.command(s,p,x),pandora:(s,p,a)=>redzone.pandora(s,p,a),gsAllowed,
   mado,spellPermission:(s,p,c)=>c.type==='spell'&&c.g1977IgnoreCastProhibitions||mado.spellPermission(s,p,c)||c.type==='spell'&&colors(c).includes('光')&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g1947LightSpellFreedom),beforeSpell:(s,p,c,x)=>mado.beforeSpell(s,p,c,x),beforeEnd(s){six.lacrimaActive1224(s);mado.beforeEnd(s);six.revengeEnd795(s);},beforeUntap(s,p,preventMana){const limit=junior.takeUntapLimit(s,p);return !preventMana&&mado.beforeUntap(s,p,limit);},graveAdded(s,p,all,snapshot){photo160.graveAdded(s,p,all,snapshot);photo159.graveAdded(s,p,all,snapshot);saga.graveAdded(s,p,all);cyber.graveAdded(s,p,all);mado.graveAdded(s,p,all,snapshot);six.graveAdded(s,p,all);},block(s,p,x){samurai.block(s,p,x);utilityBlock.block(s,p,x);mado.block(s,p,x);six.block(s,p,x);phoenix.quadUntap1860(s,p,x);six.fifteen.block(s,p,x);},

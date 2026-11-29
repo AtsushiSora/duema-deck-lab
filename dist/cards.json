@@ -340653,18 +340653,205 @@
       "g2065ShieldDiscard": 2,
       "supportBatch": "phase-2065",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp13-s06",
+      "name": "「雷光の聖騎士」",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8500,
+      "race": "メタリカ/エンジェル・コマンド/チーム銀河",
+      "text": "ギャラクシールド [lw04]\n自分のターンのはじめに、このクリーチャーが表向きで自分のシールドゾーンにあれば、コストを支払ったものとして召喚する。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、裏向きにして新しいシールドとして持ち主のシールドゾーンに置く。\n自分のシールドがブレイクされる時、このクリーチャーがバトルゾーンまたは表向きで自分のシールドゾーンにあれば、シールドブレイクのかわりに自分の手札を１枚捨ててもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp13-s06",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g1412GalaxyShield": {
+        "cost": 4,
+        "civilizations": [
+          "光",
+          "水"
+        ]
+      },
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "shields"
+        }
+      ],
+      "g2065ShieldDiscard": 1,
+      "g2066ShieldFace": true,
+      "supportBatch": "phase-2066",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex02-072",
+      "name": "貝獣 パウアー",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 5000,
+      "race": "ムートピア",
+      "text": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーがバトルゾーンに出た時、あるいは、相手の呪文の効果またはクリーチャーの能力によってこのクリーチャーが自分の手札から捨てられた時、カードを４枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex02-072",
+      "limit": 4,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 4
+            }
+          ]
+        }
+      ],
+      "g1864EnemyDiscardTasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 4
+            }
+          ]
+        }
+      ],
+      "g1897DiscardCreatureSpell": true,
+      "supportBatch": "phase-2066",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp1-OR2",
+      "name": "首領竜 ゴルファンタジスタ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 25000,
+      "race": "ジャイアント・ドラゴン",
+      "text": "ワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nこのクリーチャーが出た時、次の自分のターンのはじめまで、自分はこのクリーチャーよりパワーが小さいクリーチャーに攻撃されない。\nこのクリーチャーがブロックされた時、このクリーチャーは相手のシールドを３つブレイクする。\nこのクリーチャーが離れる時、かわりにカードを４枚、自分のマナゾーンから墓地に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp1-OR2",
+      "limit": 4,
+      "breaker": "∞",
+      "worldBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "PowerAttack593",
+          "g1063SourcePower": true,
+          "playerOnly": true
+        }
+      ],
+      "g2066ManaGuard": 4,
+      "supportBatch": "phase-2066",
+      "supportKind": "effect",
+      "g559Blocked": [
+        {
+          "op": "Break497",
+          "n": 3,
+          "g747CreatureBreak": true,
+          "g830BlockBreaker": "dm23rp1-OR2"
+        }
+      ]
+    },
+    {
+      "id": "dmrp06-s05",
+      "name": "龍装艦 チェンジザ / 六奇怪の四 ～土を割る逆瀧～",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ドラゴンギルド/ムートピア",
+      "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、カードを２枚引き、その後、自分の手札を１枚捨てる。\n各ターン、コスト５以下の呪文を自分の手札からはじめて捨てた時、その呪文をコストを支払わずに唱えてもよい。\n【呪文面】\n次の自分のターンのはじめまで、相手は各ターン１度しか、クリーチャーで攻撃もブロックもできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp06-s05",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 2
+        },
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Draw",
+          "n": 2
+        },
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 1
+        }
+      ],
+      "g2066FirstSmallSpell": true,
+      "spellFace": {
+        "name": "六奇怪の四 ～土を割る逆瀧～",
+        "type": "spell",
+        "cost": 4,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "",
+        "effect": "madoCombat"
+      },
+      "supportBatch": "phase-2066",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2065,
-    "checkedAt": "2026-11-29T08:36:19.755Z",
-    "baseCount": 10414,
-    "newEffectCards": 2,
+    "phase": 2066,
+    "checkedAt": "2026-11-29T08:46:46.674Z",
+    "baseCount": 10416,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10416,
+    "totalCount": 10420,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35169/"
+      "https://dm.takaratomy.co.jp/rule/qa/47460/",
+      "https://dm.takaratomy.co.jp/rule/qa/43243/",
+      "https://dm.takaratomy.co.jp/rule/qa/41645/",
+      "https://dm.takaratomy.co.jp/rule/qa/41144/",
+      "https://dm.takaratomy.co.jp/rule/qa/41145/",
+      "https://dm.takaratomy.co.jp/rule/qa/41146/",
+      "https://dm.takaratomy.co.jp/rule/qa/41147/",
+      "https://dm.takaratomy.co.jp/rule/qa/41148/",
+      "https://dm.takaratomy.co.jp/rule/qa/40538/",
+      "https://dm.takaratomy.co.jp/rule/qa/33415/",
+      "https://dm.takaratomy.co.jp/rule/qa/47460/",
+      "https://dm.takaratomy.co.jp/rule/qa/44108/",
+      "https://dm.takaratomy.co.jp/rule/qa/43084/",
+      "https://dm.takaratomy.co.jp/rule/qa/43081/",
+      "https://dm.takaratomy.co.jp/rule/qa/41144/",
+      "https://dm.takaratomy.co.jp/rule/qa/40028/",
+      "https://dm.takaratomy.co.jp/rule/qa/31743/",
+      "https://dm.takaratomy.co.jp/rule/qa/40029/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -374271,6 +374458,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36399/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2065,
+        "checkedAt": "2026-11-29T08:36:19.755Z",
+        "baseCount": 10414,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10416,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35169/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

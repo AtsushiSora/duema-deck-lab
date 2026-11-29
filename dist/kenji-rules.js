@@ -26,7 +26,7 @@ export function createKenjiRules(api){
   const xs=oniCards(s,p,[...reserved,...selected]);
   choice(s,task('g25_Oni',p,card(s.players[p].battle.find(x=>x.uid===uid)).id,{uid,mode,selected}),'鬼S-MAX：かわりに破壊する表向きのカード（'+selected.length+'/3）',[...xs.map(({x,top})=>opt(card(x).name+(x!==top?'（'+card(top).name+'の下）':''),x.uid,50-cost(card(x))-(x===top?15:0),x.cardId)),opt('選び直す',null,-100)]);
  }
- function fushiPayable(s,p,c,b){const own=s.players[p],raw=card(b);if(!api.canLeave(s,p,b,{destroy:false})||b.exLifeShieldUid&&own.shields.some(x=>x.uid===b.exLifeShieldUid)||raw.gNeo&&b.under?.length)return api.canPay(s,p,c);const kept=raw.starEvolution&&b.under?.length?[b.under[0]]:[],virtual={...s,players:s.players.map((own,i)=>i===p?{...own,battle:own.battle.flatMap(x=>x.uid===b.uid?kept:[x])}:own)};return api.canPay(virtual,p,c);}
+ function fushiPayable(s,p,c,b){return api.canPay(s,p,c);}
  const fushiPayment402=(c,n)=>({cost:n,...(c.g402FushiColors?{civilizations:c.g402FushiColors}:{})});
  function assignable(s,p,ids,bases){if(!ids.length)return true;const x=s.players[p].mana.find(x=>x.uid===ids[0]);if(!x)return assignable(s,p,ids.slice(1),bases);const c=card(x);return !c.evolution?assignable(s,p,ids.slice(1),bases):api.evolutionBases(s,p,c).some(b=>bases.includes(b.uid)&&assignable(s,p,ids.slice(1),bases.filter(uid=>uid!==b.uid)));}
  function run(s,t){if(!t.op.startsWith('g25_'))return false;const own=s.players[t.p];switch(t.op){
@@ -74,7 +74,7 @@ export function createKenjiRules(api){
   if(!api.kedoActive(s))for(const x of own.grave.filter(x=>card(x).fushigibirth))if(api.canCast(s,p,card(x),'grave')&&api.canEnter(s,p,card(x),{origin:'grave',execution:true,ignoreMovement:true}))for(const b of creatures(s,p)){const n=Math.max(card(x).fushiMin??2,card(x).fushigibirth-cost(card(b))),pay={...card(x),...fushiPayment402(card(x),n),printedCost:card(x).cost,summonOrigin:'grave'};if(fushiPayable(s,p,pay,b))out.push({kind:'play',alternative:'fushigibirth',origin:'grave',uid:x.uid,cardId:x.cardId,fushiBase:b.uid,cost:api.summonCost(s,p,pay),label:card(b).name+'をタップしてマナへ置き、'+card(x).name+'をフシギバースで召喚'+(!api.canMoveZone(s,p,'grave')?'（コストは支払い、墓地に残ります）':'')});}
   return out;
  },
- beginAlternative(s,p,a){const b=s.players[p].battle.find(x=>x.uid===a.fushiBase),x=s.players[p].grave.find(x=>x.uid===a.uid);if(!b||!x||api.kedoActive(s))return;const payment=Math.max(card(x).fushiMin??2,card(x).fushigibirth-cost(card(b)));put(s,task('g25_FushiAfter',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0,payment}));api.tap(s,p,b);move(s,[{player:p,uid:b.uid,to:'mana',tapped:true,destroy:false}]);},
+ beginAlternative(s,p,a){const b=s.players[p].battle.find(x=>x.uid===a.fushiBase),x=s.players[p].grave.find(x=>x.uid===a.uid);if(!b||!x||api.kedoActive(s))return;const payment=Math.max(card(x).fushiMin??2,card(x).fushigibirth-cost(card(b)));cast(s,p,x.uid,false,null,0,{...fushiPayment402(card(x),payment),g2066FushiBase:{uid:b.uid,incarnation:b.incarnation||0}},'grave','フシギバース');},
  played(s,p,c,x,origin,permit){if(origin==='mana'&&permit?.startsWith('g25:'))(s.g25ManaUsed??={})[permit.slice(4)]=s.turn;},
  };
 }
