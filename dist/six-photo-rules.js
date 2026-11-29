@@ -162,10 +162,12 @@ export function createSixPhotoRules(api){
  function namedLock1643(s,p,names){return (s.extLimits||[]).some(l=>l.kind==='g1643NamedCreatureLock'&&l.player===p&&l.names.some(n=>names.includes(n))&&!api.spellIgnored(s,{type:'spell',spellSource:l.spellSource,cost:l.spellCost}));}
  function nextOpponentStay1643(s,p){return (s.extLimits||[]).some(l=>l.kind==='g1643NextOpponentStay'&&l.player===p&&s.active===l.who&&s.players[l.who].turns>l.afterTurns&&!api.spellIgnored(s,{type:'spell',spellSource:l.spellSource,cost:l.spellCost}));}
  function sourceHost474(s,t){if(!t)return null;for(const p of[0,1]){const x=s.players[p].battle.find(y=>api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0)));if(x)return{p,x};}return null;}
+ function kinHost2055(s,p,ref){return s.players[p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation&&!x.sealed&&!x.faceDown&&api.isCreature(s,x));}
+ function kinMana2055(s,p,ref){const host=kinHost2055(s,p,ref);return host?s.players[p].mana.filter(y=>matches(s,p,y,{creature:true,evolution:true,color:'自然',race:'侵略者'})&&manaEvolution1701(s,p,host,y,Infinity)):[];}
  function manaEvolution1701(s,p,host,y,max,origin='mana'){
   if(!host||!s.players[p].battle.includes(host)||host.sealed||host.faceDown||!api.isCreature(s,host)||y.faceDown||!api.canMoveZone(s,p,origin))return false;
   const c=api.zoneCard(s,p,y,origin);
-  if(c.type!=='creature'||cost(c)>max||c.manaEvolution||c.graveEvolution||c.ultraEvolution||!api.canEnter(s,p,c,{origin,execution:false}))return false;
+  if(c.type!=='creature'||cost(c)>(max==='∞'?Infinity:max)||c.manaEvolution||c.graveEvolution||c.ultraEvolution||!api.canEnter(s,p,c,{origin,execution:false}))return false;
   const multi=c.g31Evolution;
   // The effect specifies this one creature as the entire base. GV/V and
   // grave/deck evolution cannot add different creatures to that base.
@@ -6904,6 +6906,18 @@ export function createSixPhotoRules(api){
   ]);
   break;
  }
+ case'g34_KinBase2055':{
+  const refs=t.refs??creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown).map(x=>({uid:x.uid,incarnation:x.incarnation||0}));
+  const rows=refs.flatMap(ref=>{const host=kinHost2055(s,t.p,ref);return host&&kinMana2055(s,t.p,ref).length?[opt(card(host).name,ref,10,host.cardId)]:[];});
+  if(rows.length)choice(s,{...t,refs},'マナから進化させる自分のクリーチャーを選ぶ（任意）',[...rows,skip()]);
+  break;
+ }
+ case'g34_KinMana2055':{
+  const rows=kinMana2055(s,t.p,t.baseRef);
+  if(rows.length)choice(s,t,'このクリーチャーの上に置く自然の侵略者の進化クリーチャーを選ぶ',[...rows.map(y=>opt(card(y).name,{uid:y.uid,serial:y.zoneSerial||0},cost(card(y)),y.cardId)),skip()]);
+  else put(s,{...t,op:'g34_KinBase2055',refs:t.refs.filter(ref=>ref.uid!==t.baseRef.uid)});
+  break;
+ }
  case'g34_CyberReveal2054':{
   const filter={creature:true,nonEvolution:true,race:'サイバー・コマンド'};
   const ids=look(s,{...t,n:own.deck.length,public:true,g1603UntilFilter:filter});
@@ -9235,6 +9249,12 @@ export function createSixPhotoRules(api){
  case'g34_GraveDeckEnd837':{
   const [row]=t.rows;
   if(v==='deckTop'||v==='deck')zoneMove(s,row.p,'grave',row.uid,v,{...t,g183Return:true});
+  break;
+ }
+ case'g34_KinBase2055':if(v&&t.refs.some(ref=>ref.uid===v.uid&&ref.incarnation===v.incarnation)&&kinMana2055(s,t.p,v).length)put(s,{...t,op:'g34_KinMana2055',baseRef:v});break;
+ case'g34_KinMana2055':{
+  put(s,{...t,op:'g34_KinBase2055',refs:t.refs.filter(ref=>ref.uid!==t.baseRef.uid)});
+  if(v&&kinMana2055(s,t.p,t.baseRef).some(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial))put(s,{...t,op:'g34_Put',origin:'mana',target:v.uid,g1897Host:t.baseRef,g1897OnSourceMax:'∞',tapped:true,execution:false});
   break;
  }
  case'g34_GraveBottom589':if(v===0||v===1)put(s,{...t,choosePlayer:false,self:v===t.p});break;
