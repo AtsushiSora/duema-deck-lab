@@ -7464,11 +7464,12 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_JTornado1975':{
-  const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&!(x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0)));
-  if(rows.length)choice(s,t,'Jトルネードで戻すジョーカーズを選ぶ',[...rows.map(x=>opt(card(x).name,x.uid,cost(effective(x,s)),x.cardId)),skip()]);
+  const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&!(x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0))&&(!t.g2026Four||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))));
+  if(rows.length)choice(s,t,'Jトルネードで戻すジョーカーズを選ぶ'+(t.g2026Four?'（'+((t.g2026Done||0)+1)+'/4）':''),[...rows.map(x=>opt(card(x).name,x.uid,cost(effective(x,s)),x.cardId)),...(!t.g2026Four||!t.g2026Done?[skip()]:[])]);
   break;
  }
  case'g34_JTornadoFinish1975':
+  if(t.g2026Four){const done=(t.g2026Done||0)+1;if(done===4)start(s,t,[{op:'Custom',name:'extraTurn'}]);else put(s,{...t,op:'g34_JTornado1975',g2026Done:done});break;}
   if(t.untap){const host=sourceHost474(s,t);if(host&&!host.x.sealed)api.untap(s,t.p,host.x);}
   else if(t.entries?.length)put(s,{...t,op:'g34_ReturnEntry1975',optional:false});
   break;
@@ -8526,6 +8527,27 @@ export function createSixPhotoRules(api){
   if(!r||s.players.some(own=>own.battle.some(x=>api.allLayers(x).some(z=>t.refs.includes(key(z))))))break;
   if(r.multicolor)(s.extLimits??=[]).push({kind:'g2025NamedEntryLock',player:1-t.p,names:r.names,expires:'start',who:t.p});
   break;
+ }
+ case'g34_ToppaOffer2026':{
+  const host=sourceHost474(s,t),fighter=sourceHost474(s,t.fighter);
+  if(host&&fighter&&host.p===t.p&&fighter.p===t.p)start(s,t,[{op:'SelfSacrifice407',defs:[{op:'ToppaWin2026',fighter:t.fighter,battleToken:t.battleToken}]}]);
+  break;
+ }
+ case'g34_ToppaWin2026':{
+  const host=sourceHost474(s,t.fighter),frame=[s.battleResolution,...(s.battleStack||[])].find(r=>r?.g1237Compare?.token===t.battleToken)?.g1237Compare;
+  if(host&&frame){api.untap(s,host.p,host.x);(frame.g2026Wins??=[]).push(t.fighter);}
+  break;
+ }
+ case'g34_Shumock2026':if(!s.g31ExtraTurn)start(s,t,[{op:'JTornado1975',g2026Four:true,g2026Done:0}]);break;
+ case'g34_NineEdge2026':{
+  const ids=look(s,{...t,n:own.deck.length}),dragons=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'ドラゴン')).map(x=>({uid:x.uid,incarnation:x.incarnation||0}));
+  put(s,{...t,...deckPeek841(own,ids),op:'g34_NineEdgeLoop2026',g2026Ids:ids,g2026Dragons:dragons,g2026Index:0});break;
+ }
+ case'g34_NineEdgeLoop2026':{
+  const i=t.g2026Index,ref=t.g2026Dragons[i];
+  if(!ref){start(s,t,[{op:'LookRest530',ids:t.g2026Ids,rest:'shuffle'}]);break;}
+  const next={op:'NineEdgeLoop2026',g2026Index:i+1,g2026Ids:t.g2026Ids,g2026Dragons:t.g2026Dragons};
+  start(s,{...t,...ref},[{op:'Select',origin:'deck',n:1,deploy:true,optional:true,...deckPeek841(own,t.g2026Ids),g530Ids:t.g2026Ids,g1640CrossToSource:true,filter:{g228Face:{type:'gear',max:3},nonEvolution:true},after:[next]}]);break;
  }
  case'g34_PoliceLock2024':(s.extLimits??=[]).push({kind:'summon',player:1-t.p,max:2,startsPlayer:1-t.p,active:false,expires:'end',who:1-t.p});break;
  case'g34_ChaosWatch2023':
@@ -10878,7 +10900,7 @@ export function createSixPhotoRules(api){
  case'g34_RevealPair1996':if(v&&s.players[v.p]?.shields.some(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial))put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_JTornado1975':{
   if(v===null)break;
-  const x=creatures(s,t.p).find(x=>x.uid===v&&!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&!(x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0)));
+  const x=creatures(s,t.p).find(x=>x.uid===v&&!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&!(x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0))&&(!t.g2026Four||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))));
   if(!x)break;
   const entries=t.borrow?returnedEntry1975(s,t.p,x):[];
   api.move(s,[{player:t.p,uid:x.uid,to:'hand',toOwnerHand:true,controller:t.p}],{kind:'g1975Tornado',task:{...t,op:'g34_JTornadoFinish1975',entries}});
