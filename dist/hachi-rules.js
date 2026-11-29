@@ -5,18 +5,18 @@ export function createHachiRules(api){
  const on=(s,p,x,op,more={})=>enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task(op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
  const live=(s,t)=>s.players[t.p].battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0)&&!x.sealed);
  function chooseDiscard1240(s,t){
-  const selected=t.selected||[],count=t.count||1;
+  const selected=t.selected||[],count=t.count||1;const spell=card(t.source).type==='spell';
   const selectedPayable=t.variable&&api.canPay(s,t.p,{...card(t.source),summonOrigin:t.origin,executionUid:t.uid,g1240DiscardPaid:selected.length*t.amount});
-  const cards=s.players[t.p].hand.filter(y=>y.uid!==t.uid&&!selected.includes(y.uid));
-  choice(s,t,card(t.source).name+'：手札を'+count+(t.variable?'枚まで':'枚')+'捨てて召喚コストを軽減する？'+(selected.length?'（'+selected.length+'枚選択済み）':''),[
+  const cards=s.players[t.p].hand.filter(y=>y.uid!==t.uid&&!selected.includes(y.uid)).filter(y=>!card(t.source).g2048Mgg||api.canPay(s,t.p,{...card(t.source),summonOrigin:t.origin,executionUid:t.uid,g1240DiscardPaid:2*((s.g1235Discards?.[t.p]?.turn===s.turn?s.g1235Discards[t.p].n:0)+Number(!card(y).carolReturns||!api.carolReturns(s,t.p,y)||api.handAbilityIgnored(s,y)))}));
+  choice(s,t,card(t.source).name+'：手札を'+count+(t.variable?'枚まで':'枚')+(spell?'捨てて唱えるコストを軽減する？':'捨てて召喚コストを軽減する？')+(selected.length?'（'+selected.length+'枚選択済み）':''),[
    ...cards.map(y=>opt(card(y).name,y.uid,15-cost(card(y))*.1,y.cardId)),
-   ...(t.variable?selectedPayable?[opt(selected.length+'枚で召喚する',null,14)]:[]:t.full?[opt('捨てずに召喚する',null,14)]:[]),opt('召喚を取りやめる',false,-100)
+   ...(t.variable?selectedPayable?[opt(selected.length+'枚で召喚する',null,14)]:[]:t.full?[opt(spell?'捨てずに唱える':'捨てずに召喚する',null,14)]:[]),opt(spell?'唱えるのを取りやめる':'召喚を取りやめる',false,-100)
   ]);
  }
  function run(s,t){if(!t.op.startsWith('g11_'))return false;const own=s.players[t.p];switch(t.op){
  case'g11_ResumeDiscard1240':{
   const x=own[t.origin].find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
-  if(x)api.cast(s,t.p,...t.args,t.paid);
+  if(x){const paid=card(t.source).g2048Mgg&&t.paid?2*(s.g1235Discards?.[t.p]?.turn===s.turn?s.g1235Discards[t.p].n:0):t.paid;api.cast(s,t.p,...t.args,paid);}
   break;
  }
  case'g11_Judge':api.singleJudge(s,t.p,t.source,t.uid,task('g11_Search',t.p,t.source));break;
