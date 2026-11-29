@@ -344506,19 +344506,107 @@
       "g2102MillRaceStay": "アウトレイジ",
       "supportBatch": "phase-2102",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-OR1",
+      "name": "光喜の夜 エルボロム",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6500,
+      "race": "デーモン・コマンド/超化獣",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\n各ターン、はじめて自分の超化獣が出た時、相手のクリーチャーを１体選び、タップする。次の相手のターンのはじめに、そのクリーチャーはアンタップしない。\nハイパー化：自分の他のクリーチャーを１体タップする。\n【ハイパーモード】\nブロッカーブロッカー\nW・ブレイカー\n各ターン、はじめて自分の超化獣が出た時、相手のクリーチャーを１体選び、タップする。次の相手のターンのはじめに、そのクリーチャーはアンタップしない。\nハイパー化：自分の他のクリーチャーを１体タップする。\nT・ブレイカー\nこのクリーチャーがプレイヤーを攻撃する時、自分の山札の上から３枚を見る。その中から、コストの合計が８以下になるよう、好きな枚数の超化獣を出す。残りを手札に加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-OR1",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g314OtherEntry": {
+        "who": "self",
+        "g1324IncludeSelf": true,
+        "g2103FirstHyper": true,
+        "filter": {
+          "race": "超化獣"
+        },
+        "defs": [
+          {
+            "op": "Target",
+            "tap": true,
+            "lock": true,
+            "g210TapLock": true
+          }
+        ]
+      },
+      "hyperTap": true,
+      "hyper": {
+        "power": 12500,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Elborom2103",
+            "g764PlayerAttack": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2103",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24bd6-004",
+      "name": "鬼面のコード デトロイト・テクノ / 「水晶よ、大地より我が配下を創れ！」",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "アンノウン・セレス",
+      "text": "W・ブレイカー\nこのクリーチャーは、出たターン、相手プレイヤーを攻撃できる。\nスマッシュ・バースト（このクリーチャーが攻撃する時、このカードの呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい）\n【呪文面】\nS・トリガー S・トリガー\n自分の山札をシャッフルし、その後、上から１枚目を表向きにする。それがアンノウン・クリーチャーまたはゼニス・クリーチャーならコストを支払わずに召喚してもよい。それ以外なら、裏向きにしてマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd6-004",
+      "limit": 4,
+      "breaker": 2,
+      "entryPlayerAttack": true,
+      "smashBurst": true,
+      "spellFace": {
+        "type": "spell",
+        "name": "「水晶よ、大地より我が配下を創れ！」",
+        "civ": "ゼロ",
+        "civilizations": [],
+        "manaValue": 1,
+        "cost": 8,
+        "power": 0,
+        "race": "",
+        "text": "S・トリガー S・トリガー\n自分の山札をシャッフルし、その後、上から１枚目を表向きにする。それがアンノウン・クリーチャーまたはゼニス・クリーチャーならコストを支払わずに召喚してもよい。それ以外なら、裏向きにしてマナゾーンに置く。",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Shuffle405"
+          },
+          {
+            "op": "Detroit2103"
+          }
+        ]
+      },
+      "supportBatch": "phase-2103",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2102,
-    "checkedAt": "2026-11-29T18:35:09.354Z",
-    "baseCount": 10507,
-    "newEffectCards": 3,
+    "phase": 2103,
+    "checkedAt": "2026-11-29T18:44:28.565Z",
+    "baseCount": 10510,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10510,
+    "totalCount": 10512,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39036/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36962/"
+      "https://dm.takaratomy.co.jp/rule/qa/49402/",
+      "https://dm.takaratomy.co.jp/rule/qa/49214/",
+      "https://dm.takaratomy.co.jp/rule/qa/39383/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -378728,6 +378816,22 @@
         "totalCount": 10507,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2102,
+        "checkedAt": "2026-11-29T18:35:09.354Z",
+        "baseCount": 10507,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10510,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39036/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36962/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

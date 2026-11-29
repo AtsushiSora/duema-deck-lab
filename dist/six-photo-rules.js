@@ -7580,6 +7580,24 @@ export function createSixPhotoRules(api){
   api.log(s,t.p,'entryLimit',card(t.source).name+'で次のターン、相手が出せるクリーチャーは1体まで',{cardId:t.source});
   break;
  // These continuations count committed creature destructions, after replacements.
+ case'g34_Elborom2103':{
+  const ids=look(s,{...t,n:3}),refs=own.deck.filter(x=>ids.includes(x.uid)).map(x=>({uid:x.uid,serial:x.zoneSerial||0}));
+  start(s,t,[{op:'Select',origin:'deck',n:'all',optional:true,deploy:true,g530Ids:ids,
+   g550CostBudget:8,g1991FutureEvolution:true,filter:{creature:true,race:'超化獣'},
+   after:[{op:'ElboromRest2103',refs}]}]);break;
+ }
+ case'g34_ElboromRest2103':
+  for(const ref of t.refs){if(own.deck.some(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial))zoneMove(s,t.p,'deck',ref.uid,'hand',t);release(s,t.p,ref.uid);}
+  api.deckCheck(s,t.p);break;
+ case'g34_Detroit2103':{
+  if(api.deckLocked(s,t.p))break;
+  const ids=look(s,{...t,n:1,public:true,g1826PublicReveal:true}),x=own.deck.find(x=>ids.includes(x.uid));
+  for(const uid of ids)release(s,t.p,uid);
+  if(x){const ref={uid:x.uid,serial:x.zoneSerial||0},hit=faces(api.zoneCard(s,t.p,x,'deck')).some(c=>c.type==='creature'&&(race(c,'アンノウン')||race(c,'ゼニス')));
+   start(s,t,[hit?{op:'Execute',origin:'deck',creatureOnly:true,optional:true,g1616Refs:[ref],filter:{creature:true,raceAny:['アンノウン','ゼニス']}}:
+    {op:'Select',origin:'deck',to:'mana',n:1,faceDown:true,g530Ids:[x.uid]}]);
+  }api.deckCheck(s,t.p);break;
+ }
  case'g34_MitsuiBounce2100':{
   const n=own.grave.filter(x=>!x.faceDown&&faces(card(x)).some(c=>c.type==='spell')).length>=4?4:2;
   start(s,t,[{op:'Select',owner:'opponent',origin:'battle',to:'hand',toOwnerHand:true,n,optional:true,
@@ -12767,6 +12785,12 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
+  // Count the first actual Hyper Creature even before an observer enters or is unmuted.
+  if(creature&&!y.sealed&&!y.faceDown&&race(effective(y,s),'超化獣')){
+   const own=s.players[p];if(own.g2103HyperEntries?.turn!==s.turn)own.g2103HyperEntries={turn:s.turn,n:0};
+   own.g2103HyperEntries.n++;
+  }
+
   if(creature&&!y.sealed&&!y.faceDown){
    const data=effective(y,s,true),ev={p,uid:y.uid,incarnation:y.incarnation||0,names:decoNames2041(data),darkHunter:colors(data).includes('闇')&&race(data,'ハンター'),execution:options.execution===true,selfMuted:!!options.selfMuted,allMuted:!!options.allEntryMuted};
    for(const watcher of creatures(s,p))entryWatch2047(s,p,watcher,ev);
@@ -12948,6 +12972,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(watch.g2023Verbena&&(s.active!==p||options.paidMana))continue;
    if(watch.g1635FirstEvolution){const first=s.g1635EvolutionEntries?.[p];if(first?.turn!==s.turn||first.uid!==y.uid||first.incarnation!==(y.incarnation||0))continue;}
    if(watch.g1175OutsideHand&&(!options.origin||options.origin==='hand'))continue;
+   if(watch.g2103FirstHyper&&(s.players[p].g2103HyperEntries?.turn!==s.turn||s.players[p].g2103HyperEntries.n!==1||options.ignoreEntry||options.allEntryMuted))continue;
    if(watch.g2091FirstOther){const ordinal=options.g1962EntryOrdinal??s.players[p].enteredThisTurn;
     const self=x.g1096CountedEntryTurn===s.turn&&(x.g2091EntryOrdinal??0)<=ordinal?1:0;
     if(ordinal-self!==1)continue;
