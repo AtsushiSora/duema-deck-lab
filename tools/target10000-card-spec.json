@@ -85919,5 +85919,507 @@
         }
       ]
     }
+  },
+  "dmrp16-005": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "未謎の鎖 ブリタネッコ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーがバトルゾーンに出た時、自分のクリーチャーを１体マナゾーンに置いてもよい。そうしたら、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。\nアバレチェーン：自分のクリーチャーが攻撃する時、それがこのターン最初の攻撃なら、自分の山札の上から１枚目をマナゾーンに置く。その後、カードを１枚、自分のマナゾーンから手札に戻してもよい。",
+        "race": "ビーストフォーク/暴拳王国",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true,
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "toOwnerMana": true
+            }
+          ]
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "g2109FirstOverall": true,
+        "defs": [
+          {
+            "op": "Ramp",
+            "n": 1
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "to": "hand",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      }
+    }
+  },
+  "dmr15-005": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "連鎖類転生目 ブロントヴェノム",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\nこのクリーチャーまたは自分の他の自然のドラゴンが破壊された時、そのクリーチャーよりコストが小さいクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\nこのクリーチャーが、このクリーチャーよりパワーの大きいクリーチャーとのバトルに負けた時、相手クリーチャーを持ち主のマナゾーンに置く。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g968LossToLarger": true,
+      "g303DeathWatch": {
+        "self": true,
+        "race": "ドラゴン",
+        "colorsAny": [
+          "自然"
+        ],
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true
+            },
+            "g1634VictimCost": true
+          }
+        ],
+        "g2112SelfAlways": true
+      }
+    }
+  },
+  "dmex16-051": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "未来の法皇 ミラダンテSF",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "革命チェンジ：光または水のコスト５以上のドラゴン（自分の光または水のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nT・ブレイカー\nファイナル革命：このクリーチャーが「革命チェンジ」によって出た時、そのターン中に他の「ファイナル革命」をまだ使っていなければ、カードを１枚引いてもよい。そうしたら、光か水のコスト６以下の呪文を、自分の手札からコストを支払わずに唱えてもよい。",
+        "race": "エンジェル・コマンド・ドラゴン/革命軍/ドレミ団",
+        "powerText": "12500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "race": "ドラゴン",
+        "colors": [
+          "光",
+          "水"
+        ],
+        "min": 5,
+        "g486Current": true
+      },
+      "breaker": 3,
+      "finalRev": "sf2112"
+    }
+  },
+  "dm22rp1-TR2": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "未来の法皇 ミラダンテSF",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "革命チェンジ：光または水のコスト５以上のドラゴン（自分の光または水のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nT・ブレイカー\nファイナル革命：このクリーチャーが「革命チェンジ」によって出た時、そのターン中に他の「ファイナル革命」をまだ使っていなければ、カードを１枚引いてもよい。そうしたら、光か水のコスト６以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+        "race": "エンジェル・コマンド・ドラゴン/革命軍/ドレミ団",
+        "powerText": "12500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "race": "ドラゴン",
+        "colors": [
+          "光",
+          "水"
+        ],
+        "min": 5,
+        "g486Current": true
+      },
+      "breaker": 3,
+      "finalRev": "sf2112"
+    }
+  },
+  "dmc34-004": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "翔竜提督ザークピッチ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+        "race": "アーマード・ドラゴン/ファイアー・バード",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "g1660PublicReveal": true,
+          "g2112Zaak": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "allMatches": true,
+              "filter": {
+                "raceAny": [
+                  "アーマード・ドラゴン",
+                  "ファイアー・バード"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "discardDeploy": true
+    }
+  },
+  "dmc45-023": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "翔竜提督ザークピッチ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+        "race": "アーマード・ドラゴン/ファイアー・バード",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "g1660PublicReveal": true,
+          "g2112Zaak": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "allMatches": true,
+              "filter": {
+                "raceAny": [
+                  "アーマード・ドラゴン",
+                  "ファイアー・バード"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "discardDeploy": true
+    }
+  },
+  "dmc62-011": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "翔竜提督ザークピッチ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+        "race": "アーマード・ドラゴン/ファイアー・バード",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "g1660PublicReveal": true,
+          "g2112Zaak": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "allMatches": true,
+              "filter": {
+                "raceAny": [
+                  "アーマード・ドラゴン",
+                  "ファイアー・バード"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "discardDeploy": true
+    }
+  },
+  "sp-025": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "翔竜提督ザークピッチ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+        "race": "アーマード・ドラゴン/ファイアー・バード",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "g1660PublicReveal": true,
+          "g2112Zaak": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "allMatches": true,
+              "filter": {
+                "raceAny": [
+                  "アーマード・ドラゴン",
+                  "ファイアー・バード"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "discardDeploy": true
+    }
+  },
+  "dm23sd1-004": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "翔竜提督ザークピッチ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の下に置く。表向きにしたカードがすべてドラゴンなら、このターン、このクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりに出しても良い。",
+        "race": "アーマード・ドラゴン/ファイアー・バード",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "g1660PublicReveal": true,
+          "g2112Zaak": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "allMatches": true,
+              "filter": {
+                "raceAny": [
+                  "アーマード・ドラゴン",
+                  "ファイアー・バード"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "discardDeploy": true
+    }
+  },
+  "dmx09-003": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "翔竜提督ザークピッチ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚をすべてのプレイヤーに見せる。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+        "race": "アーマード・ドラゴン/ファイアー・バード",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "g1660PublicReveal": true,
+          "g2112Zaak": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "allMatches": true,
+              "filter": {
+                "raceAny": [
+                  "アーマード・ドラゴン",
+                  "ファイアー・バード"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "discardDeploy": true
+    }
+  },
+  "dmc65-002": {
+    "phase": 2112,
+    "faces": [
+      {
+        "name": "翔竜提督ザークピッチ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚をすべてのプレイヤーに見せる。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。見せたカードがすべてドラゴンだった場合、そのターン、このクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nＷ・ブレイカー",
+        "race": "アーマード・ドラゴン/ファイアー・バード",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "g1660PublicReveal": true,
+          "g2112Zaak": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "allMatches": true,
+              "filter": {
+                "raceAny": [
+                  "アーマード・ドラゴン",
+                  "ファイアー・バード"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "discardDeploy": true
+    }
   }
 }

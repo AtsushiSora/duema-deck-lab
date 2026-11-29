@@ -11,7 +11,13 @@ export function createChampionFirebirdRules(api){
  const canPut=(s,p,x,origin)=>canMove(s,p,origin)&&['creature','seed','field','gear','artifact'].includes(card(x).type)&&api.canEnter(s,p,card(x),{origin,execution:false})&&(!card(x).evolution||api.evolutionBases(s,p,card(x)).length);
  const deploy=(s,t,origin,filter,title,more={})=>{const own=s.players[t.p],rows=own[origin].filter(x=>filter(card(x))&&canPut(s,t.p,x,origin));choice(s,{...t,op:'g49_Deploy',origin,...more},title,[...rows.map(x=>opt(card(x).name,x.uid,20+cost(card(x)),x.cardId)),skip()]);};
  function discardChoice(s,t,op,owner=t.p){choice(s,{...t,op:'g49_'+op,owner},owner===t.p?'捨てる手札を1枚選ぶ':'相手の手札から捨てさせるカードを1枚選ぶ',s.players[owner].hand.map(x=>opt(card(x).name,x.uid,owner===t.p?-cost(card(x)):cost(card(x))*3,x.cardId)));}
- function doDiscard(s,t,uid,after){const owner=t.owner??t.p,x=s.players[owner].hand.find(x=>x.uid===uid);if(!x)return;put(s,{...t,op:'g49_'+after,discardedBird:bird(card(x)),discardedCosts:[...new Set(faces(card(x)).map(c=>cost(c)===Infinity?'∞':cost(c)))]});api.discardSelected(s,{p:owner,source:t.source,n:1,causedBy:t.p,controller:t.p},[uid]);}
+ function doDiscard(s,t,uid,after){const owner=t.owner??t.p,x=s.players[owner].hand.find(x=>x.uid===uid);if(!x)return;const info={discardedBird:bird(card(x)),discardedCosts:[...new Set(faces(card(x)).map(c=>cost(c)===Infinity?'∞':cost(c)))]};
+  // QA45217: attempted discards replaced by deployment contribute neither cost nor tribe.
+  if(after==='InterviewCosts'){
+   api.discardSelected(s,{p:owner,source:t.source,n:1,causedBy:t.p,controller:t.p,
+    afterDiscardCount:{...t,...info,op:'g49_InterviewAfter2112',g1528AllowZero:true}},[uid]);return;
+  }
+  put(s,{...t,op:'g49_'+after,...info});api.discardSelected(s,{p:owner,source:t.source,n:1,causedBy:t.p,controller:t.p},[uid]);}
  function run(s,t){if(raid.run(s,t))return true;if(!t.op.startsWith('g49_'))return false;const own=s.players[t.p];switch(t.op){
  case'g49_Yatto':put(s,task('g40_ShieldOne',t.p,t.source));break;
  case'g49_Cycle':api.mill(s,t.p,1);put(s,task('g40_ShieldOne',t.p,t.source));break;
@@ -34,6 +40,7 @@ export function createChampionFirebirdRules(api){
  case'g49_Alice':{const n=api.lookCount?api.lookCount(s,t.p,3):api.deckLocked(s,t.p)?0:3,held=new Set(own.g34Protected||[]),ids=own.deck.filter(x=>!held.has(x.uid)).slice(0,n).map(x=>x.uid);(own.g34Protected??=[]).push(...ids);api.log(s,t.p,'reveal','アリス・ルピア：'+ids.map(uid=>card(own.deck.find(x=>x.uid===uid)).name).join('・'),{cardId:t.source});queue(s,t,'AlicePick',{ids,selected:[]});break;}
  case'g49_AlicePick':{const rows=t.ids.map(uid=>own.deck.find(x=>x.uid===uid)).filter(Boolean),selected=t.selected||[],opts=rows.filter(x=>!selected.includes(x.uid)&&card(x).type==='creature'&&bird(card(x))&&card(x).name!=='アリス・ルピア'&&canPut(s,t.p,x,'deck'));choice(s,{...t,selected},'アリス・ルピア：出すファイアー・バードを好きな数選ぶ',[...opts.map(x=>opt(card(x).name,x.uid,25+cost(card(x)),x.cardId)),opt('ここまでで確定',null,0)]);break;}
  case'g49_Interview':discardChoice(s,t,'InterviewDiscard');break;
+ case'g49_InterviewAfter2112':if(t.n>0)queue(s,t,'InterviewCosts');break;
  case'g49_InterviewCosts':if(t.discardedCosts.length>1)choice(s,t,'捨てたツインパクトのどちらのコストを使う？',t.discardedCosts.map(n=>opt('コスト'+n,n,n==='∞'?1000:n)));else queue(s,t,'InterviewTargets',{budget:t.discardedCosts[0],selected:[],spent:0});break;
  case'g49_InterviewTargets':{const max=t.budget==='∞'?Infinity:t.budget,selected=t.selected||[],rows=creatures(s,1-t.p).filter(x=>!selected.includes(x.uid)&&cost(effective(x,s))<=max-(t.spent||0));if(selected.length>=2||!rows.length){queue(s,t,'InterviewRevive');if(selected.length)api.move(s,selected.map(uid=>({player:1-t.p,uid,to:'grave',destroy:true})));break;}choice(s,{...t,selected},'合計コスト'+t.budget+'以下のクリーチャーを2体まで破壊',[...api.targetOptions(s,t.p,rows),opt('ここまでで確定',null,0)]);break;}
  case'g49_InterviewRevive':if(t.discardedBird)deploy(s,t,'grave',c=>c.type==='creature'&&cost(c)<=5,'インタビュー：コスト5以下のクリーチャーを墓地から出す？');break;

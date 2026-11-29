@@ -345332,19 +345332,189 @@
       },
       "supportBatch": "phase-2111",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-005",
+      "name": "未謎の鎖 ブリタネッコ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ビーストフォーク/暴拳王国",
+      "text": "このクリーチャーがバトルゾーンに出た時、自分のクリーチャーを１体マナゾーンに置いてもよい。そうしたら、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。\nアバレチェーン：自分のクリーチャーが攻撃する時、それがこのターン最初の攻撃なら、自分の山札の上から１枚目をマナゾーンに置く。その後、カードを１枚、自分のマナゾーンから手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-005",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true,
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "toOwnerMana": true
+            }
+          ]
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "g2109FirstOverall": true,
+        "defs": [
+          {
+            "op": "Ramp",
+            "n": 1
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "to": "hand",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2112",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr15-005",
+      "name": "連鎖類転生目 ブロントヴェノム",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 7000,
+      "race": "ジュラシック・コマンド・ドラゴン",
+      "text": "W・ブレイカー\nこのクリーチャーまたは自分の他の自然のドラゴンが破壊された時、そのクリーチャーよりコストが小さいクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\nこのクリーチャーが、このクリーチャーよりパワーの大きいクリーチャーとのバトルに負けた時、相手クリーチャーを持ち主のマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-005",
+      "limit": 4,
+      "breaker": 2,
+      "g968LossToLarger": true,
+      "g303DeathWatch": {
+        "self": true,
+        "race": "ドラゴン",
+        "colorsAny": [
+          "自然"
+        ],
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true
+            },
+            "g1634VictimCost": true
+          }
+        ],
+        "g2112SelfAlways": true
+      },
+      "supportBatch": "phase-2112",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex16-051",
+      "name": "未来の法皇 ミラダンテSF",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12500,
+      "race": "エンジェル・コマンド・ドラゴン/革命軍/ドレミ団",
+      "text": "革命チェンジ：光または水のコスト５以上のドラゴン（自分の光または水のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nT・ブレイカー\nファイナル革命：このクリーチャーが「革命チェンジ」によって出た時、そのターン中に他の「ファイナル革命」をまだ使っていなければ、カードを１枚引いてもよい。そうしたら、光か水のコスト６以下の呪文を、自分の手札からコストを支払わずに唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-051",
+      "limit": 4,
+      "rev": {
+        "race": "ドラゴン",
+        "colors": [
+          "光",
+          "水"
+        ],
+        "min": 5,
+        "g486Current": true
+      },
+      "breaker": 3,
+      "finalRev": "sf2112",
+      "supportBatch": "phase-2112",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmc34-004",
+      "name": "翔竜提督ザークピッチ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 6000,
+      "race": "アーマード・ドラゴン/ファイアー・バード",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc34-004",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "g1660PublicReveal": true,
+          "g2112Zaak": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "allMatches": true,
+              "filter": {
+                "raceAny": [
+                  "アーマード・ドラゴン",
+                  "ファイアー・バード"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "discardDeploy": true,
+      "supportBatch": "phase-2112",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2111,
-    "checkedAt": "2026-11-29T20:00:15.262Z",
-    "baseCount": 10528,
-    "newEffectCards": 2,
+    "phase": 2112,
+    "checkedAt": "2026-11-29T20:06:42.496Z",
+    "baseCount": 10530,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10530,
+    "totalCount": 10534,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/31889/",
-      "https://dm.takaratomy.co.jp/rule/qa/40181/"
+      "https://dm.takaratomy.co.jp/rule/qa/39073/",
+      "https://dm.takaratomy.co.jp/rule/qa/40836/",
+      "https://dm.takaratomy.co.jp/rule/qa/45217/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -379704,6 +379874,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2111,
+        "checkedAt": "2026-11-29T20:00:15.262Z",
+        "baseCount": 10528,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10530,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/31889/",
+          "https://dm.takaratomy.co.jp/rule/qa/40181/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

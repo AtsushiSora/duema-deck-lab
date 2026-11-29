@@ -3321,6 +3321,11 @@ export function createSixPhotoRules(api){
   if(t.attempted===10&&api.canAddTurn(s,t.p)){queueExtraTurn(s,t.p,{source:t.source});api.log(s,t.p,'extraTurn','このターンの後、もう一度自分のターンを行う',{cardId:t.source});}
   break;
  case'g34_OpponentExtra1746':{const opponent=1-t.p;if(api.canAddTurn(s,opponent)){queueExtraTurn(s,opponent,{source:t.source});api.log(s,opponent,'extraTurn','正体不明の効果で相手が追加ターンを得る',{cardId:t.source});}break;}
+ case'g34_MiradaSF2112':{
+  if(s.finalUsed?.[t.p])break;
+  (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
+  start(s,t,[{op:'Offer',title:'カードを1枚引き、光か水のコスト6以下の呪文を唱える？',defs:[{op:'Draw',n:1},{op:'Execute',origin:'hand',spellOnly:true,max:6,optional:true,filter:{g228Face:{type:'spell',max:6},any:[{g228Face:{type:'spell',color:'光',max:6}},{g228Face:{type:'spell',color:'水',max:6}}]}}]}]);break;
+ }
  case'g34_DogiradisFinal1744':{
   if(s.finalUsed?.[t.p])break;
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
@@ -7363,6 +7368,8 @@ export function createSixPhotoRules(api){
  case'g34_Look':{if(t.g201Search)t={...t,n:own.deck.length};let ids;if(!t.g467RequireLook&&t.stages?.some(q=>q.g467Destinations&&!q.filter)&&api.deckLocked(s,t.p)){t={...t,g467Blind:true};const skip=reserved(own);ids=own.deck.filter(x=>!skip.has(x.uid)).slice(0,t.n).map(x=>x.uid);(own.g34Protected??=[]).push(...ids);}else ids=look(s,t);
   if(t.g1164Miss&&ids.length&&!own.deck.some(y=>ids.includes(y.uid)&&matches(s,t.p,y,t.stages[0].filter)))
    t={...t,after:t.g1164Miss};
+  if(t.g2112Zaak&&ids.length&&ids.every(uid=>faces(card(own.deck.find(x=>x.uid===uid))).some(c=>race(c,'ドラゴン'))))
+   t={...t,after:[{op:'SelfGrant754',grant:{speedAttacker:true}},...(t.after||[])]};
   const inspection=t.g1660PublicReveal?{g1660PublicPeek:own.deck.filter(x=>ids.includes(x.uid)).map(x=>({id:x.cardId,label:'公開した山札'}))}:t.g841DeckPeek?deckPeek841(own,ids):{};
   put(s,{...t,...inspection,op:'g34_LookPick',ids,stage:0,chosen:[]});
   break;
@@ -13750,7 +13757,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const {race:requiredRace,raceAny}=watcher.watch;
    const victimRace=String(victim.race||'');
    const raceMatches=(!requiredRace||victimRace.includes(requiredRace))&&(!raceAny||victimRace.split('/').some(r=>raceAny.includes(r)));
-   if((watcher.watch.g1859MaxCost===undefined||victim.g1145Cost<=watcher.watch.g1859MaxCost)&&(!watcher.watch.g1518NonGR||self||!card(victim.cardId).gr)&&(!watcher.watch.g1469Blocker||victim.g1469Blocker)&&(!self||watcher.watch.self)&&((self&&!watcher.watch.selfFilter)||raceMatches)&&(!watcher.watch.name||String(victim.name||'').includes(watcher.watch.name))&&(!watcher.watch.colorsAny||watcher.watch.colorsAny.some(c=>(victim.colors||[]).includes(c)))&&(!watcher.watch.g860EvilSoul||victim.g860EvilSoul)&&(!watcher.watch.ownTurn||s.active===watcher.p)&&(!watcher.watch.opponentTurn||s.active!==watcher.p)){
+   if((watcher.watch.g1859MaxCost===undefined||victim.g1145Cost<=watcher.watch.g1859MaxCost)&&(!watcher.watch.g1518NonGR||self||!card(victim.cardId).gr)&&(!watcher.watch.g1469Blocker||victim.g1469Blocker)&&(!self||watcher.watch.self)&&((self&&!watcher.watch.selfFilter)||raceMatches)&&(!watcher.watch.name||String(victim.name||'').includes(watcher.watch.name))&&(!watcher.watch.colorsAny||self&&watcher.watch.g2112SelfAlways||watcher.watch.colorsAny.some(c=>(victim.colors||[]).includes(c)))&&(!watcher.watch.g860EvilSoul||victim.g860EvilSoul)&&(!watcher.watch.ownTurn||s.active===watcher.p)&&(!watcher.watch.opponentTurn||s.active!==watcher.p)){
     if(watcher.watch.defs.some(d=>d.g1654VictimCostPlusOne)&&!Number.isFinite(victim.g1145Cost))continue;
    if(watcher.watch.g1980Katana){
     if(!snapshot?.g1980FirstOwnDeath[p])continue;
