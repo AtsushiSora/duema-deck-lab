@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-29",
   "catalogueNames": 11849,
-  "supportedNames": 10368,
-  "pendingNames": 1481,
-  "phase": 2040,
+  "supportedNames": 10369,
+  "pendingNames": 1480,
+  "phase": 2041,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 802,
+    "クリーチャー": 801,
     "呪文": 165,
     "G-NEOクリーチャー": 18,
     "デュエルメイト呪文": 8,
@@ -217,7 +217,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 1075,
+    "未対応の能力文": 1074,
     "複数面・特殊カードタイプまたは情報不足": 330,
     "未対応の召喚時能力": 12,
     "未対応のD2フィールド能力": 9,
@@ -618325,17 +618325,184 @@
           "reason": "Initial seventeen focused tests passed. Additional Song fixtures initially treated numeric extended choice as number decision and attempted Emotional creature-only ignore on a weapon; corrected to actual Song numeric choice and real S-trigger timing. Final twenty-four focused, related134, online6 and check passed. No full suite or previous interrupted groups rerun."
         }
       ],
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+      "verifiedCodeCommit": "69a7462457623509c89df9e4b7b73aac127d09ee"
+    },
+    {
+      "phase": 2041,
+      "checkedAt": "2026-11-29T04:47:22.076Z",
+      "baseline": "69a7462457623509c89df9e4b7b73aac127d09ee",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10368,
+      "currentNames": 10369,
+      "remainingNames": 486,
+      "added": [
+        {
+          "id": "dm25ex1-002",
+          "name": "閃光龍覇 デコローズ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2041,
+        "baseline": "69a7462457623509c89df9e4b7b73aac127d09ee",
+        "originalDefinitionsUnchanged": 10368,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10369,
+        "uniqueIds": 10369,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10368,
+        "existingImageReferenceRowsUnchanged": 13278,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2041": {
+          "name": "official-2041",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2041.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.47,
+          "log": "tmp/duema-target-10000/official-2041.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2041-final": {
+          "name": "focused-2041-final-base",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2041-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.734,
+          "log": "tmp/duema-target-10000/focused-2041-final-base.log",
+          "passed": 29,
+          "logSha256": "7b29d48c03786f372979e3e2a003fc168ca0cc74bfb74c7242493061903dd473"
+        },
+        "related-2041": {
+          "name": "related-2041",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/related2041.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.809,
+          "log": "tmp/duema-target-10000/related-2041.log",
+          "passed": 171,
+          "logSha256": "397494901b97236ae00a881b8966e6ced62f87f3de6e408145f2ea92704371c3"
+        },
+        "check-2041": {
+          "name": "check-2041",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.481,
+          "log": "tmp/duema-target-10000/check-2041.log",
+          "passed": 0,
+          "logSha256": "bfeeab561cd45589e3c4c06d2a8f3a722568b0415cd98c5585b189a8951cb8bf"
+        },
+        "audit-2041": {
+          "name": "audit-2041",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.804,
+          "log": "tmp/duema-target-10000/audit-2041.log",
+          "passed": 0,
+          "logSha256": "2734708853bb960b9249ef739afd500a6cbe5f660bc1f31b5fa00b8c1202421e"
+        },
+        "invariants-2041": {
+          "name": "invariants-2041",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2041"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.091,
+          "log": "tmp/duema-target-10000/invariants-2041.log",
+          "passed": 0,
+          "logSha256": "8d5d7eb14a27386fb2594f4a7cb69f240893b034048cb11f48479ddc43827e7b"
+        },
+        "related-online-2041": {
+          "name": "related-online-2041",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.57,
+          "log": "tmp/duema-target-10000/related-online-2041.log",
+          "passed": 6,
+          "logSha256": "0add20d6c2b4cb3307865090fca369456488dfe104fc4b8494eae4d35e219d4b"
+        }
+      },
+      "totalTestsPassed": 206,
+      "manifest": "tools/support-phase-2041.json",
+      "supported": 10369,
+      "pending": 1480,
+      "engineVersion": "0.602.565",
+      "held": [
+        {
+          "id": "dmrp14-km1",
+          "name": "爆龍皇 ダイナボルト",
+          "reason": "All two prints/four images reviewed; W-Magibomber full top2 reservations/mixed origins/up-to2 simultaneous deployment/order leftovers still needs implementation. Next actual QA42408 can use newly supported Gaiheart."
+        }
+      ],
+      "nextCandidates": [
+        "dmrp14-km1",
+        "dmex18-051",
+        "dmrp19-008",
+        "dmrp19-009"
+      ],
+      "verificationScope": "Sole full official image/text/basic/restriction and exact-print search verified. Light7/11500 AngelCommandDragon/Dragner blocker/W2; optional native owner-extra creature targeting CIP. Active opponent restriction prohibits all creature entry from extra and current creature-face names matching creatures currently in own extra, including additional names; ignores noncreature weapon front/back and does not ban source controller. All non-extra origins use shared native entry permission. Any true leave queues mandatory caster-owned lowest-current-cost creature selection in enemy extra, then enemy chooses whether to enter with native evolution/entry permissions; another active copy still prohibits, own last copy gone permits. Both seats, actual Song ignore/sealed source, actual untargetable psychic entry, encrypted paid7/manualmana/CIP/paid enemy DemonHand/choice ownership/schema1/UID restoration tested. Native Dragonrelease proceeds under Decoroze because it is a face change, not entry. Lowest evolution with no legal base stays extra without substituting a higher-cost creature; with an actual LiquidPeople base, native evolution selection and restoration preserve all UIDs.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [],
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2040,
-    "nextPhase": 2041,
+    "lastVerifiedPhase": 2041,
+    "nextPhase": 2042,
     "workInProgress": null,
     "nextCandidates": [
-      "dm25ex1-002",
       "dmrp14-km1",
-      "dmex18-051"
+      "dmex18-051",
+      "dmrp19-008",
+      "dmrp19-009"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -619248,11 +619415,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2040,
-      "baseline": "2146d0faeffe18a64caa9c2e795519f1d5cba6b7",
-      "supportedNames": 10368,
-      "artifact": "tools/target10000-registration-checkpoint-2040.json",
-      "checkedAt": "2026-11-29T04:40:54.512Z"
+      "phase": 2041,
+      "baseline": "69a7462457623509c89df9e4b7b73aac127d09ee",
+      "supportedNames": 10369,
+      "artifact": "tools/target10000-registration-checkpoint-2041.json",
+      "checkedAt": "2026-11-29T04:47:22.076Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -622371,8 +622538,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10368,
-      "remaining": 487,
+      "currentNames": 10369,
+      "remaining": 486,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -622380,16 +622547,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "2146d0faeffe18a64caa9c2e795519f1d5cba6b7",
-      "lastVerifiedCommit": "2146d0faeffe18a64caa9c2e795519f1d5cba6b7",
+      "lastVerifiedCodeCommit": "69a7462457623509c89df9e4b7b73aac127d09ee",
+      "lastVerifiedCommit": "69a7462457623509c89df9e4b7b73aac127d09ee",
       "nextCandidates": [
-        "dm25ex1-002",
         "dmrp14-km1",
-        "dmex18-051"
+        "dmex18-051",
+        "dmrp19-008",
+        "dmrp19-009"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2040,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2040.json"
+      "lastPhase": 2041,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2041.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -648065,6 +648233,31 @@
           }
         ],
         "completedManifest": "tools/support-phase-2040.json"
+      },
+      {
+        "phase": 2041,
+        "research": "tmp/duema-target-10000/research-dm25ex1-002.json",
+        "status": "full-official-verified-local",
+        "allImagesReviewed": true,
+        "reviewedIds": [
+          "dm25ex1-002"
+        ],
+        "officialPrintSearchEvidence": [
+          {
+            "id": "dm25ex1-002",
+            "searchSha256": "52476ebc58beb6b71b9834dd738dfca471322d8a8dc527d8e1f749bacd59019f",
+            "totalResults": 1,
+            "allSearchIds": [
+              "dm25ex1-002"
+            ],
+            "exactPrints": [
+              "dm25ex1-002"
+            ],
+            "allImagesReviewed": true,
+            "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+          }
+        ],
+        "completedManifest": "tools/support-phase-2041.json"
       }
     ],
     "additionalLongRunningVerification": [
@@ -648451,8 +648644,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10368,
-      "remaining": 487,
+      "currentNames": 10369,
+      "remaining": 486,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -648460,16 +648653,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "2146d0faeffe18a64caa9c2e795519f1d5cba6b7",
-      "lastVerifiedCommit": "2146d0faeffe18a64caa9c2e795519f1d5cba6b7",
+      "lastVerifiedCodeCommit": "69a7462457623509c89df9e4b7b73aac127d09ee",
+      "lastVerifiedCommit": "69a7462457623509c89df9e4b7b73aac127d09ee",
       "nextCandidates": [
-        "dm25ex1-002",
         "dmrp14-km1",
-        "dmex18-051"
+        "dmex18-051",
+        "dmrp19-008",
+        "dmrp19-009"
       ],
       "resumeProcedure": "Continue manually toward10855 in fully verified batches. Preserve all older pending and deferrals/fullsuite interrupted. AutomationPAUSED. No push/Pages/Netlify.",
-      "lastPhase": 2040,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2040.json"
+      "lastPhase": 2041,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2041.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -648485,16 +648679,6 @@
         "baselineLog": "tmp/duema-target-10000/baseline-1967-frozen.log",
         "log": "tmp/duema-target-10000/related-1967.log",
         "phase": 1967
-      },
-      {
-        "ids": [
-          "dmr13-vv01"
-        ],
-        "source": "https://dm.takaratomy.co.jp/rule/qa/46968/",
-        "status": "prerequisite-unregistered",
-        "reason": "Actual Decoroze dm25ex1-002 creature-entry prohibition not yet implemented; full prerequisite research downloaded. Answer-example MoltDREAM not registered either. Printed Gaiheart abilities verified; this literal interaction remains pending.",
-        "next": "Implement full Decoroze and reproduce actual weapon-front entry, preserving creature-back distinction.",
-        "phase": 2040
       }
     ],
     "additionalRegisteredCardVerificationResolved": [
@@ -648524,6 +648708,19 @@
         "resolvedByPhase": 2029,
         "tests": "tests/standard2029-effects.test.mjs",
         "result": "Literal actual Cotton+Lagoon and Cotton+Orochi board states passed at both seats; top visible before name and chosen card free-used."
+      },
+      {
+        "ids": [
+          "dmr13-vv01"
+        ],
+        "source": "https://dm.takaratomy.co.jp/rule/qa/46968/",
+        "status": "verified-by-phase-2041",
+        "reason": "Actual Decoroze dm25ex1-002 creature-entry prohibition not yet implemented; full prerequisite research downloaded. Answer-example MoltDREAM not registered either. Printed Gaiheart abilities verified; this literal interaction remains pending.",
+        "next": "Implement full Decoroze and reproduce actual weapon-front entry, preserving creature-back distinction.",
+        "phase": 2040,
+        "tests": "tests/standard2041-effects.test.mjs",
+        "log": "tmp/duema-target-10000/focused-2041-final-service.log",
+        "evidence": "Actual Decoroze permits actual Molt equipping Gaiheart weapon front at both seats. Answer illustration MoltDREAM/Heartburn not claimed reproduced."
       }
     ]
   },
@@ -700398,10 +700595,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2040,
+    "phase": 2041,
     "threshold": 10855,
-    "supportedNames": 10368,
-    "pendingNames": 1481,
+    "supportedNames": 10369,
+    "pendingNames": 1480,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -700410,7 +700607,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2040.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2041.json",
     "resume": "10,001種類から10,855種類まで手動登録。自動登録PAUSED。push・公開・Netlify更新なし。",
     "previousStop": {
       "phase": 1917,
