@@ -1,0 +1,577 @@
+{
+  "phase": 2115,
+  "checkedAt": "2026-11-29T20:29:04.100Z",
+  "baseline": "5f1e9491b28a28467438b1c213da2a7cbd7a1a55",
+  "baseCount": 10540,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/44379/",
+    "https://dm.takaratomy.co.jp/rule/qa/44346/"
+  ],
+  "cards": [
+    {
+      "id": "dmx12b-017",
+      "name": "C-boy 切札勝太",
+      "canonicalId": "dmx12b-017",
+      "printId": "dmx12b-017",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx12b-017",
+      "faces": [
+        {
+          "name": "C-boy 切札勝太",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーが攻撃する時、相手に「カレーパン、好きだよな？」と聞く。相手が「好き」と言えば、カードを２枚引いてもよい。それ以外なら、このターン、このクリーチャーのパワーは+10000され、シールドをさらに２枚ブレイクする。",
+          "race": "ヒューマノイド/カレーパン/ハンター",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g34Attack": [
+          {
+            "op": "Cboy2115"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx12b-017.jpg",
+      "imageSha256": "7449b3a354365e4dc7fb1164a960c9f21a7c02c7e0d195ad47d4d36fffdf51f7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx12b-017-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx12b-017",
+          "promoy11-023",
+          "dmr08s-003",
+          "dmx25-041"
+        ],
+        "allSearchIds": [
+          "promoy11-023",
+          "dmr08s-003",
+          "dmx25-041",
+          "dmx12b-017",
+          "dmart10-003",
+          "dm22ex1-ChoG01",
+          "dm22ex1-Cho02",
+          "dm23rp2-TR01",
+          "dm23rp2x-TR01",
+          "dm23rp3-TR01",
+          "dm26rp2-TR001",
+          "dm24ex3-TD01",
+          "dmart17-001",
+          "dm25bd3-011",
+          "dm25sp1-001",
+          "dm26sd1-c006",
+          "dmbd19-001",
+          "dmex15-b002",
+          "promoy13-012",
+          "promoy10-036",
+          "dmx25-026",
+          "dmx12b-011"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:29:04.100Z",
+        "sha256": "ccd4fdbde6627dd6a2a0637f6a807d16840fffdfe897c2cf698fda5f7ac47faa",
+        "facesMatched": true,
+        "imageSha256": "7449b3a354365e4dc7fb1164a960c9f21a7c02c7e0d195ad47d4d36fffdf51f7"
+      }
+    },
+    {
+      "id": "dm23bd7-006",
+      "name": "衒影鎧 ロストメモリ",
+      "canonicalId": "dm23bd7-006",
+      "printId": "dm23bd7-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd7-006",
+      "faces": [
+        {
+          "name": "衒影鎧 ロストメモリ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "ブロッカーブロッカー\n相手のターンの終わりに、その相手がそのターン中、マナゾーンのカードをタップせずに、クリーチャーを出していれば、このクリーチャーを自分の墓地から出してもよい。\nこのクリーチャーが出た時、相手のマナゾーンのカードが自分のより多ければ、自分の山札の上から１枚目をタップしてマナゾーンに置く。",
+          "race": "ダーク・ナイトメア/トゥルース",
+          "powerText": "3500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g2115LostMemory": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "mana",
+                "lessThanOpponent": true
+              }
+            },
+            "defs": [
+              {
+                "op": "Ramp",
+                "n": 1,
+                "tapped": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23bd7-006.jpg",
+      "imageSha256": "3925a68c86a38b8ca9e2fef938a7871ce685dcd4c3b5bf04db17d99834c2e7aa",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23bd7-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm23bd7-006",
+          "dmart18-004"
+        ],
+        "allSearchIds": [
+          "dm23bd7-006",
+          "dmart18-004",
+          "dm25ex2-053"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:29:04.100Z",
+        "sha256": "891cbfda769d4489537dd8a91615dda09f9031f4b2fa53968e42ce0bb8a7a74b",
+        "facesMatched": true,
+        "imageSha256": "3925a68c86a38b8ca9e2fef938a7871ce685dcd4c3b5bf04db17d99834c2e7aa"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "promoy11-023",
+      "name": "C-boy 切札勝太",
+      "canonicalId": "dmx12b-017",
+      "printId": "promoy11-023",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy11-023",
+      "faces": [
+        {
+          "name": "C-boy 切札勝太",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーが攻撃する時、相手に「カレーパン、好きだよな？」と聞く。相手が「好き」と言えば、カードを２枚引いてもよい。それ以外なら、このターン、このクリーチャーのパワーは+10000され、シールドをさらに２枚ブレイクする。",
+          "race": "ヒューマノイド/カレーパン/ハンター",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g34Attack": [
+          {
+            "op": "Cboy2115"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy11-023.jpg",
+      "imageSha256": "d2e3a9a5a6376472e7761a5045ba3e2186e46ddda8a7a5e1366a3c43623614f2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy11-023-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx12b-017",
+          "promoy11-023",
+          "dmr08s-003",
+          "dmx25-041"
+        ],
+        "allSearchIds": [
+          "promoy11-023",
+          "dmr08s-003",
+          "dmx25-041",
+          "dmx12b-017",
+          "dmart10-003",
+          "dm22ex1-ChoG01",
+          "dm22ex1-Cho02",
+          "dm23rp2-TR01",
+          "dm23rp2x-TR01",
+          "dm23rp3-TR01",
+          "dm26rp2-TR001",
+          "dm24ex3-TD01",
+          "dmart17-001",
+          "dm25bd3-011",
+          "dm25sp1-001",
+          "dm26sd1-c006",
+          "dmbd19-001",
+          "dmex15-b002",
+          "promoy13-012",
+          "promoy10-036",
+          "dmx25-026",
+          "dmx12b-011"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:29:04.100Z",
+        "sha256": "d30985d08f47990cb9be93726f74e90970096be4e719bbf1afa3b7f90dbcbc1f",
+        "facesMatched": true,
+        "imageSha256": "d2e3a9a5a6376472e7761a5045ba3e2186e46ddda8a7a5e1366a3c43623614f2"
+      }
+    },
+    {
+      "id": "dmr08s-003",
+      "name": "C-boy 切札勝太",
+      "canonicalId": "dmx12b-017",
+      "printId": "dmr08s-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08s-003",
+      "faces": [
+        {
+          "name": "C-boy 切札勝太",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーが攻撃する時、相手に「カレーパン、好きだよな？」と聞く。相手が「好き」と言えば、カードを２枚引いてもよい。それ以外なら、このターン、このクリーチャーのパワーは+10000され、シールドをさらに２枚ブレイクする。",
+          "race": "ヒューマノイド/カレーパン/ハンター",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g34Attack": [
+          {
+            "op": "Cboy2115"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr08s-003.jpg",
+      "imageSha256": "7656e414f0bd31446ea01de3e777d8956b3713d6389ef474182480208be46834",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr08s-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx12b-017",
+          "promoy11-023",
+          "dmr08s-003",
+          "dmx25-041"
+        ],
+        "allSearchIds": [
+          "promoy11-023",
+          "dmr08s-003",
+          "dmx25-041",
+          "dmx12b-017",
+          "dmart10-003",
+          "dm22ex1-ChoG01",
+          "dm22ex1-Cho02",
+          "dm23rp2-TR01",
+          "dm23rp2x-TR01",
+          "dm23rp3-TR01",
+          "dm26rp2-TR001",
+          "dm24ex3-TD01",
+          "dmart17-001",
+          "dm25bd3-011",
+          "dm25sp1-001",
+          "dm26sd1-c006",
+          "dmbd19-001",
+          "dmex15-b002",
+          "promoy13-012",
+          "promoy10-036",
+          "dmx25-026",
+          "dmx12b-011"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:29:04.100Z",
+        "sha256": "427b06c3040fb717d9bd7c5f250e1a14876451c048ba19a7bcefa8c8ed6d5600",
+        "facesMatched": true,
+        "imageSha256": "7656e414f0bd31446ea01de3e777d8956b3713d6389ef474182480208be46834"
+      }
+    },
+    {
+      "id": "dmx25-041",
+      "name": "C-boy 切札勝太",
+      "canonicalId": "dmx12b-017",
+      "printId": "dmx25-041",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx25-041",
+      "faces": [
+        {
+          "name": "C-boy 切札勝太",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーが攻撃する時、相手に「カレーパン、好きだよな？」と聞く。相手が「好き」と言えば、カードを２枚引いてもよい。それ以外なら、このターン、このクリーチャーのパワーは+10000され、シールドをさらに２つブレイクする。",
+          "race": "ヒューマノイド/カレーパン/ハンター",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g34Attack": [
+          {
+            "op": "Cboy2115"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx25-041.jpg",
+      "imageSha256": "50633cfece5f4b1f1f8b87e66b108d07cda6142b76532c1267c18c523a555dbf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx25-041-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx12b-017",
+          "promoy11-023",
+          "dmr08s-003",
+          "dmx25-041"
+        ],
+        "allSearchIds": [
+          "promoy11-023",
+          "dmr08s-003",
+          "dmx25-041",
+          "dmx12b-017",
+          "dmart10-003",
+          "dm22ex1-ChoG01",
+          "dm22ex1-Cho02",
+          "dm23rp2-TR01",
+          "dm23rp2x-TR01",
+          "dm23rp3-TR01",
+          "dm26rp2-TR001",
+          "dm24ex3-TD01",
+          "dmart17-001",
+          "dm25bd3-011",
+          "dm25sp1-001",
+          "dm26sd1-c006",
+          "dmbd19-001",
+          "dmex15-b002",
+          "promoy13-012",
+          "promoy10-036",
+          "dmx25-026",
+          "dmx12b-011"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:29:04.100Z",
+        "sha256": "6a9bc7e03f73c3e390f5a79374f66722470179c9045ddab9816c10479128599f",
+        "facesMatched": true,
+        "imageSha256": "50633cfece5f4b1f1f8b87e66b108d07cda6142b76532c1267c18c523a555dbf"
+      }
+    },
+    {
+      "id": "dmart18-004",
+      "name": "衒影鎧 ロストメモリ",
+      "canonicalId": "dm23bd7-006",
+      "printId": "dmart18-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmart18-004",
+      "faces": [
+        {
+          "name": "衒影鎧 ロストメモリ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "ブロッカー ブロッカー\n相手のターンの終わりに、その相手がそのターン中、マナゾーンのカードをタップせずに、クリーチャーを出していれば、このクリーチャーを自分の墓地から出してもよい。\nこのクリーチャーが出た時、相手のマナゾーンのカードが自分のより多ければ、自分の山札の上から１枚目をタップしてマナゾーンに置く。",
+          "race": "ダーク・ナイトメア/トゥルース",
+          "powerText": "3500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g2115LostMemory": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "mana",
+                "lessThanOpponent": true
+              }
+            },
+            "defs": [
+              {
+                "op": "Ramp",
+                "n": 1,
+                "tapped": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmart18-004.jpg",
+      "imageSha256": "f10bbb3692fecc9b8b9f518fc4cd9f539f414ec1f07431f8d3ec547a7814ee2a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmart18-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm23bd7-006",
+          "dmart18-004"
+        ],
+        "allSearchIds": [
+          "dm23bd7-006",
+          "dmart18-004",
+          "dm25ex2-053"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:29:04.100Z",
+        "sha256": "108374ce2ba4ee3782484e3c4ef755fdea42a1f9b739d0850822d601ba1a2dee",
+        "facesMatched": true,
+        "imageSha256": "f10bbb3692fecc9b8b9f518fc4cd9f539f414ec1f07431f8d3ec547a7814ee2a"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44379/",
+      "sha256": "5e95fa1c6dea8375d55c1114b4ca7410ffcca1cefc0e2bcdc5369d0c47f5d194",
+      "checkedAt": "2026-11-29T20:29:04.100Z",
+      "reproduced": false,
+      "tests": "tests/standard2115-effects.test.mjs",
+      "appliesToSupportedFormat": false,
+      "reproduction": "Officialquestion is explicitly DUELPARTY three-player interaction, unsupported by this1v1 engine. Not claimed literally reproduced. The printedCIP independent greater-opponent-mana condition is tested with -1/0/+1 currentmana forbothseats; normal1v1graveEND/ownEND distinction tested.",
+      "result": "Officialquestion is explicitly DUELPARTY three-player interaction, unsupported by this1v1 engine. Not claimed literally reproduced. The printedCIP independent greater-opponent-mana condition is tested with -1/0/+1 currentmana forbothseats; normal1v1graveEND/ownEND distinction tested."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44346/",
+      "sha256": "0c8168d798a76d1c6ff5c2f9a4aa38705a11d2f6ed2005ac04b90e4dd42750ba",
+      "checkedAt": "2026-11-29T20:29:04.100Z",
+      "reproduced": true,
+      "tests": "tests/standard2115-effects.test.mjs",
+      "reproduction": "ActualDollar dm22ex1-008 summoned by actualMugenGate6 atopponentEND; actualsummonCIP discards solehandLost. Bothseats: LostHANDatEND remainsGrave (no retroactive trigger); LostalreadyGraveatEND canreturn afterthefreeDollarentry. SixphysicalMadoBases preserved.",
+      "result": "ActualDollar dm22ex1-008 summoned by actualMugenGate6 atopponentEND; actualsummonCIP discards solehandLost. Bothseats: LostHANDatEND remainsGrave (no retroactive trigger); LostalreadyGraveatEND canreturn afterthefreeDollarentry. SixphysicalMadoBases preserved."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm22rp2-007",
+      "reason": "Officialfulltext, fiveexactprints andQA42472/42474 researched; imagesnotreviewed. Endability compares completebattleTamaseed/Creature name CONTAINED in NaturalManaCARD names, including rubyエストロン inドンジャングルS7. Currentgenericname reading data incomplete; do not specialcase onlytheQA or replacecontainmentwithexactequality. Unregistered/notcounted pendingfullrubyframework."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T20:29:04.100Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmx12b-017": 4,
+      "dm23bd7-006": 4,
+      "promoy11-023": 4,
+      "dmr08s-003": 4,
+      "dmx25-041": 4,
+      "dmart18-004": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmx12b-017",
+      "searchSha256": "f5e9a15d10bc253da30191bf1d90d65dfede4c54ac8182862a87bc1b18c52c44",
+      "totalResults": 22,
+      "allSearchIds": [
+        "promoy11-023",
+        "dmr08s-003",
+        "dmx25-041",
+        "dmx12b-017",
+        "dmart10-003",
+        "dm22ex1-ChoG01",
+        "dm22ex1-Cho02",
+        "dm23rp2-TR01",
+        "dm23rp2x-TR01",
+        "dm23rp3-TR01",
+        "dm26rp2-TR001",
+        "dm24ex3-TD01",
+        "dmart17-001",
+        "dm25bd3-011",
+        "dm25sp1-001",
+        "dm26sd1-c006",
+        "dmbd19-001",
+        "dmex15-b002",
+        "promoy13-012",
+        "promoy10-036",
+        "dmx25-026",
+        "dmx12b-011"
+      ],
+      "exactPrints": [
+        "dmx12b-017",
+        "promoy11-023",
+        "dmr08s-003",
+        "dmx25-041"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm23bd7-006",
+      "searchSha256": "6bdc22b0aff313b533ce4cdf9c7e5ff8ffa034b3463357e6cbed1a927d46c11a",
+      "totalResults": 3,
+      "allSearchIds": [
+        "dm23bd7-006",
+        "dmart18-004",
+        "dm25ex2-053"
+      ],
+      "exactPrints": [
+        "dm23bd7-006",
+        "dmart18-004"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Two complete unique names; all four C-boy and two LostMemory official print images visually reviewed. C-boy5/5000 opponent chooses curry answer; likes gives OWNER optional exactDraw2, other answer gives self+10000 and+2additionalbreaks untilturnend, repeatedattacks additive, Genmu andsourceghost tested. LostMemory3/3500Blocker multiManaTapped, CIP mandatoryTAPPEDRamp1 onlyif opponentcurrentMana greater. New turn-scoped creature-only actualentry counter excludes paid entries/free spells/inactiveTamaseeds/replacedentries/otherturn/otherplayer; old noManaUse mixedspell flag not reused. OpponentEND captures exactUID/zoneSerial of preexistingGraveLost beforeactiveENDabilities, condition evaluatedatresolution, Offer freeGravePut usesnativelegality/replacement/cost3ignoredCIP. ActualDollarMugen6 QA44346 bothseats coversfreecreatureduringEND andlateHanddiscard exclusion. Bothseats/AES/physicalUID/nativeblockbattle/twoencryptedservice actorhandoffs. No saved schema/IDs changed. General fullsuite remains interrupted unknown; old pending preserved; no push/Pages/Netlify.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/44346/",
+        "reproduction": "ActualDollar dm22ex1-008 summoned by actualMugenGate6 atopponentEND; actualsummonCIP discards solehandLost. Bothseats: LostHANDatEND remainsGrave (no retroactive trigger); LostalreadyGraveatEND canreturn afterthefreeDollarentry. SixphysicalMadoBases preserved."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/44379/",
+        "appliesToSupportedFormat": false,
+        "reproduction": "Officialquestion is explicitly DUELPARTY three-player interaction, unsupported by this1v1 engine. Not claimed literally reproduced. The printedCIP independent greater-opponent-mana condition is tested with -1/0/+1 currentmana forbothseats; normal1v1graveEND/ownEND distinction tested."
+      }
+    ],
+    "held": [
+      {
+        "id": "dm22rp2-007",
+        "reason": "Officialfulltext, fiveexactprints andQA42472/42474 researched; imagesnotreviewed. Endability compares completebattleTamaseed/Creature name CONTAINED in NaturalManaCARD names, including rubyエストロン inドンジャングルS7. Currentgenericname reading data incomplete; do not specialcase onlytheQA or replacecontainmentwithexactequality. Unregistered/notcounted pendingfullrubyframework."
+      }
+    ],
+    "nextCandidates": [
+      "dmrp08-010",
+      "dmex07-m05"
+    ],
+    "resolvedAttempts": "Initial41passed; expanded49:47pass2fixturefail expectedTokoshie toreplaceHANDentry butitsrealtextonlynonHand. ChangedactualreplacementfixturetoGRAVEorigin, final49pass1.686s. No runtimefailure masked; realfreeCyberBrain nowexplicitlycast toassertoldmixednoManaUseflagdoesnotqualify LostMemory."
+  }
+}

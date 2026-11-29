@@ -345803,17 +345803,82 @@
       "g2114Rev2CreatureTarget": true,
       "supportBatch": "phase-2114",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx12b-017",
+      "name": "C-boy 切札勝太",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ヒューマノイド/カレーパン/ハンター",
+      "text": "このクリーチャーが攻撃する時、相手に「カレーパン、好きだよな？」と聞く。相手が「好き」と言えば、カードを２枚引いてもよい。それ以外なら、このターン、このクリーチャーのパワーは+10000され、シールドをさらに２枚ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx12b-017",
+      "limit": 4,
+      "g34Attack": [
+        {
+          "op": "Cboy2115"
+        }
+      ],
+      "supportBatch": "phase-2115",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23bd7-006",
+      "name": "衒影鎧 ロストメモリ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3500,
+      "race": "ダーク・ナイトメア/トゥルース",
+      "text": "ブロッカーブロッカー\n相手のターンの終わりに、その相手がそのターン中、マナゾーンのカードをタップせずに、クリーチャーを出していれば、このクリーチャーを自分の墓地から出してもよい。\nこのクリーチャーが出た時、相手のマナゾーンのカードが自分のより多ければ、自分の山札の上から１枚目をタップしてマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd7-006",
+      "limit": 4,
+      "blocker": true,
+      "g2115LostMemory": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "mana",
+              "lessThanOpponent": true
+            }
+          },
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1,
+              "tapped": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2115",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2114,
-    "checkedAt": "2026-11-29T20:19:11.168Z",
-    "baseCount": 10538,
+    "phase": 2115,
+    "checkedAt": "2026-11-29T20:29:04.100Z",
+    "baseCount": 10540,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10540,
+    "totalCount": 10542,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/44379/",
+      "https://dm.takaratomy.co.jp/rule/qa/44346/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -380222,6 +380287,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36969/",
           "https://dm.takaratomy.co.jp/rule/qa/41181/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2114,
+        "checkedAt": "2026-11-29T20:19:11.168Z",
+        "baseCount": 10538,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10540,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

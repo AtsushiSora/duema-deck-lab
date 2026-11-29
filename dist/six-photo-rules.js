@@ -3338,6 +3338,16 @@ export function createSixPhotoRules(api){
  case'g34_Protegere2114':
   if(protegereReady2114(s,t))choice(s,t,'プロテジェレをこのクリーチャーの上に置く？',[opt('手札から重ねる',true,25,t.source),skip()]);
   break;
+ case'g34_Cboy2115':
+  choice(s,t,'カレーパン、好きだよな？',[opt('好き',0,10),opt('それ以外',1,0)],1-t.p);
+  break;
+ case'g34_LostEnd2115':{
+  const source=own.grave.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+  if(source&&!api.handAbilityIgnored(s,source)&&api.canMoveZone(s,t.p,'grave')&&
+   s.active!==t.p&&s.g2115NoManaCreatures?.turn===s.turn&&s.g2115NoManaCreatures.players[s.active])
+   start(s,t,[{op:'Offer',title:'ロストメモリを墓地から出す？',defs:[{op:'SelfGraveRevive644',serial:t.serial}]}]);
+  break;
+ }
  case'g34_MiradaSF2112':{
   if(s.finalUsed?.[t.p])break;
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
@@ -10999,6 +11009,10 @@ export function createSixPhotoRules(api){
   if(ready){remove(own.hand,ready.x.uid);clear(ready.x,'battle');enter(s,t.p,ready.x,ready.host.uid,{origin:'hand',execution:false,g31Force:true});}
   break;
  }
+ case'g34_Cboy2115':
+  start(s,t,v===0?[{op:'Offer',title:'カードを2枚引く？',defs:[{op:'Draw',n:2}]}]:[
+   {op:'SelfBoost313',g536Source:true,power:10000},{op:'SelfExtraBreak444',amount:2,g969FollowControl:true}]);
+  break;
  case'g34_LookPick':if(v)put(s,{...t,chosen:[...(t.chosen||[]),v]});else put(s,{...t,stages:t.stages.map((q,i)=>i===t.stage?{...q,n:(t.chosen||[]).length}:q)});break;
  case'g34_GuardOrder834':
  case'g34_Order':put(s,{...t,ids:t.ids.filter(uid=>uid!==v),ordered:[...(t.ordered||[]),v]});break;
@@ -13887,6 +13901,11 @@ const grave=s.players[p].grave.flatMap(x=>{
   return !!ready.length;
  },
  end(s){if(s.extLimits)s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&s.active===1-l.controller&&s.turn>l.turn));const out=[...collect537(s,'turnEnd',s.active),...collect537(s,'nextOwnEnd',s.active)];
+  // Capture the graveyard at the end-step event; a later discard cannot add a trigger (QA44346).
+  for(const p of [0,1])if(p!==s.active)for(const x of s.players[p].grave)
+   if(!x.faceDown&&card(x).g2115LostMemory&&!api.handAbilityIgnored(s,x))
+    out.push({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_LostEnd2115',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})});
+
   if(s.g1980ShieldGrave?.turn===s.turn)for(const p of[0,1])if(s.g1980ShieldGrave.darkCommand[p])for(const x of s.players[p].grave){
    if(!x.faceDown&&card(x).g1980GraveEnd)out.push({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:[{op:'Offer',defs:[{op:'SelfGraveRevive644',serial:x.zoneSerial||0}]}]})});
   }
