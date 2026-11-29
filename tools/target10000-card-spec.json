@@ -75953,5 +75953,192 @@
         }
       ]
     }
+  },
+  "dmex17-040": {
+    "phase": 2075,
+    "faces": [
+      {
+        "name": "甲獣軍隊 ベアフ・ガンガンオー",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "究極進化：進化クリーチャー１体の上に置く。\n侵略：自然のコスト３以上の進化クリーチャー（自分の自然のコスト３以上の進化クリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nQ・ブレイカー\nこのクリーチャーが出た時、このクリーチャーよりパワーが小さい相手のクリーチャーをすべて、持ち主のマナゾーンに置く。",
+        "race": "ゲリラ・コマンド/ビークル・ビー/侵略者",
+        "powerText": "18000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "evolution": true
+      },
+      "ultimateEvolution": true,
+      "invasion": {
+        "origins": [
+          "hand"
+        ],
+        "colors": [
+          "自然"
+        ],
+        "min": 3,
+        "evolution": true,
+        "anyCreature": true
+      },
+      "breaker": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "TargetBelowSource692",
+          "g2075PowerSweep": true,
+          "to": "mana"
+        }
+      ]
+    }
+  },
+  "dmr01-s01": {
+    "phase": 2075,
+    "faces": [
+      {
+        "name": "光器セイント・マリア",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "ブロッカー\n自分のターンの終わりに、バトルゾーンにある自分のハンター・クリーチャーをすべてアンタップする。こうしてアンタップした光のハンター１体につき、自分の山札の上から１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに加えてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "メカ・デル・ソル/ハンター",
+        "powerText": "11500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "SaintMaria2075"
+        }
+      ]
+    }
+  },
+  "dmd28-014": {
+    "phase": 2075,
+    "faces": [
+      {
+        "name": "超九極 モモタルス",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "進化―自分の光のクリーチャー１体の上に置く。\n侵略―光のコスト９のコマンド（自分の光のコスト９のコマンドが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nT・ブレイカー\nこのクリーチャーの攻撃の終わりに、自分の山札の上から１枚目を見る。それが進化ではない光のコスト９のクリーチャーなら、バトルゾーンに出してもよい。",
+        "race": "エンジェル・コマンド/侵略者",
+        "powerText": "15500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "光"
+      },
+      "invasion": {
+        "origins": [
+          "hand"
+        ],
+        "colors": [
+          "光"
+        ],
+        "exactCost": 9,
+        "categories": [
+          "コマンド"
+        ]
+      },
+      "breaker": 3,
+      "g474AttackEnd": [
+        {
+          "op": "LookDeploy530",
+          "n": 1,
+          "limit": 1,
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "exactCost": 9,
+            "nonEvolution": true
+          },
+          "rest": "top",
+          "g841DeckPeek": true
+        }
+      ]
+    }
+  },
+  "dmr18-s04": {
+    "phase": 2075,
+    "faces": [
+      {
+        "name": "超復讐 ギャロウィン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "進化―自分の闇のクリーチャー１体の上に置く。\n侵略―闇のコマンド\nW・ブレイカー\nこのクリーチャーまたは自分の他のクリーチャーが破壊された時、このクリーチャーがタップしていたら、相手のクリーチャーを１体破壊し、《超復讐 ギャロウィン》以外の闇のクリーチャーを１体自分の墓地から手札に戻す。",
+        "race": "デーモン・コマンド/侵略者",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "闇"
+      },
+      "invasion": {
+        "origins": [
+          "hand"
+        ],
+        "colors": [
+          "闇"
+        ],
+        "categories": [
+          "コマンド"
+        ]
+      },
+      "breaker": 2,
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "IfSource541",
+            "g1064Tapped": true,
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave"
+              },
+              {
+                "op": "Select",
+                "origin": "grave",
+                "to": "hand",
+                "n": 1,
+                "filter": {
+                  "creature": true,
+                  "color": "闇",
+                  "g412ExceptName": "超復讐 ギャロウィン"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
   }
 }

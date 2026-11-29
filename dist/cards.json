@@ -341689,20 +341689,194 @@
       ],
       "supportBatch": "phase-2074",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex17-040",
+      "name": "甲獣軍隊 ベアフ・ガンガンオー",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 18000,
+      "race": "ゲリラ・コマンド/ビークル・ビー/侵略者",
+      "text": "究極進化：進化クリーチャー１体の上に置く。\n侵略：自然のコスト３以上の進化クリーチャー（自分の自然のコスト３以上の進化クリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nQ・ブレイカー\nこのクリーチャーが出た時、このクリーチャーよりパワーが小さい相手のクリーチャーをすべて、持ち主のマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-040",
+      "limit": 4,
+      "evolution": {
+        "evolution": true
+      },
+      "ultimateEvolution": true,
+      "invasion": {
+        "origins": [
+          "hand"
+        ],
+        "colors": [
+          "自然"
+        ],
+        "min": 3,
+        "evolution": true,
+        "anyCreature": true
+      },
+      "breaker": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "TargetBelowSource692",
+          "g2075PowerSweep": true,
+          "to": "mana"
+        }
+      ],
+      "supportBatch": "phase-2075",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr01-s01",
+      "name": "光器セイント・マリア",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 11500,
+      "race": "メカ・デル・ソル/ハンター",
+      "text": "ブロッカー\n自分のターンの終わりに、バトルゾーンにある自分のハンター・クリーチャーをすべてアンタップする。こうしてアンタップした光のハンター１体につき、自分の山札の上から１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに加えてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-s01",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "SaintMaria2075"
+        }
+      ],
+      "supportBatch": "phase-2075",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmd28-014",
+      "name": "超九極 モモタルス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 15500,
+      "race": "エンジェル・コマンド/侵略者",
+      "text": "進化―自分の光のクリーチャー１体の上に置く。\n侵略―光のコスト９のコマンド（自分の光のコスト９のコマンドが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nT・ブレイカー\nこのクリーチャーの攻撃の終わりに、自分の山札の上から１枚目を見る。それが進化ではない光のコスト９のクリーチャーなら、バトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd28-014",
+      "limit": 4,
+      "evolution": {
+        "civilization": "光"
+      },
+      "invasion": {
+        "origins": [
+          "hand"
+        ],
+        "colors": [
+          "光"
+        ],
+        "exactCost": 9,
+        "categories": [
+          "コマンド"
+        ]
+      },
+      "breaker": 3,
+      "g474AttackEnd": [
+        {
+          "op": "LookDeploy530",
+          "n": 1,
+          "limit": 1,
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "exactCost": 9,
+            "nonEvolution": true
+          },
+          "rest": "top",
+          "g841DeckPeek": true
+        }
+      ],
+      "supportBatch": "phase-2075",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr18-s04",
+      "name": "超復讐 ギャロウィン",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "デーモン・コマンド/侵略者",
+      "text": "進化―自分の闇のクリーチャー１体の上に置く。\n侵略―闇のコマンド\nW・ブレイカー\nこのクリーチャーまたは自分の他のクリーチャーが破壊された時、このクリーチャーがタップしていたら、相手のクリーチャーを１体破壊し、《超復讐 ギャロウィン》以外の闇のクリーチャーを１体自分の墓地から手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr18-s04",
+      "limit": 4,
+      "evolution": {
+        "civilization": "闇"
+      },
+      "invasion": {
+        "origins": [
+          "hand"
+        ],
+        "colors": [
+          "闇"
+        ],
+        "categories": [
+          "コマンド"
+        ]
+      },
+      "breaker": 2,
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "IfSource541",
+            "g1064Tapped": true,
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave"
+              },
+              {
+                "op": "Select",
+                "origin": "grave",
+                "to": "hand",
+                "n": 1,
+                "filter": {
+                  "creature": true,
+                  "color": "闇",
+                  "g412ExceptName": "超復讐 ギャロウィン"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2075",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2074,
-    "checkedAt": "2026-11-29T10:19:40.211Z",
-    "baseCount": 10437,
+    "phase": 2075,
+    "checkedAt": "2026-11-29T10:30:24.772Z",
+    "baseCount": 10441,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10441,
+    "totalCount": 10445,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39609/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35749/",
-      "https://dm.takaratomy.co.jp/rule/qa/43330/"
+      "https://dm.takaratomy.co.jp/rule/qa/40414/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36335/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -375466,6 +375640,23 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/35211/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35212/",
           "https://dm.takaratomy.co.jp/rule/qa/45224/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2074,
+        "checkedAt": "2026-11-29T10:19:40.211Z",
+        "baseCount": 10437,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10441,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39609/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35749/",
+          "https://dm.takaratomy.co.jp/rule/qa/43330/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

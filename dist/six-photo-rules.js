@@ -7409,6 +7409,13 @@ export function createSixPhotoRules(api){
  case'g34_EachRamp1532':
   put(s,...[s.active,1-s.active].map(p=>({...t,op:'g34_Ramp',p,controller:t.controller??t.p})));
   break;
+ case'g34_SaintMaria2075':{
+  const untapped=creatures(s,t.p).filter(y=>!y.sealed&&race(effective(y,s),'ハンター'))
+   .filter(y=>api.untap(s,t.p,y));
+  const n=untapped.filter(y=>colors(effective(y,s)).includes('光')).length;
+  if(n)start(s,t,Array.from({length:n},()=>({op:'Offer',defs:[{op:'ShieldTop',n:1}]})));
+  break;
+ }
  case'g34_HydroFormation2074':{
   const rows=[...cardMoveRows579(s,{...t,owner:1-t.p,g2034NoChoice:true}).values()];
   if(!rows.length)break;
@@ -8010,6 +8017,11 @@ export function createSixPhotoRules(api){
   const host=sourceHost474(s,t.g828CompareAttacker?t.g399Attacker:t);
   const current=host&&!host.x.sealed&&api.isCreature(s,host.x)?currentPower506(s,host.x):t.g692LastPower;
   if(current===undefined||current===-Infinity||current==='-∞')break;
+  if(t.g2075PowerSweep){
+   start(s,t,[{op:'Sweep',to:t.to||'grave',...(t.to==='mana'?{toOwnerMana:true}:{}),
+    filter:{creature:true,belowPower:current===Infinity?'∞':current,g199Power:true}}]);
+   break;
+  }
   if(t.g1871Sword){
    put(s,{...t,op:'g34_Select',origin:'battle',owner:'opponent',n:2,optional:true,
     g692LastPower:current,g173Targets:true,g193Select:true,filter:{creature:true,tapped:true},
@@ -11229,6 +11241,8 @@ export function createSixPhotoRules(api){
  }
  function queue(s,p,x,defs,source=x.cardId,elementOrigin1411){
   const more={defs,...(elementOrigin1411===undefined?{}:{elementOrigin1411})};
+  if(x.g1064LastTapped!==undefined&&defs?.some(d=>d.g1064Tapped))
+   more.g1064LastTapped=x.g1064LastTapped;
   if(defs?.some(d=>d.op==='MillHostCost1771')){
    const n=cost(effective(x,s));more.g1771HostCost=n===Infinity?'∞':n;
   }
@@ -13164,7 +13178,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return related.filter(y=>!y.sealed&&card(y).g838AnyGrave&&!api.ignored(s,y)).map(key);
  }),g1672CreatureRefs:s.players.flatMap((own,p)=>own.battle
   .filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x))
-  .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:api.isCreature(s,x),race:c.race,name:c.name,colors:colors(c),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
+  .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,...(c.g303DeathWatch?.defs.some(d=>d.g1064Tapped)?{g1064LastTapped:!!x.tapped}:{}),creature:api.isCreature(s,x),race:c.race,name:c.name,colors:colors(c),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
    ...(race(c,'ドリームメイト')||s.players.some(own=>own.battle.some(y=>card(y).g1880DeathNames&&!y.sealed&&!api.ignored(s,y)))?{deathNames960:battleNames676(s,x)}:{}),...(hasSoul(card(x),'E')?{g860EvilSoul:true}:{}),...(c.g303DeathWatch?.g862OtherSoul&&leaving.some(row=>row.player===p&&row.uid===x.uid)?{g862OnlySelf:true}:{}),...(c.g891OwnCreatureLeaves&&!x.sealed&&!api.ignored(s,x)?{leaveDraw891:c.g891OwnCreatureLeaves,...(c.g1676BounceLeaves?{g1676BounceLeaves:true}:{})}:{}),
    ...(c.g965OtherOwnLeave?{g965OtherOwnLeave:true}:{}),
    ...(g1256HandEvolutionWatch[p].length&&api.isEvolution(x)?{g1256Evolution:true}:{}),
