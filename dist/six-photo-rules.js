@@ -8558,6 +8558,8 @@ export function createSixPhotoRules(api){
  case'g34_Baron2027':{
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
+ case'g34_GaiRelease2040':{const host=sourceHost474(s,t);if(!host||card(host.x).type!=='weapon'||!card(host.x).g2040Gaiheart)break;api.dragonRelease1361(s,host.p,host.x,{fortress:true});if(host.x.dragheartFlipped){const defs=effective(host.x,s).g2040ReleaseDefs;if(defs)queue(s,host.p,host.x,defs);}break;}
+ case'g34_GaiTurn2040':if(api.canAddTurn(s,t.p)){queueExtraTurn(s,t.p,{source:t.source});api.log(s,t.p,'extraTurn','ガイギンガが選ばれた：このターンの後に自分のターンを追加する',{cardId:t.source});}break;
  case'g34_TeethWatch2038':(s.extLimits??=[]).push({kind:'g2038Teeth',player:t.p,source:t.source,turn:s.turn,expires:'end',who:s.active});break;
  case'g34_TeethResolve2038':if(!api.spellIgnored(s,{type:'spell',cost:cost(card(t.source)),spellSource:t.source}))start(s,t,[{op:'Select',origin:'mana',to:'grave',n:1},{op:'ShieldGrave',optional:false}]);break;
  case'g34_DevotionRamp2037':start(s,t,[{op:'Offer',title:'現在のマナ枚数と同じ枚数をタップしてマナに置く？',defs:[{op:'Ramp',n:own.mana.length,tapped:true}]}]);break;
@@ -12509,7 +12511,8 @@ const grave=s.players[p].grave.flatMap(x=>{
       effective(watcher,s).g1158FirstAttackBreak&&api.isCreature(s,watcher)&&
       (watcher.uid!==x.uid||!api.selfStopped(s,p)))send(s,owner,watcher,'FirstAttackBreak1158',attacker);
   }
- }if(s.attackLifecycle){s.attackLifecycle.g543First=first;s.attackLifecycle.g543Refs=refs;}if(first)for(const r of s.extLimits||[]){
+ }if(s.g481Attackers.events.filter(e=>e.p===p).length===2)for(const weapon of s.players[p].battle)if(!weapon.sealed&&!weapon.faceDown&&card(weapon).type==='weapon'&&effective(weapon,s).g2040Gaiheart)queue(s,p,weapon,[{op:'AfterAttack542',defs:[{op:'GaiRelease2040'}]}]);
+ if(s.attackLifecycle){s.attackLifecycle.g543First=first;s.attackLifecycle.g543Refs=refs;}if(first)for(const r of s.extLimits||[]){
   if(r.kind!=='g543Shinka')continue;
   if(r.when==='firstAttack'&&refs.includes(key(r)))api.enqueue(s,r.p,{source:r.source,effect:'extended',
    task:task('g34_ResolveDelay537',r.p,r.source,{uid:r.uid,incarnation:r.incarnation,defs:[{op:'AfterAttack542',defs:[{op:'Untap',g191First:true}]}]})});
