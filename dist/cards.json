@@ -339960,17 +339960,186 @@
       ],
       "supportBatch": "phase-2055",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex04-041",
+      "name": "龍爪者“SVN”ムソウ/二爪流トレーニング",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ドラゴンギルド/ビートジョッキー",
+      "text": "W・ブレイカー\n自分の手札に加える、コスト７以上のクリーチャーであるシールドカードすべてに、「S・トリガー」を与える。\nこのクリーチャーが攻撃する時、自分のシールドを１つ相手に選ばせてもよい。そのシールドを自分の手札に加える。（その「S・トリガー」を使ってもよい）\n【呪文面】\n自分のクリーチャーを１体選ぶ。そのクリーチャーがこのターンはじめてタップされた時、アンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex04-041",
+      "limit": 4,
+      "breaker": 2,
+      "g1557ShieldTrigger": {
+        "creature": true,
+        "min": 7,
+        "g2056WholeCard": true
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ShieldHand",
+              "g1562PrintedST": true,
+              "g2056EnemyChooses": true
+            }
+          ]
+        }
+      ],
+      "spellFace": {
+        "name": "二爪流トレーニング",
+        "type": "spell",
+        "cost": 2,
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g885FirstTap": true,
+            "g983FirstTapThisTurn": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2056",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp11-020",
+      "name": "テンマ・ジャオー/モメッティ・アサーチ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "マフィ・ギャング",
+      "text": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分のシールドを１つ相手に選ばせ、手札に加える。（その「S・トリガー」を使ってもよい）\n【呪文面】\nS・トリガー S・トリガー\n自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに置く。次の自分のターンのはじめに、自分のシールドを１つ、墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp11-020",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldHand",
+          "g1562PrintedST": true,
+          "g2056EnemyChooses": true
+        }
+      ],
+      "spellFace": {
+        "name": "モメッティ・アサーチ",
+        "type": "spell",
+        "cost": 2,
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ShieldTop",
+            "n": 1
+          },
+          {
+            "op": "Schedule537",
+            "when": "nextOwnStart",
+            "spell": true,
+            "defs": [
+              {
+                "op": "ShieldGrave",
+                "g239ShieldGrave": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2056",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex15-b031",
+      "name": "だべべ村の大昆虫ギガマンティス /「虫虫大行進!!」",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "ジャイアント・インセクト",
+      "text": "進化：ジャイアント・インセクト１体の上に置く。\n自分の自然のクリーチャーが破壊される時、墓地に置くかわりにマナゾーンに置く。\n【呪文面】\nS・トリガー S・トリガー\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。そのクリーチャーよりコストが小さいジャイアント・インセクトを１体、自分のマナゾーンから出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-b031",
+      "limit": 4,
+      "evolution": {
+        "race": "ジャイアント・インセクト"
+      },
+      "g575ManaAura": {
+        "filter": {
+          "creature": true,
+          "color": "自然"
+        }
+      },
+      "spellFace": {
+        "name": "「虫虫大行進!!」",
+        "type": "spell",
+        "cost": 7,
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true,
+            "filter": {
+              "creature": true
+            },
+            "g2049LifeGate": true,
+            "g2056ManaFollow": {
+              "allowEvolution": true,
+              "optional": false,
+              "filter": {
+                "race": "ジャイアント・インセクト"
+              }
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2056",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2055,
-    "checkedAt": "2026-11-29T06:42:13.301Z",
-    "baseCount": 10396,
-    "newEffectCards": 1,
+    "phase": 2056,
+    "checkedAt": "2026-11-29T06:50:34.588Z",
+    "baseCount": 10397,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10397,
+    "totalCount": 10400,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/38015/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -373427,6 +373596,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36597/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36596/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2055,
+        "checkedAt": "2026-11-29T06:42:13.301Z",
+        "baseCount": 10396,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10397,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

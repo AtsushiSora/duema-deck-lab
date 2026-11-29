@@ -71970,5 +71970,272 @@
         }
       ]
     }
+  },
+  "dmex04-041": {
+    "phase": 2056,
+    "faces": [
+      {
+        "name": "龍爪者“SVN”ムソウ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "W・ブレイカー\n自分の手札に加える、コスト７以上のクリーチャーであるシールドカードすべてに、「S・トリガー」を与える。\nこのクリーチャーが攻撃する時、自分のシールドを１つ相手に選ばせてもよい。そのシールドを自分の手札に加える。（その「S・トリガー」を使ってもよい）",
+        "race": "ドラゴンギルド/ビートジョッキー",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "二爪流トレーニング",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "自分のクリーチャーを１体選ぶ。そのクリーチャーがこのターンはじめてタップされた時、アンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1557ShieldTrigger": {
+        "creature": true,
+        "min": 7,
+        "g2056WholeCard": true
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ShieldHand",
+              "g1562PrintedST": true,
+              "g2056EnemyChooses": true
+            }
+          ]
+        }
+      ],
+      "spellFace": {
+        "name": "二爪流トレーニング",
+        "type": "spell",
+        "cost": 2,
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g885FirstTap": true,
+            "g983FirstTapThisTurn": true
+          }
+        ]
+      }
+    },
+    "rawOfficialDetail": {
+      "status": "partial",
+      "faces": [
+        {
+          "name": "龍爪者“SVN”ムソウ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "W・ブレイカー\n自分の手札に加える、コスト７以上のクリーチャーであるシールドカードすべてに、「S・トリガー」を与える。\nこのクリーチャーが攻撃する時、自分のシールドを１つ相手に選ばせてもよい。そのシールドを自分の手札に加える。（その「S・トリガー」を使ってもよい）",
+          "race": "ドラゴンギルド/ビートジョッキー",
+          "powerText": "6000",
+          "missingFields": []
+        },
+        {
+          "name": "二爪流トレーニング",
+          "typeText": "呪文",
+          "civilizationText": "",
+          "civilizations": [],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "自分のクリーチャーを１体選ぶ。そのクリーチャーがこのターンはじめてタップされた時、アンタップする。",
+          "race": "",
+          "powerText": "",
+          "missingFields": [
+            "civilization"
+          ]
+        }
+      ]
+    },
+    "faceImageEvidence": {
+      "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex04-041a.jpg",
+      "sha256": "d5d1d25d61870620739855c960cc6a4f2c1c3bc779607dc224f5aa1a34ca672c",
+      "reviewedAt": "2026-11-29T06:50:34.588Z",
+      "reason": "Complete official image visually reviewed: spell civilization is 火. Only its HTML civilization field is blank; all original metadata and ability text retained.",
+      "faces": [
+        {
+          "index": 1,
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp11-020": {
+    "phase": 2056,
+    "faces": [
+      {
+        "name": "テンマ・ジャオー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分のシールドを１つ相手に選ばせ、手札に加える。（その「S・トリガー」を使ってもよい）",
+        "race": "マフィ・ギャング",
+        "powerText": "7000",
+        "missingFields": []
+      },
+      {
+        "name": "モメッティ・アサーチ",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "S・トリガー S・トリガー\n自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに置く。次の自分のターンのはじめに、自分のシールドを１つ、墓地に置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldHand",
+          "g1562PrintedST": true,
+          "g2056EnemyChooses": true
+        }
+      ],
+      "spellFace": {
+        "name": "モメッティ・アサーチ",
+        "type": "spell",
+        "cost": 2,
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ShieldTop",
+            "n": 1
+          },
+          {
+            "op": "Schedule537",
+            "when": "nextOwnStart",
+            "spell": true,
+            "defs": [
+              {
+                "op": "ShieldGrave",
+                "g239ShieldGrave": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dmex15-b031": {
+    "phase": 2056,
+    "faces": [
+      {
+        "name": "だべべ村の大昆虫ギガマンティス",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "進化：ジャイアント・インセクト１体の上に置く。\n自分の自然のクリーチャーが破壊される時、墓地に置くかわりにマナゾーンに置く。",
+        "race": "ジャイアント・インセクト",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "「虫虫大行進!!」",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。そのクリーチャーよりコストが小さいジャイアント・インセクトを１体、自分のマナゾーンから出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "ジャイアント・インセクト"
+      },
+      "g575ManaAura": {
+        "filter": {
+          "creature": true,
+          "color": "自然"
+        }
+      },
+      "spellFace": {
+        "name": "「虫虫大行進!!」",
+        "type": "spell",
+        "cost": 7,
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true,
+            "filter": {
+              "creature": true
+            },
+            "g2049LifeGate": true,
+            "g2056ManaFollow": {
+              "allowEvolution": true,
+              "optional": false,
+              "filter": {
+                "race": "ジャイアント・インセクト"
+              }
+            }
+          }
+        ]
+      }
+    }
   }
 }
