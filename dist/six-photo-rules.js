@@ -1040,7 +1040,7 @@ export function createSixPhotoRules(api){
    for(const watch of watches){
     if(watch.g814CreatureTarget&&!s.players[owner].battle.some(y=>y.uid===s.attack?.target&&api.isCreature(s,y)))continue;
     if(watch.g814ShieldBroken&&!s.players[owner].brokenThisTurn)continue;
-    if((watch.who==='both'||(watch.who==='self'?owner===p:owner!==p))&&!(x.uid===attacker.uid&&(watch.other||api.selfStopped(s,p)))&&(!watch.first||first)&&(!watch.g768AttackNumber||watch.g768AttackNumber===number)&&(!watch.g764FirstCostSix||firstCostSix)&&(!watch.g1222FirstDragon||firstDragon)&&(!watch.g1236FirstAbyss||firstAbyss)&&(!watch.entryTurn||attacker.entered===s.turn)&&(!watch.playerAttack||s.attack?.target==='player')&&(!watch.g799FirstPlayer||firstPlayer)&&(!watch.defs.some(d=>d.g747Once)||!parottaUsed747(s,x))&&!used792(s,x,watch.defs[0])&&matches(s,p,attacker,watch.filter)){
+    if((watch.who==='both'||(watch.who==='self'?owner===p:owner!==p))&&!(x.uid===attacker.uid&&(watch.other||api.selfStopped(s,p)))&&(!watch.first||first)&&(!watch.g2109FirstOverall||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.length)&&(!watch.g768AttackNumber||watch.g768AttackNumber===number)&&(!watch.g764FirstCostSix||firstCostSix)&&(!watch.g1222FirstDragon||firstDragon)&&(!watch.g1236FirstAbyss||firstAbyss)&&(!watch.entryTurn||attacker.entered===s.turn)&&(!watch.playerAttack||s.attack?.target==='player')&&(!watch.g799FirstPlayer||firstPlayer)&&(!watch.defs.some(d=>d.g747Once)||!parottaUsed747(s,x))&&!used792(s,x,watch.defs[0])&&matches(s,p,attacker,watch.filter)){
      if(watch.defs.some(d=>d.g1197Attacker)&&s.attack)s.attack.g1197Watched=true;
      if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
    }
@@ -7604,6 +7604,13 @@ export function createSixPhotoRules(api){
    else if(t.mode==='tiger')start(s,t,[{op:'Select',origin:'hand',n:t.wins,optional:true,deploy:true,noEvolve:true,
     filter:{creature:true,color:'光',blocker:true,nonEvolution:true}}]);}
   break;
+ case'g34_DangerSpell2109':{
+  const options=[];
+  if(targetOptions(s,t.p,creatures(s,1-t.p).filter(y=>!y.sealed&&!y.faceDown)).length)options.push(opt('相手のクリーチャーをマナに置く','creature',15));
+  if(opp.shields.length)options.push(opt('相手のシールドをマナに置く','shield',10));
+  if(options.length)choice(s,t,'マナに置くものを選ぶ',options);
+  break;
+ }
  case'g34_JudgeEntry2107':api.singleJudge(s,t.p,t.source,t.uid,{...t,op:'g34_JudgeEntryWin2107'});break;
  case'g34_JudgeEntryWin2107':
   if(t.mode==='fight')start(s,t,[{op:'FightAttacker798',g399Attacker:t.entrant}]);
@@ -9140,6 +9147,7 @@ export function createSixPhotoRules(api){
     if(!matches(s,t.p,{...y,cardId:y.cardId},t.filter))return [];
     return faces(card(y)).flatMap((c,face)=>{
      if(t.g2086Face!==undefined&&face!==t.g2086Face)return [];
+     if(t.g2109TrapSpell&&!c.name.includes('トラップ')&&!c.g1660TrapReading)return [];
      const type=c.type;
      if(t.g2029Name&&exactName(creatureFaceName(c))!==exactName(t.g2029Name))return [];
      if(!api.canExecuteUnpaid(s,t.p,c)||t.g1672ManaCivilizations&&!manaCivilizations1672(s,t.p,c))return [];
@@ -10573,6 +10581,7 @@ export function createSixPhotoRules(api){
  case'g34_LauncherShields1956':
   put(s,{...t,selected:[...t.selected,v]});
   break;
+ case'g34_DangerSpell2109':start(s,t,[v==='creature'?{op:'Target',to:'mana',toOwnerMana:true}:{op:'ShieldMana557',toOwnerMana:true}]);break;
  case'g34_RepeatContinue2105':put(s,{...t,op:v?'g34_RepeatJudge2105':'g34_RepeatFinish2105'});break;
  case'g34_VivaPick2106':{const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(y)put(s,{...t,remaining:t.remaining-1,selected:[...t.selected,{uid:y.uid,incarnation:y.incarnation||0}]});break;}
  case'g34_CurryCount2105':if(v)start(s,t,[{op:'Ramp',n:v}]);break;
@@ -10641,7 +10650,7 @@ export function createSixPhotoRules(api){
   break;
  case'g34_ShieldMana557':{
   if(!s.players[1-t.p].shields.some(x=>x.uid===v))break;
-  const moved=api.moveShields(s,1-t.p,[v],'mana');
+  const moved=api.moveShields(s,1-t.p,[v],'mana',t.toOwnerMana?{toOwnerMana:true}:{});
   finishOrDeferShield1352(s,t,'mana',1-t.p,moved);
   break;
  }
