@@ -78872,5 +78872,42 @@
       "untargetable": true,
       "g2088GraveSpellHandLock": true
     }
+  },
+  "dmrp04s-006": {
+    "phase": 2089,
+    "faces": [
+      {
+        "name": "凶鬼04号 ビビム",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンまたは墓地を離れた時、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを?3000する。",
+        "race": "マフィ・ギャング",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンまたは墓地を離れた時、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを－3000する。",
+      "breaker": 2,
+      "g172Leave": [
+        {
+          "op": "Target",
+          "power": -3000,
+          "g242PowerMinus": true
+        }
+      ],
+      "g2089GraveLeave": [
+        {
+          "op": "Target",
+          "power": -3000,
+          "g242PowerMinus": true
+        }
+      ]
+    }
   }
 }

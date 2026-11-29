@@ -1,10 +1,22 @@
 // Transient zone provenance. Rebuilt for each action, including after JSON restore.
 // Kept out of card objects, saved decks and serialized game state.
-const positions=new WeakMap(),lists=new WeakMap(),graveStates2088=new WeakMap();
+const positions=new WeakMap(),lists=new WeakMap(),graveStates2088=new WeakMap(),graveExit2089=new WeakMap();
 const physical=x=>[x,...['under','godLinks','psychicLinks','shieldStack'].flatMap(k=>(x[k]||[]).flatMap(physical))];
-export function noteZone1653(s,p,zone,...cards){const map=positions.get(s);if(!map)return;for(const x of cards)if(x?.uid)for(const y of physical(x)){map.set(y.uid,{zone,p});if(zone==='grave')graveStates2088.get(s)?.set(y.uid,{p,state:structuredClone(y)});else graveStates2088.get(s)?.delete(y.uid);}}
+export function noteZone1653(s,p,zone,...cards){const map=positions.get(s);if(!map)return;for(const x of cards)if(x?.uid)for(const y of physical(x)){
+ const previous=map.get(y.uid),before=graveStates2088.get(s)?.get(y.uid);
+ if(previous?.zone==='grave'&&zone!=='grave'&&before)graveExit2089.get(s)?.(previous.p,before.state,zone);
+ map.set(y.uid,{zone,p});if(zone==='grave')graveStates2088.get(s)?.set(y.uid,{p,state:structuredClone(y)});else graveStates2088.get(s)?.delete(y.uid);
+}}
 export const graveState2088=(s,x)=>graveStates2088.get(s)?.get(x.uid);
-export function trackManaOrigins1653(s){
+// Some older effects commit a library insertion directly. Reconcile those
+// committed positions, while ignoring cards still held in their original grave.
+export function observeGraveExits2089(s,watched){
+ const pending=[...(graveStates2088.get(s)||[])].filter(([,r])=>watched(r.state));if(!pending.length)return;
+ const actual=new Map();for(const[p,own]of s.players.entries())for(const zone of['deck','hand','grave','mana','battle','shields','extra','gr','seals','abyss'])for(const x of own[zone]||[])for(const y of physical(x))actual.set(y.uid,{p,zone,x:y});
+ for(const[uid]of pending){const row=actual.get(uid);if(row&&row.zone!=='grave')noteZone1653(s,row.p,row.zone,row.x);}
+}
+export function trackManaOrigins1653(s,onGraveExit2089){
+ graveExit2089.delete(s);
  const map=new Map();positions.set(s,map);graveStates2088.set(s,new Map());
  for(const[p,own]of s.players.entries()){
   for(const zone of['deck','hand','grave','mana','battle','shields','extra','gr','seals','abyss']){
@@ -18,6 +30,7 @@ export function trackManaOrigins1653(s){
  // Rule 409.1c: a resolving spell still belongs to its original zone.
  const seen=new Set();function spell(f){if(!f||seen.has(f))return;seen.add(f);if(f.inst&&!f.virtual&&!f.g1647EarlyMoved){const p=f.owner??f.player??f.caster;noteZone1653(s,p,f.shieldCast?'shields':f.origin||f.spell?.summonOrigin||'hand',f.inst);if(f.inst.g1743KingOrigins)for(const r of f.inst.g1743KingOrigins)map.set(r.uid,{p,zone:r.origin});}spell(f.previous);spell(f.parent);}
  spell(s.resolvingSpell);for(const f of s.extSpells||[])spell(f);
+ if(onGraveExit2089)graveExit2089.set(s,onGraveExit2089);
 }
 export function removedZone1653(list,x){const row=lists.get(list);if(row)noteZone1653(row.s,row.p,row.zone,x);}
 export function manaOrigins1653(s,cards){const map=positions.get(s);return cards.map(x=>({uid:x.uid,...map?.get(x.uid)}));}
