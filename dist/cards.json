@@ -341443,18 +341443,129 @@
       },
       "supportBatch": "phase-2072",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm11-031",
+      "name": "守護と偶然の象徴",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nマナゾーンに置く時、このカードはタップして置く。\n自分の山札の上から４枚を表向きにする。その中から「ブロッカー」を持つカードを自分の手札に加え、他の３枚を好きな順番で自分の山札の一番下に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm11-031",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "n": 1,
+              "filter": {
+                "blocker": true
+              },
+              "to": "hand"
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "supportBatch": "phase-2073",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp01-010",
+      "name": "自然星人",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12000,
+      "race": "グランセクト/スペシャルズ",
+      "text": "T・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分のマナゾーンにあるカードを数える。それと同じ枚数のカードを、自分の山札の上からマナゾーンにタップして置いてもよい。\n自分のターンの終わりに、自然のパワー12000以上のクリーチャーを１体、自分のマナゾーンから手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp01-010",
+      "limit": 4,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "NaturalAlien2073"
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "hand",
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "自然",
+            "minPower": 12000
+          }
+        }
+      ],
+      "supportBatch": "phase-2073",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr02-008",
+      "name": "転生スイッチ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nバトルゾーンにあるクリーチャーを１体選び、持ち主の手札に戻す。その後、そのプレイヤーは、選ばれたクリーチャーよりコストが小さいクリーチャーを１体自身の手札から選び、バトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-008",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "to": "hand",
+          "g2073TransSwitch": true
+        }
+      ],
+      "supportBatch": "phase-2073",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2072,
-    "checkedAt": "2026-11-29T09:58:27.273Z",
-    "baseCount": 10431,
+    "phase": 2073,
+    "checkedAt": "2026-11-29T10:10:30.005Z",
+    "baseCount": 10434,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10434,
+    "totalCount": 10437,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44823/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35208/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35209/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35210/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35211/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35212/",
+      "https://dm.takaratomy.co.jp/rule/qa/45224/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -375183,6 +375294,21 @@
         "totalCount": 10431,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2072,
+        "checkedAt": "2026-11-29T09:58:27.273Z",
+        "baseCount": 10431,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10434,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44823/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

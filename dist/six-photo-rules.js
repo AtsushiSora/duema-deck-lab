@@ -7409,6 +7409,11 @@ export function createSixPhotoRules(api){
  case'g34_EachRamp1532':
   put(s,...[s.active,1-s.active].map(p=>({...t,op:'g34_Ramp',p,controller:t.controller??t.p})));
   break;
+ case'g34_NaturalAlien2073':{
+  const n=own.mana.length;
+  if(n)start(s,t,[{op:'Offer',defs:[{op:'Ramp',n,tapped:true}]}]);
+  break;
+ }
  case'g34_Ramp':
   if(t.optional)choice(s,t,'山札からマナに置く枚数を選ぶ',Array.from({length:Math.min(t.n==='∞'?Infinity:t.n,own.deck.length)+1},(_,n)=>opt(n+'枚',n,n<own.deck.length?n*5:-100)));
   else if(t.g1152CreatureCivilizations){
@@ -10689,6 +10694,17 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Target':
+  if(t.g2073TransSwitch){
+   const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);
+   if(y){
+    const owner=y.cardOwner??v.p,n=cost(effective(y,s));
+    put(s,task('g34_Sequence',owner,t.source,{controller:t.controller??t.p,
+     defs:[{op:'Select',origin:'hand',deploy:true,n:1,optional:true,
+      filter:{creature:true,belowCost:n===Infinity?'∞':n}}]}));
+    move(s,[{player:v.p,uid:y.uid,to:'hand',destroy:false,controller:t.controller??t.p}]);
+   }
+   break;
+  }
   if(t.g1818DeathDraw){
    const y=v&&own.battle.find(x=>x.uid===v.uid);
    if(y)(s.extLimits??=[]).push({kind:'g1818DeathDraw',player:t.p,source:t.source,
