@@ -346954,17 +346954,107 @@
       },
       "supportBatch": "phase-2132",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp06-008",
+      "name": "ワイルド・シールド・クライマックス",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ジョーカーズ",
+      "text": "自分の《ジョット・ガン・ジョラゴン》が破壊される時、かわりにこのカードを自分の手札から捨ててもよい。\nこのクリーチャーがバトルゾーンに出た時、そのターン、自分のクリーチャー１体のパワーを２倍する。その後、相手のクリーチャーを１体選ぶ。その２体をバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp06-008",
+      "limit": 4,
+      "g2133HandStay": {
+        "name": "ジョット・ガン・ジョラゴン",
+        "destroyOnly": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FightBuff241",
+          "power": 0,
+          "powerMultiplier": 2
+        }
+      ],
+      "supportBatch": "phase-2133",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr01-022",
+      "name": "オンセン・無敵タイム",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "カードを２枚まで引く。\n次の自分のターンのはじめまで、自分の《ガロウズ・セブ・カイザー》がバトルゾーンを離れる時、かわりにバトルゾーンにとどまる。\n自分の《ガロウズ・セブ・カイザー》がバトルゾーンを離れる時、かわりにこのカードを自分の手札から捨ててもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-022",
+      "limit": 4,
+      "g2133HandStay": {
+        "name": "ガロウズ・セブ・カイザー"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DrawUpTo",
+          "n": 2
+        },
+        {
+          "op": "NamedStay2133",
+          "name": "ガロウズ・セブ・カイザー"
+        }
+      ],
+      "supportBatch": "phase-2133",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04m-m01",
+      "name": "ジョット・ガン・ジョラゴンJoe",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "ジョーカーズ・ドラゴン",
+      "text": "バトルゾーンに自分のジョーカーズが６体以上あれば、このクリーチャーのコストは１になる。\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から２枚を表向きにして手札に加える。それらのコストの合計以下になるように、バトルゾーンにある相手のカードを好きな枚数選ぶ。相手はそれを好きな順序で自身の山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04m-m01",
+      "limit": 4,
+      "g2133JoeSummon": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "JoeReveal2133"
+        }
+      ],
+      "supportBatch": "phase-2133",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2132,
-    "checkedAt": "2026-11-29T22:27:55.064Z",
-    "baseCount": 10569,
-    "newEffectCards": 1,
+    "phase": 2133,
+    "checkedAt": "2026-11-29T22:51:18.360Z",
+    "baseCount": 10570,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10570,
+    "totalCount": 10573,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/31758/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36330/",
+      "https://dm.takaratomy.co.jp/rule/qa/31671/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -381647,6 +381737,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/31744/",
           "https://dm.takaratomy.co.jp/rule/qa/33323/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2132,
+        "checkedAt": "2026-11-29T22:27:55.064Z",
+        "baseCount": 10569,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10570,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
