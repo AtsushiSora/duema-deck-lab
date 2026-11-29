@@ -339084,18 +339084,131 @@
       ],
       "supportBatch": "phase-2044",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-053",
+      "name": "頂上演者 スケプティック",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 6000,
+      "race": "ファイアー・バード/レクスターズ",
+      "text": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのターン、自分がタマシードを使うか呪文を唱えていなければ、このクリーチャーは攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-053",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g260Self": {
+        "filter": {
+          "g2045NoUse": true
+        },
+        "grants": {
+          "noAttack": true
+        }
+      },
+      "supportBatch": "phase-2045",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex14-001",
+      "name": "「超感覚の聖狗」",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5500,
+      "race": "メタリカ/チーム銀河",
+      "text": "このクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目を表向きにし、新しいシールドとしてシールドゾーンに置く。\nレインボーナス：バトルゾーンに自分の多色クリーチャーがあれば、相手のターン中、自分の手札に加える表向きのシールドカードすべてに「S・トリガー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-001",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop",
+          "faceUp": true
+        }
+      ],
+      "g2045Dog": true,
+      "supportBatch": "phase-2045",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-123",
+      "name": "聖域の守護神・アテナ -NON-",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11000,
+      "race": "エンジェル・コマンド/ゴッド",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から２枚までを裏向きのまま、それぞれ新しいシールドとして自分のシールドゾーンに置く。\n自分のシールドが７つ以上あれば、自分のゴッドすべてはパワーを+6000され、シールドをさらに１枚ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-123",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "AthenaShield2045"
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "min": 7
+          }
+        },
+        "grants": {
+          "g205Aura": {
+            "power": 6000,
+            "filter": {
+              "creature": true,
+              "race": "ゴッド"
+            }
+          }
+        }
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "ゴッド"
+          },
+          "g557Condition": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "min": 7
+            }
+          },
+          "grants": {
+            "extraBreak": 1
+          }
+        }
+      ],
+      "supportBatch": "phase-2045",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2044,
-    "checkedAt": "2026-11-29T05:08:44.353Z",
-    "baseCount": 10372,
-    "newEffectCards": 1,
+    "phase": 2045,
+    "checkedAt": "2026-11-29T05:17:03.400Z",
+    "baseCount": 10373,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10373,
+    "totalCount": 10376,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41094/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -372377,6 +372490,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35205/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2044,
+        "checkedAt": "2026-11-29T05:08:44.353Z",
+        "baseCount": 10372,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10373,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41094/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
