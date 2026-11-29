@@ -11793,6 +11793,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   return found;
  },
+ taiyoShield2039(s,p,x){return !x.sealed&&!x.faceDown&&api.isCreature(s,x)&&!api.isEvolution(x)&&cost(effective(x,s,true))<=5&&colors(effective(x,s,true)).some(c=>c==='光'||c==='火')&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2039Taiyo);},
  destroyToShield877(s,p,x){
   return creatures(s,p).some(source=>{
    if(source.uid===x.uid||source.sealed||!card(source).g877DestroyToShield)return false;
