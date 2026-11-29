@@ -8552,6 +8552,8 @@ export function createSixPhotoRules(api){
  case'g34_Baron2027':{
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
+ case'g34_PuupanShield2031':{const x=own[t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);if(!x||!card(x).g2031Puupan||api.handAbilityIgnored(s,x))break;const rows=puupanShields2031(s,t.p);if(rows.length)choice(s,t,'召喚コスト：手札に加える自分のシールドを1つ選ぶ（S・トリガー不可）',rows.map((root,i)=>opt('シールド'+(i+1),root.uid,5)));break;}
+ case'g34_PuupanPay2031':{const x=own[t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);if(!x||!api.canMoveZone(s,t.p,t.origin)||!ladyPermits2030(s,t.p,x,card(x),t.origin).includes(t.permit))break;cast(s,t.p,x.uid,false,null,0,puupanPayment2031(),t.origin,'プーパンの代替コスト',false,t.permit);break;}
  case'g34_CottonName2029':{const shown=api.peekTop(s,t.p),known=shown?new Set(faces(card(shown)).map(c=>exactName(creatureFaceName(c)))):new Set(),names=new Map();for(const c of api.allCards())for(const f of faces(c)){const printed=creatureFaceName(f),name=exactName(printed);if(!names.has(name))names.set(name,{name:printed,id:c.id});}choice(s,t,'カード名を1つ言う',[...names.values()].map(c=>opt(c.name,c.name,known.has(exactName(c.name))?60:0,c.id)));break;}
  case'g34_CottonReveal2029':{const ids=look(s,{...t,n:1,public:true}),top=own.deck.find(x=>ids.includes(x.uid));if(top){const ref={uid:top.uid,serial:top.zoneSerial||0};release(s,t.p,top.uid);if(faces(card(top)).some(c=>exactName(creatureFaceName(c))===exactName(t.g2029Name)))start(s,t,[{op:'Execute',origin:'deck',optional:true,g1616Refs:[ref],g2029Name:t.g2029Name}]);}api.deckCheck(s,t.p);break;}
  case'g34_Lagoon2028':choice(s,t,'山札の一番上を下に置くプレイヤーを選ぶ',[opt('自分',t.p,5),opt('相手',1-t.p,8)]);break;
@@ -10281,6 +10283,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_PuupanShield2031':if(puupanShields2031(s,t.p).some(root=>root.uid===v)){put(s,{...t,op:'g34_PuupanPay2031'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;
  case'g34_CottonName2029':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[{op:'CottonReveal2029',g2029Name:v}]);break;
  case'g34_Lagoon2028':start(s,t,[{op:'LagoonMove2028',g2028Player:v}]);break;
  case'g34_MiracklePick2027':if(v===null)put(s,{...t,done:true});else if(!t.selected.includes(v)&&t.ids.includes(v))put(s,{...t,selected:[...t.selected,v]});break;
@@ -11093,6 +11096,8 @@ export function createSixPhotoRules(api){
  }
  function ladySources2030(s,p){return s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&card(x).g2030Lady&&!api.ignored(s,x));}
  function ladyAura2030(s,p){if(civilAuraReading.has(s))return 0;civilAuraReading.add(s);try{return ladySources2030(s,p).filter(x=>ownCondition(s,p,{creatureOrSeed:true,color:'光',faceUp:true,g258Civil:5},x.uid)).length;}finally{civilAuraReading.delete(s);}}
+ function puupanShields2031(s,p){return s.players[p].shields.filter(root=>api.shieldCards(root).every(x=>!x.g37ShieldHeld));}
+ function puupanPayment2031(){return{cost:3,civilizations:['火'],fixedPayment:true};}
  function ladyPayment2030(c,n=0){return{cost:2,civilizations:['光'],fixedPayment:true,...(n?{g1411BuzzN:n}:{})};}
  function ladyPermits2030(s,p,x,c,origin){return origin==='deck'?(api.visionUse2030(s,p,x,c)?[null]:[]):api.costAltPermits568(s,p,x,c,origin);}
  function blockerAura1226(s,p){
@@ -13362,6 +13367,8 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  summonTapDonors1293,projectSummonTap1293,ladyAura2030,
  mainActions(s,p){const own=s.players[p],out=graveActions1226(s,p);
+  if(puupanShields2031(s,p).length)for(const origin of ['hand','mana','grave','deck'])for(const x of origin==='deck'?[api.peekTop(s,p)].filter(Boolean):own[origin]){const c=api.zoneCard(s,p,x,origin);if(!c.g2031Puupan||x.faceDown||api.handAbilityIgnored(s,x)||!api.canMoveZone(s,p,origin))continue;const permits=ladyPermits2030(s,p,x,c,origin);if(!permits.length||!api.canCast(s,p,c,origin)||!api.canEnter(s,p,c,{origin,execution:true})||!api.canPay(s,p,{...c,...puupanPayment2031(),summonOrigin:origin,executionUid:x.uid}))continue;for(const permit of new Set(permits))out.push({kind:'play',alternative:'sixPhoto',role:'puupan2031',uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,cost:3,label:c.name+'をシールド1つと火を含む3マナで召喚'});
+  }
   if(ladySources2030(s,p).length)for(const origin of ['hand','mana','grave','deck'])for(const x of origin==='deck'?[api.peekTop(s,p)].filter(Boolean):own[origin])for(const [face,c]of faces(api.zoneCard(s,p,x,origin)).entries()){
    if(x.faceDown||!['creature','seed'].includes(c.type)||cost(c)>4||!api.canMoveZone(s,p,origin))continue;
    const permits=ladyPermits2030(s,p,x,c,origin);if(!permits.length||!api.canCast(s,p,c,origin)||!api.canEnter(s,p,c,{origin,execution:true}))continue;const bases=api.evolutionBases(s,p,c),complex=!!c.g31Evolution;
@@ -13487,6 +13494,7 @@ const grave=s.players[p].grave.flatMap(x=>{
 for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand')||c.type==='creature'&&!api.canEnter(s,p,c,{origin:'hand',execution:true}))continue;let okay=false;if(r==='sirius')okay=creatures(s,p).filter(y=>angel(effective(y,s))&&!y.tapped&&api.canUntap(y)).length>=5;if(r==='zero')okay=own.hand.filter(y=>y!==x&&colors(card(y)).includes('闇')).length>=3&&creatures(s,p).filter(y=>colors(effective(y,s)).includes('闇')&&api.canLeave(s,p,y)).length>=3;if(r==='reiai')okay=own.battle.filter(y=>api.canLeave(s,p,y)).length>=2&&api.canPay(s,p,{...c,cost:5,civilizations:['光','闇','自然'],fixedPayment:true});if(okay)out.push({kind:'play',alternative:'sixPhoto',uid:x.uid,cardId:x.cardId,role:r,label:c.name+'を代替コストで使う',cost:r==='reiai'?5:0});}return out;},
  alternative(s,p,a){
   if(a.role==='futureExtra1977'){const x=s.players[p].extra.find(x=>x.uid===a.uid),c=x&&card(x);if(c?.g1977ExtraCost!==undefined)cast(s,p,x.uid,false,null,0,{cost:c.g1977ExtraCost},'extra','超次元ゾーンから唱える');return;}
+  if(a.role==='puupan2031'){const origin=a.origin||'hand',x=s.players[p][origin].find(x=>x.uid===a.uid);if(!x||!card(x).g2031Puupan||!puupanShields2031(s,p).length||!ladyPermits2030(s,p,x,card(x),origin).includes(a.manaPermit))throw Error('プーパンの代替コストを使えません');put(s,task('g34_PuupanShield2031',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0,origin,permit:a.manaPermit}));return;}
   if(a.role==='lady2030'){const origin=a.origin||'hand',x=s.players[p][origin].find(x=>x.uid===a.uid),c=x&&faces(api.zoneCard(s,p,x,origin))[a.face||0];if(!c||!ladySources2030(s,p).length||!['creature','seed'].includes(c.type)||cost(c)>4||!ladyPermits2030(s,p,x,c,origin).includes(a.manaPermit))throw Error('レディゴの代替コストを使えません');cast(s,p,a.uid,false,a.baseUid??null,a.face||0,ladyPayment2030(c,a.g1411BuzzN||0),origin,'レディゴの代替コスト',false,a.manaPermit);return;}
   if(a.role==='discardSummon1791'){put(s,task('g34_DiscardSummon1791',p,a.cardId,{uid:a.uid,serial:s.players[p][a.origin].find(x=>x.uid===a.uid)?.zoneSerial||0,origin:a.origin,permit:a.manaPermit,selected:[]}));return;}
   if(a.role==='summonTap1293'){
