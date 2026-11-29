@@ -89143,5 +89143,41 @@
         }
       ]
     }
+  },
+  "dmrp11-s11": {
+    "phase": 2132,
+    "faces": [
+      {
+        "name": "ジャガライガーV7",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マッハファイター（このクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nW・ブレイカー\nこのクリーチャーがバトルに勝った時、GR召喚する。\n自分のマナゾーンでカードをタップする時、バトルゾーンに自分のGRクリーチャーが３体以上あれば、タップする好きな枚数のカードのマナの数字を２にしてもよい。",
+        "race": "ジョーカーズ/ワンダフォース",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "breaker": 2,
+      "g189BattleWin": [
+        {
+          "op": "AuraGr1353"
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g1471GrCount": 3
+        },
+        "grants": {
+          "g2020OptionalMana": "all"
+        }
+      }
+    }
   }
 }
