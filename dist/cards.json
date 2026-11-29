@@ -342604,18 +342604,87 @@
       ],
       "supportBatch": "phase-2082",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-S11",
+      "name": "堕チシ八叉ノ蛇神",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 6000,
+      "race": "デーモン・コマンド/アビスロイヤル",
+      "text": "G-NEO進化：闇、火、または自然のクリーチャー１体の上に置いてもよい。\nマッハファイター\nW・ブレイカー\n自分のクリーチャーが出たターンに攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手の手札を１枚見ないで選び、捨てさせる。\n▶このクリーチャーは相手のシールドを１つブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-S11",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "gNeo": true,
+      "machFighter": true,
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "entryTurn": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "相手の手札を1枚見ないで選んで捨てさせる",
+                "defs": [
+                  {
+                    "op": "Discard",
+                    "n": 1,
+                    "random": true
+                  }
+                ]
+              },
+              {
+                "label": "このクリーチャーでシールドを1つブレイクする",
+                "defs": [
+                  {
+                    "op": "SnakeBreak2083"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2083",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2082,
-    "checkedAt": "2026-11-29T11:27:05.083Z",
-    "baseCount": 10462,
+    "phase": 2083,
+    "checkedAt": "2026-11-29T11:33:43.160Z",
+    "baseCount": 10463,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 10463,
+    "totalCount": 10464,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47371/"
+      "https://dm.takaratomy.co.jp/rule/qa/49220/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -376511,6 +376580,21 @@
         "totalCount": 10462,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2082,
+        "checkedAt": "2026-11-29T11:27:05.083Z",
+        "baseCount": 10462,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10463,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47371/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

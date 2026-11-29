@@ -3969,6 +3969,10 @@ export function createSixPhotoRules(api){
   choice(s,t,'宣言するカード名を選ぶ',options);
   break;
  }
+ case'g34_SnakeBreak2083':
+  // Borrowing makes the spell the source; it is not "this creature" (QA49217/49220).
+  if(card(t.source).type==='creature')start(s,t,[{op:'Break497',n:1,g747CreatureBreak:true,g913DepartedBreaker:true}]);
+  break;
  case'g34_KRamp2082':{
   const held=reserved(own),refs=own.deck.filter(x=>!held.has(x.uid)).slice(0,3).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
   start(s,t,[{op:'Ramp',n:3,g809Together:true},{op:'KPick2082',refs}]);break;
