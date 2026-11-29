@@ -8567,6 +8567,7 @@ export function createSixPhotoRules(api){
  case'g34_Baron2027':{
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
+ case'g34_BabelPlayer2044':choice(s,t,'バベルギヌスの効果でクリーチャーを選ぶプレイヤーを選ぶ',[opt('自分',t.p,10),opt('相手',1-t.p,10)]);break;
  case'g34_DecoLowest2041':{const rows=decoLowest2041(s,1-t.p);if(rows.length)choice(s,t,'相手の超次元ゾーンでコストが一番小さいクリーチャーを選ぶ',rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},cost(card(x)),x.cardId)));break;}
  case'g34_DecoOffer2041':{const x=own.extra.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);if(x&&canPut(s,t.p,x,'extra'))choice(s,t,card(x).name+'を超次元ゾーンから出す？',[opt('出す',true,15,x.cardId),skip()]);break;}
  case'g34_GaiRelease2040':{const host=sourceHost474(s,t);if(!host||card(host.x).type!=='weapon'||!card(host.x).g2040Gaiheart)break;api.dragonRelease1361(s,host.p,host.x,{fortress:true});if(host.x.dragheartFlipped){const defs=effective(host.x,s).g2040ReleaseDefs;if(defs)queue(s,host.p,host.x,defs);}break;}
@@ -8785,6 +8786,7 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_BabelPlayer2044':if(v===0||v===1)start(s,t,[{op:'Target',owner:v,to:'grave',optional:true,filter:{creature:true},g587AfterSelection:true,after:[{op:'Select',owner:v,origin:'grave',n:1,deploy:true,g803DeployForOwner:true,filter:{creature:true,nonEvolution:true,g2027ExceptName:'魔龍バベルギヌス'}}]}]);break;
  case'g34_DecoLowest2041':if(v)start(s,{...t,p:1-t.p,controller:t.p},[{op:'DecoOffer2041',target:v.uid,serial:v.serial}]);break;
  case'g34_DecoOffer2041':if(v){const x=own.extra.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);if(x&&canPut(s,t.p,x,'extra'))put(s,{...t,op:'g34_Put',origin:'extra'});}break;
  case'g34_DekuroHand1986':{
