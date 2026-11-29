@@ -66152,5 +66152,495 @@
         ]
       }
     }
+  },
+  "dmrp04s-m01": {
+    "phase": 2019,
+    "faces": [
+      {
+        "name": "サッヴァークDG",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーがバトルゾーンに出た時、自分の山札の上から３枚を表向きにする。その中からメタリカ、ドラゴン、呪文をすべて手札に加え、残りを好きな順序で山札の一番下に置く。\n自分のターンの終わりに、自分の手札から裁きの紋章を１枚、コストを支払わずに唱えてもよい。\n自分のターンの終わりに、すべてのシールドゾーンにある表向きのカードの合計が３枚以上なら、このクリーチャーを破壊してもよい。そうしたら、光のドラゴンを１体、自分の手札からバトルゾーンに出す。",
+        "race": "マスター・ＤＧ/メタリカ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "optional": false,
+              "reveal": true,
+              "filter": {
+                "any": [
+                  {
+                    "race": "メタリカ"
+                  },
+                  {
+                    "race": "ドラゴン"
+                  },
+                  {
+                    "spell": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "g1976OwnEndAbilities": [
+        [
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "spellOnly": true,
+            "g1324ExecuteRace": "裁きの紋章",
+            "optional": true
+          }
+        ],
+        [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2019AllFaceUpShieldCards": 3
+            },
+            "defs": [
+              {
+                "op": "SelfSacrifice407",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "hand",
+                    "n": 1,
+                    "deploy": true,
+                    "optional": false,
+                    "filter": {
+                      "creature": true,
+                      "color": "光",
+                      "race": "ドラゴン"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "dm26rp3-TR003": {
+    "phase": 2019,
+    "faces": [
+      {
+        "name": "サッヴァークDG",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中からメタリカ・カードとドラゴン・カードと呪文をすべて手札に加え、残りを好きな順序で山札の下に置く。\n自分のターンの終わりに、裁きの紋章呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\n自分のターンの終わりに、すべてのシールドゾーンにある表向きのカードの合計が３枚以上なら、このクリーチャーを破壊してもよい。そうしたら、光のドラゴン・クリーチャーを１体、自分の手札から出す。",
+        "race": "マスター・ＤＧ/メタリカ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "optional": false,
+              "reveal": true,
+              "filter": {
+                "any": [
+                  {
+                    "race": "メタリカ"
+                  },
+                  {
+                    "race": "ドラゴン"
+                  },
+                  {
+                    "spell": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "g1976OwnEndAbilities": [
+        [
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "spellOnly": true,
+            "g1324ExecuteRace": "裁きの紋章",
+            "optional": true
+          }
+        ],
+        [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2019AllFaceUpShieldCards": 3
+            },
+            "defs": [
+              {
+                "op": "SelfSacrifice407",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "hand",
+                    "n": 1,
+                    "deploy": true,
+                    "optional": false,
+                    "filter": {
+                      "creature": true,
+                      "color": "光",
+                      "race": "ドラゴン"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "dmex19-m24": {
+    "phase": 2019,
+    "faces": [
+      {
+        "name": "サッヴァークDG",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中からメタリカ、ドラゴン、呪文をすべて手札に加え、残りを好きな順序で山札の下に置く。\n自分のターンの終わりに、自分の手札から裁きの紋章を１枚、コストを支払わずに唱えてもよい。\n自分のターンの終わりに、すべてのシールドゾーンにある表向きのカードの合計が３枚以上なら、このクリーチャーを破壊してもよい。そうしたら、光のドラゴンを１体、自分の手札から出す。",
+        "race": "マスター・ＤＧ/メタリカ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "optional": false,
+              "reveal": true,
+              "filter": {
+                "any": [
+                  {
+                    "race": "メタリカ"
+                  },
+                  {
+                    "race": "ドラゴン"
+                  },
+                  {
+                    "spell": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "g1976OwnEndAbilities": [
+        [
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "spellOnly": true,
+            "g1324ExecuteRace": "裁きの紋章",
+            "optional": true
+          }
+        ],
+        [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2019AllFaceUpShieldCards": 3
+            },
+            "defs": [
+              {
+                "op": "SelfSacrifice407",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "hand",
+                    "n": 1,
+                    "deploy": true,
+                    "optional": false,
+                    "filter": {
+                      "creature": true,
+                      "color": "光",
+                      "race": "ドラゴン"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "dmx24-004": {
+    "phase": 2019,
+    "faces": [
+      {
+        "name": "キング・ボルバルザーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、バトルゾーンに自分の他のドラゴンがあれば、自分のクリーチャーをすべて山札の一番下に置いてもよい。そうしたら、このターンの後、自分のターンをもう一度行う。",
+        "race": "アーマード・ドラゴン/アース・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334Other": true,
+            "race": "ドラゴン",
+            "n": 1
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "自分のクリーチャーをすべて山札の下に置き、追加ターンを得る？",
+              "defs": [
+                {
+                  "op": "Sweep",
+                  "owner": "self",
+                  "to": "deck",
+                  "toOwnerDeck": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Custom",
+                  "name": "extraTurn"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23rp1-TF5": {
+    "phase": 2019,
+    "faces": [
+      {
+        "name": "キング・ボルバルザーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーの攻撃の終わりに、自分の他のドラゴンがあれば、自分のクリーチャーをすべて好きな順序で山札の下に置いてもよい。そうしたら、このターンの後に自分のターンを追加する。",
+        "race": "アーマード・ドラゴン/アース・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334Other": true,
+            "race": "ドラゴン",
+            "n": 1
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "自分のクリーチャーをすべて山札の下に置き、追加ターンを得る？",
+              "defs": [
+                {
+                  "op": "Sweep",
+                  "owner": "self",
+                  "to": "deck",
+                  "toOwnerDeck": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Custom",
+                  "name": "extraTurn"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23rp1-T5": {
+    "phase": 2019,
+    "faces": [
+      {
+        "name": "キング・ボルバルザーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーの攻撃の終わりに、自分の他のドラゴンがあれば、自分のクリーチャーをすべて好きな順序で山札の下に置いてもよい。そうしたら、このターンの後に自分のターンを追加する。",
+        "race": "アーマード・ドラゴン/アース・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334Other": true,
+            "race": "ドラゴン",
+            "n": 1
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "自分のクリーチャーをすべて山札の下に置き、追加ターンを得る？",
+              "defs": [
+                {
+                  "op": "Sweep",
+                  "owner": "self",
+                  "to": "deck",
+                  "toOwnerDeck": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Custom",
+                  "name": "extraTurn"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmx24-Sec4": {
+    "phase": 2019,
+    "faces": [
+      {
+        "name": "キング・ボルバルザーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、バトルゾーンに自分の他のドラゴンがあれば、自分のクリーチャーをすべて山札の一番下に置いてもよい。そうしたら、このターンの後、自分のターンをもう一度行う。",
+        "race": "アーマード・ドラゴン/アース・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334Other": true,
+            "race": "ドラゴン",
+            "n": 1
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "自分のクリーチャーをすべて山札の下に置き、追加ターンを得る？",
+              "defs": [
+                {
+                  "op": "Sweep",
+                  "owner": "self",
+                  "to": "deck",
+                  "toOwnerDeck": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Custom",
+                  "name": "extraTurn"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }
