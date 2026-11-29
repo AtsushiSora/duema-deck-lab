@@ -5490,6 +5490,15 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_AllDelete1347':api.allDelete1347(s,t.p,t.source);break;
+ case'g34_Rainbarrel2128':{
+  const ids=look(s,{...t,n:2,public:true});
+  const n=own.deck.filter(y=>ids.includes(y.uid)&&
+   new Set(faces(api.zoneCard(s,t.p,y,'deck')).flatMap(colors)).size>1).length;
+  start(s,t,[...(n?[{op:'SelfBoost313',power:4000*n,g536Source:true}]:[]),
+   {op:'Order',ids,rest:'top',g259OrderTop:true,ordered:[],
+    g1660PublicPeek:own.deck.filter(y=>ids.includes(y.uid)).map(y=>({id:y.cardId,label:'公開した山札'}))}]);
+  break;
+ }
  case'g34_Shuffle405':api.shuffleLibrary(s,t.p);api.deckCheck(s,t.p);break;
  case'g34_ShuffleOnMove673':{
   if(s.players[t.opponent].deck.some(x=>t.uids.includes(x.uid)))api.shuffleLibrary(s,t.opponent);

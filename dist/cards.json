@@ -346642,18 +346642,91 @@
       ],
       "supportBatch": "phase-2127",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm10-021",
+      "name": "転生プログラム",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー\nクリーチャーを１体選び、破壊する。そうした場合、そのクリーチャーの持ち主は、自分自身の山札の上から進化クリーチャーでないクリーチャーが出るまでカードを表向きにする。そのプレイヤーは、出たクリーチャーをバトルゾーンに出し、表向きにしたそれ以外のカードを持ち主の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm10-021",
+      "limit": 0,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          },
+          "g1827OwnerAfter": [
+            {
+              "op": "LookDeploy530",
+              "g201Search": true,
+              "public": true,
+              "g1660PublicReveal": true,
+              "g1603UntilFilter": {
+                "creature": true,
+                "nonEvolution": true
+              },
+              "filter": {
+                "creature": true,
+                "nonEvolution": true
+              },
+              "limit": 1,
+              "g749Required": true,
+              "rest": "grave"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2128",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24-037",
+      "name": "猛菌霊樹レインバレル",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "サイバー・ウイルス/ミステリー・トーテム",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーがバトルする時、自分の山札の上から２枚を表向きにする。そのターン、このクリーチャーのパワーは、表向きにしたカードの中の多色カード１枚につき、+4000される。その後、表向きにしたカードを好きな順序で自分の山札の上に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-037",
+      "limit": 4,
+      "g1305BattleTasks": [
+        {
+          "op": "Rainbarrel2128"
+        }
+      ],
+      "supportBatch": "phase-2128",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2127,
-    "checkedAt": "2026-11-29T21:47:32.782Z",
-    "baseCount": 10560,
-    "newEffectCards": 1,
+    "phase": 2128,
+    "checkedAt": "2026-11-29T21:59:43.838Z",
+    "baseCount": 10561,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10561,
+    "totalCount": 10563,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40545/"
+      "https://dm.takaratomy.co.jp/rule/qa/44111/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -381258,6 +381331,21 @@
         "totalCount": 10560,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2127,
+        "checkedAt": "2026-11-29T21:47:32.782Z",
+        "baseCount": 10560,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10561,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40545/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
