@@ -97676,5 +97676,238 @@
         }
       ]
     }
+  },
+  "dm33-s03": {
+    "phase": 2162,
+    "faces": [
+      {
+        "name": "死神明王 XENOM",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化-自分のデーモン・コマンド１体の上に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nブレイク・ボーナス(このクリーチャーの攻撃が終わった時、このクリーチャーがまだバトルゾーンにあれば、その攻撃中にブレイクしたシールド１枚につき、次の能力を１回使ってもよい) 相手の手札を１枚見ないで選び、捨てさせる。",
+        "race": "デーモン・コマンド",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "race": "デーモン・コマンド"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g1271BreakBonus": {
+        "op": "BlindDiscard773",
+        "n": 1
+      }
+    }
+  },
+  "dmx11-037": {
+    "phase": 2162,
+    "faces": [
+      {
+        "name": "天命の精霊ワガハイ・キャット",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の、進化ではないコマンドを１体、新しいシールドとして自分のシールドゾーンに裏向きにして加えてもよい。そうした場合、相手は自身のコマンドを１体選び、新しいシールドとしてシールドゾーンに裏向きにして加える。",
+        "race": "エンジェル・コマンド",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "optional": true,
+          "to": "shields",
+          "filter": {
+            "nonEvolution": true,
+            "race": "コマンド"
+          },
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "shields",
+              "filter": {
+                "race": "コマンド"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmd08-004": {
+    "phase": 2162,
+    "faces": [
+      {
+        "name": "天命の精霊ワガハイ・キャット",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の、進化ではないコマンドを１体、新しいシールドとして自分のシールドゾーンに裏向きにして加えてもよい。そうした場合、相手は自身のコマンドを１体選び、新しいシールドとしてシールドゾーンに裏向きにして加える。",
+        "race": "エンジェル・コマンド",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "optional": true,
+          "to": "shields",
+          "filter": {
+            "nonEvolution": true,
+            "race": "コマンド"
+          },
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "shields",
+              "filter": {
+                "race": "コマンド"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp21-004": {
+    "phase": 2162,
+    "faces": [
+      {
+        "name": "ドラゴン流鬼 ＜パンドラ.鬼＞",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "スター進化：レクスターズまたは闇のクリーチャー１体の上に置く。\nT・ブレイカー（このクリーチャーはシールドを３つブレイクする）\nこのクリーチャーが出た時、進化ではないクリーチャーをすべて破壊する。\n自分のターンの終わりに、このターン、クリーチャーが３体以上破壊されていたら、クリーチャーまたはタマシードを合計２枚まで自分の墓地から手札に戻す。",
+        "race": "デモニオ/鬼レクスターズ",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2162DestroyedAtLeast": 3
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "hand",
+              "n": 2,
+              "optional": true,
+              "filter": {
+                "creatureOrSeed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp14-033": {
+    "phase": 2162,
+    "faces": [
+      {
+        "name": "絶・拳・一・番",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のクリーチャーを１体、表向きのまま新しいシールドとしてシールドゾーンに置いてもよい。そうしたら、相手のクリーチャーを１体選び、表向きのまま新しいシールドとして持ち主のシールドゾーンに置く。",
+        "race": "チーム銀河",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "optional": true,
+          "to": "shields",
+          "faceUp": true,
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "Target",
+              "to": "shields",
+              "faceUp": true,
+              "toOwnerShields": true
+            }
+          ]
+        }
+      ]
+    }
   }
 }

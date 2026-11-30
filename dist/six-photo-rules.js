@@ -904,6 +904,7 @@ export function createSixPhotoRules(api){
   if(f.g1242NoEnemyCreatures)return !creatures(s,1-p).some(x=>!x.sealed);
   if(f.g1291AnyEmptyCreatureField)return [p,1-p].some(owner=>!creatures(s,owner).some(x=>!x.sealed&&!x.faceDown));
   if(f.g985NoUntappedOpponent)return !creatures(s,1-p).some(x=>!x.sealed&&!x.tapped);
+  if(f.g2162DestroyedAtLeast!==undefined)return s.g393DDestroyed?.turn===s.turn&&(s.g393DDestroyed.n||0)>=f.g2162DestroyedAtLeast;
   if(f.g1050OpponentDestroyed!==undefined)return s.g393DDestroyed?.turn===s.turn&&
    (s.g393DDestroyed.byPlayer?.[1-p]||0)>=f.g1050OpponentDestroyed;
   if(f.g1905MoreBattleColors){if(battleColorReading1905.has(s))return false;battleColorReading1905.add(s);try{return countBattleCivilizations(s,s.players[p].battle)>countBattleCivilizations(s,s.players[1-p].battle);}finally{battleColorReading1905.delete(s);}}

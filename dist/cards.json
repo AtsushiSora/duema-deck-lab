@@ -350942,19 +350942,193 @@
       ],
       "supportBatch": "phase-2161",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm33-s03",
+      "name": "死神明王 XENOM",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 13000,
+      "race": "デーモン・コマンド",
+      "text": "進化-自分のデーモン・コマンド１体の上に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nブレイク・ボーナス(このクリーチャーの攻撃が終わった時、このクリーチャーがまだバトルゾーンにあれば、その攻撃中にブレイクしたシールド１枚につき、次の能力を１回使ってもよい) 相手の手札を１枚見ないで選び、捨てさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm33-s03",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "デーモン・コマンド"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g1271BreakBonus": {
+        "op": "BlindDiscard773",
+        "n": 1
+      },
+      "supportBatch": "phase-2162",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx11-037",
+      "name": "天命の精霊ワガハイ・キャット",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5500,
+      "race": "エンジェル・コマンド",
+      "text": "ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の、進化ではないコマンドを１体、新しいシールドとして自分のシールドゾーンに裏向きにして加えてもよい。そうした場合、相手は自身のコマンドを１体選び、新しいシールドとしてシールドゾーンに裏向きにして加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-037",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "optional": true,
+          "to": "shields",
+          "filter": {
+            "nonEvolution": true,
+            "race": "コマンド"
+          },
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "shields",
+              "filter": {
+                "race": "コマンド"
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2162",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-004",
+      "name": "ドラゴン流鬼 ＜パンドラ.鬼＞",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 14000,
+      "race": "デモニオ/鬼レクスターズ",
+      "text": "スター進化：レクスターズまたは闇のクリーチャー１体の上に置く。\nT・ブレイカー（このクリーチャーはシールドを３つブレイクする）\nこのクリーチャーが出た時、進化ではないクリーチャーをすべて破壊する。\n自分のターンの終わりに、このターン、クリーチャーが３体以上破壊されていたら、クリーチャーまたはタマシードを合計２枚まで自分の墓地から手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-004",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2162DestroyedAtLeast": 3
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "hand",
+              "n": 2,
+              "optional": true,
+              "filter": {
+                "creatureOrSeed": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2162",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp14-033",
+      "name": "絶・拳・一・番",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "チーム銀河",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のクリーチャーを１体、表向きのまま新しいシールドとしてシールドゾーンに置いてもよい。そうしたら、相手のクリーチャーを１体選び、表向きのまま新しいシールドとして持ち主のシールドゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-033",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "optional": true,
+          "to": "shields",
+          "faceUp": true,
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "Target",
+              "to": "shields",
+              "faceUp": true,
+              "toOwnerShields": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2162",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2161,
-    "checkedAt": "2026-11-30T12:06:16.332Z",
-    "baseCount": 10665,
-    "newEffectCards": 3,
+    "phase": 2162,
+    "checkedAt": "2026-11-30T12:10:01.331Z",
+    "baseCount": 10668,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10668,
+    "totalCount": 10672,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/33605/",
-      "https://dm.takaratomy.co.jp/rule/qa/48040/"
+      "https://dm.takaratomy.co.jp/rule/qa/41173/",
+      "https://dm.takaratomy.co.jp/rule/qa/33620/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -386087,6 +386261,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36958/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36734/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2161,
+        "checkedAt": "2026-11-30T12:06:16.332Z",
+        "baseCount": 10665,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10668,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/33605/",
+          "https://dm.takaratomy.co.jp/rule/qa/48040/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
