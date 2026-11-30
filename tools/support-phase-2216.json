@@ -1,0 +1,249 @@
+{
+  "phase": 2216,
+  "baseline": "1e1f1c4bc8d1582b3971e67ae8116b0f93f98d51",
+  "checkedAt": "2026-11-30T20:48:53.574Z",
+  "baseCount": 10858,
+  "target": 11355,
+  "description": "Complete Britaneko power and weaker-block aura, Million Death mana sacrifice and Trump Shield Force",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp22-023",
+      "name": "打振の星 ブリタネッコ",
+      "canonicalId": "dmrp22-023",
+      "printId": "dmrp22-023",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-023",
+      "faces": [
+        {
+          "name": "打振の星 ブリタネッコ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分のクリーチャーは、それよりパワーが小さいクリーチャーにブロックされない。\nこのクリーチャーが出た時または攻撃する時、自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを２倍にし、「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+          "race": "ビーストフォーク/レクスターズ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g569Aura": {
+          "filter": {
+            "creature": true
+          }
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "powerMultiplier": 2,
+            "grant": {
+              "poweredBreaker": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "powerMultiplier": 2,
+            "grant": {
+              "poweredBreaker": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-023.jpg",
+      "imageSha256": "5214a2f5fd615ad91cf7b9a0625747fa4f43901ab158845fe509677fd8a180bf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-023-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d2d48e03d8ff5b136c9db66f942757c9d8cc297c47f4db1d35486c9dbed1a5a2",
+        "allSearchIds": [
+          "dmrp22-023",
+          "dmrp16-005"
+        ],
+        "allExactPrints": [
+          "dmrp22-023"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp16-005",
+            "name": "未謎の鎖 ブリタネッコ"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:48:53.574Z",
+        "sha256": "2a5036c98ff51fe607dee9fcbb06734fb892400e5e7e3422f662e8c37471662a",
+        "facesMatched": true,
+        "imageSha256": "5214a2f5fd615ad91cf7b9a0625747fa4f43901ab158845fe509677fd8a180bf"
+      }
+    },
+    {
+      "id": "dm39-003",
+      "name": "百獣王ミリオンデス",
+      "canonicalId": "dm39-003",
+      "printId": "dm39-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-003",
+      "faces": [
+        {
+          "name": "百獣王ミリオンデス",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "進化-自分の「モンスター」と種族にあるクリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、「モンスター」と種族にあるクリーチャーを好きな数、自分のマナゾーンから墓地に置いてもよい。こうして墓地に置いた「モンスター」１体につき、相手は自身のクリーチャーを１体選び破壊する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "ダーク・モンスター",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "モンスター"
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "to": "grave",
+            "n": "all",
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "race": "モンスター"
+            },
+            "g2216Million": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-003.jpg",
+      "imageSha256": "a08bda905a42c91d79837e1ca5aef9efd06aa3044eb8c28a9676fb8634002de5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "7507498e649e641a408ccac0b22d5d541e89cb7bc9e77346bd5c06cc4246aaf7",
+        "allSearchIds": [
+          "dm39-003"
+        ],
+        "allExactPrints": [
+          "dm39-003"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:48:53.574Z",
+        "sha256": "2f0b1612951629b94571f420d66313535494b13e971eac54d8aaf55b0b35435e",
+        "facesMatched": true,
+        "imageSha256": "a08bda905a42c91d79837e1ca5aef9efd06aa3044eb8c28a9676fb8634002de5"
+      }
+    },
+    {
+      "id": "dmex03-004",
+      "name": "トランプ・だいとうりょう",
+      "canonicalId": "dmex03-004",
+      "printId": "dmex03-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-004",
+      "faces": [
+        {
+          "name": "トランプ・だいとうりょう",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 13,
+          "costText": "13",
+          "abilityText": "ワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nシールド・フォース（このクリーチャーをバトルゾーンに出す時、自分のシールドを１つ選んでもよい。そのシールドがシールドゾーンにある間、このクリーチャーは次の l 能力を得る）\nlこのクリーチャーが攻撃する時、相手は自身のクリーチャーをすべて山札に加え、シャッフルする。",
+          "race": "メタリカ/スペシャルズ",
+          "powerText": "52000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "worldBreaker": true,
+        "breaker": "∞",
+        "g1486ShieldForce": {
+          "g34Attack": [
+            {
+              "op": "Trump2216"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex03-004.jpg",
+      "imageSha256": "36af834edff7e9b9bab98811d4f6fee67e91966161b54abd435449616f721119",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex03-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "78cee1cfcba496076e09fd0488999430075f641057c648dcea130d7f99c9fbc4",
+        "allSearchIds": [
+          "dmex03-004"
+        ],
+        "allExactPrints": [
+          "dmex03-004"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:48:53.574Z",
+        "sha256": "802249b093bde2ddd49c16b198b671df38c1b5cf015c3d2667fc864ab57d8964",
+        "facesMatched": true,
+        "imageSha256": "36af834edff7e9b9bab98811d4f6fee67e91966161b54abd435449616f721119"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dmrp19-s01",
+      "name": "絶十 ＜九極.Star＞",
+      "reason": "Official HTML/existing catalogue extract only 絶十 while the verified card image gives the complete name. Requires explicit canonical-name evidence and preservation of the old catalogue-name alias before registration; no incomplete name counted."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "絶十 ＜九極.Star＞ canonical name evidence",
+      "センメツ邪鬼 ＜ソルフェニ.鬼＞ with ウシミツ童子 ＜マルバス.鬼＞",
+      "超竜アバレ・ムゲン"
+    ],
+    "rulingScope": "Both controllers; paid costs and entry/attack ability, power multipliers and expiration, current power block boundaries and ignored recipients, Monster evolution and mana-to-grave physical count, opponent choice, shields chosen before entry and break shuffle order, encrypted continuation and original IDs.",
+    "resolvedAttempts": "Corrected test-only fixtures: used registered VAN ID for Omega, honored Select auto-completion after the only eligible mana card, selected own shields explicitly, and matched the native RNG seed plus Fisher-Yates call count. Final 39 focused tests pass, including untargetable opponent choice, Star-top leave and true card ownership. No failed assertion was relaxed to hide runtime behavior."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T20:48:53.574Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp22-023": 4,
+      "dm39-003": 4,
+      "dmex03-004": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

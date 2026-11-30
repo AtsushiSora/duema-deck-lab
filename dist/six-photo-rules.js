@@ -2086,6 +2086,12 @@ export function createSixPhotoRules(api){
    }else if(rows.length)start(s,t,[{op:'SplitMove1136',target:rows[0],to:'mana'}]);
    return;
   }
+  if(t.g2216Million){
+   const moved=moveZoneSelection583(s,t,t.rows||[]);
+   const n=moved.filter(x=>s.players[t.p].grave.some(y=>y.uid===x.uid)).length;
+   if(n)start(s,t,[{op:'OpponentSelect',to:'grave',n}]);
+   return;
+  }
   if(t.g1905ManaPower){const moved=moveZoneSelection583(s,t,t.rows);if(moved.length)start(s,t,[{op:'SelfBoost313',power:t.g1905ManaPower*moved.length,g536Source:true}]);return;}
   if(t.g1120Romano){
    const moved=moveZoneSelection583(s,t,t.rows);
@@ -8815,6 +8821,12 @@ export function createSixPhotoRules(api){
    .map(({p,x})=>({player:p,uid:x.uid,to:'grave',destroy:true,controller:t.p})));
   break;
  }
+ case'g34_Trump2216':{
+  const owners=[...new Set([1-t.p,...creatures(s,1-t.p).flatMap(x=>api.allLayers(x).map(y=>y.cardOwner??1-t.p))])];
+  start(s,t,[{op:'Sweep',filter:{creature:true},to:'deck',toOwnerDeck:true,g731Shuffling:true,g1614DeferShuffle:true},{op:'TrumpShuffle2216',owners}]);
+  break;
+ }
+ case'g34_TrumpShuffle2216':for(const p of t.owners){api.shuffleLibrary(s,p);api.deckCheck(s,p);}break;
  case'g34_Sweep':{
   const players=t.owner==='self'?[t.p]:t.both?[0,1]:[1-t.p];
   const to=t.to||'grave',cardSweep=to==='grave'&&t.filter?.notColor==='闇'&&card(t.source).g34ElementSweep;

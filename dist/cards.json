@@ -358762,15 +358762,123 @@
       ],
       "supportBatch": "phase-2215",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp22-023",
+      "name": "打振の星 ブリタネッコ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ビーストフォーク/レクスターズ",
+      "text": "自分のクリーチャーは、それよりパワーが小さいクリーチャーにブロックされない。\nこのクリーチャーが出た時または攻撃する時、自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを２倍にし、「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-023",
+      "limit": 4,
+      "g569Aura": {
+        "filter": {
+          "creature": true
+        }
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "powerMultiplier": 2,
+          "grant": {
+            "poweredBreaker": true
+          }
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "powerMultiplier": 2,
+          "grant": {
+            "poweredBreaker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2216",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm39-003",
+      "name": "百獣王ミリオンデス",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "ダーク・モンスター",
+      "text": "進化-自分の「モンスター」と種族にあるクリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、「モンスター」と種族にあるクリーチャーを好きな数、自分のマナゾーンから墓地に置いてもよい。こうして墓地に置いた「モンスター」１体につき、相手は自身のクリーチャーを１体選び破壊する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-003",
+      "limit": 4,
+      "evolution": {
+        "race": "モンスター"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "grave",
+          "n": "all",
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "モンスター"
+          },
+          "g2216Million": true
+        }
+      ],
+      "supportBatch": "phase-2216",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex03-004",
+      "name": "トランプ・だいとうりょう",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 13,
+      "power": 52000,
+      "race": "メタリカ/スペシャルズ",
+      "text": "ワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nシールド・フォース（このクリーチャーをバトルゾーンに出す時、自分のシールドを１つ選んでもよい。そのシールドがシールドゾーンにある間、このクリーチャーは次の l 能力を得る）\nlこのクリーチャーが攻撃する時、相手は自身のクリーチャーをすべて山札に加え、シャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-004",
+      "limit": 4,
+      "worldBreaker": true,
+      "breaker": "∞",
+      "g1486ShieldForce": {
+        "g34Attack": [
+          {
+            "op": "Trump2216"
+          }
+        ]
+      },
+      "supportBatch": "phase-2216",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2215,
-    "checkedAt": "2026-11-30T20:44:05.913Z",
-    "baseCount": 10855,
+    "phase": 2216,
+    "checkedAt": "2026-11-30T20:48:53.574Z",
+    "baseCount": 10858,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10858,
+    "totalCount": 10861,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -394762,6 +394870,20 @@
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2215,
+        "checkedAt": "2026-11-30T20:44:05.913Z",
+        "baseCount": 10855,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10858,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

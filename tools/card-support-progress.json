@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10858,
-  "pendingNames": 991,
-  "phase": 2215,
+  "supportedNames": 10861,
+  "pendingNames": 988,
+  "phase": 2216,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -152,11 +152,11 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 489,
+    "クリーチャー": 487,
     "デュエルメイト呪文": 8,
     "呪文": 89,
     "S-MAX進化クリーチャー": 5,
-    "進化クリーチャー": 69,
+    "進化クリーチャー": 68,
     "スター進化クリーチャー": 26,
     "デュエルメイト・クリーチャー": 4,
     "ルール・プラス": 1,
@@ -210,11 +210,11 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 663,
+    "未対応の能力文": 661,
     "複数面・特殊カードタイプまたは情報不足": 272,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
-    "複雑な進化条件": 3,
+    "複雑な進化条件": 2,
     "未対応のスリリング・スリー効果": 2,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 2,
@@ -296,10 +296,6 @@
       {
         "id": "dm35-s01",
         "name": "白騎士の聖霊王コバルト・ウルフェリオン"
-      },
-      {
-        "id": "dm39-003",
-        "name": "百獣王ミリオンデス"
       }
     ],
     "未対応のスリリング・スリー効果": [
@@ -654570,17 +654566,218 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "1e1f1c4bc8d1582b3971e67ae8116b0f93f98d51"
+    },
+    {
+      "phase": 2216,
+      "checkedAt": "2026-11-30T20:53:10.648Z",
+      "baseline": "1e1f1c4bc8d1582b3971e67ae8116b0f93f98d51",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10858,
+      "currentNames": 10861,
+      "remainingNames": 494,
+      "added": [
+        {
+          "id": "dmrp22-023",
+          "name": "打振の星 ブリタネッコ"
+        },
+        {
+          "id": "dm39-003",
+          "name": "百獣王ミリオンデス"
+        },
+        {
+          "id": "dmex03-004",
+          "name": "トランプ・だいとうりょう"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2216,
+        "baseline": "1e1f1c4bc8d1582b3971e67ae8116b0f93f98d51",
+        "originalDefinitionsUnchanged": 10858,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10861,
+        "uniqueIds": 10861,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10858,
+        "existingImageReferenceRowsUnchanged": 14236,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2216": {
+          "name": "official-2216",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2216.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.431,
+          "log": "tmp/duema-target-10000/official-2216.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2216-all": {
+          "name": "focused-2216-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2216-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.385,
+          "log": "tmp/duema-target-10000/focused-2216-all.log",
+          "passed": 39,
+          "logSha256": "ea53db0b7c79e8c953bfbb50b5f2bb080dace619540a23bf6ef4f8c31b5d5990"
+        },
+        "related-2216": {
+          "name": "related-2216",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(Dashing still affects a recipient whose abilities are ignored while low-cost Jira is itself ignored by Genmu|power attacker bonus is counted before comparing a possible blocker|powered blocker bonus is not counted before the creature has declared its block|a power change before choosing a block changes the blocker options rather than locking the old comparison|dm28-031 loses its conditional abilities when the bound shield leaves through a real Emeral effect|dm28-096 loses its conditional abilities when the bound shield leaves through a real Emeral effect|MachoStar optionalANYownMana simultaneousRETURN->HAND actualn)",
+            "tests/standard569-effects.test.mjs",
+            "tests/standard1486-effects.test.mjs",
+            "tests/standard1905-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.135,
+          "log": "tmp/duema-target-10000/related-2216.log",
+          "passed": 14,
+          "logSha256": "790ccdef7a7e4d47c4514e7db4b3472c166a25c4f30e488a6ca7d7da5423370f"
+        },
+        "check-2216": {
+          "name": "check-2216",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.964,
+          "log": "tmp/duema-target-10000/check-2216.log",
+          "passed": 0,
+          "logSha256": "31c4d835f9ef0e718fc4fde4ae7a9e032ba0665fa7ebc4e6622cc69c0324e86a"
+        },
+        "audit-2216": {
+          "name": "audit-2216",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.159,
+          "log": "tmp/duema-target-10000/audit-2216.log",
+          "passed": 0,
+          "logSha256": "4104f832d6c00cd0ecae2e94b43fc41ded5597e4b7a4fa21905c673c827cd840"
+        },
+        "invariants-2216": {
+          "name": "invariants-2216",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2216"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.392,
+          "log": "tmp/duema-target-10000/invariants-2216.log",
+          "passed": 0,
+          "logSha256": "b758eb6cf4eb888d80de0e1eed45d6a85dc09f3e47158560c3a3f8f02553feda"
+        }
+      },
+      "totalTestsPassed": 53,
+      "manifest": "tools/support-phase-2213.json",
+      "supported": 10861,
+      "pending": 988,
+      "engineVersion": "0.602.740",
+      "held": [
+        {
+          "id": "dmrp19-s01",
+          "name": "絶十 ＜九極.Star＞",
+          "reason": "Official HTML/existing catalogue extract only 絶十 while the verified card image gives the complete name. Requires explicit canonical-name evidence and preservation of the old catalogue-name alias before registration; no incomplete name counted."
+        }
+      ],
+      "nextCandidates": [
+        "絶十 ＜九極.Star＞ canonical name evidence",
+        "センメツ邪鬼 ＜ソルフェニ.鬼＞ with ウシミツ童子 ＜マルバス.鬼＞",
+        "超竜アバレ・ムゲン"
+      ],
+      "verificationScope": "Both controllers; paid costs and entry/attack ability, power multipliers and expiration, current power block boundaries and ignored recipients, Monster evolution and mana-to-grave physical count, opponent choice, shields chosen before entry and break shuffle order, encrypted continuation and original IDs.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2216-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2216-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.256,
+          "log": "tmp/duema-target-10000/focused-2216-all-previous-1796071896967713000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2216-all.log",
+          "reason": "Corrected test-only fixtures: used registered VAN ID for Omega, honored Select auto-completion after the only eligible mana card, selected own shields explicitly, and matched the native RNG seed plus Fisher-Yates call count. Final 39 focused tests pass, including untargetable opponent choice, Star-top leave and true card ownership. No failed assertion was relaxed to hide runtime behavior."
+        },
+        {
+          "name": "focused-2216-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2216-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.896,
+          "log": "tmp/duema-target-10000/focused-2216-all-previous-1796071928240314000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2216-all.log",
+          "reason": "Corrected test-only fixtures: used registered VAN ID for Omega, honored Select auto-completion after the only eligible mana card, selected own shields explicitly, and matched the native RNG seed plus Fisher-Yates call count. Final 39 focused tests pass, including untargetable opponent choice, Star-top leave and true card ownership. No failed assertion was relaxed to hide runtime behavior."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2215,
-    "nextPhase": 2216,
+    "lastVerifiedPhase": 2216,
+    "nextPhase": 2217,
     "workInProgress": null,
     "nextCandidates": [
+      "絶十 ＜九極.Star＞ canonical name evidence",
       "センメツ邪鬼 ＜ソルフェニ.鬼＞ with ウシミツ童子 ＜マルバス.鬼＞",
-      "超竜アバレ・ムゲン",
-      "流星アーシュ＜私が主役⁉＞"
+      "超竜アバレ・ムゲン"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -655493,11 +655690,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2215,
-      "baseline": "2e431e5c477bd2d8cc4871c9473a588cf6b177b9",
-      "supportedNames": 10858,
-      "artifact": "tools/target10000-registration-checkpoint-2215.json",
-      "checkedAt": "2026-11-30T20:46:58.039Z"
+      "phase": 2216,
+      "baseline": "1e1f1c4bc8d1582b3971e67ae8116b0f93f98d51",
+      "supportedNames": 10861,
+      "artifact": "tools/target10000-registration-checkpoint-2216.json",
+      "checkedAt": "2026-11-30T20:53:10.648Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -658616,8 +658813,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10858,
-      "remaining": 497,
+      "currentNames": 10861,
+      "remaining": 494,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -658625,14 +658822,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2215,
+      "lastPhase": 2216,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2215.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2216.json",
       "nextCandidates": [
+        "絶十 ＜九極.Star＞ canonical name evidence",
         "センメツ邪鬼 ＜ソルフェニ.鬼＞ with ウシミツ童子 ＜マルバス.鬼＞",
-        "超竜アバレ・ムゲン",
-        "流星アーシュ＜私が主役⁉＞"
+        "超竜アバレ・ムゲン"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -691017,7 +691214,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2215,
+      "phase": 2216,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -691182,8 +691379,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10858,
-      "remaining": 497,
+      "currentNames": 10861,
+      "remaining": 494,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -691191,14 +691388,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2215,
+      "lastPhase": 2216,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2215.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2216.json",
       "nextCandidates": [
+        "絶十 ＜九極.Star＞ canonical name evidence",
         "センメツ邪鬼 ＜ソルフェニ.鬼＞ with ウシミツ童子 ＜マルバス.鬼＞",
-        "超竜アバレ・ムゲン",
-        "流星アーシュ＜私が主役⁉＞"
+        "超竜アバレ・ムゲン"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -743074,10 +743271,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2215,
+    "phase": 2216,
     "threshold": 11355,
-    "supportedNames": 10858,
-    "pendingNames": 991,
+    "supportedNames": 10861,
+    "pendingNames": 988,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -743086,7 +743283,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2215.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2216.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

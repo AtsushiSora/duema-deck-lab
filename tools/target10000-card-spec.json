@@ -115186,5 +115186,122 @@
         }
       ]
     }
+  },
+  "dmrp22-023": {
+    "phase": 2216,
+    "faces": [
+      {
+        "name": "打振の星 ブリタネッコ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分のクリーチャーは、それよりパワーが小さいクリーチャーにブロックされない。\nこのクリーチャーが出た時または攻撃する時、自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを２倍にし、「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+        "race": "ビーストフォーク/レクスターズ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g569Aura": {
+        "filter": {
+          "creature": true
+        }
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "powerMultiplier": 2,
+          "grant": {
+            "poweredBreaker": true
+          }
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "powerMultiplier": 2,
+          "grant": {
+            "poweredBreaker": true
+          }
+        }
+      ]
+    }
+  },
+  "dm39-003": {
+    "phase": 2216,
+    "faces": [
+      {
+        "name": "百獣王ミリオンデス",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "進化-自分の「モンスター」と種族にあるクリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、「モンスター」と種族にあるクリーチャーを好きな数、自分のマナゾーンから墓地に置いてもよい。こうして墓地に置いた「モンスター」１体につき、相手は自身のクリーチャーを１体選び破壊する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "ダーク・モンスター",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "モンスター"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "grave",
+          "n": "all",
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "モンスター"
+          },
+          "g2216Million": true
+        }
+      ]
+    }
+  },
+  "dmex03-004": {
+    "phase": 2216,
+    "faces": [
+      {
+        "name": "トランプ・だいとうりょう",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 13,
+        "costText": "13",
+        "abilityText": "ワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nシールド・フォース（このクリーチャーをバトルゾーンに出す時、自分のシールドを１つ選んでもよい。そのシールドがシールドゾーンにある間、このクリーチャーは次の l 能力を得る）\nlこのクリーチャーが攻撃する時、相手は自身のクリーチャーをすべて山札に加え、シャッフルする。",
+        "race": "メタリカ/スペシャルズ",
+        "powerText": "52000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "worldBreaker": true,
+      "breaker": "∞",
+      "g1486ShieldForce": {
+        "g34Attack": [
+          {
+            "op": "Trump2216"
+          }
+        ]
+      }
+    }
   }
 }
