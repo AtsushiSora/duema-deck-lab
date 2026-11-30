@@ -4,7 +4,7 @@ export function strikeBackVariants2097(s,p,x,api){
   !y.sealed&&!y.faceDown&&api.effective(y,s).g2097TwinStrikeBack);
  return api.faces(original).flatMap((c,face)=>{
   const rules=[...(c.strikeBack?[{cost:c.strikeBackCost,race:c.strikeBackRace,races:c.strikeBackRaces,multi:!!c.strikeBackMulti,
-   colors:c.strikeBackColors||[c.strikeBackColor||'闇']}]:[]),...(granted?[{twin:true}]:[])];
+   colors:c.strikeBackColors||[c.strikeBackColor||'闇']}]:[]),...(granted?[{twin:true}]:[]),...(c.type==='spell'&&api.creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&api.effective(y,s).g2212SameColorSB)?[{colors:api.colors(c)}]:[])];
   return rules.length&&api.canCast(s,p,c)?[{c,face,rules}]:[];
  });
 }

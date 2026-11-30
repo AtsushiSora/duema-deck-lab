@@ -113928,5 +113928,108 @@
         }
       ]
     }
+  },
+  "dmr16s-s02": {
+    "phase": 2212,
+    "faces": [
+      {
+        "name": "龍素記号 Sb リュウイーソウ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "W・ブレイカー\n自分が呪文を唱えた時、カードを１枚引いてもよい。\n自分の手札にある呪文はすべて「S・バック-同文明」を得る。（その呪文と同じ文明のカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうした場合、コストを支払わずにその呪文を唱える）",
+        "race": "クリスタル・コマンド・ドラゴン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g204SpellWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "g2212SameColorSB": true
+    }
+  },
+  "dmex08-093": {
+    "phase": 2212,
+    "faces": [
+      {
+        "name": "閻魔大王",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "墓地進化：闇のクリーチャーを１体自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、バトルゾーンにある相手の、クリーチャーではない表向きのカードすべてと、相手のシールドゾーンにある表向きのカードをすべて、持ち主の墓地に置く。",
+        "race": "デーモン・コマンド",
+        "powerText": "7160",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "闇"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Enma2212"
+        }
+      ],
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          }
+        ]
+      }
+    }
+  },
+  "dm17-020": {
+    "phase": 2212,
+    "faces": [
+      {
+        "name": "成長の揺り籠",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "S・バック-自然(自然のカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうした場合、コストを支払わずにこの呪文を唱える)\nバトルゾーンにある自分のクリーチャーを１体選ぶ。自分の山札を見て、そのクリーチャーと同じ名前のクリーチャーを２体まで選び、相手に見せてから自分の手札に加える。その後、山札をシャッフルする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "strikeBack": true,
+      "strikeBackColor": "自然",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g2212Cradle": true
+        }
+      ]
+    }
   }
 }

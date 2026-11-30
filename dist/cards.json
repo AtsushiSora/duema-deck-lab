@@ -358212,18 +358212,112 @@
       ],
       "supportBatch": "phase-2211",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr16s-s02",
+      "name": "龍素記号 Sb リュウイーソウ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "クリスタル・コマンド・ドラゴン",
+      "text": "W・ブレイカー\n自分が呪文を唱えた時、カードを１枚引いてもよい。\n自分の手札にある呪文はすべて「S・バック-同文明」を得る。（その呪文と同じ文明のカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうした場合、コストを支払わずにその呪文を唱える）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr16s-s02",
+      "limit": 4,
+      "breaker": 2,
+      "g204SpellWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "g2212SameColorSB": true,
+      "supportBatch": "phase-2212",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-093",
+      "name": "閻魔大王",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7160,
+      "race": "デーモン・コマンド",
+      "text": "墓地進化：闇のクリーチャーを１体自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、バトルゾーンにある相手の、クリーチャーではない表向きのカードすべてと、相手のシールドゾーンにある表向きのカードをすべて、持ち主の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-093",
+      "limit": 4,
+      "evolution": {
+        "civilization": "闇"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Enma2212"
+        }
+      ],
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "supportBatch": "phase-2212",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm17-020",
+      "name": "成長の揺り籠",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "S・バック-自然(自然のカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうした場合、コストを支払わずにこの呪文を唱える)\nバトルゾーンにある自分のクリーチャーを１体選ぶ。自分の山札を見て、そのクリーチャーと同じ名前のクリーチャーを２体まで選び、相手に見せてから自分の手札に加える。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm17-020",
+      "limit": 4,
+      "strikeBack": true,
+      "strikeBackColor": "自然",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g2212Cradle": true
+        }
+      ],
+      "supportBatch": "phase-2212",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2211,
-    "checkedAt": "2026-11-30T18:43:08.421Z",
-    "baseCount": 10839,
+    "phase": 2212,
+    "checkedAt": "2026-11-30T18:49:41.466Z",
+    "baseCount": 10842,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10842,
+    "totalCount": 10845,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41635/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37230/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -394147,6 +394241,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45606/",
           "https://dm.takaratomy.co.jp/rule/qa/45896/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2211,
+        "checkedAt": "2026-11-30T18:43:08.421Z",
+        "baseCount": 10839,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10842,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41635/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
