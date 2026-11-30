@@ -2992,6 +2992,13 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_Ganjin2177':{
+  if(!api.deckLocked(s,t.p)){
+   api.log(s,t.p,'look',card(t.source).name+'で自分の山札を見る',{cardId:t.source});
+   start(s,t,[{op:'Select',origin:'deck',deploy:true,n:2,optional:true,g409Budget:12,filter:{creature:true,noColor:true},title:'合計コスト11以下の無色クリーチャーを2体まで選ぶ'},{op:'GanjinShuffle2177'}]);
+  }else api.shuffleLibrary(s,t.p);break;
+ }
+ case'g34_GanjinShuffle2177':api.shuffleLibrary(s,t.p);api.log(s,t.p,'shuffle',card(t.source).name+'で山札をシャッフル',{cardId:t.source});break;
  case'g34_Deathgate2176':{
   const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
   if(s.winner===null&&y&&own.grave.includes(y)&&faces(card(y)).some(f=>f.type==='creature'&&colors(f).includes('闇')))

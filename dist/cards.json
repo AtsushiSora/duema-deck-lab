@@ -352904,20 +352904,141 @@
       },
       "supportBatch": "phase-2176",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-015",
+      "name": "～禁じられた蒸熱～",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 5000,
+      "race": "サイバー・ウイルス/スチーム・ナイト",
+      "text": "D・D・D [ww02]（自分のクリーチャーが攻撃する時、このカードを [ww02]支払って自分の手札から実行してもよい）\nNEO進化：光、水、または闇のクリーチャー１体の上に置いてもよい。（カードが下にあれば、これをNEO進化クリーチャーとして扱う）\nこのクリーチャーが出た時、カードを１枚引く。\n相手は、自身の山札を見れず、表向きにできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-015",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "ddd": {
+        "cost": 2,
+        "civilizations": [
+          "水"
+        ]
+      },
+      "effect": "magicDraw",
+      "qqLock": true,
+      "supportBatch": "phase-2177",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr12-007",
+      "name": "停滞の信者 ブリトニー・ステイシス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "オラクル/メカ・デル・ソル",
+      "text": "ブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n相手は、自身のターンのはじめに、バトルゾーンにある自身のクリーチャーを１体しかアンタップできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr12-007",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g2177StartUntapCap": true,
+      "supportBatch": "phase-2177",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy10-007",
+      "name": "無頼勇騎クロトラ",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "ヒューマノイド/ビーストフォーク",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンに自分の他の火のクリーチャーが２体以上あれば、このクリーチャーは「スピードアタッカー」を得る。\nバトルゾーンにある自分の他の自然のクリーチャー１体につき、このクリーチャーは「パワーアタッカー+4000」を得、シールドをさらに１枚ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy10-007",
+      "limit": 4,
+      "g260Self": {
+        "filter": {
+          "creature": true,
+          "color": "火",
+          "g334Other": true,
+          "g258Civil": 2
+        },
+        "grants": {
+          "speedAttacker": true
+        }
+      },
+      "g207CountPower": {
+        "zone": "battle",
+        "other": true,
+        "g1011CountColor": "自然",
+        "amount": 4000,
+        "attackOnly": true
+      },
+      "g876BreakPerCount": true,
+      "supportBatch": "phase-2177",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr08-SEC001",
+      "name": "神託のメシア 鑑真",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "オラクル",
+      "text": "ブロッカー ブロッカー\n自分のターンのはじめに、このクリーチャーがタップされていたら、自分の山札を見る。その中から、コストの合計が11以下になるように無色クリーチャーを２体まで選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08-SEC001",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g754StartTapped": true,
+      "g174Start": [
+        {
+          "op": "Ganjin2177"
+        }
+      ],
+      "supportBatch": "phase-2177",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2176,
-    "checkedAt": "2026-11-30T14:06:27.950Z",
-    "baseCount": 10714,
+    "phase": 2177,
+    "checkedAt": "2026-11-30T14:23:18.514Z",
+    "baseCount": 10718,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10718,
+    "totalCount": 10722,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36521/",
-      "https://dm.takaratomy.co.jp/rule/qa/42374/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35839/"
+      "https://dm.takaratomy.co.jp/rule/qa/47365/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37025/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -388293,6 +388414,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43057/",
           "https://dm.takaratomy.co.jp/rule/qa/40542/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2176,
+        "checkedAt": "2026-11-30T14:06:27.950Z",
+        "baseCount": 10714,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10718,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36521/",
+          "https://dm.takaratomy.co.jp/rule/qa/42374/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35839/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
