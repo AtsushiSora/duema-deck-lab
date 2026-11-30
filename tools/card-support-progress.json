@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10901,
-  "pendingNames": 948,
-  "phase": 2229,
-  "added": 3,
+  "supportedNames": 10903,
+  "pendingNames": 946,
+  "phase": 2230,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -139,7 +139,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 466,
+    "クリーチャー": 464,
     "デュエルメイト呪文": 8,
     "呪文": 85,
     "S-MAX進化クリーチャー": 5,
@@ -196,7 +196,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 625,
+    "未対応の能力文": 623,
     "複数面・特殊カードタイプまたは情報不足": 270,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -657559,16 +657559,231 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "885fe6d90b725cd9f27f9c9d634d860c8d93c8d4"
+    },
+    {
+      "phase": 2230,
+      "checkedAt": "2026-11-30T23:27:33.869Z",
+      "baseline": "885fe6d90b725cd9f27f9c9d634d860c8d93c8d4",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10901,
+      "currentNames": 10903,
+      "remainingNames": 452,
+      "added": [
+        {
+          "id": "dm27-023",
+          "name": "海神ブルー・ポセイドン"
+        },
+        {
+          "id": "dm27-021",
+          "name": "天神シャイン・バルキリー"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2230,
+        "baseline": "885fe6d90b725cd9f27f9c9d634d860c8d93c8d4",
+        "originalDefinitionsUnchanged": 10901,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10903,
+        "uniqueIds": 10903,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10901,
+        "existingImageReferenceRowsUnchanged": 14315,
+        "officialPrintsReviewed": 6,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2230": {
+          "name": "official-2230",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2230.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.501,
+          "log": "tmp/duema-target-10000/official-2230.log",
+          "passed": 0,
+          "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+        },
+        "focused-2230-all": {
+          "name": "focused-2230-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2230-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 118.659,
+          "log": "tmp/duema-target-10000/focused-2230-all.log",
+          "passed": 49,
+          "logSha256": "b5b05ceecab4f33dccf1e12350feaa20ae8aeca2069f3446d4cf4e1f0de3bb3c"
+        },
+        "related-2230": {
+          "name": "related-2230",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(two allied maxima|the extra draw is optional|QA35241|declining the extra Milpolo|BAY FIRSTdraw|BAY BABYLONIA|BAY ENCRYPTEDrealpaidENERGYLIGHT|Bullfang bottoms|Melnias Medal)",
+            "tests/standard1178-effects.test.mjs",
+            "tests/standard2061-effects.test.mjs",
+            "tests/standard818-effects.test.mjs",
+            "tests/standard1086-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.746,
+          "log": "tmp/duema-target-10000/related-2230.log",
+          "passed": 28,
+          "logSha256": "5b690f2dac734ef24545afec94f41d2bf8b94840541a7d32dbb2d3d37e3f6de8"
+        },
+        "check-2230": {
+          "name": "check-2230",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.888,
+          "log": "tmp/duema-target-10000/check-2230.log",
+          "passed": 0,
+          "logSha256": "9905db816f119e1a68ba2ac7548d51cf99e4ebeca5758ca912c471a889c46d16"
+        },
+        "audit-2230": {
+          "name": "audit-2230",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.285,
+          "log": "tmp/duema-target-10000/audit-2230.log",
+          "passed": 0,
+          "logSha256": "3e744c5008ea472f33896f745c8c3d15fcb7e3b19249f37dd98e09e32f6cb742"
+        },
+        "invariants-2230": {
+          "name": "invariants-2230",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2230"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.258,
+          "log": "tmp/duema-target-10000/invariants-2230.log",
+          "passed": 0,
+          "logSha256": "3344ea29368fb3dec20541b0b480b3ba4a046087ce8cbe966806ad6f5e316456"
+        }
+      },
+      "totalTestsPassed": 77,
+      "manifest": "tools/support-phase-2230.json",
+      "supported": 10903,
+      "pending": 946,
+      "engineVersion": "0.602.754",
+      "held": [],
+      "nextCandidates": [
+        "Byras Gale full S Trigger spell-return replacement",
+        "Yomi/Izumo Plan only after full central G Link support; QA42632 remains pending literal reproduction."
+      ],
+      "verificationScope": "All five actual physical link orders, unlink connected components, optional link tap and first actual draw of own turn including before normal draw, multiple sources, ignored/sealed sources and encrypted continuation. Synchronous transaction replay retains actual draw return values, following discard effects, multiple Blue source choices and Babylonia replacement without repeated enhancement.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2230-first",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2230-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 135.55,
+          "log": "tmp/duema-target-10000/focused-2230-first.log",
+          "reason": "First focused group completed in 135.550 s: 39 pass / 4 fixture failures. Five-God permutation exhausted Water mana due to automatic earlier payments; fixture now untaps 30 mixed mana before each independent summon. Invalid synthetic startStep string was replaced with actual Milpolo silent-skill start. Replaced asynchronous Blue draw continuation with native synchronous draw-selection transaction after inspection found that deferred draw would lose returned draw counts and following effects. No save-schema change. Second focused group: 31 pass / 18 failures exposed missing Blue activation in automatic transaction detection; added its printed/copied ability to the existing detection gate. Targeted follow-up: 6 pass / 2 failures were assertions expecting pre-commit turn advancement; changed to assert actual decision player and turn only after confirmation. Final full focused group 49/49 pass in 118.659 s. Related draw regression rerun after the engine detection correction passed; check rerun after the same change passed."
+        },
+        {
+          "name": "focused-2230-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2230-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 69.948,
+          "log": "tmp/duema-target-10000/focused-2230-all-previous-1796081126350280000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2230-all.log",
+          "reason": "First focused group completed in 135.550 s: 39 pass / 4 fixture failures. Five-God permutation exhausted Water mana due to automatic earlier payments; fixture now untaps 30 mixed mana before each independent summon. Invalid synthetic startStep string was replaced with actual Milpolo silent-skill start. Replaced asynchronous Blue draw continuation with native synchronous draw-selection transaction after inspection found that deferred draw would lose returned draw counts and following effects. No save-schema change. Second focused group: 31 pass / 18 failures exposed missing Blue activation in automatic transaction detection; added its printed/copied ability to the existing detection gate. Targeted follow-up: 6 pass / 2 failures were assertions expecting pre-commit turn advancement; changed to assert actual decision player and turn only after confirmation. Final full focused group 49/49 pass in 118.659 s. Related draw regression rerun after the engine detection correction passed; check rerun after the same change passed."
+        },
+        {
+          "name": "focused-2230-draw",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(Blue normal|Blue and native|Blue synchronous|Independent linked)",
+            "tests/standard2230-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 12.042,
+          "log": "tmp/duema-target-10000/focused-2230-draw.log",
+          "reason": "First focused group completed in 135.550 s: 39 pass / 4 fixture failures. Five-God permutation exhausted Water mana due to automatic earlier payments; fixture now untaps 30 mixed mana before each independent summon. Invalid synthetic startStep string was replaced with actual Milpolo silent-skill start. Replaced asynchronous Blue draw continuation with native synchronous draw-selection transaction after inspection found that deferred draw would lose returned draw counts and following effects. No save-schema change. Second focused group: 31 pass / 18 failures exposed missing Blue activation in automatic transaction detection; added its printed/copied ability to the existing detection gate. Targeted follow-up: 6 pass / 2 failures were assertions expecting pre-commit turn advancement; changed to assert actual decision player and turn only after confirmation. Final full focused group 49/49 pass in 118.659 s. Related draw regression rerun after the engine detection correction passed; check rerun after the same change passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2229,
-    "nextPhase": 2230,
+    "lastVerifiedPhase": 2230,
+    "nextPhase": 2231,
     "workInProgress": null,
     "nextCandidates": [
-      "Blue Poseidon and Shine Valkyrie full abilities and five-God physical-order validation",
-      "Yomi/Izumo Plan only after full Central G Link is supported; QA43473 needs actual Yomi/Cotton/Frill"
+      "Byras Gale full S Trigger spell-return replacement",
+      "Yomi/Izumo Plan only after full central G Link support; QA42632 remains pending literal reproduction."
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -658481,11 +658696,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2229,
-      "baseline": "3c83e173cdb9ce33dbe10dc3f7e7281411c28501",
-      "supportedNames": 10901,
-      "artifact": "tools/target10000-registration-checkpoint-2229.json",
-      "checkedAt": "2026-11-30T23:10:15.765Z"
+      "phase": 2230,
+      "baseline": "885fe6d90b725cd9f27f9c9d634d860c8d93c8d4",
+      "supportedNames": 10903,
+      "artifact": "tools/target10000-registration-checkpoint-2230.json",
+      "checkedAt": "2026-11-30T23:27:33.869Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -661604,8 +661819,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10901,
-      "remaining": 454,
+      "currentNames": 10903,
+      "remaining": 452,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -661613,13 +661828,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2229,
+      "lastPhase": 2230,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2229.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2230.json",
       "nextCandidates": [
-        "Blue Poseidon and Shine Valkyrie full abilities and five-God physical-order validation",
-        "Yomi/Izumo Plan only after full Central G Link is supported; QA43473 needs actual Yomi/Cotton/Frill"
+        "Byras Gale full S Trigger spell-return replacement",
+        "Yomi/Izumo Plan only after full central G Link support; QA42632 remains pending literal reproduction."
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -694004,7 +694219,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2229,
+      "phase": 2230,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -694179,8 +694394,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10901,
-      "remaining": 454,
+      "currentNames": 10903,
+      "remaining": 452,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -694188,13 +694403,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2229,
+      "lastPhase": 2230,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2229.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2230.json",
       "nextCandidates": [
-        "Blue Poseidon and Shine Valkyrie full abilities and five-God physical-order validation",
-        "Yomi/Izumo Plan only after full Central G Link is supported; QA43473 needs actual Yomi/Cotton/Frill"
+        "Byras Gale full S Trigger spell-return replacement",
+        "Yomi/Izumo Plan only after full central G Link support; QA42632 remains pending literal reproduction."
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -746070,10 +746285,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2229,
+    "phase": 2230,
     "threshold": 11355,
-    "supportedNames": 10901,
-    "pendingNames": 948,
+    "supportedNames": 10903,
+    "pendingNames": 946,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -746082,7 +746297,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2229.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2230.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
