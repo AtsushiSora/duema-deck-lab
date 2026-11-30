@@ -113414,5 +113414,102 @@
         }
       ]
     }
+  },
+  "dmr09-006": {
+    "phase": 2209,
+    "faces": [
+      {
+        "name": "蹴断の閃き マトリクス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、相手のクリーチャーを１体破壊してもよい。そうした場合、相手は、自身の山札の上から、破壊されたクリーチャーのコスト以下の進化ではないクリーチャーが出るまで、カードをすべてのプレイヤーに見せる。相手はそれをバトルゾーンに出す。その後、相手は自身の山札をシャッフルする。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "アウトレイジMAX",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GokuDestroy2167",
+          "optional": true,
+          "g2209Matrix": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dmx13-015": {
+    "phase": 2209,
+    "faces": [
+      {
+        "name": "天頂のゼロ・エッグ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の墓地のカードをすべて山札に加えてシャッフルする。\n自分のターンのはじめに、自分の山札の一番下のカードを墓地に置く。そのカードが進化ではない無色クリーチャーであれば、このクリーチャーを破壊してもよい。そうした場合、その無色クリーチャーをコストを支払わずに召喚する。\nこのクリーチャーは攻撃することができない。",
+        "race": "エッグ",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "noAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GraveShuffle545",
+          "owner": "self"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "EggBottom2209"
+        }
+      ]
+    }
+  },
+  "dmr22-024": {
+    "phase": 2209,
+    "faces": [
+      {
+        "name": "賢者の紋章",
+        "typeText": "呪文",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命０トリガー：クリーチャーが自分を攻撃する時、自分のシールドが１つもなければ、この呪文をコストを支払わずに唱えてもよい。\n自分の山札の上から３枚を表向きにする。その中に光のクリーチャー、水のクリーチャー、呪文があれば、この攻撃を中止させ、自分はこのターン、もう攻撃されない。\nこの呪文を、唱えた後、自分の墓地に置くかわりに山札に加えてシャッフルする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2093RevZeroSpell": true,
+      "g2093FinishShuffle": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CrestReveal2209"
+        }
+      ]
+    }
   }
 }

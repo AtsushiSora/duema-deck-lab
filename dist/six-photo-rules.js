@@ -3198,13 +3198,14 @@ export function createSixPhotoRules(api){
  }
  case'g34_GokuDestroy2167':{
   const options=targetOptions(s,t.p,creatures(s,1-t.p).filter(y=>!y.sealed&&matches(s,1-t.p,y,t.filter)));
-  if(options.length)choice(s,t,'破壊する相手のクリーチャーを1体選ぶ',options);
-  else if(!t.g2168Temple&&!t.g2176Deathgate)put(s,{...t,op:'g34_GokuAura2167',limit:0});
+  if(options.length)choice(s,t,'破壊する相手のクリーチャーを1体選ぶ',[...options,...(t.optional?[skip()]:[])]);
+  else if(!t.g2209Matrix&&!t.g2168Temple&&!t.g2176Deathgate)put(s,{...t,op:'g34_GokuAura2167',limit:0});
   break;
  }
  case'g34_GokuAfter2167':{
   const destroyed=s.g1225Destroyed?.turn===s.turn&&s.g1225Destroyed.cards[t.victim.p].slice(t.deathStart).some(r=>r.uid===t.victim.uid&&r.serial===t.victim.serial+1);
-  if(t.g2176Deathgate){if(destroyed)start(s,t,[{op:'Select',origin:'grave',n:1,deploy:true,optional:true,filter:{creature:true,nonEvolution:true,belowCost:t.victim.cost}}]);}
+  if(t.g2209Matrix){if(destroyed)put(s,task('g34_MatrixSearch2209',1-t.p,t.source,{max:t.victim.cost,controller:t.controller??t.p}));}
+  else if(t.g2176Deathgate){if(destroyed)start(s,t,[{op:'Select',origin:'grave',n:1,deploy:true,optional:true,filter:{creature:true,nonEvolution:true,belowCost:t.victim.cost}}]);}
   else if(t.g2168Temple){if(destroyed)start(s,t,[{op:'Select',origin:'deck',n:1,deploy:true,optional:true,g405Search:true,filter:{creature:true,exactCost:t.victim.cost},after:[{op:'Shuffle405'}]}]);}
   else put(s,{...t,op:'g34_GokuAura2167',limit:destroyed?t.victim.cost:0});break;
  }
@@ -8609,6 +8610,9 @@ export function createSixPhotoRules(api){
  case'g34_EachMill1534':
   put(s,...[s.active,1-s.active].map(p=>({...t,op:'g34_Mill',p,controller:t.controller??t.p})));
   break;
+ case'g34_MatrixSearch2209':start(s,t,[{op:'LookDeploy530',n:own.deck.length,public:true,g1660PublicReveal:true,g1603UntilFilter:{creature:true,nonEvolution:true,...(t.max==='∞'?{}:{max:t.max})},filter:{creature:true,nonEvolution:true,...(t.max==='∞'?{}:{max:t.max})},limit:1,g749Required:true,rest:'shuffle'}]);break;
+ case'g34_EggBottom2209':{const moved=api.mill(s,t.p,1,{bottom:true,together:true})||[],y=moved[0];if(s.winner===null&&y&&own.grave.includes(y)&&matches(s,t.p,y,{creature:true,nonEvolution:true,g200Colorless:true}))start(s,t,[{op:'SelfSacrifice407',defs:[{op:'Execute',origin:'grave',creatureOnly:true,optional:false,g1578Exact:{uid:y.uid,serial:y.zoneSerial||0},filter:{creature:true,nonEvolution:true,g200Colorless:true}}]}]);break;}
+ case'g34_CrestReveal2209':{if(api.deckLocked(s,t.p))break;const ids=look(s,{...t,n:3,public:true}),rows=own.deck.filter(y=>ids.includes(y.uid)),light=rows.some(y=>faces(card(y)).some(c=>c.type==='creature'&&colors(c).includes('光'))),water=rows.some(y=>faces(card(y)).some(c=>c.type==='creature'&&colors(c).includes('水'))),spell=rows.some(y=>faces(card(y)).some(c=>c.type==='spell'));for(const uid of ids)release(s,t.p,uid);if(light&&water&&spell){(s.extLimits??=[]).push({kind:'g750CannotAttackPlayer',player:t.p,turn:s.turn,expires:'end',who:s.active,spellSource:t.source,spellCost:cost(card(t.source))});start(s,t,[{op:'Custom',name:'stopAttack'}]);}break;}
  case'g34_SardBoost2208':start(s,t,[{op:'SelfBoost313',power:t.n*3000,g536Source:true},{op:'SelfExtraBreak444',amount:t.n,g969FollowControl:true}]);break;
  case'g34_Panther2207':put(s,task('g34_Select',1-t.p,t.source,{controller:t.controller??t.p,origin:'mana',deploy:true,n:1,filter:{creature:true,nonEvolution:true},g2100OpponentChooser:true}));break;
  case'g34_ZenithCost2207':{if(t.costs.length>1){choice(s,t,'公開したカードのコストを1つ選ぶ',t.costs.map(n=>opt(String(n),n,Number(n)||0)));break;}put(s,{...t,op:'g34_ZenithTap2207',cost:t.costs[0]});break;}

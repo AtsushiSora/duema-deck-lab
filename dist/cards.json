@@ -357859,17 +357859,108 @@
       ],
       "supportBatch": "phase-2208",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr09-006",
+      "name": "蹴断の閃き マトリクス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アウトレイジMAX",
+      "text": "このクリーチャーをバトルゾーンに出した時、相手のクリーチャーを１体破壊してもよい。そうした場合、相手は、自身の山札の上から、破壊されたクリーチャーのコスト以下の進化ではないクリーチャーが出るまで、カードをすべてのプレイヤーに見せる。相手はそれをバトルゾーンに出す。その後、相手は自身の山札をシャッフルする。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-006",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GokuDestroy2167",
+          "optional": true,
+          "g2209Matrix": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2209",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx13-015",
+      "name": "天頂のゼロ・エッグ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 3000,
+      "race": "エッグ",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の墓地のカードをすべて山札に加えてシャッフルする。\n自分のターンのはじめに、自分の山札の一番下のカードを墓地に置く。そのカードが進化ではない無色クリーチャーであれば、このクリーチャーを破壊してもよい。そうした場合、その無色クリーチャーをコストを支払わずに召喚する。\nこのクリーチャーは攻撃することができない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx13-015",
+      "limit": 4,
+      "noAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GraveShuffle545",
+          "owner": "self"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "EggBottom2209"
+        }
+      ],
+      "supportBatch": "phase-2209",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr22-024",
+      "name": "賢者の紋章",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n革命０トリガー：クリーチャーが自分を攻撃する時、自分のシールドが１つもなければ、この呪文をコストを支払わずに唱えてもよい。\n自分の山札の上から３枚を表向きにする。その中に光のクリーチャー、水のクリーチャー、呪文があれば、この攻撃を中止させ、自分はこのターン、もう攻撃されない。\nこの呪文を、唱えた後、自分の墓地に置くかわりに山札に加えてシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-024",
+      "limit": 4,
+      "g2093RevZeroSpell": true,
+      "g2093FinishShuffle": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CrestReveal2209"
+        }
+      ],
+      "supportBatch": "phase-2209",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2208,
-    "checkedAt": "2026-11-30T18:21:30.190Z",
-    "baseCount": 10829,
+    "phase": 2209,
+    "checkedAt": "2026-11-30T18:27:26.564Z",
+    "baseCount": 10832,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10832,
+    "totalCount": 10835,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36828/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36771/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37870/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -393746,6 +393837,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/34318/",
           "https://dm.takaratomy.co.jp/rule/qa/31770/",
           "https://dm.takaratomy.co.jp/rule/qa/41275/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2208,
+        "checkedAt": "2026-11-30T18:21:30.190Z",
+        "baseCount": 10829,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10832,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
