@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10784,
-  "pendingNames": 1065,
-  "phase": 2195,
-  "added": 5,
+  "supportedNames": 10788,
+  "pendingNames": 1061,
+  "phase": 2196,
+  "added": 4,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,12 +156,12 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 530,
+    "クリーチャー": 528,
     "デュエルメイト呪文": 8,
     "呪文": 106,
     "S-MAX進化クリーチャー": 5,
-    "進化クリーチャー": 78,
-    "スター進化クリーチャー": 27,
+    "進化クリーチャー": 77,
+    "スター進化クリーチャー": 26,
     "デュエルメイト・クリーチャー": 4,
     "ルール・プラス": 1,
     "NEOクリーチャー": 26,
@@ -215,7 +215,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 728,
+    "未対応の能力文": 725,
     "複数面・特殊カードタイプまたは情報不足": 275,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -228,7 +228,7 @@
     "未対応の進化V能力": 6,
     "未対応のスペース・チャージ効果": 2,
     "既存名の別表記": 2,
-    "未対応のアバレチェーン": 3,
+    "未対応のアバレチェーン": 2,
     "未対応のG城能力": 8,
     "未対応のG・ゼロ条件": 3,
     "未対応の被攻撃・被選択能力": 1,
@@ -391,10 +391,6 @@
       {
         "id": "dmrp15-s07",
         "name": "我怒の鎖 パンサーベア"
-      },
-      {
-        "id": "dmrp16-km3",
-        "name": "剛力羅王 ゴリオ・ブゴリ"
       },
       {
         "id": "dmex13-036",
@@ -650500,12 +650496,228 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "547222dce5f09d412c982dad8b1bcc55e7386653"
+    },
+    {
+      "phase": 2196,
+      "checkedAt": "2026-11-30T17:18:28.726Z",
+      "baseline": "547222dce5f09d412c982dad8b1bcc55e7386653",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10784,
+      "currentNames": 10788,
+      "remainingNames": 67,
+      "added": [
+        {
+          "id": "dmr18-015",
+          "name": "奇天烈 ベルセブン"
+        },
+        {
+          "id": "dmrp21-8A",
+          "name": "EVENOMIKOTO"
+        },
+        {
+          "id": "dmx18-007",
+          "name": "音感の精霊龍 エメラルーダ"
+        },
+        {
+          "id": "dmrp16-km3",
+          "name": "剛力羅王 ゴリオ・ブゴリ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2196,
+        "baseline": "547222dce5f09d412c982dad8b1bcc55e7386653",
+        "originalDefinitionsUnchanged": 10784,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10788,
+        "uniqueIds": 10788,
+        "added": 4,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10784,
+        "existingImageReferenceRowsUnchanged": 14095,
+        "officialPrintsReviewed": 22,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2196": {
+          "name": "official-2196",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2196.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.209,
+          "log": "tmp/duema-target-10000/official-2196.log",
+          "passed": 0,
+          "logSha256": "ee20cef262424ede48d8d4401ae311370a57c69819eccde10c092827b80bb4c5"
+        },
+        "focused-2196-all": {
+          "name": "focused-2196-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2196-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.161,
+          "log": "tmp/duema-target-10000/focused-2196-all.log",
+          "passed": 47,
+          "logSha256": "6ff9f4ab41e2f87068e39432bfd750de2ee3d8d9cd696116a47481cc1f30749f"
+        },
+        "related-2196": {
+          "name": "related-2196",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(WonderTurtle|MARCH spellpaid|TENMA paid|Fall Man ignores)",
+            "tests/standard1869-effects.test.mjs",
+            "tests/standard2056-effects.test.mjs",
+            "tests/standard1197-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.411,
+          "log": "tmp/duema-target-10000/related-2196.log",
+          "passed": 21,
+          "logSha256": "2dad88b31dbc1ce209653af5f32fe913d5dda72cba3bf00e5207c78defca1fe6"
+        },
+        "check-2196": {
+          "name": "check-2196",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.128,
+          "log": "tmp/duema-target-10000/check-2196.log",
+          "passed": 0,
+          "logSha256": "b2062e2722205785829cdf1019b16371e452f9c9043be22171009787a3675c38"
+        },
+        "audit-2196": {
+          "name": "audit-2196",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.374,
+          "log": "tmp/duema-target-10000/audit-2196.log",
+          "passed": 0,
+          "logSha256": "4636dd41d58a1bef318a4c3cb838a88ae3011c5d4440bb016cb87ad55f7014f4"
+        },
+        "invariants-2196": {
+          "name": "invariants-2196",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2196"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.191,
+          "log": "tmp/duema-target-10000/invariants-2196.log",
+          "passed": 0,
+          "logSha256": "282a422eb05bd356e3ce571a0fcd469314ce1dd8b9aba70c752f783d9989739f"
+        }
+      },
+      "totalTestsPassed": 68,
+      "manifest": "tools/support-phase-2196.json",
+      "supported": 10788,
+      "pending": 1061,
+      "engineVersion": "0.602.720",
+      "held": [
+        {
+          "id": "dmr17-s03",
+          "reason": "Research complete. Public enemy top-to-bottom and cost check under reveal prohibition needs unambiguous official/native handling before full registration."
+        },
+        {
+          "id": "dmrp19-008",
+          "reason": "Official OG title and image say ゴリオ・ブゴリ <バイラス・ゲイル.Star>, but current h3 parser drops the unescaped <...> suffix and catalogue/details store truncated name. Hold until exact-name data correction is implemented without changing the ID; not counted."
+        },
+        {
+          "id": "dm34-007",
+          "reason": "Researched EVE/ADAM normal links; linked five-card Meteor Burn and literal Nameless linked evolution QA require full support before registration."
+        },
+        {
+          "id": "dm25-020",
+          "reason": "Optional Mana→grave replacement for all causes and linked win ramp need native full-zone validation before registration."
+        }
+      ],
+      "nextCandidates": [
+        "dm25ex4-025",
+        "dm26rp1-039",
+        "dm25ex4-006"
+      ],
+      "verificationScope": "Beruseven native5 WaterEvo/WaterCommandInvasionW2; own WATER creatures opponent spell selection protected only while enemy<=2 shield groups; external static effect protects ignored recipients, excludes own spell/nonWater/creature effect, source disabled off. EVENOMIKOTO native10 (8 seedbase), StarRex/Nature Q4; attack sweeps below CURRENT resolving power to owner mana, enemy selection optionally puts ANY eligible mana Evolution; native Star peel; literal QA41152 actual GorioKing firstattack effect order 18000/36000. Emeraluda native5 blocker; independent optional shield-to-hand with ST then independent optional Hand→facedownShield, stack/held/exLife id/AES; literal QA39547 actual TriGuard + Barodias EXLife remains gone after same physical re-shield. GorioKing native4L/N MF; own first AND second attack Abare doubles current power and poweredBreaker THIS TURN; other allied printed Abare texts rewritten to first/second; no third, no triple with multipleKings, ignored/late-source history respected.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2196-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2196-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.881,
+          "log": "tmp/duema-target-10000/focused-2196-all-previous-1796058822287514000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2196-all.log",
+          "reason": "Test fixtures corrected: native g23 invasion, Liquid People evolution base and g34_Put choice, and official QA37959 interrupt timing; no incorrect engine timing change. Final all 47 passed."
+        },
+        {
+          "name": "focused-2196-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2196-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.984,
+          "log": "tmp/duema-target-10000/focused-2196-all-previous-1796059050347368000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2196-all.log",
+          "reason": "Test fixtures corrected: native g23 invasion, Liquid People evolution base and g34_Put choice, and official QA37959 interrupt timing; no incorrect engine timing change. Final all 47 passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2195,
-    "nextPhase": 2196,
+    "lastVerifiedPhase": 2196,
+    "nextPhase": 2197,
     "workInProgress": null,
     "nextCandidates": [
       "dm25ex4-025",
@@ -651423,11 +651635,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2195,
-      "baseline": "37de7874b495e702ea0ef3322f45f517e24c007a",
-      "supportedNames": 10784,
-      "artifact": "tools/target10000-registration-checkpoint-2195.json",
-      "checkedAt": "2026-11-30T17:04:09.313Z"
+      "phase": 2196,
+      "baseline": "547222dce5f09d412c982dad8b1bcc55e7386653",
+      "supportedNames": 10788,
+      "artifact": "tools/target10000-registration-checkpoint-2196.json",
+      "checkedAt": "2026-11-30T17:18:28.726Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -654546,8 +654758,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10784,
-      "remaining": 71,
+      "currentNames": 10788,
+      "remaining": 67,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -654563,8 +654775,8 @@
         "dm25ex4-006"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2195,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2195.json"
+      "lastPhase": 2196,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2196.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -686853,8 +687065,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10784,
-      "remaining": 71,
+      "currentNames": 10788,
+      "remaining": 67,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -686870,8 +687082,8 @@
         "dm25ex4-006"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2195,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2195.json"
+      "lastPhase": 2196,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2196.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -686949,7 +687161,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2195,
+      "phase": 2196,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -738981,10 +739193,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2195,
+    "phase": 2196,
     "threshold": 10855,
-    "supportedNames": 10784,
-    "pendingNames": 1065,
+    "supportedNames": 10788,
+    "pendingNames": 1061,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -738993,7 +739205,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2195.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2196.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
