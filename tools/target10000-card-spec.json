@@ -119068,5 +119068,65 @@
     "spec": {
       "effect": "phoenixProjectGod2231"
     }
+  },
+  "dmrp06-001": {
+    "phase": 2232,
+    "faces": [
+      {
+        "name": "帰還の精霊シュマヌマージ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nバトルゾーンにある自分のクリーチャーの数が相手より多ければ、自分はゲームに負けず、相手はゲームに勝てない。\n相手の呪文の効果またはクリーチャーの能力によって、自分のカードが山札の一番下に置かれた時、カードを１枚引いてもよい。",
+        "race": "エンジェル・コマンド",
+        "powerText": "10500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g2232MoreCreatureNoLose": true,
+      "g2232BottomDraw": true
+    }
+  },
+  "dm36-001": {
+    "phase": 2232,
+    "faces": [
+      {
+        "name": "神託の精霊アルメリック",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ブロッカー\n自分のクリーチャーが攻撃する時、カード名をひとつ選んで言う。その後、自分のシールドを１枚見る。そのシールドの中に選んだカードがあれば、相手に見せ、そのシールドを手札に加えてもよい。そうした場合、自分の山札の上から２枚を裏向きのまま、それぞれ新しいシールドとして自分のシールドゾーンに加える。\nW・ブレイカー",
+        "race": "エンジェル・コマンド",
+        "powerText": "7500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "CottonName2029",
+            "g2232Almeric": true
+          }
+        ]
+      }
+    }
   }
 }

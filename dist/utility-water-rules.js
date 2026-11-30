@@ -31,7 +31,7 @@ export function createUtilityWaterRules(api){
   if(!rows.length){finishConcrete(s,{...t,selected});return;}
   choice(s,{...t,selected},'相手の墓地から山札の下に戻す順に選ぶ（'+selected.length+'枚選択）',[...rows.map(x=>opt(card(x).name,x.uid,5+Math.min(cost(card(x)),20),x.cardId)),opt('ここまでで確定',null,0)]);
  }
- function finishConcrete(s,t){if(!api.canMoveZone(s,1-t.p,'grave'))return;const own=s.players[1-t.p],xs=(t.selected||[]).map(uid=>api.remove(own.grave,uid)).filter(Boolean);for(const x of xs)api.clear(x,'deck');own.deck.push(...xs);}
+ function finishConcrete(s,t){if(!api.canMoveZone(s,1-t.p,'grave'))return;const own=s.players[1-t.p],xs=(t.selected||[]).map(uid=>api.remove(own.grave,uid)).filter(Boolean);for(const x of xs)api.clear(x,'deck');if(xs.length)api.addZone(s,1-t.p,'deck',...xs);}
  function tutor(s,t){
   if(api.deckLocked(s,t.p))return;
   const own=s.players[t.p],reserved=new Set(Object.entries(own).filter(([k,v])=>Array.isArray(v)&&/Protected$|Reveals$/.test(k)).flatMap(([,v])=>v));

@@ -216,7 +216,7 @@ export function createUtilityResourceRules(api){
  case'g61_Neptas':if(v){const p=s.players.findIndex(p=>p.battle.some(x=>x.uid===v));if(p>=0)api.move(s,[{player:p,uid:v,to:'hand',destroy:false,controller:t.p}]);}break;
  case'g61_Pepper':if(v)api.move(s,[{player:t.p,uid:v,to:'mana',destroy:false,controller:t.p}]);break;
  case'g61_Amber':if(v&&api.canMoveZone(s,t.p,'grave')){const x=api.remove(own.grave,v);if(x){api.clear(x,'hand');api.addZone(s,t.p,'hand',x);api.log(s,t.p,'reveal',card(t.source).name+'：'+card(x).name+'を墓地から手札へ',{cardId:x.cardId});}}break;
- case'g61_Nenbutsu':if(v&&api.canMoveZone(s,1-t.p,'grave')){const x=api.remove(s.players[1-t.p].grave,v);if(x){api.clear(x,'deck');s.players[1-t.p].deck.push(x);api.log(s,t.p,'reveal',card(t.source).name+'：'+card(x).name+'を相手の山札の一番下へ',{cardId:x.cardId});}}break;
+ case'g61_Nenbutsu':if(v&&api.canMoveZone(s,1-t.p,'grave')){const x=api.remove(s.players[1-t.p].grave,v);if(x){api.clear(x,'deck');api.addZone(s,1-t.p,'deck',x);api.log(s,t.p,'reveal',card(t.source).name+'：'+card(x).name+'を相手の山札の一番下へ',{cardId:x.cardId});}}break;
  case'g61_Maria':if(v)api.move(s,[{player:t.p,uid:v,to:'hand',destroy:false,controller:t.p}]);break;
  case'g61_Negio':if(v&&api.canMoveZone(s,t.p,'mana')){const x=api.remove(own.mana,v);if(x){api.clear(x,'deck');own.deck.unshift(x);api.log(s,t.p,'manaTop',card(t.source).name+'：マナ1枚を山札の一番上へ',{cardId:t.source});queue(s,t,'NegioGrave');}}break;
  case'g61_NegioGrave':if(v&&api.canMoveZone(s,t.p,'grave')){const x=own.grave.find(x=>x.uid===v);if(x&&!api.manaRedirect(s,t.p)){api.remove(own.grave,v);api.clear(x,'mana');api.addZone(s,t.p,'mana',x);api.log(s,t.p,'reveal',card(t.source).name+'：'+card(x).name+'をマナへ',{cardId:x.cardId});}}break;

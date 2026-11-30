@@ -67,7 +67,7 @@ export function createLionelRules(api){
  case'g15_LightEvolution':if(v)put(s,task('g15_Deploy',t.p,t.source,{uid:v,blocker:true}));break;
  case'g15_Deploy':deploy(s,t,v);break;
  case'g15_Tap':if(v){const x=own.battle.find(x=>x.uid===v);if(x)api.tap(s,t.p,x);}break;
- case'g15_Song':{const target=s.players[v],all=policyTake(s,v,'grave',api);for(const x of all)api.clear(x,'deck');target.deck.push(...api.shuffled(all,Math.floor(api.random(s)*4294967296)));draw(s,t.p,2);break;}
+ case'g15_Song':{const target=s.players[v],all=policyTake(s,v,'grave',api);for(const x of all)api.clear(x,'deck');api.addZone(s,v,'deck',...api.shuffled(all,Math.floor(api.random(s)*4294967296)));draw(s,t.p,2);break;}
  case'g15_Keep':{const kept=v?[...t.kept,v]:t.kept;if(t.other!==undefined)put(s,{...t,p:t.other,other:undefined,kept});else put(s,task('g15_HeartMove',t.controller,t.source,{kept}));break;}
  case'g15_SmaxKeep':{const resume=s.g15SmaxResume;delete s.g15SmaxResume;s.decision=null;s.g15ResumeAfterMove=resume;move(s,own.battle.filter(x=>card(x).sMax&&x.uid!==v).map(x=>({player:t.p,uid:x.uid,to:'hand'})));if(!s.decision&&!s.leaving){s.decision=s.g15ResumeAfterMove;delete s.g15ResumeAfterMove;}break;}
  case'g15_NonBreakST':{const x=own.hand.find(x=>x.uid===t.uid);if(v&&x&&!api.triggerLocked597(s,t.p,card(x))&&api.canCast(s,t.p,card(x))&&(card(x).type==='spell'||api.canEnter(s,t.p,card(x),{origin:'hand',execution:true})))cast(s,t.p,t.uid,true);break;}

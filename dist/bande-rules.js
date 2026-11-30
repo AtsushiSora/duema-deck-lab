@@ -49,7 +49,7 @@ export function createBandeRules(api){
  case'g28_ExecuteBase':api.cast(s,t.p,t.uid,true,v,t.face,null,t.origin,'カードの能力');break;
  case'g28_ModeCount':put(s,{...t,op:'g28_Modes',remaining:v,selected:[]});break;
  case'g28_Modes':put(s,{...t,remaining:t.remaining-1,selected:[...t.selected,v]});break;
- case'g28_HandDeck':{const x=remove(own.hand,v.uid);if(x){clear(x,'deck');if(v.to==='top')own.deck.unshift(x);else own.deck.push(x);}break;}
+ case'g28_HandDeck':{const x=remove(own.hand,v.uid);if(x){clear(x,'deck');if(v.to==='top')own.deck.unshift(x);else api.addZone(s,t.p,'deck',x);}break;}
  case'g28_ElementMana':{const p=s.players.findIndex(p=>p.battle.some(x=>x.uid===v));if(p>=0)api.move(s,[{player:p,uid:v,to:'mana',destroy:false}]);break;}
  case'g28_Balance':if(v===0)put(s,{...t,op:'g28_TapPick',selected:[]});else for(const x of creatures(s,t.p))api.untap(s,t.p,x);break;
  case'g28_TapPick':if(v)put(s,{...t,selected:[...t.selected,v]});else for(const uid of t.selected)api.tap(s,1-t.p,s.players[1-t.p].battle.find(x=>x.uid===uid));break;

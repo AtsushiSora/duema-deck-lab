@@ -7,7 +7,7 @@ export function createUtilityHandSupport(api){
  const multicolorMana=(s,p)=>s.players[p].mana.filter(x=>api.manaColors(x.faceDown?card('face-down-seal'):card(x),s,p).length>1).length;
  function finishTyphoon(s,t){
   const own=s.players[t.p],xs=t.ordered.map(uid=>api.remove(own.hand,uid)).filter(Boolean);
-  for(const x of xs)api.clear(x,'deck');own.deck.push(...xs);
+  for(const x of xs)api.clear(x,'deck');if(xs.length)api.addZone(s,t.p,'deck',...xs);
   api.log(s,t.p,'handExchange',card(t.source).name+'：手札'+xs.length+'枚を山札の下に置き、'+(t.count+1)+'枚引く',{cardId:t.source});
   api.draw(s,t.p,t.count+1);
  }

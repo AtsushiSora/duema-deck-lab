@@ -496,7 +496,7 @@ export function createSixPhotoRules(api){
   if(c.g2047Giant&&!same&&ev.execution)send(s,p,watcher,'GiantEcho2047',{names:ev.names,g792Once:'giant2047'});
   if(c.g2047Caman&&(same||ev.darkHunter))queue(s,p,watcher,[{op:'Target',optional:true,g546Force:'nextOpponent',filter:{creature:true}}]);
  }
- const bottomPending2051=new WeakMap();
+ const bottomPending2051=new WeakMap(),bottomPending2232=new WeakMap();
  function tapSource748(s,t){
   const host=sourceHost474(s,t);
   return host?.p===t.p&&!host.x.tapped&&!host.x.sealed&&api.isCreature(s,host.x)?host.x:null;
@@ -9734,7 +9734,16 @@ export function createSixPhotoRules(api){
  case'g34_TrainPay2032':{const x=trainSource2032(s,t);if(x)cast(s,t.p,x.uid,false,null,0,{g39Reduction:2},t.origin,'エレメントをマナに置いて召喚',false,t.permit);break;}
  case'g34_PuupanShield2031':{const x=own[t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);if(!x||!card(x).g2031Puupan||api.handAbilityIgnored(s,x))break;const rows=puupanShields2031(s,t.p);if(rows.length)choice(s,t,'召喚コスト：手札に加える自分のシールドを1つ選ぶ（S・トリガー不可）',rows.map((root,i)=>opt('シールド'+(i+1),root.uid,5)));break;}
  case'g34_PuupanPay2031':{const x=own[t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);if(!x||!api.canMoveZone(s,t.p,t.origin)||!ladyPermits2030(s,t.p,x,card(x),t.origin).includes(t.permit))break;cast(s,t.p,x.uid,false,null,0,puupanPayment2031(),t.origin,'プーパンの代替コスト',false,t.permit);break;}
- case'g34_CottonName2029':{const shown=api.peekTop(s,t.p),known=shown?new Set(faces(card(shown)).map(c=>exactName(creatureFaceName(c)))):new Set(),names=new Map();for(const c of api.allCards())for(const f of faces(c)){const printed=creatureFaceName(f),name=exactName(printed);if(!names.has(name))names.set(name,{name:printed,id:c.id});}choice(s,t,'カード名を1つ言う',[...names.values()].map(c=>opt(c.name,c.name,known.has(exactName(c.name))?60:0,c.id)));break;}
+ case'g34_CottonName2029':{const shown=t.g2232Almeric?null:api.peekTop(s,t.p),known=shown?new Set(faces(card(shown)).map(c=>exactName(creatureFaceName(c)))):new Set(),names=new Map();for(const c of api.allCards())for(const f of faces(c)){const printed=creatureFaceName(f),name=exactName(printed);if(!names.has(name))names.set(name,{name:printed,id:c.id});}choice(s,t,'カード名を1つ言う',[...names.values()].map(c=>opt(c.name,c.name,known.has(exactName(c.name))?60:0,c.id)));break;}
+ case'g34_AlmericShield2232':
+  choice(s,t,'確認する自分のシールドを1つ選ぶ',own.shields.map((x,i)=>opt('シールド '+(i+1),api.shieldGroup(x),0)));break;
+ case'g34_AlmericTake2232':{
+  const root=api.findShield(own,t.shieldUid);if(!root)break;
+  const seen=api.shieldCards(root),hit=seen.some(x=>faces(card(x.cardId)).some(f=>exactName(creatureFaceName(f))===exactName(t.g2232Name)));
+  api.log(s,t.p,'look',card(t.source).name+'で自分のシールドを確認（内容は非公開）',{cardId:t.source});
+  choice(s,{...t,g585Peek:seen.map(x=>({id:x.cardId,label:'確認した自分のシールド'}))},'確認したシールド',[
+   ...(hit?[opt('宣言したカードを相手に見せ、シールドを手札に加える',true,8)]:[]),opt('確認を終える',null,0)]);break;
+ }
  case'g34_CottonReveal2029':{const ids=look(s,{...t,n:1,public:true}),top=own.deck.find(x=>ids.includes(x.uid));if(top){const ref={uid:top.uid,serial:top.zoneSerial||0};release(s,t.p,top.uid);if(faces(card(top)).some(c=>exactName(creatureFaceName(c))===exactName(t.g2029Name)))start(s,t,[{op:'Execute',origin:'deck',optional:true,g1616Refs:[ref],g2029Name:t.g2029Name}]);}api.deckCheck(s,t.p);break;}
  case'g34_Lagoon2028':choice(s,t,'山札の一番上を下に置くプレイヤーを選ぶ',[opt('自分',t.p,5),opt('相手',1-t.p,8)]);break;
  case'g34_LagoonMove2028':{const q=t.g2028Player,own=s.players[q];if(s.players[1-q].battle.some(y=>!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&(effective(y,s).qqLock||effective(y,s).g42QX)))break;const top=own.deck.find(x=>!reserved(own).has(x.uid));if(top){zoneMove(s,q,'deck',top.uid,'deck');api.log(s,q,'deckBottom',card(top).name+'を山札の一番下に置いた',{cardId:t.source});}api.deckCheck(s,q);break;}
@@ -11687,7 +11696,16 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_DeadDisaster2186':deadDisaster2186(s,t,cardMoveRows579(s,{...t,owner:1-t.p}).get(v));break;
- case'g34_CottonName2029':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[t.g2185Queen?{op:'RevealTop514',n:1,public:true,g1660PublicReveal:true,filter:{g201ExactName:v},to:'hand',elseTo:'mana'}:{op:'CottonReveal2029',g2029Name:v}]);break;
+ case'g34_AlmericShield2232':put(s,{...t,op:'g34_AlmericTake2232',shieldUid:v});break;
+ case'g34_AlmericTake2232':{
+  if(!v)break;
+  const root=api.findShield(own,t.shieldUid);if(!root)break;
+  api.log(s,t.p,'reveal',card(t.source).name+'でシールドを公開：'+api.shieldCards(root).map(x=>card(x.cardId).name).join('、'),{cardId:t.source});
+  // Park the refill behind any S-trigger/S-back window opened by this pickup.
+  start(s,t,[{op:'ShieldTop',n:2,g779Simultaneous:true}]);
+  api.moveShield(s,t.p,t.shieldUid,'hand',{allowPrintedST:true});break;
+ }
+ case'g34_CottonName2029':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[t.g2232Almeric?{op:'AlmericShield2232',g2232Name:v}:t.g2185Queen?{op:'RevealTop514',n:1,public:true,g1660PublicReveal:true,filter:{g201ExactName:v},to:'hand',elseTo:'mana'}:{op:'CottonReveal2029',g2029Name:v}]);break;
  case'g34_Lagoon2028':start(s,t,[{op:'LagoonMove2028',g2028Player:v}]);break;
  case'g34_MiracklePick2027':if(v===null)put(s,{...t,done:true});else if(!t.selected.includes(v)&&t.ids.includes(v))put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_MirackleHand2027':if(t.selected.includes(v))finishMirackle2027(s,t,v,t.selected.find(uid=>uid!==v));break;
@@ -13144,6 +13162,17 @@ const grave=s.players[p].grave.flatMap(x=>{
    (!l.nextOnly||s.active===p&&s.players[p].turns>l.afterTurns)&&(!l.color||colors(c).includes(l.color))))return false;
   if(c.type==='spell'&&!colors(c).includes('光')&&(active(s,0,'alca').length||active(s,1,'alca').length))return false;if(c.type==='creature'||c.type==='spell'){if(active(s,1-p,'perfect').length&&s.g34Executions?.[p]?.turn===s.turn&&s.g34Executions[p].n>=3)return false;if(!colors(c).includes('光')&&(active(s,0,'alphadios').length||active(s,1,'alphadios').length))return false;}return c.type!=='spell'||!active(s,1-p,'hAlka').some(x=>x.hyperActive&&creatures(s,1-p).some(y=>y.tapped));},
  allowedEntry(s,p,c,options){if(c.type==='creature'&&(s.players[p].enteredThisTurn||0)>=1&&(s.extLimits||[]).some(l=>l.kind==='g2074EntryCap'&&l.player===p&&l.turn===s.turn))return false;if(!decoEntry2041(s,p,c,options.origin))return false;if(['creature','seed','gear','field','aura','weapon','duelist','artifact'].includes(c.type)&&options.origin!=='hand'&&options.origin!=='battle'&&[0,1].some(q=>s.players[q].battle.some(x=>!x.sealed&&!x.faceDown&&elementEntrySourceEstablished(s,x)&&effective(x,s).g1821ElementHandOnly)))return false;if(c.type==='creature'&&(s.players[p].enteredThisTurn||0)>=2&&creatures(s,1-p).some(x=>!x.sealed&&effective(x,s).g320Next))return false;if(c.g298NoHandSummon&&options.execution&&options.origin==='hand')return false;if(c.type==='creature'&&s.active===1-p&&colors(c).length===1&&active(s,1-p,'superRoma').length)return false;return !options.execution||c.type!=='creature'||colors(c).includes('光')||!(active(s,0,'alphadios').length||active(s,1,'alphadios').length);},
+ bottomArrived2232(s,p,cards,origins){
+  const source=s.g35ChoosingSource;
+  const opponentEffect=api.effectActor(s)===1-p&&(api.isSpellChoice(s)||card(source)?.type==='creature'||api.inheritedAbilityOrigin1362(s,source)!==undefined);
+  for(const [i,x]of cards.entries()){
+   const pending=bottomPending2232.get(x);bottomPending2232.delete(x);
+   const departed=pending&&pending.serial===(x.zoneSerial||0);
+   if(!s.players[p].deck.includes(x)||!origins?.[i]?.zone||['deck','unknown'].includes(origins[i].zone))continue;
+   const watchers=departed?pending.watchers[p]:origins[i].zone==='battle'?[]:opponentEffect?creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2232BottomDraw).map(y=>({uid:y.uid,incarnation:y.incarnation||0,cardId:y.cardId})):[];
+   for(const watcher of watchers)if(!watcher.onlySelf||watcher.uid===x.uid)queue(s,p,watcher,[{op:'Draw',n:1,optional:true}]);
+  }
+ },
  bottomArrived2051(s,p,cards){for(const x of cards){const r=bottomPending2051.get(x);bottomPending2051.delete(x);if(r&&r.serial===(x.zoneSerial||0)&&s.players[p].deck.includes(x))for(const source of r.watchers[p])queue(s,p,source,[{op:'Draw',n:1}]);}},
  rainbowShield2045(s,p,x){return !!x?.faceUp&&s.active!==p&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&!s.g20LeavingUids?.includes(y.uid)&&effective(y,s).g2045Dog)&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&colors(effective(y,s,true)).length>1);},
  battleNames1664:battleNames676,
@@ -13319,7 +13348,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  noLose(s,p){
-  return creatures(s,p).some(x=>x.tapped&&!x.sealed&&effective(x,s).g1468TappedNoLose)||hasBouncer1294(s,p)||(s.extLimits||[]).some(l=>l.kind==='g34NoLose'&&l.player===p)||
+  return creatures(s,p).length>creatures(s,1-p).length&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2232MoreCreatureNoLose)||creatures(s,p).some(x=>x.tapped&&!x.sealed&&effective(x,s).g1468TappedNoLose)||hasBouncer1294(s,p)||(s.extLimits||[]).some(l=>l.kind==='g34NoLose'&&l.player===p)||
    active(s,p,'valhalla').some(()=>s.players[p].mana.filter(x=>api.manaColors(card(x),s,p).includes('光')).length>=9)||
    creatures(s,1-p).some(x=>!x.sealed&&effective(x,s).g995OpponentCannotLose);
  },
@@ -14546,6 +14575,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   const g1256HandEvolutionWatch=s.players.map(own=>own.hand.filter(x=>card(x).g1256HandEvolutionDeath&&
    !api.handAbilityIgnored(s,x)).map(x=>({uid:x.uid,serial:x.zoneSerial||0})));
   const snapshot={
+  g2232BottomDraw:s.players.map((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).g2232BottomDraw).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,onlySelf:leaving.some(r=>r.player===p&&r.uid===x.uid)}))),
   g2051BottomDraw:s.players.map((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).g2051BottomDraw).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId}))),
   g2033InferWatchers:inferWatchers2033(s),
   g1980FirstOwnDeath:[0,1].map(p=>s.g393DDestroyed?.turn!==s.turn||!s.g393DDestroyed.byPlayer?.[p]),
@@ -14607,6 +14637,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return snapshot;
  },
  leaving(s,p,x,snapshot,to,destroy){
+  if(to==='deck'&&s.leaving?.after?.kind!=='allDelete1347'&&!s.leaving?.rows.some(r=>r.uid===x.uid&&r.g731Shuffling)&&api.effectActor(s)===1-p&&(api.isSpellChoice(s)||card(s.g35ChoosingSource)?.type==='creature'||api.inheritedAbilityOrigin1362(s,s.g35ChoosingSource)!==undefined)&&snapshot?.g2232BottomDraw?.some(xs=>xs.length))for(const part of api.allLayers(x))bottomPending2232.set(part,{serial:(part.zoneSerial||0)+1,watchers:snapshot.g2232BottomDraw});
   if(to==='deck'&&s.leaving?.after?.kind!=='allDelete1347'&&!s.leaving?.rows.some(r=>r.uid===x.uid&&r.g731Shuffling)&&snapshot?.g2051BottomDraw?.some(xs=>xs.length))for(const part of api.allLayers(x))bottomPending2051.set(part,{serial:(part.zoneSerial||0)+1,watchers:snapshot.g2051BottomDraw});
   if(to==='hand'&&!x.sealed&&api.isCreature(s,x)&&race(effective(x,s),'ジョーカーズ'))return1975.set(x,{p,entries:returnedEntry1975(s,p,x),watchers:snapshot?.g1975JokerReturn?.[p]||creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1975JokerReturn).map(y=>({uid:y.uid,incarnation:y.incarnation||0,cardId:y.cardId}))});
   // Leave-triggered abilities originate in battle even after the source has moved.

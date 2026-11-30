@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10905,
-  "pendingNames": 944,
-  "phase": 2231,
+  "supportedNames": 10907,
+  "pendingNames": 942,
+  "phase": 2232,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -139,7 +139,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 463,
+    "クリーチャー": 461,
     "デュエルメイト呪文": 8,
     "呪文": 84,
     "S-MAX進化クリーチャー": 5,
@@ -196,7 +196,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 622,
+    "未対応の能力文": 620,
     "複数面・特殊カードタイプまたは情報不足": 269,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -657987,16 +657987,259 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "6746032a6cf278002c1f622511eb242d90a51ca0"
+    },
+    {
+      "phase": 2232,
+      "checkedAt": "2026-11-30T23:59:29.874Z",
+      "baseline": "6746032a6cf278002c1f622511eb242d90a51ca0",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10905,
+      "currentNames": 10907,
+      "remainingNames": 448,
+      "added": [
+        {
+          "id": "dmrp06-001",
+          "name": "帰還の精霊シュマヌマージ"
+        },
+        {
+          "id": "dm36-001",
+          "name": "神託の精霊アルメリック"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2232,
+        "baseline": "6746032a6cf278002c1f622511eb242d90a51ca0",
+        "originalDefinitionsUnchanged": 10905,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10907,
+        "uniqueIds": 10907,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10905,
+        "existingImageReferenceRowsUnchanged": 14328,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2232": {
+          "name": "official-2232",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2232.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.295,
+          "log": "tmp/duema-target-10000/official-2232.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2232-all": {
+          "name": "focused-2232-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2232-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.903,
+          "log": "tmp/duema-target-10000/focused-2232-all.log",
+          "passed": 53,
+          "logSha256": "0a5db6eebe49c7f3725e0ec6b15bb4f57b14134b2e35f8389eb1c4a7523079da"
+        },
+        "related-2232": {
+          "name": "related-2232",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern",
+            "^(YATTARE (actualSELF|actualEVOLUTION|actualPSYCHIC|BATTLEtoDECKtop|ownLIBRARY|actualNAMED|actualJOE|actualGR)|COTTON (paidFIVE|wrongNAME)|HappyLucky |Dream Arcadias|Concrion |Typhoon (chooses the full|zero/one|does not reorder|returns cards)|Nenbutsu (mandates|resolves))",
+            "tests/standard2051-effects.test.mjs",
+            "tests/standard2029-effects.test.mjs",
+            "tests/standard1893-effects.test.mjs",
+            "tests/standard1468-effects.test.mjs",
+            "tests/utility-water-effects.test.mjs",
+            "tests/utility107-effects.test.mjs",
+            "tests/utility133-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.076,
+          "log": "tmp/duema-target-10000/related-2232.log",
+          "passed": 42,
+          "logSha256": "e560a2986760fedf35b59ec985a850d7894f8cb54321890c32c52069c3bf026c"
+        },
+        "check-2232": {
+          "name": "check-2232",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.123,
+          "log": "tmp/duema-target-10000/check-2232.log",
+          "passed": 0,
+          "logSha256": "0897b4b0354bea271bb795a88b536809a4c43b1eebd1f7917ac41036f0011989"
+        },
+        "audit-2232": {
+          "name": "audit-2232",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.49,
+          "log": "tmp/duema-target-10000/audit-2232.log",
+          "passed": 0,
+          "logSha256": "afd43f246353d775176a4538005b7fc4c5562d56e22ef13ca9d5ca48bd9131ba"
+        },
+        "invariants-2232": {
+          "name": "invariants-2232",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2232"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.289,
+          "log": "tmp/duema-target-10000/invariants-2232.log",
+          "passed": 0,
+          "logSha256": "55135cc2e577aaf2f541c1605bfa1b5450bed95eb23b32cfc6d67a20dce77ee3"
+        }
+      },
+      "totalTestsPassed": 95,
+      "manifest": "tools/support-phase-2232.json",
+      "supported": 10907,
+      "pending": 942,
+      "engineVersion": "0.602.756",
+      "held": [
+        {
+          "id": "dmrp04s-s04",
+          "name": "最高学府 インテリエイル",
+          "reason": "Already fully supported since phase1968 under same existing ID and nameKey; no duplicate registration or count."
+        },
+        {
+          "id": "dmart10-004",
+          "name": "スカージ [ガチャンコ ガチロボ]",
+          "reason": "Transformer alternate-name printing is always the lower printed actual name under rule202.6 / rulechange316646 and official product kamiart05; Gachirobo dmr17-s04 already supported. Do not count character-name artwork as a new card kind.",
+          "source": "https://dm.takaratomy.co.jp/rule/rulechange/316646/"
+        },
+        {
+          "id": "dm23ex1-020",
+          "name": "ボルシャック・大和・ドラゴン「開眼」",
+          "reason": "Await complete named source / copied-name and state-based-versus-effect destruction watch; no partial registration."
+        }
+      ],
+      "nextCandidates": [
+        "Yamato Kaigan named-source destruction watcher with copied/source-name identity tests",
+        "Further complete native card families"
+      ],
+      "verificationScope": "All source/destination zones, source actor and spell/creature distinction, optional draw per actual physical moved card; Almeric every own creature attack, declared card name then private whole-shield look, optional reveal/pickup and native shield trigger/refill; literal QA39331 with empty library and encrypted continuation.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2232-first",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2232-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.355,
+          "log": "tmp/duema-target-10000/focused-2232-first.log",
+          "reason": "Initial dedicated failures corrected misplaced Almeric choice handlers, required simultaneous two-shield flag, and printed S-trigger permission. Additional simultaneous departure test exposed absent departure snapshot during committed bottom arrival; now transient physical-card pending context retains watcher snapshots until actual arrival, with source-leaves rule603.5d. Invalid All Delete fixture ID corrected. Final dedicated and selected related tests pass."
+        },
+        {
+          "name": "focused-2232-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2232-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.265,
+          "log": "tmp/duema-target-10000/focused-2232-all-previous-1796082654662261000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2232-all.log",
+          "reason": "Initial dedicated failures corrected misplaced Almeric choice handlers, required simultaneous two-shield flag, and printed S-trigger permission. Additional simultaneous departure test exposed absent departure snapshot during committed bottom arrival; now transient physical-card pending context retains watcher snapshots until actual arrival, with source-leaves rule603.5d. Invalid All Delete fixture ID corrected. Final dedicated and selected related tests pass."
+        },
+        {
+          "name": "focused-2232-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2232-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.877,
+          "log": "tmp/duema-target-10000/focused-2232-all-previous-1796083049487473000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2232-all.log",
+          "reason": "Initial dedicated failures corrected misplaced Almeric choice handlers, required simultaneous two-shield flag, and printed S-trigger permission. Additional simultaneous departure test exposed absent departure snapshot during committed bottom arrival; now transient physical-card pending context retains watcher snapshots until actual arrival, with source-leaves rule603.5d. Invalid All Delete fixture ID corrected. Final dedicated and selected related tests pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2231,
-    "nextPhase": 2232,
+    "lastVerifiedPhase": 2232,
+    "nextPhase": 2233,
     "workInProgress": null,
     "nextCandidates": [
-      "Byras Gale full trigger-only spell finish replacement",
-      "Daisetsugen after simultaneous mana-value effects and actual forbidden Core are verified"
+      "Yamato Kaigan named-source destruction watcher with copied/source-name identity tests",
+      "Further complete native card families"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -658909,11 +659152,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2231,
-      "baseline": "a45c5908d0cc2dbaa6d9a3b4c06abf83663dc39c",
-      "supportedNames": 10905,
-      "artifact": "tools/target10000-registration-checkpoint-2231.json",
-      "checkedAt": "2026-11-30T23:37:01.757Z"
+      "phase": 2232,
+      "baseline": "6746032a6cf278002c1f622511eb242d90a51ca0",
+      "supportedNames": 10907,
+      "artifact": "tools/target10000-registration-checkpoint-2232.json",
+      "checkedAt": "2026-11-30T23:59:29.874Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -662032,8 +662275,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10905,
-      "remaining": 450,
+      "currentNames": 10907,
+      "remaining": 448,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -662041,13 +662284,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2231,
+      "lastPhase": 2232,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2231.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2232.json",
       "nextCandidates": [
-        "Byras Gale full trigger-only spell finish replacement",
-        "Daisetsugen after simultaneous mana-value effects and actual forbidden Core are verified"
+        "Yamato Kaigan named-source destruction watcher with copied/source-name identity tests",
+        "Further complete native card families"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -694432,7 +694675,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2231,
+      "phase": 2232,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -694442,6 +694685,13 @@
           ],
           "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
           "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
         }
       ],
       "fullSuiteStatus": "中断・合否未確認",
@@ -694607,8 +694857,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10905,
-      "remaining": 450,
+      "currentNames": 10907,
+      "remaining": 448,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -694616,13 +694866,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2231,
+      "lastPhase": 2232,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2231.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2232.json",
       "nextCandidates": [
-        "Byras Gale full trigger-only spell finish replacement",
-        "Daisetsugen after simultaneous mana-value effects and actual forbidden Core are verified"
+        "Yamato Kaigan named-source destruction watcher with copied/source-name identity tests",
+        "Further complete native card families"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -746498,10 +746748,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2231,
+    "phase": 2232,
     "threshold": 11355,
-    "supportedNames": 10905,
-    "pendingNames": 944,
+    "supportedNames": 10907,
+    "pendingNames": 942,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -746510,7 +746760,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2231.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2232.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

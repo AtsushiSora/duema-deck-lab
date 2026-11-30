@@ -39,7 +39,7 @@ export function createKenjiPhotoRules(api){
  case'g32_Put':deploy(s,t,v);break;
  case'g32_GalaxyPick':if(v)put(s,{...t,selected:[...t.selected,v]});else if(t.selected.length)put(s,{...t,op:'g32_Batch'});else finishBatch(s,t);break;
  case'g32_Batch':put(s,{...t,op:'g32_Put',target:v,origin:'deck',batch:{...t,selected:t.selected.filter(uid=>uid!==v)}});break;
- case'g32_RecyclePlayer':if(v!==null){const target=s.players[v],all=policyTake(s,v,'grave',api);for(const y of all)clear(y,'deck');target.deck.push(...api.shuffled(all,s));}if(t.super)put(s,{...t,op:'g32_CocoonDeploy'});break;
+ case'g32_RecyclePlayer':if(v!==null){const target=s.players[v],all=policyTake(s,v,'grave',api);for(const y of all)clear(y,'deck');api.addZone(s,v,'deck',...api.shuffled(all,s));}if(t.super)put(s,{...t,op:'g32_CocoonDeploy'});break;
  case'g32_CocoonDeploy':if(v)put(s,{...t,op:'g32_Put',target:v,origin:'mana'});break;
  case'g32_PandaMinus':if(v){const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(y)(y.powerModifiers??=[]).push({amount:-own.grave.length*1000,expires:'end',who:s.active});}break;
  case'g32_Jaouga8':if(v){api.moveShield(s,t.p,v,'grave');for(const y of own.mana)if(api.canUntapMana(s,y))y.tapped=false;}break;
