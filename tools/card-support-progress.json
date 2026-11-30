@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10767,
-  "pendingNames": 1082,
-  "phase": 2191,
-  "added": 3,
+  "supportedNames": 10771,
+  "pendingNames": 1078,
+  "phase": 2192,
+  "added": 4,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,9 +156,9 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 539,
+    "クリーチャー": 537,
     "デュエルメイト呪文": 8,
-    "呪文": 111,
+    "呪文": 110,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 79,
     "スター進化クリーチャー": 27,
@@ -212,12 +212,11 @@
     "進化クリーチャー(マナ進化V)": 1,
     "DMフィールド": 2,
     "進化クリーチャー(超無限進化)": 1,
-    "進化クリーチャー（進化GV）": 1,
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 744,
-    "複数面・特殊カードタイプまたは情報不足": 276,
+    "未対応の能力文": 741,
+    "複数面・特殊カードタイプまたは情報不足": 275,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
     "複雑な進化条件": 4,
@@ -649748,12 +649747,222 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "a87a0fa5f17e4ee242ee1d65192f4ee70f60153b"
+    },
+    {
+      "phase": 2192,
+      "checkedAt": "2026-11-30T16:47:17.038Z",
+      "baseline": "a87a0fa5f17e4ee242ee1d65192f4ee70f60153b",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10767,
+      "currentNames": 10771,
+      "remainingNames": 84,
+      "added": [
+        {
+          "id": "dmbd03-007",
+          "name": "SMAPON"
+        },
+        {
+          "id": "dmrp15-027",
+          "name": "選伐！美孔麗MAX"
+        },
+        {
+          "id": "dm33-032",
+          "name": "カイザーウイング・ドラゴン"
+        },
+        {
+          "id": "dmx12b-026",
+          "name": "竜魔神王バルカディア・NEX"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2192,
+        "baseline": "a87a0fa5f17e4ee242ee1d65192f4ee70f60153b",
+        "originalDefinitionsUnchanged": 10767,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10771,
+        "uniqueIds": 10771,
+        "added": 4,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10767,
+        "existingImageReferenceRowsUnchanged": 14051,
+        "officialPrintsReviewed": 17,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2192": {
+          "name": "official-2192",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2192.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.331,
+          "log": "tmp/duema-target-10000/official-2192.log",
+          "passed": 0,
+          "logSha256": "1ade6e7532377026bec51173a10c158f5d861cf57097ee108f1642fbd0c6359a"
+        },
+        "focused-2192-all": {
+          "name": "focused-2192-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2192-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.322,
+          "log": "tmp/duema-target-10000/focused-2192-all.log",
+          "passed": 49,
+          "logSha256": "96fa38fd31d35a57691f7c13ec9bdc881343e4bb4555e46ba1726c23abac7823"
+        },
+        "related-2192": {
+          "name": "related-2192",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^two creature super|^last-shield eligibility|^a last-shield creature|^borrowing printed|^Galbo|^Yasaka|^a bounce Shield|^a Shield Saver|^two queued uses|^Jupiter really pays|^Jupiter cannot summon",
+            "tests/standard493-effects.test.mjs",
+            "tests/standard1271-effects.test.mjs",
+            "tests/standard1554-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.218,
+          "log": "tmp/duema-target-10000/related-2192.log",
+          "passed": 15,
+          "logSha256": "e03e70a524bf36088f05a3e490c5b9fe9c7434fd32d021bd1683af3e6284ea10"
+        },
+        "check-2192": {
+          "name": "check-2192",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.346,
+          "log": "tmp/duema-target-10000/check-2192.log",
+          "passed": 0,
+          "logSha256": "cf14f8b18ccc7bfc854f47cac02e8d2ab7010b12ed4c3b9f85c06f741bb853cf"
+        },
+        "audit-2192": {
+          "name": "audit-2192",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.653,
+          "log": "tmp/duema-target-10000/audit-2192.log",
+          "passed": 0,
+          "logSha256": "25bf3badf497778b7439b7b79f330e141dfdb17a859aaf509193963323fdf6f6"
+        },
+        "invariants-2192": {
+          "name": "invariants-2192",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2192"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.272,
+          "log": "tmp/duema-target-10000/invariants-2192.log",
+          "passed": 0,
+          "logSha256": "2560b6a7bdd04b66233b74c7759c426b3fa5d884809593ff249f244a7f8d501a"
+        }
+      },
+      "totalTestsPassed": 64,
+      "manifest": "tools/support-phase-2192.json",
+      "supported": 10771,
+      "pending": 1078,
+      "engineVersion": "0.602.716",
+      "held": [
+        {
+          "id": "dmx22b-085",
+          "reason": "Official research complete but early promo optional end untap versus modern mandatory needs explicit text-version policy; omitted from this batch."
+        }
+      ],
+      "nextCandidates": [
+        "dm25ex4-025",
+        "dm26rp1-039",
+        "dm25ex4-006"
+      ],
+      "verificationScope": "Complete printed abilities through existing native handlers only; SMAPON paid7 vs last-shield SuperTrigger and zero-shield direct attack immunity until turn end, queued survival persists source leaving; literal QA41549 attack still allowed. Mikore paid2W/F / ST, both modes only own current Water+Fire creatures (one multicolor qualifies), mandatory top2 bottom1 then optional numeric draw including Steam reveal lock QA39419; destruction strict below CURRENT hand count. Kaiserwing paid6W2 actual attack-end only live source per broken shield optional public1 Fire Bird, nonBird grave, declined/unpayable-evolution Bird stays top QA35889; locks/replacement/AES. Balcadia native15GV3 any Angel/Demon/Armored Dragon, worldBreaker, enemy ALL-spell prohibition, attack mandatory destroy then optional ONE Dragon/Command deck put +shuffle.",
+      "registeredCardVerificationPending": [
+        {
+          "id": "dmrp15-027",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/39419/",
+          "reason": "Official opposing card name and detail id are blank. Equivalent actual deck-look prohibition and independent optional draw passed both sides; exact original identity cannot be verified from source."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2192-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2192-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.491,
+          "log": "tmp/duema-target-10000/focused-2192-all-previous-1796057072998353000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2192-all.log",
+          "reason": "Focused49 pass after explicit rest:top for Mikore, actual world-breaker breaker infinity metadata for Balcadia, valid sealed fixture, actual Bolshack Dragon fixture, and decision-specific target assertions. Additional tests cover native Tokoshie/look lock, shield-trigger bounce preventing bonus, survival expiry and source leaving."
+        },
+        {
+          "name": "focused-2192-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2192-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.432,
+          "log": "tmp/duema-target-10000/focused-2192-all-previous-1796057145329382000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2192-all.log",
+          "reason": "Focused49 pass after explicit rest:top for Mikore, actual world-breaker breaker infinity metadata for Balcadia, valid sealed fixture, actual Bolshack Dragon fixture, and decision-specific target assertions. Additional tests cover native Tokoshie/look lock, shield-trigger bounce preventing bonus, survival expiry and source leaving."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2191,
-    "nextPhase": 2192,
+    "lastVerifiedPhase": 2192,
+    "nextPhase": 2193,
     "workInProgress": null,
     "nextCandidates": [
       "dm25ex4-025",
@@ -650671,11 +650880,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2191,
-      "baseline": "4b4e141dfc5e4f980b2b902159e78ec1fa83bb16",
-      "supportedNames": 10767,
-      "artifact": "tools/target10000-registration-checkpoint-2191.json",
-      "checkedAt": "2026-11-30T16:38:54.666Z"
+      "phase": 2192,
+      "baseline": "a87a0fa5f17e4ee242ee1d65192f4ee70f60153b",
+      "supportedNames": 10771,
+      "artifact": "tools/target10000-registration-checkpoint-2192.json",
+      "checkedAt": "2026-11-30T16:47:17.038Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -653794,8 +654003,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10767,
-      "remaining": 88,
+      "currentNames": 10771,
+      "remaining": 84,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -653811,8 +654020,8 @@
         "dm25ex4-006"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2191,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2191.json"
+      "lastPhase": 2192,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2192.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -686101,8 +686310,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10767,
-      "remaining": 88,
+      "currentNames": 10771,
+      "remaining": 84,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -686118,8 +686327,8 @@
         "dm25ex4-006"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2191,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2191.json"
+      "lastPhase": 2192,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2192.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -686197,8 +686406,14 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2191,
-      "registeredCardVerificationPending": [],
+      "phase": 2192,
+      "registeredCardVerificationPending": [
+        {
+          "id": "dmrp15-027",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/39419/",
+          "reason": "Official opposing card name and detail id are blank. Equivalent actual deck-look prohibition and independent optional draw passed both sides; exact original identity cannot be verified from source."
+        }
+      ],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -738229,10 +738444,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2191,
+    "phase": 2192,
     "threshold": 10855,
-    "supportedNames": 10767,
-    "pendingNames": 1082,
+    "supportedNames": 10771,
+    "pendingNames": 1078,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -738241,7 +738456,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2191.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2192.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
