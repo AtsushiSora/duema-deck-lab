@@ -1,0 +1,5017 @@
+{
+  "phase": 2171,
+  "baseline": "dc3387d71ec00651e46bca8b457ad0822ba50124",
+  "checkedAt": "2026-11-30T13:25:02.699Z",
+  "baseCount": 10698,
+  "target": 10855,
+  "description": "Shivainu Burning Revolution Dogiragon and Infinity Jackie full native abilities",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40437/",
+    "https://dm.takaratomy.co.jp/rule/qa/45448/",
+    "https://dm.takaratomy.co.jp/rule/qa/39988/"
+  ],
+  "cards": [
+    {
+      "id": "dmd28-018",
+      "name": "二極 シヴァイーヌ",
+      "canonicalId": "dmd28-018",
+      "printId": "dmd28-018",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd28-018",
+      "faces": [
+        {
+          "name": "二極 シヴァイーヌ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "ストライク・バック S・バック- コスト９の光のカード（コスト９の光のカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうしたら、コストを支払わずにこのクリーチャーを召喚する）\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）",
+          "race": "エンジェル・コマンド/侵略者",
+          "powerText": "5500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "strikeBack": true,
+        "strikeBackColor": "光",
+        "strikeBackCost": 9
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmd28-018.jpg",
+      "imageSha256": "e5a7433c013fdea0272fb40712d509f4ff871825b04e6e27fcc6cde0bfa0ef15",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmd28-018-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "036de2863ffeee6b628b5887406ada62e6efffb68154d205609ed65980bd22ca",
+        "allSearchIds": [
+          "dmex04-008",
+          "dmd28-018"
+        ],
+        "allExactPrints": [
+          "dmd28-018",
+          "dmex04-008"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "b5a73cf81174b5b553fd0b8ad648450c21620e42485f3243bace985084602d70",
+        "facesMatched": true,
+        "imageSha256": "e5a7433c013fdea0272fb40712d509f4ff871825b04e6e27fcc6cde0bfa0ef15"
+      }
+    },
+    {
+      "id": "dmr17-l01",
+      "name": "燃える革命 ドギラゴン",
+      "canonicalId": "dmr17-l01",
+      "printId": "dmr17-l01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr17-l01",
+      "faces": [
+        {
+          "name": "燃える革命 ドギラゴン",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化-自分の火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２―このクリーチャーがバトルゾーンに出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０―このクリーチャーが攻撃する時、自分のシールドが０枚なら、このクリーチャーをアンタップする。",
+          "race": "メガ・コマンド・ドラゴン/革命軍",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "火"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 2
+            },
+            "defs": [
+              {
+                "op": "Lock",
+                "g746Self": true,
+                "limit": {
+                  "kind": "g34NoLose"
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 0
+            },
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr17-l01.jpg",
+      "imageSha256": "31566c837a3b321372a670b0c061db8c88aca4a5fe0c68a50bf1c74487210011",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr17-l01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f7f5b510bafe7fc4e6ec481ff77d12570eb7cedf83c9fc01aee725aa1b6a0495",
+        "allSearchIds": [
+          "promoy15-054",
+          "dmd21-001",
+          "dmart26-004",
+          "dmart26-001",
+          "promoy15-068",
+          "promoy14-026",
+          "dmr18-023",
+          "dmd34-004",
+          "dmex15-b017",
+          "promoy15-075",
+          "dmr19-021",
+          "promoy23-011",
+          "promoy16-055",
+          "promoy16-058",
+          "dm23ex2-ChoG002",
+          "dmx26-l03",
+          "dmr19-l02",
+          "dmr19-L2SEC1",
+          "dmr19-L2SEC2",
+          "dmr19-L2SEC3",
+          "dmbd15-be2",
+          "dmex06-005",
+          "dmex15-a009",
+          "dmart02-003",
+          "dm26ex5-002",
+          "dm24bd1-002",
+          "dmbd15-002",
+          "dmbd16-004",
+          "promoy14-spd01",
+          "dmx22b-112",
+          "dmx26-l02",
+          "dmrp06-g02",
+          "dm23bd4-012",
+          "dm24bd1-003",
+          "dmex08-288",
+          "dm25ex3-rp4DM1",
+          "dm25ex3-rp4SecDM1",
+          "dm25rp4-DM1",
+          "dm25rp4-SecDM1",
+          "dm25ex3-026",
+          "dm25rp4-023",
+          "dmd34-001",
+          "dm26rp2-DM001",
+          "dm26rp2-DM001SEC",
+          "dmex12-s19",
+          "promoy14-070",
+          "dmr17-l01",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003",
+          "promoy24-034",
+          "dm25rp3-TD1",
+          "dm26rp2-TD004",
+          "dm24bd1-001",
+          "dm26sd1-b002F",
+          "dm26sd1-n005",
+          "dm25ex2-017",
+          "dm26ex3-024",
+          "dm25ex2-ChoG09",
+          "dm26rp2-SP002",
+          "dm25ex2-016",
+          "promoy25-002",
+          "promoy25-003",
+          "promoy22-061",
+          "promoy19-022",
+          "promoy19-023",
+          "promoy19-024",
+          "dm26ex4-CHO004",
+          "dmex17-w18",
+          "dmr21-l02",
+          "dmr21-L2SEC1",
+          "dmr21-L2SEC2",
+          "dmr21-L2SEC3",
+          "dmex06-dk3",
+          "dmex01-071",
+          "dmex15-a014",
+          "dmart06-002",
+          "dm24bd1-006",
+          "dmbd15-003",
+          "dm24sp1-002",
+          "dm26sd1-c004",
+          "dm24ex2-ChoG07",
+          "dm25rp3-SP3",
+          "dm24ex2-013",
+          "dm26rp2-STD006",
+          "dm26rp2-STDChoSEC006",
+          "dm26rp2-STDSEC006",
+          "dm24rp2-TD1",
+          "dmrp22-SP2",
+          "dmbd15-be1",
+          "dm24bd1-004",
+          "dmbd15-001",
+          "dm26sd1-h005",
+          "dmex17-003",
+          "dm24ex4-002",
+          "dm26ex3-003",
+          "dm26ex4-CHOG007",
+          "dm24rp1-SecDM1",
+          "dm24ex3-rp1DM1",
+          "dm24ex3-rp1DMSec1",
+          "dm24rp1-DM1",
+          "promoy15-sp2d01",
+          "dm24ex2-Cho009",
+          "dm23rp3-TR02",
+          "dm25ex4-TR05",
+          "dmex18-s03",
+          "dmart15-001"
+        ],
+        "allExactPrints": [
+          "dmr17-l01",
+          "promoy14-070",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003"
+        ],
+        "excluded": [
+          {
+            "id": "promoy15-054",
+            "name": "ヴァルキリー・ドギラゴン"
+          },
+          {
+            "id": "dmd21-001",
+            "name": "エヴォル・ドギラゴン"
+          },
+          {
+            "id": "dmart26-004",
+            "name": "ドギラH装備【大剣】vs.獄焔蛸 紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dmart26-001",
+            "name": "ドギラN装備【ガンランス】vs.煌雷竜 蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "promoy15-068",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "promoy14-026",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmr18-023",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmd34-004",
+            "name": "ドギラゴン・チャンス"
+          },
+          {
+            "id": "dmex15-b017",
+            "name": "ドギラゴン・ファイアー"
+          },
+          {
+            "id": "promoy15-075",
+            "name": "ドギラゴン・フォーエバー"
+          },
+          {
+            "id": "dmr19-021",
+            "name": "ドギラゴン一刀双斬"
+          },
+          {
+            "id": "promoy23-011",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-055",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-058",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm23ex2-ChoG002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l03",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-l02",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC1",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC3",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-be2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex06-005",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex15-a009",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmart02-003",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm26ex5-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd16-004",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy14-spd01",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx22b-112",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmrp06-g02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm23bd4-012",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-003",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmex08-288",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm25ex3-rp4DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-rp4SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-026",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dm25rp4-023",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dmd34-001",
+            "name": "宿命のドギラゴン銀刃"
+          },
+          {
+            "id": "dm26rp2-DM001",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dm26rp2-DM001SEC",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dmex12-s19",
+            "name": "燃える侵略 レッドギラゴン"
+          },
+          {
+            "id": "promoy24-034",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25rp3-TD1",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26rp2-TD004",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-001",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-b002F",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-n005",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-017",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26ex3-024",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-ChoG09",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm26rp2-SP002",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm25ex2-016",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "promoy25-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy25-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy22-061",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-022",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-023",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-024",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26ex4-CHO004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex17-w18",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-l02",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC1",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC2",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex06-dk3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex01-071",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex15-a014",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmart06-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24bd1-006",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmbd15-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24sp1-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26sd1-c004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24ex2-ChoG07",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm25rp3-SP3",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24ex2-013",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STD006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDChoSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24rp2-TD1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmrp22-SP2",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-be1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24bd1-004",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-001",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26sd1-h005",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmex17-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24ex4-002",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex3-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex4-CHOG007",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-SecDM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DMSec1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "promoy15-sp2d01",
+            "name": "行くぜ団長！ ドギラゴン"
+          },
+          {
+            "id": "dm24ex2-Cho009",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm23rp3-TR02",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm25ex4-TR05",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmex18-s03",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmart15-001",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "0486b85a0d48b17fe31239a30f3e913afd9b54a6b7e111223f066fa7e2b9188a",
+        "facesMatched": true,
+        "imageSha256": "31566c837a3b321372a670b0c061db8c88aca4a5fe0c68a50bf1c74487210011"
+      }
+    },
+    {
+      "id": "dmr10-v02",
+      "name": "無限皇 ジャッキー",
+      "canonicalId": "dmr10-v02",
+      "printId": "dmr10-v02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-v02",
+      "faces": [
+        {
+          "name": "無限皇 ジャッキー",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードが進化ではないアウトレイジであれば、バトルゾーンに出す。\nW・ブレイカー\n相手の呪文を唱えるコストは無限のマナを必要とする。",
+          "race": "アウトレイジMAX",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "g222SpellTax": {
+          "opponent": true,
+          "amount": "∞"
+        },
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "MillDeploy2171",
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true,
+                  "race": "アウトレイジ"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr10-v02.jpg",
+      "imageSha256": "91a8fa9c14bbfa2624dc2798578fb33170b9f5ba07233777de9bc52d178de524",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr10-v02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "719bcfbaa7d8a2a31e781c61095772a01858724dab17dddaf6ed849d3717a8f8",
+        "allSearchIds": [
+          "dm23ex1-043",
+          "dm22ex1-065",
+          "dmbd17-001",
+          "promoy12-064",
+          "dm23ex1-025",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmr10-v02",
+          "dmex16-007",
+          "dmrp15-039",
+          "dm22ex1-087"
+        ],
+        "allExactPrints": [
+          "dmr10-v02",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmex16-007"
+        ],
+        "excluded": [
+          {
+            "id": "dm23ex1-043",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "dm22ex1-065",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "dmbd17-001",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "promoy12-064",
+            "name": "戦武帝 ジャッキーBeat"
+          },
+          {
+            "id": "dm23ex1-025",
+            "name": "無弦皇 ジャッキー"
+          },
+          {
+            "id": "dmrp15-039",
+            "name": "無限皇帝の顕現"
+          },
+          {
+            "id": "dm22ex1-087",
+            "name": "無限皇帝の顕現"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "d813f32f21b41eda392fafcb2da25e93dba8ea003bb7483ee2f547cd1a90af60",
+        "facesMatched": true,
+        "imageSha256": "91a8fa9c14bbfa2624dc2798578fb33170b9f5ba07233777de9bc52d178de524"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmex04-008",
+      "name": "二極 シヴァイーヌ",
+      "canonicalId": "dmd28-018",
+      "printId": "dmex04-008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex04-008",
+      "faces": [
+        {
+          "name": "二極 シヴァイーヌ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "ストライク・バック S・バック：光のコスト９のカード（光のコスト９のカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうしたら、コストを支払わずにこのクリーチャーを召喚する）\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）",
+          "race": "エンジェル・コマンド/侵略者",
+          "powerText": "5500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "strikeBack": true,
+        "strikeBackColor": "光",
+        "strikeBackCost": 9
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex04-008.jpg",
+      "imageSha256": "ab247ceb4aee70128a6f1a321d87252af167317e255f3cbb3324efc0e0063cd0",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex04-008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "036de2863ffeee6b628b5887406ada62e6efffb68154d205609ed65980bd22ca",
+        "allSearchIds": [
+          "dmex04-008",
+          "dmd28-018"
+        ],
+        "allExactPrints": [
+          "dmd28-018",
+          "dmex04-008"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "4ee018777423a00753cf7c465a27fdb3fe269afb487c39d52fd58424138900d5",
+        "facesMatched": true,
+        "imageSha256": "ab247ceb4aee70128a6f1a321d87252af167317e255f3cbb3324efc0e0063cd0"
+      }
+    },
+    {
+      "id": "promoy14-070",
+      "name": "燃える革命 ドギラゴン",
+      "canonicalId": "dmr17-l01",
+      "printId": "promoy14-070",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy14-070",
+      "faces": [
+        {
+          "name": "燃える革命 ドギラゴン",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化―自分の火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２―このクリーチャーがバトルゾーンに出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０―このクリーチャーが攻撃する時、自分のシールドが０枚なら、このクリーチャーをアンタップする。",
+          "race": "メガ・コマンド・ドラゴン/革命軍",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "火"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 2
+            },
+            "defs": [
+              {
+                "op": "Lock",
+                "g746Self": true,
+                "limit": {
+                  "kind": "g34NoLose"
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 0
+            },
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy14-070.jpg",
+      "imageSha256": "d2a3270e1eb4067761eb59926e34878c4d6d25a4f46ab498c7f7d88e3c94cbf3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy14-070-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f7f5b510bafe7fc4e6ec481ff77d12570eb7cedf83c9fc01aee725aa1b6a0495",
+        "allSearchIds": [
+          "promoy15-054",
+          "dmd21-001",
+          "dmart26-004",
+          "dmart26-001",
+          "promoy15-068",
+          "promoy14-026",
+          "dmr18-023",
+          "dmd34-004",
+          "dmex15-b017",
+          "promoy15-075",
+          "dmr19-021",
+          "promoy23-011",
+          "promoy16-055",
+          "promoy16-058",
+          "dm23ex2-ChoG002",
+          "dmx26-l03",
+          "dmr19-l02",
+          "dmr19-L2SEC1",
+          "dmr19-L2SEC2",
+          "dmr19-L2SEC3",
+          "dmbd15-be2",
+          "dmex06-005",
+          "dmex15-a009",
+          "dmart02-003",
+          "dm26ex5-002",
+          "dm24bd1-002",
+          "dmbd15-002",
+          "dmbd16-004",
+          "promoy14-spd01",
+          "dmx22b-112",
+          "dmx26-l02",
+          "dmrp06-g02",
+          "dm23bd4-012",
+          "dm24bd1-003",
+          "dmex08-288",
+          "dm25ex3-rp4DM1",
+          "dm25ex3-rp4SecDM1",
+          "dm25rp4-DM1",
+          "dm25rp4-SecDM1",
+          "dm25ex3-026",
+          "dm25rp4-023",
+          "dmd34-001",
+          "dm26rp2-DM001",
+          "dm26rp2-DM001SEC",
+          "dmex12-s19",
+          "promoy14-070",
+          "dmr17-l01",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003",
+          "promoy24-034",
+          "dm25rp3-TD1",
+          "dm26rp2-TD004",
+          "dm24bd1-001",
+          "dm26sd1-b002F",
+          "dm26sd1-n005",
+          "dm25ex2-017",
+          "dm26ex3-024",
+          "dm25ex2-ChoG09",
+          "dm26rp2-SP002",
+          "dm25ex2-016",
+          "promoy25-002",
+          "promoy25-003",
+          "promoy22-061",
+          "promoy19-022",
+          "promoy19-023",
+          "promoy19-024",
+          "dm26ex4-CHO004",
+          "dmex17-w18",
+          "dmr21-l02",
+          "dmr21-L2SEC1",
+          "dmr21-L2SEC2",
+          "dmr21-L2SEC3",
+          "dmex06-dk3",
+          "dmex01-071",
+          "dmex15-a014",
+          "dmart06-002",
+          "dm24bd1-006",
+          "dmbd15-003",
+          "dm24sp1-002",
+          "dm26sd1-c004",
+          "dm24ex2-ChoG07",
+          "dm25rp3-SP3",
+          "dm24ex2-013",
+          "dm26rp2-STD006",
+          "dm26rp2-STDChoSEC006",
+          "dm26rp2-STDSEC006",
+          "dm24rp2-TD1",
+          "dmrp22-SP2",
+          "dmbd15-be1",
+          "dm24bd1-004",
+          "dmbd15-001",
+          "dm26sd1-h005",
+          "dmex17-003",
+          "dm24ex4-002",
+          "dm26ex3-003",
+          "dm26ex4-CHOG007",
+          "dm24rp1-SecDM1",
+          "dm24ex3-rp1DM1",
+          "dm24ex3-rp1DMSec1",
+          "dm24rp1-DM1",
+          "promoy15-sp2d01",
+          "dm24ex2-Cho009",
+          "dm23rp3-TR02",
+          "dm25ex4-TR05",
+          "dmex18-s03",
+          "dmart15-001"
+        ],
+        "allExactPrints": [
+          "dmr17-l01",
+          "promoy14-070",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003"
+        ],
+        "excluded": [
+          {
+            "id": "promoy15-054",
+            "name": "ヴァルキリー・ドギラゴン"
+          },
+          {
+            "id": "dmd21-001",
+            "name": "エヴォル・ドギラゴン"
+          },
+          {
+            "id": "dmart26-004",
+            "name": "ドギラH装備【大剣】vs.獄焔蛸 紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dmart26-001",
+            "name": "ドギラN装備【ガンランス】vs.煌雷竜 蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "promoy15-068",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "promoy14-026",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmr18-023",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmd34-004",
+            "name": "ドギラゴン・チャンス"
+          },
+          {
+            "id": "dmex15-b017",
+            "name": "ドギラゴン・ファイアー"
+          },
+          {
+            "id": "promoy15-075",
+            "name": "ドギラゴン・フォーエバー"
+          },
+          {
+            "id": "dmr19-021",
+            "name": "ドギラゴン一刀双斬"
+          },
+          {
+            "id": "promoy23-011",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-055",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-058",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm23ex2-ChoG002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l03",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-l02",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC1",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC3",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-be2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex06-005",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex15-a009",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmart02-003",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm26ex5-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd16-004",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy14-spd01",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx22b-112",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmrp06-g02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm23bd4-012",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-003",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmex08-288",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm25ex3-rp4DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-rp4SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-026",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dm25rp4-023",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dmd34-001",
+            "name": "宿命のドギラゴン銀刃"
+          },
+          {
+            "id": "dm26rp2-DM001",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dm26rp2-DM001SEC",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dmex12-s19",
+            "name": "燃える侵略 レッドギラゴン"
+          },
+          {
+            "id": "promoy24-034",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25rp3-TD1",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26rp2-TD004",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-001",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-b002F",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-n005",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-017",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26ex3-024",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-ChoG09",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm26rp2-SP002",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm25ex2-016",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "promoy25-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy25-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy22-061",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-022",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-023",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-024",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26ex4-CHO004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex17-w18",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-l02",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC1",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC2",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex06-dk3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex01-071",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex15-a014",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmart06-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24bd1-006",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmbd15-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24sp1-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26sd1-c004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24ex2-ChoG07",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm25rp3-SP3",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24ex2-013",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STD006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDChoSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24rp2-TD1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmrp22-SP2",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-be1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24bd1-004",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-001",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26sd1-h005",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmex17-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24ex4-002",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex3-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex4-CHOG007",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-SecDM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DMSec1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "promoy15-sp2d01",
+            "name": "行くぜ団長！ ドギラゴン"
+          },
+          {
+            "id": "dm24ex2-Cho009",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm23rp3-TR02",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm25ex4-TR05",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmex18-s03",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmart15-001",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "e8988a03990d1077d8a3c4c943108e05beb46b8a95d88e075c32b6dbcefa00da",
+        "facesMatched": true,
+        "imageSha256": "d2a3270e1eb4067761eb59926e34878c4d6d25a4f46ab498c7f7d88e3c94cbf3"
+      }
+    },
+    {
+      "id": "dmr17-L1SEC1",
+      "name": "燃える革命 ドギラゴン",
+      "canonicalId": "dmr17-l01",
+      "printId": "dmr17-L1SEC1",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr17-L1SEC1",
+      "faces": [
+        {
+          "name": "燃える革命 ドギラゴン",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化：自分の火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２：このクリーチャーがバトルゾーンに出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０―このクリーチャーが攻撃する時、自分のシールドが０枚なら、このクリーチャーをアンタップする。",
+          "race": "メガ・コマンド・ドラゴン/革命軍",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "火"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 2
+            },
+            "defs": [
+              {
+                "op": "Lock",
+                "g746Self": true,
+                "limit": {
+                  "kind": "g34NoLose"
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 0
+            },
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr17-L1SEC1.jpg",
+      "imageSha256": "5624285c9c7ad9fa912bd38cc6e1afc27451eb7e9e307fd87062c5f7317ef3bc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr17-L1SEC1-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f7f5b510bafe7fc4e6ec481ff77d12570eb7cedf83c9fc01aee725aa1b6a0495",
+        "allSearchIds": [
+          "promoy15-054",
+          "dmd21-001",
+          "dmart26-004",
+          "dmart26-001",
+          "promoy15-068",
+          "promoy14-026",
+          "dmr18-023",
+          "dmd34-004",
+          "dmex15-b017",
+          "promoy15-075",
+          "dmr19-021",
+          "promoy23-011",
+          "promoy16-055",
+          "promoy16-058",
+          "dm23ex2-ChoG002",
+          "dmx26-l03",
+          "dmr19-l02",
+          "dmr19-L2SEC1",
+          "dmr19-L2SEC2",
+          "dmr19-L2SEC3",
+          "dmbd15-be2",
+          "dmex06-005",
+          "dmex15-a009",
+          "dmart02-003",
+          "dm26ex5-002",
+          "dm24bd1-002",
+          "dmbd15-002",
+          "dmbd16-004",
+          "promoy14-spd01",
+          "dmx22b-112",
+          "dmx26-l02",
+          "dmrp06-g02",
+          "dm23bd4-012",
+          "dm24bd1-003",
+          "dmex08-288",
+          "dm25ex3-rp4DM1",
+          "dm25ex3-rp4SecDM1",
+          "dm25rp4-DM1",
+          "dm25rp4-SecDM1",
+          "dm25ex3-026",
+          "dm25rp4-023",
+          "dmd34-001",
+          "dm26rp2-DM001",
+          "dm26rp2-DM001SEC",
+          "dmex12-s19",
+          "promoy14-070",
+          "dmr17-l01",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003",
+          "promoy24-034",
+          "dm25rp3-TD1",
+          "dm26rp2-TD004",
+          "dm24bd1-001",
+          "dm26sd1-b002F",
+          "dm26sd1-n005",
+          "dm25ex2-017",
+          "dm26ex3-024",
+          "dm25ex2-ChoG09",
+          "dm26rp2-SP002",
+          "dm25ex2-016",
+          "promoy25-002",
+          "promoy25-003",
+          "promoy22-061",
+          "promoy19-022",
+          "promoy19-023",
+          "promoy19-024",
+          "dm26ex4-CHO004",
+          "dmex17-w18",
+          "dmr21-l02",
+          "dmr21-L2SEC1",
+          "dmr21-L2SEC2",
+          "dmr21-L2SEC3",
+          "dmex06-dk3",
+          "dmex01-071",
+          "dmex15-a014",
+          "dmart06-002",
+          "dm24bd1-006",
+          "dmbd15-003",
+          "dm24sp1-002",
+          "dm26sd1-c004",
+          "dm24ex2-ChoG07",
+          "dm25rp3-SP3",
+          "dm24ex2-013",
+          "dm26rp2-STD006",
+          "dm26rp2-STDChoSEC006",
+          "dm26rp2-STDSEC006",
+          "dm24rp2-TD1",
+          "dmrp22-SP2",
+          "dmbd15-be1",
+          "dm24bd1-004",
+          "dmbd15-001",
+          "dm26sd1-h005",
+          "dmex17-003",
+          "dm24ex4-002",
+          "dm26ex3-003",
+          "dm26ex4-CHOG007",
+          "dm24rp1-SecDM1",
+          "dm24ex3-rp1DM1",
+          "dm24ex3-rp1DMSec1",
+          "dm24rp1-DM1",
+          "promoy15-sp2d01",
+          "dm24ex2-Cho009",
+          "dm23rp3-TR02",
+          "dm25ex4-TR05",
+          "dmex18-s03",
+          "dmart15-001"
+        ],
+        "allExactPrints": [
+          "dmr17-l01",
+          "promoy14-070",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003"
+        ],
+        "excluded": [
+          {
+            "id": "promoy15-054",
+            "name": "ヴァルキリー・ドギラゴン"
+          },
+          {
+            "id": "dmd21-001",
+            "name": "エヴォル・ドギラゴン"
+          },
+          {
+            "id": "dmart26-004",
+            "name": "ドギラH装備【大剣】vs.獄焔蛸 紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dmart26-001",
+            "name": "ドギラN装備【ガンランス】vs.煌雷竜 蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "promoy15-068",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "promoy14-026",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmr18-023",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmd34-004",
+            "name": "ドギラゴン・チャンス"
+          },
+          {
+            "id": "dmex15-b017",
+            "name": "ドギラゴン・ファイアー"
+          },
+          {
+            "id": "promoy15-075",
+            "name": "ドギラゴン・フォーエバー"
+          },
+          {
+            "id": "dmr19-021",
+            "name": "ドギラゴン一刀双斬"
+          },
+          {
+            "id": "promoy23-011",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-055",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-058",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm23ex2-ChoG002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l03",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-l02",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC1",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC3",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-be2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex06-005",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex15-a009",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmart02-003",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm26ex5-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd16-004",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy14-spd01",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx22b-112",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmrp06-g02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm23bd4-012",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-003",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmex08-288",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm25ex3-rp4DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-rp4SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-026",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dm25rp4-023",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dmd34-001",
+            "name": "宿命のドギラゴン銀刃"
+          },
+          {
+            "id": "dm26rp2-DM001",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dm26rp2-DM001SEC",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dmex12-s19",
+            "name": "燃える侵略 レッドギラゴン"
+          },
+          {
+            "id": "promoy24-034",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25rp3-TD1",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26rp2-TD004",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-001",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-b002F",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-n005",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-017",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26ex3-024",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-ChoG09",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm26rp2-SP002",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm25ex2-016",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "promoy25-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy25-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy22-061",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-022",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-023",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-024",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26ex4-CHO004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex17-w18",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-l02",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC1",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC2",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex06-dk3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex01-071",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex15-a014",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmart06-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24bd1-006",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmbd15-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24sp1-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26sd1-c004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24ex2-ChoG07",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm25rp3-SP3",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24ex2-013",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STD006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDChoSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24rp2-TD1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmrp22-SP2",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-be1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24bd1-004",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-001",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26sd1-h005",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmex17-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24ex4-002",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex3-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex4-CHOG007",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-SecDM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DMSec1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "promoy15-sp2d01",
+            "name": "行くぜ団長！ ドギラゴン"
+          },
+          {
+            "id": "dm24ex2-Cho009",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm23rp3-TR02",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm25ex4-TR05",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmex18-s03",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmart15-001",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "49f50803b13e5c0d89f72e4f5255ee0e638ebce5056ee7c74840fdf59fcd1767",
+        "facesMatched": true,
+        "imageSha256": "5624285c9c7ad9fa912bd38cc6e1afc27451eb7e9e307fd87062c5f7317ef3bc"
+      }
+    },
+    {
+      "id": "dmr17-L1SEC2",
+      "name": "燃える革命 ドギラゴン",
+      "canonicalId": "dmr17-l01",
+      "printId": "dmr17-L1SEC2",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr17-L1SEC2",
+      "faces": [
+        {
+          "name": "燃える革命 ドギラゴン",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化：自分の火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２：このクリーチャーがバトルゾーンに出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０―このクリーチャーが攻撃する時、自分のシールドが０枚なら、このクリーチャーをアンタップする。",
+          "race": "メガ・コマンド・ドラゴン/革命軍",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "火"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 2
+            },
+            "defs": [
+              {
+                "op": "Lock",
+                "g746Self": true,
+                "limit": {
+                  "kind": "g34NoLose"
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 0
+            },
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr17-L1SEC2.jpg",
+      "imageSha256": "c65cee8289de46f88abf6277e6048377695b7185b85e1cd350b9c3258e0687cd",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr17-L1SEC2-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f7f5b510bafe7fc4e6ec481ff77d12570eb7cedf83c9fc01aee725aa1b6a0495",
+        "allSearchIds": [
+          "promoy15-054",
+          "dmd21-001",
+          "dmart26-004",
+          "dmart26-001",
+          "promoy15-068",
+          "promoy14-026",
+          "dmr18-023",
+          "dmd34-004",
+          "dmex15-b017",
+          "promoy15-075",
+          "dmr19-021",
+          "promoy23-011",
+          "promoy16-055",
+          "promoy16-058",
+          "dm23ex2-ChoG002",
+          "dmx26-l03",
+          "dmr19-l02",
+          "dmr19-L2SEC1",
+          "dmr19-L2SEC2",
+          "dmr19-L2SEC3",
+          "dmbd15-be2",
+          "dmex06-005",
+          "dmex15-a009",
+          "dmart02-003",
+          "dm26ex5-002",
+          "dm24bd1-002",
+          "dmbd15-002",
+          "dmbd16-004",
+          "promoy14-spd01",
+          "dmx22b-112",
+          "dmx26-l02",
+          "dmrp06-g02",
+          "dm23bd4-012",
+          "dm24bd1-003",
+          "dmex08-288",
+          "dm25ex3-rp4DM1",
+          "dm25ex3-rp4SecDM1",
+          "dm25rp4-DM1",
+          "dm25rp4-SecDM1",
+          "dm25ex3-026",
+          "dm25rp4-023",
+          "dmd34-001",
+          "dm26rp2-DM001",
+          "dm26rp2-DM001SEC",
+          "dmex12-s19",
+          "promoy14-070",
+          "dmr17-l01",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003",
+          "promoy24-034",
+          "dm25rp3-TD1",
+          "dm26rp2-TD004",
+          "dm24bd1-001",
+          "dm26sd1-b002F",
+          "dm26sd1-n005",
+          "dm25ex2-017",
+          "dm26ex3-024",
+          "dm25ex2-ChoG09",
+          "dm26rp2-SP002",
+          "dm25ex2-016",
+          "promoy25-002",
+          "promoy25-003",
+          "promoy22-061",
+          "promoy19-022",
+          "promoy19-023",
+          "promoy19-024",
+          "dm26ex4-CHO004",
+          "dmex17-w18",
+          "dmr21-l02",
+          "dmr21-L2SEC1",
+          "dmr21-L2SEC2",
+          "dmr21-L2SEC3",
+          "dmex06-dk3",
+          "dmex01-071",
+          "dmex15-a014",
+          "dmart06-002",
+          "dm24bd1-006",
+          "dmbd15-003",
+          "dm24sp1-002",
+          "dm26sd1-c004",
+          "dm24ex2-ChoG07",
+          "dm25rp3-SP3",
+          "dm24ex2-013",
+          "dm26rp2-STD006",
+          "dm26rp2-STDChoSEC006",
+          "dm26rp2-STDSEC006",
+          "dm24rp2-TD1",
+          "dmrp22-SP2",
+          "dmbd15-be1",
+          "dm24bd1-004",
+          "dmbd15-001",
+          "dm26sd1-h005",
+          "dmex17-003",
+          "dm24ex4-002",
+          "dm26ex3-003",
+          "dm26ex4-CHOG007",
+          "dm24rp1-SecDM1",
+          "dm24ex3-rp1DM1",
+          "dm24ex3-rp1DMSec1",
+          "dm24rp1-DM1",
+          "promoy15-sp2d01",
+          "dm24ex2-Cho009",
+          "dm23rp3-TR02",
+          "dm25ex4-TR05",
+          "dmex18-s03",
+          "dmart15-001"
+        ],
+        "allExactPrints": [
+          "dmr17-l01",
+          "promoy14-070",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003"
+        ],
+        "excluded": [
+          {
+            "id": "promoy15-054",
+            "name": "ヴァルキリー・ドギラゴン"
+          },
+          {
+            "id": "dmd21-001",
+            "name": "エヴォル・ドギラゴン"
+          },
+          {
+            "id": "dmart26-004",
+            "name": "ドギラH装備【大剣】vs.獄焔蛸 紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dmart26-001",
+            "name": "ドギラN装備【ガンランス】vs.煌雷竜 蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "promoy15-068",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "promoy14-026",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmr18-023",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmd34-004",
+            "name": "ドギラゴン・チャンス"
+          },
+          {
+            "id": "dmex15-b017",
+            "name": "ドギラゴン・ファイアー"
+          },
+          {
+            "id": "promoy15-075",
+            "name": "ドギラゴン・フォーエバー"
+          },
+          {
+            "id": "dmr19-021",
+            "name": "ドギラゴン一刀双斬"
+          },
+          {
+            "id": "promoy23-011",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-055",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-058",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm23ex2-ChoG002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l03",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-l02",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC1",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC3",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-be2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex06-005",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex15-a009",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmart02-003",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm26ex5-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd16-004",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy14-spd01",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx22b-112",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmrp06-g02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm23bd4-012",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-003",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmex08-288",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm25ex3-rp4DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-rp4SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-026",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dm25rp4-023",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dmd34-001",
+            "name": "宿命のドギラゴン銀刃"
+          },
+          {
+            "id": "dm26rp2-DM001",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dm26rp2-DM001SEC",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dmex12-s19",
+            "name": "燃える侵略 レッドギラゴン"
+          },
+          {
+            "id": "promoy24-034",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25rp3-TD1",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26rp2-TD004",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-001",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-b002F",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-n005",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-017",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26ex3-024",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-ChoG09",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm26rp2-SP002",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm25ex2-016",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "promoy25-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy25-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy22-061",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-022",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-023",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-024",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26ex4-CHO004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex17-w18",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-l02",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC1",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC2",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex06-dk3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex01-071",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex15-a014",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmart06-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24bd1-006",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmbd15-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24sp1-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26sd1-c004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24ex2-ChoG07",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm25rp3-SP3",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24ex2-013",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STD006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDChoSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24rp2-TD1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmrp22-SP2",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-be1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24bd1-004",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-001",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26sd1-h005",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmex17-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24ex4-002",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex3-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex4-CHOG007",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-SecDM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DMSec1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "promoy15-sp2d01",
+            "name": "行くぜ団長！ ドギラゴン"
+          },
+          {
+            "id": "dm24ex2-Cho009",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm23rp3-TR02",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm25ex4-TR05",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmex18-s03",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmart15-001",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "6430fb9565b33e91057e73ec609bc41456cc535f786e852cad1ef4680f995981",
+        "facesMatched": true,
+        "imageSha256": "c65cee8289de46f88abf6277e6048377695b7185b85e1cd350b9c3258e0687cd"
+      }
+    },
+    {
+      "id": "dmr17-L1SEC3",
+      "name": "燃える革命 ドギラゴン",
+      "canonicalId": "dmr17-l01",
+      "printId": "dmr17-L1SEC3",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr17-L1SEC3",
+      "faces": [
+        {
+          "name": "燃える革命 ドギラゴン",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化：自分の火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２：このクリーチャーがバトルゾーンに出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０―このクリーチャーが攻撃する時、自分のシールドが０枚なら、このクリーチャーをアンタップする。",
+          "race": "メガ・コマンド・ドラゴン/革命軍",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "火"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 2
+            },
+            "defs": [
+              {
+                "op": "Lock",
+                "g746Self": true,
+                "limit": {
+                  "kind": "g34NoLose"
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 0
+            },
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr17-L1SEC3.jpg",
+      "imageSha256": "64769980c0484d7e2d03d2bc67357a71403aad132e6733b080254a5d48d8affe",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr17-L1SEC3-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f7f5b510bafe7fc4e6ec481ff77d12570eb7cedf83c9fc01aee725aa1b6a0495",
+        "allSearchIds": [
+          "promoy15-054",
+          "dmd21-001",
+          "dmart26-004",
+          "dmart26-001",
+          "promoy15-068",
+          "promoy14-026",
+          "dmr18-023",
+          "dmd34-004",
+          "dmex15-b017",
+          "promoy15-075",
+          "dmr19-021",
+          "promoy23-011",
+          "promoy16-055",
+          "promoy16-058",
+          "dm23ex2-ChoG002",
+          "dmx26-l03",
+          "dmr19-l02",
+          "dmr19-L2SEC1",
+          "dmr19-L2SEC2",
+          "dmr19-L2SEC3",
+          "dmbd15-be2",
+          "dmex06-005",
+          "dmex15-a009",
+          "dmart02-003",
+          "dm26ex5-002",
+          "dm24bd1-002",
+          "dmbd15-002",
+          "dmbd16-004",
+          "promoy14-spd01",
+          "dmx22b-112",
+          "dmx26-l02",
+          "dmrp06-g02",
+          "dm23bd4-012",
+          "dm24bd1-003",
+          "dmex08-288",
+          "dm25ex3-rp4DM1",
+          "dm25ex3-rp4SecDM1",
+          "dm25rp4-DM1",
+          "dm25rp4-SecDM1",
+          "dm25ex3-026",
+          "dm25rp4-023",
+          "dmd34-001",
+          "dm26rp2-DM001",
+          "dm26rp2-DM001SEC",
+          "dmex12-s19",
+          "promoy14-070",
+          "dmr17-l01",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003",
+          "promoy24-034",
+          "dm25rp3-TD1",
+          "dm26rp2-TD004",
+          "dm24bd1-001",
+          "dm26sd1-b002F",
+          "dm26sd1-n005",
+          "dm25ex2-017",
+          "dm26ex3-024",
+          "dm25ex2-ChoG09",
+          "dm26rp2-SP002",
+          "dm25ex2-016",
+          "promoy25-002",
+          "promoy25-003",
+          "promoy22-061",
+          "promoy19-022",
+          "promoy19-023",
+          "promoy19-024",
+          "dm26ex4-CHO004",
+          "dmex17-w18",
+          "dmr21-l02",
+          "dmr21-L2SEC1",
+          "dmr21-L2SEC2",
+          "dmr21-L2SEC3",
+          "dmex06-dk3",
+          "dmex01-071",
+          "dmex15-a014",
+          "dmart06-002",
+          "dm24bd1-006",
+          "dmbd15-003",
+          "dm24sp1-002",
+          "dm26sd1-c004",
+          "dm24ex2-ChoG07",
+          "dm25rp3-SP3",
+          "dm24ex2-013",
+          "dm26rp2-STD006",
+          "dm26rp2-STDChoSEC006",
+          "dm26rp2-STDSEC006",
+          "dm24rp2-TD1",
+          "dmrp22-SP2",
+          "dmbd15-be1",
+          "dm24bd1-004",
+          "dmbd15-001",
+          "dm26sd1-h005",
+          "dmex17-003",
+          "dm24ex4-002",
+          "dm26ex3-003",
+          "dm26ex4-CHOG007",
+          "dm24rp1-SecDM1",
+          "dm24ex3-rp1DM1",
+          "dm24ex3-rp1DMSec1",
+          "dm24rp1-DM1",
+          "promoy15-sp2d01",
+          "dm24ex2-Cho009",
+          "dm23rp3-TR02",
+          "dm25ex4-TR05",
+          "dmex18-s03",
+          "dmart15-001"
+        ],
+        "allExactPrints": [
+          "dmr17-l01",
+          "promoy14-070",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003"
+        ],
+        "excluded": [
+          {
+            "id": "promoy15-054",
+            "name": "ヴァルキリー・ドギラゴン"
+          },
+          {
+            "id": "dmd21-001",
+            "name": "エヴォル・ドギラゴン"
+          },
+          {
+            "id": "dmart26-004",
+            "name": "ドギラH装備【大剣】vs.獄焔蛸 紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dmart26-001",
+            "name": "ドギラN装備【ガンランス】vs.煌雷竜 蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "promoy15-068",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "promoy14-026",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmr18-023",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmd34-004",
+            "name": "ドギラゴン・チャンス"
+          },
+          {
+            "id": "dmex15-b017",
+            "name": "ドギラゴン・ファイアー"
+          },
+          {
+            "id": "promoy15-075",
+            "name": "ドギラゴン・フォーエバー"
+          },
+          {
+            "id": "dmr19-021",
+            "name": "ドギラゴン一刀双斬"
+          },
+          {
+            "id": "promoy23-011",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-055",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-058",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm23ex2-ChoG002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l03",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-l02",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC1",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC3",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-be2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex06-005",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex15-a009",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmart02-003",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm26ex5-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd16-004",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy14-spd01",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx22b-112",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmrp06-g02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm23bd4-012",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-003",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmex08-288",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm25ex3-rp4DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-rp4SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-026",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dm25rp4-023",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dmd34-001",
+            "name": "宿命のドギラゴン銀刃"
+          },
+          {
+            "id": "dm26rp2-DM001",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dm26rp2-DM001SEC",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dmex12-s19",
+            "name": "燃える侵略 レッドギラゴン"
+          },
+          {
+            "id": "promoy24-034",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25rp3-TD1",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26rp2-TD004",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-001",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-b002F",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-n005",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-017",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26ex3-024",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-ChoG09",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm26rp2-SP002",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm25ex2-016",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "promoy25-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy25-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy22-061",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-022",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-023",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-024",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26ex4-CHO004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex17-w18",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-l02",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC1",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC2",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex06-dk3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex01-071",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex15-a014",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmart06-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24bd1-006",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmbd15-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24sp1-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26sd1-c004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24ex2-ChoG07",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm25rp3-SP3",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24ex2-013",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STD006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDChoSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24rp2-TD1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmrp22-SP2",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-be1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24bd1-004",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-001",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26sd1-h005",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmex17-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24ex4-002",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex3-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex4-CHOG007",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-SecDM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DMSec1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "promoy15-sp2d01",
+            "name": "行くぜ団長！ ドギラゴン"
+          },
+          {
+            "id": "dm24ex2-Cho009",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm23rp3-TR02",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm25ex4-TR05",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmex18-s03",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmart15-001",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "59934602ad6d6052828ae3fd4772d557f93596a32cfea2b6f8c6cd4f3b5a15d8",
+        "facesMatched": true,
+        "imageSha256": "64769980c0484d7e2d03d2bc67357a71403aad132e6733b080254a5d48d8affe"
+      }
+    },
+    {
+      "id": "dmex15-a048",
+      "name": "燃える革命 ドギラゴン",
+      "canonicalId": "dmr17-l01",
+      "printId": "dmex15-a048",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-a048",
+      "faces": [
+        {
+          "name": "燃える革命 ドギラゴン",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化：火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２：このクリーチャーが出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０：このクリーチャーが攻撃する時、自分のシールドが１つもなければ、このクリーチャーをアンタップする。",
+          "race": "メガ・コマンド・ドラゴン/革命軍",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "火"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 2
+            },
+            "defs": [
+              {
+                "op": "Lock",
+                "g746Self": true,
+                "limit": {
+                  "kind": "g34NoLose"
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 0
+            },
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex15-a048.jpg",
+      "imageSha256": "c5317b9445cc38e20f20d376644996f8f44541da793474ef83d59d040878c4cb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex15-a048-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f7f5b510bafe7fc4e6ec481ff77d12570eb7cedf83c9fc01aee725aa1b6a0495",
+        "allSearchIds": [
+          "promoy15-054",
+          "dmd21-001",
+          "dmart26-004",
+          "dmart26-001",
+          "promoy15-068",
+          "promoy14-026",
+          "dmr18-023",
+          "dmd34-004",
+          "dmex15-b017",
+          "promoy15-075",
+          "dmr19-021",
+          "promoy23-011",
+          "promoy16-055",
+          "promoy16-058",
+          "dm23ex2-ChoG002",
+          "dmx26-l03",
+          "dmr19-l02",
+          "dmr19-L2SEC1",
+          "dmr19-L2SEC2",
+          "dmr19-L2SEC3",
+          "dmbd15-be2",
+          "dmex06-005",
+          "dmex15-a009",
+          "dmart02-003",
+          "dm26ex5-002",
+          "dm24bd1-002",
+          "dmbd15-002",
+          "dmbd16-004",
+          "promoy14-spd01",
+          "dmx22b-112",
+          "dmx26-l02",
+          "dmrp06-g02",
+          "dm23bd4-012",
+          "dm24bd1-003",
+          "dmex08-288",
+          "dm25ex3-rp4DM1",
+          "dm25ex3-rp4SecDM1",
+          "dm25rp4-DM1",
+          "dm25rp4-SecDM1",
+          "dm25ex3-026",
+          "dm25rp4-023",
+          "dmd34-001",
+          "dm26rp2-DM001",
+          "dm26rp2-DM001SEC",
+          "dmex12-s19",
+          "promoy14-070",
+          "dmr17-l01",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003",
+          "promoy24-034",
+          "dm25rp3-TD1",
+          "dm26rp2-TD004",
+          "dm24bd1-001",
+          "dm26sd1-b002F",
+          "dm26sd1-n005",
+          "dm25ex2-017",
+          "dm26ex3-024",
+          "dm25ex2-ChoG09",
+          "dm26rp2-SP002",
+          "dm25ex2-016",
+          "promoy25-002",
+          "promoy25-003",
+          "promoy22-061",
+          "promoy19-022",
+          "promoy19-023",
+          "promoy19-024",
+          "dm26ex4-CHO004",
+          "dmex17-w18",
+          "dmr21-l02",
+          "dmr21-L2SEC1",
+          "dmr21-L2SEC2",
+          "dmr21-L2SEC3",
+          "dmex06-dk3",
+          "dmex01-071",
+          "dmex15-a014",
+          "dmart06-002",
+          "dm24bd1-006",
+          "dmbd15-003",
+          "dm24sp1-002",
+          "dm26sd1-c004",
+          "dm24ex2-ChoG07",
+          "dm25rp3-SP3",
+          "dm24ex2-013",
+          "dm26rp2-STD006",
+          "dm26rp2-STDChoSEC006",
+          "dm26rp2-STDSEC006",
+          "dm24rp2-TD1",
+          "dmrp22-SP2",
+          "dmbd15-be1",
+          "dm24bd1-004",
+          "dmbd15-001",
+          "dm26sd1-h005",
+          "dmex17-003",
+          "dm24ex4-002",
+          "dm26ex3-003",
+          "dm26ex4-CHOG007",
+          "dm24rp1-SecDM1",
+          "dm24ex3-rp1DM1",
+          "dm24ex3-rp1DMSec1",
+          "dm24rp1-DM1",
+          "promoy15-sp2d01",
+          "dm24ex2-Cho009",
+          "dm23rp3-TR02",
+          "dm25ex4-TR05",
+          "dmex18-s03",
+          "dmart15-001"
+        ],
+        "allExactPrints": [
+          "dmr17-l01",
+          "promoy14-070",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003"
+        ],
+        "excluded": [
+          {
+            "id": "promoy15-054",
+            "name": "ヴァルキリー・ドギラゴン"
+          },
+          {
+            "id": "dmd21-001",
+            "name": "エヴォル・ドギラゴン"
+          },
+          {
+            "id": "dmart26-004",
+            "name": "ドギラH装備【大剣】vs.獄焔蛸 紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dmart26-001",
+            "name": "ドギラN装備【ガンランス】vs.煌雷竜 蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "promoy15-068",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "promoy14-026",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmr18-023",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmd34-004",
+            "name": "ドギラゴン・チャンス"
+          },
+          {
+            "id": "dmex15-b017",
+            "name": "ドギラゴン・ファイアー"
+          },
+          {
+            "id": "promoy15-075",
+            "name": "ドギラゴン・フォーエバー"
+          },
+          {
+            "id": "dmr19-021",
+            "name": "ドギラゴン一刀双斬"
+          },
+          {
+            "id": "promoy23-011",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-055",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-058",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm23ex2-ChoG002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l03",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-l02",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC1",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC3",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-be2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex06-005",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex15-a009",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmart02-003",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm26ex5-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd16-004",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy14-spd01",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx22b-112",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmrp06-g02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm23bd4-012",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-003",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmex08-288",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm25ex3-rp4DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-rp4SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-026",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dm25rp4-023",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dmd34-001",
+            "name": "宿命のドギラゴン銀刃"
+          },
+          {
+            "id": "dm26rp2-DM001",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dm26rp2-DM001SEC",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dmex12-s19",
+            "name": "燃える侵略 レッドギラゴン"
+          },
+          {
+            "id": "promoy24-034",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25rp3-TD1",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26rp2-TD004",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-001",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-b002F",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-n005",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-017",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26ex3-024",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-ChoG09",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm26rp2-SP002",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm25ex2-016",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "promoy25-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy25-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy22-061",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-022",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-023",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-024",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26ex4-CHO004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex17-w18",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-l02",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC1",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC2",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex06-dk3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex01-071",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex15-a014",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmart06-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24bd1-006",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmbd15-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24sp1-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26sd1-c004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24ex2-ChoG07",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm25rp3-SP3",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24ex2-013",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STD006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDChoSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24rp2-TD1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmrp22-SP2",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-be1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24bd1-004",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-001",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26sd1-h005",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmex17-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24ex4-002",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex3-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex4-CHOG007",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-SecDM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DMSec1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "promoy15-sp2d01",
+            "name": "行くぜ団長！ ドギラゴン"
+          },
+          {
+            "id": "dm24ex2-Cho009",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm23rp3-TR02",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm25ex4-TR05",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmex18-s03",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmart15-001",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "7a4925bf4596cc48151d177d1eec6c525a505edc939163e0a594f24bfdbee76a",
+        "facesMatched": true,
+        "imageSha256": "c5317b9445cc38e20f20d376644996f8f44541da793474ef83d59d040878c4cb"
+      }
+    },
+    {
+      "id": "dm24ex2-003",
+      "name": "燃える革命 ドギラゴン",
+      "canonicalId": "dmr17-l01",
+      "printId": "dm24ex2-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-003",
+      "faces": [
+        {
+          "name": "燃える革命 ドギラゴン",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化：火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２：このクリーチャーが出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けない。\n革命０：このクリーチャーが攻撃する時、自分のシールドが１つもなければ、このクリーチャーをアンタップする。",
+          "race": "メガ・コマンド・ドラゴン/革命軍",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "火"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 2
+            },
+            "defs": [
+              {
+                "op": "Lock",
+                "g746Self": true,
+                "limit": {
+                  "kind": "g34NoLose"
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 0
+            },
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex2-003.jpg",
+      "imageSha256": "2beffd054deee650379a67a8cbfc2f5d3ffa5a131e7ca3dd45b6fed98ce2ef54",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex2-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f7f5b510bafe7fc4e6ec481ff77d12570eb7cedf83c9fc01aee725aa1b6a0495",
+        "allSearchIds": [
+          "promoy15-054",
+          "dmd21-001",
+          "dmart26-004",
+          "dmart26-001",
+          "promoy15-068",
+          "promoy14-026",
+          "dmr18-023",
+          "dmd34-004",
+          "dmex15-b017",
+          "promoy15-075",
+          "dmr19-021",
+          "promoy23-011",
+          "promoy16-055",
+          "promoy16-058",
+          "dm23ex2-ChoG002",
+          "dmx26-l03",
+          "dmr19-l02",
+          "dmr19-L2SEC1",
+          "dmr19-L2SEC2",
+          "dmr19-L2SEC3",
+          "dmbd15-be2",
+          "dmex06-005",
+          "dmex15-a009",
+          "dmart02-003",
+          "dm26ex5-002",
+          "dm24bd1-002",
+          "dmbd15-002",
+          "dmbd16-004",
+          "promoy14-spd01",
+          "dmx22b-112",
+          "dmx26-l02",
+          "dmrp06-g02",
+          "dm23bd4-012",
+          "dm24bd1-003",
+          "dmex08-288",
+          "dm25ex3-rp4DM1",
+          "dm25ex3-rp4SecDM1",
+          "dm25rp4-DM1",
+          "dm25rp4-SecDM1",
+          "dm25ex3-026",
+          "dm25rp4-023",
+          "dmd34-001",
+          "dm26rp2-DM001",
+          "dm26rp2-DM001SEC",
+          "dmex12-s19",
+          "promoy14-070",
+          "dmr17-l01",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003",
+          "promoy24-034",
+          "dm25rp3-TD1",
+          "dm26rp2-TD004",
+          "dm24bd1-001",
+          "dm26sd1-b002F",
+          "dm26sd1-n005",
+          "dm25ex2-017",
+          "dm26ex3-024",
+          "dm25ex2-ChoG09",
+          "dm26rp2-SP002",
+          "dm25ex2-016",
+          "promoy25-002",
+          "promoy25-003",
+          "promoy22-061",
+          "promoy19-022",
+          "promoy19-023",
+          "promoy19-024",
+          "dm26ex4-CHO004",
+          "dmex17-w18",
+          "dmr21-l02",
+          "dmr21-L2SEC1",
+          "dmr21-L2SEC2",
+          "dmr21-L2SEC3",
+          "dmex06-dk3",
+          "dmex01-071",
+          "dmex15-a014",
+          "dmart06-002",
+          "dm24bd1-006",
+          "dmbd15-003",
+          "dm24sp1-002",
+          "dm26sd1-c004",
+          "dm24ex2-ChoG07",
+          "dm25rp3-SP3",
+          "dm24ex2-013",
+          "dm26rp2-STD006",
+          "dm26rp2-STDChoSEC006",
+          "dm26rp2-STDSEC006",
+          "dm24rp2-TD1",
+          "dmrp22-SP2",
+          "dmbd15-be1",
+          "dm24bd1-004",
+          "dmbd15-001",
+          "dm26sd1-h005",
+          "dmex17-003",
+          "dm24ex4-002",
+          "dm26ex3-003",
+          "dm26ex4-CHOG007",
+          "dm24rp1-SecDM1",
+          "dm24ex3-rp1DM1",
+          "dm24ex3-rp1DMSec1",
+          "dm24rp1-DM1",
+          "promoy15-sp2d01",
+          "dm24ex2-Cho009",
+          "dm23rp3-TR02",
+          "dm25ex4-TR05",
+          "dmex18-s03",
+          "dmart15-001"
+        ],
+        "allExactPrints": [
+          "dmr17-l01",
+          "promoy14-070",
+          "dmr17-L1SEC1",
+          "dmr17-L1SEC2",
+          "dmr17-L1SEC3",
+          "dmex15-a048",
+          "dm24ex2-003"
+        ],
+        "excluded": [
+          {
+            "id": "promoy15-054",
+            "name": "ヴァルキリー・ドギラゴン"
+          },
+          {
+            "id": "dmd21-001",
+            "name": "エヴォル・ドギラゴン"
+          },
+          {
+            "id": "dmart26-004",
+            "name": "ドギラH装備【大剣】vs.獄焔蛸 紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dmart26-001",
+            "name": "ドギラN装備【ガンランス】vs.煌雷竜 蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "promoy15-068",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "promoy14-026",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmr18-023",
+            "name": "ドギラゴン・エントリー"
+          },
+          {
+            "id": "dmd34-004",
+            "name": "ドギラゴン・チャンス"
+          },
+          {
+            "id": "dmex15-b017",
+            "name": "ドギラゴン・ファイアー"
+          },
+          {
+            "id": "promoy15-075",
+            "name": "ドギラゴン・フォーエバー"
+          },
+          {
+            "id": "dmr19-021",
+            "name": "ドギラゴン一刀双斬"
+          },
+          {
+            "id": "promoy23-011",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-055",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy16-058",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm23ex2-ChoG002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l03",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-l02",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC1",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmr19-L2SEC3",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-be2",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex06-005",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmex15-a009",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmart02-003",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm26ex5-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd15-002",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "dmbd16-004",
+            "name": "ボルシャック・ドギラゴン"
+          },
+          {
+            "id": "promoy14-spd01",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx22b-112",
+            "name": "レッツ・ドギラゴン"
+          },
+          {
+            "id": "dmx26-l02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmrp06-g02",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm23bd4-012",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-003",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dmex08-288",
+            "name": "伝説のレジェンド ドギラゴン"
+          },
+          {
+            "id": "dm25ex3-rp4DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-rp4SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-DM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25rp4-SecDM1",
+            "name": "剣轟の団長 ドギラゴン王道"
+          },
+          {
+            "id": "dm25ex3-026",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dm25rp4-023",
+            "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+          },
+          {
+            "id": "dmd34-001",
+            "name": "宿命のドギラゴン銀刃"
+          },
+          {
+            "id": "dm26rp2-DM001",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dm26rp2-DM001SEC",
+            "name": "烈しき切札 ドギラゴン逆"
+          },
+          {
+            "id": "dmex12-s19",
+            "name": "燃える侵略 レッドギラゴン"
+          },
+          {
+            "id": "promoy24-034",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25rp3-TD1",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26rp2-TD004",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm24bd1-001",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-b002F",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26sd1-n005",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-017",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm26ex3-024",
+            "name": "王道の革命 ドギラゴン"
+          },
+          {
+            "id": "dm25ex2-ChoG09",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm26rp2-SP002",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "dm25ex2-016",
+            "name": "紅き団長 ドギラゴン悪"
+          },
+          {
+            "id": "promoy25-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy25-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy22-061",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-022",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-023",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "promoy19-024",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26ex4-CHO004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex17-w18",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-l02",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC1",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC2",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmr21-L2SEC3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex06-dk3",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex01-071",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmex15-a014",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmart06-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24bd1-006",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dmbd15-003",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24sp1-002",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm26sd1-c004",
+            "name": "蒼き団長 ドギラゴン剣"
+          },
+          {
+            "id": "dm24ex2-ChoG07",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm25rp3-SP3",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24ex2-013",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STD006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDChoSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm26rp2-STDSEC006",
+            "name": "蒼き夢双 ドギラゴン天"
+          },
+          {
+            "id": "dm24rp2-TD1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmrp22-SP2",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-be1",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24bd1-004",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmbd15-001",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26sd1-h005",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dmex17-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm24ex4-002",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex3-003",
+            "name": "蒼き守護神 ドギラゴン閃"
+          },
+          {
+            "id": "dm26ex4-CHOG007",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-SecDM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24ex3-rp1DMSec1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "dm24rp1-DM1",
+            "name": "蒼き王道 ドギラゴン超"
+          },
+          {
+            "id": "promoy15-sp2d01",
+            "name": "行くぜ団長！ ドギラゴン"
+          },
+          {
+            "id": "dm24ex2-Cho009",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm23rp3-TR02",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dm25ex4-TR05",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmex18-s03",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          },
+          {
+            "id": "dmart15-001",
+            "name": "轟く覚醒 レッドゾーン・バスター"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "3816234e72ccdb9c0e1c59ed100fdd1178144126875c8f4f6a0d5c7fd54b3547",
+        "facesMatched": true,
+        "imageSha256": "2beffd054deee650379a67a8cbfc2f5d3ffa5a131e7ca3dd45b6fed98ce2ef54"
+      }
+    },
+    {
+      "id": "dmr10-SECV2A",
+      "name": "無限皇 ジャッキー",
+      "canonicalId": "dmr10-v02",
+      "printId": "dmr10-SECV2A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-SECV2A",
+      "faces": [
+        {
+          "name": "無限皇 ジャッキー",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードが進化ではないアウトレイジであれば、バトルゾーンに出す。\nW・ブレイカー\n相手の呪文を唱えるコストは、無限のマナが必要となる。",
+          "race": "アウトレイジMAX",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "g222SpellTax": {
+          "opponent": true,
+          "amount": "∞"
+        },
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "MillDeploy2171",
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true,
+                  "race": "アウトレイジ"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr10-SECV2A.jpg",
+      "imageSha256": "a44caac027ef2167651bea918068455b95b8399c63966d8fd67f8a35c7c06371",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr10-SECV2A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "719bcfbaa7d8a2a31e781c61095772a01858724dab17dddaf6ed849d3717a8f8",
+        "allSearchIds": [
+          "dm23ex1-043",
+          "dm22ex1-065",
+          "dmbd17-001",
+          "promoy12-064",
+          "dm23ex1-025",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmr10-v02",
+          "dmex16-007",
+          "dmrp15-039",
+          "dm22ex1-087"
+        ],
+        "allExactPrints": [
+          "dmr10-v02",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmex16-007"
+        ],
+        "excluded": [
+          {
+            "id": "dm23ex1-043",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "dm22ex1-065",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "dmbd17-001",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "promoy12-064",
+            "name": "戦武帝 ジャッキーBeat"
+          },
+          {
+            "id": "dm23ex1-025",
+            "name": "無弦皇 ジャッキー"
+          },
+          {
+            "id": "dmrp15-039",
+            "name": "無限皇帝の顕現"
+          },
+          {
+            "id": "dm22ex1-087",
+            "name": "無限皇帝の顕現"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "555cdeb86e8c580e56e1f954523b8cf36122d273e37881d87081a0d5afd28572",
+        "facesMatched": true,
+        "imageSha256": "a44caac027ef2167651bea918068455b95b8399c63966d8fd67f8a35c7c06371"
+      }
+    },
+    {
+      "id": "dmr10-SECV2B",
+      "name": "無限皇 ジャッキー",
+      "canonicalId": "dmr10-v02",
+      "printId": "dmr10-SECV2B",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-SECV2B",
+      "faces": [
+        {
+          "name": "無限皇 ジャッキー",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードが進化ではないアウトレイジであれば、バトルゾーンに出す。\nW・ブレイカー\n相手の呪文を唱えるコストは、無限のマナが必要となる。",
+          "race": "アウトレイジMAX",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "g222SpellTax": {
+          "opponent": true,
+          "amount": "∞"
+        },
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "MillDeploy2171",
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true,
+                  "race": "アウトレイジ"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr10-SECV2B.jpg",
+      "imageSha256": "ed65eecb0f11d8e2900733f9ab3de22bb50e378396cf3c29fd7c90808ef64cde",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr10-SECV2B-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "719bcfbaa7d8a2a31e781c61095772a01858724dab17dddaf6ed849d3717a8f8",
+        "allSearchIds": [
+          "dm23ex1-043",
+          "dm22ex1-065",
+          "dmbd17-001",
+          "promoy12-064",
+          "dm23ex1-025",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmr10-v02",
+          "dmex16-007",
+          "dmrp15-039",
+          "dm22ex1-087"
+        ],
+        "allExactPrints": [
+          "dmr10-v02",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmex16-007"
+        ],
+        "excluded": [
+          {
+            "id": "dm23ex1-043",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "dm22ex1-065",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "dmbd17-001",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "promoy12-064",
+            "name": "戦武帝 ジャッキーBeat"
+          },
+          {
+            "id": "dm23ex1-025",
+            "name": "無弦皇 ジャッキー"
+          },
+          {
+            "id": "dmrp15-039",
+            "name": "無限皇帝の顕現"
+          },
+          {
+            "id": "dm22ex1-087",
+            "name": "無限皇帝の顕現"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "4da694d4622f622ea606adc0e6a24653984a6729788d49233f34ac7e3780c691",
+        "facesMatched": true,
+        "imageSha256": "ed65eecb0f11d8e2900733f9ab3de22bb50e378396cf3c29fd7c90808ef64cde"
+      }
+    },
+    {
+      "id": "dmr10-SECV2C",
+      "name": "無限皇 ジャッキー",
+      "canonicalId": "dmr10-v02",
+      "printId": "dmr10-SECV2C",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-SECV2C",
+      "faces": [
+        {
+          "name": "無限皇 ジャッキー",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードが進化ではないアウトレイジであれば、バトルゾーンに出す。\nW・ブレイカー\n相手の呪文を唱えるコストは、無限のマナが必要となる。",
+          "race": "アウトレイジMAX",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "g222SpellTax": {
+          "opponent": true,
+          "amount": "∞"
+        },
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "MillDeploy2171",
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true,
+                  "race": "アウトレイジ"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr10-SECV2C.jpg",
+      "imageSha256": "e833b9c87e24c35bb8ba069ddd03aeba8b47ff700a78033db9fdeedfab6bc692",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr10-SECV2C-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "719bcfbaa7d8a2a31e781c61095772a01858724dab17dddaf6ed849d3717a8f8",
+        "allSearchIds": [
+          "dm23ex1-043",
+          "dm22ex1-065",
+          "dmbd17-001",
+          "promoy12-064",
+          "dm23ex1-025",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmr10-v02",
+          "dmex16-007",
+          "dmrp15-039",
+          "dm22ex1-087"
+        ],
+        "allExactPrints": [
+          "dmr10-v02",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmex16-007"
+        ],
+        "excluded": [
+          {
+            "id": "dm23ex1-043",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "dm22ex1-065",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "dmbd17-001",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "promoy12-064",
+            "name": "戦武帝 ジャッキーBeat"
+          },
+          {
+            "id": "dm23ex1-025",
+            "name": "無弦皇 ジャッキー"
+          },
+          {
+            "id": "dmrp15-039",
+            "name": "無限皇帝の顕現"
+          },
+          {
+            "id": "dm22ex1-087",
+            "name": "無限皇帝の顕現"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "51de441fd1507017e82b070cf4aa35e2ca2ebfcaf1f7c139dbfa8909a6a7a549",
+        "facesMatched": true,
+        "imageSha256": "e833b9c87e24c35bb8ba069ddd03aeba8b47ff700a78033db9fdeedfab6bc692"
+      }
+    },
+    {
+      "id": "dmex16-007",
+      "name": "無限皇 ジャッキー",
+      "canonicalId": "dmr10-v02",
+      "printId": "dmex16-007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-007",
+      "faces": [
+        {
+          "name": "無限皇 ジャッキー",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードが進化ではないアウトレイジなら出す。\n相手の呪文を唱えるコストは無限のマナを必要とする。",
+          "race": "アウトレイジMAX",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "g222SpellTax": {
+          "opponent": true,
+          "amount": "∞"
+        },
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "MillDeploy2171",
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true,
+                  "race": "アウトレイジ"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex16-007.jpg",
+      "imageSha256": "55bbdc17b3478f65a234671e7dfd0c50fc34fe307df2ae0d070f7c7f1f722af7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex16-007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "719bcfbaa7d8a2a31e781c61095772a01858724dab17dddaf6ed849d3717a8f8",
+        "allSearchIds": [
+          "dm23ex1-043",
+          "dm22ex1-065",
+          "dmbd17-001",
+          "promoy12-064",
+          "dm23ex1-025",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmr10-v02",
+          "dmex16-007",
+          "dmrp15-039",
+          "dm22ex1-087"
+        ],
+        "allExactPrints": [
+          "dmr10-v02",
+          "dmr10-SECV2A",
+          "dmr10-SECV2B",
+          "dmr10-SECV2C",
+          "dmex16-007"
+        ],
+        "excluded": [
+          {
+            "id": "dm23ex1-043",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "dm22ex1-065",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "dmbd17-001",
+            "name": "戦武の無限皇 ジャッキー / 「俺たちの夢は終わらねぇ！」"
+          },
+          {
+            "id": "promoy12-064",
+            "name": "戦武帝 ジャッキーBeat"
+          },
+          {
+            "id": "dm23ex1-025",
+            "name": "無弦皇 ジャッキー"
+          },
+          {
+            "id": "dmrp15-039",
+            "name": "無限皇帝の顕現"
+          },
+          {
+            "id": "dm22ex1-087",
+            "name": "無限皇帝の顕現"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:25:02.699Z",
+        "sha256": "684ef758c3ee03a986aa14ff93ef8feeb1cd4dd7d2ff5115e3dff23077dbd182",
+        "facesMatched": true,
+        "imageSha256": "55bbdc17b3478f65a234671e7dfd0c50fc34fe307df2ae0d070f7c7f1f722af7"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40437/",
+      "sha256": "562b9fb4aceeac6f77a7e4f7a72a5460318c8c59b477ad57dbb0091c8c554550",
+      "checkedAt": "2026-11-30T13:25:02.699Z",
+      "reproduced": false,
+      "tests": "tests/standard2171-effects.test.mjs",
+      "ruling": "よくある質問 Q《》が攻撃した時、先に《超九極 チュートピア》を「侵略」で出してから、次に《Duplicates of G.O.D.》を「侵略」で出すことはできますか？ Aいいえ、《超九極 チュートピア》の「侵略」は使えますが、《Duplicates of G.O.D.》の方は使えません。「侵略」は、クリーチャーが攻撃した時点で条件を満たしているかをチェックします。《》が攻撃した時点で《超九極 チュートピア》は「侵略」の条件を満たしていますが、《Duplicates of G.O.D.》の方は条件を満たしていないので使えません。 ",
+      "status": "pending-literal-prerequisite"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45448/",
+      "sha256": "751c520ed0eb80eca511e928d251360d7b74254f225df433f102dde79e967d83",
+      "checkedAt": "2026-11-30T13:25:02.699Z",
+      "reproduced": false,
+      "tests": "tests/standard2171-effects.test.mjs",
+      "ruling": "よくある質問 Q相手のターン中、自分は「逆転撃」で《情熱の逆転撃》を唱え、マナゾーンから《王来英雄 モモキングRX》を出し、その「出た時」の能力で上に《燃える革命 ドギラゴン》を重ねました。 また、《燃える革命 ドギラゴン》が出た時に「革命２」が発動し、自分は次の自分のターンのはじめまでゲームに負けない状態です。 自分のマナゾーンに自然文明のカードが無く、「逆転撃」のコストを支払えないのですが、次の自分のターンのはじめに自分はゲームに負けますか？ それとも《燃える革命 ドギラゴン》の能力で負けませんか？ Aゲームに負けます。 《燃える革命 ドギラゴン》の「革命２」のように次の自分のターンのはじめまで継続する効果は、自分のターンがはじまった瞬間、カードをアンタップする前に効果を失います。 「逆転撃」のコストを支払うのはカードをアンタップした後ですので、その時点では《燃える革命 ドギラゴン》の効果は失われています。 ",
+      "status": "mechanism-verified-literal-prerequisite-pending"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39988/",
+      "sha256": "1d0aa35b96041a93a20f51332770a1edfeb42bef6c7fe29b1d033613b8cb512c",
+      "checkedAt": "2026-11-30T13:25:02.699Z",
+      "reproduced": true,
+      "tests": "tests/standard2171-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《無限皇 ジャッキー》と自分の《卍 新世壊 卍》がバトルゾーンにある状況で、自分は《堕呪 エアヴォ》を４コストで唱えられますか？ Aいいえ、４コストで唱えることはできません。《無限皇 ジャッキー》の能力は唱えられなくする能力ではないため、《卍 新世壊 卍》では無視できず、唱えるためには無限のマナを必要とします。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmrp15-038",
+      "dmr05-042",
+      "dm37-001"
+    ],
+    "rulingScope": "Full cost9 LIGHT same-face S-Back payment and native blocker; Fire evolution/T3, Revolution2 all loss protection until exact own next start and Revolution0 attack untap; paid/unpaid Infinity spell tax shared with existing Twin Jackie, optional actual top mill then mandatory same physical non-evolution Outrage deployment including replacement/lock guards. QA45448 expiry mechanism with actual Justice Reverse; literal Nature Reverse helper remains pending, QA39988 NewWorld permission does not ignore tax; Shiva linked blank-subject QA40437 prerequisite status explicit.",
+    "resolvedAttempts": "Initial assertions treated absent extLimits as array; corrected fixture null guard. Deck replacement test initially put Kareiko in deck rather than battle; corrected actual active Kareiko plus Outrage deck card. Runtime unchanged by these fixture corrections."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T13:25:02.699Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmd28-018": 4,
+      "dmr17-l01": 4,
+      "dmr10-v02": 4,
+      "dmex04-008": 4,
+      "promoy14-070": 4,
+      "dmr17-L1SEC1": 4,
+      "dmr17-L1SEC2": 4,
+      "dmr17-L1SEC3": 4,
+      "dmex15-a048": 4,
+      "dm24ex2-003": 4,
+      "dmr10-SECV2A": 4,
+      "dmr10-SECV2B": 4,
+      "dmr10-SECV2C": 4,
+      "dmex16-007": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40437/",
+      "reason": "Official subject is blank; named prerequisite Chutopia dmr18-s01 not supported; declaration timing covered by prior native invasion tests, literal combination not reproduced."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45448/",
+      "reason": "Nature Reverse dm24rp3-009 not supported. Expiry-before-Reverse-debt verified with native Dogiragon plus actual Justice Reverse dm24rp3-001 both seats; literal Nature Reverse plus RX remains pending."
+    }
+  ],
+  "incompleteVerification": []
+}

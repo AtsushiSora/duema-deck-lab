@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10698,
-  "pendingNames": 1151,
-  "phase": 2170,
-  "added": 5,
+  "supportedNames": 10701,
+  "pendingNames": 1148,
+  "phase": 2171,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,11 +156,11 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 577,
+    "クリーチャー": 575,
     "デュエルメイト呪文": 8,
     "呪文": 123,
     "S-MAX進化クリーチャー": 5,
-    "進化クリーチャー": 90,
+    "進化クリーチャー": 89,
     "スター進化クリーチャー": 27,
     "NEOクリーチャー": 29,
     "デュエルメイト・クリーチャー": 4,
@@ -216,7 +216,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 802,
+    "未対応の能力文": 800,
     "複数面・特殊カードタイプまたは情報不足": 281,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -235,7 +235,6 @@
     "未対応のG・ゼロ条件": 3,
     "未対応の被攻撃・被選択能力": 1,
     "独立した誘発能力の順序対応が必要": 2,
-    "未対応の革命誘発効果": 1,
     "未対応のアクセル能力": 1,
     "重複パワー修整": 1
   },
@@ -460,12 +459,6 @@
       {
         "id": "dmd32-002",
         "name": "龍聖霊ウィズダムフェウス"
-      }
-    ],
-    "未対応の革命誘発効果": [
-      {
-        "id": "dmr17-l01",
-        "name": "燃える革命 ドギラゴン"
       }
     ],
     "未対応のアクセル能力": [
@@ -645344,17 +645337,232 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "dc3387d71ec00651e46bca8b457ad0822ba50124"
+    },
+    {
+      "phase": 2171,
+      "checkedAt": "2026-11-30T13:33:10.999Z",
+      "baseline": "dc3387d71ec00651e46bca8b457ad0822ba50124",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10698,
+      "currentNames": 10701,
+      "remainingNames": 154,
+      "added": [
+        {
+          "id": "dmd28-018",
+          "name": "二極 シヴァイーヌ"
+        },
+        {
+          "id": "dmr17-l01",
+          "name": "燃える革命 ドギラゴン"
+        },
+        {
+          "id": "dmr10-v02",
+          "name": "無限皇 ジャッキー"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2171,
+        "baseline": "dc3387d71ec00651e46bca8b457ad0822ba50124",
+        "originalDefinitionsUnchanged": 10698,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10701,
+        "uniqueIds": 10701,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10698,
+        "existingImageReferenceRowsUnchanged": 13916,
+        "officialPrintsReviewed": 14,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2171": {
+          "name": "official-2171",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2171.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.381,
+          "log": "tmp/duema-target-10000/official-2171.log",
+          "passed": 0,
+          "logSha256": "db89dd6b7cd2005bc166f91a56c1182518c956f4ec182328285c7d784e270a0f"
+        },
+        "focused-2171-all": {
+          "name": "focused-2171-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2171-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.665,
+          "log": "tmp/duema-target-10000/focused-2171-all.log",
+          "passed": 45,
+          "logSha256": "ad49dc1792a015c1c0b041ff3ab7b69159add5c05d4fa6cca33b35596158ebf4"
+        },
+        "related-2171": {
+          "name": "related-2171",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2097-effects.test.mjs",
+            "tests/standard1832-effects.test.mjs",
+            "tests/standard2147-effects.test.mjs",
+            "tests/standard2169-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.775,
+          "log": "tmp/duema-target-10000/related-2171.log",
+          "passed": 245,
+          "logSha256": "c18188eca9923b08c67c7f52b49b22e75ac40130f20a6749a7e34a862d7904c6"
+        },
+        "related-2171-sback": {
+          "name": "related-2171-sback",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1365-effects.test.mjs",
+            "tests/standard2137-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.318,
+          "log": "tmp/duema-target-10000/related-2171-sback.log",
+          "passed": 48,
+          "logSha256": "5117a39fe901f06cefbf0b5f7551a0af6da753769abf42650fef47bbf82ac6d5"
+        },
+        "check-2171": {
+          "name": "check-2171",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.592,
+          "log": "tmp/duema-target-10000/check-2171.log",
+          "passed": 0,
+          "logSha256": "70c65814b667af30fb4b9e79b87dc54d721d01224b7ca44c875f36a1e0564262"
+        },
+        "audit-2171": {
+          "name": "audit-2171",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.33,
+          "log": "tmp/duema-target-10000/audit-2171.log",
+          "passed": 0,
+          "logSha256": "0ab2e15a1a9885915a3a8eaa1b2a7d416d39a498eaa4bef05dfd3cdbce8738a9"
+        },
+        "invariants-2171": {
+          "name": "invariants-2171",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2171"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.14,
+          "log": "tmp/duema-target-10000/invariants-2171.log",
+          "passed": 0,
+          "logSha256": "e14928bd511c1d25d1dff4ce434bca230dd760ca42458f7aca2c7f9e5c719ffb"
+        }
+      },
+      "totalTestsPassed": 338,
+      "manifest": "tools/support-phase-2171.json",
+      "supported": 10701,
+      "pending": 1148,
+      "engineVersion": "0.602.695",
+      "held": [],
+      "nextCandidates": [
+        "dmrp15-038",
+        "dmr05-042",
+        "dm37-001"
+      ],
+      "verificationScope": "Full cost9 LIGHT same-face S-Back payment and native blocker; Fire evolution/T3, Revolution2 all loss protection until exact own next start and Revolution0 attack untap; paid/unpaid Infinity spell tax shared with existing Twin Jackie, optional actual top mill then mandatory same physical non-evolution Outrage deployment including replacement/lock guards. QA45448 expiry mechanism with actual Justice Reverse; literal Nature Reverse helper remains pending, QA39988 NewWorld permission does not ignore tax; Shiva linked blank-subject QA40437 prerequisite status explicit.",
+      "registeredCardVerificationPending": [
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/40437/",
+          "reason": "Official subject is blank; named prerequisite Chutopia dmr18-s01 not supported; declaration timing covered by prior native invasion tests, literal combination not reproduced."
+        },
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/45448/",
+          "reason": "Nature Reverse dm24rp3-009 not supported. Expiry-before-Reverse-debt verified with native Dogiragon plus actual Justice Reverse dm24rp3-001 both seats; literal Nature Reverse plus RX remains pending."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2171-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2171-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.268,
+          "log": "tmp/duema-target-10000/focused-2171-all-previous-1796045489783141000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2171-all.log",
+          "reason": "Initial assertions treated absent extLimits as array; corrected fixture null guard. Deck replacement test initially put Kareiko in deck rather than battle; corrected actual active Kareiko plus Outrage deck card. Runtime unchanged by these fixture corrections."
+        },
+        {
+          "name": "focused-2171-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2171-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.383,
+          "log": "tmp/duema-target-10000/focused-2171-all-previous-1796045558026447000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2171-all.log",
+          "reason": "Initial assertions treated absent extLimits as array; corrected fixture null guard. Deck replacement test initially put Kareiko in deck rather than battle; corrected actual active Kareiko plus Outrage deck card. Runtime unchanged by these fixture corrections."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2170,
-    "nextPhase": 2171,
+    "lastVerifiedPhase": 2171,
+    "nextPhase": 2172,
     "workInProgress": null,
     "nextCandidates": [
-      "dmd28-018",
-      "dmr17-l01",
-      "dmr10-v02"
+      "dmrp15-038",
+      "dmr05-042",
+      "dm37-001"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -646267,11 +646475,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2170,
-      "baseline": "1a3076e261b7cc42d4eb67f088ba928a1b58703c",
-      "supportedNames": 10698,
-      "artifact": "tools/target10000-registration-checkpoint-2170.json",
-      "checkedAt": "2026-11-30T13:22:04.727Z"
+      "phase": 2171,
+      "baseline": "dc3387d71ec00651e46bca8b457ad0822ba50124",
+      "supportedNames": 10701,
+      "artifact": "tools/target10000-registration-checkpoint-2171.json",
+      "checkedAt": "2026-11-30T13:33:10.999Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -649390,8 +649598,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10698,
-      "remaining": 157,
+      "currentNames": 10701,
+      "remaining": 154,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -649402,13 +649610,13 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dmd28-018",
-        "dmr17-l01",
-        "dmr10-v02"
+        "dmrp15-038",
+        "dmr05-042",
+        "dm37-001"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2170,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2170.json"
+      "lastPhase": 2171,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2171.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -681697,8 +681905,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10698,
-      "remaining": 157,
+      "currentNames": 10701,
+      "remaining": 154,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -681709,13 +681917,13 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dmd28-018",
-        "dmr17-l01",
-        "dmr10-v02"
+        "dmrp15-038",
+        "dmr05-042",
+        "dm37-001"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2170,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2170.json"
+      "lastPhase": 2171,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2171.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -681793,8 +682001,17 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2170,
-      "registeredCardVerificationPending": [],
+      "phase": 2171,
+      "registeredCardVerificationPending": [
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/40437/",
+          "reason": "Official subject is blank; named prerequisite Chutopia dmr18-s01 not supported; declaration timing covered by prior native invasion tests, literal combination not reproduced."
+        },
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/45448/",
+          "reason": "Nature Reverse dm24rp3-009 not supported. Expiry-before-Reverse-debt verified with native Dogiragon plus actual Justice Reverse dm24rp3-001 both seats; literal Nature Reverse plus RX remains pending."
+        }
+      ],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -733825,10 +734042,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2170,
+    "phase": 2171,
     "threshold": 10855,
-    "supportedNames": 10698,
-    "pendingNames": 1151,
+    "supportedNames": 10701,
+    "pendingNames": 1148,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -733837,7 +734054,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2170.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2171.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

@@ -2940,6 +2940,11 @@ export function createSixPhotoRules(api){
  case'g34_HiramekiShuffle1991':
   for(const uid of t.ids)release(s,t.p,uid);
   api.shuffleLibrary(s,t.p);api.deckCheck(s,t.p);break;
+ case'g34_MillDeploy2171':{
+  const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
+  if(s.winner===null&&y&&own.grave.includes(y)&&matches(s,t.p,y,t.filter))start(s,t,[{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
+  break;
+ }
  case'g34_TopStack2170':{
   if(api.canAddShield(s,t.p)&&api.hasAvailableDeckCard(s,t.p)&&own.shields.length)choice(s,t,'山札の上を表向きに重ねる自分のシールドを選ぶ',own.shields.map((y,i)=>opt('シールド '+(i+1),y.uid,10)));
   break;

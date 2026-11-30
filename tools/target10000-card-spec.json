@@ -100303,5 +100303,669 @@
         }
       }
     }
+  },
+  "dmd28-018": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "二極 シヴァイーヌ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "ストライク・バック S・バック- コスト９の光のカード（コスト９の光のカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうしたら、コストを支払わずにこのクリーチャーを召喚する）\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）",
+        "race": "エンジェル・コマンド/侵略者",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "strikeBack": true,
+      "strikeBackColor": "光",
+      "strikeBackCost": 9
+    }
+  },
+  "dmex04-008": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "二極 シヴァイーヌ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "ストライク・バック S・バック：光のコスト９のカード（光のコスト９のカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうしたら、コストを支払わずにこのクリーチャーを召喚する）\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）",
+        "race": "エンジェル・コマンド/侵略者",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "strikeBack": true,
+      "strikeBackColor": "光",
+      "strikeBackCost": 9
+    }
+  },
+  "dmr17-l01": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "燃える革命 ドギラゴン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化-自分の火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２―このクリーチャーがバトルゾーンに出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０―このクリーチャーが攻撃する時、自分のシールドが０枚なら、このクリーチャーをアンタップする。",
+        "race": "メガ・コマンド・ドラゴン/革命軍",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "火"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 2
+          },
+          "defs": [
+            {
+              "op": "Lock",
+              "g746Self": true,
+              "limit": {
+                "kind": "g34NoLose"
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "promoy14-070": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "燃える革命 ドギラゴン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化―自分の火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２―このクリーチャーがバトルゾーンに出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０―このクリーチャーが攻撃する時、自分のシールドが０枚なら、このクリーチャーをアンタップする。",
+        "race": "メガ・コマンド・ドラゴン/革命軍",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "火"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 2
+          },
+          "defs": [
+            {
+              "op": "Lock",
+              "g746Self": true,
+              "limit": {
+                "kind": "g34NoLose"
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr17-L1SEC1": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "燃える革命 ドギラゴン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化：自分の火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２：このクリーチャーがバトルゾーンに出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０―このクリーチャーが攻撃する時、自分のシールドが０枚なら、このクリーチャーをアンタップする。",
+        "race": "メガ・コマンド・ドラゴン/革命軍",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "火"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 2
+          },
+          "defs": [
+            {
+              "op": "Lock",
+              "g746Self": true,
+              "limit": {
+                "kind": "g34NoLose"
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr17-L1SEC2": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "燃える革命 ドギラゴン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化：自分の火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２：このクリーチャーがバトルゾーンに出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０―このクリーチャーが攻撃する時、自分のシールドが０枚なら、このクリーチャーをアンタップする。",
+        "race": "メガ・コマンド・ドラゴン/革命軍",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "火"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 2
+          },
+          "defs": [
+            {
+              "op": "Lock",
+              "g746Self": true,
+              "limit": {
+                "kind": "g34NoLose"
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr17-L1SEC3": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "燃える革命 ドギラゴン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化：自分の火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２：このクリーチャーがバトルゾーンに出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０―このクリーチャーが攻撃する時、自分のシールドが０枚なら、このクリーチャーをアンタップする。",
+        "race": "メガ・コマンド・ドラゴン/革命軍",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "火"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 2
+          },
+          "defs": [
+            {
+              "op": "Lock",
+              "g746Self": true,
+              "limit": {
+                "kind": "g34NoLose"
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex15-a048": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "燃える革命 ドギラゴン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化：火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２：このクリーチャーが出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けず、相手はゲームに勝たない。\n革命０：このクリーチャーが攻撃する時、自分のシールドが１つもなければ、このクリーチャーをアンタップする。",
+        "race": "メガ・コマンド・ドラゴン/革命軍",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "火"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 2
+          },
+          "defs": [
+            {
+              "op": "Lock",
+              "g746Self": true,
+              "limit": {
+                "kind": "g34NoLose"
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24ex2-003": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "燃える革命 ドギラゴン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化：火のクリーチャー１体の上に置く。\nT・ブレイカー\n革命２：このクリーチャーが出た時、自分のシールドが２つ以下なら、次の自分のターンのはじめまで、自分はゲームに負けない。\n革命０：このクリーチャーが攻撃する時、自分のシールドが１つもなければ、このクリーチャーをアンタップする。",
+        "race": "メガ・コマンド・ドラゴン/革命軍",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "火"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 2
+          },
+          "defs": [
+            {
+              "op": "Lock",
+              "g746Self": true,
+              "limit": {
+                "kind": "g34NoLose"
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr10-v02": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "無限皇 ジャッキー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードが進化ではないアウトレイジであれば、バトルゾーンに出す。\nW・ブレイカー\n相手の呪文を唱えるコストは無限のマナを必要とする。",
+        "race": "アウトレイジMAX",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g222SpellTax": {
+        "opponent": true,
+        "amount": "∞"
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "MillDeploy2171",
+              "filter": {
+                "creature": true,
+                "nonEvolution": true,
+                "race": "アウトレイジ"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr10-SECV2A": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "無限皇 ジャッキー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードが進化ではないアウトレイジであれば、バトルゾーンに出す。\nW・ブレイカー\n相手の呪文を唱えるコストは、無限のマナが必要となる。",
+        "race": "アウトレイジMAX",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g222SpellTax": {
+        "opponent": true,
+        "amount": "∞"
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "MillDeploy2171",
+              "filter": {
+                "creature": true,
+                "nonEvolution": true,
+                "race": "アウトレイジ"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr10-SECV2B": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "無限皇 ジャッキー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードが進化ではないアウトレイジであれば、バトルゾーンに出す。\nW・ブレイカー\n相手の呪文を唱えるコストは、無限のマナが必要となる。",
+        "race": "アウトレイジMAX",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g222SpellTax": {
+        "opponent": true,
+        "amount": "∞"
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "MillDeploy2171",
+              "filter": {
+                "creature": true,
+                "nonEvolution": true,
+                "race": "アウトレイジ"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr10-SECV2C": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "無限皇 ジャッキー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードが進化ではないアウトレイジであれば、バトルゾーンに出す。\nW・ブレイカー\n相手の呪文を唱えるコストは、無限のマナが必要となる。",
+        "race": "アウトレイジMAX",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g222SpellTax": {
+        "opponent": true,
+        "amount": "∞"
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "MillDeploy2171",
+              "filter": {
+                "creature": true,
+                "nonEvolution": true,
+                "race": "アウトレイジ"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex16-007": {
+    "phase": 2171,
+    "faces": [
+      {
+        "name": "無限皇 ジャッキー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。そのカードが進化ではないアウトレイジなら出す。\n相手の呪文を唱えるコストは無限のマナを必要とする。",
+        "race": "アウトレイジMAX",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g222SpellTax": {
+        "opponent": true,
+        "amount": "∞"
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "MillDeploy2171",
+              "filter": {
+                "creature": true,
+                "nonEvolution": true,
+                "race": "アウトレイジ"
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }
