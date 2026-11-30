@@ -358982,18 +358982,220 @@
       ],
       "supportBatch": "phase-2217",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp19-s01",
+      "name": "絶十 ＜九極.Star＞",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7500,
+      "race": "メタリカ/エンジェル・コマンド/レクスターズ",
+      "text": "{GS} G・ストライク\nスター進化：レクスターズまたは光のクリーチャー１体の上に置く。\n侵略：光のコスト４以上のレクスターズ（自分の光のコスト４以上のレクスターズが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\n相手は手札以外からカードを出せない。\n相手は手札以外から呪文を唱えられない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s01",
+      "limit": 4,
+      "gStrike": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "invasion": {
+        "colors": [
+          "光"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "categories": [
+          "レクスターズ"
+        ],
+        "min": 4
+      },
+      "breaker": 2,
+      "g2218OpponentHandOnly": true,
+      "supportBatch": "phase-2218",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy14-055",
+      "name": "ジ・エンド・オブ・エックス",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー\n自分の封印をひとつ、墓地に置く。\n相手のクリーチャーを１体選び、相手はそれに封印をひとつ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く。コマンドがバトルゾーンに出た時、その持ち主はそのコマンドと同じ文明を持つ自身のカードから封印をひとつ、墓地に置く。クリーチャーが封印されている間、両プレイヤーはそのクリーチャーを無視する）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy14-055",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "OwnSealGrave1156",
+          "n": 1
+        },
+        {
+          "op": "Target",
+          "seal": true,
+          "g2199SealCount": 1
+        }
+      ],
+      "supportBatch": "phase-2218",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr07-007",
+      "name": "王牙秘伝ゴールデン・ビクトリー",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 9,
+      "power": 0,
+      "race": "",
+      "text": "アタック・チャンス-《黄金龍鬼丸「王牙」》(自分の《黄金龍鬼丸「王牙」》が攻撃する時、この呪文をコストを支払わずに唱えてもよい)\n自分の山札の上から３枚をすべてのプレイヤーに見せる。その中から好きな枚数の進化ではないハンターとエイリアンをバトルゾーンに出してもよい。このターン、そのクリーチャーはすべて「スピードアタッカー」を得る。その後、それ以外のカードを好きな順序で自分の山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-007",
+      "limit": 4,
+      "g417Chance": {
+        "g201ExactName": "黄金龍鬼丸「王牙」"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 3,
+          "public": true,
+          "g1660PublicReveal": true,
+          "limit": "all",
+          "rest": "bottom",
+          "grant": {
+            "speedAttacker": true
+          },
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "raceAny": [
+              "ハンター",
+              "エイリアン"
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2218",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp19-009",
+      "name": "メテヲシャワァ ＜バジュラ.Star＞",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 12000,
+      "race": "フェニックス/アーマード・ドラゴン/レクスターズ",
+      "text": "スター進化：レクスターズ、水のクリーチャー、または火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nT・ブレイカー\nこのクリーチャーが出た時、カードを３枚引く。\nこのクリーチャーが攻撃する時、相手のクリーチャーをコストの合計が自分の手札の枚数以下になるよう２体まで選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-009",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 3
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Meteo2218"
+        }
+      ],
+      "supportBatch": "phase-2218",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr07-v01",
+      "name": "黄金龍 鬼丸「王牙」",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 11,
+      "power": 13000,
+      "race": "レッド・コマンド・ドラゴン/ゼニス/ハンター",
+      "text": "このクリーチャーを召喚してバトルゾーンに出した時、無色ではない相手の、このクリーチャーよりパワーが小さいクリーチャーをすべて破壊する。\nスピードアタッカー(このクリーチャーは召喚酔いしない)\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nバトルゾーンにある自分のハンターとエイリアンはすべて「エターナル・Ω」を得る。(「エターナル・Ω」を得たクリーチャーがバトルゾーンを離れる時、かわりに手札に戻す)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-v01",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 3,
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ouga2218"
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "ハンター",
+              "エイリアン"
+            ]
+          },
+          "grants": {
+            "g34Omega": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2218",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2217,
-    "checkedAt": "2026-11-30T20:55:49.044Z",
-    "baseCount": 10861,
-    "newEffectCards": 3,
+    "phase": 2218,
+    "checkedAt": "2026-11-30T21:05:12.815Z",
+    "baseCount": 10864,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10864,
+    "totalCount": 10869,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42019/"
+      "https://dm.takaratomy.co.jp/rule/qa/40233/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36699/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -395008,6 +395210,21 @@
         "totalCount": 10861,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2217,
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "baseCount": 10861,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10864,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42019/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -19,7 +19,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.741';
+export const ENGINE_VERSION='0.602.742';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -729,6 +729,7 @@ export function canCastSpell(s,p,c,origin=null,originOwner=p,pendingBreak=null){
  if(c.forbiddenCore||c.ritual||c.startCard)return false;
  if(['creature','spell'].includes(c.type)&&s.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g2018SmallCastLock&&costValue(c)<=s.players[1-p].hand.length))return false;
  if(c.type==='spell'&&!canMoveZone(s,originOwner,origin)||origin&&!extra.originAllowed(s,p,origin))return false;
+ if(c.type==='spell'&&origin!==null&&origin!=='hand'&&opponentHandOnly2218(s,p))return false;
  // Recheck the visible shield when actually casting a declared trigger (QA44311).
  if(crestPermission1348(s,p,c))return true;
  if(labyrinthSpellBlocked1297(s,p,c,pendingBreak))return false;
@@ -1484,12 +1485,15 @@ function moveSealsToGrave1156(s,p,uids){
  const watchers=extra.six.sealDrawWatchers1156(s,p);
  for(const uid of uids)moveSeal(s,p,uid,'grave',null,watchers);
 }
-function handOnly1275(s){
- return s.players.some(p=>p.battle.some(x=>!x.sealed&&!x.faceDown&&card(x).g1275HandOnly&&
+function opponentHandOnly2218(s,p){
+ return Number.isInteger(p)&&s.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&card(x).g2218OpponentHandOnly&&isCreature(s,x)&&!abilitiesIgnored(s,x));
+}
+function handOnly1275(s,p=null){
+ return opponentHandOnly2218(s,p)||s.players.some(p=>p.battle.some(x=>!x.sealed&&!x.faceDown&&card(x).g1275HandOnly&&
   isCreature(s,x)&&!abilitiesIgnored(s,x)));
 }
 function seal(s,p,uids,n=1,{replacement=false}={}){
- if(!replacement&&handOnly1275(s))return;
+ if(!replacement&&handOnly1275(s,p))return;
  const own=s.players[p];
  for(const uid of uids){
   const x=own.battle.find(x=>x.uid===uid&&!x.sealed);
@@ -1989,7 +1993,7 @@ function rememberBattleInformation(s,owner,host,leaving){
  const departs=ref=>leaving.some(card=>card.uid===ref.uid&&(card.incarnation||0)===(ref.incarnation||0));
  const tasks=all.filter(task=>{
   const readsDepartingPower=def=>{
-   if(def.op==='TargetBelowSource692'||def.op==='g34_TargetBelowSource692')
+   if(['TargetBelowSource692','g34_TargetBelowSource692','Ouga2218','g34_Ouga2218'].includes(def.op))
     return def.g828CompareAttacker?task.g399Attacker&&departs(task.g399Attacker):task.p===owner&&departs(task);
    return def.defs?.some(readsDepartingPower)||def.elseDefs?.some(readsDepartingPower);
   };
@@ -2020,7 +2024,7 @@ function rememberBattleInformation(s,owner,host,leaving){
    task.defs?.some(def=>['SearchSharedRaceEvolution1184','Virginia1979'].includes(def.op))))task.g1184LastRaces=latestRaces();
  }
  const powerEntries=pending.filter(e=>e.effect==='entry'&&e.player===owner&&departs(e)&&
-  card(e.source).g34Tasks?.some(def=>def.op==='TargetBelowSource692'));
+  card(e.source).g34Tasks?.some(def=>['TargetBelowSource692','Ouga2218'].includes(def.op)));
  const readsLayerCount=def=>def.op==='DrawThenDestroy1126'||def.op==='g34_DrawThenDestroy1126'||
   def.filter?.g650SourceCards||def.defs?.some(readsLayerCount)||def.elseDefs?.some(readsLayerCount);
  for(const task of all){
@@ -2463,7 +2467,7 @@ export function canEnterCreature(s,p,c=null,{origin='hand',execution=true,commit
  if(execution&&c?.type==='creature'&&c.g1068NeedsNoncreatureUse&&!extra.six.ownCondition(s,p,{g448NoncreatureUses:1}))return false;
  if(execution&&(!c||c.type==='creature')&&summonLocked1019(s,p))return false;
  if(execution&&(!c||c.type==='creature')&&s.active===1-p&&s.players[1-p].battle.some(x=>effectiveCard(x,s).g277OwnTurnSummonLock))return false;
- if(origin!=='hand'&&c?.type!=='spell'&&(handOnly1275(s)||
+ if(origin!=='hand'&&c?.type!=='spell'&&(handOnly1275(s,p)||
   s.players[1-p].battle.some(x=>!x.sealed&&effectiveCard(x,s).g607HandOnly)))return false;
  if((!c||wouldEnterCreature(s,p,c))&&s.players.some(own=>own.battle.some(x=>
   !x.sealed&&!x.faceDown&&isCreature(s,x)&&!abilitiesIgnored(s,x)&&
@@ -2634,7 +2638,7 @@ function raceMillChoices2102(s,row){
   ...(self&&deckTopIndex(s,row.player)>=0?[{source:x.cardId,races:[self]}]:[])];
 }
 function graveMillAvailable1351(s,p){
- if(handOnly1275(s)||deckTopIndex(s,p)<0)return 0;
+ if(handOnly1275(s,p)||deckTopIndex(s,p)<0)return 0;
  const own=s.players[p],held=new Set(Object.entries(own).filter(([k,v])=>Array.isArray(v)&&(/Protected$|Reveals$/.test(k))).flatMap(([,v])=>v));
  return own.deck.filter(x=>!held.has(x.uid)).length;
 }
@@ -2742,7 +2746,7 @@ function leaveOptions(s,row){
  const reservedSeals=batch.rows.filter(r=>r.player===row.player&&r.plan?.kind==='dokindam1276').length;
  const dokindam=!row.replacement&&!row.cardOnly&&!row.godPart&&isCreature(s,host)&&
   own.battle.find(x=>!x.sealed&&!x.faceDown&&card(x).g1276DokindamArea&&effectiveCard(x,s).g1276DokindamArea);
- const dokindamSeal=dokindam&&!handOnly1275(s)&&deckTopIndex(s,row.player)>=0&&own.deck.length>reservedSeals?dokindam.cardId:null;
+ const dokindamSeal=dokindam&&!handOnly1275(s,row.player)&&deckTopIndex(s,row.player)>=0&&own.deck.length>reservedSeals?dokindam.cardId:null;
  const driverMana=!zoneLocked&&!row.replacement&&!row.godPart&&(!row.cardOnly||!host.under?.length)&&
   isCreature(s,host)?own.battle.flatMap(source=>{
    if(source.sealed||source.faceDown||!card(source).g1280LeaveToMana||!effectiveCard(source,s).g1280LeaveToMana)return [];

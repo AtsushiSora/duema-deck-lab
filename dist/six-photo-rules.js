@@ -8827,6 +8827,15 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'Sweep',filter:{creature:true},to:'deck',toOwnerDeck:true,g731Shuffling:true,g1614DeferShuffle:true},{op:'TrumpShuffle2216',owners},...(t.g2217Gyu?[{op:'GyujinWin2217',refs}]:[])]);
   break;
  }
+ case'g34_Meteo2218':
+  start(s,t,[{op:'Select',owner:'opponent',origin:'battle',to:'grave',n:2,optional:true,g173Targets:true,g193Select:true,g550CostBudget:own.hand.length,filter:{creature:true}}]);
+  break;
+ case'g34_Ouga2218':{
+  const host=sourceHost474(s,t),value=host?api.power(host.x,false,s):t.g692LastPower;
+  if(value===undefined)break;
+  start(s,t,[{op:'Sweep',to:'grave',filter:{creature:true,belowPower:value===Infinity?'∞':value,g199Power:true,any:['光','水','闇','火','自然'].map(color=>({color}))}}]);
+  break;
+ }
  case'g34_GyujinWin2217':{
   const n=t.refs.filter(ref=>s.players.some(own=>own.deck.some(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial))).length;
   if(n>=6)api.finish(s,t.p,card(t.source).name+'：相手がクリーチャー6体以上を山札に加えて勝利');
