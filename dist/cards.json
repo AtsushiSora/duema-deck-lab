@@ -357588,20 +357588,164 @@
       ],
       "supportBatch": "phase-2206",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex13-005",
+      "name": "暴筋の父豹",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "ビーストフォーク/暴拳王国",
+      "text": "マッハファイター（このクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。そうしたら、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はそれをバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex13-005",
+      "limit": 4,
+      "machFighter": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true,
+          "g2207Panther": true
+        }
+      ],
+      "supportBatch": "phase-2207",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd06-015",
+      "name": "創世と終焉のゼニスパーク",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nカードを１枚引く。その後、自分の手札を１枚相手に見せる。そのカードのコスト以下の相手のクリーチャーをすべてタップする。見せたカードがゼニス・クリーチャーなら、タップしたクリーチャーは次の相手のターンのはじめにアンタップしない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd06-015",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "HandReveal462",
+          "max": 1,
+          "g2207Zenith": true
+        }
+      ],
+      "supportBatch": "phase-2207",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp18-010",
+      "name": "聖魔王秘伝ロストパラダイスワルツ",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "アタック・チャンス：光と闇と火を持つディスペクター（自分の光と闇と火のすべてを持つディスペクターが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\n次の自分のターンのはじめまで、自分の手札に加える、コスト８以下のシールドカードすべてに、「S・トリガー」を与える。\n自分のシールドを１つブレイクする。その後、相手のシールドを１つブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp18-010",
+      "limit": 4,
+      "g417Chance": {
+        "creature": true,
+        "race": "ディスペクター",
+        "colorsAll": [
+          "光",
+          "闇",
+          "火"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "AllShieldsTrigger2008",
+          "max": 8
+        },
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1
+        },
+        {
+          "op": "Break497",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2207",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp03-005",
+      "name": "万年の甲 ガメッシュ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "ムートピア",
+      "text": "自分のターン中にこのクリーチャーがタップした時、ターンの残りをとばす。（次のプレイヤーのターンをすぐに始める）\nこのクリーチャーは、アンタップした時、相手のシールドを２つブレイクする。\nこのクリーチャーが攻撃された時、そのターン、これのパワーを+10000する。\n相手が呪文の効果によってバトルゾーンにあるクリーチャーを選ぶ時、このクリーチャーは選べない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp03-005",
+      "limit": 4,
+      "spellUntargetable": true,
+      "g188Tapped": [
+        {
+          "op": "Custom",
+          "name": "endTurn",
+          "ownTurnOnly": true
+        }
+      ],
+      "g299Untapped": [
+        {
+          "op": "Break497",
+          "n": 2
+        }
+      ],
+      "g447Attacked": [
+        {
+          "op": "SelfBoost313",
+          "power": 10000
+        }
+      ],
+      "supportBatch": "phase-2207",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2206,
-    "checkedAt": "2026-11-30T18:10:24.414Z",
-    "baseCount": 10822,
-    "newEffectCards": 3,
+    "phase": 2207,
+    "checkedAt": "2026-11-30T18:14:32.397Z",
+    "baseCount": 10825,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10825,
+    "totalCount": 10829,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36966/",
-      "https://dm.takaratomy.co.jp/rule/qa/45554/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36948/"
+      "https://dm.takaratomy.co.jp/rule/qa/34318/",
+      "https://dm.takaratomy.co.jp/rule/qa/31770/",
+      "https://dm.takaratomy.co.jp/rule/qa/41275/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -393444,6 +393588,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37128/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2206,
+        "checkedAt": "2026-11-30T18:10:24.414Z",
+        "baseCount": 10822,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10825,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36966/",
+          "https://dm.takaratomy.co.jp/rule/qa/45554/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36948/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -113002,5 +113002,195 @@
         }
       ]
     }
+  },
+  "dmex13-005": {
+    "phase": 2207,
+    "faces": [
+      {
+        "name": "暴筋の父豹",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マッハファイター（このクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。そうしたら、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はそれをバトルゾーンに出す。",
+        "race": "ビーストフォーク/暴拳王国",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true,
+          "g2207Panther": true
+        }
+      ]
+    }
+  },
+  "dmbd06-015": {
+    "phase": 2207,
+    "faces": [
+      {
+        "name": "創世と終焉のゼニスパーク",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nカードを１枚引く。その後、自分の手札を１枚相手に見せる。そのカードのコスト以下の相手のクリーチャーをすべてタップする。見せたカードがゼニス・クリーチャーなら、タップしたクリーチャーは次の相手のターンのはじめにアンタップしない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "HandReveal462",
+          "max": 1,
+          "g2207Zenith": true
+        }
+      ]
+    }
+  },
+  "dm23ex3-T04": {
+    "phase": 2207,
+    "faces": [
+      {
+        "name": "創世と終焉のゼニスパーク",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nカードを１枚引く。その後、自分の手札を１枚表向きにする。そのカードのコスト以下の相手のクリーチャーをすべてタップする。見せたカードがゼニス・クリーチャーなら、タップしたクリーチャーは次の相手のターンのはじめにアンタップしない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "HandReveal462",
+          "max": 1,
+          "g2207Zenith": true
+        }
+      ]
+    }
+  },
+  "dmrp18-010": {
+    "phase": 2207,
+    "faces": [
+      {
+        "name": "聖魔王秘伝ロストパラダイスワルツ",
+        "typeText": "呪文",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "アタック・チャンス：光と闇と火を持つディスペクター（自分の光と闇と火のすべてを持つディスペクターが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\n次の自分のターンのはじめまで、自分の手札に加える、コスト８以下のシールドカードすべてに、「S・トリガー」を与える。\n自分のシールドを１つブレイクする。その後、相手のシールドを１つブレイクする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g417Chance": {
+        "creature": true,
+        "race": "ディスペクター",
+        "colorsAll": [
+          "光",
+          "闇",
+          "火"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "AllShieldsTrigger2008",
+          "max": 8
+        },
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1
+        },
+        {
+          "op": "Break497",
+          "n": 1
+        }
+      ]
+    }
+  },
+  "dmrp03-005": {
+    "phase": 2207,
+    "faces": [
+      {
+        "name": "万年の甲 ガメッシュ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のターン中にこのクリーチャーがタップした時、ターンの残りをとばす。（次のプレイヤーのターンをすぐに始める）\nこのクリーチャーは、アンタップした時、相手のシールドを２つブレイクする。\nこのクリーチャーが攻撃された時、そのターン、これのパワーを+10000する。\n相手が呪文の効果によってバトルゾーンにあるクリーチャーを選ぶ時、このクリーチャーは選べない。",
+        "race": "ムートピア",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "spellUntargetable": true,
+      "g188Tapped": [
+        {
+          "op": "Custom",
+          "name": "endTurn",
+          "ownTurnOnly": true
+        }
+      ],
+      "g299Untapped": [
+        {
+          "op": "Break497",
+          "n": 2
+        }
+      ],
+      "g447Attacked": [
+        {
+          "op": "SelfBoost313",
+          "power": 10000
+        }
+      ]
+    }
   }
 }
