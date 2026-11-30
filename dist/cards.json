@@ -359419,19 +359419,167 @@
       "g2220Salix": true,
       "supportBatch": "phase-2220",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx16-008",
+      "name": "聖霊龍王 バラディオス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12000,
+      "race": "エンジェル・コマンド・ドラゴン",
+      "text": "進化ー自分の光のコマンド１体の上に置く。\nブロッカー ブロッカー\nこのクリーチャーをバトルゾーンに出した時、または自分のシールドの最後の１枚がブレイクされた時、バトルゾーンにある相手のクリーチャーをすべてタップする。次の相手のターンのはじめに、そのクリーチャーはアンタップされない。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx16-008",
+      "limit": 4,
+      "evolution": {
+        "all": [
+          {
+            "civilization": "光"
+          },
+          {
+            "category": "コマンド"
+          }
+        ]
+      },
+      "blocker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ],
+      "g2221LastShield": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ],
+      "supportBatch": "phase-2221",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr05-010",
+      "name": "即効！ホット・スプリングス",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "サイバー・コマンド/フレイム・コマンド/エイリアン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、カードを１枚引いてもよい。\nスピードアタッカー(このクリーチャーは召喚酔いしない)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\n自分のターンのはじめに、バトルゾーンにある他のクリーチャーを１体選ぶ。そのクリーチャーとこのクリーチャーを持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-010",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "HotSprings2221"
+        }
+      ],
+      "supportBatch": "phase-2221",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm32-019",
+      "name": "サイバーX・ザナドゥ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "サイバー・コマンド",
+      "text": "このクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手の進化ではないクリーチャーを１体選び、持ち主の山札の一番下に戻す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nこのクリーチャーがバトルゾーンを離れた時、相手は自分自身の山札の一番下のカードを表向きにする。それが進化ではないクリーチャーであれば、相手はそれをバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-019",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "deck",
+          "toOwnerDeck": true,
+          "filter": {
+            "nonEvolution": true
+          }
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Xanadu2221"
+        }
+      ],
+      "supportBatch": "phase-2221",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm28-034",
+      "name": "大宇宙シンラ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 15000,
+      "race": "ジャイアント",
+      "text": "進化-自分のジャイアント１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のクリーチャーを１体選び、それ以外の自分のクリーチャーをすべてマナゾーンに置く。その後、相手はバトルゾーンにある自分自身のクリーチャーを１体選び、それ以外の自分自身のクリーチャーをすべて持ち主のマナゾーンに置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-034",
+      "limit": 4,
+      "evolution": {
+        "race": "ジャイアント"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "KeepOne604",
+          "owner": "self",
+          "zone": "battle",
+          "to": "mana"
+        },
+        {
+          "op": "KeepOne604",
+          "zone": "battle",
+          "to": "mana",
+          "toOwnerMana": true
+        }
+      ],
+      "supportBatch": "phase-2221",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2220,
-    "checkedAt": "2026-11-30T21:27:57.413Z",
-    "baseCount": 10872,
-    "newEffectCards": 3,
+    "phase": 2221,
+    "checkedAt": "2026-11-30T21:35:36.005Z",
+    "baseCount": 10875,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10875,
+    "totalCount": 10879,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42483/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36934/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36589/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -395491,6 +395639,22 @@
         "totalCount": 10872,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2220,
+        "checkedAt": "2026-11-30T21:27:57.413Z",
+        "baseCount": 10872,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10875,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42483/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36934/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

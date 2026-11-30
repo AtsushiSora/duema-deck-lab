@@ -116426,5 +116426,252 @@
       ],
       "g2220Salix": true
     }
+  },
+  "dmx16-008": {
+    "phase": 2221,
+    "faces": [
+      {
+        "name": "聖霊龍王 バラディオス",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "進化ー自分の光のコマンド１体の上に置く。\nブロッカー ブロッカー\nこのクリーチャーをバトルゾーンに出した時、または自分のシールドの最後の１枚がブレイクされた時、バトルゾーンにある相手のクリーチャーをすべてタップする。次の相手のターンのはじめに、そのクリーチャーはアンタップされない。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+        "race": "エンジェル・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "all": [
+          {
+            "civilization": "光"
+          },
+          {
+            "category": "コマンド"
+          }
+        ]
+      },
+      "blocker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ],
+      "g2221LastShield": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ]
+    }
+  },
+  "dmx26-v01": {
+    "phase": 2221,
+    "faces": [
+      {
+        "name": "聖霊龍王 バラディオス",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "進化：自分の光のコマンド１体の上に置く。\nブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、または自分のシールドの最後の１枚がブレイクされた時、バトルゾーンにある相手のクリーチャーをすべてタップする。次の相手のターンのはじめに、そのクリーチャーはアンタップされない。",
+        "race": "エンジェル・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "all": [
+          {
+            "civilization": "光"
+          },
+          {
+            "category": "コマンド"
+          }
+        ]
+      },
+      "blocker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ],
+      "g2221LastShield": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ]
+    }
+  },
+  "dmr05-010": {
+    "phase": 2221,
+    "faces": [
+      {
+        "name": "即効！ホット・スプリングス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、カードを１枚引いてもよい。\nスピードアタッカー(このクリーチャーは召喚酔いしない)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\n自分のターンのはじめに、バトルゾーンにある他のクリーチャーを１体選ぶ。そのクリーチャーとこのクリーチャーを持ち主の手札に戻す。",
+        "race": "サイバー・コマンド/フレイム・コマンド/エイリアン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "HotSprings2221"
+        }
+      ]
+    }
+  },
+  "dm32-019": {
+    "phase": 2221,
+    "faces": [
+      {
+        "name": "サイバーX・ザナドゥ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手の進化ではないクリーチャーを１体選び、持ち主の山札の一番下に戻す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nこのクリーチャーがバトルゾーンを離れた時、相手は自分自身の山札の一番下のカードを表向きにする。それが進化ではないクリーチャーであれば、相手はそれをバトルゾーンに出してもよい。",
+        "race": "サイバー・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "deck",
+          "toOwnerDeck": true,
+          "filter": {
+            "nonEvolution": true
+          }
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Xanadu2221"
+        }
+      ]
+    }
+  },
+  "dm28-034": {
+    "phase": 2221,
+    "faces": [
+      {
+        "name": "大宇宙シンラ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "進化-自分のジャイアント１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のクリーチャーを１体選び、それ以外の自分のクリーチャーをすべてマナゾーンに置く。その後、相手はバトルゾーンにある自分自身のクリーチャーを１体選び、それ以外の自分自身のクリーチャーをすべて持ち主のマナゾーンに置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+        "race": "ジャイアント",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "ジャイアント"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "KeepOne604",
+          "owner": "self",
+          "zone": "battle",
+          "to": "mana"
+        },
+        {
+          "op": "KeepOne604",
+          "zone": "battle",
+          "to": "mana",
+          "toOwnerMana": true
+        }
+      ]
+    }
+  },
+  "dm28-034HC": {
+    "phase": 2221,
+    "faces": [
+      {
+        "name": "大宇宙シンラ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "進化-自分のジャイアント１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のクリーチャーを１体選び、それ以外の自分のクリーチャーをすべてマナゾーンに置く。その後、相手はバトルゾーンにある自分自身のクリーチャーを１体選び、それ以外の自分自身のクリーチャーをすべて持ち主のマナゾーンに置く。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+        "race": "ジャイアント",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "ジャイアント"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "KeepOne604",
+          "owner": "self",
+          "zone": "battle",
+          "to": "mana"
+        },
+        {
+          "op": "KeepOne604",
+          "zone": "battle",
+          "to": "mana",
+          "toOwnerMana": true
+        }
+      ]
+    }
   }
 }

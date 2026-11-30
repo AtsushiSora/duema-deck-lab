@@ -8839,6 +8839,14 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'Sweep',filter:{creature:true},to:'deck',toOwnerDeck:true,g731Shuffling:true,g1614DeferShuffle:true},{op:'TrumpShuffle2216',owners},...(t.g2217Gyu?[{op:'GyujinWin2217',refs}]:[])]);
   break;
  }
+ case'g34_Xanadu2221':
+  put(s,{...t,op:'g34_LookDeploy530',p:1-t.p,controller:t.controller??t.p,n:1,limit:1,public:true,g1660PublicReveal:true,g1826PublicReveal:true,fromBottom:true,rest:'bottom',filter:{creature:true,nonEvolution:true}});break;
+ case'g34_HotSprings2221':{
+  const host=sourceHost474(s,t),rows=[...creatures(s,t.p),...creatures(s,1-t.p)].filter(y=>!y.sealed&&y!==host?.x);
+  const options=targetOptions(s,t.p,rows);
+  if(!options.length){if(host)move(s,[{player:host.p,uid:host.x.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p}]);break;}
+  choice(s,t,'このクリーチャーと一緒に手札に戻す、他のクリーチャーを選ぶ',options.map(o=>{const p=s.players.findIndex(own=>own.battle.some(x=>x.uid===o.value)),x=s.players[p].battle.find(x=>x.uid===o.value);return{...o,value:{p,uid:x.uid,incarnation:x.incarnation||0}};}));break;
+ }
  case'g34_ZaessaPay2220':{
   const n=zaessaDiscount2220(s,t.p,t.c),options=[];
   for(let reduction=0;reduction<=n;reduction++){
@@ -10395,7 +10403,7 @@ export function createSixPhotoRules(api){
   if(hand){
    if(rest.length)api.discardSelected(s,t.p,rest.map(y=>y.uid),t.source,t.controller);
    if(t.g1879EndDraw)scheduleUntap562(s,{...t,creatureSource:true},[{op:'Draw',n:t.g1879EndDraw}]);
-  }else if(rest.length)move(s,rest.map(y=>({player:t.p,uid:y.uid,to,destroy:to==='grave',controller:t.controller})));
+  }else if(rest.length)move(s,rest.map(y=>({player:t.p,uid:y.uid,to,destroy:to==='grave',controller:t.controller,...(t.toOwnerMana?{toOwnerMana:true}:{})})));
   break;
  }
  case'g34_GraveDeckEnd837':{
@@ -10609,6 +10617,12 @@ export function createSixPhotoRules(api){
  }break;
  case'g34_ShieldPlusCost1804':{const n=v==='∞'?own.deck.length:Number(v);if(n>0)put(s,{...t,op:'g71_Plus',n:Math.min(n,own.deck.length),g1804ExactPlus:true});break;}
  case'g34_FaceUpGrave1805':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'g34_HotSprings2221':{
+  const x=s.players[v.p]?.battle.find(x=>x.uid===v.uid&&(x.incarnation||0)===v.incarnation),host=sourceHost474(s,t),rows=[];
+  if(x)rows.push({player:v.p,uid:x.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p});
+  if(host&&!rows.some(r=>r.player===host.p&&r.uid===host.x.uid))rows.push({player:host.p,uid:host.x.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p});
+  if(rows.length)move(s,rows);break;
+ }
  case'g34_ZaessaPay2220':{
   const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old===null?{}:{cost:old}),g2220Handled:true,g2220Reduction:v};api.cast(s,t.p,...args);break;
  }
@@ -14382,6 +14396,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  ownShieldBroken1012(s,p,count,context=null){
   for(const x of creatures(s,p)){
    const c=!x.sealed&&effective(x,s);
+   if(count&&!s.players[p].shields.length&&c.g2221LastShield)queue(s,p,x,c.g2221LastShield);
    if(c.g1945BrokenEndDeath&&context?.player===1-p&&(context.g756Breaker?.length||context.g913DepartedBreaker))queue(s,p,x,[{op:'Schedule537',when:'turnEnd',defs:[{op:'SelfDestroy'}]}]);
    const defs=c&&(c.g1703OwnShieldBreak||(x.tapped&&c.g1012OwnShieldBreakTapped));
    if(defs&&(!c.g2183OpponentBreakOnly||s.active!==p))for(let i=0;i<count;i++)queue(s,p,x,defs);

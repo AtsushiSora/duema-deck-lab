@@ -1,0 +1,183 @@
+{
+  "phase": 2221,
+  "checkedAt": "2026-11-30T21:40:12.868Z",
+  "baseline": "4379c60f6111efaa9943c0dadb389659a290caa9",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10875,
+  "currentNames": 10879,
+  "remainingNames": 476,
+  "added": [
+    {
+      "id": "dmx16-008",
+      "name": "聖霊龍王 バラディオス"
+    },
+    {
+      "id": "dmr05-010",
+      "name": "即効！ホット・スプリングス"
+    },
+    {
+      "id": "dm32-019",
+      "name": "サイバーX・ザナドゥ"
+    },
+    {
+      "id": "dm28-034",
+      "name": "大宇宙シンラ"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2221,
+    "baseline": "4379c60f6111efaa9943c0dadb389659a290caa9",
+    "originalDefinitionsUnchanged": 10875,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10879,
+    "uniqueIds": 10879,
+    "added": 4,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10875,
+    "existingImageReferenceRowsUnchanged": 14267,
+    "officialPrintsReviewed": 6,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2221": {
+      "name": "official-2221",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2221.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.676,
+      "log": "tmp/duema-target-10000/official-2221.log",
+      "passed": 0,
+      "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+    },
+    "focused-2221-all": {
+      "name": "focused-2221-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2221-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.01,
+      "log": "tmp/duema-target-10000/focused-2221-all.log",
+      "passed": 43,
+      "logSha256": "620979bc7dab5daa29a18299bc9d0ef30e832c95874cc3f5610082e67352cdd7"
+    },
+    "related-2221": {
+      "name": "related-2221",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(Onion Ring keeps a creature on each side in order and moves each remaining group to mana|Onion Ring can send itself to mana and completes when the opponent has no creature|Miradante taps all opposing creatures and freezes them for just their next start|Shin never selects cards reserved by another pending library effect and releases its own reservations|Shin continues the saved inspected selection after its source leaves and ability suppression enters)$|^(Revolution 2 checks the appropriate shield count on a simultaneous break |Pearlda hand recovery uses the same timing and does not count as a break |Shin can put a NEO Cyber Lord and choose whether it evolves |Shin respects looking restrictions and deck deployment bans )",
+        "tests/standard1051-effects.test.mjs",
+        "tests/standard1019-effects.test.mjs",
+        "tests/standard530-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.794,
+      "log": "tmp/duema-target-10000/related-2221.log",
+      "passed": 16,
+      "logSha256": "d4322d46622659e15652c292f070cf0a9c6637bcdceb094e3cc717e0da624bdd"
+    },
+    "check-2221": {
+      "name": "check-2221",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.71,
+      "log": "tmp/duema-target-10000/check-2221.log",
+      "passed": 0,
+      "logSha256": "52a8fdc625be76f20eb9c2938634808d8db8f6fdd13bbb3b937e8a8431b882de"
+    },
+    "audit-2221": {
+      "name": "audit-2221",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.618,
+      "log": "tmp/duema-target-10000/audit-2221.log",
+      "passed": 0,
+      "logSha256": "b28a08e7038c36974c167dc692f98b224607160888210c65d610abd502217d76"
+    },
+    "invariants-2221": {
+      "name": "invariants-2221",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2221"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.284,
+      "log": "tmp/duema-target-10000/invariants-2221.log",
+      "passed": 0,
+      "logSha256": "ee4eeeb7a333bc45e09767351d6e72afdb81891681c9b6f2ed53b9a7a2a9b3ca"
+    }
+  },
+  "totalTestsPassed": 59,
+  "manifest": "tools/support-phase-2221.json",
+  "supported": 10879,
+  "pending": 970,
+  "engineVersion": "0.602.745",
+  "held": [],
+  "nextCandidates": [
+    "Hyper Energy Skel Hunter",
+    "Hasame",
+    "Remaining native full-effect candidates"
+  ],
+  "verificationScope": "Both seats, full payment and evolution. Baradios entry and actual last-shield break including simultaneous stacked shields, spell/self breaks, ordinary shield departure and prevented break exclusions, next owner start untap freeze, suppressed source. Hot Springs own start chooses another selectable creature either side, simultaneous owner hand routes and literal QA36589 no other creature still returns self; delayed source departure and replacement. Xanadu mandatory nonEvo enemy bottom then leave enemy may deploy its own revealed bottom, all-or-decline, Twin and NEO handling, deck replacement, empty deck, own chooser and AES. Shinra native staged keep-one self then opponent, Giant evolution, source can leave itself before stage two, physical evolution stacks and real owners versus own-mana wording, ignored source and mana placement locks.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2221-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2221-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.961,
+      "log": "tmp/duema-target-10000/focused-2221-all-previous-1796074744588775000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2221-all.log",
+      "reason": "Corrected one shield-burn test fixture to use actual supported Bolmeteus Sapphire dmc27-004 and verified its complete shield burn does not count as a break. All 43 focused tests then passed; other new cases passed initially."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}
