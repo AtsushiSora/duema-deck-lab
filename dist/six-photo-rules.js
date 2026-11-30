@@ -3004,6 +3004,11 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_Pangea2185':{
+  const summoned=own.battle.find(y=>y.uid===t.subject.uid&&(y.incarnation||0)===t.subject.incarnation);
+  const names=summoned?battleNames676(s,summoned):t.names;
+  start(s,t,[{op:'LookDeploy530',g201Search:true,g841DeckPeek:true,n:own.deck.length,rest:'shuffle',filter:{any:names.map(g201ExactName=>({g201ExactName}))}}]);break;
+ }
  case'g34_Anastasis2183':{
   const ids=look(s,{...t,n:5,public:true,g1660PublicReveal:true});
   beginElementEntryBatch(s,'g34DeployBatch');put(s,{...t,op:'g34_AnastasisSummon2183',ids});break;
@@ -11408,7 +11413,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_RekkoShield2035':{const x=rekkoSource2035(s,t);if(v!==null&&x&&rekkoShields2035(s,t.p,x,t.origin).some(root=>root.uid===v)){put(s,{...t,op:'g34_RekkoPay2035'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;}
  case'g34_PuupanShield2031':if(puupanShields2031(s,t.p).some(root=>root.uid===v)){put(s,{...t,op:'g34_PuupanPay2031'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;
- case'g34_CottonName2029':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[{op:'CottonReveal2029',g2029Name:v}]);break;
+ case'g34_CottonName2029':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[t.g2185Queen?{op:'RevealTop514',n:1,public:true,g1660PublicReveal:true,filter:{g201ExactName:v},to:'hand',elseTo:'mana'}:{op:'CottonReveal2029',g2029Name:v}]);break;
  case'g34_Lagoon2028':start(s,t,[{op:'LagoonMove2028',g2028Player:v}]);break;
  case'g34_MiracklePick2027':if(v===null)put(s,{...t,done:true});else if(!t.selected.includes(v)&&t.ids.includes(v))put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_MirackleHand2027':if(t.selected.includes(v))finishMirackle2027(s,t,v,t.selected.find(uid=>uid!==v));break;
@@ -11884,6 +11889,12 @@ export function createSixPhotoRules(api){
     filter:{race:'ゴッド',belowCost:limit===Infinity?'∞':limit},g1316AmbitionRevive:true,after:t.elseDefs,
     title:'選んだクリーチャーよりコストが小さいゴッドを墓地から1つまで選ぶ'}]);
    break;
+  }
+  if(t.g2185Funky){
+   const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;
+   const owner=y.cardOwner??v.p,limit=cost(effective(y,s));
+   put(s,task('g34_Draw',owner,t.source,{n:1,controller:t.p}),task('g34_Select',owner,t.source,{origin:'hand',n:1,deploy:true,optional:true,filter:{creature:true,max:limit===Infinity?'∞':limit},controller:t.p}));
+   move(s,[{player:v.p,uid:y.uid,to:'deck',toOwnerDeck:true,destroy:false,controller:t.p}]);break;
   }
   if(t.g2049LifeGate){
    const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;
@@ -13164,7 +13175,8 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(watch.g1268FirstEight&&(cost(c)<8||s.g463Summons?.[p]?.turn===s.turn&&s.g463Summons[p].costEightOrMore))continue;
    // A NEO summon counts only when it was declared with an evolution base.
    if(watch.g816Evolution&&!api.isEvolution(x)&&!((c.neoEvolution||c.g48HandEvolution)&&c.g27BaseUid))continue;
-   queue(s,controller,source,watch.defs);
+   if(watch.g2185NonEvolution&&(api.isEvolution(x)||((c.neoEvolution||c.g48HandEvolution)&&c.g27BaseUid)))continue;
+   queue(s,controller,source,watch.defs.map(d=>d.op==='Pangea2185'?{...d,subject:{uid:x.uid,incarnation:(x.incarnation||0)+1},names:[creatureFaceName(c),...(c.additionalNames||[])]}:d));
   }
   if(colors(c).length>1)for(const y of s.players[p].grave)
    if(!y.faceDown&&card(y).g922GraveMultiSummon)send(s,p,y,'GraveReturn754',{serial:y.zoneSerial||0});

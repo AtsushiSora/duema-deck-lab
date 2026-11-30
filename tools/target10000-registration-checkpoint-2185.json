@@ -1,0 +1,210 @@
+{
+  "phase": 2185,
+  "checkedAt": "2026-11-30T15:43:13.415Z",
+  "baseline": "4840f2a84d433ef17d5726d4f8f8f9cd1fb217f3",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10746,
+  "currentNames": 10749,
+  "remainingNames": 106,
+  "added": [
+    {
+      "id": "dm13-032",
+      "name": "永刻のクイーン・メイデン"
+    },
+    {
+      "id": "dmrp04s-s01",
+      "name": "最終兵ッキー"
+    },
+    {
+      "id": "dm33-s05",
+      "name": "神羅パンゲア・ムーン"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2185,
+    "baseline": "4840f2a84d433ef17d5726d4f8f8f9cd1fb217f3",
+    "originalDefinitionsUnchanged": 10746,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10749,
+    "uniqueIds": 10749,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10746,
+    "existingImageReferenceRowsUnchanged": 14011,
+    "officialPrintsReviewed": 6,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2185": {
+      "name": "official-2185",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2185.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.398,
+      "log": "tmp/duema-target-10000/official-2185.log",
+      "passed": 0,
+      "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+    },
+    "focused-2185-all": {
+      "name": "focused-2185-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2185-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.359,
+      "log": "tmp/duema-target-10000/focused-2185-all.log",
+      "passed": 35,
+      "logSha256": "50f082f5c89afa39a3143e2892366b338180e77b537c6c20b1b8da19ddb9f18a"
+    },
+    "related-2185": {
+      "name": "related-2185",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2029-effects.test.mjs",
+        "tests/standard2049-effects.test.mjs",
+        "tests/standard808-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 15.871,
+      "log": "tmp/duema-target-10000/related-2185.log",
+      "passed": 95,
+      "logSha256": "8b17c6a5b0fe0cd47ee971ef3fdc222f9bc28e3e02afb79b0aadbea3dd2966c7"
+    },
+    "check-2185": {
+      "name": "check-2185",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.158,
+      "log": "tmp/duema-target-10000/check-2185.log",
+      "passed": 0,
+      "logSha256": "ee8b91ee0a529460656fd32052974fc4f7e1a2470d8921bb2156b8c95c2b638b"
+    },
+    "audit-2185": {
+      "name": "audit-2185",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.08,
+      "log": "tmp/duema-target-10000/audit-2185.log",
+      "passed": 0,
+      "logSha256": "dca965c42484614456b5d523760bde35a1d589746ee2e9b451035ffabb1eb94e"
+    },
+    "invariants-2185": {
+      "name": "invariants-2185",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2185"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.405,
+      "log": "tmp/duema-target-10000/invariants-2185.log",
+      "passed": 0,
+      "logSha256": "3961965a6d9b4a2ca1044041d9416995585fc354207e942c28f60b294b91ebd5"
+    }
+  },
+  "totalTestsPassed": 130,
+  "manifest": "tools/support-phase-2185.json",
+  "supported": 10749,
+  "pending": 1100,
+  "engineVersion": "0.602.709",
+  "held": [
+    {
+      "id": "dm36-001",
+      "reason": "Official QA empty-deck interaction requires literal Schuma dmrp06-001; Schuma all-zone opponent-induced deck-bottom draw provenance needs common movement work."
+    },
+    {
+      "id": "dmrp06-001",
+      "reason": "Research complete; more-own-creatures no-loss and any own card moved to library bottom by opponent provenance must both be implemented before registration."
+    },
+    {
+      "id": "dmrp04m-s07",
+      "reason": "Full card-on-top prohibition includes native Rev0 Balagiara helper (unsupported), besides ordinary evolution; not registering partial sweep/revive."
+    },
+    {
+      "id": "dmr20-s04",
+      "reason": "Optional three physical evolution-source destruction replacement needs atomic cost and competing Strato destination handling, not existing one-source Meteor stay."
+    }
+  ],
+  "nextCandidates": [
+    "dmrp21-013",
+    "dmr12-004",
+    "dm13-035"
+  ],
+  "verificationScope": "Queen native SpiritQuartz evolution3 W2 mandatory any supported name including premium-banned QAold, public top1 hit hand else mana, Twin body/spell identities and Steam lock. Funky native5 optional other-own/enemy at CIP/attack, whole creature to real owner bottom, owner draw1 and optional <=actual target cost hand creature deploy with choice handed to owner; source excluded, skip/locks/AES. Pangea native ultimateEvo8T3, own-turn only nonEvolution summons including base-less NEO, same current/LKI creature names private full library search optional any number put then shuffle, no extra summon loop, replacements/ignore/AES.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2185-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2185-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.658,
+      "log": "tmp/duema-target-10000/focused-2185-all-previous-1796053242801843000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2185-all.log",
+      "reason": "Corrected same-cost negative fixture, handled NEO entry effect-order choice, and replaced raw Look zone transfer with native LookDeploy530 so same-name entry uses all native replacements including Tokoshie."
+    },
+    {
+      "name": "focused-2185-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2185-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.007,
+      "log": "tmp/duema-target-10000/focused-2185-all-previous-1796053300051186000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2185-all.log",
+      "reason": "Corrected same-cost negative fixture, handled NEO entry effect-order choice, and replaced raw Look zone transfer with native LookDeploy530 so same-name entry uses all native replacements including Tokoshie."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}
