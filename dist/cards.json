@@ -359836,20 +359836,143 @@
       ],
       "supportBatch": "phase-2223",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex03-024",
+      "name": "はさ目姉",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 6000,
+      "race": "ジョーカーズ/スペシャルズ",
+      "text": "NEO進化：自分のジョーカーズ・クリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがタップした時、自分の手札を１枚、マナゾーンに置いてもよい。\n相手のクリーチャーがこのクリーチャーとのバトルによって破壊される時、そのクリーチャーを墓地に置くかわりに持ち主のマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-024",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "race": "ジョーカーズ"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g188Tapped": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "to": "mana",
+          "optional": true
+        }
+      ],
+      "g2224BattleMana": true,
+      "supportBatch": "phase-2224",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm30-s03",
+      "name": "超神星DEATH・ドラゲリオン",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11000,
+      "race": "ドラゴン・ゾンビ/フェニックス",
+      "text": "マナ進化GV-闇のクリーチャーを３体自分のマナゾーンから選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nメテオバーン-このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを３枚まで墓地に置いてもよい。そうした場合、そのターン、こうして墓地に置いたカード１枚につき、バトルゾーンにあるクリーチャーすべてのパワーは-3000される。(パワー０以下のクリーチャーは破壊される)\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm30-s03",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "mana",
+        "conditions": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": 3,
+          "to": "grave",
+          "g2224Death": true
+        }
+      ],
+      "supportBatch": "phase-2224",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-058",
+      "name": "一王伝双三眼槍",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "デモニオ/鬼札王国",
+      "text": "このクリーチャーを[df03]を支払って召喚してもよい。そうしたら、自分のシールドを２つ手札に加える。ただし、その「S・トリガー」は使えない。\nW・ブレイカー\n鬼タイム ：自分がゲームに負ける時、自分と相手のシールドの数が合計６つ以下なら、かわりにこのクリーチャーを破壊してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-058",
+      "limit": 4,
+      "breaker": 2,
+      "g568Alt": {
+        "cost": 3,
+        "paymentColors": [
+          "闇",
+          "火"
+        ],
+        "entry": [
+          {
+            "op": "ShieldHand",
+            "g238ShieldHand": true,
+            "g535Count": 2
+          }
+        ]
+      },
+      "g260Self": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "sumBoth": true,
+            "max": 6
+          }
+        },
+        "grants": {
+          "g2224OptionalLossDestroy": true
+        }
+      },
+      "supportBatch": "phase-2224",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2223,
-    "checkedAt": "2026-11-30T21:54:15.902Z",
-    "baseCount": 10882,
+    "phase": 2224,
+    "checkedAt": "2026-11-30T22:04:03.474Z",
+    "baseCount": 10885,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10885,
+    "totalCount": 10888,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41440/",
-      "https://dm.takaratomy.co.jp/rule/qa/41068/",
-      "https://dm.takaratomy.co.jp/rule/qa/47926/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -395954,6 +396077,23 @@
         "totalCount": 10882,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2223,
+        "checkedAt": "2026-11-30T21:54:15.902Z",
+        "baseCount": 10882,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10885,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41440/",
+          "https://dm.takaratomy.co.jp/rule/qa/41068/",
+          "https://dm.takaratomy.co.jp/rule/qa/47926/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

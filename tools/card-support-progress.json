@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10885,
-  "pendingNames": 964,
-  "phase": 2223,
+  "supportedNames": 10888,
+  "pendingNames": 961,
+  "phase": 2224,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -152,15 +152,15 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 474,
+    "クリーチャー": 473,
     "デュエルメイト呪文": 8,
     "呪文": 87,
     "S-MAX進化クリーチャー": 5,
-    "進化クリーチャー": 64,
+    "進化クリーチャー": 63,
     "スター進化クリーチャー": 22,
     "デュエルメイト・クリーチャー": 4,
     "ルール・プラス": 1,
-    "NEOクリーチャー": 25,
+    "NEOクリーチャー": 24,
     "GRクリーチャー": 10,
     "D2フィールド": 8,
     "禁断フィールド": 1,
@@ -209,7 +209,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 639,
+    "未対応の能力文": 636,
     "複数面・特殊カードタイプまたは情報不足": 271,
     "未対応の召喚時能力": 10,
     "未対応のD2フィールド能力": 8,
@@ -656202,17 +656202,291 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "a0bdf6ad80761a15b42c4e08f0c5c312a714b10f"
+    },
+    {
+      "phase": 2224,
+      "checkedAt": "2026-11-30T22:11:04.265Z",
+      "baseline": "a0bdf6ad80761a15b42c4e08f0c5c312a714b10f",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10885,
+      "currentNames": 10888,
+      "remainingNames": 467,
+      "added": [
+        {
+          "id": "dmex03-024",
+          "name": "はさ目姉"
+        },
+        {
+          "id": "dm30-s03",
+          "name": "超神星DEATH・ドラゲリオン"
+        },
+        {
+          "id": "dm25ex2-058",
+          "name": "一王伝双三眼槍"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2224,
+        "baseline": "a0bdf6ad80761a15b42c4e08f0c5c312a714b10f",
+        "originalDefinitionsUnchanged": 10885,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10888,
+        "uniqueIds": 10888,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10885,
+        "existingImageReferenceRowsUnchanged": 14280,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2224": {
+          "name": "official-2224",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2224.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.236,
+          "log": "tmp/duema-target-10000/official-2224.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2224-all": {
+          "name": "focused-2224-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2224-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.226,
+          "log": "tmp/duema-target-10000/focused-2224-all.log",
+          "passed": 65,
+          "logSha256": "ad28eaad7885281c0e70602cdaaeb0dfa10628961caa5559ba4d9d0d1d8aa566"
+        },
+        "related-2224": {
+          "name": "related-2224",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(Universe (reserves ten distinct|cancellation after|opponent Strato|pays exactly ten|mixed Strato)|Tatebue (shields one exact|cannot elect)|QA36790:|Porin (sends a creature|only replaces|and Caddy|shares a mandatory|uses owner choice)|Gedou (pending mandatory|offers no defeat|can choose one|ordinary destruction|mandatory loss source)|QA36823|QA41149|QA40629|phase1681 (manual physical|pending decisions|native pending choices)|Avatar triggers from)",
+            "tests/standard1796-effects.test.mjs",
+            "tests/standard1190-effects.test.mjs",
+            "tests/standard1681-effects.test.mjs",
+            "tests/standard777-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.948,
+          "log": "tmp/duema-target-10000/related-2224.log",
+          "passed": 64,
+          "logSha256": "68b0f4dcf56d590449aa0a3c97dcc630fed6b8a0b29cd47dc473070d86740cfd"
+        },
+        "check-2224": {
+          "name": "check-2224",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.99,
+          "log": "tmp/duema-target-10000/check-2224.log",
+          "passed": 0,
+          "logSha256": "b6f86e6caf2e3825309fa3b8c04baee6cc6a7afdd823908df9b0516ba8d445eb"
+        },
+        "audit-2224": {
+          "name": "audit-2224",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.666,
+          "log": "tmp/duema-target-10000/audit-2224.log",
+          "passed": 0,
+          "logSha256": "259bdcbf5694374675028108c0868c06dd9fb4406e483700ed85f5ba9cb536bf"
+        },
+        "invariants-2224": {
+          "name": "invariants-2224",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2224"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.231,
+          "log": "tmp/duema-target-10000/invariants-2224.log",
+          "passed": 0,
+          "logSha256": "77f6db54eaa8ef3a06b1d8c29bc7ced8fab70700a22ea0cbbfc4552ef2c8927d"
+        }
+      },
+      "totalTestsPassed": 129,
+      "manifest": "tools/support-phase-2224.json",
+      "supported": 10888,
+      "pending": 961,
+      "engineVersion": "0.602.748",
+      "held": [
+        {
+          "id": "dmr20-036",
+          "name": "音速 ライドン",
+          "reason": "公式全文・基本情報・画像・単一収録を確認。アンタップ中の別の自軍クリーチャー全体を下に重ねる処理で、進化元・リンク・オーラ/クロスギアの扱いと最初の攻撃終了時だけのアンタップを通しで確認するまで保留。"
+        }
+      ],
+      "nextCandidates": [
+        "Byras Gale trigger-only spell return",
+        "Rydon physical battle stacking",
+        "Other native families"
+      ],
+      "verificationScope": "Full printed abilities, both seats, ordinary/alternate summoning, battle replacement competition and actual physical meteor cards, serialization and online projection.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2224-first",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2224-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.048,
+          "log": "tmp/duema-target-10000/focused-2224-first.log",
+          "reason": "Initial test syntax collision with prior helper H fixed. Subsequent failures were fixture assumptions: non-existent Joker ID replaced with real Joker; NEO unevolved legal action omits baseUid; e.allLayers is internal so test uses physical nested recursion; mutable evolution array replaced by UID snapshot; Hanusa9500 survives -9000; native buff field is ignored so real powerModifier used; sole EXLife applies without prompt; paid mana bases disappear into evolution before final mana count; no STrigger does not suppress GStrike. Final expanded suite covers all three complete abilities plus replacement competition."
+        },
+        {
+          "name": "focused-2224-second",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2224-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.869,
+          "log": "tmp/duema-target-10000/focused-2224-second.log",
+          "reason": "Initial test syntax collision with prior helper H fixed. Subsequent failures were fixture assumptions: non-existent Joker ID replaced with real Joker; NEO unevolved legal action omits baseUid; e.allLayers is internal so test uses physical nested recursion; mutable evolution array replaced by UID snapshot; Hanusa9500 survives -9000; native buff field is ignored so real powerModifier used; sole EXLife applies without prompt; paid mana bases disappear into evolution before final mana count; no STrigger does not suppress GStrike. Final expanded suite covers all three complete abilities plus replacement competition."
+        },
+        {
+          "name": "focused-2224-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2224-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.324,
+          "log": "tmp/duema-target-10000/focused-2224-corrected.log",
+          "reason": "Initial test syntax collision with prior helper H fixed. Subsequent failures were fixture assumptions: non-existent Joker ID replaced with real Joker; NEO unevolved legal action omits baseUid; e.allLayers is internal so test uses physical nested recursion; mutable evolution array replaced by UID snapshot; Hanusa9500 survives -9000; native buff field is ignored so real powerModifier used; sole EXLife applies without prompt; paid mana bases disappear into evolution before final mana count; no STrigger does not suppress GStrike. Final expanded suite covers all three complete abilities plus replacement competition."
+        },
+        {
+          "name": "focused-2224-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2224-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.768,
+          "log": "tmp/duema-target-10000/focused-2224-all-previous-1796076527740798000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2224-all.log",
+          "reason": "Initial test syntax collision with prior helper H fixed. Subsequent failures were fixture assumptions: non-existent Joker ID replaced with real Joker; NEO unevolved legal action omits baseUid; e.allLayers is internal so test uses physical nested recursion; mutable evolution array replaced by UID snapshot; Hanusa9500 survives -9000; native buff field is ignored so real powerModifier used; sole EXLife applies without prompt; paid mana bases disappear into evolution before final mana count; no STrigger does not suppress GStrike. Final expanded suite covers all three complete abilities plus replacement competition."
+        },
+        {
+          "name": "focused-2224-effectbattle",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^Hasame effect-created battle",
+            "tests/standard2224-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.801,
+          "log": "tmp/duema-target-10000/focused-2224-effectbattle.log",
+          "reason": "Initial test syntax collision with prior helper H fixed. Subsequent failures were fixture assumptions: non-existent Joker ID replaced with real Joker; NEO unevolved legal action omits baseUid; e.allLayers is internal so test uses physical nested recursion; mutable evolution array replaced by UID snapshot; Hanusa9500 survives -9000; native buff field is ignored so real powerModifier used; sole EXLife applies without prompt; paid mana bases disappear into evolution before final mana count; no STrigger does not suppress GStrike. Final expanded suite covers all three complete abilities plus replacement competition."
+        },
+        {
+          "name": "focused-2224-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2224-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.011,
+          "log": "tmp/duema-target-10000/focused-2224-all-previous-1796076569007629000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2224-all.log",
+          "reason": "Initial test syntax collision with prior helper H fixed. Subsequent failures were fixture assumptions: non-existent Joker ID replaced with real Joker; NEO unevolved legal action omits baseUid; e.allLayers is internal so test uses physical nested recursion; mutable evolution array replaced by UID snapshot; Hanusa9500 survives -9000; native buff field is ignored so real powerModifier used; sole EXLife applies without prompt; paid mana bases disappear into evolution before final mana count; no STrigger does not suppress GStrike. Final expanded suite covers all three complete abilities plus replacement competition."
+        },
+        {
+          "name": "focused-2224-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2224-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.867,
+          "log": "tmp/duema-target-10000/focused-2224-all-previous-1796076584798484000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2224-all.log",
+          "reason": "Initial test syntax collision with prior helper H fixed. Subsequent failures were fixture assumptions: non-existent Joker ID replaced with real Joker; NEO unevolved legal action omits baseUid; e.allLayers is internal so test uses physical nested recursion; mutable evolution array replaced by UID snapshot; Hanusa9500 survives -9000; native buff field is ignored so real powerModifier used; sole EXLife applies without prompt; paid mana bases disappear into evolution before final mana count; no STrigger does not suppress GStrike. Final expanded suite covers all three complete abilities plus replacement competition."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2223,
-    "nextPhase": 2224,
+    "lastVerifiedPhase": 2224,
+    "nextPhase": 2225,
     "workInProgress": null,
     "nextCandidates": [
-      "Rydon",
-      "Hasame",
-      "DEATH Dragerion"
+      "Byras Gale trigger-only spell return",
+      "Rydon physical battle stacking",
+      "Other native families"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -657125,11 +657399,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2223,
-      "baseline": "9ae0a864cd2ca81cb32c48ae7fd507e9f7d8f6cc",
-      "supportedNames": 10885,
-      "artifact": "tools/target10000-registration-checkpoint-2223.json",
-      "checkedAt": "2026-11-30T22:00:16.548Z"
+      "phase": 2224,
+      "baseline": "a0bdf6ad80761a15b42c4e08f0c5c312a714b10f",
+      "supportedNames": 10888,
+      "artifact": "tools/target10000-registration-checkpoint-2224.json",
+      "checkedAt": "2026-11-30T22:11:04.265Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -660248,8 +660522,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10885,
-      "remaining": 470,
+      "currentNames": 10888,
+      "remaining": 467,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -660257,14 +660531,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2223,
+      "lastPhase": 2224,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2223.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2224.json",
       "nextCandidates": [
-        "Rydon",
-        "Hasame",
-        "DEATH Dragerion"
+        "Byras Gale trigger-only spell return",
+        "Rydon physical battle stacking",
+        "Other native families"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -692649,15 +692923,8 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2223,
-      "registeredCardVerificationPending": [
-        {
-          "id": "dm25ex2-011",
-          "name": "E2連結 俺丸「ライバック」",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/47926/",
-          "reason": "指定の「K」-9+9+9は封印解除ルールの無視と保留マナ進化順序を再現できるまで未登録。既存の轟破天九十九語によるEXLifeシールド化と登場時能力不発は固有試験で確認。K9との組み合わせのみ未確認。"
-        }
-      ],
+      "phase": 2224,
+      "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -692821,8 +693088,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10885,
-      "remaining": 470,
+      "currentNames": 10888,
+      "remaining": 467,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -692830,14 +693097,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2223,
+      "lastPhase": 2224,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2223.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2224.json",
       "nextCandidates": [
-        "Rydon",
-        "Hasame",
-        "DEATH Dragerion"
+        "Byras Gale trigger-only spell return",
+        "Rydon physical battle stacking",
+        "Other native families"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -744713,10 +744980,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2223,
+    "phase": 2224,
     "threshold": 11355,
-    "supportedNames": 10885,
-    "pendingNames": 964,
+    "supportedNames": 10888,
+    "pendingNames": 961,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -744725,7 +744992,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2223.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2224.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
