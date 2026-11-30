@@ -352507,19 +352507,144 @@
       },
       "supportBatch": "phase-2173",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr23-024",
+      "name": "テック団の波壊Go！",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nS・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。 ▼バトルゾーンにある相手のコスト５以下のカードをすべて、持ち主の手札に戻す。 ▼相手のコスト６以上のクリーチャーを１体、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-024",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "相手のコスト5以下のカードをすべて手札へ",
+              "defs": [
+                {
+                  "op": "PhysicalReturn2174",
+                  "max": 5
+                }
+              ]
+            },
+            {
+              "label": "相手のコスト6以上のクリーチャー1体を破壊",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "creature": true,
+                    "min": 6
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2174",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp3-009",
+      "name": "情熱の逆転撃",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "逆転撃{nn04}：クリーチャーが自分を攻撃する時、その攻撃中にまだ「逆転撃」を使っていなければ、この呪文を自分の手札からコストを支払わずに唱えてもよい。そうしたら、次の自分のターンのはじめに{nn04}を支払う。支払えなければ、自分はゲームに負ける。\n自然のコスト５以下のクリーチャーを１体、自分のマナゾーンからタップして出す。次の自分のターンのはじめまで、相手のクリーチャーが攻撃する時、可能ならそのクリーチャーを攻撃する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-009",
+      "limit": 4,
+      "reverseCast": {
+        "civilization": "自然",
+        "cost": 4
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "filter": {
+            "creature": true,
+            "color": "自然",
+            "max": 5
+          },
+          "n": 1,
+          "deploy": true,
+          "tapped": true,
+          "g2174Passion": true
+        }
+      ],
+      "supportBatch": "phase-2174",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr18-s01",
+      "name": "超九極 チュートピア",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 15000,
+      "race": "エンジェル・コマンド/侵略者",
+      "text": "進化―自分の光のクリーチャー１体の上に置く。\n侵略―光のコスト９のコマンド\nT・ブレイカー\n誰も、手札からしかクリーチャーをバトルゾーンに出せない。\n自分のクリーチャーがバトルゾーンを離れる時、かわりに光のコスト９の手札を１枚捨ててもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr18-s01",
+      "limit": 4,
+      "evolution": {
+        "civilization": "光"
+      },
+      "invasion": {
+        "origins": [
+          "hand"
+        ],
+        "colors": [
+          "光"
+        ],
+        "exactCost": 9,
+        "categories": [
+          "コマンド"
+        ]
+      },
+      "breaker": 3,
+      "g1833CreatureHandOnly": true,
+      "g2174NineLightStay": true,
+      "supportBatch": "phase-2174",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2173,
-    "checkedAt": "2026-11-30T13:42:23.455Z",
-    "baseCount": 10704,
+    "phase": 2174,
+    "checkedAt": "2026-11-30T13:49:19.768Z",
+    "baseCount": 10707,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10707,
+    "totalCount": 10710,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42926/",
-      "https://dm.takaratomy.co.jp/rule/qa/40610/"
+      "https://dm.takaratomy.co.jp/rule/qa/45574/",
+      "https://dm.takaratomy.co.jp/rule/qa/45448/",
+      "https://dm.takaratomy.co.jp/rule/qa/40437/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -387846,6 +387971,22 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/36612/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36101/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36102/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2173,
+        "checkedAt": "2026-11-30T13:42:23.455Z",
+        "baseCount": 10704,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10707,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42926/",
+          "https://dm.takaratomy.co.jp/rule/qa/40610/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
