@@ -100967,5 +100967,142 @@
         }
       ]
     }
+  },
+  "dmrp15-038": {
+    "phase": 2172,
+    "faces": [
+      {
+        "name": "百鬼の天邪閣",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "鬼エンド：クリーチャーが攻撃する時、シールドが１つもないプレイヤーがいて、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、この呪文を自分の手札からコストを支払わずに唱えてもよい。\nこのターン、相手のクリーチャーすべてのパワーを－2000する。（パワー０以下のクリーチャーは破壊される）",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "oniCast": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupPower",
+          "owner": "opponent",
+          "filter": {
+            "creature": true
+          },
+          "power": -2000
+        }
+      ]
+    }
+  },
+  "dmr05-042": {
+    "phase": 2172,
+    "faces": [
+      {
+        "name": "偽りの名オラオラ・レオーネ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\n相手のターンに、クリーチャーがそのターンまだ一度も攻撃していなければ、相手のクリーチャーは可能であれば攻撃する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "エンジェル・コマンド/アンノウン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g224ForceAttack": {
+        "owner": "opponent",
+        "opponentTurn": true,
+        "g2172FirstOverall": true
+      }
+    }
+  },
+  "dmr05-042M": {
+    "phase": 2172,
+    "faces": [
+      {
+        "name": "偽りの名オラオラ・レオーネ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\n相手のターンに、クリーチャーがそのターンまだ一度も攻撃していなければ、相手のクリーチャーは可能であれば攻撃する。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "エンジェル・コマンド/アンノウン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g224ForceAttack": {
+        "owner": "opponent",
+        "opponentTurn": true,
+        "g2172FirstOverall": true
+      }
+    }
+  },
+  "dm37-001": {
+    "phase": 2172,
+    "faces": [
+      {
+        "name": "電脳大河バタフライ・ブランデ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "転生連鎖(このクリーチャーをバトルゾーンに出した時、またはこのクリーチャーが破壊された時、自分の山札の上から１枚目を見る。そのカードが、このクリーチャーよりコストが小さいクリーチャーであれば、バトルゾーンに出してもよい)\nバトルゾーンにある自分の他の、「連鎖」能力を持つクリーチャーすべてのパワーは+1000される。",
+        "race": "サイバー・コマンド/リキッド・ピープル",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g84Effect": "Chain",
+      "g1243ChainPeek": true,
+      "g205Aura": {
+        "power": 1000,
+        "other": true,
+        "filter": {
+          "g2172Chain": true
+        }
+      },
+      "g303DeathWatch": {
+        "self": true,
+        "g2172SelfOnly": true,
+        "defs": [
+          {
+            "op": "LookDeploy530",
+            "n": 1,
+            "limit": 1,
+            "rest": "top",
+            "g841DeckPeek": true,
+            "g1634VictimCost": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "effect": "champion"
+    }
   }
 }

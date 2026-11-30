@@ -1170,7 +1170,7 @@ export function createSixPhotoRules(api){
   const owner=s.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid));
   if(owner<0||x.sealed||c.type!=='creature')return 0;
   const fits=f=>(!f.g1503NonGR||!c.gr)&&(!f.g1490Exile||!!c.g1490Exile)&&(!f.speedAttacker||!!c.speedAttacker)&&(!f.g1428Gr||!!c.gr)&&(!f.g856Souls||f.g856Souls.some(soul=>hasSoul(card(x),soul)))&&
-   (!f.creature||c.type==='creature')&&(!f.g1451Dragheart||c.dragheart)&&(f.g1085Psychic===undefined||!!c.psychic===f.g1085Psychic)&&
+   (!f.g2172Chain||['Chain','Hogan'].includes(c.g84Effect))&&(!f.creature||c.type==='creature')&&(!f.g1451Dragheart||c.dragheart)&&(f.g1085Psychic===undefined||!!c.psychic===f.g1085Psychic)&&
    (!f.color||colors(c).includes(f.color))&&(!f.race||race(c,f.race))&&
    (!f.raceAny||f.raceAny.some(q=>race(c,q)))&&
    (!f.g220NameAny||f.g220NameAny.some(q=>String(c.name).normalize('NFKC').includes(q.normalize('NFKC'))))&&
@@ -1620,7 +1620,7 @@ export function createSixPhotoRules(api){
   return (s.extLimits||[]).some(l=>l.kind==='g546Force'&&!l.g1834PlayerOnly&&(!onlyTapRestriction||l.g1106NoTapInstead)&&(l.refs?l.refs.some(r=>refs.includes(key(r))):l.player===p)&&(!l.once||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.some(e=>e.refs.some(r=>refs.includes(r))))&&(l.when!=='nextOpponent'||s.active===1-l.controller&&s.turn>l.turn)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})));
  }
  function forced546(s,p,x){if(x.sealed)return false;if(forceAttack224(s,p)||hasForce546(s,p,x))return true;return s.g481Attackers?.turn===s.turn&&s.players[p].battle.some(y=>y.uid!==x.uid&&!y.sealed&&card(y).g546AttackForceOthers&&!api.ignored(s,y)&&s.g481Attackers.events.some(e=>api.allLayers(y).some(z=>e.refs.includes(key(z)))));}
- function forceAttack224(s,p){return [0,1].some(owner=>s.players[owner].battle.some(y=>{const rule=card(y).g224ForceAttack||(y.hyperActive?card(y).hyper?.g224ForceAttack:null);return rule&&!y.sealed&&api.isCreature(s,y)&&!api.ignored(s,y)&&(rule.owner==='both'||p!==owner)&&(!rule.tapped||y.tapped)&&(!rule.opponentTurn||s.active!==owner);}));}
+ function forceAttack224(s,p){return [0,1].some(owner=>s.players[owner].battle.some(y=>{const rule=card(y).g224ForceAttack||(y.hyperActive?card(y).hyper?.g224ForceAttack:null);return rule&&!y.sealed&&api.isCreature(s,y)&&!api.ignored(s,y)&&(rule.owner==='both'||p!==owner)&&(!rule.tapped||y.tapped)&&(!rule.opponentTurn||s.active!==owner)&&(!rule.g2172FirstOverall||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.length);}));}
  // All assignments are chosen before any card moves. Remove the inspected set
  // together, then publish every destination before queued zone triggers resolve.
  function distribute255(s,t){
@@ -14157,7 +14157,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const {race:requiredRace,raceAny}=watcher.watch;
    const victimRace=String(victim.race||'');
    const raceMatches=(!requiredRace||victimRace.includes(requiredRace))&&(!raceAny||victimRace.split('/').some(r=>raceAny.includes(r)));
-   if((watcher.watch.g1859MaxCost===undefined||victim.g1145Cost<=watcher.watch.g1859MaxCost)&&(!watcher.watch.g1518NonGR||self||!card(victim.cardId).gr)&&(!watcher.watch.g1469Blocker||victim.g1469Blocker)&&(!self||watcher.watch.self)&&((self&&!watcher.watch.selfFilter)||raceMatches)&&(!watcher.watch.name||String(victim.name||'').includes(watcher.watch.name))&&(!watcher.watch.colorsAny||self&&watcher.watch.g2112SelfAlways||watcher.watch.colorsAny.some(c=>(victim.colors||[]).includes(c)))&&(!watcher.watch.g860EvilSoul||victim.g860EvilSoul)&&(!watcher.watch.ownTurn||s.active===watcher.p)&&(!watcher.watch.opponentTurn||s.active!==watcher.p)){
+   if((watcher.watch.g1859MaxCost===undefined||victim.g1145Cost<=watcher.watch.g1859MaxCost)&&(!watcher.watch.g1518NonGR||self||!card(victim.cardId).gr)&&(!watcher.watch.g1469Blocker||victim.g1469Blocker)&&(!watcher.watch.g2172SelfOnly||self)&&(!self||watcher.watch.self)&&((self&&!watcher.watch.selfFilter)||raceMatches)&&(!watcher.watch.name||String(victim.name||'').includes(watcher.watch.name))&&(!watcher.watch.colorsAny||self&&watcher.watch.g2112SelfAlways||watcher.watch.colorsAny.some(c=>(victim.colors||[]).includes(c)))&&(!watcher.watch.g860EvilSoul||victim.g860EvilSoul)&&(!watcher.watch.ownTurn||s.active===watcher.p)&&(!watcher.watch.opponentTurn||s.active!==watcher.p)){
     if(watcher.watch.defs.some(d=>d.g1654VictimCostPlusOne)&&!Number.isFinite(victim.g1145Cost))continue;
    if(watcher.watch.g1980Katana){
     if(!snapshot?.g1980FirstOwnDeath[p])continue;
