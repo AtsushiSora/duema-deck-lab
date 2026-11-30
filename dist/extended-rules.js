@@ -969,7 +969,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    if(!t.batchId&&!t.g848Grouped)notifyDiscard848(s,t.p,discardWatchers848(s,t.p),1);
    discardByType1241(s,t.p,x);
    if(graveWatchers?.length)notifyGraveDiscard1284(s,t.p,graveWatchers);
-   six.discarded472(s,t.p,x);
+   six.discarded472(s,t.p,x,t);
    abyss.discarded(s,t.p);starter.discarded(s,t.p);
    if(t.costLock)put(s,task('tensaiCost',t.p,t.source,{discardId:x.cardId}));
    if(t.g869ReturnUid&&faces(card(x)).some(c=>c.type==='spell'))

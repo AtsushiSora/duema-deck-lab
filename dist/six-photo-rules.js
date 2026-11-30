@@ -12798,7 +12798,10 @@ const grave=s.players[p].grave.flatMap(x=>{
   return discount;
  },
  untapDiscount472:(s,p,c)=>c.type==='creature'&&!c.crossing&&s.g472Untapped?.turn===s.turn?(c.g472UntapReduction||0)*s.g472Untapped.groups.length:0,
- discarded472(s,p,discarded){
+ discarded472(s,p,discarded,context){
+  if(discarded&&context&&!context.selfDiscard&&(context.causedBy??context.controller??s.active)===1-p&&['spell','creature'].includes(card(context.source)?.type))
+   for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2191Berlin)
+    queue(s,p,source,[{op:'Select',origin:'grave',to:'hand',n:2,optional:true}]);
   // This hook runs only for physical hand cards actually discarded after replacements.
   if(discarded&&s.players[p].grave.includes(discarded)&&faces(card(discarded)).some(c=>c.type==='creature'))
    for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2188ShakeDiscard)

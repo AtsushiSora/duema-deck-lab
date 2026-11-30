@@ -354625,19 +354625,128 @@
       "g2190ParlockUnblocked": true,
       "supportBatch": "phase-2190",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp02-017",
+      "name": "拘束の毒 ジェリフィ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 2000,
+      "race": "ムートピア",
+      "text": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nこのクリーチャーがバトルゾーンに出た時、好きな枚数の水のカードを自分の手札から捨ててもよい。こうして捨てたカード１枚につき、相手のクリーチャーを１体選ぶ。そのクリーチャーは、次の自分のターンのはじめまで、攻撃もブロックもできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp02-017",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandCycle460",
+          "mode": "any",
+          "filter": {
+            "anyFaceColor": "水"
+          },
+          "afterDiscardSelect": {
+            "origin": "battle",
+            "owner": "opponent",
+            "n": 0,
+            "filter": {
+              "creature": true
+            },
+            "g173Targets": true,
+            "g193Select": true,
+            "g190Freeze": "self"
+          }
+        }
+      ],
+      "supportBatch": "phase-2191",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx06-013",
+      "name": "墓守の鐘ベルリン",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 3000,
+      "race": "イニシエート/ヘドリアン/ハンター",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n呪文の効果によって、バトルゾーンにあるクリーチャーを相手が選ぶ時、このクリーチャーを選ぶことはできない。\n相手の呪文の効果または相手のクリーチャーの能力によって、自分の手札が捨てられた時、カードを２枚まで、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-013",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "spellUntargetable": true,
+      "g2191Berlin": true,
+      "supportBatch": "phase-2191",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm27-018",
+      "name": "晶鎧亜スペクトライト",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "スピリット・クォーツ/ロスト・クルセイダー",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーが攻撃する時、自分のマナゾーンにある光、水、闇、火、自然のカードをそれぞれ１枚ずつタップしてもよい。そうした場合、バトルゾーンにある相手のクリーチャーをすべてタップし、相手のシールドを１枚選んで墓地に置く。(まず何を攻撃するか選んでから、タップするクリーチャーを選ぶ)\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27-018",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Attack": [
+        {
+          "op": "TapManaColors698",
+          "colors": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "defs": [
+            {
+              "op": "TapAll"
+            },
+            {
+              "op": "ShieldGrave588",
+              "n": 1,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2191",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2190,
-    "checkedAt": "2026-11-30T16:16:19.291Z",
-    "baseCount": 10761,
+    "phase": 2191,
+    "checkedAt": "2026-11-30T16:29:19.867Z",
+    "baseCount": 10764,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10764,
+    "totalCount": 10767,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44209/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36954/"
+      "https://dm.takaratomy.co.jp/rule/qa/34344/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35622/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -390230,6 +390339,22 @@
         "totalCount": 10761,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2190,
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "baseCount": 10761,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10764,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44209/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36954/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
