@@ -351629,19 +351629,128 @@
       },
       "supportBatch": "phase-2166",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex1-077",
+      "name": "超次元パンドラ・ホール",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "{GS} G・ストライク（この呪文を自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nコスト５以下のカードを１枚、自分の超次元ゾーンから出す。\n（それがウエポンであれば、自分のクリーチャーに装備して出す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-077",
+      "limit": 4,
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ExtraElement1990",
+          "max": 5,
+          "g2167ChooseHost": true
+        }
+      ],
+      "supportBatch": "phase-2167",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp07-s06",
+      "name": "堕天ノ黒帝 絶十",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "マフィ・ギャング/サバキスト",
+      "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、シールドゾーンにある表向きのカードを合計３枚まで選び、持ち主の墓地に置く。\n相手のクリーチャーが攻撃またはブロックした時、相手は自身の他のクリーチャーを１体選び、破壊する。\n他のクリーチャーが破壊された時、カードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp07-s06",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FaceUpShields2167",
+          "n": 3
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "opponent",
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "OtherSacrifice2167"
+          }
+        ]
+      },
+      "g946BlockWatch": {
+        "opponent": true,
+        "g2167Blocker": true,
+        "defs": [
+          {
+            "op": "OtherSacrifice2167"
+          }
+        ]
+      },
+      "g303DeathWatch": {
+        "both": true,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2167",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy18-029",
+      "name": "罪・獄・殺",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体破壊し、オーラを１枚、自分の墓地から選ぶ。そのオーラのコストが、破壊されたクリーチャーより小さければ、バトルゾーンに出す。そうでなければ、自分の手札に加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy18-029",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GokuDestroy2167"
+        }
+      ],
+      "supportBatch": "phase-2167",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2166,
-    "checkedAt": "2026-11-30T12:37:49.594Z",
-    "baseCount": 10680,
-    "newEffectCards": 4,
+    "phase": 2167,
+    "checkedAt": "2026-11-30T12:48:50.217Z",
+    "baseCount": 10684,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10684,
+    "totalCount": 10687,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48471/",
-      "https://dm.takaratomy.co.jp/rule/qa/49101/"
+      "https://dm.takaratomy.co.jp/rule/qa/48121/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -386853,6 +386962,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/47359/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35446/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35964/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2166,
+        "checkedAt": "2026-11-30T12:37:49.594Z",
+        "baseCount": 10680,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10684,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48471/",
+          "https://dm.takaratomy.co.jp/rule/qa/49101/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

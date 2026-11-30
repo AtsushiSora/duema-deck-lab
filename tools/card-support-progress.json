@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10684,
-  "pendingNames": 1165,
-  "phase": 2166,
-  "added": 4,
+  "supportedNames": 10687,
+  "pendingNames": 1162,
+  "phase": 2167,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,9 +156,9 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 583,
+    "クリーチャー": 582,
     "デュエルメイト呪文": 8,
-    "呪文": 129,
+    "呪文": 127,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 92,
     "スター進化クリーチャー": 27,
@@ -216,7 +216,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 816,
+    "未対応の能力文": 813,
     "複数面・特殊カードタイプまたは情報不足": 281,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -644503,18 +644503,234 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "2ea3874754aa1733fee5fc78dea2cc5a85255d1d"
+    },
+    {
+      "phase": 2167,
+      "checkedAt": "2026-11-30T12:54:37.265Z",
+      "baseline": "2ea3874754aa1733fee5fc78dea2cc5a85255d1d",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10684,
+      "currentNames": 10687,
+      "remainingNames": 168,
+      "added": [
+        {
+          "id": "dm22ex1-077",
+          "name": "超次元パンドラ・ホール"
+        },
+        {
+          "id": "dmrp07-s06",
+          "name": "堕天ノ黒帝 絶十"
+        },
+        {
+          "id": "promoy18-029",
+          "name": "罪・獄・殺"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2167,
+        "baseline": "2ea3874754aa1733fee5fc78dea2cc5a85255d1d",
+        "originalDefinitionsUnchanged": 10684,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10687,
+        "uniqueIds": 10687,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10684,
+        "existingImageReferenceRowsUnchanged": 13888,
+        "officialPrintsReviewed": 6,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2167": {
+          "name": "official-2167",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2167.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.852,
+          "log": "tmp/duema-target-10000/official-2167.log",
+          "passed": 0,
+          "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+        },
+        "focused-2167-complete": {
+          "name": "focused-2167-complete",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2167-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.227,
+          "log": "tmp/duema-target-10000/focused-2167-complete.log",
+          "passed": 41,
+          "logSha256": "34fc919aa8dc38d21f2b64c90b46910d5a7e02d92a1f483c06ecdf668fbfe88a"
+        },
+        "related-2167": {
+          "name": "related-2167",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|games|simulation|full match",
+            "tests/standard1990-effects.test.mjs",
+            "tests/standard1352-effects.test.mjs",
+            "tests/standard946-effects.test.mjs",
+            "tests/standard303-effects.test.mjs",
+            "tests/standard972-effects.test.mjs",
+            "tests/standard2166-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.865,
+          "log": "tmp/duema-target-10000/related-2167.log",
+          "passed": 210,
+          "logSha256": "3249f8e57df3b17536edaf9b8975e175b12d56d7695d319770ee7a64d3ffd92c"
+        },
+        "check-2167": {
+          "name": "check-2167",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.685,
+          "log": "tmp/duema-target-10000/check-2167.log",
+          "passed": 0,
+          "logSha256": "55601bb785c6e63d6218a770f86c1012f97c251ab127a5a54a7f595653d1224a"
+        },
+        "audit-2167": {
+          "name": "audit-2167",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.42,
+          "log": "tmp/duema-target-10000/audit-2167.log",
+          "passed": 0,
+          "logSha256": "ab530c6f71942f47a9f60f0d1b0247e47cb99e1384569993b935d30e25f664cf"
+        },
+        "invariants-2167": {
+          "name": "invariants-2167",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2167"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.175,
+          "log": "tmp/duema-target-10000/invariants-2167.log",
+          "passed": 0,
+          "logSha256": "48b9b07b26f98e61ad0b1c04af8e5b2256b12a10f04e28f896cc38f34cee8e2b"
+        }
+      },
+      "totalTestsPassed": 251,
+      "manifest": "tools/support-phase-2167.json",
+      "supported": 10687,
+      "pending": 1162,
+      "engineVersion": "0.602.691",
+      "held": [
+        {
+          "id": "dm26ex3-037",
+          "reason": "Current official ability differs from old details: Dragon Mana7 puts distinct-name Jack-Pot from hand/mana, not Dragheart<=10 from extra. Need full native distinct-name multi-origin execution, no stale-data implementation."
+        }
+      ],
+      "nextCandidates": [
+        "dm11-s04",
+        "dmr10-003",
+        "dm11-s05"
+      ],
+      "verificationScope": "Full extra element placement and actual host selection including no-host weapon SBA; up-to3 physical face-up shield cards both owners; opponent attack/block owner-selected OTHER sacrifice; both-player other-death optional draw; actual-destruction cost comparison Aura grave mandatory deploy-or-hand including no-target/replacement branches.",
+      "registeredCardVerificationPending": [
+        {
+          "cardId": "dm22ex1-077",
+          "ruling": "https://dm.takaratomy.co.jp/rule/qa/48121/",
+          "requiredCard": "邪帝斧 ボアロアックス",
+          "reason": "Actual BoaroAxe not registered. Full Pandora no-host native weapon entry/SBA mechanism reproduced with actual Uruoveria both seats; literal named BoaroAxe not claimed."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2167",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2167-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.699,
+          "log": "tmp/duema-target-10000/focused-2167.log",
+          "reason": "Mana fixtures corrected: give replaces a zone; Five-Color Lodolite printed mana0 cannot provide numeric payment. Native mono mana used; native Shield Force and gsDeclare used instead of invented fields/actions. Promo mana omission grounded in reviewed official image and RP10 normal print."
+        },
+        {
+          "name": "focused-2167-native",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2167-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.624,
+          "log": "tmp/duema-target-10000/focused-2167-native.log",
+          "reason": "Mana fixtures corrected: give replaces a zone; Five-Color Lodolite printed mana0 cannot provide numeric payment. Native mono mana used; native Shield Force and gsDeclare used instead of invented fields/actions. Promo mana omission grounded in reviewed official image and RP10 normal print."
+        },
+        {
+          "name": "focused-2167-corrected",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2167-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.345,
+          "log": "tmp/duema-target-10000/focused-2167-corrected.log",
+          "reason": "Mana fixtures corrected: give replaces a zone; Five-Color Lodolite printed mana0 cannot provide numeric payment. Native mono mana used; native Shield Force and gsDeclare used instead of invented fields/actions. Promo mana omission grounded in reviewed official image and RP10 normal print."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2166,
-    "nextPhase": 2167,
+    "lastVerifiedPhase": 2167,
+    "nextPhase": 2168,
     "workInProgress": null,
     "nextCandidates": [
-      "dm22ex1-077",
-      "dm26ex3-037",
-      "dmrp07-s06",
-      "promoy18-029"
+      "dm11-s04",
+      "dmr10-003",
+      "dm11-s05"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -645427,11 +645643,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2166,
-      "baseline": "a9b26fe548421de32cd858a49502fc41307ebb9d",
-      "supportedNames": 10684,
-      "artifact": "tools/target10000-registration-checkpoint-2166.json",
-      "checkedAt": "2026-11-30T12:46:46.084Z"
+      "phase": 2167,
+      "baseline": "2ea3874754aa1733fee5fc78dea2cc5a85255d1d",
+      "supportedNames": 10687,
+      "artifact": "tools/target10000-registration-checkpoint-2167.json",
+      "checkedAt": "2026-11-30T12:54:37.265Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -648550,8 +648766,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10684,
-      "remaining": 171,
+      "currentNames": 10687,
+      "remaining": 168,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -648562,14 +648778,13 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dm22ex1-077",
-        "dm26ex3-037",
-        "dmrp07-s06",
-        "promoy18-029"
+        "dm11-s04",
+        "dmr10-003",
+        "dm11-s05"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2166,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2166.json"
+      "lastPhase": 2167,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2167.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -680858,8 +681073,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10684,
-      "remaining": 171,
+      "currentNames": 10687,
+      "remaining": 168,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -680870,14 +681085,13 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dm22ex1-077",
-        "dm26ex3-037",
-        "dmrp07-s06",
-        "promoy18-029"
+        "dm11-s04",
+        "dmr10-003",
+        "dm11-s05"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2166,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2166.json"
+      "lastPhase": 2167,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2167.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -680955,8 +681169,15 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2166,
-      "registeredCardVerificationPending": [],
+      "phase": 2167,
+      "registeredCardVerificationPending": [
+        {
+          "cardId": "dm22ex1-077",
+          "ruling": "https://dm.takaratomy.co.jp/rule/qa/48121/",
+          "requiredCard": "邪帝斧 ボアロアックス",
+          "reason": "Actual BoaroAxe not registered. Full Pandora no-host native weapon entry/SBA mechanism reproduced with actual Uruoveria both seats; literal named BoaroAxe not claimed."
+        }
+      ],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -732987,10 +733208,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2166,
+    "phase": 2167,
     "threshold": 10855,
-    "supportedNames": 10684,
-    "pendingNames": 1165,
+    "supportedNames": 10687,
+    "pendingNames": 1162,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -732999,7 +733220,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2166.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2167.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

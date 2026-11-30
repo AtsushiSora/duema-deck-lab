@@ -99185,5 +99185,210 @@
         }
       }
     }
+  },
+  "dm22ex1-077": {
+    "phase": 2167,
+    "faces": [
+      {
+        "name": "超次元パンドラ・ホール",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "{GS} G・ストライク（この呪文を自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nコスト５以下のカードを１枚、自分の超次元ゾーンから出す。\n（それがウエポンであれば、自分のクリーチャーに装備して出す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ExtraElement1990",
+          "max": 5,
+          "g2167ChooseHost": true
+        }
+      ]
+    }
+  },
+  "dm25ex4-T12": {
+    "phase": 2167,
+    "faces": [
+      {
+        "name": "超次元パンドラ・ホール",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nコスト５以下のエレメントを１つ、自分の超次元ゾーンから出す。それがウエポンなら、自分のクリーチャーに装備する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ExtraElement1990",
+          "max": 5,
+          "g2167ChooseHost": true
+        }
+      ]
+    }
+  },
+  "dmrp07-s06": {
+    "phase": 2167,
+    "faces": [
+      {
+        "name": "堕天ノ黒帝 絶十",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、シールドゾーンにある表向きのカードを合計３枚まで選び、持ち主の墓地に置く。\n相手のクリーチャーが攻撃またはブロックした時、相手は自身の他のクリーチャーを１体選び、破壊する。\n他のクリーチャーが破壊された時、カードを１枚引いてもよい。",
+        "race": "マフィ・ギャング/サバキスト",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FaceUpShields2167",
+          "n": 3
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "opponent",
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "OtherSacrifice2167"
+          }
+        ]
+      },
+      "g946BlockWatch": {
+        "opponent": true,
+        "g2167Blocker": true,
+        "defs": [
+          {
+            "op": "OtherSacrifice2167"
+          }
+        ]
+      },
+      "g303DeathWatch": {
+        "both": true,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "promoy18-029": {
+    "phase": 2167,
+    "faces": [
+      {
+        "name": "罪・獄・殺",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体破壊し、オーラを１枚、自分の墓地から選ぶ。そのオーラのコストが、破壊されたクリーチャーより小さければ、バトルゾーンに出す。そうでなければ、自分の手札に加える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GokuDestroy2167"
+        }
+      ]
+    }
+  },
+  "promoy18-030": {
+    "phase": 2167,
+    "faces": [
+      {
+        "name": "罪・獄・殺",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体破壊し、オーラを１枚、自分の墓地から選ぶ。そのオーラのコストが、破壊されたクリーチャーより小さければ、バトルゾーンに出す。そうでなければ、自分の手札に加える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GokuDestroy2167"
+        }
+      ]
+    }
+  },
+  "dmrp10-025": {
+    "phase": 2167,
+    "faces": [
+      {
+        "name": "罪・獄・殺",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体破壊し、オーラを１枚、自分の墓地から選ぶ。そのオーラのコストが、破壊されたクリーチャーより小さければ、バトルゾーンに出す。そうでなければ、自分の手札に加える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GokuDestroy2167"
+        }
+      ]
+    }
   }
 }
