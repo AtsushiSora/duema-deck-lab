@@ -53,7 +53,7 @@ export function createGachiroboRules(api){
  case'g10_Bounce':{const player=s.players.findIndex(p=>p.battle.some(x=>x.uid===v));if(player>=0)move(s,[{player,uid:v,to:'hand'}]);break;}
  case'g10_Guignol':put(s,{...t,op:v==='bounce'?'g10_Bounce':'g10_GuignolMill'});break;
  case'g10_GuignolMill':if(v){const x=policyRemove(s,t.p,'grave',v,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
- case'g10_RevDeclare':{const row=s.g10RevDeclarations.shift();if(v){api.log(s,t.p,'revolutionZero','カンビアーレの革命0を使用宣言',{cardId:t.source});api.enqueue(s,t.p,{uid:row.uid,source:row.source,effect:'extended',task:task('g10_RevSummon',t.p,row.source,row)});}break;}
+ case'g10_RevDeclare':{const row=s.g10RevDeclarations.shift();if(v){api.log(s,t.p,'revolutionZero',card(row.source).name+'の革命0を使用宣言',{cardId:t.source});api.enqueue(s,t.p,{uid:row.uid,source:row.source,effect:'extended',task:task('g10_RevSummon',t.p,row.source,row)});}break;}
  default:throw Error('未実装のガチロボ選択：'+t.op);
  }return true;}
  const deckSafe=(s,p)=>creatures(s,p).some(x=>effective(x,s).bigBang);
@@ -63,7 +63,7 @@ export function createGachiroboRules(api){
  battleWins(s,p,w){const x=w&&s.players[p].battle.find(x=>x.uid===w.uid),c=x&&effective(x,s);return c?.cougarWin?[{player:p,uid:x.uid,source:x.cardId,task:task('g10_Cougar',p,x.cardId)}]:c?.gachiWinDraw?[{player:p,uid:x.uid,source:x.cardId,task:task('optionalDrawOne',p,x.cardId)}]:[];},
  entry(s,p,x){if(!api.isCreature(s,x))return;const c=effective(x,s),entryText=c.justDiver||/(?:^|\n)このクリーチャー[がを](?:バトルゾーンに)?出(?:た|した)時/.test(String(c.text).split('\n【呪文面】')[0]);if(entryText)for(const y of creatures(s,1-p))if(effective(y,s).blackBean)on(s,1-p,y,'g10_Bean',{owner:p,target:x.uid,targetInc:x.incarnation||0});},
  shieldHand(s,p,x){if(card(x).revolutionZero&&!s.players[p].shields.length)(s.g10RevDeclarations??=[]).push({p,uid:x.uid,serial:x.zoneSerial||0,source:x.cardId});},
- shieldDeclarations(s){const rows=s.g10RevDeclarations;if(!rows?.length||s.decision)return false;const row=rows[0],x=s.players[row.p].hand.find(x=>x.uid===row.uid&&(x.zoneSerial||0)===row.serial);if(!x){rows.shift();return false;}choice(s,task('g10_RevDeclare',row.p,row.source,row),'カンビアーレの革命0を宣言しますか？',[opt('宣言する',true,30,x.cardId),skip()]);return true;},
+ shieldDeclarations(s){const rows=s.g10RevDeclarations;if(!rows?.length||s.decision)return false;const row=rows[0],x=s.players[row.p].hand.find(x=>x.uid===row.uid&&(x.zoneSerial||0)===row.serial);if(!x){rows.shift();return false;}choice(s,task('g10_RevDeclare',row.p,row.source,row),card(row.source).name+'の革命0を宣言しますか？',[opt('宣言する',true,30,x.cardId),skip()]);return true;},
  mainActions(s,p){const own=s.players[p],x=own.deck[0];if(api.deckLocked(s,p)||p!==s.active||!x||card(x).type!=='creature'||!creatures(s,p).some(x=>effective(x,s).orochiTop)||!api.canEnter(s,p,card(x),{origin:'deck',execution:true})||!api.canCast(s,p,card(x))||card(x).evolution&&!api.evolutionBases(s,p,card(x)).length||!api.canPay(s,p,{...card(x),summonOrigin:'deck'}))return [];return [{kind:'play',uid:x.uid,cardId:x.cardId,origin:'deck',cost:api.summonCost(s,p,{...card(x),summonOrigin:'deck'}),label:'山札の上の'+card(x).name+'を召喚'}];},
  };
 }

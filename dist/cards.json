@@ -359669,17 +359669,187 @@
       "g2020OptionalMana": "spell2222",
       "supportBatch": "phase-2222",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp22-004",
+      "name": "イカズチ邪姫 ＜アレフ.鬼＞",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "デモニオ/鬼レクスターズ",
+      "text": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー\nこのクリーチャーが出た時、タマシードから進化していれば、相手のシールドを１つ選んで持ち主の墓地に置く。\nこのクリーチャーが攻撃する時、相手の、コスト５以下のクリーチャー１体またはコスト５以下のタマシードを１枚破壊する。\n自分のターン中、カードがどこからでも相手の墓地に置かれた時、カードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-004",
+      "limit": 4,
+      "starEvolution": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g1052TamaseedEntry": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldMove685",
+          "owner": "opponent",
+          "n": 1,
+          "to": "grave",
+          "required": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 1,
+          "optional": false,
+          "g173Targets": true,
+          "g193Select": true,
+          "filter": {
+            "creatureOrSeed": true,
+            "max": 5
+          },
+          "to": "grave"
+        }
+      ],
+      "g1276OpponentGrave": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g465OwnTurn": true,
+            "g272ManaCount": 0
+          },
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2223",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmsd21-001",
+      "name": "終来王鬼 ジャオウガ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 8000,
+      "race": "デモニオ/鬼レクスターズ",
+      "text": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の山札の上から５枚を見る。その中から進化クリーチャー１体またはタマシードを１枚相手に見せ、手札に加えてもよい。残りを好きな順序で山札の下に置く。その後、相手に見せたカードのコスト以下の、相手のクリーチャー１体またはタマシードを１枚破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsd21-001",
+      "limit": 4,
+      "starEvolution": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 5,
+          "g841DeckPeek": true,
+          "g791OrderRest": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": 1,
+              "to": "hand",
+              "optional": true,
+              "reveal": true,
+              "g2223Jaouga": true,
+              "filter": {
+                "any": [
+                  {
+                    "creature": true,
+                    "evolution": true
+                  },
+                  {
+                    "g295Tamaseed": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2223",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-011",
+      "name": "E2連結 俺丸「ライバック」",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 13000,
+      "race": "ディスペクター/ゼニス/ハンター",
+      "text": "革命０：このクリーチャーを自分のシールドゾーンから手札に加えた時、自分のシールドが１つもなければ、このクリーチャーを自分の手札からコストを支払わずに召喚してもよい。\nEXライフ（このクリーチャーを出す時、自分の山札の上から１枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが召喚によって出た時、次の自分のターンのはじめまで、自分はゲームに負けない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-011",
+      "limit": 4,
+      "revolutionZero": true,
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Lock",
+          "g746Self": true,
+          "limit": {
+            "kind": "g34NoLose"
+          }
+        }
+      ],
+      "supportBatch": "phase-2223",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2222,
-    "checkedAt": "2026-11-30T21:41:54.782Z",
-    "baseCount": 10879,
+    "phase": 2223,
+    "checkedAt": "2026-11-30T21:54:15.902Z",
+    "baseCount": 10882,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10882,
+    "totalCount": 10885,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/41440/",
+      "https://dm.takaratomy.co.jp/rule/qa/41068/",
+      "https://dm.takaratomy.co.jp/rule/qa/47926/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -395770,6 +395940,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36589/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2222,
+        "checkedAt": "2026-11-30T21:41:54.782Z",
+        "baseCount": 10879,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10882,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

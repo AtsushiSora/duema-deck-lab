@@ -7964,6 +7964,8 @@ export function createSixPhotoRules(api){
     }else transferred=zoneMove(s,t.p,'deck',uid,stage.to,{...t,tapped:stage.tapped||stage.tapMulticolor&&api.manaColors(card(y)).length>1,g657FaceUp:stage.g657FaceUp??t.g657FaceUp});
     if(powerMatches&&transferred&&own[stage.to].some(x=>x.uid===uid))after=[...(after||[]),...follow.defs];
     if(stage.g2215AfterSpell&&y)after=[...(after||[]),{op:'Target',to:'hand',optional:true}];
+    // Jaouga reads the card it revealed, after ordering the unselected cards.
+    if(stage.g2223Jaouga&&y)after=[...(after||[]),{op:'Select',owner:'opponent',origin:'battle',n:1,optional:false,g173Targets:true,g193Select:true,to:'grave',filter:{creatureOrSeed:true,...(cost(card(y))===Infinity?{}:{max:cost(card(y))})}}];
     if(stage.g2194OpponentDestroy&&transferred&&own.hand.some(x=>x.uid===uid))handTransfers2194++;
     if(multiBounce2194)after=[...(after||[]),{op:'Target',anyOwner:true,to:'hand',optional:true}];
    }
