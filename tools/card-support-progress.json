@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10879,
-  "pendingNames": 970,
-  "phase": 2221,
-  "added": 4,
+  "supportedNames": 10882,
+  "pendingNames": 967,
+  "phase": 2222,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -152,11 +152,11 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 477,
+    "クリーチャー": 475,
     "デュエルメイト呪文": 8,
     "呪文": 87,
     "S-MAX進化クリーチャー": 5,
-    "進化クリーチャー": 65,
+    "進化クリーチャー": 64,
     "スター進化クリーチャー": 24,
     "デュエルメイト・クリーチャー": 4,
     "ルール・プラス": 1,
@@ -209,7 +209,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 645,
+    "未対応の能力文": 642,
     "複数面・特殊カードタイプまたは情報不足": 271,
     "未対応の召喚時能力": 10,
     "未対応のD2フィールド能力": 8,
@@ -655755,17 +655755,198 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "47501f9d8f3e3d9e985181714c5bc3256d5f5a14"
+    },
+    {
+      "phase": 2222,
+      "checkedAt": "2026-11-30T21:44:59.984Z",
+      "baseline": "47501f9d8f3e3d9e985181714c5bc3256d5f5a14",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10879,
+      "currentNames": 10882,
+      "remainingNames": 473,
+      "added": [
+        {
+          "id": "dmr19-025",
+          "name": "超七極 Gio"
+        },
+        {
+          "id": "promoy20-cp11",
+          "name": "伝説の切札龍"
+        },
+        {
+          "id": "dmrp18-008",
+          "name": "沸天混成 ジョバンセン・ガロウズ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2222,
+        "baseline": "47501f9d8f3e3d9e985181714c5bc3256d5f5a14",
+        "originalDefinitionsUnchanged": 10879,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10882,
+        "uniqueIds": 10882,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10879,
+        "existingImageReferenceRowsUnchanged": 14273,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2222": {
+          "name": "official-2222",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2222.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.352,
+          "log": "tmp/duema-target-10000/official-2222.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2222-all": {
+          "name": "focused-2222-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2222-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.429,
+          "log": "tmp/duema-target-10000/focused-2222-all.log",
+          "passed": 37,
+          "logSha256": "6f5f6694a690741f45cda2d7b39915fb25814c0c9031f5a9aad3eafa22d67ed5"
+        },
+        "related-2222": {
+          "name": "related-2222",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(Gio selects optional distinct cost9 hand cards, reveals only those on confirmed summon, and evolves normally|Gio reveal can be cancelled before public information/payment and Diamond prohibits reduction|Ryusei immediately attacks an untapped creature and keeps protection through source departure and save|Ryusei stops a deck-out during protection and normal defeat resumes when it expires|five-color mana supplies one civilization and zero points, including legal civilization overpayment|one multicolor card does not simultaneously pay two civilization requirements)$|^(MANUALperCARD optionalVALUES paidCOMMIT andRESTORE |AUTOMATICsolver reducedCARDcount ODDcost andCIVILIZATION remainsDISTINCT |NIBAI changesprintedZERO mana butNOTabsentSYMBOL norBATTLEbirds |optionalMANA paymentCANCEL restoresORIGINALstate )",
+            "tests/gate-effects.test.mjs",
+            "tests/standard746-effects.test.mjs",
+            "tests/standard2020-effects.test.mjs",
+            "tests/mana-payment.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.76,
+          "log": "tmp/duema-target-10000/related-2222.log",
+          "passed": 26,
+          "logSha256": "38c15e07b073d82e79c7ededfc9fbd30158c6a97b6589bf36f80314168b8c9f6"
+        },
+        "check-2222": {
+          "name": "check-2222",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.792,
+          "log": "tmp/duema-target-10000/check-2222.log",
+          "passed": 0,
+          "logSha256": "393d46e2d0e18eede95a362faf2ba51d5a3722c6802b7a6aba568cb47d6d2b41"
+        },
+        "audit-2222": {
+          "name": "audit-2222",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.615,
+          "log": "tmp/duema-target-10000/audit-2222.log",
+          "passed": 0,
+          "logSha256": "ddfcbac2a87c50b8e17121d379fdf9886384f6e2ec3afa55007f8364e108d398"
+        },
+        "invariants-2222": {
+          "name": "invariants-2222",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2222"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.238,
+          "log": "tmp/duema-target-10000/invariants-2222.log",
+          "passed": 0,
+          "logSha256": "e4a9a3760e674fe39bb5320c36ebd07d9314e7be820adfc754d6d410f537df63"
+        }
+      },
+      "totalTestsPassed": 63,
+      "manifest": "tools/support-phase-2222.json",
+      "supported": 10882,
+      "pending": 967,
+      "engineVersion": "0.602.746",
+      "held": [],
+      "nextCandidates": [
+        "Rydon",
+        "Ushimitsu and full physical seed evolution",
+        "Additional complete native-effect families"
+      ],
+      "verificationScope": "Both seats. Gio standalone exact name/ID distinguished from Twin; reveal distinct other hand physical cost9 cards only, cancel before public reveal, confirm true evolution cost with manual mana and reduction bans. Dragon of Duel triple sympathy active own Dragon creatures only, floor1, haste Q4, actual summon-only CIP including free summons, own loss/opponent win prohibitions persist after source leave until next own start. Johansen paid8 before own ability active, obligatory grave spell recovery including Twin any face and grave locks, EX Life entry/leave, printed PA5000/T3, per-physical mana optional1or2 exclusively when casting spells, current face and multiple-source/zero/fivecolor values, standard creature/cross/ability payments unaffected and AES.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2222-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2222-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.341,
+          "log": "tmp/duema-target-10000/focused-2222-all-previous-1796075045957104000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2222-all.log",
+          "reason": "Corrected EX Life fixture: when it is the sole mandatory replacement, the engine applies it automatically without a choice. Kept assertions on the same creature remaining and the exact EX Life shield removal. Focused tests and related payment/Gio/protection tests pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2221,
-    "nextPhase": 2222,
+    "lastVerifiedPhase": 2222,
+    "nextPhase": 2223,
     "workInProgress": null,
     "nextCandidates": [
-      "Hyper Energy Skel Hunter",
-      "Hasame",
-      "Remaining native full-effect candidates"
+      "Rydon",
+      "Ushimitsu and full physical seed evolution",
+      "Additional complete native-effect families"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -656678,11 +656859,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2221,
-      "baseline": "4379c60f6111efaa9943c0dadb389659a290caa9",
-      "supportedNames": 10879,
-      "artifact": "tools/target10000-registration-checkpoint-2221.json",
-      "checkedAt": "2026-11-30T21:40:12.868Z"
+      "phase": 2222,
+      "baseline": "47501f9d8f3e3d9e985181714c5bc3256d5f5a14",
+      "supportedNames": 10882,
+      "artifact": "tools/target10000-registration-checkpoint-2222.json",
+      "checkedAt": "2026-11-30T21:44:59.984Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -659801,8 +659982,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10879,
-      "remaining": 476,
+      "currentNames": 10882,
+      "remaining": 473,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -659810,14 +659991,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2221,
+      "lastPhase": 2222,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2221.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2222.json",
       "nextCandidates": [
-        "Hyper Energy Skel Hunter",
-        "Hasame",
-        "Remaining native full-effect candidates"
+        "Rydon",
+        "Ushimitsu and full physical seed evolution",
+        "Additional complete native-effect families"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -692202,7 +692383,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2221,
+      "phase": 2222,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -692367,8 +692548,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10879,
-      "remaining": 476,
+      "currentNames": 10882,
+      "remaining": 473,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -692376,14 +692557,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2221,
+      "lastPhase": 2222,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2221.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2222.json",
       "nextCandidates": [
-        "Hyper Energy Skel Hunter",
-        "Hasame",
-        "Remaining native full-effect candidates"
+        "Rydon",
+        "Ushimitsu and full physical seed evolution",
+        "Additional complete native-effect families"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -744259,10 +744440,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2221,
+    "phase": 2222,
     "threshold": 11355,
-    "supportedNames": 10879,
-    "pendingNames": 970,
+    "supportedNames": 10882,
+    "pendingNames": 967,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -744271,7 +744452,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2221.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2222.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

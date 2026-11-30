@@ -116673,5 +116673,115 @@
         }
       ]
     }
+  },
+  "dmr19-025": {
+    "phase": 2222,
+    "faces": [
+      {
+        "name": "超七極 Gio",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "進化―自分の光のクリーチャー１体の上に置く。\nこのクリーチャーを召喚する時、自分の手札にある他のコスト９のカードを好きな数、相手に見せてもよい。こうして見せたカード１枚につき、このクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にならない。\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+        "race": "エンジェル・コマンド/侵略者",
+        "powerText": "11500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "光"
+      },
+      "blocker": true,
+      "breaker": 2,
+      "gio": true
+    }
+  },
+  "promoy20-cp11": {
+    "phase": 2222,
+    "faces": [
+      {
+        "name": "伝説の切札龍",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 20,
+        "costText": "20",
+        "abilityText": "トリプル・シンパシー：ドラゴン（このクリーチャーの召喚コストを、バトルゾーンにある自分のドラゴン１体につき３少なくする。ただしコストは０以下にはならない）\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nQ・ブレイカー（このクリーチャーはシールドを４つブレイクする）\nこのクリーチャーが召喚によって出た時、次の自分のターンのはじめまで自分はゲームに負けず、相手はゲームに勝たない。",
+        "race": "アーマード・ドラゴン/メガ・コマンド・ドラゴン/ジョーカーズ・ドラゴン",
+        "powerText": "20000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "amount": 3,
+        "minimum": 1
+      },
+      "speedAttacker": true,
+      "breaker": 4,
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Lock",
+          "g746Self": true,
+          "limit": {
+            "kind": "g34NoLose"
+          }
+        }
+      ]
+    }
+  },
+  "dmrp18-008": {
+    "phase": 2222,
+    "faces": [
+      {
+        "name": "沸天混成 ジョバンセン・ガロウズ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/火",
+        "civilizations": [
+          "光",
+          "水",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nT・ブレイカー\nパワーアタッカー+5000\nこのクリーチャーが出た時、自分の墓地の呪文をすべて手札に戻す。\n自分のマナゾーンのカードをタップして呪文を唱える時、そのうちの好きな枚数のカードの、マナの数字を２にしてもよい。",
+        "race": "ディスペクター/フレイム・コマンド/グレートメカオー",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "breaker": 3,
+      "attackBonus": 5000,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RecoverAll326",
+          "zones": [
+            "grave"
+          ],
+          "filter": {
+            "g228Face": {
+              "type": "spell"
+            }
+          }
+        }
+      ],
+      "g2020OptionalMana": "spell2222"
+    }
   }
 }

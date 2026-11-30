@@ -359568,18 +359568,118 @@
       ],
       "supportBatch": "phase-2221",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr19-025",
+      "name": "超七極 Gio",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 11500,
+      "race": "エンジェル・コマンド/侵略者",
+      "text": "進化―自分の光のクリーチャー１体の上に置く。\nこのクリーチャーを召喚する時、自分の手札にある他のコスト９のカードを好きな数、相手に見せてもよい。こうして見せたカード１枚につき、このクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にならない。\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr19-025",
+      "limit": 4,
+      "evolution": {
+        "civilization": "光"
+      },
+      "blocker": true,
+      "breaker": 2,
+      "gio": true,
+      "supportBatch": "phase-2222",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy20-cp11",
+      "name": "伝説の切札龍",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 20,
+      "power": 20000,
+      "race": "アーマード・ドラゴン/メガ・コマンド・ドラゴン/ジョーカーズ・ドラゴン",
+      "text": "トリプル・シンパシー：ドラゴン（このクリーチャーの召喚コストを、バトルゾーンにある自分のドラゴン１体につき３少なくする。ただしコストは０以下にはならない）\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nQ・ブレイカー（このクリーチャーはシールドを４つブレイクする）\nこのクリーチャーが召喚によって出た時、次の自分のターンのはじめまで自分はゲームに負けず、相手はゲームに勝たない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy20-cp11",
+      "limit": 4,
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "amount": 3,
+        "minimum": 1
+      },
+      "speedAttacker": true,
+      "breaker": 4,
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Lock",
+          "g746Self": true,
+          "limit": {
+            "kind": "g34NoLose"
+          }
+        }
+      ],
+      "supportBatch": "phase-2222",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp18-008",
+      "name": "沸天混成 ジョバンセン・ガロウズ",
+      "civ": "光/水/火",
+      "civilizations": [
+        "光",
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "ディスペクター/フレイム・コマンド/グレートメカオー",
+      "text": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nT・ブレイカー\nパワーアタッカー+5000\nこのクリーチャーが出た時、自分の墓地の呪文をすべて手札に戻す。\n自分のマナゾーンのカードをタップして呪文を唱える時、そのうちの好きな枚数のカードの、マナの数字を２にしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp18-008",
+      "limit": 4,
+      "exLife": true,
+      "breaker": 3,
+      "attackBonus": 5000,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RecoverAll326",
+          "zones": [
+            "grave"
+          ],
+          "filter": {
+            "g228Face": {
+              "type": "spell"
+            }
+          }
+        }
+      ],
+      "g2020OptionalMana": "spell2222",
+      "supportBatch": "phase-2222",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2221,
-    "checkedAt": "2026-11-30T21:35:36.005Z",
-    "baseCount": 10875,
-    "newEffectCards": 4,
+    "phase": 2222,
+    "checkedAt": "2026-11-30T21:41:54.782Z",
+    "baseCount": 10879,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10879,
+    "totalCount": 10882,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36589/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -395655,6 +395755,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/42483/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36934/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2221,
+        "checkedAt": "2026-11-30T21:35:36.005Z",
+        "baseCount": 10875,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10879,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36589/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
