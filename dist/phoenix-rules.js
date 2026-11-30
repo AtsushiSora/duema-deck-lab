@@ -309,7 +309,20 @@ export function createPhoenixRules(api){
   function visit(i,chosen){if(i===pool.length){if(chosen.length&&valid(chosen))out.push(opt(chosen.map(x=>card(x).name).join('と')+'とリンク',chosen.length===1?chosen[0].uid:chosen.map(x=>x.uid),40+chosen.length,chosen[0].cardId));return;}visit(i+1,chosen);if(valid([...chosen,pool[i]]))visit(i+1,[...chosen,pool[i]]);}
   visit(0,[]);return out;
  }
+ function orderedChain2229(x){const parts=godParts(x),order=x.g2229GodOrder;return order?.length===parts.length&&order.every(uid=>parts.some(y=>y.uid===uid))?order.map(uid=>parts.find(y=>y.uid===uid)):parts;}
+ function chainOptions2229(s,p,c){
+  const rule=c.g2229GodChain,at=y=>card(y.cardId).g2229GodChain.index;
+  const pool=creatures(s,p).filter(x=>!x.sealed&&!api.ignored(s,x)&&godParts(x).every(y=>card(y.cardId).g2229GodChain?.family===rule.family)&&!godParts(x).some(y=>at(y)===rule.index));
+  const valid=rows=>{const slots=[rule.index,...rows.flatMap(x=>godParts(x).map(at))];return new Set(slots).size===slots.length;};
+  const left=pool.filter(x=>(at(orderedChain2229(x).at(-1))+1)%rule.size===rule.index),right=pool.filter(x=>(rule.index+1)%rule.size===at(orderedChain2229(x)[0]));
+  const out=[];
+  for(const x of left)out.push(opt(card(x).name+'の右側にリンク',{roots:[x.uid],order:[...orderedChain2229(x).map(y=>y.uid),null]},40,x.cardId));
+  for(const x of right)out.push(opt(card(x).name+'の左側にリンク',{roots:[x.uid],order:[null,...orderedChain2229(x).map(y=>y.uid)]},40,x.cardId));
+  for(const a of left)for(const b of right)if(a!==b&&valid([a,b]))out.push(opt(card(a).name+'と'+card(b).name+'の間にリンク',{roots:[a.uid,b.uid],order:[...orderedChain2229(a).map(y=>y.uid),null,...orderedChain2229(b).map(y=>y.uid)]},60,a.cardId));
+  return out;
+ }
  function linkOptions(s,p,c){
+  if(c.g2229GodChain)return chainOptions2229(s,p,c);
   if(c.g1859GodGrid)return gridOptions1859(s,p,c);
   const offer=x=>opt(card(x).name+'とリンク',x.uid,40,x.cardId);
   const pool=creatures(s,p).filter(x=>!api.ignored(s,x)&&!x.sealed);
@@ -365,14 +378,15 @@ export function createPhoenixRules(api){
  beginLink(s,p,x,base,options){if(!card(x).g31God||options.g31Linked||!linkOptions(s,p,card(x)).length)return false;(s.players[p].g31Holding??=[]).push(x);put(s,task('g31_Link',p,x.cardId,{uid:x.uid,base,options}));return true;},
  link(s,p,x,options){
   if(!options.g31Partner)return x;
-  const own=s.players[p],ids=[options.g31Partner].flat();
+  const own=s.players[p],chain=options.g31Partner?.roots?options.g31Partner:null,ids=chain?chain.roots:[options.g31Partner].flat();
   const [base,...others]=ids.map(uid=>own.battle.find(y=>y.uid===uid));
   if(!base||others.some(y=>!y))return x;
-  const originalLink=card(x).g1334God||hasGod(base,deathId)||card(base).g1334God||card(x).g1859GodGrid;
+  const originalLink=!!chain||card(x).g1334God||hasGod(base,deathId)||card(base).g1334God||card(x).g1859GodGrid;
   if(base.godLinks?.length&&!originalLink)return x;
   if(originalLink){
    const names=[base,...others,x].map(y=>card(y).name);
    mergeGods(s,p,base,[...others,x],x);
+   if(chain){for(const part of godParts(base))delete part.g2229GodOrder;base.g2229GodOrder=chain.order.map(uid=>uid??x.uid);}
    api.log(s,p,'godLink',names.join('と')+'をG・リンク',{cardId:x.cardId});
    if(completeHdm(base)&&!api.ignored(s,base))on(s,p,godParts(base).find(y=>card(y).id===deathId),'DeathLink');
   }else{

@@ -4182,6 +4182,11 @@ export function createSixPhotoRules(api){
   if(rule&&ownCondition(s,t.p,rule.condition,y.uid,y.incarnation||0))start(s,t,rule.defs.map(d=>({...d,defs:d.defs.map(d=>d.op==='SelfGraveRevive644'?{...d,serial:t.serial}:d)})));
   break;
  }
+ case'g34_Indra2229':{
+  const host=sourceHost474(s,t)?.x,n=host?(host.godLinks?.length||0):(t.lastKnownCount||0);
+  if(n)start(s,t,Array.from({length:n},()=>[{op:'OpponentSelect',origin:'battle',to:'grave',n:1},{op:'OpponentSelect',origin:'mana',to:'grave',n:1,g184ManaLoss:true}]).flat());
+  break;
+ }
  case'g34_Gios2228':{
   const y=own.mana.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
   if(y&&ownCondition(s,t.p,{g448NoName:'黒魔誕ダーク・ジオス'}))start(s,t,[{op:'Offer',title:'黒魔誕ダーク・ジオスをマナから出す？',defs:[{op:'SelfManaDeploy975',serial:t.serial}]}]);
@@ -14090,7 +14095,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  if(!api.selfStopped(s,p))for(const defs of c.g1547ExtraAttacks||[])queue(s,p,x,defs);
  if(!api.ignored(s,x)&&!api.selfStopped(s,p))for(const part of[x,...(x.godLinks||[])]){
   const def=card({...part,godLinks:[]});
-  if(def.g1878GodAttack)queue(s,p,part,def.g1878GodAttack.map(d=>d.g1967PhysicalCount?{...d,lastKnownCount:api.allLayers(x).length}:d.g1878Linked?{...d,g1878LastLinked:!!x.godLinks?.length}:d),def.id);
+  if(def.g1878GodAttack)queue(s,p,part,def.g1878GodAttack.map(d=>d.g2229LinkedCount?{...d,lastKnownCount:x.godLinks?.length||0}:d.g1967PhysicalCount?{...d,lastKnownCount:api.allLayers(x).length}:d.g1878Linked?{...d,g1878LastLinked:!!x.godLinks?.length}:d),def.id);
  }
  if(c.g34Attack&&!api.selfStopped(s,p)){
   // Attack trigger conditions are checked before any attack effects resolve (QA 42519).
@@ -14585,6 +14590,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    }
   }
   // A linked unit retains each physical God's independent death-watching ability.
+  snapshot.g2229PhysicalDeath=s.players.flatMap((own,p)=>own.battle.flatMap(host=>host.sealed||!api.isCreature(s,host)||api.ignored(s,host)?[]:(host.godLinks||[]).flatMap(part=>card(part.cardId).g2229PhysicalDeath?[{p,uid:part.uid,incarnation:part.incarnation||0,cardId:part.cardId,defs:card(part.cardId).g172Death}]:[])));
   snapshot.g1876LinkedDeathWatches=s.players.flatMap((own,p)=>own.battle.flatMap(host=>{
    if(host.sealed||api.ignored(s,host))return [];
    const unit=snapshot.death303.find(row=>row.p===p&&row.uid===host.uid);
@@ -14600,6 +14606,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(to==='hand'&&!x.sealed&&api.isCreature(s,x)&&race(effective(x,s),'ジョーカーズ'))return1975.set(x,{p,entries:returnedEntry1975(s,p,x),watchers:snapshot?.g1975JokerReturn?.[p]||creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1975JokerReturn).map(y=>({uid:y.uid,incarnation:y.incarnation||0,cardId:y.cardId}))});
   // Leave-triggered abilities originate in battle even after the source has moved.
   const queueBattle=(s,owner,source,defs,id=source.cardId)=>queue(s,owner,source,defs,id,owner);
+  if(to==='grave'&&destroy)for(const ref of snapshot?.g2229PhysicalDeath||[])if(ref.p===p&&key(ref)===key(x))queueBattle(s,p,x,ref.defs,ref.cardId);
   // An ability that sees its own move to the graveyard looks back only for its own card.
   const graveDefs=card(x).g838AnyGrave;
   if(to==='grave'&&graveDefs&&(snapshot?.g838SelfGrave?.includes(key(x))??!api.ignored(s,x)))queueBattle(s,p,x,graveDefs.map(d=>d.op==='SelfGraveMana1431'?{...d,serial:(x.zoneSerial||0)+1}:d));

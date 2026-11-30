@@ -360392,18 +360392,117 @@
       "g2228FirstTwoTap": true,
       "supportBatch": "phase-2228",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm27-027",
+      "name": "炎神フレイム・アゴン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ゴッド",
+      "text": "このクリーチャーは、タップされていないクリーチャーを攻撃できる。\nこのクリーチャーは、このカードにリンクしているカード１枚につき「パワーアタッカー+2000」を得る。\nG・リンク《黒神ダーク・インドラ》の右横または《地神エメラルド・ファラオ》の左横。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27-027",
+      "limit": 4,
+      "g31God": "chain2229",
+      "g2229GodChain": {
+        "family": "penta",
+        "index": 4,
+        "size": 5
+      },
+      "attackUntapped": true,
+      "g2229AttackBonus": true,
+      "supportBatch": "phase-2229",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm27-009",
+      "name": "黒神ダーク・インドラ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "ゴッド",
+      "text": "このクリーチャーが攻撃する時、このカードにリンクしているカード１枚につき、相手は自分自身のクリーチャーを１体破壊し、カードを１枚マナゾーンから墓地に置く。\nこのクリーチャーが破壊された時、他のゴッドを１体、自分の墓地から手札に戻してもよい。\nG・リンク《海神ブルー・ポセイドン》の右横または《炎神フレイム・アゴン》の左横。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27-009",
+      "limit": 4,
+      "g31God": "chain2229",
+      "g2229GodChain": {
+        "family": "penta",
+        "index": 3,
+        "size": 5
+      },
+      "g1878GodAttack": [
+        {
+          "op": "Indra2229",
+          "g2229LinkedCount": true
+        }
+      ],
+      "g2229PhysicalDeath": true,
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "optional": true,
+          "g186Other": true,
+          "filter": {
+            "creature": true,
+            "race": "ゴッド"
+          }
+        }
+      ],
+      "supportBatch": "phase-2229",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm27-003",
+      "name": "地神エメラルド・ファラオ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ゴッド",
+      "text": "相手がクリーチャーを選ぶ時、このクリーチャーを選ぶことはできない。(ただし、このクリーチャーを攻撃またはブロックしてもよい)\nこのクリーチャーは、このカードにリンクしているカード１枚につき、シールドをさらに１枚ブレイクする。\nG・リンク《炎神フレイム・アゴン》の右横または《天神シャイン・バルキリー》の左横。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27-003",
+      "limit": 4,
+      "g31God": "chain2229",
+      "g2229GodChain": {
+        "family": "penta",
+        "index": 0,
+        "size": 5
+      },
+      "untargetable": true,
+      "g2229ExtraBreak": true,
+      "supportBatch": "phase-2229",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2228,
-    "checkedAt": "2026-11-30T22:49:00.018Z",
-    "baseCount": 10895,
+    "phase": 2229,
+    "checkedAt": "2026-11-30T22:59:16.885Z",
+    "baseCount": 10898,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10898,
+    "totalCount": 10901,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41436/"
+      "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "https://dm.takaratomy.co.jp/rule/qa/42632/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -396587,6 +396686,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39982/",
           "https://dm.takaratomy.co.jp/rule/qa/41262/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2228,
+        "checkedAt": "2026-11-30T22:49:00.018Z",
+        "baseCount": 10895,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10898,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41436/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
