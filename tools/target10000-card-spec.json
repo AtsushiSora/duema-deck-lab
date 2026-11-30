@@ -113511,5 +113511,281 @@
         }
       ]
     }
+  },
+  "dm24ex2-005": {
+    "phase": 2210,
+    "faces": [
+      {
+        "name": "夢の弾丸 ジョリー・ザ・ジョニー",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "G・ゼロ：コストが異なる自分のクリーチャーが５体以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nバラエティ・ブレイカー（このクリーチャーは、コストが異なる自分のクリーチャーの数、シールドをブレイクする）\nこのクリーチャーは、出たターン、相手プレイヤーを攻撃できる。\nこのクリーチャーの攻撃中、相手は自分のクリーチャーと同じコストのクリーチャーを召喚できない。",
+        "race": "ジョーカーズ",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g396Zero": {
+        "all": [
+          {
+            "g2210CreatureCosts": 5
+          }
+        ]
+      },
+      "entryPlayerAttack": true,
+      "g2210Variety": true,
+      "g2210SummonLock": true
+    }
+  },
+  "dm24ex2-ChoG01": {
+    "phase": 2210,
+    "faces": [
+      {
+        "name": "夢の弾丸 ジョリー・ザ・ジョニー",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "G・ゼロ：コストが異なる自分のクリーチャーが５体以上あれば、このクリーチャーをコストを支払わずに召喚してもよい。\nバラエティ・ブレイカー（このクリーチャーは、コストが異なる自分のクリーチャーの数、シールドをブレイクする）\nこのクリーチャーは、出たターン、相手プレイヤーを攻撃できる。\nこのクリーチャーの攻撃中、相手は自分のクリーチャーと同じコストのクリーチャーを召喚できない。",
+        "race": "ジョーカーズ",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g396Zero": {
+        "all": [
+          {
+            "g2210CreatureCosts": 5
+          }
+        ]
+      },
+      "entryPlayerAttack": true,
+      "g2210Variety": true,
+      "g2210SummonLock": true
+    }
+  },
+  "dmr18-s09": {
+    "phase": 2210,
+    "faces": [
+      {
+        "name": "超幻影 ワラシベイベー",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化―自分の自然のクリーチャー１体の上に置く。\n侵略―自然のパワー6000以上のクリーチャー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の他のクリーチャーを１体マナゾーンに置いてもよい。そうしたら、自分の山札の上から３枚を見る。その中からミステリー・トーテムまたは自然の侵略者を１体、バトルゾーンに出してもよい。残りを好きな順序で山札の一番下に置く。",
+        "race": "ミステリー・トーテム/侵略者",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "自然"
+      },
+      "invasion": {
+        "origins": [
+          "hand"
+        ],
+        "colors": [
+          "自然"
+        ],
+        "anyCreature": true,
+        "minPower": 6000
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g179Other": true,
+          "to": "mana",
+          "optional": true,
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "LookDeploy530",
+              "n": 3,
+              "limit": 1,
+              "filter": {
+                "creature": true,
+                "any": [
+                  {
+                    "race": "ミステリー・トーテム"
+                  },
+                  {
+                    "race": "侵略者",
+                    "color": "自然"
+                  }
+                ]
+              },
+              "rest": "bottom"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24rp4-TD3": {
+    "phase": 2210,
+    "faces": [
+      {
+        "name": "超幻影 ワラシベイベー",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化：自然のクリーチャー１体の上に置く。\n侵略：自然のパワー6000以上のクリーチャー\nW・ブレイカー\nこのクリーチャーが出た時、自分の他のクリーチャーを１体マナゾーンに置いてもよい。そうしたら、自分の山札の上から３枚を見る。その中からミステリー・トーテム・クリーチャーまたは自然の侵略者クリーチャーを１体、出してもよい。残りを好きな順序で山札の下に置く。",
+        "race": "ミステリー・トーテム/侵略者",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "自然"
+      },
+      "invasion": {
+        "origins": [
+          "hand"
+        ],
+        "colors": [
+          "自然"
+        ],
+        "anyCreature": true,
+        "minPower": 6000
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g179Other": true,
+          "to": "mana",
+          "optional": true,
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "LookDeploy530",
+              "n": 3,
+              "limit": 1,
+              "filter": {
+                "creature": true,
+                "any": [
+                  {
+                    "race": "ミステリー・トーテム"
+                  },
+                  {
+                    "race": "侵略者",
+                    "color": "自然"
+                  }
+                ]
+              },
+              "rest": "bottom"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp12-036": {
+    "phase": 2210,
+    "faces": [
+      {
+        "name": "音奏 アコルデ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n相手のターン中に、このクリーチャーまたは自分の他のクリーチャーが破壊された時、それがこのターンはじめて破壊された自分のクリーチャーなら、GR召喚する。（GR召喚：自分の超GRの上から１枚目を、コストを支払ったものとして召喚する）",
+        "race": "メタリカ/ワンダフォース",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g303DeathWatch": {
+        "self": true,
+        "opponentTurn": true,
+        "g1733FirstForPlayer": true,
+        "defs": [
+          {
+            "op": "AuraGr1353"
+          }
+        ]
+      }
+    }
+  },
+  "dm23rp3-026": {
+    "phase": 2210,
+    "faces": [
+      {
+        "name": "ボルシャックの古代神殿",
+        "typeText": "タマシード",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "すべてのクリーチャーに「スピードアタッカー」と「ブロッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない。「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）\nこのタマシードが破壊された時、相手のクリーチャーを１体選び、タップする。その後、このターン、自分のクリーチャー１体に「スピードアタッカー」を与え、バトル中のパワーを +1000000する。",
+        "race": "アーマード・サン",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "g208Auras": [
+        {
+          "both": true,
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "speedAttacker": true,
+            "blocker": true
+          }
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "Target",
+          "tap": true
+        },
+        {
+          "op": "Target",
+          "owner": "self",
+          "grant": {
+            "speedAttacker": true
+          },
+          "g2210BattlePower": 1000000
+        }
+      ]
+    }
   }
 }
