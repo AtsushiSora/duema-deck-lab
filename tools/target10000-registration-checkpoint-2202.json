@@ -1,0 +1,187 @@
+{
+  "phase": 2202,
+  "checkedAt": "2026-11-30T17:48:25.502Z",
+  "baseline": "b6f600e491c6eed19b60bc1defbd1d2a2ff1d9f5",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10808,
+  "currentNames": 10813,
+  "remainingNames": 42,
+  "added": [
+    {
+      "id": "dmx21-012",
+      "name": "戦極無双"
+    },
+    {
+      "id": "dmr04-034",
+      "name": "爆熱 タイガー・ヴァーム"
+    },
+    {
+      "id": "dmx11-045",
+      "name": "黒神龍オドル・ニードル"
+    },
+    {
+      "id": "dmr05-066",
+      "name": "反時空の化身"
+    },
+    {
+      "id": "dmx21-005",
+      "name": "ボルシャック・ファイアー"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2202,
+    "baseline": "b6f600e491c6eed19b60bc1defbd1d2a2ff1d9f5",
+    "originalDefinitionsUnchanged": 10808,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10813,
+    "uniqueIds": 10813,
+    "added": 5,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10808,
+    "existingImageReferenceRowsUnchanged": 14150,
+    "officialPrintsReviewed": 13,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2202": {
+      "name": "official-2202",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2202.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.344,
+      "log": "tmp/duema-target-10000/official-2202.log",
+      "passed": 0,
+      "logSha256": "5e4519d83f59ca1f11855109e24642b020b10f9ab86492565719d7fe4d97356e"
+    },
+    "focused-2202-all": {
+      "name": "focused-2202-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2202-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.217,
+      "log": "tmp/duema-target-10000/focused-2202-all.log",
+      "passed": 31,
+      "logSha256": "b4e72f26bb8b3ff0f1fa814279a13cf058a82a0fbd5a29d96fddcb73d690e883"
+    },
+    "related-2202": {
+      "name": "related-2202",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(all after-battle self-destructors|after-battle destruction respects|Berlin literal QA34344|Counter|Senku)",
+        "tests/standard174-effects.test.mjs",
+        "tests/standard2191-effects.test.mjs",
+        "tests/standard2201-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.978,
+      "log": "tmp/duema-target-10000/related-2202.log",
+      "passed": 4,
+      "logSha256": "c199cad46dc096d4e763ec01a7985f7f627920cd41faed9e431302727a833053"
+    },
+    "check-2202": {
+      "name": "check-2202",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.693,
+      "log": "tmp/duema-target-10000/check-2202.log",
+      "passed": 0,
+      "logSha256": "4e838743404dbd0056db789452524548fcd579187dfcf779d127f336115c6684"
+    },
+    "audit-2202": {
+      "name": "audit-2202",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.302,
+      "log": "tmp/duema-target-10000/audit-2202.log",
+      "passed": 0,
+      "logSha256": "5e7422a824f11df8b8e8e53dd6978b64ec980b373602d9b02847345042401500"
+    },
+    "invariants-2202": {
+      "name": "invariants-2202",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2202"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.234,
+      "log": "tmp/duema-target-10000/invariants-2202.log",
+      "passed": 0,
+      "logSha256": "96e088e60cace1cd00d48b0db4dd1074c68e81a0d9c54da04ba945c7ac66889e"
+    }
+  },
+  "totalTestsPassed": 35,
+  "manifest": "tools/support-phase-2202.json",
+  "supported": 10813,
+  "pending": 1036,
+  "engineVersion": "0.602.726",
+  "held": [],
+  "nextCandidates": [
+    "dmr06-030",
+    "dm30-010",
+    "dm25-029"
+  ],
+  "verificationScope": "Senku9 ST either mandatory one<=9000 or optional any total<=12000 when own printed creature-name contains Musha/Yamato/Shiden; Tiger4 independent random recovery then deck creature search, both only ownmultiCREATURE, actualQA36534 public reveal BEFORE hand; Odoru6 ST tapped, nonforcing lureQA36675, actual battle triggers both destroy AFTER battle without falsely acquiring Slayer; Counter6W2 enemy spell/creature madness anyturn native, allied static power+5000/extrabreak1 per CURRENT enemy Psychic, ignored recipients affected/sources disabled; BolFire7 ST/name AttackChance current FireGRAVEcardcount power for selected ally THEN mandatory enemy battle, power expires; no enemy still ownboost. FullAes, actualuid and nonability changes preserved.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2202-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2202-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.998,
+      "log": "tmp/duema-target-10000/focused-2202-all-previous-1796060833425038000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2202-all.log",
+      "reason": "Corrected fixtures (valid 5000 tie creature, Counter printed6, native LookPick), total12000 includes initial9500 then excludes it after6000 selected; corrected tapped-entry flag to native g295EnterTapped. All31 focused pass."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

@@ -356816,19 +356816,258 @@
       "g2201Chomo": true,
       "supportBatch": "phase-2201",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx21-012",
+      "name": "戦極無双",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 9,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のパワー9000以下のクリーチャーを１体破壊する。バトルゾーンに自分の、名前に《武者》《大和》あるいは《紫電》とあるクリーチャーがあれば、相手のクリーチャーを、パワー9000以下を１体のかわりに、パワーの合計が12000以下になるように好きな数選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx21-012",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "creature": true,
+            "any": [
+              {
+                "g819CreatureNameIncludes": "武者"
+              },
+              {
+                "g819CreatureNameIncludes": "大和"
+              },
+              {
+                "g819CreatureNameIncludes": "紫電"
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "owner": "opponent",
+              "origin": "battle",
+              "to": "grave",
+              "n": "all",
+              "optional": true,
+              "g173Targets": true,
+              "g193Select": true,
+              "filter": {
+                "creature": true
+              },
+              "g506PowerBudget": 12000
+            }
+          ],
+          "elseDefs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 9000
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2202",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr04-034",
+      "name": "爆熱 タイガー・ヴァーム",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n次のうちいずれかひとつを選ぶ。バトルゾーンに自分の多色クリーチャーがある場合は、両方を選んでもよい。\n▼自分の墓地にある、このカード以外のカードをシャッフルする。その中から１枚、見ないで選び、手札に加える。その後、残りのカードをすべて表向きにして墓地に戻す。\n▼自分の山札を見る。その中からクリーチャーを１体選んで相手に見せ、自分の手札に加えてもよい。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-034",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "墓地からランダムに1枚",
+              "defs": [
+                {
+                  "op": "RandomGrave2202"
+                }
+              ]
+            },
+            {
+              "label": "山札からクリーチャー1体",
+              "defs": [
+                {
+                  "op": "Look",
+                  "g201Search": true,
+                  "stages": [
+                    {
+                      "to": "hand",
+                      "n": 1,
+                      "optional": true,
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ],
+                  "rest": "shuffle"
+                }
+              ]
+            },
+            {
+              "label": "両方",
+              "condition": {
+                "creature": true,
+                "multi": true
+              },
+              "defs": [
+                {
+                  "op": "RandomGrave2202"
+                },
+                {
+                  "op": "Look",
+                  "g201Search": true,
+                  "stages": [
+                    {
+                      "to": "hand",
+                      "n": 1,
+                      "optional": true,
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ],
+                  "rest": "shuffle"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2202",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx11-045",
+      "name": "黒神龍オドル・ニードル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ドラゴン・ゾンビ",
+      "text": "S・トリガー(このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい)\nバトルゾーンに出す時、このクリーチャーはタップして置く。\n相手の攻撃クリーチャーは、可能であればこのクリーチャーを攻撃する。\nこのクリーチャーがバトルする時、バトルの後、このクリーチャーと相手のクリーチャーを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-045",
+      "limit": 4,
+      "trigger": true,
+      "g431AttackMe": true,
+      "g2202BattleBothDie": true,
+      "g295EnterTapped": true,
+      "supportBatch": "phase-2202",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr05-066",
+      "name": "反時空の化身",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ミステリー・トーテム",
+      "text": "相手の呪文またはクリーチャーの能力によって、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに出してもよい。\nバトルゾーンにある相手のサイキック・クリーチャー１体につき、バトルゾーンにある自分のクリーチャーすべてのパワーは+5000され、シールドをさらに１枚ブレイクする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-066",
+      "limit": 4,
+      "enemyDiscardDeploy": true,
+      "breaker": 2,
+      "g205Aura": {
+        "power": 0,
+        "filter": {
+          "creature": true
+        },
+        "g2202PsychicPower": 5000
+      },
+      "g2202PsychicExtra": true,
+      "supportBatch": "phase-2202",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx21-005",
+      "name": "ボルシャック・ファイアー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー\nアタック・チャンス―名前に《ボルシャック》とあるクリーチャー（名前に《ボルシャック》とある自分のクリーチャーが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nこのターン、自分の墓地にある火のカード１枚につき、自分のクリーチャー１体のパワーを+1000する。相手のクリーチャーを１体選ぶ。その２体にバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx21-005",
+      "limit": 4,
+      "trigger": true,
+      "g417Chance": {
+        "name": "ボルシャック"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountPower561",
+          "zone": "grave",
+          "filter": {
+            "color": "火"
+          },
+          "amount": 1000,
+          "defs": [
+            {
+              "op": "FightBuff241",
+              "power": 0,
+              "g561Scale": true,
+              "spell": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2202",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2201,
-    "checkedAt": "2026-11-30T17:38:08.824Z",
-    "baseCount": 10804,
-    "newEffectCards": 4,
+    "phase": 2202,
+    "checkedAt": "2026-11-30T17:44:53.924Z",
+    "baseCount": 10808,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10808,
+    "totalCount": 10813,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47375/",
-      "https://dm.takaratomy.co.jp/rule/qa/31563/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36534/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36675/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -392593,6 +392832,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36789/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2201,
+        "checkedAt": "2026-11-30T17:38:08.824Z",
+        "baseCount": 10804,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10808,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47375/",
+          "https://dm.takaratomy.co.jp/rule/qa/31563/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

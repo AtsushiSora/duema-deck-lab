@@ -140,6 +140,8 @@ export function createSixPhotoRules(api){
   return due;
  }
  function chomo2201(s,p,x){return p>=0?creatures(s,p).filter(y=>y.uid!==x.uid&&!y.sealed&&!y.faceDown&&card(y).g2201Chomo&&!api.ignored(s,y)).length:0;}
+ function enemyPsychics2202(s,p){return creatures(s,1-p).filter(y=>!y.sealed&&!y.faceDown&&api.zoneCard(s,1-p,y,'battle').psychic).length;}
+ function psychicExtra2202(s,p){if(p<0)return 0;const n=creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&card(y).g2202PsychicExtra&&!api.ignored(s,y)).length;return n? n*enemyPsychics2202(s,p):0;}
  function shieldDeparture536(s,p){
   for(const x of creatures(s,p)){
    if(x.sealed)continue;
@@ -1204,7 +1206,7 @@ export function createSixPhotoRules(api){
      !aura.both&&owner!==(aura.opponent?1-sourceOwner:sourceOwner)||aura.other&&source.uid===x.uid||
      aura.turn==='own'&&s.active!==sourceOwner||aura.turn==='opponent'&&s.active===sourceOwner||
      !fits(aura.filter))continue;
-    bonus+=aura.power+(aura.g1856HandPower||0)*(typeof s.players[sourceOwner].hand==='number'?s.players[sourceOwner].hand:s.players[sourceOwner].hand.length);
+    bonus+=aura.power+(aura.g2202PsychicPower? aura.g2202PsychicPower*enemyPsychics2202(s,sourceOwner):0)+(aura.g1856HandPower||0)*(typeof s.players[sourceOwner].hand==='number'?s.players[sourceOwner].hand:s.players[sourceOwner].hand.length);
    }
   }
   return bonus;
@@ -4009,6 +4011,13 @@ export function createSixPhotoRules(api){
  case'g34_CountTarget544':start(s,t,[{...t.def,power:(own[t.zone]?.length||0)*t.amount}]);break;
  case'g34_ShinkaDelay543':if(sourceHost474(s,t)){const r={p:t.p,source:t.source,uid:t.uid,incarnation:t.incarnation||0};if(t.when==='end')(s.g537Delays??=[]).push({...r,when:'turnEnd',turn:s.turn,defs:[{op:'Untap',g191First:true}]});else(s.extLimits??=[]).push({kind:'g543Shinka',...r,when:t.when,expires:'end',who:s.active});}break;
  case'g34_ShinkaGrant397':{const host=t.untilStart?sourceHost474(s,t)?.x:own.battle.find(y=>api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0)));if(host){if(t.battlePower)(s.extLimits??=[]).push({kind:'g446BattlePower',player:t.p,ref:{uid:t.uid,incarnation:t.incarnation||0},amount:t.battlePower,expires:'end',who:s.active});if(t.power)(host.powerModifiers??=[]).push({amount:t.power,expires:'end',who:s.active});if(t.grant){if(t.g1058FollowUnit)applyGrant(s,{...t,g521UntilStart:true},host);else if(t.untilStart)(s.extLimits??=[]).push({kind:'g521Grant',ref:{uid:t.uid,incarnation:t.incarnation||0},grant:t.grant,expires:'start',who:t.p});else(host.g34Grants??=[]).push({turn:s.turn,...t.grant});}}break;}
+ case'g34_RandomGrave2202':{
+  const rows=own.grave.filter(y=>y.uid!==t.uid);
+  if(!rows.length||!api.canMoveZone(s,t.p,'grave'))break;
+  const chosen=api.shuffled(rows,Math.floor(api.random(s)*4294967296))[0];
+  api.log(s,t.p,'reveal',card(t.source).name+'：墓地から無作為に選んだ'+card(chosen).name+'を全員に見せる',{cardId:chosen.cardId});
+  zoneMove(s,t.p,'grave',chosen.uid,'hand',t);break;
+ }
  case'g34_RecoverAll326':{const rows=list(s,{...t,selected:[]}),before=new Set(own.hand.map(y=>y.uid));for(const r of rows)zoneMove(s,r.p,r.origin,r.x.uid,'hand',t);const n=rows.filter(r=>own.hand.some(y=>y.uid===r.x.uid)&&!before.has(r.x.uid)).length;api.log(s,t.p,'recover',card(t.source).name+'：条件に合うカード'+n+'枚を手札に戻した',{cardId:t.source});if(t.after)start(s,t,t.after);break;}
  case'g34_BreakDelay484':(s.g484BreakEnds??=[]).push({p:t.p,uid:t.uid,incarnation:t.incarnation||0,source:t.source,turn:s.turn});break;
  case'g34_BreakReturn484':{const host=sourceHost474(s,t);if(host&&!host.x.sealed)start(s,t,[E('SelfHand299')]);break;}
@@ -13021,7 +13030,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },c.g876BreakPerCount?countPower(s,x,c,false,{...c.g207CountPower,attackOnly:false,amount:1}):0),
  countBattleCivilizations,
  manaCivilizationCount,
- extraBreak412:(s,p,x)=>2*chomo2201(s,p,x)+(p>=0&&x.godLinks?.length&&!api.ignored(s,x)?[x,...x.godLinks].reduce((n,part)=>n+(card(part.cardId).g1875LinkedExtra||0),0):0)+(p>=0&&card(x).g1866SpellExtraBreak&&!api.ignored(s,x)?s.players[p].spellsThisTurn||0:0)+(s.extLimits||[]).filter(l=>l.kind==='g412ExtraBreak'&&(l.g969FollowControl||l.player===p)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation)).reduce((n,l)=>n+l.amount,0),
+ extraBreak412:(s,p,x)=>psychicExtra2202(s,p)+2*chomo2201(s,p,x)+(p>=0&&x.godLinks?.length&&!api.ignored(s,x)?[x,...x.godLinks].reduce((n,part)=>n+(card(part.cardId).g1875LinkedExtra||0),0):0)+(p>=0&&card(x).g1866SpellExtraBreak&&!api.ignored(s,x)?s.players[p].spellsThisTurn||0:0)+(s.extLimits||[]).filter(l=>l.kind==='g412ExtraBreak'&&(l.g969FollowControl||l.player===p)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation)).reduce((n,l)=>n+l.amount,0),
  winBattle(s,x){
   const c=effective(x,s);
   return !!c.g34AlwaysWin||!!c.g587AttackWins&&attacking587(s,x)||!!c.g587UntappedWins&&!x.tapped||

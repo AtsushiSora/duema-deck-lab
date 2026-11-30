@@ -111587,5 +111587,478 @@
       },
       "g2201Chomo": true
     }
+  },
+  "dmx21-012": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "戦極無双",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のパワー9000以下のクリーチャーを１体破壊する。バトルゾーンに自分の、名前に《武者》《大和》あるいは《紫電》とあるクリーチャーがあれば、相手のクリーチャーを、パワー9000以下を１体のかわりに、パワーの合計が12000以下になるように好きな数選び、破壊する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "creature": true,
+            "any": [
+              {
+                "g819CreatureNameIncludes": "武者"
+              },
+              {
+                "g819CreatureNameIncludes": "大和"
+              },
+              {
+                "g819CreatureNameIncludes": "紫電"
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "owner": "opponent",
+              "origin": "battle",
+              "to": "grave",
+              "n": "all",
+              "optional": true,
+              "g173Targets": true,
+              "g193Select": true,
+              "filter": {
+                "creature": true
+              },
+              "g506PowerBudget": 12000
+            }
+          ],
+          "elseDefs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 9000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr04-034": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "爆熱 タイガー・ヴァーム",
+        "typeText": "呪文",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n次のうちいずれかひとつを選ぶ。バトルゾーンに自分の多色クリーチャーがある場合は、両方を選んでもよい。\n▼自分の墓地にある、このカード以外のカードをシャッフルする。その中から１枚、見ないで選び、手札に加える。その後、残りのカードをすべて表向きにして墓地に戻す。\n▼自分の山札を見る。その中からクリーチャーを１体選んで相手に見せ、自分の手札に加えてもよい。その後、山札をシャッフルする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "墓地からランダムに1枚",
+              "defs": [
+                {
+                  "op": "RandomGrave2202"
+                }
+              ]
+            },
+            {
+              "label": "山札からクリーチャー1体",
+              "defs": [
+                {
+                  "op": "Look",
+                  "g201Search": true,
+                  "stages": [
+                    {
+                      "to": "hand",
+                      "n": 1,
+                      "optional": true,
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ],
+                  "rest": "shuffle"
+                }
+              ]
+            },
+            {
+              "label": "両方",
+              "condition": {
+                "creature": true,
+                "multi": true
+              },
+              "defs": [
+                {
+                  "op": "RandomGrave2202"
+                },
+                {
+                  "op": "Look",
+                  "g201Search": true,
+                  "stages": [
+                    {
+                      "to": "hand",
+                      "n": 1,
+                      "optional": true,
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ],
+                  "rest": "shuffle"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmx11-045": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "黒神龍オドル・ニードル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー(このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい)\nバトルゾーンに出す時、このクリーチャーはタップして置く。\n相手の攻撃クリーチャーは、可能であればこのクリーチャーを攻撃する。\nこのクリーチャーがバトルする時、バトルの後、このクリーチャーと相手のクリーチャーを破壊する。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g431AttackMe": true,
+      "g2202BattleBothDie": true,
+      "g295EnterTapped": true
+    }
+  },
+  "promoy14-009": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "黒神龍オドル・ニードル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nバトルゾーンに出す時、このクリーチャーはタップして置く。\n相手のクリーチャーは、もし攻撃するのであれば、可能ならこのクリーチャーを攻撃する。\nこのクリーチャーがバトルする時、バトルの後、このクリーチャーと相手クリーチャーを破壊する。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g431AttackMe": true,
+      "g2202BattleBothDie": true,
+      "g295EnterTapped": true
+    }
+  },
+  "dmbd17-teki010": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "黒神龍オドル・ニードル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nこのクリーチャーはタップして出る。\n相手のクリーチャーが攻撃する時、可能ならこのクリーチャーを攻撃する。\nこのクリーチャーがバトルする時、バトルの後、このクリーチャーと相手クリーチャーを破壊する。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g431AttackMe": true,
+      "g2202BattleBothDie": true,
+      "g295EnterTapped": true
+    }
+  },
+  "dmx14-071": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "黒神龍オドル・ニードル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nバトルゾーンに出す時、このクリーチャーはタップして置く。\n相手の攻撃クリーチャーは、可能であればこのクリーチャーを攻撃する。\nこのクリーチャーがバトルする時、バトルの後、このクリーチャーと相手のクリーチャーを破壊する。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g431AttackMe": true,
+      "g2202BattleBothDie": true,
+      "g295EnterTapped": true
+    }
+  },
+  "dmx16-078": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "黒神龍オドル・ニードル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nバトルゾーンに出す時、このクリーチャーはタップして置く。\n相手の攻撃クリーチャーは、可能であればこのクリーチャーを攻撃する。\nこのクリーチャーがバトルする時、バトルの後、このクリーチャーと相手のクリーチャーを破壊する。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g431AttackMe": true,
+      "g2202BattleBothDie": true,
+      "g295EnterTapped": true
+    }
+  },
+  "dmx21-025": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "黒神龍オドル・ニードル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー\nバトルゾーンに出る時、このクリーチャーはタップして置かれる。\n相手のクリーチャーは、もし攻撃するのであれば、可能ならこのクリーチャーを攻撃する。\nこのクリーチャーがバトルする時、バトルの後、このクリーチャーと相手クリーチャーを破壊する。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g431AttackMe": true,
+      "g2202BattleBothDie": true,
+      "g295EnterTapped": true
+    }
+  },
+  "dmx25-002": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "黒神龍オドル・ニードル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー\nバトルゾーンに出る時、このクリーチャーはタップして置く。\n相手のクリーチャーが攻撃する場合、可能ならこのクリーチャーを攻撃する。\nこのクリーチャーがバトルする時、バトルの後、このクリーチャーと相手クリーチャーを破壊する。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g431AttackMe": true,
+      "g2202BattleBothDie": true,
+      "g295EnterTapped": true
+    }
+  },
+  "dmd25-006": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "黒神龍オドル・ニードル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nバトルゾーンに出す時、このクリーチャーはタップして置く。\n相手のクリーチャーは、もし攻撃するのであれば、可能ならこのクリーチャーを攻撃する。\nこのクリーチャーがバトルする時、バトルの後、このクリーチャーと相手クリーチャーを破壊する。",
+        "race": "ドラゴン・ゾンビ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g431AttackMe": true,
+      "g2202BattleBothDie": true,
+      "g295EnterTapped": true
+    }
+  },
+  "dmr05-066": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "反時空の化身",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "相手の呪文またはクリーチャーの能力によって、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに出してもよい。\nバトルゾーンにある相手のサイキック・クリーチャー１体につき、バトルゾーンにある自分のクリーチャーすべてのパワーは+5000され、シールドをさらに１枚ブレイクする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "ミステリー・トーテム",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "enemyDiscardDeploy": true,
+      "breaker": 2,
+      "g205Aura": {
+        "power": 0,
+        "filter": {
+          "creature": true
+        },
+        "g2202PsychicPower": 5000
+      },
+      "g2202PsychicExtra": true
+    }
+  },
+  "dmx21-005": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "ボルシャック・ファイアー",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー\nアタック・チャンス―名前に《ボルシャック》とあるクリーチャー（名前に《ボルシャック》とある自分のクリーチャーが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nこのターン、自分の墓地にある火のカード１枚につき、自分のクリーチャー１体のパワーを+1000する。相手のクリーチャーを１体選ぶ。その２体にバトルさせる。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g417Chance": {
+        "name": "ボルシャック"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountPower561",
+          "zone": "grave",
+          "filter": {
+            "color": "火"
+          },
+          "amount": 1000,
+          "defs": [
+            {
+              "op": "FightBuff241",
+              "power": 0,
+              "g561Scale": true,
+              "spell": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex15-b045": {
+    "phase": 2202,
+    "faces": [
+      {
+        "name": "ボルシャック・ファイアー",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー\nアタック・チャンス：名前に《ボルシャック》とあるクリーチャー（名前に《ボルシャック》とある自分のクリーチャーが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nこのターン、自分のクリーチャー１体のパワーを、自分の墓地にある火のカード１枚につき+1000する。相手のクリーチャーを１体選ぶ。その２体をバトルさせる。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g417Chance": {
+        "name": "ボルシャック"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountPower561",
+          "zone": "grave",
+          "filter": {
+            "color": "火"
+          },
+          "amount": 1000,
+          "defs": [
+            {
+              "op": "FightBuff241",
+              "power": 0,
+              "g561Scale": true,
+              "spell": true
+            }
+          ]
+        }
+      ]
+    }
   }
 }
