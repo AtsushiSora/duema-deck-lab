@@ -1,4 +1,4 @@
-import {battleViewToggleHTML,tabletopStatusHTML,tabletopUtilityHTML,tabletopFieldHTML} from './tabletop-view.js?v=0.722.33-tabletop-20261130';
+import {battleViewToggleHTML,tabletopStatusHTML,tabletopUtilityHTML,tabletopFieldHTML} from './tabletop-view.js?v=0.722.33-fit-20261130';
 import {onlineFeedbackHTML} from './online-feedback.js';
 import {ADVANCE,formatLabel} from './deck-format.js';
 import {displayTurn} from './turn-count.js';

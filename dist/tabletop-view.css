@@ -115,3 +115,87 @@ body.tabletop-playing .manual-stage>.ai-playback{min-height:44px!important;heigh
 @media(min-width:1000px),(min-width:650px) and (orientation:landscape){
  body.tabletop-playing .manual-stage>.ai-playback{grid-column:1;grid-row:1}
 }
+
+/* One-screen board: viewport height changes the common size, card count never does. */
+body.tabletop-playing{--table-card-height:40px;--table-card-width:calc(var(--table-card-height)*5/7);--table-hand-size:73px;--table-hand-column-width:100px}
+body.tabletop-playing #app,body.tabletop-playing .app-shell{height:var(--table-viewport-height,100dvh)!important;max-height:var(--table-viewport-height,100dvh)!important}
+body.tabletop-playing .tabletop-status{padding:3px 5px;gap:4px}
+body.tabletop-playing .tabletop-status-copy{gap:1px;font-size:10px;line-height:12px}
+body.tabletop-playing .tabletop-status-copy strong{font-size:11px;line-height:14px}
+body.tabletop-playing .tabletop-status-copy>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.tabletop-playing .tabletop-status-copy>small{display:none}
+body.tabletop-playing .tabletop-tools{max-width:68%;flex-wrap:nowrap;gap:3px}
+body.tabletop-playing .tabletop-tools button{min-width:30px;min-height:32px;max-width:80px;padding:3px 5px;font-size:9px;line-height:12px}
+body.tabletop-playing .manual-stage>.ai-playback{display:flex!important;align-items:center;gap:3px;min-height:38px!important;height:40px!important;max-height:40px!important;overflow:hidden;padding:1px 3px;box-sizing:border-box}
+body.tabletop-playing .ai-playback .ai-cue{flex:1;min-width:0;max-width:none;padding:2px 3px;height:auto;overflow:hidden}
+body.tabletop-playing .ai-cue small{font-size:8px;line-height:10px}
+body.tabletop-playing .ai-cue strong{font-size:10px;line-height:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.tabletop-playing .ai-playback-buttons{display:flex;flex:0 0 auto;gap:3px;padding:0}
+body.tabletop-playing .ai-playback-buttons button{min-width:32px;min-height:32px;height:32px;max-width:75px;padding:2px 5px;font-size:9px;line-height:12px}
+body.tabletop-playing .online-feedback{min-height:36px;max-height:40px;overflow:hidden}
+body.tabletop-playing .online-feedback-message{min-width:0}.tabletop-playing .online-feedback-message small{font-size:8px}.tabletop-playing .online-feedback-message strong{font-size:10px;line-height:12px}
+body.tabletop-playing .manual-board-area,body.tabletop-playing .online-board.tabletop-board{overflow:hidden!important;scrollbar-gutter:auto;overscroll-behavior:none}
+body.tabletop-playing .tabletop-board{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 8px minmax(0,1fr);height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden}
+body.tabletop-playing .tabletop-board .tabletop-field{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:18px repeat(3,minmax(0,1fr));gap:2px;padding:2px!important;height:100%;min-height:0;max-height:100%}
+body.tabletop-playing .tabletop-field>*{grid-column:1!important;min-height:0;max-height:100%;box-sizing:border-box}
+body.tabletop-playing .tabletop-player{height:18px!important;min-height:0!important;max-height:18px!important;padding:0 3px;gap:4px;flex-wrap:nowrap;overflow:hidden;font-size:9px}
+body.tabletop-playing .tabletop-player>strong{font-size:9px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:0;min-width:0}
+body.tabletop-playing .tabletop-player>span{font-size:8px;white-space:nowrap}
+body.tabletop-playing .tabletop-player button,body.tabletop-playing .play-special-zones button{min-height:16px;height:16px;padding:0 3px;font-size:8px;line-height:14px}
+body.tabletop-playing .tabletop-battle,body.tabletop-playing .play-mana,body.tabletop-playing .tabletop-board .play-shields{display:grid!important;grid-template-rows:15px minmax(0,1fr);height:100%!important;min-height:0!important;max-height:100%!important;margin:0;padding:1px;border-radius:4px;box-sizing:border-box}
+body.tabletop-playing :is(.tabletop-zone-heading,.board-mana-summary),body.tabletop-playing .tabletop-board .zone-caption{height:15px!important;min-height:0!important;max-height:15px;line-height:13px;min-width:0;gap:3px;padding:0 3px;font-size:9px;box-sizing:border-box;overflow:hidden;white-space:nowrap}
+body.tabletop-playing .tabletop-zone-heading strong,body.tabletop-playing .board-mana-summary strong,body.tabletop-playing .tabletop-board .zone-caption b{font-size:9px;line-height:13px}
+body.tabletop-playing .tabletop-zone-heading>span{font-size:7px;white-space:nowrap}
+body.tabletop-playing .board-mana-summary small{font-size:8px;line-height:12px}
+body.tabletop-playing .tabletop-board .board-divider{height:8px;min-height:0;max-height:8px;padding:0;line-height:8px;border:0}
+body.tabletop-playing .tabletop-board .board-divider b{font-size:8px;line-height:8px}
+body.tabletop-playing .tabletop-utility,body.tabletop-playing .tabletop-piles{height:100%;min-height:0;gap:3px}
+body.tabletop-playing .tabletop-pile{display:grid;grid-template-rows:15px minmax(0,1fr);gap:0;height:100%;min-height:0;justify-items:center;align-items:center}
+body.tabletop-playing .tabletop-pile>strong{width:100%;font-size:8px;line-height:15px;padding:0 2px;box-sizing:border-box;white-space:nowrap}
+body.tabletop-playing .tabletop-board :is(.play-creatures,.shield-tiles,.board-mana-cards){flex:1;min-height:0!important;height:100%!important;max-height:100%!important;padding:2px 3px 9px!important;gap:5px!important;scrollbar-width:thin;touch-action:pan-x;box-sizing:border-box}
+body.tabletop-playing .tabletop-board :is(.play-creatures,.shield-tiles,.board-mana-cards)::-webkit-scrollbar{height:3px}
+body.tabletop-playing .tabletop-board .compact-creature-state{top:0;left:0;line-height:8px;font-size:6px;padding:0 1px;z-index:3}
+body.tabletop-playing .tabletop-board .creature-current-power,body.tabletop-playing .tabletop-board .board-mana-state{bottom:-7px;height:7px;line-height:7px;font-size:6px;padding:0 1px;white-space:nowrap}
+body.tabletop-playing .tabletop-board .shield-tile-number{font-size:6px;line-height:8px;left:1px;bottom:1px;padding:0 1px}
+body.tabletop-playing .tabletop-board .shield-card-count{font-size:6px}
+body.tabletop-playing .tabletop-board .play-shields>.shield-faceup-button,body.tabletop-playing .tabletop-board .play-shields>[data-action="online-zone"]{position:absolute;top:0;right:0;min-height:15px;height:15px;padding:0 3px;font-size:8px;z-index:2}
+body.tabletop-playing .tabletop-board :is(.play-empty,.board-mana-empty,.no-shields){padding:1px;font-size:8px;line-height:10px;max-height:100%;overflow:hidden}
+body.tabletop-playing .hand-shelf-head{height:26px!important;min-height:26px!important;max-height:26px!important;flex-wrap:nowrap;padding:0 3px;box-sizing:border-box;gap:4px;overflow:hidden;font-size:10px}
+body.tabletop-playing .hand-shelf-head strong{white-space:nowrap;font-size:10px}
+body.tabletop-playing .hand-shelf-head>small{font-size:8px;line-height:10px}
+body.tabletop-playing .spectator-hand-tabs button{height:24px;min-height:24px;padding:1px 5px;font-size:9px}
+body.tabletop-playing .hand-shelf-cards{padding:2px 3px 4px;gap:5px;align-items:center}
+body.tabletop-playing .hand-shelf-ready{padding:0 1px;font-size:6px;line-height:8px}
+@media(max-width:620px){body.tabletop-playing .hand-shelf-head>small{display:none}}
+@media(min-width:1000px),(min-width:650px) and (orientation:landscape){
+ body.tabletop-playing .manual-stage,body.tabletop-playing .online-stage{grid-template-columns:minmax(0,1fr) var(--table-hand-column-width)}
+ body.tabletop-playing .hand-shelf{width:var(--table-hand-column-width)}
+ body.tabletop-playing .hand-shelf-head{height:44px!important;min-height:44px!important;max-height:44px!important;flex-wrap:wrap}
+ body.tabletop-playing .hand-shelf-head>small{font-size:0}
+}
+
+@media(max-height:500px) and (orientation:landscape){
+ body.tabletop-playing .tabletop-board .tabletop-field{grid-template-rows:12px repeat(3,minmax(0,1fr));gap:1px}
+ body.tabletop-playing .tabletop-board .tabletop-player{height:12px!important;max-height:12px!important;font-size:8px}
+ body.tabletop-playing .tabletop-board .tabletop-player>strong{font-size:8px;line-height:12px}
+ body.tabletop-playing .tabletop-battle,body.tabletop-playing .play-mana,body.tabletop-playing .tabletop-board .play-shields,body.tabletop-playing .tabletop-pile{grid-template-rows:10px minmax(0,1fr)}
+ body.tabletop-playing :is(.tabletop-zone-heading,.board-mana-summary),body.tabletop-playing .tabletop-board .zone-caption{height:10px!important;max-height:10px;line-height:10px;font-size:8px}
+ body.tabletop-playing .tabletop-zone-heading strong,body.tabletop-playing .board-mana-summary strong,body.tabletop-playing .tabletop-board .zone-caption b,body.tabletop-playing .tabletop-pile>strong{font-size:8px;line-height:10px}
+ body.tabletop-playing .tabletop-board :is(.play-creatures,.shield-tiles,.board-mana-cards){padding:1px 3px 7px!important}
+}
+
+/* Normal mode assigns grid rows to descendants; all fitted zone lanes flow in order. */
+body.tabletop-playing :is(.tabletop-battle,.play-mana,.play-shields)>*{grid-column:1!important;grid-row:auto!important}
+body.tabletop-playing .tabletop-board .board-mana-summary{display:flex!important}
+
+body.tabletop-playing .tabletop-board{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 8px minmax(0,1fr)!important}
+body.tabletop-playing .tabletop-board>.opponent-field{grid-column:1!important;grid-row:1!important}
+body.tabletop-playing .tabletop-board>.board-divider{grid-column:1!important;grid-row:2!important}
+body.tabletop-playing .tabletop-board>.own-field{grid-column:1!important;grid-row:3!important}
+
+body.tabletop-playing .spectator-hand-tabs{display:flex;gap:3px;min-width:0;max-width:100%}
+body.tabletop-playing .spectator-hand-tabs button{flex:1 1 0!important;min-width:0!important;min-height:24px!important;height:24px!important;padding:1px 4px!important;font-size:9px!important}
+@media(min-width:1000px),(min-width:650px) and (orientation:landscape){
+ body.tabletop-playing .hand-shelf-head:has(.spectator-hand-tabs){flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:1px}
+ body.tabletop-playing .hand-shelf-head:has(.spectator-hand-tabs)>strong{flex:0 0 auto!important;min-height:14px;line-height:14px;font-size:9px}
+}
