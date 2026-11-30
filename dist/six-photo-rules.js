@@ -7203,8 +7203,8 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_SelfManaEvolution1701':{
-  const host=sourceHost474(s,t)?.x,rows=own.mana.filter(y=>manaEvolution1701(s,t.p,host,y,t.max));
-  if(rows.length)choice(s,t,'攻撃中のこのクリーチャーの上に進化させるマナのクリーチャーを選ぶ（任意）',[
+  const origin=t.origin||'mana',host=sourceHost474(s,t)?.x,rows=own[origin].filter(y=>manaEvolution1701(s,t.p,host,y,t.max,origin));
+  if(rows.length)choice(s,t,'このクリーチャーの上に進化させる'+(origin==='grave'?'墓地':'マナ')+'のクリーチャーを選ぶ（任意）',[
    ...rows.map(y=>opt(card(y).name,{uid:y.uid,serial:y.zoneSerial||0},20+cost(card(y)),y.cardId)),skip()
   ]);
   break;
@@ -11087,8 +11087,9 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_SelfManaEvolution1701':{
-  const host=sourceHost474(s,t)?.x,y=v&&own.mana.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
-  if(y&&manaEvolution1701(s,t.p,host,y,t.max)){
+  const origin=t.origin||'mana',host=sourceHost474(s,t)?.x,y=v&&own[origin].find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
+  if(y&&manaEvolution1701(s,t.p,host,y,t.max,origin)){
+   if(origin!=='mana'){put(s,{...t,op:'g34_Put',origin,target:y.uid,g1897Host:{uid:host.uid,incarnation:host.incarnation||0},g1897OnSourceMax:t.max,execution:false});break;}
    remove(own.mana,y.uid);clear(y,'battle');
    enter(s,t.p,y,host.uid,{origin:'mana',execution:false,g31Force:true});
   }

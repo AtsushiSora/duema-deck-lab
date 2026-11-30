@@ -97126,5 +97126,555 @@
         }
       ]
     }
+  },
+  "dmrp14-025": {
+    "phase": 2161,
+    "faces": [
+      {
+        "name": "閃勇！ボンバーMAX",
+        "typeText": "呪文",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の光のクリーチャーと火のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを３体まで選び、タップする。\n▶自分の手札を１枚捨て、その後、カードを３枚引く。",
+        "race": "チームボンバー",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "相手を3体までタップ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 3,
+                  "optional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "1枚捨て3枚引く",
+              "defs": [
+                {
+                  "op": "Discard",
+                  "n": 1,
+                  "owner": "self"
+                },
+                {
+                  "op": "Draw",
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "all": [
+                  {
+                    "creature": true,
+                    "color": "光"
+                  },
+                  {
+                    "creature": true,
+                    "color": "火"
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 3,
+                  "optional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Discard",
+                  "n": 1,
+                  "owner": "self"
+                },
+                {
+                  "op": "Draw",
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "promoy19-033": {
+    "phase": 2161,
+    "faces": [
+      {
+        "name": "閃勇！ボンバーMAX",
+        "typeText": "呪文",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の光のクリーチャーと火のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを３体まで選び、タップする。\n▶自分の手札を１枚捨て、その後、カードを３枚引く。",
+        "race": "チームボンバー",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "相手を3体までタップ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 3,
+                  "optional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "1枚捨て3枚引く",
+              "defs": [
+                {
+                  "op": "Discard",
+                  "n": 1,
+                  "owner": "self"
+                },
+                {
+                  "op": "Draw",
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "all": [
+                  {
+                    "creature": true,
+                    "color": "光"
+                  },
+                  {
+                    "creature": true,
+                    "color": "火"
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 3,
+                  "optional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Discard",
+                  "n": 1,
+                  "owner": "self"
+                },
+                {
+                  "op": "Draw",
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "promoy19-038": {
+    "phase": 2161,
+    "faces": [
+      {
+        "name": "閃勇！ボンバーMAX",
+        "typeText": "呪文",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の光のクリーチャーと火のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを３体まで選び、タップする。\n▶自分の手札を１枚捨て、その後、カードを３枚引く。",
+        "race": "チームボンバー",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "相手を3体までタップ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 3,
+                  "optional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "1枚捨て3枚引く",
+              "defs": [
+                {
+                  "op": "Discard",
+                  "n": 1,
+                  "owner": "self"
+                },
+                {
+                  "op": "Draw",
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "all": [
+                  {
+                    "creature": true,
+                    "color": "光"
+                  },
+                  {
+                    "creature": true,
+                    "color": "火"
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 3,
+                  "optional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Discard",
+                  "n": 1,
+                  "owner": "self"
+                },
+                {
+                  "op": "Draw",
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex14-026": {
+    "phase": 2161,
+    "faces": [
+      {
+        "name": "閃勇！ボンバーMAX",
+        "typeText": "呪文",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の光のクリーチャーと火のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを３体まで選び、タップする。\n▶自分の手札を１枚捨て、その後、カードを３枚引く。",
+        "race": "チームボンバー",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "相手を3体までタップ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 3,
+                  "optional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "1枚捨て3枚引く",
+              "defs": [
+                {
+                  "op": "Discard",
+                  "n": 1,
+                  "owner": "self"
+                },
+                {
+                  "op": "Draw",
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "all": [
+                  {
+                    "creature": true,
+                    "color": "光"
+                  },
+                  {
+                    "creature": true,
+                    "color": "火"
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 3,
+                  "optional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Discard",
+                  "n": 1,
+                  "owner": "self"
+                },
+                {
+                  "op": "Draw",
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23ex2-055": {
+    "phase": 2161,
+    "faces": [
+      {
+        "name": "深淵なる大地",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "{GS} G・ストライク（この呪文を自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\n自分のアビスを１つ、マナゾーンに置いてもよい。そうしたら、自分のマナゾーンの枚数以下のコストを持つアビスを１枚、マナゾーンから出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "element": true,
+          "to": "mana",
+          "optional": true,
+          "filter": {
+            "race": "アビス"
+          },
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "deploy": true,
+              "g746OwnManaCost": true,
+              "filter": {
+                "race": "アビス"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25rp1-018": {
+    "phase": 2161,
+    "faces": [
+      {
+        "name": "至高の邪騎 スベルニル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーが出た時、このクリーチャーから進化できるコスト５以下の、NEOクリーチャーまたは進化クリーチャーを１体、自分の墓地からこのクリーチャーの上に置いてもよい。",
+        "race": "アビスロイヤル",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SelfManaEvolution1701",
+          "origin": "grave",
+          "max": 5
+        }
+      ]
+    }
+  },
+  "promoy24-020": {
+    "phase": 2161,
+    "faces": [
+      {
+        "name": "至高の邪騎 スベルニル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーが出た時、このクリーチャーから進化できるコスト５以下の、NEOクリーチャーまたは進化クリーチャーを１体、自分の墓地からこのクリーチャーの上に置いてもよい。",
+        "race": "アビスロイヤル",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SelfManaEvolution1701",
+          "origin": "grave",
+          "max": 5
+        }
+      ]
+    }
+  },
+  "dm25rp1-Sec17": {
+    "phase": 2161,
+    "faces": [
+      {
+        "name": "至高の邪騎 スベルニル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "{GS} G・ストライク\nこのクリーチャーが出た時、このクリーチャーから進化できるコスト５以下の、NEOクリーチャーまたは進化クリーチャーを１体、自分の墓地からこのクリーチャーの上に置いてもよい。",
+        "race": "アビスロイヤル",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SelfManaEvolution1701",
+          "origin": "grave",
+          "max": 5
+        }
+      ]
+    }
   }
 }

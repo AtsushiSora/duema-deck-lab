@@ -1,0 +1,921 @@
+{
+  "phase": 2161,
+  "baseline": "9753711b334970fe8e742f999de941dcb3a9adec",
+  "checkedAt": "2026-11-30T12:06:16.332Z",
+  "baseCount": 10665,
+  "target": 10855,
+  "description": "Bomber MAX dual modes, Abyss Earth element exchange and Svernil grave evolution",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/33605/",
+    "https://dm.takaratomy.co.jp/rule/qa/48040/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp14-025",
+      "name": "閃勇！ボンバーMAX",
+      "canonicalId": "dmrp14-025",
+      "printId": "dmrp14-025",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-025",
+      "faces": [
+        {
+          "name": "閃勇！ボンバーMAX",
+          "typeText": "呪文",
+          "civilizationText": "光/火",
+          "civilizations": [
+            "光",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の光のクリーチャーと火のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを３体まで選び、タップする。\n▶自分の手札を１枚捨て、その後、カードを３枚引く。",
+          "race": "チームボンバー",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "相手を3体までタップ",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "battle",
+                    "n": 3,
+                    "optional": true,
+                    "g173Targets": true,
+                    "g193Select": true,
+                    "g193Tap": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "1枚捨て3枚引く",
+                "defs": [
+                  {
+                    "op": "Discard",
+                    "n": 1,
+                    "owner": "self"
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 3
+                  }
+                ]
+              },
+              {
+                "label": "両方を選ぶ",
+                "condition": {
+                  "all": [
+                    {
+                      "creature": true,
+                      "color": "光"
+                    },
+                    {
+                      "creature": true,
+                      "color": "火"
+                    }
+                  ]
+                },
+                "defs": [
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "battle",
+                    "n": 3,
+                    "optional": true,
+                    "g173Targets": true,
+                    "g193Select": true,
+                    "g193Tap": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  },
+                  {
+                    "op": "Discard",
+                    "n": 1,
+                    "owner": "self"
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp14-025.jpg",
+      "imageSha256": "cdd8ee74c3ee6fbe0c52fe8b481ef11a0e1caac3f2e02bb6473f0b69fae62daf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp14-025-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c4787de4136170c393a1d2b7cf9f7d23d173f279cd885d6d19f2975adb7c1bad",
+        "allSearchIds": [
+          "promoy19-033",
+          "promoy19-038",
+          "dmrp14-025",
+          "dmex14-026"
+        ],
+        "allExactPrints": [
+          "dmrp14-025",
+          "promoy19-033",
+          "promoy19-038",
+          "dmex14-026"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:06:16.332Z",
+        "sha256": "9305bf8736566890ad7affe51f3747c20f9b0b60cb3c5a55d04de87eac6e8f0a",
+        "facesMatched": true,
+        "imageSha256": "cdd8ee74c3ee6fbe0c52fe8b481ef11a0e1caac3f2e02bb6473f0b69fae62daf"
+      }
+    },
+    {
+      "id": "dm23ex2-055",
+      "name": "深淵なる大地",
+      "canonicalId": "dm23ex2-055",
+      "printId": "dm23ex2-055",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-055",
+      "faces": [
+        {
+          "name": "深淵なる大地",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "{GS} G・ストライク（この呪文を自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\n自分のアビスを１つ、マナゾーンに置いてもよい。そうしたら、自分のマナゾーンの枚数以下のコストを持つアビスを１枚、マナゾーンから出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "element": true,
+            "to": "mana",
+            "optional": true,
+            "filter": {
+              "race": "アビス"
+            },
+            "g587AfterSelection": true,
+            "after": [
+              {
+                "op": "Select",
+                "origin": "mana",
+                "n": 1,
+                "deploy": true,
+                "g746OwnManaCost": true,
+                "filter": {
+                  "race": "アビス"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-055.jpg",
+      "imageSha256": "a64d8fd9a377fb96dc6f718edd47580626200d6c75c0659b9ad1376fce3e66f9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex2-055-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b85c7a4b6a7b8a29eb6eb98b8c6c1e2cbca4d659a1a9cdbc727bbf9b1b206441",
+        "allSearchIds": [
+          "dm23ex2-055"
+        ],
+        "allExactPrints": [
+          "dm23ex2-055"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:06:16.332Z",
+        "sha256": "af7362ace4d155b8a1776739691a43c9ed86d6874c85d2af15825787f00ee05b",
+        "facesMatched": true,
+        "imageSha256": "a64d8fd9a377fb96dc6f718edd47580626200d6c75c0659b9ad1376fce3e66f9"
+      }
+    },
+    {
+      "id": "dm25rp1-018",
+      "name": "至高の邪騎 スベルニル",
+      "canonicalId": "dm25rp1-018",
+      "printId": "dm25rp1-018",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-018",
+      "faces": [
+        {
+          "name": "至高の邪騎 スベルニル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーが出た時、このクリーチャーから進化できるコスト５以下の、NEOクリーチャーまたは進化クリーチャーを１体、自分の墓地からこのクリーチャーの上に置いてもよい。",
+          "race": "アビスロイヤル",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SelfManaEvolution1701",
+            "origin": "grave",
+            "max": 5
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp1-018.jpg",
+      "imageSha256": "9fd3578455115d9d7d5afc45f4e3e157a89baabd99096b5a835c3cdd14db9527",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp1-018-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d3e71ab07704af38236d561fb255e12f149432f5450394044f835f2249fcb8fe",
+        "allSearchIds": [
+          "dm25rp4-Sec18",
+          "dm25rp4-019",
+          "promoy24-020",
+          "dm25rp1-Sec17",
+          "dm25rp1-018",
+          "dm23ex3-S10"
+        ],
+        "allExactPrints": [
+          "dm25rp1-018",
+          "promoy24-020",
+          "dm25rp1-Sec17"
+        ],
+        "excluded": [
+          {
+            "id": "dm25rp4-Sec18",
+            "name": "愛馬 デンジャラス=スベルニル"
+          },
+          {
+            "id": "dm25rp4-019",
+            "name": "愛馬 デンジャラス=スベルニル"
+          },
+          {
+            "id": "dm23ex3-S10",
+            "name": "邪騎 スベルニル / 「我が愛馬よ!!」"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:06:16.332Z",
+        "sha256": "7cec7cd18af89e77db964746375aa237c4c6faa8f7d469e31a56020c0c1f2bc8",
+        "facesMatched": true,
+        "imageSha256": "9fd3578455115d9d7d5afc45f4e3e157a89baabd99096b5a835c3cdd14db9527"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "promoy19-033",
+      "name": "閃勇！ボンバーMAX",
+      "canonicalId": "dmrp14-025",
+      "printId": "promoy19-033",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy19-033",
+      "faces": [
+        {
+          "name": "閃勇！ボンバーMAX",
+          "typeText": "呪文",
+          "civilizationText": "光/火",
+          "civilizations": [
+            "光",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の光のクリーチャーと火のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを３体まで選び、タップする。\n▶自分の手札を１枚捨て、その後、カードを３枚引く。",
+          "race": "チームボンバー",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "相手を3体までタップ",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "battle",
+                    "n": 3,
+                    "optional": true,
+                    "g173Targets": true,
+                    "g193Select": true,
+                    "g193Tap": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "1枚捨て3枚引く",
+                "defs": [
+                  {
+                    "op": "Discard",
+                    "n": 1,
+                    "owner": "self"
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 3
+                  }
+                ]
+              },
+              {
+                "label": "両方を選ぶ",
+                "condition": {
+                  "all": [
+                    {
+                      "creature": true,
+                      "color": "光"
+                    },
+                    {
+                      "creature": true,
+                      "color": "火"
+                    }
+                  ]
+                },
+                "defs": [
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "battle",
+                    "n": 3,
+                    "optional": true,
+                    "g173Targets": true,
+                    "g193Select": true,
+                    "g193Tap": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  },
+                  {
+                    "op": "Discard",
+                    "n": 1,
+                    "owner": "self"
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy19-033.jpg",
+      "imageSha256": "9596c4707dad72221bcc025bfa75bb2e9577de06467baa84e490f53117ccfb08",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy19-033-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c4787de4136170c393a1d2b7cf9f7d23d173f279cd885d6d19f2975adb7c1bad",
+        "allSearchIds": [
+          "promoy19-033",
+          "promoy19-038",
+          "dmrp14-025",
+          "dmex14-026"
+        ],
+        "allExactPrints": [
+          "dmrp14-025",
+          "promoy19-033",
+          "promoy19-038",
+          "dmex14-026"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:06:16.332Z",
+        "sha256": "a5802fd6ad43c0d5226deafdb9deab552bf39bb03691f1f12ae6940a9e24a149",
+        "facesMatched": true,
+        "imageSha256": "9596c4707dad72221bcc025bfa75bb2e9577de06467baa84e490f53117ccfb08"
+      }
+    },
+    {
+      "id": "promoy19-038",
+      "name": "閃勇！ボンバーMAX",
+      "canonicalId": "dmrp14-025",
+      "printId": "promoy19-038",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy19-038",
+      "faces": [
+        {
+          "name": "閃勇！ボンバーMAX",
+          "typeText": "呪文",
+          "civilizationText": "光/火",
+          "civilizations": [
+            "光",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の光のクリーチャーと火のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを３体まで選び、タップする。\n▶自分の手札を１枚捨て、その後、カードを３枚引く。",
+          "race": "チームボンバー",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "相手を3体までタップ",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "battle",
+                    "n": 3,
+                    "optional": true,
+                    "g173Targets": true,
+                    "g193Select": true,
+                    "g193Tap": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "1枚捨て3枚引く",
+                "defs": [
+                  {
+                    "op": "Discard",
+                    "n": 1,
+                    "owner": "self"
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 3
+                  }
+                ]
+              },
+              {
+                "label": "両方を選ぶ",
+                "condition": {
+                  "all": [
+                    {
+                      "creature": true,
+                      "color": "光"
+                    },
+                    {
+                      "creature": true,
+                      "color": "火"
+                    }
+                  ]
+                },
+                "defs": [
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "battle",
+                    "n": 3,
+                    "optional": true,
+                    "g173Targets": true,
+                    "g193Select": true,
+                    "g193Tap": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  },
+                  {
+                    "op": "Discard",
+                    "n": 1,
+                    "owner": "self"
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy19-038.jpg",
+      "imageSha256": "eabe583eccc0676d0b25a0ccf753f66d6f94ffcbc9fa8ff2714f6f2f66bf54cd",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy19-038-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c4787de4136170c393a1d2b7cf9f7d23d173f279cd885d6d19f2975adb7c1bad",
+        "allSearchIds": [
+          "promoy19-033",
+          "promoy19-038",
+          "dmrp14-025",
+          "dmex14-026"
+        ],
+        "allExactPrints": [
+          "dmrp14-025",
+          "promoy19-033",
+          "promoy19-038",
+          "dmex14-026"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:06:16.332Z",
+        "sha256": "b0dbf6708bcf2fa1fe57a0add15cf261a348c2c5539bb4ee92d6d4d785bf215b",
+        "facesMatched": true,
+        "imageSha256": "eabe583eccc0676d0b25a0ccf753f66d6f94ffcbc9fa8ff2714f6f2f66bf54cd"
+      }
+    },
+    {
+      "id": "dmex14-026",
+      "name": "閃勇！ボンバーMAX",
+      "canonicalId": "dmrp14-025",
+      "printId": "dmex14-026",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-026",
+      "faces": [
+        {
+          "name": "閃勇！ボンバーMAX",
+          "typeText": "呪文",
+          "civilizationText": "光/火",
+          "civilizations": [
+            "光",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の光のクリーチャーと火のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを３体まで選び、タップする。\n▶自分の手札を１枚捨て、その後、カードを３枚引く。",
+          "race": "チームボンバー",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "相手を3体までタップ",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "battle",
+                    "n": 3,
+                    "optional": true,
+                    "g173Targets": true,
+                    "g193Select": true,
+                    "g193Tap": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "1枚捨て3枚引く",
+                "defs": [
+                  {
+                    "op": "Discard",
+                    "n": 1,
+                    "owner": "self"
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 3
+                  }
+                ]
+              },
+              {
+                "label": "両方を選ぶ",
+                "condition": {
+                  "all": [
+                    {
+                      "creature": true,
+                      "color": "光"
+                    },
+                    {
+                      "creature": true,
+                      "color": "火"
+                    }
+                  ]
+                },
+                "defs": [
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "battle",
+                    "n": 3,
+                    "optional": true,
+                    "g173Targets": true,
+                    "g193Select": true,
+                    "g193Tap": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  },
+                  {
+                    "op": "Discard",
+                    "n": 1,
+                    "owner": "self"
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex14-026.jpg",
+      "imageSha256": "3d85ec68d5133f0998104a3500dae496e486c5ffe866bbe49d6c005726efa781",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex14-026-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c4787de4136170c393a1d2b7cf9f7d23d173f279cd885d6d19f2975adb7c1bad",
+        "allSearchIds": [
+          "promoy19-033",
+          "promoy19-038",
+          "dmrp14-025",
+          "dmex14-026"
+        ],
+        "allExactPrints": [
+          "dmrp14-025",
+          "promoy19-033",
+          "promoy19-038",
+          "dmex14-026"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:06:16.332Z",
+        "sha256": "e31e8e02283a5cfaa2d0a216b500d9d0875397ea56f47600b774b5348e46978a",
+        "facesMatched": true,
+        "imageSha256": "3d85ec68d5133f0998104a3500dae496e486c5ffe866bbe49d6c005726efa781"
+      }
+    },
+    {
+      "id": "promoy24-020",
+      "name": "至高の邪騎 スベルニル",
+      "canonicalId": "dm25rp1-018",
+      "printId": "promoy24-020",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy24-020",
+      "faces": [
+        {
+          "name": "至高の邪騎 スベルニル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーが出た時、このクリーチャーから進化できるコスト５以下の、NEOクリーチャーまたは進化クリーチャーを１体、自分の墓地からこのクリーチャーの上に置いてもよい。",
+          "race": "アビスロイヤル",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SelfManaEvolution1701",
+            "origin": "grave",
+            "max": 5
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy24-020.jpg",
+      "imageSha256": "809e850047ad9bd6d474e2a8d982fbec6036f98ea1ad53f3d1d51c1d15f027ca",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy24-020-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d3e71ab07704af38236d561fb255e12f149432f5450394044f835f2249fcb8fe",
+        "allSearchIds": [
+          "dm25rp4-Sec18",
+          "dm25rp4-019",
+          "promoy24-020",
+          "dm25rp1-Sec17",
+          "dm25rp1-018",
+          "dm23ex3-S10"
+        ],
+        "allExactPrints": [
+          "dm25rp1-018",
+          "promoy24-020",
+          "dm25rp1-Sec17"
+        ],
+        "excluded": [
+          {
+            "id": "dm25rp4-Sec18",
+            "name": "愛馬 デンジャラス=スベルニル"
+          },
+          {
+            "id": "dm25rp4-019",
+            "name": "愛馬 デンジャラス=スベルニル"
+          },
+          {
+            "id": "dm23ex3-S10",
+            "name": "邪騎 スベルニル / 「我が愛馬よ!!」"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:06:16.332Z",
+        "sha256": "cafa952107c8f4e09957db1c0d9b087c9fd5ece714cd2566e36395d1bbccd36b",
+        "facesMatched": true,
+        "imageSha256": "809e850047ad9bd6d474e2a8d982fbec6036f98ea1ad53f3d1d51c1d15f027ca"
+      }
+    },
+    {
+      "id": "dm25rp1-Sec17",
+      "name": "至高の邪騎 スベルニル",
+      "canonicalId": "dm25rp1-018",
+      "printId": "dm25rp1-Sec17",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-Sec17",
+      "faces": [
+        {
+          "name": "至高の邪騎 スベルニル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "{GS} G・ストライク\nこのクリーチャーが出た時、このクリーチャーから進化できるコスト５以下の、NEOクリーチャーまたは進化クリーチャーを１体、自分の墓地からこのクリーチャーの上に置いてもよい。",
+          "race": "アビスロイヤル",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SelfManaEvolution1701",
+            "origin": "grave",
+            "max": 5
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp1-Sec17.jpg",
+      "imageSha256": "428a455294b3e8cbebb260b176d30843a34a3b339d81fe69da1bfd8192e3c749",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp1-Sec17-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d3e71ab07704af38236d561fb255e12f149432f5450394044f835f2249fcb8fe",
+        "allSearchIds": [
+          "dm25rp4-Sec18",
+          "dm25rp4-019",
+          "promoy24-020",
+          "dm25rp1-Sec17",
+          "dm25rp1-018",
+          "dm23ex3-S10"
+        ],
+        "allExactPrints": [
+          "dm25rp1-018",
+          "promoy24-020",
+          "dm25rp1-Sec17"
+        ],
+        "excluded": [
+          {
+            "id": "dm25rp4-Sec18",
+            "name": "愛馬 デンジャラス=スベルニル"
+          },
+          {
+            "id": "dm25rp4-019",
+            "name": "愛馬 デンジャラス=スベルニル"
+          },
+          {
+            "id": "dm23ex3-S10",
+            "name": "邪騎 スベルニル / 「我が愛馬よ!!」"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:06:16.332Z",
+        "sha256": "33cbbbf386f2af020a425c7e58459361d3e875ad089b2ce40e18a5dd7b609dcf",
+        "facesMatched": true,
+        "imageSha256": "428a455294b3e8cbebb260b176d30843a34a3b339d81fe69da1bfd8192e3c749"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33605/",
+      "sha256": "fac3473ec3c5e01c96c722bf4a85d73eec8fbad57a1c8b6e93cbb73ff6300987",
+      "checkedAt": "2026-11-30T12:06:16.332Z",
+      "reproduced": true,
+      "tests": "tests/standard2161-effects.test.mjs",
+      "ruling": "よくある質問 Qバトルゾーンにいる自分のクリーチャーは《「正義帝」》だけです。この状況で《護天！銀河MAX》を唱えた場合、その能力を両方選んで使えますか？ Aはい、使えます。光と水を両方を持つクリーチャーが1体だけいる時にも両方の能力を使うことができます。 ",
+      "result": "QA33605 printed single-multicolor condition reproduced on Bomber MAX with one actual Light/Fire body. Original QA GalaxyMAX/JusticeEmperor already registered; unchanged behavior covered by existing related tests."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48040/",
+      "sha256": "c6a481d7f4fcd922963a6fa690b9383e9bf5dc1c945c9d05b47313805610c23a",
+      "checkedAt": "2026-11-30T12:06:16.332Z",
+      "reproduced": true,
+      "tests": "tests/standard2161-effects.test.mjs",
+      "ruling": "よくある質問 Q《至高の邪騎 スベルニル》の「出た時」の能力で墓地から《アビスラブ=ジャシン帝》を出す際、バトルゾーンや墓地からアビスを１体指定し、２体のアビスを進化元にして出せますか？ 類似例：《エヴォ・ルピア》 Aいいえ、出せません。 《至高の邪騎 スベルニル》の能力で《アビスラブ=ジャシン帝》を出す場合、進化元にできるのは能力を使った《至高の邪騎 スベルニル》のみです。 ",
+      "result": "Literal Abysslove evolution uses only Svernil; other physical Abyss in battle/grave remain, both seats encrypted restoration. Also standard Star and ordinary NEO evolution tested."
+    }
+  ],
+  "held": [
+    {
+      "id": "promoy15-078",
+      "reason": "Same physical card as supported dmr23-043 終断Δ ドルハカバ despite official catalogue katakana/race typography; do not count as a new type. Print alias requires explicit official metadata/image reconciliation."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm33-s03",
+      "dm23ex1-020",
+      "dmrp21-004"
+    ],
+    "rulingScope": "Full optional modal tap3 and discard-draw, single multicolor qualifying both; own Abyss element mana placement then mandatory bounded any-Abyss element deployment; grave NEO/evolution must fit THIS source alone, no other bases per QA48040; native both seats, encrypted restore, G Strike.",
+    "resolvedAttempts": "Focused fixture corrected nonexistent helper ID and completed optional up-to-three selection before mandatory discard; all native assertions pass. No card ability was relaxed."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T12:06:16.332Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp14-025": 4,
+      "dm23ex2-055": 4,
+      "dm25rp1-018": 4,
+      "promoy19-033": 4,
+      "promoy19-038": 4,
+      "dmex14-026": 4,
+      "promoy24-020": 4,
+      "dm25rp1-Sec17": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

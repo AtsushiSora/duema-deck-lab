@@ -350770,19 +350770,191 @@
       ],
       "supportBatch": "phase-2160",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp14-025",
+      "name": "閃勇！ボンバーMAX",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "チームボンバー",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の光のクリーチャーと火のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを３体まで選び、タップする。\n▶自分の手札を１枚捨て、その後、カードを３枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-025",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "相手を3体までタップ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 3,
+                  "optional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "1枚捨て3枚引く",
+              "defs": [
+                {
+                  "op": "Discard",
+                  "n": 1,
+                  "owner": "self"
+                },
+                {
+                  "op": "Draw",
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "all": [
+                  {
+                    "creature": true,
+                    "color": "光"
+                  },
+                  {
+                    "creature": true,
+                    "color": "火"
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 3,
+                  "optional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Discard",
+                  "n": 1,
+                  "owner": "self"
+                },
+                {
+                  "op": "Draw",
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2161",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-055",
+      "name": "深淵なる大地",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "{GS} G・ストライク（この呪文を自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\n自分のアビスを１つ、マナゾーンに置いてもよい。そうしたら、自分のマナゾーンの枚数以下のコストを持つアビスを１枚、マナゾーンから出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-055",
+      "limit": 4,
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "element": true,
+          "to": "mana",
+          "optional": true,
+          "filter": {
+            "race": "アビス"
+          },
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "deploy": true,
+              "g746OwnManaCost": true,
+              "filter": {
+                "race": "アビス"
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2161",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-018",
+      "name": "至高の邪騎 スベルニル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "アビスロイヤル",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーが出た時、このクリーチャーから進化できるコスト５以下の、NEOクリーチャーまたは進化クリーチャーを１体、自分の墓地からこのクリーチャーの上に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-018",
+      "limit": 4,
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SelfManaEvolution1701",
+          "origin": "grave",
+          "max": 5
+        }
+      ],
+      "supportBatch": "phase-2161",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2160,
-    "checkedAt": "2026-11-30T12:01:33.810Z",
-    "baseCount": 10662,
+    "phase": 2161,
+    "checkedAt": "2026-11-30T12:06:16.332Z",
+    "baseCount": 10665,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10665,
+    "totalCount": 10668,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36958/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36734/"
+      "https://dm.takaratomy.co.jp/rule/qa/33605/",
+      "https://dm.takaratomy.co.jp/rule/qa/48040/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -385899,6 +386071,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40221/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2160,
+        "checkedAt": "2026-11-30T12:01:33.810Z",
+        "baseCount": 10662,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10665,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36958/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36734/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
