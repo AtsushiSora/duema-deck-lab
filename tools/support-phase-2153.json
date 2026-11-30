@@ -1,0 +1,634 @@
+{
+  "phase": 2153,
+  "baseline": "95249051a2cb3de839562382bb68088205c120cb",
+  "checkedAt": "2026-11-30T11:13:01.157Z",
+  "baseCount": 10640,
+  "target": 10855,
+  "description": "Shield-count power auras, optional targeted turn mute and face-up layered shield creation",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/42653/"
+  ],
+  "cards": [
+    {
+      "id": "dm29-018",
+      "name": "ダイヤモンド・フォール",
+      "canonicalId": "dm29-018",
+      "printId": "dm29-018",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm29-018",
+      "faces": [
+        {
+          "name": "ダイヤモンド・フォール",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "進化-自分のスノーフェアリー１体の上に置く。\n自分のシールドが３枚または４枚の時、バトルゾーンにある自分のクリーチャーすべてのパワーは+2000される。自分のシールドが２枚以下の時、バトルゾーンにある自分のクリーチャーすべてのパワーは+4000される。\nバトルゾーンにある自分の、パワー6000以上のクリーチャーはすべて、「W・ブレイカー」を得る。",
+          "race": "スノーフェアリー",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "スノーフェアリー"
+        },
+        "g268ManaGrants": [
+          {
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "shields",
+                "min": 3,
+                "max": 4
+              }
+            },
+            "grants": {
+              "g205Aura": {
+                "power": 2000,
+                "filter": {
+                  "creature": true
+                }
+              }
+            }
+          },
+          {
+            "filter": {
+              "g265ShieldsMax": 2
+            },
+            "grants": {
+              "g205Aura": {
+                "power": 4000,
+                "filter": {
+                  "creature": true
+                }
+              }
+            }
+          }
+        ],
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "g135PowerBreaker": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm29-018.jpg",
+      "imageSha256": "928203e01fafee99791215cb98d94e92705e233236bf1b49a873974a3c26e7b9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm29-018-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "94a62aa66db9953c36d640e5ec885af47e463e651d3deb53804d6f451421808d",
+        "allSearchIds": [
+          "dm29-018"
+        ],
+        "allExactPrints": [
+          "dm29-018"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:13:01.157Z",
+        "sha256": "8c3c05476ca37c4f9120369424df4c3e55764f9615f1fffcfbb7faf613d4cea7",
+        "facesMatched": true,
+        "imageSha256": "928203e01fafee99791215cb98d94e92705e233236bf1b49a873974a3c26e7b9"
+      }
+    },
+    {
+      "id": "dm22ex2-007",
+      "name": "闇鎧亜グランド・アルカディアス",
+      "canonicalId": "dm22ex2-007",
+      "printId": "dm22ex2-007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-007",
+      "faces": [
+        {
+          "name": "闇鎧亜グランド・アルカディアス",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化：エンジェル・コマンド１体の上に置く。\nT・ブレイカー\n自分のターン中、相手は呪文を唱えられない。\nこのクリーチャーが攻撃する時、または、相手のターンのはじめに、相手のクリーチャーを１体選んでもよい。そうしたら、そのターン、そのクリーチャーの能力を無視する。\n自分の他のコマンドすべてに「スレイヤー」を与える。",
+          "race": "エンジェル・コマンド/ロスト・クルセイダー",
+          "powerText": "12500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "エンジェル・コマンド"
+        },
+        "breaker": 3,
+        "g260Self": {
+          "filter": {
+            "g465OwnTurn": true
+          },
+          "grants": {
+            "g473OpponentSpellLock": true
+          }
+        },
+        "g34Attack": [
+          {
+            "op": "Target",
+            "optional": true,
+            "g1736MuteUntilStart": true,
+            "g2153MuteUntilEnd": true
+          }
+        ],
+        "g179OpponentStart": [
+          {
+            "op": "Target",
+            "optional": true,
+            "g1736MuteUntilStart": true,
+            "g2153MuteUntilEnd": true
+          }
+        ],
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "race": "コマンド"
+            },
+            "other": true,
+            "grants": {
+              "slayer": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex2-007.jpg",
+      "imageSha256": "a037f0ce1743b19b469c3ca87738e191ea486873a3d15116942ab8f05a841ee5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm22ex2-007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e474b169a2b12195564f9469001af682da4df01ee5615a4e6da8d47a06c13400",
+        "allSearchIds": [
+          "dm22ex2-007"
+        ],
+        "allExactPrints": [
+          "dm22ex2-007"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:13:01.157Z",
+        "sha256": "f3e9600a6199effb455732c707aa7810c62f3a0dde308cc513904e871cf9ae9a",
+        "facesMatched": true,
+        "imageSha256": "a037f0ce1743b19b469c3ca87738e191ea486873a3d15116942ab8f05a841ee5"
+      }
+    },
+    {
+      "id": "promoy16-084",
+      "name": "サッヴァーク ～正義ノ裁キ～",
+      "canonicalId": "promoy16-084",
+      "printId": "promoy16-084",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy16-084",
+      "faces": [
+        {
+          "name": "サッヴァーク ～正義ノ裁キ～",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から２枚を見る。そのうちの１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに置き、もう１枚を表向きにしてその上に置く。\n自分のシールドゾーンに表向きのカードがあれば、このクリーチャーは破壊されない。",
+          "race": "マスター・ドラゴン/メタリカ",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 2,
+            "g841DeckPeek": true,
+            "stages": [],
+            "rest": "top",
+            "g259OrderTop": true,
+            "after": [
+              {
+                "op": "ShieldTop",
+                "n": 1,
+                "stackNext": true,
+                "g2149StackFaceUp": true
+              }
+            ]
+          }
+        ],
+        "g260Self": {
+          "filter": {
+            "g565FaceUpShields": true
+          },
+          "grants": {
+            "g465DestroySafe": true
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy16-084.jpg",
+      "imageSha256": "6faebb1ba8c7470e3fef445932aa36c4e6ade4f5f058445b1124237d58cbde1d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy16-084-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f4b89583524388c88f1c326c7905a76f53e1d5c85a6dbc342934100e561c8467",
+        "allSearchIds": [
+          "dmsd20-002",
+          "dmrp18-007",
+          "promoy16-084",
+          "dmbd07-b-007",
+          "dmrp22-S1",
+          "dmrp22-1A",
+          "dmrp22-3B",
+          "dm26rp3-TR003",
+          "dmex19-m24",
+          "dmrp04s-m01",
+          "dmrp07-m02",
+          "dmex19-m18",
+          "dmrp18-002",
+          "dmex19-s5",
+          "dmex17-Cho31",
+          "dm24ex1-PR1",
+          "dmrp04s-m02",
+          "dmex19-m19",
+          "dmex06-dk5",
+          "dm26ex3-DCR003",
+          "dmart05-001",
+          "dm26ex5-001",
+          "dm26sd1-h006"
+        ],
+        "allExactPrints": [
+          "promoy16-084",
+          "dmbd07-b-007"
+        ],
+        "excluded": [
+          {
+            "id": "dmsd20-002",
+            "name": "サッヴァーク ＜ギャラクシー.Star＞"
+          },
+          {
+            "id": "dmrp18-007",
+            "name": "サッヴァーク ＜マン.Star＞"
+          },
+          {
+            "id": "dmrp22-S1",
+            "name": "サッヴァーク-MAX"
+          },
+          {
+            "id": "dmrp22-1A",
+            "name": "サッヴァーク-MAX"
+          },
+          {
+            "id": "dmrp22-3B",
+            "name": "サッヴァーク-MAX"
+          },
+          {
+            "id": "dm26rp3-TR003",
+            "name": "サッヴァークDG"
+          },
+          {
+            "id": "dmex19-m24",
+            "name": "サッヴァークDG"
+          },
+          {
+            "id": "dmrp04s-m01",
+            "name": "サッヴァークDG"
+          },
+          {
+            "id": "dmrp07-m02",
+            "name": "煌世主 サッヴァーク†"
+          },
+          {
+            "id": "dmex19-m18",
+            "name": "煌世主 サッヴァーク†"
+          },
+          {
+            "id": "dmrp18-002",
+            "name": "煌星龍 サッヴァーク"
+          },
+          {
+            "id": "dmex19-s5",
+            "name": "煌終龍 サッヴァーク"
+          },
+          {
+            "id": "dmex17-Cho31",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dm24ex1-PR1",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dmrp04s-m02",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dmex19-m19",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dmex06-dk5",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dm26ex3-DCR003",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dmart05-001",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dm26ex5-001",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dm26sd1-h006",
+            "name": "煌龍 サッヴァーク"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:13:01.157Z",
+        "sha256": "cd2c5bf97b03f72f243b9078aa0d43b98f271bdce0df402cf5426b55a94aec4e",
+        "facesMatched": true,
+        "imageSha256": "6faebb1ba8c7470e3fef445932aa36c4e6ade4f5f058445b1124237d58cbde1d"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmbd07-b-007",
+      "name": "サッヴァーク ～正義ノ裁キ～",
+      "canonicalId": "promoy16-084",
+      "printId": "dmbd07-b-007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd07-b-007",
+      "faces": [
+        {
+          "name": "サッヴァーク ～正義ノ裁キ～",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から２枚を見る。そのうちの１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに置き、もう１枚を表向きにしてその上に置く。（そのシールドの束は１つと数える）\n自分のシールドゾーンに表向きのカードがあれば、このクリーチャーは破壊されない。",
+          "race": "マスター・ドラゴン/メタリカ",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 2,
+            "g841DeckPeek": true,
+            "stages": [],
+            "rest": "top",
+            "g259OrderTop": true,
+            "after": [
+              {
+                "op": "ShieldTop",
+                "n": 1,
+                "stackNext": true,
+                "g2149StackFaceUp": true
+              }
+            ]
+          }
+        ],
+        "g260Self": {
+          "filter": {
+            "g565FaceUpShields": true
+          },
+          "grants": {
+            "g465DestroySafe": true
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd07-b-007.jpg",
+      "imageSha256": "6762e265ac12af6b0f0ca24bac48d9d0d82530f00030d9ef28357eadad49cb91",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd07-b-007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f4b89583524388c88f1c326c7905a76f53e1d5c85a6dbc342934100e561c8467",
+        "allSearchIds": [
+          "dmsd20-002",
+          "dmrp18-007",
+          "promoy16-084",
+          "dmbd07-b-007",
+          "dmrp22-S1",
+          "dmrp22-1A",
+          "dmrp22-3B",
+          "dm26rp3-TR003",
+          "dmex19-m24",
+          "dmrp04s-m01",
+          "dmrp07-m02",
+          "dmex19-m18",
+          "dmrp18-002",
+          "dmex19-s5",
+          "dmex17-Cho31",
+          "dm24ex1-PR1",
+          "dmrp04s-m02",
+          "dmex19-m19",
+          "dmex06-dk5",
+          "dm26ex3-DCR003",
+          "dmart05-001",
+          "dm26ex5-001",
+          "dm26sd1-h006"
+        ],
+        "allExactPrints": [
+          "promoy16-084",
+          "dmbd07-b-007"
+        ],
+        "excluded": [
+          {
+            "id": "dmsd20-002",
+            "name": "サッヴァーク ＜ギャラクシー.Star＞"
+          },
+          {
+            "id": "dmrp18-007",
+            "name": "サッヴァーク ＜マン.Star＞"
+          },
+          {
+            "id": "dmrp22-S1",
+            "name": "サッヴァーク-MAX"
+          },
+          {
+            "id": "dmrp22-1A",
+            "name": "サッヴァーク-MAX"
+          },
+          {
+            "id": "dmrp22-3B",
+            "name": "サッヴァーク-MAX"
+          },
+          {
+            "id": "dm26rp3-TR003",
+            "name": "サッヴァークDG"
+          },
+          {
+            "id": "dmex19-m24",
+            "name": "サッヴァークDG"
+          },
+          {
+            "id": "dmrp04s-m01",
+            "name": "サッヴァークDG"
+          },
+          {
+            "id": "dmrp07-m02",
+            "name": "煌世主 サッヴァーク†"
+          },
+          {
+            "id": "dmex19-m18",
+            "name": "煌世主 サッヴァーク†"
+          },
+          {
+            "id": "dmrp18-002",
+            "name": "煌星龍 サッヴァーク"
+          },
+          {
+            "id": "dmex19-s5",
+            "name": "煌終龍 サッヴァーク"
+          },
+          {
+            "id": "dmex17-Cho31",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dm24ex1-PR1",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dmrp04s-m02",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dmex19-m19",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dmex06-dk5",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dm26ex3-DCR003",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dmart05-001",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dm26ex5-001",
+            "name": "煌龍 サッヴァーク"
+          },
+          {
+            "id": "dm26sd1-h006",
+            "name": "煌龍 サッヴァーク"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:13:01.157Z",
+        "sha256": "5c8c56b23f6e975d55a6b80afc5b592b584601847822c5904b3e2e3f40c23a5e",
+        "facesMatched": true,
+        "imageSha256": "6762e265ac12af6b0f0ca24bac48d9d0d82530f00030d9ef28357eadad49cb91"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42653/",
+      "sha256": "4b46c917f4d0623f6d5b0faf6addf90ecdb21a2d8781273652e91b7ee3532cfb",
+      "checkedAt": "2026-11-30T11:13:01.157Z",
+      "reproduced": false,
+      "tests": "tests/standard2153-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《闇鎧亜グランド・アルカディアス》で相手プレイヤーを攻撃し、「攻撃する時」の能力で、相手の《ブランド-MAX》を選びました。《ブランド-MAX》の「選んだ時」の能力はどうなりますか？ Aこの場合でも《ブランド-MAX》の「選んだ時」の能力がトリガーし、《闇鎧亜グランド・アルカディアス》側のシールドが１つ墓地に置かれます。 《ブランド-MAX》の能力は、《闇鎧亜グランド・アルカディアス》の能力で選ばれた瞬間にトリガーして、効果が待機しています。能力を無視したとしても、待機中の効果は無視されません。 （総合ルール 603.2） ",
+      "status": "semantic-window-verified-literal-helper-pending",
+      "result": "Native target selection queues actual Noradi reaction before mute, and the reaction resolves despite mute. QA42653 literal Brand-MAX shield reaction awaits helper implementation."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm22rp2-007",
+      "reason": "QA42474 includes ruby card names; generic mana name comparison must include official readings and battle names before implementation."
+    },
+    {
+      "id": "promoy17-047",
+      "reason": "Whole-library-to-grave prohibition needs complete move coverage; spell face official metadata missing civilization. No partial registration."
+    },
+    {
+      "id": "dmr22-s07",
+      "reason": "Dynamic source power with last-known state across source leave and forbidden-field classification must be verified before registration."
+    },
+    {
+      "id": "dmr23-023",
+      "reason": "Official parser retains hexadecimal HTML entity in existing canonical name; distinguish base Gene from Gene upward arrow before ID/name reconciliation."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr23-023",
+      "dmr22-s07",
+      "dmrp19-002"
+    ],
+    "rulingScope": "Both seats, native summon/evolution/start/attack, aura thresholds and exact shield stack identities; existing IDs/formats unchanged. QA42653 actual Brand-MAX helper pending; separately test already queued selection triggers surviving mute.",
+    "resolvedAttempts": "Focused initial: granted power-based W breaker was evaluated before g208 grants; moved existing threshold calculation after ability grants. Fixture corrected buff (attack-only) to powerModifiers for continuous-power checks. Two later added trigger tests used nonexistent action.uids; corrected to action.shields. All 33 focused cases then passed."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T11:13:01.157Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm29-018": 4,
+      "dm22ex2-007": 4,
+      "promoy16-084": 4,
+      "dmbd07-b-007": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dm22ex2-007",
+      "target": "QA42653 with actual dmrp21-6A Brand-MAX",
+      "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
+      "status": "literal interaction pending"
+    }
+  ],
+  "incompleteVerification": [
+    {
+      "id": "dm22ex2-007",
+      "target": "QA42653 with actual dmrp21-6A Brand-MAX",
+      "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
+      "status": "literal interaction pending"
+    }
+  ]
+}

@@ -349478,19 +349478,186 @@
       ],
       "supportBatch": "phase-2152",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm29-018",
+      "name": "ダイヤモンド・フォール",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "スノーフェアリー",
+      "text": "進化-自分のスノーフェアリー１体の上に置く。\n自分のシールドが３枚または４枚の時、バトルゾーンにある自分のクリーチャーすべてのパワーは+2000される。自分のシールドが２枚以下の時、バトルゾーンにある自分のクリーチャーすべてのパワーは+4000される。\nバトルゾーンにある自分の、パワー6000以上のクリーチャーはすべて、「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm29-018",
+      "limit": 4,
+      "evolution": {
+        "race": "スノーフェアリー"
+      },
+      "g268ManaGrants": [
+        {
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "min": 3,
+              "max": 4
+            }
+          },
+          "grants": {
+            "g205Aura": {
+              "power": 2000,
+              "filter": {
+                "creature": true
+              }
+            }
+          }
+        },
+        {
+          "filter": {
+            "g265ShieldsMax": 2
+          },
+          "grants": {
+            "g205Aura": {
+              "power": 4000,
+              "filter": {
+                "creature": true
+              }
+            }
+          }
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g135PowerBreaker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2153",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-007",
+      "name": "闇鎧亜グランド・アルカディアス",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12500,
+      "race": "エンジェル・コマンド/ロスト・クルセイダー",
+      "text": "進化：エンジェル・コマンド１体の上に置く。\nT・ブレイカー\n自分のターン中、相手は呪文を唱えられない。\nこのクリーチャーが攻撃する時、または、相手のターンのはじめに、相手のクリーチャーを１体選んでもよい。そうしたら、そのターン、そのクリーチャーの能力を無視する。\n自分の他のコマンドすべてに「スレイヤー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-007",
+      "limit": 4,
+      "evolution": {
+        "race": "エンジェル・コマンド"
+      },
+      "breaker": 3,
+      "g260Self": {
+        "filter": {
+          "g465OwnTurn": true
+        },
+        "grants": {
+          "g473OpponentSpellLock": true
+        }
+      },
+      "g34Attack": [
+        {
+          "op": "Target",
+          "optional": true,
+          "g1736MuteUntilStart": true,
+          "g2153MuteUntilEnd": true
+        }
+      ],
+      "g179OpponentStart": [
+        {
+          "op": "Target",
+          "optional": true,
+          "g1736MuteUntilStart": true,
+          "g2153MuteUntilEnd": true
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "コマンド"
+          },
+          "other": true,
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2153",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy16-084",
+      "name": "サッヴァーク ～正義ノ裁キ～",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "マスター・ドラゴン/メタリカ",
+      "text": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から２枚を見る。そのうちの１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに置き、もう１枚を表向きにしてその上に置く。\n自分のシールドゾーンに表向きのカードがあれば、このクリーチャーは破壊されない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy16-084",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "g841DeckPeek": true,
+          "stages": [],
+          "rest": "top",
+          "g259OrderTop": true,
+          "after": [
+            {
+              "op": "ShieldTop",
+              "n": 1,
+              "stackNext": true,
+              "g2149StackFaceUp": true
+            }
+          ]
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g565FaceUpShields": true
+        },
+        "grants": {
+          "g465DestroySafe": true
+        }
+      },
+      "supportBatch": "phase-2153",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2152,
-    "checkedAt": "2026-11-30T10:58:40.814Z",
-    "baseCount": 10637,
+    "phase": 2153,
+    "checkedAt": "2026-11-30T11:13:01.157Z",
+    "baseCount": 10640,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10640,
+    "totalCount": 10643,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43763/",
-      "https://dm.takaratomy.co.jp/rule/qa/47358/"
+      "https://dm.takaratomy.co.jp/rule/qa/42653/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -384485,6 +384652,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/34207/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2152,
+        "checkedAt": "2026-11-30T10:58:40.814Z",
+        "baseCount": 10637,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10640,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43763/",
+          "https://dm.takaratomy.co.jp/rule/qa/47358/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

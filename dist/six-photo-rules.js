@@ -11456,7 +11456,7 @@ export function createSixPhotoRules(api){
   }
   if(t.g1736MuteUntilStart){
    const target=v&&s.players[v.p].battle.find(y=>y.uid===v.uid&&!y.sealed&&api.isCreature(s,y));
-   if(target)(s.extLimits??=[]).push({kind:'g34Mute',player:v.p,expires:'start',who:t.p,
+   if(target)(s.extLimits??=[]).push({kind:'g34Mute',player:v.p,expires:t.g2153MuteUntilEnd?'end':'start',who:t.g2153MuteUntilEnd?s.active:t.p,
     g1736TargetRef:{uid:target.uid,incarnation:target.incarnation||0}});
    break;
   }

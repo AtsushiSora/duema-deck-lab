@@ -94271,5 +94271,231 @@
         }
       ]
     }
+  },
+  "dm29-018": {
+    "phase": 2153,
+    "faces": [
+      {
+        "name": "ダイヤモンド・フォール",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "進化-自分のスノーフェアリー１体の上に置く。\n自分のシールドが３枚または４枚の時、バトルゾーンにある自分のクリーチャーすべてのパワーは+2000される。自分のシールドが２枚以下の時、バトルゾーンにある自分のクリーチャーすべてのパワーは+4000される。\nバトルゾーンにある自分の、パワー6000以上のクリーチャーはすべて、「W・ブレイカー」を得る。",
+        "race": "スノーフェアリー",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "スノーフェアリー"
+      },
+      "g268ManaGrants": [
+        {
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "min": 3,
+              "max": 4
+            }
+          },
+          "grants": {
+            "g205Aura": {
+              "power": 2000,
+              "filter": {
+                "creature": true
+              }
+            }
+          }
+        },
+        {
+          "filter": {
+            "g265ShieldsMax": 2
+          },
+          "grants": {
+            "g205Aura": {
+              "power": 4000,
+              "filter": {
+                "creature": true
+              }
+            }
+          }
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g135PowerBreaker": true
+          }
+        }
+      ]
+    }
+  },
+  "dm22ex2-007": {
+    "phase": 2153,
+    "faces": [
+      {
+        "name": "闇鎧亜グランド・アルカディアス",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "進化：エンジェル・コマンド１体の上に置く。\nT・ブレイカー\n自分のターン中、相手は呪文を唱えられない。\nこのクリーチャーが攻撃する時、または、相手のターンのはじめに、相手のクリーチャーを１体選んでもよい。そうしたら、そのターン、そのクリーチャーの能力を無視する。\n自分の他のコマンドすべてに「スレイヤー」を与える。",
+        "race": "エンジェル・コマンド/ロスト・クルセイダー",
+        "powerText": "12500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "エンジェル・コマンド"
+      },
+      "breaker": 3,
+      "g260Self": {
+        "filter": {
+          "g465OwnTurn": true
+        },
+        "grants": {
+          "g473OpponentSpellLock": true
+        }
+      },
+      "g34Attack": [
+        {
+          "op": "Target",
+          "optional": true,
+          "g1736MuteUntilStart": true,
+          "g2153MuteUntilEnd": true
+        }
+      ],
+      "g179OpponentStart": [
+        {
+          "op": "Target",
+          "optional": true,
+          "g1736MuteUntilStart": true,
+          "g2153MuteUntilEnd": true
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "コマンド"
+          },
+          "other": true,
+          "grants": {
+            "slayer": true
+          }
+        }
+      ]
+    }
+  },
+  "promoy16-084": {
+    "phase": 2153,
+    "faces": [
+      {
+        "name": "サッヴァーク ～正義ノ裁キ～",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から２枚を見る。そのうちの１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに置き、もう１枚を表向きにしてその上に置く。\n自分のシールドゾーンに表向きのカードがあれば、このクリーチャーは破壊されない。",
+        "race": "マスター・ドラゴン/メタリカ",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "g841DeckPeek": true,
+          "stages": [],
+          "rest": "top",
+          "g259OrderTop": true,
+          "after": [
+            {
+              "op": "ShieldTop",
+              "n": 1,
+              "stackNext": true,
+              "g2149StackFaceUp": true
+            }
+          ]
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g565FaceUpShields": true
+        },
+        "grants": {
+          "g465DestroySafe": true
+        }
+      }
+    }
+  },
+  "dmbd07-b-007": {
+    "phase": 2153,
+    "faces": [
+      {
+        "name": "サッヴァーク ～正義ノ裁キ～",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から２枚を見る。そのうちの１枚を裏向きのまま、新しいシールドとして自分のシールドゾーンに置き、もう１枚を表向きにしてその上に置く。（そのシールドの束は１つと数える）\n自分のシールドゾーンに表向きのカードがあれば、このクリーチャーは破壊されない。",
+        "race": "マスター・ドラゴン/メタリカ",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "g841DeckPeek": true,
+          "stages": [],
+          "rest": "top",
+          "g259OrderTop": true,
+          "after": [
+            {
+              "op": "ShieldTop",
+              "n": 1,
+              "stackNext": true,
+              "g2149StackFaceUp": true
+            }
+          ]
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g565FaceUpShields": true
+        },
+        "grants": {
+          "g465DestroySafe": true
+        }
+      }
+    }
   }
 }
