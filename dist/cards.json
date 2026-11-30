@@ -352631,20 +352631,149 @@
       "g2174NineLightStay": true,
       "supportBatch": "phase-2174",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp1-022",
+      "name": "極凰呪文「バドフレア」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "{STP} S・トリガー・プラス（この呪文を自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、この呪文に{x+}能力を与える）\n相手のパワー5000以下のクリーチャーを１体選び、破壊する。\n{x+}このターン中に一度、自分がゲームに負ける時、かわりに負けない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp1-022",
+      "limit": 4,
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 5000,
+            "g199Power": true
+          }
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "OneLoss2175"
+        }
+      ],
+      "supportBatch": "phase-2175",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex07-m07",
+      "name": "罪・羅・卍・罰",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 8,
+      "power": 0,
+      "race": "",
+      "text": "罪・無月の大罪（自分の墓地にあるオーラ１枚につき、この呪文を唱えるコストを１少なくしてもよい。そうしたら、このターンの終わりに、自分のクリーチャーを１体破壊する。ただし、コストは０以下にならない）\nこのターン、自分の墓地にあるオーラ１枚につき、相手のクリーチャーすべてのパワーを－1000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex07-m07",
+      "limit": 4,
+      "g1432Sin": 1,
+      "g1500SinSpell": true,
+      "g2175AuraCountSin": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "AuraGravePower2175"
+        }
+      ],
+      "supportBatch": "phase-2175",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd18-005",
+      "name": "神歌と繚嵐の扉",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 8,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー\n自分の山札の上から４枚を表向きにし、その中からクリーチャーを１体、相手に選ばせる。そのクリーチャーを出し、残りを好きな順序で山札の下に置く。このターンの終わりに、そのクリーチャーを山札の下に置く。\n自分と相手のクリーチャーを１体ずつ選んでもよい。その２体をバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd18-005",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 4,
+          "limit": 1,
+          "public": true,
+          "g1660PublicReveal": true,
+          "g749Required": true,
+          "g2100OpponentChooser": true,
+          "g2175Door": true,
+          "rest": "bottom",
+          "g785ReturnGroup": "deck",
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Fight240",
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2175",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm32-025",
+      "name": "死神獣ヤミノゼキア",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "ダーク・モンスター",
+      "text": "ブロッカー\nこのクリーチャーをバトルゾーンに出した時、自分の手札にある進化クリーチャーを好きな数見せる。こうして見せたクリーチャー１体につき、相手のクリーチャーを１体バトルゾーンから選ぶ。選んだ相手クリーチャーのパワーは、ターンの終わりまで-2000される。同じクリーチャーを２回以上選んでもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-025",
+      "limit": 4,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ZekiaReveal2175"
+        }
+      ],
+      "supportBatch": "phase-2175",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2174,
-    "checkedAt": "2026-11-30T13:49:19.768Z",
-    "baseCount": 10707,
-    "newEffectCards": 3,
+    "phase": 2175,
+    "checkedAt": "2026-11-30T13:59:09.690Z",
+    "baseCount": 10710,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10710,
+    "totalCount": 10714,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45574/",
-      "https://dm.takaratomy.co.jp/rule/qa/45448/",
-      "https://dm.takaratomy.co.jp/rule/qa/40437/"
+      "https://dm.takaratomy.co.jp/rule/qa/43057/",
+      "https://dm.takaratomy.co.jp/rule/qa/40542/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -387987,6 +388116,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/42926/",
           "https://dm.takaratomy.co.jp/rule/qa/40610/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2174,
+        "checkedAt": "2026-11-30T13:49:19.768Z",
+        "baseCount": 10707,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10710,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45574/",
+          "https://dm.takaratomy.co.jp/rule/qa/45448/",
+          "https://dm.takaratomy.co.jp/rule/qa/40437/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -13,13 +13,13 @@ import {ADVANCE,deckFormat,sameDeckFormat,extraDeckErrors,extraDeckZone,EXTRA_DE
 import {deckCopyLimit} from './historical-regulations.js?v=0.98.0';
 import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=0.722.3';
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
-import {sinActions1432} from './aura1432-rules.js?v=0.722.3';
+import {sinActions1432,sinReduction1432} from './aura1432-rules.js?v=0.722.3';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.33-tabletop-20261130';
 import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261130';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.698';
+export const ENGINE_VERSION='0.602.699';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -2556,7 +2556,7 @@ function paneskoSacrifice785(s,p,x){
 }
 const leaveDiscardCount=row=>row.g831Sunshine||row.g845LightDiscard||row.g846SpellDiscard||row.g897LeaveDiscard?1:2;
 function leaveDiscardEligible(row,x){
- if(row.g2174NineLightDiscard)return playFaces(card(x)).some(face=>costValue(face)===9&&civilizations(face).includes('光')); 
+ if(row.g2174NineLightDiscard)return playFaces(card(x)).some(face=>costValue(face)===9&&civilizations(face).includes('光'));
  if(row.g994SoloCreatureDiscard)return playFaces(card(x)).some(face=>face.type==='creature');
  if(row.g845LightDiscard)return playFaces(card(x)).some(face=>(row.g845LightDiscard==='card'||face.type==='creature')&&civilizations(face).includes('光'));
  if(row.g1695DestroyDiscardRace){const r=row.g1695DestroyDiscardRace;return playFaces(card(x)).some(face=>(r.anyCard||face.type==='creature')&&String(face.race||'').includes(r.race||r));}
@@ -4856,6 +4856,7 @@ function playCard(s,p,uid,free=false,baseUid=null,face=0,alternativeCost=null,or
  if(!free)for(const id of otherPayment){const x=s.players[p].battle.find(x=>x.uid===id);tapCard(s,p,x);if(freeReason==='ムゲンクライム')extra.six.mugenTapped415(s,p,x);}
  const untappedMana1977=c.g1977ManaCount?new Set(s.players[p].mana.filter(x=>!x.tapped).map(x=>x.uid)):null;
  const paidMana=free?false:requireZoneMana?tapPayment(s,p,ids):pay(s,p,payment);const originIndex402=originBlocked402?s.players[p][origin].findIndex(x=>x.uid===uid):-1,inst=remove(s.players[p][origin],uid),grantedSuper=free&&!!c.superTrigger&&inst.g30SuperFace===face;delete inst.g30SuperFace;
+ if(!free&&payment.g1432SinPaid)(s.g40BadDebt??=[]).push({p,source:c.id,turn:s.turn});
  const g1977ManaPaid=untappedMana1977?(free?0:s.players[p].mana.filter(x=>x.tapped&&untappedMana1977.has(x.uid)).length):undefined;
  const fortE1738=!!paidMana&&fortEMana1738.some(x=>x.tapped);
  const fortE1994=fortEMana1994.flatMap((rows,index)=>paidMana&&rows.some(x=>x.tapped)?[index]:[]);
@@ -7140,8 +7141,7 @@ function applyStepCore1363(s,action){
  if(a.kind==='play'&&a.auraHost1811!==undefined){playCard(s,p,a.uid,false,null,a.face||0,{g1811AuraHost:a.auraHost1811},a.origin||'hand','オーラ使用',!!a.ownGraveCast,a.manaPermit,a.snowReducers,null,a.magicReducers,a.g7Payment,a.g18Reducers??null,a.g26Reducers??null,a.g42Reduction??null,a.g456Reduction??null,a.g463Reduction??null,a.g464Reducers??null);}
  else if(a.kind==='play'&&a.alternative==='sin1432'){
   const c=playFaces(card(a.cardId))[a.face||0];
-  playCard(s,p,a.uid,false,null,a.face||0,{g39Reduction:c.g1432Sin},'hand','無月の大罪');
-  (s.g40BadDebt??=[]).push({p,source:c.id,turn:s.turn});
+  playCard(s,p,a.uid,false,null,a.face||0,{g39Reduction:sinReduction1432(s,p,c,{card,faces:playFaces}),g1432SinPaid:true},'hand','無月の大罪');
  }
  else if(a.kind==='play'&&a.alternative==='buzzRenda1411'){
   if(evolutionFace(a).evolution||evolutionFace(a).neoEvolution)s.decision={type:'evolution',player:p,uid:a.uid,source:a.cardId,playAction:a};

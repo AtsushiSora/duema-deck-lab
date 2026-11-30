@@ -102154,5 +102154,192 @@
       "g1833CreatureHandOnly": true,
       "g2174NineLightStay": true
     }
+  },
+  "dm23rp1-022": {
+    "phase": 2175,
+    "faces": [
+      {
+        "name": "極凰呪文「バドフレア」",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "{STP} S・トリガー・プラス（この呪文を自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、この呪文に{x+}能力を与える）\n相手のパワー5000以下のクリーチャーを１体選び、破壊する。\n{x+}このターン中に一度、自分がゲームに負ける時、かわりに負けない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 5000,
+            "g199Power": true
+          }
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "OneLoss2175"
+        }
+      ]
+    }
+  },
+  "dmex07-m07": {
+    "phase": 2175,
+    "faces": [
+      {
+        "name": "罪・羅・卍・罰",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "罪・無月の大罪（自分の墓地にあるオーラ１枚につき、この呪文を唱えるコストを１少なくしてもよい。そうしたら、このターンの終わりに、自分のクリーチャーを１体破壊する。ただし、コストは０以下にならない）\nこのターン、自分の墓地にあるオーラ１枚につき、相手のクリーチャーすべてのパワーを－1000する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1432Sin": 1,
+      "g1500SinSpell": true,
+      "g2175AuraCountSin": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "AuraGravePower2175"
+        }
+      ]
+    }
+  },
+  "dmbd18-005": {
+    "phase": 2175,
+    "faces": [
+      {
+        "name": "神歌と繚嵐の扉",
+        "typeText": "呪文",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "S・トリガー S・トリガー\n自分の山札の上から４枚を表向きにし、その中からクリーチャーを１体、相手に選ばせる。そのクリーチャーを出し、残りを好きな順序で山札の下に置く。このターンの終わりに、そのクリーチャーを山札の下に置く。\n自分と相手のクリーチャーを１体ずつ選んでもよい。その２体をバトルさせる。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 4,
+          "limit": 1,
+          "public": true,
+          "g1660PublicReveal": true,
+          "g749Required": true,
+          "g2100OpponentChooser": true,
+          "g2175Door": true,
+          "rest": "bottom",
+          "g785ReturnGroup": "deck",
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Fight240",
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dmbd18-be04": {
+    "phase": 2175,
+    "faces": [
+      {
+        "name": "神歌と繚嵐の扉",
+        "typeText": "呪文",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "S・トリガー S・トリガー\n自分の山札の上から４枚を表向きにし、その中からクリーチャーを１体、相手に選ばせる。そのクリーチャーを出し、残りを好きな順序で山札の下に置く。このターンの終わりに、そのクリーチャーを山札の下に置く。\n自分と相手のクリーチャーを１体ずつ選んでもよい。その２体をバトルさせる。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 4,
+          "limit": 1,
+          "public": true,
+          "g1660PublicReveal": true,
+          "g749Required": true,
+          "g2100OpponentChooser": true,
+          "g2175Door": true,
+          "rest": "bottom",
+          "g785ReturnGroup": "deck",
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Fight240",
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dm32-025": {
+    "phase": 2175,
+    "faces": [
+      {
+        "name": "死神獣ヤミノゼキア",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ブロッカー\nこのクリーチャーをバトルゾーンに出した時、自分の手札にある進化クリーチャーを好きな数見せる。こうして見せたクリーチャー１体につき、相手のクリーチャーを１体バトルゾーンから選ぶ。選んだ相手クリーチャーのパワーは、ターンの終わりまで-2000される。同じクリーチャーを２回以上選んでもよい。",
+        "race": "ダーク・モンスター",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ZekiaReveal2175"
+        }
+      ]
+    }
   }
 }
