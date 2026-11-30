@@ -14,7 +14,7 @@ const original=()=>({...structuredClone(PRESETS[0]),id:'art-deck',name:'絵柄�
 const strip=value=>JSON.parse(JSON.stringify(value,(k,v)=>k==='artId'?undefined:v));
 test('official printing inventory resolves to the same canonical name without registering cards',()=>{
  let checked=0;for(const c of registry.cards)for(const p of cardPrintings(c.id).slice(1)){assert.equal(cardPrinting(c.id,p.id).cardId,c.id);for(const alias of p.ids){assert.equal(cardPrinting(c.id,alias).cardId,c.id);assert.equal(nameKey(registry.get(alias)?.name),nameKey(c.name));}checked++;}
- assert.ok(checked>2000);assert.equal(new Set(data.cards.map(c=>nameKey(c.name))).size,10604);
+ assert.ok(checked>2000);assert.equal(new Set(data.cards.map(c=>nameKey(c.name))).size,data.cards.length);
 });
 test('per-copy choices keep counts and canonical IDs; foreign IDs, counts and removed copies cannot retain art',()=>{
  const before=original(),mixed=setDeckArt(setDeckArt(before,id,0,print),id,2,other);
