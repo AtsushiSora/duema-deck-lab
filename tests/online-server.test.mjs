@@ -277,3 +277,18 @@ for(const seat of [0,1])test('online single fight targets include source and pub
  assert.deepEqual(a.targetUids,[source.uid,target.uid]);assert.ok(!JSON.stringify(view).includes(secret.uid));assert.deepEqual(other.game.actions,[]);
  const resumed=JSON.parse(JSON.stringify(s));e.step(resumed,e.getLegalActions(resumed).find(a=>a.kind==='fight'&&a.target===target.uid));assert.ok(!resumed.players[1-seat].battle.some(c=>c.uid===target.uid));
 });
+
+test('selected printings survive server decks and encryption but only visible physical cards expose their artwork',async()=>{
+ const {cardPrintings,setDeckArt}=await import('../dist/card-printings.js'),id='dm28-002',print=cardPrintings(id)[1].id,d={...structuredClone(PRESETS[0]),cards:[{id,count:4},...PRESETS[0].cards.slice(1)]},deck=setDeckArt(d,id,-1,print),h=setup();
+ const waiting=await h.service.create({deck,requestId:requestId('art-create')},host,host.uid);await h.service.join({code:waiting.code,deck,requestId:requestId('art-join')},guest,guest.uid);
+ let raw=h.raw(waiting.code);assert.ok(raw.game.players[0].deck.some(x=>x.artId===print)||raw.game.players[0].hand.some(x=>x.artId===print)||raw.game.players[0].shields.some(x=>x.artId===print));
+ // A public battlefield card, face-down mana and hidden cards share the same physical printing.
+ const p=raw.game.players[0],take=()=>{for(const zone of ['deck','hand','shields']){const i=p[zone].findIndex(x=>x.artId===print);if(i>=0)return p[zone].splice(i,1)[0];}throw Error('missing printed copy');};
+ const visible=take(),hidden=take();p.battle.push(visible);hidden.faceDown=true;p.mana.push(hidden);
+ const entry=h.rooms.get(waiting.code);entry.doc=sealRoom(raw,key);
+ const owner=await h.service.get(waiting.code,host,host.uid),opponent=await h.service.get(waiting.code,guest,guest.uid);
+ assert.equal(owner.game.players[0].battle.find(x=>x.uid===visible.uid).artId,print);assert.equal(opponent.game.players[0].battle.find(x=>x.uid===visible.uid).artId,print);
+ assert.equal(owner.game.players[0].mana.find(x=>x.uid===hidden.uid).privateFace.artId,print);assert.equal(owner.game.players[0].mana.find(x=>x.uid===hidden.uid).artId,undefined);
+ assert.deepEqual(opponent.game.players[0].mana.find(x=>x.uid===hidden.uid),{uid:hidden.uid,hidden:true,tapped:false});assert.equal(opponent.game.players[0].hand.length,0);
+ raw=h.raw(waiting.code);const battleCard=raw.game.players[0].battle.find(x=>x.uid===visible.uid);battleCard.sealed=true;entry.doc=sealRoom(raw,key);assert.equal((await h.service.get(waiting.code,guest,guest.uid)).game.players[0].battle.find(x=>x.uid===visible.uid).artId,undefined);
+});

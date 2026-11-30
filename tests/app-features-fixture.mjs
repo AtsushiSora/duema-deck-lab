@@ -14,3 +14,5 @@ export * from '../dist/strongest-cpu.js';
 export * from '../dist/deck-format.js';
 export {onlineDialogContent} from '../dist/online-ui.js';
 export * from '../dist/tabletop-view.js';
+export * from '../dist/card-printings.js';
+export * from '../dist/card-printing-ui.js';

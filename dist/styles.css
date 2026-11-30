@@ -398,3 +398,22 @@ dialog[open]:has(.tournament-setup),dialog[open]:has(.tournament-deck-picker){di
  .editor-toolbar {grid-template-columns:minmax(0,1fr)}
  .editor-save-info .btn {min-height:44px}
 }
+
+/* Per-copy printing selection uses canonical deck rows and optional artwork. */
+.printing-copies{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+.printing-copies .btn{flex:none}
+.printing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:16px}
+.printing-option{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:10px;border:2px solid var(--border,#49645a);border-radius:12px;background:var(--panel,#13241c);color:inherit;text-align:center;cursor:pointer;min-width:0}
+.printing-option .art-card{display:block;width:100%;aspect-ratio:5/7;height:auto}
+.printing-option strong,.printing-option small{overflow-wrap:anywhere;font-size:12px}
+.printing-option:disabled{opacity:.6;cursor:default}
+.printing-option.is-selected{border-color:#84d4a4;box-shadow:0 0 0 2px #84d4a433}
+.printing-option:focus-visible{outline:3px solid #e6c76c;outline-offset:3px}
+.deck-art-copies{display:flex;gap:4px;overflow-x:auto;margin:8px 0;max-width:100%}
+.deck-art-copies>span{display:block;width:30px;min-width:30px;aspect-ratio:5/7}
+.deck-art-copies .art-card{width:100%;height:100%}
+@media(max-width:480px){.printing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+dialog[open]:has(.printing-grid){display:flex;flex-direction:column;overflow:hidden;max-height:88dvh}
+dialog:has(.printing-grid)>.dialog-content{min-height:0;overflow:auto;overscroll-behavior:contain}
+dialog:has(.printing-grid)>:is(.dialog-head,.dialog-actions){flex-shrink:0}
+@media(max-width:760px){.lab-screen .editor-layout .editor-summary{top:68px}}

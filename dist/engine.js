@@ -1,3 +1,4 @@
+import {cleanDeckArt} from './card-printings.js';
 import {strikeBackVariants2097,strikeBackPayment2097} from './strikeback2097-rules.js?v=0.722.33-tabletop-20261130';
 import {trackManaOrigins1653,noteZone1653,removedZone1653,manaOrigins1653,graveState2088,observeGraveExits2089} from './mana-origin1653.js?v=0.722.33-tabletop-20261130';
 import {overdriveEntry1439} from './overdrive1439-rules.js?v=0.722.33-tabletop-20261130';
@@ -892,15 +893,15 @@ export function random(state){
  if(manaTransaction){const t=manaTransaction,i=t.randomIndex++;if(i===t.randomTape.length)t.randomTape.push(next());else if(!external)next();return t.randomTape[i];}return next();
 }
 export function shuffled(items,seed){const s={rng:seed>>>0},out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
-const instance=(id,uid)=>({cardId:id,uid,tapped:false,entered:0,buff:0,unblocked:false});
+const instance=(id,uid,artId)=>({cardId:id,uid,...(artId?{artId}:{}),tapped:false,entered:0,buff:0,unblocked:false});
 export function createGame(decks,{seed=1,first=0,challenge=null}={}){
  for(const d of decks){const e=validateDeck(d);if(e.length)throw Error(e.join(' / '));}
  if(!sameDeckFormat(...decks))throw Error('同じフォーマットのデッキを選んでください');
  const s={seed:seed>>>0,rng:(seed^0x317)>>>0,first,active:first,turn:1,round:1,roundEnded:0,phase:'charge',winner:null,reason:'',decision:null,after:[],log:[],actions:0,version:ENGINE_VERSION,metrics:[0,1].map(()=>({played:{},earlyPlayed:{},firstCreature:null,charges:0,breaks:0,triggers:0,turns:0}))};
  if(decks.some(d=>d.cards.some(x=>card(x.id)?.g1365DeckShuffle)))s.g1365DeckRules=true;
  s.players=decks.map((d,p)=>{
-  let n=0;
-  const instances=rows=>rows.flatMap(r=>Array.from({length:r.count},()=>instance(r.id,`${p}-${n++}`)));
+  let n=0;const artwork=cleanDeckArt(d),copies=new Map();
+  const instances=rows=>rows.flatMap(r=>Array.from({length:r.count},()=>{const index=copies.get(r.id)||0;copies.set(r.id,index+1);return instance(r.id,`${p}-${n++}`,artwork[r.id]?.[index]);}));
   const deck=shuffled(instances(d.cards),seed^(p?0x9e3779b9:0x42));
   const startingExtra=deckFormat(d)===ADVANCE?instances(d.extraCards||[]):[];
   const player={name:d.name,knownDeck:d.cards.map(r=>({id:r.id,count:r.count})),deck,hand:[],shields:[],mana:[],battle:[],grave:[],extra:startingExtra,seals:[],turns:0};

@@ -1,0 +1,232 @@
+{
+  "feature": "Deck-specific, per-copy official card printing selection",
+  "checkedAt": "2026-11-30T09:05:58.127364+00:00",
+  "baseCommit": "0b14b9075155ae35461ff9244c151a9ba98a281b",
+  "status": "implemented; targeted validation passed; local only",
+  "artworkInventory": {
+    "generatedAt": "2026-11-30T08:44:33.439Z",
+    "source": "https://dm.takaratomy.co.jp/card/",
+    "checkedAt": "2026-10-20",
+    "printingCount": 2366,
+    "cardsWithPrintings": 1224,
+    "inputSha256": {
+      "dist/catalogue.json": "aebaa7b272e96be8419d51ee358e9855cae5484aea4dd76aff1a145e5d40c347",
+      "dist/cards.json": "0b84236e759f4db4dcebd50dc021468091b75621cb6c624fd2edc9afb81c027a",
+      "dist/details.json": "0efc363f45288fef2a0e70af1c8df77345c36edaff8696547d8ddef46dfc89c9"
+    },
+    "policy": "Existing official catalogue aliases only. Ability IDs stay canonical. Picker enables a printing only when its own official image loads."
+  },
+  "compatibility": {
+    "cardIds": "unchanged canonical IDs",
+    "deckRows": "unchanged {id,count}",
+    "accountSchema": 1,
+    "onlineProtocol": 1,
+    "optionalDeckField": "cardArt: {canonicalId: [printingId|null, ...]}",
+    "optionalInstanceField": "artId",
+    "oldDecks": "no artwork field required; standard image retained",
+    "hiddenCards": "artwork never included for opposing hand, hidden library, shields, seals, face-down mana; own face-down mana artwork stays inside privateFace"
+  },
+  "implemented": [
+    "Per-copy or all-copy picker in both deck contents and card-addition tabs; selected extra-deck cards also supported",
+    "Strict previews enable known printings only after their own official image loads",
+    "Selected artwork persists through save, draft, undo, history, copy, JSON, shared links, account backup and same-name merge",
+    "Art follows physical cards through seeded shuffle, local matches and encrypted online rooms",
+    "Public field, hand, mana, grave and zone inspection rendering; selected reverse artwork after awakening, with verified reverse fallback",
+    "Phone two-column picker with visible footer and unobstructed sticky save button"
+  ],
+  "counts": {
+    "startSupportedNameKey": 10604,
+    "afterSupportedNameKey": 10604,
+    "newAbilityCards": 0,
+    "pendingAbilityNames": 1245,
+    "command": "node tools/audit-card-support.mjs"
+  },
+  "validation": [
+    {
+      "name": "artwork-storage",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-art.test.mjs",
+        "tests/deck-copy.test.mjs",
+        "tests/deck-history.test.mjs",
+        "tests/account.test.mjs",
+        "tests/editor-draft.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.896,
+      "log": "tmp/duema-target-10000/artwork-storage.log",
+      "counts": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logSha256": "2e8bb2516c35384f77b3bdfcb4405b830c4ace6c493c3dfadaf30672420a4c87"
+    },
+    {
+      "name": "artwork-reverse",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-printings.test.mjs",
+        "tests/card-art.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.668,
+      "log": "tmp/duema-target-10000/artwork-reverse.log",
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logSha256": "2f739a75f57a1f404289e32837e920a1ef9e70b08b3811f144612f7e4cb826a4"
+    },
+    {
+      "name": "artwork-public-zones",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(both public mana|phone restores|the board conceals|Galaxyshield adds|manual screen renders|normal and twinpact|mana summons remain|desktop hand stays)",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.765,
+      "log": "tmp/duema-target-10000/artwork-public-zones.log",
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logSha256": "e086072f17d396588da9c9d1bd996eb164cea46422a2999813ce8c0dfe4d90a2"
+    },
+    {
+      "name": "artwork-server-privacy",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|online stacked shields|online seals|Murder hand inspection|online play labels|Advance |only the mana controller|a face-down mana payment|selected printings)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.893,
+      "log": "tmp/duema-target-10000/artwork-server-privacy.log",
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logSha256": "b89230e6d5cc206109628cc411469abad678fa2fbd391ba6bce2026fc48aa9a9"
+    },
+    {
+      "name": "artwork-release-ui",
+      "command": [
+        "node",
+        "--test",
+        "tests/online-ui.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.019,
+      "log": "tmp/duema-target-10000/artwork-release-ui.log",
+      "counts": {
+        "tests": 129,
+        "pass": 129,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logSha256": "24eafb635ea5088db731583d1cd613294a489163a4ed61c878b2feeb9e6c27d1"
+    },
+    {
+      "name": "artwork-release-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.68,
+      "log": "tmp/duema-target-10000/artwork-release-check.log",
+      "counts": {},
+      "logSha256": "d550266f7adcd1732888ff5a98e652114f5ea3f3751e75042aba0453222e5d4e"
+    }
+  ],
+  "browser": {
+    "origin": "http://127.0.0.1:4181",
+    "phoneViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentWidth": 390,
+    "savedAndReloadedPrintings": [
+      "dmbd18-se06",
+      "dmc66-026",
+      "dmd24-006"
+    ],
+    "canonicalId": "dm28-002",
+    "copies": 4,
+    "footerVisible": true,
+    "phoneSaveConfirmed": true,
+    "desktopAndPhoneChecked": true,
+    "viewportReset": true,
+    "screenshots": [
+      "tmp/card-printing-verification/picker-phone.jpg",
+      "tmp/card-printing-verification/picker-desktop.jpg"
+    ]
+  },
+  "officialSamples": [
+    "https://dm.takaratomy.co.jp/card/detail/?id=dm28-002",
+    "https://dm.takaratomy.co.jp/card/detail/?id=dmx12b-047",
+    "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-SecSPR1"
+  ],
+  "notCompleted": [
+    {
+      "name": "artwork-ui-regression",
+      "seconds": 416.153,
+      "reason": "Stopped only this task’s test group; complete-game scenarios were taking too long. Display, storage, artwork and privacy checks were subsequently run with explicit positive test-name selections."
+    },
+    {
+      "name": "artwork-short-ui",
+      "seconds": 163.402,
+      "reason": "Stopped only this task’s test group; complete-game scenarios were taking too long. Display, storage, artwork and privacy checks were subsequently run with explicit positive test-name selections."
+    }
+  ],
+  "fullNpmTest": "中断・合否未確認を維持。再実行していない。",
+  "limitations": [
+    "Inventory contains existing official same-name aliases; not every printing in circulation. Some editions reuse the same illustration.",
+    "Image availability is checked when the picker is opened; all 2,366 candidate images have not been pre-fetched.",
+    "Full 30-seed manual and full-deck online playthrough groups remain unverified; no changes to abilities, card IDs or RNG.",
+    "Public sites still use the previous code. New online artwork needs an explicitly authorized server/Netlify release."
+  ],
+  "publication": {
+    "pushed": false,
+    "githubPagesUpdated": false,
+    "netlifyUpdated": false
+  },
+  "sourceSha256": {
+    "dist/card-printings.js": "8864d1128d4f988e265936936e303dd9dff5bdec984782b5d12716cd71531fb9",
+    "dist/card-printings-data.js": "7c871451ab8858b4a6492925b2679daf81f72e2e5ec7e1b9f1b8b45e830cbaee",
+    "dist/card-printing-ui.js": "0cd1e4de0d2c227878f4d08f16a9ee5b3fc049fc3e3a83207d8059f9f6480d4a",
+    "dist/card-art.js": "5c47753fbc3d012093edc2ff2869352cc05ce6a1460b61b1a3ac423810b1fb74",
+    "dist/engine.js": "8c8b65c1f7765f2b8e328f74414866b86957ff37982a2c766a6da9b6be86f391",
+    "dist/app.js": "db039580995fdaa8707a0e4a8c2e63fd6b43a391ceb826b09023d6749f2e2786",
+    "dist/account-data.js": "6c9f32b5053d3d4cedd7cde461ffd35da147541eb37c89a94aa492001b743990",
+    "dist/deck-history.js": "e7cb2fe74096402304ae5a2f506705d10719222d4e031d19e4e2c2b6d0f6b4ef",
+    "dist/deck-copy.js": "2d7b0ecde7e1d9702379863ccf2a153b1e485bff21ed811b775778695f55cbe0",
+    "dist/manual-ui.js": "5fa1f76be992ac46ffb546d559f30757b0f7a7b6109825ab30ed73692348fa9a",
+    "dist/hand-ui.js": "770fe722217d377a97e1704adb10f5878d58d1cc16dd17d49a0837ea8246ff00",
+    "dist/online-ui.js": "48b411f0262796cb3eacf043cfcc01747b32b26a9be842f1e587ad743e2ee20f",
+    "server/duel-core.mjs": "e5810b52cd3c39bedb57b4e82f5f7440228fbc2757a38803e0f142522f0883f3",
+    "dist/styles.css": "c0b97554999a24b2ffb5b20fad7fe967f8d4de4573ff37f72efdac643a94b1ed"
+  },
+  "resume": "Feature is complete locally. If publication is requested, inspect current Git/Netlify automation safety first, prepare a cache-versioned release, and update Netlify only when explicitly requested."
+}
