@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10651,
-  "pendingNames": 1198,
-  "phase": 2156,
-  "added": 2,
+  "supportedNames": 10654,
+  "pendingNames": 1195,
+  "phase": 2157,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 602,
+    "クリーチャー": 599,
     "デュエルメイト呪文": 8,
     "呪文": 136,
     "S-MAX進化クリーチャー": 5,
@@ -216,7 +216,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 846,
+    "未対応の能力文": 843,
     "複数面・特殊カードタイプまたは情報不足": 283,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -642623,17 +642623,211 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "ca875bf8969c8c817e91bd95496d4323131f1dd2"
+    },
+    {
+      "phase": 2157,
+      "checkedAt": "2026-11-30T11:44:24.232Z",
+      "baseline": "ca875bf8969c8c817e91bd95496d4323131f1dd2",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10651,
+      "currentNames": 10654,
+      "remainingNames": 201,
+      "added": [
+        {
+          "id": "dmex19-021",
+          "name": "原闘混成 ボルシャックADEVE"
+        },
+        {
+          "id": "dmex18-006",
+          "name": "幻獣竜機ボルパンサー"
+        },
+        {
+          "id": "dm32-042",
+          "name": "光器クシナダ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2157,
+        "baseline": "ca875bf8969c8c817e91bd95496d4323131f1dd2",
+        "originalDefinitionsUnchanged": 10651,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10654,
+        "uniqueIds": 10654,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10651,
+        "existingImageReferenceRowsUnchanged": 13815,
+        "officialPrintsReviewed": 7,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2157": {
+          "name": "official-2157",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2157.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.428,
+          "log": "tmp/duema-target-10000/official-2157.log",
+          "passed": 0,
+          "logSha256": "dee30b240bfdb6cf62bc73d37a94eb6ff294090cad529caf2fad39d6cb257e27"
+        },
+        "focused-2157-final": {
+          "name": "focused-2157-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2157-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 30.437,
+          "log": "tmp/duema-target-10000/focused-2157-final.log",
+          "passed": 27,
+          "logSha256": "bab272576dfac6c0811dc9159e95b549bbe715afe1f48febf1a6a4ad99f8face"
+        },
+        "related-2157": {
+          "name": "related-2157",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|forty.card|eighty|finishes|legal40",
+            "tests/standard207-effects.test.mjs",
+            "tests/standard370-effects.test.mjs",
+            "tests/standard447-effects.test.mjs",
+            "tests/standard608-effects.test.mjs",
+            "tests/standard1232-effects.test.mjs",
+            "tests/standard530-effects.test.mjs",
+            "tests/standard692-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 30.28,
+          "log": "tmp/duema-target-10000/related-2157.log",
+          "passed": 337,
+          "logSha256": "de39791d96e084a0cb6007d883059e66ccbe01253a6fae8d4c17a8a67a769c0a"
+        },
+        "check-2157": {
+          "name": "check-2157",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 26.592,
+          "log": "tmp/duema-target-10000/check-2157.log",
+          "passed": 0,
+          "logSha256": "dc4dad45ef314ab47ec5e794026a42f39ff33181728076276a573da087b0e2a6"
+        },
+        "audit-2157": {
+          "name": "audit-2157",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.888,
+          "log": "tmp/duema-target-10000/audit-2157.log",
+          "passed": 0,
+          "logSha256": "fe8cc68aae1a32c9aaa22cdf6916901e132969f69a860f1750b50a2de4dd075a"
+        },
+        "invariants-2157": {
+          "name": "invariants-2157",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2157"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.223,
+          "log": "tmp/duema-target-10000/invariants-2157.log",
+          "passed": 0,
+          "logSha256": "400b19af00300dead271544a71c05037dcecb2b829e7deef1e4dc1fb3ab3bb5a"
+        }
+      },
+      "totalTestsPassed": 364,
+      "manifest": "tools/support-phase-2157.json",
+      "supported": 10654,
+      "pending": 1195,
+      "engineVersion": "0.602.681",
+      "held": [],
+      "nextCandidates": [
+        "promoy24-003",
+        "dmex17-103",
+        "dmr14-v01"
+      ],
+      "verificationScope": "All abilities on both seats using existing operations; shield units vs shield cards, private optional top2 assignment, opponent-controller bottom movement, attack-only race count without double counting, five-body condition at resolution, all lower-current-power enemy destruction, evolution targeting protection only in battle and selected optional shield trigger. QA40955 exact Batrai helper remains pending, not a claimed reproduction.",
+      "registeredCardVerificationPending": [
+        {
+          "id": "dmex18-006",
+          "target": "QA40955 literal Batrai Blade/Batrai Castle",
+          "reason": "Native equivalent timing fully reproduced using supported Bolshacrisis NEX, but literal helper card not implemented.",
+          "status": "literal interaction pending"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [
+        {
+          "id": "dmex18-006",
+          "target": "QA40955 literal Batrai Blade/Batrai Castle",
+          "reason": "Native equivalent timing fully reproduced using supported Bolshacrisis NEX, but literal helper card not implemented.",
+          "status": "literal interaction pending"
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2157",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2157-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 21.708,
+          "log": "tmp/duema-target-10000/focused-2157.log",
+          "reason": "ADEVE printed base is10000+, not1000+. Corrected test expected base and native shield count to cross11000→12000 threshold; definitions always matched verified official power10000. All27 focused tests passed including real NEX timing."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2156,
-    "nextPhase": 2157,
+    "lastVerifiedPhase": 2157,
+    "nextPhase": 2158,
     "workInProgress": null,
     "nextCandidates": [
       "promoy24-003",
       "dmex17-103",
-      "dm22rp2-007"
+      "dmr14-v01"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -643546,11 +643740,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2156,
-      "baseline": "5b84d58c539f62fbc5250940fdd16cbd42ea2c63",
-      "supportedNames": 10651,
-      "artifact": "tools/target10000-registration-checkpoint-2156.json",
-      "checkedAt": "2026-11-30T11:38:40.452Z"
+      "phase": 2157,
+      "baseline": "ca875bf8969c8c817e91bd95496d4323131f1dd2",
+      "supportedNames": 10654,
+      "artifact": "tools/target10000-registration-checkpoint-2157.json",
+      "checkedAt": "2026-11-30T11:44:24.232Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -646669,8 +646863,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10651,
-      "remaining": 204,
+      "currentNames": 10654,
+      "remaining": 201,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -646683,11 +646877,11 @@
       "nextCandidates": [
         "promoy24-003",
         "dmex17-103",
-        "dm22rp2-007"
+        "dmr14-v01"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2156,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2156.json"
+      "lastPhase": 2157,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2157.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -678976,8 +679170,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10651,
-      "remaining": 204,
+      "currentNames": 10654,
+      "remaining": 201,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -678990,11 +679184,11 @@
       "nextCandidates": [
         "promoy24-003",
         "dmex17-103",
-        "dm22rp2-007"
+        "dmr14-v01"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2156,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2156.json"
+      "lastPhase": 2157,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2157.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -679072,8 +679266,15 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2156,
-      "registeredCardVerificationPending": [],
+      "phase": 2157,
+      "registeredCardVerificationPending": [
+        {
+          "id": "dmex18-006",
+          "target": "QA40955 literal Batrai Blade/Batrai Castle",
+          "reason": "Native equivalent timing fully reproduced using supported Bolshacrisis NEX, but literal helper card not implemented.",
+          "status": "literal interaction pending"
+        }
+      ],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -731104,10 +731305,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2156,
+    "phase": 2157,
     "threshold": 10855,
-    "supportedNames": 10651,
-    "pendingNames": 1198,
+    "supportedNames": 10654,
+    "pendingNames": 1195,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -731116,7 +731317,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2156.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2157.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
