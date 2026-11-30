@@ -356433,17 +356433,230 @@
       ],
       "supportBatch": "phase-2199",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr04-029",
+      "name": "爆熱 矛盾のスカイソード",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n次のうちいずれかひとつを選ぶ。バトルゾーンに自分の多色カードがある場合は、両方を選んでもよい。\n▼このターン、バトルゾーンにある自分のクリーチャー１体は、シールドをさらにもう１枚ブレイクする。\n▼自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-029",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "ブレイク数を1増やす",
+              "defs": [
+                {
+                  "op": "Target",
+                  "owner": "self",
+                  "g455ExtraBreak": 1,
+                  "filter": {
+                    "creature": true
+                  },
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "シールドを1つ追加",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "label": "両方",
+              "condition": {
+                "multi": true
+              },
+              "defs": [
+                {
+                  "op": "Target",
+                  "owner": "self",
+                  "g455ExtraBreak": 1,
+                  "filter": {
+                    "creature": true
+                  },
+                  "spell": true
+                },
+                {
+                  "op": "ShieldTop",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2200",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd03-001",
+      "name": "超Z級 ゲキシンオー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 8000,
+      "race": "ジョーカーズ",
+      "text": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、バトルゾーンにある自分のジョーカーズ１体につき相手のシールドを１つブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd03-001",
+      "limit": 4,
+      "joeDiscount": 2,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountOwn538",
+          "mode": "select",
+          "filter": {
+            "creature": true,
+            "race": "ジョーカーズ"
+          },
+          "def": {
+            "op": "Break497",
+            "g747CreatureBreak": true,
+            "g913DepartedBreaker": true,
+            "g1084FixedBreak": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2200",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmpcd01-r14",
+      "name": "黒神龍ゾルヴェール",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ドラゴン・ゾンビ",
+      "text": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目を墓地に置く。その後、ドラゴンを１体、自分の墓地から手札に戻す。\nこのクリーチャーが相手プレイヤーを攻撃する時、その攻撃の後、このクリーチャーを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmpcd01-r14",
+      "limit": 4,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 1
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "filter": {
+            "race": "ドラゴン"
+          },
+          "optional": false
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2200AttacksPlayer": true
+          },
+          "defs": [
+            {
+              "op": "AfterAttack542",
+              "defs": [
+                {
+                  "op": "SelfDestroy"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2200",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr08-006",
+      "name": "無情秘伝 LOVE×HATE",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 9,
+      "power": 0,
+      "race": "",
+      "text": "アタック・チャンス-《「無情」の極 シャングリラ》(自分の《「無情」の極 シャングリラ》が攻撃する時、この呪文をコストを支払わずに唱えてもよい)\nクリーチャーを１体、自分の墓地からバトルゾーンに出す。\nバトルゾーンに自分のゼニスがあれば、バトルゾーンにある相手のクリーチャーを１体選ぶ。相手はそのクリーチャーを自身の山札に加えてシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08-006",
+      "limit": 4,
+      "g417Chance": {
+        "g201ExactName": "「無情」の極 シャングリラ"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "deploy": true,
+          "n": 1,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "creature": true,
+            "race": "ゼニス"
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "deckShuffle1365",
+              "toOwnerDeck": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2200",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2199,
-    "checkedAt": "2026-11-30T17:27:36.006Z",
-    "baseCount": 10797,
-    "newEffectCards": 3,
+    "phase": 2200,
+    "checkedAt": "2026-11-30T17:32:22.186Z",
+    "baseCount": 10800,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10800,
+    "totalCount": 10804,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36789/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -392177,6 +392390,20 @@
         "newEffectCards": 4,
         "newVanillaCards": 0,
         "totalCount": 10797,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2199,
+        "checkedAt": "2026-11-30T17:27:36.006Z",
+        "baseCount": 10797,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10800,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
