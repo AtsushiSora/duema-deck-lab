@@ -105099,5 +105099,224 @@
         }
       ]
     }
+  },
+  "dmrp13-019": {
+    "phase": 2189,
+    "faces": [
+      {
+        "name": "鬼札ヶ島 百鬼夜城",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次の能力を２回行う。\n▶相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを－4000する。（パワー０以下のクリーチャーは破壊される）\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、この能力を２回のかわりに４回行う。",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "sumBoth": true,
+              "max": 6
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            },
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            },
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            },
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            }
+          ],
+          "elseDefs": [
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            },
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm28-028": {
+    "phase": 2189,
+    "faces": [
+      {
+        "name": "竜将ボルベルグ・信玄",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "侍流ジェネレート(このクリーチャーをバトルゾーンに出した時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい)\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のサムライ・クロスギアを１枚、コストを支払わずにこのクリーチャーにクロスしてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "アーマード・ドラゴン/ヒューマノイド/サムライ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "samuraiGenerate": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BazagaCross1707",
+          "g2189SamuraiOnly": true
+        }
+      ]
+    }
+  },
+  "dm28-028HC": {
+    "phase": 2189,
+    "faces": [
+      {
+        "name": "竜将ボルベルグ・信玄",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "侍流ジェネレート（このクリーチャーをバトルゾーンに出した時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい）\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のサムライ・クロスギアを１枚、コストを支払わずにこのクリーチャーにクロスしてもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "アーマード・ドラゴン/ヒューマノイド/サムライ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "samuraiGenerate": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BazagaCross1707",
+          "g2189SamuraiOnly": true
+        }
+      ]
+    }
+  },
+  "dmex16-044": {
+    "phase": 2189,
+    "faces": [
+      {
+        "name": "竜将ボルベルグ・信玄",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n侍流ジェネレート（このクリーチャーが出た時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい）\nこのクリーチャーが出た時、自分のサムライ・クロスギアを１枚、コストを支払わずにこのクリーチャーにクロスしてもよい。",
+        "race": "アーマード・ドラゴン/ヒューマノイド/サムライ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "samuraiGenerate": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BazagaCross1707",
+          "g2189SamuraiOnly": true
+        }
+      ]
+    }
+  },
+  "dm25ex4-014": {
+    "phase": 2189,
+    "faces": [
+      {
+        "name": "「友情」の樹極 フィオナ・シャングリラ",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "カードタイプにサイキックまたは禁断とあるエレメントがあれば、このクリーチャーの召喚コストを４少なくする。\nNEO進化：光、火または自然のクリーチャー１体の上に置いてもよい。（カードが下にあれば、これをNEO進化クリーチャーとして扱う）\nマッハファイター\nT・ブレイカー\n自分のNEOクリーチャーが出た時、自分の山札の上から２枚をマナゾーンに置いてもよい。",
+        "race": "フィオナ・ガーディアン/ソニック・コマンド",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g261Discount": {
+        "amount": 4,
+        "filter": {
+          "g2189SpecialElement": true
+        }
+      },
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "火"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "machFighter": true,
+      "breaker": 3,
+      "g314OtherEntry": {
+        "who": "self",
+        "g1324IncludeSelf": true,
+        "filter": {
+          "g556Neo": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Ramp",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
   }
 }

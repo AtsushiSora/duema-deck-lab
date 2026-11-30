@@ -816,6 +816,8 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  // These are the existing canonical IDs whose official card types contain 禁断.
+  if(f.g2189SpecialElement)return s.players.some((own,owner)=>own.battle.some(x=>{if(x.sealed||x.faceDown)return false;const c=api.zoneCard(s,owner,x,'battle');return c.psychic||['dmr23-ffl01','dmr19-fl01','dmr22-l01','dm23ex2-027'].includes(c.id);}));
   if(f.g2156ForbiddenField)return s.players[p].battle.some(y=>{if(y.faceDown)return false;const c=api.zoneCard(s,p,y,'battle');return c.type==='field'&&(c.startCard?.kind==='finalForbidden'||c.g2156ForbiddenField);});
   if(f.g2086ShieldDepartures!==undefined)return(s.g2086ShieldDepartures?.turn===s.turn?s.g2086ShieldDepartures.n:0)>=f.g2086ShieldDepartures;
   if(f.g2045NoUse){const use=s.g1224Uses?.[p];return use?.turn!==s.turn||!use.usedByPlayer;}

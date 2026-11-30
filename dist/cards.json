@@ -354372,15 +354372,165 @@
       ],
       "supportBatch": "phase-2188",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp13-019",
+      "name": "鬼札ヶ島 百鬼夜城",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "鬼札王国",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次の能力を２回行う。\n▶相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを－4000する。（パワー０以下のクリーチャーは破壊される）\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、この能力を２回のかわりに４回行う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp13-019",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "sumBoth": true,
+              "max": 6
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            },
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            },
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            },
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            }
+          ],
+          "elseDefs": [
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            },
+            {
+              "op": "Target",
+              "power": -4000,
+              "g242PowerMinus": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2189",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm28-028",
+      "name": "竜将ボルベルグ・信玄",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "アーマード・ドラゴン/ヒューマノイド/サムライ",
+      "text": "侍流ジェネレート(このクリーチャーをバトルゾーンに出した時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい)\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のサムライ・クロスギアを１枚、コストを支払わずにこのクリーチャーにクロスしてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-028",
+      "limit": 4,
+      "samuraiGenerate": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BazagaCross1707",
+          "g2189SamuraiOnly": true
+        }
+      ],
+      "supportBatch": "phase-2189",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-014",
+      "name": "「友情」の樹極 フィオナ・シャングリラ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 12000,
+      "race": "フィオナ・ガーディアン/ソニック・コマンド",
+      "text": "カードタイプにサイキックまたは禁断とあるエレメントがあれば、このクリーチャーの召喚コストを４少なくする。\nNEO進化：光、火または自然のクリーチャー１体の上に置いてもよい。（カードが下にあれば、これをNEO進化クリーチャーとして扱う）\nマッハファイター\nT・ブレイカー\n自分のNEOクリーチャーが出た時、自分の山札の上から２枚をマナゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-014",
+      "limit": 4,
+      "g261Discount": {
+        "amount": 4,
+        "filter": {
+          "g2189SpecialElement": true
+        }
+      },
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "火"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "machFighter": true,
+      "breaker": 3,
+      "g314OtherEntry": {
+        "who": "self",
+        "g1324IncludeSelf": true,
+        "filter": {
+          "g556Neo": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Ramp",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2189",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2188,
-    "checkedAt": "2026-11-30T15:59:43.086Z",
-    "baseCount": 10755,
+    "phase": 2189,
+    "checkedAt": "2026-11-30T16:09:14.221Z",
+    "baseCount": 10758,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10758,
+    "totalCount": 10761,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -389947,6 +390097,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/42990/",
           "https://dm.takaratomy.co.jp/rule/qa/38562/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2188,
+        "checkedAt": "2026-11-30T15:59:43.086Z",
+        "baseCount": 10755,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10758,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

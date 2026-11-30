@@ -47,7 +47,7 @@ export function createSamuraiRules(api){
   break;
  case'g18_SelfCross1707':{
   const host=own.battle.find(x=>!x.sealed&&api.isCreature(s,x)&&api.layers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)));
-  const rows=host?gears(s,t.p).filter(g=>!g.sealed&&!g.faceDown&&live(s,t.p,g)!==host):[];
+  const rows=host?gears(s,t.p).filter(g=>!g.sealed&&!g.faceDown&&live(s,t.p,g)!==host&&(!t.g2189SamuraiOnly||String(card(g).race||'').includes('サムライ'))):[];
   if(rows.length)choice(s,t,'このクリーチャーに無料でクロスする自分のクロスギアを1枚選ぶ（任意）',[
    ...rows.map(g=>opt(card(g).name,{uid:g.uid,incarnation:g.incarnation||0},20,g.cardId)),skip()
   ]);
@@ -111,7 +111,7 @@ export function createSamuraiRules(api){
  case'g18_SelfCross1707':{
   const host=own.battle.find(x=>!x.sealed&&api.isCreature(s,x)&&api.layers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)));
   const gear=v&&gears(s,t.p).find(g=>g.uid===v.uid&&(g.incarnation||0)===v.incarnation&&!g.sealed&&!g.faceDown);
-  if(host&&gear&&live(s,t.p,gear)!==host)cross(s,t.p,gear,host);
+  if(host&&gear&&live(s,t.p,gear)!==host&&(!t.g2189SamuraiOnly||String(card(gear).race||'').includes('サムライ')))cross(s,t.p,gear,host);
   break;
  }
  case'g18_Inazuma1722':if(v){
