@@ -2992,6 +2992,26 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_Deathgate2176':{
+  const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
+  if(s.winner===null&&y&&own.grave.includes(y)&&faces(card(y)).some(f=>f.type==='creature'&&colors(f).includes('闇')))
+   start(s,t,[{op:'GokuDestroy2167',g2176Deathgate:true,filter:{creature:true,untapped:true}}]);break;
+ }
+ case'g34_ActiveSacrifice2176':{
+  const p=s.active,rows=targetOptions(s,p,creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&colors(effective(y,s)).length<2));
+  if(rows.length)choice(s,{...t,activePlayer:p},'破壊する自分の多色ではないクリーチャーを選ぶ',rows,p);break;
+ }
+ case'g34_Ikazuchi2176':{
+  const selected=t.selected||[],rows=targetOptions(s,t.p,creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&!selected.includes(y.uid)));
+  choice(s,t,'アンタップする自分のクリーチャーを好きな数選ぶ（'+selected.length+'体）',[...rows,skip()]);break;
+ }
+ case'g34_Magma2176':put(s,task('g9Number',t.p,t.source,{family:'magma2176'}));break;
+ case'g34_MagmaReveal2176':{
+  const ids=look(s,{...t,n:1,public:true}),y=own.deck.find(x=>x.uid===ids[0]),number=t.number==='∞'?Infinity:t.number;
+  if(y&&faces(card(y)).some(f=>f.type==='creature'&&cost(f)===number)&&canPut(s,t.p,y,'deck'))
+   choice(s,{...t,target:y.uid,serial:y.zoneSerial||0},'公開した同じコストのクリーチャーを出す？',[opt('出す',true,20,y.cardId),skip()]);
+  else for(const uid of ids)release(s,t.p,uid);break;
+ }
  case'g34_MillDeploy2171':{
   const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
   if(s.winner===null&&y&&own.grave.includes(y)&&matches(s,t.p,y,t.filter))start(s,t,[{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
@@ -3033,12 +3053,13 @@ export function createSixPhotoRules(api){
  case'g34_GokuDestroy2167':{
   const options=targetOptions(s,t.p,creatures(s,1-t.p).filter(y=>!y.sealed&&matches(s,1-t.p,y,t.filter)));
   if(options.length)choice(s,t,'破壊する相手のクリーチャーを1体選ぶ',options);
-  else if(!t.g2168Temple)put(s,{...t,op:'g34_GokuAura2167',limit:0});
+  else if(!t.g2168Temple&&!t.g2176Deathgate)put(s,{...t,op:'g34_GokuAura2167',limit:0});
   break;
  }
  case'g34_GokuAfter2167':{
   const destroyed=s.g1225Destroyed?.turn===s.turn&&s.g1225Destroyed.cards[t.victim.p].slice(t.deathStart).some(r=>r.uid===t.victim.uid&&r.serial===t.victim.serial+1);
-  if(t.g2168Temple){if(destroyed)start(s,t,[{op:'Select',origin:'deck',n:1,deploy:true,optional:true,g405Search:true,filter:{creature:true,exactCost:t.victim.cost},after:[{op:'Shuffle405'}]}]);}
+  if(t.g2176Deathgate){if(destroyed)start(s,t,[{op:'Select',origin:'grave',n:1,deploy:true,optional:true,filter:{creature:true,nonEvolution:true,belowCost:t.victim.cost}}]);}
+  else if(t.g2168Temple){if(destroyed)start(s,t,[{op:'Select',origin:'deck',n:1,deploy:true,optional:true,g405Search:true,filter:{creature:true,exactCost:t.victim.cost},after:[{op:'Shuffle405'}]}]);}
   else put(s,{...t,op:'g34_GokuAura2167',limit:destroyed?t.victim.cost:0});break;
  }
  case'g34_GokuAura2167':start(s,t,[{op:'Select',origin:'grave',n:1,filter:{type:'aura'},g972DeployMatching:{type:'aura',belowCost:t.limit}}]);break;
@@ -9727,6 +9748,15 @@ export function createSixPhotoRules(api){
  case'g34_ZekiaTargets2175':{
   const y=s.players[1-t.p].battle.find(x=>x.uid===v);if(y)put(s,{...t,n:t.n-1,refs:[...t.refs,{uid:y.uid,incarnation:y.incarnation||0}]});break;
  }
+ case'g34_ActiveSacrifice2176':if(s.players[t.activePlayer].battle.some(y=>y.uid===v))move(s,[{player:t.activePlayer,uid:v,to:'grave',destroy:true,controller:t.p}]);break;
+ case'g34_Ikazuchi2176':{
+  if(v!==null)put(s,{...t,selected:[...(t.selected||[]),v]});
+  else for(const uid of t.selected||[]){const y=own.battle.find(x=>x.uid===uid&&!x.sealed);if(y?.tapped&&api.canUntap(y)){y.tapped=false;combined.untapped(s,t.p,y);if(!y.tapped)applyGrant(s,{...t,grant:{blocker:true}},y);}}break;
+ }
+ case'g34_MagmaReveal2176':{
+  release(s,t.p,t.target);
+  if(v&&own.deck.some(y=>y.uid===t.target&&(y.zoneSerial||0)===t.serial))start(s,t,[{op:'Put',origin:'deck',target:t.target}]);break;
+ }
  case'g34_FaceUpShields2167':put(s,{...t,...(v?{selected:[...(t.selected||[]),v]}:{done:true})});break;
  case'g34_Gokumon2168':put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_GokuDestroy2167':{
@@ -13374,6 +13404,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
+  if(creature&&!y.sealed&&!y.faceDown&&!options.ignoreEntry&&!options.allEntryMuted)for(const owner of[s.active,1-s.active])for(const source of creatures(s,owner))if(!source.sealed&&!source.faceDown&&effective(source,s).g2176Ikazuchi&&!(source.uid===y.uid&&(options.selfMuted||api.selfStopped(s,p))))queue(s,owner,source,[{op:'Ikazuchi2176'}]);
   // Count the first actual Hyper Creature even before an observer enters or is unmuted.
   if(creature&&!y.sealed&&!y.faceDown&&race(effective(y,s),'超化獣')){
    const own=s.players[p];if(own.g2103HyperEntries?.turn!==s.turn)own.g2103HyperEntries={turn:s.turn,n:0};

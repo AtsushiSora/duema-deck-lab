@@ -352761,19 +352761,163 @@
       ],
       "supportBatch": "phase-2175",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-s05",
+      "name": "地獄の悪魔龍 デスゲイト",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "デーモン・コマンド・ドラゴン/革命軍",
+      "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、自分の山札の上から１枚目を墓地に置く。それが闇のクリーチャーなら、相手のアンタップしているクリーチャーを１体破壊し、破壊したクリーチャーよりコストが小さい進化ではないクリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-s05",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Deathgate2176"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Deathgate2176"
+        }
+      ],
+      "supportBatch": "phase-2176",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr04-015",
+      "name": "豪獣王ディス・オルトロス",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9000,
+      "race": "ガオー・モンスター/エイリアン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n超無限進化?光・闇・火がすべて揃うように自分のクリーチャーを１体以上選び、その上に置く。\n各ターンのはじめに、そのターンのプレイヤーは自身の多色ではないクリーチャーを１体選び、破壊する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-015",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "creature": true
+          }
+        ],
+        "variable": true,
+        "minCards": 1,
+        "g2176Colors": [
+          "光",
+          "闇",
+          "火"
+        ]
+      },
+      "breaker": 2,
+      "g174Start": [
+        {
+          "op": "ActiveSacrifice2176"
+        }
+      ],
+      "g179OpponentStart": [
+        {
+          "op": "ActiveSacrifice2176"
+        }
+      ],
+      "supportBatch": "phase-2176",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm32-001",
+      "name": "聖霊王イカズチ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "エンジェル・コマンド/オリジン",
+      "text": "進化-自分のエンジェル・コマンドまたはオリジン１体の上に置く。\nクリーチャーがバトルゾーンに出た時、バトルゾーンにある自分のクリーチャーを好きな数アンタップしてもよい。こうしてアンタップしたクリーチャーはそのターン、「ブロッカー」を得る。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-001",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "エンジェル・コマンド"
+          },
+          {
+            "race": "オリジン"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g2176Ikazuchi": true,
+      "supportBatch": "phase-2176",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm32-059",
+      "name": "神羅マグマ・ムーン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "ルナティック・エンペラー/アーマード・ドラゴン",
+      "text": "究極進化-自分の進化クリーチャー１体の上に置く。\n自分のクリーチャーが攻撃する時、数字をひとつ選んで、自分の山札の上から１枚目を表向きにする。そのカードが、選んだ数字と同じ数のコストを持つクリーチャーであれば、バトルゾーンに出してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-059",
+      "limit": 4,
+      "evolution": {
+        "evolution": true
+      },
+      "ultimateEvolution": true,
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Magma2176"
+          }
+        ]
+      },
+      "supportBatch": "phase-2176",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2175,
-    "checkedAt": "2026-11-30T13:59:09.690Z",
-    "baseCount": 10710,
+    "phase": 2176,
+    "checkedAt": "2026-11-30T14:06:27.950Z",
+    "baseCount": 10714,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10714,
+    "totalCount": 10718,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43057/",
-      "https://dm.takaratomy.co.jp/rule/qa/40542/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36521/",
+      "https://dm.takaratomy.co.jp/rule/qa/42374/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35839/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -388133,6 +388277,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/45574/",
           "https://dm.takaratomy.co.jp/rule/qa/45448/",
           "https://dm.takaratomy.co.jp/rule/qa/40437/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2175,
+        "checkedAt": "2026-11-30T13:59:09.690Z",
+        "baseCount": 10710,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10714,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43057/",
+          "https://dm.takaratomy.co.jp/rule/qa/40542/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10714,
-  "pendingNames": 1135,
-  "phase": 2175,
+  "supportedNames": 10718,
+  "pendingNames": 1131,
+  "phase": 2176,
   "added": 4,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,11 +156,11 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 570,
+    "クリーチャー": 569,
     "デュエルメイト呪文": 8,
     "呪文": 116,
     "S-MAX進化クリーチャー": 5,
-    "進化クリーチャー": 88,
+    "進化クリーチャー": 87,
     "スター進化クリーチャー": 27,
     "NEOクリーチャー": 29,
     "デュエルメイト・クリーチャー": 4,
@@ -179,7 +179,7 @@
     "禁断クリーチャー": 2,
     "G-NEOクリーチャー": 8,
     "城": 5,
-    "進化クリーチャー（超無限進化）": 3,
+    "進化クリーチャー（超無限進化）": 2,
     "ドラグハート・ウエポン": 33,
     "進化クリーチャー(進化V)": 6,
     "キング・セル": 2,
@@ -201,7 +201,7 @@
     "ドリーム・クリーチャー": 3,
     "進化クリーチャー（究極進化）": 1,
     "進化ドリーム・クリーチャー": 1,
-    "進化クリーチャー(究極進化)": 4,
+    "進化クリーチャー(究極進化)": 3,
     "デュエリスト": 4,
     "クロスギア": 1,
     "ヒストリック・フィールド": 1,
@@ -216,8 +216,8 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 789,
-    "複数面・特殊カードタイプまたは情報不足": 281,
+    "未対応の能力文": 787,
+    "複数面・特殊カードタイプまたは情報不足": 279,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
     "複雑な進化条件": 5,
@@ -646290,17 +646290,256 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "96f61b201b195b21fed0e37d044afc49c85cc03c"
+    },
+    {
+      "phase": 2176,
+      "checkedAt": "2026-11-30T14:17:36.054Z",
+      "baseline": "96f61b201b195b21fed0e37d044afc49c85cc03c",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10714,
+      "currentNames": 10718,
+      "remainingNames": 137,
+      "added": [
+        {
+          "id": "dmr20-s05",
+          "name": "地獄の悪魔龍 デスゲイト"
+        },
+        {
+          "id": "dmr04-015",
+          "name": "豪獣王ディス・オルトロス"
+        },
+        {
+          "id": "dm32-001",
+          "name": "聖霊王イカズチ"
+        },
+        {
+          "id": "dm32-059",
+          "name": "神羅マグマ・ムーン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2176,
+        "baseline": "96f61b201b195b21fed0e37d044afc49c85cc03c",
+        "originalDefinitionsUnchanged": 10714,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10718,
+        "uniqueIds": 10718,
+        "added": 4,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10714,
+        "existingImageReferenceRowsUnchanged": 13961,
+        "officialPrintsReviewed": 6,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2176": {
+          "name": "official-2176",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2176.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.421,
+          "log": "tmp/duema-target-10000/official-2176.log",
+          "passed": 0,
+          "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+        },
+        "focused-2176-all": {
+          "name": "focused-2176-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2176-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.523,
+          "log": "tmp/duema-target-10000/focused-2176-all.log",
+          "passed": 57,
+          "logSha256": "257339c0c521b5cee4ce9e7bc07e3c1cfcfff0f8f4b41029f712a4952c8c6945"
+        },
+        "related-2176": {
+          "name": "related-2176",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2167-effects.test.mjs",
+            "tests/standard2171-effects.test.mjs",
+            "tests/standard2080-effects.test.mjs",
+            "tests/standard2090-effects.test.mjs",
+            "tests/standard1134-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.748,
+          "log": "tmp/duema-target-10000/related-2176.log",
+          "passed": 219,
+          "logSha256": "ccbdf73cd9a33d0f5a2f2ccdc60abd9ba316bed0bc3ae039f1f224520b30851c"
+        },
+        "related-2176-evolution": {
+          "name": "related-2176-evolution",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(Zero needs|Dark King requires|Poppo permits|Destroy needs|V evolution)",
+            "tests/phoenix-photo.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.751,
+          "log": "tmp/duema-target-10000/related-2176-evolution.log",
+          "passed": 5,
+          "logSha256": "261700d7f8dfb2404a8396456f16037d91f7965f9550a4057b2ce28052186f5e"
+        },
+        "check-2176": {
+          "name": "check-2176",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.123,
+          "log": "tmp/duema-target-10000/check-2176.log",
+          "passed": 0,
+          "logSha256": "b674137ff4d2a6fa6f8a54e4dadc14790751601528297fa7aa25e03efc1d7997"
+        },
+        "audit-2176": {
+          "name": "audit-2176",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.609,
+          "log": "tmp/duema-target-10000/audit-2176.log",
+          "passed": 0,
+          "logSha256": "757005f54872ec915d64ec8448f9db9d018447f240d50db6cf936964a3578b75"
+        },
+        "invariants-2176": {
+          "name": "invariants-2176",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2176"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.227,
+          "log": "tmp/duema-target-10000/invariants-2176.log",
+          "passed": 0,
+          "logSha256": "0d2005db2c168e308454b399019b7375083bd264979ad1955c21541c44824063"
+        }
+      },
+      "totalTestsPassed": 281,
+      "manifest": "tools/support-phase-2176.json",
+      "supported": 10718,
+      "pending": 1131,
+      "engineVersion": "0.602.700",
+      "held": [
+        {
+          "id": "dmrp07-002",
+          "name": "Ａ.Ｑ.Ｃ",
+          "reason": "Full entry blocking must compare current same creature names with every physical faceup card in own shield bundles, including twins and changed names. Research complete; no partial spec or registration."
+        }
+      ],
+      "nextCandidates": [
+        "dmrp07-002",
+        "dm23ex3-010",
+        "dmr12-004"
+      ],
+      "verificationScope": "Full Deathgate entry/attack actual Dark-creature mill only on arrival, mandatory untapped enemy real destruction then optional strict-cheaper nonEvolution grave deployment; Orthros arbitrary >=1 own creature evolution union Light/Dark/Fire and each active-turn-player nonmulticolor sacrifice including colorless; Ikazuchi any-player creature entry own optional distinct selections, only actual successful untaps grant end-turn blocker; Magma ultimate evolution and every own attack mandatory arbitrary-number declaration public one-top reveal optional exact creature-face deployment, mismatch unchanged top. All listed official QAs native reproduced.",
+      "unfinishedLongRegression": {
+        "tests": [
+          "tests/phoenix-photo.test.mjs"
+        ],
+        "status": "中断・合否未確認",
+        "reason": "Two current group attempts stopped at 90-150 seconds rather than repeating the full old simulation group. Exact five evolution cases passed separately; old photo simulation/other cases remain unconfirmed and are not rerun. Existing full npm test remains interrupted/unconfirmed."
+      },
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2176-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2176-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.734,
+          "log": "tmp/duema-target-10000/focused-2176-all-previous-1796047975312072000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2176-all.log",
+          "reason": "Focused fixtures corrected to actual EXLife identifier, a real colorless creature, physical seal record and explicit start-step selection; unsupported raceAny was replaced by the existing any/race evolution condition and successful untaps use the existing untap notification. Final full focused suite passed."
+        },
+        {
+          "name": "focused-2176-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2176-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.935,
+          "log": "tmp/duema-target-10000/focused-2176-all-previous-1796047983569596000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2176-all.log",
+          "reason": "Focused fixtures corrected to actual EXLife identifier, a real colorless creature, physical seal record and explicit start-step selection; unsupported raceAny was replaced by the existing any/race evolution condition and successful untaps use the existing untap notification. Final full focused suite passed."
+        },
+        {
+          "name": "focused-2176-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2176-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.941,
+          "log": "tmp/duema-target-10000/focused-2176-all-previous-1796048005386871000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2176-all.log",
+          "reason": "Focused fixtures corrected to actual EXLife identifier, a real colorless creature, physical seal record and explicit start-step selection; unsupported raceAny was replaced by the existing any/race evolution condition and successful untaps use the existing untap notification. Final full focused suite passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2175,
-    "nextPhase": 2176,
+    "lastVerifiedPhase": 2176,
+    "nextPhase": 2177,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr20-s05",
-      "dmr04-015",
-      "dm32-001"
+      "dmrp07-002",
+      "dm23ex3-010",
+      "dmr12-004"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -647213,11 +647452,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2175,
-      "baseline": "41d8e979a6dbb00a702acf7625e457da98e60a1a",
-      "supportedNames": 10714,
-      "artifact": "tools/target10000-registration-checkpoint-2175.json",
-      "checkedAt": "2026-11-30T14:02:16.270Z"
+      "phase": 2176,
+      "baseline": "96f61b201b195b21fed0e37d044afc49c85cc03c",
+      "supportedNames": 10718,
+      "artifact": "tools/target10000-registration-checkpoint-2176.json",
+      "checkedAt": "2026-11-30T14:17:36.054Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -650336,8 +650575,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10714,
-      "remaining": 141,
+      "currentNames": 10718,
+      "remaining": 137,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -650348,13 +650587,13 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dmr20-s05",
-        "dmr04-015",
-        "dm32-001"
+        "dmrp07-002",
+        "dm23ex3-010",
+        "dmr12-004"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2175,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2175.json"
+      "lastPhase": 2176,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2176.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -682643,8 +682882,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10714,
-      "remaining": 141,
+      "currentNames": 10718,
+      "remaining": 137,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -682655,13 +682894,13 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dmr20-s05",
-        "dmr04-015",
-        "dm32-001"
+        "dmrp07-002",
+        "dm23ex3-010",
+        "dmr12-004"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2175,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2175.json"
+      "lastPhase": 2176,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2176.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -682739,7 +682978,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2175,
+      "phase": 2176,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -734771,10 +735010,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2175,
+    "phase": 2176,
     "threshold": 10855,
-    "supportedNames": 10714,
-    "pendingNames": 1135,
+    "supportedNames": 10718,
+    "pendingNames": 1131,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -734783,7 +735022,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2175.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2176.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

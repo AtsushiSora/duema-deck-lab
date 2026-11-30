@@ -17,10 +17,11 @@ export function createPhoenixRules(api){
  function cardCountPool(s,p,c,options){
   return candidates(s,p,c,options).filter(r=>r.x.uid!==options.exclude);
  }
+ const colorUnion2176=(s,c,rows)=>!definition(c).g2176Colors||definition(c).g2176Colors.every(color=>rows.some(r=>colors(effective(r.x,s)).includes(color)));
  function validCardCountBases(s,p,c,selected,options){
   if(!selected.length||new Set(selected).size!==selected.length)return false;
   const rows=cardCountPool(s,p,c,options).filter(r=>selected.includes(r.x.uid));
-  return rows.length===selected.length&&baseCardCount(rows)>=definition(c).minCards;
+  return rows.length===selected.length&&baseCardCount(rows)>=definition(c).minCards&&colorUnion2176(s,c,rows);
  }
  function candidates(s,p,c,options={}){
   const d=definition(c),zones=d.zones??(d.zone==='mana'?['mana']:d.zone==='grave'?['grave']:d.zone==='deck'?[]:
@@ -39,7 +40,7 @@ export function createPhoenixRules(api){
    d.zones.every(zone=>pool.some(row=>row.zone===zone));
  }
  if(d.minCards)return validCardCountBases(s,p,c,selected,options);if(d.variable)return selected.length>0&&new Set(selected).size===selected.length&&selected.every(uid=>pool.some(r=>r.x.uid===uid&&matches(s,r.x,d.conditions[0],c)));if(selected.length>d.conditions.length||new Set(selected).size!==selected.length||selected.some(uid=>!pool.some(r=>r.x.uid===uid)))return false;function visit(i,used){if(i===d.conditions.length)return selected.every(uid=>used.includes(uid));return pool.some(r=>!used.includes(r.x.uid)&&matches(s,r.x,d.conditions[i],c)&&visit(i+1,[...used,r.x.uid]));}return visit(0,[]);}
- function bases(s,p,c,options={}){const min=definition(c).minCards;if(min){const rows=cardCountPool(s,p,c,options);return baseCardCount(rows)>=min?rows.map(r=>r.x):[];}if(!definition(c).variable&&!completions(s,p,c,[],options))return[];if(definition(c).zone==='deck')return s.players[p].deck.slice(0,3);return candidates(s,p,c,options).filter(r=>completions(s,p,c,[r.x.uid],options)).map(r=>r.x);}
+ function bases(s,p,c,options={}){const min=definition(c).minCards;if(min){const rows=cardCountPool(s,p,c,options);return baseCardCount(rows)>=min&&colorUnion2176(s,c,rows)?rows.map(r=>r.x):[];}if(!definition(c).variable&&!completions(s,p,c,[],options))return[];if(definition(c).zone==='deck')return s.players[p].deck.slice(0,3);return candidates(s,p,c,options).filter(r=>completions(s,p,c,[r.x.uid],options)).map(r=>r.x);}
  function beginCast(s,p,args){const x=s.players[p][args[5]].find(x=>x.uid===args[0]);put(s,task('g31_Bases',p,x.cardId,{uid:x.uid,mode:'cast',args,selected:[]}));}
  function beginPut(s,p,x,base,options){const c=card(x);if((c.g31Evolution?.minCards||c.g31Evolution?.zones)&&!bases(s,p,c,{...options,exclude:x.uid}).length){
   const origin=options.origin||'hand';clear(x,origin);api.addZone(s,s.players[p],origin,x);return;
@@ -122,7 +123,7 @@ export function createPhoenixRules(api){
   const c=card(t.source),d=definition(c),options={...(t.options||{}),exclude:t.uid},n=d.g1803BaseCount??(d.zones??d.conditions)?.length;
  if(d.minCards){
   const rows=cardCountPool(s,t.p,c,options),selected=rows.filter(r=>t.selected.includes(r.x.uid)),total=baseCardCount(selected);
-  const available=rows.filter(r=>!t.selected.includes(r.x.uid)),valid=selected.length===t.selected.length&&total>=d.minCards;
+  const available=rows.filter(r=>!t.selected.includes(r.x.uid)),valid=selected.length===t.selected.length&&total>=d.minCards&&colorUnion2176(s,c,selected);
   choice(s,t,'超無限進化：進化元のカード '+total+'枚（'+d.minCards+'枚以上）',[
    ...available.map(({x,zone})=>opt(card(x).name+(zone==='grave'?'（墓地）':'（場）'),x.uid,30-cost(card(x)),x.cardId)),
    ...(valid?[opt('この進化元で出す',null,90)]:[]),
