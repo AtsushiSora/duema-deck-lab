@@ -547,6 +547,7 @@ export function createSixPhotoRules(api){
    if(!colors(c).every(color=>present.has(color)))return false;
   }
   if(f.g2027ExceptName&&exactName(creatureFaceName(d))===exactName(f.g2027ExceptName))return false;
+  if(f.g2190NotVanilla&&matches(s,p,x,{creature:true,g990PrintedNoAbilities:true}))return false;
   if(f.g990PrintedNoAbilities){
    const printed=card(x).text;
    if(typeof printed!=='string')return false;
@@ -3010,6 +3011,16 @@ export function createSixPhotoRules(api){
   if(t.n>0&&rows.length){choice(s,t,'パワーを-2000する相手のクリーチャーを選ぶ（残り'+t.n+'回）',rows);break;}
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
+ }
+ case'g34_SisSweep2190':start(s,t,[{op:'Offer',defs:[{op:'Sweep',both:true,to:'mana',toOwnerMana:true,tapped:true,g179Other:true,filter:{creature:true,max:own.grave.length}}]}]);break;
+ case'g34_SisTerminal2190':
+  if(!s.g7TerminalUsed?.[t.p])choice(s,t,'終極宣言を使う？（ゲーム中1回）',[opt('終極宣言する',true,25),skip()]);
+  break;
+ case'g34_Parlock2190':{
+  const filter={g2190NotVanilla:true},ids=look(s,{...t,n:own.deck.length,public:true,g1660PublicReveal:true,g1603UntilFilter:filter}),last=ids.at(-1),stop=last&&own.deck.find(x=>x.uid===last&&matches(s,t.p,x,filter));
+  start(s,t,[...(stop?[{op:'Select',origin:'deck',g530Ids:[last],n:1,to:'hand'}]:[]),
+   {op:'Select',origin:'deck',g530Ids:ids.filter(uid=>!stop||uid!==last),n:'all',allMatches:true,deploy:true,filter:{creature:true,g990PrintedNoAbilities:true},after:[{op:'LookRest530',ids,rest:'top'}]}]);
+  break;
  }
  case'g34_ShakeDiscard2188':{
   const y=own.grave.find(x=>x.uid===t.discardedUid&&(x.zoneSerial||0)===t.discardedSerial);
@@ -11444,6 +11455,9 @@ export function createSixPhotoRules(api){
  }
  case'g34_RekkoShield2035':{const x=rekkoSource2035(s,t);if(v!==null&&x&&rekkoShields2035(s,t.p,x,t.origin).some(root=>root.uid===v)){put(s,{...t,op:'g34_RekkoPay2035'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;}
  case'g34_PuupanShield2031':if(puupanShields2031(s,t.p).some(root=>root.uid===v)){put(s,{...t,op:'g34_PuupanPay2031'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;
+ case'g34_SisTerminal2190':
+  if(v&&!s.g7TerminalUsed?.[t.p]){(s.g7TerminalUsed??=[false,false])[t.p]=true;api.log(s,t.p,'ability',card(t.source).name+'：終極宣言を使用',{cardId:t.source});start(s,t,[{op:'Select',zones:['mana','grave'],n:3,deploy:true,optional:true,g1991FutureEvolution:true,filter:{creature:true,race:'アビス'}}]);}
+  break;
  case'g34_ShakeDiscard2188':{
   const y=own.grave.find(x=>x.uid===t.discardedUid&&(x.zoneSerial||0)===t.discardedSerial),host=v&&own.battle.find(x=>x.uid===(v.uid??v)&&!x.sealed&&!x.faceDown&&effective(x,s).neoEvolution);
   if(y&&host&&api.canMoveZone(s,t.p,'grave')){remove(own.grave,y.uid);clear(y,'under');(host.under??=[]).push(y);}
@@ -12707,6 +12721,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    return !!rule&&manaCondition267(s,owner,rule);
   });
  },
+ parlockUnblocked2190(s,p,x){return !x.sealed&&!x.faceDown&&s.players[p].battle.some(y=>!y.sealed&&!y.faceDown&&card(y).g2190ParlockUnblocked&&!api.ignored(s,y)&&api.isCreature(s,y))&&battleNames676(s,x).some(name=>name.includes('パーロック'));},
  decorate(s,p,x,c){if(!s||p<0||c.type!=='creature')return c;const d={},own=s.players[p];if(race(c,'ハンター')&&own.battle.some(y=>!y.sealed&&!y.faceDown&&card(y).g2028Mother&&!api.ignored(s,y)&&api.isCreature(s,y)))d.unblockable=true;if(c.g1878UnlinkedNoAttack&&!x.godLinks?.length)d.noAttack=true;if(c.g756TurboRush==='unblockable'&&turboReady756(s,p,x))d.unblockable=true;for(const l of s.extLimits||[])if(l.kind==='g521Grant'&&l.active!==false&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation))Object.assign(d,l.grant);if(c.g225AttackRequires&&!attackConditionReading481.has(s)){let ready;attackConditionReading481.add(s);try{ready=attackCondition225(s,p,c.g225AttackRequires,x);}finally{attackConditionReading481.delete(s);}if(!ready)d.noAttack=true;}if(race(c,'コマンド')&&active(s,p,'scarlet').length)d.speedAttacker=true;if(ninja(c)&&active(s,p,'dororon').length)d.blocker=true;if(active(s,p,'fallenMantra').length)d.slayer=true;if(c.g899AttackSlayerMax!==undefined&&s.attack?.attacker===x.uid){
   // QA39683: blocking replaces the creature being attacked for this continuous ability.
   const target=s.players[1-p].battle.find(y=>y.uid===(s.attack.blockUid||s.attack.target));

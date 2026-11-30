@@ -354522,17 +354522,122 @@
       },
       "supportBatch": "phase-2189",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp4-S08",
+      "name": "シス＝魔＝シャル",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 10000,
+      "race": "アビスキマイラ",
+      "text": "革命チェンジ：コスト５以上のアビス\nW・ブレイカー\nこのクリーチャーが出た時、自分の墓地にあるカードの枚数以下のコストを持つ他のクリーチャーをすべて、タップして持ち主のマナゾーンに置いてもよい。\n終極宣言：自分のターンのはじめに、アビス・クリーチャーを３体まで、自分のマナゾーンまたは墓地から出してもよい。（「終極宣言」は、ゲーム中に一度だけ使える）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-S08",
+      "limit": 4,
+      "rev": {
+        "category": "アビス",
+        "categories": [
+          "アビス"
+        ],
+        "min": 5
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SisSweep2190"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "SisTerminal2190"
+        }
+      ],
+      "supportBatch": "phase-2190",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-s05",
+      "name": "神誕の大地ヘラクレス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 12000,
+      "race": "ガイア・コマンド",
+      "text": "このクリーチャーを召喚する時、自分のマナゾーンにあるゴッドのマナの数字は、１のかわりに２になる。\nこのクリーチャーをバトルゾーンに出した時、好きな数のゴッドを、自分のマナゾーンから手札に戻す。\n自分のゴッドを召喚するコストを３まで少なくしてもよい。ただし、コストは１より少なくならない。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-s05",
+      "limit": 4,
+      "breaker": 3,
+      "g2190GodManaDouble": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": "all",
+          "optional": true,
+          "to": "hand",
+          "filter": {
+            "race": "ゴッド"
+          }
+        }
+      ],
+      "g349SummonAuras": [
+        {
+          "filter": {
+            "race": "ゴッド"
+          },
+          "amount": 3,
+          "g560Optional": true
+        }
+      ],
+      "supportBatch": "phase-2190",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx15-001",
+      "name": "神聖祈 パーロック",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 4000,
+      "race": "オラクリオン",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から、クリーチャー以外のカードまたはカードに能力が書かれているクリーチャーが出るまで、カードをすべてのプレイヤーに見せる。そのカードを自分の手札に加える。その後、残りの見せたカードをバトルゾーンに出す。\nバトルゾーンにある自分の、名前に「パーロック」とあるクリーチャーはすべてブロックされない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx15-001",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Parlock2190"
+        }
+      ],
+      "g2190ParlockUnblocked": true,
+      "supportBatch": "phase-2190",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2189,
-    "checkedAt": "2026-11-30T16:09:14.221Z",
-    "baseCount": 10758,
+    "phase": 2190,
+    "checkedAt": "2026-11-30T16:16:19.291Z",
+    "baseCount": 10761,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10761,
+    "totalCount": 10764,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/44209/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36954/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -390109,6 +390214,20 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 10758,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2189,
+        "checkedAt": "2026-11-30T16:09:14.221Z",
+        "baseCount": 10758,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10761,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],

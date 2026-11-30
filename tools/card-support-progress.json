@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10761,
-  "pendingNames": 1088,
-  "phase": 2189,
+  "supportedNames": 10764,
+  "pendingNames": 1085,
+  "phase": 2190,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -66,7 +66,7 @@
     },
     {
       "ability": "革命チェンジ",
-      "pendingNames": 20,
+      "pendingNames": 19,
       "examples": [
         {
           "id": "dmr23-s09",
@@ -77,8 +77,8 @@
           "name": "アビスベル=覇統=ジャシン帝"
         },
         {
-          "id": "dm23rp4-S08",
-          "name": "シス＝魔＝シャル"
+          "id": "dmart26-004",
+          "name": "ドギラH装備【大剣】vs.獄焔蛸 紅き団長 ドギラゴン悪"
         }
       ]
     },
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 545,
+    "クリーチャー": 542,
     "デュエルメイト呪文": 8,
     "呪文": 111,
     "S-MAX進化クリーチャー": 5,
@@ -216,7 +216,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 750,
+    "未対応の能力文": 747,
     "複数面・特殊カードタイプまたは情報不足": 276,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -649333,19 +649333,223 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "b41b617efb65a479a3ac7e06a0e0c426c33306c4"
+    },
+    {
+      "phase": 2190,
+      "checkedAt": "2026-11-30T16:27:38.674Z",
+      "baseline": "b41b617efb65a479a3ac7e06a0e0c426c33306c4",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10761,
+      "currentNames": 10764,
+      "remainingNames": 91,
+      "added": [
+        {
+          "id": "dm23rp4-S08",
+          "name": "シス＝魔＝シャル"
+        },
+        {
+          "id": "dm34-s05",
+          "name": "神誕の大地ヘラクレス"
+        },
+        {
+          "id": "dmx15-001",
+          "name": "神聖祈 パーロック"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2190,
+        "baseline": "b41b617efb65a479a3ac7e06a0e0c426c33306c4",
+        "originalDefinitionsUnchanged": 10761,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10764,
+        "uniqueIds": 10764,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10761,
+        "existingImageReferenceRowsUnchanged": 14035,
+        "officialPrintsReviewed": 10,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2190": {
+          "name": "official-2190",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2190.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.033,
+          "log": "tmp/duema-target-10000/official-2190.log",
+          "passed": 0,
+          "logSha256": "78c74120aa54a3701784cd0350fa6e1759599cb29c51254f0268ed91c96ecc09"
+        },
+        "focused-2190-all": {
+          "name": "focused-2190-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2190-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.512,
+          "log": "tmp/duema-target-10000/focused-2190-all.log",
+          "passed": 47,
+          "logSha256": "7c8e7409a9d172b19d1afe592611ee91f197ad8fac8cf3f22621ae0883f58d59"
+        },
+        "related-2190": {
+          "name": "related-2190",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=mana change is local|face-down Origin|zero mana stays|Courtney adds|change is not a cost|Genmu does not|summoning from mana|hand UI offers|^Mister|^Barbat Chess|^Diamond Star",
+            "tests/standard423-effects.test.mjs",
+            "tests/standard990-effects.test.mjs",
+            "tests/standard1292-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.282,
+          "log": "tmp/duema-target-10000/related-2190.log",
+          "passed": 18,
+          "logSha256": "80c9241b568bdb126aadc3d74e8b6bebbe7c580b501b6182386a021e235fdf08"
+        },
+        "check-2190": {
+          "name": "check-2190",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.684,
+          "log": "tmp/duema-target-10000/check-2190.log",
+          "passed": 0,
+          "logSha256": "83cc5da3fffbb2e4b171fd1c57a591e04f1794f854c0e128238e2147feeb5fc3"
+        },
+        "audit-2190": {
+          "name": "audit-2190",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.419,
+          "log": "tmp/duema-target-10000/audit-2190.log",
+          "passed": 0,
+          "logSha256": "e9b28325896fb359b1bb76c0a8dd56b5df2a8b666b7c16fc99127c30e54cf1a6"
+        },
+        "invariants-2190": {
+          "name": "invariants-2190",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2190"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.147,
+          "log": "tmp/duema-target-10000/invariants-2190.log",
+          "passed": 0,
+          "logSha256": "2b6466e50e2c9cd95f85e0b2f88976a80783a2c779b41a0b648e0d1ef4be4590"
+        }
+      },
+      "totalTestsPassed": 65,
+      "manifest": "tools/support-phase-2190.json",
+      "supported": 10764,
+      "pending": 1085,
+      "engineVersion": "0.602.714",
+      "held": [
+        {
+          "id": "dm25-s03",
+          "reason": "Research complete; same-effect count after optional own destruction must be confirmed against native replacement semantics before temporary power/extra breaks implementation."
+        },
+        {
+          "id": "dm39-003",
+          "reason": "Research complete; exact mana Monster sacrifice count to repeated opponent destruction needs complete cost/movement verification."
+        }
+      ],
+      "nextCandidates": [
+        "dm25-s03",
+        "dm39-003",
+        "dm25ex4-025",
+        "dm26rp1-039"
+      ],
+      "verificationScope": "Sis native7 RevolutionChange own>=5 Abyss W2, CIP optional ALL other creatures cost<=current own grave count to real owner mana tapped, self excluded, native once-per-game terminal up to3 mana/grave Abyss creature put sequential native replacement rechecks incl literal QA44209 Caddy4->5. Heracles native12T3 current God mana digit1→2 only for its own summon; no zero/faceDown/nonGod changes; optional any God mana recovery; optional max3 own God summon reduction floor1 via native aura, no cost-reduction ban bypass. Parlock native7 public top-until-first noncreature OR creature printed abilities, stop card hand BEFORE all revealed plain creatures put, strict QA36954; own current Parlock names unblockable incl source; locks/replacements/deck exhaustion/AES.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2190-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2190-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.057,
+          "log": "tmp/duema-target-10000/focused-2190-all-previous-1796055689083989000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2190-all.log",
+          "reason": "Corrected fixtures to use actual12-cost Heracles, true God mana values, numeric optional draw choices and log.text; Parlock name unblockability moved from granted keyword to external static rule so ignored named recipients remain unblockable. All 47 focused tests pass."
+        },
+        {
+          "name": "focused-2190-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2190-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.169,
+          "log": "tmp/duema-target-10000/focused-2190-all-previous-1796055726285454000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2190-all.log",
+          "reason": "Corrected fixtures to use actual12-cost Heracles, true God mana values, numeric optional draw choices and log.text; Parlock name unblockability moved from granted keyword to external static rule so ignored named recipients remain unblockable. All 47 focused tests pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2189,
-    "nextPhase": 2190,
+    "lastVerifiedPhase": 2190,
+    "nextPhase": 2191,
     "workInProgress": null,
     "nextCandidates": [
-      "dm23rp4-S08",
-      "dm34-s05",
       "dm25-s03",
       "dm39-003",
-      "dmx15-001"
+      "dm25ex4-025",
+      "dm26rp1-039"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -650258,11 +650462,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2189,
-      "baseline": "cb4ce3736522ad8809b09e8954bb876ba2be9e6e",
-      "supportedNames": 10761,
-      "artifact": "tools/target10000-registration-checkpoint-2189.json",
-      "checkedAt": "2026-11-30T16:14:28.730Z"
+      "phase": 2190,
+      "baseline": "b41b617efb65a479a3ac7e06a0e0c426c33306c4",
+      "supportedNames": 10764,
+      "artifact": "tools/target10000-registration-checkpoint-2190.json",
+      "checkedAt": "2026-11-30T16:27:38.674Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -653381,8 +653585,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10761,
-      "remaining": 94,
+      "currentNames": 10764,
+      "remaining": 91,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -653393,15 +653597,14 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dm23rp4-S08",
-        "dm34-s05",
         "dm25-s03",
         "dm39-003",
-        "dmx15-001"
+        "dm25ex4-025",
+        "dm26rp1-039"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2189,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2189.json"
+      "lastPhase": 2190,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2190.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -685690,8 +685893,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10761,
-      "remaining": 94,
+      "currentNames": 10764,
+      "remaining": 91,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -685702,15 +685905,14 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dm23rp4-S08",
-        "dm34-s05",
         "dm25-s03",
         "dm39-003",
-        "dmx15-001"
+        "dm25ex4-025",
+        "dm26rp1-039"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2189,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2189.json"
+      "lastPhase": 2190,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2190.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -685788,7 +685990,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2189,
+      "phase": 2190,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -737820,10 +738022,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2189,
+    "phase": 2190,
     "threshold": 10855,
-    "supportedNames": 10761,
-    "pendingNames": 1088,
+    "supportedNames": 10764,
+    "pendingNames": 1085,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -737832,7 +738034,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2189.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2190.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

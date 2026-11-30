@@ -1,0 +1,920 @@
+{
+  "phase": 2190,
+  "baseline": "b41b617efb65a479a3ac7e06a0e0c426c33306c4",
+  "checkedAt": "2026-11-30T16:16:19.291Z",
+  "baseCount": 10761,
+  "target": 10855,
+  "description": "Sis full grave-count sweep and one-game declaration; Heracles God-specific mana doubling and optional reductions; Parlock public reveal until written ability, strict vanilla put and name unblockability",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/44209/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36954/"
+  ],
+  "cards": [
+    {
+      "id": "dm23rp4-S08",
+      "name": "シス＝魔＝シャル",
+      "canonicalId": "dm23rp4-S08",
+      "printId": "dm23rp4-S08",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-S08",
+      "faces": [
+        {
+          "name": "シス＝魔＝シャル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：コスト５以上のアビス\nW・ブレイカー\nこのクリーチャーが出た時、自分の墓地にあるカードの枚数以下のコストを持つ他のクリーチャーをすべて、タップして持ち主のマナゾーンに置いてもよい。\n終極宣言：自分のターンのはじめに、アビス・クリーチャーを３体まで、自分のマナゾーンまたは墓地から出してもよい。（「終極宣言」は、ゲーム中に一度だけ使える）",
+          "race": "アビスキマイラ",
+          "powerText": "10000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "category": "アビス",
+          "categories": [
+            "アビス"
+          ],
+          "min": 5
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SisSweep2190"
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "SisTerminal2190"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-S08.jpg",
+      "imageSha256": "92c8f7ee078fbb962780a637801ac51cc2b3da74ba2d50a9af8a318b5ca4d4cf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-S08-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "81c58d31f85f89cb9d442d1887dd726df19c3c7e9e633a1ab0563293ecc535f0",
+        "allSearchIds": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "sha256": "095e1a6d4de1dcc99961bdef2197a3b34dfe8c19eb759610dec08dff63c283ee",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm34-s05",
+      "name": "神誕の大地ヘラクレス",
+      "canonicalId": "dm34-s05",
+      "printId": "dm34-s05",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-s05",
+      "faces": [
+        {
+          "name": "神誕の大地ヘラクレス",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "このクリーチャーを召喚する時、自分のマナゾーンにあるゴッドのマナの数字は、１のかわりに２になる。\nこのクリーチャーをバトルゾーンに出した時、好きな数のゴッドを、自分のマナゾーンから手札に戻す。\n自分のゴッドを召喚するコストを３まで少なくしてもよい。ただし、コストは１より少なくならない。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+          "race": "ガイア・コマンド",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2190GodManaDouble": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": "all",
+            "optional": true,
+            "to": "hand",
+            "filter": {
+              "race": "ゴッド"
+            }
+          }
+        ],
+        "g349SummonAuras": [
+          {
+            "filter": {
+              "race": "ゴッド"
+            },
+            "amount": 3,
+            "g560Optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm34-s05.jpg",
+      "imageSha256": "55a865fd5d2f01a77e8d5948538eacbf5f390dce1c99d5ec0c9b7424fdc0442f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm34-s05-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "6349be5110e85f3ddc03ce906a80dc6255db72e29d2498985fa9aeb9c6e1213f",
+        "allSearchIds": [
+          "dmx19-s42",
+          "dm34-s05"
+        ],
+        "allExactPrints": [
+          "dm34-s05",
+          "dmx19-s42"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "sha256": "08b677d80ecdea9a1aff17936079e4a9027d71d2b7a3e7d56515aa1db719ea2a",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmx15-001",
+      "name": "神聖祈 パーロック",
+      "canonicalId": "dmx15-001",
+      "printId": "dmx15-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx15-001",
+      "faces": [
+        {
+          "name": "神聖祈 パーロック",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から、クリーチャー以外のカードまたはカードに能力が書かれているクリーチャーが出るまで、カードをすべてのプレイヤーに見せる。そのカードを自分の手札に加える。その後、残りの見せたカードをバトルゾーンに出す。\nバトルゾーンにある自分の、名前に「パーロック」とあるクリーチャーはすべてブロックされない。",
+          "race": "オラクリオン",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Parlock2190"
+          }
+        ],
+        "g2190ParlockUnblocked": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx15-001.jpg",
+      "imageSha256": "7486cca14bccc9f29df98af9c648e30f59a518a488a76bc496ca5366fffaa3fe",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx15-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1ebde4b120de2bf34a65f99dc668225e0426fd75b7701a50954282893afd213e",
+        "allSearchIds": [
+          "dmx12b-004",
+          "dmrp18-068",
+          "dmr05-083",
+          "dmr01-080",
+          "dm34-024",
+          "dm22ex1-105",
+          "dmr09-083",
+          "dmx22b-021",
+          "dmex12-050",
+          "dm38-023",
+          "dmx11-081",
+          "dmex12-059",
+          "dm23rp1-TF1",
+          "dm23rp1-T1",
+          "dmr01-021",
+          "dm36-022",
+          "dmx15-023",
+          "dmex12-089",
+          "dmx15-001"
+        ],
+        "allExactPrints": [
+          "dmx15-001"
+        ],
+        "excluded": [
+          {
+            "id": "dmx12b-004",
+            "name": "《パーロック～陰謀に立ち向かえ！～》"
+          },
+          {
+            "id": "dmrp18-068",
+            "name": "お宝発見！パーロックJr."
+          },
+          {
+            "id": "dmr05-083",
+            "name": "カムバック・マイ・パーロック"
+          },
+          {
+            "id": "dmr01-080",
+            "name": "スペル・セブ・パーロック"
+          },
+          {
+            "id": "dm34-024",
+            "name": "パーロック"
+          },
+          {
+            "id": "dm22ex1-105",
+            "name": "パーロック / 蓄積された魔力の渦"
+          },
+          {
+            "id": "dmr09-083",
+            "name": "パーロック ～最後の航海～"
+          },
+          {
+            "id": "dmx22b-021",
+            "name": "パーロック ー交差の石版ー"
+          },
+          {
+            "id": "dmex12-050",
+            "name": "パーロック・スマイリーストーリー"
+          },
+          {
+            "id": "dm38-023",
+            "name": "パーロック～呪われし航海～"
+          },
+          {
+            "id": "dmx11-081",
+            "name": "パーロック～呪われし航海～"
+          },
+          {
+            "id": "dmex12-059",
+            "name": "パーロックJr. / 新たなる旅立ち"
+          },
+          {
+            "id": "dm23rp1-TF1",
+            "name": "パーロックのミラクルフィーバー"
+          },
+          {
+            "id": "dm23rp1-T1",
+            "name": "パーロックのミラクルフィーバー"
+          },
+          {
+            "id": "dmr01-021",
+            "name": "パーロックのミラクルフィーバー"
+          },
+          {
+            "id": "dm36-022",
+            "name": "パーロックの宝物庫"
+          },
+          {
+            "id": "dmx15-023",
+            "name": "海賊の祈祷師 レディ・パーロック"
+          },
+          {
+            "id": "dmex12-089",
+            "name": "海賊の祈祷師 レディ・パーロック"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "sha256": "04bbc686ddcf77e4977a893772b39b827caffb75f5105c3ba7f1cb8d5623c790",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm23rp4x-S08",
+      "name": "シス＝魔＝シャル",
+      "canonicalId": "dm23rp4-S08",
+      "printId": "dm23rp4x-S08",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-S08",
+      "faces": [
+        {
+          "name": "シス＝魔＝シャル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：コスト５以上のアビス\nW・ブレイカー\nこのクリーチャーが出た時、自分の墓地にあるカードの枚数以下のコストを持つ他のクリーチャーをすべて、タップして持ち主のマナゾーンに置いてもよい。\n終極宣言：自分のターンのはじめに、アビス・クリーチャーを３体まで、自分のマナゾーンまたは墓地から出してもよい。（「終極宣言」は、ゲーム中に一度だけ使える）",
+          "race": "アビスキマイラ",
+          "powerText": "10000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "category": "アビス",
+          "categories": [
+            "アビス"
+          ],
+          "min": 5
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SisSweep2190"
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "SisTerminal2190"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-S08.jpg",
+      "imageSha256": "729375caeed2a06c91bfcd9230291a04902b1331c07c02010091958d49388e65",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-S08-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "81c58d31f85f89cb9d442d1887dd726df19c3c7e9e633a1ab0563293ecc535f0",
+        "allSearchIds": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "sha256": "df6a2e9a0dac64d11d18263c9e85144e1fdf4fa1f3e4596c318b4ac547b8dfa1",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23rp4x-S08X",
+      "name": "シス＝魔＝シャル",
+      "canonicalId": "dm23rp4-S08",
+      "printId": "dm23rp4x-S08X",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-S08X",
+      "faces": [
+        {
+          "name": "シス＝魔＝シャル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：コスト５以上のアビス\nW・ブレイカー\nこのクリーチャーが出た時、自分の墓地にあるカードの枚数以下のコストを持つ他のクリーチャーをすべて、タップして持ち主のマナゾーンに置いてもよい。\n終極宣言：自分のターンのはじめに、アビス・クリーチャーを３体まで、自分のマナゾーンまたは墓地から出してもよい。（「終極宣言」は、ゲーム中に一度だけ使える）",
+          "race": "アビスキマイラ",
+          "powerText": "10000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "category": "アビス",
+          "categories": [
+            "アビス"
+          ],
+          "min": 5
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SisSweep2190"
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "SisTerminal2190"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-S08X.jpg",
+      "imageSha256": "4292c93387add7b2c51688965a0116868e316649164ed17e9423b84d1901989e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-S08X-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "81c58d31f85f89cb9d442d1887dd726df19c3c7e9e633a1ab0563293ecc535f0",
+        "allSearchIds": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "sha256": "3cfe0555c395c1a5fc39da18b50d2624129ff2c3e6ac428f0b45fd525622cb44",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23rp4-10B",
+      "name": "シス＝魔＝シャル",
+      "canonicalId": "dm23rp4-S08",
+      "printId": "dm23rp4-10B",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-10B",
+      "faces": [
+        {
+          "name": "シス＝魔＝シャル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：コスト５以上のアビス\nW・ブレイカー\nこのクリーチャーが出た時、自分の墓地にあるカードの枚数以下のコストを持つ他のクリーチャーをすべて、タップして持ち主のマナゾーンに置いてもよい。\n終極宣言：自分のターンのはじめに、アビス・クリーチャーを３体まで、自分のマナゾーンまたは墓地から出してもよい。（「終極宣言」は、ゲーム中に一度だけ使える）",
+          "race": "アビスキマイラ",
+          "powerText": "10000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "category": "アビス",
+          "categories": [
+            "アビス"
+          ],
+          "min": 5
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SisSweep2190"
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "SisTerminal2190"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-10B.jpg",
+      "imageSha256": "a3d60720db87d48f42947eb944df18dd7df995d9d3f6a110d4a41b0d65e9334e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-10B-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "81c58d31f85f89cb9d442d1887dd726df19c3c7e9e633a1ab0563293ecc535f0",
+        "allSearchIds": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "sha256": "2dbab9301ec74edde2d44b1e5317b11a7eb3a11add95ddda4d3a2207b823ec99",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23rp4x-10B",
+      "name": "シス＝魔＝シャル",
+      "canonicalId": "dm23rp4-S08",
+      "printId": "dm23rp4x-10B",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-10B",
+      "faces": [
+        {
+          "name": "シス＝魔＝シャル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：コスト５以上のアビス\nW・ブレイカー\nこのクリーチャーが出た時、自分の墓地にあるカードの枚数以下のコストを持つ他のクリーチャーをすべて、タップして持ち主のマナゾーンに置いてもよい。\n終極宣言：自分のターンのはじめに、アビス・クリーチャーを３体まで、自分のマナゾーンまたは墓地から出してもよい。（「終極宣言」は、ゲーム中に一度だけ使える）",
+          "race": "アビスキマイラ",
+          "powerText": "10000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "category": "アビス",
+          "categories": [
+            "アビス"
+          ],
+          "min": 5
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SisSweep2190"
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "SisTerminal2190"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-10B.jpg",
+      "imageSha256": "a3d60720db87d48f42947eb944df18dd7df995d9d3f6a110d4a41b0d65e9334e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-10B-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "81c58d31f85f89cb9d442d1887dd726df19c3c7e9e633a1ab0563293ecc535f0",
+        "allSearchIds": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "sha256": "5da23e02e145053ddaf8927ec33b255a425f52899a37e3394e8e85617ad2df80",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23rp4-08A",
+      "name": "シス＝魔＝シャル",
+      "canonicalId": "dm23rp4-S08",
+      "printId": "dm23rp4-08A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-08A",
+      "faces": [
+        {
+          "name": "シス＝魔＝シャル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：コスト５以上のアビス\nW・ブレイカー\nこのクリーチャーが出た時、自分の墓地にあるカードの枚数以下のコストを持つ他のクリーチャーをすべて、タップして持ち主のマナゾーンに置いてもよい。\n終極宣言：自分のターンのはじめに、アビス・クリーチャーを３体まで、自分のマナゾーンまたは墓地から出してもよい。（「終極宣言」は、ゲーム中に一度だけ使える）",
+          "race": "アビスキマイラ",
+          "powerText": "10000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "category": "アビス",
+          "categories": [
+            "アビス"
+          ],
+          "min": 5
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SisSweep2190"
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "SisTerminal2190"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-08A.jpg",
+      "imageSha256": "2ff5c9f194a9cc4ec1ba4485089796610dc1b23e3cd3c3948897325d37ee1b47",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-08A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "81c58d31f85f89cb9d442d1887dd726df19c3c7e9e633a1ab0563293ecc535f0",
+        "allSearchIds": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "sha256": "f2c97c0f583c617ee8d034878023f721d9ba38753970f9b5b86d7f43e33d7213",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23rp4x-08A",
+      "name": "シス＝魔＝シャル",
+      "canonicalId": "dm23rp4-S08",
+      "printId": "dm23rp4x-08A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-08A",
+      "faces": [
+        {
+          "name": "シス＝魔＝シャル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：コスト５以上のアビス\nW・ブレイカー\nこのクリーチャーが出た時、自分の墓地にあるカードの枚数以下のコストを持つ他のクリーチャーをすべて、タップして持ち主のマナゾーンに置いてもよい。\n終極宣言：自分のターンのはじめに、アビス・クリーチャーを３体まで、自分のマナゾーンまたは墓地から出してもよい。（「終極宣言」は、ゲーム中に一度だけ使える）",
+          "race": "アビスキマイラ",
+          "powerText": "10000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "category": "アビス",
+          "categories": [
+            "アビス"
+          ],
+          "min": 5
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SisSweep2190"
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "SisTerminal2190"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-08A.jpg",
+      "imageSha256": "2ff5c9f194a9cc4ec1ba4485089796610dc1b23e3cd3c3948897325d37ee1b47",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-08A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "81c58d31f85f89cb9d442d1887dd726df19c3c7e9e633a1ab0563293ecc535f0",
+        "allSearchIds": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S08",
+          "dm23rp4x-S08",
+          "dm23rp4x-S08X",
+          "dm23rp4-10B",
+          "dm23rp4x-10B",
+          "dm23rp4-08A",
+          "dm23rp4x-08A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "sha256": "e12b6afb81720c8412b81036c43f5326844ba720898e7d1058a47af3e52d6062",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmx19-s42",
+      "name": "神誕の大地ヘラクレス",
+      "canonicalId": "dm34-s05",
+      "printId": "dmx19-s42",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx19-s42",
+      "faces": [
+        {
+          "name": "神誕の大地ヘラクレス",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "このクリーチャーを召喚する時、自分のマナゾーンにあるゴッドのマナの数字は、１のかわりに２になる。\nこのクリーチャーをバトルゾーンに出した時、好きな数のゴッドを、自分のマナゾーンから手札に戻す。\n自分のゴッドを召喚するコストを３まで少なくしてもよい。ただし、コストは１より少なくならない。\nT・ブレイカー",
+          "race": "ガイア・コマンド",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2190GodManaDouble": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": "all",
+            "optional": true,
+            "to": "hand",
+            "filter": {
+              "race": "ゴッド"
+            }
+          }
+        ],
+        "g349SummonAuras": [
+          {
+            "filter": {
+              "race": "ゴッド"
+            },
+            "amount": 3,
+            "g560Optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx19-s42.jpg",
+      "imageSha256": "e9b85aa71f00e449e662a85d149ba2f15fbe105beb73fecb2bde7b85189b49fc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx19-s42-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "6349be5110e85f3ddc03ce906a80dc6255db72e29d2498985fa9aeb9c6e1213f",
+        "allSearchIds": [
+          "dmx19-s42",
+          "dm34-s05"
+        ],
+        "allExactPrints": [
+          "dm34-s05",
+          "dmx19-s42"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:16:19.291Z",
+        "sha256": "faac1656b57717560edba9072422daf9b6af4bc353bde8a61e90fdee1ec59d4e",
+        "facesMatched": true
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44209/",
+      "sha256": "d3d70e4e29f83842f6f9a43682c91d83d8e7975665e1efce813968971ec7d1fe",
+      "checkedAt": "2026-11-30T16:16:19.291Z",
+      "reproduced": true,
+      "tests": "tests/standard2190-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のマナゾーンにカードが４枚あり、自分の《シス＝魔＝シャル》と相手の《キャディ・ビートル》がバトルゾーンにいる状況です。 自分のターンのはじめに《シス＝魔＝シャル》の「終極宣言」で、墓地から《謀遠 テレスコ=テレス》を３体出す場合、どうなりますか？ A結果として２体出ます。 １体目の《謀遠 テレスコ=テレス》を出す際、マナゾーンのカードが４枚なので《キャディ・ビートル》の置換効果によってマナゾーンに置かれます。 ２体目以降の《謀遠 テレスコ=テレス》を出す際、１体目がマナゾーンに置かれたことでカードが５枚になっているので、《キャディ・ビートル》の置換効果が適用されず、バトルゾーンに出ます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36954/",
+      "sha256": "deab50509e8f6561ad82d358b04fe53ce1b4cf609f819ac773aac4c4d34d695a",
+      "checkedAt": "2026-11-30T16:16:19.291Z",
+      "reproduced": true,
+      "tests": "tests/standard2190-effects.test.mjs",
+      "ruling": "よくある質問 Q《神聖祈 パーロック》の能力でバトルゾーンに出せるカードの種類は？ A効果を処理した後、最終的にバトルゾーンに出せるのは、カードに能力が書かれていないクリーチャーだけです。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm25-s03",
+      "reason": "Research complete; same-effect count after optional own destruction must be confirmed against native replacement semantics before temporary power/extra breaks implementation."
+    },
+    {
+      "id": "dm39-003",
+      "reason": "Research complete; exact mana Monster sacrifice count to repeated opponent destruction needs complete cost/movement verification."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25-s03",
+      "dm39-003",
+      "dm25ex4-025",
+      "dm26rp1-039"
+    ],
+    "rulingScope": "Sis native7 RevolutionChange own>=5 Abyss W2, CIP optional ALL other creatures cost<=current own grave count to real owner mana tapped, self excluded, native once-per-game terminal up to3 mana/grave Abyss creature put sequential native replacement rechecks incl literal QA44209 Caddy4->5. Heracles native12T3 current God mana digit1→2 only for its own summon; no zero/faceDown/nonGod changes; optional any God mana recovery; optional max3 own God summon reduction floor1 via native aura, no cost-reduction ban bypass. Parlock native7 public top-until-first noncreature OR creature printed abilities, stop card hand BEFORE all revealed plain creatures put, strict QA36954; own current Parlock names unblockable incl source; locks/replacements/deck exhaustion/AES.",
+    "resolvedAttempts": "Corrected fixtures to use actual12-cost Heracles, true God mana values, numeric optional draw choices and log.text; Parlock name unblockability moved from granted keyword to external static rule so ignored named recipients remain unblockable. All 47 focused tests pass."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T16:16:19.291Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm23rp4-S08": 4,
+      "dm34-s05": 4,
+      "dmx15-001": 4,
+      "dm23rp4x-S08": 4,
+      "dm23rp4x-S08X": 4,
+      "dm23rp4-10B": 4,
+      "dm23rp4x-10B": 4,
+      "dm23rp4-08A": 4,
+      "dm23rp4x-08A": 4,
+      "dmx19-s42": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
