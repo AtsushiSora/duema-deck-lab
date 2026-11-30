@@ -360194,18 +360194,107 @@
       ],
       "supportBatch": "phase-2226",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex16-012",
+      "name": "モモキング -旅丸-",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "ヒーロー・ドラゴン/ジョーカーズ/レクスターズ",
+      "text": "相手のターン中、相手がマナゾーンのカードをタップせずにクリーチャーを出す時、相手はかわりにそのクリーチャーをマナゾーンに置く。\nシンカパワー：このクリーチャーが進化する時、次の相手のターン中、相手は自身のマナゾーンのカードをタップせずにクリーチャーを出せない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-012",
+      "limit": 4,
+      "g2227NoManaEntry": true,
+      "g397Shinka": [
+        {
+          "op": "MomoManaLock2227"
+        }
+      ],
+      "supportBatch": "phase-2227",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp12-m01",
+      "name": "The ジョギラゴン・アバレガン",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "マスター・ドラゴン/ジョーカーズ/ワンダフォース",
+      "text": "このクリーチャーが攻撃する時、自分のシールドを１つブレイクする。\nこのクリーチャーが攻撃する時、可能なら相手プレイヤーを攻撃する。\n超天フィーバー：バトルゾーンまたはマナゾーンに自分のジョーカーズが合計８枚以上あれば、このクリーチャーのパワーを+10000し、「T・ブレイカー」を与える。\n超超超天フィーバー：バトルゾーンまたはマナゾーンに自分のジョーカーズが合計20枚以上あれば、自分のジョーカーズすべてのパワーを+10000し、「ワールド・ブレイカー」を与える。（「ワールド・ブレイカー」を持つクリーチャーは、相手のシールドをすべてブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-m01",
+      "limit": 4,
+      "gr": true,
+      "g2227PreferPlayer": true,
+      "g34Attack": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g539Jokers": 8
+        },
+        "grants": {
+          "power": 10000,
+          "breaker": 3
+        }
+      },
+      "g268ManaGrants": [
+        {
+          "filter": {
+            "g539Jokers": 20
+          },
+          "grants": {
+            "g205Aura": {
+              "filter": {
+                "race": "ジョーカーズ"
+              },
+              "power": 10000
+            }
+          }
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "race": "ジョーカーズ"
+          },
+          "g557Condition": {
+            "g539Jokers": 20
+          },
+          "grants": {
+            "worldBreaker": true,
+            "breaker": "∞"
+          }
+        }
+      ],
+      "supportBatch": "phase-2227",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2226,
-    "checkedAt": "2026-11-30T22:25:42.036Z",
-    "baseCount": 10891,
+    "phase": 2227,
+    "checkedAt": "2026-11-30T22:35:55.875Z",
+    "baseCount": 10893,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10893,
+    "totalCount": 10895,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41431/"
+      "https://dm.takaratomy.co.jp/rule/qa/39982/",
+      "https://dm.takaratomy.co.jp/rule/qa/41262/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -396358,6 +396447,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/33708/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36711/",
           "https://dm.takaratomy.co.jp/rule/qa/42657/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2226,
+        "checkedAt": "2026-11-30T22:25:42.036Z",
+        "baseCount": 10891,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10893,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41431/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
