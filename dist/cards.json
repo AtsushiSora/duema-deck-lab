@@ -358870,17 +358870,130 @@
       },
       "supportBatch": "phase-2216",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr01-007",
+      "name": "超竜アバレ・ムゲン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "アーマード・ドラゴン/ハンター",
+      "text": "進化ー自分のハンター・クリーチャー１体の上に置く。\nこのクリーチャーは、タップされていないサイキック・クリーチャーを攻撃できる。\nこのクリーチャーが攻撃してバトルに勝った時、このクリーチャーをアンタップし、相手のシールドを１枚選ぶ。相手はそのシールドを自身の手札に加える。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-007",
+      "limit": 4,
+      "evolution": {
+        "race": "ハンター"
+      },
+      "breaker": 2,
+      "g2217UntappedPsychic": true,
+      "g252WinWatch": {
+        "g1993SelfOnly": true,
+        "attacking": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Untap",
+            "g191First": true
+          },
+          {
+            "op": "ShieldHand",
+            "owner": "opponent",
+            "g238ShieldHand": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2217",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx16-022",
+      "name": "リュウセイ・イン・ザ・ダーク",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "ブラック・コマンド・ドラゴン",
+      "text": "闇以外のクリーチャーは、バトルゾーンに出す時タップして置く。\n自分の闇のクリーチャーはすべて、「スレイヤー」を得る。（「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nW・ブレイカー\n自分のドラゴンが破壊された時、このクリーチャーが自分の墓地にあれば、このクリーチャーを自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx16-022",
+      "limit": 4,
+      "breaker": 2,
+      "g720TapEntry": {
+        "both": true,
+        "exceptColor": "闇"
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g2217RyuseiGrave": true,
+      "supportBatch": "phase-2217",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-l02",
+      "name": "伝説の正体 ギュウジン丸",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 71,
+      "power": 71000,
+      "race": "ジ・アンサー",
+      "text": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚されてバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-l02",
+      "limit": 4,
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "color": "水"
+        },
+        "amount": 10,
+        "minimum": 1
+      },
+      "worldBreaker": true,
+      "breaker": "∞",
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Trump2216",
+          "g2217Gyu": true
+        }
+      ],
+      "supportBatch": "phase-2217",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2216,
-    "checkedAt": "2026-11-30T20:48:53.574Z",
-    "baseCount": 10858,
+    "phase": 2217,
+    "checkedAt": "2026-11-30T20:55:49.044Z",
+    "baseCount": 10861,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10861,
+    "totalCount": 10864,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/42019/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -394879,6 +394992,20 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 10858,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2216,
+        "checkedAt": "2026-11-30T20:48:53.574Z",
+        "baseCount": 10858,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10861,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],

@@ -115303,5 +115303,436 @@
         ]
       }
     }
+  },
+  "dmr01-007": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "超竜アバレ・ムゲン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化ー自分のハンター・クリーチャー１体の上に置く。\nこのクリーチャーは、タップされていないサイキック・クリーチャーを攻撃できる。\nこのクリーチャーが攻撃してバトルに勝った時、このクリーチャーをアンタップし、相手のシールドを１枚選ぶ。相手はそのシールドを自身の手札に加える。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "アーマード・ドラゴン/ハンター",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "ハンター"
+      },
+      "breaker": 2,
+      "g2217UntappedPsychic": true,
+      "g252WinWatch": {
+        "g1993SelfOnly": true,
+        "attacking": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Untap",
+            "g191First": true
+          },
+          {
+            "op": "ShieldHand",
+            "owner": "opponent",
+            "g238ShieldHand": true
+          }
+        ]
+      }
+    }
+  },
+  "dmx16-022": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "リュウセイ・イン・ザ・ダーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "闇以外のクリーチャーは、バトルゾーンに出す時タップして置く。\n自分の闇のクリーチャーはすべて、「スレイヤー」を得る。（「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nW・ブレイカー\n自分のドラゴンが破壊された時、このクリーチャーが自分の墓地にあれば、このクリーチャーを自分の墓地から手札に戻してもよい。",
+        "race": "ブラック・コマンド・ドラゴン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g720TapEntry": {
+        "both": true,
+        "exceptColor": "闇"
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g2217RyuseiGrave": true
+    }
+  },
+  "dmx26-s02": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "リュウセイ・イン・ザ・ダーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\n闇以外のクリーチャーは、バトルゾーンに出す時タップして置く。\n自分の闇のクリーチャーすべてに、「スレイヤー」を与える。\n自分のドラゴンが破壊された時、このクリーチャーが自分の墓地にあれば、このクリーチャーを自分の墓地から手札に戻してもよい。",
+        "race": "ブラック・コマンド・ドラゴン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g720TapEntry": {
+        "both": true,
+        "exceptColor": "闇"
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g2217RyuseiGrave": true
+    }
+  },
+  "dmx22b-042": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "リュウセイ・イン・ザ・ダーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\n闇以外のクリーチャーは、バトルゾーンにタップして出る。\n自分の闇のクリーチャーすべてに、「スレイヤー」を与える。（「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\n自分のドラゴンが破壊された時、このクリーチャーが自分の墓地にあれば、このクリーチャーを自分の墓地から手札に戻してもよい。",
+        "race": "ブラック・コマンド・ドラゴン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g720TapEntry": {
+        "both": true,
+        "exceptColor": "闇"
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g2217RyuseiGrave": true
+    }
+  },
+  "dmr20-l02": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "伝説の正体 ギュウジン丸",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 71,
+        "costText": "71",
+        "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚されてバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+        "race": "ジ・アンサー",
+        "powerText": "71000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "color": "水"
+        },
+        "amount": 10,
+        "minimum": 1
+      },
+      "worldBreaker": true,
+      "breaker": "∞",
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Trump2216",
+          "g2217Gyu": true
+        }
+      ]
+    }
+  },
+  "dmr20-L2SEC1": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "伝説の正体 ギュウジン丸",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 71,
+        "costText": "71",
+        "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚されてバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+        "race": "ジ・アンサー",
+        "powerText": "71000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "color": "水"
+        },
+        "amount": 10,
+        "minimum": 1
+      },
+      "worldBreaker": true,
+      "breaker": "∞",
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Trump2216",
+          "g2217Gyu": true
+        }
+      ]
+    }
+  },
+  "dmr20-L2SEC2": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "伝説の正体 ギュウジン丸",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 71,
+        "costText": "71",
+        "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚されてバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+        "race": "ジ・アンサー",
+        "powerText": "71000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "color": "水"
+        },
+        "amount": 10,
+        "minimum": 1
+      },
+      "worldBreaker": true,
+      "breaker": "∞",
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Trump2216",
+          "g2217Gyu": true
+        }
+      ]
+    }
+  },
+  "dmr20-L2SEC3": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "伝説の正体 ギュウジン丸",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 71,
+        "costText": "71",
+        "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚されてバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+        "race": "ジ・アンサー",
+        "powerText": "71000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "color": "水"
+        },
+        "amount": 10,
+        "minimum": 1
+      },
+      "worldBreaker": true,
+      "breaker": "∞",
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Trump2216",
+          "g2217Gyu": true
+        }
+      ]
+    }
+  },
+  "dmrp10-g01": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "伝説の正体 ギュウジン丸",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 71,
+        "costText": "71",
+        "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚によってバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+        "race": "ジ・アンサー",
+        "powerText": "71000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "color": "水"
+        },
+        "amount": 10,
+        "minimum": 1
+      },
+      "worldBreaker": true,
+      "breaker": "∞",
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Trump2216",
+          "g2217Gyu": true
+        }
+      ]
+    }
+  },
+  "dmex15-a008": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "伝説の正体 ギュウジン丸",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 71,
+        "costText": "71",
+        "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚によって出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+        "race": "ジ・アンサー",
+        "powerText": "71000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "color": "水"
+        },
+        "amount": 10,
+        "minimum": 1
+      },
+      "worldBreaker": true,
+      "breaker": "∞",
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Trump2216",
+          "g2217Gyu": true
+        }
+      ]
+    }
+  },
+  "dm26ex2-MC003": {
+    "phase": 2217,
+    "faces": [
+      {
+        "name": "伝説の正体 ギュウジン丸",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 71,
+        "costText": "71",
+        "abilityText": "天才シンパシー：自分の水のクリーチャー（このカードの実行コストを、自分の水のクリーチャー１体につき10少なくする。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚によって出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。こうして相手が６体以上山札に加えたら、自分はゲームに勝つ。",
+        "race": "ジ・アンサー",
+        "powerText": "71000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "creature": true,
+          "color": "水"
+        },
+        "amount": 10,
+        "minimum": 1
+      },
+      "worldBreaker": true,
+      "breaker": "∞",
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Trump2216",
+          "g2217Gyu": true
+        }
+      ]
+    }
   }
 }

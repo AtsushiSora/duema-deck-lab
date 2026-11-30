@@ -1,0 +1,1006 @@
+{
+  "phase": 2217,
+  "baseline": "78742666e1b34bf94cab40b6d1a323e6029f2a85",
+  "checkedAt": "2026-11-30T20:55:49.044Z",
+  "baseCount": 10861,
+  "target": 11355,
+  "description": "Complete Abare Mugen attack battle wins, Ryusei darkness entry/death watch and Gyujin actual six return victory",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/42019/"
+  ],
+  "cards": [
+    {
+      "id": "dmr01-007",
+      "name": "超竜アバレ・ムゲン",
+      "canonicalId": "dmr01-007",
+      "printId": "dmr01-007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-007",
+      "faces": [
+        {
+          "name": "超竜アバレ・ムゲン",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化ー自分のハンター・クリーチャー１体の上に置く。\nこのクリーチャーは、タップされていないサイキック・クリーチャーを攻撃できる。\nこのクリーチャーが攻撃してバトルに勝った時、このクリーチャーをアンタップし、相手のシールドを１枚選ぶ。相手はそのシールドを自身の手札に加える。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "アーマード・ドラゴン/ハンター",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "ハンター"
+        },
+        "breaker": 2,
+        "g2217UntappedPsychic": true,
+        "g252WinWatch": {
+          "g1993SelfOnly": true,
+          "attacking": true,
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            },
+            {
+              "op": "ShieldHand",
+              "owner": "opponent",
+              "g238ShieldHand": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr01-007.jpg",
+      "imageSha256": "6f6e71588ac5411cefa9170706f7445346931b3cf6fd9d56440161b5284f0906",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr01-007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b4fc7c46acf7344a4eab577cc01cdc2fc0af4d9755256f32c1d78fcbbdbffe8d",
+        "allSearchIds": [
+          "dmr01-007"
+        ],
+        "allExactPrints": [
+          "dmr01-007"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "2d1f224c68251672369442df66cbb8cf1844259a08d79c7cc792a854967f1efd",
+        "facesMatched": true,
+        "imageSha256": "6f6e71588ac5411cefa9170706f7445346931b3cf6fd9d56440161b5284f0906"
+      }
+    },
+    {
+      "id": "dmx16-022",
+      "name": "リュウセイ・イン・ザ・ダーク",
+      "canonicalId": "dmx16-022",
+      "printId": "dmx16-022",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx16-022",
+      "faces": [
+        {
+          "name": "リュウセイ・イン・ザ・ダーク",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "闇以外のクリーチャーは、バトルゾーンに出す時タップして置く。\n自分の闇のクリーチャーはすべて、「スレイヤー」を得る。（「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nW・ブレイカー\n自分のドラゴンが破壊された時、このクリーチャーが自分の墓地にあれば、このクリーチャーを自分の墓地から手札に戻してもよい。",
+          "race": "ブラック・コマンド・ドラゴン",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g720TapEntry": {
+          "both": true,
+          "exceptColor": "闇"
+        },
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "color": "闇"
+            },
+            "grants": {
+              "slayer": true
+            }
+          }
+        ],
+        "g2217RyuseiGrave": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx16-022.jpg",
+      "imageSha256": "a4ffc5a15b311dd74d6d164990f66529f5c6ac7af95c38d562672837a4f04461",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx16-022-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "25418d6edfdbe4aadf46144680038de031a0e57c47cd89e28f7f63a274f46eab",
+        "allSearchIds": [
+          "dmx26-s02",
+          "dmx16-022",
+          "dmx22b-042"
+        ],
+        "allExactPrints": [
+          "dmx16-022",
+          "dmx26-s02",
+          "dmx22b-042"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "e7a1bc84bfda39fb6f73687537684c1f76c7f2fb11bda9559dadc329c5e476ea",
+        "facesMatched": true,
+        "imageSha256": "a4ffc5a15b311dd74d6d164990f66529f5c6ac7af95c38d562672837a4f04461"
+      }
+    },
+    {
+      "id": "dmr20-l02",
+      "name": "伝説の正体 ギュウジン丸",
+      "canonicalId": "dmr20-l02",
+      "printId": "dmr20-l02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-l02",
+      "faces": [
+        {
+          "name": "伝説の正体 ギュウジン丸",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 71,
+          "costText": "71",
+          "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚されてバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+          "race": "ジ・アンサー",
+          "powerText": "71000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g211Sympathy": {
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "amount": 10,
+          "minimum": 1
+        },
+        "worldBreaker": true,
+        "breaker": "∞",
+        "summonedEntryOnly": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Trump2216",
+            "g2217Gyu": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr20-l02.jpg",
+      "imageSha256": "883e127a986a230a130ffc33e5af534511186c82abcb66f78da1263b4279a213",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr20-l02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bb6f46315568f9536451fbd022052722a8ddcaca8660069bffac889e5e26bc89",
+        "allSearchIds": [
+          "dmrp21-S3",
+          "dmrp21-3A",
+          "dmrp21-5B",
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "allExactPrints": [
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp21-S3",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-3A",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-5B",
+            "name": "ギュウジン丸の海幻"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "0fef740434906fbfadb267d3260233f6c80dbe8acfc81edc0f90fbe6aa4f721b",
+        "facesMatched": true,
+        "imageSha256": "883e127a986a230a130ffc33e5af534511186c82abcb66f78da1263b4279a213"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmx26-s02",
+      "name": "リュウセイ・イン・ザ・ダーク",
+      "canonicalId": "dmx16-022",
+      "printId": "dmx26-s02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx26-s02",
+      "faces": [
+        {
+          "name": "リュウセイ・イン・ザ・ダーク",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "W・ブレイカー\n闇以外のクリーチャーは、バトルゾーンに出す時タップして置く。\n自分の闇のクリーチャーすべてに、「スレイヤー」を与える。\n自分のドラゴンが破壊された時、このクリーチャーが自分の墓地にあれば、このクリーチャーを自分の墓地から手札に戻してもよい。",
+          "race": "ブラック・コマンド・ドラゴン",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g720TapEntry": {
+          "both": true,
+          "exceptColor": "闇"
+        },
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "color": "闇"
+            },
+            "grants": {
+              "slayer": true
+            }
+          }
+        ],
+        "g2217RyuseiGrave": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx26-s02.jpg",
+      "imageSha256": "9bab885f0555fa32b97d00ffce1def74958400dd602916dce51d6fcb8cd541b3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx26-s02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "25418d6edfdbe4aadf46144680038de031a0e57c47cd89e28f7f63a274f46eab",
+        "allSearchIds": [
+          "dmx26-s02",
+          "dmx16-022",
+          "dmx22b-042"
+        ],
+        "allExactPrints": [
+          "dmx16-022",
+          "dmx26-s02",
+          "dmx22b-042"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "13043d38793e300e8adb6d6272f2662c2bcb7f7df450922f7df6f2bf1b618b05",
+        "facesMatched": true,
+        "imageSha256": "9bab885f0555fa32b97d00ffce1def74958400dd602916dce51d6fcb8cd541b3"
+      }
+    },
+    {
+      "id": "dmx22b-042",
+      "name": "リュウセイ・イン・ザ・ダーク",
+      "canonicalId": "dmx16-022",
+      "printId": "dmx22b-042",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-042",
+      "faces": [
+        {
+          "name": "リュウセイ・イン・ザ・ダーク",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "W・ブレイカー\n闇以外のクリーチャーは、バトルゾーンにタップして出る。\n自分の闇のクリーチャーすべてに、「スレイヤー」を与える。（「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\n自分のドラゴンが破壊された時、このクリーチャーが自分の墓地にあれば、このクリーチャーを自分の墓地から手札に戻してもよい。",
+          "race": "ブラック・コマンド・ドラゴン",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g720TapEntry": {
+          "both": true,
+          "exceptColor": "闇"
+        },
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "color": "闇"
+            },
+            "grants": {
+              "slayer": true
+            }
+          }
+        ],
+        "g2217RyuseiGrave": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-042.jpg",
+      "imageSha256": "6f2dd39b4a2a716e592c9eaf9b011ff770537d2bcbe69bbc716d8dba7011a640",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx22b-042-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "25418d6edfdbe4aadf46144680038de031a0e57c47cd89e28f7f63a274f46eab",
+        "allSearchIds": [
+          "dmx26-s02",
+          "dmx16-022",
+          "dmx22b-042"
+        ],
+        "allExactPrints": [
+          "dmx16-022",
+          "dmx26-s02",
+          "dmx22b-042"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "bbc04fa8599dc0562cd3e6429e1e0f7f0900fa987997b563a516cc7c03b3f805",
+        "facesMatched": true,
+        "imageSha256": "6f2dd39b4a2a716e592c9eaf9b011ff770537d2bcbe69bbc716d8dba7011a640"
+      }
+    },
+    {
+      "id": "dmr20-L2SEC1",
+      "name": "伝説の正体 ギュウジン丸",
+      "canonicalId": "dmr20-l02",
+      "printId": "dmr20-L2SEC1",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-L2SEC1",
+      "faces": [
+        {
+          "name": "伝説の正体 ギュウジン丸",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 71,
+          "costText": "71",
+          "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚されてバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+          "race": "ジ・アンサー",
+          "powerText": "71000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g211Sympathy": {
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "amount": 10,
+          "minimum": 1
+        },
+        "worldBreaker": true,
+        "breaker": "∞",
+        "summonedEntryOnly": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Trump2216",
+            "g2217Gyu": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr20-L2SEC1.jpg",
+      "imageSha256": "bb4053c8f3a2e6ff0343bde98a9ddae30753d8be74f7b55dcc952a10ead43e89",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr20-L2SEC1-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bb6f46315568f9536451fbd022052722a8ddcaca8660069bffac889e5e26bc89",
+        "allSearchIds": [
+          "dmrp21-S3",
+          "dmrp21-3A",
+          "dmrp21-5B",
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "allExactPrints": [
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp21-S3",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-3A",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-5B",
+            "name": "ギュウジン丸の海幻"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "e46f3ab89c54cbbb21b2f5c8cd963bb0e6a919390067d4f662cf5a7d8e293700",
+        "facesMatched": true,
+        "imageSha256": "bb4053c8f3a2e6ff0343bde98a9ddae30753d8be74f7b55dcc952a10ead43e89"
+      }
+    },
+    {
+      "id": "dmr20-L2SEC2",
+      "name": "伝説の正体 ギュウジン丸",
+      "canonicalId": "dmr20-l02",
+      "printId": "dmr20-L2SEC2",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-L2SEC2",
+      "faces": [
+        {
+          "name": "伝説の正体 ギュウジン丸",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 71,
+          "costText": "71",
+          "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚されてバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+          "race": "ジ・アンサー",
+          "powerText": "71000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g211Sympathy": {
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "amount": 10,
+          "minimum": 1
+        },
+        "worldBreaker": true,
+        "breaker": "∞",
+        "summonedEntryOnly": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Trump2216",
+            "g2217Gyu": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr20-L2SEC2.jpg",
+      "imageSha256": "dcf8676aa5d55087c87be6a0ee30021051d16457c2aaf1cc3223dd0b331c45d9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr20-L2SEC2-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bb6f46315568f9536451fbd022052722a8ddcaca8660069bffac889e5e26bc89",
+        "allSearchIds": [
+          "dmrp21-S3",
+          "dmrp21-3A",
+          "dmrp21-5B",
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "allExactPrints": [
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp21-S3",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-3A",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-5B",
+            "name": "ギュウジン丸の海幻"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "cbd96894b6473dbabc98151cd761d6d21f1584059c1228897d9ec1b2c203b702",
+        "facesMatched": true,
+        "imageSha256": "dcf8676aa5d55087c87be6a0ee30021051d16457c2aaf1cc3223dd0b331c45d9"
+      }
+    },
+    {
+      "id": "dmr20-L2SEC3",
+      "name": "伝説の正体 ギュウジン丸",
+      "canonicalId": "dmr20-l02",
+      "printId": "dmr20-L2SEC3",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-L2SEC3",
+      "faces": [
+        {
+          "name": "伝説の正体 ギュウジン丸",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 71,
+          "costText": "71",
+          "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚されてバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+          "race": "ジ・アンサー",
+          "powerText": "71000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g211Sympathy": {
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "amount": 10,
+          "minimum": 1
+        },
+        "worldBreaker": true,
+        "breaker": "∞",
+        "summonedEntryOnly": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Trump2216",
+            "g2217Gyu": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr20-L2SEC3.jpg",
+      "imageSha256": "a612b1bd1ef0b7a7cb6bb242c9d2767005fdd2d38a0ca2fff8b0c63a3e71cfb4",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr20-L2SEC3-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bb6f46315568f9536451fbd022052722a8ddcaca8660069bffac889e5e26bc89",
+        "allSearchIds": [
+          "dmrp21-S3",
+          "dmrp21-3A",
+          "dmrp21-5B",
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "allExactPrints": [
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp21-S3",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-3A",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-5B",
+            "name": "ギュウジン丸の海幻"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "c0771977181b7d218dd4483775b681cb6bd9d3d64f58d444862abe25f8ccfa0c",
+        "facesMatched": true,
+        "imageSha256": "a612b1bd1ef0b7a7cb6bb242c9d2767005fdd2d38a0ca2fff8b0c63a3e71cfb4"
+      }
+    },
+    {
+      "id": "dmrp10-g01",
+      "name": "伝説の正体 ギュウジン丸",
+      "canonicalId": "dmr20-l02",
+      "printId": "dmrp10-g01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp10-g01",
+      "faces": [
+        {
+          "name": "伝説の正体 ギュウジン丸",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 71,
+          "costText": "71",
+          "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚によってバトルゾーンに出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+          "race": "ジ・アンサー",
+          "powerText": "71000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g211Sympathy": {
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "amount": 10,
+          "minimum": 1
+        },
+        "worldBreaker": true,
+        "breaker": "∞",
+        "summonedEntryOnly": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Trump2216",
+            "g2217Gyu": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp10-g01.jpg",
+      "imageSha256": "d771c902c9340587862df4faf312db6a3b6e5b203c1c2fd830d1df38afb996ad",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp10-g01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bb6f46315568f9536451fbd022052722a8ddcaca8660069bffac889e5e26bc89",
+        "allSearchIds": [
+          "dmrp21-S3",
+          "dmrp21-3A",
+          "dmrp21-5B",
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "allExactPrints": [
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp21-S3",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-3A",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-5B",
+            "name": "ギュウジン丸の海幻"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "048a4f96528e28122fd7fbbe0283b8cf7dbec2915071a2e697573bb0772b6841",
+        "facesMatched": true,
+        "imageSha256": "d771c902c9340587862df4faf312db6a3b6e5b203c1c2fd830d1df38afb996ad"
+      }
+    },
+    {
+      "id": "dmex15-a008",
+      "name": "伝説の正体 ギュウジン丸",
+      "canonicalId": "dmr20-l02",
+      "printId": "dmex15-a008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-a008",
+      "faces": [
+        {
+          "name": "伝説の正体 ギュウジン丸",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 71,
+          "costText": "71",
+          "abilityText": "天才シンパシー：水のクリーチャー（このクリーチャーの召喚コストは、バトルゾーンにある自分の水のクリーチャー１体につき10少なくなる。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚によって出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。相手がこうして６体以上山札に加えたなら、自分はゲームに勝つ。",
+          "race": "ジ・アンサー",
+          "powerText": "71000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g211Sympathy": {
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "amount": 10,
+          "minimum": 1
+        },
+        "worldBreaker": true,
+        "breaker": "∞",
+        "summonedEntryOnly": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Trump2216",
+            "g2217Gyu": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex15-a008.jpg",
+      "imageSha256": "6fead8d8b758a5fd7ae6f4fac946d56903c4a430660defb98dffb6cf5d9f3a99",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex15-a008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bb6f46315568f9536451fbd022052722a8ddcaca8660069bffac889e5e26bc89",
+        "allSearchIds": [
+          "dmrp21-S3",
+          "dmrp21-3A",
+          "dmrp21-5B",
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "allExactPrints": [
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp21-S3",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-3A",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-5B",
+            "name": "ギュウジン丸の海幻"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "aa690a632b7523046816ae5331e82ced8c83de78e74d5df721afea825d6efebc",
+        "facesMatched": true,
+        "imageSha256": "6fead8d8b758a5fd7ae6f4fac946d56903c4a430660defb98dffb6cf5d9f3a99"
+      }
+    },
+    {
+      "id": "dm26ex2-MC003",
+      "name": "伝説の正体 ギュウジン丸",
+      "canonicalId": "dmr20-l02",
+      "printId": "dm26ex2-MC003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-MC003",
+      "faces": [
+        {
+          "name": "伝説の正体 ギュウジン丸",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 71,
+          "costText": "71",
+          "abilityText": "天才シンパシー：自分の水のクリーチャー（このカードの実行コストを、自分の水のクリーチャー１体につき10少なくする。ただしコストは０以下にならない）\nワールド・ブレイカー\nこのクリーチャーが召喚によって出た時、相手は自身のクリーチャーをすべて山札に加えてシャッフルする。こうして相手が６体以上山札に加えたら、自分はゲームに勝つ。",
+          "race": "ジ・アンサー",
+          "powerText": "71000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g211Sympathy": {
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "amount": 10,
+          "minimum": 1
+        },
+        "worldBreaker": true,
+        "breaker": "∞",
+        "summonedEntryOnly": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Trump2216",
+            "g2217Gyu": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-MC003.jpg",
+      "imageSha256": "eb4a7d359dd460e0819d56e93d0291e9a91db0729ad2998714085945010901fd",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex2-MC003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bb6f46315568f9536451fbd022052722a8ddcaca8660069bffac889e5e26bc89",
+        "allSearchIds": [
+          "dmrp21-S3",
+          "dmrp21-3A",
+          "dmrp21-5B",
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "allExactPrints": [
+          "dmr20-l02",
+          "dmr20-L2SEC1",
+          "dmr20-L2SEC2",
+          "dmr20-L2SEC3",
+          "dmrp10-g01",
+          "dmex15-a008",
+          "dm26ex2-MC003"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp21-S3",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-3A",
+            "name": "ギュウジン丸の海幻"
+          },
+          {
+            "id": "dmrp21-5B",
+            "name": "ギュウジン丸の海幻"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T20:55:49.044Z",
+        "sha256": "9dff8717e917051fe0d04f8dc1990ad09029a4767dd2ecdd6cbb729535abc58d",
+        "facesMatched": true,
+        "imageSha256": "eb4a7d359dd460e0819d56e93d0291e9a91db0729ad2998714085945010901fd"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42019/",
+      "sha256": "f9cce8cd228e60b28dfc11edda71fa7cf9cbb7cc70461947e490044b021df7e2",
+      "checkedAt": "2026-11-30T20:55:49.044Z",
+      "reproduced": true,
+      "tests": "tests/standard2217-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《伝説の正体 ギュウジン丸》の「召喚によってバトルゾーンに出た時」の能力で、相手の《「修羅」の頂 VAN・ベートーベン》を含む合計6体のクリーチャーを山札に加えようとしました。 他の５体は山札に加わり、《「修羅」の頂 VAN・ベートーベン》のみ「エターナルΩ」でかわりに手札に戻ったのですが、自分はゲームに勝てますか？ Aいいえ、勝てません。結果的に山札に加わらなかった《「修羅」の頂 VAN・ベートーベン》は山札に加えたクリーチャーとして数えません。 ",
+      "result": "Literal actual VAN + five normal enemy creatures: five return to deck and VAN returns hand via Eternal Omega, no win for either controller. Six actual returns plus VAN do win. Focused suite also proves evolved stacks count creatures, not physical cards."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex18-009",
+      "name": "次世代龍覇 グラッサ＆タレット",
+      "reason": "Official QA40868 requires reproducing paid extra-zone summons including Psychic/Dragheart sides and linked-cell exclusions with Sliver Queen. Full entry replacement and legal weapon attachment also need joint verification; not counted yet."
+    },
+    {
+      "id": "dm25ex4-025",
+      "name": "円貫する演官 ギーガ",
+      "reason": "Needs full optional deck-to-extra placement and a paid extra-zone spell permission limited to ONE per own turn, including shared permissions and cancelled payment; researched for next batch."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "円貫する演官 ギーガ",
+      "次世代龍覇 グラッサ＆タレット with QA40868",
+      "センメツ邪鬼 ＜ソルフェニ.鬼＞ full printed-name evidence"
+    ],
+    "rulingScope": "Both controllers, paid Hunter evolution and psychic-only untapped attack, attack-battle-only untap plus whole shield no ST; nonDark tapped entry across players and fresh evolution, dark-only Slayer and grave-zone Dragon destruction snapshot; Gyujin ten-per-Water minimum1, actual summoned entry only, actual six creatures returned to deck with literal QA42019 VAN Omega and physical stacks, encrypted continuation and unchanged old formats.",
+    "resolvedAttempts": "Fixed two test fixtures: used the verified Psychic Bolshack ID instead of ordinary Gravitz Z and completed the native block window before checking the attacking battle-win untap. Final59 focused tests pass. No runtime assertion weakened."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T20:55:49.044Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr01-007": 4,
+      "dmx16-022": 4,
+      "dmr20-l02": 4,
+      "dmx26-s02": 4,
+      "dmx22b-042": 4,
+      "dmr20-L2SEC1": 4,
+      "dmr20-L2SEC2": 4,
+      "dmr20-L2SEC3": 4,
+      "dmrp10-g01": 4,
+      "dmex15-a008": 4,
+      "dm26ex2-MC003": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

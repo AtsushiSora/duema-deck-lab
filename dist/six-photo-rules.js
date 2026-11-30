@@ -8823,7 +8823,13 @@ export function createSixPhotoRules(api){
  }
  case'g34_Trump2216':{
   const owners=[...new Set([1-t.p,...creatures(s,1-t.p).flatMap(x=>api.allLayers(x).map(y=>y.cardOwner??1-t.p))])];
-  start(s,t,[{op:'Sweep',filter:{creature:true},to:'deck',toOwnerDeck:true,g731Shuffling:true,g1614DeferShuffle:true},{op:'TrumpShuffle2216',owners}]);
+  const refs=t.g2217Gyu?creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1})):[];
+  start(s,t,[{op:'Sweep',filter:{creature:true},to:'deck',toOwnerDeck:true,g731Shuffling:true,g1614DeferShuffle:true},{op:'TrumpShuffle2216',owners},...(t.g2217Gyu?[{op:'GyujinWin2217',refs}]:[])]);
+  break;
+ }
+ case'g34_GyujinWin2217':{
+  const n=t.refs.filter(ref=>s.players.some(own=>own.deck.some(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial))).length;
+  if(n>=6)api.finish(s,t.p,card(t.source).name+'：相手がクリーチャー6体以上を山札に加えて勝利');
   break;
  }
  case'g34_TrumpShuffle2216':for(const p of t.owners){api.shuffleLibrary(s,p);api.deckCheck(s,p);}break;
@@ -14449,6 +14455,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     auras:own.battle.filter(x=>x.auraTo1352?.uid===host.uid&&x.auraTo1352.incarnation===host.incarnation).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}))}]:[];
   })),
   ...(g1256HandEvolutionWatch.some(x=>x.length)?{g1256HandEvolutionWatch}:{}),
+  g2217RyuseiGrave:s.players.map(own=>own.grave.filter(x=>!x.faceDown&&card(x).g2217RyuseiGrave).map(x=>({uid:x.uid,serial:x.zoneSerial||0}))),
   g1745DragonGrave:s.players.map(own=>own.grave.filter(x=>!x.faceDown&&card(x).g1745GraveDragon).map(x=>({uid:x.uid,serial:x.zoneSerial||0}))),
   g1145GraveWatch:s.players.map(own=>own.grave.flatMap(x=>{
    const minCost=card(x).g1145GraveDeathMinCost;
@@ -14522,6 +14529,10 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(to==='grave'&&(destroy||destroyedAura1745)&&victim?.g1248DragonElement)for(const ref of snapshot?.g1745DragonGrave?.[p]||[]){
    const source=s.players[p].grave.find(y=>y.uid===ref.uid&&(y.zoneSerial||0)===ref.serial);
    if(source&&(card(source).g1745GraveDragon==='allMandatory'||victim.name!=='黒神龍グールジェネレイド'))send(s,p,source,card(source).g1745GraveDragon==='allMandatory'?'SelfGraveRevive644':'GraveSummonWatch766',{serial:ref.serial});
+  }
+  if(to==='grave'&&destroy&&victim?.creature&&String(victim.race).includes('ドラゴン'))for(const ref of snapshot?.g2217RyuseiGrave?.[p]||[]){
+   const source=s.players[p].grave.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);
+   if(source)send(s,p,source,'GraveReturn754',{serial:ref.serial});
   }
   if(to==='grave'&&destroy&&victim?.creature)for(const l of s.extLimits||[])if(l.kind==='g2038Teeth'&&l.turn===s.turn&&l.player===1-p)api.enqueue(s,l.player,{source:l.source,effect:'extended',task:task('g34_TeethResolve2038',p,l.source,{controller:l.player,g2027DelayedSpell:true})});
   if(victim){
