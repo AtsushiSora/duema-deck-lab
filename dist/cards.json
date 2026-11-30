@@ -348384,19 +348384,129 @@
       ],
       "supportBatch": "phase-2145",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp2-002",
+      "name": "神極の絆",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 8500,
+      "race": "オラクル・コマンド",
+      "text": "革命０トリガー：クリーチャーが自分を攻撃する時、自分のシールドが１つもなければ、このクリーチャーを手札から表向きにしてもよい。そうしたら、自分の山札の上から１枚を表向きにする。それが光の、進化ではないクリーチャーなら出し、このクリーチャーをその上に置く。\n進化：光のクリーチャー１体の上に置く。\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から１枚をシールド化する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp2-002",
+      "limit": 4,
+      "evolution": {
+        "civilization": "光"
+      },
+      "blocker": true,
+      "breaker": 2,
+      "g50RevolutionColor": "光",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2146",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-043",
+      "name": "ブレイドラッシュの炎霊",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 4,
+      "power": 0,
+      "race": "アーマード・ワイバーン/サバイバー/フュージョナー",
+      "text": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、シールドを１つ選び、ブレイクしてもよい。その後、このタマシードを自分のNEOクリーチャーまたは進化クリーチャー１体の下に置いてもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーのパワーを+3000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-043",
+      "limit": 4,
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "BreakEither1612"
+            }
+          ]
+        },
+        {
+          "op": "AttachSelf1851"
+        }
+      ],
+      "g404Soul": {
+        "power": 3000,
+        "poweredBreaker": true
+      },
+      "supportBatch": "phase-2146",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-036",
+      "name": "ツインヘッドの海幻",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 4,
+      "power": 0,
+      "race": "ゲル・フィッシュ/サバイバー/フュージョナー",
+      "text": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、相手のエレメントを１つ選ぶ。相手はそれを山札の上か下に置く。その後、このタマシードを自分のNEOクリーチャーまたは進化クリーチャー１体の下に置いてもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーのパワーを+3000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-036",
+      "limit": 4,
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "element": true,
+          "g467Destinations": [
+            "deckTop",
+            "deck"
+          ],
+          "g472OwnerDestination": true
+        },
+        {
+          "op": "AttachSelf1851"
+        }
+      ],
+      "g404Soul": {
+        "power": 3000,
+        "poweredBreaker": true
+      },
+      "supportBatch": "phase-2146",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2145,
-    "checkedAt": "2026-11-30T10:09:11.565Z",
-    "baseCount": 10611,
+    "phase": 2146,
+    "checkedAt": "2026-11-30T10:13:10.337Z",
+    "baseCount": 10614,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10614,
+    "totalCount": 10617,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/37239/",
-      "https://dm.takaratomy.co.jp/rule/qa/39662/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -383283,6 +383393,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-068",
           "https://dm.takaratomy.co.jp/rule/qa_old/35505/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2145,
+        "checkedAt": "2026-11-30T10:09:11.565Z",
+        "baseCount": 10611,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10614,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/37239/",
+          "https://dm.takaratomy.co.jp/rule/qa/39662/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

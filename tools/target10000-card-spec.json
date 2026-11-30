@@ -91734,5 +91734,126 @@
         }
       ]
     }
+  },
+  "dm26rp2-002": {
+    "phase": 2146,
+    "faces": [
+      {
+        "name": "神極の絆",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "革命０トリガー：クリーチャーが自分を攻撃する時、自分のシールドが１つもなければ、このクリーチャーを手札から表向きにしてもよい。そうしたら、自分の山札の上から１枚を表向きにする。それが光の、進化ではないクリーチャーなら出し、このクリーチャーをその上に置く。\n進化：光のクリーチャー１体の上に置く。\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から１枚をシールド化する。",
+        "race": "オラクル・コマンド",
+        "powerText": "8500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "光"
+      },
+      "blocker": true,
+      "breaker": 2,
+      "g50RevolutionColor": "光",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        }
+      ]
+    }
+  },
+  "dm25rp4-043": {
+    "phase": 2146,
+    "faces": [
+      {
+        "name": "ブレイドラッシュの炎霊",
+        "typeText": "タマシード",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、シールドを１つ選び、ブレイクしてもよい。その後、このタマシードを自分のNEOクリーチャーまたは進化クリーチャー１体の下に置いてもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーのパワーを+3000する。",
+        "race": "アーマード・ワイバーン/サバイバー/フュージョナー",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "BreakEither1612"
+            }
+          ]
+        },
+        {
+          "op": "AttachSelf1851"
+        }
+      ],
+      "g404Soul": {
+        "power": 3000,
+        "poweredBreaker": true
+      }
+    }
+  },
+  "dm25rp4-036": {
+    "phase": 2146,
+    "faces": [
+      {
+        "name": "ツインヘッドの海幻",
+        "typeText": "タマシード",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、相手のエレメントを１つ選ぶ。相手はそれを山札の上か下に置く。その後、このタマシードを自分のNEOクリーチャーまたは進化クリーチャー１体の下に置いてもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーのパワーを+3000する。",
+        "race": "ゲル・フィッシュ/サバイバー/フュージョナー",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "element": true,
+          "g467Destinations": [
+            "deckTop",
+            "deck"
+          ],
+          "g472OwnerDestination": true
+        },
+        {
+          "op": "AttachSelf1851"
+        }
+      ],
+      "g404Soul": {
+        "power": 3000,
+        "poweredBreaker": true
+      }
+    }
   }
 }
