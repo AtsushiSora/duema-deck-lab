@@ -1,3 +1,4 @@
+import * as playmat from '../dist/playmat.js';
 import * as appFeatures from './app-features-fixture.mjs';
 import * as characterRoster from '../dist/character-roster.js';
 import * as extraCharacters from '../dist/character-challenge.js';
@@ -23,8 +24,8 @@ const app=(await readFile(new URL('../dist/app.js',import.meta.url),'utf8')).rep
 function harness(state,{mobile=false,landscape=false,scrollers={},autoPay=true}={}){
  const listeners={},errors=[],timers=new Map();let serial=0;
  const root={innerHTML:''},dialog={innerHTML:'',open:false,addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}},toast={textContent:'',classList:{add(){},remove(){}}},classes=new Set();
- const context=vm.createContext({...appFeatures,...characterRoster,...extraCharacters,PHOTO_OCTOBER_DECKS,PHOTO_OCTOBER_28_DECKS,PHOTO_RECENT_DECKS,...battleLayout,...battleZoom,...championLibrary,...opponentProgress,...characterChallenges,createCardArt,shieldCards,...battleInsights,...appUpdates,...e,...manual,...visuals,...fit,...handUI,...cardInfo,...aiPlayback,battleCard:e.card,PRESETS,createCatalogue,fixtureRegistry:createCatalogue(snapshot,data.cards,details),fixtureState:state,fixtureDecks:[target,target],console:{log(){},error:e=>errors.push(e)},structuredClone,crypto:globalThis.crypto,TextDecoder,TextEncoder,URL,Intl,Date,CSS:{escape:x=>x},localStorage:{getItem:()=>null,setItem(){}},location:{hash:'',pathname:'/'},history:{replaceState(){}},setTimeout:f=>{timers.set(++serial,f);return serial;},clearTimeout:id=>timers.delete(id),clearInterval(){},setInterval:()=>++serial,
-  document:{querySelector:s=>s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:scrollers[s]||null,querySelectorAll:s=>s==='.play-creatures,.shield-tiles,.board-mana-cards'?scrollers.lanes||[]:[],activeElement:null,body:{classList:{toggle:(key,on)=>on?classes.add(key):classes.delete(key)}},addEventListener:(name,f)=>listeners[name]=f},window:{innerHeight:800,addEventListener(){},scrollTo(){},matchMedia:q=>({matches:q===battleLayout.PHONE_LANDSCAPE_QUERY?landscape:mobile&&q==='(max-width: 850px)'})}});
+ const context=vm.createContext({...appFeatures,...playmat,...characterRoster,...extraCharacters,PHOTO_OCTOBER_DECKS,PHOTO_OCTOBER_28_DECKS,PHOTO_RECENT_DECKS,...battleLayout,...battleZoom,...championLibrary,...opponentProgress,...characterChallenges,createCardArt,shieldCards,...battleInsights,...appUpdates,...e,...manual,...visuals,...fit,...handUI,...cardInfo,...aiPlayback,battleCard:e.card,PRESETS,createCatalogue,fixtureRegistry:createCatalogue(snapshot,data.cards,details),fixtureState:state,fixtureDecks:[target,target],console:{log(){},error:e=>errors.push(e)},structuredClone,crypto:globalThis.crypto,TextDecoder,TextEncoder,URL,Intl,Date,CSS:{escape:x=>x},localStorage:{getItem:()=>null,setItem(){}},location:{hash:'',pathname:'/'},history:{replaceState(){}},setTimeout:f=>{timers.set(++serial,f);return serial;},clearTimeout:id=>timers.delete(id),clearInterval(){},setInterval:()=>++serial,
+  document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:scrollers[s]||null,querySelectorAll:s=>s==='.play-creatures,.shield-tiles,.board-mana-cards'?scrollers.lanes||[]:[],activeElement:null,body:{classList:{toggle:(key,on)=>on?classes.add(key):classes.delete(key)}},addEventListener:(name,f)=>listeners[name]=f},window:{innerHeight:800,addEventListener(){},scrollTo(){},matchMedia:q=>({matches:q===battleLayout.PHONE_LANDSCAPE_QUERY?landscape:mobile&&q==='(max-width: 850px)'})}});
  vm.runInContext(app,context);
  vm.runInContext("registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureRegistry.cards.filter(c=>c.supported);battle={state:fixtureState,decks:fixtureDecks,practice:true};view='manual';manualUI=newManualUI();selectedHand=null;render();",context);
  return {state,root,context,classes,errors,timers,changeLogFilter:async value=>listeners.change({target:{value,dataset:{control:'manual-log-filter'}}}),read:code=>vm.runInContext(code,context),click:async(action,extra={})=>{const button={dataset:{action,...extra},closest:()=>null};await listeners.click({target:{closest:()=>button}});
@@ -528,4 +529,10 @@ test('mobile Gadget Charger rejects a number below six before accepting a custom
  await h.click('manual-number-submit',{index:String(a.id)});
  assert.equal(s.decision.task.op,'g34_LookPick');
  assert.deepEqual(s.decision.choices.map(c=>c.cardId),['dmex15-b032']);
+});
+
+test('tabletop view can switch both ways during selection without changing the game or saved deck payload',async()=>{
+ const s=setup(),h=harness(s,{mobile:true}),uid=s.players[0].hand[0]?.uid;if(uid)await h.click('hand-card',{uid});const before=structuredClone(s),selection=h.read('selectedHand'),decks=JSON.stringify(h.read('saved.decks'));
+ await h.click('battle-view-toggle');assert.equal(h.read('tabletopView'),true);assert.match(h.root.innerHTML,/class="play-board tabletop-board"/);assert.equal(h.read('selectedHand'),selection);assert.deepEqual(s,before);assert.equal(JSON.stringify(h.read('saved.decks')),decks);
+ await h.click('battle-view-toggle');assert.equal(h.read('tabletopView'),false);assert.doesNotMatch(h.root.innerHTML,/class="play-board tabletop-board"/);assert.equal(h.read('selectedHand'),selection);assert.deepEqual(s,before);
 });

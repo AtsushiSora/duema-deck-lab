@@ -1,0 +1,176 @@
+{
+  "checkedAt": "2026-11-30T05:48:24.118Z",
+  "baseline": "28092c0cbdf25596657d281a8cad716989e093a0",
+  "feature": "Optional fullscreen equal-size tabletop battle view",
+  "status": "verified-local",
+  "results": [
+    {
+      "name": "tabletop-final-ui",
+      "command": [
+        "node",
+        "--test",
+        "tests/tabletop-view.test.mjs",
+        "tests/online-ui.test.mjs",
+        "tests/hand-ui.test.mjs",
+        "tests/attack-continuation-ui.test.mjs",
+        "tests/playmat.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 11.855,
+      "log": "tmp/duema-target-10000/tabletop-final-ui.log",
+      "passed": 94,
+      "sha256": "41e7dd2b97e295c53600f57d209dbf8a935871f3d9ad36f7a2634997c4b163ee"
+    },
+    {
+      "name": "tabletop-final-focused",
+      "command": [
+        "node",
+        "--test",
+        "tests/tabletop-view.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 11.704,
+      "log": "tmp/duema-target-10000/tabletop-final-focused.log",
+      "passed": 9,
+      "sha256": "915397ff07d2e9339a58f7a7f26b3abe24adb427bb28c66080f084abe008c479"
+    },
+    {
+      "name": "tabletop-final-native",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "^(both public mana strips|phone restores|the board conceals|tabletop|real app summons from the grave inspector|online card selection and field overview|online contextual phase|online attack selection previews|online end turn reviews)",
+        "tests/manual-ui.test.mjs",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.16,
+      "log": "tmp/duema-target-10000/tabletop-final-native.log",
+      "passed": 13,
+      "sha256": "1ea0725addd20c923763ff63014896993866d7b35f76315c7f318d8260db8e4a"
+    },
+    {
+      "name": "tabletop-ready-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.813,
+      "log": "tmp/duema-target-10000/tabletop-ready-check.log",
+      "passed": 0,
+      "sha256": "713db2e8402e393609f08bf5460f52659cd654ea9d72aede33dbe302f6991ca7"
+    }
+  ],
+  "distinctPassingTests": 109,
+  "deduplication": "94 UI tests include 7 initial tabletop tests; final tabletop suite contains those 7 plus 2 new cases (9). Add 13 native-app regressions: 94+2+13=109 distinct cases.",
+  "browser": {
+    "surface": "Local browser, no remote publication",
+    "screens": [
+      {
+        "kind": "phone",
+        "file": "tmp/tabletop-view/phone.jpg",
+        "sha256": "1e8e8eabee16e73c73dc4bd8d1ccd1614b5a2c4bd9e94e6d8ef6aab9160a2a2c"
+      },
+      {
+        "kind": "landscape",
+        "file": "tmp/tabletop-view/landscape.jpg",
+        "sha256": "794f83d9a60166dc3a63334b38bfacf2c213656a7fe77f79b77e21e88600c8f3"
+      }
+    ],
+    "viewports": [
+      {
+        "width": 390,
+        "height": 844,
+        "hand": "bottom horizontal row",
+        "artSize": {
+          "width": 90,
+          "height": 126
+        },
+        "tappedArtSize": {
+          "width": 126,
+          "height": 90
+        },
+        "independentLanes": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "hand": "right vertical column",
+        "handWidth": 130,
+        "replayBarWidth": 714,
+        "handLeft": 714,
+        "noOverlap": true
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "hand": "right vertical column",
+        "handLeft": 1150,
+        "handWidth": 130,
+        "independentBoardAndHandScroll": true
+      }
+    ],
+    "stress": {
+      "creaturesPerPlayer": 24,
+      "manaPerPlayer": 24,
+      "allItemsPresent": true
+    },
+    "playmat": {
+      "own": "assets/playmats/gyakuten-mono.jpg",
+      "opponent": "assets/playmats/dogiragon-redzone.jpg",
+      "opponentRotation": "matrix(-1, 0, 0, -1, 0, 0)"
+    },
+    "realApp": [
+      "normal->tabletop->normal toggle",
+      "hand selection preserved when toggling",
+      "native charge action from inspector: hand6->5, own availableMana0->1",
+      "normal mode original fitting/zoom restored",
+      "header hidden; status/log/replay controls retained"
+    ]
+  },
+  "privacy": [
+    "Existing local revealed-opponent-hand inspector retained (actual Spell Del Fin)",
+    "Projected online hidden cards never rendered as actual card art",
+    "No new deck/hand/shield identities sent to server"
+  ],
+  "savedState": {
+    "storageKey": "duema-battle-tabletop-v1",
+    "deviceOnly": true,
+    "unchangedFiles": [
+      "dist/cards.json",
+      "dist/catalogue.json",
+      "dist/engine.js",
+      "dist/release.json",
+      "dist/online-compatibility.js",
+      "tools/card-support-progress.json"
+    ],
+    "unchangedBattleSchema": true,
+    "noEngineOrProtocolChange": true,
+    "normalizedNameCount": 10604
+  },
+  "limitations": [
+    "No full npm test; historic interrupted/unconfirmed test records remain unchanged.",
+    "No new two-account production session; real app/service integration covered locally.",
+    "Fixed-size cards use vertical board scrolling on short screens and independent horizontal zone scrolling."
+  ],
+  "resolvedIssues": [
+    "Existing VM fixtures missing Playmat imports/documentElement refreshed to execute current real app.",
+    "Preserved normal online-board class spelling (removed extra space).",
+    "Normal sticky replay bar made static in tabletop mode.",
+    "Landscape replay bar restricted to board column so it cannot overlap right-hand cards.",
+    "Self shield row retains left-to-right shields/deck/grave despite existing normal-mode flex ordering."
+  ],
+  "publication": {
+    "push": false,
+    "pages": false,
+    "netlify": false
+  }
+}
