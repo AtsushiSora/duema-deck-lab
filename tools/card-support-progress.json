@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10607,
-  "pendingNames": 1242,
-  "phase": 2142,
+  "supportedNames": 10610,
+  "pendingNames": 1239,
+  "phase": 2143,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 628,
+    "クリーチャー": 625,
     "デュエルメイト呪文": 8,
     "呪文": 143,
     "S-MAX進化クリーチャー": 6,
@@ -216,8 +216,8 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 886,
-    "複数面・特殊カードタイプまたは情報不足": 287,
+    "未対応の能力文": 884,
+    "複数面・特殊カードタイプまたは情報不足": 286,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
     "複雑な進化条件": 5,
@@ -639638,16 +639638,212 @@
       },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Never count the Ken printing alias as a new name.",
       "verifiedCodeCommit": "d5a7381eb7c4b51e346593dbabb141264d2d49b3"
+    },
+    {
+      "phase": 2143,
+      "checkedAt": "2026-11-30T09:51:34.204Z",
+      "baseline": "ac1b8439d30d6f950896384177291e14267c5c39",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10607,
+      "currentNames": 10610,
+      "remainingNames": 245,
+      "added": [
+        {
+          "id": "dmr15-028",
+          "name": "熱血龍 バトリベンジ"
+        },
+        {
+          "id": "dm19-003",
+          "name": "電脳鉄人センジュオー"
+        },
+        {
+          "id": "dm23ex2-045",
+          "name": "電脳鉄人センジュオー / センジュ・チューン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2143,
+        "baseline": "ac1b8439d30d6f950896384177291e14267c5c39",
+        "originalDefinitionsUnchanged": 10607,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10610,
+        "uniqueIds": 10610,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10607,
+        "existingImageReferenceRowsUnchanged": 13732,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2143": {
+          "name": "official-2143",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2143.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.469,
+          "log": "tmp/duema-target-10000/official-2143.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2143-final4": {
+          "name": "focused-2143-final4",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2143-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.988,
+          "log": "tmp/duema-target-10000/focused-2143-final4.log",
+          "passed": 45,
+          "logSha256": "03043336cd27e8f26c1ce8111856a0a5031d13ebaa9a6c45661b8ef38b222f79"
+        },
+        "related-2143": {
+          "name": "related-2143",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=(CPU|complete game|simulation|full match)",
+            "tests/standard2135-effects.test.mjs",
+            "tests/standard2138-effects.test.mjs",
+            "tests/standard2090-effects.test.mjs",
+            "tests/standard795-effects.test.mjs",
+            "tests/standard461-effects.test.mjs",
+            "tests/card-printings.test.mjs",
+            "tests/card-art.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 13.293,
+          "log": "tmp/duema-target-10000/related-2143.log",
+          "passed": 252,
+          "logSha256": "151c22154c143aa6bb116bd97c65c569afcd6f3358935e599784e1c60e5b876c"
+        },
+        "check-2143": {
+          "name": "check-2143",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.563,
+          "log": "tmp/duema-target-10000/check-2143.log",
+          "passed": 0,
+          "logSha256": "c09d99f9515dffa31aad6c45ebcb2869f7dbb03238ec2e14639dcf18b68f95e6"
+        },
+        "audit-2143": {
+          "name": "audit-2143",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.976,
+          "log": "tmp/duema-target-10000/audit-2143.log",
+          "passed": 0,
+          "logSha256": "1a1b0b96de47100ee940ce9d8595fe08c77e1e55cabe8a2bb9087fef17366682"
+        },
+        "invariants-2143": {
+          "name": "invariants-2143",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2143"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.15,
+          "log": "tmp/duema-target-10000/invariants-2143.log",
+          "passed": 0,
+          "logSha256": "1cae0e6bf82cc8269be526dd354dabf66d8b4268eb6793eacc33a64a6330f4be"
+        }
+      },
+      "totalTestsPassed": 297,
+      "manifest": "tools/support-phase-2143.json",
+      "supported": 10610,
+      "pending": 1239,
+      "engineVersion": "0.602.667",
+      "held": [],
+      "nextCandidates": [
+        "dm02-044",
+        "dm16-006",
+        "dmr12-004",
+        "dm23-023",
+        "dmr09-025"
+      ],
+      "verificationScope": "All faces, both seats, Dynamo physical donor history/copies/reset, full hand-size draw-discard, extra-zone actual entry timing and battle bonus; encrypted restore and projection.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2143-final1",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2143-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.176,
+          "log": "tmp/duema-target-10000/focused-2143-final1.log",
+          "reason": "Added missing spell-face name/race metadata; fixtures now use a targetable psychic, a 6000-power opponent, native useTrigger action, and next-turn mandatory draw. No remaining failures."
+        },
+        {
+          "name": "focused-2143-final3",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2143-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.94,
+          "log": "tmp/duema-target-10000/focused-2143-final3.log",
+          "reason": "Added missing spell-face name/race metadata; fixtures now use a targetable psychic, a 6000-power opponent, native useTrigger action, and next-turn mandatory draw. No remaining failures."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2142,
-    "nextPhase": 2143,
+    "lastVerifiedPhase": 2143,
+    "nextPhase": 2144,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr15-028",
-      "dm19-003",
-      "dm23ex2-045"
+      "dm02-044",
+      "dm16-006",
+      "dmr12-004",
+      "dm23-023",
+      "dmr09-025"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -640560,12 +640756,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2142,
-      "baseline": "41f492da06d7dbe82d2c3aaf2bcd86593c2563d5",
-      "supportedNames": 10607,
-      "artifact": "tools/target10000-registration-checkpoint-2142.json",
-      "checkedAt": "2026-11-30T09:34:56.289Z",
-      "verifiedCodeCommit": "d5a7381eb7c4b51e346593dbabb141264d2d49b3"
+      "phase": 2143,
+      "baseline": "ac1b8439d30d6f950896384177291e14267c5c39",
+      "supportedNames": 10610,
+      "artifact": "tools/target10000-registration-checkpoint-2143.json",
+      "checkedAt": "2026-11-30T09:51:34.204Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -643684,8 +643879,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10607,
-      "remaining": 248,
+      "currentNames": 10610,
+      "remaining": 245,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -643693,16 +643888,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "d5a7381eb7c4b51e346593dbabb141264d2d49b3",
-      "lastVerifiedCommit": "d5a7381eb7c4b51e346593dbabb141264d2d49b3",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dmr15-028",
-        "dm19-003",
-        "dm23ex2-045"
+        "dm02-044",
+        "dm16-006",
+        "dmr12-004",
+        "dm23-023",
+        "dmr09-025"
       ],
-      "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Never count the Ken printing alias as a new name.",
-      "lastPhase": 2142,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2142.json"
+      "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "lastPhase": 2143,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2143.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -675991,8 +676188,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10607,
-      "remaining": 248,
+      "currentNames": 10610,
+      "remaining": 245,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -676000,16 +676197,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "d5a7381eb7c4b51e346593dbabb141264d2d49b3",
-      "lastVerifiedCommit": "d5a7381eb7c4b51e346593dbabb141264d2d49b3",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dmr15-028",
-        "dm19-003",
-        "dm23ex2-045"
+        "dm02-044",
+        "dm16-006",
+        "dmr12-004",
+        "dm23-023",
+        "dmr09-025"
       ],
-      "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Never count the Ken printing alias as a new name.",
-      "lastPhase": 2142,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2142.json"
+      "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "lastPhase": 2143,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2143.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -676087,7 +676286,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2142,
+      "phase": 2143,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -727964,10 +728163,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2142,
+    "phase": 2143,
     "threshold": 10855,
-    "supportedNames": 10607,
-    "pendingNames": 1242,
+    "supportedNames": 10610,
+    "pendingNames": 1239,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -727976,8 +728175,8 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2142.json",
-    "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Never count the Ken printing alias as a new name.",
+    "checkpoint": "tools/target10000-registration-checkpoint-2143.json",
+    "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
       "threshold": 10000,

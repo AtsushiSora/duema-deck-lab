@@ -396,10 +396,10 @@ export function createSixPhotoRules(api){
   const cards=t.origin==='deck'?[api.peekTop(s,t.p)].filter(Boolean):s.players[t.p].hand;
   return cards.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial&&card(y).g795Revenge&&!api.handAbilityIgnored(s,y));
  }
- function revengeDraws910(s,p,filter){return filter.g2090OpponentEntries!==undefined?(s.players[1-p].enteredThisTurn||0)>=filter.g2090OpponentEntries:filter.g1958DeckShield?s.g1958DeckShieldTurns?.[1-p]===s.turn:(s.players[1-p].drawsThisTurn||0)>=filter.opponentDraws;}
+ function revengeDraws910(s,p,filter){return filter.g2143ExtraEntry?s.g2143ExtraEntryTurns?.[1-p]===s.turn:filter.g2090OpponentEntries!==undefined?(s.players[1-p].enteredThisTurn||0)>=filter.g2090OpponentEntries:filter.g1958DeckShield?s.g1958DeckShieldTurns?.[1-p]===s.turn:(s.players[1-p].drawsThisTurn||0)>=filter.opponentDraws;}
  function revengeReady795(s,p,x,origin='hand'){
   const c=card(x),filter=c.g795Revenge;
-  const condition=filter.opponentDraws===undefined&&!filter.g1958DeckShield&&filter.g2090OpponentEntries===undefined?
+  const condition=filter.opponentDraws===undefined&&!filter.g1958DeckShield&&filter.g2090OpponentEntries===undefined&&!filter.g2143ExtraEntry?
    creatures(s,1-p).some(y=>!y.sealed&&matches(s,1-p,y,filter)):revengeDraws910(s,p,filter);
   return condition&&api.canCast(s,p,c,origin)&&api.canEnter(s,p,c,{origin,execution:true});
  }
@@ -3514,6 +3514,12 @@ export function createSixPhotoRules(api){
   ]);
   break;
  }
+ case'g34_DynamoBreak2143':{
+  const n=s.g2143DynamoTaps?.turn===s.turn?s.g2143DynamoTaps.players[t.p].length:0;
+  if(n)start(s,t,[{op:'UnblockedExtraBreak1076',amount:n}]);break;
+ }
+ case'g34_HandTune2143':
+  start(s,t,[{op:'PlayerDraw461',n:own.hand.length,discard:'drawn'}]);break;
  case'g34_UnblockedExtraBreak1076':
   if(s.attack?.stage==='unblocked482')s.attack.g1076ExtraBreaks=(s.attack.g1076ExtraBreaks||0)+t.amount;
   break;
@@ -5022,7 +5028,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_RevengeDeclare795':{
   const y=revengeCard795(s,t);
-  if(y&&(card(y).g795Revenge.opponentDraws===undefined&&!card(y).g795Revenge.g1958DeckShield&&card(y).g795Revenge.g2090OpponentEntries===undefined||revengeDraws910(s,t.p,card(y).g795Revenge)))
+  if(y&&(card(y).g795Revenge.opponentDraws===undefined&&!card(y).g795Revenge.g1958DeckShield&&card(y).g795Revenge.g2090OpponentEntries===undefined&&!card(y).g795Revenge.g2143ExtraEntry||revengeDraws910(s,t.p,card(y).g795Revenge)))
    choice(s,t,card(y).name+'のリベンジ・チャンスを宣言する？',
     [opt('宣言する',true,revengeReady795(s,t.p,y,t.origin)?25:-5,y.cardId),skip()]);
   break;
@@ -14107,12 +14113,12 @@ const grave=s.players[p].grave.flatMap(x=>{
    const filter=card(y).g795Revenge;
    if(!filter||api.handAbilityIgnored(s,y))return [];
    const declaration=revengeDeclare795(p,y);
-   if(filter.g1958DeckShield||filter.g2090OpponentEntries!==undefined)return p===active&&revengeDraws910(s,p,filter)?[declaration]:[];
+   if(filter.g1958DeckShield||filter.g2143ExtraEntry||filter.g2090OpponentEntries!==undefined)return p===active&&revengeDraws910(s,p,filter)?[declaration]:[];
    if(filter.opponentDraws===undefined)return [declaration];
    return p===active&&revengeDraws910(s,p,filter)?[declaration]:[];
   }));
   const top=api.peekTop(s,active),filter=top&&card(top).g795Revenge;
-  if((filter?.opponentDraws!==undefined||filter?.g1958DeckShield||filter?.g2090OpponentEntries!==undefined)&&revengeDraws910(s,active,filter))
+  if((filter?.opponentDraws!==undefined||filter?.g1958DeckShield||filter?.g2143ExtraEntry||filter?.g2090OpponentEntries!==undefined)&&revengeDraws910(s,active,filter))
    declarations.push(revengeDeclare795(active,top,'deck'));
   if(declarations.length)put(s,...declarations);
  },
@@ -14123,7 +14129,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   end.g910RevengeChecked=true;
   const p=1-s.active,ready=s.players[p].hand.flatMap(y=>{
    const filter=card(y).g795Revenge;
-   return (filter?.opponentDraws!==undefined||filter?.g1958DeckShield||filter?.g2090OpponentEntries!==undefined)&&revengeDraws910(s,p,filter)&&!api.handAbilityIgnored(s,y)?[revengeDeclare795(p,y)]:[];
+   return (filter?.opponentDraws!==undefined||filter?.g1958DeckShield||filter?.g2143ExtraEntry||filter?.g2090OpponentEntries!==undefined)&&revengeDraws910(s,p,filter)&&!api.handAbilityIgnored(s,y)?[revengeDeclare795(p,y)]:[];
   });
   const summons=s.g463Summons?.[s.active];
   if(summons?.turn===s.turn)for(const y of s.players[p].hand){

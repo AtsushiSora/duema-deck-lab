@@ -348135,22 +348135,123 @@
       ],
       "supportBatch": "phase-2142",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr15-028",
+      "name": "熱血龍 バトリベンジ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ガイアール・コマンド・ドラゴン",
+      "text": "リベンジ・チャンス-各ターンの終わりに、相手がそのターン、クリーチャーを１体、自身の超次元ゾーンからバトルゾーンに出していた場合、このクリーチャーをコストを支払わずに召喚してもよい。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを１体選んでもよい。そのクリーチャーとこのクリーチャーをバトルさせる。\nバトル中、このクリーチャーのパワーは+2000される。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-028",
+      "limit": 4,
+      "g795Revenge": {
+        "g2143ExtraEntry": true
+      },
+      "g38BattleBonus": 2000,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Fight240",
+          "self": true,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2143",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm19-003",
+      "name": "電脳鉄人センジュオー",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "グレートメカオー/ダイナモ",
+      "text": "ダイナモ(バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうした場合、そのターンの終わりまで、このクリーチャーのパワーと能力をバトルゾーンにある自分の他のダイナモ１体に加える)\nこのクリーチャーはブロックされない。\nこのクリーチャーが相手プレイヤーを攻撃してブロックされなかった時、このターンに「ダイナモ」能力を使うためにタップした自分のダイナモ１体につき１枚、シールドを余分にブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm19-003",
+      "limit": 4,
+      "g2135Dynamo": true,
+      "unblockable": true,
+      "g2138UnblockedAbilities": [
+        [
+          {
+            "op": "DynamoBreak2143"
+          }
+        ]
+      ],
+      "supportBatch": "phase-2143",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-045",
+      "name": "電脳鉄人センジュオー / センジュ・チューン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "グレートメカオー/ダイナモ",
+      "text": "ダイナモ\nこのクリーチャーはブロックされない。\nこのクリーチャーが相手プレイヤーを攻撃してブロックされなかった時、このターンに「ダイナモ」能力を使うためにタップした自分のダイナモ１体につき１つ、シールドを追加でブレイクする。\n【呪文面】\nS・トリガー S・トリガー\n自分の手札の数と同じ枚数のカードを引き、その後、こうして引いた枚数と同じ数、手札を捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-045",
+      "limit": 4,
+      "g2135Dynamo": true,
+      "unblockable": true,
+      "g2138UnblockedAbilities": [
+        [
+          {
+            "op": "DynamoBreak2143"
+          }
+        ]
+      ],
+      "spellFace": {
+        "type": "spell",
+        "cost": 4,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "HandTune2143"
+          }
+        ],
+        "name": "センジュ・チューン",
+        "race": ""
+      },
+      "supportBatch": "phase-2143",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2142,
-    "checkedAt": "2026-11-30T09:25:30.491Z",
-    "baseCount": 10604,
+    "phase": 2143,
+    "checkedAt": "2026-11-30T09:47:29.395Z",
+    "baseCount": 10607,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10607,
+    "totalCount": 10610,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46967/",
-      "https://dm.takaratomy.co.jp/rule/qa/42060/"
+      "https://dm.takaratomy.co.jp/rule/qa/43929/",
+      "https://dm.takaratomy.co.jp/rule/qa/41260/"
     ],
     "next": [
-      "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -382986,6 +383087,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45451/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36553/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2142,
+        "checkedAt": "2026-11-30T09:25:30.491Z",
+        "baseCount": 10604,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10607,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46967/",
+          "https://dm.takaratomy.co.jp/rule/qa/42060/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
