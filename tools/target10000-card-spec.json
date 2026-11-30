@@ -107293,5 +107293,261 @@
         }
       ]
     }
+  },
+  "dmr07-003": {
+    "phase": 2194,
+    "faces": [
+      {
+        "name": "真実の名 ゼッキョウ・サイキョウ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "ブロッカー\nこのクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚をすべてのプレイヤーに見せる。その中から好きな枚数のドラゴン・ゾンビとトライストーンを、自分の手札に加えてもよい。こうして加えたカード１枚につき、相手は自身のクリーチャーを１体選んで破壊する。その後、それ以外のカードを好きな順序で自分の山札の一番下に置く。\nスレイヤー\nW・ブレイカー",
+        "race": "ドラゴン・ゾンビ/アンノウン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "slayer": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1660PublicReveal": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "to": "hand",
+              "n": "all",
+              "optional": true,
+              "filter": {
+                "raceAny": [
+                  "ドラゴン・ゾンビ",
+                  "トライストーン"
+                ]
+              },
+              "g2194OpponentDestroy": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmd10-001": {
+    "phase": 2194,
+    "faces": [
+      {
+        "name": "神聖騎 オルタナティブ",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを１体選ぶ。バトルゾーンに自分の《策士のイザナイ ゾロスター》があれば、その選んだクリーチャーを破壊する。《策士のイザナイ ゾロスター》がなければ、そのターン、そのクリーチャーのパワーは-6000される。（パワー０以下のクリーチャーは破壊される）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "オラクリオン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1485BattleName": {
+              "name": "策士のイザナイ ゾロスター"
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave"
+            }
+          ],
+          "elseDefs": [
+            {
+              "op": "Target",
+              "power": -6000,
+              "g242PowerMinus": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24ex2-086": {
+    "phase": 2194,
+    "faces": [
+      {
+        "name": "吸収の炎 ボルメテウス・ドーン",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーは攻撃できない。\nこのクリーチャーが出た時、自分の山札の上から５枚を見る。そのうちの１枚を表向きにしてから手札に加え、残りを好きな順序で山札の下に置く。このようにして表向きにしたカードが多色なら、クリーチャーを１体選び、持ち主の手札に戻してもよい。",
+        "race": "ミリオン・フレイム",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 5,
+          "rest": "bottom",
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "reveal": true,
+              "g2194MultiBounceAfterOrder": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26bd1-034": {
+    "phase": 2194,
+    "faces": [
+      {
+        "name": "吸収の炎 ボルメテウス・ドーン",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーは攻撃できない。\nこのクリーチャーが出た時、自分の山札の上から５枚を見る。その中から１枚を表向きにして手札に加え、残りを好きな順序で山札の下に置く。こうして多色カードを表向きにしたら、クリーチャーを１体選び、持ち主の手札に戻してもよい。",
+        "race": "ミリオン・フレイム",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 5,
+          "rest": "bottom",
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "reveal": true,
+              "g2194MultiBounceAfterOrder": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm39-005": {
+    "phase": 2194,
+    "faces": [
+      {
+        "name": "ファイナル・ドッペル",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く\n進化-このクリーチャーと同じソウルをひとつでも持つ自分のクリーチャー１体の上に置く。\nこのクリーチャーが攻撃する時、このクリーチャーと同じソウルをひとつでも持つクリーチャーを２体、自分の手札から捨ててもよい。そうした場合、このクリーチャーをアンタップする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "ソウル・コマンド",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g558Souls": [
+        "H",
+        "M",
+        "E",
+        "K",
+        "W",
+        "B"
+      ],
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "any": [
+              {
+                "g853Soul": "H"
+              },
+              {
+                "g853Soul": "M"
+              },
+              {
+                "g853Soul": "E"
+              },
+              {
+                "g853Soul": "K"
+              },
+              {
+                "g853Soul": "W"
+              },
+              {
+                "g853Soul": "B"
+              }
+            ]
+          }
+        ]
+      },
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "DiscardFor248",
+          "n": 2,
+          "g488DiscardFilter": {
+            "creature": true,
+            "g2194Souls": [
+              "H",
+              "M",
+              "E",
+              "K",
+              "W",
+              "B"
+            ]
+          },
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      ]
+    }
   }
 }
