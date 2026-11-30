@@ -139,6 +139,7 @@ export function createSixPhotoRules(api){
   s.g537Delays=keep;
   return due;
  }
+ function chomo2201(s,p,x){return p>=0?creatures(s,p).filter(y=>y.uid!==x.uid&&!y.sealed&&!y.faceDown&&card(y).g2201Chomo&&!api.ignored(s,y)).length:0;}
  function shieldDeparture536(s,p){
   for(const x of creatures(s,p)){
    if(x.sealed)continue;
@@ -13020,7 +13021,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },c.g876BreakPerCount?countPower(s,x,c,false,{...c.g207CountPower,attackOnly:false,amount:1}):0),
  countBattleCivilizations,
  manaCivilizationCount,
- extraBreak412:(s,p,x)=>(p>=0&&x.godLinks?.length&&!api.ignored(s,x)?[x,...x.godLinks].reduce((n,part)=>n+(card(part.cardId).g1875LinkedExtra||0),0):0)+(p>=0&&card(x).g1866SpellExtraBreak&&!api.ignored(s,x)?s.players[p].spellsThisTurn||0:0)+(s.extLimits||[]).filter(l=>l.kind==='g412ExtraBreak'&&(l.g969FollowControl||l.player===p)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation)).reduce((n,l)=>n+l.amount,0),
+ extraBreak412:(s,p,x)=>2*chomo2201(s,p,x)+(p>=0&&x.godLinks?.length&&!api.ignored(s,x)?[x,...x.godLinks].reduce((n,part)=>n+(card(part.cardId).g1875LinkedExtra||0),0):0)+(p>=0&&card(x).g1866SpellExtraBreak&&!api.ignored(s,x)?s.players[p].spellsThisTurn||0:0)+(s.extLimits||[]).filter(l=>l.kind==='g412ExtraBreak'&&(l.g969FollowControl||l.player===p)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation)).reduce((n,l)=>n+l.amount,0),
  winBattle(s,x){
   const c=effective(x,s);
   return !!c.g34AlwaysWin||!!c.g587AttackWins&&attacking587(s,x)||!!c.g587UntappedWins&&!x.tapped||
@@ -14726,7 +14727,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    (!endCard.g1075AttackEndRequiresBreak||a.g1075BrokeShield))
    queue(s,a.player,x,endCard.g474AttackEnd);
   for(const {source,grants}of endCard.g404Inherited||[])
-   if(grants.g474AttackEnd)queue(s,a.player,x,grants.g474AttackEnd,source);
+   if(grants.g474AttackEnd&&(!grants.g1020FirstOwnAttack||a.g543First))queue(s,a.player,x,grants.g474AttackEnd,source);
   if(endCard.g34Role==='revvo'&&x.entered===s.turn&&s.players[a.player].shields.length<=2)queue(s,a.player,x,[E('Lock',{limit:{kind:'g34NoLose',player:a.player,expires:'start',who:a.player}})]);if(!colors(effective(x,s)).includes('闇')&&(active(s,0,'baromreizu').length||active(s,1,'baromreizu').length)){for(const p of[0,1])for(const watcher of active(s,p,'baromreizu'))queue(s,p,watcher,[E('ExactMove',{owner:a.player,to:'grave',target:x.uid,targetIncarnation:x.incarnation||0})]);}},
  expire(s,when,p){if(when==='start')for(const own of s.players)for(const x of own.battle)if(x.g1357Copies){x.g1357Copies=x.g1357Copies.filter(c=>c.expiresStart!==p);if(!x.g1357Copies.length)delete x.g1357Copies;}if(when==='start')for(const own of s.players)for(const x of [...own.mana,...own.battle])if(x.tapLocks)x.tapLocks=x.tapLocks.filter(l=>typeof l!=='object'||l.who!==p||s.players[p].turns<l.afterTurns);if(when==='end'){s.g34Discounts=(s.g34Discounts||[]).filter(x=>x.turn!==s.turn);s.g484BreakEnds=(s.g484BreakEnds||[]).filter(x=>x.turn!==s.turn);}},
  inherit(s,base,x){if(used(s,'g191Tapped',base))mark(s,'g191Tapped',x);if(base.g34Grants)(x.g34Grants??=[]).push(...structuredClone(base.g34Grants));if(base.g34Delayed)x.g34Delayed=structuredClone(base.g34Delayed);},
@@ -15080,7 +15081,7 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
    !y.sealed&&!y.faceDown&&!api.allLayers(y).some(z=>z.uid===x.uid&&(z.incarnation||0)===(x.incarnation||0)))).length>0;
   return true;
  }
- return{...combined,fifteen,attackCostAvailable2129,turboReady756, hyperEntry781(s,p,x,source){
+ return{...combined,fifteen,chomo2201,attackCostAvailable2129,turboReady756, hyperEntry781(s,p,x,source){
   releaseHyper781(s,p,x);
   applyGrant(s,{p,source,spell:true,g521UntilStart:true,grant:{blocker:true}},x);
  }, deploymentGrant791(s,p,x,grant,source,fight){

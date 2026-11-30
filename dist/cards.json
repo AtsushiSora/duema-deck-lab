@@ -356645,18 +356645,190 @@
       ],
       "supportBatch": "phase-2200",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm33-004",
+      "name": "超竜ラセツ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "アーマード・ドラゴン/オリジン",
+      "text": "進化-自分のアーマード・ドラゴンまたはオリジン１体の上に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nブレイク・ボーナス(このクリーチャーの攻撃が終わった時、このクリーチャーがまだバトルゾーンにあれば、その攻撃中にブレイクしたシールド１枚につき、次の能力を１回使ってもよい) 相手のパワー7000以下のクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm33-004",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "アーマード・ドラゴン"
+          },
+          {
+            "race": "オリジン"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g1271BreakBonus": {
+        "op": "Target",
+        "to": "grave",
+        "filter": {
+          "creature": true,
+          "maxPower": 7000
+        }
+      },
+      "supportBatch": "phase-2201",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr23-022",
+      "name": "ダママ団の聖護Go！",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nS・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。 ▼自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに置く。 ▼次の自分のターンのはじめまで、相手のクリーチャーが攻撃する時、可能であればクリーチャーを攻撃する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-022",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "シールドを追加",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "label": "次の自分のターンまで可能ならクリーチャーを攻撃",
+              "defs": [
+                {
+                  "op": "Lock",
+                  "limit": {
+                    "kind": "g2201CreatureTarget"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2201",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-S04",
+      "name": "魔誕の悪魔デスモナーク",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "デーモン・コマンド/フュージョナー",
+      "text": "このクリーチャーが出た時、自分の山札の上から４枚を見る。その中からNEOクリーチャーまたは進化クリーチャーを１体表向きにし、手札に加えてもよい。残りを好きな順序で山札の下に置く。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n各ターン、このクリーチャーの最初の攻撃の終わりに、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-S04",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "any": [
+                  {
+                    "g556Neo": true
+                  },
+                  {
+                    "evolution": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "g404Soul": {
+        "g474AttackEnd": [
+          {
+            "op": "Untap",
+            "g191First": true
+          }
+        ],
+        "g1020FirstOwnAttack": true
+      },
+      "supportBatch": "phase-2201",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy16-032",
+      "name": "チョモランマッチョ",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 18000,
+      "race": "ジョーカーズ",
+      "text": "NEO進化：自分のジョーカーズ・クリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nQ・ブレイカー（このクリーチャーはシールドを４つブレイクする）\n自分は呪文を唱えられない。\n自分の他のクリーチャーは、パワーを+10000され、シールドをさらに２つブレイクし、可能であれば毎ターン、クリーチャーを攻撃する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy16-032",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "race": "ジョーカーズ"
+          }
+        ]
+      },
+      "breaker": 4,
+      "g2201NoSpells": true,
+      "g205Aura": {
+        "power": 10000,
+        "other": true,
+        "filter": {
+          "creature": true
+        }
+      },
+      "g2201Chomo": true,
+      "supportBatch": "phase-2201",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2200,
-    "checkedAt": "2026-11-30T17:32:22.186Z",
-    "baseCount": 10800,
+    "phase": 2201,
+    "checkedAt": "2026-11-30T17:38:08.824Z",
+    "baseCount": 10804,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10804,
+    "totalCount": 10808,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36789/"
+      "https://dm.takaratomy.co.jp/rule/qa/47375/",
+      "https://dm.takaratomy.co.jp/rule/qa/31563/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -392406,6 +392578,21 @@
         "totalCount": 10800,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2200,
+        "checkedAt": "2026-11-30T17:32:22.186Z",
+        "baseCount": 10800,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10804,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36789/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -111144,5 +111144,448 @@
         }
       ]
     }
+  },
+  "dm33-004": {
+    "phase": 2201,
+    "faces": [
+      {
+        "name": "超竜ラセツ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "進化-自分のアーマード・ドラゴンまたはオリジン１体の上に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nブレイク・ボーナス(このクリーチャーの攻撃が終わった時、このクリーチャーがまだバトルゾーンにあれば、その攻撃中にブレイクしたシールド１枚につき、次の能力を１回使ってもよい) 相手のパワー7000以下のクリーチャーを１体破壊する。",
+        "race": "アーマード・ドラゴン/オリジン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "race": "アーマード・ドラゴン"
+          },
+          {
+            "race": "オリジン"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g1271BreakBonus": {
+        "op": "Target",
+        "to": "grave",
+        "filter": {
+          "creature": true,
+          "maxPower": 7000
+        }
+      }
+    }
+  },
+  "dmr23-022": {
+    "phase": 2201,
+    "faces": [
+      {
+        "name": "ダママ団の聖護Go！",
+        "typeText": "呪文",
+        "civilizationText": "光/自然",
+        "civilizations": [
+          "光",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nS・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。 ▼自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに置く。 ▼次の自分のターンのはじめまで、相手のクリーチャーが攻撃する時、可能であればクリーチャーを攻撃する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "シールドを追加",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "label": "次の自分のターンまで可能ならクリーチャーを攻撃",
+              "defs": [
+                {
+                  "op": "Lock",
+                  "limit": {
+                    "kind": "g2201CreatureTarget"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25rp1-S04": {
+    "phase": 2201,
+    "faces": [
+      {
+        "name": "魔誕の悪魔デスモナーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から４枚を見る。その中からNEOクリーチャーまたは進化クリーチャーを１体表向きにし、手札に加えてもよい。残りを好きな順序で山札の下に置く。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n各ターン、このクリーチャーの最初の攻撃の終わりに、このクリーチャーをアンタップする。",
+        "race": "デーモン・コマンド/フュージョナー",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "any": [
+                  {
+                    "g556Neo": true
+                  },
+                  {
+                    "evolution": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "g404Soul": {
+        "g474AttackEnd": [
+          {
+            "op": "Untap",
+            "g191First": true
+          }
+        ],
+        "g1020FirstOwnAttack": true
+      }
+    }
+  },
+  "dm25ex3-rp1Sec05": {
+    "phase": 2201,
+    "faces": [
+      {
+        "name": "魔誕の悪魔デスモナーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から４枚を見る。その中からNEOクリーチャーまたは進化クリーチャーを１体表向きにし、手札に加えてもよい。残りを好きな順序で山札の下に置く。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n各ターン、このクリーチャーの最初の攻撃の終わりに、このクリーチャーをアンタップする。",
+        "race": "デーモン・コマンド/フュージョナー",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "any": [
+                  {
+                    "g556Neo": true
+                  },
+                  {
+                    "evolution": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "g404Soul": {
+        "g474AttackEnd": [
+          {
+            "op": "Untap",
+            "g191First": true
+          }
+        ],
+        "g1020FirstOwnAttack": true
+      }
+    }
+  },
+  "dm25rp1-Sec05": {
+    "phase": 2201,
+    "faces": [
+      {
+        "name": "魔誕の悪魔デスモナーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から４枚を見る。その中からNEOクリーチャーまたは進化クリーチャーを１体表向きにし、手札に加えてもよい。残りを好きな順序で山札の下に置く。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n各ターン、このクリーチャーの最初の攻撃の終わりに、このクリーチャーをアンタップする。",
+        "race": "デーモン・コマンド/フュージョナー",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "any": [
+                  {
+                    "g556Neo": true
+                  },
+                  {
+                    "evolution": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "g404Soul": {
+        "g474AttackEnd": [
+          {
+            "op": "Untap",
+            "g191First": true
+          }
+        ],
+        "g1020FirstOwnAttack": true
+      }
+    }
+  },
+  "dm25ex3-rp1S04": {
+    "phase": 2201,
+    "faces": [
+      {
+        "name": "魔誕の悪魔デスモナーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から４枚を見る。その中からNEOクリーチャーまたは進化クリーチャーを１体表向きにし、手札に加えてもよい。残りを好きな順序で山札の下に置く。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n各ターン、このクリーチャーの最初の攻撃の終わりに、このクリーチャーをアンタップする。",
+        "race": "デーモン・コマンド/フュージョナー",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "any": [
+                  {
+                    "g556Neo": true
+                  },
+                  {
+                    "evolution": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "g404Soul": {
+        "g474AttackEnd": [
+          {
+            "op": "Untap",
+            "g191First": true
+          }
+        ],
+        "g1020FirstOwnAttack": true
+      }
+    }
+  },
+  "dm26ex2-009": {
+    "phase": 2201,
+    "faces": [
+      {
+        "name": "魔誕の悪魔デスモナーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から４枚を見る。その中からNEOクリーチャーまたは進化クリーチャーを１体表向きにし、手札に加えてもよい。残りを好きな順序で山札の下に置く。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n各ターン、このクリーチャーの最初の攻撃の終わりに、このクリーチャーをアンタップする。",
+        "race": "デーモン・コマンド/フュージョナー",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "any": [
+                  {
+                    "g556Neo": true
+                  },
+                  {
+                    "evolution": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "g404Soul": {
+        "g474AttackEnd": [
+          {
+            "op": "Untap",
+            "g191First": true
+          }
+        ],
+        "g1020FirstOwnAttack": true
+      }
+    }
+  },
+  "promoy16-032": {
+    "phase": 2201,
+    "faces": [
+      {
+        "name": "チョモランマッチョ",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "NEO進化：自分のジョーカーズ・クリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nQ・ブレイカー（このクリーチャーはシールドを４つブレイクする）\n自分は呪文を唱えられない。\n自分の他のクリーチャーは、パワーを+10000され、シールドをさらに２つブレイクし、可能であれば毎ターン、クリーチャーを攻撃する。",
+        "race": "ジョーカーズ",
+        "powerText": "18000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "race": "ジョーカーズ"
+          }
+        ]
+      },
+      "breaker": 4,
+      "g2201NoSpells": true,
+      "g205Aura": {
+        "power": 10000,
+        "other": true,
+        "filter": {
+          "creature": true
+        }
+      },
+      "g2201Chomo": true
+    }
+  },
+  "dmrp02-001": {
+    "phase": 2201,
+    "faces": [
+      {
+        "name": "チョモランマッチョ",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "NEO進化：自分のジョーカーズ・クリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nQ・ブレイカー（このクリーチャーはシールドを４つブレイクする）\n自分は呪文を唱えられない。\n自分の他のクリーチャーは、パワーを+10000され、シールドをさらに２つブレイクし、可能であれば毎ターン、クリーチャーを攻撃する。",
+        "race": "ジョーカーズ",
+        "powerText": "18000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "race": "ジョーカーズ"
+          }
+        ]
+      },
+      "breaker": 4,
+      "g2201NoSpells": true,
+      "g205Aura": {
+        "power": 10000,
+        "other": true,
+        "filter": {
+          "creature": true
+        }
+      },
+      "g2201Chomo": true
+    }
   }
 }
