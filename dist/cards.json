@@ -354276,19 +354276,113 @@
       "g2187Giri": true,
       "supportBatch": "phase-2187",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-025",
+      "name": "深き知識の神殿 ブルー・ツナミ",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "（G城は実行したら、表向きでシールド化される。このカードが表向きで自分のシールドゾーンを離れる時、かわりに墓地に置く）\n自分のターンに自分がカードを引いた時、相手は自身の手札を１枚選び、捨てる。\n各ターン、はじめて自分のクリーチャーが攻撃する時、カードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-025",
+      "limit": 4,
+      "gCastle": true,
+      "g2188BlueTsunami": true,
+      "supportBatch": "phase-2188",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-046",
+      "name": "幽忍 ハンゾウ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "aura",
+      "cost": 3,
+      "power": 0,
+      "race": "マフィ・ギャング/デリートロン",
+      "text": "自分のターンのはじめに、[dd02]支払って、手札にあるこのカードを捨ててもよい。そうしたら、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。（パワー０以下のクリーチャーは破壊される）\nこれをクリーチャーに付けた時、自分の山札の上から３枚を墓地に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-046",
+      "limit": 4,
+      "g1948HandStart": {
+        "colors": [
+          "闇"
+        ],
+        "defs": [
+          {
+            "op": "Target",
+            "power": -4000,
+            "g242PowerMinus": true
+          }
+        ]
+      },
+      "g1421AuraAttach": [
+        {
+          "op": "Mill",
+          "n": 3,
+          "optional": true
+        }
+      ],
+      "auraPower": 0,
+      "supportBatch": "phase-2188",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04s-016",
+      "name": "珠を放つ者 シャケックラ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ムートピア",
+      "text": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nクリーチャーを自分の手札から捨てた時、NEOクリーチャー１体の下に置いてもよい。\nキズナ（このクリーチャーがバトルゾーンに出た時、自分のクリーチャー１体のP能力を使う）Pカードを３枚引く。その後、自分の手札を２枚捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-016",
+      "limit": 4,
+      "breaker": 2,
+      "g2188ShakeDiscard": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Kizuna1540"
+        }
+      ],
+      "g1540P": [
+        {
+          "op": "Draw",
+          "n": 3
+        },
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 2
+        }
+      ],
+      "supportBatch": "phase-2188",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2187,
-    "checkedAt": "2026-11-30T15:52:17.109Z",
-    "baseCount": 10752,
+    "phase": 2188,
+    "checkedAt": "2026-11-30T15:59:43.086Z",
+    "baseCount": 10755,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10755,
+    "totalCount": 10758,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42990/",
-      "https://dm.takaratomy.co.jp/rule/qa/38562/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -389837,6 +389931,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36524/",
           "https://dm.takaratomy.co.jp/rule/qa/42643/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2187,
+        "checkedAt": "2026-11-30T15:52:17.109Z",
+        "baseCount": 10752,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10755,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42990/",
+          "https://dm.takaratomy.co.jp/rule/qa/38562/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

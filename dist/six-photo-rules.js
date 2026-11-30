@@ -3009,6 +3009,13 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_ShakeDiscard2188':{
+  const y=own.grave.find(x=>x.uid===t.discardedUid&&(x.zoneSerial||0)===t.discardedSerial);
+  if(!y||!api.canMoveZone(s,t.p,'grave'))break;
+  const targets=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).neoEvolution);
+  if(targets.length)choice(s,t,'捨てたクリーチャーを下に置く自分のNEOクリーチャーを選ぶ',[...targetOptions(s,t.p,targets),skip()]);
+  break;
+ }
  case'g34_GiriSchedule2187':start(s,t,[{op:'Schedule537',when:'turnEnd',who:s.active,defs:[{op:'GraveSummonWatch766',serial:t.serial}]}]);break;
  case'g34_Matsutake2186':{
   for(const top of own.battle)if(!top.sealed&&!top.faceDown)for(const x of api.allLayers(top))for(const color of civilizations805)
@@ -4560,11 +4567,11 @@ export function createSixPhotoRules(api){
    start(s,t,[{op:'OpponentSelect',n:1,to:'grave',filter:{untapped:true}}]);
   break;
  case'g34_NoguzoStart1948':{
-  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial),payment={cost:2,civilizations:['水'],fixedPayment:true};
-  if(x&&api.canPay(s,t.p,payment))choice(s,t,'水2マナを支払い、このカードを捨ててバウンスする？',[opt('支払って捨てる',true,15,x.cardId),skip()]);
+  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial),payment={cost:2,civilizations:card(t.source).g1948HandStart?.colors||['水'],fixedPayment:true};
+  if(x&&api.canPay(s,t.p,payment))choice(s,t,payment.civilizations.join('/')+'2マナを支払い、このカードを捨てて能力を使う？',[opt('支払って捨てる',true,15,x.cardId),skip()]);
   break;
  }
- case'g34_NoguzoAfter1948':if(t.discarded)start(s,t,[{op:'Target',to:'hand',toOwnerHand:true,filter:{creature:true,max:3}}]);break;
+ case'g34_NoguzoAfter1948':if(t.discarded)start(s,t,card(t.source).g1948HandStart?.defs||[{op:'Target',to:'hand',toOwnerHand:true,filter:{creature:true,max:3}}]);break;
  case'g34_PlanTop1948':{
   const ids=api.deckLocked(s,t.p)?[]:look(s,{...t,n:1,public:true}),top=own.deck.find(x=>ids.includes(x.uid))||own.deck.find(x=>!reserved(own).has(x.uid));
   if(!top){api.deckCheck(s,t.p);break;}
@@ -11124,7 +11131,7 @@ export function createSixPhotoRules(api){
   for(const r of t.refs){const y=s.players[r.owner].grave.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial&&(y.incarnation||0)===r.incarnation);if(y)zoneMove(s,r.owner,'grave',y.uid,'hand',t);}
  }break;
  case'g34_NoguzoStart1948':if(v){
-  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial),payment={cost:2,civilizations:['水'],fixedPayment:true};
+  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial),payment={cost:2,civilizations:card(t.source).g1948HandStart?.colors||['水'],fixedPayment:true};
   if(x&&api.canPay(s,t.p,payment)){api.pay(s,t.p,payment);api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_NoguzoAfter1948'});}
  }break;
  case'g34_PlanPut1948':if(v)put(s,task('g34_Put',t.p,t.source,{origin:'hand',owner:t.p,target:v.uid}),task('g34_PlanAfter1948',t.p,t.source,{target:v.uid,priorIncarnation:v.incarnation}));else start(s,t,[{op:'ShieldGrave',optional:false}]);break;
@@ -11435,6 +11442,11 @@ export function createSixPhotoRules(api){
  }
  case'g34_RekkoShield2035':{const x=rekkoSource2035(s,t);if(v!==null&&x&&rekkoShields2035(s,t.p,x,t.origin).some(root=>root.uid===v)){put(s,{...t,op:'g34_RekkoPay2035'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;}
  case'g34_PuupanShield2031':if(puupanShields2031(s,t.p).some(root=>root.uid===v)){put(s,{...t,op:'g34_PuupanPay2031'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;
+ case'g34_ShakeDiscard2188':{
+  const y=own.grave.find(x=>x.uid===t.discardedUid&&(x.zoneSerial||0)===t.discardedSerial),host=v&&own.battle.find(x=>x.uid===(v.uid??v)&&!x.sealed&&!x.faceDown&&effective(x,s).neoEvolution);
+  if(y&&host&&api.canMoveZone(s,t.p,'grave')){remove(own.grave,y.uid);clear(y,'under');(host.under??=[]).push(y);}
+  break;
+ }
  case'g34_DeadDisaster2186':deadDisaster2186(s,t,cardMoveRows579(s,{...t,owner:1-t.p}).get(v));break;
  case'g34_CottonName2029':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[t.g2185Queen?{op:'RevealTop514',n:1,public:true,g1660PublicReveal:true,filter:{g201ExactName:v},to:'hand',elseTo:'mana'}:{op:'CottonReveal2029',g2029Name:v}]);break;
  case'g34_Lagoon2028':start(s,t,[{op:'LagoonMove2028',g2028Player:v}]);break;
@@ -12771,6 +12783,9 @@ const grave=s.players[p].grave.flatMap(x=>{
  untapDiscount472:(s,p,c)=>c.type==='creature'&&!c.crossing&&s.g472Untapped?.turn===s.turn?(c.g472UntapReduction||0)*s.g472Untapped.groups.length:0,
  discarded472(s,p,discarded){
   // This hook runs only for physical hand cards actually discarded after replacements.
+  if(discarded&&s.players[p].grave.includes(discarded)&&faces(card(discarded)).some(c=>c.type==='creature'))
+   for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2188ShakeDiscard)
+    queue(s,p,source,[{op:'ShakeDiscard2188',discardedUid:discarded.uid,discardedSerial:discarded.zoneSerial||0}]);
   if(discarded){const costs=discardCosts655(s,p,discarded,true);
    if(costs.length)for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2091DiscardBounce)
     queue(s,p,source,[{op:'Kiribai2091',costs}]);
@@ -13766,6 +13781,10 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   if(creature&&!y.sealed)for(const x of creatures(s,p)){const watch=effective(x,s).g468EntryWatch;if(!x.sealed&&watch&&(!watch.g565Other||x.uid!==y.uid)&&(!(x.uid===y.uid)||!options.selfMuted&&!api.selfStopped(s,p))&&matches(s,p,y,watch.filter))send(s,p,x,'Entry468',{mode:watch.mode,subject:{uid:y.uid,incarnation:y.incarnation||0}});}if(!y.sealed)for(const x of s.players[p].battle)if(api.isCreature(s,x)||card(x).g251EntryDraw?.g1202Field)queueEntryWatch251(s,p,x,y,options);if(!y.sealed)for(const x of creatures(s,p)){const watch=effective(x,s).g250EntryDraw,self=x.uid===y.uid;if(!x.sealed&&watch&&(self?watch.self&&!options.selfMuted&&!api.selfStopped(s,p):matches(s,p,y,watch.filter)))queue(s,p,x,watch.defs);}if(s.active===p&&!y.sealed)for(const x of creatures(s,p)){const watch=effective(x,s).g249OtherEntry;if(!x.sealed&&x.uid!==y.uid&&watch&&matches(s,p,y,watch.filter))queue(s,p,x,watch.defs);}if(creature){const stopped=options.selfMuted||api.selfStopped(s,p);for(const x of active(s,p,'cabbage'))if(!(stopped&&x.uid===y.uid))queue(s,p,x,[select('mana',null,1,{creature:true,color:'自然',minPower:12000,exactCost:cost(c)-1},{deploy:true,optional:true})]);if(ninja(effective(y,s)))for(const x of active(s,p,'mukujimmed'))if(!(stopped&&x.uid===y.uid))queue(s,p,x,[E('Draw',{n:1,optional:true})]);if(angel(effective(y,s)))for(const x of active(s,p,'everries'))if(!(stopped&&x.uid===y.uid))queue(s,p,x,[E('Draw',{n:1,optional:true})]);for(const x of active(s,1-p,'nameko'))if(!options.paidMana)queue(s,1-p,x,[C('nameko',{target:y.uid,targetIncarnation:y.incarnation||0})]);if(options.execution===false)for(const x of active(s,1-p,'oogumo'))queue(s,1-p,x,[E('ExactMove',{to:'grave',target:y.uid,targetIncarnation:y.incarnation||0})]);}if(options.origin!=='hand')for(const x of s.players[1-p].battle.filter(x=>!api.ignored(s,x)))for(const layer of api.layers(x))if(card(layer).g34SoulDock)queue(s,1-p,x,[E('ExactMove',{to:'grave',target:y.uid,targetIncarnation:y.incarnation||0})]);},
  attack(s,p,x){
+  if(!api.shieldAbilitiesMuted(s,p)&&(s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.some(e=>e.p===p)))
+   for(const source of s.players[p].shields.flatMap(api.shieldCards))if(source.faceUp&&card(source).g2188BlueTsunami)
+    queue(s,p,source,[{op:'Draw',n:1,optional:true}]);
+
   if(!api.selfStopped(s,p)&&!api.ignored(s,x)&&abyssCondition2034(s,p,x)){const c=effective(x,s),count=Number(!!c.g2034Abyssbel)+(c.g404Inherited||[]).filter(r=>r.grants.g2034Abyssbel).length;for(let i=0;i<count;i++)send(s,p,{...x,cardId:'dm25rp4-018',g1357Copies:undefined},'AbyssSend2034',{g2034Name:exactName(creatureFaceName(c)),g1772CarrierCost:cost(c)});}
   if(s.attackLifecycle&&x.g34Grants?.some(g=>g.turn===s.turn&&g.g1225DestroyAfterAttack))
    s.attackLifecycle.g1225AttackDeaths=x.g34Grants.filter(g=>g.turn===s.turn&&g.g1225DestroyAfterAttack)
@@ -14165,6 +14184,9 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  drawn676(s,p,n,before,turnDraw){
   if(!n)return;
+  if(s.active===p&&!api.shieldAbilitiesMuted(s,p))for(const source of s.players[p].shields.flatMap(api.shieldCards))
+   if(source.faceUp&&card(source).g2188BlueTsunami)for(let i=0;i<n;i++)queue(s,p,source,[{op:'Discard',n:1}]);
+
   if(before===0&&s.active===p)for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2029FirstDraw)queue(s,p,source,[{op:'CottonName2029'}]);
   if(before===0&&s.active===p)for(const owner of [p,1-p])for(const source of s.players[owner].battle){
    const c=effective(source,s);

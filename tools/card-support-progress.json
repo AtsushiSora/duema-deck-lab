@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10755,
-  "pendingNames": 1094,
-  "phase": 2187,
+  "supportedNames": 10758,
+  "pendingNames": 1091,
+  "phase": 2188,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 547,
+    "クリーチャー": 546,
     "デュエルメイト呪文": 8,
     "呪文": 112,
     "S-MAX進化クリーチャー": 5,
@@ -171,7 +171,7 @@
     "進化クリーチャー(進化GV)": 4,
     "タマシード/クリーチャー": 2,
     "サイキック・クリーチャー": 82,
-    "オレガ・オーラ": 9,
+    "オレガ・オーラ": 8,
     "進化クロスギア": 1,
     "ドラグハート・タマシード": 1,
     "タマシード": 14,
@@ -186,7 +186,7 @@
     "NEO GRクリーチャー": 1,
     "進化クリーチャー(墓地進化V)": 1,
     "進化クリーチャー(デッキ進化)": 2,
-    "G城": 9,
+    "G城": 8,
     "禁断の鼓動": 2,
     "幸せのフィールド": 1,
     "エグザイル・クリーチャー": 16,
@@ -216,8 +216,8 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 754,
-    "複数面・特殊カードタイプまたは情報不足": 277,
+    "未対応の能力文": 753,
+    "複数面・特殊カードタイプまたは情報不足": 276,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
     "複雑な進化条件": 4,
@@ -230,7 +230,7 @@
     "未対応のスペース・チャージ効果": 2,
     "既存名の別表記": 2,
     "未対応のアバレチェーン": 3,
-    "未対応のG城能力": 9,
+    "未対応のG城能力": 8,
     "未対応のG・ゼロ条件": 3,
     "未対応の被攻撃・被選択能力": 1,
     "独立した誘発能力の順序対応が必要": 2,
@@ -648878,12 +648878,227 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "ac8673cc01f61503856ff894f4cadf6a8f317a5f"
+    },
+    {
+      "phase": 2188,
+      "checkedAt": "2026-11-30T16:06:50.605Z",
+      "baseline": "ac8673cc01f61503856ff894f4cadf6a8f317a5f",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10755,
+      "currentNames": 10758,
+      "remainingNames": 97,
+      "added": [
+        {
+          "id": "dm26rp1-025",
+          "name": "深き知識の神殿 ブルー・ツナミ"
+        },
+        {
+          "id": "dm26ex4-046",
+          "name": "幽忍 ハンゾウ"
+        },
+        {
+          "id": "dmrp04s-016",
+          "name": "珠を放つ者 シャケックラ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2188,
+        "baseline": "ac8673cc01f61503856ff894f4cadf6a8f317a5f",
+        "originalDefinitionsUnchanged": 10755,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10758,
+        "uniqueIds": 10758,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10755,
+        "existingImageReferenceRowsUnchanged": 14027,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2188": {
+          "name": "official-2188",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2188.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.379,
+          "log": "tmp/duema-target-10000/official-2188.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2188-all": {
+          "name": "focused-2188-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2188-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.504,
+          "log": "tmp/duema-target-10000/focused-2188-all.log",
+          "passed": 35,
+          "logSha256": "77f4f22bd6c05996b70ff03e07964bb8e3ce007e6092e29515502a02c77aa20b"
+        },
+        "related-2188": {
+          "name": "related-2188",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard1948-effects.test.mjs",
+            "tests/standard1421-effects.test.mjs",
+            "tests/standard1540-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.512,
+          "log": "tmp/duema-target-10000/related-2188.log",
+          "passed": 97,
+          "logSha256": "88fba455632b8b0769c76297eea93038e76d492d0a64df8e56921b2aa10e4c2e"
+        },
+        "related-2188-shields": {
+          "name": "related-2188-shields",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(Dogi final revolution|breaking face-up Mai|S revolution exchanges|S revolution completes)",
+            "tests/shield-photo.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.629,
+          "log": "tmp/duema-target-10000/related-2188-shields.log",
+          "passed": 4,
+          "logSha256": "a4c3e5ded8facd6981a1b840185c9448b11234b3e617b8d9514a9eef88f3c986"
+        },
+        "check-2188": {
+          "name": "check-2188",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.825,
+          "log": "tmp/duema-target-10000/check-2188.log",
+          "passed": 0,
+          "logSha256": "d409d9a5d1d969312f170aeb65ec50bdc3935a1d75d3dc938530218429a03e2a"
+        },
+        "audit-2188": {
+          "name": "audit-2188",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.035,
+          "log": "tmp/duema-target-10000/audit-2188.log",
+          "passed": 0,
+          "logSha256": "6fcf656f02bc40e329e2b6135f5ccf943361d09db3a5d5efa17df5eb88903908"
+        },
+        "invariants-2188": {
+          "name": "invariants-2188",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2188"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.391,
+          "log": "tmp/duema-target-10000/invariants-2188.log",
+          "passed": 0,
+          "logSha256": "4fa533dc34082032979a9f9d2274704896dafa19e592e6813f58289d66c80081"
+        }
+      },
+      "totalTestsPassed": 136,
+      "manifest": "tools/support-phase-2188.json",
+      "supported": 10758,
+      "pending": 1091,
+      "engineVersion": "0.602.712",
+      "held": [
+        {
+          "id": "dm26rp1-031",
+          "reason": "Official full text/image URL/QA48502 researched; death-to-shield-under must follow the same physical Twin through native MegaLastBurst cast and finish before optional attachment. Do not count simple enemy-turn aura alone."
+        }
+      ],
+      "nextCandidates": [
+        "dmr12-004",
+        "dm13-035",
+        "dmrp21-013"
+      ],
+      "verificationScope": "Blue Tsunami native4 GCastle face-up shield, its own face-up shield leave replacement, own-turn each actual draw opponent chooses discard incl turn-start draw; first own creature attack each turn optional draw incl decline/late source/different attacker. Hanzo native3 aura +0000, attachment optional exactly3 mill, own-start ONLY hand cost2 Dark and actual discard before -4000 current-turn target. Shared Noguzo start payment remains Water default. Shake native6W2 full Kizuna any live own P including itself then mandatory3draw/2ownDiscard, each actual discarded creature optional own NEO attach from exact grave visit, no source/scanned false positives. AES and native source/zone locks.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2188-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2188-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.611,
+          "log": "tmp/duema-target-10000/focused-2188-all-previous-1796054632346241000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2188-all.log",
+          "reason": "Explicit native types added for official GCastle BlueTsunami (castle) and Hanzo (aura with +0000), rather than parser default creature. Corrected numeric optional-draw selections and effect-order stage in fixtures; new Shake choice handler now follows the native UID-string target value, not a creature-target object. Actual Apul grave-lock fixture uses dmrp22-042. Final 35 focused cases pass."
+        },
+        {
+          "name": "focused-2188-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2188-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.606,
+          "log": "tmp/duema-target-10000/focused-2188-all-previous-1796054669976184000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2188-all.log",
+          "reason": "Explicit native types added for official GCastle BlueTsunami (castle) and Hanzo (aura with +0000), rather than parser default creature. Corrected numeric optional-draw selections and effect-order stage in fixtures; new Shake choice handler now follows the native UID-string target value, not a creature-target object. Actual Apul grave-lock fixture uses dmrp22-042. Final 35 focused cases pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2187,
-    "nextPhase": 2188,
+    "lastVerifiedPhase": 2188,
+    "nextPhase": 2189,
     "workInProgress": null,
     "nextCandidates": [
       "dmr12-004",
@@ -649801,11 +650016,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2187,
-      "baseline": "a73fda804dcd7c44d3cb2d3aadc1165ba582ee7a",
-      "supportedNames": 10755,
-      "artifact": "tools/target10000-registration-checkpoint-2187.json",
-      "checkedAt": "2026-11-30T15:57:11.816Z"
+      "phase": 2188,
+      "baseline": "ac8673cc01f61503856ff894f4cadf6a8f317a5f",
+      "supportedNames": 10758,
+      "artifact": "tools/target10000-registration-checkpoint-2188.json",
+      "checkedAt": "2026-11-30T16:06:50.605Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -652924,8 +653139,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10755,
-      "remaining": 100,
+      "currentNames": 10758,
+      "remaining": 97,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -652941,8 +653156,8 @@
         "dmrp21-013"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2187,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2187.json"
+      "lastPhase": 2188,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2188.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -685231,8 +685446,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10755,
-      "remaining": 100,
+      "currentNames": 10758,
+      "remaining": 97,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -685248,8 +685463,8 @@
         "dmrp21-013"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2187,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2187.json"
+      "lastPhase": 2188,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2188.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -685327,7 +685542,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2187,
+      "phase": 2188,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -737359,10 +737574,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2187,
+    "phase": 2188,
     "threshold": 10855,
-    "supportedNames": 10755,
-    "pendingNames": 1094,
+    "supportedNames": 10758,
+    "pendingNames": 1091,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -737371,7 +737586,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2187.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2188.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
