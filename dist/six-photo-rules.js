@@ -808,6 +808,7 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g2156ForbiddenField)return s.players[p].battle.some(y=>{if(y.faceDown)return false;const c=api.zoneCard(s,p,y,'battle');return c.type==='field'&&(c.startCard?.kind==='finalForbidden'||c.g2156ForbiddenField);});
   if(f.g2086ShieldDepartures!==undefined)return(s.g2086ShieldDepartures?.turn===s.turn?s.g2086ShieldDepartures.n:0)>=f.g2086ShieldDepartures;
   if(f.g2045NoUse){const use=s.g1224Uses?.[p];return use?.turn!==s.turn||!use.usedByPlayer;}
   if(f.g1967OriginFive){const ids=['dm35-024','dm35-042','dm35-045','dm35-021','dm35-037'];return s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&x.godLinks?.length===4&&ids.every(id=>[x,...x.godLinks].some(y=>y.cardId===id)));}
@@ -8595,6 +8596,7 @@ export function createSixPhotoRules(api){
   const host=sourceHost474(s,t.g828CompareAttacker?t.g399Attacker:t);
   const current=host&&!host.x.sealed&&api.isCreature(s,host.x)?currentPower506(s,host.x):t.g692LastPower;
   if(current===undefined||current===-Infinity||current==='-∞')break;
+  if(t.g2156ReviveBelow){start(s,t,[{op:'Select',origin:'grave',n:1,deploy:true,filter:{creature:true,belowPower:current===Infinity?'∞':current}}]);break;}
   if(t.g2075PowerSweep){
    start(s,t,[{op:'Sweep',to:t.to||'grave',...(t.to==='mana'?{toOwnerMana:true}:{}),
     filter:{creature:true,belowPower:current===Infinity?'∞':current,g199Power:true}}]);

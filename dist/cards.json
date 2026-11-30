@@ -349904,18 +349904,101 @@
       },
       "supportBatch": "phase-2155",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr23-023",
+      "name": "【問３】ジーン⤴",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "クリスタル・ドラゴン/革命軍/テック団",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：水または闇のクリーチャー（自分の水または闇のクリーチャーが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から２枚を表向きにする。そのうちの１枚を相手に選ばせ、手札に加える。もう１枚を自分の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-023",
+      "limit": 4,
+      "rev": {
+        "any": true,
+        "colors": [
+          "水",
+          "闇"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "n": 1,
+              "to": "hand",
+              "g1660OpponentChooses": true
+            }
+          ],
+          "rest": "grave"
+        }
+      ],
+      "supportBatch": "phase-2156",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr22-s07",
+      "name": "FORBIDDEN ～禁断の星～",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9999,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、このクリーチャーよりパワーが小さい相手のクリーチャーを１体破壊する。その後、このクリーチャーよりパワーが小さいクリーチャーを１体、自分の墓地からバトルゾーンに出す。\nバトルゾーンに自分の禁断フィールドがあれば、このクリーチャーのパワーを+90000し、「T・ブレイカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-s07",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g260Self": {
+        "filter": {
+          "g2156ForbiddenField": true
+        },
+        "grants": {
+          "power": 90000,
+          "breaker": 3
+        }
+      },
+      "g34Attack": [
+        {
+          "op": "TargetBelowSource692",
+          "to": "grave",
+          "g199Power": true
+        },
+        {
+          "op": "TargetBelowSource692",
+          "g2156ReviveBelow": true
+        }
+      ],
+      "supportBatch": "phase-2156",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2155,
-    "checkedAt": "2026-11-30T11:29:21.125Z",
-    "baseCount": 10646,
-    "newEffectCards": 3,
+    "phase": 2156,
+    "checkedAt": "2026-11-30T11:35:23.514Z",
+    "baseCount": 10649,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10649,
+    "totalCount": 10651,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36614/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -384958,6 +385041,21 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/37790/",
           "https://dm.takaratomy.co.jp/rule/qa/39426/",
           "https://dm.takaratomy.co.jp/rule/qa/42653/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2155,
+        "checkedAt": "2026-11-30T11:29:21.125Z",
+        "baseCount": 10646,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10649,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36614/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
