@@ -114031,5 +114031,401 @@
         }
       ]
     }
+  },
+  "promoy10-021": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "激竜ガイアール・Ｂ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化-自分の、名前に《ボルシャック》とあるクリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、名前に《ボルシャック》とある進化ではないクリーチャーが出るまで、自分の山札の上からカードをすべてのプレイヤーに見せる。そのクリーチャーをバトルゾーンに出し、残りを自分の墓地に置く。\nW・ブレイカー",
+        "race": "レッド・コマンド・ドラゴン/ハンター",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "nameIncludes": "ボルシャック"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BolshackSearch2213"
+        }
+      ]
+    }
+  },
+  "dmex08-029": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "激竜ガイアール・Ｂ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化：自分の、名前に≪ボルシャック≫とあるクリーチャー１体の上に置く。\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、名前に≪ボルシャック≫とある進化ではないクリーチャーが出るまで、自分の山札の上からカードを表向きにする。そのクリーチャーをバトルゾーンに出し、表向きにした残りのカードを自分の墓地に置く。",
+        "race": "レッド・コマンド・ドラゴン/ハンター",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "nameIncludes": "ボルシャック"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BolshackSearch2213"
+        }
+      ]
+    }
+  },
+  "dmex08-162": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "レオ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/自然",
+        "civilizations": [
+          "光",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "革命０：このクリーチャーがバトルゾーンに出た時、自分のシールドが０枚なら、自分の山札の上から２枚を裏向きのまま、それぞれ新しいシールドとして自分のシールドゾーンに置いてもよい。\n革命２：自分のシールドが２枚以下なら、自分の手札に加えるシールドカードすべてに「S・トリガー」を与える。\nこのクリーチャーが破壊される時、墓地に置くかわりにマナゾーンに置く。",
+        "race": "",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "destroyToMana": true,
+      "g1303AllShieldTrigger": true,
+      "g2213Rev2": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 2,
+                  "g779Simultaneous": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23bd5-034": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "レオ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/自然",
+        "civilizations": [
+          "光",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "革命０：このクリーチャーが出た時、自分のシールドが１つもなければ、自分の山札の上から２枚をそれぞれシールド化してもよい。\n革命２：自分のシールドが２つ以下なら、自分のシールドゾーンにあるカードすべてに「S・トリガー」を与える。\nこのクリーチャーが破壊される時、墓地に置くかわりにマナゾーンに置く。",
+        "race": "",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "destroyToMana": true,
+      "g1303AllShieldTrigger": true,
+      "g2213Rev2": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 2,
+                  "g779Simultaneous": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex15-b048": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "レオ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/自然",
+        "civilizations": [
+          "光",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "革命０：このクリーチャーが出た時、自分のシールドが１つもなければ、自分の山札の上から２枚をそれぞれシールド化してもよい。\n革命２：自分のシールドが２つ以下なら、自分の手札に加えるシールドカードすべてに「S・トリガー」を与える。\nこのクリーチャーが破壊される時、墓地に置くかわりにマナゾーンに置く。",
+        "race": "",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "destroyToMana": true,
+      "g1303AllShieldTrigger": true,
+      "g2213Rev2": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 2,
+                  "g779Simultaneous": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp11-zs01": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "零",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "パワード・ブレイカー\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選ぶ。そのターン、そのパワーをこのクリーチャーに追加し、選んだクリーチャーのパワーを０にする。\n自分のターンの終わりに、相手は自身の手札を１枚選んで捨てる。\nバトルゾーンに自分の零龍があれば、自分の闇のカードのコストを１少なくしてもよい。ただし、コストは０以下にはならない。",
+        "race": "ドラゴンズ・ゼロ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "poweredBreaker": true,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "g2213Absorb": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Discard",
+          "n": 1
+        }
+      ],
+      "g2213ZeroDiscount": true
+    }
+  },
+  "dm24rp3-S06": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "幽幻人形キヨ＆ヨン＆シー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分のターンのはじめに、自分のマナゾーンに闇文明があり、相手の手札または相手のシールドゾーンのどちらかにカードが６枚以上あり、このターン中に自分の《幽幻人形キヨ＆ヨン＆シー》が出ていなければ、このクリーチャーを自分の手札または墓地から出してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、相手の手札を２枚見ないで選び、捨てさせる。",
+        "race": "デスパペット",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773",
+          "n": 2
+        }
+      ],
+      "g2213Kiyo": true
+    }
+  },
+  "dm24ex3-rp3Sec07": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "幽幻人形キヨ＆ヨン＆シー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分のターンのはじめに、自分のマナゾーンに闇文明があり、相手の手札または相手のシールドゾーンのどちらかにカードが６枚以上あり、このターン中に自分の《幽幻人形キヨ＆ヨン＆シー》が出ていなければ、このクリーチャーを自分の手札または墓地から出してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、相手の手札を２枚見ないで選び、捨てさせる。",
+        "race": "デスパペット",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773",
+          "n": 2
+        }
+      ],
+      "g2213Kiyo": true
+    }
+  },
+  "dm24rp3-Sec007": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "幽幻人形キヨ＆ヨン＆シー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分のターンのはじめに、自分のマナゾーンに闇文明があり、相手の手札または相手のシールドゾーンのどちらかにカードが６枚以上あり、このターン中に自分の《幽幻人形キヨ＆ヨン＆シー》が出ていなければ、このクリーチャーを自分の手札または墓地から出してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、相手の手札を２枚見ないで選び、捨てさせる。",
+        "race": "デスパペット",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773",
+          "n": 2
+        }
+      ],
+      "g2213Kiyo": true
+    }
+  },
+  "dm24ex3-rp3S06": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "幽幻人形キヨ＆ヨン＆シー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分のターンのはじめに、自分のマナゾーンに闇文明があり、相手の手札または相手のシールドゾーンのどちらかにカードが６枚以上あり、このターン中に自分の《幽幻人形キヨ＆ヨン＆シー》が出ていなければ、このクリーチャーを自分の手札または墓地から出してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、相手の手札を２枚見ないで選び、捨てさせる。",
+        "race": "デスパペット",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773",
+          "n": 2
+        }
+      ],
+      "g2213Kiyo": true
+    }
+  },
+  "dmx17-031": {
+    "phase": 2213,
+    "faces": [
+      {
+        "name": "龍素遊戯",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分の山札の上から３枚をすべてのプレイヤーに見せる。その中からドラゴン、ドラゴン以外のクリーチャー、または呪文をそれぞれ１枚ずつ、好きな組み合わせで自分の手札に加えてもよい。その後、残りのカードを好きな順序で自分の山札の一番下に置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 3,
+              "optional": true,
+              "filter": {},
+              "g2213Categories": true
+            }
+          ],
+          "rest": "bottom"
+        }
+      ]
+    }
   }
 }

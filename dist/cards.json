@@ -358306,18 +358306,187 @@
       ],
       "supportBatch": "phase-2212",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy10-021",
+      "name": "激竜ガイアール・Ｂ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "レッド・コマンド・ドラゴン/ハンター",
+      "text": "進化-自分の、名前に《ボルシャック》とあるクリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、名前に《ボルシャック》とある進化ではないクリーチャーが出るまで、自分の山札の上からカードをすべてのプレイヤーに見せる。そのクリーチャーをバトルゾーンに出し、残りを自分の墓地に置く。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy10-021",
+      "limit": 4,
+      "evolution": {
+        "nameIncludes": "ボルシャック"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BolshackSearch2213"
+        }
+      ],
+      "supportBatch": "phase-2213",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-162",
+      "name": "レオ",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "",
+      "text": "革命０：このクリーチャーがバトルゾーンに出た時、自分のシールドが０枚なら、自分の山札の上から２枚を裏向きのまま、それぞれ新しいシールドとして自分のシールドゾーンに置いてもよい。\n革命２：自分のシールドが２枚以下なら、自分の手札に加えるシールドカードすべてに「S・トリガー」を与える。\nこのクリーチャーが破壊される時、墓地に置くかわりにマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-162",
+      "limit": 4,
+      "destroyToMana": true,
+      "g1303AllShieldTrigger": true,
+      "g2213Rev2": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g265ShieldsMax": 0
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 2,
+                  "g779Simultaneous": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2213",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp11-zs01",
+      "name": "零",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ドラゴンズ・ゼロ",
+      "text": "パワード・ブレイカー\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選ぶ。そのターン、そのパワーをこのクリーチャーに追加し、選んだクリーチャーのパワーを０にする。\n自分のターンの終わりに、相手は自身の手札を１枚選んで捨てる。\nバトルゾーンに自分の零龍があれば、自分の闇のカードのコストを１少なくしてもよい。ただし、コストは０以下にはならない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp11-zs01",
+      "limit": 4,
+      "poweredBreaker": true,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "g2213Absorb": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Discard",
+          "n": 1
+        }
+      ],
+      "g2213ZeroDiscount": true,
+      "supportBatch": "phase-2213",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp3-S06",
+      "name": "幽幻人形キヨ＆ヨン＆シー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "デスパペット",
+      "text": "自分のターンのはじめに、自分のマナゾーンに闇文明があり、相手の手札または相手のシールドゾーンのどちらかにカードが６枚以上あり、このターン中に自分の《幽幻人形キヨ＆ヨン＆シー》が出ていなければ、このクリーチャーを自分の手札または墓地から出してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、相手の手札を２枚見ないで選び、捨てさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-S06",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773",
+          "n": 2
+        }
+      ],
+      "g2213Kiyo": true,
+      "supportBatch": "phase-2213",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx17-031",
+      "name": "龍素遊戯",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分の山札の上から３枚をすべてのプレイヤーに見せる。その中からドラゴン、ドラゴン以外のクリーチャー、または呪文をそれぞれ１枚ずつ、好きな組み合わせで自分の手札に加えてもよい。その後、残りのカードを好きな順序で自分の山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx17-031",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 3,
+              "optional": true,
+              "filter": {},
+              "g2213Categories": true
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "supportBatch": "phase-2213",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2212,
-    "checkedAt": "2026-11-30T18:49:41.466Z",
-    "baseCount": 10842,
-    "newEffectCards": 3,
+    "phase": 2213,
+    "checkedAt": "2026-11-30T18:55:39.660Z",
+    "baseCount": 10845,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10845,
+    "totalCount": 10850,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37230/"
+      "https://dm.takaratomy.co.jp/rule/qa/44344/",
+      "https://dm.takaratomy.co.jp/rule/qa/40244/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -394256,6 +394425,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/41635/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2212,
+        "checkedAt": "2026-11-30T18:49:41.466Z",
+        "baseCount": 10842,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10845,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37230/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
