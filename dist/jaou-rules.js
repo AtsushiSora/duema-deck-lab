@@ -4,6 +4,7 @@ import {policyRemove,policyLook} from './champion-zone-policy.js';
 export function createJaouRules(api){
  const {card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,move,enter,cast,enqueue,targetOptions}=api;
  const key=x=>x.uid+'@'+(x.incarnation||0),allColors=c=>[...new Set(faces(c).flatMap(colors))];
+ const reversePayment2147=c=>c.reverseCast===true?{cost:3,civilization:'闇'}:c.reverseCast;
  const oni=s=>s.players.some(p=>!p.shields.length);
  const mana=(s,p)=>['闇','火'].every(c=>s.players[p].mana.some(x=>!x.faceDown&&api.manaColors(card(x),s,p).includes(c)));
  const ready=(s,p,x,origin)=>card(x).type==='creature'&&api.canEnter(s,p,card(x),{origin,execution:false})&&(!card(x).evolution||api.evolutionBases(s,p,card(x)).length);
@@ -40,8 +41,8 @@ export function createJaouRules(api){
  case'g3_AttackSpell':{const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.zoneSerial),c=x&&faces(card(x))[t.face];if(!x||!api.canCast(s,t.p,c)||api.spellIgnored(s,c)||(t.reverse?s.g3ReverseUsed===t.serial:!(oni(s)&&mana(s,t.p))))break;
   if(t.summon&&!api.canEnter(s,t.p,c,{origin:'hand',execution:true}))break;
   const verb=t.summon?'召喚する':'唱える';
-  choice(s,t,'宣言した'+c.name+'を'+(t.summon?'召喚しますか？':'唱えますか？')+(t.reverse?'（次の自分のターンに闇3マナ）':''),[opt(verb,true,35,x.cardId),skip()]);break;}
- case'g3_Debt':if(!api.spellIgnored(s,card(t.source))){if(!api.payDeferred(s,t.p,3,'闇'))api.finish(s,1-t.p,'逆転撃の闇3マナを支払えなかった','loss');else api.log(s,t.p,'payment','逆転撃の闇3マナを支払った',{cardId:t.source});}break;
+  choice(s,t,'宣言した'+c.name+'を'+(t.summon?'召喚しますか？':'唱えますか？')+(t.reverse?'（次の自分のターンに'+reversePayment2147(c).civilization+reversePayment2147(c).cost+'マナ）':''),[opt(verb,true,35,x.cardId),skip()]);break;}
+ case'g3_Debt':if(!api.spellIgnored(s,card(t.source))){const r=reversePayment2147(card(t.source)),label=r.civilization+r.cost+'マナ';if(!api.payDeferred(s,t.p,r.cost,r.civilization))api.finish(s,1-t.p,'逆転撃の'+label+'を支払えなかった','loss');else api.log(s,t.p,'payment','逆転撃の'+label+'を支払った',{cardId:t.source});}break;
  default:throw Error('未実装の邪王門効果：'+t.op);
  }return true;}
  function chosen(s,t,value){if(!t.op.startsWith('g3_'))return false;const own=s.players[t.p];switch(t.op){
