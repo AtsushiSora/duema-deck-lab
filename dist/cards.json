@@ -351315,18 +351315,118 @@
       },
       "supportBatch": "phase-2164",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm32-015",
+      "name": "ポジトロン・サイン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\n自分の山札の上から４枚を見る。その中から「S・トリガー」付きの呪文を１枚選んでもよい。残りを好きな順序で山札の一番下に戻し、選んだ呪文があればコストを支払わずに唱える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-015",
+      "limit": 1,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SearchSpell2165",
+          "top": 4,
+          "triggerOnly": true
+        }
+      ],
+      "supportBatch": "phase-2165",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm20-s01",
+      "name": "聖帝エルサル・バルティス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "アーク・セラフィム",
+      "text": "ブロッカー\n進化-自分のアーク・セラフィム１体の上に置く。\nW・ブレイカー\n相手が自分自身のシールドの「S・トリガー」を使う時、自分の山札を見る。その中から「S・トリガー」を持つ呪文を１枚選び、山札をシャッフルした後、その呪文をコストを支払わずに唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-s01",
+      "limit": 4,
+      "blocker": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "アーク・セラフィム"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g699OpponentShieldTrigger": [
+        {
+          "op": "SearchSpell2165",
+          "triggerOnly": true
+        }
+      ],
+      "supportBatch": "phase-2165",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm35-002",
+      "name": "超神羅ギャラクシー・オペレーションθ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 14000,
+      "race": "サイバー・コマンド/ルナーズ・サンガイザー",
+      "text": "究極進化MAX-自分の究極進化クリーチャー１体の上に置く。\nこのクリーチャーが攻撃する時、自分の山札を見る。その中から呪文を１枚選び、山札をシャッフルした後、コストを支払わずにその呪文を唱えてもよい。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nこのクリーチャーがバトルゾーンを離れた時、呪文をすべて、自分の墓地から手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm35-002",
+      "limit": 4,
+      "evolution": {
+        "ultimate": true
+      },
+      "ultimateEvolutionMax": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "SearchSpell2165"
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "RecoverAll326",
+          "origin": "grave",
+          "to": "hand",
+          "filter": {
+            "spell": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2165",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2164,
-    "checkedAt": "2026-11-30T12:21:27.900Z",
-    "baseCount": 10675,
-    "newEffectCards": 2,
+    "phase": 2165,
+    "checkedAt": "2026-11-30T12:28:42.498Z",
+    "baseCount": 10677,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10677,
+    "totalCount": 10680,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42658/"
+      "https://dm.takaratomy.co.jp/rule/qa/47359/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35446/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35964/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -386506,6 +386606,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40494/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2164,
+        "checkedAt": "2026-11-30T12:21:27.900Z",
+        "baseCount": 10675,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10677,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42658/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

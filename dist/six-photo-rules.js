@@ -7354,6 +7354,22 @@ export function createSixPhotoRules(api){
    }
   }else put(s,{...t,op:'g34_Order',rest:t.rest||'top',g259OrderTop:true,ordered:[]});
   break;
+ case'g34_SearchSpell2165':{
+  const ids=look(s,{...t,n:t.top??own.deck.length}),options=ids.flatMap(uid=>{
+   const y=own.deck.find(x=>x.uid===uid);
+   return faces(card(y)).flatMap((c,face)=>c.type==='spell'&&(!t.triggerOnly||c.trigger||c.triggerPlus||c.superTrigger)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')?
+    [opt(c.name,{uid,face,serial:y.zoneSerial||0},10+cost(c),y.cardId)]:[]);
+  });
+  if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札から唱える'+(t.triggerOnly?'S・トリガー付きの':'')+'呪文を1枚選ぶ（任意）',[...options,skip()]);
+  else{if(t.top===undefined)api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);}
+  break;
+ }
+ case'g34_SearchSpellCast2165':{
+  const r=t.selected,y=own.deck.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial),c=y&&faces(card(y))[r.face];
+  release(s,t.p,r.uid);
+  if(c&&c.type==='spell'&&(!t.triggerOnly||c.trigger||c.triggerPlus||c.superTrigger)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck'))cast(s,t.p,y.uid,true,null,r.face,null,'deck',card(t.source).name+'の能力');
+  break;
+ }
  case'g34_Marianna728':{
   const ids=look(s,{...t,n:own.deck.length});
   const rows=own.deck.filter(x=>ids.includes(x.uid)).flatMap(x=>faces(card(x)).flatMap((c,face)=>
@@ -11148,6 +11164,19 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Put':doPut(s,t,v);break;
+ case'g34_SearchSpell2165':{
+  const y=v&&t.ids.includes(v.uid)&&own.deck.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=y&&faces(card(y))[v.face];
+  const selected=c&&c.type==='spell'&&(!t.triggerOnly||c.trigger||c.triggerPlus||c.superTrigger)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')?v:null;
+  if(t.top!==undefined){put(s,{...t,op:'g34_Order',ids:t.ids.filter(uid=>uid!==selected?.uid),rest:'bottom',ordered:[],after:selected?[{op:'SearchSpellCast2165',selected,triggerOnly:!!t.triggerOnly}]:[]});}
+  else{
+   for(const uid of t.ids)release(s,t.p,uid);
+   const held=selected&&remove(own.deck,selected.uid);
+   api.shuffleLibrary(s,t.p,[],t.source);
+   if(held){own.deck.unshift(held);put(s,{...t,op:'g34_SearchSpellCast2165',selected});}
+   else api.deckCheck(s,t.p);
+  }
+  break;
+ }
  case'g34_Marianna728':put(s,{...t,op:'g34_Order',rest:'shuffle',after:v?[{op:'MariannaCast728',selected:v}]:null});break;
  case'g34_MariannaCast728':if(v)cast(s,t.p,t.selected.uid,true,null,t.selected.face,null,'deck','光器マリアンナの能力');break;
  case'g34_Batsuda767':{
