@@ -2962,15 +2962,22 @@ export function createSixPhotoRules(api){
   choice(s,t,'墓地に置く表向きのシールドカードを3枚まで選ぶ（'+selected.length+'）',[...rows.map(({p,x})=>opt((p===t.p?'自分：':'相手：')+card(x).name,{p,uid:x.uid},p===t.p?-cost(card(x)):cost(card(x)),x.cardId)),skip()]);break;
  }
  case'g34_FaceUpShieldsMove2167':api.moveShields(s,t.owner,t.ids,'grave',{cardOnly:true,toOwnerGrave:true});break;
+ case'g34_Gokumon2168':{
+  const owner=1-t.p,shields=s.players[owner].shields,selected=t.selected||[],keep=t.keep??own.shields.length;
+  if(selected.length<Math.min(keep,shields.length))choice(s,{...t,keep},'残す自分のシールドを'+keep+'つ選ぶ（'+selected.length+'）',shields.filter(y=>!selected.includes(y.uid)).map(y=>opt('シールド '+(shields.indexOf(y)+1),y.uid,10)),owner);
+  else {const uids=shields.filter(y=>!selected.includes(y.uid)).map(y=>y.uid);if(uids.length)api.moveShields(s,owner,uids,'hand',{toOwnerHand:true,allowPrintedST:true});}
+  break;
+ }
  case'g34_GokuDestroy2167':{
-  const options=targetOptions(s,t.p,creatures(s,1-t.p).filter(y=>!y.sealed));
+  const options=targetOptions(s,t.p,creatures(s,1-t.p).filter(y=>!y.sealed&&matches(s,1-t.p,y,t.filter)));
   if(options.length)choice(s,t,'破壊する相手のクリーチャーを1体選ぶ',options);
-  else put(s,{...t,op:'g34_GokuAura2167',limit:0});
+  else if(!t.g2168Temple)put(s,{...t,op:'g34_GokuAura2167',limit:0});
   break;
  }
  case'g34_GokuAfter2167':{
   const destroyed=s.g1225Destroyed?.turn===s.turn&&s.g1225Destroyed.cards[t.victim.p].slice(t.deathStart).some(r=>r.uid===t.victim.uid&&r.serial===t.victim.serial+1);
-  put(s,{...t,op:'g34_GokuAura2167',limit:destroyed?t.victim.cost:0});break;
+  if(t.g2168Temple){if(destroyed)start(s,t,[{op:'Select',origin:'deck',n:1,deploy:true,optional:true,g405Search:true,filter:{creature:true,exactCost:t.victim.cost},after:[{op:'Shuffle405'}]}]);}
+  else put(s,{...t,op:'g34_GokuAura2167',limit:destroyed?t.victim.cost:0});break;
  }
  case'g34_GokuAura2167':start(s,t,[{op:'Select',origin:'grave',n:1,filter:{type:'aura'},g972DeployMatching:{type:'aura',belowCost:t.limit}}]);break;
  case'g34_ExtraElement1990':{
@@ -9630,6 +9637,7 @@ export function createSixPhotoRules(api){
  case'g34_ExtraHost2167':if(v)start(s,{...t,uid:v.uid,incarnation:v.incarnation},[t.deploy]);break;
  case'g34_OtherSacrifice2167':if(v)move(s,[{player:1-t.p,uid:v,to:'grave',destroy:true,controller:t.p}]);break;
  case'g34_FaceUpShields2167':put(s,{...t,...(v?{selected:[...(t.selected||[]),v]}:{done:true})});break;
+ case'g34_Gokumon2168':put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_GokuDestroy2167':{
   const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(!y)break;
   const victim={p:1-t.p,uid:y.uid,serial:y.zoneSerial||0,cost:cost(effective(y,s))===Infinity?'∞':cost(effective(y,s))},deathStart=s.g1225Destroyed?.turn===s.turn?s.g1225Destroyed.cards[1-t.p].length:0;

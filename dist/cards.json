@@ -351739,18 +351739,115 @@
       ],
       "supportBatch": "phase-2167",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm11-s04",
+      "name": "憎悪と怒りの獄門",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n相手のシールドが自分のシールドより多ければ、この呪文を唱えることができる。\n自分のシールドと同じ枚数のシールドを、相手は自分自身のシールドゾーンから選ぶ。相手は残りのシールドを持ち主の手札に加える。(その「S・トリガー」を使ってもよい)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm11-s04",
+      "limit": 4,
+      "g2168ShieldDeficit": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Gokumon2168"
+        }
+      ],
+      "supportBatch": "phase-2168",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr10-003",
+      "name": "武器阿修羅の大猿",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "ビーストフォーク/ハンター",
+      "text": "ガードマン\nこのクリーチャーまたは自分の他のクリーチャーをバトルゾーンに出した時、自分の山札の上から１枚目をすべてのプレイヤーに見せてもよい。それがクリーチャーであれば、自分の手札に加える。クリーチャーでなければ、自分のマナゾーンに置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-003",
+      "limit": 4,
+      "guardman": true,
+      "breaker": 2,
+      "g250EntryDraw": {
+        "self": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "RevealTop514",
+                "filter": {
+                  "creature": true
+                },
+                "to": "hand",
+                "elseTo": "mana"
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2168",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm11-s05",
+      "name": "破壊と誕生の神殿",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。パワー5000以下の相手のクリーチャーを１体破壊する。\n相手がそのクリーチャーを墓地に置いた時、自分の山札を見る。その中から、墓地に置かれた相手のクリーチャーとコストが同じクリーチャーを１体選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm11-s05",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GokuDestroy2167",
+          "filter": {
+            "maxPower": 5000
+          },
+          "g2168Temple": true
+        }
+      ],
+      "supportBatch": "phase-2168",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2167,
-    "checkedAt": "2026-11-30T12:48:50.217Z",
-    "baseCount": 10684,
+    "phase": 2168,
+    "checkedAt": "2026-11-30T12:56:00.820Z",
+    "baseCount": 10687,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10687,
+    "totalCount": 10690,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48121/"
+      "https://dm.takaratomy.co.jp/rule/qa/43057/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35213/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -386978,6 +387075,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48471/",
           "https://dm.takaratomy.co.jp/rule/qa/49101/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2167,
+        "checkedAt": "2026-11-30T12:48:50.217Z",
+        "baseCount": 10684,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10687,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48121/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

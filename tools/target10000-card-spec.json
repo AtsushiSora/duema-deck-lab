@@ -99390,5 +99390,200 @@
         }
       ]
     }
+  },
+  "dm11-s04": {
+    "phase": 2168,
+    "faces": [
+      {
+        "name": "憎悪と怒りの獄門",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n相手のシールドが自分のシールドより多ければ、この呪文を唱えることができる。\n自分のシールドと同じ枚数のシールドを、相手は自分自身のシールドゾーンから選ぶ。相手は残りのシールドを持ち主の手札に加える。(その「S・トリガー」を使ってもよい)",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2168ShieldDeficit": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Gokumon2168"
+        }
+      ]
+    }
+  },
+  "dmpcd03-b04": {
+    "phase": 2168,
+    "faces": [
+      {
+        "name": "憎悪と怒りの獄門",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "相手のシールドが自分のより多ければ、この呪文を唱えることができる。\n自分のシールドと同じ数のシールドを、相手は自身のシールドゾーンから選ぶ。相手は残りのシールドを手札に加える。（相手は、こうして手札に加えたシールドカードの「S・トリガー」を使える）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2168ShieldDeficit": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Gokumon2168"
+        }
+      ]
+    }
+  },
+  "dmc58-009": {
+    "phase": 2168,
+    "faces": [
+      {
+        "name": "憎悪と怒りの獄門",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n相手のシールドが自分より多ければ、この呪文を唱えることができる。\n自分のシールドと同じ数のシールドを、相手は自身のシールドゾーンから選ぶ。相手は残りのシールドを手札に加える。(その「S・トリガー」を使ってもよい)",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2168ShieldDeficit": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Gokumon2168"
+        }
+      ]
+    }
+  },
+  "dmr10-003": {
+    "phase": 2168,
+    "faces": [
+      {
+        "name": "武器阿修羅の大猿",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ガードマン\nこのクリーチャーまたは自分の他のクリーチャーをバトルゾーンに出した時、自分の山札の上から１枚目をすべてのプレイヤーに見せてもよい。それがクリーチャーであれば、自分の手札に加える。クリーチャーでなければ、自分のマナゾーンに置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "ビーストフォーク/ハンター",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "guardman": true,
+      "breaker": 2,
+      "g250EntryDraw": {
+        "self": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "RevealTop514",
+                "filter": {
+                  "creature": true
+                },
+                "to": "hand",
+                "elseTo": "mana"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm11-s05": {
+    "phase": 2168,
+    "faces": [
+      {
+        "name": "破壊と誕生の神殿",
+        "typeText": "呪文",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。パワー5000以下の相手のクリーチャーを１体破壊する。\n相手がそのクリーチャーを墓地に置いた時、自分の山札を見る。その中から、墓地に置かれた相手のクリーチャーとコストが同じクリーチャーを１体選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GokuDestroy2167",
+          "filter": {
+            "maxPower": 5000
+          },
+          "g2168Temple": true
+        }
+      ]
+    }
+  },
+  "dmc66-022": {
+    "phase": 2168,
+    "faces": [
+      {
+        "name": "破壊と誕生の神殿",
+        "typeText": "呪文",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nパワー5000以下の相手のクリーチャーを１体破壊する。相手がそのクリーチャーを墓地に置いた時、自分の山札を見る。その中から、墓地に置かれた相手のクリーチャーとコストが同じクリーチャーを１体選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GokuDestroy2167",
+          "filter": {
+            "maxPower": 5000
+          },
+          "g2168Temple": true
+        }
+      ]
+    }
   }
 }
