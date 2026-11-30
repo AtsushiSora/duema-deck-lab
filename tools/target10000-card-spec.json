@@ -113787,5 +113787,146 @@
         }
       ]
     }
+  },
+  "dmex08-276": {
+    "phase": 2211,
+    "faces": [
+      {
+        "name": "「魔力」の極 ダークマター",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "自分の墓地に呪文が４枚以上あれば、このクリーチャーの召喚コストは２少なくなる。\n超無限墓地呪文進化：呪文を１枚以上自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nT・ブレイカー\nこのクリーチャーの下に重ねたカード１枚につき、自分の呪文を唱えるコストを１少なくする。ただし、コストは０以下にはならない。\nエターナル・Ω（このクリーチャーがバトルゾーンを離れる時、かわりに手札に戻す）",
+        "race": "リキッド・ピープル/アンノウン/ゼニス",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "g2211Spell": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "variable": true,
+        "conditions": [
+          {
+            "g2211Spell": true
+          }
+        ],
+        "g2211SpellBases": true
+      },
+      "breaker": 3,
+      "g34Omega": true,
+      "g261Discount": {
+        "filter": {
+          "g273Grave": {
+            "n": 4,
+            "filter": {
+              "spell": true
+            }
+          }
+        },
+        "amount": 2
+      },
+      "g467SpellReduction": {
+        "g2211Under": true,
+        "amount": 1
+      }
+    }
+  },
+  "dmr09-036": {
+    "phase": 2211,
+    "faces": [
+      {
+        "name": "驚愕の存在 カニス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーは、このクリーチャーよりパワーが小さいクリーチャーにブロックされない。 {SG}シールド・ゴー（このクリーチャーが破壊された時、新しいシールドとして自分のシールドゾーンに表向きのまま加える。このクリーチャーが表向きで、シールドゾーンを離れる時、かわりに自分の墓地に置く）\nこのクリーチャーが自分のシールドゾーンに表向きであれば、バトルゾーンにある自分のクリーチャーはすべて「パワーアタッカー+5000」を得、シールドをさらに１枚ブレイクする。",
+        "race": "アウトレイジ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g408LessPowerBlock": true,
+      "shieldGo": true,
+      "g172Death": [
+        {
+          "op": "SelfGraveShield659"
+        }
+      ],
+      "g2211Canis": true
+    }
+  },
+  "dmd11-009": {
+    "phase": 2211,
+    "faces": [
+      {
+        "name": "驚愕の存在 カニス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーは、このクリーチャーよりパワーが小さいクリーチャーにブロックされない。 {SG}シールド・ゴー（このクリーチャーが破壊された時、新しいシールドとして自分のシールドゾーンに表向きのまま加える。このクリーチャーが表向きで、シールドゾーンを離れる時、かわりに自分の墓地に置く）\nこのクリーチャーが自分のシールドゾーンに表向きであれば、バトルゾーンにある自分のクリーチャーはすべて「パワーアタッカー+5000」を得、シールドをさらに１枚ブレイクする。",
+        "race": "アウトレイジ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g408LessPowerBlock": true,
+      "shieldGo": true,
+      "g172Death": [
+        {
+          "op": "SelfGraveShield659"
+        }
+      ],
+      "g2211Canis": true
+    }
+  },
+  "dmrp17-s06": {
+    "phase": 2211,
+    "faces": [
+      {
+        "name": "紫天連結 ネバーシデンド",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nブロッカー ブロッカー\nW・ブレイカー\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。\nこのクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時、そのターン、このクリーチャーはバトルゾーンを離れない。",
+        "race": "ディスペクター/アーマード・ドラゴン/エンジェル・コマンド・ドラゴン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "blocker": true,
+      "breaker": 2,
+      "g191FirstTapUntap": true,
+      "g1133ExLifeLeft": [
+        {
+          "op": "Stay627",
+          "g2211UntilEnd": true
+        }
+      ]
+    }
   }
 }

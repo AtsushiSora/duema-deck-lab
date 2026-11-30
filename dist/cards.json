@@ -358111,19 +358111,119 @@
       ],
       "supportBatch": "phase-2210",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-276",
+      "name": "「魔力」の極 ダークマター",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 13000,
+      "race": "リキッド・ピープル/アンノウン/ゼニス",
+      "text": "自分の墓地に呪文が４枚以上あれば、このクリーチャーの召喚コストは２少なくなる。\n超無限墓地呪文進化：呪文を１枚以上自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nT・ブレイカー\nこのクリーチャーの下に重ねたカード１枚につき、自分の呪文を唱えるコストを１少なくする。ただし、コストは０以下にはならない。\nエターナル・Ω（このクリーチャーがバトルゾーンを離れる時、かわりに手札に戻す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-276",
+      "limit": 4,
+      "evolution": {
+        "g2211Spell": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "variable": true,
+        "conditions": [
+          {
+            "g2211Spell": true
+          }
+        ],
+        "g2211SpellBases": true
+      },
+      "breaker": 3,
+      "g34Omega": true,
+      "g261Discount": {
+        "filter": {
+          "g273Grave": {
+            "n": 4,
+            "filter": {
+              "spell": true
+            }
+          }
+        },
+        "amount": 2
+      },
+      "g467SpellReduction": {
+        "g2211Under": true,
+        "amount": 1
+      },
+      "supportBatch": "phase-2211",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr09-036",
+      "name": "驚愕の存在 カニス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "アウトレイジ",
+      "text": "このクリーチャーは、このクリーチャーよりパワーが小さいクリーチャーにブロックされない。 {SG}シールド・ゴー（このクリーチャーが破壊された時、新しいシールドとして自分のシールドゾーンに表向きのまま加える。このクリーチャーが表向きで、シールドゾーンを離れる時、かわりに自分の墓地に置く）\nこのクリーチャーが自分のシールドゾーンに表向きであれば、バトルゾーンにある自分のクリーチャーはすべて「パワーアタッカー+5000」を得、シールドをさらに１枚ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-036",
+      "limit": 4,
+      "g408LessPowerBlock": true,
+      "shieldGo": true,
+      "g172Death": [
+        {
+          "op": "SelfGraveShield659"
+        }
+      ],
+      "g2211Canis": true,
+      "supportBatch": "phase-2211",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp17-s06",
+      "name": "紫天連結 ネバーシデンド",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "ディスペクター/アーマード・ドラゴン/エンジェル・コマンド・ドラゴン",
+      "text": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nブロッカー ブロッカー\nW・ブレイカー\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。\nこのクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時、そのターン、このクリーチャーはバトルゾーンを離れない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp17-s06",
+      "limit": 4,
+      "exLife": true,
+      "blocker": true,
+      "breaker": 2,
+      "g191FirstTapUntap": true,
+      "g1133ExLifeLeft": [
+        {
+          "op": "Stay627",
+          "g2211UntilEnd": true
+        }
+      ],
+      "supportBatch": "phase-2211",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2210,
-    "checkedAt": "2026-11-30T18:32:59.827Z",
-    "baseCount": 10835,
-    "newEffectCards": 4,
+    "phase": 2211,
+    "checkedAt": "2026-11-30T18:43:08.421Z",
+    "baseCount": 10839,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10839,
+    "totalCount": 10842,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45606/",
-      "https://dm.takaratomy.co.jp/rule/qa/45896/"
+      "https://dm.takaratomy.co.jp/rule/qa/41635/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -394031,6 +394131,22 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/36828/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36771/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37870/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2210,
+        "checkedAt": "2026-11-30T18:32:59.827Z",
+        "baseCount": 10835,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10839,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45606/",
+          "https://dm.takaratomy.co.jp/rule/qa/45896/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

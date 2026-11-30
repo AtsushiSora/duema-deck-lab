@@ -30,9 +30,9 @@ export function createPhoenixRules(api){
    !(zone==='mana'&&((s.players[p].g34ManaHeld||[]).includes(x.uid)||(s.players[p].g20Holding||[]).includes(x)))&&
    (zone==='battle'?(d.minCards?!x.sealed&&(api.isCreature(s,x)||effective(x,s).shinkalize):
     (!d.zones||!x.sealed&&!x.faceDown)&&(api.isCreature(s,x)||d.allowShinkalize&&!x.sealed&&!x.faceDown&&effective(x,s).shinkalize)):
-    (zone==='grave'&&!d.zones||!x.faceDown)&&card(x).type==='creature')).map(x=>({x,zone})));
+    (zone==='grave'&&!d.zones||!x.faceDown)&&(d.g2211SpellBases?faces(card(x)).some(f=>f.type==='spell'):card(x).type==='creature'))).map(x=>({x,zone})));
  }
- const matches=(s,x,condition,c)=>condition.creature||api.matchesEvolution(x,condition,s,c);
+ const matches=(s,x,condition,c)=>condition.g2211Spell?faces(card(x)).some(f=>f.type==='spell'):condition.creature||api.matchesEvolution(x,condition,s,c);
  const baseZoneLabel={battle:'場',grave:'墓地',mana:'マナ'};
  function completions(s,p,c,selected=[],options={}){const d=definition(c);if(d.zone==='deck')return s.players[p].deck.length>0;const pool=candidates(s,p,c,options).filter(r=>r.x.uid!==options.exclude).sort((a,b)=>Number(selected.includes(b.x.uid))-Number(selected.includes(a.x.uid)));if(d.zones&&!d.g1739VariableZones){
   const rows=pool.filter(({x})=>selected.includes(x.uid));
