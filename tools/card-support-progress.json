@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10611,
-  "pendingNames": 1238,
-  "phase": 2144,
-  "added": 1,
+  "supportedNames": 10614,
+  "pendingNames": 1235,
+  "phase": 2145,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -158,7 +158,7 @@
   "pendingByType": {
     "クリーチャー": 624,
     "デュエルメイト呪文": 8,
-    "呪文": 143,
+    "呪文": 140,
     "S-MAX進化クリーチャー": 6,
     "進化クリーチャー": 102,
     "スター進化クリーチャー": 30,
@@ -216,7 +216,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 883,
+    "未対応の能力文": 880,
     "複数面・特殊カードタイプまたは情報不足": 286,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -640152,20 +640152,196 @@
           "reason": "Corrected Mana Crisis and Carol fixture IDs, selecting-player context and native useTrigger/choice fields; added transaction probing for competing mandatory replacements. Final 45 focused cases pass."
         }
       ],
-      "next": "Continue manually toward 10,855; automation PAUSED; no push/publication/Netlify. New held cards are unimplemented, not counted. Preserve the existing frozen-cell regression evidence."
+      "next": "Continue manually toward 10,855; automation PAUSED; no push/publication/Netlify. New held cards are unimplemented, not counted. Preserve the existing frozen-cell regression evidence.",
+      "verifiedCodeCommit": "c112e608ef2f3916b63d2e27def3723ae5f1ce30"
+    },
+    {
+      "phase": 2145,
+      "checkedAt": "2026-11-30T10:11:30.345Z",
+      "baseline": "c112e608ef2f3916b63d2e27def3723ae5f1ce30",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10611,
+      "currentNames": 10614,
+      "remainingNames": 241,
+      "added": [
+        {
+          "id": "dmr19-024",
+          "name": "革命の巨石"
+        },
+        {
+          "id": "dmr18-017",
+          "name": "革命の水瓶"
+        },
+        {
+          "id": "dmr23-015",
+          "name": "反逆狼の紋章"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2145,
+        "baseline": "c112e608ef2f3916b63d2e27def3723ae5f1ce30",
+        "originalDefinitionsUnchanged": 10611,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10614,
+        "uniqueIds": 10614,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10611,
+        "existingImageReferenceRowsUnchanged": 13740,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2145": {
+          "name": "official-2145",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2145.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.72,
+          "log": "tmp/duema-target-10000/official-2145.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2145-final2": {
+          "name": "focused-2145-final2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2145-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.569,
+          "log": "tmp/duema-target-10000/focused-2145-final2.log",
+          "passed": 47,
+          "logSha256": "7e38abe385ff1e1f4d92152035d8eafe21437c3b32a2f0196438443d41c1fa8e"
+        },
+        "related-2145": {
+          "name": "related-2145",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=(CPU|complete game|simulation|full match)",
+            "tests/standard2093-effects.test.mjs",
+            "tests/standard2142-effects.test.mjs",
+            "tests/standard1607-effects.test.mjs",
+            "tests/card-printings.test.mjs",
+            "tests/card-art.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.393,
+          "log": "tmp/duema-target-10000/related-2145.log",
+          "passed": 169,
+          "logSha256": "21c27628b1f5ecc4f528ed7b0dcf1a8b3ef3c9d999f41644b3237f017abcd305"
+        },
+        "check-2145": {
+          "name": "check-2145",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.636,
+          "log": "tmp/duema-target-10000/check-2145.log",
+          "passed": 0,
+          "logSha256": "540841237a8283180c47b7b2fca30b1fed837bbb71f1eac8a60379e63de4738a"
+        },
+        "audit-2145": {
+          "name": "audit-2145",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.4,
+          "log": "tmp/duema-target-10000/audit-2145.log",
+          "passed": 0,
+          "logSha256": "ea9c8fe4c75cdc1b8803bb4d7764b408262a4f31df3b763e5c8cd3caea9bee37"
+        },
+        "invariants-2145": {
+          "name": "invariants-2145",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2145"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.207,
+          "log": "tmp/duema-target-10000/invariants-2145.log",
+          "passed": 0,
+          "logSha256": "b078c41d0d0fe5e7282c0b2af6d21802fa3fc2565323544e5b7ac6aa9079647d"
+        }
+      },
+      "totalTestsPassed": 216,
+      "manifest": "tools/support-phase-2145.json",
+      "supported": 10614,
+      "pending": 1235,
+      "engineVersion": "0.602.669",
+      "held": [
+        {
+          "id": "dm25ex1-030",
+          "name": "天地革命 バラギアラ",
+          "reason": "QA46956 requires actual Superior Silky seed and prohibition on any cards placed above that body. Defer until that full ability and all stacking/seal routes can be verified."
+        },
+        {
+          "id": "dmrp04m-s07",
+          "name": "スペリオル・シルキード",
+          "reason": "Entry sweep and mana deployment reuse existing operations, but complete no-card-above prohibition is not yet present across all stack routes."
+        }
+      ],
+      "nextCandidates": [
+        "dm23bd4-010",
+        "dm26rp2-002",
+        "dm25rp4-043",
+        "dm25rp4-036",
+        "dm22ex1-075"
+      ],
+      "verificationScope": "Both seats: paid spells and free defensive declaration, correct reveal color/type, mandatory and optional owner destinations, exact grave Command/non-evolution/cost filters, shuffle even on misses, blockers/restrictions and encrypted continuation.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2144,
-    "nextPhase": 2145,
+    "lastVerifiedPhase": 2145,
+    "nextPhase": 2146,
     "workInProgress": null,
     "nextCandidates": [
-      "dm02-044",
-      "dm16-006",
-      "dmr12-004",
-      "dmr09-025",
-      "dmr07-016",
-      "dmex12-054"
+      "dm23bd4-010",
+      "dm26rp2-002",
+      "dm25rp4-043",
+      "dm25rp4-036",
+      "dm22ex1-075"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -641078,11 +641254,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2144,
-      "baseline": "137c79a0c6f4d6dcb01f833a9dd2acf116e52ce6",
-      "supportedNames": 10611,
-      "artifact": "tools/target10000-registration-checkpoint-2144.json",
-      "checkedAt": "2026-11-30T10:05:03.309Z"
+      "phase": 2145,
+      "baseline": "c112e608ef2f3916b63d2e27def3723ae5f1ce30",
+      "supportedNames": 10614,
+      "artifact": "tools/target10000-registration-checkpoint-2145.json",
+      "checkedAt": "2026-11-30T10:11:30.345Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -644201,8 +644377,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10611,
-      "remaining": 244,
+      "currentNames": 10614,
+      "remaining": 241,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -644213,16 +644389,15 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dm02-044",
-        "dm16-006",
-        "dmr12-004",
-        "dmr09-025",
-        "dmr07-016",
-        "dmex12-054"
+        "dm23bd4-010",
+        "dm26rp2-002",
+        "dm25rp4-043",
+        "dm25rp4-036",
+        "dm22ex1-075"
       ],
-      "resumeProcedure": "Continue manually toward 10,855; automation PAUSED; no push/publication/Netlify. New held cards are unimplemented, not counted. Preserve the existing frozen-cell regression evidence.",
-      "lastPhase": 2144,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2144.json"
+      "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "lastPhase": 2145,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2145.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -676511,8 +676686,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10611,
-      "remaining": 244,
+      "currentNames": 10614,
+      "remaining": 241,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -676523,16 +676698,15 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dm02-044",
-        "dm16-006",
-        "dmr12-004",
-        "dmr09-025",
-        "dmr07-016",
-        "dmex12-054"
+        "dm23bd4-010",
+        "dm26rp2-002",
+        "dm25rp4-043",
+        "dm25rp4-036",
+        "dm22ex1-075"
       ],
-      "resumeProcedure": "Continue manually toward 10,855; automation PAUSED; no push/publication/Netlify. New held cards are unimplemented, not counted. Preserve the existing frozen-cell regression evidence.",
-      "lastPhase": 2144,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2144.json"
+      "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "lastPhase": 2145,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2145.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -676610,67 +676784,10 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2144,
+      "phase": 2145,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
-      "existingRegression": {
-        "tests": [
-          "Both frozen King Cells may cast and both remain in mana after the spell 0",
-          "Both frozen King Cells may cast and both remain in mana after the spell 1"
-        ],
-        "baseline": "137c79a0c6f4d6dcb01f833a9dd2acf116e52ce6",
-        "baselineLog": {
-          "name": "baseline1743-2144",
-          "command": [
-            "node",
-            "--test",
-            "--test-name-pattern=Both frozen King Cells",
-            "/tmp/duema-baseline2144/tests/standard1743-effects.test.mjs"
-          ],
-          "code": 1,
-          "timedout": false,
-          "seconds": 0.496,
-          "log": "tmp/duema-target-10000/baseline1743-2144.log",
-          "passed": 0,
-          "failed": 2,
-          "logSha256": "32dccdec47b117e4984d20cf286f711ac52335463f90c6dbc9b1e2da22adc918",
-          "baselineFailures": [
-            "Both frozen King Cells may cast and both remain in mana after the spell 0",
-            "Both frozen King Cells may cast and both remain in mana after the spell 1"
-          ],
-          "status": "existing-baseline-failure-reproduced"
-        },
-        "currentLog": {
-          "name": "related-2144",
-          "command": [
-            "node",
-            "--test",
-            "--test-skip-pattern=(CPU|complete game|simulation|full match)",
-            "tests/standard1301-effects.test.mjs",
-            "tests/standard1346-effects.test.mjs",
-            "tests/standard1365-effects.test.mjs",
-            "tests/standard1653-effects.test.mjs",
-            "tests/standard1743-effects.test.mjs",
-            "tests/card-printings.test.mjs",
-            "tests/card-art.test.mjs"
-          ],
-          "code": 1,
-          "timedout": false,
-          "seconds": 7.634,
-          "log": "tmp/duema-target-10000/related-2144.log",
-          "passed": 262,
-          "failed": 2,
-          "logSha256": "1e7d2a4edabdba777a45552159c5fcbcebc2668837e731c5e548bf1666fc73c9",
-          "baselineFailures": [
-            "Both frozen King Cells may cast and both remain in mana after the spell 0",
-            "Both frozen King Cells may cast and both remain in mana after the spell 1"
-          ],
-          "status": "existing-baseline-failure-reproduced"
-        },
-        "status": "既存の失敗・未解決",
-        "reason": "Both frozen King Cells cannot currently produce the combatKing legal action. Identical failures reproduce before this batch. No global npm test rerun.",
-        "resume": "Investigate frozen King Cell combination rules and legal action generation in a separate validated fix; do not mark passing."
-      }
+      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
     "newlyObservedRegression2144": {
       "tests": [
@@ -728602,10 +728719,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2144,
+    "phase": 2145,
     "threshold": 10855,
-    "supportedNames": 10611,
-    "pendingNames": 1238,
+    "supportedNames": 10614,
+    "pendingNames": 1235,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -728614,8 +728731,8 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2144.json",
-    "resume": "Continue manually toward 10,855; automation PAUSED; no push/publication/Netlify. New held cards are unimplemented, not counted. Preserve the existing frozen-cell regression evidence.",
+    "checkpoint": "tools/target10000-registration-checkpoint-2145.json",
+    "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
       "threshold": 10000,

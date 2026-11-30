@@ -348257,19 +348257,146 @@
       "g2144ManaStay": true,
       "supportBatch": "phase-2144",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr19-024",
+      "name": "革命の巨石",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "革命０トリガー―クリーチャーが自分を攻撃する時、自分のシールドがひとつもなければ、この呪文をコストを支払わずに唱えてもよい。\n自分の山札の上から１枚目を表向きにする。それが自然のクリーチャーなら、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。\nこの呪文を唱えた後、墓地に置くかわりに自分の山札に加えてシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr19-024",
+      "limit": 4,
+      "g2093RevZeroSpell": true,
+      "g2093FinishShuffle": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RevealTop514",
+          "g1826PublicReveal": true,
+          "g2093NoRevealLocked": true,
+          "filter": {
+            "creature": true,
+            "color": "自然"
+          },
+          "g2012MatchedDefs": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "toOwnerMana": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2145",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr18-017",
+      "name": "革命の水瓶",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "革命０トリガー -クリーチャーが自分を攻撃する時、自分のシールドがひとつもなければ、この呪文をコストを支払わずに唱えてもよい。\n自分の山札の上から１枚目を表向きにする。それが水のクリーチャーなら、クリーチャーを１体選び、持ち主の手札に戻してもよい。\nこの呪文を唱えた後、墓地に置くかわりに山札に加えてシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr18-017",
+      "limit": 4,
+      "g2093RevZeroSpell": true,
+      "g2093FinishShuffle": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RevealTop514",
+          "g1826PublicReveal": true,
+          "g2093NoRevealLocked": true,
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "g2012MatchedDefs": [
+            {
+              "op": "Target",
+              "to": "hand",
+              "toOwnerHand": true,
+              "anyOwner": true,
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2145",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr23-015",
+      "name": "反逆狼の紋章",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 8,
+      "power": 0,
+      "race": "",
+      "text": "革命０トリガー：クリーチャーが自分を攻撃する時、自分のシールドが１つもなければ、この呪文をコストを支払わずに唱えてもよい。\n自分の山札の上から１枚目を表向きにする。それが闇のクリーチャーなら、闇のコスト８以下の進化ではないコマンドを１体、自分の墓地からバトルゾーンに出す。\nこの呪文を唱えた後、墓地に置くかわりに自分の山札に加えてシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-015",
+      "limit": 4,
+      "g2093RevZeroSpell": true,
+      "g2093FinishShuffle": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RevealTop514",
+          "g1826PublicReveal": true,
+          "g2093NoRevealLocked": true,
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "g2012MatchedDefs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "color": "闇",
+                "max": 8,
+                "nonEvolution": true,
+                "race": "コマンド"
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2145",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2144,
-    "checkedAt": "2026-11-30T09:58:56.483Z",
-    "baseCount": 10610,
-    "newEffectCards": 1,
+    "phase": 2145,
+    "checkedAt": "2026-11-30T10:09:11.565Z",
+    "baseCount": 10611,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10611,
+    "totalCount": 10614,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-068",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35505/"
+      "https://dm.takaratomy.co.jp/rule/qa/37239/",
+      "https://dm.takaratomy.co.jp/rule/qa/39662/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -383143,6 +383270,22 @@
         ],
         "next": [
           "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2144,
+        "checkedAt": "2026-11-30T09:58:56.483Z",
+        "baseCount": 10610,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10611,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-068",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35505/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
