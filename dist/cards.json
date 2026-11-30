@@ -360282,19 +360282,128 @@
       ],
       "supportBatch": "phase-2227",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp22-014",
+      "name": "チェンジの海幻",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 3,
+      "power": 0,
+      "race": "ポセイディア・ドラゴン/レクスターズ",
+      "text": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、次の自分のターンのはじめまで、相手はターン中２度しかクリーチャーで攻撃できない。\n自分のターンのはじめに、このタマシードが自分の墓地にあり、バトルゾーンに自分のタマシードがあって《チェンジの海幻》がなければ、このタマシードを出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-014",
+      "limit": 4,
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "AttackCap627",
+          "max": 2,
+          "g2228NonSpell": true
+        }
+      ],
+      "g1899GraveStart": {
+        "condition": {
+          "all": [
+            {
+              "seed": true
+            },
+            {
+              "g370BattleCount": {
+                "g557Elements": true,
+                "filter": {
+                  "g201ExactName": "チェンジの海幻"
+                },
+                "max": 0
+              }
+            }
+          ]
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "title": "チェンジの海幻を墓地から出す？",
+            "defs": [
+              {
+                "op": "SelfGraveRevive644"
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2228",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-020",
+      "name": "黒魔誕ダーク・ジオス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "デーモン・コマンド",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nマッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\n自分のクリーチャーが攻撃する時、そのターン２度目のクリーチャーの攻撃で、自分の《黒魔誕ダーク・ジオス》がなければ、このクリーチャーを自分のマナゾーンから出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-020",
+      "limit": 4,
+      "gStrike": true,
+      "machFighter": true,
+      "g2228Gios": true,
+      "supportBatch": "phase-2228",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy16-069",
+      "name": "伝説の決闘者",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 15,
+      "power": 15000,
+      "race": "ヒューマノイド/アウトレイジ/ジョーカーズ",
+      "text": "シンパシー：ヒューマノイド、アウトレイジ、およびジョーカーズ（このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のヒューマノイド、アウトレイジ、またはジョーカーズ１体につき１少なくなる。ただし、コストは０以下にならない）\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nT・ブレイカー（このクリーチャーはシールドを３つブレイクする）\n各ターン、このクリーチャーがはじめてまたは２度目にタップした時、アンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy16-069",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 3,
+      "g211Sympathy": {
+        "amount": 1,
+        "minimum": 1,
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "ヒューマノイド",
+            "アウトレイジ",
+            "ジョーカーズ"
+          ]
+        }
+      },
+      "g2228FirstTwoTap": true,
+      "supportBatch": "phase-2228",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2227,
-    "checkedAt": "2026-11-30T22:35:55.875Z",
-    "baseCount": 10893,
-    "newEffectCards": 2,
+    "phase": 2228,
+    "checkedAt": "2026-11-30T22:49:00.018Z",
+    "baseCount": 10895,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10895,
+    "totalCount": 10898,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39982/",
-      "https://dm.takaratomy.co.jp/rule/qa/41262/"
+      "https://dm.takaratomy.co.jp/rule/qa/41436/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -396462,6 +396571,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/41431/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2227,
+        "checkedAt": "2026-11-30T22:35:55.875Z",
+        "baseCount": 10893,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10895,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39982/",
+          "https://dm.takaratomy.co.jp/rule/qa/41262/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

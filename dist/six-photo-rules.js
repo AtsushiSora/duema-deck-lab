@@ -4182,6 +4182,11 @@ export function createSixPhotoRules(api){
   if(rule&&ownCondition(s,t.p,rule.condition,y.uid,y.incarnation||0))start(s,t,rule.defs.map(d=>({...d,defs:d.defs.map(d=>d.op==='SelfGraveRevive644'?{...d,serial:t.serial}:d)})));
   break;
  }
+ case'g34_Gios2228':{
+  const y=own.mana.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(y&&ownCondition(s,t.p,{g448NoName:'黒魔誕ダーク・ジオス'}))start(s,t,[{op:'Offer',title:'黒魔誕ダーク・ジオスをマナから出す？',defs:[{op:'SelfManaDeploy975',serial:t.serial}]}]);
+  break;
+ }
  case'g34_SelfManaDeploy975':
  case'g34_SelfGraveRevive644':{
   const origin=t.op==='g34_SelfManaDeploy975'?'mana':'grave';
@@ -9785,7 +9790,7 @@ export function createSixPhotoRules(api){
   const duration=t.max===undefined?{startsPlayer:player,active:false,expires:'end',who:player}:
    {max:t.max,active:true,expires:'start',who:t.p};
   (s.extLimits??=[]).push({kind:'g627AttackCap',player,...duration,
-   spellSource:t.source,spellCost:cost(faces(card(t.source)).at(-1))});
+   ...(t.g2228NonSpell?{}:{spellSource:t.source,spellCost:cost(faces(card(t.source)).at(-1))})});
   break;
  }
  case'g34_NextOpponentStay1643':
@@ -14068,6 +14073,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(abilities&&!watcher.sealed)send(s,1-p,watcher,'Sequence',{defs:abilities,g694Defender:ref});
   }
  }const c=effective(x,s),own=s.players[p];
+ if(s.g481Attackers.events.filter(event=>event.p===p).length===2&&ownCondition(s,p,{g448NoName:'黒魔誕ダーク・ジオス'}))for(const y of own.mana)if(!y.faceDown&&card(y).g2228Gios&&!api.handAbilityIgnored(s,y))send(s,p,y,'Gios2228',{serial:y.zoneSerial||0});
  if(!api.ignored(s,x)&&!api.selfStopped(s,p))for(const grant of x.g34Grants||[])if(grant.turn===s.turn&&grant.g1501AttackRamp)queue(s,p,x,[{op:'Ramp',n:1}]);
  if(c.g1269TeamAttack&&!api.selfStopped(s,p)){
   const attacks=s.g481Attackers.events.filter(event=>event.p===p).length;
@@ -14221,7 +14227,8 @@ const grave=s.players[p].grave.flatMap(x=>{
     return false;
    });
   }
-  const c=effective(x,s),first=!used(s,'g191Tapped',x);mark(s,'g191Tapped',x);if(first&&c.g219FirstTap)queue(s,p,x,c.g219FirstTap);if(first&&c.g191FirstTapUntap)queue(s,p,x,[E('Untap',{g191First:true})]);if(c.g188Tapped)queue(s,p,x,c.g188Tapped);if(c.g34Role==='fourJustice')queue(s,p,x,[C('justiceBreak')]);if(ninja(effective(x,s)))for(const y of active(s,p,'mukade'))if(!used(s,'g34FirstTap',y)){mark(s,'g34FirstTap',y);queue(s,p,y,[E('Draw',{n:1,optional:true})]);}},
+  const counts=s.g2228TapCounts??={},oldCount=counts[key(x)],tapNumber=oldCount?.turn===s.turn?oldCount.n+1:1;counts[key(x)]={turn:s.turn,n:tapNumber};
+  const c=effective(x,s),first=!used(s,'g191Tapped',x);mark(s,'g191Tapped',x);if(c.g2228FirstTwoTap&&tapNumber<=2)queue(s,p,x,[E('Untap',{g191First:true})]);if(first&&c.g219FirstTap)queue(s,p,x,c.g219FirstTap);if(first&&c.g191FirstTapUntap)queue(s,p,x,[E('Untap',{g191First:true})]);if(c.g188Tapped)queue(s,p,x,c.g188Tapped);if(c.g34Role==='fourJustice')queue(s,p,x,[C('justiceBreak')]);if(ninja(effective(x,s)))for(const y of active(s,p,'mukade'))if(!used(s,'g34FirstTap',y)){mark(s,'g34FirstTap',y);queue(s,p,y,[E('Draw',{n:1,optional:true})]);}},
  beforeBreak1136(s,defender,uids){
   const context=s.breakContext;
   if(!context||context.g1136Prepared)return false;
@@ -14916,7 +14923,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(grants.g474AttackEnd&&(!grants.g1020FirstOwnAttack||a.g543First))queue(s,a.player,x,grants.g474AttackEnd,source);
   if(endCard.g34Role==='revvo'&&x.entered===s.turn&&s.players[a.player].shields.length<=2)queue(s,a.player,x,[E('Lock',{limit:{kind:'g34NoLose',player:a.player,expires:'start',who:a.player}})]);if(!colors(effective(x,s)).includes('闇')&&(active(s,0,'baromreizu').length||active(s,1,'baromreizu').length)){for(const p of[0,1])for(const watcher of active(s,p,'baromreizu'))queue(s,p,watcher,[E('ExactMove',{owner:a.player,to:'grave',target:x.uid,targetIncarnation:x.incarnation||0})]);}},
  expire(s,when,p){if(when==='start')for(const own of s.players)for(const x of own.battle)if(x.g1357Copies){x.g1357Copies=x.g1357Copies.filter(c=>c.expiresStart!==p);if(!x.g1357Copies.length)delete x.g1357Copies;}if(when==='start')for(const own of s.players)for(const x of [...own.mana,...own.battle])if(x.tapLocks)x.tapLocks=x.tapLocks.filter(l=>typeof l!=='object'||l.who!==p||s.players[p].turns<l.afterTurns);if(when==='end'){s.g34Discounts=(s.g34Discounts||[]).filter(x=>x.turn!==s.turn);s.g484BreakEnds=(s.g484BreakEnds||[]).filter(x=>x.turn!==s.turn);}},
- inherit(s,base,x){if(used(s,'g191Tapped',base))mark(s,'g191Tapped',x);if(base.g34Grants)(x.g34Grants??=[]).push(...structuredClone(base.g34Grants));if(base.g34Delayed)x.g34Delayed=structuredClone(base.g34Delayed);},
+ inherit(s,base,x){const taps=s.g2228TapCounts?.[key(base)];if(taps?.turn===s.turn){const current=s.g2228TapCounts[key(x)];s.g2228TapCounts[key(x)]={turn:s.turn,n:Math.max(taps.n,current?.turn===s.turn?current.n:0)};}if(used(s,'g191Tapped',base))mark(s,'g191Tapped',x);if(base.g34Grants)(x.g34Grants??=[]).push(...structuredClone(base.g34Grants));if(base.g34Delayed)x.g34Delayed=structuredClone(base.g34Delayed);},
  selected447(s,p,a,d){
   if(a.kind==='attack')return;
   const v=a.kind==='extended'?d?.choices?.[a.choice]?.value:null;
