@@ -1,0 +1,35 @@
+import fs from'node:fs';import{createHash}from'node:crypto';import test from'node:test';import assert from'node:assert/strict';import{randomBytes}from'node:crypto';import{sealRoom,openRoom,projectRoom}from'../server/duel-core.mjs';import{shieldCards}from'../dist/shield-state.js';import{e,field,add,give,pick,verifyBatch,N,L,F,W}from'./target10000-fixture.mjs';import{act,inst}from'./target-fixture.mjs';
+const WA='dmx15-016',DO='dmr03-029',RA='dmx15-s01';verifyBatch(2206);e.setRandomSource(null);const legal=s=>e.getLegalActions(s),has=(s,p,z,x)=>s.players[p][z].some(y=>y.uid===x.uid),vals=s=>(s.decision?.choices||[]).map(x=>x.value?.uid??x.value),phys=s=>e.physicalCards(s).map(x=>x.uid).sort();
+function board(p=0){const s=field();s.active=p;s.format='advance';for(const q of[0,1]){give(s,q,'deck',Array(35).fill(N));give(s,q,'mana',Array(15).fill(W));for(let i=0;i<15;i++){add(s,q,'mana',L);add(s,q,'mana','dm01-s06');add(s,q,'mana',N);add(s,q,'mana',F);}}return s;}
+const room=s=>({schemaVersion:1,code:'1234567890ABCDEF',revision:1,hostUid:'h',guestUid:'g',profiles:[{name:'H'},{name:'G'}],phase:'playing',engineVersion:e.ENGINE_VERSION,expiresAt:Date.now()+60000,updatedAt:Date.now(),events:[],requests:[],game:s});
+function restore(s){const k=randomBytes(32).toString('base64'),r=openRoom(sealRoom(room(s),k),k);assert.deepEqual(legal(s),legal(r.game));assert.deepEqual(phys(s),phys(r.game));return r.game;}
+function done(s){for(let i=0;s.decision&&s.winner===null;i++){assert.ok(i<150,JSON.stringify(s.decision));if(s.decision.type==='effectOrder')act(s,'orderEffect');else if(vals(s).includes(null))pick(s,null);else e.step(s,legal(s).find(a=>['allowLeave','skipTrigger','noBlock'].includes(a.kind))||e.chooseAI(s));}}
+function cast(s,id){s.phase='main';const x=add(s,s.active,'hand',id);act(s,'play',a=>a.uid===x.uid&&!a.alternative);return x;}
+
+
+
+
+
+function attack(s,x){s.phase='attack';act(s,'attack',a=>a.uid===x.uid&&a.target==='player');}
+function native(s,p,source,defs){s.phase='main';s.extTasks=[{op:'g34_Sequence',p,source,defs}];act(s,'toAttack');}
+function end(s){s.phase='attack';act(s,'endTurn');done(s);}
+
+
+
+
+
+function order(s,id){const q=s.pendingEffects.find(x=>x.source===id);assert.ok(q,JSON.stringify(s.pendingEffects));act(s,'orderEffect',a=>a.effectId===q.effectId);}
+
+
+
+
+
+
+
+for(const p of[0,1])for(const n of[6,7])test('Wai QA36966 snapshot Outrage threshold buff and extra break persist after count changes, only then-present allied Outrage '+[p,n],()=>{let s=board(p),out=Array.from({length:n},()=>add(s,p,'battle','dmrp08-084')),plain=add(s,p,'battle',N),enemy=add(s,1-p,'battle','dmrp08-084');const base=e.power(out[0],false,s);cast(s,WA);done(s);assert.equal(e.power(out[0],false,s),base+(n===7?77777:3000));assert.equal(s.extLimits.filter(x=>x.kind==='g412ExtraBreak'&&x.ref.uid===out[0].uid)[0].amount,n===7?7:1);assert.equal(e.power(plain,false,s),2000);const removed=s.players[p].battle.findIndex(x=>x.uid===out[1].uid);s.players[p].grave.push(...s.players[p].battle.splice(removed,1));assert.equal(e.power(out[0],false,s),base+(n===7?77777:3000));const later=add(s,p,'battle','dmrp08-084');assert.equal(e.power(later,false,s),base);assert.equal(e.power(enemy,false,s),base);assert.equal(s.players[p].mana.filter(x=>x.tapped).length,5);s=restore(s);assert.equal(e.power(s.players[p].battle.find(x=>x.uid===out[0].uid),false,s),base+(n===7?77777:3000));end(s);assert.equal(e.power(s.players[p].battle.find(x=>x.uid===out[0].uid),false,s),base);});
+for(const p of[0,1])for(const id of[W,N,'dm01-090'])for(const tapped of[false,true])test('Dondon paid1 taps one own creature; ONLY newly tapped enables lure and optional WaterDark draw '+[p,id,tapped],()=>{let s=board(p);const x=add(s,p,'battle',id,{tapped}),other=add(s,p,'battle',N,{tapped:true}),hand=s.players[p].hand.length;cast(s,DO);s=restore(s);pick(s,x.uid);const waterDark=e.civilizations(e.card(id)).some(c=>['水','闇'].includes(c));if(!tapped&&waterDark){assert.equal(s.decision.task.op,'g34_Draw');pick(s,1);}done(s);assert.equal(s.players[p].hand.length,hand+Number(!tapped&&waterDark));assert.equal(s.g42Lures?.some(l=>l.uid===x.uid)||false,!tapped);assert.equal(s.players[p].mana.filter(x=>x.tapped).length,1);end(s);const a=add(s,1-p,'battle',N);s.phase='attack';let attacks=legal(s).filter(x=>x.kind==='attack'&&x.uid===a.uid);assert.equal(attacks.some(y=>y.target==='player'),tapped);assert.ok(legal(s).some(x=>x.kind==='endTurn'));end(s);assert.ok(!s.g42Lures?.some(l=>l.uid===x.uid));});
+for(const p of[0,1])test('Dondon literal QA45554 already tapped DARK MATERIAL COMPLEX creates NO lure and NO draw '+p,()=>{const s=board(p),x=add(s,p,'battle','dm23rp4-S02',{tapped:true}),hand=s.players[p].hand.length;cast(s,DO);pick(s,x.uid);done(s);assert.equal(s.players[p].hand.length,hand);assert.ok(!s.g42Lures?.length);});
+const cards=JSON.parse(fs.readFileSync('dist/cards.json')).cards,colors=id=>e.civilizations(e.card(id));const mult=(cs)=>cards.find(c=>c.type==='creature'&&colors(c.id).length===cs.length&&cs.every(x=>colors(c.id).includes(x))&&!c.g34Omega&&!c.g1535Jindragon).id;
+for(const p of[0,1])test('Rave literal QA36948 L LW LWD can all occupy distinct slots, selected together before simultaneous destruction, no duplicate/colorless '+p,()=>{let s=board(p),base=add(s,p,'battle','dmr12-020'),light=add(s,1-p,'battle',L),lw=add(s,1-p,'battle',mult(['光','水'])),lwd=add(s,1-p,'battle',mult(['光','水','闇'])),zero=add(s,1-p,'battle','dmr08-v02');const x=add(s,p,'hand',RA);s.phase='main';act(s,'play',a=>a.uid===x.uid);act(s,'evolve',a=>a.baseUid===base.uid);done(s);assert.equal(s.players[p].mana.filter(x=>x.tapped).length,10);attack(s,x);assert.equal(s.decision.task.op,'g34_Select');assert.ok(!vals(s).includes(zero.uid)&&!vals(s).includes(x.uid));pick(s,lwd.uid);assert.ok(!vals(s).includes(lwd.uid));pick(s,lw.uid);assert.ok(has(s,1-p,'battle',lwd));s=restore(s);pick(s,light.uid);assert.ok([light,lw,lwd].every(x=>has(s,1-p,'grave',x)));assert.ok(has(s,1-p,'battle',zero));done(s);});
+for(const p of[0,1])test('Rave mandatory five distinct civilization targets, Q4 and EternalOmega returns physical evolution with its base to hand '+p,()=>{let s=board(p),x=add(s,p,'battle',RA,{under:[inst('dmr12-020')]}),targets=[L,W,'dm01-090',F,N].map(id=>add(s,1-p,'battle',id));assert.equal(e.effectiveCard(x,s).breaker,4);attack(s,x);for(const target of targets)pick(s,target.uid);assert.ok(targets.every(x=>has(s,1-p,'grave',x)));done(s);s.phase='main';s.extTasks=[{op:'g34_ExactMove',p:1-p,source:'dm01-027',owner:p,target:x.uid,targetIncarnation:x.incarnation||0,to:'grave'}];act(s,'toAttack');done(s);assert.ok(has(s,p,'hand',x));assert.ok(s.players[p].hand.some(y=>y.cardId==='dmr12-020'));});
+for(const p of[0,1])test('Wai power and extra break are external instructions on ignored Outrage recipient '+p,()=>{const s=board(p),x=add(s,p,'battle','dmrp08-084',{g35Ignored:s.turn});cast(s,WA);done(s);assert.equal(e.power(x,false,s),e.card(x.cardId).power+3000);assert.equal(e.effectiveCard(x,s).extraBreak,1);});

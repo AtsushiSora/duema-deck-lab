@@ -112847,5 +112847,160 @@
       "g1245HandSpellRecast": true,
       "g2205Mana7": true
     }
+  },
+  "dmx15-016": {
+    "phase": 2206,
+    "faces": [
+      {
+        "name": "必殺！ワイの龍炎",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "バトルゾーンに自分のアウトレイジが７体以上あれば、このターン、バトルゾーンにある自分のアウトレイジすべてのパワーは+77777され、シールドをさらに７枚ブレイクする。バトルゾーンに自分のアウトレイジが７体なければ、このターン、バトルゾーンにある自分のアウトレイジすべてのパワーは+3000され、シールドをさらに１枚ブレイクする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "creature": true,
+            "race": "アウトレイジ",
+            "g258Civil": 7
+          },
+          "defs": [
+            {
+              "op": "GroupPower",
+              "owner": "self",
+              "filter": {
+                "creature": true,
+                "race": "アウトレイジ"
+              },
+              "power": 77777,
+              "spell": true
+            },
+            {
+              "op": "GroupLasting412",
+              "owner": "self",
+              "filter": {
+                "creature": true,
+                "race": "アウトレイジ"
+              },
+              "extraBreak": 7,
+              "spell": true
+            }
+          ],
+          "elseDefs": [
+            {
+              "op": "GroupPower",
+              "owner": "self",
+              "filter": {
+                "creature": true,
+                "race": "アウトレイジ"
+              },
+              "power": 3000,
+              "spell": true
+            },
+            {
+              "op": "GroupLasting412",
+              "owner": "self",
+              "filter": {
+                "creature": true,
+                "race": "アウトレイジ"
+              },
+              "extraBreak": 1,
+              "spell": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr03-029": {
+    "phase": 2206,
+    "faces": [
+      {
+        "name": "ドンドン打つべしナウ",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 1,
+        "costText": "1",
+        "abilityText": "S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nバトルゾーンにある自分のクリーチャーを１体、タップする。次の自分のターンのはじめまで、相手のクリーチャーが攻撃するたび、そのクリーチャーは可能であればこのようにしてタップしたクリーチャーを攻撃する。このようにしてタップしたクリーチャーが水または闇のクリーチャーであれば、カードを１枚引いてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "tap": true,
+          "g2206Dondon": true,
+          "spell": true
+        }
+      ]
+    }
+  },
+  "dmx15-s01": {
+    "phase": 2206,
+    "faces": [
+      {
+        "name": "聖忌祭 レイヴ・ディアボロス",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "進化-自分のオラクリオン１体の上に置く。\nこのクリーチャーが攻撃する時、相手の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーを１体ずつ破壊する。\nQ・ブレイカー（このクリーチャーはシールドを４枚ブレイクする）\nエターナル・Ω（このクリーチャーがバトルゾーンを離れる時、かわりに手札に戻す）",
+        "race": "オラクリオン/ワールド・コマンド",
+        "powerText": "23000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "オラクリオン"
+      },
+      "breaker": 4,
+      "g34Omega": true,
+      "g34Attack": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 5,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          },
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "g173Targets": true,
+          "g193Select": true
+        }
+      ]
+    }
   }
 }
