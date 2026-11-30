@@ -360097,20 +360097,115 @@
       ],
       "supportBatch": "phase-2225",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp22-021",
+      "name": "ドラヴィ圧鬼の巻",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 2,
+      "power": 0,
+      "race": "デモニオ/鬼レクスターズ",
+      "text": "S・トリガー S・トリガー（このタマシードをシールドゾーンから手札に加える時、コストを支払わずにすぐ使ってもよい）\nシンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、次の自分のターンのはじめまで、相手のクリーチャーは可能なら攻撃する。\nシンカパワー：このタマシードが進化する時、次の自分のターンのはじめまで、この進化したクリーチャーが各ターンはじめてバトルに勝った時、アンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-021",
+      "limit": 4,
+      "trigger": true,
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ForceGroup546",
+          "when": "untilOwnStart",
+          "snapshot": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g397Shinka": [
+        {
+          "op": "ShinkaGrant397",
+          "untilStart": true,
+          "g1058FollowUnit": true,
+          "grant": {
+            "g189BattleWin": [
+              {
+                "op": "Untap",
+                "g191First": true,
+                "g752FirstOnly": true
+              }
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2226",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp22-017",
+      "name": "バロム魔神の封",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 5,
+      "power": 0,
+      "race": "デモニオ/鬼レクスターズ",
+      "text": "S・トリガー S・トリガー（このタマシードをシールドゾーンから手札に加える時、コストを支払わずにすぐ使ってもよい）\nシンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、相手の手札を１枚見ないで選び、捨てさせる。その後、捨てたカードのコスト以下の相手のクリーチャーを１体破壊する。\nシンカパワー：このタマシードが進化する時、シールドを１つ選び、ブレイクしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-017",
+      "limit": 4,
+      "trigger": true,
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773",
+          "g2226Barom": true
+        }
+      ],
+      "g397Shinka": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "sumBoth": true,
+              "min": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "シールドを1つブレイクする？",
+              "defs": [
+                {
+                  "op": "BreakEither1612"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2226",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2225,
-    "checkedAt": "2026-11-30T22:15:50.914Z",
-    "baseCount": 10888,
-    "newEffectCards": 3,
+    "phase": 2226,
+    "checkedAt": "2026-11-30T22:25:42.036Z",
+    "baseCount": 10891,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10891,
+    "totalCount": 10893,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/33708/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36711/",
-      "https://dm.takaratomy.co.jp/rule/qa/42657/"
+      "https://dm.takaratomy.co.jp/rule/qa/41431/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -396246,6 +396341,23 @@
         "totalCount": 10888,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2225,
+        "checkedAt": "2026-11-30T22:15:50.914Z",
+        "baseCount": 10888,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10891,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/33708/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36711/",
+          "https://dm.takaratomy.co.jp/rule/qa/42657/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

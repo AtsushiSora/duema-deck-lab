@@ -1,0 +1,216 @@
+{
+  "phase": 2226,
+  "baseline": "2ebec201e3323f71ba4612c4e58e1ad31c23c734",
+  "checkedAt": "2026-11-30T22:25:42.036Z",
+  "baseCount": 10891,
+  "target": 11355,
+  "description": "Complete Dravi snapshot force-attack and first-battle-win Shinka, and Barom blind discarded-cost destruction plus optional either-side shield break",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/41431/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp22-021",
+      "name": "ドラヴィ圧鬼の巻",
+      "canonicalId": "dmrp22-021",
+      "printId": "dmrp22-021",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-021",
+      "faces": [
+        {
+          "name": "ドラヴィ圧鬼の巻",
+          "typeText": "タマシード",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "S・トリガー S・トリガー（このタマシードをシールドゾーンから手札に加える時、コストを支払わずにすぐ使ってもよい）\nシンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、次の自分のターンのはじめまで、相手のクリーチャーは可能なら攻撃する。\nシンカパワー：このタマシードが進化する時、次の自分のターンのはじめまで、この進化したクリーチャーが各ターンはじめてバトルに勝った時、アンタップする。",
+          "race": "デモニオ/鬼レクスターズ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "seed",
+        "trigger": true,
+        "shinkalize": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ForceGroup546",
+            "when": "untilOwnStart",
+            "snapshot": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g397Shinka": [
+          {
+            "op": "ShinkaGrant397",
+            "untilStart": true,
+            "g1058FollowUnit": true,
+            "grant": {
+              "g189BattleWin": [
+                {
+                  "op": "Untap",
+                  "g191First": true,
+                  "g752FirstOnly": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-021.jpg",
+      "imageSha256": "3980c03dd3441b228bbe4be31b78f8bb0e143f543f751c3ee402344289f7ac15",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-021-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "df120939aa8cc489bd15d0f415af436a9470e534a8c430d0dec9d862cb5eb656",
+        "allSearchIds": [
+          "dmrp22-021"
+        ],
+        "allExactPrints": [
+          "dmrp22-021"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T22:25:42.036Z",
+        "sha256": "91e9ad302002d7d5424b444ba47f02f132980b6802ca146152353c537f0de287",
+        "facesMatched": true,
+        "imageSha256": "3980c03dd3441b228bbe4be31b78f8bb0e143f543f751c3ee402344289f7ac15"
+      }
+    },
+    {
+      "id": "dmrp22-017",
+      "name": "バロム魔神の封",
+      "canonicalId": "dmrp22-017",
+      "printId": "dmrp22-017",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-017",
+      "faces": [
+        {
+          "name": "バロム魔神の封",
+          "typeText": "タマシード",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "S・トリガー S・トリガー（このタマシードをシールドゾーンから手札に加える時、コストを支払わずにすぐ使ってもよい）\nシンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、相手の手札を１枚見ないで選び、捨てさせる。その後、捨てたカードのコスト以下の相手のクリーチャーを１体破壊する。\nシンカパワー：このタマシードが進化する時、シールドを１つ選び、ブレイクしてもよい。",
+          "race": "デモニオ/鬼レクスターズ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "seed",
+        "trigger": true,
+        "shinkalize": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BlindDiscard773",
+            "g2226Barom": true
+          }
+        ],
+        "g397Shinka": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "shields",
+                "sumBoth": true,
+                "min": 1
+              }
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "title": "シールドを1つブレイクする？",
+                "defs": [
+                  {
+                    "op": "BreakEither1612"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-017.jpg",
+      "imageSha256": "249e0613a364375064bdefd31b7c85c3521be81e2bc89b676c234155291f32fd",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-017-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c9bf2800c67547abc172db57d8507a156a7135a46a7dd5c1998acb466a95cf21",
+        "allSearchIds": [
+          "dmrp22-017"
+        ],
+        "allExactPrints": [
+          "dmrp22-017"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T22:25:42.036Z",
+        "sha256": "76a97c9f39debeaf4f1e8a3f867b87aa8fd2b1d1355a5a0a91100af057c7c1cd",
+        "facesMatched": true,
+        "imageSha256": "249e0613a364375064bdefd31b7c85c3521be81e2bc89b676c234155291f32fd"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41431/",
+      "sha256": "6a4092bfdf038ada2ea0c104d83b0ae1e14fb2d0ec64f2308f7b23240c53f412",
+      "checkedAt": "2026-11-30T22:25:42.036Z",
+      "reproduced": true,
+      "tests": "tests/standard2226-effects.test.mjs",
+      "ruling": "よくある質問 Q相手のタマシードがバトルゾーンにある状況で、自分は《ドラヴィ圧鬼の巻》を出し、「出た時」の能力を解決しました。次の相手のターンに相手のタマシードが進化した場合、その進化クリーチャーは攻撃しなければいけませんか？ Aいいえ、攻撃する必要はありません。この能力は、《ドラヴィ圧鬼の巻》が出た時点でバトルゾーンにいた相手のクリーチャーのみに効果を与えます。タマシードには効果がありません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex16-012",
+      "name": "モモキング -旅丸-",
+      "reason": "公式全文・基本情報・全3版画像・再録・QA39982を照合。実際にマナカードをタップしたかに基づく登場置換を他の登場置換と共存させ、シンカパワーが相手の現在のターンに発生した場合も「次の相手のターン」だけを制限する必要がある。既存costPaidや非召喚判定のみの部分登録を避けて保留。",
+      "relatedRules": [
+        "https://dm.takaratomy.co.jp/rule/qa/39982/"
+      ]
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Momoking Tabimaru full no-physical-mana entry replacement and next-opponent-turn restriction",
+      "Byras Gale trigger spell return",
+      "Rydon physical stacking"
+    ],
+    "rulingScope": "Full tamaseed and Shinka abilities with actual evolution, own/opposing turns and next-own-start expiry; literal QA41431 snapshot does not affect seed evolved later. Barom physical blind hand choice, real discard result, all Twin costs and actual ST.",
+    "resolvedAttempts": "Initial focused run exposed fixture errors: attack checks ran during charge phase, the QA41431 Fire evolution used a Dark-only base, and Twin-cost callbacks were asserted before the native reference chooser. Corrected these fixtures, added real infinity-cost and S Trigger flows, and passed all 31 focused tests. Barom optional shield breaking is explicitly Offer-gated because BreakEither1612 itself does not interpret optional."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T22:25:42.036Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp22-021": 4,
+      "dmrp22-017": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

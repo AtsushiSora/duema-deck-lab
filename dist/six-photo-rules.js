@@ -5466,7 +5466,8 @@ export function createSixPhotoRules(api){
  }
  case'g34_DiscardReference1961':{
   const n=t.reference;
-  if(t.g1989ZeroMinute)start(s,t,[{op:'Select',owner:'opponent',origin:'battle',to:'hand',n:'all',optional:true,g173Targets:true,g193Select:true,filter:{creature:true},g1989CostBudget:n,title:'捨てたカードのコスト以下になるよう相手を選ぶ'}]);
+  if(t.mode==='barom2226')start(s,t,[{op:'Target',to:'grave',optional:false,filter:{creature:true,...(n==='∞'?{}:{max:n})}}]);
+  else if(t.g1989ZeroMinute)start(s,t,[{op:'Select',owner:'opponent',origin:'battle',to:'hand',n:'all',optional:true,g173Targets:true,g193Select:true,filter:{creature:true},g1989CostBudget:n,title:'捨てたカードのコスト以下になるよう相手を選ぶ'}]);
   else if(t.mode==='touch')start(s,t,[{op:'Select',origin:'grave',to:'hand',n:1,filter:{g228Face:{type:'creature',...(n==='∞'?{}:{max:n})}}}]);
   else if(t.mode==='wolf')start(s,t,[{op:'Select',origin:'grave',deploy:true,n:1,optional:true,filter:{creature:true,color:'闇',belowCost:n}}]);
   else if(t.stage1961==='lock'){
@@ -11050,7 +11051,7 @@ export function createSixPhotoRules(api){
   }else{
    const ids=selected.map(i=>t.slots?.[i]??hand[i]?.uid).filter(uid=>hand.some(x=>x.uid===uid));
    if(ids.length){
-    const after=t.g1816DrawIfCreature?task('g34_RabbitDraw1816',t.p,t.source,{
+    const after=t.g2226Barom?{...t,op:'g34_DiscardResult1961',mode:'barom2226',costs:[...new Set(faces(card(hand.find(x=>x.uid===ids[0]))).map(c=>cost(c)===Infinity?'∞':cost(c)))]}:t.g1816DrawIfCreature?task('g34_RabbitDraw1816',t.p,t.source,{
      creature:card(hand.find(x=>x.uid===ids[0])).type==='creature'
     }):t.g1249DeclaredCost===undefined?null:task('g34_CheckBlindDiscardCost1249',t.p,t.source,{
      cardId:hand.find(x=>x.uid===ids[0]).cardId,number:t.g1249DeclaredCost

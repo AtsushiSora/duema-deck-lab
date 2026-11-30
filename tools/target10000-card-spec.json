@@ -117839,5 +117839,110 @@
         }
       ]
     }
+  },
+  "dmrp22-021": {
+    "phase": 2226,
+    "faces": [
+      {
+        "name": "ドラヴィ圧鬼の巻",
+        "typeText": "タマシード",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "S・トリガー S・トリガー（このタマシードをシールドゾーンから手札に加える時、コストを支払わずにすぐ使ってもよい）\nシンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、次の自分のターンのはじめまで、相手のクリーチャーは可能なら攻撃する。\nシンカパワー：このタマシードが進化する時、次の自分のターンのはじめまで、この進化したクリーチャーが各ターンはじめてバトルに勝った時、アンタップする。",
+        "race": "デモニオ/鬼レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "trigger": true,
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ForceGroup546",
+          "when": "untilOwnStart",
+          "snapshot": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g397Shinka": [
+        {
+          "op": "ShinkaGrant397",
+          "untilStart": true,
+          "g1058FollowUnit": true,
+          "grant": {
+            "g189BattleWin": [
+              {
+                "op": "Untap",
+                "g191First": true,
+                "g752FirstOnly": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "dmrp22-017": {
+    "phase": 2226,
+    "faces": [
+      {
+        "name": "バロム魔神の封",
+        "typeText": "タマシード",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "S・トリガー S・トリガー（このタマシードをシールドゾーンから手札に加える時、コストを支払わずにすぐ使ってもよい）\nシンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、相手の手札を１枚見ないで選び、捨てさせる。その後、捨てたカードのコスト以下の相手のクリーチャーを１体破壊する。\nシンカパワー：このタマシードが進化する時、シールドを１つ選び、ブレイクしてもよい。",
+        "race": "デモニオ/鬼レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "trigger": true,
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BlindDiscard773",
+          "g2226Barom": true
+        }
+      ],
+      "g397Shinka": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "sumBoth": true,
+              "min": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "シールドを1つブレイクする？",
+              "defs": [
+                {
+                  "op": "BreakEither1612"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

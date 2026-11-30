@@ -1,0 +1,184 @@
+{
+  "phase": 2226,
+  "checkedAt": "2026-11-30T22:34:29.518Z",
+  "baseline": "2ebec201e3323f71ba4612c4e58e1ad31c23c734",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10891,
+  "currentNames": 10893,
+  "remainingNames": 462,
+  "added": [
+    {
+      "id": "dmrp22-021",
+      "name": "ドラヴィ圧鬼の巻"
+    },
+    {
+      "id": "dmrp22-017",
+      "name": "バロム魔神の封"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2226,
+    "baseline": "2ebec201e3323f71ba4612c4e58e1ad31c23c734",
+    "originalDefinitionsUnchanged": 10891,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10893,
+    "uniqueIds": 10893,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10891,
+    "existingImageReferenceRowsUnchanged": 14295,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2226": {
+      "name": "official-2226",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2226.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.389,
+      "log": "tmp/duema-target-10000/official-2226.log",
+      "passed": 0,
+      "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+    },
+    "focused-2226-all": {
+      "name": "focused-2226-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2226-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.204,
+      "log": "tmp/duema-target-10000/focused-2226-all.log",
+      "passed": 31,
+      "logSha256": "f3c906b9478a8bb5984b00c80d5bdeb78c6a84ea46a8dfaf08ed079c3a37dfea"
+    },
+    "related-2226": {
+      "name": "related-2226",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(TratoWolf |BlackTouch |QA47366 |Evil actualINFINITY|a creature untapped after attacking|an attack prohibition|Viva as a base|Viva’s resolved grant|Messer can)",
+        "tests/standard1961-effects.test.mjs",
+        "tests/standard546-effects.test.mjs",
+        "tests/standard1058-effects.test.mjs",
+        "tests/standard752-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.559,
+      "log": "tmp/duema-target-10000/related-2226.log",
+      "passed": 38,
+      "logSha256": "aa7aee016a2a3f0bb0e9ab9436db4ac1b9654a50d14ba567b453c74edd43f623"
+    },
+    "check-2226": {
+      "name": "check-2226",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.985,
+      "log": "tmp/duema-target-10000/check-2226.log",
+      "passed": 0,
+      "logSha256": "83def6c3eda32c8026431d2e15e021e9acb9e051fc1d10bf8e793f17b43c5798"
+    },
+    "audit-2226": {
+      "name": "audit-2226",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.216,
+      "log": "tmp/duema-target-10000/audit-2226.log",
+      "passed": 0,
+      "logSha256": "b4a40184a6f9e0187a89a91c28e43465675ba4741f3dd1d2c63ca0940e8e84d3"
+    },
+    "invariants-2226": {
+      "name": "invariants-2226",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2226"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.35,
+      "log": "tmp/duema-target-10000/invariants-2226.log",
+      "passed": 0,
+      "logSha256": "1e443f2882b6c03225205f91edab743f68f0340ff553847dc85374aa9bd59c92"
+    }
+  },
+  "totalTestsPassed": 69,
+  "manifest": "tools/support-phase-2226.json",
+  "supported": 10893,
+  "pending": 956,
+  "engineVersion": "0.602.750",
+  "held": [
+    {
+      "id": "dmex16-012",
+      "name": "モモキング -旅丸-",
+      "reason": "公式全文・基本情報・全3版画像・再録・QA39982を照合。実際にマナカードをタップしたかに基づく登場置換を他の登場置換と共存させ、シンカパワーが相手の現在のターンに発生した場合も「次の相手のターン」だけを制限する必要がある。既存costPaidや非召喚判定のみの部分登録を避けて保留。",
+      "relatedRules": [
+        "https://dm.takaratomy.co.jp/rule/qa/39982/"
+      ]
+    }
+  ],
+  "nextCandidates": [
+    "Momoking Tabimaru full no-physical-mana entry replacement and next-opponent-turn restriction",
+    "Byras Gale trigger spell return",
+    "Rydon physical stacking"
+  ],
+  "verificationScope": "Full tamaseed and Shinka abilities with actual evolution, own/opposing turns and next-own-start expiry; literal QA41431 snapshot does not affect seed evolved later. Barom physical blind hand choice, real discard result, all Twin costs and actual ST.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2226-first",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2226-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.714,
+      "log": "tmp/duema-target-10000/focused-2226-first.log",
+      "reason": "Initial focused run exposed fixture errors: attack checks ran during charge phase, the QA41431 Fire evolution used a Dark-only base, and Twin-cost callbacks were asserted before the native reference chooser. Corrected these fixtures, added real infinity-cost and S Trigger flows, and passed all 31 focused tests. Barom optional shield breaking is explicitly Offer-gated because BreakEither1612 itself does not interpret optional."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}
