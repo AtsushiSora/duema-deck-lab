@@ -353598,18 +353598,105 @@
       ],
       "supportBatch": "phase-2181",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm13-019",
+      "name": "電磁無頼アカシック・サード",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "サイバーロード/ビーストフォーク",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーがバトルする時、自分の山札の上から、クリーチャーが出るまでカードを表向きにする。そのターンの終わりまで、このクリーチャーは、表向きにされたクリーチャーになる。表向きにしたカードをすべて自分の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm13-019",
+      "limit": 4,
+      "g1305BattleTasks": [
+        {
+          "op": "Akashic2182"
+        }
+      ],
+      "supportBatch": "phase-2182",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-025",
+      "name": "桜龍パーフェクト・スターズ",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ワールド・ドラゴン/生徒会組/アオハル組/Jack-Pot",
+      "text": "スピードアタッカー\nこのクリーチャーが攻撃する時、カードを１枚引いてもよい。そうしたら、自分の手札を１枚、超次元ゾーンに置く。こうして置いたカードがドラゴン・クリーチャーなら、次の自分のターンのはじめまで、このクリーチャーはそのクリーチャーになる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-025",
+      "limit": 4,
+      "speedAttacker": true,
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "title": "1枚引いて手札1枚を超次元に置く？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "StarsHand2182"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2182",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx12b-020",
+      "name": "レッツ・デュエル兄弟",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "バトルゾーンにある自分のファイアー・バードをすべて、好きな順序で自分の山札の一番下に置く。その後、その枚数の進化ではないアーマード・ドラゴンが出るまで、山札の上からカードをすべてのプレイヤーに見せる。こうして見せた進化ではないアーマード・ドラゴンをすべてバトルゾーンに出し、残りを自分の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx12b-020",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DuelBrothers2182"
+        }
+      ],
+      "supportBatch": "phase-2182",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2181,
-    "checkedAt": "2026-11-30T15:02:12.692Z",
-    "baseCount": 10734,
+    "phase": 2182,
+    "checkedAt": "2026-11-30T15:08:31.474Z",
+    "baseCount": 10737,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10737,
+    "totalCount": 10740,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35110/"
+      "https://dm.takaratomy.co.jp/rule/qa/40869/",
+      "https://dm.takaratomy.co.jp/rule/qa/49217/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -389064,6 +389151,21 @@
         "totalCount": 10734,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2181,
+        "checkedAt": "2026-11-30T15:02:12.692Z",
+        "baseCount": 10734,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10737,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35110/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

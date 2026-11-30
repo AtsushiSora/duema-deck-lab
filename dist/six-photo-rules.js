@@ -1352,7 +1352,7 @@ export function createSixPhotoRules(api){
    const names=faces(card(rows[i])).flatMap(c=>[creatureFaceName(c),...(c.additionalNames||[])]).map(exactName);
    if(names.some(name=>seen.has(name))){end=i+1;break;}for(const name of names)seen.add(name);
   }rows=rows.slice(0,end);}
-  if(t.g1603UntilFilter){const stop=rows.findIndex(x=>matches(s,owner,x,t.g1603UntilFilter));if(stop>=0)rows=rows.slice(0,stop+1);}
+  if(t.g1603UntilFilter){let left=t.g2182UntilN??1;const stop=rows.findIndex(x=>matches(s,owner,x,t.g1603UntilFilter)&&--left===0);if(stop>=0)rows=rows.slice(0,stop+1);}
   if(t.g1794UntilName){const stop=rows.findIndex(x=>faces(card(x)).some(face=>[creatureFaceName(face),...(face.additionalNames||[])].some(name=>exactName(name)===t.g1794UntilName)));if(stop>=0)rows=rows.slice(0,stop+1);}
   if(t.g1013ThroughNonMulti){
    const stop=rows.findIndex(x=>new Set(faces(card(x)).flatMap(colors)).size<2);
@@ -3003,6 +3003,33 @@ export function createSixPhotoRules(api){
   if(t.n>0&&rows.length){choice(s,t,'パワーを-2000する相手のクリーチャーを選ぶ（残り'+t.n+'回）',rows);break;}
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
+ }
+ case'g34_Akashic2182':{
+  const filter={creature:true},ids=look(s,{...t,n:own.deck.length,public:true,g1660PublicReveal:true,g1603UntilFilter:filter});
+  const found=own.deck.find(y=>y.uid===ids.at(-1)&&matches(s,t.p,y,filter)),host=sourceHost474(s,t)?.x;
+  if(host&&found&&!host.sealed&&api.isCreature(s,host)){
+   api.copyCreature1357(s,t.p,host,found,true);
+   // QA40869: zero-power copy leaves BEFORE the revealed cards enter the grave.
+   api.powerCleanup(s);
+  }
+  start(s,t,[{op:'LookRest530',ids,rest:'grave'}]);break;
+ }
+ case'g34_StarsHand2182':{
+  if(!api.canMoveZone(s,t.p,'hand')||!own.hand.length)break;
+  choice(s,t,'手札1枚を超次元ゾーンに置く（ドラゴンなら変身）',own.hand.map(y=>opt(card(y).name,y.uid,5+cost(card(y)),y.cardId)));
+  break;
+ }
+ case'g34_DuelBrothers2182':{
+  const birds=creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&race(effective(y,s),'ファイアー・バード'));
+  if(!birds.length)break;
+  start(s,t,[{op:'Sweep',owner:'self',to:'deck',g994OrderBottom:true,filter:{creature:true,race:'ファイアー・バード'}},
+   {op:'DuelReveal2182',refs:birds.map(y=>({uid:y.uid,serial:y.zoneSerial||0}))}]);break;
+ }
+ case'g34_DuelReveal2182':{
+  const n=t.refs.filter(r=>own.deck.some(y=>y.uid===r.uid&&(y.zoneSerial||0)>r.serial)).length;if(!n)break;
+  const filter={creature:true,nonEvolution:true,race:'アーマード・ドラゴン'},ids=look(s,{...t,n:own.deck.length,public:true,g1660PublicReveal:true,g1603UntilFilter:filter,g2182UntilN:n});
+  start(s,t,[{op:'Select',origin:'deck',g530Ids:ids,n:'all',allMatches:true,deploy:true,filter,
+   after:[{op:'LookRest530',ids,rest:'grave'}]}]);break;
  }
  case'g34_FirstEnd2181':{
   for(const y of creatures(s,t.p))if(!y.sealed&&!y.faceDown&&matches(s,t.p,y,{raceAny:['ゴッド','フェニックス','クリエイター']}))
@@ -9783,6 +9810,15 @@ export function createSixPhotoRules(api){
  case'g34_ZekiaTargets2175':{
   const y=s.players[1-t.p].battle.find(x=>x.uid===v);if(y)put(s,{...t,n:t.n-1,refs:[...t.refs,{uid:y.uid,incarnation:y.incarnation||0}]});break;
  }
+ case'g34_StarsHand2182':{
+  const y=remove(own.hand,v);if(!y)break;
+  const host=sourceHost474(s,t)?.x,dragon=faces(card(y)).some(c=>c.type==='creature'&&race(c,'ドラゴン'));
+  clear(y,'extra');api.addZone(s,t.p,'extra',y);
+  if(dragon&&host&&!host.sealed&&api.isCreature(s,host)){
+   api.copyCreature1357(s,t.p,host,y,true);const copy=host.g1357Copies.at(-1);delete copy.expiresTurn;copy.expiresStart=t.p;
+   api.powerCleanup(s);
+  }break;
+ }
  case'g34_SixBorrow2179':{
   const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(!y)break;const c=card(y),text=String(c.text||'').split(/【呪文(?:面|側)】/,1)[0];
   const literal=text.split('\n').filter(line=>/^このクリーチャー(?:が(?:バトルゾーンに)?出た|をバトルゾーンに出した)時/.test(line.normalize('NFKC').replace(/^\s*■?\s*/,''))).length;
@@ -14549,7 +14585,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   for(const {source,grants}of endCard.g404Inherited||[])
    if(grants.g474AttackEnd)queue(s,a.player,x,grants.g474AttackEnd,source);
   if(endCard.g34Role==='revvo'&&x.entered===s.turn&&s.players[a.player].shields.length<=2)queue(s,a.player,x,[E('Lock',{limit:{kind:'g34NoLose',player:a.player,expires:'start',who:a.player}})]);if(!colors(effective(x,s)).includes('闇')&&(active(s,0,'baromreizu').length||active(s,1,'baromreizu').length)){for(const p of[0,1])for(const watcher of active(s,p,'baromreizu'))queue(s,p,watcher,[E('ExactMove',{owner:a.player,to:'grave',target:x.uid,targetIncarnation:x.incarnation||0})]);}},
- expire(s,when,p){if(when==='start')for(const own of s.players)for(const x of [...own.mana,...own.battle])if(x.tapLocks)x.tapLocks=x.tapLocks.filter(l=>typeof l!=='object'||l.who!==p||s.players[p].turns<l.afterTurns);if(when==='end'){s.g34Discounts=(s.g34Discounts||[]).filter(x=>x.turn!==s.turn);s.g484BreakEnds=(s.g484BreakEnds||[]).filter(x=>x.turn!==s.turn);}},
+ expire(s,when,p){if(when==='start')for(const own of s.players)for(const x of own.battle)if(x.g1357Copies){x.g1357Copies=x.g1357Copies.filter(c=>c.expiresStart!==p);if(!x.g1357Copies.length)delete x.g1357Copies;}if(when==='start')for(const own of s.players)for(const x of [...own.mana,...own.battle])if(x.tapLocks)x.tapLocks=x.tapLocks.filter(l=>typeof l!=='object'||l.who!==p||s.players[p].turns<l.afterTurns);if(when==='end'){s.g34Discounts=(s.g34Discounts||[]).filter(x=>x.turn!==s.turn);s.g484BreakEnds=(s.g484BreakEnds||[]).filter(x=>x.turn!==s.turn);}},
  inherit(s,base,x){if(used(s,'g191Tapped',base))mark(s,'g191Tapped',x);if(base.g34Grants)(x.g34Grants??=[]).push(...structuredClone(base.g34Grants));if(base.g34Delayed)x.g34Delayed=structuredClone(base.g34Delayed);},
  selected447(s,p,a,d){
   if(a.kind==='attack')return;
