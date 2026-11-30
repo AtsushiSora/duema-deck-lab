@@ -94845,5 +94845,167 @@
       ],
       "g34SmaxLoss": true
     }
+  },
+  "dmrp19-s09": {
+    "phase": 2155,
+    "faces": [
+      {
+        "name": "恐帝接続 ネロ・グウルピオ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/自然",
+        "civilizations": [
+          "光",
+          "闇",
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "EXライフ\nT・ブレイカー\nこのクリーチャーが出た時、このターン、相手のクリーチャーすべてのパワーを－5000する。\n相手のクリーチャーが攻撃またはブロックした時、相手は自身のアンタップしているクリーチャーを１体選びタップする。\nこのクリーチャーを自分のマナゾーンから召喚してもよい。",
+        "race": "ディスペクター/エンジェル・コマンド/ジュラシック・コマンド・ドラゴン/ナイト",
+        "powerText": "12500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "breaker": 3,
+      "manaSummon": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupPower",
+          "owner": "opponent",
+          "filter": {
+            "creature": true
+          },
+          "power": -5000
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "filter": {
+              "untapped": true
+            },
+            "g193Tap": true,
+            "title": "タップする自分のアンタップしたクリーチャーを1体選ぶ"
+          }
+        ]
+      },
+      "g946BlockWatch": {
+        "opponent": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "filter": {
+              "untapped": true
+            },
+            "g193Tap": true,
+            "title": "タップする自分のアンタップしたクリーチャーを1体選ぶ"
+          }
+        ]
+      }
+    }
+  },
+  "dmr15-s03": {
+    "phase": 2155,
+    "faces": [
+      {
+        "name": "渇望の悪魔龍 アスモシス",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の他のクリーチャーを好きな数、破壊してもよい。こうして破壊したクリーチャー１体につき、相手は自身の手札を１枚選び、捨てる。\nこのクリーチャーまたは自分の他のクリーチャーが破壊された時、相手は自身のクリーチャーを１体選び、破壊する。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SacrificeDiscard2155"
+        }
+      ],
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      }
+    }
+  },
+  "dmr05-044": {
+    "phase": 2155,
+    "faces": [
+      {
+        "name": "空域の守護者ブインビー",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーをバトルゾーンに出した時、カードを１枚引いてもよい。\n相手のサイキック・クリーチャーがバトルゾーンにある時、このクリーチャーのパワーは+15000される。\nこのクリーチャーがサイキック・クリーチャーとバトルする時、このクリーチャーをアンタップする。",
+        "race": "ガーディアン/ハンター",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "opponent": true,
+            "filter": {
+              "g1085Psychic": true
+            },
+            "min": 1
+          }
+        },
+        "grants": {
+          "power": 15000
+        }
+      },
+      "g1305BattleTasks": [
+        {
+          "op": "Untap"
+        }
+      ],
+      "g2155BattleOpponentFilter": {
+        "g1085Psychic": true
+      }
+    }
   }
 }
