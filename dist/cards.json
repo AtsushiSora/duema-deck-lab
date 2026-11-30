@@ -355356,18 +355356,473 @@
       ],
       "supportBatch": "phase-2194",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy19-058",
+      "name": "罪恐！零MAX",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "チーム零",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の水のクリーチャーと闇のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを２体まで選ぶ。次の自分のターンのはじめまで、それらは攻撃もブロックもできない。\n▶自分の山札の上から４枚を墓地に置く。その後、クリーチャーを１体、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy19-058",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "上の能力",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "battle",
+                  "owner": "opponent",
+                  "n": 2,
+                  "optional": true,
+                  "filter": {
+                    "creature": true
+                  },
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g190Freeze": "self",
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "下の能力",
+              "defs": [
+                {
+                  "op": "Mill",
+                  "n": 4,
+                  "g1042Together": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "to": "hand",
+                  "optional": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "両方の能力",
+              "condition": {
+                "all": [
+                  {
+                    "creature": true,
+                    "color": "水"
+                  },
+                  {
+                    "creature": true,
+                    "color": "闇"
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "battle",
+                  "owner": "opponent",
+                  "n": 2,
+                  "optional": true,
+                  "filter": {
+                    "creature": true
+                  },
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g190Freeze": "self",
+                  "spell": true
+                },
+                {
+                  "op": "Mill",
+                  "n": 4,
+                  "g1042Together": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "to": "hand",
+                  "optional": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2195",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp14-029",
+      "name": "轟壊！切札MAX",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "ジョーカーズ/チーム切札",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の火のクリーチャーと自然のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶相手のクリーチャーを２体まで、コストの合計が６以下になるように選び、破壊する。\n▶火または自然の、コスト５以下のクリーチャーを１体、自分のマナゾーンからバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-029",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "上の能力",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "battle",
+                  "owner": "opponent",
+                  "n": 2,
+                  "optional": true,
+                  "to": "grave",
+                  "g550CostBudget": 6,
+                  "filter": {
+                    "creature": true
+                  },
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "下の能力",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "mana",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": false,
+                  "filter": {
+                    "creature": true,
+                    "max": 5,
+                    "any": [
+                      {
+                        "color": "火"
+                      },
+                      {
+                        "color": "自然"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "label": "両方の能力",
+              "condition": {
+                "all": [
+                  {
+                    "creature": true,
+                    "color": "火"
+                  },
+                  {
+                    "creature": true,
+                    "color": "自然"
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "battle",
+                  "owner": "opponent",
+                  "n": 2,
+                  "optional": true,
+                  "to": "grave",
+                  "g550CostBudget": 6,
+                  "filter": {
+                    "creature": true
+                  },
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "spell": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "mana",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": false,
+                  "filter": {
+                    "creature": true,
+                    "max": 5,
+                    "any": [
+                      {
+                        "color": "火"
+                      },
+                      {
+                        "color": "自然"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2195",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp14-028",
+      "name": "邪狩！不死樹MAX",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "不死樹王国",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の闇のクリーチャーと自然のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶自分の山札の上から３枚を表向きにする。そのうちの１枚をマナゾーンに置き、残りを墓地に置く。\n▶相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－6000 する。（パワー０以下のクリーチャーは破壊される）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-028",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "上の能力",
+              "defs": [
+                {
+                  "op": "Look",
+                  "n": 3,
+                  "public": true,
+                  "g1660PublicReveal": true,
+                  "rest": "grave",
+                  "stages": [
+                    {
+                      "to": "mana",
+                      "n": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "下の能力",
+              "defs": [
+                {
+                  "op": "Target",
+                  "power": -6000,
+                  "g242PowerMinus": true,
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "両方の能力",
+              "condition": {
+                "all": [
+                  {
+                    "creature": true,
+                    "color": "闇"
+                  },
+                  {
+                    "creature": true,
+                    "color": "自然"
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Look",
+                  "n": 3,
+                  "public": true,
+                  "g1660PublicReveal": true,
+                  "rest": "grave",
+                  "stages": [
+                    {
+                      "to": "mana",
+                      "n": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "Target",
+                  "power": -6000,
+                  "g242PowerMinus": true,
+                  "spell": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2195",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp14-026",
+      "name": "得波！ウェイブMAX",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "チームウェイブ",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。バトルゾーンに自分の水のクリーチャーと自然のクリーチャーがそれぞれ１体以上あれば、両方選んでもよい。\n▶自分の山札の上から１枚目をマナゾーンに置く。その後、カードを１枚、自分のマナゾーンから手札に戻してもよい。\n▶相手は、自身のマナゾーンにあるカードの枚数より大きいコストを持つクリーチャーをすべて手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-026",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "上の能力",
+              "defs": [
+                {
+                  "op": "Ramp",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "origin": "mana",
+                  "n": 1,
+                  "to": "hand",
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "label": "下の能力",
+              "defs": [
+                {
+                  "op": "WaveBounce2195"
+                }
+              ]
+            },
+            {
+              "label": "両方の能力",
+              "condition": {
+                "all": [
+                  {
+                    "creature": true,
+                    "color": "水"
+                  },
+                  {
+                    "creature": true,
+                    "color": "自然"
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Ramp",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "origin": "mana",
+                  "n": 1,
+                  "to": "hand",
+                  "optional": true
+                },
+                {
+                  "op": "WaveBounce2195"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2195",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmsp02-011",
+      "name": "伝説の禁断 ドキンダムX GS",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 99,
+      "power": 99999,
+      "race": "禁断",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーの召喚コストを90少なくする。\nT・ブレイカー\nこのクリーチャーが出た時、このターン、相手のクリーチャーすべての能力を無視する。\nコスト４以下の呪文の効果によって、相手がクリーチャーを選ぶ時、このクリーチャーは選べない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsp02-011",
+      "limit": 4,
+      "gStrike": true,
+      "g261Discount": {
+        "amount": 90,
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "mana",
+            "min": 0
+          }
+        }
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SnapshotIgnore2195"
+        }
+      ],
+      "g2195SpellProtection": 4,
+      "supportBatch": "phase-2195",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2194,
-    "checkedAt": "2026-11-30T16:53:50.206Z",
-    "baseCount": 10775,
-    "newEffectCards": 4,
+    "phase": 2195,
+    "checkedAt": "2026-11-30T16:59:25.043Z",
+    "baseCount": 10779,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10779,
+    "totalCount": 10784,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36283/"
+      "https://dm.takaratomy.co.jp/rule/qa/33605/",
+      "https://dm.takaratomy.co.jp/rule/qa/33605/",
+      "https://dm.takaratomy.co.jp/rule/qa/33605/",
+      "https://dm.takaratomy.co.jp/rule/qa/39512/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -391025,6 +391480,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36912/",
           "https://dm.takaratomy.co.jp/rule/qa/42377/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2194,
+        "checkedAt": "2026-11-30T16:53:50.206Z",
+        "baseCount": 10775,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10779,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36283/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -3013,6 +3013,8 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_WaveBounce2195':start(s,t,[{op:'Sweep',to:'hand',toOwnerHand:true,filter:{creature:true,min:opp.mana.length+1}}]);break;
+ case'g34_SnapshotIgnore2195':for(const y of creatures(s,1-t.p))if(!y.sealed&&!y.faceDown)y.g35Ignored=s.turn;api.powerCleanup(s);break;
  case'g34_NoTriggers2193':for(const player of[0,1])(s.extLimits??=[]).push({kind:'g2193NoST',player,expires:'end',who:s.active});break;
  case'g34_NeoMeb2193':{
   const rows=own.shields.filter(x=>api.shieldCards(x).some(y=>!y.g37ShieldHeld));
