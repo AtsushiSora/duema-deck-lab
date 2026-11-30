@@ -348653,20 +348653,301 @@
       },
       "supportBatch": "phase-2147",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr16s-013",
+      "name": "王・龍覇 グレンモルト「刃」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "このクリーチャーをバトルゾーンに出した時、コスト３以下のドラグハート・フォートレスを２枚まで、または、コスト５以下の火のドラグハートを１枚、自分の超次元ゾーンからバトルゾーンに出す。（それがウエポンであれば、このクリーチャーに装備して出す）\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr16s-013",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "3以下のフォートレスを2枚まで",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "extra",
+                  "n": 2,
+                  "optional": true,
+                  "deploy": true,
+                  "filter": {
+                    "g1451Dragheart": true,
+                    "g228Face": {
+                      "type": "field"
+                    },
+                    "max": 3
+                  }
+                }
+              ]
+            },
+            {
+              "label": "5以下の火のドラグハート1枚",
+              "defs": [
+                {
+                  "op": "DeployDragheart1361",
+                  "options": [
+                    {
+                      "max": 5,
+                      "color": "火"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2148",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm39-s04",
+      "name": "大神砕グレイトフル・ライフ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "ガイア・コマンド",
+      "text": "進化-自分の「コマンド」と種族にあるクリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、コスト７以下のサイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出してもよい。\nこのクリーチャーがバトルゾーンを離れた時、カードを好きな枚数、自分の墓地からマナゾーンに置いてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-s04",
+      "limit": 4,
+      "evolution": {
+        "race": "コマンド"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "extra",
+          "n": 1,
+          "deploy": true,
+          "g1104PsychicFaces": true,
+          "filter": {
+            "g1085Psychic": true,
+            "max": 7
+          },
+          "optional": true
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "mana",
+          "n": "all",
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2148",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx13-003",
+      "name": "真実の名 メガパウンダー・マック",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "ジャイアント/アンノウン",
+      "text": "このクリーチャーまたは自分の他の無色クリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の無色ではないクリーチャーを１体選び、マナゾーンに置く。その後、相手はバトルゾーンにある自身の、無色ではないクリーチャーを１体選び、持ち主のマナゾーンに置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx13-003",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "to": "mana",
+          "n": 1,
+          "g187OwnPick": true,
+          "filter": {
+            "creature": true,
+            "g218Colored": true
+          }
+        },
+        {
+          "op": "OpponentSelect",
+          "origin": "battle",
+          "to": "mana",
+          "n": 1,
+          "filter": {
+            "g218Colored": true
+          }
+        }
+      ],
+      "g314OtherEntry": {
+        "filter": {
+          "creature": true,
+          "noColor": true
+        },
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "to": "mana",
+            "n": 1,
+            "g187OwnPick": true,
+            "filter": {
+              "creature": true,
+              "g218Colored": true
+            }
+          },
+          {
+            "op": "OpponentSelect",
+            "origin": "battle",
+            "to": "mana",
+            "n": 1,
+            "filter": {
+              "g218Colored": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2148",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr01-026",
+      "name": "死海秘宝ザビ・デモナ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 2000,
+      "race": "パンドラボックス/エイリアン",
+      "text": "S・トリガー\nこのクリーチャーをバトルゾーンに出した時、自分の闇または火のクリーチャーを１体破壊してもよい。そうした場合、コスト４以下の闇または火のサイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出す。(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-026",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SacrificeAlly413",
+          "filter": {
+            "any": [
+              {
+                "color": "闇"
+              },
+              {
+                "color": "火"
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "deploy": true,
+              "n": 1,
+              "g1104PsychicFaces": true,
+              "filter": {
+                "g1085Psychic": true,
+                "max": 4,
+                "any": [
+                  {
+                    "color": "闇"
+                  },
+                  {
+                    "color": "火"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2148",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd09-009",
+      "name": "聖闘の精霊龍 セイント・カイザー / ライブラ・シールド",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "エンジェル・コマンド・ドラゴン/ハンター",
+      "text": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、表向きのまま新しいシールドとして持ち主のシールドゾーンに置く。\n【呪文面】\nS・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n各プレイヤーは、自身の山札の上から１枚目を裏向きのまま、新しいシールドとしてシールドゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd09-009",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "shields",
+          "faceUp": true,
+          "toOwnerShields": true
+        }
+      ],
+      "spellFace": {
+        "name": "ライブラ・シールド",
+        "race": "",
+        "type": "spell",
+        "cost": 5,
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ShieldTop",
+            "n": 1
+          },
+          {
+            "op": "ShieldTop",
+            "n": 1,
+            "opponent": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2148",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2147,
-    "checkedAt": "2026-11-30T10:18:30.581Z",
-    "baseCount": 10617,
-    "newEffectCards": 4,
+    "phase": 2148,
+    "checkedAt": "2026-11-30T10:31:40.560Z",
+    "baseCount": 10621,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10621,
+    "totalCount": 10626,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45470/",
-      "https://dm.takaratomy.co.jp/rule/qa/49437/",
-      "https://dm.takaratomy.co.jp/rule/qa/45458/"
+      "https://dm.takaratomy.co.jp/rule/qa/41271/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -383583,6 +383864,23 @@
         "totalCount": 10617,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2147,
+        "checkedAt": "2026-11-30T10:18:30.581Z",
+        "baseCount": 10617,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10621,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45470/",
+          "https://dm.takaratomy.co.jp/rule/qa/49437/",
+          "https://dm.takaratomy.co.jp/rule/qa/45458/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
