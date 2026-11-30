@@ -116303,5 +116303,128 @@
       ],
       "manaValue": 0
     }
+  },
+  "dmrp03-009": {
+    "phase": 2220,
+    "faces": [
+      {
+        "name": "絶対音 カーン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、攻撃の後、各プレイヤーは自身の手札をすべて捨ててもよい。そうしたプレイヤーはカードを３枚引く。",
+        "race": "ジョーカーズ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "AfterAttack542",
+          "defs": [
+            {
+              "op": "OfferBoth992",
+              "defs": [
+                {
+                  "op": "DiscardAll244",
+                  "draw": 3,
+                  "g2220Kahn": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "joeDiscount": 2
+    }
+  },
+  "dmrp21-031": {
+    "phase": 2220,
+    "faces": [
+      {
+        "name": "一番星 ザエッサ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\n各ターン、はじめて使う自分のクリーチャー以外のカードのコストを１少なくしてもよい。ただし、コストは０以下にはならない。\n自分のターン中、はじめて自分がクリーチャー以外のカードを使った時、カードを１枚引いてもよい。",
+        "race": "ムートピア/レクスターズ",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "justDiver": true,
+      "g2220Zaessa": true
+    }
+  },
+  "dmrp21-16A": {
+    "phase": 2220,
+    "faces": [
+      {
+        "name": "一番星 ザエッサ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\n各ターン、はじめて使う自分のクリーチャー以外のカードのコストを１少なくしてもよい。ただし、コストは０以下にはならない。\n自分のターン中、はじめて自分がクリーチャー以外のカードを使った時、カードを１枚引いてもよい。",
+        "race": "ムートピア/レクスターズ",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "justDiver": true,
+      "g2220Zaessa": true
+    }
+  },
+  "dmr10-017": {
+    "phase": 2220,
+    "faces": [
+      {
+        "name": "呼ぶ者 サリックス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "エグザイル・クリーチャーを自分のマナゾーンから召喚してもよい。 {SG}シールド・ゴー（このクリーチャーが破壊された時、新しいシールドとして自分のシールドゾーンに表向きのまま加える。このクリーチャーが表向きで、シールドゾーンを離れる時、かわりに自分の墓地に置く）\nこのカードが自分のシールドゾーンに表向きであれば、自分のエグザイル・クリーチャーすべてのパワーは+3000される。",
+        "race": "アウトレイジ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g450ZoneSummon": {
+        "origin": "mana",
+        "unlimited": true,
+        "filter": {
+          "creature": true,
+          "g1490Exile": true
+        }
+      },
+      "shieldGo": true,
+      "g172Death": [
+        {
+          "op": "SelfGraveShield659"
+        }
+      ],
+      "g2220Salix": true
+    }
   }
 }

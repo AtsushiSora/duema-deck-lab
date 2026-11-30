@@ -359328,17 +359328,110 @@
       ],
       "supportBatch": "phase-2219",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp03-009",
+      "name": "絶対音 カーン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "ジョーカーズ",
+      "text": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、攻撃の後、各プレイヤーは自身の手札をすべて捨ててもよい。そうしたプレイヤーはカードを３枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp03-009",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "AfterAttack542",
+          "defs": [
+            {
+              "op": "OfferBoth992",
+              "defs": [
+                {
+                  "op": "DiscardAll244",
+                  "draw": 3,
+                  "g2220Kahn": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "joeDiscount": 2,
+      "supportBatch": "phase-2220",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-031",
+      "name": "一番星 ザエッサ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ムートピア/レクスターズ",
+      "text": "ジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\n各ターン、はじめて使う自分のクリーチャー以外のカードのコストを１少なくしてもよい。ただし、コストは０以下にはならない。\n自分のターン中、はじめて自分がクリーチャー以外のカードを使った時、カードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-031",
+      "limit": 4,
+      "justDiver": true,
+      "g2220Zaessa": true,
+      "supportBatch": "phase-2220",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr10-017",
+      "name": "呼ぶ者 サリックス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "アウトレイジ",
+      "text": "エグザイル・クリーチャーを自分のマナゾーンから召喚してもよい。 {SG}シールド・ゴー（このクリーチャーが破壊された時、新しいシールドとして自分のシールドゾーンに表向きのまま加える。このクリーチャーが表向きで、シールドゾーンを離れる時、かわりに自分の墓地に置く）\nこのカードが自分のシールドゾーンに表向きであれば、自分のエグザイル・クリーチャーすべてのパワーは+3000される。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-017",
+      "limit": 4,
+      "g450ZoneSummon": {
+        "origin": "mana",
+        "unlimited": true,
+        "filter": {
+          "creature": true,
+          "g1490Exile": true
+        }
+      },
+      "shieldGo": true,
+      "g172Death": [
+        {
+          "op": "SelfGraveShield659"
+        }
+      ],
+      "g2220Salix": true,
+      "supportBatch": "phase-2220",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2219,
-    "checkedAt": "2026-11-30T21:14:07.115Z",
-    "baseCount": 10869,
+    "phase": 2220,
+    "checkedAt": "2026-11-30T21:27:57.413Z",
+    "baseCount": 10872,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10872,
+    "totalCount": 10875,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/42483/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36934/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -395384,6 +395477,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40233/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36699/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2219,
+        "checkedAt": "2026-11-30T21:14:07.115Z",
+        "baseCount": 10869,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10872,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

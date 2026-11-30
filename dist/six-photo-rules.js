@@ -101,6 +101,10 @@ export function createSixPhotoRules(api){
   return Math.max(0,n-reductions);
  }
  function giigaPermits2219(s,p){return s.active===p?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&card(x).g2219Giiga&&!api.ignored(s,x)&&!(x.g2219SpellUsed?.turn===s.turn&&x.g2219SpellUsed.incarnation===(x.incarnation||0))):[];}
+ function zaessaDiscount2220(s,p,c){
+  if(c.type==='creature'||c.crossing||s.g448NoncreatureUses?.[p]?.turn===s.turn&&s.g448NoncreatureUses[p].n)return 0;
+  return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2220Zaessa).length;
+ }
  const key=x=>x.uid+'@'+(x.incarnation||0),live=(s,t)=>s.players[t.creatureOrigin??t.p].battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0));
  function turboReady756(s,p,x){
   const history=s.g756Breaks;
@@ -5134,7 +5138,7 @@ export function createSixPhotoRules(api){
   api.discardSelected(s,opponent,ids,t.source,t.p);
   break;
  }
- case'g34_DiscardAll244':{if(t.optional&&!t.accepted){const last=t.draw>=own.deck.length,shako=creatures(s,t.p).some(y=>effective(y,s).shako),value=last?(shako?1000:-1000):t.draw*10-own.hand.length*5-own.hand.reduce((n,x)=>n+cost(card(x)),0)/3;choice(s,t,'手札をすべて捨てて'+t.draw+'枚引く？',[opt('すべて捨てて引く',true,value),skip()]);}else put(s,task('discard',t.p,t.source,{causedBy:t.p,selfDiscard:true,n:own.hand.length,all:true}),...(t.draw?[task('draw',t.p,t.source,{n:t.draw})]:[]));break;}
+ case'g34_DiscardAll244':{if(t.optional&&!t.accepted){const last=t.draw>=own.deck.length,shako=creatures(s,t.p).some(y=>effective(y,s).shako),value=last?(shako?1000:-1000):t.draw*10-own.hand.length*5-own.hand.reduce((n,x)=>n+cost(card(x)),0)/3;choice(s,t,'手札をすべて捨てて'+t.draw+'枚引く？',[opt('すべて捨てて引く',true,value),skip()]);}else put(s,task('discard',t.p,t.source,{causedBy:t.g2220Kahn?s.active:t.p,selfDiscard:!t.g2220Kahn||t.p===s.active,n:own.hand.length,all:true}),...(t.draw?[task('draw',t.p,t.source,{n:t.draw})]:[]));break;}
  case'g34_DiscardDraw':{const rows=own.hand.filter(y=>!t.filter||matches(s,t.p,y,t.filter));if(rows.length){const last=t.n>=own.deck.length,win=last&&creatures(s,t.p).some(y=>effective(y,s).shako);choice(s,t,'手札を1枚捨てて'+t.n+'枚引く？',[...rows.map(y=>opt(card(y).name+'を捨てる',y.uid,last?(win?1000:-1000):12+t.n*5-cost(card(y)),y.cardId)),skip()]);}break;}
  case'g34_DeclareCast1293':api.continueCast1293(s,t.p,t.uid);break;
  case'g34_ResolveSpell207':api.resumeCastSpell(s,t.p,t.uid);break;
@@ -8835,6 +8839,15 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'Sweep',filter:{creature:true},to:'deck',toOwnerDeck:true,g731Shuffling:true,g1614DeferShuffle:true},{op:'TrumpShuffle2216',owners},...(t.g2217Gyu?[{op:'GyujinWin2217',refs}]:[])]);
   break;
  }
+ case'g34_ZaessaPay2220':{
+  const n=zaessaDiscount2220(s,t.p,t.c),options=[];
+  for(let reduction=0;reduction<=n;reduction++){
+   const payment={...t.c,g2220Reduction:reduction};
+   if(api.canPay(s,t.p,payment))options.push(opt('ザエッサで'+reduction+'軽減（支払い'+api.summonCost(s,t.p,payment)+'マナ）',reduction,reduction));
+  }
+  if(options.length)choice(s,t,'ザエッサの軽減を使う数を選ぶ',options);
+  break;
+ }
  case'g34_PrinceNeo2219':{
   const x=own.g34Holding?.find(x=>x.uid===t.target);if(!x)break;
   const bases=api.evolutionBases(s,t.p,card(x));
@@ -10596,6 +10609,9 @@ export function createSixPhotoRules(api){
  }break;
  case'g34_ShieldPlusCost1804':{const n=v==='∞'?own.deck.length:Number(v);if(n>0)put(s,{...t,op:'g71_Plus',n:Math.min(n,own.deck.length),g1804ExactPlus:true});break;}
  case'g34_FaceUpGrave1805':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'g34_ZaessaPay2220':{
+  const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old===null?{}:{cost:old}),g2220Handled:true,g2220Reduction:v};api.cast(s,t.p,...args);break;
+ }
  case'g34_PrinceNeo2219':{
   const x=own.g34Holding?.find(x=>x.uid===t.target);
   if(!x||v&&!api.evolutionBases(s,t.p,card(x)).some(x=>x.uid===v))break;
@@ -12939,7 +12955,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  useDiscount468(s,p,c,zeroOnly=false){
   if(c.crossing)return 0;
   const printedCost=cost({...c,cost:c.printedCost??c.cost});
-  let discount=!zeroOnly?Math.min(zeroDiscount2213(s,p,c),c.g2213Reduction??Infinity):0;discount+=!zeroOnly&&race(c,'マジック')&&magicTerminal1292(s,p)?4:0;
+  let discount=!zeroOnly?Math.min(zeroDiscount2213(s,p,c),c.g2213Reduction??Infinity)+Math.min(zaessaDiscount2220(s,p,c),c.g2220Reduction??Infinity):0;discount+=!zeroOnly&&race(c,'マジック')&&magicTerminal1292(s,p)?4:0;
   for(const source of creatures(s,p)){
    if(source.sealed)continue;
    const rule=effective(source,s).g468UseReduction;
@@ -13004,6 +13020,10 @@ const grave=s.players[p].grave.flatMap(x=>{
  selectNullBreaker471(s,p,x){const c=effective(x,s);if(!c.g471NullBreaker||s.attack.g471Breaker||!s.players[1-p].shields.length||!c.gBreaker&&c.breaker!=='∞'&&!(c.breaker>0))return false;const n=(c.extraBreak||0)+(s.attack.g1076ExtraBreaks||0);choice(s,task('g34_NullBreaker471',p,x.cardId,{uid:x.uid}), 'この攻撃で使うブレイカーを選ぶ',[opt('ヌル・ブレイカー（'+n+'枚ブレイク）','null',0),opt('ほかのブレイカーを使う','normal',20)]);return true;},
  beginPayment560(s,p,c,args){
   const alternative=args[4];
+  if(!args[1]&&!alternative?.fixedPayment&&!alternative?.g2220Handled&&zaessaDiscount2220(s,p,c)&&!creatures(s,1-p).some(x=>effective(x,s).noCostReduction)){
+   const payment={...c,...(alternative===null?{}:typeof alternative==='object'?alternative:{cost:alternative}),printedCost:c.cost};
+   put(s,task('g34_ZaessaPay2220',p,c.id,{c:payment,args}));return true;
+  }
   if(!args[1]&&!alternative?.fixedPayment&&!alternative?.g2213Handled&&zeroDiscount2213(s,p,c)&&!creatures(s,1-p).some(x=>effective(x,s).noCostReduction)){const payment={...c,...(alternative===null?{}:typeof alternative==='object'?alternative:{cost:alternative}),printedCost:c.cost};put(s,task('g34_ZeroPay2213',p,c.id,{c:payment,args}));return true;}
   if(args[1]||alternative?.fixedPayment||alternative?.g560Handled)return false;
   const payment={...c,...(alternative===null?{}:typeof alternative==='object'?alternative:{cost:alternative}),printedCost:c.cost};
@@ -15190,7 +15210,7 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
    if(!x.faceDown&&card(x).g976MagicToolUse)
     send(s,p,x,'GraveSummonWatch766',{serial:x.zoneSerial||0});
  }
- function noncreatureUse448(s,p,c,watchOwner=p){if(c.type==='creature')return;if(c.type==='spell'||c.type==='aura')for(const x of creatures(s,watchOwner)){const defs=!x.sealed&&effective(x,s).g1517SpellAuraWatch;if(defs)queue(s,watchOwner,x,defs);}const prev=s.g448NoncreatureUses?.[p];(s.g448NoncreatureUses??=[null,null])[p]={turn:s.turn,n:prev?.turn===s.turn?prev.n+1:1};}
+ function noncreatureUse448(s,p,c,watchOwner=p){if(c.type==='creature')return;if(c.type==='spell'||c.type==='aura')for(const x of creatures(s,watchOwner)){const defs=!x.sealed&&effective(x,s).g1517SpellAuraWatch;if(defs)queue(s,watchOwner,x,defs);}const prev=s.g448NoncreatureUses?.[p];(s.g448NoncreatureUses??=[null,null])[p]={turn:s.turn,n:prev?.turn===s.turn?prev.n+1:1};if(s.active===p&&(prev?.turn!==s.turn||!prev.n))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2220Zaessa)queue(s,p,x,[{op:'Draw',n:1,optional:true}]);}
  const magicTerminal1292=(s,p)=>s.extLimits?.find(l=>l.kind==='g1292MagicTerminal'&&l.player===p);
  function terminalUse1292(s,p,c){
   if(s.active===p)for(const watcher of creatures(s,1-p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2164OpponentUseEnd)queue(s,1-p,watcher,[{op:'Custom',name:'endTurn'}]);

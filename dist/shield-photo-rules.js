@@ -131,7 +131,7 @@ export function createShieldPhotoRules(api){
   if(p<0)return 0;
   const allyPower=activeUp(s,p).reduce((power,shield)=>{
    const c=card(shield);
-   return power+(c.g1030ShieldAllyPower&&activeCrest(s,c)?c.g1030ShieldAllyPower:0);
+   return power+(c.g1030ShieldAllyPower&&activeCrest(s,c)?c.g1030ShieldAllyPower:0)+(c.g2220Salix&&card(x).g1490Exile?3000:0);
   },0);
   return allyPower+namedCastle1971(s,p,c).reduce((n,r)=>n+(r.power||0),0)+activeUp(s,1-p).reduce((power,shield)=>power+(card(shield).g668ShieldEnemyPower||0),0);
  },
