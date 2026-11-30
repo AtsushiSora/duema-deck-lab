@@ -529,6 +529,7 @@ export function createSixPhotoRules(api){
   if(f.g2068MiddleDot&&!battleNames676(s,x).some(name=>name.includes('・')))return false;
   if(f.g2043CreatureNames&&(c.type!=='creature'||!decoNames2041(c).some(n=>f.g2043CreatureNames.includes(n))))return false;
   if(f.g1838MulticolorCard&&new Set(faces(c).flatMap(colors)).size<2)return false;
+  if(f.g2197Wave&&!c.g400Wave)return false;
   if(f.g2036GraveEvolution&&!faces(c).some(face=>face.type==='creature'&&face.g31Evolution?.zone==='grave'&&/(?:^|\n)墓地進化\s*[:：―－-]/.test(face.text||'')))return false;
   if(f.g1826Element&&!['creature','seed','field','gear','aura','weapon','duelist','artifact'].includes(d.type))return false;
   if(f.g1878Omg&&!String(d.race||'').replace(/\s/g,'').includes('ゴッド・ノヴァOMG'))return false;
@@ -10475,6 +10476,7 @@ export function createSixPhotoRules(api){
   if(y){
    clear(y,'under');
    (host.x.under??=[]).push(y);
+   if(t.afterUnder1131)start(s,t,t.afterUnder1131);
   }
  }break;
  case'g34_ManaStart1131':if(v&&own.mana.some(x=>x.uid===t.uid&&!x.faceDown&&(x.zoneSerial||0)===t.serial)&&api.canMoveZone(s,t.p,'mana'))

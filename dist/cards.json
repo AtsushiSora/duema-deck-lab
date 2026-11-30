@@ -355971,20 +355971,223 @@
       },
       "supportBatch": "phase-2196",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr04-002",
+      "name": "破滅の女神ジャンヌ・ダルク",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "メカ・デル・ソル/デーモン・コマンド/ハンター",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の光のハンター１体につき、相手は自身の手札を１枚選んで捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-002",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountOwn538",
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "race": "ハンター"
+          },
+          "mode": "select",
+          "def": {
+            "op": "Discard"
+          }
+        }
+      ],
+      "supportBatch": "phase-2197",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-014",
+      "name": "奇天烈 ガチダイブ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "マジック・コマンド/グレートメカオー/侵略者",
+      "text": "進化―自分の水のクリーチャー１体の上に置く。\n侵略―水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に重ねてもよい。そうしたら、カードを２枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-014",
+      "limit": 4,
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "min": 3,
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandUnder1131",
+          "filter": {
+            "creature": true
+          },
+          "afterUnder1131": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2197",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmc45-015",
+      "name": "武装竜鬼ジオゴクトラ",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アーマード・ドラゴン/アース・ドラゴン/サムライ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n侍流ジェネレート(このクリーチャーをバトルゾーンに出した時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい)\nバトルゾーンにある自分の他の、コスト４以上のクリーチャーすべてのパワーは+2000され、種族に「サムライ」「アーマード・ドラゴン」「アース・ドラゴン」を追加する。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc45-015",
+      "limit": 4,
+      "samuraiGenerate": true,
+      "breaker": 2,
+      "g205Aura": {
+        "power": 2000,
+        "other": true,
+        "filter": {
+          "creature": true,
+          "min": 4
+        }
+      },
+      "g208Auras": [
+        {
+          "other": true,
+          "filter": {
+            "min": 4
+          },
+          "grants": {
+            "raceAdd": [
+              "サムライ",
+              "アーマード・ドラゴン",
+              "アース・ドラゴン"
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2197",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy3-012",
+      "name": "電脳奇面アンギラー",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "リキッド・ピープル/デビルマスク",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nウェーブストライカー（バトルゾーンに「ウェーブストライカー」を持つクリーチャーが他に２体以上あれば、このクリーチャーは次のw 能力を得る） w このクリーチャーをバトルゾーンに出した時、「ウェーブストライカー」を持つクリーチャーを１体、自分の墓地から自分の手札に戻してもよい。 w このクリーチャーはブロックされず、「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy3-012",
+      "limit": 4,
+      "g400Wave": true,
+      "g260Self": {
+        "filter": {
+          "g400Wave": 3
+        },
+        "grants": {
+          "unblockable": true,
+          "breaker": 2,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Select",
+              "n": 1,
+              "filter": {
+                "creature": true,
+                "g2197Wave": true
+              },
+              "optional": true,
+              "origin": "grave",
+              "to": "hand"
+            }
+          ]
+        }
+      },
+      "supportBatch": "phase-2197",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm28-s01",
+      "name": "超神龍ラディオ・ヤエサル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "アポロニア・ドラゴン",
+      "text": "マナ進化V-光のクリーチャーを２体自分のマナゾーンから選び、このクリーチャーをその２体の上に重ねつつバトルゾーンに出す。\nスーパー・シールド・プラス-このクリーチャーをバトルゾーンに出した時、自分の山札を上から１枚ずつ裏向きのまま、自分のすべてのシールドの下に置いてもよい。(こうして重ねたカードの束を１枚のシールドとみなす)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-s01",
+      "limit": 4,
+      "g31Evolution": {
+        "zone": "mana",
+        "conditions": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SuperPlus1659"
+        }
+      ],
+      "supportBatch": "phase-2197",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2196,
-    "checkedAt": "2026-11-30T17:09:45.569Z",
-    "baseCount": 10784,
-    "newEffectCards": 4,
+    "phase": 2197,
+    "checkedAt": "2026-11-30T17:19:40.618Z",
+    "baseCount": 10788,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10788,
+    "totalCount": 10793,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41152/",
-      "https://dm.takaratomy.co.jp/rule/qa/39547/",
-      "https://dm.takaratomy.co.jp/rule/qa/41152/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -391675,6 +391878,23 @@
           "https://dm.takaratomy.co.jp/rule/qa/33605/",
           "https://dm.takaratomy.co.jp/rule/qa/33605/",
           "https://dm.takaratomy.co.jp/rule/qa/39512/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2196,
+        "checkedAt": "2026-11-30T17:09:45.569Z",
+        "baseCount": 10784,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10788,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41152/",
+          "https://dm.takaratomy.co.jp/rule/qa/39547/",
+          "https://dm.takaratomy.co.jp/rule/qa/41152/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

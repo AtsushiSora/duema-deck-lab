@@ -110014,5 +110014,526 @@
         ]
       }
     }
+  },
+  "dmr04-002": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "破滅の女神ジャンヌ・ダルク",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の光のハンター１体につき、相手は自身の手札を１枚選んで捨てる。",
+        "race": "メカ・デル・ソル/デーモン・コマンド/ハンター",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountOwn538",
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "race": "ハンター"
+          },
+          "mode": "select",
+          "def": {
+            "op": "Discard"
+          }
+        }
+      ]
+    }
+  },
+  "dmr20-014": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "奇天烈 ガチダイブ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "進化―自分の水のクリーチャー１体の上に置く。\n侵略―水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に重ねてもよい。そうしたら、カードを２枚引く。",
+        "race": "マジック・コマンド/グレートメカオー/侵略者",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "min": 3,
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandUnder1131",
+          "filter": {
+            "creature": true
+          },
+          "afterUnder1131": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23rp2-TF04": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "奇天烈 ガチダイブ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "進化：水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に置いてもよい。そうしたら、カードを２枚引く。",
+        "race": "マジック・コマンド/グレートメカオー/侵略者",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "min": 3,
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandUnder1131",
+          "filter": {
+            "creature": true
+          },
+          "afterUnder1131": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23rp2x-TF04": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "奇天烈 ガチダイブ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "進化：水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に置いてもよい。そうしたら、カードを２枚引く。",
+        "race": "マジック・コマンド/グレートメカオー/侵略者",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "min": 3,
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandUnder1131",
+          "filter": {
+            "creature": true
+          },
+          "afterUnder1131": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23rp3-TF01": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "奇天烈 ガチダイブ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "進化：水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に置いてもよい。そうしたら、カードを２枚引く。",
+        "race": "マジック・コマンド/グレートメカオー/侵略者",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "min": 3,
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandUnder1131",
+          "filter": {
+            "creature": true
+          },
+          "afterUnder1131": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23rp2-T04": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "奇天烈 ガチダイブ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "進化：水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に置いてもよい。そうしたら、カードを２枚引く。",
+        "race": "マジック・コマンド/グレートメカオー/侵略者",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "min": 3,
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandUnder1131",
+          "filter": {
+            "creature": true
+          },
+          "afterUnder1131": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23rp3-T01": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "奇天烈 ガチダイブ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "進化：水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に置いてもよい。そうしたら、カードを２枚引く。",
+        "race": "マジック・コマンド/グレートメカオー/侵略者",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "min": 3,
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandUnder1131",
+          "filter": {
+            "creature": true
+          },
+          "afterUnder1131": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex12-029": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "奇天烈 ガチダイブ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "進化：自分の水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に重ねてもよい。そうしたら、カードを２枚引く。",
+        "race": "マジック・コマンド/グレートメカオー/侵略者",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "min": 3,
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandUnder1131",
+          "filter": {
+            "creature": true
+          },
+          "afterUnder1131": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmc45-015": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "武装竜鬼ジオゴクトラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n侍流ジェネレート(このクリーチャーをバトルゾーンに出した時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい)\nバトルゾーンにある自分の他の、コスト４以上のクリーチャーすべてのパワーは+2000され、種族に「サムライ」「アーマード・ドラゴン」「アース・ドラゴン」を追加する。\nW・ブレイカー",
+        "race": "アーマード・ドラゴン/アース・ドラゴン/サムライ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "samuraiGenerate": true,
+      "breaker": 2,
+      "g205Aura": {
+        "power": 2000,
+        "other": true,
+        "filter": {
+          "creature": true,
+          "min": 4
+        }
+      },
+      "g208Auras": [
+        {
+          "other": true,
+          "filter": {
+            "min": 4
+          },
+          "grants": {
+            "raceAdd": [
+              "サムライ",
+              "アーマード・ドラゴン",
+              "アース・ドラゴン"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "promoy3-012": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "電脳奇面アンギラー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nウェーブストライカー（バトルゾーンに「ウェーブストライカー」を持つクリーチャーが他に２体以上あれば、このクリーチャーは次のw 能力を得る） w このクリーチャーをバトルゾーンに出した時、「ウェーブストライカー」を持つクリーチャーを１体、自分の墓地から自分の手札に戻してもよい。 w このクリーチャーはブロックされず、「W・ブレイカー」を得る。",
+        "race": "リキッド・ピープル/デビルマスク",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g400Wave": true,
+      "g260Self": {
+        "filter": {
+          "g400Wave": 3
+        },
+        "grants": {
+          "unblockable": true,
+          "breaker": 2,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Select",
+              "n": 1,
+              "filter": {
+                "creature": true,
+                "g2197Wave": true
+              },
+              "optional": true,
+              "origin": "grave",
+              "to": "hand"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "dm28-s01": {
+    "phase": 2197,
+    "faces": [
+      {
+        "name": "超神龍ラディオ・ヤエサル",
+        "typeText": "進化クリーチャー(マナ進化V)",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナ進化V-光のクリーチャーを２体自分のマナゾーンから選び、このクリーチャーをその２体の上に重ねつつバトルゾーンに出す。\nスーパー・シールド・プラス-このクリーチャーをバトルゾーンに出した時、自分の山札を上から１枚ずつ裏向きのまま、自分のすべてのシールドの下に置いてもよい。(こうして重ねたカードの束を１枚のシールドとみなす)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "アポロニア・ドラゴン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31Evolution": {
+        "zone": "mana",
+        "conditions": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SuperPlus1659"
+        }
+      ]
+    }
   }
 }
