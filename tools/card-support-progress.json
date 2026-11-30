@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10610,
-  "pendingNames": 1239,
-  "phase": 2143,
-  "added": 3,
+  "supportedNames": 10611,
+  "pendingNames": 1238,
+  "phase": 2144,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 625,
+    "クリーチャー": 624,
     "デュエルメイト呪文": 8,
     "呪文": 143,
     "S-MAX進化クリーチャー": 6,
@@ -216,7 +216,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 884,
+    "未対応の能力文": 883,
     "複数面・特殊カードタイプまたは情報不足": 286,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -639831,19 +639831,341 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
-      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "137c79a0c6f4d6dcb01f833a9dd2acf116e52ce6"
+    },
+    {
+      "phase": 2144,
+      "checkedAt": "2026-11-30T10:05:03.309Z",
+      "baseline": "137c79a0c6f4d6dcb01f833a9dd2acf116e52ce6",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10610,
+      "currentNames": 10611,
+      "remainingNames": 244,
+      "added": [
+        {
+          "id": "dm23-023",
+          "name": "光波の守護者テルス・ルース"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2144,
+        "baseline": "137c79a0c6f4d6dcb01f833a9dd2acf116e52ce6",
+        "originalDefinitionsUnchanged": 10610,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10611,
+        "uniqueIds": 10611,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10610,
+        "existingImageReferenceRowsUnchanged": 13737,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2144": {
+          "name": "official-2144",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2144.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.601,
+          "log": "tmp/duema-target-10000/official-2144.log",
+          "passed": 0,
+          "failed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2144-final7": {
+          "name": "focused-2144-final7",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2144-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.625,
+          "log": "tmp/duema-target-10000/focused-2144-final7.log",
+          "passed": 45,
+          "failed": 0,
+          "logSha256": "812628b908a1b453b0feca8fa9ac477ee1895341789e55a1b1656b88a103cf0d"
+        },
+        "related-2144": {
+          "name": "related-2144",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=(CPU|complete game|simulation|full match)",
+            "tests/standard1301-effects.test.mjs",
+            "tests/standard1346-effects.test.mjs",
+            "tests/standard1365-effects.test.mjs",
+            "tests/standard1653-effects.test.mjs",
+            "tests/standard1743-effects.test.mjs",
+            "tests/card-printings.test.mjs",
+            "tests/card-art.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.634,
+          "log": "tmp/duema-target-10000/related-2144.log",
+          "passed": 262,
+          "failed": 2,
+          "logSha256": "1e7d2a4edabdba777a45552159c5fcbcebc2668837e731c5e548bf1666fc73c9",
+          "baselineFailures": [
+            "Both frozen King Cells may cast and both remain in mana after the spell 0",
+            "Both frozen King Cells may cast and both remain in mana after the spell 1"
+          ],
+          "status": "existing-baseline-failure-reproduced"
+        },
+        "baseline1743-2144": {
+          "name": "baseline1743-2144",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Both frozen King Cells",
+            "/tmp/duema-baseline2144/tests/standard1743-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.496,
+          "log": "tmp/duema-target-10000/baseline1743-2144.log",
+          "passed": 0,
+          "failed": 2,
+          "logSha256": "32dccdec47b117e4984d20cf286f711ac52335463f90c6dbc9b1e2da22adc918",
+          "baselineFailures": [
+            "Both frozen King Cells may cast and both remain in mana after the spell 0",
+            "Both frozen King Cells may cast and both remain in mana after the spell 1"
+          ],
+          "status": "existing-baseline-failure-reproduced"
+        },
+        "check-2144": {
+          "name": "check-2144",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.275,
+          "log": "tmp/duema-target-10000/check-2144.log",
+          "passed": 0,
+          "failed": 0,
+          "logSha256": "9ca2cce3ff5865817adb91f81c8287db3f8621d08086752aeaf52b40c095ac66"
+        },
+        "invariants-2144": {
+          "name": "invariants-2144",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2144"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.158,
+          "log": "tmp/duema-target-10000/invariants-2144.log",
+          "passed": 0,
+          "failed": 0,
+          "logSha256": "ff0c66c6c26459ec8dd97c757351d70579d2adcd3868f4f9f4643c65cc9f19b4"
+        }
+      },
+      "totalTestsPassed": 307,
+      "countVerification": {
+        "command": "node tools/audit-card-support.mjs",
+        "supported": 10611,
+        "pending": 1238,
+        "nameKeySource": "dist/catalogue.js"
+      },
+      "manifest": "tools/support-phase-2144.json",
+      "supported": 10611,
+      "pending": 1238,
+      "engineVersion": "0.602.668",
+      "held": [
+        {
+          "id": "dm02-044",
+          "name": "ギガスタンド",
+          "reason": "QA35021 requires ordering simultaneous replacement payments with Aqua Soldier returning before a hand payment. Existing return-then-discard handler differs; defer until complete ordering is implemented."
+        },
+        {
+          "id": "dm16-006",
+          "name": "円舞の使徒ラストル",
+          "reason": "QA35342 protects an entire simultaneous discard group with one body. Requires a group-level replacement, not per-card discard reuse."
+        },
+        {
+          "id": "dmr12-004",
+          "name": "神々の地 ディオニソス",
+          "reason": "Mandatory any-zone creature-to-grave replacement must respect competing replacements and simultaneous source removal."
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Must distinguish deck-top mana placement from searches and bottom-card moves, including restored look decisions."
+        },
+        {
+          "id": "dmr07-016",
+          "name": "おやすみヒッポポさん",
+          "reason": "QA48931 also requires power-gachinko-judge destination replacement and competing free summons; not count partial ordinary-judge support."
+        },
+        {
+          "id": "dmex12-054",
+          "name": "綺羅王女プリン / ハンター☆エイリアン仲良しビーム",
+          "reason": "Same QA48931 power-judge dependency; optional destination replacement must coexist with Shuramaru summoning."
+        }
+      ],
+      "nextCandidates": [
+        "dm02-044",
+        "dm16-006",
+        "dmr12-004",
+        "dmr09-025",
+        "dmr07-016",
+        "dmex12-054"
+      ],
+      "verificationScope": "Latest mandatory replacement, opponent controller independent of chooser/turn, preserves exact mana state, original ID/reprints, no grave arrivals or departure events, own effects and non-grave moves remain legal.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "existingRegression": {
+        "tests": [
+          "Both frozen King Cells may cast and both remain in mana after the spell 0",
+          "Both frozen King Cells may cast and both remain in mana after the spell 1"
+        ],
+        "baseline": "137c79a0c6f4d6dcb01f833a9dd2acf116e52ce6",
+        "baselineLog": {
+          "name": "baseline1743-2144",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Both frozen King Cells",
+            "/tmp/duema-baseline2144/tests/standard1743-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.496,
+          "log": "tmp/duema-target-10000/baseline1743-2144.log",
+          "passed": 0,
+          "failed": 2,
+          "logSha256": "32dccdec47b117e4984d20cf286f711ac52335463f90c6dbc9b1e2da22adc918",
+          "baselineFailures": [
+            "Both frozen King Cells may cast and both remain in mana after the spell 0",
+            "Both frozen King Cells may cast and both remain in mana after the spell 1"
+          ],
+          "status": "existing-baseline-failure-reproduced"
+        },
+        "currentLog": {
+          "name": "related-2144",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=(CPU|complete game|simulation|full match)",
+            "tests/standard1301-effects.test.mjs",
+            "tests/standard1346-effects.test.mjs",
+            "tests/standard1365-effects.test.mjs",
+            "tests/standard1653-effects.test.mjs",
+            "tests/standard1743-effects.test.mjs",
+            "tests/card-printings.test.mjs",
+            "tests/card-art.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.634,
+          "log": "tmp/duema-target-10000/related-2144.log",
+          "passed": 262,
+          "failed": 2,
+          "logSha256": "1e7d2a4edabdba777a45552159c5fcbcebc2668837e731c5e548bf1666fc73c9",
+          "baselineFailures": [
+            "Both frozen King Cells may cast and both remain in mana after the spell 0",
+            "Both frozen King Cells may cast and both remain in mana after the spell 1"
+          ],
+          "status": "existing-baseline-failure-reproduced"
+        },
+        "status": "既存の失敗・未解決",
+        "reason": "Both frozen King Cells cannot currently produce the combatKing legal action. Identical failures reproduce before this batch. No global npm test rerun.",
+        "resume": "Investigate frozen King Cell combination rules and legal action generation in a separate validated fix; do not mark passing."
+      },
+      "resolvedAttempts": [
+        {
+          "name": "focused-2144-final1",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2144-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.196,
+          "log": "tmp/duema-target-10000/focused-2144-final1.log",
+          "reason": "Corrected Mana Crisis and Carol fixture IDs, selecting-player context and native useTrigger/choice fields; added transaction probing for competing mandatory replacements. Final 45 focused cases pass."
+        },
+        {
+          "name": "focused-2144-final3",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2144-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.342,
+          "log": "tmp/duema-target-10000/focused-2144-final3.log",
+          "reason": "Corrected Mana Crisis and Carol fixture IDs, selecting-player context and native useTrigger/choice fields; added transaction probing for competing mandatory replacements. Final 45 focused cases pass."
+        },
+        {
+          "name": "focused-2144-final4",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2144-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.491,
+          "log": "tmp/duema-target-10000/focused-2144-final4.log",
+          "reason": "Corrected Mana Crisis and Carol fixture IDs, selecting-player context and native useTrigger/choice fields; added transaction probing for competing mandatory replacements. Final 45 focused cases pass."
+        },
+        {
+          "name": "focused-2144-final5",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2144-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.406,
+          "log": "tmp/duema-target-10000/focused-2144-final5.log",
+          "reason": "Corrected Mana Crisis and Carol fixture IDs, selecting-player context and native useTrigger/choice fields; added transaction probing for competing mandatory replacements. Final 45 focused cases pass."
+        }
+      ],
+      "next": "Continue manually toward 10,855; automation PAUSED; no push/publication/Netlify. New held cards are unimplemented, not counted. Preserve the existing frozen-cell regression evidence."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2143,
-    "nextPhase": 2144,
+    "lastVerifiedPhase": 2144,
+    "nextPhase": 2145,
     "workInProgress": null,
     "nextCandidates": [
       "dm02-044",
       "dm16-006",
       "dmr12-004",
-      "dm23-023",
-      "dmr09-025"
+      "dmr09-025",
+      "dmr07-016",
+      "dmex12-054"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -640756,11 +641078,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2143,
-      "baseline": "ac1b8439d30d6f950896384177291e14267c5c39",
-      "supportedNames": 10610,
-      "artifact": "tools/target10000-registration-checkpoint-2143.json",
-      "checkedAt": "2026-11-30T09:51:34.204Z"
+      "phase": 2144,
+      "baseline": "137c79a0c6f4d6dcb01f833a9dd2acf116e52ce6",
+      "supportedNames": 10611,
+      "artifact": "tools/target10000-registration-checkpoint-2144.json",
+      "checkedAt": "2026-11-30T10:05:03.309Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -643879,8 +644201,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10610,
-      "remaining": 245,
+      "currentNames": 10611,
+      "remaining": 244,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -643894,12 +644216,13 @@
         "dm02-044",
         "dm16-006",
         "dmr12-004",
-        "dm23-023",
-        "dmr09-025"
+        "dmr09-025",
+        "dmr07-016",
+        "dmex12-054"
       ],
-      "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2143,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2143.json"
+      "resumeProcedure": "Continue manually toward 10,855; automation PAUSED; no push/publication/Netlify. New held cards are unimplemented, not counted. Preserve the existing frozen-cell regression evidence.",
+      "lastPhase": 2144,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2144.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -676188,8 +676511,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10610,
-      "remaining": 245,
+      "currentNames": 10611,
+      "remaining": 244,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -676203,12 +676526,13 @@
         "dm02-044",
         "dm16-006",
         "dmr12-004",
-        "dm23-023",
-        "dmr09-025"
+        "dmr09-025",
+        "dmr07-016",
+        "dmex12-054"
       ],
-      "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2143,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2143.json"
+      "resumeProcedure": "Continue manually toward 10,855; automation PAUSED; no push/publication/Netlify. New held cards are unimplemented, not counted. Preserve the existing frozen-cell regression evidence.",
+      "lastPhase": 2144,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2144.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -676286,10 +676610,125 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2143,
+      "phase": 2144,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
-      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
+      "existingRegression": {
+        "tests": [
+          "Both frozen King Cells may cast and both remain in mana after the spell 0",
+          "Both frozen King Cells may cast and both remain in mana after the spell 1"
+        ],
+        "baseline": "137c79a0c6f4d6dcb01f833a9dd2acf116e52ce6",
+        "baselineLog": {
+          "name": "baseline1743-2144",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Both frozen King Cells",
+            "/tmp/duema-baseline2144/tests/standard1743-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.496,
+          "log": "tmp/duema-target-10000/baseline1743-2144.log",
+          "passed": 0,
+          "failed": 2,
+          "logSha256": "32dccdec47b117e4984d20cf286f711ac52335463f90c6dbc9b1e2da22adc918",
+          "baselineFailures": [
+            "Both frozen King Cells may cast and both remain in mana after the spell 0",
+            "Both frozen King Cells may cast and both remain in mana after the spell 1"
+          ],
+          "status": "existing-baseline-failure-reproduced"
+        },
+        "currentLog": {
+          "name": "related-2144",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=(CPU|complete game|simulation|full match)",
+            "tests/standard1301-effects.test.mjs",
+            "tests/standard1346-effects.test.mjs",
+            "tests/standard1365-effects.test.mjs",
+            "tests/standard1653-effects.test.mjs",
+            "tests/standard1743-effects.test.mjs",
+            "tests/card-printings.test.mjs",
+            "tests/card-art.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.634,
+          "log": "tmp/duema-target-10000/related-2144.log",
+          "passed": 262,
+          "failed": 2,
+          "logSha256": "1e7d2a4edabdba777a45552159c5fcbcebc2668837e731c5e548bf1666fc73c9",
+          "baselineFailures": [
+            "Both frozen King Cells may cast and both remain in mana after the spell 0",
+            "Both frozen King Cells may cast and both remain in mana after the spell 1"
+          ],
+          "status": "existing-baseline-failure-reproduced"
+        },
+        "status": "既存の失敗・未解決",
+        "reason": "Both frozen King Cells cannot currently produce the combatKing legal action. Identical failures reproduce before this batch. No global npm test rerun.",
+        "resume": "Investigate frozen King Cell combination rules and legal action generation in a separate validated fix; do not mark passing."
+      }
+    },
+    "newlyObservedRegression2144": {
+      "tests": [
+        "Both frozen King Cells may cast and both remain in mana after the spell 0",
+        "Both frozen King Cells may cast and both remain in mana after the spell 1"
+      ],
+      "baseline": "137c79a0c6f4d6dcb01f833a9dd2acf116e52ce6",
+      "baselineLog": {
+        "name": "baseline1743-2144",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=Both frozen King Cells",
+          "/tmp/duema-baseline2144/tests/standard1743-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 0.496,
+        "log": "tmp/duema-target-10000/baseline1743-2144.log",
+        "passed": 0,
+        "failed": 2,
+        "logSha256": "32dccdec47b117e4984d20cf286f711ac52335463f90c6dbc9b1e2da22adc918",
+        "baselineFailures": [
+          "Both frozen King Cells may cast and both remain in mana after the spell 0",
+          "Both frozen King Cells may cast and both remain in mana after the spell 1"
+        ],
+        "status": "existing-baseline-failure-reproduced"
+      },
+      "currentLog": {
+        "name": "related-2144",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=(CPU|complete game|simulation|full match)",
+          "tests/standard1301-effects.test.mjs",
+          "tests/standard1346-effects.test.mjs",
+          "tests/standard1365-effects.test.mjs",
+          "tests/standard1653-effects.test.mjs",
+          "tests/standard1743-effects.test.mjs",
+          "tests/card-printings.test.mjs",
+          "tests/card-art.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 7.634,
+        "log": "tmp/duema-target-10000/related-2144.log",
+        "passed": 262,
+        "failed": 2,
+        "logSha256": "1e7d2a4edabdba777a45552159c5fcbcebc2668837e731c5e548bf1666fc73c9",
+        "baselineFailures": [
+          "Both frozen King Cells may cast and both remain in mana after the spell 0",
+          "Both frozen King Cells may cast and both remain in mana after the spell 1"
+        ],
+        "status": "existing-baseline-failure-reproduced"
+      },
+      "status": "既存の失敗・未解決",
+      "reason": "Both frozen King Cells cannot currently produce the combatKing legal action. Identical failures reproduce before this batch. No global npm test rerun.",
+      "resume": "Investigate frozen King Cell combination rules and legal action generation in a separate validated fix; do not mark passing."
     }
   },
   "registeredCardVerification": {
@@ -728163,10 +728602,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2143,
+    "phase": 2144,
     "threshold": 10855,
-    "supportedNames": 10610,
-    "pendingNames": 1239,
+    "supportedNames": 10611,
+    "pendingNames": 1238,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -728175,8 +728614,8 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2143.json",
-    "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+    "checkpoint": "tools/target10000-registration-checkpoint-2144.json",
+    "resume": "Continue manually toward 10,855; automation PAUSED; no push/publication/Netlify. New held cards are unimplemented, not counted. Preserve the existing frozen-cell regression evidence.",
     "previousStop": {
       "phase": 1917,
       "threshold": 10000,
