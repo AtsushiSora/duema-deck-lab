@@ -350644,18 +350644,145 @@
       ],
       "supportBatch": "phase-2159",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx15-004",
+      "name": "深海の伝道師 アトランティス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 4000,
+      "race": "オラクル/リヴァイアサン",
+      "text": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のクリーチャーを１体選び、残りを手札に戻す。その後、相手はバトルゾーンにある自身のクリーチャーを１体選び、残りを手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx15-004",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "KeepOne604",
+          "zone": "battle",
+          "owner": "self",
+          "to": "hand"
+        },
+        {
+          "op": "KeepOne604",
+          "zone": "battle",
+          "to": "hand"
+        }
+      ],
+      "supportBatch": "phase-2160",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx12a-s01",
+      "name": "真実の名 アラシ・タイガー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 12000,
+      "race": "エンジェル・コマンド/アンノウン",
+      "text": "このクリーチャーまたは自分の他のエンジェル・コマンドをバトルゾーンに出した時、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに加えてもよい。\n相手のクリーチャーが攻撃する時、光のエンジェル・コマンドを１体、自分の手札からバトルゾーンに出してもよい。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx12a-s01",
+      "limit": 4,
+      "breaker": 3,
+      "g314OtherEntry": {
+        "g1324IncludeSelf": true,
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "エンジェル・コマンド"
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ShieldTop",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "光",
+              "race": "エンジェル・コマンド"
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2160",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx13-007",
+      "name": "真実の名 リアーナ・グローリー",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "メカ・デル・ソル/アンノウン",
+      "text": "ブロッカー\nバトルゾーンにある自分のクリーチャーを相手が選ぶ時、このクリーチャーを選ぶことはできない。（ただし、このクリーチャーを攻撃またはブロックしてもよい）\nバトルゾーンに相手のサイキック・クリーチャーがある時、自分のクリーチャーはすべてのバトルに勝つ。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx13-007",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "untargetable": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "g557Condition": {
+            "g1564Opponent": {
+              "creature": true,
+              "g1085Psychic": true
+            }
+          },
+          "grants": {
+            "g34AlwaysWin": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2160",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2159,
-    "checkedAt": "2026-11-30T11:51:20.916Z",
-    "baseCount": 10658,
-    "newEffectCards": 4,
+    "phase": 2160,
+    "checkedAt": "2026-11-30T12:01:33.810Z",
+    "baseCount": 10662,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10662,
+    "totalCount": 10665,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40221/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36958/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36734/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -385757,6 +385884,21 @@
         "totalCount": 10658,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2159,
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "baseCount": 10658,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10662,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40221/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
