@@ -358474,19 +358474,201 @@
       ],
       "supportBatch": "phase-2213",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp2-S01",
+      "name": "聖沌大忍者 シキソクゼック",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 13000,
+      "race": "メカ・デル・ソル/シノビ",
+      "text": "ブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーがタップした時、自分の手札から好きな数のメカ・デル・ステラを出してもよい。\n自分のメカが攻撃またはブロックした時、自分の山札の上から１枚目をシールド化してもよい。\n自分のシールドが10以上あれば、自分のメカはすべてのバトルに勝ち、相手に選ばれない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp2-S01",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 3,
+      "g188Tapped": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": "all",
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "メカ・デル・ステラ"
+          }
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "race": "メカ"
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ShieldTop"
+              }
+            ]
+          }
+        ]
+      },
+      "g946BlockWatch": {
+        "filter": {
+          "race": "メカ"
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ShieldTop"
+              }
+            ]
+          }
+        ]
+      },
+      "g2214Shiki": true,
+      "supportBatch": "phase-2214",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-004",
+      "name": "範丸の超人",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 21000,
+      "race": "ジャイアント",
+      "text": "Q・ブレイカー\nこのクリーチャーが出た時、自分のクリーチャー１体につき、次の効果を使ってもよい。\n▶相手のクリーチャーを１体選ぶ。その選んだクリーチャーとこのクリーチャーをバトルさせる。\nこのクリーチャーがバトルに勝った時、相手のシールドを１つブレイクしてもよい。\n相手のクリーチャーの能力によって、このクリーチャーは離れない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-004",
+      "limit": 4,
+      "breaker": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Hanmaru2214"
+        }
+      ],
+      "g189BattleWin": [
+        {
+          "op": "Break497",
+          "n": 1,
+          "optional": true,
+          "g747CreatureBreak": true,
+          "g1084FixedBreak": true
+        }
+      ],
+      "g2214EnemyCreatureStay": true,
+      "supportBatch": "phase-2214",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp05-s03",
+      "name": "超運命 アミダナスカ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7500,
+      "race": "メタリカ/スペシャルズ",
+      "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに置く。\n自分のシールドゾーンにカードが置かれた時、自分の山札の上から１枚目を見る。それが自分のシールドの数以下のコストを持つ光の呪文またはメタリカなら、コストを支払わずに使ってもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp05-s03",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop"
+        }
+      ],
+      "g918ShieldAdded": [
+        {
+          "op": "Amida2214"
+        }
+      ],
+      "supportBatch": "phase-2214",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp07-002",
+      "name": "Ａ.Ｑ.Ｃ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8500,
+      "race": "メタリカ/スペシャルズ",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手の進化ではないクリーチャーを１体選び、表向きにして持ち主のシールド１つの上に置く。（そのシールドの束は１つと数える）\n相手は、自身のシールドゾーンにある表向きのクリーチャーと同じ名前のクリーチャーをバトルゾーンに出せない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp07-002",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "filter": {
+            "nonEvolution": true
+          },
+          "g2214Aqc": true
+        }
+      ],
+      "g2214Aqc": true,
+      "supportBatch": "phase-2214",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-039",
+      "name": "我竜塔最高層 ローズ・キャッスル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "（G城は実行したら、表向きでシールド化される。このカードが表向きで自分のシールドゾーンを離れる時、かわりに墓地に置く）\n自分のクリーチャーがバトルする時、そのバトルの終わりまで、バトルしている相手クリーチャーのパワーを－4000する。（パワー０以下のクリーチャーは破壊される）\n相手のクリーチャーは、１度につき最大１つしかシールドをブレイクできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-039",
+      "limit": 4,
+      "gCastle": true,
+      "g2214Rose": true,
+      "supportBatch": "phase-2214",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2213,
-    "checkedAt": "2026-11-30T18:55:39.660Z",
-    "baseCount": 10845,
+    "phase": 2214,
+    "checkedAt": "2026-11-30T19:03:05.985Z",
+    "baseCount": 10850,
     "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10850,
+    "totalCount": 10855,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44344/",
-      "https://dm.takaratomy.co.jp/rule/qa/40244/"
+      "https://dm.takaratomy.co.jp/rule/qa/43368/",
+      "https://dm.takaratomy.co.jp/rule/qa/46589/",
+      "https://dm.takaratomy.co.jp/rule/qa/31712/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -394440,6 +394622,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37230/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2213,
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "baseCount": 10845,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10850,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44344/",
+          "https://dm.takaratomy.co.jp/rule/qa/40244/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

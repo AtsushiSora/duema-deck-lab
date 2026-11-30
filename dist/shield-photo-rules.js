@@ -120,7 +120,7 @@ export function createShieldPhotoRules(api){
  cannotBreak1973(s,p,root){return creatures(s,p).length>=5&&activeUp(s,p).some(x=>card(x).g1973PerfectCastle)&&api.shieldCards(root).some(x=>x.g1968Fortified);},
  winBattle1973(s,p,x){return api.isCreature(s,x)&&activeUp(s,p).some(x=>card(x).g1973PerfectCastle);},
  untappedGod1973(s,p,x,target){return dragon(effective(x,s,true))&&String(effective(target,s,true).race).includes('ゴッド')&&activeUp(s,p).some(x=>card(x).g1973NexCastle);},
- battleTasks1973(s,p,x){return dragon(effective(x,s,true))?activeUp(s,p).filter(y=>card(y).g1973NexCastle).map(y=>({controller:p,source:y.cardId,player:p,ref:{uid:x.uid,incarnation:x.incarnation||0},amount:5000,untilEnd:true})):[];},
+ battleTasks1973(s,p,x,enemy,opponent){const rose=opponent?activeUp(s,p).filter(y=>card(y).g2214Rose).map(y=>({controller:p,source:y.cardId,player:enemy,ref:{uid:opponent.uid,incarnation:opponent.incarnation||0},amount:-4000})):[];return [...rose,...(dragon(effective(x,s,true))?activeUp(s,p).filter(y=>card(y).g1973NexCastle).map(y=>({controller:p,source:y.cardId,player:p,ref:{uid:x.uid,incarnation:x.incarnation||0},amount:5000,untilEnd:true})):[])];},
 
  forcesCreatureAttack:(s,p)=>activeUp(s,1-p).some(shield=>card(shield).g669ShieldForceCreatureAttack),
  execution(s,p){
