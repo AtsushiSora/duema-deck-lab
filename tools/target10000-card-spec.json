@@ -113192,5 +113192,227 @@
         }
       ]
     }
+  },
+  "dm25-006": {
+    "phase": 2208,
+    "faces": [
+      {
+        "name": "界神オットー",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "相手のターン中、バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000される。\nG・リンク 《幻神ドッコイ》の左横。\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。\nこのクリーチャーがリンクしていて攻撃する時、バトルゾーンにある相手のクリーチャーを１体タップしてもよい。そうした場合、このクリーチャーは相手のシールドを１枚ブレイクする。(まず何を攻撃するか選んでから、タップするクリーチャーを選ぶ)",
+        "race": "コスモ・ウォーカー/ゴッド",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "left",
+      "g1079GodPartner": "dm25-019",
+      "g1079LinkedDoubleBreaker": true,
+      "g2208GodAura": true,
+      "g205Aura": {
+        "other": true,
+        "turn": "opponent",
+        "power": 2000,
+        "filter": {
+          "creature": true
+        }
+      },
+      "g1081GodCombat": {
+        "linkedAttack": [
+          {
+            "op": "Target",
+            "tap": true,
+            "optional": true,
+            "g587AfterSelection": true,
+            "g987AfterNewTap": true,
+            "after": [
+              {
+                "op": "Break497",
+                "n": 1,
+                "g747CreatureBreak": true,
+                "g1084FixedBreak": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm25-006CC": {
+    "phase": 2208,
+    "faces": [
+      {
+        "name": "界神オットー",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "相手のターン中、バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000される。\nG・リンク 《幻神ドッコイ》の左横\nこのクリーチャーは、リンクしている時「Ｗ・ブレイカー」を得る。\nこのクリーチャーがリンクしていて攻撃する時、バトルゾーンにある相手のクリーチャーを１体タップしてもよい。そうした場合、このクリーチャーは相手のシールドを1枚ブレイクする。（まず何を攻撃するか選んでから、タップするクリーチャーを選ぶ）",
+        "race": "コスモ・ウォーカー/ゴッド",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "left",
+      "g1079GodPartner": "dm25-019",
+      "g1079LinkedDoubleBreaker": true,
+      "g2208GodAura": true,
+      "g205Aura": {
+        "other": true,
+        "turn": "opponent",
+        "power": 2000,
+        "filter": {
+          "creature": true
+        }
+      },
+      "g1081GodCombat": {
+        "linkedAttack": [
+          {
+            "op": "Target",
+            "tap": true,
+            "optional": true,
+            "g587AfterSelection": true,
+            "g987AfterNewTap": true,
+            "after": [
+              {
+                "op": "Break497",
+                "n": 1,
+                "g747CreatureBreak": true,
+                "g1084FixedBreak": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm25-019": {
+    "phase": 2208,
+    "faces": [
+      {
+        "name": "幻神ドッコイ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n自分のターン中、バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000される。\nG・リンク《界神オットー》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーがリンクしていて、相手のクリーチャーがタップされた時、カードを１枚引いてもよい。",
+        "race": "ゴッド/ビーストフォーク/サイバー・ウイルス",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "right",
+      "g1079GodPartner": "dm25-006",
+      "g2208GodAura": true,
+      "g205Aura": {
+        "other": true,
+        "turn": "own",
+        "power": 2000,
+        "filter": {
+          "creature": true
+        }
+      },
+      "g2208LinkedTapDraw": true
+    }
+  },
+  "dm25-019CC": {
+    "phase": 2208,
+    "faces": [
+      {
+        "name": "幻神ドッコイ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n自分のターン中、バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000される。\nG・リンク《界神オットー》の右横（バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ）\nこのクリーチャーがリンクしていて、相手のクリーチャーがタップされた時、カードを1枚引いてもよい。",
+        "race": "ゴッド/ビーストフォーク/サイバー・ウイルス",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "right",
+      "g1079GodPartner": "dm25-006",
+      "g2208GodAura": true,
+      "g205Aura": {
+        "other": true,
+        "turn": "own",
+        "power": 2000,
+        "filter": {
+          "creature": true
+        }
+      },
+      "g2208LinkedTapDraw": true
+    }
+  },
+  "dm25-s03": {
+    "phase": 2208,
+    "faces": [
+      {
+        "name": "魔魂葬のサードニクス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーが攻撃する時、バトルゾーンにある自分のクリーチャーを好きな数破壊してもよい。そのターン、このクリーチャーのパワーは破壊したクリーチャー１体につき+3000され、破壊したクリーチャーの数だけシールドを追加でブレイクする。\n自分のターンの終わりに、このクリーチャーをアンタップしてもよい。",
+        "race": "スピリット・クォーツ",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "self",
+          "n": "all",
+          "optional": true,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g2208Sard": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ]
+    }
   }
 }

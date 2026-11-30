@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10829,
-  "pendingNames": 1020,
-  "phase": 2207,
-  "added": 4,
+  "supportedNames": 10832,
+  "pendingNames": 1017,
+  "phase": 2208,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 509,
+    "クリーチャー": 506,
     "デュエルメイト呪文": 8,
     "呪文": 92,
     "S-MAX進化クリーチャー": 5,
@@ -214,7 +214,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 689,
+    "未対応の能力文": 686,
     "複数面・特殊カードタイプまたは情報不足": 272,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -652941,12 +652941,197 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "7c93cd2d178d2edff1d0b92c0ee0e7e2479b4218"
+    },
+    {
+      "phase": 2208,
+      "checkedAt": "2026-11-30T18:25:27.323Z",
+      "baseline": "7c93cd2d178d2edff1d0b92c0ee0e7e2479b4218",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10829,
+      "currentNames": 10832,
+      "remainingNames": 23,
+      "added": [
+        {
+          "id": "dm25-006",
+          "name": "界神オットー"
+        },
+        {
+          "id": "dm25-019",
+          "name": "幻神ドッコイ"
+        },
+        {
+          "id": "dm25-s03",
+          "name": "魔魂葬のサードニクス"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2208,
+        "baseline": "7c93cd2d178d2edff1d0b92c0ee0e7e2479b4218",
+        "originalDefinitionsUnchanged": 10829,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10832,
+        "uniqueIds": 10832,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10829,
+        "existingImageReferenceRowsUnchanged": 14189,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2208": {
+          "name": "official-2208",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2208.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.308,
+          "log": "tmp/duema-target-10000/official-2208.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2208-all": {
+          "name": "focused-2208-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2208-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.199,
+          "log": "tmp/duema-target-10000/focused-2208-all.log",
+          "passed": 25,
+          "logSha256": "3ccb2ec5492506598f6158ed7caa40993dcce91c832d40fa4a2f19ac791a0480"
+        },
+        "related-2208": {
+          "name": "related-2208",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(Goat and Tauros link|Goat grants Slayer|Tauros grants the same|Geki and Metsu link|Geki forces all discards|Unlinked Metsu|A God with its link|Sylvester takes|Sylvester excludes|Sylvester counts a Star)",
+            "tests/standard1079-effects.test.mjs",
+            "tests/standard1081-effects.test.mjs",
+            "tests/standard865-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 18.286,
+          "log": "tmp/duema-target-10000/related-2208.log",
+          "passed": 10,
+          "logSha256": "17d02d5d3b25d503e8019f9a8ba5f8994017901d2336042ec3e96e90130331a8"
+        },
+        "check-2208": {
+          "name": "check-2208",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.671,
+          "log": "tmp/duema-target-10000/check-2208.log",
+          "passed": 0,
+          "logSha256": "1eb85b4084510d8dd534dd7bc5eca454f1fa85948c727593152592c879d237d9"
+        },
+        "audit-2208": {
+          "name": "audit-2208",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.855,
+          "log": "tmp/duema-target-10000/audit-2208.log",
+          "passed": 0,
+          "logSha256": "00f7430ec19126b70e77611b4ef3470b20c79cb95bfce97349af45172b52dd9a"
+        },
+        "invariants-2208": {
+          "name": "invariants-2208",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2208"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.238,
+          "log": "tmp/duema-target-10000/invariants-2208.log",
+          "passed": 0,
+          "logSha256": "f12e71eeb696c2ccd57679568ed5c606b03e33bcfd6cf2c8329a3eb3565d2bb0"
+        }
+      },
+      "totalTestsPassed": 35,
+      "manifest": "tools/support-phase-2208.json",
+      "supported": 10832,
+      "pending": 1017,
+      "engineVersion": "0.602.732",
+      "held": [
+        {
+          "id": "dm30-020",
+          "reason": "Official draw-on-own-entry is reusable, but optional one-shield hand replacement for its uniquely fortified group needs new native break replacement and exact timing; hold without partial count."
+        }
+      ],
+      "nextCandidates": [
+        "dm25ex2-066",
+        "dmr09-006",
+        "dmx13-015"
+      ],
+      "verificationScope": "Otto paid6 Dokkoi paid5 correct mutual GLink only and optional link, unlinked/linked auras +2000 OTHER own creatures opponent/own turn respectively, merged pair preserves BOTH aura arrays independent of head, power9500 W2 onlylinked, no Heavy forced-attack side effect. Otto linkedattack optional actualnewtap then fixed1 creature effectbreak, Dokkoi linked anyturn enemy actualtap optionaldraw even after source leaves, no own taps/unlinked/ignore. Sardonyx paid5 attack optional ANY number own creature including self, count ACTUAL direct destructions native battle move batch completion incl Star body yes, destruction replacement stay/return no, +3000/extra1 each until end on source live through layers; optional ownenduntap. Native saved/network references/80-ID conservation.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2208-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2208-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.273,
+          "log": "tmp/duema-target-10000/focused-2208-all-previous-1796063008145558000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2208-all.log",
+          "reason": "Added required creature filters to aura specs, merged both linked Otto-Dokkoi aura arrays only for the new pair. Sacrifice uses native direct destruction batch counter incl Star while stays/Omega do not count. Corrected actual protected Galaxy and Star fixtures; fixed selector hook placement before deployment branch. Final25 focused pass, 10 old God/destruction regressions passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2207,
-    "nextPhase": 2208,
+    "lastVerifiedPhase": 2208,
+    "nextPhase": 2209,
     "workInProgress": null,
     "nextCandidates": [
       "dm25ex2-066",
@@ -653864,11 +654049,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2207,
-      "baseline": "658f16ae0ed471b88e73d257fbd5bff7e626efa8",
-      "supportedNames": 10829,
-      "artifact": "tools/target10000-registration-checkpoint-2207.json",
-      "checkedAt": "2026-11-30T18:20:09.476Z"
+      "phase": 2208,
+      "baseline": "7c93cd2d178d2edff1d0b92c0ee0e7e2479b4218",
+      "supportedNames": 10832,
+      "artifact": "tools/target10000-registration-checkpoint-2208.json",
+      "checkedAt": "2026-11-30T18:25:27.323Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -656987,8 +657172,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10829,
-      "remaining": 26,
+      "currentNames": 10832,
+      "remaining": 23,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -657004,8 +657189,8 @@
         "dmx13-015"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2207,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2207.json"
+      "lastPhase": 2208,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2208.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -689294,8 +689479,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10829,
-      "remaining": 26,
+      "currentNames": 10832,
+      "remaining": 23,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -689311,8 +689496,8 @@
         "dmx13-015"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2207,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2207.json"
+      "lastPhase": 2208,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2208.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -689390,7 +689575,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2207,
+      "phase": 2208,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -741422,10 +741607,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2207,
+    "phase": 2208,
     "threshold": 10855,
-    "supportedNames": 10829,
-    "pendingNames": 1020,
+    "supportedNames": 10832,
+    "pendingNames": 1017,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -741434,7 +741619,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2207.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2208.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

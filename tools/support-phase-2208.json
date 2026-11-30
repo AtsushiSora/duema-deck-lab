@@ -1,0 +1,412 @@
+{
+  "phase": 2208,
+  "baseline": "7c93cd2d178d2edff1d0b92c0ee0e7e2479b4218",
+  "checkedAt": "2026-11-30T18:21:30.190Z",
+  "baseCount": 10829,
+  "target": 10855,
+  "description": "Complete Otto-Dokkoi G-Link aura pair and actual sacrifice count attack support",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dm25-006",
+      "name": "界神オットー",
+      "canonicalId": "dm25-006",
+      "printId": "dm25-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-006",
+      "faces": [
+        {
+          "name": "界神オットー",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "相手のターン中、バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000される。\nG・リンク 《幻神ドッコイ》の左横。\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。\nこのクリーチャーがリンクしていて攻撃する時、バトルゾーンにある相手のクリーチャーを１体タップしてもよい。そうした場合、このクリーチャーは相手のシールドを１枚ブレイクする。(まず何を攻撃するか選んでから、タップするクリーチャーを選ぶ)",
+          "race": "コスモ・ウォーカー/ゴッド",
+          "powerText": "5500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "left",
+        "g1079GodPartner": "dm25-019",
+        "g1079LinkedDoubleBreaker": true,
+        "g2208GodAura": true,
+        "g205Aura": {
+          "other": true,
+          "turn": "opponent",
+          "power": 2000,
+          "filter": {
+            "creature": true
+          }
+        },
+        "g1081GodCombat": {
+          "linkedAttack": [
+            {
+              "op": "Target",
+              "tap": true,
+              "optional": true,
+              "g587AfterSelection": true,
+              "g987AfterNewTap": true,
+              "after": [
+                {
+                  "op": "Break497",
+                  "n": 1,
+                  "g747CreatureBreak": true,
+                  "g1084FixedBreak": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25-006.jpg",
+      "imageSha256": "c09aec6dbb477861bea70a2485f5ce138e9fed14a4ca37102f912cb8cf4430e8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0ae1de5a6e2a6ef135d9158490e24d109bfa5a03c4466b73cb373ae6a6cff3c0",
+        "allSearchIds": [
+          "dm25-006",
+          "dm25-006CC"
+        ],
+        "allExactPrints": [
+          "dm25-006",
+          "dm25-006CC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:21:30.190Z",
+        "sha256": "4dde04a62fc5227a3dd2be4a1ce11ae4e2fbe783e81c6bf0499821fb9f100dd2",
+        "facesMatched": true,
+        "imageSha256": "c09aec6dbb477861bea70a2485f5ce138e9fed14a4ca37102f912cb8cf4430e8"
+      }
+    },
+    {
+      "id": "dm25-019",
+      "name": "幻神ドッコイ",
+      "canonicalId": "dm25-019",
+      "printId": "dm25-019",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-019",
+      "faces": [
+        {
+          "name": "幻神ドッコイ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/自然",
+          "civilizations": [
+            "水",
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n自分のターン中、バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000される。\nG・リンク《界神オットー》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーがリンクしていて、相手のクリーチャーがタップされた時、カードを１枚引いてもよい。",
+          "race": "ゴッド/ビーストフォーク/サイバー・ウイルス",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "right",
+        "g1079GodPartner": "dm25-006",
+        "g2208GodAura": true,
+        "g205Aura": {
+          "other": true,
+          "turn": "own",
+          "power": 2000,
+          "filter": {
+            "creature": true
+          }
+        },
+        "g2208LinkedTapDraw": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25-019.jpg",
+      "imageSha256": "ce91d129488ae814b01f8f4e32f5ef934b90f0153b55afad2e00a552d593c7cb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25-019-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "66137af88e171341c70ac4be594216fd920d17b64c7cff92805c6287035a2cce",
+        "allSearchIds": [
+          "dm25-019",
+          "dm25-019CC"
+        ],
+        "allExactPrints": [
+          "dm25-019",
+          "dm25-019CC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:21:30.190Z",
+        "sha256": "6eadc512eb158cfbceff8a13754a2a4eb7fa72d3fbc746642daeac49b4bd4483",
+        "facesMatched": true,
+        "imageSha256": "ce91d129488ae814b01f8f4e32f5ef934b90f0153b55afad2e00a552d593c7cb"
+      }
+    },
+    {
+      "id": "dm25-s03",
+      "name": "魔魂葬のサードニクス",
+      "canonicalId": "dm25-s03",
+      "printId": "dm25-s03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-s03",
+      "faces": [
+        {
+          "name": "魔魂葬のサードニクス",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇/火",
+          "civilizations": [
+            "光",
+            "闇",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーが攻撃する時、バトルゾーンにある自分のクリーチャーを好きな数破壊してもよい。そのターン、このクリーチャーのパワーは破壊したクリーチャー１体につき+3000され、破壊したクリーチャーの数だけシールドを追加でブレイクする。\n自分のターンの終わりに、このクリーチャーをアンタップしてもよい。",
+          "race": "スピリット・クォーツ",
+          "powerText": "1000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "self",
+            "n": "all",
+            "optional": true,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            },
+            "g173Targets": true,
+            "g193Select": true,
+            "g2208Sard": true
+          }
+        ],
+        "g174End": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Untap",
+                "g191First": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25-s03.jpg",
+      "imageSha256": "841f5a6f5ffcb5e54428df705c2aeea11a946aa419476ac131fc3db5ec66c455",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25-s03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "611623eb5aa59a9e005c3d9c353cdadc4d10a8fcbfde8c3eee336326ce6ea888",
+        "allSearchIds": [
+          "dm25-s03"
+        ],
+        "allExactPrints": [
+          "dm25-s03"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:21:30.190Z",
+        "sha256": "d13879b3318e47168efcb9ac58c983b57015ec90c78a1c0805b37c8e7f1efff4",
+        "facesMatched": true,
+        "imageSha256": "841f5a6f5ffcb5e54428df705c2aeea11a946aa419476ac131fc3db5ec66c455"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm25-006CC",
+      "name": "界神オットー",
+      "canonicalId": "dm25-006",
+      "printId": "dm25-006CC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-006CC",
+      "faces": [
+        {
+          "name": "界神オットー",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "相手のターン中、バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000される。\nG・リンク 《幻神ドッコイ》の左横\nこのクリーチャーは、リンクしている時「Ｗ・ブレイカー」を得る。\nこのクリーチャーがリンクしていて攻撃する時、バトルゾーンにある相手のクリーチャーを１体タップしてもよい。そうした場合、このクリーチャーは相手のシールドを1枚ブレイクする。（まず何を攻撃するか選んでから、タップするクリーチャーを選ぶ）",
+          "race": "コスモ・ウォーカー/ゴッド",
+          "powerText": "5500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "left",
+        "g1079GodPartner": "dm25-019",
+        "g1079LinkedDoubleBreaker": true,
+        "g2208GodAura": true,
+        "g205Aura": {
+          "other": true,
+          "turn": "opponent",
+          "power": 2000,
+          "filter": {
+            "creature": true
+          }
+        },
+        "g1081GodCombat": {
+          "linkedAttack": [
+            {
+              "op": "Target",
+              "tap": true,
+              "optional": true,
+              "g587AfterSelection": true,
+              "g987AfterNewTap": true,
+              "after": [
+                {
+                  "op": "Break497",
+                  "n": 1,
+                  "g747CreatureBreak": true,
+                  "g1084FixedBreak": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25-006CC.jpg",
+      "imageSha256": "6718b351719fa3e9b571ec78375ecfbb1dc5a35bcde9b9eb961506e308d578cb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25-006CC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0ae1de5a6e2a6ef135d9158490e24d109bfa5a03c4466b73cb373ae6a6cff3c0",
+        "allSearchIds": [
+          "dm25-006",
+          "dm25-006CC"
+        ],
+        "allExactPrints": [
+          "dm25-006",
+          "dm25-006CC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:21:30.190Z",
+        "sha256": "d4c242da256f67ece98055d78cbe31b6def5dea7aef7308dc8f99fcfe69fd5b0",
+        "facesMatched": true,
+        "imageSha256": "6718b351719fa3e9b571ec78375ecfbb1dc5a35bcde9b9eb961506e308d578cb"
+      }
+    },
+    {
+      "id": "dm25-019CC",
+      "name": "幻神ドッコイ",
+      "canonicalId": "dm25-019",
+      "printId": "dm25-019CC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-019CC",
+      "faces": [
+        {
+          "name": "幻神ドッコイ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/自然",
+          "civilizations": [
+            "水",
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n自分のターン中、バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000される。\nG・リンク《界神オットー》の右横（バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ）\nこのクリーチャーがリンクしていて、相手のクリーチャーがタップされた時、カードを1枚引いてもよい。",
+          "race": "ゴッド/ビーストフォーク/サイバー・ウイルス",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "right",
+        "g1079GodPartner": "dm25-006",
+        "g2208GodAura": true,
+        "g205Aura": {
+          "other": true,
+          "turn": "own",
+          "power": 2000,
+          "filter": {
+            "creature": true
+          }
+        },
+        "g2208LinkedTapDraw": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25-019CC.jpg",
+      "imageSha256": "984a3003d2fa46b43cfa0818e8e55a9e23fe1db266095f18437a1006c260267f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25-019CC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "66137af88e171341c70ac4be594216fd920d17b64c7cff92805c6287035a2cce",
+        "allSearchIds": [
+          "dm25-019",
+          "dm25-019CC"
+        ],
+        "allExactPrints": [
+          "dm25-019",
+          "dm25-019CC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:21:30.190Z",
+        "sha256": "e683752100ebd4bcfecbf347a92e834d9d024fa20b84ec956b7bee86882128e3",
+        "facesMatched": true,
+        "imageSha256": "984a3003d2fa46b43cfa0818e8e55a9e23fe1db266095f18437a1006c260267f"
+      }
+    }
+  ],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dm30-020",
+      "reason": "Official draw-on-own-entry is reusable, but optional one-shield hand replacement for its uniquely fortified group needs new native break replacement and exact timing; hold without partial count."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25ex2-066",
+      "dmr09-006",
+      "dmx13-015"
+    ],
+    "rulingScope": "Otto paid6 Dokkoi paid5 correct mutual GLink only and optional link, unlinked/linked auras +2000 OTHER own creatures opponent/own turn respectively, merged pair preserves BOTH aura arrays independent of head, power9500 W2 onlylinked, no Heavy forced-attack side effect. Otto linkedattack optional actualnewtap then fixed1 creature effectbreak, Dokkoi linked anyturn enemy actualtap optionaldraw even after source leaves, no own taps/unlinked/ignore. Sardonyx paid5 attack optional ANY number own creature including self, count ACTUAL direct destructions native battle move batch completion incl Star body yes, destruction replacement stay/return no, +3000/extra1 each until end on source live through layers; optional ownenduntap. Native saved/network references/80-ID conservation.",
+    "resolvedAttempts": "Added required creature filters to aura specs, merged both linked Otto-Dokkoi aura arrays only for the new pair. Sacrifice uses native direct destruction batch counter incl Star while stays/Omega do not count. Corrected actual protected Galaxy and Star fixtures; fixed selector hook placement before deployment branch. Final25 focused pass, 10 old God/destruction regressions passed."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T18:21:30.190Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm25-006": 4,
+      "dm25-019": 4,
+      "dm25-s03": 4,
+      "dm25-006CC": 4,
+      "dm25-019CC": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

@@ -2007,6 +2007,8 @@ export function createSixPhotoRules(api){
   });
  }
  function finishSelect(s,{g585Peek,...t}){
+  if(t.g2208Sard){const b=(t.rows||[]).filter(r=>r.origin==='battle'&&s.players[r.p].battle.some(x=>x.uid===r.uid));if(b.length)move(s,b.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.p})),{kind:'g2208Sard',player:t.p,source:t.source,uid:t.uid,incarnation:t.incarnation||0});return;}
+
   if(t.g2100Chaos){
    const refs=(t.rows||[]).flatMap(r=>{const x=s.players[r.p].battle.find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];});
    finishSelect(s,{...t,g2100Chaos:false,after:[{op:'ChaosAfter2100',refs}]});
@@ -8607,6 +8609,7 @@ export function createSixPhotoRules(api){
  case'g34_EachMill1534':
   put(s,...[s.active,1-s.active].map(p=>({...t,op:'g34_Mill',p,controller:t.controller??t.p})));
   break;
+ case'g34_SardBoost2208':start(s,t,[{op:'SelfBoost313',power:t.n*3000,g536Source:true},{op:'SelfExtraBreak444',amount:t.n,g969FollowControl:true}]);break;
  case'g34_Panther2207':put(s,task('g34_Select',1-t.p,t.source,{controller:t.controller??t.p,origin:'mana',deploy:true,n:1,filter:{creature:true,nonEvolution:true},g2100OpponentChooser:true}));break;
  case'g34_ZenithCost2207':{if(t.costs.length>1){choice(s,t,'公開したカードのコストを1つ選ぶ',t.costs.map(n=>opt(String(n),n,Number(n)||0)));break;}put(s,{...t,op:'g34_ZenithTap2207',cost:t.costs[0]});break;}
  case'g34_ZenithTap2207':{for(const y of creatures(s,1-t.p).filter(y=>!y.sealed&&cost(effective(y,s))<=(t.cost==='∞'?Infinity:t.cost))){const tapped=y.tapped;api.tap(s,1-t.p,y);if(!tapped&&y.tapped&&t.zenith)(y.g170StartFreeze??=[]).push({spellSource:t.source,spellCost:cost(faces(card(t.source)).at(-1))});}break;}
@@ -14054,6 +14057,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     if(y.sealed||api.ignored(s,y)||!api.isCreature(s,y))continue;
     const {g678OpponentTap,g681OpponentTapAnyTurn,g1131FirstOpponentTap}=card(y);
     if(g678OpponentTap&&(s.active===1-p||g681OpponentTapAnyTurn))queue(s,1-p,y,g678OpponentTap);
+    if(y.godLinks?.length&&effective(y,s).g2208LinkedTapDraw)queue(s,1-p,y,[{op:'Draw',n:1,optional:true}]);
     if(actualCreatureTap&&s.active===1-p&&effective(y,s).g1957Jervis&&ownCondition(s,1-p,{g580D2Field:true}))
      queue(s,1-p,y,[{op:'LockUntap606',spell:false,g869Refs:api.allLayers(x).map(key)}]);
     if(s.active===1-p&&effective(y,s).g1929EnemyTapDestroy)queue(s,1-p,y,[{op:'ExactMove',owner:p,to:'grave',target:x.uid,targetIncarnation:x.incarnation||0,g403Refs:[x,...(x.godLinks||[])].map(z=>({uid:z.uid,incarnation:z.incarnation||0})),followEvolution:'evolutionOnly',filter:{creature:true}}]);

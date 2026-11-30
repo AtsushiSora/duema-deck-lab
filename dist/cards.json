@@ -357732,20 +357732,144 @@
       ],
       "supportBatch": "phase-2207",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25-006",
+      "name": "界神オットー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5500,
+      "race": "コスモ・ウォーカー/ゴッド",
+      "text": "相手のターン中、バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000される。\nG・リンク 《幻神ドッコイ》の左横。\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。\nこのクリーチャーがリンクしていて攻撃する時、バトルゾーンにある相手のクリーチャーを１体タップしてもよい。そうした場合、このクリーチャーは相手のシールドを１枚ブレイクする。(まず何を攻撃するか選んでから、タップするクリーチャーを選ぶ)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-006",
+      "limit": 4,
+      "g31God": "left",
+      "g1079GodPartner": "dm25-019",
+      "g1079LinkedDoubleBreaker": true,
+      "g2208GodAura": true,
+      "g205Aura": {
+        "other": true,
+        "turn": "opponent",
+        "power": 2000,
+        "filter": {
+          "creature": true
+        }
+      },
+      "g1081GodCombat": {
+        "linkedAttack": [
+          {
+            "op": "Target",
+            "tap": true,
+            "optional": true,
+            "g587AfterSelection": true,
+            "g987AfterNewTap": true,
+            "after": [
+              {
+                "op": "Break497",
+                "n": 1,
+                "g747CreatureBreak": true,
+                "g1084FixedBreak": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2208",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25-019",
+      "name": "幻神ドッコイ",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ゴッド/ビーストフォーク/サイバー・ウイルス",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n自分のターン中、バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000される。\nG・リンク《界神オットー》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーがリンクしていて、相手のクリーチャーがタップされた時、カードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-019",
+      "limit": 4,
+      "g31God": "right",
+      "g1079GodPartner": "dm25-006",
+      "g2208GodAura": true,
+      "g205Aura": {
+        "other": true,
+        "turn": "own",
+        "power": 2000,
+        "filter": {
+          "creature": true
+        }
+      },
+      "g2208LinkedTapDraw": true,
+      "supportBatch": "phase-2208",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25-s03",
+      "name": "魔魂葬のサードニクス",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 1000,
+      "race": "スピリット・クォーツ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーが攻撃する時、バトルゾーンにある自分のクリーチャーを好きな数破壊してもよい。そのターン、このクリーチャーのパワーは破壊したクリーチャー１体につき+3000され、破壊したクリーチャーの数だけシールドを追加でブレイクする。\n自分のターンの終わりに、このクリーチャーをアンタップしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-s03",
+      "limit": 4,
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "self",
+          "n": "all",
+          "optional": true,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g2208Sard": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2208",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2207,
-    "checkedAt": "2026-11-30T18:14:32.397Z",
-    "baseCount": 10825,
-    "newEffectCards": 4,
+    "phase": 2208,
+    "checkedAt": "2026-11-30T18:21:30.190Z",
+    "baseCount": 10829,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10829,
+    "totalCount": 10832,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/34318/",
-      "https://dm.takaratomy.co.jp/rule/qa/31770/",
-      "https://dm.takaratomy.co.jp/rule/qa/41275/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -393605,6 +393729,23 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/36966/",
           "https://dm.takaratomy.co.jp/rule/qa/45554/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36948/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2207,
+        "checkedAt": "2026-11-30T18:14:32.397Z",
+        "baseCount": 10825,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10829,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/34318/",
+          "https://dm.takaratomy.co.jp/rule/qa/31770/",
+          "https://dm.takaratomy.co.jp/rule/qa/41275/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
