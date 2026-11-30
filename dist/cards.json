@@ -351999,17 +351999,217 @@
       ],
       "supportBatch": "phase-2169",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex14-007",
+      "name": "震龍 ヴィガヴィガイザー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ニトロ・ドラゴン/チームボンバー",
+      "text": "W・ブレイカー\nレインボーナス：自分のクリーチャーが攻撃する時、バトルゾーンに自分の多色クリーチャーがあれば、このターン、攻撃しているクリーチャーのパワーを+5000し、「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-007",
+      "limit": 4,
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "creature": true,
+              "multicolor": true
+            },
+            "defs": [
+              {
+                "op": "AttackGrant399",
+                "power": 5000,
+                "grant": {
+                  "poweredBreaker": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2170",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-009",
+      "name": "鬼ヶ英悪 ジャオウガOG",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "デモニオ/デーモン・コマンド/鬼レクスターズ",
+      "text": "鬼エンド：クリーチャーが攻撃する時、シールドが１つもないプレイヤーがいて、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、このクリーチャーを自分の手札からコストを支払わずに召喚してもよい。\nスピードアタッカー\nこのクリーチャーが出た時、相手の、「ブロッカー」を持つクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-009",
+      "limit": 4,
+      "g1137OniSummon": true,
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "blocker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2170",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex07-s02",
+      "name": "緑知銀 ダッカル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4500,
+      "race": "メタリカ/サバキスト",
+      "text": "ブロッカーブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーがバトルゾーンに出た時または自分が呪文を唱えた時、自分の山札の上から１枚目を、表向きにして自分のシールド１つの上に置いてもよい。\n無色クリーチャーすべての召喚コストを２多くし、無色呪文すべてを唱えるコストを２多くする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex07-s02",
+      "limit": 4,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "TopStack2170"
+            }
+          ]
+        }
+      ],
+      "g204SpellWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "TopStack2170"
+              }
+            ]
+          }
+        ]
+      },
+      "g505ExecutionTax": {
+        "colorless": true,
+        "amount": 2
+      },
+      "supportBatch": "phase-2170",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr09-033",
+      "name": "秘拳カツドン破",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nコスト７以下のアウトレイジを１体、自分の手札からバトルゾーンに出してもよい。そうした場合、バトルゾーンにある相手のクリーチャーを１体選び、この２体をバトルさせる。その後、そのアウトレイジを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-033",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "race": "アウトレイジ",
+            "max": 7
+          },
+          "g2170Katsudon": true
+        }
+      ],
+      "supportBatch": "phase-2170",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-s07",
+      "name": "革命類侵略目 パラスキング",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 14000,
+      "race": "ジュラシック・コマンド・ドラゴン/革命軍/侵略者",
+      "text": "進化―自分のクリーチャー１体の上に置く。\n侵略―コスト５以上のクリーチャー（自分のコスト５以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nT・ブレイカー\nバトルゾーンにある自分のカードを、すべての文明のカードとして扱う。\n革命２―自分のシールドが２つ以下なら、自分のクリーチャーの召喚コストを５少なくしてもよい。ただし、コストは０以下にならない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-s07",
+      "limit": 4,
+      "evolution": {
+        "creature": true
+      },
+      "invasion": {
+        "anyCreature": true,
+        "anyColor": true,
+        "min": 5,
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 3,
+      "g2170AllBattleColors": true,
+      "g290SummonAura": {
+        "filter": {
+          "creature": true
+        },
+        "amount": 5,
+        "g560Optional": true,
+        "condition": {
+          "g265ShieldsMax": 2
+        }
+      },
+      "supportBatch": "phase-2170",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2169,
-    "checkedAt": "2026-11-30T13:02:53.871Z",
-    "baseCount": 10690,
-    "newEffectCards": 3,
+    "phase": 2170,
+    "checkedAt": "2026-11-30T13:12:51.613Z",
+    "baseCount": 10693,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10693,
+    "totalCount": 10698,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/39436/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36843/",
+      "https://dm.takaratomy.co.jp/rule/qa/40899/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -387268,6 +387468,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43057/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35213/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2169,
+        "checkedAt": "2026-11-30T13:02:53.871Z",
+        "baseCount": 10690,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10693,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -2677,6 +2677,7 @@ export function createSixPhotoRules(api){
  !api.canExecuteUnpaid(s,t.p,faces(card(x))[t.face||0])){release(s,owner,x.uid);return;}if(t.execution&&faces(card(x))[t.face||0]?.type==='spell'){release(s,owner,x.uid);if(!api.canCast(s,t.p,faces(card(x))[t.face||0],t.origin))return;cast(s,t.p,x.uid,!t.payment,base,t.face||0,t.payment||null,t.origin);return;}const selected=t.g1984DragheartBack?{...x,dragheartFlipped:true}:t.g1104Back?psychicBack1104(x):x;if(!canPut(s,t.p,selected,t.origin,!!t.execution,!!t.g1990Equip)||card(x).gCastle&&!api.canAddShield(s,t.p))return;own.g34ManaHeld=(own.g34ManaHeld||[]).filter(uid=>uid!==x.uid);if(t.origin==='deck')release(s,owner,x.uid);if(t.g1321Teleport){
   cast(s,t.p,x.uid,true,base,t.face||0,{g1321PsychicBack:!!t.g1104Back},t.origin,'跳次元召喚');
  }else if(t.execution)cast(s,t.p,x.uid,!t.payment,base,t.face||0,t.g2009DoubleEntry?{...t.payment,g2009DoubleEntry:true}:t.g1675ExtraSummon&&t.g1104Back?{...t.payment,g1321PsychicBack:true}:t.payment||null,t.origin,t.reason||'カードの能力',false,t.g1087Grant?'g1087Sign:'+t.source:null);else{if(t.g1294FaceUpShield){if(!api.removeShieldCard(s,t.p,x.uid))return;}else remove(t.g1651Held?own.g34Holding:own[t.origin],x.uid);if(card(x).gCastle){clear(x,'shields');x.faceUp=true;if(api.replaceShieldCards1781(s,t.p,[x]).length)s.players[t.p].shields.push(x);api.notifyShieldAdded(s,t.p,x,{fortified1746:true});(s.noManaUse??=[false,false])[t.p]=true;return;}const originState1693={serial:x.zoneSerial,tapped:x.tapped};clear(x,'battle');if(t.g1990Equip&&card(selected).type==='weapon'){x.weaponTo={uid:t.uid,incarnation:t.incarnation||0};own.hasWeapons1361=true;}if(t.g1104Back)x.g1085Awakened=true;if(t.g1984DragheartBack)x.dragheartFlipped=true;enter(s,t.p,x,base,{origin:t.origin,originState1693,execution:false,tapped:!!t.tapped,...(t.g1684IgnoreEntry?{ignoreEntry:true}:{}),...(t.g745Magibomber?{g745Magibomber:true}:{}),...(t.g781HyperEntry?{g781HyperEntry:t.source}:{}),...(t.g785Group===undefined?{}:{g785Group:t.g785Group}),...(t.g1082Dragon?{g1082Dragon:t.source}:{}),...(t.g1084SealedEntry?{g1084SealedEntry:true}:{}),...(t.g771DeploySpeed||t.g774Banky?{g771SpeedSpell:t.source,g774Banky:t.g774Banky,g1317SpeedFromCreature:t.g1317SpeedFromCreature}:{}),...(t.g791Grant?{g791Grant:t.g791Grant,g791Spell:t.source,g793FightOnEntry:t.g793FightOnEntry}:{})});
+  if(t.g2170Katsudon)afterEntry(s,t.p,x,task('g34_Sequence',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,controller:t.controller??t.p,spell:true,defs:[{op:'FightEnemy240',fighter:{uid:x.uid,incarnation:x.incarnation||0},fighterOwner:t.p},{op:'SelfDestroy'}]}),put);
   if(t.g2147GrantUntilStart)afterEntry(s,t.p,x,task('g34_SelfGrant754',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,grant:t.g2147GrantUntilStart,g521UntilStart:true,g565External:true,g770LiveCreature:true,spell:true}),put);
   if(t.g2017Max)afterEntry(s,t.p,x,task('g34_MaxGrant2017',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0}),put);
   if(t.g1225ChristoDeploy)afterEntry(s,t.p,x,task('g34_ChristoGrant1225',t.p,t.source,{
@@ -2939,6 +2940,10 @@ export function createSixPhotoRules(api){
  case'g34_HiramekiShuffle1991':
   for(const uid of t.ids)release(s,t.p,uid);
   api.shuffleLibrary(s,t.p);api.deckCheck(s,t.p);break;
+ case'g34_TopStack2170':{
+  if(api.canAddShield(s,t.p)&&api.hasAvailableDeckCard(s,t.p)&&own.shields.length)choice(s,t,'山札の上を表向きに重ねる自分のシールドを選ぶ',own.shields.map((y,i)=>opt('シールド '+(i+1),y.uid,10)));
+  break;
+ }
  case'g34_ExtraHost2167':{
   const rows=creatures(s,t.p).filter(y=>!y.sealed);
   if(rows.length)choice(s,t,'ウエポンを装備する自分のクリーチャーを選ぶ',rows.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},cost(card(y)),y.cardId)));
@@ -9634,6 +9639,11 @@ export function createSixPhotoRules(api){
   const y=own.battle.find(x=>x.uid===v);if(y)(s.extLimits??=[]).push({kind:'g627Stay',ref:{uid:y.uid,incarnation:y.incarnation||0},destroyOnly:!race(effective(y,s),'ゴッド'),expires:'start',who:t.p,source:t.source,spellCost:cost(card(t.source))});break;
  }
  case'g34_DeployWeapons1742':put(s,{...t,...(v?{selected:[...(t.selected||[]),v]}:{done:true})});break;
+ case'g34_TopStack2170':{
+  if(!own.shields.some(y=>y.uid===v)||!api.canAddShield(s,t.p))break;
+  const x=api.takeTop(s,t.p);if(x){const to=api.deckDestination1365(s,t.p,'shields',api.deckRedirect(s,t.p)?'grave':'shields');clear(x,to);if(to==='shields')api.addShieldCard(s,t.p,v,x,{faceUp:true});else api.addZone(s,t.p,to,x);}
+  api.deckCheck(s,t.p);break;
+ }
  case'g34_ExtraHost2167':if(v)start(s,{...t,uid:v.uid,incarnation:v.incarnation},[t.deploy]);break;
  case'g34_OtherSacrifice2167':if(v)move(s,[{player:1-t.p,uid:v,to:'grave',destroy:true,controller:t.p}]);break;
  case'g34_FaceUpShields2167':put(s,{...t,...(v?{selected:[...(t.selected||[]),v]}:{done:true})});break;

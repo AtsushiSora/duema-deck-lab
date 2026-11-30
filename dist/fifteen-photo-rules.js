@@ -20,7 +20,7 @@ export function createFifteenPhotoRules(api){
   finally{if(!nested){counting.delete(p);if(!counting.size)countingJokers1982.delete(s);}}
  }
  const on=(s,p,x,name,more={})=>api.send(s,p,x,'Sequence',{defs:[C(name,more)]});
- const give=(s,t,defs)=>start(s,t,defs),data=(s,t)=>s.players[t.p],unit=(s,t)=>s.players[t.p].battle.find(x=>x.uid===t.uid&&(t.incarnation===undefined||(x.incarnation||0)===t.incarnation));
+ const give=(s,t,defs)=>start(s,t,defs),data=(s,t)=>s.players[t.p],unit=(s,t)=>s.players[t.p].battle.find(x=>(x.uid===t.uid||t.name==='universeBurn')&&(t.name==='universeBurn'?api.allLayers(x):[x]).some(y=>y.uid===t.uid&&(t.incarnation===undefined||(y.incarnation||0)===t.incarnation)));
  const mark=(s,k,x)=>{(s[k]??={})[key(x)]=s.turn;},used=(s,k,x)=>s[k]?.[key(x)]===s.turn;
  const soul=(s,x,role)=>api.ignored(s,x)?0:api.allLayers(x).filter(y=>card(y).g35Role===role).length;
  const peek=(s,p)=>api.deckLocked(s,p)?null:s.players[p].deck.find(x=>!Object.entries(s.players[p]).some(([k,v])=>/Protected$|Reveals$/.test(k)&&Array.isArray(v)&&v.includes(x.uid)));
