@@ -98546,5 +98546,644 @@
         }
       ]
     }
+  },
+  "dmr05-006": {
+    "phase": 2166,
+    "faces": [
+      {
+        "name": "黒神龍ワリー・Go・イネーガー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を墓地に置く。\nこのクリーチャーが攻撃する時、コスト７以上のクリーチャーを１体、自分の墓地から山札の上に置いてもよい。そうした場合、そのターン、このクリーチャーのパワーは+6000され、シールドをさらに１枚ブレイクする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "ドラゴン・ゾンビ/アンノイズ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 3,
+          "g1042Together": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "deckTop",
+          "n": 1,
+          "optional": true,
+          "g183Return": true,
+          "filter": {
+            "creature": true,
+            "min": 7
+          },
+          "g583OnMove": [
+            {
+              "op": "SelfBoost313",
+              "power": 6000
+            },
+            {
+              "op": "SelfGrant754",
+              "grant": {
+                "g1702ExtraBreak": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex05-s04": {
+    "phase": 2166,
+    "faces": [
+      {
+        "name": "極幻罪 バグ・アード",
+        "typeText": "オレガ・オーラ",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "これを付けたクリーチャーに「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこれを付けたクリーチャーの攻撃の終わりに、このターンにブレイクしたシールド１つにつきカードを１枚引く。",
+        "race": "トリックス/デリートロン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "aura",
+      "power": 0,
+      "auraPower": 4000,
+      "g1352Powered": true,
+      "g2166AuraAttackEndDraw": true,
+      "text": "これを付けたクリーチャーに「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこれを付けたクリーチャーの攻撃の終わりに、その攻撃中にブレイクしたシールド１つにつきカードを１枚引く。"
+    }
+  },
+  "dm25rp4-009": {
+    "phase": 2166,
+    "faces": [
+      {
+        "name": "聖霊王の聖典",
+        "typeText": "呪文",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー\n次のうちいずれか１つを選ぶ。\n▶カードを１枚引く。自分の手札１枚につき、相手のクリーチャーを１体選び、タップする。\n▶自分のクリーチャーを１体アンタップする。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」を与え、そのクリーチャーは離れない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "1枚引き手札の数だけ相手をタップ",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 0,
+                  "g2166OwnHandCount": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "味方をアンタップしブロッカーと離れない効果",
+              "defs": [
+                {
+                  "op": "Target",
+                  "owner": "self",
+                  "untap": true,
+                  "g627StayTarget": true,
+                  "g1855UntilStartGrant": {
+                    "blocker": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25ex3-rp4Sec14": {
+    "phase": 2166,
+    "faces": [
+      {
+        "name": "聖霊王の聖典",
+        "typeText": "呪文",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー\n次のうちいずれか１つを選ぶ。\n▶カードを１枚引く。自分の手札１枚につき、相手のクリーチャーを１体選び、タップする。\n▶自分のクリーチャーを１体アンタップする。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」を与え、そのクリーチャーは離れない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "1枚引き手札の数だけ相手をタップ",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 0,
+                  "g2166OwnHandCount": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "味方をアンタップしブロッカーと離れない効果",
+              "defs": [
+                {
+                  "op": "Target",
+                  "owner": "self",
+                  "untap": true,
+                  "g627StayTarget": true,
+                  "g1855UntilStartGrant": {
+                    "blocker": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25rp4-Sec14": {
+    "phase": 2166,
+    "faces": [
+      {
+        "name": "聖霊王の聖典",
+        "typeText": "呪文",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー\n次のうちいずれか１つを選ぶ。\n▶カードを１枚引く。自分の手札１枚につき、相手のクリーチャーを１体選び、タップする。\n▶自分のクリーチャーを１体アンタップする。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」を与え、そのクリーチャーは離れない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "1枚引き手札の数だけ相手をタップ",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 0,
+                  "g2166OwnHandCount": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "味方をアンタップしブロッカーと離れない効果",
+              "defs": [
+                {
+                  "op": "Target",
+                  "owner": "self",
+                  "untap": true,
+                  "g627StayTarget": true,
+                  "g1855UntilStartGrant": {
+                    "blocker": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25ex3-rp4009": {
+    "phase": 2166,
+    "faces": [
+      {
+        "name": "聖霊王の聖典",
+        "typeText": "呪文",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー\n次のうちいずれか１つを選ぶ。\n▶カードを１枚引く。自分の手札１枚につき、相手のクリーチャーを１体選び、タップする。\n▶自分のクリーチャーを１体アンタップする。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」を与え、そのクリーチャーは離れない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "1枚引き手札の数だけ相手をタップ",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": 0,
+                  "g2166OwnHandCount": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g193Tap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "味方をアンタップしブロッカーと離れない効果",
+              "defs": [
+                {
+                  "op": "Target",
+                  "owner": "self",
+                  "untap": true,
+                  "g627StayTarget": true,
+                  "g1855UntilStartGrant": {
+                    "blocker": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26rp1-OR001": {
+    "phase": 2166,
+    "faces": [
+      {
+        "name": "逆転龍神ヘヴィ・ウィン・メタル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが出た時または攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを１枚引き、相手のクリーチャーを１体選び、破壊する。\n自分のクリーチャーが破壊された時、このクリーチャーはシールドを１つブレイクしてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+        "race": "ゴッド/超化獣",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "逆転龍神ヘヴィ・ウィン・メタル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが出た時または攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを１枚引き、相手のクリーチャーを１体選び、破壊する。\n自分のクリーチャーが破壊された時、このクリーチャーはシールドを１つブレイクしてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nブロッカー ブロッカー\nワールド・ブレイカー\n相手のクリーチャーは可能なら攻撃する。",
+        "race": "ゴッド/超化獣",
+        "powerText": "39000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "zRush": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SacrificeAlly413",
+          "other": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Target",
+              "to": "grave"
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "SacrificeAlly413",
+          "other": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Target",
+              "to": "grave"
+            }
+          ]
+        }
+      ],
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Break497",
+                "n": 1,
+                "g747CreatureBreak": true,
+                "g913DepartedBreaker": true
+              }
+            ]
+          }
+        ]
+      },
+      "hyper": {
+        "power": 39000,
+        "blocker": true,
+        "breaker": "∞",
+        "worldBreaker": true,
+        "g224ForceAttack": {
+          "owner": "opponent"
+        }
+      }
+    }
+  },
+  "dm26rp1-SEC001": {
+    "phase": 2166,
+    "faces": [
+      {
+        "name": "逆転龍神ヘヴィ・ウィン・メタル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが出た時または攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを１枚引き、相手のクリーチャーを１体選び、破壊する。\n自分のクリーチャーが破壊された時、このクリーチャーはシールドを１つブレイクしてもよい。\nZラッシュ",
+        "race": "ゴッド/超化獣",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "逆転龍神ヘヴィ・ウィン・メタル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが出た時または攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを１枚引き、相手のクリーチャーを１体選び、破壊する。\n自分のクリーチャーが破壊された時、このクリーチャーはシールドを１つブレイクしてもよい。\nZラッシュ\nブロッカー ブロッカー\nワールド・ブレイカー\n相手のクリーチャーは可能なら攻撃する。",
+        "race": "ゴッド/超化獣",
+        "powerText": "39000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "zRush": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SacrificeAlly413",
+          "other": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Target",
+              "to": "grave"
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "SacrificeAlly413",
+          "other": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Target",
+              "to": "grave"
+            }
+          ]
+        }
+      ],
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Break497",
+                "n": 1,
+                "g747CreatureBreak": true,
+                "g913DepartedBreaker": true
+              }
+            ]
+          }
+        ]
+      },
+      "hyper": {
+        "power": 39000,
+        "blocker": true,
+        "breaker": "∞",
+        "worldBreaker": true,
+        "g224ForceAttack": {
+          "owner": "opponent"
+        }
+      }
+    }
+  },
+  "promoy25-132": {
+    "phase": 2166,
+    "faces": [
+      {
+        "name": "逆転龍神ヘヴィ・ウィン・メタル",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/闇",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが出た時または攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを１枚引き、相手のクリーチャーを１体選び、破壊する。\n自分のクリーチャーが破壊された時、このクリーチャーはシールドを１つブレイクしてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）",
+        "race": "ゴッド/超化獣",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "逆転龍神ヘヴィ・ウィン・メタル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが出た時または攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを１枚引き、相手のクリーチャーを１体選び、破壊する。\n自分のクリーチャーが破壊された時、このクリーチャーはシールドを１つブレイクしてもよい。\nZラッシュ\nブロッカー ブロッカー\nワールド・ブレイカー\n相手のクリーチャーは可能なら攻撃する。",
+        "race": "ゴッド/超化獣",
+        "powerText": "39000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "zRush": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SacrificeAlly413",
+          "other": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Target",
+              "to": "grave"
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "SacrificeAlly413",
+          "other": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Target",
+              "to": "grave"
+            }
+          ]
+        }
+      ],
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Break497",
+                "n": 1,
+                "g747CreatureBreak": true,
+                "g913DepartedBreaker": true
+              }
+            ]
+          }
+        ]
+      },
+      "hyper": {
+        "power": 39000,
+        "blocker": true,
+        "breaker": "∞",
+        "worldBreaker": true,
+        "g224ForceAttack": {
+          "owner": "opponent"
+        }
+      }
+    }
   }
 }

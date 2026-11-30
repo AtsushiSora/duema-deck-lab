@@ -1620,7 +1620,7 @@ export function createSixPhotoRules(api){
   return (s.extLimits||[]).some(l=>l.kind==='g546Force'&&!l.g1834PlayerOnly&&(!onlyTapRestriction||l.g1106NoTapInstead)&&(l.refs?l.refs.some(r=>refs.includes(key(r))):l.player===p)&&(!l.once||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.some(e=>e.refs.some(r=>refs.includes(r))))&&(l.when!=='nextOpponent'||s.active===1-l.controller&&s.turn>l.turn)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})));
  }
  function forced546(s,p,x){if(x.sealed)return false;if(forceAttack224(s,p)||hasForce546(s,p,x))return true;return s.g481Attackers?.turn===s.turn&&s.players[p].battle.some(y=>y.uid!==x.uid&&!y.sealed&&card(y).g546AttackForceOthers&&!api.ignored(s,y)&&s.g481Attackers.events.some(e=>api.allLayers(y).some(z=>e.refs.includes(key(z)))));}
- function forceAttack224(s,p){return [0,1].some(owner=>s.players[owner].battle.some(y=>{const rule=card(y).g224ForceAttack;return rule&&!y.sealed&&api.isCreature(s,y)&&!api.ignored(s,y)&&(rule.owner==='both'||p!==owner)&&(!rule.tapped||y.tapped)&&(!rule.opponentTurn||s.active!==owner);}));}
+ function forceAttack224(s,p){return [0,1].some(owner=>s.players[owner].battle.some(y=>{const rule=card(y).g224ForceAttack||(y.hyperActive?card(y).hyper?.g224ForceAttack:null);return rule&&!y.sealed&&api.isCreature(s,y)&&!api.ignored(s,y)&&(rule.owner==='both'||p!==owner)&&(!rule.tapped||y.tapped)&&(!rule.opponentTurn||s.active!==owner);}));}
  // All assignments are chosen before any card moves. Remove the inspected set
  // together, then publish every destination before queued zone triggers resolve.
  function distribute255(s,t){
@@ -6821,6 +6821,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Select':{
+  if(t.g2166OwnHandCount)t={...t,n:own.hand.length};
   if(t.g1770OwnElementCount){
    const n=own.battle.filter(x=>!x.sealed&&!x.faceDown&&matches(s,t.p,x,t.g1770OwnElementCount)).length;
    if(!n)break;
@@ -14299,6 +14300,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   const endRefs=[...(a.g543Refs||[]),...(x?api.allLayers(x).map(key):[])];if(a.g543First)for(const r of s.extLimits||[])if(r.kind==='g543Shinka'&&r.when==='firstAttackEnd'&&(r.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:r.spellCost,spellSource:r.source}))&&endRefs.includes(key(r)))api.enqueue(s,r.p,{source:r.source,effect:'extended',task:task('g34_ResolveDelay537',r.p,r.source,{uid:r.uid,incarnation:r.incarnation,defs:[{op:'Untap',g191First:true}]})});for(const r of a.g542After||[])api.enqueue(s,r.p,{source:r.source,effect:'extended',task:task('g34_ResolveDelay537',r.p,r.source,{uid:r.uid,incarnation:r.incarnation,defs:r.defs})});for(const t of a.g176Deaths||[]){const y=s.players[t.p].battle.find(y=>api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===t.incarnation));if(y)api.enqueue(s,t.p,{uid:y.uid,source:t.source,effect:'extended',task:task('g34_ExactMove',t.p,t.source,{owner:t.p,target:y.uid,targetIncarnation:y.incarnation||0,to:'grave'})});}if(!x)return;
   const endCard=effective(x,s);
+  if(!x.sealed&&api.isCreature(s,x))for(const aura of s.players[a.player].battle)if(!aura.sealed&&!aura.faceDown&&card(aura).g2166AuraAttackEndDraw&&!api.ignored(s,aura)&&aura.auraTo1352?.uid===x.uid&&aura.auraTo1352.incarnation===(x.incarnation||0))queue(s,a.player,aura,[{op:'Draw',n:a.g1812BrokenShields||0}]);
   if(a.g543First&&!x.sealed&&api.isCreature(s,x))for(const watcher of creatures(s,a.player)){
    const watchedRace=effective(watcher,s).g1324FirstAttackUntapRace;
    if(watchedRace&&race(endCard,watchedRace))
