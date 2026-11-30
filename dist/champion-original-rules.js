@@ -32,6 +32,19 @@ export function createOriginalChampionRules(api){
  }
  const destroySasage=(s,p,uids)=>move(s,uids.map(uid=>({player:p,uid,to:'grave',destroy:true,controller:p})));
  function release(s,p,ids){s.players[p].g39Protected=(s.players[p].g39Protected||[]).filter(uid=>!ids.includes(uid));}
+ function finishSasage2152(s,t,amount){const own=s.players[t.p],cast={...t,op:'g39_SasageCast',amount};
+  if(new Set(t.sasage).size===t.sasage.length){
+   put(s,cast);
+   destroySasage(s,t.p,t.sasage);
+   return;
+  }
+  // QA 42647–42648: apply every declared reduction and resolve each destruction
+  // separately, so a replacement can leave the same element in play for the next one.
+  put(s,...t.sasage.map(uid=>{
+   const x=own.battle.find(x=>x.uid===uid);
+   return x&&task('g39_SasageDestroy',t.p,t.source,{target:uid,incarnation:x.incarnation||0});
+  }),cast);
+ }
  function run(s,t){if(!t.op.startsWith('g39_'))return false;const own=s.players[t.p];switch(t.op){
  case'g39_Hyakume':put(s,task('g34_Ramp',t.p,t.source,{n:1}),task('discard',1-t.p,t.source,{causedBy:t.p,n:1,random:true}));break;
  case'g39_RinneRamp':put(s,task('g34_Ramp',t.p,t.source,{n:creatures(s,t.p).filter(y=>card(y).g39Rinne).length}));break;
@@ -51,21 +64,17 @@ export function createOriginalChampionRules(api){
   if(!api.canPay(view,t.p,payment))break;
   if(api.offerExecution464(s,t.p,payment,t,view))break;
   if(tap)api.tap(s,t.p,tap);
-  const cast={...t,op:'g39_SasageCast',amount:api.summonCost(s,t.p,payment)};
+  const amount=api.summonCost(s,t.p,payment);
   if(t.g464Reducers)api.consumeExecution464(s,t.p,payment);
-  if(new Set(t.sasage).size===t.sasage.length){
-   put(s,cast);
-   destroySasage(s,t.p,t.sasage);
-   break;
-  }
-  // QA 42647–42648: apply every declared reduction and resolve each destruction
-  // separately, so a replacement can leave the same element in play for the next one.
-  put(s,...t.sasage.map(uid=>{
-   const x=own.battle.find(x=>x.uid===uid);
-   return x&&task('g39_SasageDestroy',t.p,t.source,{target:uid,incarnation:x.incarnation||0});
-  }),cast);
+  const returned=t.returnUid&&own.battle.find(x=>x.uid===t.returnUid&&(x.incarnation||0)===(t.returnIncarnation??0)&&!x.sealed&&api.isCreature(s,x));
+  if(t.returnUid&&!returned)break;
+  if(returned){
+   put(s,{...t,op:'g39_ReturnThenSasage2152',amount});
+   move(s,[{player:t.p,uid:returned.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p}]);
+  }else finishSasage2152(s,t,amount);
   break;
  }
+ case'g39_ReturnThenSasage2152':finishSasage2152(s,t,t.amount);break;
  case'g39_SasageDestroy':
   if(own.battle.some(x=>x.uid===t.target&&(x.incarnation||0)===t.incarnation))destroySasage(s,t.p,[t.target]);
   break;
@@ -116,12 +125,12 @@ export function createOriginalChampionRules(api){
    const count=a.sasage.filter(uid=>uid===x.uid).length;
    return amounts.slice(0,count).reduce((sum,amount)=>sum+amount,total);
   },0);
-  const payment=task('g39_Sasage',p,a.cardId,{target:a.uid,targetCard:a.cardId,face:a.face||0,origin:a.origin||'hand',permit:a.manaPermit,sasage:a.sasage,reduction,base:a.baseUid,tapUid:a.tapUid});
+  const payment=task('g39_Sasage',p,a.cardId,{target:a.uid,targetCard:a.cardId,face:a.face||0,origin:a.origin||'hand',permit:a.manaPermit,sasage:a.sasage,reduction,base:a.baseUid,tapUid:a.tapUid,returnUid:a.returnUid,returnIncarnation:a.returnIncarnation});
   const c=faces(card(a.cardId))[a.face||0];
   if(c.g31Evolution?.zones)api.phoenixBeginSasage(s,p,payment);
   else put(s,payment);
  },
- mainActions(s,p){const own=s.players[p],out=[],hasDonor=own.battle.some(x=>card(x).g1293Tankrio||effective(x,s).sasage||effective(x,s).g1880AbyssSacrifice),locked=creatures(s,1-p).some(x=>effective(x,s).noCostReduction);for(const x of creatures(s,p)){const c=effective(x,s),spell=faces(card(x))[1];if(c.g39Rinne&&spell&&api.canCast(s,p,spell,'battle')&&api.canPay(s,p,spell))out.push({kind:'play',uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,face:1,origin:'battle',alternative:'rinne',cost:api.summonCost(s,p,spell),label:spell.name+'を輪廻∞で唱える'});}if(!hasDonor||locked)return out;
+ mainActions(s,p){const own=s.players[p],out=[],hasDonor=own.battle.some(x=>card(x).g1293Tankrio||effective(x,s).sasage||effective(x,s).g1880AbyssSacrifice),locked=creatures(s,1-p).some(x=>effective(x,s).noCostReduction);for(const x of creatures(s,p)){const c=effective(x,s),spell=faces(card(x))[1];if(c.g39Rinne&&spell&&api.canCast(s,p,spell,'battle')&&api.canPay(s,p,spell))out.push({kind:'play',uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,face:1,origin:'battle',alternative:'rinne',cost:api.summonCost(s,p,spell),label:spell.name+'を輪廻∞で唱える'});}if(!locked)for(const origin of['hand','mana','grave'])for(const x of own[origin]){if(x.faceDown||!card(x).g2152ReturnDiscount)continue;const c=api.zoneCard(s,p,x,origin);if(!c.g2152ReturnDiscount||api.handAbilityIgnored(s,x)||!api.canCast(s,p,c,origin)||!api.canEnter(s,p,c,{origin,execution:true}))continue;const permits=origin==='hand'?[null]:origin==='mana'?api.manaPermits(s,p,x):[...(c.graveSummon||c.g38GraveSummon?[null]:[]),...(api.gravePermits?.(s,p,x,c)||[])];const payment={...c,summonOrigin:origin,g39Reduction:c.g2152ReturnDiscount,executionUid:x.uid};if(!api.canPay(s,p,payment))continue;for(const y of creatures(s,p).filter(y=>!y.sealed&&!y.faceDown))for(const permit of permits)out.push({kind:'play',alternative:'sasage',sasage:[],sasageReduction:c.g2152ReturnDiscount,returnUid:y.uid,returnIncarnation:y.incarnation||0,uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,cost:api.summonCost(s,p,payment),label:c.name+'を召喚（'+card(y).name+'を手札に戻して'+c.g2152ReturnDiscount+'軽減）'});}if(!hasDonor||locked)return out;
  const subsetsByRace=new Map();
  for(const origin of['hand','mana','grave'])for(const x of own[origin])for(const[face,c]of faces(card(x.cardId)).entries()){
   if(c.type!=='creature'||!/ディスペクター|メカ|アビス/.test(c.race)||!api.canCast(s,p,c,origin)||!api.canEnter(s,p,c,{origin,execution:true}))continue;
@@ -142,16 +151,16 @@ export function createOriginalChampionRules(api){
    const names=selected.map(({x,count,reduction})=>card(x).name+(count>1||differentReduction?' '+count+'回・'+reduction+'軽減':'')).join('・');
    const taps=c.g1293SummonTap&&!api.handAbilityIgnored(s,x)?api.summonTapDonors1293(s,p):[];
    const reductionName=selected.some(({x})=>effective(x,s).g1293Tankrio||effective(x,s).g1880AbyssSacrifice)?'破壊による軽減':'ササゲール';
-   for(const base of[...(!c.evolution?[null]:[]),...bases])for(const tap of[null,...taps]){
-    const total=reduction+(tap?c.g1293SummonTap:0);
+   for(const base of[...(!c.evolution?[null]:[]),...bases])for(const tap of[null,...taps])for(const returned of[null,...(c.g2152ReturnDiscount&&!api.handAbilityIgnored(s,x)?creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&y.uid!==tap?.uid&&(!donors.includes(y.uid)||!api.canLeave(s,p,y))):[])]){
+    const total=reduction+(tap?c.g1293SummonTap:0)+(returned?c.g2152ReturnDiscount:0);
     const payment={...c,summonOrigin:origin,g39Reduction:total,executionUid:x.uid,
      ...(c.neoEvolution?{g27BaseUid:base?.uid||null}:{})};
     const view=api.projectSummonTap1293(s,p,tap?.uid);
     if(!api.canPay(view,p,payment))continue;
-    const label=c.name+'を'+reductionName+'（'+names+'）で召喚'+(tap?'（'+card(tap).name+'をタップして2軽減）':'');
+    const label=c.name+'を'+reductionName+'（'+names+'）で召喚'+(tap?'（'+card(tap).name+'をタップして2軽減）':'')+(returned?'（'+card(returned).name+'を手札に戻して'+c.g2152ReturnDiscount+'軽減）':'');
     for(const permit of permits)out.push({kind:'play',uid:x.uid,cardId:x.cardId,face,origin,manaPermit:permit,
      baseUid:base?.uid,alternative:'sasage',sasage:donors,...(tap?{tapUid:tap.uid}:{}),
-     ...(differentReduction||tap?{sasageReduction:total}:{}),cost:api.summonCost(view,p,payment),label});
+     ...(returned?{returnUid:returned.uid,returnIncarnation:returned.incarnation||0}:{}),...(differentReduction||tap||returned?{sasageReduction:total}:{}),cost:api.summonCost(view,p,payment),label});
    }
   }
  }

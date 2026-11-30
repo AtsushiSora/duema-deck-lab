@@ -7267,7 +7267,7 @@ export function createSixPhotoRules(api){
  case'g34_SearchCast1641':{
   const ids=look(s,{...t,n:own.deck.length}),options=ids.flatMap(uid=>{
    const y=own.deck.find(y=>y.uid===uid);
-   return faces(card(y)).flatMap((c,face)=>c.type===t.kind&&(t.g2025SameSpell?exactName(c.name)===exactName(t.g2025SpellName):cost(c)<=4)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')&&
+   return faces(card(y)).flatMap((c,face)=>c.type===t.kind&&(!t.color||colors(c).includes(t.color))&&(t.g2025SameSpell?exactName(c.name)===exactName(t.g2025SpellName):cost(c)<=4)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')&&
     (c.type==='spell'||api.canEnter(s,t.p,c,{origin:'deck',execution:true}))?
     [opt(c.name,{uid,face},cost(c)+10,y.cardId)]:[]);
   });
@@ -11123,7 +11123,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_SearchCast1641':{
   const y=v&&own.deck.find(y=>y.uid===v.uid),c=y&&faces(card(y))[v.face||0];
-  const allowed=c&&c.type===t.kind&&(t.g2025SameSpell?exactName(c.name)===exactName(t.g2025SpellName):cost(c)<=4)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')&&
+  const allowed=c&&c.type===t.kind&&(!t.color||colors(c).includes(t.color))&&(t.g2025SameSpell?exactName(c.name)===exactName(t.g2025SpellName):cost(c)<=4)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')&&
    (c.type==='spell'||api.canEnter(s,t.p,c,{origin:'deck',execution:true}));
   for(const uid of t.ids||[])release(s,t.p,uid);
   if(allowed){
