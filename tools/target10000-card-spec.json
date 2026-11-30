@@ -95963,5 +95963,811 @@
       "breaker": 2,
       "g1336ShieldStrikeRace": "ジョーカーズ"
     }
+  },
+  "dmc64-002": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "邪将グレイト・アシカガ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚まで、墓地に置いてもよい。その後、自分の墓地からクロスギアを１枚バトルゾーンに出してもよい。\nこのクリーチャーにクロスギアがクロスされていなければ、このクリーチャーはクリーチャーを攻撃できない。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "ダークロード/サムライ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "noCreatureAttack": true,
+      "g260Self": {
+        "filter": {
+          "g436Crossed": true
+        },
+        "grants": {
+          "noCreatureAttack": false
+        }
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "墓地に置かない",
+              "defs": [
+                {
+                  "op": "Mill",
+                  "n": 0,
+                  "g1042Together": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": true,
+                  "filter": {
+                    "g201Gear": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "山札の上から1枚を墓地に置く",
+              "condition": {
+                "g334ZoneCount": {
+                  "zone": "deck",
+                  "min": 1
+                }
+              },
+              "defs": [
+                {
+                  "op": "Mill",
+                  "n": 1,
+                  "g1042Together": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": true,
+                  "filter": {
+                    "g201Gear": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "山札の上から2枚を墓地に置く",
+              "condition": {
+                "g334ZoneCount": {
+                  "zone": "deck",
+                  "min": 2
+                }
+              },
+              "defs": [
+                {
+                  "op": "Mill",
+                  "n": 2,
+                  "g1042Together": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": true,
+                  "filter": {
+                    "g201Gear": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "山札の上から3枚を墓地に置く",
+              "condition": {
+                "g334ZoneCount": {
+                  "zone": "deck",
+                  "min": 3
+                }
+              },
+              "defs": [
+                {
+                  "op": "Mill",
+                  "n": 3,
+                  "g1042Together": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": true,
+                  "filter": {
+                    "g201Gear": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm31-027": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "邪戦将ヒゲマロ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "侍流ジェネレート(このクリーチャーをバトルゾーンに出した時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい)\nクロスギアをクロスしている自分のクリーチャーはすべて「スレイヤー」を得る。(「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する)",
+        "race": "サムライ/ダークロード",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "samuraiGenerate": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "g436Crossed": true
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ]
+    }
+  },
+  "dmsd15-010": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "襲来、鬼札王国！",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶相手のコスト８以下のクリーチャーを１体破壊する。\n▶コスト８以下のクリーチャーを１体、自分の墓地からバトルゾーンに出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "コスト8以下を1体破壊する",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "墓地からコスト8以下を1体出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "sumBoth": true,
+                  "max": 6
+                }
+              },
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "promoy19-072": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "襲来、鬼札王国！",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶︎相手のコスト８以下のクリーチャーを１体破壊する。\n▶︎コスト８以下のクリーチャーを１体、自分の墓地からバトルゾーンに出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "コスト8以下を1体破壊する",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "墓地からコスト8以下を1体出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "sumBoth": true,
+                  "max": 6
+                }
+              },
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp21-SP4": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "襲来、鬼札王国！",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶︎相手のコスト８以下のクリーチャーを１体破壊する。\n▶︎コスト８以下のクリーチャーを１体、自分の墓地から出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "コスト8以下を1体破壊する",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "墓地からコスト8以下を1体出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "sumBoth": true,
+                  "max": 6
+                }
+              },
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp13-027": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "襲来、鬼札王国！",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶︎相手のコスト８以下のクリーチャーを１体破壊する。\n▶︎コスト８以下のクリーチャーを１体、自分の墓地からバトルゾーンに出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "コスト8以下を1体破壊する",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "墓地からコスト8以下を1体出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "sumBoth": true,
+                  "max": 6
+                }
+              },
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm22ex2-028": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "襲来、鬼札王国！",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶︎相手のコスト８以下のクリーチャーを１体破壊する。\n▶︎コスト８以下のクリーチャーを１体、自分の墓地から出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "コスト8以下を1体破壊する",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "墓地からコスト8以下を1体出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "sumBoth": true,
+                  "max": 6
+                }
+              },
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmart01-004": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "襲来、鬼札王国！",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー\n次のうちいずれか１つを選ぶ。\n▶︎相手のコスト８以下のクリーチャーを１体破壊する。\n▶︎コスト８以下のクリーチャーを１体、自分の墓地から出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "コスト8以下を1体破壊する",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "墓地からコスト8以下を1体出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "sumBoth": true,
+                  "max": 6
+                }
+              },
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "max": 8
+                  }
+                },
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 8
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr12-021": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "純白の翼 キグナシオン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "ブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n相手のターン中に、このクリーチャーが破壊された時、そのターン自分が手札に加えるシールドカードはすべて「S・トリガー」を得る。",
+        "race": "ジャスティス・ウイング",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g172Death": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1114OpponentTurn": true
+          },
+          "defs": [
+            {
+              "op": "AllShieldsTrigger2008",
+              "g2159UntilEnd": true,
+              "g2159CreatureEffect": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr12-021M": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "純白の翼 キグナシオン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "ブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n相手のターン中に、このクリーチャーが破壊された時、そのターン自分が手札に加えるシールドカードはすべて「S・トリガー」を得る。",
+        "race": "ジャスティス・ウイング",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g172Death": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1114OpponentTurn": true
+          },
+          "defs": [
+            {
+              "op": "AllShieldsTrigger2008",
+              "g2159UntilEnd": true,
+              "g2159CreatureEffect": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmx18-024": {
+    "phase": 2159,
+    "faces": [
+      {
+        "name": "純白の翼 キグナシオン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "ブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n相手のターン中に、このクリーチャーが破壊された時、そのターン自分が手札に加えるシールドカードはすべて「S・トリガー」を得る。",
+        "race": "ジャスティス・ウイング",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g172Death": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1114OpponentTurn": true
+          },
+          "defs": [
+            {
+              "op": "AllShieldsTrigger2008",
+              "g2159UntilEnd": true,
+              "g2159CreatureEffect": true
+            }
+          ]
+        }
+      ]
+    }
   }
 }
