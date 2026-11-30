@@ -351239,18 +351239,94 @@
       ],
       "supportBatch": "phase-2163",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx11-066",
+      "name": "大行進・スパーク",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nバトルゾーンにある相手のクリーチャーをすべてタップする。\nこのターン、自分のガーディアンが相手プレイヤーを攻撃することができない効果はすべて無効になる。(ただし、召喚酔いは無効にならない。また、この効果でクリーチャーを攻撃することはできない)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-066",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "TapAll"
+        },
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true,
+            "race": "ガーディアン"
+          },
+          "grant": {
+            "g1739AttackFreedom": "player"
+          },
+          "g1106ExternalUntilEnd": true,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2164",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr19-s04",
+      "name": "完全不明",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 11,
+      "power": 16000,
+      "race": "???",
+      "text": "T・ブレイカー\n相手のターン中、相手がマナゾーンにカードを置いた時またはカードを使った時、相手はターンの残りをとばす。\n相手のクリーチャーが攻撃する時、その攻撃の後、相手はターンの残りをとばす。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr19-s04",
+      "limit": 4,
+      "breaker": 3,
+      "g2164OpponentUseEnd": true,
+      "g1653ManaWatch": "fumei2164",
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "AfterAttack542",
+            "defs": [
+              {
+                "op": "Custom",
+                "name": "endTurn"
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2164",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2163,
-    "checkedAt": "2026-11-30T12:14:53.052Z",
-    "baseCount": 10672,
-    "newEffectCards": 3,
+    "phase": 2164,
+    "checkedAt": "2026-11-30T12:21:27.900Z",
+    "baseCount": 10675,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10675,
+    "totalCount": 10677,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40494/"
+      "https://dm.takaratomy.co.jp/rule/qa/42658/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -386415,6 +386491,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/41173/",
           "https://dm.takaratomy.co.jp/rule/qa/33620/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2163,
+        "checkedAt": "2026-11-30T12:14:53.052Z",
+        "baseCount": 10672,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10675,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40494/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

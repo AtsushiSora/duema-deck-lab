@@ -98215,5 +98215,169 @@
         }
       ]
     }
+  },
+  "dmx11-066": {
+    "phase": 2164,
+    "faces": [
+      {
+        "name": "大行進・スパーク",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nバトルゾーンにある相手のクリーチャーをすべてタップする。\nこのターン、自分のガーディアンが相手プレイヤーを攻撃することができない効果はすべて無効になる。(ただし、召喚酔いは無効にならない。また、この効果でクリーチャーを攻撃することはできない)",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "TapAll"
+        },
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true,
+            "race": "ガーディアン"
+          },
+          "grant": {
+            "g1739AttackFreedom": "player"
+          },
+          "g1106ExternalUntilEnd": true,
+          "spell": true
+        }
+      ]
+    }
+  },
+  "dmr19-s04": {
+    "phase": 2164,
+    "faces": [
+      {
+        "name": "完全不明",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 11,
+        "costText": "11",
+        "abilityText": "T・ブレイカー\n相手のターン中、相手がマナゾーンにカードを置いた時またはカードを使った時、相手はターンの残りをとばす。\n相手のクリーチャーが攻撃する時、その攻撃の後、相手はターンの残りをとばす。",
+        "race": "???",
+        "powerText": "16000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g2164OpponentUseEnd": true,
+      "g1653ManaWatch": "fumei2164",
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "AfterAttack542",
+            "defs": [
+              {
+                "op": "Custom",
+                "name": "endTurn"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm24rp4-SP1": {
+    "phase": 2164,
+    "faces": [
+      {
+        "name": "完全不明",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 11,
+        "costText": "11",
+        "abilityText": "T・ブレイカー\n相手のターン中に、相手がマナゾーンにカードを置いた時またはカードを使った時、ターンの残りをとばす。\n相手のクリーチャーが攻撃する時、その攻撃の後、ターンの残りをとばす。",
+        "race": "???",
+        "powerText": "16000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g2164OpponentUseEnd": true,
+      "g1653ManaWatch": "fumei2164",
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "AfterAttack542",
+            "defs": [
+              {
+                "op": "Custom",
+                "name": "endTurn"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dmex09-s01": {
+    "phase": 2164,
+    "faces": [
+      {
+        "name": "完全不明",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 11,
+        "costText": "11",
+        "abilityText": "T・ブレイカー\n相手のターン中、相手がマナゾーンにカードを置いた時またはカードを使った時、相手はターンの残りをとばす。\n相手のクリーチャーが攻撃する時、その攻撃の後、相手はターンの残りをとばす。",
+        "race": "???",
+        "powerText": "16000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g2164OpponentUseEnd": true,
+      "g1653ManaWatch": "fumei2164",
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "AfterAttack542",
+            "defs": [
+              {
+                "op": "Custom",
+                "name": "endTurn"
+              }
+            ]
+          }
+        ]
+      }
+    }
   }
 }

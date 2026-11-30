@@ -11942,6 +11942,7 @@ export function createSixPhotoRules(api){
     const nonHand=e.zone!=='hand';let affected;
     if(mode==='jet'&&e.p===1-owner&&['deck','grave'].includes(e.zone))affected=1-owner;
     if(mode==='magnet'&&!(e.zone==='hand'&&e.p===e.cardOwner))affected=e.cardOwner;
+    if(mode==='fumei2164'&&e.destination===1-owner&&s.active===e.destination){queue(s,owner,source,[{op:'Custom',name:'endTurn'}]);continue;}
     if(mode==='kareil1959'&&e.destination===1-owner&&nonHand){queue(s,owner,source,[{op:'Discard',n:1}]);continue;}
     if(mode==='azami'&&e.destination===1-owner&&nonHand){queue(s,owner,source,[{op:'Offer',title:'相手のマナ追加：山札の上から1枚をマナに置く？',defs:[{op:'Ramp',n:1}]}]);continue;}
     if(affected!==undefined)send(s,owner,source,'ManaArrival1653',{affected,mode,controller:owner});
@@ -14610,6 +14611,7 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
  function noncreatureUse448(s,p,c,watchOwner=p){if(c.type==='creature')return;if(c.type==='spell'||c.type==='aura')for(const x of creatures(s,watchOwner)){const defs=!x.sealed&&effective(x,s).g1517SpellAuraWatch;if(defs)queue(s,watchOwner,x,defs);}const prev=s.g448NoncreatureUses?.[p];(s.g448NoncreatureUses??=[null,null])[p]={turn:s.turn,n:prev?.turn===s.turn?prev.n+1:1};}
  const magicTerminal1292=(s,p)=>s.extLimits?.find(l=>l.kind==='g1292MagicTerminal'&&l.player===p);
  function terminalUse1292(s,p,c){
+  if(s.active===p)for(const watcher of creatures(s,1-p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2164OpponentUseEnd)queue(s,1-p,watcher,[{op:'Custom',name:'endTurn'}]);
   const rule=magicTerminal1292(s,p);
   if(rule&&race(c,'マジック'))api.enqueue(s,p,{source:rule.source,effect:'extended',
    task:task('g34_Draw',p,rule.source,{n:1,optional:true})});
