@@ -353684,19 +353684,176 @@
       ],
       "supportBatch": "phase-2182",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23-s02",
+      "name": "超神星ビッグバン・アナスタシス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 13000,
+      "race": "フェニックス",
+      "text": "進化GV-自分のアーク・セラフィム、ドリームメイト、グレートメカオーのいずれか３体を重ねた上に置く。\nブロッカー\nこのクリーチャーをバトルゾーンに出した時、自分の山札の上から５枚を表向きにする。その中からクリーチャーを好きな数、コストを支払わずに召喚してもよい。その後、残りのカードを墓地に置く。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23-s02",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "any": [
+              {
+                "race": "アーク・セラフィム"
+              },
+              {
+                "race": "ドリームメイト"
+              },
+              {
+                "race": "グレートメカオー"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "race": "アーク・セラフィム"
+              },
+              {
+                "race": "ドリームメイト"
+              },
+              {
+                "race": "グレートメカオー"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "race": "アーク・セラフィム"
+              },
+              {
+                "race": "ドリームメイト"
+              },
+              {
+                "race": "グレートメカオー"
+              }
+            ]
+          }
+        ]
+      },
+      "blocker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Anastasis2183"
+        }
+      ],
+      "supportBatch": "phase-2183",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp15-024",
+      "name": "戯具 ヴォーバネ",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "マフィ・ギャング/チーム零",
+      "text": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nスレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\n自分の水または闇のクリーチャーがバトルゾーンを離れた時、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-024",
+      "limit": 4,
+      "blocker": true,
+      "slayer": true,
+      "g2183LeaveColors": [
+        "水",
+        "闇"
+      ],
+      "g891OwnCreatureLeaves": [
+        {
+          "op": "Offer",
+          "title": "1枚引いて1枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2183",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmd12-006",
+      "name": "聖忌祀ニューウェイヴ",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 13000,
+      "race": "オラクリオン",
+      "text": "進化-自分の無色クリーチャー１体の上に置く。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\nこのクリーチャーまたは自分の他のクリーチャーが破壊された時、相手のクリーチャーを１体破壊する。\n相手のターン中に自分のシールドがブレイクされた時、このクリーチャーは相手のシールドを１枚ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd12-006",
+      "limit": 4,
+      "evolution": {
+        "colorless": true
+      },
+      "breaker": 3,
+      "g303DeathWatch": {
+        "self": true,
+        "g2183AllSimultaneous": true,
+        "defs": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "g2183OpponentBreakOnly": true,
+      "g1703OwnShieldBreak": [
+        {
+          "op": "Break497",
+          "n": 1,
+          "g747CreatureBreak": true
+        }
+      ],
+      "supportBatch": "phase-2183",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2182,
-    "checkedAt": "2026-11-30T15:08:31.474Z",
-    "baseCount": 10737,
+    "phase": 2183,
+    "checkedAt": "2026-11-30T15:15:11.151Z",
+    "baseCount": 10740,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10740,
+    "totalCount": 10743,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40869/",
-      "https://dm.takaratomy.co.jp/rule/qa/49217/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35518/",
+      "https://dm.takaratomy.co.jp/rule/qa/34222/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36895/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -389166,6 +389323,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35110/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2182,
+        "checkedAt": "2026-11-30T15:08:31.474Z",
+        "baseCount": 10737,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10740,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40869/",
+          "https://dm.takaratomy.co.jp/rule/qa/49217/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

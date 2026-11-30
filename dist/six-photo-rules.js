@@ -3004,6 +3004,17 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_Anastasis2183':{
+  const ids=look(s,{...t,n:5,public:true,g1660PublicReveal:true});
+  beginElementEntryBatch(s,'g34DeployBatch');put(s,{...t,op:'g34_AnastasisSummon2183',ids});break;
+ }
+ case'g34_AnastasisSummon2183':{
+  const rows=list(s,{...t,origin:'deck',g530Ids:t.ids,deploy:true,execution:true,filter:{creature:true}});
+  if(rows.length)choice(s,t,'公開したクリーチャーを1体ずつ召喚する（任意）',[
+   ...rows.map(({x})=>opt(card(x).name,x.uid,10+cost(card(x)),x.cardId)),skip()]);
+  else start(s,t,[{op:'LookRest530',ids:t.ids,rest:'grave'},{op:'Custom',name:'finishBatch'}]);
+  break;
+ }
  case'g34_Akashic2182':{
   const filter={creature:true},ids=look(s,{...t,n:own.deck.length,public:true,g1660PublicReveal:true,g1603UntilFilter:filter});
   const found=own.deck.find(y=>y.uid===ids.at(-1)&&matches(s,t.p,y,filter)),host=sourceHost474(s,t)?.x;
@@ -9810,6 +9821,10 @@ export function createSixPhotoRules(api){
  case'g34_ZekiaTargets2175':{
   const y=s.players[1-t.p].battle.find(x=>x.uid===v);if(y)put(s,{...t,n:t.n-1,refs:[...t.refs,{uid:y.uid,incarnation:y.incarnation||0}]});break;
  }
+ case'g34_AnastasisSummon2183':
+  if(v)put(s,{...t,op:'g34_Put',origin:'deck',target:v,execution:true,reason:'アナスタシス'},t);
+  else start(s,t,[{op:'LookRest530',ids:t.ids,rest:'grave'},{op:'Custom',name:'finishBatch'}]);
+  break;
  case'g34_StarsHand2182':{
   const y=remove(own.hand,v);if(!y)break;
   const host=sourceHost474(s,t)?.x,dragon=faces(card(y)).some(c=>c.type==='creature'&&race(c,'ドラゴン'));
@@ -14102,7 +14117,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const c=!x.sealed&&effective(x,s);
    if(c.g1945BrokenEndDeath&&context?.player===1-p&&(context.g756Breaker?.length||context.g913DepartedBreaker))queue(s,p,x,[{op:'Schedule537',when:'turnEnd',defs:[{op:'SelfDestroy'}]}]);
    const defs=c&&(c.g1703OwnShieldBreak||(x.tapped&&c.g1012OwnShieldBreakTapped));
-   if(defs)for(let i=0;i<count;i++)queue(s,p,x,defs);
+   if(defs&&(!c.g2183OpponentBreakOnly||s.active!==p))for(let i=0;i<count;i++)queue(s,p,x,defs);
   }
  },
  drawn676(s,p,n,before,turnDraw){
@@ -14232,7 +14247,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   .filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x))
   .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,...(c.g303DeathWatch?.defs.some(d=>d.g1064Tapped)?{g1064LastTapped:!!x.tapped}:{}),creature:api.isCreature(s,x),race:c.race,name:c.name,colors:colors(c),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
    ...(race(c,'ドリームメイト')||s.players.some(own=>own.battle.some(y=>card(y).g1880DeathNames&&!y.sealed&&!api.ignored(s,y)))?{deathNames960:battleNames676(s,x)}:{}),...(hasSoul(card(x),'E')?{g860EvilSoul:true}:{}),...(c.g303DeathWatch?.g862OtherSoul&&leaving.some(row=>row.player===p&&row.uid===x.uid)?{g862OnlySelf:true}:{}),...(c.g891OwnCreatureLeaves&&!x.sealed&&!api.ignored(s,x)?{leaveDraw891:c.g891OwnCreatureLeaves,...(c.g1676BounceLeaves?{g1676BounceLeaves:true}:{})}:{}),
-   ...(c.g965OtherOwnLeave?{g965OtherOwnLeave:true}:{}),
+   ...(c.g965OtherOwnLeave?{g965OtherOwnLeave:true}:{}),...(c.g2183LeaveColors?{g2183LeaveColors:c.g2183LeaveColors}:{}),
    ...(g1256HandEvolutionWatch[p].length&&api.isEvolution(x)?{g1256Evolution:true}:{}),
    ...(c.g1248DragonLeaves?{g1248DragonLeaves:true}:{}),
    ...(dragonElement1248(c)?{g1248DragonElement:true}:{}),
@@ -14324,7 +14339,7 @@ const grave=s.players[p].grave.flatMap(x=>{
      queueBattle(s,p,watcher,watcher.jingi);
    // A source leaving in the same batch sees its own departure only (QA33591).
    if(victim.creature||victim.g1248DragonElement)for(const watcher of before)
-    if(watcher.p===p&&watcher.leaveDraw891&&(!watcher.g1676BounceLeaves||to==='hand')&&(watcher.g1248DragonLeaves?victim.g1248DragonElement:victim.creature)&&!watchUsed792(s,watcher,{defs:watcher.leaveDraw891})&&
+    if(watcher.p===p&&watcher.leaveDraw891&&(!watcher.g2183LeaveColors||watcher.g2183LeaveColors.some(c=>victim.colors.includes(c)))&&(!watcher.g1676BounceLeaves||to==='hand')&&(watcher.g1248DragonLeaves?victim.g1248DragonElement:victim.creature)&&!watchUsed792(s,watcher,{defs:watcher.leaveDraw891})&&
      (!(watcher.g891OnlySelf||watcher.leaveDraw891[0]?.g792Once&&s.g20LeavingUids?.includes(watcher.uid))||key(watcher)===key(victim))&&
      (!watcher.g965OtherOwnLeave||s.active===p&&key(watcher)!==key(victim)))
      {const defs=watcher.leaveDraw891;
@@ -14347,7 +14362,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    (victim.creature||victim.element&&y.watch.g1311Element)&&(!y.watch.firstCreatureDeath||firstCreatureDeath)&&(!y.watch.g1733FirstForPlayer||s.g393DDestroyed?.turn===s.turn&&s.g393DDestroyed.byPlayer?.[p]===1)&&
    (y.watch.both||y.p===(y.watch.opponent?1-p:p)))){const self=key(watcher)===key(victim);
    // Rule 603.5d: a source that leaves in this batch can see only itself.
-   if(watcher.g891OnlySelf&&!self)continue;
+   if(watcher.g891OnlySelf&&!self&&!watcher.watch.g2183AllSimultaneous)continue;
    if(watcher.watch.defs.some(d=>d.g1192VictimPower)&&(victim.g1192Power===undefined||victim.g1192Power==='-∞'))continue;
    const otherSoul=watcher.watch.g862OtherSoul;
    if(otherSoul&&!self&&(watcher.g862OnlySelf||!hasSoul(card(victim.cardId),otherSoul)))continue;
