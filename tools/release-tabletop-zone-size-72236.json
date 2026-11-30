@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-11-30T07:51:42.063543+00:00",
+  "status": "ready-for-pages",
+  "version": "0.722.36",
+  "featureCommit": "f6043d1f",
+  "featureVerification": "tools/tabletop-zone-size-verification.json",
+  "invariants": {
+    "baseline": "f6043d1f",
+    "version": "0.722.36",
+    "cacheTag": "0.722.36-zone-size-20261130",
+    "normalizedNames": 10604,
+    "behaviorPreserved": true,
+    "existingIdsAndSavesUnchanged": true,
+    "olderPendingPreserved": true,
+    "cacheModules": [
+      "app-updates.js",
+      "app.js",
+      "manual-ui.js",
+      "online-ui.js",
+      "release-notes.js",
+      "tabletop-view.js"
+    ],
+    "hashes": {
+      "index.html": "bbf012037ef96b98194ea3a72f9a397962c1a3c2090120d6c6bec9b65c41e986",
+      "app.js": "2200213477207fa976a0f44d4e742a4f365597dde36f788e155c31ff81479169",
+      "app-updates.js": "f21555b817c45ff0fb07c2c78713af73d891fc1542dfe53f00b9c60800c9dcfc",
+      "release-notes.js": "b17c651364ab4b46b482c23995c2a3d34fbe02a919371837cfbddd6bc9194d0a",
+      "release.json": "534e68d04e7b117629408ec9781a311a73a6dead88b16871c1f215959b2e8250",
+      "manual-ui.js": "64b8c08fc794e6dc1704bbbee358cffd43c48a72626b8c70fd4f3cf7ffaeed00",
+      "online-ui.js": "24f35307ada0d7005c40c3a30dd8d5abe58846ced81f4a0750336f1e80e11a4b",
+      "hand-ui.js": "adf9705b50ef96e6d4474d450d7a83e8148aa4856c00569f7461dd533a7e809d",
+      "ai-playback.js": "447f59a47663d83865e34535f7da1680c28455b21fd65aac5a7f119b9bd0f9d9",
+      "log-card-links.js": "6d2ba669c324f6194ab479138458ce02bf78170a4e5bed6b14ea6e067ddeaa82",
+      "screenshot-report.js": "779a25900537d5760ff6bd11f0c1532571f0e8909a61ca1b404b903964a427ff",
+      "tabletop-view.js": "a19749baed1766e08ecc5affd810bdaaa9c857b7617e7fef6b1e2abff1770df7",
+      "tabletop-view.css": "158363efd3b67894ecf8e15a79722626a3d146b3520d0a1108730b6b0a3430a7",
+      "engine.js": "5ffe5ce3fa37d7ea284a86e29cf546e7a4ef5a0805c7cdf0c05010df0e5f5821",
+      "cards.json": "0b84236e759f4db4dcebd50dc021468091b75621cb6c624fd2edc9afb81c027a",
+      "online-compatibility.js": "08350ff139e820c86df1d38c7c68196345face70892158ce0fb38e841ede73fb"
+    }
+  },
+  "netlifyBefore": {
+    "checkedAt": "2026-11-30T07:50:20.436Z",
+    "netlify": {
+      "stopBuilds": true,
+      "publishedDeployId": "6b0339a3c70a75ba4e6a5808",
+      "publishedAt": "2026-11-22T18:51:24.628Z"
+    },
+    "hooks": [
+      {
+        "id": 701628730,
+        "active": false,
+        "host": "api.netlify.com"
+      }
+    ]
+  },
+  "validation": [
+    {
+      "name": "tabletop-zone-release-updates",
+      "command": [
+        "node",
+        "--test",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.708,
+      "log": "tmp/duema-target-10000/tabletop-zone-release-updates.log",
+      "passed": 7,
+      "sha256": "bee4528df8570d43a6d291987b34bc7af96e7f1234a84bcc47ea0e31b025e612"
+    },
+    {
+      "name": "tabletop-zone-release-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.947,
+      "log": "tmp/duema-target-10000/tabletop-zone-release-check.log",
+      "passed": 0,
+      "sha256": "d550266f7adcd1732888ff5a98e652114f5ea3f3751e75042aba0453222e5d4e"
+    }
+  ],
+  "publication": {
+    "push": false,
+    "pages": false,
+    "netlify": false
+  }
+}
