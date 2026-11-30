@@ -7945,6 +7945,7 @@ export function createSixPhotoRules(api){
      }
     }else transferred=zoneMove(s,t.p,'deck',uid,stage.to,{...t,tapped:stage.tapped||stage.tapMulticolor&&api.manaColors(card(y)).length>1,g657FaceUp:stage.g657FaceUp??t.g657FaceUp});
     if(powerMatches&&transferred&&own[stage.to].some(x=>x.uid===uid))after=[...(after||[]),...follow.defs];
+    if(stage.g2215AfterSpell&&y)after=[...(after||[]),{op:'Target',to:'hand',optional:true}];
     if(stage.g2194OpponentDestroy&&transferred&&own.hand.some(x=>x.uid===uid))handTransfers2194++;
     if(multiBounce2194)after=[...(after||[]),{op:'Target',anyOwner:true,to:'hand',optional:true}];
    }
@@ -13175,7 +13176,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return creatures(s,p).some(source=>{
    if(source.sealed||source.faceDown||!card(source).g877DestroyToShield||source.uid===x.uid&&!card(source).g877DestroyToShield.g2193IncludeSelf)return false;
    const filter=effective(source,s).g877DestroyToShield;
-   return filter&&matches(s,p,x,filter);
+   return filter&&(!filter.g2215MoreCreatures||ownCondition(s,p,{g413MoreCreatures:true}))&&matches(s,p,x,filter);
   });
  },
  optionalDestroyToHand720(s,p,x,godPartFirst=false){

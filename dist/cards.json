@@ -358655,23 +358655,127 @@
       "g2214Rose": true,
       "supportBatch": "phase-2214",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp06-013",
+      "name": "久遠の戦い 蒸解",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "メタリカ",
+      "text": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分の他のクリーチャーが破壊される時、バトルゾーンにある自分のクリーチャーの数が相手より多ければ、墓地に置くかわりに裏向きにして、新しいシールドとして自分のシールドゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp06-013",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g877DestroyToShield": {
+        "creature": true,
+        "g2215MoreCreatures": true
+      },
+      "supportBatch": "phase-2215",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex03-027",
+      "name": "キノコ将軍",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "グランセクト/スペシャルズ",
+      "text": "ターボラッシュ（自分の他のクリーチャーがシールドをブレイクした時、そのターンが終わるまで、このクリーチャーは次のr能力を得る）\nrこのターン、自分のクリーチャーすべてのパワーを+3000し、「マッハファイター」を与える。（「マッハファイター」を持つクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-027",
+      "limit": 4,
+      "g260Self": {
+        "filter": {
+          "g962TurboRush": true
+        },
+        "grants": {
+          "g205Aura": {
+            "filter": {
+              "creature": true
+            },
+            "power": 3000
+          }
+        }
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "g557Condition": {
+            "g962TurboRush": true
+          },
+          "grants": {
+            "machFighter": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2215",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr13-017",
+      "name": "龍素記号Bs ボラパール",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "クリスタル・コマンド・ドラゴン",
+      "text": "このクリーチャーが攻撃する時、自分の山札の上から１枚目をすべてのプレイヤーに見せる。そのカードが呪文であれば自分の手札に加える。その後、バトルゾーンにある相手のクリーチャーを１体選び、持ち主の手札に戻してもよい。見せたカードが呪文でなければ、それを自分の山札の一番下に置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr13-017",
+      "limit": 4,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Look",
+          "n": 1,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "n": 1,
+              "to": "hand",
+              "filter": {
+                "spell": true
+              },
+              "allMatches": true,
+              "g2215AfterSpell": true
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "supportBatch": "phase-2215",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2214,
-    "checkedAt": "2026-11-30T19:03:05.985Z",
-    "baseCount": 10850,
-    "newEffectCards": 5,
+    "phase": 2215,
+    "checkedAt": "2026-11-30T20:44:05.913Z",
+    "baseCount": 10855,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10855,
+    "totalCount": 10858,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43368/",
-      "https://dm.takaratomy.co.jp/rule/qa/46589/",
-      "https://dm.takaratomy.co.jp/rule/qa/31712/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -394638,6 +394742,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44344/",
           "https://dm.takaratomy.co.jp/rule/qa/40244/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2214,
+        "checkedAt": "2026-11-30T19:03:05.985Z",
+        "baseCount": 10850,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10855,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43368/",
+          "https://dm.takaratomy.co.jp/rule/qa/46589/",
+          "https://dm.takaratomy.co.jp/rule/qa/31712/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

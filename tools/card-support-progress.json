@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10855,
-  "pendingNames": 994,
-  "phase": 2214,
-  "added": 5,
+  "supportedNames": 10858,
+  "pendingNames": 991,
+  "phase": 2215,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -152,7 +152,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 492,
+    "クリーチャー": 489,
     "デュエルメイト呪文": 8,
     "呪文": 89,
     "S-MAX進化クリーチャー": 5,
@@ -210,7 +210,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 666,
+    "未対応の能力文": 663,
     "複数面・特殊カードタイプまたは情報不足": 272,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -654378,14 +654378,210 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Target 10,855 reached. Stop this registration task; timed automation remains PAUSED. Preserve historical pending verification; no push/publication/Netlify without a new user instruction.",
-      "verifiedCodeCommit": "e3c88a7d49d7efa841fe32d71aa63ff99ab42153"
+      "verifiedCodeCommit": "2e431e5c477bd2d8cc4871c9473a588cf6b177b9"
+    },
+    {
+      "phase": 2215,
+      "checkedAt": "2026-11-30T20:46:58.039Z",
+      "baseline": "2e431e5c477bd2d8cc4871c9473a588cf6b177b9",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10855,
+      "currentNames": 10858,
+      "remainingNames": 497,
+      "added": [
+        {
+          "id": "dmrp06-013",
+          "name": "久遠の戦い 蒸解"
+        },
+        {
+          "id": "dmex03-027",
+          "name": "キノコ将軍"
+        },
+        {
+          "id": "dmr13-017",
+          "name": "龍素記号Bs ボラパール"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2215,
+        "baseline": "2e431e5c477bd2d8cc4871c9473a588cf6b177b9",
+        "originalDefinitionsUnchanged": 10855,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10858,
+        "uniqueIds": 10858,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10855,
+        "existingImageReferenceRowsUnchanged": 14233,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2215": {
+          "name": "official-2215",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2215.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.651,
+          "log": "tmp/duema-target-10000/official-2215.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2215-all": {
+          "name": "focused-2215-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2215-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.846,
+          "log": "tmp/duema-target-10000/focused-2215-all.log",
+          "passed": 43,
+          "logSha256": "4988d0534e90fa0e75f77fc6296815a135bfd10367ab3f858d10108c294a6936"
+        },
+        "related-2215": {
+          "name": "related-2215",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(Yara replaces only destruction of other allied non-evolution Guardians|Yara shields each eligible Guardian face down in the same destruction batch|Yara cannot create a shield when adding shields is prohibited|Illusion Fish gains Turbo Rush from a different friendly creature and loses it next turn|a spell break, a replacement to the grave and the opponent’s break do not enable Turbo Rush|a creature effect that actually breaks a shield enables Turbo Rush on an allied Fish|Jaguar grants speed to all own creatures while Turbo Rush is active, including fresh arrivals|Viola mandatory destruction→faceDOWN shield)",
+            "tests/standard877-effects.test.mjs",
+            "tests/standard756-effects.test.mjs",
+            "tests/standard1447-effects.test.mjs",
+            "tests/standard2193-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.711,
+          "log": "tmp/duema-target-10000/related-2215.log",
+          "passed": 13,
+          "logSha256": "43a3d9a3ea072ce0f74e0cb023d286f2ba2e9c4cf0d3c4cb12e3e694dcc0cf78"
+        },
+        "check-2215": {
+          "name": "check-2215",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.194,
+          "log": "tmp/duema-target-10000/check-2215.log",
+          "passed": 0,
+          "logSha256": "842bce1aa67ce2474a01265702a728900857672a208516522f6cc6a31d7053fd"
+        },
+        "audit-2215": {
+          "name": "audit-2215",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.219,
+          "log": "tmp/duema-target-10000/audit-2215.log",
+          "passed": 0,
+          "logSha256": "f16652ba40c520edc38dd0d08251f879c25dfddee7f62aec871c90c6f50ca622"
+        },
+        "invariants-2215": {
+          "name": "invariants-2215",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2215"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.257,
+          "log": "tmp/duema-target-10000/invariants-2215.log",
+          "passed": 0,
+          "logSha256": "8dddc7d23b57654b743f195eede1da5d688a4f5bf687407b08115103f0dadf79"
+        }
+      },
+      "totalTestsPassed": 56,
+      "manifest": "tools/support-phase-2213.json",
+      "supported": 10858,
+      "pending": 991,
+      "engineVersion": "0.602.739",
+      "held": [
+        {
+          "id": "dmrp02-016",
+          "name": "第４新都市 ウツボイド",
+          "reason": "Official QA31567 starts with いいえ although its stated precondition and follow-up explanation imply yes. Full conditional summon restriction is deferred until this contradiction is resolved.",
+          "source": "https://dm.takaratomy.co.jp/rule/qa_old/31567/"
+        },
+        {
+          "id": "dmrp21-005",
+          "name": "センメツ邪鬼 ＜ソルフェニ.鬼＞",
+          "reason": "Literal official QA41979 needs the unsupported ウシミツ童子 ＜マルバス.鬼＞ and complete seed-evolution retarget rules; grouped research retained for a later complete batch."
+        }
+      ],
+      "nextCandidates": [
+        "センメツ邪鬼 ＜ソルフェニ.鬼＞ with ウシミツ童子 ＜マルバス.鬼＞",
+        "超竜アバレ・ムゲン",
+        "流星アーシュ＜私が主役⁉＞"
+      ],
+      "verificationScope": "Both players; source ignore and removal; strict creature-count destruction guard, non-destruction, shield prohibition; public spell/Twin/miss/empty reveal and optional bounce; Turbo Rush self vs ally breaks, stack, fresh arrivals, expiration; encrypted restore and physical identity.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2215-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2215-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.545,
+          "log": "tmp/duema-target-10000/focused-2215-all-previous-1796071542501617000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2215-all.log",
+          "reason": "First focused run: corrected fixtures for ordinary summon sickness, used the actual Kedokedo shield-placement prohibition, and native BattleCardMove for non-destruction burial. All 43 final focused tests passed; no runtime weakening."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2214,
-    "nextPhase": 2215,
+    "lastVerifiedPhase": 2215,
+    "nextPhase": 2216,
     "workInProgress": null,
-    "nextCandidates": [],
+    "nextCandidates": [
+      "センメツ邪鬼 ＜ソルフェニ.鬼＞ with ウシミツ童子 ＜マルバス.鬼＞",
+      "超竜アバレ・ムゲン",
+      "流星アーシュ＜私が主役⁉＞"
+    ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
       "最強CPUの密な革命チェンジへの対策候補と、軽減役が8枚以上いる相手への登場時除去候補を認識するよう修正。回帰失敗を修正し、個別再検証を集約した102件とcheckが通過。初戦28対戦の比較では総合勝率は変わらず、別条件では勝てる先攻後攻が入れ替わる。元の初戦2敗は残るが、既存の敗北学習で再構築した次の対戦は2条件とも勝利。詳細はtools/ai-revolution-verification.json。9,500種類・ID・保存形式と過去の未検証を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -654473,7 +654669,7 @@
       "通常登録・10分ごとの自動実行はPAUSEDを維持。次の個別追加や公開は新しいユーザー指示に従う。",
       "過去のカード・再録・長時間検証の保留は既存記録を維持し、一括npm testや中断した長時間群を再実行しない。"
     ],
-    "registrationStatus": "target10855-complete-registration-stopped",
+    "registrationStatus": "manual-grouped-registration-active",
     "verificationMode": "ガイアール・ホールの合計8は実カードで確認済み。今回の5種類は既存の超次元展開でも条件を満たす面を選べる。従来のサイキックの他の展開元については、選択肢の順序と旧対戦の再現を展開元ごとに検証する。破壊されない対象の選択、QA 38717とQA 36348の指定カードは依存カードの対応後に確認する。ツインパクト混成100戦はシード1〜100を分割して検証済み。 QA 38714は実カードで確認済み。QA 40363はアシッド・テクノで確認済み。希望のジョー星を必要とする2件は依存カードへの対応後に確認する。 QA 44192はタンクリオ-L8・パトファール-P4・シェケダン・ドメチアーレで確認済み。QA 44196は偽りの嘘 ネメシスの対応後に実カードで確認する。 快速のハッチャキのシールド・ゴー単独の置換は確認済み。ザハ・エルハの対応後に競合を実カードで確認する。",
     "nextRequestedCards": [],
     "printVerificationPending": [
@@ -655297,12 +655493,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2214,
-      "baseline": "e6f860a94f3552c298664e626caeb76add6c232f",
-      "supportedNames": 10855,
-      "artifact": "tools/target10000-registration-checkpoint-2214.json",
-      "checkedAt": "2026-11-30T19:09:39.598Z",
-      "verifiedCodeCommit": "e3c88a7d49d7efa841fe32d71aa63ff99ab42153"
+      "phase": 2215,
+      "baseline": "2e431e5c477bd2d8cc4871c9473a588cf6b177b9",
+      "supportedNames": 10858,
+      "artifact": "tools/target10000-registration-checkpoint-2215.json",
+      "checkedAt": "2026-11-30T20:46:58.039Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -658417,27 +658612,29 @@
       "automaticNetlifyUpdates": false
     },
     "activeUserRegistrationGoal": {
-      "status": "complete",
-      "startNames": 10001,
-      "additionalNamesRequested": 854,
-      "target": 10855,
-      "currentNames": 10855,
-      "remaining": 0,
-      "startedAt": "2026-11-28T08:38:38.933Z",
-      "userInstruction": "854種類追加して",
-      "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
+      "status": "active",
+      "startNames": 10855,
+      "additionalNamesRequested": 500,
+      "target": 11355,
+      "currentNames": 10858,
+      "remaining": 497,
+      "startedAt": "2026-11-30T20:37:47.824Z",
+      "userInstruction": "500種類追加して",
+      "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
       "automaticRegistrationPaused": true,
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastVerifiedCodeCommit": "e3c88a7d49d7efa841fe32d71aa63ff99ab42153",
-      "lastVerifiedCommit": "e3c88a7d49d7efa841fe32d71aa63ff99ab42153",
-      "nextCandidates": [],
-      "resumeProcedure": "Target 10,855 reached. Stop this registration task; timed automation remains PAUSED. Preserve historical pending verification; no push/publication/Netlify without a new user instruction.",
-      "lastPhase": 2214,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2214.json",
-      "completedAt": "2026-11-30T19:09:39.904Z",
-      "latestUserInstruction": "10,855種類まで追加して"
+      "lastPhase": 2215,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2215.json",
+      "nextCandidates": [
+        "センメツ邪鬼 ＜ソルフェニ.鬼＞ with ウシミツ童子 ＜マルバス.鬼＞",
+        "超竜アバレ・ムゲン",
+        "流星アーシュ＜私が主役⁉＞"
+      ],
+      "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
     "resolvedRegistrationValidations": [
       {
@@ -690820,7 +691017,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2214,
+      "phase": 2215,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -690979,7 +691176,32 @@
           }
         ]
       }
-    ]
+    ],
+    "goal11355": {
+      "status": "active",
+      "startNames": 10855,
+      "additionalNamesRequested": 500,
+      "target": 11355,
+      "currentNames": 10858,
+      "remaining": 497,
+      "startedAt": "2026-11-30T20:37:47.824Z",
+      "userInstruction": "500種類追加して",
+      "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
+      "automaticRegistrationPaused": true,
+      "push": false,
+      "pages": false,
+      "netlify": false,
+      "lastPhase": 2215,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2215.json",
+      "nextCandidates": [
+        "センメツ邪鬼 ＜ソルフェニ.鬼＞ with ウシミツ童子 ＜マルバス.鬼＞",
+        "超竜アバレ・ムゲン",
+        "流星アーシュ＜私が主役⁉＞"
+      ],
+      "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    }
   },
   "registeredCardVerification": {
     "checkedAt": "2026-11-20",
@@ -742852,20 +743074,20 @@
     }
   },
   "registrationStop": {
-    "phase": 2214,
-    "threshold": 10855,
-    "supportedNames": 10855,
-    "pendingNames": 994,
+    "phase": 2215,
+    "threshold": 11355,
+    "supportedNames": 10858,
+    "pendingNames": 991,
     "checkedAt": "2026-11-28T07:41:21.150Z",
-    "registrationStopped": true,
-    "status": "target-reached",
+    "registrationStopped": false,
+    "status": "manual-current-session",
     "automationId": "duema-deck-lab",
     "automationStatus": "PAUSED",
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2214.json",
-    "resume": "Target 10,855 reached. Stop this registration task; timed automation remains PAUSED. Preserve historical pending verification; no push/publication/Netlify without a new user instruction.",
+    "checkpoint": "tools/target10000-registration-checkpoint-2215.json",
+    "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
       "threshold": 10000,
@@ -742925,7 +743147,7 @@
     "resumeInstruction": "昨日の一気に追加で目標10000種類までお願い",
     "previousRegistrationCommit": "f570428c6a39c70e954861dc8f26c2297433c111",
     "registrationCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
-    "reachedCommit": "e3c88a7d49d7efa841fe32d71aa63ff99ab42153",
+    "reachedCommit": null,
     "latestExplicitAddition": {
       "phase": 1918,
       "ids": [
@@ -742937,7 +743159,7 @@
     },
     "currentNames": 10001,
     "latestVerifiedCodeCommit": "d5a7381eb7c4b51e346593dbabb141264d2d49b3",
-    "reachedAt": "2026-11-30T19:09:39.904Z",
+    "reachedAt": null,
     "supplement": "Historical pending verification and interrupted full npm test remain preserved. Current registration batch is fully verified; no publication requested."
   }
 }
