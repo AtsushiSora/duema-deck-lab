@@ -1,0 +1,215 @@
+{
+  "phase": 2225,
+  "checkedAt": "2026-11-30T22:22:13.986Z",
+  "baseline": "17d48ecf50586d9336db233c38ceb64d2edfe19b",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10888,
+  "currentNames": 10891,
+  "remainingNames": 464,
+  "added": [
+    {
+      "id": "dm20-055",
+      "name": "ドリームフェスタ・エナジー"
+    },
+    {
+      "id": "dmr07-006",
+      "name": "運 命"
+    },
+    {
+      "id": "dmr07-v02",
+      "name": "「戦慄」の頂 ベートーベン"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2225,
+    "baseline": "17d48ecf50586d9336db233c38ceb64d2edfe19b",
+    "originalDefinitionsUnchanged": 10888,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10891,
+    "uniqueIds": 10891,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10888,
+    "existingImageReferenceRowsUnchanged": 14285,
+    "officialPrintsReviewed": 10,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2225": {
+      "name": "official-2225",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2225.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.82,
+      "log": "tmp/duema-target-10000/official-2225.log",
+      "passed": 0,
+      "logSha256": "78c74120aa54a3701784cd0350fa6e1759599cb29c51254f0268ed91c96ecc09"
+    },
+    "focused-2225-all": {
+      "name": "focused-2225-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2225-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.251,
+      "log": "tmp/duema-target-10000/focused-2225-all.log",
+      "passed": 47,
+      "logSha256": "720059dacc35ef4f4224dc031c64cc322dc106c6dc30dc9faaa13cf3fb4a3b5a"
+    },
+    "related-2225": {
+      "name": "related-2225",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(Literal37515/37517/37518 |ArcLogic |GreatMarch |TyranoDrive |Literal37516 |LauncherE ignored|ActualENCRYPTEDSERVICE LauncherE|Ikki (enemyBLIND|physicalTWINPACT|twoSECRETslots)|Golden Victory |Frog (optional|cancellation|actual shield-trigger))",
+        "tests/standard1955-effects.test.mjs",
+        "tests/standard1917-effects.test.mjs",
+        "tests/standard2218-effects.test.mjs",
+        "tests/standard2173-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 18.073,
+      "log": "tmp/duema-target-10000/related-2225.log",
+      "passed": 76,
+      "logSha256": "4634fbca156b9d54abc8ed7663d85700c4b6df00c89ed272250cc1739b54aed1"
+    },
+    "check-2225": {
+      "name": "check-2225",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.28,
+      "log": "tmp/duema-target-10000/check-2225.log",
+      "passed": 0,
+      "logSha256": "ee817d14415325bf5e3e1cbd13e49b12eb40f149c91bb8463899639214987d5c"
+    },
+    "audit-2225": {
+      "name": "audit-2225",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.78,
+      "log": "tmp/duema-target-10000/audit-2225.log",
+      "passed": 0,
+      "logSha256": "1bf59140e78adfdc0f3f5d5faf266f0ab43f661e644d4b1961572c4cf5d8e6c8"
+    },
+    "invariants-2225": {
+      "name": "invariants-2225",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2225"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.316,
+      "log": "tmp/duema-target-10000/invariants-2225.log",
+      "passed": 0,
+      "logSha256": "7489c51432729449329819e9e0c13b082b78391beb92e4ed768278b8ed7dbc8e"
+    }
+  },
+  "totalTestsPassed": 123,
+  "manifest": "tools/support-phase-2225.json",
+  "supported": 10891,
+  "pending": 958,
+  "engineVersion": "0.602.749",
+  "held": [
+    {
+      "id": "dmex18-027",
+      "name": "地震",
+      "reason": "公式全文・基本情報・全5版画像・再録・QA40878を照合。好きな枚数のマナのタップと非飛行の全破壊に加え、各プレイヤーのシールド選択・双方のブレイクを同時に確定してからSトリガーを解決する処理が必要。片側のトリガーを先に解決する部分実装を避けて保留。"
+    }
+  ],
+  "nextCandidates": [
+    "Byras Gale spell-trigger return",
+    "Rydon physical stacking",
+    "Earthquake simultaneous shield breaks"
+  ],
+  "verificationScope": "QA33708 literal Jack payment versus Launcher tapping; QA36711 less-than-three-hand; QA42657 forced attack target determined before Grand Arcadias ignores Beethoven. All exact print images reviewed.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2225-first",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2225-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.807,
+      "log": "tmp/duema-target-10000/focused-2225-first.log",
+      "reason": "Corrected fixture using nonDragon Gio Twin as positive Dragon to actual RSFK Twin. Tests exposed unsupported g228Face.colorless being ignored; added colorless SPELL-face predicate, confirmed no existing definition uses it and checked green creature/colorless spell Twin versus colored spell Twin. Changed Beethoven optional ramp to boolean Offer+mandatory3 so 1/2 cannot be elected. Final expanded suite checks exact names, hidden three-card selection, less-than-three-hand, actual Dragon evolution, replacements and all printed abilities."
+    },
+    {
+      "name": "focused-2225-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2225-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.892,
+      "log": "tmp/duema-target-10000/focused-2225-all-previous-1796077230770347000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2225-all.log",
+      "reason": "Corrected fixture using nonDragon Gio Twin as positive Dragon to actual RSFK Twin. Tests exposed unsupported g228Face.colorless being ignored; added colorless SPELL-face predicate, confirmed no existing definition uses it and checked green creature/colorless spell Twin versus colored spell Twin. Changed Beethoven optional ramp to boolean Offer+mandatory3 so 1/2 cannot be elected. Final expanded suite checks exact names, hidden three-card selection, less-than-three-hand, actual Dragon evolution, replacements and all printed abilities."
+    },
+    {
+      "name": "focused-2225-recovery",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^Beethoven paid summon mandatory",
+        "tests/standard2225-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.735,
+      "log": "tmp/duema-target-10000/focused-2225-recovery.log",
+      "reason": "Corrected fixture using nonDragon Gio Twin as positive Dragon to actual RSFK Twin. Tests exposed unsupported g228Face.colorless being ignored; added colorless SPELL-face predicate, confirmed no existing definition uses it and checked green creature/colorless spell Twin versus colored spell Twin. Changed Beethoven optional ramp to boolean Offer+mandatory3 so 1/2 cannot be elected. Final expanded suite checks exact names, hidden three-card selection, less-than-three-hand, actual Dragon evolution, replacements and all printed abilities."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

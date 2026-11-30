@@ -359962,17 +359962,155 @@
       },
       "supportBatch": "phase-2224",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm20-055",
+      "name": "ドリームフェスタ・エナジー",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー\nランチャーE：ドリームメイト(この呪文を唱える時、バトルゾーンにある自分のタップされていないドリームメイトを好きな数タップする)\nこの呪文を唱えた時タップしたドリームメイト１体につき１枚、自分の山札の上から１枚目をマナゾーンに加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm20-055",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Launcher1955",
+          "race": "ドリームメイト",
+          "mode": "ramp2225"
+        }
+      ],
+      "supportBatch": "phase-2225",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr07-006",
+      "name": "運 命",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 10,
+      "power": 0,
+      "race": "",
+      "text": "アタック・チャンス-《「戦慄」の頂ベートーベン》(自分の《「戦慄」の頂ベートーベン》が攻撃する時、この呪文をコストを支払わずに唱えてもよい)\nカードを５枚まで引く。その後、自分の手札を３枚、相手に見ないで選ばせ、それを相手に見せる。その中から好きな枚数のドラゴンをバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-006",
+      "limit": 4,
+      "g417Chance": {
+        "g201ExactName": "「戦慄」の頂 ベートーベン"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DrawUpTo",
+          "n": 5
+        },
+        {
+          "op": "FatePick2225"
+        }
+      ],
+      "supportBatch": "phase-2225",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr07-v02",
+      "name": "「戦慄」の頂 ベートーベン",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 13000,
+      "race": "キング・コマンド・ドラゴン/アンノウン/ゼニス",
+      "text": "このクリーチャーを召喚してバトルゾーンに出した時、ドラゴンまたは無色呪文を合計３枚、自分の墓地またはマナゾーンから手札に戻す。自分の山札の上から３枚をマナゾーンに置いてもよい。その後、このクリーチャーをタップしてもよい。\n相手のクリーチャーが攻撃する場合、可能であればこのクリーチャーを攻撃する。\nT・ブレイカー\nバトルゾーンにある自分のドラゴンとコマンドはすべて「エターナル・Ω」を得る。(「エターナル・Ω」を得たクリーチャーがバトルゾーンを離れる時、かわりに手札に戻す)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-v02",
+      "limit": 4,
+      "breaker": 3,
+      "g431AttackMe": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "ドラゴン",
+              "コマンド"
+            ]
+          },
+          "grants": {
+            "g34Omega": true
+          }
+        }
+      ],
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "zones": [
+            "grave",
+            "mana"
+          ],
+          "n": 3,
+          "optional": false,
+          "to": "hand",
+          "filter": {
+            "any": [
+              {
+                "anyFaceRace": "ドラゴン"
+              },
+              {
+                "g228Face": {
+                  "type": "spell",
+                  "colorless": true
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "Offer",
+          "title": "山札の上から3枚をマナに置く？",
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "op": "Offer",
+          "title": "このベートーベンをタップする？",
+          "defs": [
+            {
+              "op": "SelfTap314",
+              "g536Source": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2225",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2224,
-    "checkedAt": "2026-11-30T22:04:03.474Z",
-    "baseCount": 10885,
+    "phase": 2225,
+    "checkedAt": "2026-11-30T22:15:50.914Z",
+    "baseCount": 10888,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10888,
+    "totalCount": 10891,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/33708/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36711/",
+      "https://dm.takaratomy.co.jp/rule/qa/42657/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -396094,6 +396232,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/41440/",
           "https://dm.takaratomy.co.jp/rule/qa/41068/",
           "https://dm.takaratomy.co.jp/rule/qa/47926/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2224,
+        "checkedAt": "2026-11-30T22:04:03.474Z",
+        "baseCount": 10885,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10888,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
