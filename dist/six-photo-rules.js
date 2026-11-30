@@ -6609,7 +6609,7 @@ export function createSixPhotoRules(api){
    break;
   }
   if(t.faceUp)put(s,{...t,op:'g33_FaceTop'});
-  else api.shieldTop(s,t.p,card(t.source),null,t.g779Simultaneous?{count:t.n}:t.stackNext?{stackNext:true}:undefined);
+  else api.shieldTop(s,t.p,card(t.source),null,t.g779Simultaneous?{count:t.n}:t.stackNext?{stackNext:true,stackNextFaceUp:!!t.g2149StackFaceUp}:undefined);
   break;
  case'g34_ShieldMoveDone1352':{
   const byUid=new Map(api.physicalCards(s).map(x=>[x.uid,x]));

@@ -348936,18 +348936,160 @@
       },
       "supportBatch": "phase-2148",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24-016",
+      "name": "邪道神キキ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "ゴッド",
+      "text": "ブロッカー\nこのクリーチャーがブロックする時、カードを１枚引いてもよい。\nG・リンク《外道神カイカイ》の左横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性(パワーや能力)を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-016",
+      "limit": 4,
+      "blocker": true,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          0
+        ],
+        "links": [
+          {
+            "name": "外道神カイカイ",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g1079LinkedDoubleBreaker": true,
+      "g178Block": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g1964LinkedGrants": {
+        "g178Block": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2149",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd07-b-003",
+      "name": "青守銀 ダンケ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6500,
+      "race": "メタリカ/サバキスト",
+      "text": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目を裏向きにして、新しいシールドとして自分のシールドゾーンに置く。その後、自分の山札の上から１枚目を表向きにして、そのシールドの上に置く。（そのシールドの束は１つと数える）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd07-b-003",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop",
+          "stackNext": true,
+          "g2149StackFaceUp": true
+        }
+      ],
+      "supportBatch": "phase-2149",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24-021",
+      "name": "外道神カイカイ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ゴッド",
+      "text": "相手が呪文を唱えた時、カードを１枚引いてもよい。\nG・リンク《邪道神キキ》の右横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性(パワーや能力)を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーがリンクしていて、自分がカードを引いた時、引いた枚数と同じ数の手札を相手は選んで捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-021",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "邪道神キキ",
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "g204SpellWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "g1964LinkedGrants": {
+        "g204SpellWatch": {
+          "who": "opponent",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        },
+        "g1528OwnDraw": [
+          {
+            "op": "Discard",
+            "n": 1
+          }
+        ]
+      },
+      "supportBatch": "phase-2149",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2148,
-    "checkedAt": "2026-11-30T10:31:40.560Z",
-    "baseCount": 10621,
-    "newEffectCards": 5,
+    "phase": 2149,
+    "checkedAt": "2026-11-30T10:38:01.435Z",
+    "baseCount": 10626,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10626,
+    "totalCount": 10629,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41271/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35527/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -383881,6 +384023,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/45470/",
           "https://dm.takaratomy.co.jp/rule/qa/49437/",
           "https://dm.takaratomy.co.jp/rule/qa/45458/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2148,
+        "checkedAt": "2026-11-30T10:31:40.560Z",
+        "baseCount": 10621,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10626,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41271/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
