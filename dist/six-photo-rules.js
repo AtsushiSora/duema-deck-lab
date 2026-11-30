@@ -8553,6 +8553,23 @@ export function createSixPhotoRules(api){
    Array.from({length:n+1},(_,count)=>opt(count+'枚',count,count===own.deck.length?-100:count)));
   break;
  }
+ case'g34_DollarMill2199':{
+  const top=api.takeTop(s,1-t.p);
+  if(top){const costs=[...new Set(faces(card(top)).map(face=>cost(face)===Infinity?'∞':cost(face)))];clear(top,'grave');api.addZone(s,1-t.p,'grave',top);if(!api.deckWasShuffled1365(s,top))put(s,{...t,op:'g34_DollarCost2199',costs});}
+  api.deckCheck(s,1-t.p);break;
+ }
+ case'g34_DollarCost2199':
+  if(t.costs.length===1)put(s,{...t,op:'g34_DollarCollect2199',recoverCost:t.costs[0],seen:[]});
+  else choice(s,t,'墓地に置いたカードから参照するコストを1つ選ぶ',t.costs.map(n=>opt('コスト'+n,n,0)));break;
+ case'g34_DollarCollect2199':{
+  const seen=t.seen??[];
+  for(const x of own.grave.slice()){
+   if(seen.includes(x.uid))continue;
+   const costs=[...new Set(faces(card(x)).map(c=>cost(c)===Infinity?'∞':cost(c)))];
+   if(costs.includes(t.recoverCost)&&costs.some(n=>n!==t.recoverCost)){choice(s,{...t,seen,target:x.uid},card(x).name+'：参照するコストを選ぶ',costs.map(n=>opt('コスト'+n,n,n===t.recoverCost?15:0,x.cardId)));return true;}
+   seen.push(x.uid);if(costs.includes(t.recoverCost))zoneMove(s,t.p,'grave',x.uid,'hand',t);
+  }break;
+ }
  case'g34_MillThenDestroyByCost':{
   const top=api.takeTop(s,t.p);
   if(top){
@@ -11699,6 +11716,8 @@ export function createSixPhotoRules(api){
    g173Targets:true,g193Select:true,filter:{creature:true},title:'破壊する相手のクリーチャーを'+n+'体まで選ぶ'}]);
   break;
  }
+ case'g34_DollarCost2199':put(s,{...t,op:'g34_DollarCollect2199',recoverCost:v,seen:[]});break;
+ case'g34_DollarCollect2199':if(v===t.recoverCost)zoneMove(s,t.p,'grave',t.target,'hand',t);put(s,{...t,seen:[...t.seen,t.target]});break;
  case'g34_MilledCost':
   if(t.costs.includes(v))start(s,t,[{...t.target,filter:v==='∞'?{}:{max:v}}]);
   break;
@@ -12172,7 +12191,7 @@ export function createSixPhotoRules(api){
     (y.powerModifiers??=[]).push({fixedPower:0,expires:'end',who:s.active,spellSource:t.source,spellCost:cost(card(t.source))});
     api.powerCleanup(s);
    }
-   if(t.g1543FirstEnd)(s.extLimits??=[]).push({kind:'g543Shinka',when:'firstAttackEnd',p:t.p,source:t.source,uid:y.uid,incarnation:y.incarnation||0,expires:'end',who:s.active,...(t.spell?{spellCost:cost(faces(card(t.source)).at(-1))}:{})});if(t.power)(y.powerModifiers??=[]).push({amount:t.power,...(t.g1111PowerUntilLeave?{}:{expires:t.g521UntilStart?'start':'end',who:t.g521UntilStart?t.p:s.active}),...(t.g337PowerAttacker?{attackOnly:true,grantedAbility:true}:{}),spellSource:t.spell? t.source:undefined,spellCost:t.spell?cost(faces(card(t.source)).at(-1)):undefined});if(t.grant)applyGrant(s,t,y);if(t.g2198RainbowWin&&creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown&&colors(effective(x,s,true)).length>1))applyGrant(s,{...t,grant:{g34AlwaysWin:true}},y);if(t.g1993AttackedEnd)(s.g537Delays??=[]).push({p:t.p,source:t.source,turn:s.turn,when:'turnEnd',defs:[{op:'ScatEnd1993',ref:{uid:y.uid,incarnation:y.incarnation||0}}]});if(t.g1855UntilStartGrant)applyGrant(s,{...t,grant:t.g1855UntilStartGrant,g521UntilStart:true,g565External:true},y);if(t.g465DestroySafe)(s.extLimits??=[]).push({kind:'g409AttackEffect',player:v.p,ref:{uid:y.uid,incarnation:y.incarnation||0},source:t.source,effect:'destroySafe',expires:t.g465DestroySafe,who:t.g465DestroySafe==='start'?t.p:s.active,...(t.spell?{spellCost:cost(faces(card(t.source)).at(-1))}:{})});if(t.g455ExtraBreak)(s.extLimits??=[]).push({kind:'g412ExtraBreak',player:v.p,ref:{uid:y.uid,incarnation:y.incarnation||0},source:t.source,amount:t.g455ExtraBreak,expires:'end',who:s.active,...(t.g969FollowControl?{g969FollowControl:true}:{}),...(t.spell?{spellCost:cost(faces(card(t.source)).at(-1))}:{})});if(t.g821DrawIfEvolution&&api.isEvolution(y))start(s,t,[{op:'DrawUpTo',n:1}]);if(t.seal)api.seal(s,v.p,[y.uid]);if(t.g587AfterSelection&&(!t.g987AfterNewTap||newlyTapped))start(s,t,t.after);}}if(t.after&&!t.g587AfterSelection)start(s,t,t.after);
+   if(t.g1543FirstEnd)(s.extLimits??=[]).push({kind:'g543Shinka',when:'firstAttackEnd',p:t.p,source:t.source,uid:y.uid,incarnation:y.incarnation||0,expires:'end',who:s.active,...(t.spell?{spellCost:cost(faces(card(t.source)).at(-1))}:{})});if(t.power)(y.powerModifiers??=[]).push({amount:t.power,...(t.g1111PowerUntilLeave?{}:{expires:t.g521UntilStart?'start':'end',who:t.g521UntilStart?t.p:s.active}),...(t.g337PowerAttacker?{attackOnly:true,grantedAbility:true}:{}),spellSource:t.spell? t.source:undefined,spellCost:t.spell?cost(faces(card(t.source)).at(-1)):undefined});if(t.grant)applyGrant(s,t,y);if(t.g2198RainbowWin&&creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown&&colors(effective(x,s,true)).length>1))applyGrant(s,{...t,grant:{g34AlwaysWin:true}},y);if(t.g1993AttackedEnd)(s.g537Delays??=[]).push({p:t.p,source:t.source,turn:s.turn,when:'turnEnd',defs:[{op:'ScatEnd1993',ref:{uid:y.uid,incarnation:y.incarnation||0}}]});if(t.g1855UntilStartGrant)applyGrant(s,{...t,grant:t.g1855UntilStartGrant,g521UntilStart:true,g565External:true},y);if(t.g465DestroySafe)(s.extLimits??=[]).push({kind:'g409AttackEffect',player:v.p,ref:{uid:y.uid,incarnation:y.incarnation||0},source:t.source,effect:'destroySafe',expires:t.g465DestroySafe,who:t.g465DestroySafe==='start'?t.p:s.active,...(t.spell?{spellCost:cost(faces(card(t.source)).at(-1))}:{})});if(t.g455ExtraBreak)(s.extLimits??=[]).push({kind:'g412ExtraBreak',player:v.p,ref:{uid:y.uid,incarnation:y.incarnation||0},source:t.source,amount:t.g455ExtraBreak,expires:'end',who:s.active,...(t.g969FollowControl?{g969FollowControl:true}:{}),...(t.spell?{spellCost:cost(faces(card(t.source)).at(-1))}:{})});if(t.g821DrawIfEvolution&&api.isEvolution(y))start(s,t,[{op:'DrawUpTo',n:1}]);if(t.seal)api.seal(s,v.p,[y.uid],t.g2199SealCount??1);if(t.g587AfterSelection&&(!t.g987AfterNewTap||newlyTapped))start(s,t,t.after);}}if(t.after&&!t.g587AfterSelection)start(s,t,t.after);
   if(t.g1163SecondDestroy)secondDestroy1163(s,t,v?.uid);
   if(t.g1040OtherPower)otherTargetPower1040(s,t,v);
   if(t.g1005ManaArmedFollowup&&v)start(s,t,[{

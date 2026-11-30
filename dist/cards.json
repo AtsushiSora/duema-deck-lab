@@ -356327,15 +356327,121 @@
       ],
       "supportBatch": "phase-2198",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr11-008",
+      "name": "天空美麗 ミケラ・ジェンヌ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アウトレイジMAX",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分のシールドをひとつ手札に加える。その後、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに加える。（このようにして手札に加えたシールドカードの「S・トリガー」を使ってもよい）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\n自分の他の、名前に《天空美麗》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-008",
+      "limit": 4,
+      "breaker": 2,
+      "g1490Exile": true,
+      "g1490ExileLimit": "天空美麗",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldHand",
+          "g1562PrintedST": true
+        },
+        {
+          "op": "ShieldTop",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2199",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx23-043",
+      "name": "禁断の影 ードキンダム・ソウルー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 9999,
+      "race": "",
+      "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、封印を３つ付ける。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選び、相手はそれに封印を２つ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く。コマンドがバトルゾーンに出た時、その持ち主はそのコマンドと同じ文明を持つ自身のカードから封印を１つ、墓地に置く。クリーチャーが封印されている間、両プレイヤーはそのクリーチャーを無視する）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx23-043",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Custom",
+          "name": "sealSelf",
+          "n": 3
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "seal": true,
+          "g2199SealCount": 2
+        }
+      ],
+      "supportBatch": "phase-2199",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr19-017",
+      "name": "S級不死 デッドダラー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "マジック・コマンド/S級侵略者",
+      "text": "進化―自分の闇のクリーチャー１体の上に置く。\nS級侵略 [不死]―闇のコマンド（自分の闇のコマンドが攻撃する時、自分の手札または墓地にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、相手は自身の山札の上から１枚目を墓地に置く。その後、そのカードとコストが同じカードをすべて、自分の墓地から手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr19-017",
+      "limit": 4,
+      "evolution": {
+        "civilization": "闇"
+      },
+      "invasion": {
+        "colors": [
+          "闇"
+        ],
+        "categories": [
+          "コマンド"
+        ],
+        "origins": [
+          "hand",
+          "grave"
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DollarMill2199"
+        }
+      ],
+      "supportBatch": "phase-2199",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2198,
-    "checkedAt": "2026-11-30T17:23:52.549Z",
-    "baseCount": 10793,
-    "newEffectCards": 4,
+    "phase": 2199,
+    "checkedAt": "2026-11-30T17:27:36.006Z",
+    "baseCount": 10797,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10797,
+    "totalCount": 10800,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -392057,6 +392163,20 @@
         "newEffectCards": 5,
         "newVanillaCards": 0,
         "totalCount": 10793,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2198,
+        "checkedAt": "2026-11-30T17:23:52.549Z",
+        "baseCount": 10793,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10797,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],

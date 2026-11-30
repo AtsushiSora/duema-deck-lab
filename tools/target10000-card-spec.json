@@ -110697,5 +110697,120 @@
         }
       ]
     }
+  },
+  "dmr11-008": {
+    "phase": 2199,
+    "faces": [
+      {
+        "name": "天空美麗 ミケラ・ジェンヌ",
+        "typeText": "エグザイル・クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分のシールドをひとつ手札に加える。その後、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに加える。（このようにして手札に加えたシールドカードの「S・トリガー」を使ってもよい）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\n自分の他の、名前に《天空美麗》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+        "race": "アウトレイジMAX",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1490Exile": true,
+      "g1490ExileLimit": "天空美麗",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldHand",
+          "g1562PrintedST": true
+        },
+        {
+          "op": "ShieldTop",
+          "n": 1
+        }
+      ]
+    }
+  },
+  "dmx23-043": {
+    "phase": 2199,
+    "faces": [
+      {
+        "name": "禁断の影 ードキンダム・ソウルー",
+        "typeText": "禁断クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、封印を３つ付ける。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選び、相手はそれに封印を２つ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く。コマンドがバトルゾーンに出た時、その持ち主はそのコマンドと同じ文明を持つ自身のカードから封印を１つ、墓地に置く。クリーチャーが封印されている間、両プレイヤーはそのクリーチャーを無視する）",
+        "race": "",
+        "powerText": "9999",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Custom",
+          "name": "sealSelf",
+          "n": 3
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "seal": true,
+          "g2199SealCount": 2
+        }
+      ]
+    }
+  },
+  "dmr19-017": {
+    "phase": 2199,
+    "faces": [
+      {
+        "name": "S級不死 デッドダラー",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化―自分の闇のクリーチャー１体の上に置く。\nS級侵略 [不死]―闇のコマンド（自分の闇のコマンドが攻撃する時、自分の手札または墓地にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、相手は自身の山札の上から１枚目を墓地に置く。その後、そのカードとコストが同じカードをすべて、自分の墓地から手札に戻す。",
+        "race": "マジック・コマンド/S級侵略者",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "闇"
+      },
+      "invasion": {
+        "colors": [
+          "闇"
+        ],
+        "categories": [
+          "コマンド"
+        ],
+        "origins": [
+          "hand",
+          "grave"
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DollarMill2199"
+        }
+      ]
+    }
   }
 }

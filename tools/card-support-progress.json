@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10797,
-  "pendingNames": 1052,
-  "phase": 2198,
-  "added": 4,
+  "supportedNames": 10800,
+  "pendingNames": 1049,
+  "phase": 2199,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -160,7 +160,7 @@
     "デュエルメイト呪文": 8,
     "呪文": 105,
     "S-MAX進化クリーチャー": 5,
-    "進化クリーチャー": 76,
+    "進化クリーチャー": 75,
     "スター進化クリーチャー": 26,
     "デュエルメイト・クリーチャー": 4,
     "ルール・プラス": 1,
@@ -176,7 +176,7 @@
     "ドラグハート・タマシード": 1,
     "タマシード": 14,
     "ドラグハート・フォートレス": 23,
-    "禁断クリーチャー": 2,
+    "禁断クリーチャー": 1,
     "G-NEOクリーチャー": 8,
     "城": 5,
     "進化クリーチャー（超無限進化）": 2,
@@ -189,7 +189,7 @@
     "G城": 8,
     "禁断の鼓動": 2,
     "幸せのフィールド": 1,
-    "エグザイル・クリーチャー": 16,
+    "エグザイル・クリーチャー": 15,
     "進化クリーチャー(マナ進化)": 2,
     "進化サイキック・クリーチャー": 1,
     "サイキック・クロスギア": 4,
@@ -214,8 +214,8 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 717,
-    "複数面・特殊カードタイプまたは情報不足": 274,
+    "未対応の能力文": 716,
+    "複数面・特殊カードタイプまたは情報不足": 272,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
     "複雑な進化条件": 4,
@@ -651103,17 +651103,221 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "a962ce2bc42392182852ddafe2c4a206a082beee"
+    },
+    {
+      "phase": 2199,
+      "checkedAt": "2026-11-30T17:31:50.601Z",
+      "baseline": "a962ce2bc42392182852ddafe2c4a206a082beee",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10797,
+      "currentNames": 10800,
+      "remainingNames": 55,
+      "added": [
+        {
+          "id": "dmr11-008",
+          "name": "天空美麗 ミケラ・ジェンヌ"
+        },
+        {
+          "id": "dmx23-043",
+          "name": "禁断の影 ードキンダム・ソウルー"
+        },
+        {
+          "id": "dmr19-017",
+          "name": "S級不死 デッドダラー"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2199,
+        "baseline": "a962ce2bc42392182852ddafe2c4a206a082beee",
+        "originalDefinitionsUnchanged": 10797,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10800,
+        "uniqueIds": 10800,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10797,
+        "existingImageReferenceRowsUnchanged": 14132,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2199": {
+          "name": "official-2199",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2199.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.68,
+          "log": "tmp/duema-target-10000/official-2199.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2199-all": {
+          "name": "focused-2199-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2199-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.568,
+          "log": "tmp/duema-target-10000/focused-2199-all.log",
+          "passed": 21,
+          "logSha256": "770d41342b38d99c8b4658533a42d5c52b8bc18c6d300418f0f9ea5fbf6fe58c"
+        },
+        "related-2199": {
+          "name": "related-2199",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(Wisdom seals|Katsuking Exile|MUSOU STgrant|TENMA paidFIVE)",
+            "tests/standard631-effects.test.mjs",
+            "tests/standard2150-effects.test.mjs",
+            "tests/standard2056-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.16,
+          "log": "tmp/duema-target-10000/related-2199.log",
+          "passed": 11,
+          "logSha256": "ea833c5adfe6ba1805ef07d8017161507ca35d5cc4bc2f9c5f3fb9d8a96bea19"
+        },
+        "check-2199": {
+          "name": "check-2199",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.654,
+          "log": "tmp/duema-target-10000/check-2199.log",
+          "passed": 0,
+          "logSha256": "54c6a0a64e4acfa3cbeb7c7bcede4bc8f1f6f7a14596db0cdbf2a42cefff6b80"
+        },
+        "audit-2199": {
+          "name": "audit-2199",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.404,
+          "log": "tmp/duema-target-10000/audit-2199.log",
+          "passed": 0,
+          "logSha256": "bd5cbcb637f3acc9c71d17304f6240a59f5397463e0d433386faf161633c88a9"
+        },
+        "invariants-2199": {
+          "name": "invariants-2199",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2199"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.283,
+          "log": "tmp/duema-target-10000/invariants-2199.log",
+          "passed": 0,
+          "logSha256": "a71a85abd0b62700d7de92bedcfdbbc6c9282eda870547eb820b1efb367307b7"
+        }
+      },
+      "totalTestsPassed": 32,
+      "manifest": "tools/support-phase-2199.json",
+      "supported": 10800,
+      "pending": 1049,
+      "engineVersion": "0.602.723",
+      "held": [
+        {
+          "id": "dm28-s09",
+          "reason": "Official QA35666 requires 0–3 Mana evolution sources and dynamic sum of all cards under body. Current generic multi-base evolution requires >=1 or fixed count; hold for complete zero-source and power support."
+        },
+        {
+          "id": "dmrp04m-017",
+          "reason": "QA41316 requires current attack as well as future player attacks destroyed after attack through next own start. Need exact attack-target and after-attack-window treatment, not partial static watcher."
+        }
+      ],
+      "nextCandidates": [
+        "dmr21-s07",
+        "dm29-019",
+        "dmrp05-017"
+      ],
+      "verificationScope": "Mikera native6 Exile namespace exclusion and mandatory shield whole stack to hand with ST interruption then facedown new shield; ForbiddenSoul native4 entry3 own seals, attack target2 enemy seals, Command removes only one per entry, ignores/unseals native; DeadDollar native7 DarkEvo and unpaid hand/grave DarkCommand invasion, enemy native top mill then mandatory recover ALL own grave cards matching chosen cost; explicit per-Twinpact face cost choice rule201.2b, no recovery if actual deck empty/shuffled. AES pending choices and physical IDs.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2199-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2199-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.263,
+          "log": "tmp/duema-target-10000/focused-2199-all-previous-1796059732579747000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2199-all.log",
+          "reason": "Corrected fixture Command race, AquaVehicle printed cost2, and summon sickness after unsealing. Implemented explicit per-Twin cost choice rather than incorrectly unioning both costs. All21 focused pass."
+        },
+        {
+          "name": "focused-2199-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2199-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.21,
+          "log": "tmp/duema-target-10000/focused-2199-all-previous-1796059798216136000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2199-all.log",
+          "reason": "Corrected fixture Command race, AquaVehicle printed cost2, and summon sickness after unsealing. Implemented explicit per-Twin cost choice rather than incorrectly unioning both costs. All21 focused pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2198,
-    "nextPhase": 2199,
+    "lastVerifiedPhase": 2199,
+    "nextPhase": 2200,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr19-017",
       "dmr21-s07",
-      "dm29-019"
+      "dm29-019",
+      "dmrp05-017"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -652026,11 +652230,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2198,
-      "baseline": "0a0329aa20cb768b42034e0d7e2a8890b3fd4af8",
-      "supportedNames": 10797,
-      "artifact": "tools/target10000-registration-checkpoint-2198.json",
-      "checkedAt": "2026-11-30T17:26:17.207Z"
+      "phase": 2199,
+      "baseline": "a962ce2bc42392182852ddafe2c4a206a082beee",
+      "supportedNames": 10800,
+      "artifact": "tools/target10000-registration-checkpoint-2199.json",
+      "checkedAt": "2026-11-30T17:31:50.601Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -655149,8 +655353,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10797,
-      "remaining": 58,
+      "currentNames": 10800,
+      "remaining": 55,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -655161,13 +655365,13 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dmr19-017",
         "dmr21-s07",
-        "dm29-019"
+        "dm29-019",
+        "dmrp05-017"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2198,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2198.json"
+      "lastPhase": 2199,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2199.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -687456,8 +687660,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10797,
-      "remaining": 58,
+      "currentNames": 10800,
+      "remaining": 55,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -687468,13 +687672,13 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dmr19-017",
         "dmr21-s07",
-        "dm29-019"
+        "dm29-019",
+        "dmrp05-017"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2198,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2198.json"
+      "lastPhase": 2199,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2199.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -687552,7 +687756,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2198,
+      "phase": 2199,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -739584,10 +739788,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2198,
+    "phase": 2199,
     "threshold": 10855,
-    "supportedNames": 10797,
-    "pendingNames": 1052,
+    "supportedNames": 10800,
+    "pendingNames": 1049,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -739596,7 +739800,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2198.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2199.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
