@@ -10928,6 +10928,11 @@ export function createSixPhotoRules(api){
  case'g34_ShieldExchange446':{const y=v&&own.hand.find(y=>y.uid===v);if(y)zoneMove(s,t.p,'hand',y.uid,'shields',t);if(!t.optional||y)put(s,{...t,op:'g34_ShieldHand',g238ShieldHand:true});break;}
  case'g34_SofaCost2003':put(s,{...t,budget:v});break;
  case'g34_ChooseCivilization805':
+  if(t.g2231MemoryLock){
+   const refs=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown).map(x=>({uid:x.uid,incarnation:x.incarnation||0}));
+   for(const {p,x,cs}of creatureCivilizations805(s))if(cs.includes(v))api.tap(s,p,x);
+   (s.extLimits??=[]).push({kind:'g2231Memory',player:t.p,color:v,refs,expires:'start',who:t.p,spellSource:t.source,spellCost:cost(faces(card(t.source)).at(-1))});break;
+  }
   if(t.g1660Harmony){(s.extLimits??=[]).push({kind:'g567PlayerStop',player:1-t.p,controller:t.p,g1660Color:v,expires:'start',who:t.p,spellSource:t.source,spellCost:cost(card(t.source))});break;}
   if(t.g1642OpponentReveal){
    start(s,t,[{op:'Look',n:6,public:true,rest:'bottom',stages:[{n:'all',optional:true,to:'hand',filter:{anyFaceColor:v}}]}]);
@@ -15343,6 +15348,18 @@ playerStop567(s,p,x){
  }finally{playerStopReading567.delete(s);}
 },
 externalProtection565,
+ playerSelector2231(s){
+  const spell=api.choosingSpell996(s);if(!spell)return false;
+  const raw=card(spell.id),text=spell.text||(raw?.spellFace&&spell.name===raw.spellFace.name?raw.text.split('【呪文面】')[1]:raw?.text)||'';
+  return /プレイヤーを?[１1一]人(?:を)?選/.test(text);
+ },
+ memoryProtected2231(s,p,x=null){
+  const spell=api.choosingSpell996(s);
+  if(!spell)return false;
+  return (s.extLimits||[]).some(l=>l.kind==='g2231Memory'&&l.player===p&&colors(spell).includes(l.color)&&
+   !api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})&&
+   (!x||api.isCreature(s,x)&&api.allLayers(x).some(y=>l.refs.some(r=>key(r)===key(y)))));
+ },
  manaValue1282(s,p){
   return s.players[p].battle.some(x=>{
    const condition=card(x).g1282ManaValue;
