@@ -3596,7 +3596,7 @@ export function createSixPhotoRules(api){
   if(!own.mana.some(y=>y.uid!==t.target&&!y.faceDown&&faces(api.zoneCard(s,t.p,y,'mana')).some(c=>cost(c)===n)))start(s,t,[{op:'Ramp',n:1}]);
   break;
  }
- case'g34_RampCost411':{if(t.costs.length===1){start(s,t,[{op:'Sweep',both:true,to:'mana',filter:{creature:true,...(t.costs[0]==='∞'?{}:{max:t.costs[0]})}}]);break;}choice(s,t,'マナに置いたツインパクトのどちらのコストを参照する？',t.costs.map(n=>{const cap=n==='∞'?Infinity:n,score=[t.p,1-t.p].reduce((sum,p)=>sum+creatures(s,p).filter(y=>!y.sealed&&cost(effective(y,s))<=cap).reduce((v,y)=>v+(p===t.p?-1:1)*(5+cost(effective(y,s))*2),0),0);return opt('コスト'+n,n,score);}));break;}
+ case'g34_RampCost411':{if(t.costs.length===1){start(s,t,[t.g2204Sweet?{op:'Sweep',filter:{creature:true,exactCost:t.costs[0]}}:{op:'Sweep',both:true,to:'mana',filter:{creature:true,...(t.costs[0]==='∞'?{}:{max:t.costs[0]})}}]);break;}choice(s,t,'マナに置いたツインパクトのどちらのコストを参照する？',t.costs.map(n=>{const cap=n==='∞'?Infinity:n,score=[t.p,1-t.p].reduce((sum,p)=>sum+creatures(s,p).filter(y=>!y.sealed&&cost(effective(y,s))<=cap).reduce((v,y)=>v+(p===t.p?-1:1)*(5+cost(effective(y,s))*2),0),0);return opt('コスト'+n,n,score);}));break;}
  case'g34_OnlyAttacker677':{
   const player=t.own?t.p:1-t.p;
   const refs=t.own?[key(t)]:t.g399Attacker.refs;
@@ -8606,6 +8606,11 @@ export function createSixPhotoRules(api){
  case'g34_EachMill1534':
   put(s,...[s.active,1-s.active].map(p=>({...t,op:'g34_Mill',p,controller:t.controller??t.p})));
   break;
+ case'g34_StormMill2204':{
+  const moved=api.mill(s,t.p,2,{together:true})||[];
+  if(s.winner===null&&moved.some(y=>faces(card(y)).some(c=>c.type==='creature'&&race(c,'ファイアー・バード'))))start(s,t,[{op:'SelfGrant754',grant:{speedAttacker:true},g770LiveCreature:true}]);
+  break;
+ }
  case'g34_NexusMill1820':{
   const moved=api.mill(s,t.p,4,{together:true})||[];
   if(s.winner!==null)break;
@@ -11094,7 +11099,7 @@ export function createSixPhotoRules(api){
   break;
  case'g34_TopCostFace1892':start(s,t,[{op:'Target',to:'mana',spell:true,filter:{belowCost:v}},...(t.ids?[{op:'RevealRelease514',ids:t.ids}]:[])]);break;
  case'g34_UniqueManaCost1951':put(s,{...t,costs:[v]});break;
- case'g34_RampCost411':start(s,t,[{op:'Sweep',both:true,to:'mana',filter:{creature:true,...(v==='∞'?{}:{max:v})}}]);break;
+ case'g34_RampCost411':start(s,t,[t.g2204Sweet?{op:'Sweep',filter:{creature:true,exactCost:v}}:{op:'Sweep',both:true,to:'mana',filter:{creature:true,...(v==='∞'?{}:{max:v})}}]);break;
  case'g34_AttackOtherMana409':if(v){const y=own.battle.find(y=>y.uid===v.uid&&(y.incarnation||0)===v.incarnation);if(y&&y!==attackHost408(s,t)){move(s,[{player:t.p,uid:y.uid,to:'mana'}]);start(s,t,[{op:'OpponentSelect',n:1,to:'mana'}]);}}break;
  case'g34_MarshalTouch558':{
   const y=v&&marshalRows558(s,t).find(y=>y.uid===v.uid&&(y.incarnation||0)===v.incarnation);

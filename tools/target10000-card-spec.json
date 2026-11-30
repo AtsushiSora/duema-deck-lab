@@ -112315,5 +112315,232 @@
         }
       ]
     }
+  },
+  "dmrp14-011": {
+    "phase": 2204,
+    "faces": [
+      {
+        "name": "飴の女王 スイート",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "キリフダッシュ [fn03] （自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを[fn03]支払って召喚してもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、自分の山札の上から１枚目をマナゾーンに置く。その後、そのカードとコストが同じ相手のクリーチャーをすべて破壊する。",
+        "race": "ジョーカーズ/チーム切札/スペシャルズ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "kirifudaDash": 3,
+      "g402DashColors": [
+        "火",
+        "自然"
+      ],
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RampCheck411",
+          "kind": "costSweep",
+          "g2204Sweet": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "RampCheck411",
+          "kind": "costSweep",
+          "g2204Sweet": true
+        }
+      ]
+    }
+  },
+  "dmx12b-014": {
+    "phase": 2204,
+    "faces": [
+      {
+        "name": "爆竜ストームXX ＜天地爆裂＞",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から２枚を墓地に置く。その２枚の中にファイアー・バードがあれば、そのターン、このクリーチャーは「スピードアタッカー」を得る。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\n自分の墓地にファイアー・バードが５体以上ある時、このクリーチャーは「パワーアタッカー+6000」と「T・ブレイカー」を得る。",
+        "race": "アーマード・ドラゴン/フレイム・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "StormMill2204"
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g273Grave": {
+            "n": 5,
+            "filter": {
+              "creature": true,
+              "race": "ファイアー・バード"
+            }
+          }
+        },
+        "grants": {
+          "attackBonus": 6000,
+          "breaker": 3
+        }
+      }
+    }
+  },
+  "dm36-008": {
+    "phase": 2204,
+    "faces": [
+      {
+        "name": "爆竜トルネードシヴァXX",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "相手がこのクリーチャーを選んだ時、自分の山札を見る。その中から名前に《XX》とあるクリーチャーを１体選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。\nこのクリーチャーが攻撃する時、バトルゾーンにあるクリーチャーを２体選んでもよい。そうした場合、選んだクリーチャー同士でバトルさせる。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "アーマード・ドラゴン/フレイム・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g447Selected": [
+        {
+          "op": "Look",
+          "g201Search": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "g819CreatureNameIncludes": "XX"
+              }
+            }
+          ],
+          "rest": "shuffle"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "FightPair586",
+          "who": "both",
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dmx08-004": {
+    "phase": 2204,
+    "faces": [
+      {
+        "name": "爆竜トルネードシヴァXX",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "相手がこのクリーチャーを選んだ時、自分の山札を見る。その中から名前に《XX》とあるクリーチャーを１体選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。\nこのクリーチャーが攻撃する時、バトルゾーンにあるクリーチャーを２体選んでもよい。そうした場合、選んだクリーチャー同士でバトルさせる。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "アーマード・ドラゴン/フレイム・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g447Selected": [
+        {
+          "op": "Look",
+          "g201Search": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "g819CreatureNameIncludes": "XX"
+              }
+            }
+          ],
+          "rest": "shuffle"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "FightPair586",
+          "who": "both",
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dmx14-026": {
+    "phase": 2204,
+    "faces": [
+      {
+        "name": "爆竜トルネードシヴァXX",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "相手がこのクリーチャーを選んだ時、自分の山札を見る。その中から名前に《XX》とあるクリーチャーを１体選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。\nこのクリーチャーが攻撃する時、バトルゾーンにあるクリーチャーを２体選んでもよい。そうした場合、選んだクリーチャー同士でバトルさせる。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "アーマード・ドラゴン/フレイム・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g447Selected": [
+        {
+          "op": "Look",
+          "g201Search": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "g819CreatureNameIncludes": "XX"
+              }
+            }
+          ],
+          "rest": "shuffle"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "FightPair586",
+          "who": "both",
+          "optional": true
+        }
+      ]
+    }
   }
 }

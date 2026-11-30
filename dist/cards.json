@@ -357157,18 +357157,143 @@
       ],
       "supportBatch": "phase-2203",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp14-011",
+      "name": "飴の女王 スイート",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ジョーカーズ/チーム切札/スペシャルズ",
+      "text": "キリフダッシュ [fn03] （自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを[fn03]支払って召喚してもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、自分の山札の上から１枚目をマナゾーンに置く。その後、そのカードとコストが同じ相手のクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-011",
+      "limit": 4,
+      "kirifudaDash": 3,
+      "g402DashColors": [
+        "火",
+        "自然"
+      ],
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RampCheck411",
+          "kind": "costSweep",
+          "g2204Sweet": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "RampCheck411",
+          "kind": "costSweep",
+          "g2204Sweet": true
+        }
+      ],
+      "supportBatch": "phase-2204",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx12b-014",
+      "name": "爆竜ストームXX ＜天地爆裂＞",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アーマード・ドラゴン/フレイム・コマンド",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から２枚を墓地に置く。その２枚の中にファイアー・バードがあれば、そのターン、このクリーチャーは「スピードアタッカー」を得る。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\n自分の墓地にファイアー・バードが５体以上ある時、このクリーチャーは「パワーアタッカー+6000」と「T・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx12b-014",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "StormMill2204"
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g273Grave": {
+            "n": 5,
+            "filter": {
+              "creature": true,
+              "race": "ファイアー・バード"
+            }
+          }
+        },
+        "grants": {
+          "attackBonus": 6000,
+          "breaker": 3
+        }
+      },
+      "supportBatch": "phase-2204",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm36-008",
+      "name": "爆竜トルネードシヴァXX",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "アーマード・ドラゴン/フレイム・コマンド",
+      "text": "相手がこのクリーチャーを選んだ時、自分の山札を見る。その中から名前に《XX》とあるクリーチャーを１体選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。\nこのクリーチャーが攻撃する時、バトルゾーンにあるクリーチャーを２体選んでもよい。そうした場合、選んだクリーチャー同士でバトルさせる。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-008",
+      "limit": 4,
+      "breaker": 2,
+      "g447Selected": [
+        {
+          "op": "Look",
+          "g201Search": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "g819CreatureNameIncludes": "XX"
+              }
+            }
+          ],
+          "rest": "shuffle"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "FightPair586",
+          "who": "both",
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2204",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2203,
-    "checkedAt": "2026-11-30T17:50:01.962Z",
-    "baseCount": 10813,
+    "phase": 2204,
+    "checkedAt": "2026-11-30T18:01:07.106Z",
+    "baseCount": 10816,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10816,
+    "totalCount": 10819,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35557/"
+      "https://dm.takaratomy.co.jp/rule/qa/33611/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36066/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -392965,6 +393090,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36534/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36675/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2203,
+        "checkedAt": "2026-11-30T17:50:01.962Z",
+        "baseCount": 10813,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10816,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35557/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

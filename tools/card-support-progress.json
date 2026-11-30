@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10816,
-  "pendingNames": 1033,
-  "phase": 2203,
+  "supportedNames": 10819,
+  "pendingNames": 1030,
+  "phase": 2204,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,7 +156,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 516,
+    "クリーチャー": 513,
     "デュエルメイト呪文": 8,
     "呪文": 97,
     "S-MAX進化クリーチャー": 5,
@@ -214,7 +214,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 701,
+    "未対応の能力文": 698,
     "複数面・特殊カードタイプまたは情報不足": 272,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -652148,17 +652148,206 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "8c6ca809f98b62a8acf5f1b2da38d04d9379b5d3"
+    },
+    {
+      "phase": 2204,
+      "checkedAt": "2026-11-30T18:04:01.615Z",
+      "baseline": "8c6ca809f98b62a8acf5f1b2da38d04d9379b5d3",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10816,
+      "currentNames": 10819,
+      "remainingNames": 36,
+      "added": [
+        {
+          "id": "dmrp14-011",
+          "name": "飴の女王 スイート"
+        },
+        {
+          "id": "dmx12b-014",
+          "name": "爆竜ストームXX ＜天地爆裂＞"
+        },
+        {
+          "id": "dm36-008",
+          "name": "爆竜トルネードシヴァXX"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2204,
+        "baseline": "8c6ca809f98b62a8acf5f1b2da38d04d9379b5d3",
+        "originalDefinitionsUnchanged": 10816,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10819,
+        "uniqueIds": 10819,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10816,
+        "existingImageReferenceRowsUnchanged": 14171,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2204": {
+          "name": "official-2204",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2204.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.5,
+          "log": "tmp/duema-target-10000/official-2204.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2204-all": {
+          "name": "focused-2204-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2204-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.901,
+          "log": "tmp/duema-target-10000/focused-2204-all.log",
+          "passed": 35,
+          "logSha256": "f9f98fac46e8bce30effff2b498bbfad62734d9f06317295bfee37bbec87ac27"
+        },
+        "related-2204": {
+          "name": "related-2204",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(Pump sweeps both sides|Pump includes its own|infinite cost is JSON|a redirected ramp|An effect battle can select|A forced opponent target|A shield-triggered effect battle|a newly summoned Biwa)",
+            "tests/standard411-effects.test.mjs",
+            "tests/standard586-effects.test.mjs",
+            "tests/standard754-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.166,
+          "log": "tmp/duema-target-10000/related-2204.log",
+          "passed": 9,
+          "logSha256": "5667dbfc0b1207de3bdd4496231a397e3179b51915a9caf2b1b044452d8f1123"
+        },
+        "check-2204": {
+          "name": "check-2204",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.842,
+          "log": "tmp/duema-target-10000/check-2204.log",
+          "passed": 0,
+          "logSha256": "946424938afc854e3d4513f47255e56ffc77854ef189dc0d2a8af20ac6c3d0ed"
+        },
+        "audit-2204": {
+          "name": "audit-2204",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.97,
+          "log": "tmp/duema-target-10000/audit-2204.log",
+          "passed": 0,
+          "logSha256": "abb8d3f2e2beb78ca1b56768e8dcf8849213754533955527afbc97dd6dcc7112"
+        },
+        "invariants-2204": {
+          "name": "invariants-2204",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2204"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.22,
+          "log": "tmp/duema-target-10000/invariants-2204.log",
+          "passed": 0,
+          "logSha256": "c5bc3ce1acfaf739a51160f08310c9118c806ab12fde1d0661376f94b90daa1b"
+        }
+      },
+      "totalTestsPassed": 44,
+      "manifest": "tools/support-phase-2204.json",
+      "supported": 10819,
+      "pending": 1030,
+      "engineVersion": "0.602.728",
+      "held": [
+        {
+          "id": "dmex18-047",
+          "reason": "Alternative cost requires hand Nature card to extra, not existing mana-only alternative. Full transactional declaration/prohibition implementation deferred; no partial registration."
+        },
+        {
+          "id": "dmrp16-s07",
+          "reason": "Distinct two creature tap/untap plus first enemy attack restriction and attacker protection through next own start require additional integrated native validation; deferred without counting."
+        }
+      ],
+      "nextCandidates": [
+        "dmr03-029",
+        "dm25rp4-023",
+        "dm25ex2-DM3"
+      ],
+      "verificationScope": "Sweet paid6 or native Fire/Nature Kirifudash3, mandatory CIP/attack top mana then enemy exact SINGLE chosen cost sweep QA33611 including twin choice and redirects. Storm paid6 mandatory mill2 then Fire Bird among actual moved cards grants SA end; live grave5+ Fire Bird power attacker6000/T3, no stale bonus. Shiva paid7 W2 opponent selection optional full-deck XX creature hand/reveal/shuffle, attack optional two creatures either controller battle, no effect tap QA36066, same-owner and source selected, save/network continuation.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2204-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2204-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.563,
+          "log": "tmp/duema-target-10000/focused-2204-all-previous-1796061745493633000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2204-all.log",
+          "reason": "Corrected Fire Bird fixture to actual vanilla Noppy Lupia and stopped auto-declining Shiva search before assertions. Final35 pass incl literal Kirifudash and AES continuation."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2203,
-    "nextPhase": 2204,
+    "lastVerifiedPhase": 2204,
+    "nextPhase": 2205,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr05-066",
-      "dm25-006",
-      "dm25-019"
+      "dmr03-029",
+      "dm25rp4-023",
+      "dm25ex2-DM3"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -653071,11 +653260,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2203,
-      "baseline": "4bba97ce02f04989feab8649b940fcd721e95a82",
-      "supportedNames": 10816,
-      "artifact": "tools/target10000-registration-checkpoint-2203.json",
-      "checkedAt": "2026-11-30T17:55:15.516Z"
+      "phase": 2204,
+      "baseline": "8c6ca809f98b62a8acf5f1b2da38d04d9379b5d3",
+      "supportedNames": 10819,
+      "artifact": "tools/target10000-registration-checkpoint-2204.json",
+      "checkedAt": "2026-11-30T18:04:01.615Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -656194,8 +656383,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10816,
-      "remaining": 39,
+      "currentNames": 10819,
+      "remaining": 36,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -656206,13 +656395,13 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dmr05-066",
-        "dm25-006",
-        "dm25-019"
+        "dmr03-029",
+        "dm25rp4-023",
+        "dm25ex2-DM3"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2203,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2203.json"
+      "lastPhase": 2204,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2204.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -688501,8 +688690,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10816,
-      "remaining": 39,
+      "currentNames": 10819,
+      "remaining": 36,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -688513,13 +688702,13 @@
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
       "nextCandidates": [
-        "dmr05-066",
-        "dm25-006",
-        "dm25-019"
+        "dmr03-029",
+        "dm25rp4-023",
+        "dm25ex2-DM3"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2203,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2203.json"
+      "lastPhase": 2204,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2204.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -688597,7 +688786,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2203,
+      "phase": 2204,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -740629,10 +740818,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2203,
+    "phase": 2204,
     "threshold": 10855,
-    "supportedNames": 10816,
-    "pendingNames": 1033,
+    "supportedNames": 10819,
+    "pendingNames": 1030,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -740641,7 +740830,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2203.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2204.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
