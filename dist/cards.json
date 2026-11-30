@@ -349252,19 +349252,170 @@
       ],
       "supportBatch": "phase-2150",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp15-005",
+      "name": "ソウルフル・ズキンヘッド",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "ジョーカーズ/チーム切札",
+      "text": "キリフダッシュ [nn05]（自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを [nn05]支払って召喚してもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、そのクリーチャーよりコストが小さいクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-005",
+      "limit": 4,
+      "kirifudaDash": 5,
+      "g402DashColors": [
+        "自然"
+      ],
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "g2049LifeGate": true,
+          "g2056ManaFollow": {
+            "allowEvolution": true,
+            "optional": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2151",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp22-043",
+      "name": "トテントン ＜ベア子.Star＞",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 8000,
+      "race": "グランセクト/ドリームメイト/レクスターズ",
+      "text": "自分のタマシードがあり、このクリーチャーが自分のシールドゾーンにあれば、このクリーチャーに「S・トリガー」を与える。\nスター進化：レクスターズまたは自然のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーをタップして出してもよい。\nこのクリーチャーがタップしていれば、相手のクリーチャーは自分を攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-043",
+      "limit": 4,
+      "g433SeedTrigger": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g432EntryTap": true,
+      "g1268TappedPlayerGuard": true,
+      "supportBatch": "phase-2151",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-030",
+      "name": "深淵の禍玉 マガダ＝マッガーナ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アビスロイヤル",
+      "text": "アビスラッシュ：このクリーチャーを自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、ターンの終わりに山札の下に置かれる。\nW・ブレイカー\nヨビニオン（このクリーチャーが召喚によって出た時、自分の山札の上から、これよりコストが小さいクリーチャーが出るまで表向きにしてもよい。そのクリーチャーを出す。残りをシャッフルし、山札の下に置く）\n各ターン、自分の２体目のクリーチャーが出た時、相手の手札を１枚見ないで選び、捨てさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-030",
+      "limit": 4,
+      "abyssRush": true,
+      "breaker": 2,
+      "yobinion": true,
+      "g314OtherEntry": {
+        "g1324IncludeSelf": true,
+        "who": "self",
+        "entryCount": 2,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Discard",
+            "n": 1,
+            "random": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2151",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-038",
+      "name": "怒流牙 ウンノ・ダルク",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7500,
+      "race": "メカ・デル・ソル/シノビ",
+      "text": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、自分の、サイキック・クリーチャーまたはデュエルメイト・クリーチャーがあれば、自分の山札の上から１枚をシールド化してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-038",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "creature": true,
+            "any": [
+              {
+                "g1085Psychic": true
+              },
+              {
+                "g1535Duelmate": true
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2151",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2150,
-    "checkedAt": "2026-11-30T10:44:06.650Z",
-    "baseCount": 10629,
+    "phase": 2151,
+    "checkedAt": "2026-11-30T10:50:50.985Z",
+    "baseCount": 10633,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10633,
+    "totalCount": 10637,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36814/",
-      "https://dm.takaratomy.co.jp/rule/qa/43952/"
+      "https://dm.takaratomy.co.jp/rule/qa/34207/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -384228,6 +384379,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35527/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2150,
+        "checkedAt": "2026-11-30T10:44:06.650Z",
+        "baseCount": 10629,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10633,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36814/",
+          "https://dm.takaratomy.co.jp/rule/qa/43952/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

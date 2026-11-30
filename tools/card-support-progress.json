@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10633,
-  "pendingNames": 1216,
-  "phase": 2150,
+  "supportedNames": 10637,
+  "pendingNames": 1212,
+  "phase": 2151,
   "added": 4,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,12 +156,12 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 615,
+    "クリーチャー": 612,
     "デュエルメイト呪文": 8,
     "呪文": 136,
     "S-MAX進化クリーチャー": 6,
     "進化クリーチャー": 99,
-    "スター進化クリーチャー": 30,
+    "スター進化クリーチャー": 29,
     "NEOクリーチャー": 29,
     "デュエルメイト・クリーチャー": 4,
     "ルール・プラス": 1,
@@ -216,7 +216,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 863,
+    "未対応の能力文": 859,
     "複数面・特殊カードタイプまたは情報不足": 284,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -641422,18 +641422,213 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "bde2789caf534cbf1c8266872130785ac2619e6c"
+    },
+    {
+      "phase": 2151,
+      "checkedAt": "2026-11-30T10:54:57.198Z",
+      "baseline": "bde2789caf534cbf1c8266872130785ac2619e6c",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10633,
+      "currentNames": 10637,
+      "remainingNames": 218,
+      "added": [
+        {
+          "id": "dmrp15-005",
+          "name": "ソウルフル・ズキンヘッド"
+        },
+        {
+          "id": "dmrp22-043",
+          "name": "トテントン ＜ベア子.Star＞"
+        },
+        {
+          "id": "dm24ex2-030",
+          "name": "深淵の禍玉 マガダ＝マッガーナ"
+        },
+        {
+          "id": "dm25ex4-038",
+          "name": "怒流牙 ウンノ・ダルク"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2151,
+        "baseline": "bde2789caf534cbf1c8266872130785ac2619e6c",
+        "originalDefinitionsUnchanged": 10633,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10637,
+        "uniqueIds": 10637,
+        "added": 4,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10633,
+        "existingImageReferenceRowsUnchanged": 13785,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2151": {
+          "name": "official-2151",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2151.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.414,
+          "log": "tmp/duema-target-10000/official-2151.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2151-final2": {
+          "name": "focused-2151-final2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2151-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.894,
+          "log": "tmp/duema-target-10000/focused-2151-final2.log",
+          "passed": 35,
+          "logSha256": "2ce7a43a3fbb97369c8e8754b0d6983eb3caacaa0af6aa675faa0223a167ff55"
+        },
+        "related-2151": {
+          "name": "related-2151",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2049-effects.test.mjs",
+            "tests/standard2056-effects.test.mjs",
+            "tests/standard432-effects.test.mjs",
+            "tests/standard433-effects.test.mjs",
+            "tests/standard1503-effects.test.mjs",
+            "tests/standard1605-effects.test.mjs",
+            "tests/card-printings.test.mjs",
+            "tests/card-art.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 66.848,
+          "log": "tmp/duema-target-10000/related-2151.log",
+          "passed": 261,
+          "logSha256": "f0ae1532ab0cb4ca7176eb0cced75e2a5fe83460d7190e370f80470b67a5faba"
+        },
+        "check-2151": {
+          "name": "check-2151",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 29.323,
+          "log": "tmp/duema-target-10000/check-2151.log",
+          "passed": 0,
+          "logSha256": "1e909bf923c85ed4b3c593ca8941f23772375ee7150ad428ceced04464e4afe6"
+        },
+        "audit-2151": {
+          "name": "audit-2151",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.103,
+          "log": "tmp/duema-target-10000/audit-2151.log",
+          "passed": 0,
+          "logSha256": "760a800de6ebe1f28d3ddc6c4758428898d9362558c87d8e269eabed882ff2b6"
+        },
+        "invariants-2151": {
+          "name": "invariants-2151",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2151"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.805,
+          "log": "tmp/duema-target-10000/invariants-2151.log",
+          "passed": 0,
+          "logSha256": "845f25d4699d589df792a27e0c0ea552822dc96eba79038b5e23cf372c5a34d2"
+        }
+      },
+      "totalTestsPassed": 296,
+      "manifest": "tools/support-phase-2151.json",
+      "supported": 10637,
+      "pending": 1212,
+      "engineVersion": "0.602.675",
+      "held": [
+        {
+          "ids": [
+            "dmr09-044",
+            "dmr09-040",
+            "dm26ex2-081",
+            "dm23ex1-049",
+            "dmr09-002"
+          ],
+          "reason": "Central G-link unlink/relink and multiple-center choices are not implemented in phoenix-rules. Existing left/right normal linking is insufficient for full official QA43749/43752/49094/43486; do not add partial Gods."
+        }
+      ],
+      "nextCandidates": [
+        "dm23rp4-029",
+        "dmr09-025",
+        "dm13-035",
+        "dm25ex1-050"
+      ],
+      "verificationScope": "Both seats, native summon/alternative/trigger, entry replacements preserve chosen target cost, live temporary conditions and second-creature ordinal including self, actual Psychic/Duelmate condition and encryption.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2151",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2151-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.023,
+          "log": "tmp/duema-target-10000/focused-2151.log"
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2150,
-    "nextPhase": 2151,
+    "lastVerifiedPhase": 2151,
+    "nextPhase": 2152,
     "workInProgress": null,
     "nextCandidates": [
       "dm23rp4-029",
       "dmr09-025",
       "dm13-035",
-      "dmx13-001"
+      "dm25ex1-050"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -642346,11 +642541,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2150,
-      "baseline": "60574e2bacbd3b3bd85d03e15cc3578dcfde3d9d",
-      "supportedNames": 10633,
-      "artifact": "tools/target10000-registration-checkpoint-2150.json",
-      "checkedAt": "2026-11-30T10:47:41.016Z"
+      "phase": 2151,
+      "baseline": "bde2789caf534cbf1c8266872130785ac2619e6c",
+      "supportedNames": 10637,
+      "artifact": "tools/target10000-registration-checkpoint-2151.json",
+      "checkedAt": "2026-11-30T10:54:57.198Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -645469,8 +645664,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10633,
-      "remaining": 222,
+      "currentNames": 10637,
+      "remaining": 218,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -645484,11 +645679,11 @@
         "dm23rp4-029",
         "dmr09-025",
         "dm13-035",
-        "dmx13-001"
+        "dm25ex1-050"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2150,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2150.json"
+      "lastPhase": 2151,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2151.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -677777,8 +677972,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10633,
-      "remaining": 222,
+      "currentNames": 10637,
+      "remaining": 218,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -677792,11 +677987,11 @@
         "dm23rp4-029",
         "dmr09-025",
         "dm13-035",
-        "dmx13-001"
+        "dm25ex1-050"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2150,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2150.json"
+      "lastPhase": 2151,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2151.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -677874,7 +678069,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2150,
+      "phase": 2151,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -677959,6 +678154,64 @@
       "log": "tmp/duema-target-10000/related-2147.log",
       "status": "中断・合否未確認",
       "reason": "Newly launched broad regression accidentally included old No03 138 AI games/random choices/460 production worker games; terminated own group after 91.696 seconds. Relevant Reverse cases and other short regressions were split and passed. Do not repeat these long cases."
+    },
+    "godNovaVerificationPending2151": {
+      "status": "static-review-needs-reproduction",
+      "targets": [
+        {
+          "id": "dmex17-033",
+          "name": "極限龍神ヘヴィ"
+        },
+        {
+          "id": "dmc40-002",
+          "name": "龍神ヘヴィ"
+        },
+        {
+          "id": "dmr09-042",
+          "name": "夢幻左神スクエア・プッシャー"
+        },
+        {
+          "id": "dmr09-012",
+          "name": "封魔左神リバティーンズ"
+        },
+        {
+          "id": "dmr11-023",
+          "name": "光器左神ラブパレード"
+        },
+        {
+          "id": "dmd14-001",
+          "name": "光器左神サマソニア"
+        },
+        {
+          "id": "dmx15-s03",
+          "name": "紫電左神ヴィタリック"
+        },
+        {
+          "id": "dmr10-007",
+          "name": "光姫左神ブラッディ・バレンタイン"
+        },
+        {
+          "id": "dmd12-001",
+          "name": "双魔左神ディーヴォ"
+        },
+        {
+          "id": "dmx22b-165",
+          "name": "左神人類 ヨミ"
+        },
+        {
+          "id": "dmd14-002",
+          "name": "霊騎左神ロラパルーザ"
+        },
+        {
+          "id": "dmd14-008",
+          "name": "精霊聖邪ライジング・サン"
+        },
+        {
+          "id": "dmex17-075",
+          "name": "極限左神クロス・ジャスティス"
+        }
+      ],
+      "reason": "phoenix-rules linkOptions has only fixed HDM center and ordinary pairs, no generic Central G-link unlink/relink. engine printedCard1363 also sets g31GodHeavy for generic left parts. Verify existing God Nova registration against full official linking/forced attack rules before publishing. No new God Nova counted in phase2151."
     }
   },
   "registeredCardVerification": {
@@ -729832,10 +730085,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2150,
+    "phase": 2151,
     "threshold": 10855,
-    "supportedNames": 10633,
-    "pendingNames": 1216,
+    "supportedNames": 10637,
+    "pendingNames": 1212,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -729844,7 +730097,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2150.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2151.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
