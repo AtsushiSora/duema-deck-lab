@@ -3004,6 +3004,11 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_FirstEnd2181':{
+  for(const y of creatures(s,t.p))if(!y.sealed&&!y.faceDown&&matches(s,t.p,y,{raceAny:['ゴッド','フェニックス','クリエイター']}))
+   (s.extLimits??=[]).push({kind:'g543Shinka',when:'firstAttackEnd',p:t.p,source:t.source,uid:y.uid,incarnation:y.incarnation||0,spellCost:cost(faces(card(t.source)).at(-1)),expires:'end',who:s.active});
+  break;
+ }
  case'g34_SixBorrow2179':{
   const rows=targetOptions(s,t.p,creatures(s,1-t.p).filter(y=>!y.sealed&&!y.faceDown));
   if(rows.length)choice(s,t,'出た時の能力をすべて使う相手のクリーチャーを1体選ぶ（任意）',[...rows,skip()]);break;

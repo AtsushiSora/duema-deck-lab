@@ -103492,5 +103492,153 @@
         ]
       }
     }
+  },
+  "dm23-s05": {
+    "phase": 2181,
+    "faces": [
+      {
+        "name": "超神龍アルグロス・クリューソス",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "進化-自分のドラゴン１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを２体まで選び、タップしてもよい。\nメテオバーン-このクリーチャーが攻撃できる時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、バトルゾーンにある相手のクリーチャーを２体まで選び、タップしてもよい。\nW・ブレイカー",
+        "race": "アポロニア・ドラゴン",
+        "powerText": "9500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "ドラゴン"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 2,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g193Tap": true,
+          "optional": true
+        }
+      ],
+      "g2180Meteor": {
+        "window": "self",
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "opponent",
+            "n": 2,
+            "filter": {
+              "creature": true
+            },
+            "g173Targets": true,
+            "g193Select": true,
+            "g193Tap": true,
+            "optional": true
+          }
+        ]
+      }
+    }
+  },
+  "dm07-003": {
+    "phase": 2181,
+    "faces": [
+      {
+        "name": "戦艦男",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーで攻撃するかわりに、タップして次の能力を使ってもよい。\nこのターンが終わるまで、バトルゾーンにある自分の闇のクリーチャーすべてのパワーは+4000され、「W(ダブル)・ブレイカー」を得る。このターンにバトルした自分の闇のクリーチャーは、バトルの後、勝っても自分の墓地に置かれる。",
+        "race": "ヘドリアン",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g439Tap": [
+        {
+          "op": "GroupPower",
+          "owner": "self",
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "power": 4000,
+          "spell": false
+        },
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "grant": {
+            "breaker": 2,
+            "afterBattleDie": true
+          }
+        }
+      ]
+    }
+  },
+  "dmex15-b019": {
+    "phase": 2181,
+    "faces": [
+      {
+        "name": "滅亡の光",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "アタック・チャンス：クリエイター（自分のクリエイターが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nゴッド、フェニックス、クリエイター以外のクリーチャーをすべて破壊する。\nこのターン、ゴッド、フェニックス、またはクリエイターそれぞれの最初の攻撃の終わりに、そのクリーチャーをアンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g417Chance": {
+        "race": "クリエイター"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2150ExceptRaces": [
+              "ゴッド",
+              "フェニックス",
+              "クリエイター"
+            ]
+          }
+        },
+        {
+          "op": "FirstEnd2181"
+        }
+      ]
+    }
   }
 }

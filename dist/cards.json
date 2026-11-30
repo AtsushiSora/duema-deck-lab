@@ -353459,17 +353459,157 @@
       },
       "supportBatch": "phase-2180",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23-s05",
+      "name": "超神龍アルグロス・クリューソス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9500,
+      "race": "アポロニア・ドラゴン",
+      "text": "進化-自分のドラゴン１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを２体まで選び、タップしてもよい。\nメテオバーン-このクリーチャーが攻撃できる時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、バトルゾーンにある相手のクリーチャーを２体まで選び、タップしてもよい。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23-s05",
+      "limit": 4,
+      "evolution": {
+        "race": "ドラゴン"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 2,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g193Tap": true,
+          "optional": true
+        }
+      ],
+      "g2180Meteor": {
+        "window": "self",
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "opponent",
+            "n": 2,
+            "filter": {
+              "creature": true
+            },
+            "g173Targets": true,
+            "g193Select": true,
+            "g193Tap": true,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2181",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm07-003",
+      "name": "戦艦男",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ヘドリアン",
+      "text": "このクリーチャーで攻撃するかわりに、タップして次の能力を使ってもよい。\nこのターンが終わるまで、バトルゾーンにある自分の闇のクリーチャーすべてのパワーは+4000され、「W(ダブル)・ブレイカー」を得る。このターンにバトルした自分の闇のクリーチャーは、バトルの後、勝っても自分の墓地に置かれる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm07-003",
+      "limit": 4,
+      "g439Tap": [
+        {
+          "op": "GroupPower",
+          "owner": "self",
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "power": 4000,
+          "spell": false
+        },
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "grant": {
+            "breaker": 2,
+            "afterBattleDie": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2181",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex15-b019",
+      "name": "滅亡の光",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 9,
+      "power": 0,
+      "race": "",
+      "text": "アタック・チャンス：クリエイター（自分のクリエイターが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nゴッド、フェニックス、クリエイター以外のクリーチャーをすべて破壊する。\nこのターン、ゴッド、フェニックス、またはクリエイターそれぞれの最初の攻撃の終わりに、そのクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-b019",
+      "limit": 4,
+      "g417Chance": {
+        "race": "クリエイター"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2150ExceptRaces": [
+              "ゴッド",
+              "フェニックス",
+              "クリエイター"
+            ]
+          }
+        },
+        {
+          "op": "FirstEnd2181"
+        }
+      ],
+      "supportBatch": "phase-2181",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2180,
-    "checkedAt": "2026-11-30T14:53:21.194Z",
-    "baseCount": 10729,
-    "newEffectCards": 5,
+    "phase": 2181,
+    "checkedAt": "2026-11-30T15:02:12.692Z",
+    "baseCount": 10734,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10734,
+    "totalCount": 10737,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35110/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -388910,6 +389050,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47942/",
           "https://dm.takaratomy.co.jp/rule/qa/40826/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2180,
+        "checkedAt": "2026-11-30T14:53:21.194Z",
+        "baseCount": 10729,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10734,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
