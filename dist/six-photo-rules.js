@@ -1203,6 +1203,11 @@ export function createSixPhotoRules(api){
   return bonus;
  }
  // Counting characteristics must not calculate power/breakers on the counted cards.
+ function sunFinish2178(s,t,use){
+  if(use)api.shieldTop(s,1-t.p,card(t.source));
+  const x=remove(s.players[t.p].g31Holding||[],t.uid);
+  if(x)api.completeExecution(s,t.p,x,t.definition,t.execution);
+ }
  function countPower(s,x,c,attacking=false,t=c.g207CountPower){if(!t)return 0;const owner=s.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid));
   if(!t||owner<0||x.sealed||c.type!=='creature'||t.evolution&&!api.isEvolution(x)||t.attackOnly&&!attacking||t.turn==='own'&&s.active!==owner||t.turn==='opponent'&&s.active===owner)return 0;
   const owners=t.both?[0,1]:[t.opponent?1-owner:owner];
@@ -2992,6 +2997,11 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_Leo2178':{
+  const moved=api.mill(s,t.p,3,{together:true})||[],n=moved.filter(y=>own.grave.includes(y)&&faces(card(y)).some(f=>f.type==='creature'&&race(f,'ハンター')&&colors(f).some(c=>['闇','火'].includes(c)))).length;
+  if(n&&s.winner===null)start(s,t,[{op:'GroupPower',who:'opponent',power:-1000*n}]);break;
+ }
+ case'g34_Sun2178':if(api.canAddShield(s,1-t.p))choice(s,t,'相手の軽減召喚：自分の山札の上から1枚をシールドに置く？',[opt('シールドに置く',true,10),skip()],1-t.p);else sunFinish2178(s,t,false);break;
  case'g34_Ganjin2177':{
   if(!api.deckLocked(s,t.p)){
    api.log(s,t.p,'look',card(t.source).name+'で自分の山札を見る',{cardId:t.source});
@@ -9755,6 +9765,7 @@ export function createSixPhotoRules(api){
  case'g34_ZekiaTargets2175':{
   const y=s.players[1-t.p].battle.find(x=>x.uid===v);if(y)put(s,{...t,n:t.n-1,refs:[...t.refs,{uid:y.uid,incarnation:y.incarnation||0}]});break;
  }
+ case'g34_Sun2178':sunFinish2178(s,t,v===true);break;
  case'g34_ActiveSacrifice2176':if(s.players[t.activePlayer].battle.some(y=>y.uid===v))move(s,[{player:t.activePlayer,uid:v,to:'grave',destroy:true,controller:t.p}]);break;
  case'g34_Ikazuchi2176':{
   if(v!==null)put(s,{...t,selected:[...(t.selected||[]),v]});

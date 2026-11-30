@@ -1,0 +1,200 @@
+{
+  "phase": 2178,
+  "checkedAt": "2026-11-30T14:38:56.959Z",
+  "baseline": "b7d4349c26f1008d4dbb1056b0cdb7cb15428193",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10722,
+  "currentNames": 10725,
+  "remainingNames": 130,
+  "added": [
+    {
+      "id": "promoy10-041",
+      "name": "獅子王レオン・ディエス"
+    },
+    {
+      "id": "dmr07-s04",
+      "name": "仰天無双 鬼セブン「勝」"
+    },
+    {
+      "id": "dmbd15-be4",
+      "name": "聖霊龍騎サンブレード・NEX"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2178,
+    "baseline": "b7d4349c26f1008d4dbb1056b0cdb7cb15428193",
+    "originalDefinitionsUnchanged": 10722,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10725,
+    "uniqueIds": 10725,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10722,
+    "existingImageReferenceRowsUnchanged": 13972,
+    "officialPrintsReviewed": 6,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2178": {
+      "name": "official-2178",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2178.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.429,
+      "log": "tmp/duema-target-10000/official-2178.log",
+      "passed": 0,
+      "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+    },
+    "focused-2178-all": {
+      "name": "focused-2178-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2178-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.762,
+      "log": "tmp/duema-target-10000/focused-2178-all.log",
+      "passed": 53,
+      "logSha256": "e0e24ae3fa250afacc9ec11bf4d2d89fd87978d99af3868622976bfb201e5268"
+    },
+    "related-2178": {
+      "name": "related-2178",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2056-effects.test.mjs",
+        "tests/standard2172-effects.test.mjs",
+        "tests/standard2175-effects.test.mjs",
+        "tests/standard2177-effects.test.mjs",
+        "tests/standard2016-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.153,
+      "log": "tmp/duema-target-10000/related-2178.log",
+      "passed": 237,
+      "logSha256": "9cd30276918c2d1772ede4abe75f06ee799afcfb81b6073f701e6f59bd7443f1"
+    },
+    "check-2178": {
+      "name": "check-2178",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.619,
+      "log": "tmp/duema-target-10000/check-2178.log",
+      "passed": 0,
+      "logSha256": "3643bfad2a03a8ddb1ce178f6ddc5d309aa15e26157105f83d58f9efb9677dc8"
+    },
+    "audit-2178": {
+      "name": "audit-2178",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.219,
+      "log": "tmp/duema-target-10000/audit-2178.log",
+      "passed": 0,
+      "logSha256": "00cdf1b39f0002a64c50fc3f3e357d5ff80247469b5cb69c6bcd50c81b2a46b0"
+    },
+    "invariants-2178": {
+      "name": "invariants-2178",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2178"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.105,
+      "log": "tmp/duema-target-10000/invariants-2178.log",
+      "passed": 0,
+      "logSha256": "9bcabeb52ba3b1e3e28b356d49225f7de500ff820b9dd4ecc1073080b39e356f"
+    }
+  },
+  "totalTestsPassed": 290,
+  "manifest": "tools/support-phase-2178.json",
+  "supported": 10725,
+  "pending": 1124,
+  "engineVersion": "0.602.702",
+  "held": [
+    {
+      "id": "dmr09-025",
+      "reason": "Research complete. Deck-to-mana provenance distinguishes source zone but not top-only versus searched cards; implement that distinction before full mandatory visible hand discard. Not registered."
+    },
+    {
+      "id": "dmr04-017",
+      "reason": "Official QA36524 requires a snapshot of specific physical mana/battle cards; later mana arrivals do not inherit all colors. Dynamic global aura would be wrong. Research complete; no partial registration."
+    }
+  ],
+  "nextCandidates": [
+    "dmr09-025",
+    "dmr04-017",
+    "dm25rp3-029"
+  ],
+  "verificationScope": "Leo optional actual3 mill, only actual grave-arriving same-face Dark/Fire Hunter count once each; snapshot enemy minus1000 per match this turn, later arrivals unaffected. Oni Seven full minimum7 whole shield card creature trigger including Twins and original-cost QA36705; optional attack then opponent chooses own shield group with native ST window. Sunblade6 optional exact2 reduction, committed cost4 before opponent optional shield top, source absent until that completes, then full optional discard1 draw2 CIP QA38777; normal6, free, canceled and noReduction paths correct; preserved physical holding and AES schema1.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2178-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2178-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.287,
+      "log": "tmp/duema-target-10000/focused-2178-all-previous-1796049330896247000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2178-all.log",
+      "reason": "Oni Seven negative grant fixtures corrected: Demon Hand already has printed S-trigger; use actual nontriggered spell, actual qualified Twin dmbd09-010, and actual Cocco Lupia dm06-062. Full 53 focused cases and related237 passed. Sun native holding/choice/AES/paid/free/canceled ordering passed."
+    },
+    {
+      "name": "focused-2178-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2178-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.144,
+      "log": "tmp/duema-target-10000/focused-2178-all-previous-1796049346497411000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2178-all.log",
+      "reason": "Oni Seven negative grant fixtures corrected: Demon Hand already has printed S-trigger; use actual nontriggered spell, actual qualified Twin dmbd09-010, and actual Cocco Lupia dm06-062. Full 53 focused cases and related237 passed. Sun native holding/choice/AES/paid/free/canceled ordering passed."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

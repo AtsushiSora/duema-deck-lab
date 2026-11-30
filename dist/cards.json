@@ -353026,19 +353026,118 @@
       ],
       "supportBatch": "phase-2177",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy10-041",
+      "name": "獅子王レオン・ディエス",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "デーモン・コマンド/ハンター",
+      "text": "このクリーチャーが攻撃する時、自分の山札の上から３枚を墓地に置いてもよい。こうして墓地に置いた闇または火のハンター１体につき、このターン、バトルゾーンにある相手のクリーチャーすべてのパワーは-1000される。（パワー０以下のクリーチャーは破壊される）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy10-041",
+      "limit": 4,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Leo2178"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2178",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr07-s04",
+      "name": "仰天無双 鬼セブン「勝」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "レッド・コマンド・ドラゴン/ハンター/エイリアン",
+      "text": "自分の手札に加える、コスト７以上のクリーチャーであるシールドカードはすべて、「S・トリガー」を得る。\nこのクリーチャーが攻撃する時、自分のシールドをひとつ相手に選ばせてもよい。そのシールドを自分の手札に加える。(その「S・トリガー」を使ってもよい)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-s04",
+      "limit": 4,
+      "breaker": 2,
+      "g1557ShieldTrigger": {
+        "creature": true,
+        "min": 7,
+        "g2056WholeCard": true
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ShieldHand",
+              "g1562PrintedST": true,
+              "g2056EnemyChooses": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2178",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd15-be4",
+      "name": "聖霊龍騎サンブレード・NEX",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アーマード・ドラゴン/エンジェル・コマンド",
+      "text": "このクリーチャーを召喚する時、コストを２少なくしてもよい。そうしたら、相手は自身の山札の上から１枚目を裏向きのまま、新しいシールドとしてシールドゾーンに置いてもよい。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd15-be4",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g212CountDiscount": {
+        "fixed": 2,
+        "optional": true,
+        "fullOrNone": true
+      },
+      "g2178Sun": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DiscardDraw",
+          "n": 2
+        }
+      ],
+      "supportBatch": "phase-2178",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2177,
-    "checkedAt": "2026-11-30T14:23:18.514Z",
-    "baseCount": 10718,
-    "newEffectCards": 4,
+    "phase": 2178,
+    "checkedAt": "2026-11-30T14:32:52.149Z",
+    "baseCount": 10722,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10722,
+    "totalCount": 10725,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47365/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37025/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36705/",
+      "https://dm.takaratomy.co.jp/rule/qa/38777/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -388431,6 +388530,22 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/36521/",
           "https://dm.takaratomy.co.jp/rule/qa/42374/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35839/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2177,
+        "checkedAt": "2026-11-30T14:23:18.514Z",
+        "baseCount": 10718,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10722,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47365/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37025/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

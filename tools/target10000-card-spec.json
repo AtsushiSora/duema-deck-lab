@@ -102744,5 +102744,226 @@
         }
       ]
     }
+  },
+  "promoy10-041": {
+    "phase": 2178,
+    "faces": [
+      {
+        "name": "獅子王レオン・ディエス",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーが攻撃する時、自分の山札の上から３枚を墓地に置いてもよい。こうして墓地に置いた闇または火のハンター１体につき、このターン、バトルゾーンにある相手のクリーチャーすべてのパワーは-1000される。（パワー０以下のクリーチャーは破壊される）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "デーモン・コマンド/ハンター",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Leo2178"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr07-s04": {
+    "phase": 2178,
+    "faces": [
+      {
+        "name": "仰天無双 鬼セブン「勝」",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分の手札に加える、コスト７以上のクリーチャーであるシールドカードはすべて、「S・トリガー」を得る。\nこのクリーチャーが攻撃する時、自分のシールドをひとつ相手に選ばせてもよい。そのシールドを自分の手札に加える。(その「S・トリガー」を使ってもよい)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "レッド・コマンド・ドラゴン/ハンター/エイリアン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1557ShieldTrigger": {
+        "creature": true,
+        "min": 7,
+        "g2056WholeCard": true
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ShieldHand",
+              "g1562PrintedST": true,
+              "g2056EnemyChooses": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmx19-s38": {
+    "phase": 2178,
+    "faces": [
+      {
+        "name": "仰天無双 鬼セブン「勝」",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分の手札に加える、コスト７以上のクリーチャーであるシールドカードはすべて、「S・トリガー」を得る。\nこのクリーチャーが攻撃する時、自分のシールドをひとつ相手に選ばせてもよい。そのシールドを自分の手札に加える。（その「S・トリガー」を使ってもよい）\nW・ブレイカー",
+        "race": "レッド・コマンド・ドラゴン/ハンター/エイリアン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1557ShieldTrigger": {
+        "creature": true,
+        "min": 7,
+        "g2056WholeCard": true
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ShieldHand",
+              "g1562PrintedST": true,
+              "g2056EnemyChooses": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmbd15-be4": {
+    "phase": 2178,
+    "faces": [
+      {
+        "name": "聖霊龍騎サンブレード・NEX",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーを召喚する時、コストを２少なくしてもよい。そうしたら、相手は自身の山札の上から１枚目を裏向きのまま、新しいシールドとしてシールドゾーンに置いてもよい。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引く。",
+        "race": "アーマード・ドラゴン/エンジェル・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g212CountDiscount": {
+        "fixed": 2,
+        "optional": true,
+        "fullOrNone": true
+      },
+      "g2178Sun": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DiscardDraw",
+          "n": 2
+        }
+      ]
+    }
+  },
+  "promoy20-087": {
+    "phase": 2178,
+    "faces": [
+      {
+        "name": "聖霊龍騎サンブレード・NEX",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーを召喚する時、コストを２少なくしてもよい。そうしたら、相手は自身の山札の上から１枚目をシールド化してもよい。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引く。",
+        "race": "アーマード・ドラゴン/エンジェル・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g212CountDiscount": {
+        "fixed": 2,
+        "optional": true,
+        "fullOrNone": true
+      },
+      "g2178Sun": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DiscardDraw",
+          "n": 2
+        }
+      ]
+    }
+  },
+  "dmbd15-005": {
+    "phase": 2178,
+    "faces": [
+      {
+        "name": "聖霊龍騎サンブレード・NEX",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーを召喚する時、コストを２少なくしてもよい。そうしたら、相手は自身の山札の上から１枚目を裏向きのまま、新しいシールドとしてシールドゾーンに置いてもよい。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引く。",
+        "race": "アーマード・ドラゴン/エンジェル・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "g212CountDiscount": {
+        "fixed": 2,
+        "optional": true,
+        "fullOrNone": true
+      },
+      "g2178Sun": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DiscardDraw",
+          "n": 2
+        }
+      ]
+    }
   }
 }
