@@ -1,0 +1,616 @@
+{
+  "phase": 2187,
+  "baseline": "a73fda804dcd7c44d3cb2d3aadc1165ba582ee7a",
+  "checkedAt": "2026-11-30T15:52:17.109Z",
+  "baseCount": 10752,
+  "target": 10855,
+  "description": "Complete GaiaHazard conditional entry replacement and force-target, Shupack enemy-shield mana permissions and opponent tap reaction, Girizombie exact grave incarnation delayed return",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/42990/",
+    "https://dm.takaratomy.co.jp/rule/qa/38562/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp22-8A",
+      "name": "自然の四君子 ガイアハザード",
+      "canonicalId": "dmrp22-8A",
+      "printId": "dmrp22-8A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-8A",
+      "faces": [
+        {
+          "name": "自然の四君子 ガイアハザード",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 11,
+          "costText": "11",
+          "abilityText": "マッハファイター\nパワード・ブレイカー\n相手のクリーチャーが出る時、自分のマナゾーンのカードが相手のより多ければ、相手はかわりにそのクリーチャーをマナゾーンに置く。\n自分のマナゾーンにあるカード１枚につき、このクリーチャーのパワーを+1000する。\n相手のクリーチャーが攻撃する時、可能ならこのクリーチャーを攻撃する。",
+          "race": "グランセクト/レクスターズ",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "machFighter": true,
+        "poweredBreaker": true,
+        "g2187Gaia": true,
+        "g207CountPower": {
+          "zone": "mana",
+          "amount": 1000
+        },
+        "g431AttackMe": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-8A.jpg",
+      "imageSha256": "83a36c9709628c9c4e0e4e0a5da1eae31054576b2c9fe2e7b4abdd4957e88f11",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-8A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4ca2f09afe76ddf325cd74805968edbd614f2740bf06b2b68cf09452408051f0",
+        "allSearchIds": [
+          "dm26rp3-TR006",
+          "dmrp22-S8",
+          "dmrp22-8A",
+          "dmrp22-10B"
+        ],
+        "allExactPrints": [
+          "dmrp22-8A",
+          "dm26rp3-TR006",
+          "dmrp22-S8",
+          "dmrp22-10B"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:52:17.109Z",
+        "sha256": "173cafd24955d1ae1ad2b654c8638f1c8a85b1fc21ffba60961905b9050bbc9c",
+        "facesMatched": true,
+        "imageSha256": "83a36c9709628c9c4e0e4e0a5da1eae31054576b2c9fe2e7b4abdd4957e88f11"
+      }
+    },
+    {
+      "id": "dmr18-011",
+      "name": "獣軍隊 シュパック",
+      "canonicalId": "dmr18-011",
+      "printId": "dmr18-011",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr18-011",
+      "faces": [
+        {
+          "name": "獣軍隊 シュパック",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "相手のシールドが２つ以下なら、クリーチャーを自分のマナゾーンから召喚し、自分のターンの終わりに、進化クリーチャーを好きな数、自分のマナゾーンから手札に戻してもよい。\n相手の呪文の効果またはクリーチャーの能力によって、自分のクリーチャーがタップした時、自分のクリーチャーをすべてアンタップする。",
+          "race": "ゲリラ・コマンド/侵略者",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g450ZoneSummon": {
+          "origin": "mana",
+          "unlimited": true,
+          "filter": {
+            "creature": true
+          },
+          "g2187EnemyShieldsMax": 2
+        },
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "shields",
+                "opponent": true,
+                "max": 2
+              }
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "mana",
+                "to": "hand",
+                "n": "all",
+                "optional": true,
+                "filter": {
+                  "evolution": true
+                }
+              }
+            ]
+          }
+        ],
+        "g2187EnemyTapUntap": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr18-011.jpg",
+      "imageSha256": "e0ffe5eb651827705ffd34252ec611775236947e206cdf69ffe3ec1af815cb7e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr18-011-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a5728457821a5a58beccca21b54920fa4c13e40eb72b0c1cb84d8029b29c95be",
+        "allSearchIds": [
+          "dmr17-055",
+          "dmr20-041",
+          "dmr19-022",
+          "dmr19-010",
+          "dmr17-053",
+          "dmr18-011",
+          "dmr20-039",
+          "dmr18-040",
+          "dmx20-021",
+          "dmr18-067",
+          "dmex06-094",
+          "dmex02-021",
+          "dmr20-066",
+          "dmr17-056",
+          "dmr17-026",
+          "dmr22-005",
+          "dmr23-037",
+          "dmex17-040",
+          "dmr17-s09",
+          "dmr20-s08",
+          "dmx20-006",
+          "dmr18-s08",
+          "dmex08-284"
+        ],
+        "allExactPrints": [
+          "dmr18-011"
+        ],
+        "excluded": [
+          {
+            "id": "dmr17-055",
+            "name": "獣軍隊 オンバ"
+          },
+          {
+            "id": "dmr20-041",
+            "name": "獣軍隊 カマイタチ"
+          },
+          {
+            "id": "dmr19-022",
+            "name": "獣軍隊 キャットンファー"
+          },
+          {
+            "id": "dmr19-010",
+            "name": "獣軍隊 キンコング"
+          },
+          {
+            "id": "dmr17-053",
+            "name": "獣軍隊 サイノス"
+          },
+          {
+            "id": "dmr20-039",
+            "name": "獣軍隊 パインJr."
+          },
+          {
+            "id": "dmr18-040",
+            "name": "獣軍隊 パンチョウ"
+          },
+          {
+            "id": "dmx20-021",
+            "name": "獣軍隊 フォック"
+          },
+          {
+            "id": "dmr18-067",
+            "name": "獣軍隊 ベアッサー"
+          },
+          {
+            "id": "dmex06-094",
+            "name": "獣軍隊 ヤドック"
+          },
+          {
+            "id": "dmex02-021",
+            "name": "獣軍隊 ヤドック"
+          },
+          {
+            "id": "dmr20-066",
+            "name": "獣軍隊 ヤドック"
+          },
+          {
+            "id": "dmr17-056",
+            "name": "獣軍隊 ランキー"
+          },
+          {
+            "id": "dmr17-026",
+            "name": "獣軍隊 ランボンバー"
+          },
+          {
+            "id": "dmr22-005",
+            "name": "獣軍隊X ゲリラフガン"
+          },
+          {
+            "id": "dmr23-037",
+            "name": "獣軍隊X ネオボンバー"
+          },
+          {
+            "id": "dmex17-040",
+            "name": "甲獣軍隊 ベアフ・ガンガンオー"
+          },
+          {
+            "id": "dmr17-s09",
+            "name": "超獣軍隊 ゲリランチャー"
+          },
+          {
+            "id": "dmr20-s08",
+            "name": "超獣軍隊 ダディパイン"
+          },
+          {
+            "id": "dmx20-006",
+            "name": "超獣軍隊 フォックスリー"
+          },
+          {
+            "id": "dmr18-s08",
+            "name": "超獣軍隊 ベアフガン"
+          },
+          {
+            "id": "dmex08-284",
+            "name": "超獣軍隊 ベアフガン"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:52:17.109Z",
+        "sha256": "de236151a01485c3f5aa1162cad9798acdbcab72586e7f7495fd276235faf13d",
+        "facesMatched": true,
+        "imageSha256": "e0ffe5eb651827705ffd34252ec611775236947e206cdf69ffe3ec1af815cb7e"
+      }
+    },
+    {
+      "id": "dmrp11-022",
+      "name": "暴毛猫 ギリゾンビ",
+      "canonicalId": "dmrp11-022",
+      "printId": "dmrp11-022",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp11-022",
+      "faces": [
+        {
+          "name": "暴毛猫 ギリゾンビ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nカードが自分の墓地からバトルゾーンに置かれた時、このクリーチャーが自分の墓地にあれば、そのターンの終わりに、このクリーチャーをバトルゾーンに出してもよい。",
+          "race": "マフィ・ギャング",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g2187Giri": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp11-022.jpg",
+      "imageSha256": "a816fb08d2622c1827cba7180a14ed9898f734e49d6c3c93d29ec0aa9ad8c589",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp11-022-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c2f28de5fd1a94fe981a5f17bac48ca61d6aede509b74698da6ca242c406dd06",
+        "allSearchIds": [
+          "dmsd16-011",
+          "dmrp11-022"
+        ],
+        "allExactPrints": [
+          "dmrp11-022",
+          "dmsd16-011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:52:17.109Z",
+        "sha256": "cd6e4e83e517030e086cdd8658d43e8bc6b95e19ef3c5e477ad4130159ff65e8",
+        "facesMatched": true,
+        "imageSha256": "a816fb08d2622c1827cba7180a14ed9898f734e49d6c3c93d29ec0aa9ad8c589"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm26rp3-TR006",
+      "name": "自然の四君子 ガイアハザード",
+      "canonicalId": "dmrp22-8A",
+      "printId": "dm26rp3-TR006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp3-TR006",
+      "faces": [
+        {
+          "name": "自然の四君子 ガイアハザード",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 11,
+          "costText": "11",
+          "abilityText": "マッハファイター\nパワード・ブレイカー\n自分のマナゾーンにあるカード１枚につき、このクリーチャーのパワーを+1000する。\n相手のクリーチャーが出る時、自分のマナゾーンのカードが相手のより多ければ、相手はかわりにそのクリーチャーをマナゾーンに置く。\n相手のクリーチャーが攻撃するなら、可能ならこのクリーチャーを攻撃する。",
+          "race": "グランセクト/レクスターズ",
+          "powerText": "12000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "machFighter": true,
+        "poweredBreaker": true,
+        "g2187Gaia": true,
+        "g207CountPower": {
+          "zone": "mana",
+          "amount": 1000
+        },
+        "g431AttackMe": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp3-TR006.jpg",
+      "imageSha256": "cefc182cb985240749cf9f876cd2fded1d02b31b2a7842918f58cee16e44edd4",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp3-TR006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4ca2f09afe76ddf325cd74805968edbd614f2740bf06b2b68cf09452408051f0",
+        "allSearchIds": [
+          "dm26rp3-TR006",
+          "dmrp22-S8",
+          "dmrp22-8A",
+          "dmrp22-10B"
+        ],
+        "allExactPrints": [
+          "dmrp22-8A",
+          "dm26rp3-TR006",
+          "dmrp22-S8",
+          "dmrp22-10B"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:52:17.109Z",
+        "sha256": "3a98eb887acad926ca64d639ac1668ed659e5fef74cccb72eeb70716ba4bcc22",
+        "facesMatched": true,
+        "imageSha256": "cefc182cb985240749cf9f876cd2fded1d02b31b2a7842918f58cee16e44edd4"
+      }
+    },
+    {
+      "id": "dmrp22-S8",
+      "name": "自然の四君子 ガイアハザード",
+      "canonicalId": "dmrp22-8A",
+      "printId": "dmrp22-S8",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-S8",
+      "faces": [
+        {
+          "name": "自然の四君子 ガイアハザード",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 11,
+          "costText": "11",
+          "abilityText": "マッハファイター\nパワード・ブレイカー\n相手のクリーチャーが出る時、自分のマナゾーンのカードが相手のより多ければ、相手はかわりにそのクリーチャーをマナゾーンに置く。\n自分のマナゾーンにあるカード１枚につき、このクリーチャーのパワーを+1000する。\n相手のクリーチャーが攻撃する時、可能ならこのクリーチャーを攻撃する。",
+          "race": "グランセクト/レクスターズ",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "machFighter": true,
+        "poweredBreaker": true,
+        "g2187Gaia": true,
+        "g207CountPower": {
+          "zone": "mana",
+          "amount": 1000
+        },
+        "g431AttackMe": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-S8.jpg",
+      "imageSha256": "7832225f04b5543fa9936c7556915df761d97ea0cd720071419797a0bb3d2154",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-S8-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4ca2f09afe76ddf325cd74805968edbd614f2740bf06b2b68cf09452408051f0",
+        "allSearchIds": [
+          "dm26rp3-TR006",
+          "dmrp22-S8",
+          "dmrp22-8A",
+          "dmrp22-10B"
+        ],
+        "allExactPrints": [
+          "dmrp22-8A",
+          "dm26rp3-TR006",
+          "dmrp22-S8",
+          "dmrp22-10B"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:52:17.109Z",
+        "sha256": "9b508d103331d87e83526cdc723b8af551f2835e85fb4df22f256384da87f792",
+        "facesMatched": true,
+        "imageSha256": "7832225f04b5543fa9936c7556915df761d97ea0cd720071419797a0bb3d2154"
+      }
+    },
+    {
+      "id": "dmrp22-10B",
+      "name": "自然の四君子 ガイアハザード",
+      "canonicalId": "dmrp22-8A",
+      "printId": "dmrp22-10B",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-10B",
+      "faces": [
+        {
+          "name": "自然の四君子 ガイアハザード",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 11,
+          "costText": "11",
+          "abilityText": "マッハファイター\nパワード・ブレイカー\n相手のクリーチャーが出る時、自分のマナゾーンのカードが相手のより多ければ、相手はかわりにそのクリーチャーをマナゾーンに置く。\n自分のマナゾーンにあるカード１枚につき、このクリーチャーのパワーを+1000する。\n相手のクリーチャーが攻撃する時、可能ならこのクリーチャーを攻撃する。",
+          "race": "グランセクト/レクスターズ",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "machFighter": true,
+        "poweredBreaker": true,
+        "g2187Gaia": true,
+        "g207CountPower": {
+          "zone": "mana",
+          "amount": 1000
+        },
+        "g431AttackMe": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-10B.jpg",
+      "imageSha256": "adfd5084364a9cb2755c5a5f7c4a56c6cec96f79f1e050ee87624bbaf2ba7d7d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-10B-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4ca2f09afe76ddf325cd74805968edbd614f2740bf06b2b68cf09452408051f0",
+        "allSearchIds": [
+          "dm26rp3-TR006",
+          "dmrp22-S8",
+          "dmrp22-8A",
+          "dmrp22-10B"
+        ],
+        "allExactPrints": [
+          "dmrp22-8A",
+          "dm26rp3-TR006",
+          "dmrp22-S8",
+          "dmrp22-10B"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:52:17.109Z",
+        "sha256": "a51bc61d6606dc7e7baa9a1d4a1b54920d3accf258bb7fcb4ecda98611eb41e6",
+        "facesMatched": true,
+        "imageSha256": "adfd5084364a9cb2755c5a5f7c4a56c6cec96f79f1e050ee87624bbaf2ba7d7d"
+      }
+    },
+    {
+      "id": "dmsd16-011",
+      "name": "暴毛猫 ギリゾンビ",
+      "canonicalId": "dmrp11-022",
+      "printId": "dmsd16-011",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsd16-011",
+      "faces": [
+        {
+          "name": "暴毛猫 ギリゾンビ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "ブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nカードが自分の墓地からバトルゾーンに置かれた時、このクリーチャーが自分の墓地にあれば、そのターンの終わりに、このクリーチャーをバトルゾーンに出してもよい。",
+          "race": "マフィ・ギャング",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g2187Giri": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmsd16-011.jpg",
+      "imageSha256": "e476323450ffaa50f43e0020b2ff5c5e3686ff966c1f866bdbfeddbb9051bc21",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmsd16-011-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c2f28de5fd1a94fe981a5f17bac48ca61d6aede509b74698da6ca242c406dd06",
+        "allSearchIds": [
+          "dmsd16-011",
+          "dmrp11-022"
+        ],
+        "allExactPrints": [
+          "dmrp11-022",
+          "dmsd16-011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:52:17.109Z",
+        "sha256": "c17f5fdec8c1d4c4862cdaec1e7fa7ca38351c63cd6c25e4c351f913d9c56d6a",
+        "facesMatched": true,
+        "imageSha256": "e476323450ffaa50f43e0020b2ff5c5e3686ff966c1f866bdbfeddbb9051bc21"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42990/",
+      "sha256": "c9aba8a50df69900064bb3f148ba0dd7b4af7e16a259593a4398f227e5a377cc",
+      "checkedAt": "2026-11-30T15:52:17.109Z",
+      "reproduced": true,
+      "tests": "tests/standard2187-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のマナゾーンのカードより相手のマナゾーンのカードが多く、相手の《自然の四君子 ガイアハザード》がバトルゾーンにいる状況です。 自分の《ボルシャック・モルナルク》が破壊される時、かわりに手札から《ボルシャック・爆・ルピア》を出せますか？ 類似例：《単騎連射 マグナム》 Aはい、バトルゾーンに出せます。置換効果は連鎖しません。《ボルシャック・モルナルク》の置換効果によって「破壊」を「バトルゾーンに出す」というイベントに置換しているので、それをさらに《自然の四君子 ガイアハザード》の置換効果で「マナゾーンに置く」に置換することはできません。 （総合ルール 101.5） "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/38562/",
+      "sha256": "1dc9eead29813e50cf8f4930ee70d9334bc02498987e483d440cc85ea881736f",
+      "checkedAt": "2026-11-30T15:52:17.109Z",
+      "reproduced": true,
+      "tests": "tests/standard2187-effects.test.mjs",
+      "ruling": "よくある質問 Q《暴毛猫 ギリゾンビ》の「カードが墓地からバトルゾーンに置かれた時」の能力は、墓地進化で墓地のカードを進化元にして出した時や「無月の門」で墓地の魔導具をクリーチャーの下に入れた時にも誘発しますか？ Aいいえ、誘発しません。バトルゾーンにあるカードの下に墓地からカードを置く行為では、「カードが墓地からバトルゾーンに置かれた時」の能力や「カードを自分の墓地からバトルゾーンに出した時」の能力の誘発条件を満たしません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm23rp4-S04",
+      "reason": "Official full text, seven prints and QA45220 researched; optional once-per-turn CIP entry replacement must preserve unused state across failed Revolution Change exchange. Needs dedicated owner decision and transactional exchange integration."
+    },
+    {
+      "id": "dm22rp2-001",
+      "reason": "Official full text and three prints researched; one-use optional creature/seed destruction-to-shield replacement needs shared leave replacement integration before registration."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr12-004",
+      "dm13-035",
+      "dmrp21-013"
+    ],
+    "rulingScope": "Gaia native11, machFighter/powered current all mana count, mandatory enemy creature entry to mana only strictly-more mana, native replacement-not-chaining QA42990, all origins and force-target. Shupack native4, live enemy<=2 shields allows paid unlimited creature mana summon including evolutions, own end optional any mana evolution recovery, actual opposing SPELL or CREATURE effect tap only triggers mandatory all own creature untap. Girizombie native5blocker; any actual own grave-to-battle CARD schedules optional exact grave visit self-return at current turn end, incl enemy turn and noncreature entrant, no bases or Mugen materials QA38562, entry/return replacements and AES.",
+    "resolvedAttempts": "Fixture corrections only: native replacement action is g49Replace, mana summon is play with origin mana, and already-tapped negative case uses a targeted creature ability rather than a whole-board spell tapping other untapped recipients. All 61 focused cases, including literal Molnarlk/BakuLupia and both actual grave-evolution and Mugen Gate materials QA38562, pass."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T15:52:17.109Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp22-8A": 4,
+      "dmr18-011": 4,
+      "dmrp11-022": 4,
+      "dm26rp3-TR006": 4,
+      "dmrp22-S8": 4,
+      "dmrp22-10B": 4,
+      "dmsd16-011": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

@@ -60,7 +60,7 @@ export function createSixPhotoRules(api){
  const hasSoul=(c,soul)=>c.g558Souls?.includes(soul)||c.text?.includes('【'+soul+'・ソウル】');
  const race=(c,q)=>String(c.race).includes(q),mecha=c=>race(c,'メカ'),ninja=c=>race(c,'シノビ'),demon=c=>race(c,'デーモン・コマンド'),angel=c=>race(c,'エンジェル・コマンド');
  // A restricted origin permission belongs to one incarnation of its provider.
- function zonePermits450(s,p,x,c,origin){if(!['creature','seed'].includes(c.type)||origin==='mana'&&x.faceDown||!api.canMoveZone(s,p,origin))return[];return s.players[p].battle.filter(y=>api.isCreature(s,y)||card(y).type==='seed'&&card(y).g450ZoneSummon?.emptyHand).flatMap(y=>{const r=!y.sealed&&!y.faceDown&&effective(y,s).g450ZoneSummon,k='g450:'+y.uid+'@'+(y.incarnation||0);return r&&(s.active===p||r.g2094AnyTurn)&&(c.type==='creature'||r.seed&&c.type==='seed')&&r.origin===origin&&(!r.emptyHand||s.players[p].hand.length===0)&&(!r.entryTurn||(y.originalEntryTurn??y.entered)===s.turn)&&(r.unlimited||s.g450ZoneUses?.[p]?.[k]!==s.turn)&&(r.anyShieldsMax===undefined||s.players.some(w=>w.shields.length<=r.anyShieldsMax))&&(!r.filter.evolution||api.isEvolution(x)||!!c.g48HandEvolution)&&matches(s,p,x,r.filter.evolution?{...r.filter,evolution:false}:r.filter)?[k]:[];});}
+ function zonePermits450(s,p,x,c,origin){if(!['creature','seed'].includes(c.type)||origin==='mana'&&x.faceDown||!api.canMoveZone(s,p,origin))return[];return s.players[p].battle.filter(y=>api.isCreature(s,y)||card(y).type==='seed'&&card(y).g450ZoneSummon?.emptyHand).flatMap(y=>{const r=!y.sealed&&!y.faceDown&&effective(y,s).g450ZoneSummon,k='g450:'+y.uid+'@'+(y.incarnation||0);return r&&(s.active===p||r.g2094AnyTurn)&&(c.type==='creature'||r.seed&&c.type==='seed')&&r.origin===origin&&(r.g2187EnemyShieldsMax===undefined||s.players[1-p].shields.length<=r.g2187EnemyShieldsMax)&&(!r.emptyHand||s.players[p].hand.length===0)&&(!r.entryTurn||(y.originalEntryTurn??y.entered)===s.turn)&&(r.unlimited||s.g450ZoneUses?.[p]?.[k]!==s.turn)&&(r.anyShieldsMax===undefined||s.players.some(w=>w.shields.length<=r.anyShieldsMax))&&(!r.filter.evolution||api.isEvolution(x)||!!c.g48HandEvolution)&&matches(s,p,x,r.filter.evolution?{...r.filter,evolution:false}:r.filter)?[k]:[];});}
  // Count visible Joker cards in both zones; a twinpact is one mana card.
  function jokerCount539(s,p){return s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&race(effective(y,s),'ジョーカーズ')).length+s.players[p].mana.filter(y=>!y.faceDown&&faces(card(y)).some(c=>race(c,'ジョーカーズ'))).length;}
  const graveAuraUse1816=(s,p,x)=>(s.extLimits||[]).some(l=>l.kind==='g1816AuraGraveUse'&&l.player===p&&
@@ -3009,6 +3009,7 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_GiriSchedule2187':start(s,t,[{op:'Schedule537',when:'turnEnd',who:s.active,defs:[{op:'GraveSummonWatch766',serial:t.serial}]}]);break;
  case'g34_Matsutake2186':{
   for(const top of own.battle)if(!top.sealed&&!top.faceDown)for(const x of api.allLayers(top))for(const color of civilizations805)
    (s.extLimits??=[]).push({kind:'g805BattleColor',uid:x.uid,incarnation:x.incarnation||0,color,turn:s.turn,expires:'end',who:s.active,g1363ColorOrder:s.g1363ColorOrder=(s.g1363ColorOrder||0)+1});
@@ -13398,6 +13399,9 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  observedEntry(s,p,y,options){
   const c=card(y),eventType=c.type;
+  if(!options.ignoreEntry&&!options.allEntryMuted&&options.origin==='grave'&&!y.faceDown&&!y.sealed)
+   for(const x of s.players[p].grave)if(!x.faceDown&&card(x).g2187Giri)send(s,p,x,'GiriSchedule2187',{serial:x.zoneSerial||0});
+
   if(!options.ignoreEntry&&!options.allEntryMuted&&!y.sealed&&!y.faceDown&&options.origin==='extra'&&api.isCreature(s,y))
    for(const x of s.players[p].grave)if(!x.faceDown&&card(x).g1992ExtraGraveRevive)send(s,p,x,'GraveReturn754',{serial:x.zoneSerial||0,deploy:true});
   // Observe each actual entry before a multi-entry batch can introduce a later watcher.
@@ -13899,6 +13903,11 @@ const grave=s.players[p].grave.flatMap(x=>{
    ...aegisEffects,...winWatches252(s,p,w),...rondoWins946(s,x,w),...boomerangWins1645(s,x)];
  },
  mugenTapped415(s,p,x){const c=effective(x,s);if(!x.sealed&&c.g415MugenTapped)queue(s,p,x,c.g415MugenTapped);},
+ enemyTapped2187(s,p,x){
+  if(!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&s.players[p].battle.includes(x))
+   for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2187EnemyTapUntap)
+    queue(s,p,source,[{op:'GroupUntap'}]);
+ },
  tapped(s,p,x){
   if(!x.sealed&&!x.faceDown&&api.isCreature(s,x))for(const defs of effective(x,s).g2135TappedAbilities||[])queue(s,p,x,defs);
   if(!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&s.players[p].battle.includes(x)&&(api.isEvolution(x)||race(effective(x,s),'アビス'))){const history=s.g1862EvoAbyssTapTurns??=[null,null],first=history[p]!==s.turn;history[p]=s.turn;if(first)for(const source of s.players[p].battle)if(!source.sealed&&!source.faceDown&&effective(source,s).g1862FirstEvoAbyssUntap)send(s,p,source,'Untap',{g904Refs:api.allLayers(x).map(key)});}
