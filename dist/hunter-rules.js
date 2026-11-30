@@ -1,4 +1,4 @@
-import {queueExtraTurn} from './extra-turns.js?v=0.722.1';
+import {queueExtraTurn} from './extra-turns.js?v=0.722.33-tabletop-20261130';
 import {policyLook} from './champion-zone-policy.js';
 // No.12: one-shot Gachinko judges, Hunter deployment and loss replacements.
 export function createHunterRules(api){

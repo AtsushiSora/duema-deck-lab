@@ -1,5 +1,5 @@
 import {policyTake,policyLook} from './champion-zone-policy.js';
-import {createDarkMadoRules} from './dark-mado-rules.js?v=0.104.3';
+import {createDarkMadoRules} from './dark-mado-rules.js?v=0.722.33-tabletop-20261130';
 // No.04: explicit declarations, New World replacement, and physical Mugen bases.
 export function createMadoRules(api){
  const {card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,move,draw,log,targetOptions}=api;

@@ -1,4 +1,4 @@
-import {queueExtraTurn} from './extra-turns.js?v=0.722.1';
+import {queueExtraTurn} from './extra-turns.js?v=0.722.33-tabletop-20261130';
 import {policyRemove} from './champion-zone-policy.js';
 // No.05: effects use serializable continuations, including nested spell casts.
 export function createGospelRules(api){
