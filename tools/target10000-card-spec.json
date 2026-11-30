@@ -112542,5 +112542,310 @@
         }
       ]
     }
+  },
+  "dmd32-002": {
+    "phase": 2205,
+    "faces": [
+      {
+        "name": "龍聖霊ウィズダムフェウス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から５枚を見る。その中から呪文を１枚、相手に見せてから手札に加えてもよい。その後、残りを好きな順序で自分の山札の一番下に置く。\nこのクリーチャーがバトルゾーンに出た時、名前に《スパーク》とある呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+        "race": "エンジェル・コマンド/アポロニア・ドラゴン",
+        "powerText": "7500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g527ExtraEntry": [
+        {
+          "label": "上から5枚の呪文を1枚まで手札に加える",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 5,
+              "stages": [
+                {
+                  "to": "hand",
+                  "n": 1,
+                  "optional": true,
+                  "filter": {
+                    "spell": true
+                  }
+                }
+              ],
+              "rest": "bottom"
+            }
+          ]
+        },
+        {
+          "label": "手札からスパーク呪文を唱える",
+          "defs": [
+            {
+              "op": "Execute",
+              "origin": "hand",
+              "spellOnly": true,
+              "optional": true,
+              "filter": {
+                "g228Face": {
+                  "type": "spell",
+                  "nameAny": [
+                    "スパーク"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex02-044": {
+    "phase": 2205,
+    "faces": [
+      {
+        "name": "龍聖霊ウィズダムフェウス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から５枚を見る。その中から呪文を１枚、相手に見せてから手札に加えてもよい。その後、残りを好きな順序で自分の山札の一番下に置く。\nこのクリーチャーがバトルゾーンに出た時、名前に《スパーク》とある呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+        "race": "エンジェル・コマンド/アポロニア・ドラゴン",
+        "powerText": "7500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g527ExtraEntry": [
+        {
+          "label": "上から5枚の呪文を1枚まで手札に加える",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 5,
+              "stages": [
+                {
+                  "to": "hand",
+                  "n": 1,
+                  "optional": true,
+                  "filter": {
+                    "spell": true
+                  }
+                }
+              ],
+              "rest": "bottom"
+            }
+          ]
+        },
+        {
+          "label": "手札からスパーク呪文を唱える",
+          "defs": [
+            {
+              "op": "Execute",
+              "origin": "hand",
+              "spellOnly": true,
+              "optional": true,
+              "filter": {
+                "g228Face": {
+                  "type": "spell",
+                  "nameAny": [
+                    "スパーク"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25rp4-023": {
+    "phase": 2205,
+    "faces": [
+      {
+        "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "D・D・D [nn07]（自分のクリーチャーが攻撃する時、このカードを [nn07]支払って自分の手札から実行してもよい）\n自分の山札の上から２枚を表向きにする。その中からクリーチャーとタマシードを好きな数手札に加え、残りをタップしてマナゾーンに置く。\nこの呪文を「D・D・D」で唱えたなら、自分のマナゾーンにあるカードの枚数よりコストが小さい、クリーチャーまたはタマシードを１つ、自分のマナゾーンから出してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "ddd": {
+        "cost": 7,
+        "civilizations": [
+          "自然"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "to": "hand",
+              "n": "all",
+              "optional": true,
+              "filter": {
+                "creatureOrSeed": true
+              }
+            }
+          ],
+          "rest": "mana",
+          "restTapped": true,
+          "public": true
+        }
+      ],
+      "g2008DDDTasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "to": "hand",
+              "n": "all",
+              "optional": true,
+              "filter": {
+                "creatureOrSeed": true
+              }
+            }
+          ],
+          "rest": "mana",
+          "restTapped": true,
+          "public": true
+        },
+        {
+          "op": "DriveMana2205"
+        }
+      ]
+    }
+  },
+  "dm25ex3-026": {
+    "phase": 2205,
+    "faces": [
+      {
+        "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "D・D・D [nn07]（自分のクリーチャーが攻撃する時、このカードを [nn07]支払って自分の手札から実行してもよい）\n自分の山札の上から２枚を表向きにする。その中からクリーチャーとタマシードを好きな数手札に加え、残りをタップしてマナゾーンに置く。\nこの呪文を「D・D・D」で唱えたなら、自分のマナゾーンにあるカードの枚数よりコストが小さい、クリーチャーまたはタマシードを１つ、自分のマナゾーンから出してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "ddd": {
+        "cost": 7,
+        "civilizations": [
+          "自然"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "to": "hand",
+              "n": "all",
+              "optional": true,
+              "filter": {
+                "creatureOrSeed": true
+              }
+            }
+          ],
+          "rest": "mana",
+          "restTapped": true,
+          "public": true
+        }
+      ],
+      "g2008DDDTasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "to": "hand",
+              "n": "all",
+              "optional": true,
+              "filter": {
+                "creatureOrSeed": true
+              }
+            }
+          ],
+          "rest": "mana",
+          "restTapped": true,
+          "public": true
+        },
+        {
+          "op": "DriveMana2205"
+        }
+      ]
+    }
+  },
+  "dmr14-s02": {
+    "phase": 2205,
+    "faces": [
+      {
+        "name": "術英雄 チュレンテンホウ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "相手のクリーチャーが自分を攻撃する時、「S・トリガー」を持つ呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nマナ武装 ７：自分の手札から呪文を唱えた時、自分のマナゾーンに水のカードが７枚以上あれば、その呪文を墓地からコストを支払わずに唱えてもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "クリスタル・コマンド・ドラゴン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "opponent",
+        "playerAttack": true,
+        "defs": [
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "spellOnly": true,
+            "optional": true,
+            "filter": {
+              "g784ShieldTrigger": true
+            }
+          }
+        ]
+      },
+      "g1245HandSpellRecast": true,
+      "g2205Mana7": true
+    }
   }
 }

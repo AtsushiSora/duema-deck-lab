@@ -1,0 +1,505 @@
+{
+  "phase": 2205,
+  "baseline": "2c299f9e532beaf4c17ed2d4db6e8f0ab246fc6a",
+  "checkedAt": "2026-11-30T18:05:34.984Z",
+  "baseCount": 10819,
+  "target": 10855,
+  "description": "Three full independently ordered entry, DDD conditional deployment and mana-armed recast supports",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37128/"
+  ],
+  "cards": [
+    {
+      "id": "dmd32-002",
+      "name": "龍聖霊ウィズダムフェウス",
+      "canonicalId": "dmd32-002",
+      "printId": "dmd32-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd32-002",
+      "faces": [
+        {
+          "name": "龍聖霊ウィズダムフェウス",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から５枚を見る。その中から呪文を１枚、相手に見せてから手札に加えてもよい。その後、残りを好きな順序で自分の山札の一番下に置く。\nこのクリーチャーがバトルゾーンに出た時、名前に《スパーク》とある呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+          "race": "エンジェル・コマンド/アポロニア・ドラゴン",
+          "powerText": "7500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "breaker": 2,
+        "g527ExtraEntry": [
+          {
+            "label": "上から5枚の呪文を1枚まで手札に加える",
+            "defs": [
+              {
+                "op": "Look",
+                "n": 5,
+                "stages": [
+                  {
+                    "to": "hand",
+                    "n": 1,
+                    "optional": true,
+                    "filter": {
+                      "spell": true
+                    }
+                  }
+                ],
+                "rest": "bottom"
+              }
+            ]
+          },
+          {
+            "label": "手札からスパーク呪文を唱える",
+            "defs": [
+              {
+                "op": "Execute",
+                "origin": "hand",
+                "spellOnly": true,
+                "optional": true,
+                "filter": {
+                  "g228Face": {
+                    "type": "spell",
+                    "nameAny": [
+                      "スパーク"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmd32-002.jpg",
+      "imageSha256": "e20d5504aa10bf925ffc0f52bab62a4c4764a6b2137392a64ce0f5708b98d398",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmd32-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "639f633e60a74f57f1fcabef5211c306091144aefd876e5f5f2124a09d36507e",
+        "allSearchIds": [
+          "dmex02-044",
+          "dmd32-002"
+        ],
+        "allExactPrints": [
+          "dmd32-002",
+          "dmex02-044"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:05:34.984Z",
+        "sha256": "650d69d273c82b3cad42bc6ec75df98545124b765ad7ee00718b4d18fb283a3c",
+        "facesMatched": true,
+        "imageSha256": "e20d5504aa10bf925ffc0f52bab62a4c4764a6b2137392a64ce0f5708b98d398"
+      }
+    },
+    {
+      "id": "dm25rp4-023",
+      "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ",
+      "canonicalId": "dm25rp4-023",
+      "printId": "dm25rp4-023",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-023",
+      "faces": [
+        {
+          "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "D・D・D [nn07]（自分のクリーチャーが攻撃する時、このカードを [nn07]支払って自分の手札から実行してもよい）\n自分の山札の上から２枚を表向きにする。その中からクリーチャーとタマシードを好きな数手札に加え、残りをタップしてマナゾーンに置く。\nこの呪文を「D・D・D」で唱えたなら、自分のマナゾーンにあるカードの枚数よりコストが小さい、クリーチャーまたはタマシードを１つ、自分のマナゾーンから出してもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "ddd": {
+          "cost": 7,
+          "civilizations": [
+            "自然"
+          ]
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 2,
+            "stages": [
+              {
+                "to": "hand",
+                "n": "all",
+                "optional": true,
+                "filter": {
+                  "creatureOrSeed": true
+                }
+              }
+            ],
+            "rest": "mana",
+            "restTapped": true,
+            "public": true
+          }
+        ],
+        "g2008DDDTasks": [
+          {
+            "op": "Look",
+            "n": 2,
+            "stages": [
+              {
+                "to": "hand",
+                "n": "all",
+                "optional": true,
+                "filter": {
+                  "creatureOrSeed": true
+                }
+              }
+            ],
+            "rest": "mana",
+            "restTapped": true,
+            "public": true
+          },
+          {
+            "op": "DriveMana2205"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-023.jpg",
+      "imageSha256": "7f32b962edd3cd33f2e628184950b104738252d0bb81c9110774156d535d528b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp4-023-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e2bdeac1e727fc6f0bb78814be8c67316a5bb8e839a8ca434552527237a3f760",
+        "allSearchIds": [
+          "dm25ex3-026",
+          "dm25rp4-023"
+        ],
+        "allExactPrints": [
+          "dm25rp4-023",
+          "dm25ex3-026"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:05:34.984Z",
+        "sha256": "9bc6b94ad0bfd4c8e5ecee7f21e1ac3f7a318431696ff844e56f93433f688703",
+        "facesMatched": true,
+        "imageSha256": "7f32b962edd3cd33f2e628184950b104738252d0bb81c9110774156d535d528b"
+      }
+    },
+    {
+      "id": "dmr14-s02",
+      "name": "術英雄 チュレンテンホウ",
+      "canonicalId": "dmr14-s02",
+      "printId": "dmr14-s02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr14-s02",
+      "faces": [
+        {
+          "name": "術英雄 チュレンテンホウ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "相手のクリーチャーが自分を攻撃する時、「S・トリガー」を持つ呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nマナ武装 ７：自分の手札から呪文を唱えた時、自分のマナゾーンに水のカードが７枚以上あれば、その呪文を墓地からコストを支払わずに唱えてもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "クリスタル・コマンド・ドラゴン",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g252AttackWatch": {
+          "who": "opponent",
+          "playerAttack": true,
+          "defs": [
+            {
+              "op": "Execute",
+              "origin": "hand",
+              "spellOnly": true,
+              "optional": true,
+              "filter": {
+                "g784ShieldTrigger": true
+              }
+            }
+          ]
+        },
+        "g1245HandSpellRecast": true,
+        "g2205Mana7": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr14-s02.jpg",
+      "imageSha256": "532b2bff3b38a48e70c9a8640321c008958035bd174c81471cc83f3044373952",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr14-s02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "93dba0572df12956769e89e02846f6ee07b22e5c068a28947279b46de9e11d72",
+        "allSearchIds": [
+          "dmr14-s02"
+        ],
+        "allExactPrints": [
+          "dmr14-s02"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:05:34.984Z",
+        "sha256": "0cac1bf017f07f0af8fd4fca65842dca4eef0d95ecc699995195e0b0c3af3859",
+        "facesMatched": true,
+        "imageSha256": "532b2bff3b38a48e70c9a8640321c008958035bd174c81471cc83f3044373952"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmex02-044",
+      "name": "龍聖霊ウィズダムフェウス",
+      "canonicalId": "dmd32-002",
+      "printId": "dmex02-044",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex02-044",
+      "faces": [
+        {
+          "name": "龍聖霊ウィズダムフェウス",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から５枚を見る。その中から呪文を１枚、相手に見せてから手札に加えてもよい。その後、残りを好きな順序で自分の山札の一番下に置く。\nこのクリーチャーがバトルゾーンに出た時、名前に《スパーク》とある呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+          "race": "エンジェル・コマンド/アポロニア・ドラゴン",
+          "powerText": "7500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "breaker": 2,
+        "g527ExtraEntry": [
+          {
+            "label": "上から5枚の呪文を1枚まで手札に加える",
+            "defs": [
+              {
+                "op": "Look",
+                "n": 5,
+                "stages": [
+                  {
+                    "to": "hand",
+                    "n": 1,
+                    "optional": true,
+                    "filter": {
+                      "spell": true
+                    }
+                  }
+                ],
+                "rest": "bottom"
+              }
+            ]
+          },
+          {
+            "label": "手札からスパーク呪文を唱える",
+            "defs": [
+              {
+                "op": "Execute",
+                "origin": "hand",
+                "spellOnly": true,
+                "optional": true,
+                "filter": {
+                  "g228Face": {
+                    "type": "spell",
+                    "nameAny": [
+                      "スパーク"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex02-044.jpg",
+      "imageSha256": "8b26ef3fb994f08d89d09c8c7066cafbd896a4896151aeddbfc8852bcc8f0726",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex02-044-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "639f633e60a74f57f1fcabef5211c306091144aefd876e5f5f2124a09d36507e",
+        "allSearchIds": [
+          "dmex02-044",
+          "dmd32-002"
+        ],
+        "allExactPrints": [
+          "dmd32-002",
+          "dmex02-044"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:05:34.984Z",
+        "sha256": "a349801ce1339cba9d102ce275a2490d684b559771118b8c4c3f7fdcd93bc728",
+        "facesMatched": true,
+        "imageSha256": "8b26ef3fb994f08d89d09c8c7066cafbd896a4896151aeddbfc8852bcc8f0726"
+      }
+    },
+    {
+      "id": "dm25ex3-026",
+      "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ",
+      "canonicalId": "dm25rp4-023",
+      "printId": "dm25ex3-026",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-026",
+      "faces": [
+        {
+          "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "D・D・D [nn07]（自分のクリーチャーが攻撃する時、このカードを [nn07]支払って自分の手札から実行してもよい）\n自分の山札の上から２枚を表向きにする。その中からクリーチャーとタマシードを好きな数手札に加え、残りをタップしてマナゾーンに置く。\nこの呪文を「D・D・D」で唱えたなら、自分のマナゾーンにあるカードの枚数よりコストが小さい、クリーチャーまたはタマシードを１つ、自分のマナゾーンから出してもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "ddd": {
+          "cost": 7,
+          "civilizations": [
+            "自然"
+          ]
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 2,
+            "stages": [
+              {
+                "to": "hand",
+                "n": "all",
+                "optional": true,
+                "filter": {
+                  "creatureOrSeed": true
+                }
+              }
+            ],
+            "rest": "mana",
+            "restTapped": true,
+            "public": true
+          }
+        ],
+        "g2008DDDTasks": [
+          {
+            "op": "Look",
+            "n": 2,
+            "stages": [
+              {
+                "to": "hand",
+                "n": "all",
+                "optional": true,
+                "filter": {
+                  "creatureOrSeed": true
+                }
+              }
+            ],
+            "rest": "mana",
+            "restTapped": true,
+            "public": true
+          },
+          {
+            "op": "DriveMana2205"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-026.jpg",
+      "imageSha256": "31db5906cead56d39147c90d91ab40560ec26329fbb6da5ed4a12aef78c3760b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex3-026-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e2bdeac1e727fc6f0bb78814be8c67316a5bb8e839a8ca434552527237a3f760",
+        "allSearchIds": [
+          "dm25ex3-026",
+          "dm25rp4-023"
+        ],
+        "allExactPrints": [
+          "dm25rp4-023",
+          "dm25ex3-026"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:05:34.984Z",
+        "sha256": "f57d85f602b503050dfaca7d006e620defa23b1b7d15c1fb8d032aa5303acccf",
+        "facesMatched": true,
+        "imageSha256": "31db5906cead56d39147c90d91ab40560ec26329fbb6da5ed4a12aef78c3760b"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37128/",
+      "sha256": "f0cb17348a591affc4fedac7758892d17340b388ed9928e21fd1b5908c1b03ab",
+      "checkedAt": "2026-11-30T18:05:34.984Z",
+      "reproduced": true,
+      "tests": "tests/standard2205-effects.test.mjs",
+      "ruling": "よくある質問 Q相手のクリーチャーが自分のクリーチャーを攻撃する時、《術英雄 チュレンテンホウ》の一つ目の能力「「S・トリガー」を持つ呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。」を使うことはできますか？ Aいいえ、使えません。この能力が使えるのは相手のクリーチャーが自分のシールドを攻撃、またはダイレクトアタックする時だけです。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm25ex2-DM3",
+      "reason": "Own CIP/start draw2 handExtra then manaDragon count deployment feasible, but literal QA47684 requires currently unsupported GaiLegend/BatogaiBlade/MoltLegend interaction. Hold until full ruling reproduction; not counted."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr03-029",
+      "dm25ex2-066",
+      "dmx15-s01"
+    ],
+    "rulingScope": "Wisdom paid7 blocker W2 independently ordered TWO CIP; optional top5 spell to hand remainder ordered bottom and optional name Spark hand spell free. Drive paid4 public top2 optional all creature/seed hand, others tapped mana; native DDD Nature7 on own attack ONLY then optional own mana creature/seed strictly below CURRENT physical mana count. Churen paid6 W2 enemy PLAYER attacks only optional hand STspell free QA37128; Water7 mana armed hand-origin original physical spell recast from grave once per original cast, actual serial/prohibition and both players/AES/hidden privacy.",
+    "resolvedAttempts": "Corrected bottom order choice op and DDD mana accounting after chosen tapped mana leaves, removed invalid unsupported fixture ID. Final19 full focused pass, native independent CIP and hand-recast regression passed."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T18:05:34.984Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmd32-002": 4,
+      "dm25rp4-023": 4,
+      "dmr14-s02": 4,
+      "dmex02-044": 4,
+      "dm25ex3-026": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

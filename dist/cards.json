@@ -357281,19 +357281,181 @@
       ],
       "supportBatch": "phase-2204",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd32-002",
+      "name": "龍聖霊ウィズダムフェウス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7500,
+      "race": "エンジェル・コマンド/アポロニア・ドラゴン",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から５枚を見る。その中から呪文を１枚、相手に見せてから手札に加えてもよい。その後、残りを好きな順序で自分の山札の一番下に置く。\nこのクリーチャーがバトルゾーンに出た時、名前に《スパーク》とある呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd32-002",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g527ExtraEntry": [
+        {
+          "label": "上から5枚の呪文を1枚まで手札に加える",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 5,
+              "stages": [
+                {
+                  "to": "hand",
+                  "n": 1,
+                  "optional": true,
+                  "filter": {
+                    "spell": true
+                  }
+                }
+              ],
+              "rest": "bottom"
+            }
+          ]
+        },
+        {
+          "label": "手札からスパーク呪文を唱える",
+          "defs": [
+            {
+              "op": "Execute",
+              "origin": "hand",
+              "spellOnly": true,
+              "optional": true,
+              "filter": {
+                "g228Face": {
+                  "type": "spell",
+                  "nameAny": [
+                    "スパーク"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2205",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-023",
+      "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "D・D・D [nn07]（自分のクリーチャーが攻撃する時、このカードを [nn07]支払って自分の手札から実行してもよい）\n自分の山札の上から２枚を表向きにする。その中からクリーチャーとタマシードを好きな数手札に加え、残りをタップしてマナゾーンに置く。\nこの呪文を「D・D・D」で唱えたなら、自分のマナゾーンにあるカードの枚数よりコストが小さい、クリーチャーまたはタマシードを１つ、自分のマナゾーンから出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-023",
+      "limit": 4,
+      "ddd": {
+        "cost": 7,
+        "civilizations": [
+          "自然"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "to": "hand",
+              "n": "all",
+              "optional": true,
+              "filter": {
+                "creatureOrSeed": true
+              }
+            }
+          ],
+          "rest": "mana",
+          "restTapped": true,
+          "public": true
+        }
+      ],
+      "g2008DDDTasks": [
+        {
+          "op": "Look",
+          "n": 2,
+          "stages": [
+            {
+              "to": "hand",
+              "n": "all",
+              "optional": true,
+              "filter": {
+                "creatureOrSeed": true
+              }
+            }
+          ],
+          "rest": "mana",
+          "restTapped": true,
+          "public": true
+        },
+        {
+          "op": "DriveMana2205"
+        }
+      ],
+      "supportBatch": "phase-2205",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr14-s02",
+      "name": "術英雄 チュレンテンホウ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "クリスタル・コマンド・ドラゴン",
+      "text": "相手のクリーチャーが自分を攻撃する時、「S・トリガー」を持つ呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nマナ武装 ７：自分の手札から呪文を唱えた時、自分のマナゾーンに水のカードが７枚以上あれば、その呪文を墓地からコストを支払わずに唱えてもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr14-s02",
+      "limit": 4,
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "opponent",
+        "playerAttack": true,
+        "defs": [
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "spellOnly": true,
+            "optional": true,
+            "filter": {
+              "g784ShieldTrigger": true
+            }
+          }
+        ]
+      },
+      "g1245HandSpellRecast": true,
+      "g2205Mana7": true,
+      "supportBatch": "phase-2205",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2204,
-    "checkedAt": "2026-11-30T18:01:07.106Z",
-    "baseCount": 10816,
+    "phase": 2205,
+    "checkedAt": "2026-11-30T18:05:34.984Z",
+    "baseCount": 10819,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10819,
+    "totalCount": 10822,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/33611/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36066/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37128/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -393105,6 +393267,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35557/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2204,
+        "checkedAt": "2026-11-30T18:01:07.106Z",
+        "baseCount": 10816,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10819,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/33611/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36066/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

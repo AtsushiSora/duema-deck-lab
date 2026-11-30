@@ -8606,6 +8606,7 @@ export function createSixPhotoRules(api){
  case'g34_EachMill1534':
   put(s,...[s.active,1-s.active].map(p=>({...t,op:'g34_Mill',p,controller:t.controller??t.p})));
   break;
+ case'g34_DriveMana2205':start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:true,filter:{creatureOrSeed:true,belowCost:own.mana.length}}]);break;
  case'g34_StormMill2204':{
   const moved=api.mill(s,t.p,2,{together:true})||[];
   if(s.winner===null&&moved.some(y=>faces(card(y)).some(c=>c.type==='creature'&&race(c,'ファイアー・バード'))))start(s,t,[{op:'SelfGrant754',grant:{speedAttacker:true},g770LiveCreature:true}]);
@@ -9424,6 +9425,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_RecastHandSpell1245':{
+  if(t.g2205Mana7&&!manaCondition267(s,t.p,{color:'水',n:7}))break;
   if(t.g1250Sacrifice){
    const host=sourceHost474(s,t);
    if(host&&!host.x.sealed&&api.isCreature(s,host.x))start(s,t,[{op:'SelfSacrifice407',defs:[
@@ -13363,8 +13365,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(inst&&origin==='hand'&&owner===p)for(const x of creatures(s,p)){
    if(x.sealed||!card(x).g1245HandSpellRecast&&!card(x).g1250RecastSacrifice)continue;
    const watcher=effective(x,s);
-   if(watcher.g1245HandSpellRecast||watcher.g1250RecastSacrifice)
-    send(s,p,x,'RecastHandSpell1245',{target:inst.uid,serial:(inst.zoneSerial||0)+1,face,
+   if((watcher.g1245HandSpellRecast||watcher.g1250RecastSacrifice)&&(!watcher.g2205Mana7||manaCondition267(s,p,{color:'水',n:7})))
+    send(s,p,x,'RecastHandSpell1245',{target:inst.uid,serial:(inst.zoneSerial||0)+1,face,...(watcher.g2205Mana7?{g2205Mana7:true}:{}),
      ...(watcher.g1250RecastSacrifice?{g1250Sacrifice:true}:{})});
   }
   if(inst&&colors(c).length>1)for(const x of creatures(s,p)){

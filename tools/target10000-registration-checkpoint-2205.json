@@ -1,0 +1,198 @@
+{
+  "phase": 2205,
+  "checkedAt": "2026-11-30T18:08:41.934Z",
+  "baseline": "2c299f9e532beaf4c17ed2d4db6e8f0ab246fc6a",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10819,
+  "currentNames": 10822,
+  "remainingNames": 33,
+  "added": [
+    {
+      "id": "dmd32-002",
+      "name": "龍聖霊ウィズダムフェウス"
+    },
+    {
+      "id": "dm25rp4-023",
+      "name": "剣轟奥義 ドドド・ドギラゴン・ドライブ"
+    },
+    {
+      "id": "dmr14-s02",
+      "name": "術英雄 チュレンテンホウ"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2205,
+    "baseline": "2c299f9e532beaf4c17ed2d4db6e8f0ab246fc6a",
+    "originalDefinitionsUnchanged": 10819,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10822,
+    "uniqueIds": 10822,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10819,
+    "existingImageReferenceRowsUnchanged": 14176,
+    "officialPrintsReviewed": 5,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2205": {
+      "name": "official-2205",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2205.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.32,
+      "log": "tmp/duema-target-10000/official-2205.log",
+      "passed": 0,
+      "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+    },
+    "focused-2205-all": {
+      "name": "focused-2205-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2205-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.373,
+      "log": "tmp/duema-target-10000/focused-2205-all.log",
+      "passed": 19,
+      "logSha256": "af72f08b870a669909a8c981e6476c261ec5f550dff45dc55e661e6bdb6a9147"
+    },
+    "related-2205": {
+      "name": "related-2205",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(Academy waits|Two Academy copies|Academy skips|Academy can recast|HANARE realDDD|HANARE normalcast|ENCRYPTEDSERVICE actualDDD)",
+        "tests/standard1245-effects.test.mjs",
+        "tests/standard2008-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.81,
+      "log": "tmp/duema-target-10000/related-2205.log",
+      "passed": 14,
+      "logSha256": "c2ac1db3ae2266aec6ec6de27bf893f9404a469e1946c2a875c7aafe1adbed04"
+    },
+    "check-2205": {
+      "name": "check-2205",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.782,
+      "log": "tmp/duema-target-10000/check-2205.log",
+      "passed": 0,
+      "logSha256": "9fad57daeca05cc5358f9034213381ffc0e43f410cb7813f75e686af1b30b778"
+    },
+    "audit-2205": {
+      "name": "audit-2205",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.872,
+      "log": "tmp/duema-target-10000/audit-2205.log",
+      "passed": 0,
+      "logSha256": "065da71b3c33257cb401ed585a8e391baab352db28b7a3c03c8ada02f904cb58"
+    },
+    "invariants-2205": {
+      "name": "invariants-2205",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2205"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.215,
+      "log": "tmp/duema-target-10000/invariants-2205.log",
+      "passed": 0,
+      "logSha256": "e31abe979fa80e4795d24331d3c2464fcf28767ff472f12df7a2b3c8a0377b86"
+    }
+  },
+  "totalTestsPassed": 33,
+  "manifest": "tools/support-phase-2205.json",
+  "supported": 10822,
+  "pending": 1027,
+  "engineVersion": "0.602.729",
+  "held": [
+    {
+      "id": "dm25ex2-DM3",
+      "reason": "Own CIP/start draw2 handExtra then manaDragon count deployment feasible, but literal QA47684 requires currently unsupported GaiLegend/BatogaiBlade/MoltLegend interaction. Hold until full ruling reproduction; not counted."
+    }
+  ],
+  "nextCandidates": [
+    "dmr03-029",
+    "dm25ex2-066",
+    "dmx15-s01"
+  ],
+  "verificationScope": "Wisdom paid7 blocker W2 independently ordered TWO CIP; optional top5 spell to hand remainder ordered bottom and optional name Spark hand spell free. Drive paid4 public top2 optional all creature/seed hand, others tapped mana; native DDD Nature7 on own attack ONLY then optional own mana creature/seed strictly below CURRENT physical mana count. Churen paid6 W2 enemy PLAYER attacks only optional hand STspell free QA37128; Water7 mana armed hand-origin original physical spell recast from grave once per original cast, actual serial/prohibition and both players/AES/hidden privacy.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2205-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2205-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.292,
+      "log": "tmp/duema-target-10000/focused-2205-all-previous-1796062006649065000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2205-all.log",
+      "reason": "Corrected bottom order choice op and DDD mana accounting after chosen tapped mana leaves, removed invalid unsupported fixture ID. Final19 full focused pass, native independent CIP and hand-recast regression passed."
+    },
+    {
+      "name": "focused-2205-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2205-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.452,
+      "log": "tmp/duema-target-10000/focused-2205-all-previous-1796062081078636000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2205-all.log",
+      "reason": "Corrected bottom order choice op and DDD mana accounting after chosen tapped mana leaves, removed invalid unsupported fixture ID. Final19 full focused pass, native independent CIP and hand-recast regression passed."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}
