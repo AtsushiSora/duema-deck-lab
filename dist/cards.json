@@ -353840,20 +353840,135 @@
       ],
       "supportBatch": "phase-2183",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy6-003",
+      "name": "封魔龍聖ジーク・カリバス",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "アポロニア・ドラゴン/グランド・デビル",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンにある自分の他の光のクリーチャーはすべて「ブロッカー」を得る。\n相手の呪文の効果で、自分の他の闇のクリーチャーがバトルゾーンを離れる時、そのクリーチャーはバトルゾーンを離れずにとどまる。\nＷ・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy6-003",
+      "limit": 4,
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "光"
+          },
+          "other": true,
+          "grants": {
+            "blocker": true
+          }
+        }
+      ],
+      "g1641OtherSpellStay": true,
+      "g2184DarkSpellStay": true,
+      "supportBatch": "phase-2184",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr22-s05",
+      "name": "族長の魂友 ワチャゴナ",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12500,
+      "race": "ガーディアン・コマンド・ドラゴン/マスター革命軍/ダママ団",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nT・ブレイカー\n革命チェンジ：光または自然のコスト５以上のドラゴン\nこのクリーチャーがバトルゾーンに出た時、D２フィールドを１枚、自分のマナゾーンからバトルゾーンに出してもよい。\n自分のD２フィールドがバトルゾーンにある時、誰もD２フィールドをバトルゾーンに出せない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-s05",
+      "limit": 4,
+      "breaker": 3,
+      "rev": {
+        "min": 5,
+        "colors": [
+          "光",
+          "自然"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "g228Face": {
+              "type": "field",
+              "d2": true
+            }
+          }
+        }
+      ],
+      "g2184D2Lock": true,
+      "supportBatch": "phase-2184",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm37-055",
+      "name": "無頼疾風ザン・エビゾウ",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ビーストフォーク/フェザーノイド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー(このクリーチャーは召喚酔いしない)\n仁義(自分の他のクリーチャーがバトルゾーンまたはマナゾーンを離れた時、このクリーチャーの能力を使ってもよい) このターン、バトルゾーンにある自分のコスト３以下のクリーチャーはすべて「スピードアタッカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm37-055",
+      "limit": 4,
+      "speedAttacker": true,
+      "g1124Jingi": [
+        {
+          "op": "Offer",
+          "title": "仁義を使う？",
+          "defs": [
+            {
+              "op": "GroupGrant364",
+              "owner": "self",
+              "filter": {
+                "creature": true,
+                "max": 3
+              },
+              "grant": {
+                "speedAttacker": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2184",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2183,
-    "checkedAt": "2026-11-30T15:15:11.151Z",
-    "baseCount": 10740,
+    "phase": 2184,
+    "checkedAt": "2026-11-30T15:21:42.571Z",
+    "baseCount": 10743,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10743,
+    "totalCount": 10746,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35518/",
-      "https://dm.takaratomy.co.jp/rule/qa/34222/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36895/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36146/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -389339,6 +389454,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40869/",
           "https://dm.takaratomy.co.jp/rule/qa/49217/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2183,
+        "checkedAt": "2026-11-30T15:15:11.151Z",
+        "baseCount": 10740,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10743,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35518/",
+          "https://dm.takaratomy.co.jp/rule/qa/34222/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36895/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

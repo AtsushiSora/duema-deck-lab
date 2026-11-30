@@ -1,0 +1,420 @@
+{
+  "phase": 2184,
+  "baseline": "659eb74d48c029e071e8044a02500f71b67f63c4",
+  "checkedAt": "2026-11-30T15:21:42.571Z",
+  "baseCount": 10743,
+  "target": 10855,
+  "description": "Ziek Light blockers and Dark opponent spell stay, Wacha conditional global D2 entry lock, Zan Ebizo Jingi snapshot haste",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36146/"
+  ],
+  "cards": [
+    {
+      "id": "promoy6-003",
+      "name": "封魔龍聖ジーク・カリバス",
+      "canonicalId": "promoy6-003",
+      "printId": "promoy6-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy6-003",
+      "faces": [
+        {
+          "name": "封魔龍聖ジーク・カリバス",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンにある自分の他の光のクリーチャーはすべて「ブロッカー」を得る。\n相手の呪文の効果で、自分の他の闇のクリーチャーがバトルゾーンを離れる時、そのクリーチャーはバトルゾーンを離れずにとどまる。\nＷ・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "アポロニア・ドラゴン/グランド・デビル",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "color": "光"
+            },
+            "other": true,
+            "grants": {
+              "blocker": true
+            }
+          }
+        ],
+        "g1641OtherSpellStay": true,
+        "g2184DarkSpellStay": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy6-003.jpg",
+      "imageSha256": "74aa26f2bb0504c1a02fcb2125bc3ba9204e3406d960730d92738908b81a4d71",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy6-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4e9de425a2a7b80dde59d1dc6a22b188f8d862479eef003f05ed568d795f4b12",
+        "allSearchIds": [
+          "promoy6-003"
+        ],
+        "allExactPrints": [
+          "promoy6-003"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:21:42.571Z",
+        "sha256": "0bf38a4610bba5a523b1a73cf554ad61c2e3f771da3551f873f16c5416fe74e6",
+        "facesMatched": true,
+        "imageSha256": "74aa26f2bb0504c1a02fcb2125bc3ba9204e3406d960730d92738908b81a4d71"
+      }
+    },
+    {
+      "id": "dmr22-s05",
+      "name": "族長の魂友 ワチャゴナ",
+      "canonicalId": "dmr22-s05",
+      "printId": "dmr22-s05",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-s05",
+      "faces": [
+        {
+          "name": "族長の魂友 ワチャゴナ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/自然",
+          "civilizations": [
+            "光",
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nT・ブレイカー\n革命チェンジ：光または自然のコスト５以上のドラゴン\nこのクリーチャーがバトルゾーンに出た時、D２フィールドを１枚、自分のマナゾーンからバトルゾーンに出してもよい。\n自分のD２フィールドがバトルゾーンにある時、誰もD２フィールドをバトルゾーンに出せない。",
+          "race": "ガーディアン・コマンド・ドラゴン/マスター革命軍/ダママ団",
+          "powerText": "12500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "rev": {
+          "min": 5,
+          "colors": [
+            "光",
+            "自然"
+          ]
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "optional": true,
+            "deploy": true,
+            "filter": {
+              "g228Face": {
+                "type": "field",
+                "d2": true
+              }
+            }
+          }
+        ],
+        "g2184D2Lock": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr22-s05.jpg",
+      "imageSha256": "bca2493fbcc2005df6c6dbd28b8d416a7971feb3ca2dd84585b25b2c14de3042",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr22-s05-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8d1553fcb1611bca4885432c51d4d4af48e94a9dd9885716b3fca9a4ec84c148",
+        "allSearchIds": [
+          "dmr22-s05",
+          "dmex08-204"
+        ],
+        "allExactPrints": [
+          "dmr22-s05",
+          "dmex08-204"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:21:42.571Z",
+        "sha256": "03d48cb9bc19afe5d1d8aed1b4ee80b0e68d367f07a77b30338facaad677d6c7",
+        "facesMatched": true,
+        "imageSha256": "bca2493fbcc2005df6c6dbd28b8d416a7971feb3ca2dd84585b25b2c14de3042"
+      }
+    },
+    {
+      "id": "dm37-055",
+      "name": "無頼疾風ザン・エビゾウ",
+      "canonicalId": "dm37-055",
+      "printId": "dm37-055",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm37-055",
+      "faces": [
+        {
+          "name": "無頼疾風ザン・エビゾウ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー(このクリーチャーは召喚酔いしない)\n仁義(自分の他のクリーチャーがバトルゾーンまたはマナゾーンを離れた時、このクリーチャーの能力を使ってもよい) このターン、バトルゾーンにある自分のコスト３以下のクリーチャーはすべて「スピードアタッカー」を得る。",
+          "race": "ビーストフォーク/フェザーノイド",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "g1124Jingi": [
+          {
+            "op": "Offer",
+            "title": "仁義を使う？",
+            "defs": [
+              {
+                "op": "GroupGrant364",
+                "owner": "self",
+                "filter": {
+                  "creature": true,
+                  "max": 3
+                },
+                "grant": {
+                  "speedAttacker": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm37-055.jpg",
+      "imageSha256": "5d416ece7662bdab19812883e2030ffe3bb468a62c32c8fbea7e7f7c3eaad5c9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm37-055-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1260cb6a3d0746514eaafa4a7c278900220acd0b7a204b48539d8882e39b7573",
+        "allSearchIds": [
+          "dm37-055",
+          "dm37-055VC"
+        ],
+        "allExactPrints": [
+          "dm37-055",
+          "dm37-055VC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:21:42.571Z",
+        "sha256": "7a1106186f65222e89a8953a78137e7975ad54d7d11e71b5de5cde42e16c9bf9",
+        "facesMatched": true,
+        "imageSha256": "5d416ece7662bdab19812883e2030ffe3bb468a62c32c8fbea7e7f7c3eaad5c9"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmex08-204",
+      "name": "族長の魂友 ワチャゴナ",
+      "canonicalId": "dmr22-s05",
+      "printId": "dmex08-204",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-204",
+      "faces": [
+        {
+          "name": "族長の魂友 ワチャゴナ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/自然",
+          "civilizations": [
+            "光",
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n革命チェンジ：光または自然のコスト５以上のドラゴン（自分の光または自然のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nこのクリーチャーがバトルゾーンに出た時、D２フィールドを１枚、自分のマナゾーンからバトルゾーンに出してもよい。\n自分のD２フィールドがバトルゾーンにある時、誰もD２フィールドをバトルゾーンに出せない。",
+          "race": "ガーディアン・コマンド・ドラゴン/マスター革命軍/ダママ団",
+          "powerText": "12500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "rev": {
+          "min": 5,
+          "colors": [
+            "光",
+            "自然"
+          ]
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "optional": true,
+            "deploy": true,
+            "filter": {
+              "g228Face": {
+                "type": "field",
+                "d2": true
+              }
+            }
+          }
+        ],
+        "g2184D2Lock": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-204.jpg",
+      "imageSha256": "eb7475fe9725f5b4b35b0b4ca68e38891ed7064934fd15b6c1404ddbce482735",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-204-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8d1553fcb1611bca4885432c51d4d4af48e94a9dd9885716b3fca9a4ec84c148",
+        "allSearchIds": [
+          "dmr22-s05",
+          "dmex08-204"
+        ],
+        "allExactPrints": [
+          "dmr22-s05",
+          "dmex08-204"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:21:42.571Z",
+        "sha256": "b24c1820bc46f7829541205cc6ecc4cee56b3902cfd0cb98c849d197478cfb32",
+        "facesMatched": true,
+        "imageSha256": "eb7475fe9725f5b4b35b0b4ca68e38891ed7064934fd15b6c1404ddbce482735"
+      }
+    },
+    {
+      "id": "dm37-055VC",
+      "name": "無頼疾風ザン・エビゾウ",
+      "canonicalId": "dm37-055",
+      "printId": "dm37-055VC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm37-055VC",
+      "faces": [
+        {
+          "name": "無頼疾風ザン・エビゾウ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "{K-souls} 【K・ソウル】 {W-souls} 【W・ソウル】\nマナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー（ このクリーチャーは召喚酔いしない）\n仁義（ 自分の他のクリーチャーがバトルゾーンまたはマナゾーンを離れた時、このクリーチャーの {JI} 能力を使ってもよい）\n{JI} このターン、バトルゾーンにある自分のコスト３以下のクリーチャーはすべて「スピードアタッカー」を得る。",
+          "race": "ビーストフォーク/フェザーノイド",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "g1124Jingi": [
+          {
+            "op": "Offer",
+            "title": "仁義を使う？",
+            "defs": [
+              {
+                "op": "GroupGrant364",
+                "owner": "self",
+                "filter": {
+                  "creature": true,
+                  "max": 3
+                },
+                "grant": {
+                  "speedAttacker": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm37-055VC.jpg",
+      "imageSha256": "fe0533df992d3cfe664ee3d85d41390ce53dfaade38ee5cdef0b5eb2827f82a0",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm37-055VC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1260cb6a3d0746514eaafa4a7c278900220acd0b7a204b48539d8882e39b7573",
+        "allSearchIds": [
+          "dm37-055",
+          "dm37-055VC"
+        ],
+        "allExactPrints": [
+          "dm37-055",
+          "dm37-055VC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T15:21:42.571Z",
+        "sha256": "8dd52c87a8a555ade080de5ba2ce538a60046778bd63f739c4413ad4edb4e68f",
+        "facesMatched": true,
+        "imageSha256": "fe0533df992d3cfe664ee3d85d41390ce53dfaade38ee5cdef0b5eb2827f82a0"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36146/",
+      "sha256": "5e25cc30cd7002d8a1ef2a491377667407045f021eea652c6c9ef9b7a8153b7f",
+      "checkedAt": "2026-11-30T15:21:42.571Z",
+      "reproduced": true,
+      "tests": "tests/standard2184-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の他のクリーチャーがバトルゾーンまたはマナゾーンを離れたので、《無頼疾風ザン・エビゾウ》の「仁義」能力を使いました。その後、コスト３以下のクリーチャーを１体、バトルゾーンに出しました。そのクリーチャーは「スピードアタッカー」を得ますか？ Aいいえ、「仁義」能力はそれを使った時点でバトルゾーンにいたクリーチャーのみが対象です。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmrp21-013",
+      "dmr12-004",
+      "dm13-035"
+    ],
+    "rulingScope": "Ziek native7W, dynamic other-own Light blocker and current Dark other creature only opponent spell leave protection using existing Libra replacement context, no owner/creature/power0/battle immunity. Wacha native8T3 Light/NatureDragon5 change, optional mana D2 entry then global BOTH-player D2 prevention exactly while own D2 remains and source active; all routes through canEnter guard. Zan native4 SA, own OTHER creature battle/mana actual departure optionally grants CURRENT own <=3 creatures SA untilend; native printed ruling snapshot/no later entrants, no opponent/noncreature/sealed origins, AES and invariants.",
+    "resolvedAttempts": "Added shared D2 lock to native execution legality as well as entry validation after test found hand play still offered. Fixture fixes: native core targets use action.targets, Aqua Surfer bounces to hand, revDeclare/revResolve choose actual attacker, own sealed-card fixture explicitly targets self. Final67 focused pass, all5 origins both players tested."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T15:21:42.571Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "promoy6-003": 4,
+      "dmr22-s05": 4,
+      "dm37-055": 4,
+      "dmex08-204": 4,
+      "dm37-055VC": 4
+    }
+  },
+  "resolvedEarlierHolds": [
+    {
+      "phase": 2179,
+      "id": "dmr22-s05"
+    },
+    {
+      "phase": 2183,
+      "id": "promoy6-003"
+    }
+  ],
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
