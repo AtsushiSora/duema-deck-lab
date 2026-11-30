@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10643,
-  "pendingNames": 1206,
-  "phase": 2153,
+  "supportedNames": 10646,
+  "pendingNames": 1203,
+  "phase": 2154,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -156,11 +156,11 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 608,
+    "クリーチャー": 607,
     "デュエルメイト呪文": 8,
     "呪文": 136,
-    "S-MAX進化クリーチャー": 6,
-    "進化クリーチャー": 97,
+    "S-MAX進化クリーチャー": 5,
+    "進化クリーチャー": 96,
     "スター進化クリーチャー": 29,
     "NEOクリーチャー": 29,
     "デュエルメイト・クリーチャー": 4,
@@ -216,8 +216,8 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 853,
-    "複数面・特殊カードタイプまたは情報不足": 284,
+    "未対応の能力文": 851,
+    "複数面・特殊カードタイプまたは情報不足": 283,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
     "複雑な進化条件": 5,
@@ -642011,14 +642011,7 @@
         "dmrp19-002"
       ],
       "verificationScope": "Both seats, native summon/evolution/start/attack, aura thresholds and exact shield stack identities; existing IDs/formats unchanged. QA42653 actual Brand-MAX helper pending; separately test already queued selection triggers surviving mute.",
-      "registeredCardVerificationPending": [
-        {
-          "id": "dm22ex2-007",
-          "target": "QA42653 with actual dmrp21-6A Brand-MAX",
-          "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
-          "status": "literal interaction pending"
-        }
-      ],
+      "registeredCardVerificationPending": [],
       "olderPendingPreserved": true,
       "fullSuiteStatus": "中断・合否未確認",
       "publication": {
@@ -642026,14 +642019,7 @@
         "pages": false,
         "netlifyUpdated": false
       },
-      "incompleteVerification": [
-        {
-          "id": "dm22ex2-007",
-          "target": "QA42653 with actual dmrp21-6A Brand-MAX",
-          "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
-          "status": "literal interaction pending"
-        }
-      ],
+      "incompleteVerification": [],
       "resolvedAttempts": [
         {
           "name": "focused-2153",
@@ -642068,17 +642054,219 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "2cc6c1a109cb728df6f3bcb7d00b1cb3987aba0b",
+      "resolvedByLaterPhase": [
+        {
+          "phase": 2154,
+          "tests": "tests/standard2154-effects.test.mjs",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42653/",
+          "result": "Both seats: native Grand Arcadias attack targets actual Brand-MAX; target is muted but mandatory queued reaction removes the real attacker-side shield to grave. Save/room continuation preserved.",
+          "previousPending": [
+            {
+              "id": "dm22ex2-007",
+              "target": "QA42653 with actual dmrp21-6A Brand-MAX",
+              "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
+              "status": "literal interaction pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 2154,
+      "checkedAt": "2026-11-30T11:26:12.645Z",
+      "baseline": "2cc6c1a109cb728df6f3bcb7d00b1cb3987aba0b",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10643,
+      "currentNames": 10646,
+      "remainingNames": 209,
+      "added": [
+        {
+          "id": "dmr19-009",
+          "name": "革命目 ギョギョウ"
+        },
+        {
+          "id": "dmex14-017",
+          "name": "下町のナポレたん"
+        },
+        {
+          "id": "dmrp21-6A",
+          "name": "ブランド-MAX"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2154,
+        "baseline": "2cc6c1a109cb728df6f3bcb7d00b1cb3987aba0b",
+        "originalDefinitionsUnchanged": 10643,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10646,
+        "uniqueIds": 10646,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10643,
+        "existingImageReferenceRowsUnchanged": 13801,
+        "officialPrintsReviewed": 9,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2154": {
+          "name": "official-2154",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2154.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.054,
+          "log": "tmp/duema-target-10000/official-2154.log",
+          "passed": 0,
+          "logSha256": "2adf640a74028d788134296807f432536b3516581669312ce410a0d31ca81425"
+        },
+        "focused-2154-final2": {
+          "name": "focused-2154-final2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2154-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.04,
+          "log": "tmp/duema-target-10000/focused-2154-final2.log",
+          "passed": 35,
+          "logSha256": "303fc4338290b87f814bce2664a3bae8c02b701517202407742d2d4946711977"
+        },
+        "related-2154": {
+          "name": "related-2154",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|forty.card|eighty|finishes|legal40",
+            "tests/standard211-effects.test.mjs",
+            "tests/standard319-effects.test.mjs",
+            "tests/standard1268-effects.test.mjs",
+            "tests/standard1173-effects.test.mjs",
+            "tests/standard447-effects.test.mjs",
+            "tests/standard1993-effects.test.mjs",
+            "tests/standard463-effects.test.mjs",
+            "tests/standard261-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 13.671,
+          "log": "tmp/duema-target-10000/related-2154.log",
+          "passed": 433,
+          "logSha256": "7e4ea18e175b17e6f366390c138c7ee0206e82799c734d7bae7720d4d2575a58"
+        },
+        "check-2154": {
+          "name": "check-2154",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.787,
+          "log": "tmp/duema-target-10000/check-2154.log",
+          "passed": 0,
+          "logSha256": "13e79e9fd7542276567c2a3f70e03c9a718003566bbced3fbea01b3b89757b45"
+        },
+        "audit-2154": {
+          "name": "audit-2154",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.795,
+          "log": "tmp/duema-target-10000/audit-2154.log",
+          "passed": 0,
+          "logSha256": "d0c5a8ab71afee994ae5526199adb6e1d36b1353fafaa8ea16e71aaebc72c1c2"
+        },
+        "invariants-2154": {
+          "name": "invariants-2154",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2154"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.105,
+          "log": "tmp/duema-target-10000/invariants-2154.log",
+          "passed": 0,
+          "logSha256": "b57e6d5cfdf6dee3cc704a395e3447ec4003c3088e8a0888d95e07a7e931e8a4"
+        }
+      },
+      "totalTestsPassed": 468,
+      "manifest": "tools/support-phase-2154.json",
+      "supported": 10646,
+      "pending": 1203,
+      "engineVersion": "0.602.678",
+      "held": [
+        {
+          "id": "dmr15-s03",
+          "reason": "Actual destroyed selected count must exclude replaced destruction and unrelated secondary deaths; select/count continuation needs separate shared-path verification."
+        }
+      ],
+      "nextCandidates": [
+        "dmr23-023",
+        "dmr22-s07",
+        "dmr15-s03"
+      ],
+      "verificationScope": "Full native evolution/discount including Cocco cost floor, opponent entry responses, optional Nature non-evolution mana deployment; Napolitan both players only current creatures until next own start, trigger and no summonsickness bypass; Brand S-MAX loss replacements, attacks and mandatory selected shield reaction including actual Grand Arcadias QA42653.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2154",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2154-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.44,
+          "log": "tmp/duema-target-10000/focused-2154.log",
+          "reason": "Initial native Gyogyo+Cocco tests found global mandatory reduction floor was applied too early. QA37790 and current QA34383 require minimum2 after all reductions; corrected baseSummonCost297 and two older regression expectations. Brand-MAX initial native loss exploration exposed missing g34SmaxLoss definition and was completed before focused verification. Canonical ID remains existing dmrp21-6A."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2153,
-    "nextPhase": 2154,
+    "lastVerifiedPhase": 2154,
+    "nextPhase": 2155,
     "workInProgress": null,
     "nextCandidates": [
       "dmr23-023",
       "dmr22-s07",
-      "dmrp19-002"
+      "dmr15-s03"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -642991,11 +643179,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2153,
-      "baseline": "95249051a2cb3de839562382bb68088205c120cb",
-      "supportedNames": 10643,
-      "artifact": "tools/target10000-registration-checkpoint-2153.json",
-      "checkedAt": "2026-11-30T11:17:31.524Z"
+      "phase": 2154,
+      "baseline": "2cc6c1a109cb728df6f3bcb7d00b1cb3987aba0b",
+      "supportedNames": 10646,
+      "artifact": "tools/target10000-registration-checkpoint-2154.json",
+      "checkedAt": "2026-11-30T11:26:12.645Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -646114,8 +646302,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10643,
-      "remaining": 212,
+      "currentNames": 10646,
+      "remaining": 209,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -646128,11 +646316,11 @@
       "nextCandidates": [
         "dmr23-023",
         "dmr22-s07",
-        "dmrp19-002"
+        "dmr15-s03"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2153,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2153.json"
+      "lastPhase": 2154,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2154.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -678421,8 +678609,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10643,
-      "remaining": 212,
+      "currentNames": 10646,
+      "remaining": 209,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -678435,11 +678623,11 @@
       "nextCandidates": [
         "dmr23-023",
         "dmr22-s07",
-        "dmrp19-002"
+        "dmr15-s03"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2153,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2153.json"
+      "lastPhase": 2154,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2154.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -678517,15 +678705,8 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2153,
-      "registeredCardVerificationPending": [
-        {
-          "id": "dm22ex2-007",
-          "target": "QA42653 with actual dmrp21-6A Brand-MAX",
-          "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
-          "status": "literal interaction pending"
-        }
-      ],
+      "phase": 2154,
+      "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -678667,7 +678848,23 @@
         }
       ],
       "reason": "phoenix-rules linkOptions has only fixed HDM center and ordinary pairs, no generic Central G-link unlink/relink. engine printedCard1363 also sets g31GodHeavy for generic left parts. Verify existing God Nova registration against full official linking/forced attack rules before publishing. No new God Nova counted in phase2151."
-    }
+    },
+    "registeredVerificationResolutions": [
+      {
+        "phase": 2154,
+        "tests": "tests/standard2154-effects.test.mjs",
+        "source": "https://dm.takaratomy.co.jp/rule/qa/42653/",
+        "result": "Both seats: native Grand Arcadias attack targets actual Brand-MAX; target is muted but mandatory queued reaction removes the real attacker-side shield to grave. Save/room continuation preserved.",
+        "previousPending": [
+          {
+            "id": "dm22ex2-007",
+            "target": "QA42653 with actual dmrp21-6A Brand-MAX",
+            "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
+            "status": "literal interaction pending"
+          }
+        ]
+      }
+    ]
   },
   "registeredCardVerification": {
     "checkedAt": "2026-11-20",
@@ -730540,10 +730737,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2153,
+    "phase": 2154,
     "threshold": 10855,
-    "supportedNames": 10643,
-    "pendingNames": 1206,
+    "supportedNames": 10646,
+    "pendingNames": 1203,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -730552,7 +730749,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2153.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2154.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

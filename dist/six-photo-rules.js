@@ -3606,7 +3606,7 @@ export function createSixPhotoRules(api){
    color:'光',...(limit==='∞'?{}:{max:limit}),any:[{creature:true},{g295Tamaseed:true}]
   }}]);
   else if(manaResponse)start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:true,filter:{
-   g228Face:{type:'creature',color:'自然',...(limit==='∞'?{}:{max:limit})}
+   ...(t.g2154NonEvolution?{nonEvolution:true}:{}),g228Face:{type:'creature',color:'自然',...(limit==='∞'?{}:{max:limit})}
   }}]);
   else if(t.op==='g34_GhostRecovery878')
    start(s,t,[{op:'Select',origin:'grave',n:1,deploy:true,optional:true,filter:{creature:true,race:'ゴースト',exactCost:limit}}]);
@@ -13385,7 +13385,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    else if(watch.g831DeathRecovery||watch.g1268ManaDeploy){
     const value=cost(effective(y,s));
     send(s,owner,x,watch.g1268ManaDeploy?'ManaEntryResponse1268':'DeathRecovery831',{
-     g831Subject:{uid:y.uid,incarnation:y.incarnation||0,cost:value===Infinity?'∞':value}
+     g831Subject:{uid:y.uid,incarnation:y.incarnation||0,cost:value===Infinity?'∞':value},...(watch.g2154NonEvolution?{g2154NonEvolution:true}:{})
     });
    }
    else if(watch.g1534EntrantDestroy)send(s,owner,x,'ExactMove',{owner:p,target:y.uid,targetIncarnation:y.incarnation||0,to:'grave'});

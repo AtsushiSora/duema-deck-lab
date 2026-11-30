@@ -165,14 +165,7 @@
     "dmrp19-002"
   ],
   "verificationScope": "Both seats, native summon/evolution/start/attack, aura thresholds and exact shield stack identities; existing IDs/formats unchanged. QA42653 actual Brand-MAX helper pending; separately test already queued selection triggers surviving mute.",
-  "registeredCardVerificationPending": [
-    {
-      "id": "dm22ex2-007",
-      "target": "QA42653 with actual dmrp21-6A Brand-MAX",
-      "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
-      "status": "literal interaction pending"
-    }
-  ],
+  "registeredCardVerificationPending": [],
   "olderPendingPreserved": true,
   "fullSuiteStatus": "中断・合否未確認",
   "publication": {
@@ -180,14 +173,7 @@
     "pages": false,
     "netlifyUpdated": false
   },
-  "incompleteVerification": [
-    {
-      "id": "dm22ex2-007",
-      "target": "QA42653 with actual dmrp21-6A Brand-MAX",
-      "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
-      "status": "literal interaction pending"
-    }
-  ],
+  "incompleteVerification": [],
   "resolvedAttempts": [
     {
       "name": "focused-2153",
@@ -222,5 +208,22 @@
     "state": "not present in initial process audit",
     "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
   },
-  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "2cc6c1a109cb728df6f3bcb7d00b1cb3987aba0b",
+  "resolvedByLaterPhase": [
+    {
+      "phase": 2154,
+      "tests": "tests/standard2154-effects.test.mjs",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42653/",
+      "result": "Both seats: native Grand Arcadias attack targets actual Brand-MAX; target is muted but mandatory queued reaction removes the real attacker-side shield to grave. Save/room continuation preserved.",
+      "previousPending": [
+        {
+          "id": "dm22ex2-007",
+          "target": "QA42653 with actual dmrp21-6A Brand-MAX",
+          "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
+          "status": "literal interaction pending"
+        }
+      ]
+    }
+  ]
 }

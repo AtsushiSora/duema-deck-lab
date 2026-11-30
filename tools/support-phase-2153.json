@@ -568,11 +568,25 @@
       "source": "https://dm.takaratomy.co.jp/rule/qa/42653/",
       "sha256": "4b46c917f4d0623f6d5b0faf6addf90ecdb21a2d8781273652e91b7ee3532cfb",
       "checkedAt": "2026-11-30T11:13:01.157Z",
-      "reproduced": false,
+      "reproduced": true,
       "tests": "tests/standard2153-effects.test.mjs",
       "ruling": "よくある質問 Q自分の《闇鎧亜グランド・アルカディアス》で相手プレイヤーを攻撃し、「攻撃する時」の能力で、相手の《ブランド-MAX》を選びました。《ブランド-MAX》の「選んだ時」の能力はどうなりますか？ Aこの場合でも《ブランド-MAX》の「選んだ時」の能力がトリガーし、《闇鎧亜グランド・アルカディアス》側のシールドが１つ墓地に置かれます。 《ブランド-MAX》の能力は、《闇鎧亜グランド・アルカディアス》の能力で選ばれた瞬間にトリガーして、効果が待機しています。能力を無視したとしても、待機中の効果は無視されません。 （総合ルール 603.2） ",
-      "status": "semantic-window-verified-literal-helper-pending",
-      "result": "Native target selection queues actual Noradi reaction before mute, and the reaction resolves despite mute. QA42653 literal Brand-MAX shield reaction awaits helper implementation."
+      "status": "verified-native-action-space",
+      "result": "Both seats: native Grand Arcadias attack targets actual Brand-MAX; target is muted but mandatory queued reaction removes the real attacker-side shield to grave. Save/room continuation preserved.",
+      "resolvedBy": {
+        "phase": 2154,
+        "tests": "tests/standard2154-effects.test.mjs",
+        "source": "https://dm.takaratomy.co.jp/rule/qa/42653/",
+        "result": "Both seats: native Grand Arcadias attack targets actual Brand-MAX; target is muted but mandatory queued reaction removes the real attacker-side shield to grave. Save/room continuation preserved.",
+        "previousPending": [
+          {
+            "id": "dm22ex2-007",
+            "target": "QA42653 with actual dmrp21-6A Brand-MAX",
+            "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
+            "status": "literal interaction pending"
+          }
+        ]
+      }
     }
   ],
   "held": [
@@ -615,20 +629,22 @@
       "dmbd07-b-007": 4
     }
   },
-  "registeredCardVerificationPending": [
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": [],
+  "registeredCardVerificationResolved": [
     {
-      "id": "dm22ex2-007",
-      "target": "QA42653 with actual dmrp21-6A Brand-MAX",
-      "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
-      "status": "literal interaction pending"
-    }
-  ],
-  "incompleteVerification": [
-    {
-      "id": "dm22ex2-007",
-      "target": "QA42653 with actual dmrp21-6A Brand-MAX",
-      "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
-      "status": "literal interaction pending"
+      "phase": 2154,
+      "tests": "tests/standard2154-effects.test.mjs",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42653/",
+      "result": "Both seats: native Grand Arcadias attack targets actual Brand-MAX; target is muted but mandatory queued reaction removes the real attacker-side shield to grave. Save/room continuation preserved.",
+      "previousPending": [
+        {
+          "id": "dm22ex2-007",
+          "target": "QA42653 with actual dmrp21-6A Brand-MAX",
+          "reason": "Literal helper unsupported. Native queued selection reaction semantics covered with actual Noradi, but not claimed as literal reproduction.",
+          "status": "literal interaction pending"
+        }
+      ]
     }
   ]
 }

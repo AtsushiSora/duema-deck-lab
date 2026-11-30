@@ -349646,17 +349646,124 @@
       },
       "supportBatch": "phase-2153",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr19-009",
+      "name": "革命目 ギョギョウ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "ジュラシック・コマンド・ドラゴン/革命軍",
+      "text": "進化-自分の自然のクリーチャー１体の上に置く。\nW・ブレイカー\n相手のクリーチャーがバトルゾーンに出た時、そのクリーチャーのコスト以下の、自然の進化ではないクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\n革命２―自分のシールドが２つ以下なら、このクリーチャーの召喚コストを５少なくする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr19-009",
+      "limit": 4,
+      "evolution": {
+        "civilization": "自然"
+      },
+      "breaker": 2,
+      "g261Discount": {
+        "filter": {
+          "g265ShieldsMax": 2
+        },
+        "amount": 5
+      },
+      "g314OtherEntry": {
+        "who": "opponent",
+        "g1268ManaDeploy": true,
+        "g2154NonEvolution": true
+      },
+      "supportBatch": "phase-2154",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex14-017",
+      "name": "下町のナポレたん",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 2000,
+      "race": "ジョーカーズ/チーム切札",
+      "text": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nこのクリーチャーがバトルゾーンに出た時、次の自分のターンのはじめまで、すべてのクリーチャーはアンタップしているクリーチャーを攻撃でき、攻撃クリーチャーは、可能ならクリーチャーを攻撃する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-017",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupGrant364",
+          "owner": "both",
+          "filter": {
+            "creature": true
+          },
+          "g521UntilStart": true,
+          "g565External": true,
+          "grant": {
+            "attackUntapped": true,
+            "g1173AttackCreatureIfAble": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2154",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-6A",
+      "name": "ブランド-MAX",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "ビートジョッキー/レクスターズ",
+      "text": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《ブランド-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを１体アンタップする。このターン、そのクリーチャーはシールドをさらに１つブレイクする。\n相手がこのクリーチャーを選んだ時、相手のシールドを１つ、持ち主の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-6A",
+      "limit": 4,
+      "sMax": true,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g179Other": true,
+          "untap": true,
+          "g1438ExtraBreak": 1
+        }
+      ],
+      "g447Selected": [
+        {
+          "op": "ShieldGrave588",
+          "n": 1,
+          "required": true,
+          "toOwnerGrave": true
+        }
+      ],
+      "g34SmaxLoss": true,
+      "supportBatch": "phase-2154",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2153,
-    "checkedAt": "2026-11-30T11:13:01.157Z",
-    "baseCount": 10640,
+    "phase": 2154,
+    "checkedAt": "2026-11-30T11:20:01.414Z",
+    "baseCount": 10643,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10643,
+    "totalCount": 10646,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37790/",
+      "https://dm.takaratomy.co.jp/rule/qa/39426/",
       "https://dm.takaratomy.co.jp/rule/qa/42653/"
     ],
     "next": [
@@ -384668,6 +384775,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43763/",
           "https://dm.takaratomy.co.jp/rule/qa/47358/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2153,
+        "checkedAt": "2026-11-30T11:13:01.157Z",
+        "baseCount": 10640,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10643,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42653/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
