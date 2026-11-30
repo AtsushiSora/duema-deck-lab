@@ -517,6 +517,7 @@ export function createSixPhotoRules(api){
   if(f.g939ShieldForce&&(api.ignored(s,x)||!effective(x,s).g1304ShieldForce&&!effective(x,s).g1486ShieldForce&&!hasCopiedRole393(card(x),'g35Role','galaxy')))return false;
   if(f.g951ManaCivilizationCost&&cost(effective(x,s))>manaCivilizationCount(s,p))return false;
   const c=api.zoneCard(s,p,x),d=s.players[p].battle.includes(x)?effective(x,s):c;
+  if(f.g2150ExceptRaces?.some(name=>race(d,name)))return false;
   if(f.g2068MiddleDot&&!battleNames676(s,x).some(name=>name.includes('・')))return false;
   if(f.g2043CreatureNames&&(c.type!=='creature'||!decoNames2041(c).some(n=>f.g2043CreatureNames.includes(n))))return false;
   if(f.g1838MulticolorCard&&new Set(faces(c).flatMap(colors)).size<2)return false;

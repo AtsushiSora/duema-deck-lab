@@ -1,0 +1,205 @@
+{
+  "phase": 2150,
+  "checkedAt": "2026-11-30T10:47:41.016Z",
+  "baseline": "60574e2bacbd3b3bd85d03e15cc3578dcfde3d9d",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10629,
+  "currentNames": 10633,
+  "remainingNames": 222,
+  "added": [
+    {
+      "id": "dmr09-v02",
+      "name": "武闘将軍 カツキング"
+    },
+    {
+      "id": "dm24ex1-056",
+      "name": "ブラック・トルネード"
+    },
+    {
+      "id": "dmx12a-003",
+      "name": "偽りの悪魔神王 デス・マリッジ"
+    },
+    {
+      "id": "dm23ex2-042",
+      "name": "煌世主ノ正裁Z"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2150,
+    "baseline": "60574e2bacbd3b3bd85d03e15cc3578dcfde3d9d",
+    "originalDefinitionsUnchanged": 10629,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10633,
+    "uniqueIds": 10633,
+    "added": 4,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10629,
+    "existingImageReferenceRowsUnchanged": 13777,
+    "officialPrintsReviewed": 8,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2150": {
+      "name": "official-2150",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2150.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.846,
+      "log": "tmp/duema-target-10000/official-2150.log",
+      "passed": 0,
+      "logSha256": "2551af2faaa6bb8e9e169c87344d9e3ec3ebdbddf5e6dfa844f986807f0b746a"
+    },
+    "focused-2150-final3": {
+      "name": "focused-2150-final3",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2150-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.425,
+      "log": "tmp/duema-target-10000/focused-2150-final3.log",
+      "passed": 21,
+      "logSha256": "0ca091d3cc875095cd6177843c81903a237d110778fe2ef378a8eca2444b5b5e"
+    },
+    "related-2150": {
+      "name": "related-2150",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1470-effects.test.mjs",
+        "tests/standard1491-effects.test.mjs",
+        "tests/standard1709-effects.test.mjs",
+        "tests/standard1348-effects.test.mjs",
+        "tests/standard1366-effects.test.mjs",
+        "tests/standard2147-effects.test.mjs",
+        "tests/standard1951-effects.test.mjs",
+        "tests/card-printings.test.mjs",
+        "tests/card-art.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.56,
+      "log": "tmp/duema-target-10000/related-2150.log",
+      "passed": 255,
+      "logSha256": "61cbdf8dd5e9cc03299c1fe78760f493519897e83808beaf48510d693d3f53a2"
+    },
+    "check-2150": {
+      "name": "check-2150",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.749,
+      "log": "tmp/duema-target-10000/check-2150.log",
+      "passed": 0,
+      "logSha256": "f5e29e6141e2fa91213f66c35baca0edd7964db71dfd3a523b1a9528d57eb2b4"
+    },
+    "audit-2150": {
+      "name": "audit-2150",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.164,
+      "log": "tmp/duema-target-10000/audit-2150.log",
+      "passed": 0,
+      "logSha256": "83eb4a60d9ba9e2af7123762f7c1e8764e597cffb45b63742ffc95e62e847d1d"
+    },
+    "invariants-2150": {
+      "name": "invariants-2150",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2150"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.249,
+      "log": "tmp/duema-target-10000/invariants-2150.log",
+      "passed": 0,
+      "logSha256": "88218a0247857debbfb6be72d3f228b6e9098349ea02cb57c56368f035ee3ead"
+    }
+  },
+  "totalTestsPassed": 276,
+  "manifest": "tools/support-phase-2150.json",
+  "supported": 10633,
+  "pending": 1216,
+  "engineVersion": "0.602.674",
+  "held": [
+    {
+      "id": "dmrp07-003",
+      "reason": "Shield onto existing opponent shield differs from creating a new shield; target-followed shield-stack operation needed."
+    },
+    {
+      "id": "dmr11-026",
+      "reason": "Opponent-entry battle must snapshot own tapped state at trigger time, not resolution only; separate entry watcher condition needed."
+    }
+  ],
+  "nextCandidates": [
+    "dm23rp4-029",
+    "dmr09-025",
+    "dm13-035",
+    "dmx13-001"
+  ],
+  "verificationScope": "Both seats, ordinary and native keyword routes, no partial abilities; infinite power versus actual always-win, incarnation expiry, command exclusions and all twin spell mana, Sabaki needs real crest discard even Akashic3.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2150",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2150-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.702,
+      "log": "tmp/duema-target-10000/focused-2150.log"
+    },
+    {
+      "name": "focused-2150-final2",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2150-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.28,
+      "log": "tmp/duema-target-10000/focused-2150-final2.log"
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

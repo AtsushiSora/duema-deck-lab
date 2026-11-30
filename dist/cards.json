@@ -349078,18 +349078,193 @@
       },
       "supportBatch": "phase-2149",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr09-v02",
+      "name": "武闘将軍 カツキング",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11000,
+      "race": "アウトレイジMAX",
+      "text": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーをバトルゾーンに出した時、そのターン、このクリーチャーはタップされていないクリーチャーを攻撃できる。\n∞ (ルビ：インフィニティ）パワーアタッカー（攻撃中、このクリーチャーのパワーは無限大になる）\nこのクリーチャーがバトルに勝った時、シールドを１枚ブレイクする。\nドロン・ゴー：このクリーチャーが破壊された時、名前に《武闘》とあるエグザイル・クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n自分の他の、名前に《武闘》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-v02",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g1470InfiniteAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SelfGrant754",
+          "g770LiveCreature": true,
+          "grant": {
+            "attackUntapped": true
+          }
+        }
+      ],
+      "g189BattleWin": [
+        {
+          "op": "Break497",
+          "n": 1
+        }
+      ],
+      "g1490Exile": true,
+      "g1490ExileLimit": "武闘",
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g1490Exile": true,
+            "g220NameAny": [
+              "武闘"
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2150",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex1-056",
+      "name": "ブラック・トルネード",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "スプラッシュ・クイーン",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\n革命チェンジ：スプラッシュ・クイーン（自分のスプラッシュ・クイーンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nこのクリーチャーが出た時、相手のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex1-056",
+      "limit": 4,
+      "gStrike": true,
+      "rev": {
+        "race": "スプラッシュ・クイーン"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "g190Freeze": "self"
+        }
+      ],
+      "supportBatch": "phase-2150",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx12a-003",
+      "name": "偽りの悪魔神王 デス・マリッジ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 15000,
+      "race": "エンジェル・コマンド/デーモン・コマンド/アンノウン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化-自分のデーモン・コマンドまたはエンジェル・コマンド１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにあるデーモン・コマンドとエンジェル・コマンド以外のクリーチャーをすべて破壊する。その後、各プレイヤーはマナゾーンにある呪文をすべて、持ち主の手札に戻す。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\n相手は呪文を唱えることができない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx12a-003",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "デーモン・コマンド"
+          },
+          {
+            "race": "エンジェル・コマンド"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g473OpponentSpellLock": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "g1660CreatureOnly": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2150ExceptRaces": [
+              "デーモン・コマンド",
+              "エンジェル・コマンド"
+            ]
+          }
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "anyOwner": true,
+          "to": "hand",
+          "toOwnerHand": true,
+          "n": "all",
+          "filter": {
+            "spell": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2150",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-042",
+      "name": "煌世主ノ正裁Z",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "裁きの紋章Z",
+      "text": "サバキZ（裁きの紋章が自分のシールドゾーンから手札に加えられた時、そのカードを捨ててもよい。そうしたら、この呪文をコストを支払わずに唱える）\nコスト７以下のメタリカを１枚、自分の手札から出す。\nこの呪文を自分の手札から唱えた後、墓地に置くかわりに自分のシールド１つの上に表向きにして置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-042",
+      "limit": 4,
+      "g1027Crest": true,
+      "g1348Sabaki": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "deploy": true,
+          "n": 1,
+          "filter": {
+            "race": "メタリカ",
+            "max": 7
+          }
+        }
+      ],
+      "supportBatch": "phase-2150",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2149,
-    "checkedAt": "2026-11-30T10:38:01.435Z",
-    "baseCount": 10626,
-    "newEffectCards": 3,
+    "phase": 2150,
+    "checkedAt": "2026-11-30T10:44:06.650Z",
+    "baseCount": 10629,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10629,
+    "totalCount": 10633,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35527/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36814/",
+      "https://dm.takaratomy.co.jp/rule/qa/43952/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -384038,6 +384213,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/41271/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2149,
+        "checkedAt": "2026-11-30T10:38:01.435Z",
+        "baseCount": 10626,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10629,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35527/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
