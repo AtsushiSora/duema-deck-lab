@@ -19,7 +19,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.692';
+export const ENGINE_VERSION='0.602.693';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1016,6 +1016,13 @@ function checkSidewaysHand(s,p){if(s.winner!==null||s.lossEvent)return;for(const
 export function shuffleLibrary(s,p,added=[],source=null){const own=s.players[p];own.deck.push(...added);if(added.length)noteZone1653(s,p,'deck',...added);if(deckLocked(s,p)){if(added.length)extra.put(s,extra.task('g11_Insert',p,source||added[0].cardId,{uids:added.map(x=>x.uid)}));return;}for(const x of own.deck)delete x.g11Sideways;own.deck=shuffled(own.deck,Math.floor(random(s)*4294967296));}
 function deckTopIndex(s,p){const own=s.players[p],protectedIds=[...(own.g39Protected||[]),...(own.g38Protected||[]),...(own.g36Protected||[]),...(own.g35Protected||[]),...(own.g34Protected||[]),...(own.g33Protected||[]),...(own.g29Protected||[]),...(own.g28Protected||[]),...(own.g27Protected||[]),...(own.g13Protected||[]),...(own.g4Protected||[]),...(own.g8Protected||[]),...(own.g14Protected||[]),...(own.g25Protected||[]),...(own.g18Protected||[]),...(own.g10Protected||[]),...(own.g17Protected||[]),...(own.g3Protected||[]),...(own.g2Protected||[]),...(own.g19Reveals||[]),...(own.g21Protected||[]),...(own.g7Reveals||[]),...(own.g12Reveals||[])];return own.deck.findIndex(x=>!protectedIds.includes(x.uid));}
 function takeDeckTop(s,p){const shown=publicDeckTop2028(s,p);if(shown)log(s,p,'reveal','ラグーン・マーメイドで山札の一番上を公開：'+card(shown).name,{cardId:shown.cardId});const i=deckTopIndex(s,p);if(i<0)return null;const x=s.players[p].deck.splice(i,1)[0];noteZone1653(s,p,'deck',x);if(deckShuffleSources1365(s).length)(s.g1365DeckOrigins??={})[x.uid]??={p,index:i,serial:x.zoneSerial,tapped:x.tapped};return x;}
+function takeDeckBottom2169(s,p){
+ const own=s.players[p],held=new Set(Object.entries(own).filter(([key,v])=>Array.isArray(v)&&/Protected$|Reveals$/.test(key)).flatMap(([,v])=>v));
+ const i=own.deck.findLastIndex(x=>!held.has(x.uid));if(i<0)return null;
+ const x=own.deck.splice(i,1)[0];noteZone1653(s,p,'deck',x);
+ if(deckShuffleSources1365(s).length)(s.g1365DeckOrigins??={})[x.uid]??={p,index:i,serial:x.zoneSerial,tapped:x.tapped};
+ return x;
+}
 function takeDrawCard(s,p){
  if(s.challenge?.seat!==p||!CHALLENGER_IDS.includes(s.challenge.heroId)||deckLocked(s,p))return takeDeckTop(s,p);
  const own=s.players[p],protectedIds=new Set(Object.entries(own).filter(([k,v])=>Array.isArray(v)&&(/Protected$|Reveals$/.test(k))).flatMap(([,v])=>v));
@@ -1109,21 +1116,21 @@ function draw(s,p,n,{unreplaceable=false,drawn,turnDraw=false,g1178Resolved=fals
   if(!unreplaceable&&!s.players[p].deck.length&&extra.deckSafe(s,p)&&s.players[p].battle.some(x=>effectiveCard(x,s).bigBang)){extra.put(s,extra.task("g10_Draws",p,s.players[p].battle.find(x=>effectiveCard(x,s).bigBang).cardId,{n:infinite?n:n-i}));break;}const last=s.players[p].deck.length===1&&!extra.deckSafe(s,p)&&!extra.seed.noLose(s,1-p,'replacementWin')&&s.players[p].battle.some(x=>effectiveCard(x,s).shako),c=takeDrawCard(s,p);if(c){clearBattleState(c,'hand');s.players[p].hand.push(c);drawn?.push(c.uid);actual++;if(!last&&c.g11FromSideways){checkSidewaysHand(s,p);if(s.winner!==null||s.lossEvent){if((infinite||n-i-1)&&s.lossEvent)extra.put(s,extra.task('draw',p,c.cardId,{n:infinite?n:n-i-1}));break;}}}if(last&&c){finish(s,p,'シャコガイル：山札の最後の1枚を引いて勝利','replacementWin');if(s.winner===null)deckCheck(s,p);}else deckCheck(s,p);checkSidewaysHand(s,p);if(c&&s.winner===null&&!s.lossEvent)markVividDraw1335(s,p,c);if(infinite&&!c)break;}
  if(turnDraw&&actual&&s.winner===null)extra.six.turnDrawn947(s,p,actual);
  extra.drawn(s,p,actual,turnDraw);log(s,p,'draw',`カードを${actual}枚引いた`);return actual+replacementDraws;}
-function mill(s,p,n,{together=false,replacement=false}={}){
+function mill(s,p,n,{together=false,replacement=false,bottom=false}={}){
  if(!replacement&&n>0&&deckShuffleSources1365(s).length){
   const destination=deckDestination1365(s,p,'grave');
   if(destination==='deckShuffle1365'){
    const held=new Set(Object.entries(s.players[p]).filter(([key,v])=>Array.isArray(v)&&/Protected$|Reveals$/.test(key)).flatMap(([,v])=>v));
-   const cards=s.players[p].deck.filter(x=>!held.has(x.uid)).slice(0,n);
+   const cards=s.players[p].deck.filter(x=>!held.has(x.uid)).slice(bottom?-n:0,bottom?undefined:n);
    if(cards.length)commitDeckMove1365(s,p,destination,cards);
    return [];
   }
-  if(destination==='graveReplacement1365')return mill(s,p,n,{together,replacement:true});
+  if(destination==='graveReplacement1365')return mill(s,p,n,{together,replacement:true,bottom});
  }
  if(together&&s.winner===null){
   const moved=[];
   for(let i=0;i<n;i++){
-   const x=takeDeckTop(s,p);
+   const x=bottom?takeDeckBottom2169(s,p):takeDeckTop(s,p);
    if(!x)break;
    clearBattleState(x);
    if(replacement&&card(x.cardId).carolReturns)skipCarolReturn.add(x);
@@ -1136,7 +1143,7 @@ function mill(s,p,n,{together=false,replacement=false}={}){
   deckCheck(s,p);
   return moved;
  }
- for(let i=0;i<n&&s.winner===null;i++){const x=takeDeckTop(s,p);if(x){clearBattleState(x);if(replacement)committedDeckMoves1365.add(x);addZone(s,s.players[p],'grave',x);committedDeckMoves1365.delete(x);}deckCheck(s,p);}
+ for(let i=0;i<n&&s.winner===null;i++){const x=bottom?takeDeckBottom2169(s,p):takeDeckTop(s,p);if(x){clearBattleState(x);if(replacement)committedDeckMoves1365.add(x);addZone(s,s.players[p],'grave',x);committedDeckMoves1365.delete(x);}deckCheck(s,p);}
 }
 
 // Only committed moves mark a card, and addZone consumes the mark synchronously.

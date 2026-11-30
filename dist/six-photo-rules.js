@@ -8415,7 +8415,7 @@ export function createSixPhotoRules(api){
   const p=t.opponent?1-t.p:t.owner??t.p,n=t.n==='∞'?s.players[p].deck.length:t.n;
   if(t.optional)choice(s,t,t.n==='∞'?'山札をすべて墓地に置く？':'山札の上'+n+'枚を墓地に置く？',[opt('置く',true,own.deck.length>n?10:-100),skip()]);
   else{
-   const moved=api.mill(s,p,n,{together:t.g1042Together});
+   const moved=api.mill(s,p,n,{together:t.g1042Together,bottom:!!t.g2169Bottom});
    if((t.g1880AbyssDiscard||t.g1893SeedDiscard)&&s.winner===null){const count=(moved||[]).filter(y=>s.players[p].grave.includes(y)&&matches(s,p,y,t.g1893SeedDiscard?{seed:true}:{race:'アビス'})).length;if(count)start(s,t,[{op:'Discard',n:count,...(t.g1893SeedDiscard?{random:true}:{})}]);}
    if(t.afterAllMoved&&s.winner===null&&moved?.length===n&&
       moved.every(y=>s.players[p].grave.includes(y)&&matches(s,p,y,t.movedFilter)))
@@ -11412,7 +11412,7 @@ export function createSixPhotoRules(api){
   if(t.costs.includes(v))start(s,t,[{...t.target,filter:v==='∞'?{}:{max:v}}]);
   break;
  case'g34_PsychicMill1734':if(v)put(s,{...t,accepted:true});break;
- case'g34_Mill':if(v){const p=t.opponent?1-t.p:t.owner??t.p;api.mill(s,p,t.n==='∞'?s.players[p].deck.length:t.n,{together:t.g1042Together});}break;
+ case'g34_Mill':if(v){const p=t.opponent?1-t.p:t.owner??t.p;api.mill(s,p,t.n==='∞'?s.players[p].deck.length:t.n,{together:t.g1042Together,bottom:!!t.g2169Bottom});}break;
  case'g34_ChooseUntap562':if(v){const y=own.battle.find(y=>y.uid===v.uid&&(y.incarnation||0)===v.incarnation);put(s,{...t,refs:[...(t.refs||[]),...(y?[v]:[])]});}else finishUntap562(s,t);break;
  case'g34_ChooseEndUntap501':if(v){
   const y=own.battle.find(y=>y.uid===v.uid&&(y.incarnation||0)===v.incarnation);
@@ -11675,7 +11675,7 @@ export function createSixPhotoRules(api){
   if(t.g2049LifeGate){
    const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;
    const limit=cost(effective(y,s));move(s,[{player:v.p,uid:y.uid,to:'mana',toOwnerMana:true,destroy:false,controller:t.p}]);
-   const follow=t.g2056ManaFollow;start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:follow?!!follow.optional:true,filter:{creature:true,...(!follow?.allowEvolution?{nonEvolution:true}:{}),...(follow?.filter||{}),belowCost:limit===Infinity?'∞':limit}}]);break;
+   const follow=t.g2056ManaFollow;start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:follow?!!follow.optional:true,filter:{creature:true,...(!follow?.allowEvolution?{nonEvolution:true}:{}),...(follow?.filter||{}),[follow?.g2169Inclusive?'max':'belowCost']:limit===Infinity?'∞':limit}}]);break;
   }
   if(t.g882DeployBelowCost){
    const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);

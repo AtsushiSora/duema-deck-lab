@@ -351835,19 +351835,181 @@
       ],
       "supportBatch": "phase-2168",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr19-s08",
+      "name": "裏革命目 ギョギョラス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 12000,
+      "race": "ジュラシック・コマンド・ドラゴン/侵略者",
+      "text": "進化-自分のコマンド１体の上に置く。\n侵略-コスト６以上の革命軍\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手の進化ではないクリーチャーを１体、持ち主のマナゾーンに置く。その後、そのクリーチャーのコスト以下の進化ではないクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr19-s08",
+      "limit": 4,
+      "evolution": {
+        "race": "コマンド"
+      },
+      "invasion": {
+        "categories": [
+          "革命軍"
+        ],
+        "min": 6,
+        "anyColor": true,
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          },
+          "g2049LifeGate": true,
+          "g2056ManaFollow": {
+            "optional": true,
+            "g2169Inclusive": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2169",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx13-010",
+      "name": "真実の名 ハデスギル・スキル",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "ドラゴン・ゾンビ/アンノウン",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札の一番下から５枚を墓地に置いてもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\nこのクリーチャーが破壊された時、《真実の名 ハデスギル・スキル》以外の、進化ではない無色クリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx13-010",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 5,
+              "g1042Together": true,
+              "g2169Bottom": true
+            }
+          ]
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "g236GraveDeploy": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "g200Colorless": true,
+            "g2027ExceptName": "真実の名 ハデスギル・スキル"
+          }
+        }
+      ],
+      "supportBatch": "phase-2169",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp22-008",
+      "name": "闘争と成長の決断",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "自分のパワー6000以上のクリーチャーがあれば、この呪文を唱えるコストを２少なくする。\n次の中から２回選ぶ。（同じものを選んでもよい）\n▶自分の山札の上から１枚目をタップしてマナゾーンに置く。\n▶自分と相手のクリーチャーを１体ずつ選び、その２体をバトルさせる。\n▶クリーチャーではないカードを１枚破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-008",
+      "limit": 4,
+      "g212CountDiscount": {
+        "zone": "battle",
+        "filter": {
+          "creature": true,
+          "minPower": 6000,
+          "g199Power": true
+        },
+        "amount": 2,
+        "max": 2
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "山札上1枚をタップしてマナ",
+              "defs": [
+                {
+                  "op": "Ramp",
+                  "n": 1,
+                  "tapped": true
+                }
+              ]
+            },
+            {
+              "label": "自分と相手のクリーチャーをバトル",
+              "defs": [
+                {
+                  "op": "Fight240"
+                }
+              ]
+            },
+            {
+              "label": "クリーチャー以外のカード1枚を破壊",
+              "defs": [
+                {
+                  "op": "PhysicalPick2033",
+                  "n": 1,
+                  "anyOwner": true,
+                  "nonCreature": true,
+                  "to": "grave"
+                }
+              ]
+            }
+          ],
+          "g1045Preselect": 2
+        }
+      ],
+      "supportBatch": "phase-2169",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2168,
-    "checkedAt": "2026-11-30T12:56:00.820Z",
-    "baseCount": 10687,
+    "phase": 2169,
+    "checkedAt": "2026-11-30T13:02:53.871Z",
+    "baseCount": 10690,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10690,
+    "totalCount": 10693,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43057/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35213/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -387090,6 +387252,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48121/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2168,
+        "checkedAt": "2026-11-30T12:56:00.820Z",
+        "baseCount": 10687,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10690,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43057/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35213/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

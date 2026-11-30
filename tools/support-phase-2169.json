@@ -1,0 +1,571 @@
+{
+  "phase": 2169,
+  "baseline": "8bd88cc3355b75d216381ef160b0114f7893b3a3",
+  "checkedAt": "2026-11-30T13:02:53.871Z",
+  "baseCount": 10690,
+  "target": 10855,
+  "description": "Gyogyolas Hadesgil Skill and Perfect Battle Growth full native abilities",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmr19-s08",
+      "name": "裏革命目 ギョギョラス",
+      "canonicalId": "dmr19-s08",
+      "printId": "dmr19-s08",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr19-s08",
+      "faces": [
+        {
+          "name": "裏革命目 ギョギョラス",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化-自分のコマンド１体の上に置く。\n侵略-コスト６以上の革命軍\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手の進化ではないクリーチャーを１体、持ち主のマナゾーンに置く。その後、そのクリーチャーのコスト以下の進化ではないクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。",
+          "race": "ジュラシック・コマンド・ドラゴン/侵略者",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "コマンド"
+        },
+        "invasion": {
+          "categories": [
+            "革命軍"
+          ],
+          "min": 6,
+          "anyColor": true,
+          "origins": [
+            "hand"
+          ]
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            },
+            "g2049LifeGate": true,
+            "g2056ManaFollow": {
+              "optional": true,
+              "g2169Inclusive": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr19-s08.jpg",
+      "imageSha256": "02d9939500f088b4e32f6f9443442e9ee5fe939c03c700ffd87ff5ac7d7ef411",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr19-s08-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "29f157828c481514c7dec681d4542953fee76563729edb7dbb892beb1ca4e158",
+        "allSearchIds": [
+          "dmr19-s08"
+        ],
+        "allExactPrints": [
+          "dmr19-s08"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:02:53.871Z",
+        "sha256": "14fb86828cbd1449fbcc93c129aad1e5d561fafa22eef824796bf86469eec70d",
+        "facesMatched": true,
+        "imageSha256": "02d9939500f088b4e32f6f9443442e9ee5fe939c03c700ffd87ff5ac7d7ef411"
+      }
+    },
+    {
+      "id": "dmx13-010",
+      "name": "真実の名 ハデスギル・スキル",
+      "canonicalId": "dmx13-010",
+      "printId": "dmx13-010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx13-010",
+      "faces": [
+        {
+          "name": "真実の名 ハデスギル・スキル",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の一番下から５枚を墓地に置いてもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\nこのクリーチャーが破壊された時、《真実の名 ハデスギル・スキル》以外の、進化ではない無色クリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。",
+          "race": "ドラゴン・ゾンビ/アンノウン",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Mill",
+                "n": 5,
+                "g1042Together": true,
+                "g2169Bottom": true
+              }
+            ]
+          }
+        ],
+        "g172Death": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "g236GraveDeploy": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true,
+              "g200Colorless": true,
+              "g2027ExceptName": "真実の名 ハデスギル・スキル"
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx13-010.jpg",
+      "imageSha256": "49962e376781d7ad13947f01e4e7df7f1315a53c4212488df8ea617c02bb1680",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx13-010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0583be30d3677222a6657ad35596ac31480ec5f56a13dfd3450254f9e885be7b",
+        "allSearchIds": [
+          "dmr07-002",
+          "dmx13-005",
+          "dmd12-007",
+          "dmx12a-s01",
+          "promoy11-061",
+          "dmx11-036",
+          "dmx13-001",
+          "dmr06-004",
+          "dmr07-003",
+          "dm22rp2-TR9",
+          "dm22rp2x-TR9",
+          "dmr08-002",
+          "dmr07-017",
+          "dmr08-017",
+          "dmx16-011",
+          "dmx20-007",
+          "dmx23-032",
+          "dmd08-002",
+          "dmbd06-013",
+          "dmx13-010",
+          "dmr07-024",
+          "dmr08-s04",
+          "dmx13-002",
+          "dmr07-s02",
+          "dmx13-003",
+          "dmr07-004",
+          "dmr06-s03",
+          "dmx13-007",
+          "dmd12-008",
+          "dmr07-001",
+          "dm23ex3-TF02",
+          "dmx14-009",
+          "dmx13-006",
+          "dmx13-004"
+        ],
+        "allExactPrints": [
+          "dmx13-010"
+        ],
+        "excluded": [
+          {
+            "id": "dmr07-002",
+            "name": "真実の名 アカデミー・マスター"
+          },
+          {
+            "id": "dmx13-005",
+            "name": "真実の名 アカデミアン"
+          },
+          {
+            "id": "dmd12-007",
+            "name": "真実の名 アカデミアン"
+          },
+          {
+            "id": "dmx12a-s01",
+            "name": "真実の名 アラシ・タイガー"
+          },
+          {
+            "id": "promoy11-061",
+            "name": "真実の名 オレコソ・フォックスター"
+          },
+          {
+            "id": "dmx11-036",
+            "name": "真実の名 オレコソ・フォックスター"
+          },
+          {
+            "id": "dmx13-001",
+            "name": "真実の名 サイバー・O・ホーリー"
+          },
+          {
+            "id": "dmr06-004",
+            "name": "真実の名 ジャイアント・マック"
+          },
+          {
+            "id": "dmr07-003",
+            "name": "真実の名 ゼッキョウ・サイキョウ"
+          },
+          {
+            "id": "dm22rp2-TR9",
+            "name": "真実の名 タイガー・レジェンド"
+          },
+          {
+            "id": "dm22rp2x-TR9",
+            "name": "真実の名 タイガー・レジェンド"
+          },
+          {
+            "id": "dmr08-002",
+            "name": "真実の名 タイガー・レジェンド"
+          },
+          {
+            "id": "dmr07-017",
+            "name": "真実の名 ナッツ・スパゲッティーノ"
+          },
+          {
+            "id": "dmr08-017",
+            "name": "真実の名 ニドギリ・ラゴン"
+          },
+          {
+            "id": "dmx16-011",
+            "name": "真実の名 バウライオン"
+          },
+          {
+            "id": "dmx20-007",
+            "name": "真実の名 バウライオン"
+          },
+          {
+            "id": "dmx23-032",
+            "name": "真実の名 バウライオン"
+          },
+          {
+            "id": "dmd08-002",
+            "name": "真実の名 バウライオン"
+          },
+          {
+            "id": "dmbd06-013",
+            "name": "真実の名 バウライオン"
+          },
+          {
+            "id": "dmr07-024",
+            "name": "真実の名 ビスマルク"
+          },
+          {
+            "id": "dmr08-s04",
+            "name": "真実の名 ビバ・ラ・レヴォリューション"
+          },
+          {
+            "id": "dmx13-002",
+            "name": "真実の名 ボルメテウス・ゼロ・ドラゴン"
+          },
+          {
+            "id": "dmr07-s02",
+            "name": "真実の名 ホワイト・オブ・ライオネル"
+          },
+          {
+            "id": "dmx13-003",
+            "name": "真実の名 メガパウンダー・マック"
+          },
+          {
+            "id": "dmr07-004",
+            "name": "真実の名 ラゴン・NEX"
+          },
+          {
+            "id": "dmr06-s03",
+            "name": "真実の名 ラララ・ライオネル"
+          },
+          {
+            "id": "dmx13-007",
+            "name": "真実の名 リアーナ・グローリー"
+          },
+          {
+            "id": "dmd12-008",
+            "name": "真実の名 リアーナ・グローリー"
+          },
+          {
+            "id": "dmr07-001",
+            "name": "真実の名 ワクワク・チャップルン"
+          },
+          {
+            "id": "dm23ex3-TF02",
+            "name": "真実の名 修羅丸"
+          },
+          {
+            "id": "dmx14-009",
+            "name": "真実の名 修羅丸"
+          },
+          {
+            "id": "dmx13-006",
+            "name": "真実の名 修羅丸"
+          },
+          {
+            "id": "dmx13-004",
+            "name": "真実の名 白金の鎧"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:02:53.871Z",
+        "sha256": "97f6fdeef7d52bd0f998187b69f65c5230d3d422e2ea7d89f09c220618133cf2",
+        "facesMatched": true,
+        "imageSha256": "49962e376781d7ad13947f01e4e7df7f1315a53c4212488df8ea617c02bb1680"
+      }
+    },
+    {
+      "id": "dmrp22-008",
+      "name": "闘争と成長の決断",
+      "canonicalId": "dmrp22-008",
+      "printId": "dmrp22-008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-008",
+      "faces": [
+        {
+          "name": "闘争と成長の決断",
+          "typeText": "呪文",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分のパワー6000以上のクリーチャーがあれば、この呪文を唱えるコストを２少なくする。\n次の中から２回選ぶ。（同じものを選んでもよい）\n▶自分の山札の上から１枚目をタップしてマナゾーンに置く。\n▶自分と相手のクリーチャーを１体ずつ選び、その２体をバトルさせる。\n▶クリーチャーではないカードを１枚破壊する。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g212CountDiscount": {
+          "zone": "battle",
+          "filter": {
+            "creature": true,
+            "minPower": 6000,
+            "g199Power": true
+          },
+          "amount": 2,
+          "max": 2
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "山札上1枚をタップしてマナ",
+                "defs": [
+                  {
+                    "op": "Ramp",
+                    "n": 1,
+                    "tapped": true
+                  }
+                ]
+              },
+              {
+                "label": "自分と相手のクリーチャーをバトル",
+                "defs": [
+                  {
+                    "op": "Fight240"
+                  }
+                ]
+              },
+              {
+                "label": "クリーチャー以外のカード1枚を破壊",
+                "defs": [
+                  {
+                    "op": "PhysicalPick2033",
+                    "n": 1,
+                    "anyOwner": true,
+                    "nonCreature": true,
+                    "to": "grave"
+                  }
+                ]
+              }
+            ],
+            "g1045Preselect": 2
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-008.jpg",
+      "imageSha256": "be2a9e4afa502a1b50d9322cafd4ff8d408d6b124f65166699433ff9e4bc365b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "85e0684bed01d813da20c2b8c95c02f1dfbe2f119a79555cccd7a2988370c63e",
+        "allSearchIds": [
+          "dmrp22-008",
+          "dmrp22-11A"
+        ],
+        "allExactPrints": [
+          "dmrp22-008",
+          "dmrp22-11A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:02:53.871Z",
+        "sha256": "2633fa520309378af4ff55f957f3bd5400ced1bda98d547559b39def3ddaf948",
+        "facesMatched": true,
+        "imageSha256": "be2a9e4afa502a1b50d9322cafd4ff8d408d6b124f65166699433ff9e4bc365b"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmrp22-11A",
+      "name": "闘争と成長の決断",
+      "canonicalId": "dmrp22-008",
+      "printId": "dmrp22-11A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-11A",
+      "faces": [
+        {
+          "name": "闘争と成長の決断",
+          "typeText": "呪文",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分のパワー6000以上のクリーチャーがあれば、この呪文を唱えるコストを２少なくする。\n次の中から２回選ぶ。（同じものを選んでもよい）\n▶自分の山札の上から１枚目をタップしてマナゾーンに置く。\n▶自分と相手のクリーチャーを１体ずつ選び、その２体をバトルさせる。\n▶クリーチャーではないカードを１枚破壊する。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g212CountDiscount": {
+          "zone": "battle",
+          "filter": {
+            "creature": true,
+            "minPower": 6000,
+            "g199Power": true
+          },
+          "amount": 2,
+          "max": 2
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "山札上1枚をタップしてマナ",
+                "defs": [
+                  {
+                    "op": "Ramp",
+                    "n": 1,
+                    "tapped": true
+                  }
+                ]
+              },
+              {
+                "label": "自分と相手のクリーチャーをバトル",
+                "defs": [
+                  {
+                    "op": "Fight240"
+                  }
+                ]
+              },
+              {
+                "label": "クリーチャー以外のカード1枚を破壊",
+                "defs": [
+                  {
+                    "op": "PhysicalPick2033",
+                    "n": 1,
+                    "anyOwner": true,
+                    "nonCreature": true,
+                    "to": "grave"
+                  }
+                ]
+              }
+            ],
+            "g1045Preselect": 2
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-11A.jpg",
+      "imageSha256": "9f817d10606d9620b87445e1ea518aff95f876f234ef8746149f5b6df576a796",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-11A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "85e0684bed01d813da20c2b8c95c02f1dfbe2f119a79555cccd7a2988370c63e",
+        "allSearchIds": [
+          "dmrp22-008",
+          "dmrp22-11A"
+        ],
+        "allExactPrints": [
+          "dmrp22-008",
+          "dmrp22-11A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:02:53.871Z",
+        "sha256": "3fa2213ec264fe142019e1257a2b81077674e15ceeef9d5d24372aa0d3aee374",
+        "facesMatched": true,
+        "imageSha256": "9f817d10606d9620b87445e1ea518aff95f876f234ef8746149f5b6df576a796"
+      }
+    }
+  ],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dmex16-011",
+      "reason": "Researched actual full text/images; exact card leaves during opposing turn must also trigger when this is an evolution base, while ordinary creature-leave hook does not cover that. Need full physical-card leave coverage before registering; not counted."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex14-007",
+      "dm22ex2-009",
+      "dmex07-s02",
+      "dmr09-033"
+    ],
+    "rulingScope": "Full native command evolution and min6 Revolution invasion with <=cost mana swap (not strict below); optional bottom5 mill using same official deck replacement machinery; death non-evolution colorless except same name; current power6000 discount exactly2, choose2 repeats, tapped ramp, both-player fight and all physical noncreature cards including seals/under cards.",
+    "resolvedAttempts": "Fixed fixture undefined QX id to actual dmrp07-m01 and N printedpower2000 threshold boosts4000/3999. Corrected specs BEFORE focused verification to actual preselect2 Choose and native Fight240 (one each player), not unimplemented flags. Normal/top mill unchanged; new bottom path tested with both native library-shuffle replacement sources."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T13:02:53.871Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr19-s08": 4,
+      "dmx13-010": 4,
+      "dmrp22-008": 4,
+      "dmrp22-11A": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
