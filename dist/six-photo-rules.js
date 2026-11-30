@@ -2823,7 +2823,7 @@ export function createSixPhotoRules(api){
   if(selected.length>=max||!rows.length){finishReveal462(s,t,shown);return;}
   const seen=new Set(shown.flatMap(x=>faces(card(x)).flatMap(colors))),ready=t.needColors?.every(c=>seen.has(c));
   const score=x=>{if(t.g1111CostDraw){const viable=faces(card(x)).map(cost).filter(n=>n<own.deck.length);return viable.length?Math.max(...viable):-1000;}if(t.drawEach||t.rampEach)return shown.length+1>=own.deck.length?-1000:10;if(t.powerEach)return creatures(s,t.p).filter(y=>!y.sealed).length?8:0;if(t.needColors){const added=new Set(faces(card(x)).flatMap(colors));return t.needColors.filter(c=>!seen.has(c)&&added.has(c)).length*20-2;}if(t.defs?.some(d=>d.op==='Draw'||d.op==='Ramp'))return own.deck.length>1?10:-1000;return 5;};
-  const allowDecline=!t.g1111CostDraw||t.optional;
+  const allowDecline=!t.g2203Fate&&(!t.g1111CostDraw||t.optional);
   choice(s,{...t,selected},'効果のために見せる手札を選ぶ（'+selected.length+'枚選択済み）',[...rows.map(x=>opt(card(x).name,x.uid,score(x),x.cardId)),...(allowDecline?[opt(selected.length?'この枚数で確定':'見せずに進む',null,ready?25:0)]:[])]);
  }
  function finishReveal462(s,t,shown){if(!shown.length){if(t.elseDefs)start(s,t,t.elseDefs);return;}for(const x of shown)api.log(s,t.p,'reveal',card(t.source).name+'で手札公開：'+card(x).name,{cardId:x.cardId,source:t.source});
@@ -2835,7 +2835,13 @@ export function createSixPhotoRules(api){
     options.map(([n,face])=>opt(face.name+'（コスト'+n+'）',n,n==='∞'||n>=deckSize?-1000:n,x.cardId)));
    return;
   }
-  const seen=new Set(shown.flatMap(x=>faces(card(x)).flatMap(colors)));if(t.needColors&&!t.needColors.every(c=>seen.has(c)))return;
+  const seen=new Set(shown.flatMap(x=>faces(card(x)).flatMap(colors)));
+  if(t.g2203Fate){start(s,t,[
+   ...(seen.has('自然')?[{op:'LookDeploy530',g201Search:true,limit:1,filter:{creature:true,color:'自然',max:3},rest:'shuffle'}]:[]),
+   ...(seen.has('火')?[{op:'Target',owner:'self',g301Grant:true,grant:{speedAttacker:true},spell:true,filter:{creature:true}}]:[]),
+   ...(seen.has('光')?[{op:'Schedule537',when:'turnEnd',defs:[{op:'Target',owner:'self',untap:true,spell:true,filter:{creature:true}}]}]:[])
+  ]);return;}
+  if(t.needColors&&!t.needColors.every(c=>seen.has(c)))return;
   if(t.g853EachDraw){
    const draw=p=>task('g34_DrawUpTo',p,t.source,{n:shown.length,controller:t.p,g853EachDraw:true});
    put(s,draw(t.p),draw(1-t.p));
@@ -9188,6 +9194,10 @@ export function createSixPhotoRules(api){
   if(n-t.selected.length===rows.length){api.breakShields(s,t.p,[...t.selected,...rows.map(api.shieldGroup)]);break;}
   choice(s,t,'自分でブレイクされるシールドを選ぶ（'+t.selected.length+'/'+n+'）',rows.map((x,i)=>opt('自分のシールド '+(own.shields.indexOf(x)+1),api.shieldGroup(x),0)));break;
  }
+ case'g34_CherPeek2203':{
+  const root=api.findShield(own,t.group),rows=root?api.shieldCards(root).filter(x=>!x.g37ShieldHeld):[];
+  if(rows.length){api.log(s,t.p,'look',card(t.source).name+'でシールド・プラスした束を確認（内容は非公開）',{cardId:t.source});choice(s,{...t,g585Peek:rows.map(x=>({id:x.cardId,label:'シールド・プラスした束'}))},'この束から山札の上に置くカードを1枚選ぶ',rows.map(x=>opt(card(x).name,x.uid,5,x.cardId)));}break;
+ }
  case'g34_AlPlus1659':{
   const watcher=creatures(s,t.p).find(x=>!x.sealed&&!x.faceDown&&effective(x,s).g1659PlusPeek);
   if(watcher&&api.findShield(own,t.group))choice(s,{...t,source:watcher.cardId},'シールド・プラスしたシールドを確認しますか？',[opt('確認する',true,1),skip()]);break;
@@ -11337,6 +11347,7 @@ export function createSixPhotoRules(api){
  case'g34_PokerPick1659':if(v)put(s,{...t,picked:[...t.picked,v]});else put(s,{...t,op:'g34_PokerOrder1659',ordered:[]});break;
  case'g34_PokerOrder1659':put(s,{...t,ordered:[...t.ordered,v]});break;
  case'g34_DefenderBreak1659':put(s,{...t,selected:[...t.selected,v]});break;
+ case'g34_CherPeek2203':{const root=api.findShield(own,t.group);if(root&&api.shieldCards(root).some(x=>x.uid===v&&!x.g37ShieldHeld))api.moveShield(s,t.p,v,'deckTop',{cardOnly:true});break;}
  case'g34_AlPlus1659':if(v){const root=api.findShield(own,t.group);if(root)showPeek585(s,t,[{x:root,p:t.p,seen:api.shieldCards(root),label:'シールド・プラスした自分のシールド'}]);}break;
  case'g34_PowerPuzzle1871':{
   const x=own.battle.find(x=>x.uid===v&&!x.sealed&&api.isCreature(s,x));

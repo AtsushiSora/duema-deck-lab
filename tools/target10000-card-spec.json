@@ -112060,5 +112060,260 @@
         }
       ]
     }
+  },
+  "dmr06-030": {
+    "phase": 2203,
+    "faces": [
+      {
+        "name": "炎龍秘伝カイザー・フレイム",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "アタック・チャンス-レッド・コマンド・ドラゴン(自分のレッド・コマンド・ドラゴンが攻撃する時、この呪文をコストを支払わずに唱えてもよい)\n相手の「ブロッカー」を持つクリーチャーをすべて破壊する。\nバトルゾーンに自分の(ビクトリー)を持つレッド・コマンド・ドラゴンがあれば、この呪文を唱えた後、墓地に置くかわりに山札の一番上に置いてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g417Chance": {
+        "creature": true,
+        "race": "レッド・コマンド・ドラゴン"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "filter": {
+            "creature": true,
+            "blocker": true
+          }
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "creature": true,
+            "race": "レッド・コマンド・ドラゴン",
+            "g1686Victory": true
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "SpellFinish416",
+                  "to": "deckTop"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25-029": {
+    "phase": 2203,
+    "faces": [
+      {
+        "name": "運命の選択",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の手札を１枚見せる。\nそれが自然のカードであれば、自分の山札を見る。その中からコスト３以下の自然のクリーチャーを１体、バトルゾーンに出してもよい。その後、山札をシャッフルする。\nそれが火のカードであれば、このターン、バトルゾーンにある自分のクリーチャー１体は「スピードアタッカー」を得る。\nそれが光のカードであれば、このターンの終わりに、バトルゾーンにある自分のクリーチャーを１体アンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandReveal462",
+          "max": 1,
+          "g2203Fate": true
+        }
+      ]
+    }
+  },
+  "promoy25-118": {
+    "phase": 2203,
+    "faces": [
+      {
+        "name": "運命の選択",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の手札を１枚表向きにする。そのカードの文明に合う次の能力をすべて使う。\n▶自然：自分の山札を見る。その中から自然のコスト３以下のクリーチャーを１体出してもよい。その後、山札をシャッフルする。\n▶火：このターン、自分のクリーチャー１体に「スピードアタッカー」を与える。\n▶光：このターンの終わりに、自分のクリーチャーを１体アンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandReveal462",
+          "max": 1,
+          "g2203Fate": true
+        }
+      ]
+    }
+  },
+  "dm26ex4-CHO045": {
+    "phase": 2203,
+    "faces": [
+      {
+        "name": "運命の選択",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の手札を１枚表向きにする。そのカードの文明に合う次の能力をすべて使う。\n▶自然：自分の山札を見る。その中から自然のコスト３以下のクリーチャーを１体出してもよい。その後、山札をシャッフルする。\n▶火：このターン、自分のクリーチャー１体に「スピードアタッカー」を与える。\n▶光：このターンの終わりに、自分のクリーチャーを１体アンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandReveal462",
+          "max": 1,
+          "g2203Fate": true
+        }
+      ]
+    }
+  },
+  "dm25-029CC": {
+    "phase": 2203,
+    "faces": [
+      {
+        "name": "運命の選択",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の手札を１枚見せる。\nそれが自然のカードであれば、自分の山札を見る。その中からコスト３以下の自然のクリーチャーを１体、バトルゾーンに出してもよい。その後、山札をシャッフルする。\nそれが火のカードであれば、このターン、バトルゾーンにある自分のクリーチャー１体は「スピードアタッカー」を得る。\nそれが光のカードであれば、このターンの終わりに、バトルゾーンにある自分のクリーチャーを１体アンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandReveal462",
+          "max": 1,
+          "g2203Fate": true
+        }
+      ]
+    }
+  },
+  "dmex08-280": {
+    "phase": 2203,
+    "faces": [
+      {
+        "name": "運命の選択",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の手札を１枚表向きにする。\nそれが自然のカードなら、自分の山札を見る。その中から自然のコスト３以下のクリーチャーを１体、バトルゾーンに出してもよい。その後、山札をシャッフルする。\nそれが火のカードなら、このターン、自分のクリーチャー１体に「スピードアタッカー」を与える。\nそれが光のカードなら、このターンの終わりに、自分のクリーチャーを１体アンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandReveal462",
+          "max": 1,
+          "g2203Fate": true
+        }
+      ]
+    }
+  },
+  "dm30-010": {
+    "phase": 2203,
+    "faces": [
+      {
+        "name": "チェレンコ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "シールド・プラス-このクリーチャーをバトルゾーンに出した時、自分の山札の上から１枚目を裏向きのまま、自分のシールドいずれかの下に置いてもよい。(こうして重ねたカードの束を１枚のシールドとみなす)\nこのクリーチャーの「シールド・プラス」能力を使った時、その重ねたシールドの束を見てその中から１枚選び、自分の山札の一番上に置く。",
+        "race": "サイバーロード",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldPlus414",
+          "g2203Peek": true
+        }
+      ]
+    }
+  },
+  "dmx10-023": {
+    "phase": 2203,
+    "faces": [
+      {
+        "name": "チェレンコ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "シールド・プラス-このクリーチャーをバトルゾーンに出した時、自分の山札の上から１枚目を裏向きのまま、自分のシールドいずれかの下に置いてもよい。(こうして重ねたカードの束を１枚のシールドとみなす)\nこのクリーチャーの「シールド・プラス」能力を使った時、その重ねたシールドの束を見てその中から１枚選び、自分の山札の一番上に置く。",
+        "race": "サイバーロード",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldPlus414",
+          "g2203Peek": true
+        }
+      ]
+    }
   }
 }

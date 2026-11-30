@@ -1,0 +1,218 @@
+{
+  "phase": 2203,
+  "checkedAt": "2026-11-30T17:55:15.516Z",
+  "baseline": "4bba97ce02f04989feab8649b940fcd721e95a82",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10813,
+  "currentNames": 10816,
+  "remainingNames": 39,
+  "added": [
+    {
+      "id": "dmr06-030",
+      "name": "炎龍秘伝カイザー・フレイム"
+    },
+    {
+      "id": "dm25-029",
+      "name": "運命の選択"
+    },
+    {
+      "id": "dm30-010",
+      "name": "チェレンコ"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2203,
+    "baseline": "4bba97ce02f04989feab8649b940fcd721e95a82",
+    "originalDefinitionsUnchanged": 10813,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10816,
+    "uniqueIds": 10816,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10813,
+    "existingImageReferenceRowsUnchanged": 14163,
+    "officialPrintsReviewed": 8,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2203": {
+      "name": "official-2203",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2203.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.044,
+      "log": "tmp/duema-target-10000/official-2203.log",
+      "passed": 0,
+      "logSha256": "2551af2faaa6bb8e9e169c87344d9e3ec3ebdbddf5e6dfa844f986807f0b746a"
+    },
+    "focused-2203-all": {
+      "name": "focused-2203-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2203-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.999,
+      "log": "tmp/duema-target-10000/focused-2203-all.log",
+      "passed": 35,
+      "logSha256": "c3b83a2d2cd1e37b677fd7b8f48fb5895e7f9747d9c394fe0313dfb7c0edb280"
+    },
+    "related-2203": {
+      "name": "related-2203",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(Shield Plus preserves|Shield Plus is impossible|an already queued Shield Plus|deck locks stop|Knowledge Siege requires|Knowledge Siege lets|own finish replacements|Lucky Darts preserves|a winning judge from a stacked)",
+        "tests/standard414-effects.test.mjs",
+        "tests/standard1111-effects.test.mjs",
+        "tests/standard416-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.66,
+      "log": "tmp/duema-target-10000/related-2203.log",
+      "passed": 9,
+      "logSha256": "e176e595c56cb41abcd458250b83f4314739e769b0c884d870f8c1483277d75f"
+    },
+    "check-2203": {
+      "name": "check-2203",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.518,
+      "log": "tmp/duema-target-10000/check-2203.log",
+      "passed": 0,
+      "logSha256": "e81c9db706272be855a645c58ee0ae18b136d48e5f998e221270dcbcbb25d67b"
+    },
+    "audit-2203": {
+      "name": "audit-2203",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.835,
+      "log": "tmp/duema-target-10000/audit-2203.log",
+      "passed": 0,
+      "logSha256": "11c16bbf160614cac87205a50e2a3f5c2c85538c4d0ae0bcb2e77b479fd4051c"
+    },
+    "invariants-2203": {
+      "name": "invariants-2203",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2203"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.34,
+      "log": "tmp/duema-target-10000/invariants-2203.log",
+      "passed": 0,
+      "logSha256": "ec1d6aedb2e6c0d61a70dd15bf06b146d1e8e6c432e6a82aff239c83e09737f8"
+    }
+  },
+  "totalTestsPassed": 44,
+  "manifest": "tools/support-phase-2203.json",
+  "supported": 10816,
+  "pending": 1033,
+  "engineVersion": "0.602.727",
+  "held": [
+    {
+      "id": "dm26-029",
+      "reason": "Official QA35587 confirmed. Optional exact2 opposing mana payment and Overdrive discard count need atomic movement/replacement counter; hold until full native transaction verified."
+    },
+    {
+      "id": "dm38-045",
+      "reason": "Official QA36174 confirmed. Need exact TWO grave cards return replacement for all named-Z own creature destructions with underflow/cancel/prohibitions; not partial generic stay."
+    }
+  ],
+  "nextCandidates": [
+    "dmr05-066",
+    "dm25-006",
+    "dm25-019"
+  ],
+  "verificationScope": "KaiserFlame paid7 AttackChance RedCommandDragon, all current enemy blockers destroyed, optional own active Victory RedCommandDragon conditional self spell finish deckTOP, otherwiseGrave. Fate paid4 mandatory single hand reveal (no discard), all colors branch independently N→F→L, native N<=3 deck optional creature put+shuffle, F SA target this turn, L mandatory target UNTAP selected only at turn end, literalQA35557 actualZolbarad dualcolor, empty hand none. Chernko paid2 optional own ShieldPlus to exact group then mandatory private inspect and ONE physical group card deckTOP, no ST, no unrelated shields, preserves other parts/root IDs, source leave doesnot cancel own ability, held/prohibition/deckout/AES privacy.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2203-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2203-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.718,
+      "log": "tmp/duema-target-10000/focused-2203-all-previous-1796061152121031000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2203-all.log",
+      "reason": "Corrected fixture civilization fallback and legal ordinary RCD source; corrected AES stale reference in Light untap assertion. Added native deckTop destination for physical shield moves and spell finish, preserving owner and normal addZone replacements, including held LuckyDarts shield execution; final35 pass."
+    },
+    {
+      "name": "focused-2203-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2203-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.157,
+      "log": "tmp/duema-target-10000/focused-2203-all-previous-1796061191006275000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2203-all.log",
+      "reason": "Corrected fixture civilization fallback and legal ordinary RCD source; corrected AES stale reference in Light untap assertion. Added native deckTop destination for physical shield moves and spell finish, preserving owner and normal addZone replacements, including held LuckyDarts shield execution; final35 pass."
+    },
+    {
+      "name": "focused-2203-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2203-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.232,
+      "log": "tmp/duema-target-10000/focused-2203-all-previous-1796061250990433000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2203-all.log",
+      "reason": "Corrected fixture civilization fallback and legal ordinary RCD source; corrected AES stale reference in Light untap assertion. Added native deckTop destination for physical shield moves and spell finish, preserving owner and normal addZone replacements, including held LuckyDarts shield execution; final35 pass."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}
