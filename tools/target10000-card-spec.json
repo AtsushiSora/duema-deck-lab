@@ -110535,5 +110535,167 @@
         }
       ]
     }
+  },
+  "dmr07-004": {
+    "phase": 2198,
+    "faces": [
+      {
+        "name": "真実の名 ラゴン・NEX",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札を見る。その中から《アチョッピ・チョーナン》、《ステッピ・ジナン》、《フエッピ・サンナン》のいずれかを１体選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。\nハンティング(バトル中、このクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "アーマード・ドラゴン/アンノウン/ハンター",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g166Hunting": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "g201Search": true,
+          "filter": {
+            "creature": true,
+            "any": [
+              {
+                "name": "アチョッピ・チョーナン"
+              },
+              {
+                "name": "ステッピ・ジナン"
+              },
+              {
+                "name": "フエッピ・サンナン"
+              }
+            ]
+          },
+          "limit": 1,
+          "rest": "shuffle"
+        }
+      ]
+    }
+  },
+  "dmsp02-009": {
+    "phase": 2198,
+    "faces": [
+      {
+        "name": "武闘将軍 カツキング GS",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nスピードアタッカー\n∞パワーアタッカー（攻撃中、このクリーチャーのパワーは無限大になる）\nW・ブレイカー\nこのクリーチャーは、アンタップしているクリーチャーを攻撃できる。\nこのクリーチャーがバトルに勝った時、シールドを１つブレイクする。",
+        "race": "アウトレイジMAX",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "g1470InfiniteAttacker": true,
+      "attackUntapped": true,
+      "breaker": 2,
+      "g189BattleWin": [
+        {
+          "op": "Break497",
+          "n": 1
+        }
+      ],
+      "gStrike": true
+    }
+  },
+  "dmex14-044": {
+    "phase": 2198,
+    "faces": [
+      {
+        "name": "虹・望・一・体",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」を与える。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）\nレインボーナス：バトルゾーンに自分の多色クリーチャーがあれば、次の自分のターンのはじめまで、選んだクリーチャーはすべてのバトルに勝つ。",
+        "race": "チーム銀河",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "g301Grant": true,
+          "g521UntilStart": true,
+          "spell": true,
+          "grant": {
+            "blocker": true
+          },
+          "g2198RainbowWin": true
+        }
+      ]
+    }
+  },
+  "dmrp10-060": {
+    "phase": 2198,
+    "faces": [
+      {
+        "name": "難攻の超人",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nこのクリーチャーがバトルゾーンに出た時、自分の他のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このターン、このクリーチャーのパワーを+3000する。\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選んでもよい。このクリーチャーとその選んだクリーチャーをバトルさせる。",
+        "race": "ジャイアント",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "owner": "self",
+          "origin": "battle",
+          "n": "all",
+          "optional": true,
+          "g179Other": true,
+          "filter": {
+            "creature": true,
+            "untapped": true
+          },
+          "g193Tap": true,
+          "g193Select": true,
+          "g2198TapPower": 3000
+        },
+        {
+          "op": "Fight240",
+          "self": true,
+          "optional": true
+        }
+      ]
+    }
   }
 }

@@ -356177,15 +356177,165 @@
       ],
       "supportBatch": "phase-2197",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr07-004",
+      "name": "真実の名 ラゴン・NEX",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "アーマード・ドラゴン/アンノウン/ハンター",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札を見る。その中から《アチョッピ・チョーナン》、《ステッピ・ジナン》、《フエッピ・サンナン》のいずれかを１体選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。\nハンティング(バトル中、このクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-004",
+      "limit": 4,
+      "breaker": 2,
+      "g166Hunting": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "g201Search": true,
+          "filter": {
+            "creature": true,
+            "any": [
+              {
+                "name": "アチョッピ・チョーナン"
+              },
+              {
+                "name": "ステッピ・ジナン"
+              },
+              {
+                "name": "フエッピ・サンナン"
+              }
+            ]
+          },
+          "limit": 1,
+          "rest": "shuffle"
+        }
+      ],
+      "supportBatch": "phase-2198",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmsp02-009",
+      "name": "武闘将軍 カツキング GS",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11000,
+      "race": "アウトレイジMAX",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nスピードアタッカー\n∞パワーアタッカー（攻撃中、このクリーチャーのパワーは無限大になる）\nW・ブレイカー\nこのクリーチャーは、アンタップしているクリーチャーを攻撃できる。\nこのクリーチャーがバトルに勝った時、シールドを１つブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsp02-009",
+      "limit": 4,
+      "speedAttacker": true,
+      "g1470InfiniteAttacker": true,
+      "attackUntapped": true,
+      "breaker": 2,
+      "g189BattleWin": [
+        {
+          "op": "Break497",
+          "n": 1
+        }
+      ],
+      "gStrike": true,
+      "supportBatch": "phase-2198",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex14-044",
+      "name": "虹・望・一・体",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 2,
+      "power": 0,
+      "race": "チーム銀河",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」を与える。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）\nレインボーナス：バトルゾーンに自分の多色クリーチャーがあれば、次の自分のターンのはじめまで、選んだクリーチャーはすべてのバトルに勝つ。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-044",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "g301Grant": true,
+          "g521UntilStart": true,
+          "spell": true,
+          "grant": {
+            "blocker": true
+          },
+          "g2198RainbowWin": true
+        }
+      ],
+      "supportBatch": "phase-2198",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp10-060",
+      "name": "難攻の超人",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 3000,
+      "race": "ジャイアント",
+      "text": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nこのクリーチャーがバトルゾーンに出た時、自分の他のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このターン、このクリーチャーのパワーを+3000する。\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選んでもよい。このクリーチャーとその選んだクリーチャーをバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp10-060",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "owner": "self",
+          "origin": "battle",
+          "n": "all",
+          "optional": true,
+          "g179Other": true,
+          "filter": {
+            "creature": true,
+            "untapped": true
+          },
+          "g193Tap": true,
+          "g193Select": true,
+          "g2198TapPower": 3000
+        },
+        {
+          "op": "Fight240",
+          "self": true,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2198",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2197,
-    "checkedAt": "2026-11-30T17:19:40.618Z",
-    "baseCount": 10788,
-    "newEffectCards": 5,
+    "phase": 2198,
+    "checkedAt": "2026-11-30T17:23:52.549Z",
+    "baseCount": 10793,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10793,
+    "totalCount": 10797,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -391895,6 +392045,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/41152/",
           "https://dm.takaratomy.co.jp/rule/qa/39547/",
           "https://dm.takaratomy.co.jp/rule/qa/41152/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2197,
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "baseCount": 10788,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10793,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
