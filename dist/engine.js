@@ -19,7 +19,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.709';
+export const ENGINE_VERSION='0.602.710';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -53,7 +53,7 @@ export function card(id){
 function printedCard1363(id){
  if(typeof id!=='string'&&id?.g50KingFace){const c=printedCard1363(id.g50KingDefinition||id.cardId);return {...c.g50KingFace,id:id.cardId,limit:c.limit};}
  if(typeof id!=='string'&&id?.sealOf)return SEAL_CARD;
- if(typeof id!=='string'&&id?.faceDown)return FACE_DOWN;
+ if(typeof id!=='string'&&id?.faceDown)return id.g2186ManaColors?{...FACE_DOWN,g2186ManaColors:id.g2186ManaColors}:FACE_DOWN;
  if(typeof id!=='string'&&id?.sealed){const c=printedCard1363(id.cardId);return {id:c.id,name:c.name,type:'ignored',cost:Infinity,power:0,civ:'',civilizations:[],race:'',limit:c.limit};}
  if(typeof id!=='string'&&id?.g1357Copies?.length)return id.g1357Copies.at(-1).definition;
  if(typeof id!=='string'&&id?.godLinks?.length){
@@ -77,7 +77,7 @@ function printedCard1363(id){
    civilizations:base.g1355LinkedFace.civilizations,civ:base.g1355LinkedFace.civ,...(base.g1367Duelmate?{g1367Duelmate:true}:{psychic:true}),manaValue:0
   };
   const definition=id.g1085Awakened&&base.g1085Back?{...base,...base.g1085Back,g1085AwakenOnWin:false}:base.g393JWDFaces?wdDefinition393(id,base):base;
-  return id.g393JCopies?.length?copiedDefinition393(id,definition,printedCard1363):definition;
+  const result=id.g393JCopies?.length?copiedDefinition393(id,definition,printedCard1363):definition;return id.g2186ManaColors?{...result,g2186ManaColors:id.g2186ManaColors}:result;
  }if(!key?.startsWith('ability-copy:')||key.length>4096)return base;
  const parts=key.split(':');if(parts.length!==3)return undefined;
  try{const source=printedCard1363(decodeURIComponent(parts[1])),reference=printedCard1363(decodeURIComponent(parts[2]));if(!source||!reference)return undefined;return {...source,...Object.fromEntries(['name','cost','printedCost','civ','civilizations','power','race','type'].map(k=>[k,reference[k]])),id:key,copyOf:source.id,referenceId:reference.id};}catch{return undefined;}
@@ -1626,7 +1626,7 @@ function moveBattleCardSweep(s,targets,controller,after={}){
 }
 function moveFaceUpGrave1805(s,p,refs){
  const manaGraves1805=canMoveZone(s,p,'mana')?refs.filter(r=>r.origin==='mana').flatMap(r=>{
-  const x=s.players[p].mana.find(x=>x.uid===r.uid&&!x.faceDown&&(x.zoneSerial||0)===r.serial);
+  const x=s.players[p].mana.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);
   return x?[{player:p,uid:x.uid,serial:r.serial,owner:x.cardOwner??p}]:[];
  }):[];
  const battle=refs.filter(r=>r.origin==='battle').map(r=>({player:p,uid:r.uid}));
@@ -3835,11 +3835,14 @@ function crystalManaColors1822(s,p,joe=joeOrder1363(s)){
  return own.battle.some(x=>!x.sealed&&!x.faceDown&&card(x).g1822CrystalManaColors!==undefined&&
   count>=card(x).g1822CrystalManaColors&&colorEffectAfter1363(joe,x)&&!abilitiesIgnored(s,x));
 }
+function snapshotManaColors2186(s,p,c,joe=joeOrder1363(s)){
+ const r=c.g2186ManaColors;return !!r&&r.turn===s.turn&&colorEffectAfter1363(joe,r)&&s.players[p].mana.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);
+}
 export function manaColors(c,s=null,p=null,forPower=false){
  if(!s||p===null||c===SEAL_CARD)return manaCivilizations(c);
- if(c===FACE_DOWN||c.id===FACE_DOWN.id)return crystalManaColors1822(s,p)||allManaColors(s,p)?[...fullManaColors]:[];
+ if(c===FACE_DOWN||c.id===FACE_DOWN.id)return snapshotManaColors2186(s,p,c)||crystalManaColors1822(s,p)||allManaColors(s,p)?[...fullManaColors]:[];
  const joe=joeOrder1363(s);
- if(allManaColors(s,p,joe)||c.spellFace&&twinManaColors(s,p,joe)||raceManaColors(s,p,c,joe))return [...fullManaColors];
+ if(snapshotManaColors2186(s,p,c,joe)||allManaColors(s,p,joe)||c.spellFace&&twinManaColors(s,p,joe)||raceManaColors(s,p,c,joe))return [...fullManaColors];
  return joe===null?natureManaColors1261(s,p,c):[];
 }
 export function paymentPool(s,p,exclude=[],c=null){
@@ -3864,7 +3867,7 @@ export function paymentPool(s,p,exclude=[],c=null){
   const double=origin&&value===1&&String(c.race||'').split('/').includes('オリジン');
   const jokerPayment=!x.faceDown&&c.g1324JokerMana&&
    paymentType?.type==='creature'&&String(paymentType.race).includes('ジョーカーズ');
-  const anyColor=all||summonColors||x.faceDown&&crystalManaColors1822(s,p,joe)||twins&&c.spellFace||jokerPayment||!x.faceDown&&raceManaColors(s,p,c);
+  const anyColor=snapshotManaColors2186(s,p,c,joe)||all||summonColors||x.faceDown&&crystalManaColors1822(s,p,joe)||twins&&c.spellFace||jokerPayment||!x.faceDown&&raceManaColors(s,p,c);
   const colors=x.faceDown||anyColor?null:joe===null?natureManaColors1261(s,p,c):[];
   const changedColors=colors&&(joe!==null||colors.length>manaCivilizations(c).length);
   const base=boost?crystal:double?2:value,optional=!c.forbiddenCore&&!c.startCard&&!c.ritual&&!c.psychic&&!c.dragheart&&optionalMana.some(mode=>mode==='all'||(mode==='multicolor2062'?manaColors(c,s,p).length>1:!manaColors(c,s,p).length))&&base!==2;

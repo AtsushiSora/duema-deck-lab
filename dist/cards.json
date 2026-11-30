@@ -354054,18 +354054,144 @@
       },
       "supportBatch": "phase-2185",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr04-017",
+      "name": "極みの香！イタダキマツタケ",
+      "civ": "光/火/自然",
+      "civilizations": [
+        "光",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ワイルド・ベジーズ/エイリアン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nスペース・チャージ：多色（自分のマナゾーンに多色カードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq このターン、マナゾーンとバトルゾーンにある自分のカードを、すべての文明のカードとして扱う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-017",
+      "limit": 4,
+      "g454Space": [
+        {
+          "color": "多色",
+          "defs": [
+            {
+              "op": "Matsutake2186"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2186",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-035",
+      "name": "天災秘伝デッド・ディザスター",
+      "civ": "水/闇/自然",
+      "civilizations": [
+        "水",
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "アタック・チャンス：水、闇、または自然のコスト７以上のコマンド（自分の水、闇、または自然のコスト７以上のコマンドが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nバトルゾーンにある相手のカードを１枚選び、相手の手札を１枚見ないで選ぶ。相手はそれらを墓地に置く。\n自分の山札の上から１枚目をマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-035",
+      "limit": 4,
+      "g417Chance": {
+        "race": "コマンド",
+        "min": 7,
+        "any": [
+          {
+            "color": "水"
+          },
+          {
+            "color": "闇"
+          },
+          {
+            "color": "自然"
+          }
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DeadDisaster2186"
+        },
+        {
+          "op": "Ramp",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2186",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-016",
+      "name": "偽りの決闘 ボルシャック・イーサン",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 10000,
+      "race": "メカスタシオン/アーマード・ドラゴン/アンノウン",
+      "text": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚を見る。その後、コスト７以下のドラゴン・クリーチャーを１体、自分の山札の上または超次元ゾーンから出してもよい。\nこのクリーチャーの攻撃の終わりに、自分のドラゴン・クリーチャーが６体以上あれば、相手のクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-016",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Ethan2186"
+        }
+      ],
+      "g474AttackEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "g557Elements": true,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン"
+              },
+              "min": 6
+            }
+          },
+          "defs": [
+            {
+              "op": "Sweep",
+              "to": "grave",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2186",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2185,
-    "checkedAt": "2026-11-30T15:35:55.761Z",
-    "baseCount": 10746,
+    "phase": 2186,
+    "checkedAt": "2026-11-30T15:45:22.892Z",
+    "baseCount": 10749,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10749,
+    "totalCount": 10752,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35277/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36524/",
+      "https://dm.takaratomy.co.jp/rule/qa/42643/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -389583,6 +389709,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36146/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2185,
+        "checkedAt": "2026-11-30T15:35:55.761Z",
+        "baseCount": 10746,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10749,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35277/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

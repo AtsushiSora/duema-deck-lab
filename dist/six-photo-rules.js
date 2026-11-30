@@ -2693,6 +2693,11 @@ export function createSixPhotoRules(api){
   return hasBouncer1294(s,s.active)&&s.players[s.active].battle.includes(x)&&
    api.isCreature(s,x)&&race(effective(x,s),'ビートジョッキー');
  }
+ function deadDisaster2186(s,t,row){
+  const owner=1-t.p,hand=s.players[owner].hand,selected=hand.length?hand[Math.floor(api.random(s)*hand.length)]:null;
+  if(selected)api.discardSelected(s,owner,[selected.uid],t.source,t.p);
+  if(row)moveSelectedCard581(s,t,row,'grave');
+ }
  function doPut(s,t,base=null){if(t.g2014PrivateShield){const shield=s.players[t.p].shields.flatMap(api.shieldCards).find(x=>x.uid===t.target);if(!shield)return;if(api.shieldLeavesToGrave(s,t.p,shield)||api.shieldStaySource1352(s,t.p)){api.moveShield(s,t.p,t.target,'grave',{cardOnly:true});return;}}const owner=t.owner??t.p,own=s.players[owner],x=putSource1294(s,t);if(!x||t.g1651Held&&!api.canMoveZone(s,t.p,'grave')||!matchesDeathDeployment960(t,x)||t.g550CostBudget!==undefined&&(x.zoneSerial||0)!==(t.serial550||0))return;if(t.g1321Teleport?api.needsZoneMana1359(s,t.p,faces(card(x))[t.face||0]):t.execution&&!t.payment&&
  !api.canExecuteUnpaid(s,t.p,faces(card(x))[t.face||0])){release(s,owner,x.uid);return;}if(t.execution&&faces(card(x))[t.face||0]?.type==='spell'){release(s,owner,x.uid);if(!api.canCast(s,t.p,faces(card(x))[t.face||0],t.origin))return;cast(s,t.p,x.uid,!t.payment,base,t.face||0,t.payment||null,t.origin);return;}const selected=t.g1984DragheartBack?{...x,dragheartFlipped:true}:t.g1104Back?psychicBack1104(x):x;if(!canPut(s,t.p,selected,t.origin,!!t.execution,!!t.g1990Equip)||card(x).gCastle&&!api.canAddShield(s,t.p))return;own.g34ManaHeld=(own.g34ManaHeld||[]).filter(uid=>uid!==x.uid);if(t.origin==='deck')release(s,owner,x.uid);if(t.g1321Teleport){
   cast(s,t.p,x.uid,true,base,t.face||0,{g1321PsychicBack:!!t.g1104Back},t.origin,'跳次元召喚');
@@ -3003,6 +3008,22 @@ export function createSixPhotoRules(api){
   if(t.n>0&&rows.length){choice(s,t,'パワーを-2000する相手のクリーチャーを選ぶ（残り'+t.n+'回）',rows);break;}
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
+ }
+ case'g34_Matsutake2186':{
+  for(const top of own.battle)if(!top.sealed&&!top.faceDown)for(const x of api.allLayers(top))for(const color of civilizations805)
+   (s.extLimits??=[]).push({kind:'g805BattleColor',uid:x.uid,incarnation:x.incarnation||0,color,turn:s.turn,expires:'end',who:s.active,g1363ColorOrder:s.g1363ColorOrder=(s.g1363ColorOrder||0)+1});
+  for(const x of own.mana)x.g2186ManaColors={uid:x.uid,turn:s.turn,serial:x.zoneSerial||0,g1363ColorOrder:s.g1363ColorOrder=(s.g1363ColorOrder||0)+1};
+  break;
+ }
+ case'g34_Ethan2186':{
+  const ids=look(s,{...t,n:1,g841DeckPeek:true});
+  start(s,t,[{op:'Select',zones:['deck','extra'],g530Ids:ids,g1633ExtraOrigins:['extra'],g841DeckPeek:true,n:1,deploy:true,optional:true,filter:{creature:true,race:'ドラゴン',max:7},after:[{op:'LookRest530',ids,rest:'top'}]}]);break;
+ }
+ case'g34_DeadDisaster2186':{
+  const options=cardMoveOptions579(s,{...t,owner:1-t.p});
+  if(options.length)choice(s,t,'墓地に置く相手の場のカードを1枚選ぶ',options);
+  else deadDisaster2186(s,t,null);
+  break;
  }
  case'g34_Pangea2185':{
   const summoned=own.battle.find(y=>y.uid===t.subject.uid&&(y.incarnation||0)===t.subject.incarnation);
@@ -11413,6 +11434,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_RekkoShield2035':{const x=rekkoSource2035(s,t);if(v!==null&&x&&rekkoShields2035(s,t.p,x,t.origin).some(root=>root.uid===v)){put(s,{...t,op:'g34_RekkoPay2035'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;}
  case'g34_PuupanShield2031':if(puupanShields2031(s,t.p).some(root=>root.uid===v)){put(s,{...t,op:'g34_PuupanPay2031'});api.moveShield(s,t.p,v,'hand',{noST:true,replacement:true});}break;
+ case'g34_DeadDisaster2186':deadDisaster2186(s,t,cardMoveRows579(s,{...t,owner:1-t.p}).get(v));break;
  case'g34_CottonName2029':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[t.g2185Queen?{op:'RevealTop514',n:1,public:true,g1660PublicReveal:true,filter:{g201ExactName:v},to:'hand',elseTo:'mana'}:{op:'CottonReveal2029',g2029Name:v}]);break;
  case'g34_Lagoon2028':start(s,t,[{op:'LagoonMove2028',g2028Player:v}]);break;
  case'g34_MiracklePick2027':if(v===null)put(s,{...t,done:true});else if(!t.selected.includes(v)&&t.ids.includes(v))put(s,{...t,selected:[...t.selected,v]});break;
@@ -13828,12 +13850,12 @@ const grave=s.players[p].grave.flatMap(x=>{
   const top=api.visionTop(s,p);
   for(const y of [...s.players[p].hand,...(top?[top]:[])])for(const [face,c] of faces(card(y)).entries()){
    const w=c.g417Chance;
-   if(w&&!api.spellIgnored(s,c)&&(!w.hyper||hyperMode418(s,x))&&chanceMatches419(s,p,x,w))
+   if(w&&!api.spellIgnored(s,c)&&api.canCast(s,p,c,y===top?'deck':'hand')&&(!w.hyper||hyperMode418(s,x))&&chanceMatches419(s,p,x,w))
     send(s,p,y,'Chance417',{serial:y.zoneSerial||0,face,...(y===top?{origin:'deck'}:{})});
   }
   if(api.canMoveZone(s,p,'grave'))for(const y of s.players[p].grave)for(const [face,c]of faces(card(y)).entries()){
    const w=c.g417Chance;
-   if(w?.g1548ChanceR&&!api.spellIgnored(s,c)&&chanceMatches419(s,p,x,w))
+   if(w?.g1548ChanceR&&!api.spellIgnored(s,c)&&api.canCast(s,p,c,'grave')&&chanceMatches419(s,p,x,w))
     send(s,p,y,'Chance417',{serial:y.zoneSerial||0,face,origin:'grave'});
   }
   for(const y of active(s,1-p,'souzan'))queue(s,1-p,y,[C('souzanStop')]);{for(const y of s.players[1-p].shields.flatMap(api.shieldCards).filter(y=>y.faceUp&&card(y).g34Role==='mantraCastle'))queue(s,1-p,y,[C('mantraDefend')]);if(s.attack?.target==='player'&&s.players.some(p=>!p.shields.length)&&!s.players[1-p].battle.some(y=>!y.sealed&&card(y).g34Role==='nightmare'))for(const y of s.players[1-p].hand.filter(y=>card(y).g34Role==='nightmare'))queue(s,1-p,y,[C('nightmare')]);}},
