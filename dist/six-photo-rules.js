@@ -2274,6 +2274,13 @@ export function createSixPhotoRules(api){
     defs:[{op:'ReturnGroup785',refs:[],...(nextOpponentStart||t.g785ReturnGroup==='grave'?{to:'grave'}:t.g785ReturnGroup==='mana'?{to:'mana'}:t.g785ReturnGroup==='deck'?{to:'deck',toOwnerDeck:true}:{})}]
    });
   }
+  if(t.g2179AfterOrderFight&&t.deploy){
+   const row=rows[0],y=row&&s.players[row.p][row.origin].find(x=>x.uid===row.uid);
+   if(y)put(s,{...t,...row,owner:row.p,p:t.p,op:'g34_Put',target:y.uid},
+    ...(t.after||[]).map(d=>task('g34_'+d.op,t.p,t.source,{...t,...d,op:'g34_'+d.op})),
+    {...t,op:'g34_FightEnemy240',optional:true,fighter:{uid:y.uid,incarnation:(y.incarnation||0)+1},g2179AfterOrderFight:false});
+   else start(s,t,t.after);return;
+  }
   if(t.g1173FightAfterDeploy){
    const [row]=rows;
    if(!row)return;
@@ -2997,6 +3004,12 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_SixBorrow2179':{
+  const rows=targetOptions(s,t.p,creatures(s,1-t.p).filter(y=>!y.sealed&&!y.faceDown));
+  if(rows.length)choice(s,t,'出た時の能力をすべて使う相手のクリーチャーを1体選ぶ（任意）',[...rows,skip()]);break;
+ }
+ case'g34_World2179':
+  for(const y of creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown))(s.extLimits??=[]).push({kind:'g521Grant',ref:{uid:y.uid,incarnation:y.incarnation||0},grant:{worldBreaker:true},expires:'end',who:t.p});break;
  case'g34_Leo2178':{
   const moved=api.mill(s,t.p,3,{together:true})||[],n=moved.filter(y=>own.grave.includes(y)&&faces(card(y)).some(f=>f.type==='creature'&&race(f,'ハンター')&&colors(f).some(c=>['闇','火'].includes(c)))).length;
   if(n&&s.winner===null)start(s,t,[{op:'GroupPower',who:'opponent',power:-1000*n}]);break;
@@ -9764,6 +9777,11 @@ export function createSixPhotoRules(api){
  }
  case'g34_ZekiaTargets2175':{
   const y=s.players[1-t.p].battle.find(x=>x.uid===v);if(y)put(s,{...t,n:t.n-1,refs:[...t.refs,{uid:y.uid,incarnation:y.incarnation||0}]});break;
+ }
+ case'g34_SixBorrow2179':{
+  const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(!y)break;const c=card(y),text=String(c.text||'').split(/【呪文(?:面|側)】/,1)[0];
+  const literal=text.split('\n').filter(line=>/^このクリーチャー(?:が(?:バトルゾーンに)?出た|をバトルゾーンに出した)時/.test(line.normalize('NFKC').replace(/^\s*■?\s*/,''))).length;
+  if(literal)for(const entry of api.entryAbilities(s,t.p,c.id,{uid:t.uid,incarnation:t.incarnation||0,source:t.source,literal}))api.enqueue(s,t.p,entry);break;
  }
  case'g34_Sun2178':sunFinish2178(s,t,v===true);break;
  case'g34_ActiveSacrifice2176':if(s.players[t.activePlayer].battle.some(y=>y.uid===v))move(s,[{player:t.activePlayer,uid:v,to:'grave',destroy:true,controller:t.p}]);break;

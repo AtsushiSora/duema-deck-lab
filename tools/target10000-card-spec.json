@@ -102965,5 +102965,268 @@
         }
       ]
     }
+  },
+  "dm25rp3-007": {
+    "phase": 2179,
+    "faces": [
+      {
+        "name": "～神核の六起源～",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/闇",
+        "civilizations": [
+          "光",
+          "水",
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー\nブロッカー ブロッカー\nこのクリーチャーが出た時、クリーチャーを１体選び、破壊してもよい。\nこのクリーチャーが離れた時、相手のクリーチャーを１体選んでもよい。そうしたら、そのクリーチャーの「このクリーチャーが出た時」で始まる能力をすべて、自分が使う。",
+        "race": "ゴッド/スチーム・ナイト",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "to": "grave",
+          "optional": true
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "SixBorrow2179"
+        }
+      ]
+    }
+  },
+  "dm25ex3-rp3007": {
+    "phase": 2179,
+    "faces": [
+      {
+        "name": "～神核の六起源～",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/闇",
+        "civilizations": [
+          "光",
+          "水",
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー\nブロッカー ブロッカー\nこのクリーチャーが出た時、クリーチャーを１体選び、破壊してもよい。\nこのクリーチャーが離れた時、相手のクリーチャーを１体選んでもよい。そうしたら、そのクリーチャーの「このクリーチャーが出た時」で始まる能力をすべて、自分が使う。",
+        "race": "ゴッド/スチーム・ナイト",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "to": "grave",
+          "optional": true
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "SixBorrow2179"
+        }
+      ]
+    }
+  },
+  "dmbd04-001": {
+    "phase": 2179,
+    "faces": [
+      {
+        "name": "オヴ・シディアDG",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "T・ブレイカー\n相手のターンのはじめに、自分のシールドを１つ手札に加え、その後、自分の山札の上から２枚を裏向きのまま新しいシールドとしてシールドゾーンに置く。（こうして手札に加えたシールドカードの「S・トリガー」を使ってもよい）\nラビリンス：自分のシールドの数が相手より多ければ、自分のメタリカのパワーを+5000する。",
+        "race": "メタリカ",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g179OpponentStart": [
+        {
+          "op": "ShieldHand",
+          "g1562PrintedST": true
+        },
+        {
+          "op": "ShieldTop",
+          "n": 2,
+          "g779Simultaneous": true
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "moreThanOpponent": true
+          }
+        },
+        "grants": {
+          "g205Aura": {
+            "power": 5000,
+            "filter": {
+              "race": "メタリカ"
+            }
+          }
+        }
+      }
+    }
+  },
+  "promoy16-119": {
+    "phase": 2179,
+    "faces": [
+      {
+        "name": "オヴ・シディアDG",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "T・ブレイカー\n相手のターンのはじめに、自分のシールドを１つ手札に加え、その後、自分の山札の上から２枚を裏向きのまま新しいシールドとしてシールドゾーンに置く。（こうして手札に加えたシールドカードの「S・トリガー」を使ってもよい）\nラビリンス：自分のシールドの数が相手より多ければ、自分のメタリカのパワーを+5000する。",
+        "race": "メタリカ",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g179OpponentStart": [
+        {
+          "op": "ShieldHand",
+          "g1562PrintedST": true
+        },
+        {
+          "op": "ShieldTop",
+          "n": 2,
+          "g779Simultaneous": true
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "moreThanOpponent": true
+          }
+        },
+        "grants": {
+          "g205Aura": {
+            "power": 5000,
+            "filter": {
+              "race": "メタリカ"
+            }
+          }
+        }
+      }
+    }
+  },
+  "dmex18-s11": {
+    "phase": 2179,
+    "faces": [
+      {
+        "name": "地龍神バラフィオル",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "マッハファイター\nQ・ブレイカー\n自分のドラゴンが相手プレイヤーを攻撃する時、自分の山札の上から３枚を表向きにする。その中からドラゴンを１体出してもよい。その後、残りを好きな順序で山札の下に置く。\nこのクリーチャーが破壊された時、次の自分のターンの終わりまで、自分のクリーチャーすべてに「ワールド・ブレイカー」を与える。",
+        "race": "ファイブ・オリジン・ドラゴン",
+        "powerText": "22000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "breaker": 4,
+      "g252AttackWatch": {
+        "who": "self",
+        "playerAttack": true,
+        "filter": {
+          "race": "ドラゴン"
+        },
+        "defs": [
+          {
+            "op": "LookDeploy530",
+            "n": 3,
+            "limit": 1,
+            "public": true,
+            "g1660PublicReveal": true,
+            "rest": "bottom",
+            "filter": {
+              "race": "ドラゴン"
+            }
+          }
+        ]
+      },
+      "g172Death": [
+        {
+          "op": "World2179"
+        }
+      ]
+    }
+  },
+  "dm22ex1-069": {
+    "phase": 2179,
+    "faces": [
+      {
+        "name": "龍覇陣 グレン・エントリー",
+        "typeText": "呪文",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分の山札の上から４枚を見る。その中からコスト８以下のドラグナーを１体出してもよい。残りを好きな順番で山札の下に置く。こうしてドラグナーを出したら、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 4,
+          "limit": 1,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "g2179AfterOrderFight": true,
+          "filter": {
+            "creature": true,
+            "race": "ドラグナー",
+            "max": 8
+          }
+        }
+      ]
+    }
   }
 }

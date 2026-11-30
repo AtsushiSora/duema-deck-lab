@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-11-30",
   "catalogueNames": 11849,
-  "supportedNames": 10725,
-  "pendingNames": 1124,
-  "phase": 2178,
-  "added": 3,
+  "supportedNames": 10729,
+  "pendingNames": 1120,
+  "phase": 2179,
+  "added": 4,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -156,9 +156,9 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 563,
+    "クリーチャー": 560,
     "デュエルメイト呪文": 8,
-    "呪文": 116,
+    "呪文": 115,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 87,
     "スター進化クリーチャー": 27,
@@ -216,7 +216,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 780,
+    "未対応の能力文": 776,
     "複数面・特殊カードタイプまたは情報不足": 279,
     "未対応の召喚時能力": 11,
     "未対応のD2フィールド能力": 8,
@@ -646971,17 +646971,233 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "7b782429aa4449ce98724bc0d0c8f7085995c48e"
+    },
+    {
+      "phase": 2179,
+      "checkedAt": "2026-11-30T14:51:23.182Z",
+      "baseline": "7b782429aa4449ce98724bc0d0c8f7085995c48e",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add854",
+      "target": 10855,
+      "before": 10725,
+      "currentNames": 10729,
+      "remainingNames": 126,
+      "added": [
+        {
+          "id": "dm25rp3-007",
+          "name": "～神核の六起源～"
+        },
+        {
+          "id": "dmbd04-001",
+          "name": "オヴ・シディアDG"
+        },
+        {
+          "id": "dmex18-s11",
+          "name": "地龍神バラフィオル"
+        },
+        {
+          "id": "dm22ex1-069",
+          "name": "龍覇陣 グレン・エントリー"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2179,
+        "baseline": "7b782429aa4449ce98724bc0d0c8f7085995c48e",
+        "originalDefinitionsUnchanged": 10725,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10729,
+        "uniqueIds": 10729,
+        "added": 4,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10725,
+        "existingImageReferenceRowsUnchanged": 13978,
+        "officialPrintsReviewed": 6,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2179": {
+          "name": "official-2179",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2179.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.427,
+          "log": "tmp/duema-target-10000/official-2179.log",
+          "passed": 0,
+          "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+        },
+        "focused-2179-all": {
+          "name": "focused-2179-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2179-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.911,
+          "log": "tmp/duema-target-10000/focused-2179-all.log",
+          "passed": 57,
+          "logSha256": "16bfae8a91c1cc765b1d8466091c80987a27ab3d6a85ac8f5d8ad3ddbd5a9a36"
+        },
+        "related-2179": {
+          "name": "related-2179",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2175-effects.test.mjs",
+            "tests/standard2178-effects.test.mjs",
+            "tests/standard1949-effects.test.mjs",
+            "tests/standard1698-effects.test.mjs",
+            "tests/standard1370-effects.test.mjs",
+            "tests/standard1089-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 26.989,
+          "log": "tmp/duema-target-10000/related-2179.log",
+          "passed": 255,
+          "logSha256": "be9520579cd921df728772d3ce7795c8a2394258182cf6988783bd2eb6bea8c3"
+        },
+        "check-2179": {
+          "name": "check-2179",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.99,
+          "log": "tmp/duema-target-10000/check-2179.log",
+          "passed": 0,
+          "logSha256": "6fc526af1c26d5fcdfbedfc684adc356f491ac3cc825559d2fb2eaeaa691e5fc"
+        },
+        "audit-2179": {
+          "name": "audit-2179",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.56,
+          "log": "tmp/duema-target-10000/audit-2179.log",
+          "passed": 0,
+          "logSha256": "84fa5c37771139153b9add2860f7d22564ac8fdacfa8734a23b770341d0d2de9"
+        },
+        "invariants-2179": {
+          "name": "invariants-2179",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2179"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.235,
+          "log": "tmp/duema-target-10000/invariants-2179.log",
+          "passed": 0,
+          "logSha256": "f7044380339339437ce016ce409f566894722d1ea2419ab4d1504f9f79f3450e"
+        }
+      },
+      "totalTestsPassed": 312,
+      "manifest": "tools/support-phase-2179.json",
+      "supported": 10729,
+      "pending": 1120,
+      "engineVersion": "0.602.703",
+      "held": [
+        {
+          "id": "dmr22-s05",
+          "reason": "Research complete; D2 field entry lock must apply globally to both players only while its controller has a D2 field. Requires shared noncreature entry guard, held without partial spec."
+        }
+      ],
+      "nextCandidates": [
+        "dmr09-025",
+        "dmr04-017",
+        "dmr22-s05"
+      ],
+      "verificationScope": "Six Origins full optional own/enemy entry destruction and all departure triggers including actual Abyss move QA47942; optional target, literal CIP only all borrowed abilities using source-controller references, no phantom entry. OvDG mandatory own group return with native ST then two shield additions on opponent start, dynamic own Metallica +5000 only strictly more own shield groups. Barafiol native Mach/Q4, each own Dragon player attack public top3 optional Dragon put then ordered rest, death snapshot grants World until next own end with own-turn QA40826. Glen private top4 <=8 Dragner optional put, order rest before optional target battle, no arrival means no phantom fight, native ST/locks/replacements/AES.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2179-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2179-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.601,
+          "log": "tmp/duema-target-10000/focused-2179-all-previous-1796049888688119000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2179-all.log",
+          "reason": "Initial fixtures corrected invalid both-owner selection to anyOwner; simultaneous two-shield flag added; deck return plus borrowed draw net count and post-attack shield breaks accounted; sealed creatures excluded from selection. Final focused 57 and related 255 pass."
+        },
+        {
+          "name": "focused-2179-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2179-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.617,
+          "log": "tmp/duema-target-10000/focused-2179-all-previous-1796049940663509000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2179-all.log",
+          "reason": "Initial fixtures corrected invalid both-owner selection to anyOwner; simultaneous two-shield flag added; deck return plus borrowed draw net count and post-attack shield breaks accounted; sealed creatures excluded from selection. Final focused 57 and related 255 pass."
+        },
+        {
+          "name": "focused-2179-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2179-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.688,
+          "log": "tmp/duema-target-10000/focused-2179-all-previous-1796049966283932000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2179-all.log",
+          "reason": "Initial fixtures corrected invalid both-owner selection to anyOwner; simultaneous two-shield flag added; deck return plus borrowed draw net count and post-attack shield breaks accounted; sealed creatures excluded from selection. Final focused 57 and related 255 pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2178,
-    "nextPhase": 2179,
+    "lastVerifiedPhase": 2179,
+    "nextPhase": 2180,
     "workInProgress": null,
     "nextCandidates": [
       "dmr09-025",
       "dmr04-017",
-      "dm25rp3-029"
+      "dmr22-s05"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -647894,11 +648110,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2178,
-      "baseline": "b7d4349c26f1008d4dbb1056b0cdb7cb15428193",
-      "supportedNames": 10725,
-      "artifact": "tools/target10000-registration-checkpoint-2178.json",
-      "checkedAt": "2026-11-30T14:38:56.959Z"
+      "phase": 2179,
+      "baseline": "7b782429aa4449ce98724bc0d0c8f7085995c48e",
+      "supportedNames": 10729,
+      "artifact": "tools/target10000-registration-checkpoint-2179.json",
+      "checkedAt": "2026-11-30T14:51:23.182Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -651017,8 +651233,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10725,
-      "remaining": 130,
+      "currentNames": 10729,
+      "remaining": 126,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -651031,11 +651247,11 @@
       "nextCandidates": [
         "dmr09-025",
         "dmr04-017",
-        "dm25rp3-029"
+        "dmr22-s05"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2178,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2178.json"
+      "lastPhase": 2179,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2179.json"
     },
     "resolvedRegistrationValidations": [
       {
@@ -683324,8 +683540,8 @@
       "startNames": 10001,
       "additionalNamesRequested": 854,
       "target": 10855,
-      "currentNames": 10725,
-      "remaining": 130,
+      "currentNames": 10729,
+      "remaining": 126,
       "startedAt": "2026-11-28T08:38:38.933Z",
       "userInstruction": "854種類追加して",
       "method": "まとめて候補調査・共通準備し3〜5種類ずつ全能力・公式・固有/関連回帰/check/nameKeyを確認してローカルコミット",
@@ -683338,11 +683554,11 @@
       "nextCandidates": [
         "dmr09-025",
         "dmr04-017",
-        "dm25rp3-029"
+        "dmr22-s05"
       ],
       "resumeProcedure": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastPhase": 2178,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2178.json"
+      "lastPhase": 2179,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2179.json"
     },
     "additionalRegisteredCardVerificationPending": [
       {
@@ -683420,7 +683636,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2178,
+      "phase": 2179,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -735452,10 +735668,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2178,
+    "phase": 2179,
     "threshold": 10855,
-    "supportedNames": 10725,
-    "pendingNames": 1124,
+    "supportedNames": 10729,
+    "pendingNames": 1120,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -735464,7 +735680,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2178.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2179.json",
     "resume": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

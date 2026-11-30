@@ -353125,19 +353125,180 @@
       ],
       "supportBatch": "phase-2178",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-007",
+      "name": "～神核の六起源～",
+      "civ": "光/水/闇",
+      "civilizations": [
+        "光",
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "ゴッド/スチーム・ナイト",
+      "text": "S・トリガー S・トリガー\nブロッカー ブロッカー\nこのクリーチャーが出た時、クリーチャーを１体選び、破壊してもよい。\nこのクリーチャーが離れた時、相手のクリーチャーを１体選んでもよい。そうしたら、そのクリーチャーの「このクリーチャーが出た時」で始まる能力をすべて、自分が使う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-007",
+      "limit": 4,
+      "trigger": true,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "to": "grave",
+          "optional": true
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "SixBorrow2179"
+        }
+      ],
+      "supportBatch": "phase-2179",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd04-001",
+      "name": "オヴ・シディアDG",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12000,
+      "race": "メタリカ",
+      "text": "T・ブレイカー\n相手のターンのはじめに、自分のシールドを１つ手札に加え、その後、自分の山札の上から２枚を裏向きのまま新しいシールドとしてシールドゾーンに置く。（こうして手札に加えたシールドカードの「S・トリガー」を使ってもよい）\nラビリンス：自分のシールドの数が相手より多ければ、自分のメタリカのパワーを+5000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd04-001",
+      "limit": 4,
+      "breaker": 3,
+      "g179OpponentStart": [
+        {
+          "op": "ShieldHand",
+          "g1562PrintedST": true
+        },
+        {
+          "op": "ShieldTop",
+          "n": 2,
+          "g779Simultaneous": true
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "moreThanOpponent": true
+          }
+        },
+        "grants": {
+          "g205Aura": {
+            "power": 5000,
+            "filter": {
+              "race": "メタリカ"
+            }
+          }
+        }
+      },
+      "supportBatch": "phase-2179",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-s11",
+      "name": "地龍神バラフィオル",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 22000,
+      "race": "ファイブ・オリジン・ドラゴン",
+      "text": "マッハファイター\nQ・ブレイカー\n自分のドラゴンが相手プレイヤーを攻撃する時、自分の山札の上から３枚を表向きにする。その中からドラゴンを１体出してもよい。その後、残りを好きな順序で山札の下に置く。\nこのクリーチャーが破壊された時、次の自分のターンの終わりまで、自分のクリーチャーすべてに「ワールド・ブレイカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-s11",
+      "limit": 4,
+      "machFighter": true,
+      "breaker": 4,
+      "g252AttackWatch": {
+        "who": "self",
+        "playerAttack": true,
+        "filter": {
+          "race": "ドラゴン"
+        },
+        "defs": [
+          {
+            "op": "LookDeploy530",
+            "n": 3,
+            "limit": 1,
+            "public": true,
+            "g1660PublicReveal": true,
+            "rest": "bottom",
+            "filter": {
+              "race": "ドラゴン"
+            }
+          }
+        ]
+      },
+      "g172Death": [
+        {
+          "op": "World2179"
+        }
+      ],
+      "supportBatch": "phase-2179",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex1-069",
+      "name": "龍覇陣 グレン・エントリー",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分の山札の上から４枚を見る。その中からコスト８以下のドラグナーを１体出してもよい。残りを好きな順番で山札の下に置く。こうしてドラグナーを出したら、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-069",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 4,
+          "limit": 1,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "g2179AfterOrderFight": true,
+          "filter": {
+            "creature": true,
+            "race": "ドラグナー",
+            "max": 8
+          }
+        }
+      ],
+      "supportBatch": "phase-2179",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2178,
-    "checkedAt": "2026-11-30T14:32:52.149Z",
-    "baseCount": 10722,
-    "newEffectCards": 3,
+    "phase": 2179,
+    "checkedAt": "2026-11-30T14:40:54.207Z",
+    "baseCount": 10725,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10725,
+    "totalCount": 10729,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36705/",
-      "https://dm.takaratomy.co.jp/rule/qa/38777/"
+      "https://dm.takaratomy.co.jp/rule/qa/47942/",
+      "https://dm.takaratomy.co.jp/rule/qa/40826/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -388546,6 +388707,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47365/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37025/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2178,
+        "checkedAt": "2026-11-30T14:32:52.149Z",
+        "baseCount": 10722,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10725,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36705/",
+          "https://dm.takaratomy.co.jp/rule/qa/38777/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
