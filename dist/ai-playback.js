@@ -99,10 +99,15 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
  };
 }
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function aiPlaybackControlsHTML(playback,{compact=false,includeLog=true}={}){
+ if(!playback)return '';
+ const {paused,hasNext,speed}=playback;
+ return `<div class="ai-playback-buttons${compact?' is-compact':''}"><button data-action="manual-speed" aria-label="AIの速さを変更">${compact?'':'<span class="ai-speed-prefix">速さ：</span>'}${aiSpeedLabel(speed)}</button><button data-action="manual-ai-pause"${compact?` aria-label="${paused?'AIの対戦を再開':'AIの対戦を一時停止'}"`:''} aria-pressed="${paused}" ${!hasNext&&!paused?'disabled':''}>${compact?(paused?'▶':'Ⅱ'):(paused?'▶ 再開':'Ⅱ 一時停止')}</button><button data-action="manual-ai-next"${compact?' aria-label="次の行動へ"':''} ${hasNext&&!playback.thinking?'':'disabled'}>${compact?'›':'次へ ›'}</button>${includeLog?'<button type="button" data-action="manual-log" aria-label="対戦ログを開く">ログ</button>':''}</div>`;
+}
 export function aiPlaybackHTML(playback){
  if(!playback)return '';
  const {paused,hasNext,position,total,speed,spectator}=playback,idle=!playback.cue&&!hasNext,cue=playback.cue||(idle?{label:'対戦ログ',text:'これまでの行動を確認'}:{label:spectator?'CPUの行動':'相手の行動',text:paused?(spectator?'CPUの対戦を一時停止しています':'相手AIを一時停止しています'):(spectator?'CPUの行動を確認します':'相手の行動を確認します')});
- return `<section class="ai-playback ${paused&&!idle?'is-paused':''}" aria-label="対戦の操作とログ"><button class="ai-cue" data-action="${idle?'manual-log':'manual-ai-detail'}" aria-label="${idle?'対戦ログを開く':'行動の説明を詳しく見る'}"><small>${paused&&!idle?'一時停止中 · ':''}${esc(cue.label)}${total>1?` · ${position}/${total}`:''}</small><strong role="status" aria-live="polite" aria-atomic="true">${esc(cue.text)}</strong></button><div class="ai-playback-buttons"><button data-action="manual-speed" aria-label="AIの速さを変更"><span class="ai-speed-prefix">速さ：</span>${aiSpeedLabel(speed)}</button><button data-action="manual-ai-pause" aria-pressed="${paused}" ${!hasNext&&!paused?'disabled':''}>${paused?'▶ 再開':'Ⅱ 一時停止'}</button><button data-action="manual-ai-next" ${hasNext&&!playback.thinking?'':'disabled'}>次へ ›</button><button type="button" data-action="manual-log" aria-label="対戦ログを開く">ログ</button></div></section>`;
+ return `<section class="ai-playback ${paused&&!idle?'is-paused':''}" aria-label="対戦の操作とログ"><button class="ai-cue" data-action="${idle?'manual-log':'manual-ai-detail'}" aria-label="${idle?'対戦ログを開く':'行動の説明を詳しく見る'}"><small>${paused&&!idle?'一時停止中 · ':''}${esc(cue.label)}${total>1?` · ${position}/${total}`:''}</small><strong role="status" aria-live="polite" aria-atomic="true">${esc(cue.text)}</strong></button>${aiPlaybackControlsHTML(playback)}</section>`;
 }
 export function applyAIHighlights(area,cue){
  if(!area?.querySelectorAll||!cue)return;
