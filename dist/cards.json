@@ -359183,19 +359183,162 @@
       ],
       "supportBatch": "phase-2218",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-025",
+      "name": "円貫する演官 ギーガ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 5000,
+      "race": "マジック・アウトレイジ",
+      "text": "ジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nこのクリーチャーは攻撃できない。\nこのクリーチャーが出た時、または自分のターンのはじめに、自分の山札の上から１枚を超次元ゾーンに置いてもよい。\n自分のターン中、呪文を１枚、自分の超次元ゾーンから唱えてもよい。（コストは支払う）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-025",
+      "limit": 4,
+      "justDiver": true,
+      "noAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 1,
+          "stages": [
+            {
+              "n": 1,
+              "to": "extra",
+              "optional": true,
+              "reveal": true
+            }
+          ],
+          "rest": "top"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "Look",
+          "n": 1,
+          "stages": [
+            {
+              "n": 1,
+              "to": "extra",
+              "optional": true,
+              "reveal": true
+            }
+          ],
+          "rest": "top"
+        }
+      ],
+      "g2219Giiga": true,
+      "supportBatch": "phase-2219",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm21-013",
+      "name": "魔塊流ギガンドル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "グランド・デビル/ディープ・マリーン",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中にあるすべてのグランド・デビルとディープ・マリーンを自分の墓地に置き、残りを好きな順序で山札の一番下に戻す。表向きにしたカードの中にグランド・デビルまたはディープ・マリーンがなければ、このクリーチャーを破壊する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm21-013",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "n": "all",
+              "to": "grave",
+              "allMatches": true,
+              "filter": {
+                "any": [
+                  {
+                    "anyFaceRace": "グランド・デビル"
+                  },
+                  {
+                    "anyFaceRace": "ディープ・マリーン"
+                  }
+                ]
+              }
+            }
+          ],
+          "rest": "bottom",
+          "g1164Miss": [
+            {
+              "op": "SelfDestroy"
+            }
+          ],
+          "g2219EmptyMiss": true
+        }
+      ],
+      "supportBatch": "phase-2219",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-211",
+      "name": "王子",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 1000,
+      "race": "エイリアン/ハンター",
+      "text": "NEO進化：自分のGRクリーチャー１体の上に置いてもよい。\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーに含まれるカード１枚につき、このクリーチャーのパワーを+1000する。\nこのクリーチャーが攻撃する時、カードを１枚、自分のマナゾーン、手札、または墓地から選び、このクリーチャーの下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-211",
+      "limit": 4,
+      "gr": true,
+      "neoEvolution": {
+        "g1428Gr": true
+      },
+      "poweredBreaker": true,
+      "g207CountPower": {
+        "zone": "under",
+        "amount": 1000,
+        "g2219IncludeSelf": true
+      },
+      "g34Attack": [
+        {
+          "op": "Select",
+          "zones": [
+            "mana",
+            "hand",
+            "grave"
+          ],
+          "n": 1,
+          "optional": false,
+          "g2219Prince": true
+        }
+      ],
+      "supportBatch": "phase-2219",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2218,
-    "checkedAt": "2026-11-30T21:05:12.815Z",
-    "baseCount": 10864,
-    "newEffectCards": 5,
+    "phase": 2219,
+    "checkedAt": "2026-11-30T21:14:07.115Z",
+    "baseCount": 10869,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10869,
+    "totalCount": 10872,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40233/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36699/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -395225,6 +395368,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/42019/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2218,
+        "checkedAt": "2026-11-30T21:05:12.815Z",
+        "baseCount": 10864,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 10869,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40233/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36699/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

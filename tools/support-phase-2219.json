@@ -1,0 +1,307 @@
+{
+  "phase": 2219,
+  "baseline": "ceb6112755a77d31bda26d590898557f2c692814",
+  "checkedAt": "2026-11-30T21:14:07.115Z",
+  "baseCount": 10869,
+  "target": 11355,
+  "description": "Complete Giiga per-source paid extra spell permission, Gigandol public triage and NEO GR Prince full physical stack",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex4-025",
+      "name": "円貫する演官 ギーガ",
+      "canonicalId": "dm25ex4-025",
+      "printId": "dm25ex4-025",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-025",
+      "faces": [
+        {
+          "name": "円貫する演官 ギーガ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "ジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nこのクリーチャーは攻撃できない。\nこのクリーチャーが出た時、または自分のターンのはじめに、自分の山札の上から１枚を超次元ゾーンに置いてもよい。\n自分のターン中、呪文を１枚、自分の超次元ゾーンから唱えてもよい。（コストは支払う）",
+          "race": "マジック・アウトレイジ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "justDiver": true,
+        "noAttack": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 1,
+            "stages": [
+              {
+                "n": 1,
+                "to": "extra",
+                "optional": true,
+                "reveal": true
+              }
+            ],
+            "rest": "top"
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "Look",
+            "n": 1,
+            "stages": [
+              {
+                "n": 1,
+                "to": "extra",
+                "optional": true,
+                "reveal": true
+              }
+            ],
+            "rest": "top"
+          }
+        ],
+        "g2219Giiga": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-025.jpg",
+      "imageSha256": "4a7a1dc0ee0c4ab537612d9140d8846b9b07c622d520d7ac79d13335ce3287f2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-025-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "5ef0f2eb02b734d103e05aa33d87fd1ee2fdf3a6e989325225b8080e0ed50c2d",
+        "allSearchIds": [
+          "dm25ex4-025",
+          "dmd09-002"
+        ],
+        "allExactPrints": [
+          "dm25ex4-025"
+        ],
+        "excluded": [
+          {
+            "id": "dmd09-002",
+            "name": "潜行する穿孔 ギーガ"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T21:14:07.115Z",
+        "sha256": "cd7bc0143fef5139cfb0e60662495f1aaf4c135959bd783f8afb53b882c70f23",
+        "facesMatched": true,
+        "imageSha256": "4a7a1dc0ee0c4ab537612d9140d8846b9b07c622d520d7ac79d13335ce3287f2"
+      }
+    },
+    {
+      "id": "dm21-013",
+      "name": "魔塊流ギガンドル",
+      "canonicalId": "dm21-013",
+      "printId": "dm21-013",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm21-013",
+      "faces": [
+        {
+          "name": "魔塊流ギガンドル",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中にあるすべてのグランド・デビルとディープ・マリーンを自分の墓地に置き、残りを好きな順序で山札の一番下に戻す。表向きにしたカードの中にグランド・デビルまたはディープ・マリーンがなければ、このクリーチャーを破壊する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "グランド・デビル/ディープ・マリーン",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "g1660PublicReveal": true,
+            "stages": [
+              {
+                "n": "all",
+                "to": "grave",
+                "allMatches": true,
+                "filter": {
+                  "any": [
+                    {
+                      "anyFaceRace": "グランド・デビル"
+                    },
+                    {
+                      "anyFaceRace": "ディープ・マリーン"
+                    }
+                  ]
+                }
+              }
+            ],
+            "rest": "bottom",
+            "g1164Miss": [
+              {
+                "op": "SelfDestroy"
+              }
+            ],
+            "g2219EmptyMiss": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm21-013.jpg",
+      "imageSha256": "51e866eb4f33059d5f4ccb0646da1e6e4eac92ae734495e5a36e2084f46f3c86",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm21-013-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "fba0c4c3a174da3111e9265687e068ae358397189bd3226d9c1dc02d6c1626a0",
+        "allSearchIds": [
+          "dm21-013"
+        ],
+        "allExactPrints": [
+          "dm21-013"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T21:14:07.115Z",
+        "sha256": "756f9572bf7b83212a4b4402ef4be5998147cba26d38c0e31241afd69101ebe7",
+        "facesMatched": true,
+        "imageSha256": "51e866eb4f33059d5f4ccb0646da1e6e4eac92ae734495e5a36e2084f46f3c86"
+      }
+    },
+    {
+      "id": "dmex08-211",
+      "name": "王子",
+      "canonicalId": "dmex08-211",
+      "printId": "dmex08-211",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-211",
+      "faces": [
+        {
+          "name": "王子",
+          "typeText": "NEO GRクリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "NEO進化：自分のGRクリーチャー１体の上に置いてもよい。\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーに含まれるカード１枚につき、このクリーチャーのパワーを+1000する。\nこのクリーチャーが攻撃する時、カードを１枚、自分のマナゾーン、手札、または墓地から選び、このクリーチャーの下に置く。",
+          "race": "エイリアン/ハンター",
+          "powerText": "1000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gr": true,
+        "neoEvolution": {
+          "g1428Gr": true
+        },
+        "poweredBreaker": true,
+        "g207CountPower": {
+          "zone": "under",
+          "amount": 1000,
+          "g2219IncludeSelf": true
+        },
+        "g34Attack": [
+          {
+            "op": "Select",
+            "zones": [
+              "mana",
+              "hand",
+              "grave"
+            ],
+            "n": 1,
+            "optional": false,
+            "g2219Prince": true
+          }
+        ],
+        "manaValue": 0
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-211.jpg",
+      "imageSha256": "84bbac384709e72d81fb964eb1d2aade10cb921c3b5fe67c1b21ea92f31bc5dc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-211-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "613c0cd781a8470a1095af834c8472cd04308bdd7ae7febe776f90907a8efd6b",
+        "allSearchIds": [
+          "dmrp15-057",
+          "dmr11-005",
+          "dmex08-211",
+          "dmex12-024",
+          "dmr10-025",
+          "dmr10-025M"
+        ],
+        "allExactPrints": [
+          "dmex08-211"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp15-057",
+            "name": "ガラスのキッカー王子"
+          },
+          {
+            "id": "dmr11-005",
+            "name": "炎龍王子カイザー・プリンス"
+          },
+          {
+            "id": "dmex12-024",
+            "name": "錦糸王子 テンセル"
+          },
+          {
+            "id": "dmr10-025",
+            "name": "閻魔王子 クーマン"
+          },
+          {
+            "id": "dmr10-025M",
+            "name": "閻魔王子 クーマン"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T21:14:07.115Z",
+        "sha256": "7eeddf476e4cc17d84f69a1fb3c298f911f131cf906e978f5432645147ca3c24",
+        "facesMatched": true,
+        "imageSha256": "84bbac384709e72d81fb964eb1d2aade10cb921c3b5fe67c1b21ea92f31bc5dc"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "Named Duelist families supported by existing g1367 engine",
+      "聖霊龍王 バラディオス",
+      "試算の妖精"
+    ],
+    "rulingScope": "Both players; Giiga optional secret top before reveal only if moved, no attack/Just Diver, own-start repeat, each live physical source one paid extra spell per own turn, Twin face costs and mana selection cancellation, multiple copies and new incarnation; Gigandol mandatory all matching races with ordered rest, real miss destruction including empty reveal and normal leave replacement; Prince legal GR NEO base only, initial/self/nested physical count, powered breaker, mandatory one card from three own zones, zone locks, GR return and physical identity, encrypted continuation.",
+    "resolvedAttempts": "Allowed the new explicitly GR-only NEO evolution condition in the engine definition validator. Corrected test fixtures to pass a room participant object, attach a real seal before testing sealed GR exclusion, and use actual Q.Q.QX ID. No assertions weakened; all subsequent 39 specific and 14 related tests passed."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T21:14:07.115Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm25ex4-025": 4,
+      "dm21-013": 4,
+      "dmex08-211": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

@@ -116148,5 +116148,160 @@
         }
       ]
     }
+  },
+  "dm25ex4-025": {
+    "phase": 2219,
+    "faces": [
+      {
+        "name": "円貫する演官 ギーガ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "ジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nこのクリーチャーは攻撃できない。\nこのクリーチャーが出た時、または自分のターンのはじめに、自分の山札の上から１枚を超次元ゾーンに置いてもよい。\n自分のターン中、呪文を１枚、自分の超次元ゾーンから唱えてもよい。（コストは支払う）",
+        "race": "マジック・アウトレイジ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "justDiver": true,
+      "noAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 1,
+          "stages": [
+            {
+              "n": 1,
+              "to": "extra",
+              "optional": true,
+              "reveal": true
+            }
+          ],
+          "rest": "top"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "Look",
+          "n": 1,
+          "stages": [
+            {
+              "n": 1,
+              "to": "extra",
+              "optional": true,
+              "reveal": true
+            }
+          ],
+          "rest": "top"
+        }
+      ],
+      "g2219Giiga": true
+    }
+  },
+  "dm21-013": {
+    "phase": 2219,
+    "faces": [
+      {
+        "name": "魔塊流ギガンドル",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中にあるすべてのグランド・デビルとディープ・マリーンを自分の墓地に置き、残りを好きな順序で山札の一番下に戻す。表向きにしたカードの中にグランド・デビルまたはディープ・マリーンがなければ、このクリーチャーを破壊する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "グランド・デビル/ディープ・マリーン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "n": "all",
+              "to": "grave",
+              "allMatches": true,
+              "filter": {
+                "any": [
+                  {
+                    "anyFaceRace": "グランド・デビル"
+                  },
+                  {
+                    "anyFaceRace": "ディープ・マリーン"
+                  }
+                ]
+              }
+            }
+          ],
+          "rest": "bottom",
+          "g1164Miss": [
+            {
+              "op": "SelfDestroy"
+            }
+          ],
+          "g2219EmptyMiss": true
+        }
+      ]
+    }
+  },
+  "dmex08-211": {
+    "phase": 2219,
+    "faces": [
+      {
+        "name": "王子",
+        "typeText": "NEO GRクリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "NEO進化：自分のGRクリーチャー１体の上に置いてもよい。\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーに含まれるカード１枚につき、このクリーチャーのパワーを+1000する。\nこのクリーチャーが攻撃する時、カードを１枚、自分のマナゾーン、手札、または墓地から選び、このクリーチャーの下に置く。",
+        "race": "エイリアン/ハンター",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gr": true,
+      "neoEvolution": {
+        "g1428Gr": true
+      },
+      "poweredBreaker": true,
+      "g207CountPower": {
+        "zone": "under",
+        "amount": 1000,
+        "g2219IncludeSelf": true
+      },
+      "g34Attack": [
+        {
+          "op": "Select",
+          "zones": [
+            "mana",
+            "hand",
+            "grave"
+          ],
+          "n": 1,
+          "optional": false,
+          "g2219Prince": true
+        }
+      ],
+      "manaValue": 0
+    }
   }
 }
