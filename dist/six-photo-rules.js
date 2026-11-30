@@ -287,6 +287,14 @@ export function createSixPhotoRules(api){
  function floorOptions500(s,p,c){let sums=new Set([0]);if(c.type!=='creature'||c.crossing)return[0];for(const x of creatures(s,p)){const r=!x.sealed&&effective(x,s).g500SummonAura;if(!r||r.filter.race&&!race(c,r.filter.race)||r.filter.multi&&colors(c).length<2)continue;const amounts=r.exact?[0,r.amount]:Array.from({length:r.amount+1},(_,i)=>i);sums=new Set([...sums].flatMap(n=>amounts.map(m=>n+m)));}return[...sums].sort((a,b)=>b-a);}
  function payFloor500(s,t){const choices=[];for(const amount of floorOptions500(s,t.p,t.c)){const c={...t.c,g500Handled:true,g500Amount:amount};if(api.canPay(s,t.p,c)){const n=api.summonCost(s,t.p,c);choices.push(opt((amount?amount+'軽減する':'軽減しない')+'（'+n+'マナ）',amount,100-n*5,t.source));}}choice(s,t,'最低2マナの軽減量を選ぶ',[...choices,opt('召喚をやめる',false,-1000)]);}
  // Optional continuous spell reductions are chosen for each paid cast, including zero use.
+ const frogPool2173=(s,p,selected=[])=>creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&!x.tapped&&!selected.includes(x.uid));
+ function frogSource2173(s,p){return creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2173TapSpells);}
+ function frogDiscount2173(s,p,c){return c.type==='spell'&&frogSource2173(s,p)?c.g2173TapPaid??frogPool2173(s,p).length:0;}
+ function frogPayment2173(s,t,selected=t.selected){
+  const old=t.args[4],c={...t.c,...(typeof old==='object'?old:old!==null?{cost:old}:{}),g2173TapPaid:selected.length};
+  const copy={...s,players:s.players.map((v,p)=>p===t.p?{...v,battle:v.battle.map(x=>selected.includes(x.uid)?{...x,tapped:true}:x)}:v)};
+  return api.canPay(copy,t.p,c);
+ }
  function spellReductionMax485(s,p,c){
   if(!['spell','aura'].includes(c.type)||c.crossing)return 0;
   const self=c.type==='spell'&&c.g985SpellReduction;
@@ -2940,6 +2948,23 @@ export function createSixPhotoRules(api){
  case'g34_HiramekiShuffle1991':
   for(const uid of t.ids)release(s,t.p,uid);
   api.shuffleLibrary(s,t.p);api.deckCheck(s,t.p);break;
+ case'g34_FrogPay2173':{
+  const selected=t.selected||[],pool=frogPool2173(s,t.p,selected);
+  choice(s,t,'呪文のコストを1ずつ軽減するクリーチャーを選ぶ（'+selected.length+'体）',[
+   ...pool.map(y=>opt(card(y).name,y.uid,5,y.cardId)),
+   ...(frogPayment2173(s,t)?[opt('この支払いで唱える',false,20)]:[]),opt('唱えるのをやめる',null,-1000)]);
+  break;
+ }
+ case'g34_Zog2173':{
+  const rows=targetOptions(s,t.p,creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown));
+  if(rows.length)choice(s,t,'カード枚数を数える自分のクリーチャーを選ぶ',rows);
+  break;
+ }
+ case'g34_ZogBounce2173':{
+  const host=sourceHost474(s,{uid:t.ref.uid,incarnation:t.ref.incarnation})?.x;
+  const n=host&&!host.sealed?api.allLayers(host).length:t.n;
+  start(s,t,[{op:'Select',origin:'battle',owner:'opponent',filter:{creature:true},n,to:'hand'}]);break;
+ }
  case'g34_MillDeploy2171':{
   const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
   if(s.winner===null&&y&&own.grave.includes(y)&&matches(s,t.p,y,t.filter))start(s,t,[{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
@@ -9651,6 +9676,21 @@ export function createSixPhotoRules(api){
  }
  case'g34_ExtraHost2167':if(v)start(s,{...t,uid:v.uid,incarnation:v.incarnation},[t.deploy]);break;
  case'g34_OtherSacrifice2167':if(v)move(s,[{player:1-t.p,uid:v,to:'grave',destroy:true,controller:t.p}]);break;
+ case'g34_FrogPay2173':{
+  if(v===null)break;
+  if(v===false){
+   const pool=frogPool2173(s,t.p),selected=t.selected;
+   if(selected.every(uid=>pool.some(y=>y.uid===uid))&&frogSource2173(s,t.p)&&frogPayment2173(s,t)){
+    const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g2173TapPaid:selected.length,g2173TapHandled:true,g976TapPayment:selected};api.cast(s,t.p,...args);
+   }
+  }else if(frogPool2173(s,t.p,t.selected).some(y=>y.uid===v))put(s,{...t,selected:[...t.selected,v]});
+  break;
+ }
+ case'g34_Zog2173':{
+  const y=own.battle.find(x=>x.uid===v);if(y){const n=api.allLayers(y).length;put(s,
+   {...t,op:'g34_DrawUpTo',n},
+   {...t,op:'g34_ZogBounce2173',ref:{uid:y.uid,incarnation:y.incarnation||0},n});}break;
+ }
  case'g34_FaceUpShields2167':put(s,{...t,...(v?{selected:[...(t.selected||[]),v]}:{done:true})});break;
  case'g34_Gokumon2168':put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_GokuDestroy2167':{
@@ -12588,6 +12628,11 @@ const grave=s.players[p].grave.flatMap(x=>{
  floorCost500(s,p,c,base){if(c.type!=='creature'||c.crossing)return base;const minimum=c.g211Sympathy?.minimum;if(minimum>=3)base=Math.min(base,Math.max(minimum,base-sympathyAmount500(s,p,c)));const countMinimum=c.g212CountDiscount?.minimum;if(countMinimum>=3)base=Math.min(base,Math.max(countMinimum,base-selectedCountDiscount1988(s,p,c)));const amounts=floorOptions500(s,p,c),aura=c.g500Amount===undefined?amounts[0]:amounts.includes(c.g500Amount)?c.g500Amount:0,n=selectedOnce464(s,p,c).reduce((n,x)=>{const r=effective(x,s).g464OnceSummon;return n+(r.minimum===2?r.amount:0);},0)+aura+(c.g212CountDiscount?.minimum===2?selectedCountDiscount1988(s,p,c):0)+(c.g211Sympathy?.minimum===2?sympathyAmount500(s,p,c):0);return n?Math.min(base,Math.max(2,base-n)):base;},
  beginPayment499(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g499Handled||c.type!=='creature'&&!c.g1537OptionalSpellDiscount||!c.g212CountDiscount?.optional||!countDiscountMax499(s,p,c)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PayCount499',p,c.id,{c:payment,args}));return true;},
  beginOverdrive1439(s,p,c,args){if(args[1]||args[4]?.g1439Handled||!c.g1439ODrive||c.g1977Kicker&&api.freeSpell1977(s,p,c))return false;put(s,task('g34_ODrive1439',p,c.id,{c,args}));return true;},
+ frogDiscount2173,
+ beginFrog2173(s,p,c,args){
+  if(args[1]||args[4]?.fixedPayment||args[4]?.g2173TapHandled||c.type!=='spell'||!frogSource2173(s,p)||!frogPool2173(s,p).length||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;
+  put(s,task('g34_FrogPay2173',p,c.id,{c,args,selected:[]}));return true;
+ },
  beginPayment485(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g485Handled||!spellReductionMax485(s,p,c)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PaySpell485',p,c.id,{c:payment,args}));return true;},
  beginPayment470(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g470Handled||!c.g470RevealReduction||!revealCards470(s,p,c).length)return false;put(s,task('g34_RevealPayment470',p,c.id,{c,args,revealed:null}));return true;},
  revealDiscount470(s,p,c){if(c.type!=='creature'||c.crossing||!c.g470RevealReduction)return 0;const rows=revealCards470(s,p,c);return c.g470Handled?rows.some(x=>x.uid===c.g470Revealed)?Math.max(0,Math.min(c.g470RevealReduction.amount,c.g470Amount||0)):0:rows.length?c.g470RevealReduction.amount:0;},
@@ -13878,6 +13923,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    }
  },
  shieldLeft(s,p,shield,group){
+  if(shield.faceUp)for(const y of creatures(s,1-p))if(!y.sealed&&!y.faceDown&&effective(y,s).g2173EnemyFaceUpLeft)queue(s,1-p,y,[{op:'Offer',defs:[{op:'ShieldTop',n:1,faceUp:true}]}]);
   if(group!==null&&group!==undefined){
    let refs=shieldGrave2004.get(s);if(!refs){refs=new Map();shieldGrave2004.set(s,refs);}
    const event={p,done:false};for(const x of api.shieldCards(shield))refs.set(x.uid,{event,serial:(x.zoneSerial||0)+1});

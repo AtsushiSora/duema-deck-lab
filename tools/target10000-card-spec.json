@@ -101104,5 +101104,110 @@
       },
       "effect": "champion"
     }
+  },
+  "dmrp04m-002": {
+    "phase": 2173,
+    "faces": [
+      {
+        "name": "コンゴウノ裁徒",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、または表向きのカードが相手のシールドゾーンから離れた時、自分の山札の上から１枚目を表向きにして、新しいシールドとして自分のシールドゾーンに置いてもよい。\n相手のクリーチャーがブレイクするシールドを、相手のかわりに自分が選ぶ。",
+        "race": "ドラゴンギルド/メタリカ/サバキスト",
+        "powerText": "7500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1659ShieldChoose": true,
+      "g2173EnemyFaceUpLeft": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ShieldTop",
+              "n": 1,
+              "faceUp": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp07-s04": {
+    "phase": 2173,
+    "faces": [
+      {
+        "name": "卍堕呪 ゾグジグス",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分のクリーチャーを１体選ぶ。そのクリーチャーに含まれるカード１枚につき、カードを１枚引いてもよい。その後、そのクリーチャーに含まれるカード１枚につき、相手のクリーチャーを１体選び、持ち主の手札に戻す。\nこのターン、自分の手札の枚数以下のコストを持つ呪文を、相手は唱えられない。",
+        "race": "魔導具",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Zog2173"
+        },
+        {
+          "op": "Lock",
+          "g1740UntilEnd": true,
+          "limit": {
+            "kind": "g2173HandSpellLock"
+          }
+        }
+      ]
+    }
+  },
+  "dmrp11-s05": {
+    "phase": 2173,
+    "faces": [
+      {
+        "name": "カエルB ジャック",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーは攻撃できない。\n自分が呪文を唱える時、自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、その呪文を唱えるコストを１少なくする。ただし、コストは０以下にならない。\n各ターン、自分がはじめて呪文を唱えた時、カードを１枚引く。",
+        "race": "トリックス",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "race": "トリックス/ワンダフォース",
+      "noAttack": true,
+      "g2173TapSpells": true,
+      "g204SpellWatch": {
+        "who": "self",
+        "g965FirstSpell": true,
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1
+          }
+        ]
+      }
+    }
   }
 }

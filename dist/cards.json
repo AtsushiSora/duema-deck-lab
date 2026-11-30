@@ -352412,23 +352412,114 @@
       "effect": "champion",
       "supportBatch": "phase-2172",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04m-002",
+      "name": "コンゴウノ裁徒",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7500,
+      "race": "ドラゴンギルド/メタリカ/サバキスト",
+      "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、または表向きのカードが相手のシールドゾーンから離れた時、自分の山札の上から１枚目を表向きにして、新しいシールドとして自分のシールドゾーンに置いてもよい。\n相手のクリーチャーがブレイクするシールドを、相手のかわりに自分が選ぶ。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04m-002",
+      "limit": 4,
+      "breaker": 2,
+      "g1659ShieldChoose": true,
+      "g2173EnemyFaceUpLeft": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ShieldTop",
+              "n": 1,
+              "faceUp": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2173",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp07-s04",
+      "name": "卍堕呪 ゾグジグス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "魔導具",
+      "text": "自分のクリーチャーを１体選ぶ。そのクリーチャーに含まれるカード１枚につき、カードを１枚引いてもよい。その後、そのクリーチャーに含まれるカード１枚につき、相手のクリーチャーを１体選び、持ち主の手札に戻す。\nこのターン、自分の手札の枚数以下のコストを持つ呪文を、相手は唱えられない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp07-s04",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Zog2173"
+        },
+        {
+          "op": "Lock",
+          "g1740UntilEnd": true,
+          "limit": {
+            "kind": "g2173HandSpellLock"
+          }
+        }
+      ],
+      "supportBatch": "phase-2173",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp11-s05",
+      "name": "カエルB ジャック",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 7000,
+      "race": "トリックス/ワンダフォース",
+      "text": "このクリーチャーは攻撃できない。\n自分が呪文を唱える時、自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、その呪文を唱えるコストを１少なくする。ただし、コストは０以下にならない。\n各ターン、自分がはじめて呪文を唱えた時、カードを１枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp11-s05",
+      "limit": 4,
+      "noAttack": true,
+      "g2173TapSpells": true,
+      "g204SpellWatch": {
+        "who": "self",
+        "g965FirstSpell": true,
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1
+          }
+        ]
+      },
+      "supportBatch": "phase-2173",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2172,
-    "checkedAt": "2026-11-30T13:35:32.080Z",
-    "baseCount": 10701,
+    "phase": 2173,
+    "checkedAt": "2026-11-30T13:42:23.455Z",
+    "baseCount": 10704,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10704,
+    "totalCount": 10707,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/34229/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36610/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36611/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36612/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36101/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36102/"
+      "https://dm.takaratomy.co.jp/rule/qa/42926/",
+      "https://dm.takaratomy.co.jp/rule/qa/40610/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -387735,6 +387826,26 @@
           "https://dm.takaratomy.co.jp/rule/qa/40437/",
           "https://dm.takaratomy.co.jp/rule/qa/45448/",
           "https://dm.takaratomy.co.jp/rule/qa/39988/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2172,
+        "checkedAt": "2026-11-30T13:35:32.080Z",
+        "baseCount": 10701,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10704,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/34229/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36610/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36611/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36612/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36101/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36102/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
