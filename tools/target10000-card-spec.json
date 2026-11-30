@@ -106966,5 +106966,332 @@
       ],
       "breaker": "∞"
     }
+  },
+  "dmr10-005": {
+    "phase": 2193,
+    "faces": [
+      {
+        "name": "封滅のマントラ ストロガノフ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンにある自分のオラクルはすべて「スレイヤー」を得る。（「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\n自分のオラクルが破壊される時、墓地に置くかわりに自分の手札に戻す。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "オラクル/グランド・デビル/ドラゴン・ゾンビ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "オラクル"
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g390DestroyToHand": {
+        "filter": {
+          "creature": true,
+          "race": "オラクル"
+        }
+      }
+    }
+  },
+  "dm13-s05": {
+    "phase": 2193,
+    "faces": [
+      {
+        "name": "無双恐皇ガラムタ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nシンパシー:デスパペットおよびビーストフォーク(このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のデスパペットまたはビーストフォーク１体につき１少なくなる。ただしコストは２より少なくならない)\nこのクリーチャーが攻撃する時、このターンの終わりまで、誰も｢S・トリガー｣を使うことはできない。",
+        "race": "ダークロード/アース・ドラゴン",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "amount": 1,
+        "minimum": 2,
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "デスパペット",
+            "ビーストフォーク"
+          ]
+        }
+      },
+      "g34Attack": [
+        {
+          "op": "NoTriggers2193"
+        }
+      ]
+    }
+  },
+  "dm23ex2-ChoG008": {
+    "phase": 2193,
+    "faces": [
+      {
+        "name": "無双恐皇ガラムタ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "シンパシー：デスパペットとビーストフォーク（自分のデスパペットまたはビーストフォークのクリーチャー１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは１以下にはならない）\nこのクリーチャーが攻撃する時、そのターン中、誰も「S・トリガー」を使えない。",
+        "race": "ダークロード/アース・ドラゴン",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "amount": 1,
+        "minimum": 2,
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "デスパペット",
+            "ビーストフォーク"
+          ]
+        }
+      },
+      "g34Attack": [
+        {
+          "op": "NoTriggers2193"
+        }
+      ]
+    }
+  },
+  "dmr08-s02": {
+    "phase": 2193,
+    "faces": [
+      {
+        "name": "真実の王 ヴィオラ・ソナタ",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、相手のクリーチャーを１体、破壊する。その後、進化ではないドラゴンを１体、自分の墓地からバトルゾーンに出してもよい。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n自分の進化ではないドラゴンが破壊される時、墓地に置くかわりに、新しいシールドとして自分のシールドゾーンに裏向きにして加える。",
+        "race": "キング・コマンド・ドラゴン/アンノウン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave"
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ドラゴン",
+            "nonEvolution": true
+          }
+        }
+      ],
+      "g877DestroyToShield": {
+        "creature": true,
+        "race": "ドラゴン",
+        "nonEvolution": true,
+        "g2193IncludeSelf": true
+      }
+    }
+  },
+  "dmx19-s02": {
+    "phase": 2193,
+    "faces": [
+      {
+        "name": "真実の王 ヴィオラ・ソナタ",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、相手のクリーチャーを１体、破壊する。その後、進化ではないドラゴンを１体、自分の墓地からバトルゾーンに出してもよい。\nT・ブレイカー\n自分の進化ではないドラゴンが破壊される時、墓地に置くかわりに、新しいシールドとして自分のシールドゾーンに裏向きにして加える。",
+        "race": "キング・コマンド・ドラゴン/アンノウン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave"
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ドラゴン",
+            "nonEvolution": true
+          }
+        }
+      ],
+      "g877DestroyToShield": {
+        "creature": true,
+        "race": "ドラゴン",
+        "nonEvolution": true,
+        "g2193IncludeSelf": true
+      }
+    }
+  },
+  "dmex12-s02": {
+    "phase": 2193,
+    "faces": [
+      {
+        "name": "真実の王 ヴィオラ・ソナタ",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "T・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体破壊する。その後、進化ではないドラゴンを１体、自分の墓地からバトルゾーンに出してもよい。\n自分の進化ではないドラゴンが破壊される時、墓地に置くかわりに、裏向きにして、新しいシールドとしてシールドゾーンに加える。",
+        "race": "キング・コマンド・ドラゴン/アンノウン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave"
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ドラゴン",
+            "nonEvolution": true
+          }
+        }
+      ],
+      "g877DestroyToShield": {
+        "creature": true,
+        "race": "ドラゴン",
+        "nonEvolution": true,
+        "g2193IncludeSelf": true
+      }
+    }
+  },
+  "dm25bd1-008": {
+    "phase": 2193,
+    "faces": [
+      {
+        "name": "ボルシャック・ネオメビウス",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "NEO進化：ドラゴン・クリーチャー１体の上に置いてもよい。\nT・ブレイカー\nこのクリーチャーが攻撃する時、自分のシールドを１つ手札に加えてもよい。ただし、その「S・トリガー」は使えない。そうしたら、相手の、「ブロッカー」を持つクリーチャーまたはパワー6000以下のクリーチャーを１体選び、破壊する。\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "category": "ドラゴン"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g191FirstTapUntap": true,
+      "g34Attack": [
+        {
+          "op": "NeoMeb2193"
+        }
+      ]
+    }
+  },
+  "dm25bd1-SP5": {
+    "phase": 2193,
+    "faces": [
+      {
+        "name": "ボルシャック・ネオメビウス",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "NEO進化：ドラゴン・クリーチャー１体の上に置いてもよい。\nT・ブレイカー\nこのクリーチャーが攻撃する時、自分のシールドを１つ手札に加えてもよい。ただし、その「S・トリガー」は使えない。そうしたら、相手の、「ブロッカー」を持つクリーチャーまたはパワー6000以下のクリーチャーを１体選び、破壊する。\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "category": "ドラゴン"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g191FirstTapUntap": true,
+      "g34Attack": [
+        {
+          "op": "NeoMeb2193"
+        }
+      ]
+    }
   }
 }

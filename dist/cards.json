@@ -355007,20 +355007,165 @@
       "breaker": "∞",
       "supportBatch": "phase-2192",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr10-005",
+      "name": "封滅のマントラ ストロガノフ",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "オラクル/グランド・デビル/ドラゴン・ゾンビ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンにある自分のオラクルはすべて「スレイヤー」を得る。（「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\n自分のオラクルが破壊される時、墓地に置くかわりに自分の手札に戻す。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-005",
+      "limit": 4,
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "オラクル"
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g390DestroyToHand": {
+        "filter": {
+          "creature": true,
+          "race": "オラクル"
+        }
+      },
+      "supportBatch": "phase-2193",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm13-s05",
+      "name": "無双恐皇ガラムタ",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ダークロード/アース・ドラゴン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nシンパシー:デスパペットおよびビーストフォーク(このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のデスパペットまたはビーストフォーク１体につき１少なくなる。ただしコストは２より少なくならない)\nこのクリーチャーが攻撃する時、このターンの終わりまで、誰も｢S・トリガー｣を使うことはできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm13-s05",
+      "limit": 4,
+      "g211Sympathy": {
+        "amount": 1,
+        "minimum": 2,
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "デスパペット",
+            "ビーストフォーク"
+          ]
+        }
+      },
+      "g34Attack": [
+        {
+          "op": "NoTriggers2193"
+        }
+      ],
+      "supportBatch": "phase-2193",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr08-s02",
+      "name": "真実の王 ヴィオラ・ソナタ",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "キング・コマンド・ドラゴン/アンノウン",
+      "text": "このクリーチャーをバトルゾーンに出した時、相手のクリーチャーを１体、破壊する。その後、進化ではないドラゴンを１体、自分の墓地からバトルゾーンに出してもよい。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n自分の進化ではないドラゴンが破壊される時、墓地に置くかわりに、新しいシールドとして自分のシールドゾーンに裏向きにして加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08-s02",
+      "limit": 4,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave"
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ドラゴン",
+            "nonEvolution": true
+          }
+        }
+      ],
+      "g877DestroyToShield": {
+        "creature": true,
+        "race": "ドラゴン",
+        "nonEvolution": true,
+        "g2193IncludeSelf": true
+      },
+      "supportBatch": "phase-2193",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25bd1-008",
+      "name": "ボルシャック・ネオメビウス",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12000,
+      "race": "アーマード・ドラゴン",
+      "text": "NEO進化：ドラゴン・クリーチャー１体の上に置いてもよい。\nT・ブレイカー\nこのクリーチャーが攻撃する時、自分のシールドを１つ手札に加えてもよい。ただし、その「S・トリガー」は使えない。そうしたら、相手の、「ブロッカー」を持つクリーチャーまたはパワー6000以下のクリーチャーを１体選び、破壊する。\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25bd1-008",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "category": "ドラゴン"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g191FirstTapUntap": true,
+      "g34Attack": [
+        {
+          "op": "NeoMeb2193"
+        }
+      ],
+      "supportBatch": "phase-2193",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2192,
-    "checkedAt": "2026-11-30T16:40:17.523Z",
-    "baseCount": 10767,
+    "phase": 2193,
+    "checkedAt": "2026-11-30T16:48:37.562Z",
+    "baseCount": 10771,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10771,
+    "totalCount": 10775,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41549/",
-      "https://dm.takaratomy.co.jp/rule/qa/39419/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35889/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36912/",
+      "https://dm.takaratomy.co.jp/rule/qa/42377/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -390645,6 +390790,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/34344/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35622/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2192,
+        "checkedAt": "2026-11-30T16:40:17.523Z",
+        "baseCount": 10767,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10771,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41549/",
+          "https://dm.takaratomy.co.jp/rule/qa/39419/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35889/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

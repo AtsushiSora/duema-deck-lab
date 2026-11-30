@@ -104,6 +104,7 @@ export function createExtendedRules(api){
  const creatures=(s,p)=>s.players[p].battle.filter(x=>api.isCreature(s,x));
  // Evaluate shield-trigger permission independently of G・ストライク and S・バック.
  function triggerLocked597(s,p,c,remaining=s.players[p].shields.length,breaker){
+  if(s.extLimits?.some(l=>l.kind==='g2193NoST'&&l.player===p))return true;
   const other=1-p,field=creatures(s,other);
   const applies=(x,own)=>{
    const lock=!x.sealed&&!x.faceDown&&effective(x,s).g597TriggerLock;

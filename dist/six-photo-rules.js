@@ -3012,6 +3012,11 @@ export function createSixPhotoRules(api){
   for(const ref of t.refs||[]){const y=s.players[1-t.p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation);if(y)(y.powerModifiers??=[]).push({amount:-2000,expires:'end',who:s.active});}
   api.powerCleanup(s);break;
  }
+ case'g34_NoTriggers2193':for(const player of[0,1])(s.extLimits??=[]).push({kind:'g2193NoST',player,expires:'end',who:s.active});break;
+ case'g34_NeoMeb2193':{
+  const rows=own.shields.filter(x=>api.shieldCards(x).some(y=>!y.g37ShieldHeld));
+  if(rows.length)choice(s,t,'自分のシールドを1つ手札へ加える？（S・トリガー不可）',[...rows.map((x,i)=>opt('シールド '+(i+1),x.uid,10)),skip()]);break;
+ }
  case'g34_SisSweep2190':start(s,t,[{op:'Offer',defs:[{op:'Sweep',both:true,to:'mana',toOwnerMana:true,tapped:true,g179Other:true,filter:{creature:true,max:own.grave.length}}]}]);break;
  case'g34_SisTerminal2190':
   if(!s.g7TerminalUsed?.[t.p])choice(s,t,'終極宣言を使う？（ゲーム中1回）',[opt('終極宣言する',true,25),skip()]);
@@ -10959,6 +10964,11 @@ export function createSixPhotoRules(api){
   else put(s,after);
   break;
  }
+ case'g34_NeoMeb2193':{
+  const root=own.shields.find(x=>x.uid===v&&api.shieldCards(x).some(y=>!y.g37ShieldHeld));if(!root)break;
+  api.moveShield(s,t.p,root.uid,'hand',{noST:true});
+  start(s,t,[{op:'Target',to:'grave',filter:{any:[{blocker:true},{maxPower:6000,g199Power:true}]}}]);break;
+ }
  case'g34_DiscardFor248':{
   const y=own.hand.find(y=>y.uid===v);
   if(y&&matches(s,t.p,y,t.g488DiscardFilter)){
@@ -13057,7 +13067,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  taiyoShield2039(s,p,x){return !x.sealed&&!x.faceDown&&api.isCreature(s,x)&&!api.isEvolution(x)&&cost(effective(x,s,true))<=5&&colors(effective(x,s,true)).some(c=>c==='光'||c==='火')&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2039Taiyo);},
  destroyToShield877(s,p,x){
   return creatures(s,p).some(source=>{
-   if(source.uid===x.uid||source.sealed||!card(source).g877DestroyToShield)return false;
+   if(source.sealed||source.faceDown||!card(source).g877DestroyToShield||source.uid===x.uid&&!card(source).g877DestroyToShield.g2193IncludeSelf)return false;
    const filter=effective(source,s).g877DestroyToShield;
    return filter&&matches(s,p,x,filter);
   });
