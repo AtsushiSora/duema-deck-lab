@@ -97909,5 +97909,311 @@
         }
       ]
     }
+  },
+  "dmex01-048": {
+    "phase": 2163,
+    "faces": [
+      {
+        "name": "超絶の名 シャーロック",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nQ・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、サイキック・クリーチャーとドラグハートをすべて、持ち主の超次元ゾーンに戻す。\n誰も超次元ゾーンからバトルゾーンにカードを出せない。\n相手がクリーチャーを選ぶ時、これを選ぶことはできない。（ただし、このクリーチャーを攻撃またはブロックしてもよい）",
+        "race": "アンノウン",
+        "powerText": "23000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 4,
+      "untargetable": true,
+      "g2163ExtraEntryLock": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "extra",
+          "filter": {
+            "any": [
+              {
+                "creature": true,
+                "g1085Psychic": true
+              },
+              {
+                "g1451Dragheart": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "dmr14-s05": {
+    "phase": 2163,
+    "faces": [
+      {
+        "name": "邪帝類五龍目 ドミティウス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から５枚を見る。その中から、コスト７以下の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーをそれぞれ１体ずつ選び、バトルゾーンに出してもよい。その後、残りを好きな順序で山札の一番下に置く。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "limit": 5,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "filter": {
+            "creature": true,
+            "max": 7
+          }
+        }
+      ]
+    }
+  },
+  "promoy15-062": {
+    "phase": 2163,
+    "faces": [
+      {
+        "name": "邪帝類五龍目 ドミティウス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "T・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\nこのクリーチャーをバトルゾーンに出した時、自分の山札の上から５枚を見る。その中から、コスト７以下の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーをそれぞれ１体ずつ選び、バトルゾーンに出してもよい。その後、残りを好きな順序で山札の一番下に置く。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "limit": 5,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "filter": {
+            "creature": true,
+            "max": 7
+          }
+        }
+      ]
+    }
+  },
+  "dm26ex3-014": {
+    "phase": 2163,
+    "faces": [
+      {
+        "name": "邪帝類五龍目 ドミティウス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "T・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から５枚を見る。その中から、コスト７以下の各文明のクリーチャーを１体ずつ選び、出してもよい。その後、残りを好きな順序で山札の下に置く。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "limit": 5,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "filter": {
+            "creature": true,
+            "max": 7
+          }
+        }
+      ]
+    }
+  },
+  "dmex16-032": {
+    "phase": 2163,
+    "faces": [
+      {
+        "name": "邪帝類五龍目 ドミティウス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "T・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から５枚を見る。その中から、コスト７以下の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーをそれぞれ１体ずつ選び、出してもよい。その後、残りを好きな順序で山札の下に置く。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "limit": 5,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "filter": {
+            "creature": true,
+            "max": 7
+          }
+        }
+      ]
+    }
+  },
+  "dmbd01-003": {
+    "phase": 2163,
+    "faces": [
+      {
+        "name": "天罪堕将 アルカクラウン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/自然",
+        "civilizations": [
+          "光",
+          "闇",
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から５枚を見る。その中から、コスト７以下の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーをそれぞれ１体ずつ選び、バトルゾーンに出してもよい。その後、残りを好きな順序で山札の一番下に置く。",
+        "race": "エンジェル・コマンド/デーモン・コマンド/ロスト・クルセイダー",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "limit": 5,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "filter": {
+            "creature": true,
+            "max": 7
+          }
+        }
+      ]
+    }
+  },
+  "dm26ex2-MC007": {
+    "phase": 2163,
+    "faces": [
+      {
+        "name": "天罪堕将 アルカクラウン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/自然",
+        "civilizations": [
+          "光",
+          "闇",
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "T・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から５枚を見る。その中から、コスト７以下の各文明のクリーチャーを１体ずつ選び、出してもよい。その後、残りを好きな順序で山札の下に置く。",
+        "race": "エンジェル・コマンド/デーモン・コマンド/ロスト・クルセイダー",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "limit": 5,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "filter": {
+            "creature": true,
+            "max": 7
+          }
+        }
+      ]
+    }
   }
 }

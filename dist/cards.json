@@ -351116,19 +351116,141 @@
       ],
       "supportBatch": "phase-2162",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex01-048",
+      "name": "超絶の名 シャーロック",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 23000,
+      "race": "アンノウン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nQ・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、サイキック・クリーチャーとドラグハートをすべて、持ち主の超次元ゾーンに戻す。\n誰も超次元ゾーンからバトルゾーンにカードを出せない。\n相手がクリーチャーを選ぶ時、これを選ぶことはできない。（ただし、このクリーチャーを攻撃またはブロックしてもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex01-048",
+      "limit": 4,
+      "breaker": 4,
+      "untargetable": true,
+      "g2163ExtraEntryLock": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "extra",
+          "filter": {
+            "any": [
+              {
+                "creature": true,
+                "g1085Psychic": true
+              },
+              {
+                "g1451Dragheart": true
+              }
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2163",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr14-s05",
+      "name": "邪帝類五龍目 ドミティウス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "ジュラシック・コマンド・ドラゴン",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から５枚を見る。その中から、コスト７以下の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーをそれぞれ１体ずつ選び、バトルゾーンに出してもよい。その後、残りを好きな順序で山札の一番下に置く。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr14-s05",
+      "limit": 4,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "limit": 5,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "filter": {
+            "creature": true,
+            "max": 7
+          }
+        }
+      ],
+      "supportBatch": "phase-2163",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd01-003",
+      "name": "天罪堕将 アルカクラウン",
+      "civ": "光/闇/自然",
+      "civilizations": [
+        "光",
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "エンジェル・コマンド/デーモン・コマンド/ロスト・クルセイダー",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から５枚を見る。その中から、コスト７以下の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーをそれぞれ１体ずつ選び、バトルゾーンに出してもよい。その後、残りを好きな順序で山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd01-003",
+      "limit": 4,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "limit": 5,
+          "rest": "bottom",
+          "g841DeckPeek": true,
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "filter": {
+            "creature": true,
+            "max": 7
+          }
+        }
+      ],
+      "supportBatch": "phase-2163",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2162,
-    "checkedAt": "2026-11-30T12:10:01.331Z",
-    "baseCount": 10668,
-    "newEffectCards": 4,
+    "phase": 2163,
+    "checkedAt": "2026-11-30T12:14:53.052Z",
+    "baseCount": 10672,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10672,
+    "totalCount": 10675,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41173/",
-      "https://dm.takaratomy.co.jp/rule/qa/33620/"
+      "https://dm.takaratomy.co.jp/rule/qa/40494/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -386277,6 +386399,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/33605/",
           "https://dm.takaratomy.co.jp/rule/qa/48040/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2162,
+        "checkedAt": "2026-11-30T12:10:01.331Z",
+        "baseCount": 10668,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10672,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41173/",
+          "https://dm.takaratomy.co.jp/rule/qa/33620/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
