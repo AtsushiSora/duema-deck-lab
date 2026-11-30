@@ -10,27 +10,29 @@ export function tabletopFieldHTML({own,mana,shields,creatures,utilities,heading=
 export function captureTabletopScroll(root){return [...(root?.querySelectorAll?.('[data-tabletop-scroll]')||[])].map(el=>({key:el.dataset.tabletopScroll,left:el.scrollLeft,top:el.scrollTop}));}
 export function restoreTabletopScroll(root,rows){const saved=new Map((rows||[]).map(row=>[row.key,row]));for(const el of root?.querySelectorAll?.('[data-tabletop-scroll]')||[]){const row=saved.get(el.dataset.tabletopScroll);if(row){el.scrollLeft=el.dataset.tabletopFit==='screen'?0:row.left;el.scrollTop=el.dataset.tabletopFit==='screen'?0:row.top;}}}
 
-// Fit one common card size to the six board lanes and the hand, never to card count.
-export function tabletopScreenSize({laneHeights=[],handTrackHeight=0,handHeight=0,handColumn=false}={}){
- if(laneHeights.length!==6||laneHeights.some(n=>!Number.isFinite(n)||n<=0)||!Number.isFinite(handTrackHeight)||handTrackHeight<=0)return null;
- const lane=Math.min(...laneHeights),available=handColumn?Math.min(lane,handTrackHeight):(lane*6+handTrackHeight)/7;
- const height=Math.max(1,Math.floor(Math.min(126,available)+.05)),width=height*5/7;
- return {height,width,handHeight:height+Math.max(0,handHeight-handTrackHeight),handWidth:Math.max(90,Math.min(130,width+18))};
+// Fit primary cards and compact utility cards to their own lanes, never to card count.
+export function tabletopScreenSize({mainLaneHeights=[],utilityLaneHeights=[],handTrackHeight=0,handHeight=0,handColumn=false,utilityRatio=.6}={}){
+ if(mainLaneHeights.length!==4||utilityLaneHeights.length!==2||[...mainLaneHeights,...utilityLaneHeights].some(n=>!Number.isFinite(n)||n<=0)||!Number.isFinite(handTrackHeight)||handTrackHeight<=0||!Number.isFinite(utilityRatio)||utilityRatio<=0||utilityRatio>1)return null;
+ const main=Math.min(...mainLaneHeights),budget=4+2*utilityRatio,available=handColumn?Math.min(main,handTrackHeight):(main*budget+handTrackHeight)/(budget+1);
+ const height=Math.max(1,Math.floor(Math.min(126,available)+.05)),width=height*5/7,handDelta=handColumn?0:height-handTrackHeight;
+ const utilityAvailable=Math.min(...utilityLaneHeights)-utilityRatio*handDelta/budget;
+ const utilityHeight=Math.max(1,Math.floor(Math.min(height*.65,utilityAvailable)+.05)),utilityWidth=utilityHeight*5/7;
+ return {height,width,utilityHeight,utilityWidth,handHeight:height+Math.max(0,handHeight-handTrackHeight),handWidth:Math.max(90,Math.min(130,width+18))};
 }
 export function bindTabletopScreen(root,{view=globalThis.window}={}){
  const board=root?.querySelector?.('.tabletop-board'),hand=root?.querySelector?.('.hand-shelf'),track=hand?.querySelector?.('.hand-shelf-cards');
  if(!board||!hand||!track||!root.style)return ()=>{};
- const area=board.closest('.manual-board-area')||board,stage=hand.parentElement,lanes=[...board.querySelectorAll('.play-creatures,.shield-tiles,.board-mana-cards')];
- let frame=null,stopped=false;const keys=['--table-viewport-height','--table-card-width','--table-card-height','--table-hand-size','--table-hand-column-width'];
+ const area=board.closest('.manual-board-area')||board,stage=hand.parentElement,mainLanes=[...board.querySelectorAll('.play-creatures,.board-mana-cards')],utilityLanes=[...board.querySelectorAll('.shield-tiles')];
+ let frame=null,stopped=false;const keys=['--table-viewport-height','--table-card-width','--table-card-height','--table-utility-card-height','--table-utility-card-width','--table-hand-size','--table-hand-column-width'];
  const set=(key,value)=>{if(root.style.getPropertyValue(key)!==value)root.style.setProperty(key,value);};
  const insideHeight=el=>{const s=view.getComputedStyle(el);return el.clientHeight-(parseFloat(s.paddingTop)||0)-(parseFloat(s.paddingBottom)||0);};
  function fit(){
   frame=null;if(stopped)return;
   const viewport=view.visualViewport,height=viewport&&(!viewport.scale||viewport.scale===1)?viewport.height:view.innerHeight;
   if(Number.isFinite(height)&&height>0)set('--table-viewport-height',Math.floor(height)+'px');
-  const size=tabletopScreenSize({laneHeights:lanes.map(insideHeight),handTrackHeight:insideHeight(track),handHeight:hand.getBoundingClientRect().height,handColumn:view.getComputedStyle(track).flexDirection==='column'});
+  const size=tabletopScreenSize({mainLaneHeights:mainLanes.map(insideHeight),utilityLaneHeights:utilityLanes.map(insideHeight),utilityRatio:parseFloat(view.getComputedStyle(root).getPropertyValue('--table-utility-track'))||.6,handTrackHeight:insideHeight(track),handHeight:hand.getBoundingClientRect().height,handColumn:view.getComputedStyle(track).flexDirection==='column'});
   if(!size)return;
-  set('--table-card-height',size.height+'px');set('--table-card-width',size.width+'px');set('--table-hand-size',size.handHeight+'px');set('--table-hand-column-width',size.handWidth+'px');
+  set('--table-card-height',size.height+'px');set('--table-card-width',size.width+'px');set('--table-utility-card-height',size.utilityHeight+'px');set('--table-utility-card-width',size.utilityWidth+'px');set('--table-hand-size',size.handHeight+'px');set('--table-hand-column-width',size.handWidth+'px');
   area.dataset.tabletopFit='screen';area.scrollTop=0;area.scrollLeft=0;
  }
  const schedule=()=>{if(stopped||frame!==null)return;if(view.requestAnimationFrame)frame=view.requestAnimationFrame(fit);else fit();};

@@ -1,4 +1,4 @@
-/* Optional presentation only: fixed card dimensions, independent lanes, native actions. */
+/* Optional presentation only: zone-specific card dimensions, independent lanes, native actions. */
 .battle-view-toggle{min-height:40px;max-width:150px;padding:6px 10px;border:1px solid #689d87;border-radius:9px;background:#173f34;color:#f1fff7;font:inherit;font-size:12px;font-weight:700;white-space:normal;cursor:pointer}
 .tabletop-status{display:none}
 body.tabletop-playing{--table-card-width:90px;--table-card-height:126px;--table-lane-height:156px;--table-hand-size:170px;background:#081b18;overflow:hidden!important;overscroll-behavior:none}
@@ -116,7 +116,7 @@ body.tabletop-playing .manual-stage>.ai-playback{min-height:44px!important;heigh
  body.tabletop-playing .manual-stage>.ai-playback{grid-column:1;grid-row:1}
 }
 
-/* One-screen board: viewport height changes the common size, card count never does. */
+/* One-screen board: viewport height sets each zone size, card count never does. */
 body.tabletop-playing{--table-card-height:40px;--table-card-width:calc(var(--table-card-height)*5/7);--table-hand-size:73px;--table-hand-column-width:100px}
 body.tabletop-playing #app,body.tabletop-playing .app-shell{height:var(--table-viewport-height,100dvh)!important;max-height:var(--table-viewport-height,100dvh)!important}
 body.tabletop-playing .tabletop-status{padding:3px 5px;gap:4px}
@@ -136,7 +136,7 @@ body.tabletop-playing .online-feedback{min-height:36px;max-height:40px;overflow:
 body.tabletop-playing .online-feedback-message{min-width:0}.tabletop-playing .online-feedback-message small{font-size:8px}.tabletop-playing .online-feedback-message strong{font-size:10px;line-height:12px}
 body.tabletop-playing .manual-board-area,body.tabletop-playing .online-board.tabletop-board{overflow:hidden!important;scrollbar-gutter:auto;overscroll-behavior:none}
 body.tabletop-playing .tabletop-board{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 8px minmax(0,1fr);height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden}
-body.tabletop-playing .tabletop-board .tabletop-field{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:18px repeat(3,minmax(0,1fr));gap:2px;padding:2px!important;height:100%;min-height:0;max-height:100%}
+body.tabletop-playing .tabletop-board .tabletop-field{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:18px minmax(0,1fr) minmax(0,var(--table-utility-track,.6fr)) minmax(0,1fr);gap:2px;padding:2px!important;height:100%;min-height:0;max-height:100%}
 body.tabletop-playing .tabletop-field>*{grid-column:1!important;min-height:0;max-height:100%;box-sizing:border-box}
 body.tabletop-playing .tabletop-player{height:18px!important;min-height:0!important;max-height:18px!important;padding:0 3px;gap:4px;flex-wrap:nowrap;overflow:hidden;font-size:9px}
 body.tabletop-playing .tabletop-player>strong{font-size:9px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:0;min-width:0}
@@ -175,7 +175,7 @@ body.tabletop-playing .hand-shelf-ready{padding:0 1px;font-size:6px;line-height:
 }
 
 @media(max-height:500px) and (orientation:landscape){
- body.tabletop-playing .tabletop-board .tabletop-field{grid-template-rows:12px repeat(3,minmax(0,1fr));gap:1px}
+ body.tabletop-playing .tabletop-board .tabletop-field{grid-template-rows:12px minmax(0,1fr) minmax(0,var(--table-utility-track,.7fr)) minmax(0,1fr);gap:1px}
  body.tabletop-playing .tabletop-board .tabletop-player{height:12px!important;max-height:12px!important;font-size:8px}
  body.tabletop-playing .tabletop-board .tabletop-player>strong{font-size:8px;line-height:12px}
  body.tabletop-playing .tabletop-battle,body.tabletop-playing .play-mana,body.tabletop-playing .tabletop-board .play-shields,body.tabletop-playing .tabletop-pile{grid-template-rows:10px minmax(0,1fr)}
@@ -220,3 +220,22 @@ body.tabletop-playing .tabletop-board :is(.tabletop-zone-heading,.board-mana-sum
 body.tabletop-playing .tabletop-board .shield-tile{background:#082b3c}
 body.tabletop-playing .tabletop-board .shield-tile::before{content:'';position:absolute;inset:0;border-radius:inherit;background:url('assets/home-card-back.jpg') center/contain no-repeat;pointer-events:none}
 body.tabletop-playing .tabletop-board .opponent-field .shield-tile::before,body.tabletop-playing .tabletop-board .opponent-field .shield-faceup-art{transform:rotate(180deg)}
+
+/* Battle and mana share larger rows; shields and piles use the compact row. */
+body.tabletop-playing{--table-utility-track:.6fr;--table-utility-card-height:26px;--table-utility-card-width:18.5714285714px}
+body.tabletop-playing .tabletop-utility{--table-card-height:var(--table-utility-card-height);--table-card-width:var(--table-utility-card-width)}
+body.tabletop-playing .tabletop-board .play-shields,body.tabletop-playing .tabletop-pile{grid-template-rows:12px minmax(0,1fr)}
+body.tabletop-playing .tabletop-utility .zone-caption{height:12px!important;max-height:12px;line-height:12px;font-size:8px}
+body.tabletop-playing .tabletop-utility .zone-caption b{font-size:8px;line-height:12px}
+body.tabletop-playing .tabletop-board .shield-tiles{padding:1px 3px 4px!important;gap:4px!important}
+body.tabletop-playing .tabletop-pile{width:max(40px,calc(var(--table-card-width) + 6px))}
+body.tabletop-playing .tabletop-pile>strong{font-size:8px;line-height:12px}
+@media(max-height:500px) and (orientation:landscape){
+ body.tabletop-playing{--table-utility-track:.7fr}
+ body.tabletop-playing .tabletop-board .play-shields,body.tabletop-playing .tabletop-pile{grid-template-rows:10px minmax(0,1fr)}
+ body.tabletop-playing .tabletop-utility .zone-caption{height:10px!important;max-height:10px;line-height:10px}
+ body.tabletop-playing .tabletop-pile>strong{line-height:10px}
+}
+body.tabletop-playing .tabletop-utility .play-shields>:is(.shield-faceup-button,[data-action="online-zone"]){height:12px;min-height:12px;line-height:10px;font-size:7px}
+body.tabletop-playing .tabletop-utility :is(.tabletop-card-back,.tabletop-grave-card)>span:not(.art-card){font-size:8px;line-height:9px;text-align:center;white-space:normal}
+@media(max-height:500px) and (orientation:landscape){body.tabletop-playing .tabletop-utility .play-shields>:is(.shield-faceup-button,[data-action="online-zone"]){height:10px;min-height:10px;line-height:8px}}
