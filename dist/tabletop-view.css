@@ -213,3 +213,10 @@ body.tabletop-playing .is-unified .tabletop-tools [data-action="manual-ai-pause"
 /* Reserve legible pile columns before giving the remaining utility row to shields. */
 body.tabletop-playing .tabletop-pile{width:max(56px,calc(var(--table-card-width) + 6px));padding:0 2px;border:1px solid #779d8180;border-radius:4px;background:#041a1633;box-sizing:border-box}
 body.tabletop-playing .tabletop-pile>strong{font-size:9px;text-align:center}
+/* Clear zone fills so the deck's playmat remains visible between cards. */
+body.tabletop-playing .tabletop-board :is(.tabletop-battle,.play-mana,.play-shields,.tabletop-pile,.play-creatures,.shield-tiles,.board-mana-cards){background:transparent}
+body.tabletop-playing .tabletop-board :is(.tabletop-zone-heading,.board-mana-summary,.zone-caption,.tabletop-player,.tabletop-pile>strong){background:transparent!important;color:#f4fff7;text-shadow:0 1px 2px #000,0 0 3px #000}
+/* Rotate only the shield artwork; numbers, targeting and tap areas stay upright. */
+body.tabletop-playing .tabletop-board .shield-tile{background:#082b3c}
+body.tabletop-playing .tabletop-board .shield-tile::before{content:'';position:absolute;inset:0;border-radius:inherit;background:url('assets/home-card-back.jpg') center/contain no-repeat;pointer-events:none}
+body.tabletop-playing .tabletop-board .opponent-field .shield-tile::before,body.tabletop-playing .tabletop-board .opponent-field .shield-faceup-art{transform:rotate(180deg)}
