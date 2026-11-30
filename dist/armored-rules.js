@@ -11,6 +11,9 @@ export function createArmoredRules(api){
  const unit=(s,t)=>ownUnit(s,t.p,t.uid,t.incarnation||0);
  const ownUnit=(s,p,uid,inc)=>s.players[p].battle.find(x=>api.layers(x).some(y=>y.uid===uid&&(y.incarnation||0)===inc));
  const payCard=(c,payment)=>({...c,g7Payment:payment});
+ const energyCard2140=(s,p,x,origin,face=0)=>({...faces(api.zoneCard(s,p,x,origin))[face],summonOrigin:origin,executionUid:x.uid});
+ function energySource2140(s,t){const origin=t.origin||'hand',x=s.players[t.p][origin]?.find(x=>x.uid===t.uid&&(t.serial===undefined||(x.zoneSerial||0)===t.serial));if(!x||x.faceDown||!api.canMoveZone(s,t.p,origin))return null;const c=energyCard2140(s,t.p,x,origin,t.face||0);return c?.hyperEnergy&&api.energyPermits2140(s,t.p,x,c,origin).includes(t.permit??null)&&api.canCast(s,t.p,c,origin,x.cardOwner??t.p)&&(c.type==='spell'||api.canEnter(s,t.p,c,{origin,execution:true}))?{x,c,origin}:null;}
+
  const energyPool=(s,p,chosen,c)=>creatures(s,p).filter(x=>!x.tapped&&(c.type!=='spell'||!x.sealed&&!x.faceDown)&&!chosen.includes(x.uid)&&!chosen.some(uid=>cost(card(s.players[p].battle.find(y=>y.uid===uid)))===cost(card(x))));
  function canPayEnergy(s,p,c,payment){const chosen=payment.energy||[],copy={...s,players:s.players.map((x,i)=>i===p?{...x,battle:x.battle.map(y=>chosen.includes(y.uid)?{...y,tapped:true}:y)}:x)};return api.canPay(copy,p,payCard(c,payment));}
  function feasibleEnergy(s,p,c,payment,chosen=[]){
@@ -54,7 +57,7 @@ export function createArmoredRules(api){
   case'g7ValSelect':{const list=[...creatures(s,t.p),...creatures(s,1-t.p)].filter(x=>x.uid!==(unit(s,t)?.uid||t.uid)&&!t.selected.includes(x.uid));if(t.selected.length===2||!list.length){put(s,...t.selected.map(uid=>task('g7ValMode',t.p,t.source,{target:uid})));break;}choice(s,t,'タップまたはアンタップする他のクリーチャーを2体まで選ぶ',[...targetOptions(s,t.p,list),opt('ここまでで確定',null,0)]);break;}
   case'g7ValMode':{const owner=s.players.findIndex(p=>p.battle.some(x=>x.uid===t.target)),x=owner>=0?s.players[owner].battle.find(x=>x.uid===t.target):null;if(x)choice(s,t,card(x).name+'をどうする？',[opt('タップする',true,owner===t.p?-1:10,x.cardId),opt('アンタップする',false,owner===t.p?10:-1,x.cardId)]);break;}
   case'g7EnemyTap':{const list=creatures(s,t.p).filter(x=>!x.tapped&&!t.selected.includes(x.uid));if(t.selected.length===2||!list.length){for(const uid of t.selected)api.tap(s,t.p,own.battle.find(x=>x.uid===uid));break;}choice(s,t,'自分のアンタップ中のクリーチャーをタップするため選ぶ',list.map(x=>opt(card(x).name,x.uid,-cost(card(x)),x.cardId)));break;}
-  case'g7Energy':{const x=own.hand.find(x=>x.uid===t.uid);if(!x)break;const c=card(x),payment={...t.payment,energy:t.selected},list=noReduce(s,t.p)?[]:energyPool(s,t.p,t.selected,c).filter(y=>feasibleEnergy(s,t.p,c,t.payment,[...t.selected,y.uid]));choice(s,t,'ハイパーエナジーでタップする異なるコストのクリーチャー（'+t.selected.length+'体）',[...list.map(y=>opt(card(y).name+'（コスト'+card(y).cost+'）',y.uid,5,y.cardId)),...(canPayEnergy(s,t.p,c,payment)?[opt(c.type==='spell'?'この支払いで唱える':'この支払いで召喚',false,20,x.cardId)]:[]),opt('キャンセル',null,-20)]);break;}
+  case'g7Energy':{const row=energySource2140(s,t);if(!row)break;const{x,c}=row,payment={...t.payment,energy:t.selected},list=noReduce(s,t.p)?[]:energyPool(s,t.p,t.selected,c).filter(y=>feasibleEnergy(s,t.p,c,t.payment,[...t.selected,y.uid]));choice(s,t,'ハイパーエナジーでタップする異なるコストのクリーチャー（'+t.selected.length+'体）',[...list.map(y=>opt(card(y).name+'（コスト'+card(y).cost+'）',y.uid,5,y.cardId)),...(canPayEnergy(s,t.p,c,payment)?[opt(c.type==='spell'?'この支払いで唱える':'この支払いで召喚',false,20,x.cardId)]:[]),opt('キャンセル',null,-20)]);break;}
   default:throw Error('未実装のアーマード効果：'+t.op);
  }return true;}
  function chosen(s,t,value){if(!t.op.startsWith('g7'))return false;const own=s.players[t.p];switch(t.op){
@@ -68,15 +71,28 @@ export function createArmoredRules(api){
   case'g7ValSelect':if(value)put(s,{...t,selected:[...t.selected,value]});else put(s,...t.selected.map(uid=>task('g7ValMode',t.p,t.source,{target:uid})));break;
   case'g7ValMode':{const p=s.players.findIndex(p=>p.battle.some(x=>x.uid===t.target)),x=p>=0?s.players[p].battle.find(x=>x.uid===t.target):null;if(x){if(value)api.tap(s,p,x);else api.untap(s,p,x);}break;}
   case'g7EnemyTap':put(s,{...t,selected:[...t.selected,value]});break;
-  case'g7Energy':if(value)put(s,{...t,selected:[...t.selected,value]});else if(value===false){const x=own.hand.find(x=>x.uid===t.uid),payment={...t.payment,energy:t.selected};if(x&&canPayEnergy(s,t.p,card(x),payment))cast(s,t.p,x.uid,false,null,0,null,'hand','ハイパーエナジー',false,null,null,null,null,payment);}break;
+  case'g7Energy':if(value)put(s,{...t,selected:[...t.selected,value]});else if(value===false){const row=energySource2140(s,t),payment={...t.payment,energy:t.selected};if(row&&canPayEnergy(s,t.p,row.c,payment))cast(s,t.p,row.x.uid,false,null,t.face||0,null,row.origin,'ハイパーエナジー',false,t.permit??null,null,null,null,payment);}break;
   default:throw Error('未実装のアーマード選択：'+t.op);
  }return true;}
  return {run,chosen,
   effect(s,p,c,uid,entry){const more={uid,incarnation:entry?.incarnation||0};switch(c.effect){case'armoredBaku':put(s,task('g7Look',p,c.id));break;case'armoredValkyria':put(s,task('g7Valkyria',p,c.id));break;case'armoredVal':put(s,task('g7ValSelect',p,c.id,{...more,selected:[]}));break;case'armoredMonster':put(s,task('g7EnemyTap',1-p,c.id,{selected:[]}),task('draw',p,c.id,{n:1}),task('g5HandMana',p,c.id));break;default:return false;}return true;},
   discount(s,p,c){return selected(s,p,c).length+(dragon(c)?creatures(s,p).filter(x=>effective(x,s).chara).length*2:0)+(c.paraReduction&&c.g7Payment?.para?1:0)+(c.hyperEnergy?(c.g7Payment?.energy?.length||0)*2:0);},
   played(s,p,c,inst){for(const x of selected(s,p,c))(s.g7DiscountUsed??={})[key(x)]=s.turn;if(c.g7Payment?.para)inst.g7Para={turn:s.turn,source:c.id};},
-  beginEnergy(s,p,a){put(s,task('g7Energy',p,a.cardId,{uid:a.uid,payment:a.g7Payment,selected:[]}));},
-  mainActions(s,p){const out=[];for(const x of s.players[p].hand)for(const[face,c]of faces(card(x)).entries()){if(!api.canCast(s,p,c)||c.type!=='spell'&&!api.canEnter(s,p,c,{origin:'hand',execution:true})||c.evolution&&!api.evolutionBases(s,p,c).length)continue;const ids=reducers(s,p,c).map(key),sets=ids.reduce((all,k)=>[...all,...all.map(a=>[...a,k])],[[]]);for(const keys of sets){for(const para of[false,...(c.paraReduction&&!noReduce(s,p)?[true]:[])]){if(keys.length===ids.length&&!para)continue;const g7Payment={reducers:keys,para},pay=payCard(c,g7Payment);if(api.canPay(s,p,pay))out.push({kind:'play',uid:x.uid,cardId:x.cardId,face,g7Payment,cost:api.summonCost(s,p,pay),label:c.name+'を'+(para?'軽減し、ターンの終わりに破壊':'軽減の使用先を選んで使用')});}if(c.hyperEnergy&&!noReduce(s,p)&&energyPool(s,p,[],c).length&&feasibleEnergy(s,p,c,{reducers:keys})){const g7Payment={reducers:keys};out.push({kind:'play',uid:x.uid,cardId:x.cardId,face,alternative:'hyperEnergy',g7Payment,label:c.name+'をハイパーエナジーで'+(c.type==='spell'?'唱える':'召喚')});}}}return out;},
+  beginEnergy(s,p,a){const origin=a.origin||'hand',x=s.players[p][origin]?.find(x=>x.uid===a.uid);if(x)put(s,task('g7Energy',p,a.cardId,{uid:a.uid,origin,face:a.face||0,serial:x.zoneSerial||0,permit:a.manaPermit??null,payment:a.g7Payment,selected:[]}));},
+  mainActions(s,p){const out=[];
+   for(const origin of['hand','mana','grave','deck','extra','battle'])for(const x of s.players[p][origin]||[]){
+    if(origin!=='hand'&&(x.faceDown||!faces(card(x)).some(c=>c.hyperEnergy)||!api.canMoveZone(s,p,origin)))continue;
+    for(const[face,c]of faces(origin==='hand'?card(x):api.zoneCard(s,p,x,origin)).entries()){
+     if(!api.canCast(s,p,c,origin,x.cardOwner??p)||c.type!=='spell'&&!api.canEnter(s,p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,p,c).length)continue;
+     const permits=api.energyPermits2140(s,p,x,c,origin);if(!permits.length)continue;
+     const ids=reducers(s,p,c).map(key),sets=ids.reduce((all,k)=>[...all,...all.map(a=>[...a,k])],[[]]);
+     for(const keys of sets){
+      if(origin==='hand')for(const para of[false,...(c.paraReduction&&!noReduce(s,p)?[true]:[])]){if(keys.length===ids.length&&!para)continue;const g7Payment={reducers:keys,para},pay=payCard(c,g7Payment);if(api.canPay(s,p,pay))out.push({kind:'play',uid:x.uid,cardId:x.cardId,face,g7Payment,cost:api.summonCost(s,p,pay),label:c.name+'を'+(para?'軽減し、ターンの終わりに破壊':'軽減の使用先を選んで使用')});}
+      if(c.hyperEnergy&&!noReduce(s,p)&&energyPool(s,p,[],c).length&&feasibleEnergy(s,p,{...c,summonOrigin:origin,executionUid:x.uid},{reducers:keys}))for(const manaPermit of new Set(permits))out.push({kind:'play',uid:x.uid,cardId:x.cardId,face,...(origin==='hand'?{}:{origin,manaPermit}),alternative:'hyperEnergy',g7Payment:{reducers:keys},label:c.name+'を'+(origin==='hand'?'':{mana:'マナ',grave:'墓地',deck:'山札',extra:'超次元',battle:'バトルゾーン'}[origin]+'から')+'ハイパーエナジーで'+(c.type==='spell'?'唱える':'召喚')});
+     }
+    }
+   }return out;
+  },
   entry(s,p,x,options={}){if(api.isCreature(s,x))for(const owner of[0,1])for(const y of creatures(s,owner))if(effective(y,s).voljaak&&(y.uid!==x.uid||!options.selfMuted)&&(s.g7VolUsed||{})[key(y)]!==s.turn)enqueue(s,owner,y.cardId,'g7VolShield',{key:key(y)});},
   attack(s,p,x){if(effective(x,s).paraReduction&&!api.selfStopped(s,p))enqueue(s,p,x.cardId,'g7ParaAttack',{uid:x.uid,incarnation:x.incarnation||0});},
   beforeBattle(s,pa,a,pd,b){s.g7Battles??=[0,0];const wins=[pa,pd].map(p=>!(s.g7Battles[p]||0)&&creatures(s,p).some(x=>effective(x,s).flare));for(const p of new Set([pa,pd]))s.g7Battles[p]=(s.g7Battles[p]||0)+1;return wins;},

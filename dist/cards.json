@@ -347810,15 +347810,99 @@
       ],
       "supportBatch": "phase-2139",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22-s05",
+      "name": "超神星ウラヌス・ナインテイル",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 12000,
+      "race": "フェニックス/ダイナモ",
+      "text": "進化GV-自分のダイナモ３体を重ねた上に置く。\nダイナモ(バトルが始まる時、あるいはこのクリーチャーで攻撃できる時、このクリーチャーをタップしてもよい。そうした場合、そのターンの終わりまで、このクリーチャーのパワーと能力をバトルゾーンにある他のダイナモ１体に加える)\nメテオバーン-このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを１枚墓地に置いてもよい。そうした場合、バトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22-s05",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "race": "ダイナモ"
+          },
+          {
+            "race": "ダイナモ"
+          },
+          {
+            "race": "ダイナモ"
+          }
+        ]
+      },
+      "g2135Dynamo": true,
+      "breaker": 3,
+      "g825Meteor": "mana2140",
+      "supportBatch": "phase-2140",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp4-S03",
+      "name": "超暴淵 ボジャガイスト",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9000,
+      "race": "アビスドラゴン",
+      "text": "このクリーチャーを自分の墓地から召喚してもよい。\nハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手は自身の手札を２枚選び、捨てる。その後、相手の手札が１枚もなければ、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－9000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp4-S03",
+      "limit": 4,
+      "graveSummon": true,
+      "hyperEnergy": true,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Discard",
+          "n": 2
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "hand",
+              "opponent": true,
+              "max": 0
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "power": -9000,
+              "g242PowerMinus": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2140",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2139,
-    "checkedAt": "2026-11-29T23:53:09.199Z",
-    "baseCount": 10596,
-    "newEffectCards": 3,
+    "phase": 2140,
+    "checkedAt": "2026-11-30T00:01:38.819Z",
+    "baseCount": 10599,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10599,
+    "totalCount": 10601,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -382615,6 +382699,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45081/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2139,
+        "checkedAt": "2026-11-29T23:53:09.199Z",
+        "baseCount": 10596,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10599,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
