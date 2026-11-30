@@ -350139,19 +350139,239 @@
       ],
       "supportBatch": "phase-2157",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd10-003",
+      "name": "策士のイザナイ ゾロスター",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 2000,
+      "race": "オラクル",
+      "text": "自分のターンの終わりに、自分の他のタップされているクリーチャーを１体破壊してもよい。そうした場合、次のうちいずれかひとつを選ぶ。 ▼自分の山札を見る。その中から、コスト７以下の無色クリーチャーを１体選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。 ▼コスト７以下の無色クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd10-003",
+      "limit": 4,
+      "g174End": [
+        {
+          "op": "SacrificeAlly413",
+          "other": true,
+          "filter": {
+            "tapped": true
+          },
+          "defs": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "山札からコスト7以下の無色クリーチャーを出す",
+                  "defs": [
+                    {
+                      "op": "Look",
+                      "g201Search": true,
+                      "g841DeckPeek": true,
+                      "rest": "shuffle",
+                      "stages": [
+                        {
+                          "to": "battle",
+                          "n": 1,
+                          "optional": true,
+                          "filter": {
+                            "creature": true,
+                            "noColor": true,
+                            "max": 7
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "手札からコスト7以下の無色クリーチャーを出す",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "origin": "hand",
+                      "deploy": true,
+                      "n": 1,
+                      "optional": true,
+                      "filter": {
+                        "creature": true,
+                        "noColor": true,
+                        "max": 7
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2158",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24-011",
+      "name": "彩空の精霊フォルテイン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 5000,
+      "race": "エンジェル・コマンド",
+      "text": "水、闇、火、または自然のクリーチャーを召喚した時、あるいは、水、闇、火、または自然の呪文を唱えた時、そのターン、このクリーチャーのパワーは+5000される。\nこのクリーチャーは、パワーが6000以上の時、「W・ブレイカー」を得る。\nこのクリーチャーは、パワーが12000以上の時、「W・ブレイカー」のかわりに「T・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-011",
+      "limit": 4,
+      "g808SummonWatch": {
+        "colorsAny": [
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "defs": [
+          {
+            "op": "SelfBoost313",
+            "power": 5000
+          }
+        ]
+      },
+      "g204SpellWatch": {
+        "who": "self",
+        "colorsAny": [
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "defs": [
+          {
+            "op": "SelfBoost313",
+            "power": 5000
+          }
+        ]
+      },
+      "g207Breakers": [
+        {
+          "power": 6000,
+          "breaker": 2
+        },
+        {
+          "power": 12000,
+          "breaker": 3
+        }
+      ],
+      "supportBatch": "phase-2158",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm38-026",
+      "name": "死神明王ガブリエル・XENOM",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "デーモン・コマンド",
+      "text": "進化ー自分のエンジェル・コマンドまたはデーモン・コマンド１体の上に置く。\nこのクリーチャーが攻撃する時、自分の山札の上から３枚を墓地に置いてもよい。そうした場合、相手のクリーチャーを１体破壊し、エンジェル・コマンドまたはデーモン・コマンド１体を自分の墓地から手札に戻す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm38-026",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "エンジェル・コマンド"
+          },
+          {
+            "race": "デーモン・コマンド"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 3,
+              "g1042Together": true
+            },
+            {
+              "op": "Target",
+              "to": "grave"
+            },
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "hand",
+              "n": 1,
+              "filter": {
+                "creature": true,
+                "raceAny": [
+                  "エンジェル・コマンド",
+                  "デーモン・コマンド"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2158",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-043",
+      "name": "獅子英雄 ライオネル・モモキング",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "ジョーカーズ・ドラゴン/エンジェル・コマンド/レクスターズ",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nスター進化：レクスターズまたは光の、クリーチャー１体の上に置く。\nW・ブレイカー\n自分のシールドゾーンにあるジョーカーズすべてに「G・ストライク」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-043",
+      "limit": 4,
+      "gStrike": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g1336ShieldStrikeRace": "ジョーカーズ",
+      "supportBatch": "phase-2158",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2157,
-    "checkedAt": "2026-11-30T11:40:11.493Z",
-    "baseCount": 10651,
-    "newEffectCards": 3,
+    "phase": 2158,
+    "checkedAt": "2026-11-30T11:45:43.744Z",
+    "baseCount": 10654,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 10654,
+    "totalCount": 10658,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40955/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35799/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -385223,6 +385443,22 @@
         "totalCount": 10651,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2157,
+        "checkedAt": "2026-11-30T11:40:11.493Z",
+        "baseCount": 10651,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10654,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40955/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35799/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
