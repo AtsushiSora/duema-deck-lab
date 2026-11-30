@@ -19,7 +19,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.703';
+export const ENGINE_VERSION='0.602.704';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -6779,6 +6779,10 @@ function legalActionsCore1363(s){
      `${c.name}の${card(g.source).name}によるタップ能力を使う`,{
       uid:x.uid,cardId:x.cardId,g1706GearUid:g.uid,g1706GearIncarnation:g.incarnation
      }));
+   // Old Meteor Burn cards explicitly distinguish any own attack window from this creature's window.
+   if(c.g2180Meteor&&!x.sealed&&!x.faceDown&&(x.under||[]).some(y=>layers(y).length)&&
+      (c.g2180Meteor.window==='any'?own.battle.some(y=>{const r=effectiveCard(y,s);return canAttack(s,p,y)&&!(r.noPlayerAttack&&r.noCreatureAttack);}):canAttack(s,p,x)&&!(c.noPlayerAttack&&c.noCreatureAttack)))
+    out.push(option('tapAbility',`${c.name}のメテオバーンを使う`,{uid:x.uid,cardId:x.cardId,g2180Meteor:true}));
    const requiresUnforcedAttack=c.g804ManaTapCost||c.g439Tap?.some(d=>d.g805AddCivilization);
    if(c.g439Tap&&canAttack(s,p,x)&&(x.entered<s.turn||c.speedAttacker||isEvolution(x))&&!(c.noPlayerAttack&&c.noCreatureAttack)
     &&(!c.g736AttackInstead||canDeclareAttack)&&!(c.g736ForcedAttack&&canDeclareAttack)
@@ -6843,7 +6847,7 @@ function legalActionsCore1363(s){
   return !(a.freeSummon||zeroManaCost1358(c,a.cost))||canExecuteUnpaid(s,p,c);
  });
  if(s.players.some(o=>o.battle.some(x=>!x.sealed&&!x.faceDown&&card(x).g1841TapLock&&isCreature(s,x)&&!abilitiesIgnored(s,x))))
-  out=out.filter(a=>a.kind!=='tapAbility'||!own.battle.some(x=>x.uid===a.uid&&isCreature(s,x)));
+  out=out.filter(a=>a.kind!=='tapAbility'||a.g2180Meteor||!own.battle.some(x=>x.uid===a.uid&&isCreature(s,x)));
  return out.map((a,i)=>({...a,...(a.kind==='play'&&typeof a.manaPermit==='string'?{label:a.label+extra.six.permitLabel450(s,p,a.manaPermit)}:{}),id:i,player:d?.player??p})).filter(a=>!(d?.g1369Resolver!==undefined&&['cancelEvolution','cancelDeploy'].includes(a.kind)));
 }
 function mizuhanomeSource1089(s,p){
@@ -7169,7 +7173,11 @@ function applyStepCore1363(s,action){
   const auraTap=a.g1814AuraUid&&grantedTapOptions1814(s,p,x).find(g=>g.uid===a.g1814AuraUid&&g.incarnation===a.g1814AuraIncarnation);
   const context={uid:x.uid,incarnation:x.incarnation||0,defs:a.g1623FortDraw?[{op:'Draw',n:1}]:structuredClone(auraTap?.defs||gearTap?.defs||c.g439Tap)};
   if(gearTap?.defs.some(d=>d.op==='DrumSpirit1718'))context.g399Attacker={uid:x.uid,incarnation:x.incarnation||0,g1081Names:extra.six.attackNames1081(s,x)};
-  if(!a.g1623FortDraw&&!gearTap&&!auraTap&&c.g804ManaTapCost)extra.put(s,extra.task('g34_TapAbilityMana804',p,x.cardId,{...context,n:c.g804ManaTapCost}));
+  if(a.g2180Meteor){
+   extra.put(s,extra.task('g34_MeteorSources1796',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,n:1,to:'grave',defs:structuredClone(c.g2180Meteor.defs)}));
+   log(s,p,'ability',`${c.name}のメテオバーンを使う`,{cardId:x.cardId});
+  }
+  else if(!a.g1623FortDraw&&!gearTap&&!auraTap&&c.g804ManaTapCost)extra.put(s,extra.task('g34_TapAbilityMana804',p,x.cardId,{...context,n:c.g804ManaTapCost}));
   else{
    tapCard(s,p,x);
    extra.put(s,extra.task('g34_Sequence',p,x.cardId,context));
@@ -8131,7 +8139,7 @@ export function rankHeuristicActions(s){
     if(d.op==='GroupGrant364'&&d.grant.g313Breaker)for(const y of own.battle){const c=effectiveCard(y,projected);if(!y.sealed&&!y.tapped&&!c.noAttack&&!c.noPlayerAttack&&(y.entered<v.turn||c.speedAttacker||isEvolution(y))&&extra.six.matches(projected,p,y,d.filter)&&(c.breaker||1)<d.grant.g313Breaker)score+=8;}
    }return score;
   }
-  if(a.kind==='tapAbility')return extra.six.tapScore439(v,p,find(p,a.uid),a.g1623FortDraw?[{op:'Draw',n:1}]:a.g1814AuraUid?grantedTapOptions1814(v,p,find(p,a.uid)).find(g=>g.uid===a.g1814AuraUid&&g.incarnation===a.g1814AuraIncarnation)?.defs:a.g1706GearUid?effectiveCard(find(p,a.uid),v).g1706CrossTapOptions?.find(g=>g.uid===a.g1706GearUid&&g.incarnation===a.g1706GearIncarnation)?.defs:null);
+  if(a.kind==='tapAbility')return extra.six.tapScore439(v,p,find(p,a.uid),a.g2180Meteor?effectiveCard(find(p,a.uid),v).g2180Meteor.defs:a.g1623FortDraw?[{op:'Draw',n:1}]:a.g1814AuraUid?grantedTapOptions1814(v,p,find(p,a.uid)).find(g=>g.uid===a.g1814AuraUid&&g.incarnation===a.g1814AuraIncarnation)?.defs:a.g1706GearUid?effectiveCard(find(p,a.uid),v).g1706CrossTapOptions?.find(g=>g.uid===a.g1706GearUid&&g.incarnation===a.g1706GearIncarnation)?.defs:null);
   if(a.kind==='hyper')return 12;
   if(a.kind==='replaceShieldFace'||a.kind==='replaceSavak')return 35;
   if(a.kind==='replaceMuku')return (s.extTasks||[]).some(t=>t.op==='swapFinish'&&t.p===p&&t.old===s.decision?.uid)?-15:45;

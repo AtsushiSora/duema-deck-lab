@@ -353286,19 +353286,190 @@
       ],
       "supportBatch": "phase-2179",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm19-053",
+      "name": "獄竜凰ドラザルク",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "ティラノ・ドレイク",
+      "text": "進化-自分のティラノ・ドレイク１体の上に置く。\nメテオバーン - 自分のクリーチャーが攻撃できる時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、相手の「ブロッカー」を持つクリーチャーを１体破壊する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm19-053",
+      "limit": 4,
+      "evolution": {
+        "race": "ティラノ・ドレイク"
+      },
+      "breaker": 2,
+      "g2180Meteor": {
+        "window": "any",
+        "defs": [
+          {
+            "op": "Target",
+            "filter": {
+              "creature": true,
+              "blocker": true
+            },
+            "to": "grave"
+          }
+        ]
+      },
+      "supportBatch": "phase-2180",
+      "supportKind": "effect"
+    },
+    {
+      "id": "sp-015",
+      "name": "魔皇アゼルザード",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9000,
+      "race": "グランド・デビル",
+      "text": "進化-自分のグランド・デビル１体の上に置く。\nメテオバーン-自分のクリーチャーが攻撃できる時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、相手のシールドを１枚選び、相手はそれを自分自身の手札に加える。(相手はその「S・トリガー」を使うことができる)\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=sp-015",
+      "limit": 4,
+      "evolution": {
+        "race": "グランド・デビル"
+      },
+      "breaker": 2,
+      "g2180Meteor": {
+        "window": "any",
+        "defs": [
+          {
+            "op": "ShieldHand",
+            "owner": "opponent",
+            "g1562PrintedST": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2180",
+      "supportKind": "effect"
+    },
+    {
+      "id": "sp-016",
+      "name": "聖帝ソルダリオス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アーク・セラフィム",
+      "text": "進化-自分のアーク・セラフィム１体の上に置く。\nメテオバーン-自分のクリーチャーが攻撃できる時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、進化クリーチャーではないアーク・セラフィムまたはビーストフォーク１体を、自分のマナゾーンからバトルゾーンに出す。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=sp-016",
+      "limit": 4,
+      "evolution": {
+        "race": "アーク・セラフィム"
+      },
+      "breaker": 2,
+      "g2180Meteor": {
+        "window": "any",
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true,
+              "raceAny": [
+                "アーク・セラフィム",
+                "ビーストフォーク"
+              ]
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2180",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm19-029",
+      "name": "機神装甲ヴァルゲットIII",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ヒューマノイド",
+      "text": "進化-自分のヒューマノイド１体の上に置く。\nメテオバーン - このクリーチャーが攻撃できる時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、このターン、このクリーチャーはタップされていないクリーチャーを攻撃できる。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm19-029",
+      "limit": 4,
+      "evolution": {
+        "race": "ヒューマノイド"
+      },
+      "breaker": 2,
+      "g2180Meteor": {
+        "window": "self",
+        "defs": [
+          {
+            "op": "SelfGrant754",
+            "grant": {
+              "attackUntapped": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2180",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy5-007",
+      "name": "炎竜凰シャイニング・ノヴァ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "ティラノ・ドレイク",
+      "text": "進化-自分のティラノ・ドレイク１体の上に置く。\nメテオバーン - このクリーチャーが攻撃できる時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、バトルゾーンにある相手のコスト５以下のカードを１枚選び、持ち主の墓地に置く。\nＷ・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy5-007",
+      "limit": 4,
+      "evolution": {
+        "race": "ティラノ・ドレイク"
+      },
+      "breaker": 2,
+      "g2180Meteor": {
+        "window": "self",
+        "defs": [
+          {
+            "op": "BattleCardMove579",
+            "max": 5,
+            "to": "grave"
+          }
+        ]
+      },
+      "supportBatch": "phase-2180",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2179,
-    "checkedAt": "2026-11-30T14:40:54.207Z",
-    "baseCount": 10725,
-    "newEffectCards": 4,
+    "phase": 2180,
+    "checkedAt": "2026-11-30T14:53:21.194Z",
+    "baseCount": 10729,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 10729,
+    "totalCount": 10734,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47942/",
-      "https://dm.takaratomy.co.jp/rule/qa/40826/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -388723,6 +388894,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36705/",
           "https://dm.takaratomy.co.jp/rule/qa/38777/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2179,
+        "checkedAt": "2026-11-30T14:40:54.207Z",
+        "baseCount": 10725,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 10729,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47942/",
+          "https://dm.takaratomy.co.jp/rule/qa/40826/"
         ],
         "next": [
           "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
