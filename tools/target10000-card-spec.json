@@ -90677,5 +90677,197 @@
         }
       ]
     }
+  },
+  "dm24rp3-004": {
+    "phase": 2141,
+    "faces": [
+      {
+        "name": "暴淵 ボウチ＝トートロット",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nこのクリーチャーを自分の墓地から召喚してもよい。\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを２枚引く。\n自分のクリーチャーが破壊された時、各相手は自身のクリーチャーを１体選び、破壊する。",
+        "race": "アビスロイヤル",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "hyperEnergy": true,
+      "graveSummon": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g179Other": true,
+          "implicitSelection": true,
+          "to": "grave",
+          "optional": true,
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      }
+    }
+  },
+  "dm24ex3-rp3004": {
+    "phase": 2141,
+    "faces": [
+      {
+        "name": "暴淵 ボウチ＝トートロット",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nこのクリーチャーを自分の墓地から召喚してもよい。\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを２枚引く。\n自分のクリーチャーが破壊された時、各相手は自身のクリーチャーを１体選び、破壊する。",
+        "race": "アビスロイヤル",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "hyperEnergy": true,
+      "graveSummon": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g179Other": true,
+          "implicitSelection": true,
+          "to": "grave",
+          "optional": true,
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      }
+    }
+  },
+  "dmr01-010": {
+    "phase": 2141,
+    "faces": [
+      {
+        "name": "武者の超人",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "スペース・チャージ：火（自分のマナゾーンに火のカードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq パワー6000以下の相手のクリーチャーを１体破壊する。\nこのクリーチャーが攻撃する時、火のカードを１枚自分のマナゾーンから手札に戻してもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "ジャイアント/エイリアン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g454Space": [
+        {
+          "color": "火",
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "maxPower": 6000
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "hand",
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "anyFaceColor": "火"
+          }
+        }
+      ]
+    }
+  },
+  "dmr04-031": {
+    "phase": 2141,
+    "faces": [
+      {
+        "name": "激次元！グレンジュウ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスペース・チャージ：多色（自分のマナゾーンに多色カードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq 自分のマナゾーンにあるカードの枚数以下のコストを持つ、多色エイリアン・サイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出す。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+        "race": "フレイム・モンスター/ブルー・モンスター/エイリアン",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g454Space": [
+        {
+          "color": "多色",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "g746OwnManaCost": true,
+              "g1104PsychicFaces": true,
+              "filter": {
+                "g1085Psychic": true,
+                "g223Multicolor": true,
+                "race": "エイリアン"
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }

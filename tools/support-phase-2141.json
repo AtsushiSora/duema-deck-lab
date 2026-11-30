@@ -1,0 +1,458 @@
+{
+  "phase": 2141,
+  "checkedAt": "2026-11-30T00:22:36.209Z",
+  "baseline": "dbd02c272ea70a397d3b3ef1d84e69c42b630d97",
+  "baseCount": 10601,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/45451/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36553/"
+  ],
+  "cards": [
+    {
+      "id": "dm24rp3-004",
+      "name": "暴淵 ボウチ＝トートロット",
+      "canonicalId": "dm24rp3-004",
+      "printId": "dm24rp3-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-004",
+      "faces": [
+        {
+          "name": "暴淵 ボウチ＝トートロット",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nこのクリーチャーを自分の墓地から召喚してもよい。\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを２枚引く。\n自分のクリーチャーが破壊された時、各相手は自身のクリーチャーを１体選び、破壊する。",
+          "race": "アビスロイヤル",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "hyperEnergy": true,
+        "graveSummon": true,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g179Other": true,
+            "implicitSelection": true,
+            "to": "grave",
+            "optional": true,
+            "g587AfterSelection": true,
+            "after": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ],
+        "g303DeathWatch": {
+          "self": true,
+          "defs": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "grave"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24rp3-004.jpg",
+      "imageSha256": "308d6f772fd3120a0107c4ba7fb5b7bf60efab95e50b10131730433c09c68e55",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24rp3-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm24rp3-004",
+          "dm24ex3-rp3004"
+        ],
+        "allSearchIds": [
+          "dm24ex3-rp3004",
+          "dm24rp3-004",
+          "dm24ex3-059",
+          "dm24rp3-039",
+          "promoy23-spd1106",
+          "promoy23-046",
+          "promoy23-086",
+          "dm24rp4-062",
+          "dm24ex3-rp3Sec06",
+          "dm24rp3-Sec006",
+          "dm24ex3-rp3S05",
+          "dm24rp3-S05",
+          "dm26ex1-017",
+          "dm24ex3-rp4Sec04",
+          "dm24rp4-Sec04",
+          "dm24ex3-rp4S03",
+          "dm24rp4-S03"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T00:22:36.209Z",
+        "sha256": "8b1a4dad5c92b3e863a54281eba00dba92ee8a558bf0daaa2cbedc8a86552bb5",
+        "facesMatched": true,
+        "imageSha256": "308d6f772fd3120a0107c4ba7fb5b7bf60efab95e50b10131730433c09c68e55"
+      }
+    },
+    {
+      "id": "dmr01-010",
+      "name": "武者の超人",
+      "canonicalId": "dmr01-010",
+      "printId": "dmr01-010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-010",
+      "faces": [
+        {
+          "name": "武者の超人",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "スペース・チャージ：火（自分のマナゾーンに火のカードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq パワー6000以下の相手のクリーチャーを１体破壊する。\nこのクリーチャーが攻撃する時、火のカードを１枚自分のマナゾーンから手札に戻してもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "ジャイアント/エイリアン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g454Space": [
+          {
+            "color": "火",
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "maxPower": 6000
+                }
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "to": "hand",
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "anyFaceColor": "火"
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr01-010.jpg",
+      "imageSha256": "efba6acb76d18a21abdb2dede40a3dd5178c9ce9410035f361b6487fb450df9f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr01-010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr01-010"
+        ],
+        "allSearchIds": [
+          "dmr01-010"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T00:22:36.209Z",
+        "sha256": "44fb4f6d26a45d5ba271b31ad58a000217bc040533b852b70dd4a90eef67668e",
+        "facesMatched": true,
+        "imageSha256": "efba6acb76d18a21abdb2dede40a3dd5178c9ce9410035f361b6487fb450df9f"
+      }
+    },
+    {
+      "id": "dmr04-031",
+      "name": "激次元！グレンジュウ",
+      "canonicalId": "dmr04-031",
+      "printId": "dmr04-031",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-031",
+      "faces": [
+        {
+          "name": "激次元！グレンジュウ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスペース・チャージ：多色（自分のマナゾーンに多色カードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq 自分のマナゾーンにあるカードの枚数以下のコストを持つ、多色エイリアン・サイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出す。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+          "race": "フレイム・モンスター/ブルー・モンスター/エイリアン",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g454Space": [
+          {
+            "color": "多色",
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "extra",
+                "n": 1,
+                "deploy": true,
+                "g746OwnManaCost": true,
+                "g1104PsychicFaces": true,
+                "filter": {
+                  "g1085Psychic": true,
+                  "g223Multicolor": true,
+                  "race": "エイリアン"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr04-031.jpg",
+      "imageSha256": "ebf80e13ea2895b14c7fd3274417c955ba4d37ee55c01eca621d4077ac6d2afc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr04-031-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr04-031"
+        ],
+        "allSearchIds": [
+          "dmr04-031"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T00:22:36.209Z",
+        "sha256": "9c7592f1cb4cc8d2e309a1000abaf20b28cac8a7f181bd44e40b13085b2f64b6",
+        "facesMatched": true,
+        "imageSha256": "ebf80e13ea2895b14c7fd3274417c955ba4d37ee55c01eca621d4077ac6d2afc"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm24ex3-rp3004",
+      "name": "暴淵 ボウチ＝トートロット",
+      "canonicalId": "dm24rp3-004",
+      "printId": "dm24ex3-rp3004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex3-rp3004",
+      "faces": [
+        {
+          "name": "暴淵 ボウチ＝トートロット",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nこのクリーチャーを自分の墓地から召喚してもよい。\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを２枚引く。\n自分のクリーチャーが破壊された時、各相手は自身のクリーチャーを１体選び、破壊する。",
+          "race": "アビスロイヤル",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "hyperEnergy": true,
+        "graveSummon": true,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g179Other": true,
+            "implicitSelection": true,
+            "to": "grave",
+            "optional": true,
+            "g587AfterSelection": true,
+            "after": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ],
+        "g303DeathWatch": {
+          "self": true,
+          "defs": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "grave"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex3-rp3004.jpg",
+      "imageSha256": "bc5f3589f5bebdda26d6be2fc1c6c2d9b1bdd3d67b891e0b9d92fcce61fa32e7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex3-rp3004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm24rp3-004",
+          "dm24ex3-rp3004"
+        ],
+        "allSearchIds": [
+          "dm24ex3-rp3004",
+          "dm24rp3-004",
+          "dm24ex3-059",
+          "dm24rp3-039",
+          "promoy23-spd1106",
+          "promoy23-046",
+          "promoy23-086",
+          "dm24rp4-062",
+          "dm24ex3-rp3Sec06",
+          "dm24rp3-Sec006",
+          "dm24ex3-rp3S05",
+          "dm24rp3-S05",
+          "dm26ex1-017",
+          "dm24ex3-rp4Sec04",
+          "dm24rp4-Sec04",
+          "dm24ex3-rp4S03",
+          "dm24rp4-S03"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T00:22:36.209Z",
+        "sha256": "9181634a290d668e5e08c466a5e8a979e9f9dc54ea60d99586329dc5eebc9e6d",
+        "facesMatched": true,
+        "imageSha256": "bc5f3589f5bebdda26d6be2fc1c6c2d9b1bdd3d67b891e0b9d92fcce61fa32e7"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45451/",
+      "sha256": "4d8385a5d37e822ec38a49132903e82f0e572bd77a9f1cdf7b0393fed37f522b",
+      "checkedAt": "2026-11-30T00:22:36.209Z",
+      "reproduced": true,
+      "tests": "tests/standard2141-effects.test.mjs",
+      "reproduction": "Both seats and encrypted service reproduce actual Ater replacing its destruction with the attacking Bochi: draw2 still occurs, Bochi self-death makes opponent sacrifice, and removed attacker never breaks shields.",
+      "result": "Both seats and encrypted service reproduce actual Ater replacing its destruction with the attacking Bochi: draw2 still occurs, Bochi self-death makes opponent sacrifice, and removed attacker never breaks shields."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36553/",
+      "sha256": "262bad75cac392401de3a1979e036ed5baf57bfb070f6833c708a7c2eeeb5ea0",
+      "checkedAt": "2026-11-30T00:22:36.209Z",
+      "reproduced": true,
+      "tests": "tests/standard2141-effects.test.mjs",
+      "reproduction": "Actual Fairy Miracle queues both multi-mana charge abilities until its ramp completes and both resolve with eight physical mana; actual Colorful Dance queues five abilities until five mana are discarded and all resolve using six remaining physical mana, deploying legal actual psychic Aliens.",
+      "result": "Actual Fairy Miracle queues both multi-mana charge abilities until its ramp completes and both resolve with eight physical mana; actual Colorful Dance queues five abilities until five mana are discarded and all resolve using six remaining physical mana, deploying legal actual psychic Aliens."
+    }
+  ],
+  "held": [],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T00:22:36.209Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm24rp3-004": 4,
+      "dmr01-010": 4,
+      "dmr04-031": 4,
+      "dm24ex3-rp3004": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm24rp3-004",
+      "searchSha256": "b6b87aa7820b6344b9a2f1508d8878f832d0105dba74b08875bc7b8e49754230",
+      "totalResults": 17,
+      "allSearchIds": [
+        "dm24ex3-rp3004",
+        "dm24rp3-004",
+        "dm24ex3-059",
+        "dm24rp3-039",
+        "promoy23-spd1106",
+        "promoy23-046",
+        "promoy23-086",
+        "dm24rp4-062",
+        "dm24ex3-rp3Sec06",
+        "dm24rp3-Sec006",
+        "dm24ex3-rp3S05",
+        "dm24rp3-S05",
+        "dm26ex1-017",
+        "dm24ex3-rp4Sec04",
+        "dm24rp4-Sec04",
+        "dm24ex3-rp4S03",
+        "dm24rp4-S03"
+      ],
+      "exactPrints": [
+        "dm24rp3-004",
+        "dm24ex3-rp3004"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmr01-010",
+      "searchSha256": "fd9cc41e3f4b2c2dcabab4c49aba22b9dbe12f5d1c8f01259289439ef854c610",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmr01-010"
+      ],
+      "exactPrints": [
+        "dmr01-010"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmr04-031",
+      "searchSha256": "166c72f98e4df6b60ea071bffa1aa2628485e45ddf7361804c55cddaced07cc8",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmr04-031"
+      ],
+      "exactPrints": [
+        "dmr04-031"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Complete native Bochi grave summon/Hyper Energy/W-breaker/optional other sacrifice draw2/self-death opponent selection, Musha Fire Space Charge and optional Fire mana recovery/W-breaker, Glenju physical multi-card Space Charge and resolution-time own mana-count psychic choice. Both seats and encrypted continuation, actual Courtney mana color conversion, no source-ignore loopholes; full official prints and restrictions reviewed.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/45451/",
+        "reproduction": "Both seats and encrypted service reproduce actual Ater replacing its destruction with the attacking Bochi: draw2 still occurs, Bochi self-death makes opponent sacrifice, and removed attacker never breaks shields."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/36553/",
+        "reproduction": "Actual Fairy Miracle queues both multi-mana charge abilities until its ramp completes and both resolve with eight physical mana; actual Colorful Dance queues five abilities until five mana are discarded and all resolve using six remaining physical mana, deploying legal actual psychic Aliens."
+      }
+    ],
+    "held": [],
+    "nextCandidates": [
+      "dm26rp2-S006"
+    ],
+    "resolvedAttempts": "Removed duplicate local FIVE declaration, corrected Ater replacement choice to native replaceAter, and replaced unregistered draft psychic reference with registered Dis Gajira before final successful tests. Added actual Courtney conversion cases. All 37 focused cases and 188 related tests pass; no newly registered-card verification remains pending. Historical pending/full-suite state preserved.",
+    "resumeBlocker": {
+      "kind": "previous-process-still-running",
+      "pid": 7095,
+      "command": "node --test --test-name-pattern ^production worker completes260 No07 games with no unresolved matches$ tests/armored-effects.test.mjs",
+      "observedState": "R, PPID1, elapsed16m12s, CPU101.3%",
+      "action": "Preserved existing process untouched per user instruction. Do not start a new registration batch or repeat this test; finish already-verified phase2141 metadata, then resume only after existing process ends."
+    }
+  }
+}

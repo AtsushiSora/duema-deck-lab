@@ -347894,17 +347894,151 @@
       ],
       "supportBatch": "phase-2140",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp3-004",
+      "name": "暴淵 ボウチ＝トートロット",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "アビスロイヤル",
+      "text": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nこのクリーチャーを自分の墓地から召喚してもよい。\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、カードを２枚引く。\n自分のクリーチャーが破壊された時、各相手は自身のクリーチャーを１体選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-004",
+      "limit": 4,
+      "hyperEnergy": true,
+      "graveSummon": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g179Other": true,
+          "implicitSelection": true,
+          "to": "grave",
+          "optional": true,
+          "g587AfterSelection": true,
+          "after": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      },
+      "supportBatch": "phase-2141",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr01-010",
+      "name": "武者の超人",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "ジャイアント/エイリアン",
+      "text": "スペース・チャージ：火（自分のマナゾーンに火のカードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq パワー6000以下の相手のクリーチャーを１体破壊する。\nこのクリーチャーが攻撃する時、火のカードを１枚自分のマナゾーンから手札に戻してもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-010",
+      "limit": 4,
+      "breaker": 2,
+      "g454Space": [
+        {
+          "color": "火",
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "maxPower": 6000
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "hand",
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "anyFaceColor": "火"
+          }
+        }
+      ],
+      "supportBatch": "phase-2141",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr04-031",
+      "name": "激次元！グレンジュウ",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "フレイム・モンスター/ブルー・モンスター/エイリアン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nスペース・チャージ：多色（自分のマナゾーンに多色カードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq 自分のマナゾーンにあるカードの枚数以下のコストを持つ、多色エイリアン・サイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出す。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-031",
+      "limit": 4,
+      "g454Space": [
+        {
+          "color": "多色",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "g746OwnManaCost": true,
+              "g1104PsychicFaces": true,
+              "filter": {
+                "g1085Psychic": true,
+                "g223Multicolor": true,
+                "race": "エイリアン"
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2141",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2140,
-    "checkedAt": "2026-11-30T00:01:38.819Z",
-    "baseCount": 10599,
-    "newEffectCards": 2,
+    "phase": 2141,
+    "checkedAt": "2026-11-30T00:22:36.209Z",
+    "baseCount": 10601,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10601,
+    "totalCount": 10604,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/45451/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36553/"
     ],
     "next": [
       "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -382711,6 +382845,20 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 10599,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "10,855種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2140,
+        "checkedAt": "2026-11-30T00:01:38.819Z",
+        "baseCount": 10599,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10601,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
