@@ -367540,19 +367540,85 @@
       "g2312SeparateODrive": true,
       "supportBatch": "phase-2312",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp07-003",
+      "name": "魂穿ツ煌世ノ正裁Z",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "裁きの紋章Z",
+      "text": "サバキZ（裁きの紋章が自分のシールドゾーンから手札に加えられた時、そのカードを捨ててもよい。そうしたら、この呪文をコストを支払わずに唱える）\n相手のコスト８以下の、進化ではないクリーチャーを１体選び、持ち主のシールド１つの上に表向きにして置く。（そのシールドの束は１つと数える）\nこの呪文を自分の手札から唱えた後、墓地に置くかわりに自分のシールド１つの上に表向きにして置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp07-003",
+      "limit": 4,
+      "g1027Crest": true,
+      "g1348Sabaki": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 1,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "max": 8
+          },
+          "g2265Judgement": true
+        }
+      ],
+      "supportBatch": "phase-2313",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-017",
+      "name": "轟速 ジャッカー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "ヒューマノイド/フュージョナー",
+      "text": "このクリーチャーが出た時、自分の山札の上から１枚を墓地に置く。\n自分のターンの終わりに、このクリーチャーが自分の墓地にあり、このターン、クリーチャーが２回以上攻撃していれば、このクリーチャーを自分の墓地からタップして出してもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nスレイヤー(このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-017",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 1
+        }
+      ],
+      "g971GraveDeployEnd": {
+        "g2313TwoAttacks": true
+      },
+      "g2313GraveTapped": true,
+      "g404Soul": {
+        "slayer": true
+      },
+      "supportBatch": "phase-2313",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2312,
-    "checkedAt": "2026-12-01T14:00:35.048Z",
-    "baseCount": 11085,
-    "newEffectCards": 3,
+    "phase": 2313,
+    "checkedAt": "2026-12-01T14:11:41.092Z",
+    "baseCount": 11088,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11088,
+    "totalCount": 11090,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/34337/",
-      "https://dm.takaratomy.co.jp/rule/qa/49404/"
+      "https://dm.takaratomy.co.jp/rule/qa/40166/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -405056,6 +405122,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39646/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2312,
+        "checkedAt": "2026-12-01T14:00:35.048Z",
+        "baseCount": 11085,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11088,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/34337/",
+          "https://dm.takaratomy.co.jp/rule/qa/49404/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
