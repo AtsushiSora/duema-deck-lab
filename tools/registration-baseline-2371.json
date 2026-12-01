@@ -1,0 +1,30 @@
+{
+  "phase": 2371,
+  "baseline": "402c7abe",
+  "method": "ESM loader supplies exact baseline engine.js and six-photo-rules.js at original URLs; unchanged existing test assertion",
+  "loader": "import{execFileSync}from'node:child_process';\nexport async function load(url,ctx,next){for(const file of['engine.js','six-photo-rules.js'])if(new URL(url).pathname.endsWith('/dist/'+file))return{format:'module',source:execFileSync('git',['show','402c7abe:dist/'+file],{maxBuffer:64000000}).toString(),shortCircuit:true};return next(url,ctx);}\n",
+  "run": {
+    "name": "baseline-niji-2371",
+    "command": [
+      "node",
+      "--loader",
+      "./tmp/duema-target-10000/baseline2371-loader.mjs",
+      "--test",
+      "--test-name-pattern=Niji casting prohibition takes priority",
+      "tests/standard277-effects.test.mjs"
+    ],
+    "code": 1,
+    "timedout": false,
+    "seconds": 0.743,
+    "log": "tmp/duema-target-10000/baseline-niji-2371.log"
+  },
+  "logSha256": "238ab4e5b714411f394ae28c8f95e025b051ad2adf78a6ec102f297ddab119f6",
+  "failures": [
+    {
+      "file": "tests/standard277-effects.test.mjs",
+      "test": "Niji casting prohibition takes priority over the New World permission for a real magic spell",
+      "observed": "true !== false",
+      "status": "pre-existing, unresolved; excluded only from scoped related pass"
+    }
+  ]
+}
