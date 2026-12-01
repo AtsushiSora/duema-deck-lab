@@ -9131,7 +9131,7 @@ export function createSixPhotoRules(api){
   if(n)start(s,t,[{op:'Offer',title:'カードを'+n+'枚引く？',defs:[{op:'Draw',n}]}]);
   break;
  }
- case'g34_Fortune1694':{const ids=look(s,{...t,n:3,public:true});put(s,{...t,op:'g34_FortunePick1694',ids,selected:[],used:[]});break;}
+ case'g34_Fortune1694':{const ids=look(s,{...t,n:t.n??3,public:true}),inspection=t.g1660PublicReveal?{g1660PublicPeek:own.deck.filter(x=>ids.includes(x.uid)).map(x=>({id:x.cardId,label:'公開した山札'}))}:{};put(s,{...t,...inspection,op:'g34_FortunePick1694',ids,selected:[],used:[]});break;}
  case'g34_FortunePick1694':{
   const rows=t.ids.map(uid=>own.deck.find(x=>x.uid===uid)).filter(y=>y&&!t.selected.includes(y.uid));
   const options=rows.flatMap(y=>[...new Set(faces(card(y)).map(c=>c.type).concat(card(y).seedCreature||card(y).natureAce4?['seed']:[]))].filter(type=>!t.used.includes(type)).map(type=>opt(card(y).name+'（'+({creature:'クリーチャー',spell:'呪文',seed:'タマシード',field:'フィールド',gear:'クロスギア',aura:'オレガ・オーラ',duelist:'デュエリスト',land:'土地'}[type]||type)+'）',{uid:y.uid,type},15,y.cardId)));
