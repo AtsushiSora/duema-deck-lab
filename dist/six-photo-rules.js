@@ -1,3 +1,4 @@
+import {createGokudragon2369} from './gokudragon2369-rules.js';
 import {createPairedEffects2368} from './paired2368-rules.js';
 import {createAura2367Rules} from './aura2367-rules.js';
 import {createAura2366Rules} from './aura2366-rules.js';
@@ -26,6 +27,7 @@ export function createSixPhotoRules(api){
  const judgeEntry2301=createJudgeEntryReplacements2301(api);
  const graveShuffle2304=createGraveShuffleCosts2304(api);
  const zoneCosts2305=createZoneAlternativeCosts2305(api);
+ const gokudragon2369=createGokudragon2369(api,{start:(...a)=>start(...a),host:sourceHost474});
  const paired2368=createPairedEffects2368(api,{start:(...a)=>start(...a),unit:(...a)=>fightUnit240(...a)});
  const aura2367=createAura2367Rules(api,{matches:(...a)=>matches(...a),host:auraHost1808,start:(...a)=>start(...a)});
  const aura2366=createAura2366Rules(api,{look:(...a)=>look(...a),release:(...a)=>release(...a),matches:(...a)=>matches(...a),auraHost:auraHost1808});
@@ -1298,7 +1300,7 @@ export function createSixPhotoRules(api){
      !aura.both&&owner!==(aura.opponent?1-sourceOwner:sourceOwner)||aura.other&&source.uid===x.uid||
      aura.turn==='own'&&s.active!==sourceOwner||aura.turn==='opponent'&&s.active===sourceOwner||
      !fits(aura.filter))continue;
-    bonus+=aura.power+(aura.g2202PsychicPower? aura.g2202PsychicPower*enemyPsychics2202(s,sourceOwner):0)+(aura.g1856HandPower||0)*(typeof s.players[sourceOwner].hand==='number'?s.players[sourceOwner].hand:s.players[sourceOwner].hand.length);
+    bonus+=aura.power+(aura.g2369PerRecipientColor||0)*colors(c).length+(aura.g2202PsychicPower? aura.g2202PsychicPower*enemyPsychics2202(s,sourceOwner):0)+(aura.g1856HandPower||0)*(typeof s.players[sourceOwner].hand==='number'?s.players[sourceOwner].hand:s.players[sourceOwner].hand.length);
    }
   }
   return bonus;
@@ -3055,7 +3057,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ function run(s,t){if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
    if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length) )return [];
@@ -10787,7 +10789,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_PegasaBorrow2303':{
   const y=creatures(s,t.p).find(y=>!y.sealed&&!y.faceDown&&y.uid===v);if(!y)break;
   const c=api.zoneCard(s,t.p,y,'battle');
@@ -14891,6 +14893,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  observedEntry(s,p,y,options){
   const c=card(y),eventType=c.type;
+  if(s.active===p&&options.execution&&!options.ignoreEntry&&!options.allEntryMuted&&!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&!api.isEvolution(y)&&colors(effective(y,s,true)).some(c=>c==='水'||c==='火'))for(const watcher of creatures(s,p))if(!watcher.sealed&&!watcher.faceDown&&!api.ignored(s,watcher)&&effective(watcher,s).g2369Onsen&&!(watcher.uid===y.uid&&(options.selfMuted||api.selfStopped(s,p))))queue(s,p,watcher,[{op:'Onsen2369',subject:{uid:y.uid,incarnation:y.incarnation||0}}]);
   if(c.dragheart){const old=s.players[p].g2365DragheartEntries;s.players[p].g2365DragheartEntries={turn:s.turn,refs:[...(old?.turn===s.turn?old.refs:[]),key(y)]};}
   if(!y.sealed&&!y.faceDown&&race(effective(y,s,true),'ドラゴン')){const prev=s.players[p].g2355DragonEntries,prior=prev?.turn===s.turn?prev.n:0;s.players[p].g2355DragonEntries={turn:s.turn,n:prior+1};if(s.active===p&&prior>0&&!options.ignoreEntry&&!options.allEntryMuted)for(const w of s.players[p].battle)if(!w.sealed&&!w.faceDown&&effective(w,s).g2355Batogai)queue(s,p,w,[{op:'BatogaiRelease2355'}]);}
   if(!options.ignoreEntry&&!options.allEntryMuted&&!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&race(effective(y,s,true),'ドラグナー')&&battleNames676(s,y).some(n=>n.includes('モルト')))for(const w of ownFieldSources2243(s,p,'g2355Gaia'))queue(s,p,w,[{op:'GaiaSoul2355'}]);

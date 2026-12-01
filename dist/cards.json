@@ -374166,17 +374166,185 @@
       "trigger": true,
       "supportBatch": "phase-2368",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr04-v01",
+      "name": "激沸騰！オンセン・ガロウズ",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "サイバー・コマンド/フレイム・コマンド/エイリアン",
+      "text": "W・ブレイカー\n自分のターン中、水または火の進化ではないクリーチャーを召喚した時、そのクリーチャーを表向きにして自分の山札の一番上に置いてもよい。そうした場合、そのクリーチャーを山札の上からバトルゾーンに出す。(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nこのクリーチャーが攻撃する時、相手は自身の山札を一番下の２枚を残してすべて墓地に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(激沸騰！オンセン・ガロウズ/激天下！シャチホコ・カイザー/激相撲！ツッパリキシ)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-v01",
+      "limit": 4,
+      "psychic": true,
+      "g1355LinkedFace": {
+        "name": "絶対絶命 ガロウズ・ゴクドラゴン",
+        "type": "creature",
+        "cost": 30,
+        "power": 17000,
+        "race": "レインボー・コマンド・ドラゴン/エイリアン",
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "breaker": 3,
+        "g1355Unlink": true,
+        "g34Attack": [
+          {
+            "op": "Gokudragon2369"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr04-v01b.jpg"
+      },
+      "breaker": 2,
+      "g2369Onsen": true,
+      "supportBatch": "phase-2369",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr04-049",
+      "name": "激天下！シャチホコ・カイザー",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 5500,
+      "race": "レインボー・コマンド・ドラゴン/エイリアン",
+      "text": "自分のターンのはじめに、コスト３以下のクリーチャーを１体、自分の墓地からバトルゾーンに出す。(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nこのクリーチャーが攻撃する時、相手は自身の山札を一番下の２枚を残してすべて墓地に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(激沸騰！オンセン・ガロウズ/激天下！シャチホコ・カイザー/激相撲！ツッパリキシ)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-049",
+      "limit": 4,
+      "psychic": true,
+      "g1355LinkedFace": {
+        "name": "絶対絶命 ガロウズ・ゴクドラゴン",
+        "type": "creature",
+        "cost": 30,
+        "power": 17000,
+        "race": "レインボー・コマンド・ドラゴン/エイリアン",
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "breaker": 3,
+        "g1355Unlink": true,
+        "g34Attack": [
+          {
+            "op": "Gokudragon2369"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr04-049b.jpg"
+      },
+      "g174Start": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "max": 3
+          }
+        }
+      ],
+      "supportBatch": "phase-2369",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr04-055",
+      "name": "激相撲！ツッパリキシ",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "フレイム・コマンド/エイリアン",
+      "text": "バトルゾーンにある自分の他のクリーチャーのパワーは、そのクリーチャーが持つ文明ひとつにつき+1000される。\n覚醒(サイキック)リンク ? 自分のターンのはじめに、バトルゾーンに自分の《激沸騰！オンセン・ガロウズ》と《激天下！シャチホコ・カイザー》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nこのクリーチャーが攻撃する時、相手は自身の山札を一番下の２枚を残してすべて墓地に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(激沸騰！オンセン・ガロウズ/激天下！シャチホコ・カイザー/激相撲！ツッパリキシ)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-055",
+      "limit": 4,
+      "psychic": true,
+      "g1355LinkedFace": {
+        "name": "絶対絶命 ガロウズ・ゴクドラゴン",
+        "type": "creature",
+        "cost": 30,
+        "power": 17000,
+        "race": "レインボー・コマンド・ドラゴン/エイリアン",
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "breaker": 3,
+        "g1355Unlink": true,
+        "g34Attack": [
+          {
+            "op": "Gokudragon2369"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr04-055b.jpg"
+      },
+      "g205Aura": {
+        "other": true,
+        "power": 0,
+        "g2369PerRecipientColor": 1000,
+        "filter": {
+          "creature": true
+        }
+      },
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partners": [
+            "dmr04-v01",
+            "dmr04-049"
+          ]
+        }
+      ],
+      "supportBatch": "phase-2369",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2368,
-    "checkedAt": "2026-12-01T23:01:13.379Z",
-    "baseCount": 11227,
-    "newEffectCards": 2,
+    "phase": 2369,
+    "checkedAt": "2026-12-01T23:11:04.375Z",
+    "baseCount": 11229,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11229,
+    "totalCount": 11232,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/40168/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36548/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36549/",
+      "https://dm.takaratomy.co.jp/rule/rulechange/31421/",
+      "https://dm.takaratomy.co.jp/rule/qa/33284/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36543/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -412562,6 +412730,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/32343/",
           "https://dm.takaratomy.co.jp/rule/qa/32444/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2368,
+        "checkedAt": "2026-12-01T23:01:13.379Z",
+        "baseCount": 11227,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11229,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
