@@ -365040,22 +365040,115 @@
       },
       "supportBatch": "phase-2292",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr13-v04",
+      "name": "始原塊 ジュダイナ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "自分のターン中、ドラゴンを１体、自分のマナゾーンから召喚してもよい。\n龍解：自分のターンの終わりに、バトルゾーンに自分のドラゴンが３体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。 （ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\n自分のシールドが１枚もなければ、自分は相手のクリーチャーの攻撃を受けない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr13-v04",
+      "limit": 4,
+      "dragheart": true,
+      "g450ZoneSummon": {
+        "origin": "mana",
+        "filter": {
+          "race": "ドラゴン"
+        },
+        "g2293Weapon": true
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 3,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "古代王 ザウルピオ",
+        "type": "creature",
+        "cost": 7,
+        "power": 12000,
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "breaker": 3,
+        "g2293EmptyShieldGuard": true,
+        "g450ZoneSummon": null,
+        "g174End": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr13-v04b.jpg"
+      },
+      "supportBatch": "phase-2293",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm36-013",
+      "name": "光源の使徒ラーサ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "イニシエート",
+      "text": "このクリーチャーをバトルゾーンに出した時、次の自分のターンの終わりまで、バトルゾーンにある自分の「ホーリー・フィールド」を持つクリーチャーはすべて能力を持つ。\n自分のターンの終わりに、バトルゾーンにある自分の(H・ソウル)クリーチャーをすべてアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-013",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HolyForce2293"
+        }
+      ],
+      "g174End": [
+        {
+          "op": "GroupUntap",
+          "filter": {
+            "creature": true,
+            "g853Soul": "H"
+          }
+        }
+      ],
+      "supportBatch": "phase-2293",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2292,
-    "checkedAt": "2026-12-01T09:54:58.288Z",
-    "baseCount": 11028,
+    "phase": 2293,
+    "checkedAt": "2026-12-01T10:16:04.367Z",
+    "baseCount": 11030,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11030,
+    "totalCount": 11032,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40948/",
-      "https://dm.takaratomy.co.jp/rule/qa/40948/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36005/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -402231,6 +402324,22 @@
         ],
         "next": [
           "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2292,
+        "checkedAt": "2026-12-01T09:54:58.288Z",
+        "baseCount": 11028,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11030,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40948/",
+          "https://dm.takaratomy.co.jp/rule/qa/40948/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

@@ -127110,5 +127110,203 @@
         ]
       }
     }
+  },
+  "dmr13-v04": {
+    "phase": 2293,
+    "faces": [
+      {
+        "name": "始原塊 ジュダイナ",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分のターン中、ドラゴンを１体、自分のマナゾーンから召喚してもよい。\n龍解：自分のターンの終わりに、バトルゾーンに自分のドラゴンが３体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。 （ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "古代王 ザウルピオ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "T・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\n自分のシールドが１枚もなければ、自分は相手のクリーチャーの攻撃を受けない。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "power": 0,
+      "manaValue": 0,
+      "dragheart": true,
+      "g450ZoneSummon": {
+        "origin": "mana",
+        "filter": {
+          "race": "ドラゴン"
+        },
+        "g2293Weapon": true
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 3,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "古代王 ザウルピオ",
+        "type": "creature",
+        "cost": 7,
+        "power": 12000,
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "breaker": 3,
+        "g2293EmptyShieldGuard": true,
+        "g450ZoneSummon": null,
+        "g174End": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr13-v04b.jpg"
+      }
+    }
+  },
+  "dmrp22-TR2": {
+    "phase": 2293,
+    "faces": [
+      {
+        "name": "始原塊 ジュダイナ",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分のターン中、ドラゴンを１体、自分のマナゾーンから召喚してもよい。\n龍解：自分のターンの終わりに、自分のドラゴンが３体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーが離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "古代王 ザウルピオ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "T・ブレイカー\n自分のシールドが１つもなければ、相手のクリーチャーは自分を攻撃できない。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "power": 0,
+      "manaValue": 0,
+      "dragheart": true,
+      "g450ZoneSummon": {
+        "origin": "mana",
+        "filter": {
+          "race": "ドラゴン"
+        },
+        "g2293Weapon": true
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 3,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "古代王 ザウルピオ",
+        "type": "creature",
+        "cost": 7,
+        "power": 12000,
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "breaker": 3,
+        "g2293EmptyShieldGuard": true,
+        "g450ZoneSummon": null,
+        "g174End": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr13-v04b.jpg"
+      }
+    }
+  },
+  "dm36-013": {
+    "phase": 2293,
+    "faces": [
+      {
+        "name": "光源の使徒ラーサ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、次の自分のターンの終わりまで、バトルゾーンにある自分の「ホーリー・フィールド」を持つクリーチャーはすべて能力を持つ。\n自分のターンの終わりに、バトルゾーンにある自分の(H・ソウル)クリーチャーをすべてアンタップする。",
+        "race": "イニシエート",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HolyForce2293"
+        }
+      ],
+      "g174End": [
+        {
+          "op": "GroupUntap",
+          "filter": {
+            "creature": true,
+            "g853Soul": "H"
+          }
+        }
+      ]
+    }
   }
 }
