@@ -65,7 +65,7 @@ test('Rozia uses its entry ability and never selects a Psychic as a Dragheart',(
  const s=table(),weapon=add(s,0,'extra',WEAPON),psychic=add(s,0,'extra',PSYCHIC);
  cast(s,ROZIA);
  const rozia=s.players[0].battle.find(x=>x.cardId===ROZIA);
- assert.deepEqual(options(s),[weapon.uid]);
+ assert.deepEqual(options(s),[weapon.uid,{uid:weapon.uid,back:true}]);
  pick(s,weapon.uid);
  assert.ok(has(s,0,'extra',psychic));
  assert.deepEqual(weapon.weaponTo,{uid:rozia.uid,incarnation:rozia.incarnation});

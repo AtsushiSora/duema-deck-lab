@@ -1888,7 +1888,7 @@ export function createSixPhotoRules(api){
  function dragheartOptions1361(s,t){
   const own=s.players[t.p];
   const mana=t.weaponOnly?new Set(own.mana.flatMap(x=>x.faceDown?[]:api.manaColors(card(x),s,t.p))):null;
-  return own.extra.flatMap(x=>card(x).g1824DoubleFortress?[x,{...x,dragheartFlipped:true}]:[x]).filter(x=>{
+  return own.extra.flatMap(x=>card(x).dragheartBack?[x,{...x,dragheartFlipped:true}]:[x]).filter(x=>{
    const c=api.zoneCard(s,t.p,x,'extra');
    if(!c.dragheart)return false;
    if(t.g2269Gaiguren&&c.type==='weapon'){

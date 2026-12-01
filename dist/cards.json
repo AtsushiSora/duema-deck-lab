@@ -373137,23 +373137,161 @@
       },
       "supportBatch": "phase-2355",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex12-018",
+      "name": "アカシック・ファイナル",
+      "civ": "光/水/火",
+      "civilizations": [
+        "光",
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "サイバーロード/アーマード・ドラゴン/エンジェル・コマンド",
+      "text": "NEO進化：自分の多色クリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\n侵略：多色ドラゴン（自分の多色ドラゴンが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から３枚を表向きにする。その中から多色カードをすべて手札に加え、残りを墓地に置く。\n自分の多色ドラゴンの召喚コストを最大２少なくする。ただし、コストは１以下にはならない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex12-018",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "multicolor": true
+          }
+        ]
+      },
+      "invasion": {
+        "categories": [
+          "ドラゴン"
+        ],
+        "anyColor": true,
+        "multicolor": true,
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": "all",
+              "allMatches": true,
+              "filter": {
+                "g223Multicolor": true
+              }
+            }
+          ],
+          "rest": "grave"
+        }
+      ],
+      "g500SummonAura": {
+        "filter": {
+          "multi": true,
+          "race": "ドラゴン"
+        },
+        "amount": 2
+      },
+      "supportBatch": "phase-2356",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr16g-vv01",
+      "name": "超戦龍覇 モルトNEXT",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "マナ武装 ５：このクリーチャーをバトルゾーンに出した時、自分のマナゾーンに火のカードが５枚以上あれば、火のコスト５以下のドラグハートを１枚、自分の超次元ゾーンからバトルゾーンに出す。（それがウエポンであれば、このクリーチャーに装備して出す）\n龍マナ武装 ５：各ターン、このクリーチャーがはじめて攻撃する時、自分のマナゾーンに火のドラゴンが５体以上あれば、攻撃の後、このクリーチャーをアンタップする。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr16g-vv01",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "color": "火",
+                "faceUp": true
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "DeployDragheart1361",
+              "options": [
+                {
+                  "max": 5,
+                  "color": "火"
+                }
+              ],
+              "g2269Gaiguren": true
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "g2355FirstAttack": true,
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "creature": true,
+                "color": "火",
+                "race": "ドラゴン",
+                "faceUp": true
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "AfterAttack542",
+              "defs": [
+                {
+                  "op": "Untap",
+                  "g191First": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2356",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2355,
-    "checkedAt": "2026-12-01T20:49:36.127Z",
-    "baseCount": 11203,
-    "newEffectCards": 3,
+    "phase": 2356,
+    "checkedAt": "2026-12-01T21:06:04.731Z",
+    "baseCount": 11206,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11206,
+    "totalCount": 11208,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47921/",
-      "https://dm.takaratomy.co.jp/rule/qa/47684/",
-      "https://dm.takaratomy.co.jp/rule/qa/47684/"
+      "https://dm.takaratomy.co.jp/rule/qa/40156/",
+      "https://dm.takaratomy.co.jp/rule/qa/49217/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -411330,6 +411468,23 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2355,
+        "checkedAt": "2026-12-01T20:49:36.127Z",
+        "baseCount": 11203,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11206,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47921/",
+          "https://dm.takaratomy.co.jp/rule/qa/47684/",
+          "https://dm.takaratomy.co.jp/rule/qa/47684/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]
