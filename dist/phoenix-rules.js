@@ -8,7 +8,7 @@ export function createPhoenixRules(api){
  const godParts=x=>[x,...(x.godLinks||[])];
  const hasGod=(x,id)=>godParts(x).some(y=>card(y).id===id);
  const central=createCentralGodLinks2285({...api,linked:linked2285,legacyLinkOptions:(s,p,c)=>linkOptions(s,p,c,true)});
- function linked2285(s,p,base){if(api.selfStopped(s,p)||api.ignored(s,base))return;if(completeHdm(base))on(s,p,godParts(base).find(y=>card(y.cardId).id===deathId),'DeathLink');for(const part of godParts(base)){const defs=(card(part.cardId).g1859LinkTasks||card(part.cardId).g1874GodLink)?.filter(d=>!d.g1965QuadLink||godParts(base).length===4);if(defs?.length)api.enqueue(s,p,{uid:base.uid,source:part.cardId,effect:'extended',task:task('g34_Sequence',p,part.cardId,{uid:base.uid,incarnation:base.incarnation||0,defs})});}}
+ function linked2285(s,p,base){if(api.selfStopped(s,p)||api.ignored(s,base))return;if(completeHdm(base))on(s,p,godParts(base).find(y=>card(y.cardId).id===deathId),'DeathLink');for(const part of godParts(base)){const defs=(card(part.cardId).g1859LinkTasks||card(part.cardId).g1874GodLink)?.filter(d=>(!d.g1965QuadLink||godParts(base).length===4)&&(!d.g2336TripleLink||godParts(base).length===3));if(defs?.length)api.enqueue(s,p,{uid:base.uid,source:part.cardId,effect:'extended',task:task('g34_Sequence',p,part.cardId,{uid:base.uid,incarnation:base.incarnation||0,defs})});}}
  const completeHdm=x=>[heavyId,deathId,metalId].every(id=>hasGod(x,id));
  const phoenix=c=>String(c.race).includes('フェニックス');
  const live=(s,t)=>s.players[t.p].battle.find(x=>api.layers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)));
@@ -488,7 +488,7 @@ export function createPhoenixRules(api){
    base.godLinks=[x];
    api.log(s,p,'godLink',card(base.cardId).name+'と'+card(x).name+'をG・リンク',{cardId:x.cardId});
   }
-  if((card(x).g1859GodGrid||godParts(base).some(part=>card(part).g1874GodLink))&&!api.selfStopped(s,p)&&!api.ignored(s,base))for(const part of godParts(base)){const defs=(card(part).g1859LinkTasks||card(part).g1874GodLink)?.filter(d=>!d.g1965QuadLink||godParts(base).length===4);if(defs?.length)api.enqueue(s,p,{uid:base.uid,source:part.cardId,effect:'extended',task:task('g34_Sequence',p,part.cardId,{uid:base.uid,incarnation:base.incarnation||0,defs})});}
+  if((card(x).g1859GodGrid||godParts(base).some(part=>card(part).g1874GodLink))&&!api.selfStopped(s,p)&&!api.ignored(s,base))for(const part of godParts(base)){const defs=(card(part).g1859LinkTasks||card(part).g1874GodLink)?.filter(d=>(!d.g1965QuadLink||godParts(base).length===4)&&(!d.g2336TripleLink||godParts(base).length===3));if(defs?.length)api.enqueue(s,p,{uid:base.uid,source:part.cardId,effect:'extended',task:task('g34_Sequence',p,part.cardId,{uid:base.uid,incarnation:base.incarnation||0,defs})});}
   return base;
  },
  effect(s,p,c,uid,entry){if(!c.effect?.startsWith('phoenix'))return false;put(s,task('g31_'+c.effect.slice(7),p,c.id,{uid,incarnation:entry?.incarnation||0}));return true;},

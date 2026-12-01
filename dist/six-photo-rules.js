@@ -6845,6 +6845,13 @@ export function createSixPhotoRules(api){
   const rows=[t.p,1-t.p].flatMap(p=>s.players[p].shields.map((x,i)=>opt((p===t.p?'自分':'相手')+'のシールド'+(i+1),{p,uid:x.uid},p===t.p?-5:10)));
   if(rows.length)choice(s,t,'ブレイクするシールドを選ぶ',rows);break;
  }
+ case'g34_AllShieldsBoth2336':{
+  const host=sourceHost474(s,t)?.x,c=host&&!host.sealed&&api.isCreature(s,host)?effective(host,s):null;
+  if(c?.g977CannotBreak)break;
+  const context={player:t.p,controller:t.p,source:t.source,sourceUid:host?.uid??t.uid,incarnation:host?.incarnation??t.incarnation??0,g913DepartedBreaker:true,
+   ...(c?.g122NoST?{noST:true}:{}),...(c?.shieldBurn?{burn:true}:{}),...(c?.reverseBurn?{reverse:true}:{}),...(c?.qqLock?{qqBreak:true}:{}),...(c?.g1577BottomBurn?{g1577BottomBurn:true}:{})};
+  api.beginDGBreak1366(s,{...t,breakContext2336:context},[t.p,1-t.p].map(player=>({player,uids:s.players[player].shields.map(x=>x.uid)})));break;
+ }
  case'g34_Break497':{
   if(t.g1869OwnShieldKeep)t={...t,...(own.shields.length?{keep:own.shields.length}:{}),g1869OwnShieldKeep:false};
   const self=t.owner==='self',owner=self?t.p:1-t.p,shields=s.players[owner].shields;
@@ -14073,6 +14080,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  namedCombatLocked1643:(s,p,x)=>creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&y.tapped&&card(y).g1822TappedCombatLock&&!api.ignored(s,y))||!!card(x).psychic&&creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1734PsychicCombatLock)||namedLock1643(s,p,battleNames676(s,x)),
  canLeave(s,p,x,context={}){
   const c=effective(x,s);
+  if(c.g2336TripleGodStay&&x.godLinks?.length===2)return false;
   if(c.g2214EnemyCreatureStay&&!context.battleLoss&&!context.stateBased&&!context.replacement&&api.inheritedAbilityOrigin1362(s,s.g35ChoosingSource)===1-p)return false;
   if(c.g2080SummonedStay&&x.summonedTurn===s.turn)return false;
   if(c.g1882FreshStay&&(x.originalEntryTurn??x.entered)===s.turn)return false;

@@ -370788,24 +370788,118 @@
       ],
       "supportBatch": "phase-2335",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd14-006",
+      "name": "超神類 イズモ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 12000,
+      "race": "ゴッド・ノヴァ OMG/オラクル",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nリンクしている自分のゴッド１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは２より少なくならない。\nこのクリーチャーを召喚してバトルゾーンに出した時、カードを３枚まで自分の手札または墓地から選び、新しいシールドとして裏向きにし、自身のシールドゾーンに加えてもよい。\nT・ブレイカー\n中央G・リンク",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd14-006",
+      "limit": 4,
+      "g31God": "central",
+      "g212CountDiscount": {
+        "zone": "battle",
+        "filter": {
+          "creature": true,
+          "g1537LinkedGod": true
+        },
+        "amount": 2,
+        "minimum": 2
+      },
+      "g1087SummonEntry": [
+        {
+          "op": "Select",
+          "zones": [
+            "hand",
+            "grave"
+          ],
+          "to": "shields",
+          "n": 3,
+          "optional": true
+        }
+      ],
+      "breaker": 3,
+      "supportBatch": "phase-2336",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "ゴッド・ノヴァ OMG",
+      "text": "相手は、コスト５以下の呪文を唱えることができない。\nT・ブレイカー\n中央G・リンク（このクリーチャーまたは自分の他のゴッドをバトルゾーンに出す時、自分の好きな数のゴッドからカードを１枚ずつリンクを外してもよい。その後、このクリーチャーを、「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい）\nこのクリーチャーがカード３枚でリンクしていれば、リンクしているゴッドのカードはバトルゾーンを離れない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr12-v01",
+      "limit": 4,
+      "g31God": "central",
+      "spellLockMaxCost": 5,
+      "breaker": 3,
+      "g2336TripleGodStay": true,
+      "supportBatch": "phase-2336",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr11-s02",
+      "name": "「黒幕」",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "ゴッド・ノヴァ OMG/オラクル",
+      "text": "このクリーチャーを召喚してバトルゾーンに出した時、相手は自身の手札をすべて捨てる。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\n中央G・リンク（このクリーチャーまたは自分の他のゴッドをバトルゾーンに出す時、自分の好きな数のゴッドからカードを１枚ずつリンクを外してもよい。その後、このクリーチャーを、「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい）\nこのクリーチャーがカード３枚でリンクした時、このクリーチャーは各プレイヤーのシールドをすべてブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-s02",
+      "limit": 4,
+      "g31God": "central",
+      "g1087SummonEntry": [
+        {
+          "op": "Discard",
+          "g756All": true
+        }
+      ],
+      "breaker": 3,
+      "g1874GodLink": [
+        {
+          "op": "AllShieldsBoth2336",
+          "g2336TripleLink": true
+        }
+      ],
+      "supportBatch": "phase-2336",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2335,
-    "checkedAt": "2026-12-01T17:49:39.303Z",
-    "baseCount": 11148,
+    "phase": 2336,
+    "checkedAt": "2026-12-01T18:02:37.382Z",
+    "baseCount": 11151,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11151,
+    "totalCount": 11154,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39348/",
-      "https://dm.takaratomy.co.jp/rule/qa/39093/",
-      "https://dm.takaratomy.co.jp/rule/qa/32005/",
-      "https://dm.takaratomy.co.jp/rule/qa/39094/"
+      "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "https://dm.takaratomy.co.jp/rule/qa/43747/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -408666,6 +408760,24 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2335,
+        "checkedAt": "2026-12-01T17:49:39.303Z",
+        "baseCount": 11148,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11151,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39348/",
+          "https://dm.takaratomy.co.jp/rule/qa/39093/",
+          "https://dm.takaratomy.co.jp/rule/qa/32005/",
+          "https://dm.takaratomy.co.jp/rule/qa/39094/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]
