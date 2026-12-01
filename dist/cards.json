@@ -369101,20 +369101,123 @@
       },
       "supportBatch": "phase-2323",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04s-005",
+      "name": "フレデリック・ショーイン",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "マフィ・ギャング",
+      "text": "NEO進化：自分の闇のクリーチャー１体の上に置いてもよい。\nW・ブレイカー\n自分の他のクリーチャーが破壊された時、このクリーチャーの下に置く。その後、このクリーチャーの下にあるカード１枚につき、カードを１枚引いてもよい。\nこのクリーチャーが破壊された時、このクリーチャーの下にあるカード１枚につき、相手は自身のクリーチャーを１体選んで破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-005",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g303DeathWatch": {
+        "g725RemainInBattle": true,
+        "defs": [
+          {
+            "op": "StackDestroyed1130",
+            "g2324Mandatory": true
+          },
+          {
+            "op": "FrederickDraw2324"
+          }
+        ]
+      },
+      "g172Death": [
+        {
+          "op": "FrederickDeath2324",
+          "g960FormerBases": true
+        }
+      ],
+      "supportBatch": "phase-2324",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp02-016",
+      "name": "第４新都市 ウツボイド",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ムートピア",
+      "text": "NEO進化：自分の水のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主の手札に戻す。これがNEO進化クリーチャーなら、次の相手のターン中、相手は手札に戻したクリーチャーとコストが同じクリーチャーを召喚できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp02-016",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          }
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "g2324NeoBounceBan": true
+        }
+      ],
+      "supportBatch": "phase-2324",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm35-009",
+      "name": "猛菌封魔マガツカゼ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "サイバー・ウイルス/グランド・デビル/オリジン",
+      "text": "ブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーがバトルする時、自分の山札の上から２枚を裏向きのまま、新しいシールドとしてシールドゾーンに加えてもよい。そうした場合、自分の他のシールドカードをすべてシャッフルし、山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm35-009",
+      "limit": 4,
+      "blocker": true,
+      "g1305BattleTasks": [
+        {
+          "op": "Magatsu2324"
+        }
+      ],
+      "supportBatch": "phase-2324",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2323,
-    "checkedAt": "2026-12-01T15:56:27.460Z",
-    "baseCount": 11117,
-    "newEffectCards": 2,
+    "phase": 2324,
+    "checkedAt": "2026-12-01T16:04:58.913Z",
+    "baseCount": 11119,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11119,
+    "totalCount": 11122,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/31567/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -406790,6 +406893,20 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2323,
+        "checkedAt": "2026-12-01T15:56:27.460Z",
+        "baseCount": 11117,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11119,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

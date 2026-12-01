@@ -134831,5 +134831,180 @@
         }
       }
     }
+  },
+  "dmrp04s-005": {
+    "phase": 2324,
+    "faces": [
+      {
+        "name": "フレデリック・ショーイン",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "NEO進化：自分の闇のクリーチャー１体の上に置いてもよい。\nW・ブレイカー\n自分の他のクリーチャーが破壊された時、このクリーチャーの下に置く。その後、このクリーチャーの下にあるカード１枚につき、カードを１枚引いてもよい。\nこのクリーチャーが破壊された時、このクリーチャーの下にあるカード１枚につき、相手は自身のクリーチャーを１体選んで破壊する。",
+        "race": "マフィ・ギャング",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g303DeathWatch": {
+        "g725RemainInBattle": true,
+        "defs": [
+          {
+            "op": "StackDestroyed1130",
+            "g2324Mandatory": true
+          },
+          {
+            "op": "FrederickDraw2324"
+          }
+        ]
+      },
+      "g172Death": [
+        {
+          "op": "FrederickDeath2324",
+          "g960FormerBases": true
+        }
+      ]
+    }
+  },
+  "dmrp02-016": {
+    "phase": 2324,
+    "faces": [
+      {
+        "name": "第４新都市 ウツボイド",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "NEO進化：自分の水のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主の手札に戻す。これがNEO進化クリーチャーなら、次の相手のターン中、相手は手札に戻したクリーチャーとコストが同じクリーチャーを召喚できない。",
+        "race": "ムートピア",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          }
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "g2324NeoBounceBan": true
+        }
+      ]
+    }
+  },
+  "dmex02-080": {
+    "phase": 2324,
+    "faces": [
+      {
+        "name": "第４新都市 ウツボイド",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "NEO進化：自分の水のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主の手札に戻す。これがNEO進化クリーチャーなら、次の相手のターン中、相手は手札に戻したクリーチャーとコストが同じクリーチャーを召喚できない。",
+        "race": "ムートピア",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          }
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "g2324NeoBounceBan": true
+        }
+      ]
+    }
+  },
+  "dm35-009": {
+    "phase": 2324,
+    "faces": [
+      {
+        "name": "猛菌封魔マガツカゼ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "ブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーがバトルする時、自分の山札の上から２枚を裏向きのまま、新しいシールドとしてシールドゾーンに加えてもよい。そうした場合、自分の他のシールドカードをすべてシャッフルし、山札の一番下に置く。",
+        "race": "サイバー・ウイルス/グランド・デビル/オリジン",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g1305BattleTasks": [
+        {
+          "op": "Magatsu2324"
+        }
+      ]
+    }
+  },
+  "dm35-009HC": {
+    "phase": 2324,
+    "faces": [
+      {
+        "name": "猛菌封魔マガツカゼ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "ブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\nこのクリーチャーがバトルする時、自分の山札の上から２枚を裏向きのまま、新しいシールドとしてシールドゾーンに加えてもよい。そうした場合、自分の他のシールドカードをすべてシャッフルし、山札の一番下に置く。",
+        "race": "サイバー・ウイルス/グランド・デビル/オリジン",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g1305BattleTasks": [
+        {
+          "op": "Magatsu2324"
+        }
+      ]
+    }
   }
 }
