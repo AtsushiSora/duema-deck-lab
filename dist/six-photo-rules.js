@@ -255,7 +255,7 @@ export function createSixPhotoRules(api){
  // New optional auras choose their combined reduction independently for each summon.
  function summonAuras560(s,p,c){const out={mandatory:0,optional:0,zeroMandatory:0,zeroOptional:0};if(c.type!=='creature'||c.crossing)return out;const fits=f=>
   (!f.g853Soul||hasSoul(c,f.g853Soul))&&(!f.g990PrintedNoAbilities||matches(s,p,{cardId:c.id,uid:c.executionUid},{g990PrintedNoAbilities:true}))&&(!f.g1123ManaBirthFromMana||c.summonOrigin==='mana'&&c.g296ManaBirth!==undefined&&cost(c)>0)&&(!f.g836NameIds||f.g836NameIds.includes(c.id)||c.g1059DoubleCross)&&(!f.g832NameIncludes||exactName(creatureFaceName(c)).includes(f.g832NameIncludes))&&(!f.g756Colorless||colors(c).length===0)&&(!f.any||f.any.some(fits))&&(!f.race||race(c,f.race))&&(!f.raceAny||f.raceAny.some(q=>race(c,q)))&&(!f.color||colors(c).includes(f.color))&&(!f.evolution||api.isEvolution({cardId:c.id})||!!c.neoEvolution&&!!c.g27BaseUid)&&(f.minPower===undefined||c.power==='∞'||Number(c.power)>=f.minPower)&&(f.min===undefined||cost({...c,cost:c.printedCost??c.cost})>=f.min)&&(f.max===undefined||cost({...c,cost:c.printedCost??c.cost})<=f.max);
-  for(const who of[p,1-p])for(const x of s.players[who].battle){if(x.sealed)continue;const d=effective(x,s);for(const r of[...(d.g290SummonAura?[d.g290SummonAura]:[]),...(d.g349SummonAuras||[])]){if(!api.isCreature(s,x)&&!(r.g560Element&&d.type==='seed')&&!(r.g560D2Field&&d.type==='field'&&d.d2Field)&&!(r.g1480Fortress&&d.type==='field'&&d.dragheart)&&!(r.g1635Lunar&&d.type==='field'&&d.g1635Lunar)&&!(r.g1789Dragonic&&d.type==='field'&&d.g1789Dragonic)||who!==p&&!r.both)continue;const match=r.filter?fits(r.filter):r.neo?!!c.neoEvolution:r.color?colors(c).includes(r.color):race(c,r.race);if(!match)continue;let state=s;if(r.g560InUse&&who===p&&(c.summonOrigin||'hand')==='hand'){const uid=c.executionUid??s.players[p].hand.find(y=>y.cardId===c.id)?.uid;state={...s,players:s.players.map((v,q)=>q===p?{...v,hand:v.hand.filter(y=>y.uid!==uid)}:v)};}if(r.condition&&!ownCondition(state,who,r.condition))continue;
+  for(const who of[p,1-p])for(const x of s.players[who].battle){if(x.sealed)continue;const d=effective(x,s);for(const r of[...(d.g290SummonAura?[d.g290SummonAura]:[]),...(d.g349SummonAuras||[])]){if(!api.isCreature(s,x)&&!(r.g560Element&&d.type==='seed')&&!(r.g560D2Field&&d.type==='field'&&d.d2Field)&&!(r.g1480Fortress&&d.type==='field'&&d.dragheart)&&!(r.g2365Weapon&&d.type==='weapon'&&d.dragheart)&&!(r.g1635Lunar&&d.type==='field'&&d.g1635Lunar)&&!(r.g1789Dragonic&&d.type==='field'&&d.g1789Dragonic)||who!==p&&!r.both)continue;const match=r.filter?fits(r.filter):r.neo?!!c.neoEvolution:r.color?colors(c).includes(r.color):race(c,r.race);if(!match)continue;let state=s;if(r.g560InUse&&who===p&&(c.summonOrigin||'hand')==='hand'){const uid=c.executionUid??s.players[p].hand.find(y=>y.cardId===c.id)?.uid;state={...s,players:s.players.map((v,q)=>q===p?{...v,hand:v.hand.filter(y=>y.uid!==uid)}:v)};}if(r.condition&&!ownCondition(state,who,r.condition))continue;
    const count=r.g912CountRace?creatures(s,who).filter(y=>!y.sealed&&race(effective(y,s),r.g912CountRace)).length:1;
    const amount=r.amount*count;
    out[r.g560Optional?'optional':'mandatory']+=amount;
@@ -1391,15 +1391,16 @@ export function createSixPhotoRules(api){
   if(slayers>1)out={...out,g208SlayerCount:slayers};
   return out;
  }
+ function beginReady2365(s,p,x){const r=s.players[p].g2365DragheartEntries;return r?.turn===s.turn&&r.refs.some(ref=>ref!==key(x));}
  function battlePower209(s,x,y,c){
-  const t=c.g209BattlePower;if(!t||!s)return 0;const p=s.players.findIndex(p=>p.battle.some(z=>z.uid===x.uid));if(p<0)return 0;
-  if(t.ownTurn&&s.active!==p)return 0;
-  if(t.opponentRaces&&(!y||!t.opponentRaces.some(q=>race(effective(y,s),q))))return 0;
-  if(t.opponentDragon&&(!y||!race(effective(y,s),'ドラゴン')))return 0;
-  if(t.opponentColors&&(!y||!t.opponentColors.some(q=>colors(effective(y,s)).includes(q))))return 0;
-  if(t.vsBlocker&&(!y||!effective(y,s).blocker)||t.opponentMaxCost!=null&&(!y||cost(effective(y,s))>t.opponentMaxCost)||t.handMax!=null&&s.players[p].hand.length>t.handMax||t.opponentTurn&&s.active===p)return 0;
-  if(t.perCard)return t.amount*api.allLayers(x).length;
-  return t.amount*(t.graveFire?s.players[p].grave.filter(z=>faces(card(z)).some(f=>colors(f).includes('火'))).length:1);
+  const external=c.g2365WeaponBattlePower||0,t=c.g209BattlePower;if(!t||!s)return external;const p=s.players.findIndex(p=>p.battle.some(z=>z.uid===x.uid));if(p<0)return external;
+  if(t.ownTurn&&s.active!==p)return external;
+  if(t.opponentRaces&&(!y||!t.opponentRaces.some(q=>race(effective(y,s),q))))return external;
+  if(t.opponentDragon&&(!y||!race(effective(y,s),'ドラゴン')))return external;
+  if(t.opponentColors&&(!y||!t.opponentColors.some(q=>colors(effective(y,s)).includes(q))))return external;
+  if(t.vsBlocker&&(!y||!effective(y,s).blocker)||t.opponentMaxCost!=null&&(!y||cost(effective(y,s))>t.opponentMaxCost)||t.handMax!=null&&s.players[p].hand.length>t.handMax||t.opponentTurn&&s.active===p)return external;
+  if(t.perCard)return external+t.amount*api.allLayers(x).length;
+  return external+t.amount*(t.graveFire?s.players[p].grave.filter(z=>faces(card(z)).some(f=>colors(f).includes('火'))).length:1);
  }
  // Source-owned battle effects are read only for the actual battle or its public preview.
  function battleAuras466(s,x){
@@ -3527,6 +3528,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_FalloutEnd2302':{const y=falloutSource2302(s,t);if(y&&falloutReady2302(s,t.p)&&canPut(s,t.p,y,'hand'))choice(s,t,'フォールアウトを手札から出す？',[opt('出す',true,20,y.cardId),skip()]);break;}
  case'g34_JudaiRelease2302':if(x&&judaiReady2302(s,t.p))choice(s,t,'自分のクリーチャーの合計コスト25以上：龍解する？',[opt('龍解する',true,20,t.source),skip()]);break;
+ case'g34_BeginRelease2365':{const h=sourceHost474(s,t);if(h?.p===t.p&&!h.x.sealed&&effective(h.x,s).g2365Beginning&&beginReady2365(s,t.p,h.x))api.dragonRelease1361(s,t.p,h.x,{fortress:true});break;}
  case'g34_UltoRelease1361':if(x)api.dragonRelease1361(s,t.p,x);break;
  case'g34_GodWall1485':{
   choice(s,t,'とどまる効果を与える自分のクリーチャーを選ぶ',targetOptions(s,t.p,creatures(s,t.p)));break;
@@ -14883,6 +14885,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  observedEntry(s,p,y,options){
   const c=card(y),eventType=c.type;
+  if(c.dragheart){const old=s.players[p].g2365DragheartEntries;s.players[p].g2365DragheartEntries={turn:s.turn,refs:[...(old?.turn===s.turn?old.refs:[]),key(y)]};}
   if(!y.sealed&&!y.faceDown&&race(effective(y,s,true),'ドラゴン')){const prev=s.players[p].g2355DragonEntries,prior=prev?.turn===s.turn?prev.n:0;s.players[p].g2355DragonEntries={turn:s.turn,n:prior+1};if(s.active===p&&prior>0&&!options.ignoreEntry&&!options.allEntryMuted)for(const w of s.players[p].battle)if(!w.sealed&&!w.faceDown&&effective(w,s).g2355Batogai)queue(s,p,w,[{op:'BatogaiRelease2355'}]);}
   if(!options.ignoreEntry&&!options.allEntryMuted&&!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&race(effective(y,s,true),'ドラグナー')&&battleNames676(s,y).some(n=>n.includes('モルト')))for(const w of ownFieldSources2243(s,p,'g2355Gaia'))queue(s,p,w,[{op:'GaiaSoul2355'}]);
   if(!options.ignoreEntry&&!options.allEntryMuted&&options.origin==='grave'&&!y.faceDown&&!y.sealed)
@@ -16133,7 +16136,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(s.active===p&&!x.sealed&&card(x).g767GraveRaid&&api.isCreature(s,x)&&effective(x,s).g767GraveRaid&&
    s.g767GraveEntries?.turn===s.turn&&s.g767GraveEntries.counts[1-p]>=2)
    add(x,[E('Raid767',{race:'アビス',max:5})]);
-  const drawLimit=card(x).g698EndDrawDiscard&&!x.sealed&&effective(x,s).g698EndDrawDiscard;if(drawLimit&&(s.players[1-p].drawsThisTurn||0)>=drawLimit)add(x,[E('EndDrawDiscard698')]);if(p!==s.active&&!x.sealed&&effective(x,s).g565OpponentEnd)add(x,effective(x,s).g565OpponentEnd);if(s.active===p){for(const defs of effective(x,s).g1976OwnEndAbilities||[])add(x,defs);if(effective(x,s).g2251Vaiker)add(x,[{op:'IfOwn',filter:{g370BattleCount:{min:3,filter:{creature:true,g1428Gr:true}}},defs:[{op:'Offer',title:'手札をすべて捨てて3枚引く？',defs:[{op:'Discard',owner:'self',g756All:true},{op:'Draw',n:3}]}]}]);if(effective(x,s).g174End)add(x,effective(x,s).g174End);for(const part of x.godLinks||[]){const def=card({...part,godLinks:[]});if(def.g174End)add(part,def.g174End,def.id);}if(x.tapped&&api.isCreature(s,x)&&effective(x,s).g405Kourin)add(x,[E('Kourin405',{rule:effective(x,s).g405Kourin})]);for(const {source,grants:g}of effective(x,s).g404Inherited||[]){if(g.g174End)add(x,g.g174End,source);if(g.g166EndUntap)add(x,[E('Untap',{g404Carrier:true})],source);}for(const {source,grants:g}of effective(x,s).g406Inherited||[])if(g.g174End)add(x,g.g174End,source);if(r==='musasabi')add(x,[E('Untap')]);if(r==='fourJustice')add(x,[E('Untap'),E('Draw',{n:1,optional:true})]);if(r==='superRoma')add(x,[select('mana','hand',1)]);if(r==='nameko'&&s.players[p].mana.length>=8)add(x,[select('mana','hand',1,{}, {optional:true})]);}}if(p!==s.active){for(const x of s.players[p].hand.filter(x=>card(x).g34Role==='happou'))add(x,[C('happouSummon')]);for(const x of s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g34Role==='mantraCastle'))add(x,[E('Draw',{n:1,optional:true})]);}}return out;},
+  const drawLimit=card(x).g698EndDrawDiscard&&!x.sealed&&effective(x,s).g698EndDrawDiscard;if(drawLimit&&(s.players[1-p].drawsThisTurn||0)>=drawLimit)add(x,[E('EndDrawDiscard698')]);if(p!==s.active&&!x.sealed&&effective(x,s).g565OpponentEnd)add(x,effective(x,s).g565OpponentEnd);if(s.active===p){for(const defs of effective(x,s).g1976OwnEndAbilities||[])add(x,defs);if(effective(x,s).g2251Vaiker)add(x,[{op:'IfOwn',filter:{g370BattleCount:{min:3,filter:{creature:true,g1428Gr:true}}},defs:[{op:'Offer',title:'手札をすべて捨てて3枚引く？',defs:[{op:'Discard',owner:'self',g756All:true},{op:'Draw',n:3}]}]}]);if(effective(x,s).g2365Beginning&&beginReady2365(s,p,x))add(x,[E('BeginRelease2365')]);if(effective(x,s).g174End)add(x,effective(x,s).g174End);for(const part of x.godLinks||[]){const def=card({...part,godLinks:[]});if(def.g174End)add(part,def.g174End,def.id);}if(x.tapped&&api.isCreature(s,x)&&effective(x,s).g405Kourin)add(x,[E('Kourin405',{rule:effective(x,s).g405Kourin})]);for(const {source,grants:g}of effective(x,s).g404Inherited||[]){if(g.g174End)add(x,g.g174End,source);if(g.g166EndUntap)add(x,[E('Untap',{g404Carrier:true})],source);}for(const {source,grants:g}of effective(x,s).g406Inherited||[])if(g.g174End)add(x,g.g174End,source);if(r==='musasabi')add(x,[E('Untap')]);if(r==='fourJustice')add(x,[E('Untap'),E('Draw',{n:1,optional:true})]);if(r==='superRoma')add(x,[select('mana','hand',1)]);if(r==='nameko'&&s.players[p].mana.length>=8)add(x,[select('mana','hand',1,{}, {optional:true})]);}}if(p!==s.active){for(const x of s.players[p].hand.filter(x=>card(x).g34Role==='happou'))add(x,[C('happouSummon')]);for(const x of s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g34Role==='mantraCastle'))add(x,[E('Draw',{n:1,optional:true})]);}}return out;},
  // These effects wait through all end-of-attack work, including Kirifuda Dash (QA49406).
  advanceAfterAttack1197(s){
   if(!s.g1197AfterAttack?.length||s.attackLifecycle||s.attack||s.decision||s.pendingEffects?.length||

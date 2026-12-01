@@ -373841,23 +373841,160 @@
       },
       "supportBatch": "phase-2364",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmbd14-004",
+      "name": "始まりの龍装具 ビギニング・スタート",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーが光なら「ブロッカー」を、闇なら「スレイヤー」を与え、火なら、バトル中のパワーを+2000する。\n自分のドラグナーすべての召喚コストを１少なくする。ただし、コストは０以下にはならない。\n龍解：自分のターンの終わりに、そのターン、自分の他のドラグハートをバトルゾーンに出していれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n【龍解面】\nブロッカーブロッカー\nスレイヤー\nW・ブレイカー\nバトル中、このクリーチャーのパワーを+2000する。\n自分のドラグナーすべての召喚コストを最大２少なくする。ただし、コストは０以下にはならない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd14-004",
+      "limit": 4,
+      "dragheart": true,
+      "g2365Beginning": true,
+      "g290SummonAura": {
+        "race": "ドラグナー",
+        "amount": 1,
+        "g2365Weapon": true
+      },
+      "dragheartBack": {
+        "name": "終わりの天魔龍 ファイナル・ジ・エンド",
+        "type": "creature",
+        "cost": 5,
+        "power": 7000,
+        "race": "ガイアール・コマンド・ドラゴン/エンジェル・コマンド・ドラゴン/デーモン・コマンド・ドラゴン",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "civ": "光/闇/火",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd14-004b.jpg",
+        "breaker": 2,
+        "blocker": true,
+        "slayer": true,
+        "g209BattlePower": {
+          "amount": 2000
+        },
+        "g2365Beginning": false,
+        "g290SummonAura": {
+          "race": "ドラグナー",
+          "amount": 2,
+          "g560Optional": true
+        }
+      },
+      "supportBatch": "phase-2365",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-008",
+      "name": "夢双龍覇 モルトDREAM",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 14,
+      "power": 17000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "龍マナ武装 ５：自分のマナゾーンにドラゴン・クリーチャーが５体以上あれば、このクリーチャーの召喚コストを５少なくする。\nスピードアタッカー\nT・ブレイカー\n同じ名前のウエポンを２枚以上、このクリーチャーに装備できない。\nこのクリーチャーが出た時、火のドラグハートを、コストの合計が10以下になるように好きな数、自分の超次元ゾーンから出す。（それがウエポンであれば、このクリーチャーに装備する）\n各ターン、はじめてこのクリーチャーがタップした時、アンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-008",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 3,
+      "g2358DistinctWeapons": true,
+      "g191FirstTapUntap": true,
+      "g261Discount": {
+        "amount": 5,
+        "filter": {
+          "g267Mana": {
+            "n": 5,
+            "filter": {
+              "creature": true,
+              "race": "ドラゴン",
+              "faceUp": true
+            }
+          }
+        }
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SagaPick2358",
+          "budget": 10
+        }
+      ],
+      "supportBatch": "phase-2365",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy13-082",
+      "name": "無敵剣 プロト・ギガハート",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "龍解：相手の呪文の効果またはクリーチャーの能力によって、これを装備したクリーチャーがバトルゾーンを離れる時、離れるかわりにこのドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nバトル中、このクリーチャーのパワーは+4000される。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy13-082",
+      "limit": 4,
+      "dragheart": true,
+      "g2365ProtoStay": true,
+      "dragheartBack": {
+        "name": "最強龍 オウギンガ・ゼロ",
+        "type": "creature",
+        "cost": 7,
+        "power": 9000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civilizations": [
+          "火"
+        ],
+        "civ": "火",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy13-082b.jpg",
+        "breaker": 2,
+        "g2365ProtoStay": false,
+        "g209BattlePower": {
+          "amount": 4000
+        }
+      },
+      "supportBatch": "phase-2365",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2364,
-    "checkedAt": "2026-12-01T22:12:49.888Z",
-    "baseCount": 11216,
+    "phase": 2365,
+    "checkedAt": "2026-12-01T22:29:57.285Z",
+    "baseCount": 11219,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11219,
+    "totalCount": 11222,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40232/",
+      "https://dm.takaratomy.co.jp/rule/qa/48482/",
+      "https://dm.takaratomy.co.jp/rule/qa/45084/",
+      "https://dm.takaratomy.co.jp/rule/qa/42960/",
+      "https://dm.takaratomy.co.jp/rule/qa/40415/",
       "https://dm.takaratomy.co.jp/rule/qa/41290/",
-      "https://dm.takaratomy.co.jp/rule/qa/44181/"
+      "https://dm.takaratomy.co.jp/rule/qa/47469/",
+      "https://dm.takaratomy.co.jp/rule/qa/47468/",
+      "https://dm.takaratomy.co.jp/rule/qa/45796/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -412170,6 +412307,23 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2364,
+        "checkedAt": "2026-12-01T22:12:49.888Z",
+        "baseCount": 11216,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11219,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40232/",
+          "https://dm.takaratomy.co.jp/rule/qa/41290/",
+          "https://dm.takaratomy.co.jp/rule/qa/44181/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]
