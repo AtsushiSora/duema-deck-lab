@@ -371552,20 +371552,99 @@
       "g2342Ajari": true,
       "supportBatch": "phase-2342",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm36-034",
+      "name": "JK大バクチ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "相手プレイヤーとジャンケンで勝敗を決める。自分が勝った場合、自分の山札を見る。バトルゾーンにある自分のクリーチャー１体につき、それと同じ名前のクリーチャーを１体、山札からバトルゾーンに出してもよい。その後、山札をシャッフルする。自分がジャンケンで負けた場合、自分のクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-034",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Rps1934",
+          "winDefs": [
+            {
+              "op": "BakuWin2343"
+            }
+          ],
+          "loseDefs": [
+            {
+              "op": "Sweep",
+              "owner": "self",
+              "to": "grave",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2343",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm30-006",
+      "name": "JK神星シャバダバドゥー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 12000,
+      "race": "フェニックス",
+      "text": "進化GV-自分のクリーチャー３体を重ねた上に置く。\n自分のターンのはじめに、自分が負けるまでジャンケンする。５連勝以上したら、自分の山札を見る。その中から進化以外のクリーチャーを好きな数選んでバトルゾーンに出してもよい。その後、山札から好きな枚数のカードを選んで手札に加えてもよい。その後、山札をシャッフルする。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm30-006",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "creature": true
+          },
+          {
+            "creature": true
+          },
+          {
+            "creature": true
+          }
+        ]
+      },
+      "breaker": 3,
+      "g174Start": [
+        {
+          "op": "ShabaStreak2343",
+          "wins": 0
+        }
+      ],
+      "supportBatch": "phase-2343",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2342,
-    "checkedAt": "2026-12-01T18:46:31.288Z",
-    "baseCount": 11168,
+    "phase": 2343,
+    "checkedAt": "2026-12-01T18:53:16.170Z",
+    "baseCount": 11170,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11170,
+    "totalCount": 11172,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40878/",
-      "https://dm.takaratomy.co.jp/rule/qa/42631/",
-      "https://dm.takaratomy.co.jp/rule/qa/44602/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36056/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -409536,6 +409615,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36087/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36760/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2342,
+        "checkedAt": "2026-12-01T18:46:31.288Z",
+        "baseCount": 11168,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11170,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40878/",
+          "https://dm.takaratomy.co.jp/rule/qa/42631/",
+          "https://dm.takaratomy.co.jp/rule/qa/44602/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

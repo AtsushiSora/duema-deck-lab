@@ -5486,6 +5486,21 @@ export function createSixPhotoRules(api){
   if(!x||(x.incarnation||0)<=t.priorIncarnation)start(s,t,[{op:'Draw',n:1}]);
   break;
  }
+ case'g34_BakuWin2343':{
+  const slots=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown).map(x=>battleNames676(s,x));
+  put(s,{...t,op:'g34_LauncherDragons1956',slots});break;
+ }
+ case'g34_ShabaStreak2343':{
+  const wins=t.wins||0;
+  start(s,t,[{op:'Rps1934',winDefs:[{op:'ShabaStreak2343',wins:wins+1}],loseDefs:wins>=5?[{op:'ShabaReward2343'}]:[]}]);break;
+ }
+ case'g34_ShabaReward2343':{
+  const ids=look(s,{...t,n:own.deck.length});
+  put(s,{...t,...deckPeek841(own,ids),op:'g34_Select',origin:'deck',deploy:true,optional:true,n:'all',
+   filter:{creature:true,nonEvolution:true},g530Ids:ids,selected:[],rows:[],after:[
+    {op:'Select',origin:'deck',to:'hand',optional:true,n:'all',g530Ids:ids,
+     after:[{op:'LookRest530',ids,rest:'shuffle'}]}]});break;
+ }
  case'g34_Rps1934':
   choice(s,t,'ジャンケンの手を選ぶ（両者の決定まで相手には非公開）',[
    opt('グー',0,api.random(s)),opt('チョキ',1,api.random(s)),opt('パー',2,api.random(s))]);
