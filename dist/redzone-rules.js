@@ -16,7 +16,8 @@ export function createRedzoneRules(api){
   return {x,attacker};
  }
  const handRows=(s,p,flag,kind)=>s.players[p].hand.filter(x=>card(x)[flag]).map(x=>({uid:x.uid,source:x.cardId,origin:'hand',serial:x.zoneSerial||0,kind}));
- const declarationTasks={bal:'g23_BalWait',invade:'g23_Invade',ct:'g23_CT'};
+ const declarationTasks={bal:'g23_BalWait',invade:'g23_Invade',ct:'g23_CT',psychic2331:'g23_PsychicChance2331'};
+ const pandoraPayment2331=(c,origin)=>({cost:c.pandora?.cost??2,civilizations:c.pandora?.civilizations??['水','火'],fixedPayment:true,summonOrigin:origin});
  function declaredCT(s,t){
   if((s.players[t.p].drawsThisTurn||0)<7||s.g790CTEntered?.[t.p]===s.turn)return null;
   return s.players[t.p].hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&api.canEnter(s,t.p,card(x),{origin:'hand',execution:false}));
@@ -41,6 +42,11 @@ export function createRedzoneRules(api){
   if(row.kind==='ct'&&((own.drawsThisTurn||0)<4||s.g790CTEntered?.[t.p]===s.turn))score=-1;
   const zone={hand:'手札',grave:'墓地',battle:'場',extra:'超次元'}[row.origin];
   choice(s,t,card(row.source).name+'（'+zone+'）を使用宣言しますか？',[opt('宣言する',true,score,row.source),skip()]);
+  break;
+ }
+ case'g23_PsychicChance2331':{
+  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+  if(x&&!api.handAbilityIgnored(s,x)&&api.canMoveZone(s,t.p,'hand'))choice(s,t,'宣言したサイキック・チャンスで超次元ゾーンに置く？',[opt('超次元ゾーンに置く',true,12,t.source),skip()]);
   break;
  }
  case'g23_Invade':{const x=own[t.origin].find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&!x.sealed),a=own.battle.find(x=>x.uid===s.attack?.attacker&&!x.sealed);if(x&&a&&x!==a&&matches(s,a,card(x))&&api.evolutionBases(s,t.p,card(x)).some(x=>x.uid===a.uid)&&(t.origin==='battle'||api.canEnter(s,t.p,card(x),{origin:t.origin,execution:false})))choice(s,t,'宣言した侵略を実行しますか？',[opt('攻撃中のクリーチャーに重ねる',true,45,t.source),skip()]);break;}
@@ -84,6 +90,14 @@ export function createRedzoneRules(api){
   break;
  }
  case'g23_Declare':{const row=t.remaining[0];if(v)log(s,t.p,'redDeclare',card(row.source).name+'を使用宣言',{cardId:row.source});put(s,{...t,remaining:t.remaining.slice(1),declared:v?[...t.declared,row]:t.declared});break;}
+ case'g23_PsychicChance2331':if(v){
+  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+  if(!x||api.handAbilityIgnored(s,x)||!api.canMoveZone(s,t.p,'hand'))break;
+  remove(own.hand,x.uid);clear(x,'extra');api.addZone(s,t.p,'extra',x);
+  const attacker=own.battle.find(x=>!x.sealed&&api.isCreature(s,x)&&api.allLayers(x).some(y=>y.uid===t.attacker.uid&&(y.incarnation||0)===t.attacker.incarnation));
+  if(attacker)(attacker.powerModifiers??=[]).push({amount:4000,expires:'end',who:s.active});
+  log(s,t.p,'psychicChance',card(x).name+'を超次元ゾーンへ置いた'+(attacker?'：攻撃クリーチャーのパワー+4000':''),{cardId:x.cardId});
+ }break;
  case'g23_Invade':if(v)invade(s,t);break;
  case'g23_Unseal':api.moveSeal(s,t.p,v,'grave');break;
  case'g23_Purin':if(v){const x=live(s,t),serial=x.zoneSerial||0;put(s,task('g23_PurinAfter',t.p,t.source,{uid:x.uid,serial}));move(s,[{player:t.p,uid:x.uid,to:'extra',destroy:false}]);}break;
@@ -102,7 +116,11 @@ export function createRedzoneRules(api){
  effect(s,p,c,uid,entry){const op={redBlack:'g23_Black',redMax:'g23_Max',redRoyal:'g23_Royal',redCircle:'g23_Circle',redGareck:'g23_Gareck'}[c.effect];if(c.effect==='redClock'){api.skipTurn(s,p,c.id);return true;}if(!op)return false;put(s,task(op,p,c.id,{uid,...(op==='g23_Gareck'?{n:3}:{})}));return true;},
  manaTap(s,p){return s.leaving?.snapshot?.redzone?.manaTap?.[p]??creatures(s,1-p).some(x=>effective(x,s).opponentManaTap);},
  snapshot(s){return {manaTap:[0,1].map(p=>creatures(s,1-p).some(x=>effective(x,s).opponentManaTap)),royals:[0,1].flatMap(p=>creatures(s,p).filter(x=>effective(x,s).pandora).map(x=>x.uid))};},
- extraAdded(s,p,all){for(const x of all)if(s.leaving?s.leaving.snapshot?.redzone?.royals.includes(x.uid):card(x).pandora)on(s,p,x,'g23_Royal');},
+ extraAdded(s,p,all){for(const x of all){
+  const defs=card(x).g2331ExtraTasks;
+  if(defs)enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})});
+  else if(s.leaving?s.leaving.snapshot?.redzone?.royals.includes(x.uid):card(x).pandora)on(s,p,x,'g23_Royal');
+ }},
  command(s,p,x){if(x.sealed||x.faceDown||!(api.isCreature(s,x)||['gear','seed','field','aura','duelist'].includes(card(x).type))||!String(effective(x,s).race).includes('コマンド'))return;const cs=colors(effective(x,s));if((s.players[p].seals||[]).some(y=>api.mayMoveSeal(s,p,y)&&s.players[p].battle.some(z=>z.uid===y.sealOf&&colors(card(z.cardId)).some(c=>cs.includes(c)))))put(s,task('g23_Unseal',p,x.cardId,{colors:cs}));},
  handMana(s,p,x){if(card(x).redCircleMana)on(s,p,x,'g23_CircleMana',{serial:x.zoneSerial||0});},
  start(s,p){return creatures(s,p).filter(x=>effective(x,s).redPurin).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('g23_Purin',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0})}));},
@@ -115,10 +133,19 @@ export function createRedzoneRules(api){
    })
   });
  },
- attackStart(s,p,a){const old=s.g23Attacks?.[p],count=old?.turn===s.turn?old.count+1:1;(s.g23Attacks??=[null,null])[p]={turn:s.turn,count};const rows=['hand','grave','battle','extra','mana'].flatMap(origin=>s.players[p][origin].filter(x=>x.uid!==a.uid&&!x.sealed&&card(x).invasion?.origins.includes(origin)&&matches(s,a,card(x))).map(x=>({uid:x.uid,source:x.cardId,origin,serial:x.zoneSerial||0,kind:'invade'})));if(count===2&&s.g23BalEntered?.[p]!==s.turn)rows.push(...handRows(s,p,'balchuris','bal'));rows.push(...handRows(s,p,'g790AttackDeclare','ct'));if(rows.length)put(s,task('g23_Declare',p,a.cardId,{remaining:rows,declared:[]}));},
+ attackStart(s,p,a){const old=s.g23Attacks?.[p],count=old?.turn===s.turn?old.count+1:1;(s.g23Attacks??=[null,null])[p]={turn:s.turn,count};const rows=['hand','grave','battle','extra','mana'].flatMap(origin=>s.players[p][origin].filter(x=>x.uid!==a.uid&&!x.sealed&&card(x).invasion?.origins.includes(origin)&&matches(s,a,card(x))).map(x=>({uid:x.uid,source:x.cardId,origin,serial:x.zoneSerial||0,kind:'invade'})));if(count===2&&s.g23BalEntered?.[p]!==s.turn)rows.push(...handRows(s,p,'balchuris','bal'));rows.push(...handRows(s,p,'g790AttackDeclare','ct'));if(colors(effective(a,s)).includes('自然'))rows.push(...handRows(s,p,'g2331PsychicChance','psychic2331').filter(r=>!api.handAbilityIgnored(s,s.players[p].hand.find(x=>x.uid===r.uid))).map(r=>({...r,attacker:{uid:a.uid,incarnation:a.incarnation||0}})));if(rows.length)put(s,task('g23_Declare',p,a.cardId,{remaining:rows,declared:[]}));},
  attackEnd(s,a,x){if(x&&a.number===1&&effective(x,s).redF)on(s,a.player,x,'g23_FEnd');},
  advanceAfter(s){if(!s.g23After?.length||s.attackLifecycle||s.attack||s.decision||s.pendingEffects?.length||s.extTasks?.length||s.triggers||s.judge||s.leaving||s.battleResolution||s.g19BreakSequence||s.g19Interrupt||s.breakContext||s.winner!==null)return;const rows=s.g23After;delete s.g23After;for(const r of rows)enqueue(s,r.p,{uid:r.uid,source:r.source,effect:'extended',task:{...r,op:'g23_BalPut'}});},
- mainActions(s,p){const own=s.players[p],out=[];for(const origin of['hand','extra','mana','deck'])for(const x of own[origin]||[]){const c=card(x);if(!c.pandora)continue;const permits=origin==='mana'?api.manaPermits(s,p,x):origin==='deck'&&own.deck[0]!==x||origin==='deck'&&api.deckLocked(s,p)||origin==='deck'&&!creatures(s,p).some(x=>effective(x,s).orochiTop)?[]:[null];for(const permit of permits)if(api.canPay(s,p,{cost:2,civilizations:['水','火'],fixedPayment:true,summonOrigin:origin}))out.push({kind:'pandora',uid:x.uid,cardId:x.cardId,origin,permit,cost:2,label:({hand:'手札',extra:'超次元',mana:'マナ',deck:'山札の上'}[origin])+'の'+c.name+'をパンドラ・シフトで超次元へ（2マナ）'});if(origin==='extra'&&c.extraSummon&&api.canCast(s,p,c)&&api.canEnter(s,p,c,{origin:'extra',execution:true})&&api.canPay(s,p,{...c,summonOrigin:'extra'}))out.push({kind:'play',uid:x.uid,cardId:x.cardId,origin:'extra',cost:api.summonCost(s,p,{...c,summonOrigin:'extra'}),label:'超次元ゾーンの'+c.name+'を召喚'});}return out;},
- pandora(s,p,a){const own=s.players[p],x=own[a.origin].find(x=>x.uid===a.uid);api.pay(s,p,{cost:2,civilizations:['水','火'],fixedPayment:true,summonOrigin:a.origin});if(a.origin==='extra'){log(s,p,'pandora',card(x).name+'のパンドラ・シフトを使用（同じゾーンのため移動しない）',{cardId:x.cardId});return;}remove(own[a.origin],x.uid);api.useOrigin(s,p,card(x),x,a.origin,a.permit);clear(x,'extra');api.addZone(s,p,'extra',x);if(a.origin==='deck')api.deckCheck(s,p);log(s,p,'pandora',card(x).name+'をパンドラ・シフトで超次元ゾーンへ',{cardId:x.cardId});},
+ mainActions(s,p){
+  const own=s.players[p],out=[];
+  for(const origin of['hand','extra','mana','deck'])for(const x of own[origin]||[]){
+   const c=card(x);if(!c.pandora&&!c.extraSummon)continue;
+   const permits=origin==='mana'?api.manaPermits(s,p,x):origin==='deck'&&own.deck[0]!==x||origin==='deck'&&api.deckLocked(s,p)||origin==='deck'&&!creatures(s,p).some(x=>effective(x,s).orochiTop)?[]:[null];
+   const payment=pandoraPayment2331(c,origin);
+   if(c.pandora)for(const permit of permits)if(api.canPay(s,p,payment))out.push({kind:'pandora',uid:x.uid,cardId:x.cardId,origin,permit,cost:payment.cost,label:({hand:'手札',extra:'超次元',mana:'マナ',deck:'山札の上'}[origin])+'の'+c.name+'をパンドラ・シフトで超次元へ（'+payment.cost+'マナ）'});
+   if(origin==='extra'&&c.extraSummon&&api.canCast(s,p,c,'extra')&&api.canEnter(s,p,c,{origin:'extra',execution:true})&&api.canPay(s,p,{...c,summonOrigin:'extra'}))out.push({kind:'play',uid:x.uid,cardId:x.cardId,origin:'extra',cost:api.summonCost(s,p,{...c,summonOrigin:'extra'}),label:'超次元ゾーンの'+c.name+'を召喚'});
+  }return out;
+ },
+ pandora(s,p,a){const own=s.players[p],x=own[a.origin].find(x=>x.uid===a.uid);api.pay(s,p,pandoraPayment2331(card(x),a.origin));if(a.origin==='extra'){log(s,p,'pandora',card(x).name+'のパンドラ・シフトを使用（同じゾーンのため移動しない）',{cardId:x.cardId});return;}remove(own[a.origin],x.uid);api.useOrigin(s,p,card(x),x,a.origin,a.permit);clear(x,'extra');api.addZone(s,p,'extra',x);if(a.origin==='deck')api.deckCheck(s,p);log(s,p,'pandora',card(x).name+'をパンドラ・シフトで超次元ゾーンへ',{cardId:x.cardId});},
  };
 }

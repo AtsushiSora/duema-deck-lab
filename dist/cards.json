@@ -369954,17 +369954,196 @@
       ],
       "supportBatch": "phase-2330",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-062",
+      "name": "ロイヤル・エイリアン ～熱奏のファーザー～",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "エイリアン",
+      "text": "パンドラ・シフト：このカードを使うコストの代わりに、 [df03]を支払ってもよい。そうしたら、このカードを自分の超次元ゾーンに置く。\nこのクリーチャーを超次元ゾーンから召喚してもよい。\nW・ブレイカー\nこのクリーチャーが出た時または自分の超次元ゾーンに置かれた時、コスト４以下のエイリアンを１枚、自分の超次元ゾーンから出す。\n自分の他のエイリアンに「スピードアタッカー」と「スレイヤー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-062",
+      "limit": 4,
+      "pandora": {
+        "cost": 3,
+        "civilizations": [
+          "闇",
+          "火"
+        ]
+      },
+      "extraSummon": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "extra",
+          "n": 1,
+          "deploy": true,
+          "filter": {
+            "race": "エイリアン",
+            "max": 4
+          }
+        }
+      ],
+      "g2331ExtraTasks": [
+        {
+          "op": "Select",
+          "origin": "extra",
+          "n": 1,
+          "deploy": true,
+          "filter": {
+            "race": "エイリアン",
+            "max": 4
+          }
+        }
+      ],
+      "g208Auras": [
+        {
+          "other": true,
+          "filter": {
+            "race": "エイリアン"
+          },
+          "grants": {
+            "speedAttacker": true,
+            "slayer": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2331",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-057",
+      "name": "ロイヤル・エイリアン ～激演のマザー～",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "エイリアン",
+      "text": "パンドラ・シフト：このカードを使うコストの代わりに、 [lw02]を支払ってもよい。そうしたら、このカードを自分の超次元ゾーンに置く。\nブロッカー ブロッカー\nこのクリーチャーを自分の超次元ゾーンから召喚してもよい。\nこのクリーチャーが出た時または自分の超次元ゾーンに置かれた時、自分の山札の上から３枚を表向きにする。その中から、エイリアンとハンターをすべて手札に加え、残りを好きな順序で山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-057",
+      "limit": 4,
+      "pandora": {
+        "cost": 2,
+        "civilizations": [
+          "光",
+          "水"
+        ]
+      },
+      "extraSummon": true,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "filter": {
+                "any": [
+                  {
+                    "anyFaceRace": "エイリアン"
+                  },
+                  {
+                    "anyFaceRace": "ハンター"
+                  }
+                ]
+              }
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "g2331ExtraTasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "n": "all",
+              "to": "hand",
+              "filter": {
+                "any": [
+                  {
+                    "anyFaceRace": "エイリアン"
+                  },
+                  {
+                    "anyFaceRace": "ハンター"
+                  }
+                ]
+              }
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "supportBatch": "phase-2331",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-046",
+      "name": "ヤッタレ仙人",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ジョーカーズ",
+      "text": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nこのクリーチャーがバトルに勝った時、カードを１枚引く。\nサイキック・チャンス：自分の自然のクリーチャーが攻撃する時、このカードを自分の手札から超次元ゾーンに置いてもよい。そうしたら、このターン、そのクリーチャーのパワーを+4000する。\nこのクリーチャーを超次元ゾーンから召喚してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-046",
+      "limit": 4,
+      "machFighter": true,
+      "extraSummon": true,
+      "g252WinWatch": {
+        "g1993SelfOnly": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1
+          }
+        ]
+      },
+      "g2331PsychicChance": true,
+      "supportBatch": "phase-2331",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2330,
-    "checkedAt": "2026-12-01T17:01:30.407Z",
-    "baseCount": 11134,
-    "newEffectCards": 2,
+    "phase": 2331,
+    "checkedAt": "2026-12-01T17:10:33.722Z",
+    "baseCount": 11136,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11136,
+    "totalCount": 11139,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/44372/",
+      "https://dm.takaratomy.co.jp/rule/qa/40856/"
     ],
     "next": [
       "手動で11,355種類へ。push・公開・Netlify更新なし。"
@@ -407749,6 +407928,20 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2330,
+        "checkedAt": "2026-12-01T17:01:30.407Z",
+        "baseCount": 11134,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11136,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]
