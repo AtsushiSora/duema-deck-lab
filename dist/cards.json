@@ -363935,20 +363935,62 @@
       ],
       "supportBatch": "phase-2279",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp02-s06",
+      "name": "マキャベリ・シュバルツ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "マフィ・ギャング",
+      "text": "NEO進化：自分の闇のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nW・ブレイカー\n自分のNEOクリーチャーが攻撃する時、相手の手札を１枚見ないで選び、捨てさせる。\nこのクリーチャーまたは自分の進化クリーチャーが破壊される時、かわりに自分の他のクリーチャーを１体破壊してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp02-s06",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g1645DestroyGuard": true,
+      "g2280Schwarz": true,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "g556Neo": true
+        },
+        "defs": [
+          {
+            "op": "Discard",
+            "n": 1,
+            "random": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2280",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2279,
-    "checkedAt": "2026-12-01T07:09:48.996Z",
-    "baseCount": 10999,
+    "phase": 2280,
+    "checkedAt": "2026-12-01T07:18:41.456Z",
+    "baseCount": 11000,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11000,
+    "totalCount": 11001,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -400921,6 +400963,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47358/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2279,
+        "checkedAt": "2026-12-01T07:09:48.996Z",
+        "baseCount": 10999,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11000,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

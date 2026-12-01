@@ -125236,5 +125236,50 @@
         }
       ]
     }
+  },
+  "dmrp02-s06": {
+    "phase": 2280,
+    "faces": [
+      {
+        "name": "マキャベリ・シュバルツ",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "NEO進化：自分の闇のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nW・ブレイカー\n自分のNEOクリーチャーが攻撃する時、相手の手札を１枚見ないで選び、捨てさせる。\nこのクリーチャーまたは自分の進化クリーチャーが破壊される時、かわりに自分の他のクリーチャーを１体破壊してもよい。",
+        "race": "マフィ・ギャング",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g1645DestroyGuard": true,
+      "g2280Schwarz": true,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "g556Neo": true
+        },
+        "defs": [
+          {
+            "op": "Discard",
+            "n": 1,
+            "random": true
+          }
+        ]
+      }
+    }
   }
 }
