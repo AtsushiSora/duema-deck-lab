@@ -7520,6 +7520,22 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_JusticeLook2253':{
+  const ids=look(s,{...t,n:5}),rows=own.deck.filter(x=>ids.includes(x.uid)).flatMap(x=>faces(card(x)).flatMap((c,face)=>c.type==='spell'&&cost(c)<=6&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')?[opt(c.name,{uid:x.uid,face,serial:x.zoneSerial||0},20+cost(c),x.cardId)]:[]));
+  if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'確認した5枚からコスト6以下の呪文を1枚まで唱える',[...rows,skip()]);
+  break;
+ }
+ case'g34_DLAuras2253':{
+  if(own.mana.length<3||!manaCondition267(s,t.p,{color:'水',n:1}))break;
+  for(const ref of t.auras||[]){
+   if(t.origin==='hand')continue;
+   if(t.origin==='shields'){
+    const x=own.shields.flatMap(api.shieldCards).find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);
+    if(x)api.moveShield(s,t.p,x.uid,'hand',{cardOnly:true});
+   }else{const x=own[t.origin]?.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);if(x)zoneMove(s,t.p,t.origin,x.uid,'hand',t);}
+  }
+  break;
+ }
  case'g34_LookSpell841':{
   const [uid]=look(s,{...t,n:1,public:t.g878SpellBlue||t.public}),y=own.deck.find(x=>x.uid===uid);
   if(!y)break;
@@ -10362,6 +10378,13 @@ export function createSixPhotoRules(api){
    zoneMove(s,t.p,'deck',y.uid,'hand');
    api.deckCheck(s,t.p);
   }
+  break;
+ }
+ case'g34_JusticeLook2253':{
+  const y=v&&own.deck.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=y&&faces(card(y))[v.face];
+  const valid=c?.type==='spell'&&cost(c)<=6&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck');
+  put(s,{...t,op:'g34_Order',ids:t.ids.filter(uid=>!valid||uid!==v.uid),ordered:[],rest:'grave'});
+  if(valid){release(s,t.p,v.uid);cast(s,t.p,v.uid,true,null,v.face,null,'deck',card(t.source).name);}
   break;
  }
  case'g34_LookSpell841':{
@@ -14719,6 +14742,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const host=sourceHost474(s,l.ref);
    return host&&!host.x.sealed&&api.isCreature(s,host.x)?[{...l,target:{p:host.p,uid:host.x.uid,incarnation:host.x.incarnation||0}}]:[];
   }),
+  g2253DLAuras:s.players.flatMap((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).g2253DL).map(x=>({p,uid:x.uid,incarnation:x.incarnation||0,auras:own.battle.filter(a=>a.auraTo1352?.uid===x.uid&&a.auraTo1352.incarnation===(x.incarnation||0)).map(a=>({uid:a.uid,serial:(a.zoneSerial||0)+1}))}))),
   g1460AuraDeaths:s.players.flatMap((own,p)=>own.battle.flatMap(a=>{
    const defs=card(a).g1460HostDeath,host=a.auraTo1352;
    return defs&&host&&!a.sealed&&!api.ignored(s,a)?[{p,uid:a.uid,incarnation:a.incarnation||0,cardId:a.cardId,host:{...host},defs,
@@ -14777,6 +14801,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(to==='hand'&&!x.sealed&&api.isCreature(s,x)&&race(effective(x,s),'ジョーカーズ'))return1975.set(x,{p,entries:returnedEntry1975(s,p,x),watchers:snapshot?.g1975JokerReturn?.[p]||creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1975JokerReturn).map(y=>({uid:y.uid,incarnation:y.incarnation||0,cardId:y.cardId}))});
   // Leave-triggered abilities originate in battle even after the source has moved.
   const queueBattle=(s,owner,source,defs,id=source.cardId)=>queue(s,owner,source,defs,id,owner);
+  const dl=snapshot?.g2253DLAuras?.find(r=>r.p===p&&r.uid===x.uid&&r.incarnation===(x.incarnation||0));
+  if(dl&&s.players[p].mana.length>=3&&manaCondition267(s,p,{color:'水',n:1}))queueBattle(s,p,x,[{op:'DLAuras2253',auras:dl.auras,origin:['deckTop','deckFourth'].includes(to)?'deck':to}]);
   if(to==='grave'&&destroy)for(const ref of snapshot?.g2229PhysicalDeath||[])if(ref.p===p&&key(ref)===key(x))queueBattle(s,p,x,ref.defs,ref.cardId);
   // An ability that sees its own move to the graveyard looks back only for its own card.
   const graveDefs=card(x).g838AnyGrave;
