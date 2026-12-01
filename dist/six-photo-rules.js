@@ -7550,6 +7550,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_MotherBudget2263':start(s,t,[{op:'Select',origin:'mana',owner:t.manaOwner,n:1,deploy:true,g803DeployForOwner:true,optional:false,filter:{creature:true,nonEvolution:true,max:s.players[t.manaOwner].mana.length}}]);break;
  case'g34_Kiriko2262':{
   const hosts=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))),moved=hosts.flatMap(x=>[...api.allLayers(x),...api.attachedAuras1352(s,t.p,x)]).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
   put(s,{...t,op:'g34_PopcornFinish2261',owner:t.p,refs:[],moved},{...t,op:'g34_LookDeploy530',g201Search:true,public:true,g1660PublicReveal:true,g1826PublicReveal:true,g1603UntilFilter:{creature:true,nonEvolution:true},g2182UntilN:3,filter:{creature:true,nonEvolution:true},limit:3,g749Required:true,rest:'shuffle'});
@@ -12555,6 +12556,12 @@ export function createSixPhotoRules(api){
    move(s,[{player:t.p,uid:y.uid,to:'grave',destroy:true,controller:t.controller??t.p}]);
    if(n)start(s,t,[{op:'Ramp',n,g809Together:true}]);
    break;
+  }
+  if(t.g2263Mother){
+   const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;
+   const manaOwner=y.cardOwner??v.p;
+   put(s,{...t,op:'g34_MotherBudget2263',manaOwner});
+   move(s,[{player:v.p,uid:y.uid,to:'mana',toOwnerMana:true,destroy:false,controller:t.controller??t.p}]);break;
   }
   if(t.g2084AlienExchange){
    const y=v&&own.battle.find(x=>x.uid===v.uid);if(!y)break;
