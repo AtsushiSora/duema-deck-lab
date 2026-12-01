@@ -371090,19 +371090,79 @@
       ],
       "supportBatch": "phase-2337",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmsd15-006",
+      "name": "キズグイ変怪",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "デモニオ/鬼札王国",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、自分のシールドを１つ、手札に加える。ただし、その「S・トリガー」は使えない。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、このクリーチャーの攻撃中、自分のカードはシールドゾーンを離れない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsd15-006",
+      "limit": 4,
+      "speedAttacker": true,
+      "g34Attack": [
+        {
+          "op": "ShieldHand",
+          "g238ShieldHand": true
+        }
+      ],
+      "g2338AttackShieldStay": true,
+      "supportBatch": "phase-2338",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr11-026",
+      "name": "超法 カツドンGO！",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "アウトレイジMAX",
+      "text": "相手がバトルゾーンにクリーチャーを出した時、このクリーチャーがタップされていれば、その２体をバトルさせる。\nドロン・ゴー：このクリーチャーが破壊された時、名前に《超法》とあるエグザイル・クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n自分の他の、名前に《超法》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-026",
+      "limit": 4,
+      "g1490Exile": true,
+      "g1490ExileLimit": "超法",
+      "g624EntryResponse": "tappedFight2338",
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g1490Exile": true,
+            "g220NameAny": [
+              "超法"
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2338",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2337,
-    "checkedAt": "2026-12-01T18:10:33.865Z",
-    "baseCount": 11154,
-    "newEffectCards": 3,
+    "phase": 2338,
+    "checkedAt": "2026-12-01T18:16:12.450Z",
+    "baseCount": 11157,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11157,
+    "totalCount": 11159,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36411/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36412/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -408997,6 +409057,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43749/",
           "https://dm.takaratomy.co.jp/rule/qa/43747/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2337,
+        "checkedAt": "2026-12-01T18:10:33.865Z",
+        "baseCount": 11154,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11157,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36411/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36412/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
