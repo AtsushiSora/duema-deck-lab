@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 10967,
-  "pendingNames": 882,
-  "phase": 2264,
-  "added": 2,
+  "supportedNames": 10970,
+  "pendingNames": 879,
+  "phase": 2265,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -139,9 +139,9 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 421,
+    "クリーチャー": 419,
     "デュエルメイト呪文": 8,
-    "呪文": 77,
+    "呪文": 76,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 60,
     "スター進化クリーチャー": 18,
@@ -195,7 +195,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 568,
+    "未対応の能力文": 566,
     "複数面・特殊カードタイプまたは情報不足": 263,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -205,10 +205,10 @@
     "未対応のスペース・チャージ条件": 2,
     "未対応のスーパー・S・トリガー能力": 1,
     "未対応の進化V能力": 6,
-    "未対応のスペース・チャージ効果": 2,
     "既存名の別表記": 2,
     "未対応のアバレチェーン": 2,
     "未対応のG城能力": 7,
+    "未対応のスペース・チャージ効果": 1,
     "未対応のG・ゼロ条件": 2,
     "未対応の選択能力": 1,
     "独立した誘発能力の順序対応が必要": 1,
@@ -331,16 +331,6 @@
         "name": "太陽王ソウル・フェニックス"
       }
     ],
-    "未対応のスペース・チャージ効果": [
-      {
-        "id": "dmr01-014",
-        "name": "一つ目鋼人ガガ・ナオス"
-      },
-      {
-        "id": "dmr03-016",
-        "name": "鎧亜戦隊ディス・ミュージック"
-      }
-    ],
     "既存名の別表記": [
       {
         "id": "dm18-138",
@@ -373,6 +363,12 @@
       {
         "id": "dm26rp1-035",
         "name": "究極我竜塔 ティーツー"
+      }
+    ],
+    "未対応のスペース・チャージ効果": [
+      {
+        "id": "dmr03-016",
+        "name": "鎧亜戦隊ディス・ミュージック"
       }
     ],
     "未対応のG・ゼロ条件": [
@@ -666154,17 +666150,321 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "7406af01b1edb94b828341f8e6555b10e11e81e1"
+    },
+    {
+      "phase": 2265,
+      "checkedAt": "2026-12-01T04:41:04.233Z",
+      "baseline": "7406af01b1edb94b828341f8e6555b10e11e81e1",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10967,
+      "currentNames": 10970,
+      "remainingNames": 385,
+      "added": [
+        {
+          "id": "dmr01-014",
+          "name": "一つ目鋼人ガガ・ナオス"
+        },
+        {
+          "id": "dm31-044",
+          "name": "貴星虫イザハヤテ"
+        },
+        {
+          "id": "dmrp04s-002",
+          "name": "断罪スル雷面ノ裁キ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2265,
+        "baseline": "7406af01b1edb94b828341f8e6555b10e11e81e1",
+        "originalDefinitionsUnchanged": 10967,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10970,
+        "uniqueIds": 10970,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10967,
+        "existingImageReferenceRowsUnchanged": 14432,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2265": {
+          "name": "official-2265",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2265.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.669,
+          "log": "tmp/duema-target-10000/official-2265.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2265-all": {
+          "name": "focused-2265-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2265-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.444,
+          "log": "tmp/duema-target-10000/focused-2265-all.log",
+          "passed": 39,
+          "logSha256": "1d045d8966e99e2c31bd70d263ac9be617789bbf1b9054eecf9de317db4abbfd"
+        },
+        "related-2265": {
+          "name": "related-2265",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=shield|Shield|Crest|castle|Castle|Pony|MiniRobo|peek|Peek|private|group|Group|replacement",
+            "tests/standard585-effects.test.mjs",
+            "tests/standard949-effects.test.mjs",
+            "tests/standard1027-effects.test.mjs",
+            "tests/standard1682-effects.test.mjs",
+            "tests/standard1968-effects.test.mjs",
+            "tests/standard1262-effects.test.mjs",
+            "tests/standard1781-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.893,
+          "log": "tmp/duema-target-10000/related-2265.log",
+          "passed": 153,
+          "logSha256": "d6d12fb2e5bf3397f8593af96dac1d8702efb70279bca3397bb391957e5f47bb"
+        },
+        "check-2265": {
+          "name": "check-2265",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.81,
+          "log": "tmp/duema-target-10000/check-2265.log",
+          "passed": 0,
+          "logSha256": "be50e5871869e6ee23e7af42af350846b2d85a58373bfa2921210f25042b80a0"
+        },
+        "audit-2265": {
+          "name": "audit-2265",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.363,
+          "log": "tmp/duema-target-10000/audit-2265.log",
+          "passed": 0,
+          "logSha256": "687758fa93ab089dfcc62c91a0f800cc8786049825ce1110cdaa76353e7d40f3"
+        },
+        "invariants-2265": {
+          "name": "invariants-2265",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2265"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.274,
+          "log": "tmp/duema-target-10000/invariants-2265.log",
+          "passed": 0,
+          "logSha256": "452f4836c427ec0574d54f562e373ea571e3b650c85c37c26a8787b027a84887"
+        }
+      },
+      "totalTestsPassed": 192,
+      "manifest": "tools/support-phase-2265.json",
+      "supported": 10970,
+      "pending": 879,
+      "engineVersion": "0.602.789",
+      "held": [],
+      "nextCandidates": [
+        "Remaining shield replacement effects",
+        "Central G-link full integration",
+        "Ruby-aware name metadata"
+      ],
+      "verificationScope": "Complete shield interactions: water space charge and private whole shield peek, hidden enemy top card inserted before original shield cards move to ordered bottom; opponent physically selects any own shield card including fortification, public flip and optional non-evolution Samurai deployment or other-card grave/refill; Judgement chooses up to two enemy creatures, assigns existing shields then moves simultaneously and hand-cast self crest finish. All five images and official direct rulings reviewed. Official36301 supplementary evidence requires blind owner bottom ordering. New scoped Naos shield-content filter excludes traditional fortifications and retains G-castle actual shield cards. Actual Spiral Gate non-destruction departure and surviving Samurai watcher plus self death both verified; latest39 focused cases pass.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        },
+        {
+          "cards": [
+            "dmr09-040",
+            "dmr09-041"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+        },
+        {
+          "cards": [
+            "dm23ex1-049"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+        },
+        {
+          "cards": [
+            "dm23ex1-048"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+          "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+        },
+        {
+          "cards": [
+            "dmr11-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+        },
+        {
+          "cards": [
+            "dm23ex1-031"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+        },
+        {
+          "cards": [
+            "dm26ex2-053"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+          "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+        },
+        {
+          "cards": [
+            "dm26ex2-081"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+          "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+        },
+        {
+          "cards": [
+            "dm26ex2-077"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+          "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+        },
+        {
+          "phase": 2253,
+          "id": "dmr09-002",
+          "name": "聖霊左神ジャスティス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+          "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+          "tests": "tests/standard2253-effects.test.mjs"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2265-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2265-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.694,
+          "log": "tmp/duema-target-10000/focused-2265-all-previous-1796099819481170000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2265-all.log",
+          "reason": "Initial fixtures used Samurai gear dm31-026 where actual Castle was intended; corrected to verified dm30-026. Encrypted generic picker now also handles native target-array actions. Naos fortified-Castle test found those cards incorrectly included in original shield contents: scoped new Naos filter excludes traditional fortification while retaining actual G-castle shield cards. Official36301 also required blind original-card bottom ordering, with no names or card IDs in opponent projected choices. Latest39 cases pass; related/check rerun after this scoped change."
+        },
+        {
+          "name": "focused-2265-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2265-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.869,
+          "log": "tmp/duema-target-10000/focused-2265-all-previous-1796099909150677000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2265-all.log",
+          "reason": "Initial fixtures used Samurai gear dm31-026 where actual Castle was intended; corrected to verified dm30-026. Encrypted generic picker now also handles native target-array actions. Naos fortified-Castle test found those cards incorrectly included in original shield contents: scoped new Naos filter excludes traditional fortification while retaining actual G-castle shield cards. Official36301 also required blind original-card bottom ordering, with no names or card IDs in opponent projected choices. Latest39 cases pass; related/check rerun after this scoped change."
+        },
+        {
+          "name": "focused-2265-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2265-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.986,
+          "log": "tmp/duema-target-10000/focused-2265-all-previous-1796099977825111000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2265-all.log",
+          "reason": "Initial fixtures used Samurai gear dm31-026 where actual Castle was intended; corrected to verified dm30-026. Encrypted generic picker now also handles native target-array actions. Naos fortified-Castle test found those cards incorrectly included in original shield contents: scoped new Naos filter excludes traditional fortification while retaining actual G-castle shield cards. Official36301 also required blind original-card bottom ordering, with no names or card IDs in opponent projected choices. Latest39 cases pass; related/check rerun after this scoped change."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2264,
-    "nextPhase": 2265,
+    "lastVerifiedPhase": 2265,
+    "nextPhase": 2266,
     "workInProgress": null,
     "nextCandidates": [
-      "Monjiro complete ruby-aware same-name matching",
-      "Yaya Hercules seal/extra movement prohibition",
-      "Remaining shared replacements"
+      "Remaining shield replacement effects",
+      "Central G-link full integration",
+      "Ruby-aware name metadata"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -667077,11 +667377,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2264,
-      "baseline": "a848b259f1df3ae407642129ff3045e0d71377c3",
-      "supportedNames": 10967,
-      "artifact": "tools/target10000-registration-checkpoint-2264.json",
-      "checkedAt": "2026-12-01T04:31:11.651Z"
+      "phase": 2265,
+      "baseline": "7406af01b1edb94b828341f8e6555b10e11e81e1",
+      "supportedNames": 10970,
+      "artifact": "tools/target10000-registration-checkpoint-2265.json",
+      "checkedAt": "2026-12-01T04:41:04.233Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -670200,8 +670500,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10967,
-      "remaining": 388,
+      "currentNames": 10970,
+      "remaining": 385,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -670209,14 +670509,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2264,
+      "lastPhase": 2265,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2264.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2265.json",
       "nextCandidates": [
-        "Monjiro complete ruby-aware same-name matching",
-        "Yaya Hercules seal/extra movement prohibition",
-        "Remaining shared replacements"
+        "Remaining shield replacement effects",
+        "Central G-link full integration",
+        "Ruby-aware name metadata"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -702601,7 +702901,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2264,
+      "phase": 2265,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -702856,8 +703156,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10967,
-      "remaining": 388,
+      "currentNames": 10970,
+      "remaining": 385,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -702865,14 +703165,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2264,
+      "lastPhase": 2265,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2264.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2265.json",
       "nextCandidates": [
-        "Monjiro complete ruby-aware same-name matching",
-        "Yaya Hercules seal/extra movement prohibition",
-        "Remaining shared replacements"
+        "Remaining shield replacement effects",
+        "Central G-link full integration",
+        "Ruby-aware name metadata"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -754748,10 +755048,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2264,
+    "phase": 2265,
     "threshold": 11355,
-    "supportedNames": 10967,
-    "pendingNames": 882,
+    "supportedNames": 10970,
+    "pendingNames": 879,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -754760,7 +755060,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2264.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2265.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

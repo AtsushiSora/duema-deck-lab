@@ -123269,5 +123269,172 @@
         }
       }
     }
+  },
+  "dmr01-014": {
+    "phase": 2265,
+    "faces": [
+      {
+        "name": "一つ目鋼人ガガ・ナオス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "スペース・チャージ：水（自分のマナゾーンに水のカードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq 相手のシールドをひとつ選んで見る。相手の山札の上から１枚目を裏向きのまま、そのシールドの下に置かせてもよい。そうした場合、相手は、選んで見たカードを自身の山札の一番下に置く。",
+        "race": "グレートメカオー/エイリアン",
+        "powerText": "4500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g454Space": [
+        {
+          "color": "水",
+          "defs": [
+            {
+              "op": "Peek585",
+              "g2265Naos": true,
+              "g962ShieldContents": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm31-044": {
+    "phase": 2265,
+    "faces": [
+      {
+        "name": "貴星虫イザハヤテ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分のサムライ・クリーチャーが破壊された時、自分のシールドゾーンからカードを１枚相手に選ばせ、そのカードを表向きにする。それが進化ではないサムライであれば、バトルゾーンに出してもよい。それ以外の場合、そのカードを墓地に置いてもよい。そうした場合、自分の山札の上から１枚目を裏向きのままシールドに加える。",
+        "race": "パラサイトワーム/オリジン/サムライ",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g303DeathWatch": {
+        "self": true,
+        "selfFilter": true,
+        "race": "サムライ",
+        "defs": [
+          {
+            "op": "Izahayate2265"
+          }
+        ]
+      }
+    }
+  },
+  "dm31-044HC": {
+    "phase": 2265,
+    "faces": [
+      {
+        "name": "貴星虫イザハヤテ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分のサムライ・クリーチャーが破壊された時、自分のシールドゾーンからカードを１枚相手に選ばせ、そのカードを表向きにする。それが進化ではないサムライであれば、バトルゾーンに出してもよい。それ以外の場合、そのカードを墓地に置いてもよい。そうした場合、自分の山札の上から１枚目を裏向きのままシールドに加える。",
+        "race": "パラサイトワーム/オリジン/サムライ",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g303DeathWatch": {
+        "self": true,
+        "selfFilter": true,
+        "race": "サムライ",
+        "defs": [
+          {
+            "op": "Izahayate2265"
+          }
+        ]
+      }
+    }
+  },
+  "dmrp04s-002": {
+    "phase": 2265,
+    "faces": [
+      {
+        "name": "断罪スル雷面ノ裁キ",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "相手のクリーチャーを２体まで選ぶ。選んだクリーチャー１体につき、相手のシールドを１つ選ぶ。相手はそのクリーチャーを表向きのまま、選ばれたシールドの上に置く。\nこの呪文を自分の手札から唱えた後、墓地に置くかわりに自分のシールド１つの上に表向きにして置く。（そのシールドの束は１つと数える）",
+        "race": "裁きの紋章",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1027Crest": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "filter": {
+            "creature": true
+          },
+          "g2265Judgement": true
+        }
+      ]
+    }
+  },
+  "promoy16-086": {
+    "phase": 2265,
+    "faces": [
+      {
+        "name": "断罪スル雷面ノ裁キ",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "相手のクリーチャーを２体まで選ぶ。選んだクリーチャー１体につき、相手のシールドを１つ選ぶ。相手はそのクリーチャーを表向きのまま、選ばれたシールドの上に置く。\nこの呪文を自分の手札から唱えた後、墓地に置くかわりに自分のシールド１つの上に表向きにして置く。（そのシールドの束は１つと数える）",
+        "race": "裁きの紋章",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1027Crest": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "filter": {
+            "creature": true
+          },
+          "g2265Judgement": true
+        }
+      ]
+    }
   }
 }

@@ -362785,22 +362785,113 @@
       },
       "supportBatch": "phase-2264",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr01-014",
+      "name": "一つ目鋼人ガガ・ナオス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4500,
+      "race": "グレートメカオー/エイリアン",
+      "text": "スペース・チャージ：水（自分のマナゾーンに水のカードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq 相手のシールドをひとつ選んで見る。相手の山札の上から１枚目を裏向きのまま、そのシールドの下に置かせてもよい。そうした場合、相手は、選んで見たカードを自身の山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-014",
+      "limit": 4,
+      "g454Space": [
+        {
+          "color": "水",
+          "defs": [
+            {
+              "op": "Peek585",
+              "g2265Naos": true,
+              "g962ShieldContents": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2265",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm31-044",
+      "name": "貴星虫イザハヤテ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "パラサイトワーム/オリジン/サムライ",
+      "text": "自分のサムライ・クリーチャーが破壊された時、自分のシールドゾーンからカードを１枚相手に選ばせ、そのカードを表向きにする。それが進化ではないサムライであれば、バトルゾーンに出してもよい。それ以外の場合、そのカードを墓地に置いてもよい。そうした場合、自分の山札の上から１枚目を裏向きのままシールドに加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm31-044",
+      "limit": 4,
+      "g303DeathWatch": {
+        "self": true,
+        "selfFilter": true,
+        "race": "サムライ",
+        "defs": [
+          {
+            "op": "Izahayate2265"
+          }
+        ]
+      },
+      "supportBatch": "phase-2265",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04s-002",
+      "name": "断罪スル雷面ノ裁キ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "裁きの紋章",
+      "text": "相手のクリーチャーを２体まで選ぶ。選んだクリーチャー１体につき、相手のシールドを１つ選ぶ。相手はそのクリーチャーを表向きのまま、選ばれたシールドの上に置く。\nこの呪文を自分の手札から唱えた後、墓地に置くかわりに自分のシールド１つの上に表向きにして置く。（そのシールドの束は１つと数える）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-002",
+      "limit": 4,
+      "g1027Crest": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "filter": {
+            "creature": true
+          },
+          "g2265Judgement": true
+        }
+      ],
+      "supportBatch": "phase-2265",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2264,
-    "checkedAt": "2026-12-01T04:27:01.935Z",
-    "baseCount": 10965,
-    "newEffectCards": 2,
+    "phase": 2265,
+    "checkedAt": "2026-12-01T04:34:17.731Z",
+    "baseCount": 10967,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10967,
+    "totalCount": 10970,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35821/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37305/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36300/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35758/"
     ],
     "next": [
-      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -399538,6 +399629,22 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2264,
+        "checkedAt": "2026-12-01T04:27:01.935Z",
+        "baseCount": 10965,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10967,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35821/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37305/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
         ]
       }
     ]

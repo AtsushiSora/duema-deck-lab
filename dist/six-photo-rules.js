@@ -1736,6 +1736,7 @@ export function createSixPhotoRules(api){
   return owners.flatMap(p=>s.players[p].shields.flatMap((root,i)=>{
    if(t.g2134OtherShield&&api.shieldCards(root).some(x=>x.uid===t.g2134ShieldUid))return [];
    const group=api.shieldCards(root).filter(x=>{
+    if(t.g2265Naos)return !x.g1968Fortified||!card(x).g1968TraditionalCastle;
     if(t.g1166RevealShield||t.g1262GroupSwap)return !x.faceUp||card(x).type!=='castle'||card(x).gCastle;
     return !t.g962ShieldContents||!x.faceUp||!card(x).gCastle;
    });
@@ -1752,6 +1753,10 @@ export function createSixPhotoRules(api){
   const swap=uid&&(t.g1262GroupSwap?api.canSwapShieldGroup1262(s,t.p,uid):api.canSwapShield585(s,t.p,uid));
   const zone=t.opponentDeckTop?(t.hand?'相手の山札の上と手札':'相手の山札の上'):t.hand?'手札とシールド':'シールド';
   api.log(s,t.p,'look',card(t.source).name+'で'+zone+'を確認（内容は非公開）',{cardId:t.source});
+  if(t.g2265Naos){
+   const root=rows[0],owner=root.p,group=api.shieldGroup(root.x);
+   choice(s,{...t,op:'g34_NaosReplace2265',group,refs:root.seen.map(x=>({uid:x.uid,serial:x.zoneSerial||0})),g585Peek:seen},'確認したシールドを相手の山札の上のカードと交換しますか？',[...(s.players[owner].deck.length&&!api.deckLocked(s,owner)&&api.canAddShield(s,owner)?[opt('交換する',true,10)]:[]),opt('確認を終える',null,0)]);return;
+  }
   if(t.g2139DeckBottom){
    choice(s,{...t,op:'g34_PeekRead585',g585Peek:seen},'確認した相手の山札のカードを一番下に戻しますか？',[opt('山札の一番下に戻す',true,3),opt('そのまま山札の上に戻す',null,0)]);return;
   }
@@ -2049,6 +2054,8 @@ export function createSixPhotoRules(api){
   });
  }
  function finishSelect(s,{g585Peek,...t}){
+  if(t.g2265Judgement){if(t.rows?.length)put(s,{...t,op:'g34_JudgeAssign2265',refs:t.rows.map(r=>({...r,incarnation:s.players[r.p].battle.find(x=>x.uid===r.uid)?.incarnation||0})),assigned:[]});return;}
+
   if(t.g2208Sard){const b=(t.rows||[]).filter(r=>r.origin==='battle'&&s.players[r.p].battle.some(x=>x.uid===r.uid));if(b.length)move(s,b.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.p})),{kind:'g2208Sard',player:t.p,source:t.source,uid:t.uid,incarnation:t.incarnation||0});return;}
 
   if(t.g2100Chaos){
@@ -7550,6 +7557,28 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_NaosOrder2265':{
+  const owner=1-t.p,rows=t.refs.flatMap(r=>s.players[owner].shields.flatMap(api.shieldCards).filter(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)),left=rows.filter(x=>!t.ordered.includes(x.uid));
+  if(left.length>1)choice(s,t,'確認したシールドを山札の下へ置く順番を選ぶ',left.map((x,i)=>opt(x.faceUp?card(x).name:'裏向きのカード '+(i+1),x.uid,0,x.faceUp?x.cardId:undefined)),owner);
+  else for(const uid of [...t.ordered,...left.map(x=>x.uid)])api.moveShield(s,owner,uid,'deck',{cardOnly:true});
+  break;
+ }
+ case'g34_Izahayate2265':{
+  const rows=own.shields.flatMap((root,i)=>api.shieldCards(root).filter(x=>!x.g37ShieldHeld).map((x,j)=>opt('相手のシールド'+(i+1)+' のカード'+(j+1)+(x.faceUp?'：'+card(x).name:''),x.uid,0,x.faceUp?x.cardId:undefined)));
+  if(rows.length)choice(s,t,'表向きにする相手のシールドカードを1枚選ぶ',rows,1-t.p);break;
+ }
+ case'g34_IzaReveal2265':{
+  const y=own.shields.flatMap(api.shieldCards).find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial&&!x.g37ShieldHeld);if(!y)break;
+  y.faceUp=true;api.log(s,t.p,'reveal',card(t.source).name+'：'+card(y).name+'を表向きにした',{cardId:y.cardId});
+  const samurai=race(card(y),'サムライ')&&!api.isEvolution(y);
+  choice(s,{...t,samurai},samurai?'表向きにしたサムライを出しますか？':'表向きにしたカードを墓地に置きシールドを追加しますか？',[
+   ...(samurai?(canPut(s,t.p,y,'shields')?[opt('バトルゾーンに出す','deploy',15,y.cardId)]:[]):[opt('墓地に置き、新しいシールドを追加','grave',4,y.cardId)]),opt('シールドに残す',null,0)]);break;
+ }
+ case'g34_JudgeAssign2265':{
+  const refs=t.refs||[],assigned=t.assigned||[];
+  if(assigned.length>=refs.length){move(s,refs.flatMap((r,i)=>s.players[r.p].battle.some(y=>y.uid===r.uid&&(y.incarnation||0)===r.incarnation)?[{player:r.p,uid:r.uid,to:'shields',destroy:false,faceUp:true,shieldAttach:assigned[i],controller:t.controller??t.p}]:[]));break;}
+  const roots=opp.shields;if(roots.length)choice(s,t,'選んだクリーチャー'+(assigned.length+1)+'体目を重ねる相手のシールドを選ぶ',roots.map((x,i)=>opt('相手のシールド'+(i+1),api.shieldGroup(x),0)));break;
+ }
  case'g34_MotherBudget2263':start(s,t,[{op:'Select',origin:'mana',owner:t.manaOwner,n:1,deploy:true,g803DeployForOwner:true,optional:false,filter:{creature:true,nonEvolution:true,max:s.players[t.manaOwner].mana.length}}]);break;
  case'g34_Kiriko2262':{
   const hosts=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))),moved=hosts.flatMap(x=>[...api.allLayers(x),...api.attachedAuras1352(s,t.p,x)]).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
@@ -11775,6 +11804,23 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_OpponentDestination1506':if(v)put(s,{...t,op:'g34_TargetDestination467',target:{p:1-t.p,uid:v.uid,incarnation:v.incarnation},g467Destinations:['mana','hand'],g1129OwnerDestinations:true});break;
+ case'g34_NaosReplace2265':{
+  if(v!==true)break;const owner=1-t.p,root=api.findShield(s.players[owner],t.group);if(!root||api.deckLocked(s,owner)||!api.canAddShield(s,owner))break;
+  const x=api.takeTop(s,owner);if(!x){api.deckCheck(s,owner);break;}
+  const to=api.deckDestination1365(s,owner,'shields',api.deckRedirect(s,owner)?'grave':'shields');clear(x,to);
+  const {g585Peek,...next}=t;put(s,{...next,op:'g34_NaosOrder2265',ordered:[]});
+  if(to==='shields')api.addShieldCard(s,owner,t.group,x,{faceUp:false});else api.addZone(s,owner,to,x);
+  api.deckCheck(s,owner);break;
+ }
+ case'g34_NaosOrder2265':put(s,{...t,ordered:[...t.ordered,v]});break;
+ case'g34_Izahayate2265':{const y=own.shields.flatMap(api.shieldCards).find(x=>x.uid===v&&!x.g37ShieldHeld);if(y)put(s,{...t,op:'g34_IzaReveal2265',target:y.uid,serial:y.zoneSerial||0});break;}
+ case'g34_IzaReveal2265':{
+  const y=own.shields.flatMap(api.shieldCards).find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial&&!x.g37ShieldHeld);if(!y)break;
+  if(v==='deploy'&&t.samurai){if(api.shieldLeavesToGrave(s,t.p,y)||api.shieldStaySource1352(s,t.p))api.moveShield(s,t.p,y.uid,'grave',{cardOnly:true});else put(s,{...t,op:'g34_Put',origin:'shields',target:y.uid,g1294FaceUpShield:true});}
+  else if(v==='grave'&&!t.samurai){put(s,{...t,op:'g34_ShieldTop',n:1});api.moveShield(s,t.p,y.uid,'grave',{cardOnly:true});}
+  break;
+ }
+ case'g34_JudgeAssign2265':put(s,{...t,assigned:[...t.assigned,v]});break;
  case'g34_Select':
   if(v){
    if(t.g766SpellUse)mark(s,'g766SpellUse',t);
