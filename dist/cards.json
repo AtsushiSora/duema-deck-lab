@@ -362401,21 +362401,140 @@
       ],
       "supportBatch": "phase-2258",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm39-053",
+      "name": "ベア子姫SP",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ドリームメイト",
+      "text": "呪文の効果によって、相手がバトルゾーンにあるクリーチャーを選ぶ時、自分のパワー6000以上のクリーチャーを選ぶことはできない。\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを５枚タップして次の能力を使ってもよい。\nバトルゾーンに自分の、名前に《カンクロウ》とあるサイキック・クリーチャーがなければ、《時空の役者カンクロウ》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-053",
+      "limit": 4,
+      "g558Souls": [
+        "W"
+      ],
+      "g2259Bear": true,
+      "g736AttackInstead": true,
+      "g804ManaTapCost": 5,
+      "g439Tap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "max": 0,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g819CreatureNameIncludes": "カンクロウ"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g201ExactName": "時空の役者カンクロウ"
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2259",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm39-017",
+      "name": "時空の役者カンクロウ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "アース・ドラゴン/ジャイアント/サムライ",
+      "text": "【W・ソウル】\n覚醒 - 自分のターンの終わりに、そのターン、バトルゾーンに自分のパワー7000以上のクリーチャーを出していた場合、このクリーチャーをコストの大きいほうに裏返す。\nW・ブレイカー (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【呪文面】\n【W・ソウル】\nバトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000され、そのクリーチャーよりパワーが小さいクリーチャーにブロックされない。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-017",
+      "limit": 4,
+      "psychic": true,
+      "g558Souls": [
+        "W"
+      ],
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2259PowerEntry": true
+          },
+          "defs": [
+            {
+              "op": "Awaken1095",
+              "g1102DirectAwaken": true
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "大見得の覚醒者ジャングル・カンクロウ",
+        "type": "creature",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 11,
+        "power": 17000,
+        "race": "アース・ドラゴン/ジャイアント/サムライ",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-017b.jpg",
+        "g558Souls": [
+          "W"
+        ],
+        "breaker": 3,
+        "g174End": null,
+        "g205Aura": {
+          "other": true,
+          "filter": {
+            "creature": true
+          },
+          "power": 2000
+        },
+        "g569Aura": {
+          "other": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      },
+      "supportBatch": "phase-2259",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2258,
-    "checkedAt": "2026-12-01T03:33:10.650Z",
-    "baseCount": 10954,
-    "newEffectCards": 3,
+    "phase": 2259,
+    "checkedAt": "2026-12-01T03:39:45.781Z",
+    "baseCount": 10957,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10957,
+    "totalCount": 10959,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36239/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36268/"
     ],
     "next": [
-      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -399064,6 +399183,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2258,
+        "checkedAt": "2026-12-01T03:33:10.650Z",
+        "baseCount": 10954,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10957,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36239/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
         ]
       }
     ]

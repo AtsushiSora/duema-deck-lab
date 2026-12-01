@@ -122502,5 +122502,274 @@
         }
       ]
     }
+  },
+  "dm39-053": {
+    "phase": 2259,
+    "faces": [
+      {
+        "name": "ベア子姫SP",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "呪文の効果によって、相手がバトルゾーンにあるクリーチャーを選ぶ時、自分のパワー6000以上のクリーチャーを選ぶことはできない。\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを５枚タップして次の能力を使ってもよい。\nバトルゾーンに自分の、名前に《カンクロウ》とあるサイキック・クリーチャーがなければ、《時空の役者カンクロウ》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+        "race": "ドリームメイト",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g558Souls": [
+        "W"
+      ],
+      "g2259Bear": true,
+      "g736AttackInstead": true,
+      "g804ManaTapCost": 5,
+      "g439Tap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "max": 0,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g819CreatureNameIncludes": "カンクロウ"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g201ExactName": "時空の役者カンクロウ"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm39-017": {
+    "phase": 2259,
+    "faces": [
+      {
+        "name": "時空の役者カンクロウ",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "【W・ソウル】\n覚醒 - 自分のターンの終わりに、そのターン、バトルゾーンに自分のパワー7000以上のクリーチャーを出していた場合、このクリーチャーをコストの大きいほうに裏返す。\nW・ブレイカー (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+        "race": "アース・ドラゴン/ジャイアント/サムライ",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "大見得の覚醒者ジャングル・カンクロウ",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 11,
+        "costText": "11",
+        "abilityText": "【W・ソウル】\nバトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000され、そのクリーチャーよりパワーが小さいクリーチャーにブロックされない。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+        "race": "アース・ドラゴン/ジャイアント/サムライ",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g558Souls": [
+        "W"
+      ],
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2259PowerEntry": true
+          },
+          "defs": [
+            {
+              "op": "Awaken1095",
+              "g1102DirectAwaken": true
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "大見得の覚醒者ジャングル・カンクロウ",
+        "type": "creature",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 11,
+        "power": 17000,
+        "race": "アース・ドラゴン/ジャイアント/サムライ",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-017b.jpg",
+        "g558Souls": [
+          "W"
+        ],
+        "breaker": 3,
+        "g174End": null,
+        "g205Aura": {
+          "other": true,
+          "filter": {
+            "creature": true
+          },
+          "power": 2000
+        },
+        "g569Aura": {
+          "other": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      }
+    },
+    "rawOfficialDetail": {
+      "id": "dm39-017",
+      "name": "時空の役者カンクロウ",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-017",
+      "faces": [
+        {
+          "name": "時空の役者カンクロウ",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "覚醒 - 自分のターンの終わりに、そのターン、バトルゾーンに自分のパワー7000以上のクリーチャーを出していた場合、このクリーチャーをコストの大きいほうに裏返す。\nW・ブレイカー (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+          "race": "アース・ドラゴン/ジャイアント/サムライ",
+          "powerText": "6000",
+          "missingFields": []
+        },
+        {
+          "name": "大見得の覚醒者ジャングル・カンクロウ",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 11,
+          "costText": "11",
+          "abilityText": "バトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000され、そのクリーチャーよりパワーが小さいクリーチャーにブロックされない。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+          "race": "アース・ドラゴン/ジャイアント/サムライ",
+          "powerText": "17000",
+          "missingFields": []
+        }
+      ],
+      "status": "complete",
+      "parserVersion": 2,
+      "checkedAt": "2026-10-20"
+    },
+    "officialTextRefresh": {
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-017",
+      "sha256": "6648682fc80037c853f235d4733a4d37b2e35f797947db88312651e491385016",
+      "reviewedAt": "2026-12-01T03:39:46.279Z",
+      "reason": "Current parser expands W-Soul printed icons; original raw complete detail retained, all non-text fields equal and each front/back image reviewed."
+    }
+  },
+  "dm39-017VC": {
+    "phase": 2259,
+    "faces": [
+      {
+        "name": "時空の役者カンクロウ",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "{W-souls} 【W・ソウル】\n覚醒：自分のターンの終わりに、そのターン、バトルゾーンに自分のパワー7000以上のクリーチャーを出していた場合、このクリーチャーをコストの大きいほうに裏返す。\nW・ブレイカー\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+        "race": "アース・ドラゴン/ジャイアント/サムライ",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "大見得の覚醒者ジャングル・カンクロウ",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 11,
+        "costText": "11",
+        "abilityText": "{W-souls} 【W・ソウル】\nバトルゾーンにある自分の他のクリーチャーすべてのパワーは+2000され、そのクリーチャーよりパワーが小さいクリーチャーにブロックされない。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+        "race": "アース・ドラゴン/ジャイアント/サムライ",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g558Souls": [
+        "W"
+      ],
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2259PowerEntry": true
+          },
+          "defs": [
+            {
+              "op": "Awaken1095",
+              "g1102DirectAwaken": true
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "大見得の覚醒者ジャングル・カンクロウ",
+        "type": "creature",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 11,
+        "power": 17000,
+        "race": "アース・ドラゴン/ジャイアント/サムライ",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-017b.jpg",
+        "g558Souls": [
+          "W"
+        ],
+        "breaker": 3,
+        "g174End": null,
+        "g205Aura": {
+          "other": true,
+          "filter": {
+            "creature": true
+          },
+          "power": 2000
+        },
+        "g569Aura": {
+          "other": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      }
+    }
   }
 }

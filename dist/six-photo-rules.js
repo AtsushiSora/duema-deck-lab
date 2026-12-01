@@ -913,6 +913,7 @@ export function createSixPhotoRules(api){
   if(f.g1064ManaColors)return f.g1064ManaColors.every(color=>manaCondition267(s,p,{color,n:1}));
   if(f.g1064NoElements)return !s.players[p].battle.some(x=>!x.sealed&&!x.faceDown);
   if(f.g951AnyHandMin!==undefined)return s.players.some(player=>player.hand.length>=f.g951AnyHandMin);
+  if(f.g2259PowerEntry)return s.g2259PowerEntryTurns?.[p]===s.turn;
   if(f.g2258SummonsMin!==undefined){const history=s.g463Summons?.[p];return history?.turn===s.turn&&history.n>=f.g2258SummonsMin;}
   if(f.g876SummonNumber!==undefined){
    const history=s.g463Summons?.[p];
@@ -14043,6 +14044,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
+  if(creature&&!y.sealed&&!y.faceDown&&s.g2259PowerEntryTurns?.[p]!==s.turn&&api.power(y,false,s)>=7000)(s.g2259PowerEntryTurns??=[null,null])[p]=s.turn;
   if(!y.sealed&&!y.faceDown&&matches(s,p,y,{g295Tamaseed:true}))for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2256Ushi&&!(source.uid===y.uid&&(options.selfMuted||api.selfStopped(s,p))))queue(s,p,source,[{op:'UshiSeed2256',seed:{uid:y.uid,incarnation:y.incarnation||0,serial:y.zoneSerial||0}}]);
   if(creature&&!y.sealed&&!y.faceDown&&c.g2255EndJao&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y))queue(s,p,y,[{op:'EndJao2255'}]);
   if(creature&&!y.faceDown&&decoNames2041(effective(y,s,true)).includes(exactName('幽幻人形キヨ＆ヨン＆シー')))s.players[p].g2213KiyoTurn=s.turn;
@@ -15217,6 +15219,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   for(const {source,grants}of c.g404Inherited||[])
    if(grants.g397Shinka)queue(s,p,x,grants.g397Shinka,source);
  },
+ bearSpell2259(s,owner,x){return !x.sealed&&!x.faceDown&&api.isCreature(s,x)&&creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2259Bear)&&api.power(x,false,s)>=6000;},
  spellChoiceProtected1857(s,controller,owner,x){
   if(controller===owner||!api.isSpellChoice(s)||api.choosingEffectCost(s)>4||x.sealed||x.faceDown||!api.isCreature(s,x))return false;
   const c=effective(x,s);
@@ -15571,7 +15574,7 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
      !api.spellIgnored(s,spell)&&ownCondition(s,p,spell.g1284CivilRecast))
    put(s,task('g34_RecastFromGrave1245',p,spell.id,{target:f.inst.uid,serial:f.inst.zoneSerial||0,face:0}));
  },
-weakerBlock569(s,a,b){const p=s.players.findIndex(own=>own.battle.includes(a));if(p<0)return false;const fromSpell=(s.extLimits||[]).some(l=>l.kind==='g569WeakerBlock'&&api.allLayers(a).some(y=>key(y)===key(l.ref))&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})),fromAura=creatures(s,p).some(x=>{if(x.sealed||api.ignored(s,x))return false;const r=effective(x,s).g569Aura;return r&&matches(s,p,a,r.filter)&&(!r.mana||s.players[p].mana.filter(y=>api.manaColors(card(y),s,p).includes(r.mana.color)).length>=r.mana.n);});return (fromSpell||fromAura)&&api.power(b,false,s)<api.power(a,true,s);},
+weakerBlock569(s,a,b){const p=s.players.findIndex(own=>own.battle.includes(a));if(p<0)return false;const fromSpell=(s.extLimits||[]).some(l=>l.kind==='g569WeakerBlock'&&api.allLayers(a).some(y=>key(y)===key(l.ref))&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})),fromAura=creatures(s,p).some(x=>{if(x.sealed||api.ignored(s,x))return false;const r=effective(x,s).g569Aura;return r&&(!r.other||x.uid!==a.uid)&&matches(s,p,a,r.filter)&&(!r.mana||s.players[p].mana.filter(y=>api.manaColors(card(y),s,p).includes(r.mana.color)).length>=r.mana.n);});return (fromSpell||fromAura)&&api.power(b,false,s)<api.power(a,true,s);},
 attackPower593(s,p,x,playerOnly){
  const locks=(s.extLimits||[]).filter(l=>l.kind==='g593AttackPower'&&l.playerOnly===playerOnly&&
   (l.player===null||l.player===p)&&(l.ref||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})));
