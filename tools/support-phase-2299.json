@@ -526,14 +526,6 @@
       "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
       "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
       "tests": "tests/standard2278-effects.test.mjs"
-    },
-    {
-      "phase": 2295,
-      "id": "dmrp18-s09",
-      "name": "砕慄接続 グレイトフル・ベン",
-      "source": "https://dm.takaratomy.co.jp/rule/qa/40606/",
-      "reason": "Preexisting gap discovered while researching Queen/Pandora. Exact Ben mana-origin GalaxyShield action is not enumerated by the old photo167 hand-only path; this batch adds extra-zone path and once consumption, without claiming the separate Ben reproduction complete. Generalize GS mana/grave permission and its consumption in a later verified change.",
-      "tests": "tests/standard2295-effects.test.mjs"
     }
   ],
   "olderIncompleteVerificationPreserved": [
@@ -604,5 +596,15 @@
       "dm25ex4-SecSPR5": 4
     }
   },
-  "incompleteVerification": []
+  "incompleteVerification": [],
+  "registeredCardVerificationResolved": [
+    {
+      "id": "dmrp18-s09",
+      "evidence": "tools/ben-galaxy-shield-verification.json",
+      "rules": [
+        "https://dm.takaratomy.co.jp/rule/qa/40606/",
+        "https://dm.takaratomy.co.jp/rule/qa/40824/"
+      ]
+    }
+  ]
 }
