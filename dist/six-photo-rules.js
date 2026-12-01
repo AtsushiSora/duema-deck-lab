@@ -147,6 +147,9 @@ export function createSixPhotoRules(api){
  function chomo2201(s,p,x){return p>=0?creatures(s,p).filter(y=>y.uid!==x.uid&&!y.sealed&&!y.faceDown&&card(y).g2201Chomo&&!api.ignored(s,y)).length:0;}
  function enemyPsychics2202(s,p){return creatures(s,1-p).filter(y=>!y.sealed&&!y.faceDown&&api.zoneCard(s,1-p,y,'battle').psychic).length;}
  function psychicExtra2202(s,p){if(p<0)return 0;const n=creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&card(y).g2202PsychicExtra&&!api.ignored(s,y)).length;return n? n*enemyPsychics2202(s,p):0;}
+ function godSources2249(s,p,flag){
+  return creatures(s,p).flatMap(host=>host.sealed||host.faceDown||api.ignored(s,host)?[]:[host,...(host.godLinks||[])].filter(part=>card(part.cardId)[flag]));
+ }
  function shieldDeparture536(s,p){
   for(const x of creatures(s,p)){
    if(x.sealed)continue;
@@ -155,6 +158,7 @@ export function createSixPhotoRules(api){
    if(g536Once)mark(s,'g536ShieldLeftUsed',x);
    queue(s,p,x,g536ShieldLeft);
   }
+  for(const source of godSources2249(s,p,'g2249Omega'))queue(s,p,source,[{op:'Target',owner:'self',filter:{creature:true},untap:true,implicitSelection:true}]);
  }
  function spellGrantIgnored(s,l){
   return l.spellCost!==undefined&&api.spellIgnored(s,{type:'spell',spellSource:l.source,cost:l.spellCost});
@@ -12614,6 +12618,7 @@ export function createSixPhotoRules(api){
    const defs=effective(x,s).g918ShieldAdded;
    if(defs)for(let i=0;i<count;i++)queue(s,p,x,defs);
   }
+  for(const source of godSources2249(s,p,'g2249Max'))for(let i=0;i<count;i++)queue(s,p,source,[{op:'Target',filter:{creature:true},tap:true,optional:true}]);
  }
  function shieldObservers1737(s){
   return s.players.flatMap((own,p)=>own.battle.flatMap(x=>{
@@ -14072,6 +14077,12 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   if(c.g414ShieldPlus&&creature&&!y.sealed&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y))queue(s,p,y,[{op:'ShieldPlus414'}]);
   if(creature&&!y.sealed&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y))for(const {source,grants:g}of effective(y,s).g406Inherited||[])if(g.g34Tasks)queue(s,p,y,g.g34Tasks,source);
+  if(creature&&!y.sealed&&options.execution===true&&!api.selfStopped(s,p)&&race(c,'ゴッド'))for(const source of godSources2249(s,p,'g2249Max'))
+   if(!(options.selfMuted&&source.uid===y.uid))queue(s,p,source,[{op:'Offer',title:'召喚したゴッドでシールドを1つ追加する？',defs:[{op:'ShieldTop',n:1}]}]);
+  if(creature&&!y.sealed&&!api.selfStopped(s,1-p))for(const source of godSources2249(s,1-p,'g2249Delete'))queue(s,1-p,source,[
+   {op:'EntryStop593',subject:{uid:y.uid,incarnation:y.incarnation||0}},
+   ...(!options.costPaid&&!options.paidMana?[{op:'DrawUpTo',n:1}]:[])
+  ]);
   if(creature&&!y.sealed)for(const watcher of creatures(s,1-p)){
    if(watcher.sealed)continue;
    const c=effective(watcher,s);
