@@ -133410,5 +133410,266 @@
         }
       ]
     }
+  },
+  "dmrp17-s08": {
+    "phase": 2319,
+    "faces": [
+      {
+        "name": "神龍連結 バラデスメタル",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 13,
+        "costText": "13",
+        "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nこのクリーチャーが出た時、またはこのクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時、相手のクリーチャーをすべてタップする。次の相手のターンのはじめに、それらのクリーチャーはアンタップしない。",
+        "race": "ディスペクター/エンジェル・コマンド・ドラゴン/ゴッド",
+        "powerText": "24000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "breaker": "∞",
+      "worldBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ],
+      "g1133ExLifeLeft": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ]
+    }
+  },
+  "dm22ex2-051": {
+    "phase": 2319,
+    "faces": [
+      {
+        "name": "怨念スクラッパー",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。自分のクリーチャーまたはタマシードの中に闇と火があれば、かわりに両方選んでもよい。\n▶相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－12000する。（パワー０以下のクリーチャーは破壊される）\n▶コストの合計が５以下になるように相手のクリーチャーを好きな数選び、破壊する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "パワーを－12000する",
+              "defs": [
+                {
+                  "op": "Target",
+                  "power": -12000,
+                  "g242PowerMinus": true,
+                  "spell": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "合計コスト5以下を破壊する",
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": "all",
+                  "optional": true,
+                  "to": "grave",
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g513CostBudget": 5,
+                  "filter": {
+                    "creature": true
+                  },
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "creature": true,
+                        "color": "闇"
+                      },
+                      {
+                        "seed": true,
+                        "color": "闇"
+                      }
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "creature": true,
+                        "color": "火"
+                      },
+                      {
+                        "seed": true,
+                        "color": "火"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Target",
+                  "power": -12000,
+                  "g242PowerMinus": true,
+                  "spell": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": "all",
+                  "optional": true,
+                  "to": "grave",
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g513CostBudget": 5,
+                  "filter": {
+                    "creature": true
+                  },
+                  "spell": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm22ex2-015": {
+    "phase": 2319,
+    "faces": [
+      {
+        "name": "完全神核トリノ・アトム",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇/自然",
+        "civilizations": [
+          "水",
+          "闇",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\n自分のターンのはじめに、自分の山札の上から１枚目を表向きにする。そのカードのコストが、自分のマナゾーンの枚数以下なら、コストを支払わずに使ってもよい。そのカードのコストが自分のマナゾーンの枚数より大きい場合、または、使わない場合、そのカードをマナゾーンに置く。\n相手のターンの終わりに、自分の手札をすべて捨てる。",
+        "race": "オリジン/クリエイター",
+        "powerText": "4703",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "justDiver": true,
+      "g174Start": [
+        {
+          "op": "Torino2319"
+        }
+      ],
+      "g565OpponentEnd": [
+        {
+          "op": "Discard",
+          "owner": "self",
+          "g756All": true
+        }
+      ]
+    }
+  },
+  "dm24-017": {
+    "phase": 2319,
+    "faces": [
+      {
+        "name": "フォール・クロウラー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、カードを１枚、自分のマナゾーンから手札に戻す。その後、相手もカードを１枚、自分自身のマナゾーンから手札に戻す。\nO・ドライブ 闇x２ (このクリーチャーを召喚する時、自分のマナゾーンで闇のカードをさらに２枚タップしてもよい。そうした場合、次の能力を得る)\nこのクリーチャーをバトルゾーンに出した時、文明をひとつ選ぶ。その後、相手の手札を見て、その中から選んだ文明のカードを１枚選び、捨てさせる。",
+        "race": "アースイーター",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sequence",
+          "entryLabel": "マナから手札へ戻す",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "to": "hand"
+            },
+            {
+              "op": "Select",
+              "owner": "opponent",
+              "origin": "mana",
+              "n": 1,
+              "to": "hand",
+              "g2100OpponentChooser": true
+            }
+          ]
+        }
+      ],
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "闇",
+              "闇"
+            ],
+            "defs": [
+              {
+                "op": "ChooseCivilization805",
+                "g1078Discard": true,
+                "g2319OneDiscard": true,
+                "entryLabel": "闇のO・ドライブ（文明を選んで手札を捨てさせる）"
+              }
+            ]
+          }
+        ]
+      },
+      "g2312SeparateODrive": true
+    }
   }
 }

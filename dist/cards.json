@@ -368246,22 +368246,270 @@
       ],
       "supportBatch": "phase-2318",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp17-s08",
+      "name": "神龍連結 バラデスメタル",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 13,
+      "power": 24000,
+      "race": "ディスペクター/エンジェル・コマンド・ドラゴン/ゴッド",
+      "text": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nこのクリーチャーが出た時、またはこのクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時、相手のクリーチャーをすべてタップする。次の相手のターンのはじめに、それらのクリーチャーはアンタップしない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp17-s08",
+      "limit": 4,
+      "exLife": true,
+      "breaker": "∞",
+      "worldBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ],
+      "g1133ExLifeLeft": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ],
+      "supportBatch": "phase-2319",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-051",
+      "name": "怨念スクラッパー",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。自分のクリーチャーまたはタマシードの中に闇と火があれば、かわりに両方選んでもよい。\n▶相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－12000する。（パワー０以下のクリーチャーは破壊される）\n▶コストの合計が５以下になるように相手のクリーチャーを好きな数選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-051",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "パワーを－12000する",
+              "defs": [
+                {
+                  "op": "Target",
+                  "power": -12000,
+                  "g242PowerMinus": true,
+                  "spell": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "合計コスト5以下を破壊する",
+              "defs": [
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": "all",
+                  "optional": true,
+                  "to": "grave",
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g513CostBudget": 5,
+                  "filter": {
+                    "creature": true
+                  },
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "両方を選ぶ",
+              "condition": {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "creature": true,
+                        "color": "闇"
+                      },
+                      {
+                        "seed": true,
+                        "color": "闇"
+                      }
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "creature": true,
+                        "color": "火"
+                      },
+                      {
+                        "seed": true,
+                        "color": "火"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Target",
+                  "power": -12000,
+                  "g242PowerMinus": true,
+                  "spell": true,
+                  "filter": {
+                    "creature": true
+                  }
+                },
+                {
+                  "op": "Select",
+                  "owner": "opponent",
+                  "origin": "battle",
+                  "n": "all",
+                  "optional": true,
+                  "to": "grave",
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g513CostBudget": 5,
+                  "filter": {
+                    "creature": true
+                  },
+                  "spell": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2319",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-015",
+      "name": "完全神核トリノ・アトム",
+      "civ": "水/闇/自然",
+      "civilizations": [
+        "水",
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4703,
+      "race": "オリジン/クリエイター",
+      "text": "ジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\n自分のターンのはじめに、自分の山札の上から１枚目を表向きにする。そのカードのコストが、自分のマナゾーンの枚数以下なら、コストを支払わずに使ってもよい。そのカードのコストが自分のマナゾーンの枚数より大きい場合、または、使わない場合、そのカードをマナゾーンに置く。\n相手のターンの終わりに、自分の手札をすべて捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-015",
+      "limit": 4,
+      "justDiver": true,
+      "g174Start": [
+        {
+          "op": "Torino2319"
+        }
+      ],
+      "g565OpponentEnd": [
+        {
+          "op": "Discard",
+          "owner": "self",
+          "g756All": true
+        }
+      ],
+      "supportBatch": "phase-2319",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24-017",
+      "name": "フォール・クロウラー",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 2000,
+      "race": "アースイーター",
+      "text": "このクリーチャーをバトルゾーンに出した時、カードを１枚、自分のマナゾーンから手札に戻す。その後、相手もカードを１枚、自分自身のマナゾーンから手札に戻す。\nO・ドライブ 闇x２ (このクリーチャーを召喚する時、自分のマナゾーンで闇のカードをさらに２枚タップしてもよい。そうした場合、次の能力を得る)\nこのクリーチャーをバトルゾーンに出した時、文明をひとつ選ぶ。その後、相手の手札を見て、その中から選んだ文明のカードを１枚選び、捨てさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-017",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sequence",
+          "entryLabel": "マナから手札へ戻す",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "to": "hand"
+            },
+            {
+              "op": "Select",
+              "owner": "opponent",
+              "origin": "mana",
+              "n": 1,
+              "to": "hand",
+              "g2100OpponentChooser": true
+            }
+          ]
+        }
+      ],
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "闇",
+              "闇"
+            ],
+            "defs": [
+              {
+                "op": "ChooseCivilization805",
+                "g1078Discard": true,
+                "g2319OneDiscard": true,
+                "entryLabel": "闇のO・ドライブ（文明を選んで手札を捨てさせる）"
+              }
+            ]
+          }
+        ]
+      },
+      "g2312SeparateODrive": true,
+      "supportBatch": "phase-2319",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2318,
-    "checkedAt": "2026-12-01T15:06:52.861Z",
-    "baseCount": 11101,
-    "newEffectCards": 2,
+    "phase": 2319,
+    "checkedAt": "2026-12-01T15:14:15.887Z",
+    "baseCount": 11103,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11103,
+    "totalCount": 11107,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44405/",
-      "https://dm.takaratomy.co.jp/rule/qa/41445/"
+      "https://dm.takaratomy.co.jp/rule/qa/42642/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -405856,6 +406104,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37802/",
           "https://dm.takaratomy.co.jp/rule/qa/41117/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2318,
+        "checkedAt": "2026-12-01T15:06:52.861Z",
+        "baseCount": 11101,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11103,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44405/",
+          "https://dm.takaratomy.co.jp/rule/qa/41445/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -7889,6 +7889,20 @@ export function createSixPhotoRules(api){
   else{api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);}
   break;
  }
+ case'g34_Torino2319':{
+  const ids=look(s,{...t,n:1,public:true}),y=own.deck.find(x=>x.uid===ids[0]);
+  if(!y)break;
+  const ref={uid:y.uid,serial:y.zoneSerial||0};release(s,t.p,y.uid);
+  start(s,t,[{op:'Execute',origin:'deck',max:own.mana.length,optional:true,g1616Refs:[ref],
+   g585Peek:[{id:y.cardId,label:'公開した山札の上'}],g1164MustDeclineWhenUnavailable:true,
+   g408Decline:[{op:'TorinoMana2319',ref}]}]);
+  break;
+ }
+ case'g34_TorinoMana2319':{
+  const y=own.deck.find(x=>x.uid===t.ref.uid&&(x.zoneSerial||0)===t.ref.serial);
+  if(y)zoneMove(s,t.p,'deck',y.uid,'mana',t);
+  api.deckCheck(s,t.p);break;
+ }
  case'g34_Bidadaman2317':{
   const owner=1-t.p,ids=look(s,{...t,p:owner,n:opp.deck.length,public:true,g1603UntilFilter:{g228Face:{type:'spell'}}},owner),uid=ids.at(-1),x=opp.deck.find(x=>x.uid===uid&&faces(api.zoneCard(s,owner,x,'deck')).some(c=>c.type==='spell'));
   const ref=x?{owner,uid:x.uid,serial:(x.zoneSerial||0)+1}:null;
@@ -11602,6 +11616,7 @@ export function createSixPhotoRules(api){
    break;
   }
   if(t.g1078Discard){
+   if(t.g2319OneDiscard){start(s,t,[{op:'InspectHand',discard:true,chooseOne:true,g1891FullInspect:true,filter:{anyFaceColor:v}}]);break;}
    const owner=1-t.p,hand=s.players[owner].hand;
    api.log(s,owner,'reveal','手札を公開：'+(hand.map(y=>card(y).name).join('・')||'なし'),{cardId:t.source});
    const ids=hand.filter(y=>faces(api.zoneCard(s,owner,y,'hand')).some(face=>colors(face).includes(v))).map(y=>y.uid);
