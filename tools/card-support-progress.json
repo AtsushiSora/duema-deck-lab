@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 11036,
-  "pendingNames": 813,
-  "phase": 2295,
-  "added": 3,
+  "supportedNames": 11040,
+  "pendingNames": 809,
+  "phase": 2296,
+  "added": 4,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -140,11 +140,10 @@
   ],
   "pendingByType": {
     "クリーチャー": 377,
-    "デュエルメイト呪文": 8,
+    "デュエルメイト呪文": 6,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 57,
     "呪文": 64,
-    "デュエルメイト・クリーチャー": 4,
     "ルール・プラス": 1,
     "NEOクリーチャー": 22,
     "GRクリーチャー": 7,
@@ -169,6 +168,7 @@
     "進化クリーチャー(墓地進化V)": 1,
     "進化クリーチャー(デッキ進化)": 2,
     "G城": 6,
+    "デュエルメイト・クリーチャー": 3,
     "禁断の鼓動": 2,
     "幸せのフィールド": 1,
     "エグザイル・クリーチャー": 15,
@@ -184,7 +184,7 @@
     "進化クリーチャー（究極進化）": 1,
     "進化ドリーム・クリーチャー": 1,
     "進化クリーチャー(究極進化)": 2,
-    "デュエリスト": 4,
+    "デュエリスト": 3,
     "クロスギア": 1,
     "ギガ・オレガ・オーラ": 1,
     "進化クリーチャー(墓地進化GV)": 1,
@@ -194,7 +194,7 @@
   },
   "reasons": {
     "未対応の能力文": 504,
-    "複数面・特殊カードタイプまたは情報不足": 260,
+    "複数面・特殊カードタイプまたは情報不足": 256,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
     "複雑な進化条件": 2,
@@ -675334,16 +675334,387 @@
           }
         ],
         "cause": "Phase2294 zoneCard deck-color lookup accessed missing deck array in CPU projection; corrected optional deck membership and protected by dedicated regression."
-      }
+      },
+      "verifiedCodeCommit": "f732ac61812debb8c964d50557d6d4ac5bd4e708"
+    },
+    {
+      "phase": 2296,
+      "checkedAt": "2026-12-01T11:18:40.827Z",
+      "baseline": "f732ac61812debb8c964d50557d6d4ac5bd4e708",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 11036,
+      "currentNames": 11040,
+      "remainingNames": 315,
+      "added": [
+        {
+          "id": "dm25ex4-SPR15",
+          "name": "1000KAI-如来参式"
+        },
+        {
+          "id": "dm25ex4-SPR16",
+          "name": "「実験失敗ね、えいやっと」"
+        },
+        {
+          "id": "dm25ex4-SPR17",
+          "name": "「私ってやっぱ天才かも!?」"
+        },
+        {
+          "id": "dm25ex4-SPR04",
+          "name": "魔導具の巨匠、ミロク"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2296,
+        "baseline": "f732ac61812debb8c964d50557d6d4ac5bd4e708",
+        "originalDefinitionsUnchanged": 11036,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11040,
+        "uniqueIds": 11040,
+        "added": 4,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11036,
+        "existingImageReferenceRowsUnchanged": 14539,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2296": {
+          "name": "official-2296",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2296.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.447,
+          "log": "tmp/duema-target-10000/official-2296.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2296-all": {
+          "name": "focused-2296-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2296-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.467,
+          "log": "tmp/duema-target-10000/focused-2296-all.log",
+          "passed": 22,
+          "logSha256": "7f957c553c91963846df778f06f220cbe8d0bfb546f53e1713cb6afdb5a6896b"
+        },
+        "related-2296": {
+          "name": "related-2296",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-skip-pattern=CPU|random choices|production worker|AI matches|forty",
+            "tests/standard1367-effects.test.mjs",
+            "tests/standard1355-effects.test.mjs",
+            "tests/standard1356-effects.test.mjs",
+            "tests/standard2072-effects.test.mjs",
+            "tests/standard2295-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 15.875,
+          "log": "tmp/duema-target-10000/related-2296.log",
+          "passed": 170,
+          "logSha256": "050969fc09f923d2fb85e6ca2f5120fd152cb900fdd65185b5464d93725efed1"
+        },
+        "check-2296": {
+          "name": "check-2296",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.84,
+          "log": "tmp/duema-target-10000/check-2296.log",
+          "passed": 0,
+          "logSha256": "3619865ae8b7b99f828dfe6983f52d9130354b83a277bc2cc8204480fa72ed8b"
+        },
+        "audit-2296": {
+          "name": "audit-2296",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.014,
+          "log": "tmp/duema-target-10000/audit-2296.log",
+          "passed": 0,
+          "logSha256": "556dcdad62d4c86442e33ec167bcdeedac0d9379f655cea5e8c7ae4bd193dc1e"
+        },
+        "invariants-2296": {
+          "name": "invariants-2296",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2296"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.288,
+          "log": "tmp/duema-target-10000/invariants-2296.log",
+          "passed": 0,
+          "logSha256": "d39bf16093d0e1d71012fdd2e4c3cba8beac6395d67c7c001e3254a3dd79a626"
+        }
+      },
+      "totalTestsPassed": 192,
+      "manifest": "tools/support-phase-2296.json",
+      "supported": 11040,
+      "pending": 809,
+      "engineVersion": "0.602.820",
+      "held": [
+        {
+          "id": "dmr12-v01",
+          "name": "無法神類 G・イズモ",
+          "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+        },
+        {
+          "id": "dmrp14-s11",
+          "name": "イッスン・スモールワールド",
+          "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+        },
+        {
+          "id": "dm02-044",
+          "name": "ギガスタンド",
+          "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+        },
+        {
+          "id": "dm13-034",
+          "name": "剛勇傀儡ガシガシ",
+          "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+        }
+      ],
+      "nextCandidates": [
+        "Resolve Grateful Ben mana GalaxyShield QA40606/40824 gap recorded in phase2295",
+        "Other complete Duelist families using the shared generic family framework",
+        "Continue verified batches toward11355"
+      ],
+      "verificationScope": "All8 front/back/original/reprint official images reviewed; full Miroku Duelist family/once/physical link permissions; three extra-only Duelmates execute their complete front effects, attach spells only to their named Miroku, link three distinct names to GEKIRYU-O with W2 first-attack untap and mandatory named-Miroku sacrifice. Official QA48288 entry-date/attack restriction using its explicitly listed analogous actual Zenno and encrypted save; literal Cosmic Untouchable itself remains unregistered and is not claimed tested; existing Stein regressions, two seats and native online service. Preserve IDs and formats.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        },
+        {
+          "cards": [
+            "dmr09-040",
+            "dmr09-041"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+        },
+        {
+          "cards": [
+            "dm23ex1-049"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+        },
+        {
+          "cards": [
+            "dmr11-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+        },
+        {
+          "cards": [
+            "dm23ex1-031"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+        },
+        {
+          "cards": [
+            "dm26ex2-053"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+          "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+        },
+        {
+          "cards": [
+            "dm26ex2-081"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+          "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+        },
+        {
+          "cards": [
+            "dm26ex2-077"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+          "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+        },
+        {
+          "phase": 2278,
+          "id": "dm29-s03",
+          "name": "邪眼皇アレクサンドルIII世",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+          "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+          "tests": "tests/standard2278-effects.test.mjs"
+        },
+        {
+          "phase": 2295,
+          "id": "dmrp18-s09",
+          "name": "砕慄接続 グレイトフル・ベン",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/40606/",
+          "reason": "Preexisting gap discovered while researching Queen/Pandora. Exact Ben mana-origin GalaxyShield action is not enumerated by the old photo167 hand-only path; this batch adds extra-zone path and once consumption, without claiming the separate Ben reproduction complete. Generalize GS mana/grave permission and its consumption in a later verified change.",
+          "tests": "tests/standard2295-effects.test.mjs"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2296-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2296-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.779,
+          "log": "tmp/duema-target-10000/focused-2296-all-previous-1796123782331704000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2296-all.log",
+          "reason": "Explicit spell type metadata for Duelmate spell faces, preserve original creature physical host when generically selecting link groups, corrected opponent-removal/test action setup. Record the physical battlefield entry turn when a resolved spell becomes an attached battle card."
+        },
+        {
+          "name": "focused-2296-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2296-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.245,
+          "log": "tmp/duema-target-10000/focused-2296-all-previous-1796123804883999000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2296-all.log",
+          "reason": "Explicit spell type metadata for Duelmate spell faces, preserve original creature physical host when generically selecting link groups, corrected opponent-removal/test action setup. Record the physical battlefield entry turn when a resolved spell becomes an attached battle card."
+        },
+        {
+          "name": "focused-2296-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2296-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.453,
+          "log": "tmp/duema-target-10000/focused-2296-all-previous-1796123851787146000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2296-all.log",
+          "reason": "Explicit spell type metadata for Duelmate spell faces, preserve original creature physical host when generically selecting link groups, corrected opponent-removal/test action setup. Record the physical battlefield entry turn when a resolved spell becomes an attached battle card."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "olderIncompleteVerificationPreserved": [
+        {
+          "name": "extra-related-2295",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=random choices|production worker",
+            "tests/redzone-effects.test.mjs"
+          ],
+          "code": -9,
+          "timedout": true,
+          "seconds": 570.058,
+          "log": "tmp/duema-target-10000/extra-related-2295.log",
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": 0,
+          "status": "中断・合否未確認",
+          "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+        },
+        {
+          "name": "ai-projection-2295",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=random choices",
+            "tests/redzone-effects.test.mjs"
+          ],
+          "code": -9,
+          "timedout": true,
+          "seconds": 570.009,
+          "log": "tmp/duema-target-10000/ai-projection-2295.log",
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": 0,
+          "status": "中断・合否未確認",
+          "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+        }
+      ]
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2295,
-    "nextPhase": 2296,
+    "lastVerifiedPhase": 2296,
+    "nextPhase": 2297,
     "workInProgress": null,
     "nextCandidates": [
-      "Fix preexisting Ben mana-origin GalaxyShield QA40606 and general origin-permission consumption without treating the move as a summon",
-      "Continue complete new cards toward11355, preserving held physical/complex cards"
+      "Resolve Grateful Ben mana GalaxyShield QA40606/40824 gap recorded in phase2295",
+      "Other complete Duelist families using the shared generic family framework",
+      "Continue verified batches toward11355"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -676256,11 +676627,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2295,
-      "baseline": "38e28bfefb3fb89ec7f85c1e31729205b85adfb7",
-      "supportedNames": 11036,
-      "artifact": "tools/target10000-registration-checkpoint-2295.json",
-      "checkedAt": "2026-12-01T11:14:06.827Z"
+      "phase": 2296,
+      "baseline": "f732ac61812debb8c964d50557d6d4ac5bd4e708",
+      "supportedNames": 11040,
+      "artifact": "tools/target10000-registration-checkpoint-2296.json",
+      "checkedAt": "2026-12-01T11:18:40.827Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -679379,8 +679750,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 11036,
-      "remaining": 319,
+      "currentNames": 11040,
+      "remaining": 315,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -679388,13 +679759,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2295,
+      "lastPhase": 2296,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2295.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2296.json",
       "nextCandidates": [
-        "Fix preexisting Ben mana-origin GalaxyShield QA40606 and general origin-permission consumption without treating the move as a summon",
-        "Continue complete new cards toward11355, preserving held physical/complex cards"
+        "Resolve Grateful Ben mana GalaxyShield QA40606/40824 gap recorded in phase2295",
+        "Other complete Duelist families using the shared generic family framework",
+        "Continue verified batches toward11355"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -711779,7 +712151,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2295,
+      "phase": 2296,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -711873,43 +712245,7 @@
         }
       ],
       "fullSuiteStatus": "中断・合否未確認",
-      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun.",
-      "incompleteVerification": [
-        {
-          "name": "extra-related-2295",
-          "command": [
-            "node",
-            "--test",
-            "--test-skip-pattern=random choices|production worker",
-            "tests/redzone-effects.test.mjs"
-          ],
-          "code": -9,
-          "timedout": true,
-          "seconds": 570.058,
-          "log": "tmp/duema-target-10000/extra-related-2295.log",
-          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "passed": 0,
-          "status": "中断・合否未確認",
-          "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
-        },
-        {
-          "name": "ai-projection-2295",
-          "command": [
-            "node",
-            "--test",
-            "--test-name-pattern=random choices",
-            "tests/redzone-effects.test.mjs"
-          ],
-          "code": -9,
-          "timedout": true,
-          "seconds": 570.009,
-          "log": "tmp/duema-target-10000/ai-projection-2295.log",
-          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "passed": 0,
-          "status": "中断・合否未確認",
-          "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
-        }
-      ]
+      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
     "newlyObservedRegression2144": {
       "tests": [
@@ -712071,8 +712407,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 11036,
-      "remaining": 319,
+      "currentNames": 11040,
+      "remaining": 315,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -712080,13 +712416,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2295,
+      "lastPhase": 2296,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2295.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2296.json",
       "nextCandidates": [
-        "Fix preexisting Ben mana-origin GalaxyShield QA40606 and general origin-permission consumption without treating the move as a summon",
-        "Continue complete new cards toward11355, preserving held physical/complex cards"
+        "Resolve Grateful Ben mana GalaxyShield QA40606/40824 gap recorded in phase2295",
+        "Other complete Duelist families using the shared generic family framework",
+        "Continue verified batches toward11355"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -712105,6 +712442,42 @@
         "actual": "import {setCards,runGame,runSummary,aggregate} from './engine.js?v=0.722.37-card-printings-20261130'",
         "status": "preexisting-static-version-assertion-failure",
         "scope": "Actual Mugen behavior and worker imports unchanged; no card implementation failure. Keep recorded, exclude only this static historical assertion from the card-ability regression partition."
+      }
+    ],
+    "boundedLongVerificationPending": [
+      {
+        "name": "extra-related-2295",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=random choices|production worker",
+          "tests/redzone-effects.test.mjs"
+        ],
+        "code": -9,
+        "timedout": true,
+        "seconds": 570.058,
+        "log": "tmp/duema-target-10000/extra-related-2295.log",
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": 0,
+        "status": "中断・合否未確認",
+        "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+      },
+      {
+        "name": "ai-projection-2295",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=random choices",
+          "tests/redzone-effects.test.mjs"
+        ],
+        "code": -9,
+        "timedout": true,
+        "seconds": 570.009,
+        "log": "tmp/duema-target-10000/ai-projection-2295.log",
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": 0,
+        "status": "中断・合否未確認",
+        "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
       }
     ]
   },
@@ -763979,10 +764352,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2295,
+    "phase": 2296,
     "threshold": 11355,
-    "supportedNames": 11036,
-    "pendingNames": 813,
+    "supportedNames": 11040,
+    "pendingNames": 809,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -763991,7 +764364,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2295.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2296.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

@@ -365284,22 +365284,202 @@
       "g2295ExtraManaAll": true,
       "supportBatch": "phase-2295",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-SPR15",
+      "name": "1000KAI-如来参式",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 1000,
+      "race": "マシン・イーター/テクノ・サムライ/ミロク",
+      "text": "スピードアタッカー\n（ゲーム開始時、デュエルメイト・カードは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【覚醒リンク面】\n（リンクしたクリーチャーは、リンクしたターンに攻撃できる）\nW・ブレイカー\n各ターン、このクリーチャーがはじめて攻撃する時、アンタップする。\nこのクリーチャーが離れる時、かわりに自分の《魔導具の巨匠、ミロク》１つを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-SPR15",
+      "limit": 4,
+      "g1367Duelmate": true,
+      "g2296DuelistName": "魔導具の巨匠、ミロク",
+      "g1355LinkedFace": {
+        "name": "GEKIRYU-O凱在-獣式",
+        "type": "creature",
+        "cost": 10,
+        "power": 11000,
+        "race": "レッド・コマンド・ドラゴン/テクノ・サムライ/ミロク",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "breaker": 2,
+        "g1367Super": true,
+        "g2296DuelistName": "魔導具の巨匠、ミロク",
+        "g2072FirstAttackUntap": true,
+        "imageOverride": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-SPR15b.jpg"
+      },
+      "speedAttacker": true,
+      "supportBatch": "phase-2296",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-SPR16",
+      "name": "「実験失敗ね、えいやっと」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "マシン・イーター・ワード/ミロク",
+      "text": "次の中から１回選ぶ。\n▶相手のパワー6000以下のクリーチャーを１体選び、破壊する。\n▶相手の「ブロッカー」を持つクリーチャーを１体選び、破壊する。\nこの呪文を唱えた後、墓地のかわりに自分の《魔導具の巨匠、ミロク》１つの下に置く。\n（ゲーム開始時、デュエルメイト・カードは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【覚醒リンク面】\n（リンクしたクリーチャーは、リンクしたターンに攻撃できる）\nW・ブレイカー\n各ターン、このクリーチャーがはじめて攻撃する時、アンタップする。\nこのクリーチャーが離れる時、かわりに自分の《魔導具の巨匠、ミロク》１つを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-SPR16",
+      "limit": 4,
+      "g1367Duelmate": true,
+      "g2296DuelistName": "魔導具の巨匠、ミロク",
+      "g1355LinkedFace": {
+        "name": "GEKIRYU-O凱在-獣式",
+        "type": "creature",
+        "cost": 10,
+        "power": 11000,
+        "race": "レッド・コマンド・ドラゴン/テクノ・サムライ/ミロク",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "breaker": 2,
+        "g1367Super": true,
+        "g2296DuelistName": "魔導具の巨匠、ミロク",
+        "g2072FirstAttackUntap": true,
+        "imageOverride": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-SPR15b.jpg"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "パワー6000以下の相手クリーチャーを破壊",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "creature": true,
+                    "maxPower": 6000,
+                    "g199Power": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "相手のブロッカーを破壊",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "creature": true,
+                    "blocker": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2296",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-SPR17",
+      "name": "「私ってやっぱ天才かも!?」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "spell",
+      "cost": 2,
+      "power": 0,
+      "race": "マシン・イーター・ワード/ミロク",
+      "text": "自分の手札を１枚捨てる。その後、カードを１枚引く。\nこの呪文を唱えた後、墓地のかわりに自分の《魔導具の巨匠、ミロク》１つの下に置く。\n（ゲーム開始時、デュエルメイト・カードは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【覚醒リンク面】\n（リンクしたクリーチャーは、リンクしたターンに攻撃できる）\nW・ブレイカー\n各ターン、このクリーチャーがはじめて攻撃する時、アンタップする。\nこのクリーチャーが離れる時、かわりに自分の《魔導具の巨匠、ミロク》１つを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-SPR17",
+      "limit": 4,
+      "g1367Duelmate": true,
+      "g2296DuelistName": "魔導具の巨匠、ミロク",
+      "g1355LinkedFace": {
+        "name": "GEKIRYU-O凱在-獣式",
+        "type": "creature",
+        "cost": 10,
+        "power": 11000,
+        "race": "レッド・コマンド・ドラゴン/テクノ・サムライ/ミロク",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "breaker": 2,
+        "g1367Super": true,
+        "g2296DuelistName": "魔導具の巨匠、ミロク",
+        "g2072FirstAttackUntap": true,
+        "imageOverride": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-SPR15b.jpg"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 1
+        },
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": false
+        }
+      ],
+      "supportBatch": "phase-2296",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-SPR04",
+      "name": "魔導具の巨匠、ミロク",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "duelist",
+      "cost": 2,
+      "power": 0,
+      "race": "スターノイド/マシン・イーター",
+      "text": "デュエリスト：\nミロク (各ターンに１度、自分のマナゾーンにあるカードの枚数以下のコストで種族にミロクを持つデュエルメイト・カードを１枚、自分の超次元ゾーンからコストを支払わずに実行してもよい)\nデュエリスト・リンク：\nミロク (自分の、種族にミロクを持つ、異なる名前のデュエルメイト・カードが３枚バトルゾーンにあれば、それら１つずつを裏返しリンクさせる）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-SPR04",
+      "limit": 4,
+      "g1367Duelist": true,
+      "g2296DuelistRace": "ミロク",
+      "supportBatch": "phase-2296",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2295,
-    "checkedAt": "2026-12-01T10:41:28.150Z",
-    "baseCount": 11033,
-    "newEffectCards": 3,
+    "phase": 2296,
+    "checkedAt": "2026-12-01T11:14:26.037Z",
+    "baseCount": 11036,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11036,
+    "totalCount": 11040,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48141/",
-      "https://dm.takaratomy.co.jp/rule/qa/40867/"
+      "https://dm.takaratomy.co.jp/rule/qa/48288/",
+      "https://dm.takaratomy.co.jp/rule/qa/48288/",
+      "https://dm.takaratomy.co.jp/rule/qa/48288/",
+      "https://dm.takaratomy.co.jp/rule/qa/48288/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -402522,6 +402702,22 @@
         ],
         "next": [
           "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2295,
+        "checkedAt": "2026-12-01T10:41:28.150Z",
+        "baseCount": 11033,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11036,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48141/",
+          "https://dm.takaratomy.co.jp/rule/qa/40867/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

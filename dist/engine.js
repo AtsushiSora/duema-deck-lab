@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.819';
+export const ENGINE_VERSION='0.602.820';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1868,28 +1868,35 @@ function normalizeNativeChoice1369(s){
 }
 
 const stein1367='dm25ex4-SPR01';
-const mateIds1367=['dm25ex4-SPR06','dm25ex4-SPR07','dm25ex4-SPR08'];
+const duelistName1367=c=>c.g2296DuelistName||card(stein1367).name;
+const duelistRace1367=c=>c.g2296DuelistRace||'シュタイン';
 function duelists1367(s,p){return s.players[p].battle.filter(x=>!x.faceDown&&!x.sealed&&effectiveCard(x,s).g1367Duelist);}
 function duplicateDuelist1367(s,p,c){return c?.type==='duelist'&&s.players.some(own=>own.battle.some(x=>(x.cardOwner??s.players.indexOf(own))===p&&card(x).type==='duelist'&&card(x).name===c.name));}
 function duelistActions1367(s,p){
  if(s.phase!=='main'||p!==s.active)return [];
  return duelists1367(s,p).flatMap(host=>s.once?.['duelist1367:'+host.uid+'@'+(host.incarnation||0)]===s.turn?[]:
- s.players[p].extra.flatMap(x=>{const c=card(x);return c.g1367Duelmate&&costValue(c)<=s.players[p].mana.length&&canExecuteUnpaid(s,p,c)&&canCastSpell(s,p,c,'extra')&&(c.type==='spell'||canEnterCreature(s,p,c,{origin:'extra',execution:true}))?
+ s.players[p].extra.flatMap(x=>{const c=card(x);return c.g1367Duelmate&&String(c.race||'').includes(duelistRace1367(effectiveCard(host,s)))&&costValue(c)<=s.players[p].mana.length&&canExecuteUnpaid(s,p,c)&&canCastSpell(s,p,c,'extra')&&(c.type==='spell'||canEnterCreature(s,p,c,{origin:'extra',execution:true}))?
  [option('duelist1367',card(host).name+'で'+c.name+'を実行',{uid:x.uid,host:host.uid,cardId:x.cardId})]:[];}));
 }
 function duelistSpellFinish1367(s,f,t){
  if(!f.spell?.g1367Duelmate||f.virtual||spellIgnored(s,f.spell))return false;
- const hosts=s.players[f.caster].battle.filter(x=>card(x).type==='duelist'&&card(x).name===card(stein1367).name);
+ const hosts=s.players[f.caster].battle.filter(x=>card(x).type==='duelist'&&card(x).name===duelistName1367(f.spell));
  if(!hosts.length)return false;
  let host=hosts.find(x=>x.uid===t.g1367Host)||hosts[0];
- if(hosts.length>1&&!t.g1367Host){extra.choice(s,{...t,op:'g1367SpellHost'},'呪文を下に置くシュタインを選ぶ',hosts.map(x=>({label:card(x).name,value:x.uid,score:0})));return true;}
- s.extSpells.splice(s.extSpells.indexOf(f),1);clearBattleState(f.inst,'battle');(host.under??=[]).push(f.inst);
- log(s,f.caster,'duelmateUnder',card(f.inst).name+'をシュタインの下に置く',{cardId:f.inst.cardId});return true;
+ if(hosts.length>1&&!t.g1367Host){extra.choice(s,{...t,op:'g1367SpellHost'},'呪文を下に置く'+duelistName1367(f.spell)+'を選ぶ',hosts.map(x=>({label:card(x).name,value:x.uid,score:0})));return true;}
+ s.extSpells.splice(s.extSpells.indexOf(f),1);clearBattleState(f.inst,'battle');f.inst.entered=s.turn;(host.under??=[]).push(f.inst);
+ log(s,f.caster,'duelmateUnder',card(f.inst).name+'を'+card(host).name+'の下に置く',{cardId:f.inst.cardId});return true;
 }
 function steinLinkGroups1367(s,p){
- if(!duelists1367(s,p).length)return [];
- const own=s.players[p],candidates=own.battle.flatMap(x=>layers(x).filter(y=>!x.psychicLinks?.length&&!y.faceDown&&!y.psychicCell&&mateIds1367.includes(y.cardId)));
- return candidates.filter(x=>x.cardId===mateIds1367[0]).flatMap(a=>candidates.filter(x=>x.cardId===mateIds1367[1]).flatMap(b=>candidates.filter(x=>x.cardId===mateIds1367[2]).map(c=>[a.uid,b.uid,c.uid])));
+ const own=s.players[p],families=[...new Set(duelists1367(s,p).map(x=>duelistRace1367(effectiveCard(x,s))))],groups=[];
+ for(const family of families){
+  const candidates=own.battle.flatMap(x=>layers(x).filter(y=>!x.psychicLinks?.length&&!y.faceDown&&!y.psychicCell&&card(y).g1367Duelmate&&String(card(y).race||'').includes(family)));
+  for(let i=0;i<candidates.length;i++)for(let j=i+1;j<candidates.length;j++)for(let k=j+1;k<candidates.length;k++){
+   const parts=[candidates[i],candidates[j],candidates[k]];
+   if(new Set(parts.map(x=>card(x).name)).size===3)groups.push(parts.sort((a,b)=>Number(card(a).type!=='creature')-Number(card(b).type!=='creature')).map(x=>x.uid));
+  }
+ }
+ return groups;
 }
 function linkStein1367(s,p,uids){
  const own=s.players[p],parts=uids.map(uid=>own.battle.flatMap(layers).find(x=>x.uid===uid));if(parts.some(x=>!x))return;
@@ -1898,7 +1905,7 @@ function linkStein1367(s,p,uids){
  linkPsychic1355(s,p,host,...parts.slice(1));
  for(const key of ['g9AttackTurn','g9AttackCount'])if(host[key]===undefined)delete host[key];
  s.g1367Duelists=true;
- log(s,p,'duelistLink','最後の名 シャーロック・アルタモントにデュエリスト・リンク',{cardId:host.cardId});
+ log(s,p,'duelistLink',card(host).name+'にデュエリスト・リンク',{cardId:host.cardId});
 }
 function advanceSteinLinks1367(s){
  if(!s.g1367Duelists||s.extSpells?.some(f=>f.spell?.g1367Duelmate))return false;
@@ -2877,7 +2884,7 @@ function leaveOptions(s,row){
    }):[])],optionalTop:row.g846DestroyToTop===true,mandatoryTop:row.g846DestroyToTop==='mandatory',muku:(row.muku||[]).filter(x=>!batch.rows.some(r=>r.plan?.kind==='g34Stay'&&r.plan.key===x.key)),g33:row.g33?extra.shieldPhoto.up(s,row.player).filter(x=>!usedFlip.has(x.uid)&&!usedSavak.has(x.uid)&&!usedShields.has(shieldGroup(own.shields.find(r=>shieldCards(r).includes(x))))):[],hawk:row.hawk||row.destroyToDeck,ever:row.ever?own.shields.filter(x=>available(x)&&(!row.trueEscape||!shieldCards(x).some(y=>y.g37ShieldHeld))):[],jashin:row.jashin||row.g831Sunshine||row.g845LightDiscard||row.g846SpellDiscard||row.g897LeaveDiscard||row.g994SoloCreatureDiscard?own.hand.filter(x=>!usedHand.has(x.uid)&&leaveDiscardEligible(row,x)):[],savak,ura:row.ura?extra.uraBelow(own.battle.find(x=>x.uid===row.uid)):[],ningyo:row.to==='shields'&&!row.replacement&&s.active===row.player&&s.players[1-row.player].battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g1781OwnTurnShieldGrave)||row.to==='mana'&&!row.star&&!row.gneo&&!row.ex&&extra.manaRedirect(s,row.player),oni:row.oni?extra.oniCards(s,row.player,[...sacrifices]):[],ex:exChoices[0]||null,exChoices,allUnderGrave:row.g1773AllUnderGrave,gneo:row.gneo,stay577:row.stay577,star:row.star,escape:row.escape?own.shields.filter(available):[],fuutaMana:fuuta?own.mana.filter(x=>!usedMana.has(x.uid)&&canMoveZone(s,row.player,'mana')):[],arctic,mana:row.manaGuard?own.mana.filter(x=>!usedMana.has(x.uid)&&canMoveZone(s,row.player,'mana')):[],ultra:own.battle.filter(x=>(jinnai&&isCreature(s,x)&&!x.sealed&&!x.faceDown&&!extra.six.zeroSafe(s,x)&&!extra.six.destroySafe409(s,x)||saver571(s,row,x)&&(!card(x).g571Saver?.mandatory||extra.canLeave(s,row.player,x))||snowSavers&&snowSaver793(s,row,x)||x.uid!==row.uid&&row.to==='grave'&&row.destroy!==false&&effectiveCard(x,s).g40Saver&&targetRace.includes('グランセクト')
   ||effectiveCard(x,s).ultraArmored&&targetRace.includes('アーマード')
   ||effectiveCard(x,s).ultraMecha&&targetRace.includes('メカ')
-  ||effectiveCard(x,s).ultraGiant&&targetRace.includes('ジャイアント'))&&(effectiveCard(x,s).g571Saver?.to==='deck'?extra.canLeave(s,row.player,x,{to:'deck',destroy:false,replacement:true}):extra.canLeave(s,row.player,x))&&!sacrifices.has(x.uid)),ater:effectiveCard(host,s).g1367Super&&!row.replacement?own.battle.filter(x=>card(x).g1367Duelist&&!sacrifices.has(x.uid)&&extra.canLeave(s,row.player,x,{destroy:true,replacement:true})):row.aterGuard?own.battle.filter(x=>x.uid!==row.uid&&!sacrifices.has(x.uid)&&
+  ||effectiveCard(x,s).ultraGiant&&targetRace.includes('ジャイアント'))&&(effectiveCard(x,s).g571Saver?.to==='deck'?extra.canLeave(s,row.player,x,{to:'deck',destroy:false,replacement:true}):extra.canLeave(s,row.player,x))&&!sacrifices.has(x.uid)),ater:effectiveCard(host,s).g1367Super&&!row.replacement?own.battle.filter(x=>card(x).g1367Duelist&&card(x).name===duelistName1367(effectiveCard(host,s))&&!sacrifices.has(x.uid)&&extra.canLeave(s,row.player,x,{destroy:true,replacement:true})):row.aterGuard?own.battle.filter(x=>x.uid!==row.uid&&!sacrifices.has(x.uid)&&
    (row.aterGuard==='mecha'?['creature','seed','field','gear','artifact'].includes(card(x).type)&&!x.faceDown&&
     extra.six.matches(s,row.player,x,{race:'メカ'})&&paneskoSacrifice785(s,row.player,x)&&
     !(effectiveCard(x,s).caddy&&shevaProtection(s,row.player)):
@@ -7192,7 +7199,7 @@ function applyStepCore1363(s,action){
   else if(base.type==='extended'){const task={...base.task,g1369ChosenCount:a.n,...(base.task.op==='g34_Select'?{n:(base.task.selected?.length||0)+a.n,optional:false}:{})};s.decision=replaceExtendedChoice1369(s,{...base,task,choices:base.choices.filter(o=>o.value!==null)});}
   else s.decision={...base,player:d.chooser,g1369Resolver:base.player,optional:false,g1369Count:a.n};
  }
- if(a.kind==='duelist1367'){const host=s.players[p].battle.find(x=>x.uid===a.host);(s.once??={})['duelist1367:'+host.uid+'@'+(host.incarnation||0)]=s.turn;playCard(s,p,a.uid,true,null,0,null,'extra','デュエリスト：シュタイン');}
+ if(a.kind==='duelist1367'){const host=s.players[p].battle.find(x=>x.uid===a.host);(s.once??={})['duelist1367:'+host.uid+'@'+(host.incarnation||0)]=s.turn;playCard(s,p,a.uid,true,null,0,null,'extra','デュエリスト：'+duelistRace1367(effectiveCard(host,s)));}
  if(a.kind==='linkDuelmate1367'){s.decision=null;linkStein1367(s,p,a.uids);}
  if(a.kind==='attachAura1352'){
   const pending=s.aura1352,host=ownCardForRow(s,{player:p,uid:a.uid});
