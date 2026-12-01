@@ -148587,5 +148587,79 @@
         }
       ]
     }
+  },
+  "dm25ex4-028": {
+    "phase": 2368,
+    "faces": [
+      {
+        "name": "バロメアレディの黒像",
+        "typeText": "タマシード",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー\nシンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、相手のクリーチャーを１体選ぶ。その選んだクリーチャー以下のコストを持つクリーチャーを１体、自分の墓地から出してもよい。その後、相手は選んだクリーチャーに封印を１つ付ける。（カードを封印するには、自分の山札の上から１枚を裏向きのままそのカードの上に置く。コマンドが出た時、その持ち主はそのコマンドと同じ文明を持つ自身のカードから封印を１つ、墓地に置く。封印されているクリーチャーは無視される）",
+        "race": "デーモン・コマンド/レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "power": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Baromea2368"
+        }
+      ],
+      "trigger": true,
+      "shinkalize": true
+    }
+  },
+  "dmr22-045": {
+    "phase": 2368,
+    "faces": [
+      {
+        "name": "パペット・ナイト",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nS・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nこのターン、自分のクリーチャーすべてに「スレイヤー」を与える。（「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nバトルゾーンにある自分のクリーチャー１体につき、相手のクリーチャーを１体選んでもよい。それらのクリーチャー同士をバトルさせる。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "spell",
+      "power": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "spell": true,
+          "grant": {
+            "slayer": true
+          }
+        },
+        {
+          "op": "Puppet2368",
+          "spell": true
+        }
+      ],
+      "trigger": true
+    }
   }
 }

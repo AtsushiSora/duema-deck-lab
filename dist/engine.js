@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.892';
+export const ENGINE_VERSION='0.602.893';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1462,10 +1462,11 @@ function chooseFinalForbiddenSeal(s,p,uid){
  field.forbiddenUnsealTurn=s.turn;
  moveSeal(s,p,uid,'grave',null,null,true);
 }
-function moveSeal(s,p,uid,to='grave',shield=null,drawWatchers=null,forbidden=false,destinationOwner=p){
+function moveSeal(s,p,uid,to='grave',shield=null,drawWatchers=null,forbidden=false,destinationOwner){
  if((to==='shields'||shield)&&!canAddShield(s,p))return null;
  const own=s.players[p],seal=(own.seals||[]).find(x=>x.uid===uid);
  if(!mayMoveSeal(s,p,seal,to,forbidden))return null;
+ destinationOwner??=seal.cardOwner??p;
  const leftWatchers1857=extra.six.sealLeftWatchers1857(s,p);
  const x=remove(own.seals,uid),corner=x.forbiddenCorner;
  delete x.forbiddenCorner;
@@ -1475,7 +1476,7 @@ function moveSeal(s,p,uid,to='grave',shield=null,drawWatchers=null,forbidden=fal
  if(toGrave)rememberBattleGrave(s,p,[x]);
  const tapped2033=x.g2033Tapped;delete x.g2033Tapped;clearBattleState(x,to);if(tapped2033&&to==='mana')x.tapped=true;
  if(shield)addShieldCard(s,p,shield,x);
- else if(to==='deckTop')own.deck.unshift(x);
+ else if(to==='deckTop')s.players[destinationOwner].deck.unshift(x);
  else addZone(s,destinationOwner,to,x);
  if(!intoShield)refreshSeals(s);
  if(toGrave&&own.grave.includes(x))extra.six.sealGrave1140(s,p,x,drawWatchers);
@@ -1581,9 +1582,9 @@ function seal(s,p,uids,n=1,{replacement=false,g2351Entering=false}={}){
   const x=own.battle.find(x=>x.uid===uid&&!x.sealed);
   if(!x||!g2351Entering&&isCreature(s,x)&&extra.six.protected2351(s,p)||!canPlaceAbove2275(s,x)||x.startFlipped&&effectiveCard(x,s).forbiddenNoSeal)continue;
   for(let i=0;i<n;i++){
-   const top=takeDeckTop(s,p);
+   const deckOwner=x.cardOwner??p,top=takeDeckTop(s,deckOwner);
    if(top){
-    if(!replacement&&deckShuffleSources1365(s).length){commitDeckMove1365(s,p,deckDestination1365(s,p,'seals'),[top]);continue;}
+    if(!replacement&&deckShuffleSources1365(s).length){commitDeckMove1365(s,deckOwner,deckDestination1365(s,deckOwner,'seals'),[top]);continue;}
     const affected=layers(x);
     rememberBattleInformation(s,p,x,affected);
     // A sealed creature is treated as absent (116.2a), ending the paired duration.
@@ -1591,12 +1592,13 @@ function seal(s,p,uids,n=1,{replacement=false,g2351Entering=false}={}){
      !l.refs.some(ref=>affected.some(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation)));
     if(x.powerModifiers?.some(modifier=>modifier.g694ClearOnSeal))
      x.powerModifiers=x.powerModifiers.filter(modifier=>!modifier.g694ClearOnSeal);
+    top.cardOwner??=deckOwner;
     clearBattleState(top,'seals');
     top.faceDown=true;top.sealOf=x.uid;delete x.g40Reckless;
     (own.seals??=[]).push(top);if(card(x.cardId)?.type!=='artifact')x.sealed=true;
     log(s,p,'seal',card(x.cardId).name+'に封印を付ける',{cardId:x.cardId});
    }
-   deckCheck(s,p);
+   deckCheck(s,deckOwner);
    if(s.winner!==null||s.lossEvent)break;
   }
  }

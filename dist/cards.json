@@ -374102,19 +374102,81 @@
       ],
       "supportBatch": "phase-2367",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-028",
+      "name": "バロメアレディの黒像",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 7,
+      "power": 0,
+      "race": "デーモン・コマンド/レクスターズ",
+      "text": "S・トリガー S・トリガー\nシンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、相手のクリーチャーを１体選ぶ。その選んだクリーチャー以下のコストを持つクリーチャーを１体、自分の墓地から出してもよい。その後、相手は選んだクリーチャーに封印を１つ付ける。（カードを封印するには、自分の山札の上から１枚を裏向きのままそのカードの上に置く。コマンドが出た時、その持ち主はそのコマンドと同じ文明を持つ自身のカードから封印を１つ、墓地に置く。封印されているクリーチャーは無視される）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-028",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Baromea2368"
+        }
+      ],
+      "trigger": true,
+      "shinkalize": true,
+      "supportBatch": "phase-2368",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr22-045",
+      "name": "パペット・ナイト",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nS・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nこのターン、自分のクリーチャーすべてに「スレイヤー」を与える。（「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nバトルゾーンにある自分のクリーチャー１体につき、相手のクリーチャーを１体選んでもよい。それらのクリーチャー同士をバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-045",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "spell": true,
+          "grant": {
+            "slayer": true
+          }
+        },
+        {
+          "op": "Puppet2368",
+          "spell": true
+        }
+      ],
+      "trigger": true,
+      "supportBatch": "phase-2368",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2367,
-    "checkedAt": "2026-12-01T22:51:38.348Z",
-    "baseCount": 11225,
+    "phase": 2368,
+    "checkedAt": "2026-12-01T23:01:13.379Z",
+    "baseCount": 11227,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11227,
+    "totalCount": 11229,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/32343/",
-      "https://dm.takaratomy.co.jp/rule/qa/32444/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -412487,6 +412549,22 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2367,
+        "checkedAt": "2026-12-01T22:51:38.348Z",
+        "baseCount": 11225,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11227,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/32343/",
+          "https://dm.takaratomy.co.jp/rule/qa/32444/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
