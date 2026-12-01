@@ -364238,21 +364238,131 @@
       "g2284GraveHandStay": true,
       "supportBatch": "phase-2284",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr09-044",
+      "name": "イズモ",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ゴッド・ノヴァ/オラクル",
+      "text": "中央G・リンク（このクリーチャーまたは自分の他のゴッドをバトルゾーンに出す時、自分の好きな数のゴッドからカードを１枚ずつリンクを外してもよい。その後、このクリーチャーを、「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-044",
+      "limit": 4,
+      "g31God": "central",
+      "supportBatch": "phase-2285",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex17-073",
+      "name": "神人類 イズモ",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ゴッド・ノヴァ/オラクル",
+      "text": "自分のゴッドすべての召喚コストを１少なくする。ただし、コストは０以下にはならない。\n中央G・リンク（自分のゴッドが出る時、自分の好きな数のゴッドからカードを１枚ずつリンクを外してもよい。その後、このクリーチャーを、「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。離れる時は、その中の１枚を選ぶ）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-073",
+      "limit": 4,
+      "g31God": "central",
+      "g290SummonAura": {
+        "race": "ゴッド",
+        "amount": 1
+      },
+      "supportBatch": "phase-2285",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy12-079",
+      "name": "逆襲の神類 イズモ R",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ゴッド・ノヴァ OMG",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーが攻撃する時、コスト５以下のゴッド・ノヴァ OMGを１体、自分の手札からバトルゾーンに出してもよい。\n中央G・リンク（このクリーチャーまたは自分の他のゴッドをバトルゾーンに出す時、自分の好きな数のゴッドからカードを１枚ずつリンクを外してもよい。その後、このクリーチャーを、「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy12-079",
+      "limit": 4,
+      "g31God": "central",
+      "g1878GodAttack": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "ゴッド・ノヴァ OMG",
+              "ゴッド・ノヴァOMG"
+            ],
+            "max": 5
+          }
+        }
+      ],
+      "supportBatch": "phase-2285",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex2-049",
+      "name": "邪眼神オール",
+      "civ": "水/闇/火",
+      "civilizations": [
+        "水",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "ゴッド・ガルド/エンジェル・コマンド/デーモン・コマンド",
+      "text": "パワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをもう１つブレイクする）\nこのクリーチャーが出た時、カードを３枚引き、自分の手札を２枚捨てる。\n中央G・リンク（これまたは自分の他のゴッドが出る時、自分の各ゴッドからリンクしているカードを１枚まで外す。その後、これを「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい。リンクしたゴッドは、パワーや能力など各ゴッドの特性を持つ１体のクリーチャーとなる。離れる場合、その中の選んだ１枚が離れる）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-049",
+      "limit": 4,
+      "g31God": "central",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 3
+        },
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 2
+        }
+      ],
+      "poweredBreaker": true,
+      "supportBatch": "phase-2285",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2284,
-    "checkedAt": "2026-12-01T07:55:38.115Z",
-    "baseCount": 11006,
-    "newEffectCards": 2,
+    "phase": 2285,
+    "checkedAt": "2026-12-01T08:18:06.584Z",
+    "baseCount": 11008,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11008,
+    "totalCount": 11012,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36857/"
+      "https://dm.takaratomy.co.jp/rule/qa/43751/",
+      "https://dm.takaratomy.co.jp/rule/qa/49095/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -401299,6 +401409,21 @@
         "totalCount": 11006,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2284,
+        "checkedAt": "2026-12-01T07:55:38.115Z",
+        "baseCount": 11006,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11008,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36857/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

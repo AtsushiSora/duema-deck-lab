@@ -247,7 +247,7 @@ export function createExtendedRules(api){
  const phoenix=createPhoenixRules({...api,creatures,put,task,choice,opt,skip,targetOptions,targetable,stratoReplacements:seed.stratoReplacements,evolutionBase:(s,p,x)=>{
   if(effective(x,s).evolvedEntryOnly)six.evolutionBase397(s,p,x);
   bande.evolutionBase(s,p,x);
- },inherit:(s,b,x)=>{thisInherit(s,b,x);viride.inherit(s,b,x);hachi.inherit(s,b,x);travel.inherit(s,b,x);lionel.inherit(s,b,x);samurai.inherit(s,b,x);zard.inherit(s,b,x);armored.inherit(s,b,x);magic.inherit(s,b,x);}});
+ },inherit:(s,b,x,split=false)=>{thisInherit(s,b,x,split);viride.inherit(s,b,x);hachi.inherit(s,b,x);travel.inherit(s,b,x);lionel.inherit(s,b,x);samurai.inherit(s,b,x);zard.inherit(s,b,x);armored.inherit(s,b,x);magic.inherit(s,b,x);}});
  function thisInherit(s,b,x,split=false){
   if(b.g1357Copies?.length&&b!==x){
    const copies=new Map([...(x.g1357Copies||[]),...b.g1357Copies].map(copy=>[copy.order,copy]));

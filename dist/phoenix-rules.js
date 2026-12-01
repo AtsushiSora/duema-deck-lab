@@ -1,3 +1,4 @@
+import {createCentralGodLinks2285,godEdges2285,godComponents2285} from './central-god-links.js';
 import {forceAttackTargets} from './forced-attack-targets.js?v=0.722.33-tabletop-20261130';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
 // Physical multi-base evolution and Phoenix effects. All choices survive JSON round-trips.
@@ -6,6 +7,8 @@ export function createPhoenixRules(api){
  const heavyId='dmc40-002',metalId='dmc40-006',deathId='dmc40-008';
  const godParts=x=>[x,...(x.godLinks||[])];
  const hasGod=(x,id)=>godParts(x).some(y=>card(y).id===id);
+ const central=createCentralGodLinks2285({...api,linked:linked2285,legacyLinkOptions:(s,p,c)=>linkOptions(s,p,c,true)});
+ function linked2285(s,p,base){if(api.selfStopped(s,p)||api.ignored(s,base))return;if(completeHdm(base))on(s,p,godParts(base).find(y=>card(y.cardId).id===deathId),'DeathLink');for(const part of godParts(base)){const defs=(card(part.cardId).g1859LinkTasks||card(part.cardId).g1874GodLink)?.filter(d=>!d.g1965QuadLink||godParts(base).length===4);if(defs?.length)api.enqueue(s,p,{uid:base.uid,source:part.cardId,effect:'extended',task:task('g34_Sequence',p,part.cardId,{uid:base.uid,incarnation:base.incarnation||0,defs})});}}
  const completeHdm=x=>[heavyId,deathId,metalId].every(id=>hasGod(x,id));
  const phoenix=c=>String(c.race).includes('フェニックス');
  const live=(s,t)=>s.players[t.p].battle.find(x=>api.layers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)));
@@ -96,7 +99,7 @@ export function createPhoenixRules(api){
   return own.mana.length>=5&&['闇','火'].every(color=>field.some(y=>colors(effective(y,s)).includes(color)))&&
    api.canEnter(s,p,c,options)&&bases(s,p,c,options).length>0;
  }
- function run(s,t){if(!t.op.startsWith('g31_'))return false;const own=s.players[t.p],opp=s.players[1-t.p];switch(t.op){
+ function run(s,t){if(central.run(s,t))return true;if(!t.op.startsWith('g31_'))return false;const own=s.players[t.p],opp=s.players[1-t.p];switch(t.op){
  case'g31_GodGate2241':{
   const viewed=api.deckLocked(s,t.p)?[]:policyLook(s,t.p,5,own.deck,api),refs=viewed.map(x=>({uid:x.uid,serial:x.zoneSerial||0}));
   const options=refs.flatMap(r=>{const x=own.deck.find(x=>x.uid===r.uid),c=x&&api.zoneCard(s,t.p,x,'deck');
@@ -251,7 +254,7 @@ export function createPhoenixRules(api){
  default:throw Error('未実装のフェニックス効果：'+t.op);
  }return true;}
  function apolloMinus(s,t){for(const x of creatures(s,1-t.p))(x.powerModifiers??=[]).push({amount:-4000*t.count,expires:'end',who:s.active});}
- function chosen(s,t,v){if(!t.op.startsWith('g31_'))return false;const own=s.players[t.p];switch(t.op){
+ function chosen(s,t,v){if(central.chosen(s,t,v))return true;if(!t.op.startsWith('g31_'))return false;const own=s.players[t.p];switch(t.op){
  case'g31_ArkingLife':{
   const x=live(s,t),under=x&&!x.sealed&&api.layers(x).slice(1).find(y=>y.uid===v);
   if(under){
@@ -410,7 +413,8 @@ export function createPhoenixRules(api){
   for(const a of left)for(const b of right)if(a!==b&&valid([a,b]))out.push(opt(card(a).name+'と'+card(b).name+'の間にリンク',{roots:[a.uid,b.uid],order:[...orderedChain2229(a).map(y=>y.uid),null,...orderedChain2229(b).map(y=>y.uid)]},60,a.cardId));
   return out;
  }
- function linkOptions(s,p,c){
+ function linkOptions(s,p,c,legacy=false){
+  if(!legacy){const normal=linkOptions(s,p,c,true),extra=central.options(s,p,c);return [...normal,...extra.filter(o=>!normal.some(n=>JSON.stringify(n.value)===JSON.stringify(o.value)))];}
   if(c.g2229GodChain)return chainOptions2229(s,p,c);
   if(c.g1859GodGrid)return gridOptions1859(s,p,c);
   const offer=x=>opt(card(x).name+'とリンク',x.uid,40,x.cardId);
@@ -464,8 +468,9 @@ export function createPhoenixRules(api){
   return true;
  },
  beginPayment(s,p,args){const x=s.players[p][args[5]].find(x=>x.uid===args[0]),c=x&&faces(card(x))[args[3]];if(args[1]||args[4]!==null||c?.type!=='creature'||!colors(c).some(x=>['闇','火'].includes(x))||!(s.g31Discounts||[]).some(x=>x.p===p&&x.turn===s.turn)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;put(s,task('g31_Reduce',p,c.id,{args}));return true;},
- beginLink(s,p,x,base,options){if(!card(x).g31God||options.g31Linked||!linkOptions(s,p,card(x)).length)return false;(s.players[p].g31Holding??=[]).push(x);put(s,task('g31_Link',p,x.cardId,{uid:x.uid,base,options}));return true;},
+ beginLink(s,p,x,base,options){if(central.begin(s,p,x,base,options))return true;if(!card(x).g31God||options.g31Linked||!linkOptions(s,p,card(x)).length)return false;(s.players[p].g31Holding??=[]).push(x);put(s,task('g31_Link',p,x.cardId,{uid:x.uid,base,options}));return true;},
  link(s,p,x,options){
+  if(options.g2285Plan)return central.apply(s,p,x,options.g2285Plan);
   if(!options.g31Partner)return x;
   const own=s.players[p],chain=options.g31Partner?.roots?options.g31Partner:null,ids=chain?chain.roots:[options.g31Partner].flat();
   const [base,...others]=ids.map(uid=>own.battle.find(y=>y.uid===uid));

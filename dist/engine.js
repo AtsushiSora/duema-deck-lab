@@ -1,3 +1,4 @@
+import {godEdges2285,godComponents2285} from './central-god-links.js';
 import {cleanDeckArt} from './card-printings.js';
 import {strikeBackVariants2097,strikeBackPayment2097} from './strikeback2097-rules.js?v=0.722.33-tabletop-20261130';
 import {trackManaOrigins1653,noteZone1653,manaState2144,removedZone1653,manaOrigins1653,graveState2088,observeGraveExits2089} from './mana-origin1653.js?v=0.722.33-tabletop-20261130';
@@ -19,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.808';
+export const ENGINE_VERSION='0.602.809';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -62,7 +63,7 @@ function printedCard1363(id){
   for(const c of defs)for(const [k,v] of Object.entries(c))if(v===true)base[k]=true;
   const completeHdm=['heavy','death','metal'].every(role=>defs.some(c=>c.g1334God===role));
   const breaker=completeHdm?'∞':Math.max(...defs.map(c=>c.g1922LinkedBreaker||c.g1081LinkedQuadBreaker?c.g1922LinkedBreaker||4:c.g1334God==='metal'?3:c.g1079LinkedDoubleBreaker?2:Number(c.breaker)||(c.breaker===0?0:1)));
-  return {...base,...Object.assign({},...defs.map(c=>c.g1964LinkedGrants||{})),...(defs.some(c=>c.g1965GodColorProtection)?{g1965GodColorProtection:[...new Set(defs.flatMap(c=>c.g1965GodColorProtection||[]))]}:{}),name:defs.map(c=>c.name).join('＋'),cost:defs.reduce((n,c)=>n+costValue(c),0),
+  return {...base,...(defs.some(c=>c.g31God==='central'&&c.g290SummonAura)?{g290SummonAura:undefined,g349SummonAuras:defs.flatMap(c=>[...(c.g290SummonAura?[c.g290SummonAura]:[]),...(c.g349SummonAuras||[])])}:{}),...Object.assign({},...defs.map(c=>c.g1964LinkedGrants||{})),...(defs.some(c=>c.g1965GodColorProtection)?{g1965GodColorProtection:[...new Set(defs.flatMap(c=>c.g1965GodColorProtection||[]))]}:{}),name:defs.map(c=>c.name).join('＋'),cost:defs.reduce((n,c)=>n+costValue(c),0),
    power:defs.reduce((n,c)=>n+numeric(c.power),0),...(defs.some(c=>c.g2208GodAura)?{g205Aura:defs.flatMap(c=>c.g205Aura?Array.isArray(c.g205Aura)?c.g205Aura:[c.g205Aura]:[])}:{}),civilizations:union('civilizations'),civ:union('civilizations').join('/'),
    race:union('race').join('/'),g31GodHeavy:defs.some(c=>c.g1334God==='heavy'||c.id==='dmex17-033'),
    breaker:breaker===1?undefined:breaker,...(defs.some(c=>c.g1922LinkedPlayerAttack)?{noPlayerAttack:defs.some(c=>c.noPlayerAttack&&!c.g1922LinkedPlayerAttack)}:{}),...(completeHdm||defs.some(c=>c.g1866LinkedUntargetable)?{untargetable:true}:{}),...((base.g1079LinkedAttackBonus||defs.some(c=>c.g1921LinkedAttackBonus||c.g2229AttackBonus))?{attackBonus:(base.attackBonus||0)+(base.g1079LinkedAttackBonus?4000:0)+defs.reduce((n,c)=>n+(c.g1921LinkedAttackBonus||0),0)+defs.filter(c=>c.g2229AttackBonus).length*2000*(defs.length-1)}:{}),...(defs.some(c=>c.g2229ExtraBreak)?{extraBreak:(base.extraBreak||0)+defs.length-1}:{})};
@@ -125,13 +126,25 @@ function gridComponents1966(parts){
  }
  return groups;
 }
-function splitCopiedGod1357(s,p,x){
+function splitCopiedGod1357(s,p,x,namedOnly=false){
+ if(namedOnly&&x.g2285GodEdges){
+  const pieces=[x,...x.godLinks],graph=godEdges2285(x,card),own=s.players[p],attack=s.attack?.attacker===x.uid;
+  const ignored=pieces.filter(part=>{const probe={...part,godLinks:undefined},state={...s,players:s.players.map((q,who)=>who===p?{...q,battle:[...q.battle.filter(y=>y!==x),probe]}:q)};return rawAtariNamed1964(state,probe);}).map(y=>y.uid);
+  const valid=graph.filter(e=>!e.some(uid=>ignored.includes(uid))),groups=godComponents2285(pieces,valid);if(groups.length===1)return;
+  const state=Object.fromEntries(psychicLinkCombatKeys.filter(k=>k!=='entered'&&x[k]!==undefined).map(k=>[k,structuredClone(x[k])]));
+  remove(own.battle,x.uid);for(const part of pieces){delete part.godLinks;delete part.g2285GodEdges;}
+  const roots=[];for(const group of groups){const root=group[0];if(root!==x){Object.assign(root,structuredClone(state));extra.inherit(s,x,root,true);}if(group.length>1){root.godLinks=group.slice(1);root.g2285GodEdges=valid.filter(e=>e.every(uid=>group.some(y=>y.uid===uid)));}roots.push(root);}
+  own.battle.push(...roots);if(s.attack)for(const key of ['attacker','target','blockUid'])if(s.attack[key]===x.uid)s.attack[key]=roots[0].uid;
+  if(attack)extra.put(s,extra.task('g31_CentralAttack2285',p,x.cardId,{refs:pieces.map(y=>y.uid),provisional:s.attack.attacker}));
+  return;
+ }
+ const central2285=!!x.g2285GodEdges;delete x.g2285GodEdges;
  // One copy effect covers the linked creature. Both parts inherit it when
  // the resulting characteristics make their link invalid (QA 40889).
  const parts=x.godLinks;
  delete x.godLinks;
  for(const part of parts){
-  for(const key of psychicLinkCombatKeys)
+  for(const key of psychicLinkCombatKeys.filter(k=>!central2285||k!=='entered'))
    if(x[key]===undefined)delete part[key];else part[key]=structuredClone(x[key]);
   extra.inherit(s,x,part,true);
  }
@@ -2176,7 +2189,7 @@ function clearBattleState(x,to='grave'){
  delete x.g1175DSwitched;
  if(to!=='grave'){battleGraveSources1122.delete(x);battleGraveWatchers1126.delete(x);}
  if(to!=='battle'&&card(x.cardId)?.psychic){delete x.g1085Awakened;delete x.g1085AwakenedTurn;delete x.g1085TappedTurn;delete x.g1096CountedEntryTurn;}
- delete x.g1974Entry;delete x.g1968Fortified;delete x.g1875ChosenRace;delete x.g1236GraveArrival;delete x.originalEntryTurn;for(const k of['g393JWDBack','g393JCopies','g393JZero'])delete x[k];for(const k of['g170StartFreeze','g167CraftAlt','g159Sasage','g159ZagaanUsed','g159YobiTurn','g159SYes','g159SpellShield','finishFaceUp'])delete x[k];for(const k of ['g47ElementRefs','g50KingFace','g50KingDefinition','g50KingdomCount','g50Jo','g50Rx','g50OrderGrant','g50PolecoBroke','g45LemmingBreaker'])delete x[k];if(to==='grave'&&card(x.cardId)?.g39Verde)x.g39GraveColors=true;else delete x.g39GraveColors;delete x.g464UsedTurn;delete x.g464BackUsedTurn;delete x.g89Race;delete x.g85RomanoCast;delete x.finishTo;delete x.normalFinish;delete x.crystalFinish;for(const k of['g35Ignored','g35NoAttack','g35ShieldForce','g35Maximum','g35DrawOnBottom'])delete x[k];delete x.g34ChosenName;delete x.g34Delayed;delete x.g34Grants;delete x.g34NoUntap;delete x.g40Reckless;if(x.g11Sideways&&to==='hand')x.g11FromSideways=true;delete x.g11Sideways;delete x.g11Triple;delete x.g26Stay;delete x.g13Rush;delete x.summonedTurn;x.zoneSerial=(x.zoneSerial||0)+1;delete x.sealOf;delete x.sealed;delete x.g14IgnoreScopes;delete x.g14G;delete x.g14Joe;delete x.crossedTo;delete x.g15Blocker;delete x.g18Blocker;delete x.g2Blocker;delete x.g7Para;delete x.g9IgnoreScopes;delete x.g9LockScopes;delete x.g9Speed;delete x.g9Untap;delete x.g9AttackTurn;delete x.g9AttackCount;delete x.g19Blocker;delete x.g19Protected;delete x.g19ShieldST;delete x.under;delete x.godLinks;delete x.g31EndDeath;delete x.g32NoUntap;delete x.g32MomoAttack;delete x.shieldStack;delete x.shieldGroup;delete x.shieldCardOnly;delete x.faceDown;delete x.g22ManaAllowed;delete x.g29Origin;delete x.g5Origin;delete x.g20Origin;delete x.aceIgnored;delete x.gospelSpeed;delete x.skipUntap;delete x.exLifeShieldUid;delete x.exLifeShieldUids;delete x.g29Origin;delete x.hyperActive;delete x.tapLocks;delete x.buffSources;delete x.unblockSpellCost;delete x.powerModifiers;delete x.triggerPlus;delete x.superTrigger;delete x.hyperResolved;delete x.faceUp;delete x.uraNinja;delete x.justDiverActive;delete x.g4WorldUsed;delete x.g30SuperFace;x.tapped=to==='mana'&&manaCivilizations(card(x)).length>1;x.buff=0;x.unblocked=false;x.entered=0;}
+ delete x.g1974Entry;delete x.g1968Fortified;delete x.g1875ChosenRace;delete x.g1236GraveArrival;delete x.originalEntryTurn;for(const k of['g393JWDBack','g393JCopies','g393JZero'])delete x[k];for(const k of['g170StartFreeze','g167CraftAlt','g159Sasage','g159ZagaanUsed','g159YobiTurn','g159SYes','g159SpellShield','finishFaceUp'])delete x[k];for(const k of ['g47ElementRefs','g50KingFace','g50KingDefinition','g50KingdomCount','g50Jo','g50Rx','g50OrderGrant','g50PolecoBroke','g45LemmingBreaker'])delete x[k];if(to==='grave'&&card(x.cardId)?.g39Verde)x.g39GraveColors=true;else delete x.g39GraveColors;delete x.g464UsedTurn;delete x.g464BackUsedTurn;delete x.g89Race;delete x.g85RomanoCast;delete x.finishTo;delete x.normalFinish;delete x.crystalFinish;for(const k of['g35Ignored','g35NoAttack','g35ShieldForce','g35Maximum','g35DrawOnBottom'])delete x[k];delete x.g34ChosenName;delete x.g34Delayed;delete x.g34Grants;delete x.g34NoUntap;delete x.g40Reckless;if(x.g11Sideways&&to==='hand')x.g11FromSideways=true;delete x.g11Sideways;delete x.g11Triple;delete x.g26Stay;delete x.g13Rush;delete x.summonedTurn;x.zoneSerial=(x.zoneSerial||0)+1;delete x.sealOf;delete x.sealed;delete x.g14IgnoreScopes;delete x.g14G;delete x.g14Joe;delete x.crossedTo;delete x.g15Blocker;delete x.g18Blocker;delete x.g2Blocker;delete x.g7Para;delete x.g9IgnoreScopes;delete x.g9LockScopes;delete x.g9Speed;delete x.g9Untap;delete x.g9AttackTurn;delete x.g9AttackCount;delete x.g19Blocker;delete x.g19Protected;delete x.g19ShieldST;delete x.under;delete x.godLinks;delete x.g2285GodEdges;delete x.g31EndDeath;delete x.g32NoUntap;delete x.g32MomoAttack;delete x.shieldStack;delete x.shieldGroup;delete x.shieldCardOnly;delete x.faceDown;delete x.g22ManaAllowed;delete x.g29Origin;delete x.g5Origin;delete x.g20Origin;delete x.aceIgnored;delete x.gospelSpeed;delete x.skipUntap;delete x.exLifeShieldUid;delete x.exLifeShieldUids;delete x.g29Origin;delete x.hyperActive;delete x.tapLocks;delete x.buffSources;delete x.unblockSpellCost;delete x.powerModifiers;delete x.triggerPlus;delete x.superTrigger;delete x.hyperResolved;delete x.faceUp;delete x.uraNinja;delete x.justDiverActive;delete x.g4WorldUsed;delete x.g30SuperFace;x.tapped=to==='mana'&&manaCivilizations(card(x)).length>1;x.buff=0;x.unblocked=false;x.entered=0;}
 function finishShieldGuards(s){
  const b=s.shieldBreak,p=b.player,protectedShields=new Set(b.protections.map(x=>x.shield));
  const remaining=b.uids.filter(uid=>!protectedShields.has(uid));
@@ -3456,30 +3469,34 @@ function advanceLeaving(s){if(s.lossEvent)return;
   else if(plan.kind==='gneo'){const below=(top.under||[]).flatMap(layers),underRow=plan.toGrave?{...row,to:'grave',destroy:false,death:null,tapped:false}:row;if(underRow.to==='grave')rememberEvolutionGraveSources(s,row.player,top,below,batch);delete top.under;for(const x of below){clearBattleState(x,underRow.to);if(underRow.tapped&&underRow.to==='mana')x.tapped=true;}if(underRow.to==='deckTop')placeOnTop(underRow,below);else addDepartingCards(s,underRow,underRow.to,below);log(s,row.player,'gNeoReplace',`${card(top).name}の下の${below.length}枚がかわりに${underRow.to==='hand'?'手札':underRow.to==='mana'?'マナ':'墓地'}へ移動し、本体は残る`,{cardId:top.cardId});}
   else if(row.godPart&&top.godLinks?.length){
    const parts=[top,...top.godLinks],out=parts.find(x=>x.uid===row.godPart),outgoing=row.godParts1805?parts.filter(x=>row.godParts1805.includes(x.uid)):[out];
-   const remaining=parts.filter(x=>!outgoing.includes(x)),next=remaining[0];
+   const remaining=parts.filter(x=>!outgoing.includes(x)),next=remaining[0],centralGraph2285=top.g2285GodEdges&&godEdges2285(top,card),centralAttacker2285=!!centralGraph2285&&s.attack?.attacker===top.uid;
    if(row.to==='grave'&&!row.death)
     rememberEvolutionGraveSources(s,row.player,top,out===top?(out.under||[]).flatMap(layers):layers(out),batch);
    delete top.godLinks;
    remove(own.battle,top.uid);
    const chainOrder=top.g2229GodOrder;for(const part of parts)delete part.g2229GodOrder;
-   const gridGroups=chainOrder?chainComponents2229(remaining,chainOrder):remaining.some(x=>card(x.cardId).g1966OriginGod)?gridComponents1966(remaining):null;
+   const gridGroups=centralGraph2285?godComponents2285(remaining,centralGraph2285):chainOrder?chainComponents2229(remaining,chainOrder):remaining.some(x=>card(x.cardId).g1966OriginGod)?gridComponents1966(remaining):null;
    const split=gridGroups?gridGroups.length>1:extra.phoenix.splitDeath(s,row.player,out,remaining);
-   if(gridGroups){for(const group of gridGroups){if(group.length>1)group[0].godLinks=group.slice(1);if(chainOrder&&group.length>1)group[0].g2229GodOrder=chainOrder.filter(uid=>group.some(x=>x.uid===uid));}}
+   if(centralGraph2285)for(const part of parts)delete part.g2285GodEdges;
+   if(gridGroups){for(const group of gridGroups){if(group.length>1){group[0].godLinks=group.slice(1);if(centralGraph2285)group[0].g2285GodEdges=centralGraph2285.filter(e=>e.every(uid=>group.some(x=>x.uid===uid)));}if(chainOrder&&group.length>1)group[0].g2229GodOrder=chainOrder.filter(uid=>group.some(x=>x.uid===uid));}}
    else if(remaining.length>1&&!split)next.godLinks=remaining.slice(1);
-   if(gridGroups?.length>1&&s.attack&&parts.some(x=>s.attack.attacker===x.uid))s.attack=null;
+   if(!centralGraph2285&&gridGroups?.length>1&&s.attack&&parts.some(x=>s.attack.attacker===x.uid))s.attack=null;
    if(next!==top)for(const aura of attachedAuras1352(s,row.player,top))aura.auraTo1352={uid:next.uid,incarnation:next.incarnation||0};
-   const shared=['tapped','entered','buff','unblocked','powerModifiers','tapLocks','gospelSpeed'];
+   const shared=['tapped',...(!centralGraph2285?['entered']:[]),'buff','unblocked','powerModifiers','tapLocks','gospelSpeed'];
    if(next!==top){
     for(const key of shared)if(top[key]!==undefined)next[key]=structuredClone(top[key]);
-    extra.inherit(s,top,next);
+    if(centralGraph2285)delete next.g34Grants;
+    extra.inherit(s,top,next,!!centralGraph2285);
     if(remaining.length===1)followGodPowerSource2234(s,row.player,top,next);
    }
    own.battle.push(next);
    if(split)for(const other of gridGroups?gridGroups.slice(1).map(g=>g[0]):[remaining[1]]){
     for(const key of shared)if(next[key]!==undefined)other[key]=structuredClone(next[key]);
+    if(centralGraph2285){delete other.g34Grants;extra.inherit(s,top,other,true);}
     own.battle.push(other);
    }
    if(s.attack)for(const key of ['attacker','target','blockUid'])if(s.attack[key]===top.uid)s.attack[key]=next.uid;
+   if(centralAttacker2285&&gridGroups?.length>1)extra.put(s,extra.task('g31_CentralAttack2285',row.player,out.cardId,{refs:remaining.map(x=>x.uid),provisional:s.attack.attacker}));
    const to=row.to==='grave'&&row.death?row.death:row.to,all=outgoing.flatMap(layers);
    if(to==='grave')rememberBattleGrave(s,row.player,all,batch);
    for(const y of outgoing)extra.leaving(s,row.player,y,false,batch.snapshot,to,row.destroy!==false&&to==='grave');
@@ -9131,7 +9148,7 @@ function powerCleanup(s){
   if(orphanSeals.length){for(const r of orphanSeals)moveSeal(s,r.p,r.uid,'grave',null,null,true);continue;}
   if(advanceSteinLinks1367(s)){if(s.decision)return;continue;}
   for(const p of [s.active,1-s.active])for(const x of [...s.players[p].battle])
-   if(x.godLinks?.length&&!x.sealed&&rawAtariNamed1964(s,x)){splitCopiedGod1357(s,p,x);log(s,p,'godUnlink','名前による能力無視でG・リンクを解除',{cardId:x.cardId});}
+   if(x.godLinks?.length&&!x.sealed&&rawAtariNamed1964(s,x)){splitCopiedGod1357(s,p,x,true);log(s,p,'godUnlink','名前による能力無視でG・リンクを解除',{cardId:x.cardId});}
   if(s.g1357CopyOrder)for(const p of [s.active,1-s.active])for(const x of s.players[p].battle)
    if(x.g1357Copies?.length&&x.godLinks?.length&&!x.sealed)splitCopiedGod1357(s,p,x);
   if(s.players.some(p=>p.battle.some(x=>card(x.cardId).g1356VictoryLink))){
