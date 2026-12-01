@@ -364591,18 +364591,121 @@
       "g601UnpaidDestroy": true,
       "supportBatch": "phase-2288",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmsd06-002",
+      "name": "ストロング・ゲドー 卍",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "マフィ・ギャング/ドルスザク",
+      "text": "無月の門：自分の魔導具をバトルゾーンに出した時、自分の魔導具をバトルゾーンと墓地から２つずつ選び、このクリーチャーを自分の手札または墓地からそれら４枚の上にコストを支払わずに召喚してもよい。\nブロッカーブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nスレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsd06-002",
+      "limit": 4,
+      "mugenGate": 4,
+      "mugenKind": "normal",
+      "blocker": true,
+      "slayer": true,
+      "breaker": 2,
+      "supportBatch": "phase-2289",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-s04",
+      "name": "スパダチ キャンベロR",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "ジョーカーズ/チーム切札",
+      "text": "キリフダッシュ [ff10] （自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを [ff10] 支払って召喚してもよい）\nスピードアタッカー\n自分のチーム切札の召喚コストを１少なくする。ただし、コストは０以下にはならない。\nキリフダReVo：このクリーチャーが「キリフダッシュ」能力によってバトルゾーンに出たターンの間、自分のクリーチャーが攻撃する時、自分のチーム切札をすべてアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-s04",
+      "limit": 4,
+      "kirifudaDash": 10,
+      "g402DashColors": [
+        "火"
+      ],
+      "speedAttacker": true,
+      "g290SummonAura": {
+        "race": "チーム切札",
+        "amount": 1
+      },
+      "g2289Canbero": true,
+      "supportBatch": "phase-2289",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-020",
+      "name": "スパダチ モンキッドR",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ジョーカーズ/チーム切札",
+      "text": "キリフダッシュ [nn10]（自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを [nn10]支払って召喚してもよい）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から３枚を見る。その中からチーム切札を１枚、タップしてマナゾーンに置いてもよい。残りを好きな順序で山札の下に置く。\nキリフダReVo：このクリーチャーが「キリフダッシュ」能力によってバトルゾーンに出た時、相手のクリーチャーをすべて、持ち主のマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-020",
+      "limit": 4,
+      "kirifudaDash": 10,
+      "g402DashColors": [
+        "自然"
+      ],
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "g791OrderRest": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": 1,
+              "optional": true,
+              "to": "mana",
+              "tapped": true,
+              "filter": {
+                "race": "チーム切札"
+              }
+            }
+          ]
+        }
+      ],
+      "g2289DashEntry": [
+        {
+          "op": "Sweep",
+          "owner": "opponent",
+          "to": "mana",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2289",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2288,
-    "checkedAt": "2026-12-01T09:24:40.742Z",
-    "baseCount": 11017,
+    "phase": 2289,
+    "checkedAt": "2026-12-01T09:31:12.632Z",
+    "baseCount": 11020,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11020,
+    "totalCount": 11023,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49101/"
+      "https://dm.takaratomy.co.jp/rule/qa/39064/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -401715,6 +401818,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/43483/",
           "https://dm.takaratomy.co.jp/rule/qa/43483/",
           "https://dm.takaratomy.co.jp/rule/qa/43589/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2288,
+        "checkedAt": "2026-12-01T09:24:40.742Z",
+        "baseCount": 11017,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11020,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49101/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
