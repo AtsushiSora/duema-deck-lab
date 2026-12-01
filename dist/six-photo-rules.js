@@ -1954,7 +1954,7 @@ export function createSixPhotoRules(api){
  }
  function graveSpellOptions594(s,t){
   return s.players.flatMap((owner,p)=>(!(t.g1353DLSys||t.g2248EnemyGrave)||p!==t.p)&&api.canMoveZone(s,p,'grave')?owner.grave.flatMap(x=>faces(card(x)).flatMap((c,face)=>
-   c.type==='spell'&&(t.g1353DLSys||t.g2248EnemyGrave||cost(c)<=t.max)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'grave',p)?[opt((p===t.p?'自分：':'相手：')+c.name,{uid:x.uid,owner:p,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[]
+   c.type==='spell'&&(!t.g2250Colorless||colors(c).length===0)&&(t.g1353DLSys||t.g2248EnemyGrave||cost(c)<=t.max)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'grave',p)?[opt((p===t.p?'自分：':'相手：')+c.name,{uid:x.uid,owner:p,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[]
   )):[]);
  }
  function adamSeeds1341(s,t){

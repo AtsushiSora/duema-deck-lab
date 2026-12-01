@@ -361714,19 +361714,101 @@
       "g2249Delete": true,
       "supportBatch": "phase-2249",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex2-081",
+      "name": "邪眼左神M・ロマノフ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ゴッド・ガルド/ダークロード/ナイト",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが出た時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\n左G・リンク（このクリーチャーが出る時、「中央G・リンク」または「右G・リンク」を持つゴッドの左側にリンクしてもよい。リンクしたゴッドは、パワーや能力など各ゴッドの特性を持つ１体のクリーチャーとなる。離れる場合、その中の選んだ１枚が離れる）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-081",
+      "limit": 4,
+      "g31God": "left",
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FightEnemy240",
+          "optional": true,
+          "g998EntryFight": true
+        }
+      ],
+      "supportBatch": "phase-2250",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex2-077",
+      "name": "邪眼右神C・ロマノフ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "ゴッド・ガルド/ダークロード/ナイト",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーが出た時、自分の山札の上から２枚を墓地に置いてもよい。\n右G・リンク（このクリーチャーが出る時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、パワーや能力など各ゴッドの特性を持つ１体のクリーチャーとなる。離れる場合、その中の選んだ１枚が離れる）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-077",
+      "limit": 4,
+      "g31God": "right",
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 2,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2250",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx15-s02",
+      "name": "邪眼右神ニューオーダー",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "ゴッド・ノヴァ/ダークロード/ドラゴン・ゾンビ",
+      "text": "このクリーチャーが攻撃する時、墓地にあるコスト７以下の無色呪文を１枚、コストを支払わずに唱えてもよい。その後、その呪文を自分の山札の一番下に置く。\nW・ブレイカー\n右G・リンク（このクリーチャーをバトルゾーンに出す時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、その中の１枚を選ぶ）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx15-s02",
+      "limit": 4,
+      "g31God": "right",
+      "breaker": 2,
+      "g1878GodAttack": [
+        {
+          "op": "GraveSpell594",
+          "max": 7,
+          "g2250Colorless": true,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2250",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2249,
-    "checkedAt": "2026-12-01T02:15:16.135Z",
-    "baseCount": 10936,
+    "phase": 2250,
+    "checkedAt": "2026-12-01T02:21:07.724Z",
+    "baseCount": 10939,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10939,
+    "totalCount": 10942,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37021/",
-      "https://dm.takaratomy.co.jp/rule/qa/49602/"
+      "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "https://dm.takaratomy.co.jp/rule/qa/49097/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -398239,6 +398321,22 @@
         ],
         "next": [
           "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2249,
+        "checkedAt": "2026-12-01T02:15:16.135Z",
+        "baseCount": 10936,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10939,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37021/",
+          "https://dm.takaratomy.co.jp/rule/qa/49602/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
