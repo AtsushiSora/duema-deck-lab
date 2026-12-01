@@ -363447,22 +363447,87 @@
       },
       "supportBatch": "phase-2272",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd11-003",
+      "name": "EX秘伝カツトンファー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "アタック・チャンス-エグザイル・クリーチャー（自分のエグザイル・クリーチャーが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nこのターン、バトルゾーンにある自分のクリーチャー１体のパワーは+6000され、シールドをさらに１枚ブレイクする。そのクリーチャーがこのターン攻撃する時、攻撃の後、そのクリーチャーを破壊してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd11-003",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g417Chance": {
+        "creature": true,
+        "g1490Exile": true
+      },
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "power": 6000,
+          "g1438ExtraBreak": 1,
+          "g2273Tonfa": true,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2273",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex07-m12",
+      "name": "極楽轟破5.S.トラップ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、そのクリーチャーのコスト以下の自然のクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\n５.S.D.：相手は自身の山札の上から４枚目を横向きにする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex07-m12",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "g2273Goku": true,
+          "spell": true
+        },
+        {
+          "op": "Sideways2273"
+        }
+      ],
+      "supportBatch": "phase-2273",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2272,
-    "checkedAt": "2026-12-01T05:52:55.013Z",
-    "baseCount": 10982,
-    "newEffectCards": 3,
+    "phase": 2273,
+    "checkedAt": "2026-12-01T06:01:13.081Z",
+    "baseCount": 10985,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10985,
+    "totalCount": 10987,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41067/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36999/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36888/",
+      "https://dm.takaratomy.co.jp/rule/qa/32861/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -400319,6 +400384,22 @@
         "totalCount": 10982,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2272,
+        "checkedAt": "2026-12-01T05:52:55.013Z",
+        "baseCount": 10982,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10985,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41067/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36999/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

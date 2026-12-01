@@ -124352,5 +124352,76 @@
         "power": 3000
       }
     }
+  },
+  "dmd11-003": {
+    "phase": 2273,
+    "faces": [
+      {
+        "name": "EX秘伝カツトンファー",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "アタック・チャンス-エグザイル・クリーチャー（自分のエグザイル・クリーチャーが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nこのターン、バトルゾーンにある自分のクリーチャー１体のパワーは+6000され、シールドをさらに１枚ブレイクする。そのクリーチャーがこのターン攻撃する時、攻撃の後、そのクリーチャーを破壊してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g417Chance": {
+        "creature": true,
+        "g1490Exile": true
+      },
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "power": 6000,
+          "g1438ExtraBreak": 1,
+          "g2273Tonfa": true,
+          "spell": true
+        }
+      ]
+    }
+  },
+  "dmex07-m12": {
+    "phase": 2273,
+    "faces": [
+      {
+        "name": "極楽轟破5.S.トラップ",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、そのクリーチャーのコスト以下の自然のクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\n５.S.D.：相手は自身の山札の上から４枚目を横向きにする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "g2273Goku": true,
+          "spell": true
+        },
+        {
+          "op": "Sideways2273"
+        }
+      ]
+    }
   }
 }
