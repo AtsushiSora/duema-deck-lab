@@ -7550,6 +7550,12 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_Kiriko2262':{
+  const hosts=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))),moved=hosts.flatMap(x=>[...api.allLayers(x),...api.attachedAuras1352(s,t.p,x)]).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
+  put(s,{...t,op:'g34_PopcornFinish2261',owner:t.p,refs:[],moved},{...t,op:'g34_LookDeploy530',g201Search:true,public:true,g1660PublicReveal:true,g1826PublicReveal:true,g1603UntilFilter:{creature:true,nonEvolution:true},g2182UntilN:3,filter:{creature:true,nonEvolution:true},limit:3,g749Required:true,rest:'shuffle'});
+  if(hosts.length)move(s,hosts.map(x=>({player:t.p,uid:x.uid,to:'deck',destroy:false,controller:t.controller??t.p})));
+  break;
+ }
  case'g34_MaximumJohnny2261':{
   const ids=look(s,{...t,n:2,public:true,g1826PublicReveal:true}),costs=[...new Set(own.deck.filter(x=>ids.includes(x.uid)).flatMap(x=>faces(card(x)).map(c=>cost(c)===Infinity?'∞':cost(c))))];
   const owner=1-t.p,hosts=creatures(s,owner).filter(x=>!x.sealed&&!x.faceDown&&costs.includes(cost(effective(x,s))===Infinity?'∞':cost(effective(x,s)))),moved=hosts.flatMap(x=>[...api.allLayers(x),...api.attachedAuras1352(s,owner,x)]).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
