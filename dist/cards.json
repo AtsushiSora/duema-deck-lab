@@ -369563,19 +369563,151 @@
       ],
       "supportBatch": "phase-2326",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex17-009",
+      "name": "邪眼王B・ロマノフ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 8000,
+      "race": "ダークロード/ドラゴン・ゾンビ/ナイト",
+      "text": "超無限墓地進化：闇のクリーチャーを１体以上自分の墓地から選び、このクリーチャーをその上に重ねつつ出す。\nW・ブレイカー\nこのクリーチャーが出た時、このクリーチャーにカードが４枚以上含まれていたら、相手のクリーチャーを１体破壊する。\nメテオバーン：このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを好きな数、墓地に置いてもよい。こうして墓地に置いたカード１枚につき、相手の手札から１枚見ないで選ぶ。相手はそれを見せて、山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-009",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          }
+        ],
+        "variable": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g650SourceCards": 4
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": "all",
+          "to": "grave",
+          "g2326Variable": true,
+          "g2326Mode": "hand"
+        }
+      ],
+      "supportBatch": "phase-2327",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex1-050",
+      "name": "愛銀河ジュピター・カリストエフェクト",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 14000,
+      "race": "グランセクト/フェニックス",
+      "text": "自分のマナゾーンにあるカードとエレメントが、合計５つ以上、種族にグランセクトまたはフェニックスを持っていれば、このクリーチャーを[nn03]支払って召喚してもよい。\nマナ進化GV：クリーチャーを３体自分のマナゾーンから選び、このクリーチャーをその上に重ねつつ出す。\nマッハファイター\nT・ブレイカー\nメテオバーン：このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを１枚墓地に置いてもよい。そうしたら、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、自分の山札の上から２枚をマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex1-050",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "mana",
+        "conditions": [
+          {
+            "creature": true
+          },
+          {
+            "creature": true
+          },
+          {
+            "creature": true
+          }
+        ]
+      },
+      "g568Alt": {
+        "condition": {
+          "g2327RaceSum": {
+            "races": [
+              "グランセクト",
+              "フェニックス"
+            ],
+            "min": 5
+          }
+        },
+        "cost": 3,
+        "paymentColors": [
+          "自然"
+        ]
+      },
+      "machFighter": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": 1,
+          "to": "grave",
+          "defs": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "toOwnerMana": true,
+              "filter": {
+                "creature": true
+              }
+            },
+            {
+              "op": "Ramp",
+              "n": 2,
+              "g809Together": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2327",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2326,
-    "checkedAt": "2026-12-01T16:27:26.989Z",
-    "baseCount": 11125,
-    "newEffectCards": 3,
+    "phase": 2327,
+    "checkedAt": "2026-12-01T16:34:16.142Z",
+    "baseCount": 11128,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11128,
+    "totalCount": 11130,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39645/",
-      "https://dm.takaratomy.co.jp/rule/qa/39675/"
+      "https://dm.takaratomy.co.jp/rule/qa/43211/",
+      "https://dm.takaratomy.co.jp/rule/qa/46960/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -407298,6 +407430,22 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2326,
+        "checkedAt": "2026-12-01T16:27:26.989Z",
+        "baseCount": 11125,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11128,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39645/",
+          "https://dm.takaratomy.co.jp/rule/qa/39675/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

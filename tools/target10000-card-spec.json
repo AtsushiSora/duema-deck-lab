@@ -135897,5 +135897,143 @@
         }
       ]
     }
+  },
+  "dmex17-009": {
+    "phase": 2327,
+    "faces": [
+      {
+        "name": "邪眼王B・ロマノフ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "超無限墓地進化：闇のクリーチャーを１体以上自分の墓地から選び、このクリーチャーをその上に重ねつつ出す。\nW・ブレイカー\nこのクリーチャーが出た時、このクリーチャーにカードが４枚以上含まれていたら、相手のクリーチャーを１体破壊する。\nメテオバーン：このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを好きな数、墓地に置いてもよい。こうして墓地に置いたカード１枚につき、相手の手札から１枚見ないで選ぶ。相手はそれを見せて、山札の下に置く。",
+        "race": "ダークロード/ドラゴン・ゾンビ/ナイト",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          }
+        ],
+        "variable": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g650SourceCards": 4
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": "all",
+          "to": "grave",
+          "g2326Variable": true,
+          "g2326Mode": "hand"
+        }
+      ]
+    }
+  },
+  "dm25ex1-050": {
+    "phase": 2327,
+    "faces": [
+      {
+        "name": "愛銀河ジュピター・カリストエフェクト",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分のマナゾーンにあるカードとエレメントが、合計５つ以上、種族にグランセクトまたはフェニックスを持っていれば、このクリーチャーを[nn03]支払って召喚してもよい。\nマナ進化GV：クリーチャーを３体自分のマナゾーンから選び、このクリーチャーをその上に重ねつつ出す。\nマッハファイター\nT・ブレイカー\nメテオバーン：このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを１枚墓地に置いてもよい。そうしたら、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、自分の山札の上から２枚をマナゾーンに置く。",
+        "race": "グランセクト/フェニックス",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "mana",
+        "conditions": [
+          {
+            "creature": true
+          },
+          {
+            "creature": true
+          },
+          {
+            "creature": true
+          }
+        ]
+      },
+      "g568Alt": {
+        "condition": {
+          "g2327RaceSum": {
+            "races": [
+              "グランセクト",
+              "フェニックス"
+            ],
+            "min": 5
+          }
+        },
+        "cost": 3,
+        "paymentColors": [
+          "自然"
+        ]
+      },
+      "machFighter": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": 1,
+          "to": "grave",
+          "defs": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "toOwnerMana": true,
+              "filter": {
+                "creature": true
+              }
+            },
+            {
+              "op": "Ramp",
+              "n": 2,
+              "g809Together": true
+            }
+          ]
+        }
+      ]
+    }
   }
 }

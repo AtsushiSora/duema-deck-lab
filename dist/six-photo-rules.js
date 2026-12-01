@@ -889,6 +889,13 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g2327RaceSum){
+   const r=f.g2327RaceSum,hasRace=c=>r.races.some(name=>race(c,name));
+   const mana=s.players[p].mana.filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,'mana')).some(hasRace)).length;
+   const battle=s.players[p].battle.filter(x=>!x.faceDown&&!x.sealed&&exchangeElement753(api.zoneCard(s,p,x,'battle'))&&hasRace(effective(x,s))).length;
+   return mana+battle>=r.min;
+  }
+
   // These are the existing canonical IDs whose official card types contain 禁断.
   if(f.g2189SpecialElement)return s.players.some((own,owner)=>own.battle.some(x=>{if(x.sealed||x.faceDown)return false;const c=api.zoneCard(s,owner,x,'battle');return c.psychic||['dmr23-ffl01','dmr19-fl01','dmr22-l01','dm23ex2-027'].includes(c.id);}));
   if(f.g2156ForbiddenField)return s.players[p].battle.some(y=>{if(y.faceDown)return false;const c=api.zoneCard(s,p,y,'battle');return c.type==='field'&&(c.startCard?.kind==='finalForbidden'||c.g2156ForbiddenField);});
@@ -16409,7 +16416,7 @@ externalProtection565,
   const defs=c.g437Super?(c.g2251SuperFirst?[...(entry?.super?c.g437Super:[]),...(c.g34Tasks||[])]:[...(c.g34Tasks||[]),...(entry?.super?c.g437Super:[])]):entry?.plus&&c.g34Plus?
    (c.g451PlusAfter?[...(c.g34Tasks||[]),...c.g34Plus]:[...c.g34Plus,...(c.g34Tasks||[])]):c.g34Tasks;
   const body=entry?.g1118KnightBodyOnly?defs?.filter(d=>d.op!=='KnightMagic1118'&&d.op!=='KingKnightMagic1115'):defs;
-  start(s,{p,source:c.id,uid,incarnation,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival,g2287GodSource:entry?.g2287GodSource},body?.map(def=>def.op==='BouncePerSourceCard1060'?
+  start(s,{p,source:c.id,uid,incarnation,lastKnownCount:entry?.lastKnownCount,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival,g2287GodSource:entry?.g2287GodSource},body?.map(def=>def.op==='BouncePerSourceCard1060'?
    {...def,lastKnownCount:entry?.lastKnownCount}:def));
   return true;
  },
