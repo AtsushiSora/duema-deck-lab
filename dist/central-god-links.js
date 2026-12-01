@@ -20,7 +20,7 @@ export function godComponents2285(parts,edges){
 export function createCentralGodLinks2285(api){
  const {card,creatures,put,task,choice,opt,skip,remove,enter}=api;
  const parts=godParts2285,edges=x=>godEdges2285(x,card),components=godComponents2285;
- const isGod=x=>/ゴッド/.test(String(card(x).race))&&card(x).type==='creature';
+ const isGod=x=>/ゴッド/.test(String(card(x).race))&&card(x).type!=='spell';
  const role=x=>card(x.cardId).g31God;
  const nova=x=>['left','right','central'].includes(role(x))&&!card(x.cardId).g1079GodPartner&&!card(x.cardId).g1334God;
  const units=(s,p)=>creatures(s,p).filter(x=>!x.sealed&&isGod(x));
@@ -41,9 +41,10 @@ export function createCentralGodLinks2285(api){
   const rs=role(a),groups=projected(s,t),ownGroup=groupOf(groups,a.uid);
   const port=(x,y)=>role(x)==='central'?role(y):role(x)==='left'?'right':'left';
   const free=(x,y)=>!t.edges.some(e=>e.includes(x.uid)&&port(x,all.find(z=>z.uid===e.find(uid=>uid!==x.uid)))===port(x,y));
-  return all.filter(b=>b!==a&&nova(b)&&!ownGroup.includes(b)&&
-   (rs==='central'?['left','right'].includes(role(b)):role(b)==='central'||role(b)!==rs)&&
-   free(a,b)&&free(b,a)&&!stopped(s,t,b.uid)).map(b=>({a:a.uid,b:b.uid}));
+  return all.filter(b=>b!==a&&!ownGroup.includes(b)&&free(a,b)&&
+   (nova(b)?(rs==='central'?['left','right'].includes(role(b)):role(b)==='central'||role(b)!==rs)&&free(b,a):
+    card(a.cardId).g2287NamedPartner===card(b.cardId).id&&groupOf(groups,b.uid)?.length===1)&&
+   (b.uid===t.uid||!stopped(s,t,b.uid))).map(b=>({a:a.uid,b:b.uid}));
  }
  function virtual(s,t){
   const pool=vertices(s,t),groups=projected(s,t).filter(g=>!g.some(x=>x.uid===t.uid));

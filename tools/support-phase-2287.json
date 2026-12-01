@@ -1,0 +1,543 @@
+{
+  "phase": 2287,
+  "baseline": "e48dd0b0f3a05f8cfd75a835907aacccb2bb6feb",
+  "checkedAt": "2026-12-01T08:59:29.675Z",
+  "baseCount": 11014,
+  "target": 11355,
+  "description": "Extreme Aku and Zen native named/left/right links and Machine Yomi live God cost attack sequence",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/43483/",
+    "https://dm.takaratomy.co.jp/rule/qa/43483/",
+    "https://dm.takaratomy.co.jp/rule/qa/43589/",
+    "https://dm.takaratomy.co.jp/rule/qa/41559/",
+    "https://dm.takaratomy.co.jp/rule/qa/41639/",
+    "https://dm.takaratomy.co.jp/rule/qa/43486/",
+    "https://dm.takaratomy.co.jp/rule/qa/43754/"
+  ],
+  "cards": [
+    {
+      "id": "dmex17-068",
+      "name": "極限究極神アク",
+      "canonicalId": "dmex17-068",
+      "printId": "dmex17-068",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-068",
+      "faces": [
+        {
+          "name": "極限究極神アク",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "自分のゴッドが出た時、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n左G・リンクOMG：《超絶神ゼン》、「中央G・リンク」または「右G・リンク」を持つゴッドの左横（このクリーチャーが出る時、自分の指定ゴッドの左側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。離れる時は、その中の１枚を選ぶ）\nこのクリーチャーが攻撃する時、それがリンクしていたら、相手のクリーチャーを１体破壊する。",
+          "race": "ゴッド・ノヴァ OMG",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "left",
+        "g2287NamedPartner": "dm26-003",
+        "g1877GodEntry": {
+          "self": true,
+          "race": "ゴッド",
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "1枚引いて手札を1枚捨てる？",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Discard",
+                  "owner": "self",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        "g1878GodAttack": [
+          {
+            "op": "IfSource541",
+            "g1878Linked": true,
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "spell": false
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex17-068.jpg",
+      "imageSha256": "fc6d557fdf961509b69d8899112824e091b80b799fc6c06c2767f2517c141daf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex17-068-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "6a614bc2889c59abab0308c44103e825f6d574feaf5afc83f26c1f86c856a552",
+        "allSearchIds": [
+          "dmex17-068"
+        ],
+        "allExactPrints": [
+          "dmex17-068"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T08:59:29.675Z",
+        "sha256": "5e059562d8d33b2697f82a3274138b4d2f9aadaae4bc8ed9320d74c20e3af8c9",
+        "facesMatched": true,
+        "imageSha256": "fc6d557fdf961509b69d8899112824e091b80b799fc6c06c2767f2517c141daf"
+      }
+    },
+    {
+      "id": "dmex17-100",
+      "name": "極限超絶神ゼン",
+      "canonicalId": "dmex17-100",
+      "printId": "dmex17-100",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-100",
+      "faces": [
+        {
+          "name": "極限超絶神ゼン",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/自然",
+          "civilizations": [
+            "光",
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーが出た時、自分の山札の上から１枚目をマナゾーンに置く。\n自分のターンの終わりに、このクリーチャーをアンタップする。\n右G・リンクOMG： 《究極神アク》、「中央G・リンク」または「左G・リンク」を持つゴッドの右横（このクリーチャーが出る時、自分の指定ゴッドの右側にリンクしてもよい）",
+          "race": "ゴッド・ノヴァ OMG",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "right",
+        "g2287NamedPartner": "dm26-s04",
+        "blocker": true,
+        "poweredBreaker": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Ramp",
+            "n": 1
+          }
+        ],
+        "g174End": [
+          {
+            "op": "Untap",
+            "g191First": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex17-100.jpg",
+      "imageSha256": "255ddaab8cfe18dc6b4f932eda5bfaf793afa9535c82f9e8645c1d1ff094ea5b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex17-100-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "94a46a564fe785319c6cd04d65dafac1c90dc09b529c37de79ef1d7b19258a21",
+        "allSearchIds": [
+          "dmex17-100"
+        ],
+        "allExactPrints": [
+          "dmex17-100"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T08:59:29.675Z",
+        "sha256": "2c63bec7a6bca09e8fb4a95c58b1174e2a591588a06561606a4007691c261bbc",
+        "facesMatched": true,
+        "imageSha256": "255ddaab8cfe18dc6b4f932eda5bfaf793afa9535c82f9e8645c1d1ff094ea5b"
+      }
+    },
+    {
+      "id": "dm23ex1-006",
+      "name": "機械神類 ヨミ",
+      "canonicalId": "dm23ex1-006",
+      "printId": "dm23ex1-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex1-006",
+      "faces": [
+        {
+          "name": "機械神類 ヨミ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/闇",
+          "civilizations": [
+            "光",
+            "水",
+            "闇"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "ブロッカーブロッカー\nパワード・ブレイカー\nこのクリーチャーが攻撃する時、このクリーチャーのコスト以下の相手のクリーチャーを１体選び、破壊する。その後、このクリーチャーのコスト以下のクリーチャーを１体、自分の墓地から出してもよい。\n中央G・リンク（このクリーチャーまたは自分の他のゴッドが出る時、自分の好きな数のゴッドからカードを１枚ずつリンクを外してもよい。その後、このクリーチャーを、「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい）",
+          "race": "メカ・ゴッド・ノヴァOMG/オラクル",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "central",
+        "blocker": true,
+        "poweredBreaker": true,
+        "g1878GodAttack": [
+          {
+            "op": "MachineYomi2287"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex1-006.jpg",
+      "imageSha256": "d20ca61a8a67760c778c61ef7dd276ec2bad02cfc34a0f6effecb0b50051fb94",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex1-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "97e38dd8a9c0a46fc2c2a8a16a5ebcbec705b0170d6efcee12ff09e2316da40d",
+        "allSearchIds": [
+          "dmrp22-003",
+          "dm24rp4-Sec19",
+          "dm24rp4-036",
+          "dmrp14-s09",
+          "dmrp12-022",
+          "dm22ex2-022",
+          "dm26ex2-MC023",
+          "dmx22b-165",
+          "dmr12-s01",
+          "dm23ex1-012",
+          "dm23ex1-006",
+          "dmr09-SECV1A",
+          "dmr09-SECV1B",
+          "dmr09-SECV1C",
+          "dmr09-v01",
+          "dmart13-001",
+          "dm24ex2-027",
+          "dmrp20-048",
+          "dm36-087"
+        ],
+        "allExactPrints": [
+          "dm23ex1-006"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp22-003",
+            "name": "「復活」の鬼 ヨミノ晴明R"
+          },
+          {
+            "id": "dm24rp4-Sec19",
+            "name": "「特攻」の鬼 ヨミノ晴明-1.0"
+          },
+          {
+            "id": "dm24rp4-036",
+            "name": "「特攻」の鬼 ヨミノ晴明-1.0"
+          },
+          {
+            "id": "dmrp14-s09",
+            "name": "「陰陽」の鬼 ヨミノ晴明"
+          },
+          {
+            "id": "dmrp12-022",
+            "name": "ヨミジ 丁-二式"
+          },
+          {
+            "id": "dm22ex2-022",
+            "name": "ヨミとイズモの計画"
+          },
+          {
+            "id": "dm26ex2-MC023",
+            "name": "ヨミとイズモの計画"
+          },
+          {
+            "id": "dmx22b-165",
+            "name": "左神人類 ヨミ"
+          },
+          {
+            "id": "dmr12-s01",
+            "name": "新聖綺神 クロスオーバー・ヨミ"
+          },
+          {
+            "id": "dm23ex1-012",
+            "name": "機械神類 イズモ"
+          },
+          {
+            "id": "dmr09-SECV1A",
+            "name": "神人類 ヨミ"
+          },
+          {
+            "id": "dmr09-SECV1B",
+            "name": "神人類 ヨミ"
+          },
+          {
+            "id": "dmr09-SECV1C",
+            "name": "神人類 ヨミ"
+          },
+          {
+            "id": "dmr09-v01",
+            "name": "神人類 ヨミ"
+          },
+          {
+            "id": "dmart13-001",
+            "name": "神人類 ヨミ"
+          },
+          {
+            "id": "dm24ex2-027",
+            "name": "蒼狼の巫女 ツクヨミテラス"
+          },
+          {
+            "id": "dmrp20-048",
+            "name": "魂の絆 ダッカル&ヨミジ"
+          },
+          {
+            "id": "dm36-087",
+            "name": "黒神龍ツクヨミ"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T08:59:29.675Z",
+        "sha256": "de1dc71cb58301a65f882308c24d29a16a7ee36b73d16cced112ab2136d1c091",
+        "facesMatched": true,
+        "imageSha256": "d20ca61a8a67760c778c61ef7dd276ec2bad02cfc34a0f6effecb0b50051fb94"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43483/",
+      "sha256": "992c70745dafb2710d4d30a5b0f6e614eb1a6fd6e76d2220d6011ff8fa109f98",
+      "checkedAt": "2026-12-01T08:59:29.675Z",
+      "reproduced": true,
+      "tests": "tests/standard2287-effects.test.mjs",
+      "ruling": "よくある質問 Qリンク状態の《極限究極神アク》《機械神類 ヨミ》で攻撃しました。 まず《機械神類 ヨミ》の「攻撃する時」の能力で、墓地から《極限超絶神ゼン》を出す際、「中央G・リンク」の効果で《機械神類 ヨミ》と《極限究極神アク》のリンクを外し、《極限究極神アク》と《極限超絶神ゼン》をリンクしました。 攻撃中のクリーチャーが《機械神類 ヨミ》と、リンク状態の《極限究極神アク》《極限超絶神ゼン》と、２体に分かれた状況ですが、攻撃や、《極限究極神アク》の「攻撃する時」の能力はどうなりますか？ A攻撃中のクリーチャーが複数体に分かれた場合、そのうちどれか1体で攻撃を継続します。 今回の場合、《機械神類 ヨミ》と、リンク状態の《極限究極神アク》《極限超絶神ゼン》のうちどちらか１体で攻撃を継続します。 また、最初に攻撃した時点で《極限究極神アク》の「攻撃する時」の能力はトリガーしているので、どちらで攻撃を継続したとしても《極限究極神アク》の能力で相手のクリーチャーを１体破壊します。 ",
+      "scope": "Literal ExtremeAku/MachineYomi attack revives ExtremeZen; both final attack choices, already-triggered Aku kill and actual current breaker counts, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43483/",
+      "sha256": "992c70745dafb2710d4d30a5b0f6e614eb1a6fd6e76d2220d6011ff8fa109f98",
+      "checkedAt": "2026-12-01T08:59:29.675Z",
+      "reproduced": true,
+      "tests": "tests/standard2287-effects.test.mjs",
+      "ruling": "よくある質問 Qリンク状態の《極限究極神アク》《機械神類 ヨミ》で攻撃しました。 まず《機械神類 ヨミ》の「攻撃する時」の能力で、墓地から《極限超絶神ゼン》を出す際、「中央G・リンク」の効果で《機械神類 ヨミ》と《極限究極神アク》のリンクを外し、《極限究極神アク》と《極限超絶神ゼン》をリンクしました。 攻撃中のクリーチャーが《機械神類 ヨミ》と、リンク状態の《極限究極神アク》《極限超絶神ゼン》と、２体に分かれた状況ですが、攻撃や、《極限究極神アク》の「攻撃する時」の能力はどうなりますか？ A攻撃中のクリーチャーが複数体に分かれた場合、そのうちどれか1体で攻撃を継続します。 今回の場合、《機械神類 ヨミ》と、リンク状態の《極限究極神アク》《極限超絶神ゼン》のうちどちらか１体で攻撃を継続します。 また、最初に攻撃した時点で《極限究極神アク》の「攻撃する時」の能力はトリガーしているので、どちらで攻撃を継続したとしても《極限究極神アク》の能力で相手のクリーチャーを１体破壊します。 ",
+      "scope": "Literal ExtremeAku/MachineYomi attack revives ExtremeZen; both final attack choices, already-triggered Aku kill and actual current breaker counts, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43589/",
+      "sha256": "6c9d0c62748eee2b1564c29f92d3d7a93ebf410e7c91bbd98573c79cc452bd14",
+      "checkedAt": "2026-12-01T08:59:29.675Z",
+      "reproduced": true,
+      "tests": "tests/standard2287-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《紫電左神ヴィタリック》をタップ状態の《機械神類 ヨミ》とリンクして出す場合、「このクリーチャーが各ターンはじめてタップした時」の能力で《紫電左神ヴィタリック》《機械神類 ヨミ》はアンタップしますか？ Aいいえ、アンタップしません。《紫電左神ヴィタリック》はタップ状態でバトルゾーンに出るのであり、出てからタップするわけではありません。そのため、「タップした時」の能力はトリガーしません。 ",
+      "scope": "Literal Vitalick enters linked to tapped MachineYomi and does not untap, both seats."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm23ex1-012",
+      "name": "機械神類 イズモ",
+      "reason": "Official research and image reviewed. Verify self-only God mana2 payment and source-relative current triple creature wipe before registration."
+    },
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Machine Izumo own God mana-double and current triple wipe",
+      "G Izumo full physical cannot-leave guard",
+      "Remaining central Gods and old literal pending QAs"
+    ],
+    "rulingScope": "All3 official images reviewed, native original named partners as well as left/right/central links. Aku self/own God optional loot, linked attack target; Zen paid4 ramp1 blocker PB own-end untap. MachineYomi paid9 blocker PB, attack mandatory destroy cost<=current creature then optional grave creature<=freshly read current cost, physical source/group continuation and LKI across departures, evolution revival and entry restrictions. Literal QA43483 attack continuation and already-triggered Aku ability, QA43589 Vitalick tapped entry no event, QA41639 captured central permission and incoming cheap God before Genmu entry. Existing IDs/format, AES/service both seats. Two old registered pending interactions (Justice QA43486 and Cotton/Kiki QA43754) resolved literally, other11 kept. Central trigger covers God elements (Kiki seed), and linked PB preserves alternative inherited breaker choices per509.2c. God departures preserve each physical entry date per804.5, with related legacy departure tests split out.",
+    "additionalRules": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/41559/",
+        "sha256": "e94388a71a9fc4705a47dccdad4d0c49fe16e69535fb5da52aafd979b733dcd1",
+        "text": "よくある質問 Qバトルゾーンに《∞龍 ゲンムエンペラー》がいる状況で、自分はバトルゾーンにいる《極限龍神メタル》に、《極限龍神ヘヴィ》をリンクした状態で出せますか？ Aはい、リンクした状態でバトルゾーンに出せます。《∞龍 ゲンムエンペラー》が無視するのはバトルゾーンにいるコスト５以下のクリーチャーの能力だけですので、手札から出そうとしている《極限龍神ヘヴィ》の「G・リンク」能力は無視されません。 なお、ゴッドがリンクした状態で出た場合でも、それによりトリガーする能力がある場合、実際に出たカードの特性のみが参照されます。《極限龍神ヘヴィ》のコストは４で、《∞龍 ゲンムエンペラー》によって能力が無視されるので、その「出た時」の能力はトリガーしません。 （総合ルール 803.1c） ",
+        "reproduced": true,
+        "tests": "tests/standard2287-effects.test.mjs",
+        "scope": "Incoming cheap Gods are not battlefield creatures before entry, so their G-link is available; own printed-cost CIP remains Genmu-suppressed."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/41639/",
+        "sha256": "4073aa27d7cb72b0cace8bb87f6b8920b7dc083404c59c02df8ce7e2df899688",
+        "text": "よくある質問 Q相手の《∞龍 ゲンムエンペラー》と、自分のリンク状態の《神人類 イズモ》《極限超絶神ゼン》がいます。この状況で自分が《極限究極神アク》を出す際、《神人類 イズモ》の「中央G・リンク」で、いったん《神人類 イズモ》と《極限超絶神ゼン》のリンクを外してから、《神人類 イズモ》と《極限究極神アク》のみをリンクさせることはできますか？ 類似例：《切札電融 モモムゲン》 Aはい、できます。リンクしている《神人類 イズモ》はコストが合算され７になっているので、能力は無視されていません。ですので、《極限究極神アク》が出る時に「中央G・リンク」の能力を使えます。今回の場合、「中央G・リンク」の解決中にリンクが外れることで、一時的にコストが３になりますが、解決中の効果は無視されないため、《神人類 イズモ》と《極限究極神アク》をリンクさせられます。 ",
+        "reproduced": true,
+        "tests": "tests/standard2287-effects.test.mjs",
+        "scope": "Literal Genmu, ShinjinruiIzumo3 + ExtremeZen4, unlink then incoming ExtremeAku4 linked to center; resolving source permission preserved."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+        "sha256": "70e5849afe0c15aad4e8ca6e274703d8541895ddf30379d000841d9364822c46",
+        "text": "よくある質問 Q自分の《機械神類 ヨミ》の「攻撃する時」の能力で、自分は墓地から《聖霊左神ジャスティス》を、《機械神類 ヨミ》とリンクした状態で出しました。このリンク状態の《機械神類 ヨミ》《聖霊左神ジャスティス》が相手のシールドをブレイクする場合、「パワード・ブレイカー」と「W・ブレイカー」のどちらを使うか自分で選べますか？ Aはい、選べます。 攻撃しているクリーチャーがブレイカー能力を複数持つ場合、ブレイクする前にどちらの能力を適用するか選び、その枚数ブレイクします。 （総合ルール 509.2c） ",
+        "reproduced": true,
+        "tests": "tests/standard2287-effects.test.mjs",
+        "scope": "Literal MachineYomi attack revives Justice, native Justice top5 CIP completes, choose W2 or powered4; actual breaks3 or5 with linked extra1, both seats."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+        "sha256": "07cba1ce399cf7b6745d0867dc89601d3533141a4cbafb6d562712e149470dd6",
+        "text": "よくある質問 Q自分のリンクしている《聖霊左機 コットン》《神人類 イズモ》がバトルゾーンにいる状況です。 自分が《キキの海幻》を出す際、《神人類 イズモ》の「中央G・リンク」を使い、《聖霊左機 コットン》《神人類 イズモ》のリンクを外せますか？ Aはい、外せます。「中央G・リンク」はゴッドを種族に持つエレメントが出る際に使えます。 ",
+        "reproduced": true,
+        "tests": "tests/standard2287-effects.test.mjs",
+        "scope": "Literal Cotton/Shinjinrui link and real existing God tamaseed Kiki entry allow unlink, AES and both seats. No duplicate entrant."
+      }
+    ],
+    "resolvedAttempts": "Fixture repairs: grave evolution revival needs a Demon base and native g34_Put base chooser rather than paid-summon evolution UI; no-base evolution correctly absent. ExactMove moves only one linked God card, so LKI test uses a standalone departure and explicitly verifies current remaining4cost when source God part leaves. Live cost, latest departure cost, and AES native service all passed. Wrong initial QA43754 test label was corrected after reading the actual official question; actual Kiki God tamaseed case is now tested.",
+    "extraRegression": {
+      "name": "related-2287-god-departure",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=nativePARTdeparture|Destroying one physical God",
+        "tests/standard1966-effects.test.mjs",
+        "tests/standard2229-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 143.408,
+      "log": "tmp/duema-target-10000/related-2287-god-departure.log",
+      "passed": 38,
+      "logSha256": "a576a221d8a13e7474f6b8c10643ec3aeff668e1b932232ce23eb536ea3c1076",
+      "reason": "New correction preserves each physical God entry date after any God departure. Existing Origin grid and Penta chain departure cases only; previous full long groups were not restarted."
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T08:59:29.675Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmex17-068": 4,
+      "dmex17-100": 4,
+      "dm23ex1-006": 4
+    }
+  },
+  "resolvedRegisteredVerification": [
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test.",
+      "resolvedPhase": 2287,
+      "resolvedBy": "tests/standard2287-effects.test.mjs",
+      "resolution": "Literal official native-card interaction reproduced on both seats; exact stored pending reason superseded by the completed test and current implementation."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs",
+      "resolvedPhase": 2287,
+      "resolvedBy": "tests/standard2287-effects.test.mjs",
+      "resolution": "Literal official native-card interaction reproduced on both seats; exact stored pending reason superseded by the completed test and current implementation."
+    }
+  ],
+  "incompleteVerification": []
+}

@@ -126087,5 +126087,133 @@
       ],
       "g2286TripleNoBreak": true
     }
+  },
+  "dmex17-068": {
+    "phase": 2287,
+    "faces": [
+      {
+        "name": "極限究極神アク",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分のゴッドが出た時、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n左G・リンクOMG：《超絶神ゼン》、「中央G・リンク」または「右G・リンク」を持つゴッドの左横（このクリーチャーが出る時、自分の指定ゴッドの左側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。離れる時は、その中の１枚を選ぶ）\nこのクリーチャーが攻撃する時、それがリンクしていたら、相手のクリーチャーを１体破壊する。",
+        "race": "ゴッド・ノヴァ OMG",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "left",
+      "g2287NamedPartner": "dm26-003",
+      "g1877GodEntry": {
+        "self": true,
+        "race": "ゴッド",
+        "defs": [
+          {
+            "op": "Offer",
+            "title": "1枚引いて手札を1枚捨てる？",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "Discard",
+                "owner": "self",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "g1878GodAttack": [
+        {
+          "op": "IfSource541",
+          "g1878Linked": true,
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "spell": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex17-100": {
+    "phase": 2287,
+    "faces": [
+      {
+        "name": "極限超絶神ゼン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/自然",
+        "civilizations": [
+          "光",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーが出た時、自分の山札の上から１枚目をマナゾーンに置く。\n自分のターンの終わりに、このクリーチャーをアンタップする。\n右G・リンクOMG： 《究極神アク》、「中央G・リンク」または「左G・リンク」を持つゴッドの右横（このクリーチャーが出る時、自分の指定ゴッドの右側にリンクしてもよい）",
+        "race": "ゴッド・ノヴァ OMG",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "right",
+      "g2287NamedPartner": "dm26-s04",
+      "blocker": true,
+      "poweredBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 1
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Untap",
+          "g191First": true
+        }
+      ]
+    }
+  },
+  "dm23ex1-006": {
+    "phase": 2287,
+    "faces": [
+      {
+        "name": "機械神類 ヨミ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/闇",
+        "civilizations": [
+          "光",
+          "水",
+          "闇"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "ブロッカーブロッカー\nパワード・ブレイカー\nこのクリーチャーが攻撃する時、このクリーチャーのコスト以下の相手のクリーチャーを１体選び、破壊する。その後、このクリーチャーのコスト以下のクリーチャーを１体、自分の墓地から出してもよい。\n中央G・リンク（このクリーチャーまたは自分の他のゴッドが出る時、自分の好きな数のゴッドからカードを１枚ずつリンクを外してもよい。その後、このクリーチャーを、「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい）",
+        "race": "メカ・ゴッド・ノヴァOMG/オラクル",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "central",
+      "blocker": true,
+      "poweredBreaker": true,
+      "g1878GodAttack": [
+        {
+          "op": "MachineYomi2287"
+        }
+      ]
+    }
   }
 }

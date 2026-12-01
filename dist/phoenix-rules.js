@@ -385,7 +385,7 @@ export function createPhoenixRules(api){
    const partner=card(x);
    return !x.godLinks?.length&&!api.ignored(s,x)&&
     (!partner.g1334God||['dmex17-033','dmex17-059'].includes(c.id))&&
-    (partner.g31God===side||partner.id===deathId&&['dmex17-033','dmex17-059'].includes(c.id))&&
+    (partner.g31God===side||c.g2287NamedPartner===partner.id||partner.id===deathId&&['dmex17-033','dmex17-059'].includes(c.id))&&
     (!c.g1079GodPartner||c.g1079GodPartner===partner.id)&&
     (!partner.g1079GodPartner||partner.g1079GodPartner===c.id);
   });

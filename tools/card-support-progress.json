@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 11014,
-  "pendingNames": 835,
-  "phase": 2286,
-  "added": 2,
+  "supportedNames": 11017,
+  "pendingNames": 832,
+  "phase": 2287,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -139,7 +139,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 394,
+    "クリーチャー": 391,
     "デュエルメイト呪文": 8,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 57,
@@ -194,7 +194,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 524,
+    "未対応の能力文": 521,
     "複数面・特殊カードタイプまたは情報不足": 262,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -672598,17 +672598,349 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
-      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "e48dd0b0f3a05f8cfd75a835907aacccb2bb6feb"
+    },
+    {
+      "phase": 2287,
+      "checkedAt": "2026-12-01T09:22:18.924Z",
+      "baseline": "e48dd0b0f3a05f8cfd75a835907aacccb2bb6feb",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 11014,
+      "currentNames": 11017,
+      "remainingNames": 338,
+      "added": [
+        {
+          "id": "dmex17-068",
+          "name": "極限究極神アク"
+        },
+        {
+          "id": "dmex17-100",
+          "name": "極限超絶神ゼン"
+        },
+        {
+          "id": "dm23ex1-006",
+          "name": "機械神類 ヨミ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2287,
+        "baseline": "e48dd0b0f3a05f8cfd75a835907aacccb2bb6feb",
+        "originalDefinitionsUnchanged": 11014,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11017,
+        "uniqueIds": 11017,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11014,
+        "existingImageReferenceRowsUnchanged": 14508,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2287": {
+          "name": "official-2287",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2287.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.612,
+          "log": "tmp/duema-target-10000/official-2287.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2287-all": {
+          "name": "focused-2287-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2287-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.675,
+          "log": "tmp/duema-target-10000/focused-2287-all.log",
+          "passed": 43,
+          "logSha256": "0792def83473d50da8bc22fdf4583b0a67cbde7d84ad27268e18f8b427ef9991"
+        },
+        "related-2287": {
+          "name": "related-2287",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-skip-pattern=CPU|forty|game|match",
+            "tests/standard1334-effects.test.mjs",
+            "tests/standard1877-effects.test.mjs",
+            "tests/standard1964-effects.test.mjs",
+            "tests/standard1116-effects.test.mjs",
+            "tests/standard461-effects.test.mjs",
+            "tests/standard2253-effects.test.mjs",
+            "tests/standard2285-effects.test.mjs",
+            "tests/standard2286-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 116.581,
+          "log": "tmp/duema-target-10000/related-2287.log",
+          "passed": 394,
+          "logSha256": "fd16e87123df6baa187311b28339b13c22d27e88df586319a01a1d787d06a4d7"
+        },
+        "check-2287": {
+          "name": "check-2287",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.773,
+          "log": "tmp/duema-target-10000/check-2287.log",
+          "passed": 0,
+          "logSha256": "d20a94f153b2c885a93aed42d6dc3990d5065f957e5cf4855a33eb0eb5516ae7"
+        },
+        "audit-2287": {
+          "name": "audit-2287",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.976,
+          "log": "tmp/duema-target-10000/audit-2287.log",
+          "passed": 0,
+          "logSha256": "17bdde8232c0ec9b94961f2fc7a9f22fed80f8fb95c96897e4988c9529d9274d"
+        },
+        "invariants-2287": {
+          "name": "invariants-2287",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2287"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.284,
+          "log": "tmp/duema-target-10000/invariants-2287.log",
+          "passed": 0,
+          "logSha256": "9e21ea4ec5caadf50127c0f614927a3c81dedc12958413f3b8b824d5ca8e9c39"
+        },
+        "related-2287-god-departure": {
+          "name": "related-2287-god-departure",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=nativePARTdeparture|Destroying one physical God",
+            "tests/standard1966-effects.test.mjs",
+            "tests/standard2229-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 143.408,
+          "log": "tmp/duema-target-10000/related-2287-god-departure.log",
+          "passed": 38,
+          "logSha256": "a576a221d8a13e7474f6b8c10643ec3aeff668e1b932232ce23eb536ea3c1076",
+          "reason": "New correction preserves each physical God entry date after any God departure. Existing Origin grid and Penta chain departure cases only; previous full long groups were not restarted."
+        }
+      },
+      "totalTestsPassed": 475,
+      "manifest": "tools/support-phase-2287.json",
+      "supported": 11017,
+      "pending": 832,
+      "engineVersion": "0.602.811",
+      "held": [
+        {
+          "id": "dm23ex1-012",
+          "name": "機械神類 イズモ",
+          "reason": "Official research and image reviewed. Verify self-only God mana2 payment and source-relative current triple creature wipe before registration."
+        },
+        {
+          "id": "dmr12-v01",
+          "name": "無法神類 G・イズモ",
+          "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+        }
+      ],
+      "nextCandidates": [
+        "Machine Izumo own God mana-double and current triple wipe",
+        "G Izumo full physical cannot-leave guard",
+        "Remaining central Gods and old literal pending QAs"
+      ],
+      "verificationScope": "All3 official images reviewed, native original named partners as well as left/right/central links. Aku self/own God optional loot, linked attack target; Zen paid4 ramp1 blocker PB own-end untap. MachineYomi paid9 blocker PB, attack mandatory destroy cost<=current creature then optional grave creature<=freshly read current cost, physical source/group continuation and LKI across departures, evolution revival and entry restrictions. Literal QA43483 attack continuation and already-triggered Aku ability, QA43589 Vitalick tapped entry no event, QA41639 captured central permission and incoming cheap God before Genmu entry. Existing IDs/format, AES/service both seats. Two old registered pending interactions (Justice QA43486 and Cotton/Kiki QA43754) resolved literally, other11 kept. Central trigger covers God elements (Kiki seed), and linked PB preserves alternative inherited breaker choices per509.2c. God departures preserve each physical entry date per804.5, with related legacy departure tests split out.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        },
+        {
+          "cards": [
+            "dmr09-040",
+            "dmr09-041"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+        },
+        {
+          "cards": [
+            "dm23ex1-049"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+        },
+        {
+          "cards": [
+            "dmr11-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+        },
+        {
+          "cards": [
+            "dm23ex1-031"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+        },
+        {
+          "cards": [
+            "dm26ex2-053"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+          "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+        },
+        {
+          "cards": [
+            "dm26ex2-081"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+          "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+        },
+        {
+          "cards": [
+            "dm26ex2-077"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+          "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+        },
+        {
+          "phase": 2278,
+          "id": "dm29-s03",
+          "name": "邪眼皇アレクサンドルIII世",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+          "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+          "tests": "tests/standard2278-effects.test.mjs"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2287-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2287-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 18.775,
+          "log": "tmp/duema-target-10000/focused-2287-all-previous-1796115934342859000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2287-all.log",
+          "reason": "Fixture repairs: grave evolution revival needs a Demon base and native g34_Put base chooser rather than paid-summon evolution UI; no-base evolution correctly absent. ExactMove moves only one linked God card, so LKI test uses a standalone departure and explicitly verifies current remaining4cost when source God part leaves. Live cost, latest departure cost, and AES native service all passed. Wrong initial QA43754 test label was corrected after reading the actual official question; actual Kiki God tamaseed case is now tested."
+        },
+        {
+          "name": "focused-2287-cost",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=evolution revival|Revival stage|Already-triggered",
+            "tests/standard2287-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.615,
+          "log": "tmp/duema-target-10000/focused-2287-cost.log",
+          "reason": "Fixture repairs: grave evolution revival needs a Demon base and native g34_Put base chooser rather than paid-summon evolution UI; no-base evolution correctly absent. ExactMove moves only one linked God card, so LKI test uses a standalone departure and explicitly verifies current remaining4cost when source God part leaves. Live cost, latest departure cost, and AES native service all passed. Wrong initial QA43754 test label was corrected after reading the actual official question; actual Kiki God tamaseed case is now tested."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "resolvedRegisteredVerification": [
+        {
+          "cards": [
+            "dm23ex1-048"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+          "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test.",
+          "resolvedPhase": 2287,
+          "resolvedBy": "tests/standard2287-effects.test.mjs",
+          "resolution": "Literal official native-card interaction reproduced on both seats; exact stored pending reason superseded by the completed test and current implementation."
+        },
+        {
+          "phase": 2253,
+          "id": "dmr09-002",
+          "name": "聖霊左神ジャスティス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+          "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+          "tests": "tests/standard2253-effects.test.mjs",
+          "resolvedPhase": 2287,
+          "resolvedBy": "tests/standard2287-effects.test.mjs",
+          "resolution": "Literal official native-card interaction reproduced on both seats; exact stored pending reason superseded by the completed test and current implementation."
+        }
+      ]
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2286,
-    "nextPhase": 2287,
+    "lastVerifiedPhase": 2287,
+    "nextPhase": 2288,
     "workInProgress": null,
     "nextCandidates": [
-      "Machine Yomi live God cost at each destruction/revive step",
-      "Machine Izumo native God mana double and current triple wipe",
-      "G Izumo full cannot-leave rule"
+      "Machine Izumo own God mana-double and current triple wipe",
+      "G Izumo full physical cannot-leave guard",
+      "Remaining central Gods and old literal pending QAs"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -673521,11 +673853,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2286,
-      "baseline": "7ba7e35ee38622913a92f5acbacc86371a2d4338",
-      "supportedNames": 11014,
-      "artifact": "tools/target10000-registration-checkpoint-2286.json",
-      "checkedAt": "2026-12-01T08:52:32.434Z"
+      "phase": 2287,
+      "baseline": "e48dd0b0f3a05f8cfd75a835907aacccb2bb6feb",
+      "supportedNames": 11017,
+      "artifact": "tools/target10000-registration-checkpoint-2287.json",
+      "checkedAt": "2026-12-01T09:22:18.924Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -676644,8 +676976,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 11014,
-      "remaining": 341,
+      "currentNames": 11017,
+      "remaining": 338,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -676653,14 +676985,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2286,
+      "lastPhase": 2287,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2286.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2287.json",
       "nextCandidates": [
-        "Machine Yomi live God cost at each destruction/revive step",
-        "Machine Izumo native God mana double and current triple wipe",
-        "G Izumo full cannot-leave rule"
+        "Machine Izumo own God mana-double and current triple wipe",
+        "G Izumo full physical cannot-leave guard",
+        "Remaining central Gods and old literal pending QAs"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -709045,7 +709377,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2286,
+      "phase": 2287,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -709088,13 +709420,6 @@
         },
         {
           "cards": [
-            "dm23ex1-048"
-          ],
-          "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
-          "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
-        },
-        {
-          "cards": [
             "dmr11-003"
           ],
           "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
@@ -709129,14 +709454,6 @@
           "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
         },
         {
-          "phase": 2253,
-          "id": "dmr09-002",
-          "name": "聖霊左神ジャスティス",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
-          "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
-          "tests": "tests/standard2253-effects.test.mjs"
-        },
-        {
           "phase": 2278,
           "id": "dm29-s03",
           "name": "邪眼皇アレクサンドルIII世",
@@ -709146,7 +709463,30 @@
         }
       ],
       "fullSuiteStatus": "中断・合否未確認",
-      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
+      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun.",
+      "resolvedRegisteredVerification": [
+        {
+          "cards": [
+            "dm23ex1-048"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+          "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test.",
+          "resolvedPhase": 2287,
+          "resolvedBy": "tests/standard2287-effects.test.mjs",
+          "resolution": "Literal official native-card interaction reproduced on both seats; exact stored pending reason superseded by the completed test and current implementation."
+        },
+        {
+          "phase": 2253,
+          "id": "dmr09-002",
+          "name": "聖霊左神ジャスティス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+          "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+          "tests": "tests/standard2253-effects.test.mjs",
+          "resolvedPhase": 2287,
+          "resolvedBy": "tests/standard2287-effects.test.mjs",
+          "resolution": "Literal official native-card interaction reproduced on both seats; exact stored pending reason superseded by the completed test and current implementation."
+        }
+      ]
     },
     "newlyObservedRegression2144": {
       "tests": [
@@ -709308,8 +709648,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 11014,
-      "remaining": 341,
+      "currentNames": 11017,
+      "remaining": 338,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -709317,14 +709657,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2286,
+      "lastPhase": 2287,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2286.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2287.json",
       "nextCandidates": [
-        "Machine Yomi live God cost at each destruction/revive step",
-        "Machine Izumo native God mana double and current triple wipe",
-        "G Izumo full cannot-leave rule"
+        "Machine Izumo own God mana-double and current triple wipe",
+        "G Izumo full physical cannot-leave guard",
+        "Remaining central Gods and old literal pending QAs"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -761200,10 +761540,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2286,
+    "phase": 2287,
     "threshold": 11355,
-    "supportedNames": 11014,
-    "pendingNames": 835,
+    "supportedNames": 11017,
+    "pendingNames": 832,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -761212,7 +761552,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2286.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2287.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

@@ -174,6 +174,19 @@ export function createSixPhotoRules(api){
  function namedLock1643(s,p,names){return (s.extLimits||[]).some(l=>l.kind==='g1643NamedCreatureLock'&&l.player===p&&l.names.some(n=>names.includes(n))&&!api.spellIgnored(s,{type:'spell',spellSource:l.spellSource,cost:l.spellCost}));}
  function nextOpponentStay1643(s,p){return (s.extLimits||[]).some(l=>l.kind==='g1643NextOpponentStay'&&l.player===p&&s.active===l.who&&s.players[l.who].turns>l.afterTurns&&!api.spellIgnored(s,{type:'spell',spellSource:l.spellSource,cost:l.spellCost}));}
  function sourceHost474(s,t){if(!t)return null;for(const p of[0,1]){const x=s.players[p].battle.find(y=>api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0)));if(x)return{p,x};}return null;}
+ function godSource2287(s,t){
+  const frame=t.g2287GodSource;
+  if(!frame)return sourceHost474(s,t)?.x||null;
+  const matches=(x,r)=>api.allLayers(x).some(y=>y.uid===r.uid&&(y.incarnation||0)===(r.incarnation||0));
+  const pool=s.players[t.p].battle;
+  return pool.find(x=>matches(x,frame.primary))||pool.find(x=>frame.root&&matches(x,frame.root))||pool.find(x=>frame.refs.some(r=>matches(x,r)))||null;
+ }
+ function godCost2287(s,t){
+  const x=godSource2287(s,t),frame=t.g2287GodSource;
+  if(x&&!x.sealed){const n=cost(effective(x,s));if(frame){frame.lastCost=n===Infinity?'∞':n;frame.root={uid:x.uid,incarnation:x.incarnation||0};frame.refs=api.allLayers(x).map(y=>({uid:y.uid,incarnation:y.incarnation||0}));}return n;}
+  return frame?.lastCost==='∞'?Infinity:frame?.lastCost??cost(card(t.source));
+ }
+
  function kinHost2055(s,p,ref){return s.players[p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation&&!x.sealed&&!x.faceDown&&api.isCreature(s,x));}
  function kinMana2055(s,p,ref){const host=kinHost2055(s,p,ref);return host?s.players[p].mana.filter(y=>matches(s,p,y,{creature:true,evolution:true,color:'自然',race:'侵略者'})&&manaEvolution1701(s,p,host,y,Infinity)):[];}
  // QA41979 follows the original seed through evolution, while checking BOTH bases.
@@ -8624,6 +8637,15 @@ export function createSixPhotoRules(api){
  case'g34_DrawAfterGear816':
   if(own.grave.some(y=>y.uid===t.target))start(s,t,[{op:'DrawUpTo',n:2}]);
   break;
+ case'g34_MachineYomi2287':{
+  const n=godCost2287(s,t);
+  put(s,{...t,op:'g34_Target',to:'grave',filter:{creature:true,max:n},spell:false,creatureOrigin:t.p,g1772CarrierCost:n},
+   {...t,op:'g34_MachineYomiRevive2287'});break;
+ }
+ case'g34_MachineYomiRevive2287':{
+  const n=godCost2287(s,t);
+  put(s,{...t,op:'g34_Select',origin:'grave',n:1,optional:true,deploy:true,g236GraveDeploy:true,filter:{creature:true,max:n},creatureOrigin:t.p,g1772CarrierCost:n});break;
+ }
  case'g34_DrawUpTo':if(t.n>0)choice(s,t,'あと'+t.n+'枚まで引けます。1枚引く？',[opt('1枚引く',true,t.g203Draw&&own.deck.length<=1&&creatures(s,t.p).some(y=>effective(y,s).shako)?1000:own.deck.length>1?10:-100),skip()]);break;
  case'g34_StartDraw729':{
   if(!t.sources.length){api.draw(s,t.p,t.n,t.drawOptions??{turnDraw:true});break;}
@@ -14697,7 +14719,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  if(!api.selfStopped(s,p))for(const defs of c.g1547ExtraAttacks||[])queue(s,p,x,defs);
  if(!api.ignored(s,x)&&!api.selfStopped(s,p))for(const part of[x,...(x.godLinks||[])]){
   const def=card({...part,godLinks:[]});
-  if(def.g1878GodAttack)queue(s,p,part,def.g1878GodAttack.map(d=>d.g2229LinkedCount?{...d,lastKnownCount:x.godLinks?.length||0}:d.g1967PhysicalCount?{...d,lastKnownCount:api.allLayers(x).length}:d.g1878Linked?{...d,g1878LastLinked:!!x.godLinks?.length}:d),def.id);
+  if(def.g1878GodAttack)queue(s,p,part,def.g1878GodAttack.map(d=>d.op==='MachineYomi2287'?{...d,g2287GodSource:{primary:{uid:part.uid,incarnation:part.incarnation||0},root:{uid:x.uid,incarnation:x.incarnation||0},refs:api.allLayers(x).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),lastCost:cost(c)===Infinity?'∞':cost(c)}}:d.g2229LinkedCount?{...d,lastKnownCount:x.godLinks?.length||0}:d.g1967PhysicalCount?{...d,lastKnownCount:api.allLayers(x).length}:d.g1878Linked?{...d,g1878LastLinked:!!x.godLinks?.length}:d),def.id);
  }
  if(c.g34Attack&&!api.selfStopped(s,p)){
   // Attack trigger conditions are checked before any attack effects resolve (QA 42519).

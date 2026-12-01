@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.810';
+export const ENGINE_VERSION='0.602.811';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -651,7 +651,7 @@ export function effectiveCard(inst,context,forPower=false){
  }
  // A granted threshold breaker reads power after continuous ability grants.
  if(c.g135PowerBreaker&&!forPower){const n=power(inst,inst.uid===context.attack?.attacker||inst.uid===context.attackLifecycle?.uid&&(inst.incarnation||0)===(context.attackLifecycle.incarnation||0),context);c={...c,breaker:c.breaker==='∞'?'∞':Math.max(Number(c.breaker)||1,n>=6000?2:1)};}
- const choosePowered=c.g1116PoweredChoice&&c.breaker!==undefined&&c.breaker!==0;
+ const choosePowered=(c.g1116PoweredChoice||c.poweredBreaker&&inst.godLinks?.length)&&c.breaker!==undefined&&c.breaker!==0;
  const civilizationBreaker=c.g1188CivilizationBreaker&&!forPower;
  const breakerChoices=(doubleBreakerChoice||choosePowered||civilizationBreaker||c.g1512Breaker||grantedTriple)&&!forPower?
   (civilizationBreaker&&c.breaker===undefined?[]:[c.breaker]):null;
@@ -2048,6 +2048,18 @@ function rememberBattleInformation(s,owner,host,leaving){
  const pending=[...(s.pendingEffects||[]),...(s.triggers?.entries||[]),...(s.judge?.deferredEffects||[])];
  const all=[...pending.map(e=>e.task),...(s.extTasks||[])].filter(Boolean);
  const departs=ref=>leaving.some(card=>card.uid===ref.uid&&(card.incarnation||0)===(ref.incarnation||0));
+ // An already-triggered God attack retains the current creature's cost on departure.
+ // Physical source and unit refs also survive a root changing during G-link.
+ const stampGod2287=(t,actor=t.p)=>{
+  const frame=t.g2287GodSource;
+  if(frame){const matches=(x,r)=>layers(x).some(y=>y.uid===r.uid&&(y.incarnation||0)===(r.incarnation||0)),pool=s.players[owner].battle;
+   const current=pool.find(x=>matches(x,frame.primary))||pool.find(x=>frame.root&&matches(x,frame.root))||pool.find(x=>frame.refs.some(r=>matches(x,r)));
+   if(actor===owner&&current===host){const n=costValue(effectiveCard(host,s));frame.lastCost=n===Infinity?'∞':n;frame.root={uid:host.uid,incarnation:host.incarnation||0};frame.refs=layers(host).map(y=>({uid:y.uid,incarnation:y.incarnation||0}));}
+  }
+  for(const d of t.defs||[])stampGod2287(d,actor);
+ };
+ for(const t of [...all,s.decision?.task].filter(Boolean))stampGod2287(t);
+
  const tasks=all.filter(task=>{
   const readsDepartingPower=def=>{
    if(['TargetBelowSource692','g34_TargetBelowSource692','Ouga2218','g34_Ouga2218'].includes(def.op))
@@ -3483,7 +3495,7 @@ function advanceLeaving(s){if(s.lossEvent)return;
    else if(remaining.length>1&&!split)next.godLinks=remaining.slice(1);
    if(!centralGraph2285&&gridGroups?.length>1&&s.attack&&parts.some(x=>s.attack.attacker===x.uid))s.attack=null;
    if(next!==top)for(const aura of attachedAuras1352(s,row.player,top))aura.auraTo1352={uid:next.uid,incarnation:next.incarnation||0};
-   const shared=['tapped',...(!centralGraph2285?['entered']:[]),'buff','unblocked','powerModifiers','tapLocks','gospelSpeed'];
+   const shared=['tapped','buff','unblocked','powerModifiers','tapLocks','gospelSpeed'];
    if(next!==top){
     for(const key of shared)if(top[key]!==undefined)next[key]=structuredClone(top[key]);
     if(centralGraph2285)delete next.g34Grants;
