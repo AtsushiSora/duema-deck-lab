@@ -913,6 +913,7 @@ export function createSixPhotoRules(api){
   if(f.g1064ManaColors)return f.g1064ManaColors.every(color=>manaCondition267(s,p,{color,n:1}));
   if(f.g1064NoElements)return !s.players[p].battle.some(x=>!x.sealed&&!x.faceDown);
   if(f.g951AnyHandMin!==undefined)return s.players.some(player=>player.hand.length>=f.g951AnyHandMin);
+  if(f.g2258SummonsMin!==undefined){const history=s.g463Summons?.[p];return history?.turn===s.turn&&history.n>=f.g2258SummonsMin;}
   if(f.g876SummonNumber!==undefined){
    const history=s.g463Summons?.[p];
    return (history?.turn===s.turn?history.n:0)+1===f.g876SummonNumber;

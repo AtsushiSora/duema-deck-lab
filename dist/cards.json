@@ -362211,21 +362211,211 @@
       ],
       "supportBatch": "phase-2257",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm39-040",
+      "name": "ケロディSP",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ゲル・フィッシュ",
+      "text": "【M・ソウル】\nこのクリーチャーが破壊される時、墓地に置くかわりに手札に戻す。\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを５枚タップして次の t 能力を使ってもよい。 t バトルゾーンに自分の、名前に《G・ホーガン》とあるサイキック・クリーチャーがなければ、《時空のスター・G・ホーガン》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-040",
+      "limit": 4,
+      "g736AttackInstead": true,
+      "g804ManaTapCost": 5,
+      "g439Tap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "max": 0,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g819CreatureNameIncludes": "G・ホーガン"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g201ExactName": "時空のスター・G・ホーガン"
+              }
+            }
+          ]
+        }
+      ],
+      "g558Souls": [
+        "M"
+      ],
+      "destroyToHand": true,
+      "supportBatch": "phase-2258",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm39-045",
+      "name": "ヤミノ・ストライクSP",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ダーク・モンスター",
+      "text": "【B・ソウル】\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを１体選ぶ。次の相手のターン、そのクリーチャーは可能であれば攻撃する。\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを４枚タップして次の t 能力を使ってもよい。 t バトルゾーンに自分の、名前に《ガンヴィート》とあるサイキック・クリーチャーがなければ、《時空の凶兵ブラック・ガンヴィート》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-045",
+      "limit": 4,
+      "g736AttackInstead": true,
+      "g804ManaTapCost": 4,
+      "g439Tap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "max": 0,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g819CreatureNameIncludes": "ガンヴィート"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g201ExactName": "時空の凶兵ブラック・ガンヴィート"
+              }
+            }
+          ]
+        }
+      ],
+      "g558Souls": [
+        "B"
+      ],
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "g546Force": "nextOpponent",
+          "g1106NoTapInstead": true
+        }
+      ],
+      "supportBatch": "phase-2258",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm39-008",
+      "name": "時空のスター・G・ホーガン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "サイバー・コマンド",
+      "text": "【M・ソウル】\n自分の水のクリーチャーの召喚コストを１少なくしてもよい。ただし、コストは１より少なくならない。\n覚醒 - 自分のターンの終わりに、そのターン、自分のクリーチャーを３体以上召喚していた場合、このクリーチャーをコストの大きいほうに裏返す。\nW・ブレイカー (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【呪文面】\n【M・ソウル】\n自分のクリーチャーを召喚した時、自分の山札の上から１枚目を見る。そのカードがクリーチャーであれば、バトルゾーンに出してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-008",
+      "limit": 4,
+      "psychic": true,
+      "g558Souls": [
+        "M"
+      ],
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2258SummonsMin": 3
+          },
+          "defs": [
+            {
+              "op": "Awaken1095",
+              "g1102DirectAwaken": true
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "イチバンの覚醒者オーシャン・G・ホーガン",
+        "type": "creature",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 15,
+        "power": 11000,
+        "race": "サイバー・コマンド",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-008b.jpg",
+        "g558Souls": [
+          "M"
+        ],
+        "breaker": 2,
+        "g174End": null,
+        "g808SummonWatch": {
+          "who": "self",
+          "defs": [
+            {
+              "op": "LookDeploy530",
+              "n": 1,
+              "limit": 1,
+              "filter": {
+                "creature": true
+              },
+              "g841DeckPeek": true,
+              "rest": "top"
+            }
+          ]
+        },
+        "g349SummonAuras": null
+      },
+      "g349SummonAuras": [
+        {
+          "filter": {
+            "color": "水"
+          },
+          "amount": 1,
+          "g560Optional": true
+        }
+      ],
+      "supportBatch": "phase-2258",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2257,
-    "checkedAt": "2026-12-01T03:25:17.006Z",
-    "baseCount": 10952,
-    "newEffectCards": 2,
+    "phase": 2258,
+    "checkedAt": "2026-12-01T03:33:10.650Z",
+    "baseCount": 10954,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10954,
+    "totalCount": 10957,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36564/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36239/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -398856,6 +399046,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/41979/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2257,
+        "checkedAt": "2026-12-01T03:25:17.006Z",
+        "baseCount": 10952,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10954,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36564/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
