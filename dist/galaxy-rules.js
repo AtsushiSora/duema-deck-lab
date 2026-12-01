@@ -31,7 +31,7 @@ export function createGalaxyRules(api){
   case'g22ManaPermit':choice(s,t,'このターン、マナから召喚できるクリーチャーを選ぶ',own.mana.filter(x=>card(x).type==='creature').map(x=>opt(card(x).name,x.uid,cost(card(x)),card(x).id)));break;
   case'g22Speed':if(own.mana.some(x=>api.manaColors(card(x),s,t.p).includes('火')))choice(s,t,'スピードアタッカーを与える他のクリーチャーを選ぶ',creatures(s,t.p).filter(x=>x.uid!==t.uid).map(x=>opt(card(x).name,x.uid,x.entered===s.turn?20:0,x.cardId)));break;
   case'g22BounceEnd':{const x=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);if(x)move(s,[{player:t.p,uid:x.uid,to:'hand'}]);break;}
-  case'g22Replace':{const e=t.entryUid?s.g22Entries?.find(e=>e.inst.uid===t.entryUid):s.g22Entry;if(!e)break;choice(s,t,'バトルゾーンに出ることを置き換える効果を選ぶ',e.choices.map((x,i)=>opt(card(x.source).name+'：'+(x.to==='mana'?'マナへ':x.to==='hand'?'手札へ':x.to==='untap1619'?'アンタップして出す':'墓地へ'),i,x.to==='grave'?5:10,x.source)));break;}
+  case'g22Replace':{const e=t.entryUid?s.g22Entries?.find(e=>e.inst.uid===t.entryUid):s.g22Entry;if(!e)break;choice(s,t,'バトルゾーンに出ることを置き換える効果を選ぶ',e.choices.map((x,i)=>opt(card(x.source).name+'：'+(x.to==='mana'?'マナへ':x.to==='hand'?'手札へ':x.to==='extra'?'超次元へ':x.to==='untap1619'?'アンタップして出す':'墓地へ'),i,x.to==='grave'?5:10,x.source)));break;}
   default:throw Error('未実装のギャラクシー効果：'+t.op);
  }return true;}
  function chosen(s,t,value){if(!t.op.startsWith('g22'))return false;const own=s.players[t.p];switch(t.op){
@@ -52,7 +52,7 @@ export function createGalaxyRules(api){
   const text=c.text||'';
   return c.g568Alt?.entry?text.split('\n').some(line=>trigger.exec(line)?.index===0):trigger.test(text);
  }
- function replacementOptions(s,p,c,origin,execution=true,manaCount=s.players[p].mana.length,paidMana=false){const list=[...api.fifteen.replacementOptions(s,p,c,origin,manaCount)];if(api.wouldEnterCreature(s,p,c)&&!String(c.race).includes('ドラゴン'))for(const owner of[0,1])for(const x of creatures(s,owner))if(effective(x,s).dragonOnlyEntry)list.push({source:x.cardId,owner,to:'grave'});if(origin==='deck')for(const owner of[0,1])for(const x of s.players[owner].battle)if(effective(x,s).deckRedirect)list.push({source:x.cardId,owner,to:'grave'});else if(effective(x,s).g1365DeckShuffle)list.push({source:x.cardId,owner,to:'deckShuffle1365'});for(const x of creatures(s,1-p)){const d=effective(x,s);if(d.g2227NoManaEntry&&s.active===p&&!paidMana&&api.wouldEnterCreature(s,p,c))list.push({source:x.cardId,owner:1-p,to:'mana'});if(d.g40Brella&&origin!=='hand'&&api.wouldEnterCreature(s,p,c)&&cost(c)<=4)list.push({source:x.cardId,owner:1-p,to:'grave'});if(d.g38Ritsui&&api.wouldEnterCreature(s,p,c)&&(s.players[p].enteredThisTurn||0)>=2)list.push({source:x.cardId,owner:1-p,to:'mana'});
+ function replacementOptions(s,p,c,origin,execution=true,manaCount=s.players[p].mana.length,paidMana=false){const list=[...api.fifteen.replacementOptions(s,p,c,origin,manaCount)];if(origin!=='hand'&&['creature','seed','field','weapon','fortress','gear','aura','artifact','duelist'].includes(c.type))for(const owner of[0,1])for(const x of creatures(s,owner))if(!x.sealed&&!x.faceDown&&effective(x,s).g2353Alice)list.push({source:x.cardId,owner,to:'hand',toOwnerHand:true});if(api.wouldEnterCreature(s,p,c)&&!String(c.race).includes('ドラゴン'))for(const owner of[0,1])for(const x of creatures(s,owner))if(effective(x,s).dragonOnlyEntry)list.push({source:x.cardId,owner,to:'grave'});if(origin==='deck')for(const owner of[0,1])for(const x of s.players[owner].battle)if(effective(x,s).deckRedirect)list.push({source:x.cardId,owner,to:'grave'});else if(effective(x,s).g1365DeckShuffle)list.push({source:x.cardId,owner,to:'deckShuffle1365'});for(const x of creatures(s,1-p)){const d=effective(x,s);if(d.g2353Glassa&&s.active===p&&execution===false&&api.wouldEnterCreature(s,p,c))list.push({source:x.cardId,owner:1-p,to:'extra',toOwnerExtra:true});if(d.g2227NoManaEntry&&s.active===p&&!paidMana&&api.wouldEnterCreature(s,p,c))list.push({source:x.cardId,owner:1-p,to:'mana'});if(d.g40Brella&&origin!=='hand'&&api.wouldEnterCreature(s,p,c)&&cost(c)<=4)list.push({source:x.cardId,owner:1-p,to:'grave'});if(d.g38Ritsui&&api.wouldEnterCreature(s,p,c)&&(s.players[p].enteredThisTurn||0)>=2)list.push({source:x.cardId,owner:1-p,to:'mana'});
   if(d.g1147ThirdEntryToGrave&&api.wouldEnterCreature(s,p,c)&&(s.players[p].enteredThisTurn||0)>=2)
    list.push({source:x.cardId,owner:1-p,to:'grave',toOwnerGrave:true});
   if(d.g2290EntryMana&&api.wouldEnterCreature(s,p,c))list.push({source:x.cardId,owner:1-p,to:'mana'});if(d.g38Bell&&origin!=='hand'&&api.wouldEnterCreature(s,p,c)&&(d.g898BellMax===undefined||cost(c)<=d.g898BellMax))list.push({source:x.cardId,owner:1-p,to:'hand'});if(d.g34Role==='quake'&&c.type==='creature'&&(!execution||c.g34FreeCast))list.push({source:x.cardId,owner:1-p,to:'mana'});if(d.gaiaEntry&&c.type==='creature'&&gaiaEntryText(c))list.push({source:x.cardId,owner:1-p,to:'mana'});if(d.noNonsummonEntry&&s.active===p&&c.type==='creature'&&execution===false)list.push({source:x.cardId,owner:1-p,to:'grave'});if(d.g1693TappedEntryGrave&&!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&s.active===1-p&&x.tapped&&api.wouldEnterCreature(s,p,c))list.push({source:x.cardId,owner:1-p,to:'grave',toOwnerGrave:true});if(d.magnum&&s.active===1-p&&c.type==='creature')list.push({source:x.cardId,owner:1-p,to:'grave'});if(d.g2187Gaia&&c.type==='creature'&&s.players[1-p].mana.length>manaCount)list.push({source:x.cardId,owner:1-p,to:'mana'});if(d.tokoshie&&origin!=='hand')list.push({source:x.cardId,owner:1-p,to:'mana'});if(d.caddy&&s.active===p&&c.type==='creature'&&cost(c)>manaCount)list.push({source:x.cardId,owner:1-p,to:'mana'});if(d.g26Queen&&c.type==='creature'&&cost(c)>manaCount)list.push({source:x.cardId,owner:1-p,to:'mana'});if(d.segare&&!(api.extremeProtected(s,1-p)&&api.effectActor(s)===p)&&c.type==='creature'&&cost(c)>manaCount)list.push({source:x.cardId,owner:1-p,to:'mana',segare:x.uid});}if(c.type==='creature'&&execution===false)for(const x of s.players[1-p].shields.flatMap(api.shieldCards))if(x.faceUp&&card(x).g26Hustle)list.push({source:x.cardId,owner:1-p,to:'mana'});if(c.type==='creature'&&execution===false&&api.wouldEnterCreature(s,p,c))for(const owner of[0,1])for(const x of s.players[owner].battle){
@@ -84,10 +84,10 @@ export function createGalaxyRules(api){
    }
   }
   // Hand-evolution material moves with the creature under Gaia or Zoro (QA39125, QA48906).
-  if(card(x).g827HandWaterEvolution&&(card(r.source).gaiaEntry||card(r.source).g2290Kent||card(r.source).g2227NoManaEntry||r.g35Role==='zoro'))
+  if(card(x).g827HandWaterEvolution&&(card(r.source).gaiaEntry||card(r.source).g2290Kent||card(r.source).g2227NoManaEntry||card(r.source).g2353Glassa||card(r.source).g2353Alice||r.g35Role==='zoro'))
    api.attachHandEvolution(s,e.p,x,e.baseUid);
   // Creature replacements move the grave-evolution stack together (QA39123, QA48906).
-  if((card(r.source).gaiaEntry||card(r.source).g2290Kent||card(r.source).g2227NoManaEntry||r.g35Role==='zoro')&&Array.isArray(e.baseUid)&&
+  if((card(r.source).gaiaEntry||card(r.source).g2290Kent||card(r.source).g2227NoManaEntry||card(r.source).g2353Glassa||card(r.source).g2353Alice||r.g35Role==='zoro')&&Array.isArray(e.baseUid)&&
    (card(x).g31Evolution?.zone==='grave'||card(x).graveEvolution)){
    const bases=e.baseUid.map(uid=>own.grave.find(y=>y.uid===uid));
    if(bases.some(y=>!y))throw Error('墓地進化元がありません');
@@ -103,11 +103,13 @@ export function createGalaxyRules(api){
    }
   }
   const all=api.layers(x),moved=[];for(const y of all){const old=origins.get(y.uid);clear(y,r.to);if(old?.zone===r.to&&(!r.toOwnerGrave||(y.cardOwner??e.p)===e.p)){if(old.serial===undefined)delete y.zoneSerial;else y.zoneSerial=old.serial;y.tapped=old.tapped;own[r.to].push(y);}else moved.push(y);}
-  if(r.toOwnerGrave){
+  if(r.toOwnerHand||r.toOwnerExtra){
+   for(const owner of[0,1])api.addAfterDeckReplacement1365(s,owner,r.to,...moved.filter(y=>(y.cardOwner??e.p)===owner));
+  }else if(r.toOwnerGrave){
    for(const owner of [0,1])api.addAfterDeckReplacement1365(s,owner,'grave',...moved.filter(y=>(y.cardOwner??e.p)===owner));
   }else if(moved.length)api.addAfterDeckReplacement1365(s,e.p,r.to,...moved);
   api.fifteen.replaced(s,e,r);
-  log(s,e.p,'entryReplace',card(r.source).name+'でバトルゾーンのかわりに'+(r.to==='mana'?'マナ':r.to==='hand'?'手札':r.to==='deckShuffle1365'?'山札に戻してシャッフル':'墓地')+'へ',{cardId:x.cardId});
+  log(s,e.p,'entryReplace',card(r.source).name+'でバトルゾーンのかわりに'+(r.to==='mana'?'マナ':r.to==='hand'?'手札':r.to==='extra'?'超次元ゾーン':r.to==='deckShuffle1365'?'山札に戻してシャッフル':'墓地')+'へ',{cardId:x.cardId});
   if(e.options.g831DeckBase)api.deckCheck(s,e.p);
   if(r.segare&&s.players[1-e.p].battle.some(x=>x.uid===r.segare))move(s,[{player:1-e.p,uid:r.segare,to:'mana',by:e.options.effectController??api.effectActor(s)}]);
  }

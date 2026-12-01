@@ -142062,5 +142062,137 @@
         }
       ]
     }
+  },
+  "dmex18-009": {
+    "phase": 2353,
+    "faces": [
+      {
+        "name": "次世代龍覇 グラッサ＆タレット",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分のクリーチャーすべてに「スピードアタッカー」を与える。\n相手のターン中に、相手のクリーチャーが召喚以外の方法で出る時、相手はかわりにそのクリーチャーを超次元ゾーンに置く。\nこのクリーチャーが破壊された時、火のコスト６以下のウエポンを１枚、自分の超次元ゾーンから出してもよい。（自分のクリーチャー１体に装備して出す）",
+        "race": "ヒューマノイド爆/チルドレン/ドラグナー",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g2353Glassa": true,
+      "g172Death": [
+        {
+          "op": "Offer",
+          "title": "火のコスト6以下のウエポンを出す？",
+          "defs": [
+            {
+              "op": "ExtraHost2167",
+              "g2353OnlyHost": true,
+              "deploy": {
+                "op": "DeployDragheart1361",
+                "options": [
+                  {
+                    "max": 6,
+                    "color": "火",
+                    "type": "weapon"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26ex4-044": {
+    "phase": 2353,
+    "faces": [
+      {
+        "name": "親愛なる友 アリス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nエレメントが手札以外から出る時、かわりに持ち主の手札に戻す。",
+        "race": "マジック・アウトレイジ",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "g2353Alice": true
+    }
+  },
+  "dmrp12-086": {
+    "phase": 2353,
+    "faces": [
+      {
+        "name": "零星シェダス",
+        "typeText": "オレガ・オーラ",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "これを付けたクリーチャーは「ブロッカー」を得、相手プレイヤーを攻撃できない。\nこれを付けたクリーチャーがブロックした時、そのブロックの後で、そのクリーチャーを破壊する。\nこれを付けたクリーチャーが破壊された時、コスト３以下の進化ではないクリーチャー１体またはコスト３以下のオーラを１枚、自分の墓地からバトルゾーンに出す。",
+        "race": "マフィ・ギャング/デリートロン/ゼロリスト",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "auraPower": 2000,
+      "g1421AuraGrants": {
+        "blocker": true,
+        "noPlayerAttack": true
+      },
+      "g1809HostBlock": [
+        {
+          "op": "AuraBlockDeath2353"
+        }
+      ],
+      "g1460HostDeath": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": false,
+          "filter": {
+            "max": 3,
+            "any": [
+              {
+                "creature": true,
+                "nonEvolution": true
+              },
+              {
+                "aura": true
+              }
+            ]
+          }
+        }
+      ],
+      "type": "aura",
+      "power": 0
+    }
   }
 }

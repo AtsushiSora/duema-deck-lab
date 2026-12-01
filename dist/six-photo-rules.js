@@ -3365,7 +3365,7 @@ export function createSixPhotoRules(api){
  case'g34_ExtraHost2167':{
   const rows=creatures(s,t.p).filter(y=>!y.sealed);
   if(rows.length)choice(s,t,'ウエポンを装備する自分のクリーチャーを選ぶ',rows.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},cost(card(y)),y.cardId)));
-  else start(s,{...t,uid:null,incarnation:0},[t.deploy]);
+  else if(!t.g2353OnlyHost)start(s,{...t,uid:null,incarnation:0},[t.deploy]);
   break;
  }
  case'g34_OtherSacrifice2167':{
@@ -5732,6 +5732,10 @@ export function createSixPhotoRules(api){
   const host=sourceHost474(s,t.g831Subject)?.x,n=host&&!host.sealed?cost(effective(host,s)):t.g831LastCost??t.g831Subject.cost,limit=n===Infinity?'∞':n;
   start(s,t,[{op:'Execute',origin:'hand',spellOnly:true,optional:true,filter:{g228Face:{type:'spell'}},g1962BelowCost:limit}]);
   break;
+ }
+ case'g34_AuraBlockDeath2353':{
+  const host=t.host&&own.battle.find(y=>y.uid===t.host.uid&&(y.incarnation||0)===t.host.incarnation);
+  if(host)start(s,{...t,uid:host.uid,incarnation:host.incarnation||0},[{op:'AfterAttack542',defs:[{op:'SelfDestroy'}]}]);break;
  }
  case'g34_JennyRaid2351':{
   const key='jenny2351:'+t.uid+'@'+(t.incarnation||0);if(s.once?.[key]===s.turn)break;
@@ -11241,13 +11245,14 @@ export function createSixPhotoRules(api){
  case'g34_ManaAura1437':{
   const x=v&&own.mana.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial&&!x.faceDown&&card(x).type==='aura'&&cost(card(x))<=t.max);
   const host=api.auraHost1352(s,t.p,t.host);
-  if(x&&host&&api.canMoveZone(s,t.p,'mana')&&api.canEnter(s,t.p,card(x),{origin:'mana',execution:false,auraHost:t.host})){remove(own.mana,x.uid);clear(x,'battle');api.attachAura1352(s,t.p,x,host,'mana');}break;
+  if(x&&host&&api.canMoveZone(s,t.p,'mana')&&api.canEnter(s,t.p,card(x),{origin:'mana',execution:false,auraHost:t.host})){remove(own.mana,x.uid);if(!api.auraEntryReplacement2353(s,t.p,x,'mana')){clear(x,'battle');api.attachAura1352(s,t.p,x,host,'mana');}}break;
  }
  case'g34_AuraFromGrave1354':{
   const aura=v&&graveAuras1354(s,t).find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
   if(!aura)break;
   const host=api.auraHost1352(s,t.p,t.host);
   remove(own.grave,aura.uid);
+  if(api.auraEntryReplacement2353(s,t.p,aura,'grave'))break;
   clear(aura,'battle');
   api.attachAura1352(s,t.p,aura,host,'grave');
   break;

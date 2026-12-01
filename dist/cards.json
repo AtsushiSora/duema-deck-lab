@@ -372710,18 +372710,139 @@
       ],
       "supportBatch": "phase-2352",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-009",
+      "name": "次世代龍覇 グラッサ＆タレット",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ヒューマノイド爆/チルドレン/ドラグナー",
+      "text": "自分のクリーチャーすべてに「スピードアタッカー」を与える。\n相手のターン中に、相手のクリーチャーが召喚以外の方法で出る時、相手はかわりにそのクリーチャーを超次元ゾーンに置く。\nこのクリーチャーが破壊された時、火のコスト６以下のウエポンを１枚、自分の超次元ゾーンから出してもよい。（自分のクリーチャー１体に装備して出す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-009",
+      "limit": 4,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g2353Glassa": true,
+      "g172Death": [
+        {
+          "op": "Offer",
+          "title": "火のコスト6以下のウエポンを出す？",
+          "defs": [
+            {
+              "op": "ExtraHost2167",
+              "g2353OnlyHost": true,
+              "deploy": {
+                "op": "DeployDragheart1361",
+                "options": [
+                  {
+                    "max": 6,
+                    "color": "火",
+                    "type": "weapon"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2353",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-044",
+      "name": "親愛なる友 アリス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 3000,
+      "race": "マジック・アウトレイジ",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nエレメントが手札以外から出る時、かわりに持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-044",
+      "limit": 4,
+      "gStrike": true,
+      "g2353Alice": true,
+      "supportBatch": "phase-2353",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp12-086",
+      "name": "零星シェダス",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "aura",
+      "cost": 4,
+      "power": 0,
+      "race": "マフィ・ギャング/デリートロン/ゼロリスト",
+      "text": "これを付けたクリーチャーは「ブロッカー」を得、相手プレイヤーを攻撃できない。\nこれを付けたクリーチャーがブロックした時、そのブロックの後で、そのクリーチャーを破壊する。\nこれを付けたクリーチャーが破壊された時、コスト３以下の進化ではないクリーチャー１体またはコスト３以下のオーラを１枚、自分の墓地からバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-086",
+      "limit": 4,
+      "auraPower": 2000,
+      "g1421AuraGrants": {
+        "blocker": true,
+        "noPlayerAttack": true
+      },
+      "g1809HostBlock": [
+        {
+          "op": "AuraBlockDeath2353"
+        }
+      ],
+      "g1460HostDeath": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": false,
+          "filter": {
+            "max": 3,
+            "any": [
+              {
+                "creature": true,
+                "nonEvolution": true
+              },
+              {
+                "aura": true
+              }
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2353",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2352,
-    "checkedAt": "2026-12-01T20:22:29.764Z",
-    "baseCount": 11194,
+    "phase": 2353,
+    "checkedAt": "2026-12-01T20:28:27.966Z",
+    "baseCount": 11197,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11197,
+    "totalCount": 11200,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39844/"
+      "https://dm.takaratomy.co.jp/rule/qa/40868/"
     ],
     "next": [
       "手動で11,355種類へ。push・公開・Netlify更新なし。"
@@ -410856,6 +410977,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2352,
+        "checkedAt": "2026-12-01T20:22:29.764Z",
+        "baseCount": 11194,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11197,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39844/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]
