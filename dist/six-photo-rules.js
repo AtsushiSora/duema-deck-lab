@@ -896,6 +896,7 @@ export function createSixPhotoRules(api){
   if(f.g1179OpponentMoreHand)return s.players[1-p].hand.length>s.players[p].hand.length;
   if(f.g1176MoreCreatures)
    return creatures(s,p).filter(x=>!x.sealed).length>creatures(s,1-p).filter(x=>!x.sealed).length;
+  if(f.g2261OpponentSameNames)return ownCondition(s,1-p,{g1166SameCreatureNames:f.g2261OpponentSameNames});
   if(f.g1166SameCreatureNames){
    const counts=new Map();
    for(const x of creatures(s,p).filter(x=>!x.sealed&&!x.faceDown))for(const name of new Set(battleNames676(s,x))){
@@ -7549,6 +7550,36 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_MaximumJohnny2261':{
+  const ids=look(s,{...t,n:2,public:true,g1826PublicReveal:true}),costs=[...new Set(own.deck.filter(x=>ids.includes(x.uid)).flatMap(x=>faces(card(x)).map(c=>cost(c)===Infinity?'∞':cost(c))))];
+  const owner=1-t.p,hosts=creatures(s,owner).filter(x=>!x.sealed&&!x.faceDown&&costs.includes(cost(effective(x,s))===Infinity?'∞':cost(effective(x,s)))),moved=hosts.flatMap(x=>[...api.allLayers(x),...api.attachedAuras1352(s,owner,x)]).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
+  put(s,{...t,op:'g34_PopcornFinish2261',owner,refs:[],moved},{...t,op:'g34_LookRest530',ids,rest:'bottom'});
+  if(hosts.length)move(s,hosts.map(x=>({player:owner,uid:x.uid,to:'deck',destroy:false,controller:t.controller??t.p})));
+  break;
+ }
+ case'g34_PopcornLook2261':{
+  const owner=1-t.p,ids=look(s,{...t,n:3,public:true,g1826PublicReveal:true},owner),refs=ids.map(uid=>{const x=s.players[owner].deck.find(x=>x.uid===uid);return {uid,serial:x.zoneSerial||0,costs:[...new Set(faces(card(x)).map(c=>cost(c)===Infinity?'∞':cost(c)))]};});
+  put(s,{...t,op:'g34_PopcornPick2261',owner,refs,index:0,selected:[]});
+  break;
+ }
+ case'g34_PopcornPick2261':{
+  if(t.index>=t.refs.length){
+   const hosts=t.selected.flatMap(r=>{const x=s.players[t.owner].battle.find(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation);return x?[x]:[];}),moved=hosts.flatMap(x=>[...api.allLayers(x),...api.attachedAuras1352(s,t.owner,x)]).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
+   put(s,{...t,op:'g34_PopcornFinish2261',moved});
+   if(hosts.length)move(s,hosts.map(x=>({player:t.owner,uid:x.uid,to:'deck',destroy:false,controller:t.controller??t.p})));
+   break;
+  }
+  const ref=t.refs[t.index],rows=creatures(s,t.owner).filter(x=>!x.sealed&&!x.faceDown&&!t.selected.some(r=>r.uid===x.uid&&(x.incarnation||0)===r.incarnation)&&ref.costs.includes(cost(effective(x,s))===Infinity?'∞':cost(effective(x,s))));
+  const options=targetOptions(s,t.p,rows).map(o=>{const x=rows.find(x=>x.uid===o.value);return {...o,value:{uid:x.uid,incarnation:x.incarnation||0}};});
+  choice(s,t,'公開した'+(t.index+1)+'枚目と同じコストの相手クリーチャーを1体まで選ぶ',[...options,skip()]);
+  break;
+ }
+ case'g34_PopcornFinish2261':{
+  for(const ref of t.refs)release(s,t.owner,ref.uid);
+  const refs=[...t.refs,...t.moved],rows=s.players[t.owner].deck.filter(x=>refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0))).map(x=>({uid:x.uid,label:card(x).name,cardId:x.cardId}));
+  if(rows.length)put(s,task('g78_BottomOrder',t.owner,t.source,{rows,ordered:[],newCards:true,controller:t.controller??t.p}));
+  break;
+ }
  case'g34_UntapBase2260':{
   const host=t.ref&&sourceHost474(s,t.ref);
   if(host&&!host.x.sealed&&!host.x.faceDown&&api.isCreature(s,host.x)&&api.canUntap(host.x))api.untap(s,host.p,host.x);
@@ -10431,6 +10462,7 @@ export function createSixPhotoRules(api){
    queueExtraTurn(s,t.p,{source:t.source,g2255EndSweep:true});api.log(s,t.p,'extraTurn','鬼エンド：追加ターンを得て、そのターンの終わりに自分のクリーチャーをすべて破壊する',{cardId:t.source});
   }
   break;
+ case'g34_PopcornPick2261':put(s,{...t,index:t.index+1,selected:v?[...t.selected,v]:t.selected});break;
  case'g34_Laurel2257':{
   const y=v&&own.deck.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
   for(const uid of t.ids||[])release(s,t.p,uid);
@@ -12198,6 +12230,11 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Target':
+  if(t.g2261NameShield){
+   const selected=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);
+   if(selected){const names=new Set(battleNames676(s,selected)),owner=1-t.p,rows=creatures(s,owner).filter(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).some(name=>names.has(name))).map(x=>({player:owner,uid:x.uid,to:'shields',faceUp:true,toOwnerShields:true,destroy:false,controller:t.controller??t.p}));if(rows.length)move(s,rows);}
+   break;
+  }
   if(t.g2073TransSwitch){
    const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);
    if(y){

@@ -122835,5 +122835,97 @@
         }
       ]
     }
+  },
+  "promoy16-085": {
+    "phase": 2261,
+    "faces": [
+      {
+        "name": "マキシマム・ザ・ジョニー",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nWダブル・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から２枚を表向きにする。相手はそれらのカードと同じコストを持つ自身のクリーチャーをすべて、好きな順序で山札の下に置く。その後、自分は、表向きにしたカードを好きな順序で山札の下に置く。",
+        "race": "ジョーカーズ",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MaximumJohnny2261"
+        }
+      ]
+    }
+  },
+  "dm25ex2-066": {
+    "phase": 2261,
+    "faces": [
+      {
+        "name": "キング・ザ・ポップコーン7",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "S・トリガー S・トリガー（このカードをシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのクリーチャーが出た時、相手は自身の山札の上から３枚を表向きにする。こうして表向きにしたカード１枚につき、自分はそのカードと同じコストの相手のクリーチャーを１体選んでもよい。相手は表向きにしたカードと選ばれたクリーチャーを、好きな順序で山札の下に置く。",
+        "race": "ジョーカーズ",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "PopcornLook2261"
+        }
+      ]
+    }
+  },
+  "dmex06-013": {
+    "phase": 2261,
+    "faces": [
+      {
+        "name": "悪魔聖霊フンボルト",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "バトルゾーンに相手の、名前が同じクリーチャーが２体以上あれば、自分のシールドゾーンにあるこのクリーチャーに「S・トリガー」を与える。\nブロッカーブロッカー\nスレイヤー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選ぶ。それと同じ名前を持つ相手のクリーチャーをすべて表向きにして、新しいシールドとして持ち主のシールドゾーンに置く。",
+        "race": "エンジェル・コマンド/デーモン・コマンド",
+        "powerText": "6500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g876ShieldTriggerCondition": {
+        "g2261OpponentSameNames": 2
+      },
+      "blocker": true,
+      "slayer": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "g2261NameShield": true
+        }
+      ]
+    }
   }
 }

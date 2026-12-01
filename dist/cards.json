@@ -362581,17 +362581,97 @@
       ],
       "supportBatch": "phase-2260",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy16-085",
+      "name": "マキシマム・ザ・ジョニー",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 10000,
+      "race": "ジョーカーズ",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nWダブル・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から２枚を表向きにする。相手はそれらのカードと同じコストを持つ自身のクリーチャーをすべて、好きな順序で山札の下に置く。その後、自分は、表向きにしたカードを好きな順序で山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy16-085",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MaximumJohnny2261"
+        }
+      ],
+      "supportBatch": "phase-2261",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-066",
+      "name": "キング・ザ・ポップコーン7",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 4000,
+      "race": "ジョーカーズ",
+      "text": "S・トリガー S・トリガー（このカードをシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのクリーチャーが出た時、相手は自身の山札の上から３枚を表向きにする。こうして表向きにしたカード１枚につき、自分はそのカードと同じコストの相手のクリーチャーを１体選んでもよい。相手は表向きにしたカードと選ばれたクリーチャーを、好きな順序で山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-066",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "PopcornLook2261"
+        }
+      ],
+      "supportBatch": "phase-2261",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex06-013",
+      "name": "悪魔聖霊フンボルト",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6500,
+      "race": "エンジェル・コマンド/デーモン・コマンド",
+      "text": "バトルゾーンに相手の、名前が同じクリーチャーが２体以上あれば、自分のシールドゾーンにあるこのクリーチャーに「S・トリガー」を与える。\nブロッカーブロッカー\nスレイヤー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選ぶ。それと同じ名前を持つ相手のクリーチャーをすべて表向きにして、新しいシールドとして持ち主のシールドゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex06-013",
+      "limit": 4,
+      "g876ShieldTriggerCondition": {
+        "g2261OpponentSameNames": 2
+      },
+      "blocker": true,
+      "slayer": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "g2261NameShield": true
+        }
+      ],
+      "supportBatch": "phase-2261",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2260,
-    "checkedAt": "2026-12-01T03:48:53.097Z",
-    "baseCount": 10959,
-    "newEffectCards": 1,
+    "phase": 2261,
+    "checkedAt": "2026-12-01T03:58:44.028Z",
+    "baseCount": 10960,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10960,
+    "totalCount": 10963,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/40634/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -399270,6 +399350,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36268/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2260,
+        "checkedAt": "2026-12-01T03:48:53.097Z",
+        "baseCount": 10959,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10960,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
