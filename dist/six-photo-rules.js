@@ -16201,6 +16201,11 @@ const grave=s.players[p].grave.flatMap(x=>{
    ...(typeof v==='string'?[v]:v?.uid?[v.uid]:[])]);
   for(const x of s.players[1-p].battle)if(ids.has(x.uid)&&!x.sealed){
    const c=effective(x,s);
+   if(api.isCreature(s,x)||matches(s,1-p,x,{g295Tamaseed:true}))for(const watcher of s.players[1-p].battle){
+    if(watcher.sealed||watcher.faceDown||api.ignored(s,watcher))continue;
+    const defs=effective(watcher,s).g2362AllySelected;
+    if(defs)queue(s,1-p,watcher,defs);
+   }
    if(c.g447Selected)queue(s,1-p,x,c.g447Selected);
    for(const {source,grants} of c.g404Inherited||[])
     if(grants.g447Selected)queue(s,1-p,x,grants.g447Selected,source);

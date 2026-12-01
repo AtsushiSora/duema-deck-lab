@@ -373548,18 +373548,76 @@
       ],
       "supportBatch": "phase-2361",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22rp2-S2",
+      "name": "ルベル・ゴルギーニ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 16500,
+      "race": "メカ・デル・ディネロ/スーパーカー・ドラゴン/ACE",
+      "text": "ブロッカーブロッカー\nT・ブレイカー\n相手が自分のクリーチャーまたはタマシードを選んだ時、相手のクリーチャー１体またはタマシードを１枚選んでもよい。相手はそれをシールド化する。\n自分の光のクリーチャーまたは光のタマシードが合計４つ以上なければ、バトルゾーンにあるこのタマシードはクリーチャーとして扱わない。\n自分のターンの終わりに、自分のクリーチャーとタマシードをすべてアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22rp2-S2",
+      "limit": 4,
+      "seedCreature": true,
+      "aceCivilization": "光",
+      "blocker": true,
+      "breaker": 3,
+      "g2362AllySelected": [
+        {
+          "op": "Target",
+          "element": true,
+          "optional": true,
+          "to": "shields",
+          "toOwnerShields": true,
+          "moveByTargetController": true,
+          "filter": {
+            "any": [
+              {
+                "creature": true
+              },
+              {
+                "g295Tamaseed": true
+              }
+            ]
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "GroupUntap",
+          "creaturesOrSeeds": true,
+          "filter": {
+            "any": [
+              {
+                "creature": true
+              },
+              {
+                "g295Tamaseed": true
+              }
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2362",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2361,
-    "checkedAt": "2026-12-01T21:47:34.733Z",
-    "baseCount": 11213,
+    "phase": 2362,
+    "checkedAt": "2026-12-01T21:59:50.092Z",
+    "baseCount": 11214,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11214,
+    "totalCount": 11215,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/32469/"
+      "https://dm.takaratomy.co.jp/rule/qa/46599/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -411827,6 +411885,21 @@
         "totalCount": 11213,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2361,
+        "checkedAt": "2026-12-01T21:47:34.733Z",
+        "baseCount": 11213,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11214,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/32469/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
