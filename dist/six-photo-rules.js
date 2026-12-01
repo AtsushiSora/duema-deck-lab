@@ -518,7 +518,7 @@ export function createSixPhotoRules(api){
   const op=/^(?:g31_|g35_|g393[CDJP]_|g9Number$)/.test(d.op)?d.op:'g34_'+d.op;
   return task(op,p,source,{...more,...d,op,p:d.p??p,source});
  });
- const start=(s,t,defs)=>put(s,...tasks(t.p,t.source,defs,{uid:t.uid,incarnation:t.incarnation||0,controller:t.controller??t.p,moved:t.moved||0,...(t.g2272LastGraveArrival!==undefined?{g2272LastGraveArrival:t.g2272LastGraveArrival}:{}),...(t.g1772CarrierCost!==undefined?{g1772CarrierCost:t.g1772CarrierCost}:{}),...(t.g1771HostCost!==undefined?{g1771HostCost:t.g1771HostCost}:{}),...(t.lastKnownCount!==undefined?{lastKnownCount:t.lastKnownCount}:{}),...(t.g692LastPower!==undefined?{g692LastPower:t.g692LastPower}:{}),...(t.g1184LastRaces!==undefined?{g1184LastRaces:t.g1184LastRaces}:{}),...(t.g1059LastEvolution!==undefined?{g1059LastEvolution:t.g1059LastEvolution}:{}),...(t.g1064LastTapped!==undefined?{g1064LastTapped:t.g1064LastTapped}:{}),...(t.g694Defender?{g694Defender:t.g694Defender}:{}),...(t.g399Attacker?{g399Attacker:t.g399Attacker}:{})}));
+ const start=(s,t,defs)=>put(s,...tasks(t.p,t.source,defs,{uid:t.uid,incarnation:t.incarnation||0,controller:t.controller??t.p,moved:t.moved||0,...(t.g2287GodSource?{g2287GodSource:t.g2287GodSource}:{}),...(t.g2272LastGraveArrival!==undefined?{g2272LastGraveArrival:t.g2272LastGraveArrival}:{}),...(t.g1772CarrierCost!==undefined?{g1772CarrierCost:t.g1772CarrierCost}:{}),...(t.g1771HostCost!==undefined?{g1771HostCost:t.g1771HostCost}:{}),...(t.lastKnownCount!==undefined?{lastKnownCount:t.lastKnownCount}:{}),...(t.g692LastPower!==undefined?{g692LastPower:t.g692LastPower}:{}),...(t.g1184LastRaces!==undefined?{g1184LastRaces:t.g1184LastRaces}:{}),...(t.g1059LastEvolution!==undefined?{g1059LastEvolution:t.g1059LastEvolution}:{}),...(t.g1064LastTapped!==undefined?{g1064LastTapped:t.g1064LastTapped}:{}),...(t.g694Defender?{g694Defender:t.g694Defender}:{}),...(t.g399Attacker?{g399Attacker:t.g399Attacker}:{})}));
  function auraHost1808(s,t){
   const ref=t.host;if(!ref)return null;
   return s.players[t.p].battle.find(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&
@@ -8637,6 +8637,11 @@ export function createSixPhotoRules(api){
  case'g34_DrawAfterGear816':
   if(own.grave.some(y=>y.uid===t.target))start(s,t,[{op:'DrawUpTo',n:2}]);
   break;
+ case'g34_MachineIzumo2288':{
+  const host=godSource2287(s,t),count=host&&!host.sealed?1+(host.godLinks?.length||0):t.g2287GodSource?.lastGodCount??1;
+  if(count===3){const rows=[0,1].flatMap(p=>creatures(s,p).filter(x=>!/(?:ゴッド|クリエイター|オラクル)/.test(String(effective(x,s).race))).map(x=>({player:p,uid:x.uid,to:'grave'})));if(rows.length)move(s,rows);}
+  break;
+ }
  case'g34_MachineYomi2287':{
   const n=godCost2287(s,t);
   put(s,{...t,op:'g34_Target',to:'grave',filter:{creature:true,max:n},spell:false,creatureOrigin:t.p,g1772CarrierCost:n},
@@ -16074,7 +16079,7 @@ externalProtection565,
   const defs=c.g437Super?(c.g2251SuperFirst?[...(entry?.super?c.g437Super:[]),...(c.g34Tasks||[])]:[...(c.g34Tasks||[]),...(entry?.super?c.g437Super:[])]):entry?.plus&&c.g34Plus?
    (c.g451PlusAfter?[...(c.g34Tasks||[]),...c.g34Plus]:[...c.g34Plus,...(c.g34Tasks||[])]):c.g34Tasks;
   const body=entry?.g1118KnightBodyOnly?defs?.filter(d=>d.op!=='KnightMagic1118'&&d.op!=='KingKnightMagic1115'):defs;
-  start(s,{p,source:c.id,uid,incarnation,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival},body?.map(def=>def.op==='BouncePerSourceCard1060'?
+  start(s,{p,source:c.id,uid,incarnation,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival,g2287GodSource:entry?.g2287GodSource},body?.map(def=>def.op==='BouncePerSourceCard1060'?
    {...def,lastKnownCount:entry?.lastKnownCount}:def));
   return true;
  },

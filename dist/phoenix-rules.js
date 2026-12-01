@@ -384,8 +384,8 @@ export function createPhoenixRules(api){
   return creatures(s,p).filter(x=>{
    const partner=card(x);
    return !x.godLinks?.length&&!api.ignored(s,x)&&
-    (!partner.g1334God||['dmex17-033','dmex17-059'].includes(c.id))&&
-    (partner.g31God===side||c.g2287NamedPartner===partner.id||partner.id===deathId&&['dmex17-033','dmex17-059'].includes(c.id))&&
+    (!partner.g1334God||c.g2288GaldPartners||['dmex17-033','dmex17-059'].includes(c.id))&&
+    (partner.g31God===side||c.g2287NamedPartner===partner.id||c.g2288GaldPartners?.includes(partner.id)||partner.id===deathId&&['dmex17-033','dmex17-059'].includes(c.id))&&
     (!c.g1079GodPartner||c.g1079GodPartner===partner.id)&&
     (!partner.g1079GodPartner||partner.g1079GodPartner===c.id);
   });
@@ -422,7 +422,7 @@ export function createPhoenixRules(api){
   const single=x=>!x.godLinks?.length;
   const slot=(x,side)=>godParts(x).some(y=>card(y).g31God===side);
   const openDeathSlot=side=>pool.filter(x=>hasGod(x,deathId)&&!slot(x,side));
-  const extreme=['dmex17-033','dmex17-059'].includes(c.id);
+  const extreme=c.g2288GaldPartners||['dmex17-033','dmex17-059'].includes(c.id);
   if(!c.g1334God){
    const normal=linkCandidates(s,p,c);
    const linked=extreme?openDeathSlot(c.g31God).filter(x=>!single(x)):[];

@@ -39,11 +39,11 @@ export function createCentralGodLinks2285(api){
  function pairs(s,t,source){
   const all=vertices(s,t),a=all.find(x=>x.uid===source);if(!a||!nova(a))return [];
   const rs=role(a),groups=projected(s,t),ownGroup=groupOf(groups,a.uid);
-  const port=(x,y)=>role(x)==='central'?role(y):role(x)==='left'?'right':'left';
+  const port=(x,y)=>['central','center'].includes(role(x))?role(y):role(x)==='left'?'right':'left';
   const free=(x,y)=>!t.edges.some(e=>e.includes(x.uid)&&port(x,all.find(z=>z.uid===e.find(uid=>uid!==x.uid)))===port(x,y));
   return all.filter(b=>b!==a&&!ownGroup.includes(b)&&free(a,b)&&
    (nova(b)?(rs==='central'?['left','right'].includes(role(b)):role(b)==='central'||role(b)!==rs)&&free(b,a):
-    card(a.cardId).g2287NamedPartner===card(b.cardId).id&&groupOf(groups,b.uid)?.length===1)&&
+    (card(a.cardId).g2287NamedPartner===card(b.cardId).id&&groupOf(groups,b.uid)?.length===1||card(a.cardId).g2288GaldPartners?.includes(card(b.cardId).id)&&free(b,a)))&&
    (b.uid===t.uid||!stopped(s,t,b.uid))).map(b=>({a:a.uid,b:b.uid}));
  }
  function virtual(s,t){
