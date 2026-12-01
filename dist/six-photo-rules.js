@@ -268,7 +268,7 @@ export function createSixPhotoRules(api){
  function recordSummon463(s,p,c){
   if(c.type!=='creature')return;
   const prev=s.g463Summons?.[p],r=prev?.turn===s.turn?prev:{turn:s.turn,n:0,colors:{}};
-  r.n++;
+  r.n++;if(race(c,'ドラグナー'))r.g2355Dragners=(r.g2355Dragners||0)+1;
   if(cost(c)>=8)r.costEightOrMore=true;
   for(const color of new Set(colors(c)))r.colors[color]=(r.colors[color]||0)+1;
   (s.g463Summons??=[null,null])[p]=r;
@@ -555,6 +555,8 @@ export function createSixPhotoRules(api){
  const evolutionOrLinkedGod=(x,c)=>api.isEvolution(x)||!!(x.godLinks?.length&&race(c,'ゴッド'));
  const physicalVictory1686=x=>[x,...(x.godLinks||[])].some(y=>hasVictoryRarity1686(card({...y,godLinks:null,g1357Copies:null,g393JCopies:null}).name));
  const cJoe1704=x=>card(x).joeDiscount!==undefined;
+ function gaiaReady2355(s,p){return s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'ドラグナー')).length+s.players[p].mana.filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,'mana')).some(c=>race(c,'ドラグナー'))).length>=10;}
+ function gaiaHosts2355(s,p){return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).some(n=>n.includes('モルト')));}
  function extraElements1990(s,t){
   if(!api.canMoveZone(s,t.p,'extra'))return [];
   return s.players[t.p].extra.flatMap(y=>[y,...(card(y.cardId).g1085Back?[psychicBack1104(y)]:[]),...(card(y.cardId).dragheartBack?[{...y,dragheartFlipped:true}]:[])].filter(x=>exchangeElement753(card(x))&&cost(card(x))<=(t.max??4)&&(!t.g2354Host||card(x).type!=='weapon'||((h)=>h?.p===t.p&&!h.x.sealed&&api.isCreature(s,h.x))(sourceHost474(s,t)))&&canPut(s,t.p,x,'extra',false,true)).map(x=>({x,value:{uid:y.uid,serial:y.zoneSerial||0,...(x.g1085Awakened?{g1104Back:true}:{}),...(x.dragheartFlipped?{g1984DragheartBack:true}:{})}})));
@@ -5733,6 +5735,11 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'Execute',origin:'hand',spellOnly:true,optional:true,filter:{g228Face:{type:'spell'}},g1962BelowCost:limit}]);
   break;
  }
+ case'g34_GaiaSoul2355':{
+  const h=sourceHost474(s,t);if(!h||h.p!==t.p||h.x.sealed||!effective(h.x,s).g2355Gaia||!gaiaReady2355(s,t.p))break;
+  const hosts=gaiaHosts2355(s,t.p);if(hosts.length)choice(s,t,'龍魂解放：装備するモルトを選ぶ（任意）',[...hosts.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},20,y.cardId)),skip()]);break;
+ }
+ case'g34_BatogaiRelease2355':{const h=sourceHost474(s,t);if(h?.p===t.p&&!h.x.sealed&&effective(h.x,s).g2355Batogai)choice(s,t,'バトガイ刃斗を龍解する？',[opt('龍解する',true,20,t.source),skip()]);break;}
  case'g34_MoltExtra2354':{
   const n=own.mana.filter(y=>!y.faceDown&&faces(api.zoneCard(s,t.p,y,'mana')).some(c=>race(c,'ドラゴン'))).length;
   const deploy={op:'ExtraElement1990',max:n,g2354Host:true};if(extraElements1990(s,{...t,...deploy}).length)start(s,t,[{op:'Offer',title:'コスト'+n+'以下のエレメントを超次元から出す？',defs:[deploy]}]);break;
@@ -10919,6 +10926,8 @@ export function createSixPhotoRules(api){
   enter(s,t.p,y,null,{origin:'extra',execution:false,effectController:t.controller??t.p});
   break;
  }
+ case'g34_GaiaSoul2355':{const h=sourceHost474(s,t),target=v&&gaiaHosts2355(s,t.p).find(x=>key(x)===key(v));if(h?.p===t.p&&!h.x.sealed&&effective(h.x,s).g2355Gaia&&target&&gaiaReady2355(s,t.p))api.dragonRelease1361(s,t.p,h.x,{soulRelease2355:v});break;}
+ case'g34_BatogaiRelease2355':{const h=sourceHost474(s,t);if(v===true&&h?.p===t.p&&!h.x.sealed&&effective(h.x,s).g2355Batogai)api.dragonRelease1361(s,t.p,h.x,{fortress:true});break;}
  case'g34_YurufuwaDeclare1293':{
   const row=t.declaring;
   if(v){
@@ -11340,6 +11349,7 @@ export function createSixPhotoRules(api){
    break;
   }
   const r=t.target,y=s.players[r.p].battle.find(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation&&!x.sealed),controller=t.g1089OrderDeck&&!t.g1221SpellMove?r.p:t.g472EffectPlayer??t.p;if(y)move(s,[{player:r.p,uid:r.uid,to:v,destroy:v==='grave',controller,...(t.g1089OrderDeck?{g1089OrderDeck:true,toOwnerDeck:true,orderDeckTop:true}:{}),...(t.g1129OwnerDestinations?{toOwnerHand:true,toOwnerMana:true,toOwnerShields:true}:{})}]);if(t.after)start(s,{...t,p:controller},t.after);break;}
+ case'g34_GaiDirect2355':if(s.attack?.attacker===t.uid){s.attack.g2355DirectChoice=v===true;api.resolveAttack(s,null);}break;
  case'g34_NullBreaker471':if(s.attack?.attacker===t.uid){s.attack.g471Breaker=v;api.resolveAttack(s,null);}break;
  case'g34_GrantedBreaker633':if(s.attack?.attacker===t.uid){s.attack.g633Breaker=v;api.resolveAttack(s,null);}break;
  case'g34_HippoMana1124':{
@@ -14219,7 +14229,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  conditionalDiscount261(s,p,c){return c.g261Discount&&ownCondition(s,p,c.g261Discount.filter)?c.g261Discount.amount:0;},
  sympathyDiscount211:(s,p,c)=>c.g211Sympathy?.minimum>=2?0:sympathyAmount500(s,p,c),
- discount(s,p,c){const next=nextReduction456(s,p,c),castles=c.type==='creature'||api.shieldAbilitiesMuted(s,p)?0:s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g1866NonCreatureReduction&&!api.ignored(s,x)).length;return {...next,amount:next.amount+castles+graveShuffle2304.discount(s,p,c)+((c.summonOrigin||'hand')==='hand'&&race(c,'生徒会組')?creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2354StudentSympathy).length*s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&race(api.zoneCard(s,p,y,'battle'),'ドラゴン')).length:0)+(c.type==='creature'&&c.g2096GraveReduction?s.players[p].grave.filter(x=>!x.faceDown&&!(c.summonOrigin==='grave'&&x.uid===c.executionUid)&&faces(api.zoneCard(s,p,x,'grave')).some(f=>colors(f).some(color=>color==='水'||color==='闇'))).length:0)+(c.g1978TypeDiscount?battleTypeCount1978(s,p):0)+(c.g34Role==='shinGod'?s.players[p].battle.filter(x=>!x.sealed&&mecha(effective(x,s))).length:0)+(c.type==='creature'&&colors(c).includes('自然')&&Number(c.power)>=12000?(s.g34Discounts||[]).filter(x=>x.p===p&&x.turn===s.turn).reduce((n,x)=>n+x.amount,0):0)};},
+ discount(s,p,c){const next=nextReduction456(s,p,c),castles=c.type==='creature'||api.shieldAbilitiesMuted(s,p)?0:s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g1866NonCreatureReduction&&!api.ignored(s,x)).length;return {...next,amount:next.amount+castles+graveShuffle2304.discount(s,p,c)+(c.type==='creature'&&race(c,'ドラグナー')&&!(s.g463Summons?.[p]?.turn===s.turn&&s.g463Summons[p].g2355Dragners)?ownFieldSources2243(s,p,'g2355Gaia').length:0)+((c.summonOrigin||'hand')==='hand'&&race(c,'生徒会組')?creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2354StudentSympathy).length*s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&race(api.zoneCard(s,p,y,'battle'),'ドラゴン')).length:0)+(c.type==='creature'&&c.g2096GraveReduction?s.players[p].grave.filter(x=>!x.faceDown&&!(c.summonOrigin==='grave'&&x.uid===c.executionUid)&&faces(api.zoneCard(s,p,x,'grave')).some(f=>colors(f).some(color=>color==='水'||color==='闇'))).length:0)+(c.g1978TypeDiscount?battleTypeCount1978(s,p):0)+(c.g34Role==='shinGod'?s.players[p].battle.filter(x=>!x.sealed&&mecha(effective(x,s))).length:0)+(c.type==='creature'&&colors(c).includes('自然')&&Number(c.power)>=12000?(s.g34Discounts||[]).filter(x=>x.p===p&&x.turn===s.turn).reduce((n,x)=>n+x.amount,0):0)};},
  allowsNonLightSpells687(s,c,pendingBreak){
   if(c.type!=='spell'||colors(c).includes('光'))return true;
   return !s.players.some((_,p)=>{
@@ -14273,7 +14283,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  namedEntryLocked1643:(s,p,c)=>aqcLock2214(s,p,c)||namedLock1643(s,p,[exactName(creatureFaceName(c))])||(s.extLimits||[]).some(l=>l.kind==='g2025NamedEntryLock'&&l.player===p&&l.names.includes(exactName(creatureFaceName(c)))),
  giantForcedBlock1825(s,p,a){return !!a&&!a.sealed&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&card(x).g1825MustBlockRace&&!api.ignored(s,x)&&race(effective(a,s,true),card(x).g1825MustBlockRace));},
  namedCombatLocked1643:(s,p,x)=>creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&y.tapped&&card(y).g1822TappedCombatLock&&!api.ignored(s,y))||!!card(x).psychic&&creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1734PsychicCombatLock)||namedLock1643(s,p,battleNames676(s,x)),
- freshNonDragon2354(s,p,x,c){if((x.originalEntryTurn??x.entered)!==s.turn||race(c,'ドラゴン'))return false;return s.players.some((own,owner)=>creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2354StudentSympathy)&&(owner===p||!creatures(s,p).some(y=>effective(y,s).ignoreAttackLocks)));},
+ freshNonDragon2354(s,p,x,c){if((x.originalEntryTurn??x.entered)!==s.turn||race(c,'ドラゴン'))return false;return s.players.some((own,owner)=>s.players[owner].battle.some(y=>!y.sealed&&!y.faceDown&&(effective(y,s).g2354StudentSympathy||owner!==p&&effective(y,s).g2355OpponentFreshNonDragon))&&(owner===p||!creatures(s,p).some(y=>effective(y,s).ignoreAttackLocks)));},
  protected2351:(s,p)=>creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2351Protection),
  canLeave(s,p,x,context={}){
   const c=effective(x,s);
@@ -14824,6 +14834,8 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  observedEntry(s,p,y,options){
   const c=card(y),eventType=c.type;
+  if(!y.sealed&&!y.faceDown&&race(effective(y,s,true),'ドラゴン')){const prev=s.players[p].g2355DragonEntries,prior=prev?.turn===s.turn?prev.n:0;s.players[p].g2355DragonEntries={turn:s.turn,n:prior+1};if(s.active===p&&prior>0&&!options.ignoreEntry&&!options.allEntryMuted)for(const w of s.players[p].battle)if(!w.sealed&&!w.faceDown&&effective(w,s).g2355Batogai)queue(s,p,w,[{op:'BatogaiRelease2355'}]);}
+  if(!options.ignoreEntry&&!options.allEntryMuted&&!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&race(effective(y,s,true),'ドラグナー')&&battleNames676(s,y).some(n=>n.includes('モルト')))for(const w of ownFieldSources2243(s,p,'g2355Gaia'))queue(s,p,w,[{op:'GaiaSoul2355'}]);
   if(!options.ignoreEntry&&!options.allEntryMuted&&options.origin==='grave'&&!y.faceDown&&!y.sealed)
    for(const x of s.players[p].grave)if(!x.faceDown&&card(x).g2187Giri)send(s,p,x,'GiriSchedule2187',{serial:x.zoneSerial||0});
 
@@ -15277,6 +15289,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  if(c.g34Attack&&!api.selfStopped(s,p)){
   // Attack trigger conditions are checked before any attack effects resolve (QA 42519).
   const defs=c.g34Attack.filter(d=>
+   (!d.g2355FirstAttack||s.attackLifecycle?.number===1)&&
    (!d.g764PlayerAttack||s.attack?.target==='player')&&
    !hasExemptingAlly1266(s,p,d)&&
    (!d.g1286TriggerCondition||ownCondition(s,p,d.g1286TriggerCondition,x.uid)));

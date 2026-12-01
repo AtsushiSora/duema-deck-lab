@@ -3,23 +3,23 @@
 export function createExtraExecutionPermissions2295(api){
  const {card,effective,faces}=api,key=x=>x.uid+'@'+(x.incarnation||0);
  const executable=new Set(['creature','spell','seed','gear','field','aura','castle','artifact','duelist','weapon']);
- function providers(s,p,c){return s.players[p].battle.flatMap(x=>{
+ function providers(s,p,c){return [...s.players[p].battle,...s.players[p].extra].flatMap(x=>{
   if(x.sealed||x.faceDown)return[];
   const rule=effective(x,s).g2295ExtraPermission;
-  if(!rule||rule.types&&!rule.types.includes(c.type)||rule.once&&x.g2295ExtraUsed?.turn===s.turn&&x.g2295ExtraUsed.incarnation===(x.incarnation||0))return[];
+  if(!rule||rule.sourceZone==='extra'&&!s.players[p].extra.includes(x)||rule.sourceZone!=='extra'&&!s.players[p].battle.includes(x)||rule.selfOnly&&card(x).id!==c.id||rule.manaRace&&!s.players[p].mana.some(y=>!y.faceDown&&faces(api.zoneCard(s,p,y,'mana')).some(f=>String(f.race||'').includes(rule.manaRace)))||rule.types&&!rule.types.includes(c.type)||rule.once&&x.g2295ExtraUsed?.turn===s.turn&&x.g2295ExtraUsed.incarnation===(x.incarnation||0))return[];
   return[{permit:'g2295:'+key(x),source:{uid:x.uid,incarnation:x.incarnation||0},rule}];
  });}
- function permits(s,p,x,c){return x&&!x.faceDown&&executable.has(c.type)&&api.canMoveZone(s,p,'extra')?providers(s,p,c).map(r=>r.permit):[];}
+ function permits(s,p,x,c){return x&&!x.faceDown&&executable.has(c.type)&&api.canMoveZone(s,p,'extra')?providers(s,p,c).filter(r=>!r.rule.selfOnly||r.source.uid===x.uid).map(r=>r.permit):[];}
  function source(s,p,c,permit){return providers(s,p,c).find(r=>r.permit===permit);}
  function consume(s,p,c,permit){const row=source(s,p,c,permit);if(!row)return;const x=s.players[p].battle.find(x=>key(x)===row.source.uid+'@'+row.source.incarnation);if(row.rule.once&&x)x.g2295ExtraUsed={turn:s.turn,incarnation:x.incarnation||0};}
  function forms(x){const c=card(x.cardId);return[x,...(c.g1085Back?[{...x,g1085Awakened:true}]:[]),...(c.dragheartBack?[{...x,dragheartFlipped:true}]:[])].flatMap(form=>faces(card(form)).map((c,face)=>({c,face,psychicBack:!!form.g1085Awakened,dragheartBack:!!form.dragheartFlipped})));}
  function allMana(s,p,c){return c?.summonOrigin==='extra'&&s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2295ExtraManaAll);}
  function hosts(s,p,row,c){if(c.type!=='weapon')return[null];const own=api.creatures(s,p).filter(x=>!x.sealed&&!x.faceDown);return row.rule.weaponHost==='source'?own.filter(x=>key(x)===row.source.uid+'@'+row.source.incarnation):own;}
  function actions(s,p){
-  const out=[];if(!s.players[p].battle.some(x=>card(x).g2295ExtraPermission||effective(x,s).g2295ExtraPermission))return out;
+  const out=[];if(![...s.players[p].battle,...s.players[p].extra].some(x=>card(x).g2295ExtraPermission||effective(x,s).g2295ExtraPermission))return out;
   for(const x of s.players[p].extra)for(const form of forms(x)){const {c,face}=form;
    if(x.faceDown||!executable.has(c.type)||!api.canCast(s,p,c,'extra')||c.type!=='spell'&&!api.canEnter(s,p,c,{origin:'extra',execution:true}))continue;
-   const rows=providers(s,p,c);if(c.gZeroFour&&api.creatures(s,p).length>=4&&!api.creatures(s,p).some(y=>y.cardId===c.id))for(const row of rows)out.push({kind:'play',alternative:'sixPhoto',role:'extraExecute2295',origin:'extra',uid:x.uid,cardId:x.cardId,face,manaPermit:row.permit,g2295PsychicBack:form.psychicBack,g2295DragheartBack:form.dragheartBack,freeSummon:'G・ゼロ',cost:0,label:c.name+'を超次元ゾーンからG・ゼロで召喚'});
+   const rows=providers(s,p,c).filter(r=>!r.rule.selfOnly||r.source.uid===x.uid);if(c.gZeroFour&&api.creatures(s,p).length>=4&&!api.creatures(s,p).some(y=>y.cardId===c.id))for(const row of rows)out.push({kind:'play',alternative:'sixPhoto',role:'extraExecute2295',origin:'extra',uid:x.uid,cardId:x.cardId,face,manaPermit:row.permit,g2295PsychicBack:form.psychicBack,g2295DragheartBack:form.dragheartBack,freeSummon:'G・ゼロ',cost:0,label:c.name+'を超次元ゾーンからG・ゼロで召喚'});
    const complex=api.evolutionIsComplex(s,p,c)||c.ultraEvolution||c.graveEvolution;
    const bases=complex?[null]:c.evolution?api.evolutionBases(s,p,c).map(x=>x.uid):c.neoEvolution?[null,...api.evolutionBases(s,p,c).map(x=>x.uid)]:[null];
    for(const row of rows)for(const host of hosts(s,p,row,c))for(const baseUid of bases)for(let n=0;n<1000;n++){

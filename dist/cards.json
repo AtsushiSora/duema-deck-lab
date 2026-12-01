@@ -372953,22 +372953,207 @@
         }
       ],
       "supportBatch": "phase-2354",
+      "supportKind": "effect",
+      "dream": true
+    },
+    {
+      "id": "dm25bd3-006",
+      "name": "ガイアールの伝説",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "seed",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "自分のマナゾーンにドラグナー・カードがあれば、自分の超次元ゾーンにあるこのカードを実行してもよい。\n各ターン、自分のドラグナー・クリーチャー１体目の召喚コストを１少なくする。ただし、コストは０以下にはならない。\nこのカードは、龍魂解放以外の方法で裏返されない。\n龍魂解放：名前に《モルト》とある自分のドラグナー・クリーチャーが出た時、自分の、ドラグナーとマナゾーンにあるドラグナー・カードが合計10以上なら、このドラグハートをウエポン側に裏返し、名前に《モルト》とある自分のクリーチャーに装備してもよい。\n【龍解面】\nこれを装備したクリーチャーは、パワーを+1000000され、相手に直接攻撃できる。（相手プレイヤーを攻撃して攻撃先が変更されなかった時、その攻撃はシールドがあっても直接攻撃になり、相手はゲームに負ける）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25bd3-006",
+      "limit": 4,
+      "dragheart": true,
+      "g2355Gaia": true,
+      "g2355OnlySoul": true,
+      "g2295ExtraPermission": {
+        "types": [
+          "seed"
+        ],
+        "selfOnly": true,
+        "sourceZone": "extra",
+        "manaRace": "ドラグナー"
+      },
+      "dragheartBack": {
+        "name": "伝説龍剣 ガイLEGEND",
+        "type": "weapon",
+        "cost": 100,
+        "power": 0,
+        "race": "",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g2355Gaia": false,
+        "g2295ExtraPermission": null,
+        "g2300WeaponPower": 1000000,
+        "g1475WeaponGrants": {
+          "g2355Direct": true
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25bd3-006b.jpg"
+      },
+      "supportBatch": "phase-2355",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25bd3-009",
+      "name": "伝説龍覇 モルトLEGEND",
+      "civ": "水/火/自然",
+      "civilizations": [
+        "水",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "このクリーチャーを自分のマナゾーンから召喚してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、自分のマナゾーンにあるカードと同じ文明を持つ、コスト５以下のドラグハート・ウエポンを１つ、自分の超次元ゾーンから出し、このクリーチャーに装備する。\n龍マナ武装５：自分のマナゾーンに火のドラゴン・クリーチャーが５体以上あれば、このクリーチャーはブロックされず、このクリーチャーが各ターンはじめて攻撃する時、その攻撃の後、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25bd3-009",
+      "limit": 4,
+      "manaSummon": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DeployDragheart1361",
+          "weaponOnly": true,
+          "weaponMax": 5,
+          "g2269Gaiguren": true
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g267Mana": {
+            "n": 5,
+            "filter": {
+              "creature": true,
+              "color": "火",
+              "race": "ドラゴン",
+              "faceUp": true
+            }
+          }
+        },
+        "grants": {
+          "unblockable": true,
+          "g34Attack": [
+            {
+              "op": "AfterAttack542",
+              "g2355FirstAttack": true,
+              "defs": [
+                {
+                  "op": "Untap",
+                  "g191First": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "supportBatch": "phase-2355",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex06-001",
+      "name": "爆銀王剣 バトガイ刃斗",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーに「スピードアタッカー」を与える。\nこれを装備したクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにしてもよい。それが進化ではないドラゴンなら、バトルゾーンに出す。それ以外なら、自分の山札の一番下に置く。\n龍解：自分のターン中に自分のドラゴンがバトルゾーンに出た時、それがそのターンに出す最初のドラゴンでなければ、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。\n【龍解面】\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが攻撃する時、カードを１枚引く。その後、進化ではないドラゴンを１体、自分の手札からバトルゾーンに出してもよい。\n相手のドラゴンではないクリーチャーは、バトルゾーンに出たターン、攻撃できない。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex06-001",
+      "limit": 4,
+      "dragheart": true,
+      "g1475WeaponGrants": {
+        "speedAttacker": true
+      },
+      "g2355Batogai": true,
+      "g2302WeaponAttack": [
+        {
+          "op": "Offer",
+          "title": "山札の上を表向きにする？",
+          "defs": [
+            {
+              "op": "RevealTop514",
+              "filter": {
+                "nonEvolution": true,
+                "race": "ドラゴン"
+              },
+              "to": "battle",
+              "elseTo": "deck"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "爆熱王ＤＸ バトガイ銀河",
+        "type": "creature",
+        "cost": 8,
+        "power": 12000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "speedAttacker": true,
+        "breaker": 3,
+        "g1475WeaponGrants": null,
+        "g2355Batogai": false,
+        "g2302WeaponAttack": null,
+        "g2355OpponentFreshNonDragon": true,
+        "g34Attack": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true,
+              "race": "ドラゴン"
+            }
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex06-001b.jpg"
+      },
+      "supportBatch": "phase-2355",
       "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2354,
-    "checkedAt": "2026-12-01T20:42:36.975Z",
-    "baseCount": 11200,
+    "phase": 2355,
+    "checkedAt": "2026-12-01T20:49:36.127Z",
+    "baseCount": 11203,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11203,
+    "totalCount": 11206,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/47921/",
+      "https://dm.takaratomy.co.jp/rule/qa/47684/",
       "https://dm.takaratomy.co.jp/rule/qa/47684/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -411130,6 +411315,21 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2354,
+        "checkedAt": "2026-12-01T20:42:36.975Z",
+        "baseCount": 11200,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11203,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47684/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
