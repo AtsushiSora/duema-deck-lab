@@ -1,0 +1,231 @@
+{
+  "phase": 2234,
+  "baseline": "c2ae8e70e1495e282d6653afa62f2f06e2f3c648",
+  "checkedAt": "2026-12-01T00:11:40.201Z",
+  "baseCount": 10908,
+  "target": 11355,
+  "description": "Full Garryou/Tensei named God pair, source-power reaction and linked free cross",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35651/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35661/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=80"
+  ],
+  "cards": [
+    {
+      "id": "dm28-029",
+      "name": "朱雀神ガリョウ",
+      "canonicalId": "dm28-029",
+      "printId": "dm28-029",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-029",
+      "faces": [
+        {
+          "name": "朱雀神ガリョウ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーが攻撃された時または相手によって選ばれた時、このクリーチャーよりパワーが小さい相手のクリーチャーを１体破壊する。\nG・リンク 《白虎神テンセイ》の左横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+          "race": "ゴッド/サムライ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "left",
+        "g1079GodPartner": "dm28-035",
+        "g1079LinkedDoubleBreaker": true,
+        "g447Attacked": [
+          {
+            "op": "TargetBelowSource692",
+            "to": "grave",
+            "g199Power": true
+          }
+        ],
+        "g447Selected": [
+          {
+            "op": "TargetBelowSource692",
+            "to": "grave",
+            "g199Power": true
+          }
+        ],
+        "g1964LinkedGrants": {
+          "g447Attacked": [
+            {
+              "op": "TargetBelowSource692",
+              "to": "grave",
+              "g199Power": true
+            }
+          ],
+          "g447Selected": [
+            {
+              "op": "TargetBelowSource692",
+              "to": "grave",
+              "g199Power": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm28-029.jpg",
+      "imageSha256": "7048849c2e1223514dc007910eaf144fc7e1a2bb9cebfef7101ca512f13496e2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm28-029-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "29c147bc28634ac18d2aa24ce870b35bda2fe2032cc807fe225459369f96698d",
+        "allSearchIds": [
+          "dm28-029"
+        ],
+        "allExactPrints": [
+          "dm28-029"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T00:11:40.201Z",
+        "sha256": "af79205f80a479ba8265671a1a926ada3f224ee568f9773be2f19c030088341f",
+        "facesMatched": true,
+        "imageSha256": "7048849c2e1223514dc007910eaf144fc7e1a2bb9cebfef7101ca512f13496e2"
+      }
+    },
+    {
+      "id": "dm28-035",
+      "name": "白虎神テンセイ",
+      "canonicalId": "dm28-035",
+      "printId": "dm28-035",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-035",
+      "faces": [
+        {
+          "name": "白虎神テンセイ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "アクセル(このクリーチャーにクロスギアがクロスされている時、このクリーチャーは次の能力を得る)\nこのクリーチャーは、シールドをさらに１枚ブレイクする。\nG・リンク 《朱雀神ガリョウ》の右横。\nこのクリーチャーがリンクしている時、このクリーチャーにクロスギアをコストを支払わずにクロスしてもよい。",
+          "race": "ゴッド/サムライ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "right",
+        "g1079GodPartner": "dm28-029",
+        "g260Self": {
+          "filter": {
+            "g436Crossed": true
+          },
+          "grants": {
+            "g1575ExtraBreak": 1
+          }
+        },
+        "g1964LinkedGrants": {
+          "g946FreeCross": true,
+          "g260Self": {
+            "filter": {
+              "g436Crossed": true
+            },
+            "grants": {
+              "g1575ExtraBreak": 1
+            }
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm28-035.jpg",
+      "imageSha256": "c6d1fe587d72a480e2b6877b89c9251777db7cc8a4c4eb8ca1bb25b2609c7097",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm28-035-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "07bb09cf3b42960c75ae5a52ec5c8e0c9c403931f96e837a1f2af7dc5c1c5ea6",
+        "allSearchIds": [
+          "dm28-035"
+        ],
+        "allExactPrints": [
+          "dm28-035"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T00:11:40.201Z",
+        "sha256": "671873696d6d38ab750af811ced01a597cdb66e8a0cf54a92938725f91e20062",
+        "facesMatched": true,
+        "imageSha256": "c6d1fe587d72a480e2b6877b89c9251777db7cc8a4c4eb8ca1bb25b2609c7097"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35651/",
+      "sha256": "b4751d1ec5029e8b1184182df1dd834b3ee52acbdfa4ca7743ab86d11e7911d3",
+      "checkedAt": "2026-12-01T00:11:40.201Z",
+      "reproduced": true,
+      "tests": "tests/standard2234-effects.test.mjs",
+      "ruling": "よくある質問 Q呪文またはクリーチャー能力により、相手はこの《朱雀神ガリョウ》を選びました。どうなりますか？ A《朱雀神ガリョウ》の能力が発動されますが、ひとまず待機します。そして、《朱雀神ガリョウ》を選ばせてくれた相手の呪文またはクリーチャー能力が終わってから、実行します。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35661/",
+      "sha256": "501af8bfbf4a8f82e8ba26c0bc06c5b09f17a0c68fa25d93475261822e6adc5f",
+      "checkedAt": "2026-12-01T00:11:40.201Z",
+      "reproduced": true,
+      "tests": "tests/standard2234-effects.test.mjs",
+      "ruling": "よくある質問 Q《白虎神テンセイ》がリンクしている時、手札にあるクロスギアをコストを支払わずにこのクリーチャーにクロスしてもいいですか？ Aいいえ、コストを支払わずにこのクリーチャーにクロスできるのは、すでにバトルゾーンにあるクロスギアだけです。この能力で、クロスギアをコストなしでジェネレートすることはできません。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "Additional full native God pairs",
+      "Gachinko revealed-card destination replacement family"
+    ],
+    "rulingScope": "Both entry/link orders, physical unlink and retained gear; mandatory attack/selected reactions after selecting effect ends with current or last known combined power; linked W breaker, Accel extra shield and free cross only for already generated battlefield gears; literal QA35651 and QA35661.",
+    "resolvedAttempts": "Initial fixture assumed a physically sealed creature could be selected by a creature-targeting spell and that paid cross action.free was explicitly false; corrected to hidden/inactive-target negative and boolean action predicate. Reused existing TargetBelowSource692 rather than duplicating power comparisons. Rule804.4 tests found native pending comparisons retaining a departing root UID after a two-God unit unlinked to its one survivor; now pending native source-power comparisons follow that same surviving creature, including encrypted continuation. Final dedicated and related tests pass.",
+    "rule8044": {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=80",
+      "rule": "804.4",
+      "tests": "Rule804.4 pending Garryou reaction follows same surviving creature after physical God unlink and reads reduced current power",
+      "reproduced": true,
+      "scope": "Two-God unit reduces to exactly one survivor; existing multi-component God splits are unchanged."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T00:11:40.201Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm28-029": 4,
+      "dm28-035": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    }
+  ],
+  "incompleteVerification": []
+}

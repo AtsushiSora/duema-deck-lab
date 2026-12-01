@@ -360702,21 +360702,109 @@
       "effect": "sixPhoto",
       "supportBatch": "phase-2233",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm28-029",
+      "name": "朱雀神ガリョウ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ゴッド/サムライ",
+      "text": "このクリーチャーが攻撃された時または相手によって選ばれた時、このクリーチャーよりパワーが小さい相手のクリーチャーを１体破壊する。\nG・リンク 《白虎神テンセイ》の左横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-029",
+      "limit": 4,
+      "g31God": "left",
+      "g1079GodPartner": "dm28-035",
+      "g1079LinkedDoubleBreaker": true,
+      "g447Attacked": [
+        {
+          "op": "TargetBelowSource692",
+          "to": "grave",
+          "g199Power": true
+        }
+      ],
+      "g447Selected": [
+        {
+          "op": "TargetBelowSource692",
+          "to": "grave",
+          "g199Power": true
+        }
+      ],
+      "g1964LinkedGrants": {
+        "g447Attacked": [
+          {
+            "op": "TargetBelowSource692",
+            "to": "grave",
+            "g199Power": true
+          }
+        ],
+        "g447Selected": [
+          {
+            "op": "TargetBelowSource692",
+            "to": "grave",
+            "g199Power": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2234",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm28-035",
+      "name": "白虎神テンセイ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ゴッド/サムライ",
+      "text": "アクセル(このクリーチャーにクロスギアがクロスされている時、このクリーチャーは次の能力を得る)\nこのクリーチャーは、シールドをさらに１枚ブレイクする。\nG・リンク 《朱雀神ガリョウ》の右横。\nこのクリーチャーがリンクしている時、このクリーチャーにクロスギアをコストを支払わずにクロスしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-035",
+      "limit": 4,
+      "g31God": "right",
+      "g1079GodPartner": "dm28-029",
+      "g260Self": {
+        "filter": {
+          "g436Crossed": true
+        },
+        "grants": {
+          "g1575ExtraBreak": 1
+        }
+      },
+      "g1964LinkedGrants": {
+        "g946FreeCross": true,
+        "g260Self": {
+          "filter": {
+            "g436Crossed": true
+          },
+          "grants": {
+            "g1575ExtraBreak": 1
+          }
+        }
+      },
+      "supportBatch": "phase-2234",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2233,
-    "checkedAt": "2026-12-01T00:04:25.888Z",
-    "baseCount": 10907,
-    "newEffectCards": 1,
+    "phase": 2234,
+    "checkedAt": "2026-12-01T00:11:40.201Z",
+    "baseCount": 10908,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10908,
+    "totalCount": 10910,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40278/",
-      "https://dm.takaratomy.co.jp/rule/qa/40276/",
-      "https://dm.takaratomy.co.jp/rule/qa/40277/",
-      "https://dm.takaratomy.co.jp/rule/qa/40279/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35651/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35661/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -396980,6 +397068,24 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39331/",
           "https://dm.takaratomy.co.jp/rule/qa/39331/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2233,
+        "checkedAt": "2026-12-01T00:04:25.888Z",
+        "baseCount": 10907,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10908,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40278/",
+          "https://dm.takaratomy.co.jp/rule/qa/40276/",
+          "https://dm.takaratomy.co.jp/rule/qa/40277/",
+          "https://dm.takaratomy.co.jp/rule/qa/40279/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

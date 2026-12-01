@@ -119172,5 +119172,101 @@
       ],
       "effect": "sixPhoto"
     }
+  },
+  "dm28-029": {
+    "phase": 2234,
+    "faces": [
+      {
+        "name": "朱雀神ガリョウ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが攻撃された時または相手によって選ばれた時、このクリーチャーよりパワーが小さい相手のクリーチャーを１体破壊する。\nG・リンク 《白虎神テンセイ》の左横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「W・ブレイカー」を得る。",
+        "race": "ゴッド/サムライ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "left",
+      "g1079GodPartner": "dm28-035",
+      "g1079LinkedDoubleBreaker": true,
+      "g447Attacked": [
+        {
+          "op": "TargetBelowSource692",
+          "to": "grave",
+          "g199Power": true
+        }
+      ],
+      "g447Selected": [
+        {
+          "op": "TargetBelowSource692",
+          "to": "grave",
+          "g199Power": true
+        }
+      ],
+      "g1964LinkedGrants": {
+        "g447Attacked": [
+          {
+            "op": "TargetBelowSource692",
+            "to": "grave",
+            "g199Power": true
+          }
+        ],
+        "g447Selected": [
+          {
+            "op": "TargetBelowSource692",
+            "to": "grave",
+            "g199Power": true
+          }
+        ]
+      }
+    }
+  },
+  "dm28-035": {
+    "phase": 2234,
+    "faces": [
+      {
+        "name": "白虎神テンセイ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "アクセル(このクリーチャーにクロスギアがクロスされている時、このクリーチャーは次の能力を得る)\nこのクリーチャーは、シールドをさらに１枚ブレイクする。\nG・リンク 《朱雀神ガリョウ》の右横。\nこのクリーチャーがリンクしている時、このクリーチャーにクロスギアをコストを支払わずにクロスしてもよい。",
+        "race": "ゴッド/サムライ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "right",
+      "g1079GodPartner": "dm28-029",
+      "g260Self": {
+        "filter": {
+          "g436Crossed": true
+        },
+        "grants": {
+          "g1575ExtraBreak": 1
+        }
+      },
+      "g1964LinkedGrants": {
+        "g946FreeCross": true,
+        "g260Self": {
+          "filter": {
+            "g436Crossed": true
+          },
+          "grants": {
+            "g1575ExtraBreak": 1
+          }
+        }
+      }
+    }
   }
 }
