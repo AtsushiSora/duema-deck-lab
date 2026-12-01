@@ -361354,17 +361354,115 @@
       "attackBonus": 2000,
       "supportBatch": "phase-2245",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex1-049",
+      "name": "悪魔右機 フリル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "メカ・ゴッド・ノヴァOMG/オラクル",
+      "text": "このクリーチャーが出た時、相手のコスト３以下のエレメントを１つ選び、シールド化する。\n右G・リンク（このクリーチャーを出す時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。離れる時は、その中の１枚を選ぶ）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex1-049",
+      "limit": 4,
+      "g31God": "right",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "element": true,
+          "filter": {
+            "element": true,
+            "max": 3
+          },
+          "to": "shields",
+          "toOwnerShields": true
+        }
+      ],
+      "supportBatch": "phase-2246",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr09-040",
+      "name": "妖精左神パールジャム",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ゴッド・ノヴァ/スノーフェアリー",
+      "text": "このクリーチャーをバトルゾーンに出した時、またはこのクリーチャーがゴッドとリンクした時、自分の山札の上から１枚目をマナゾーンに置く。\nW・ブレイカー\n左G・リンク\nこのクリーチャーがリンクしている間、このクリーチャーはシールドをさらに１枚ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-040",
+      "limit": 4,
+      "g31God": "left",
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 1
+        }
+      ],
+      "g1874GodLink": [
+        {
+          "op": "Ramp",
+          "n": 1
+        }
+      ],
+      "g1875LinkedExtra": 1,
+      "supportBatch": "phase-2246",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr09-041",
+      "name": "戦攻右神マッシヴ・アタック",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ゴッド・ノヴァ/アースイーター",
+      "text": "このクリーチャーをバトルゾーンに出した時、またはこのクリーチャーがゴッドとリンクした時、カードを１枚引いてもよい。\nW・ブレイカー\n右G・リンク（このクリーチャーをバトルゾーンに出す時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、その中の１枚を選ぶ）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-041",
+      "limit": 4,
+      "g31God": "right",
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DrawUpTo",
+          "n": 1
+        }
+      ],
+      "g1874GodLink": [
+        {
+          "op": "DrawUpTo",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2246",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2245,
-    "checkedAt": "2026-12-01T01:43:28.669Z",
-    "baseCount": 10926,
-    "newEffectCards": 1,
+    "phase": 2246,
+    "checkedAt": "2026-12-01T01:57:53.357Z",
+    "baseCount": 10927,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10927,
+    "totalCount": 10930,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "https://dm.takaratomy.co.jp/rule/qa/43749/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -397811,6 +397909,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40863/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2245,
+        "checkedAt": "2026-12-01T01:43:28.669Z",
+        "baseCount": 10926,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10927,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

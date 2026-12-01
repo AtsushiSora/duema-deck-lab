@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 10927,
-  "pendingNames": 922,
-  "phase": 2245,
-  "added": 1,
+  "supportedNames": 10930,
+  "pendingNames": 919,
+  "phase": 2246,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -139,7 +139,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 449,
+    "クリーチャー": 446,
     "デュエルメイト呪文": 8,
     "呪文": 79,
     "S-MAX進化クリーチャー": 5,
@@ -195,7 +195,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 604,
+    "未対応の能力文": 601,
     "複数面・特殊カードタイプまたは情報不足": 267,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -660942,16 +660942,235 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "a06718a33c0acd884a42e00ad7e6dc41ccd263c8"
+    },
+    {
+      "phase": 2246,
+      "checkedAt": "2026-12-01T02:01:35.324Z",
+      "baseline": "a06718a33c0acd884a42e00ad7e6dc41ccd263c8",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10927,
+      "currentNames": 10930,
+      "remainingNames": 425,
+      "added": [
+        {
+          "id": "dm23ex1-049",
+          "name": "悪魔右機 フリル"
+        },
+        {
+          "id": "dmr09-040",
+          "name": "妖精左神パールジャム"
+        },
+        {
+          "id": "dmr09-041",
+          "name": "戦攻右神マッシヴ・アタック"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2246,
+        "baseline": "a06718a33c0acd884a42e00ad7e6dc41ccd263c8",
+        "originalDefinitionsUnchanged": 10927,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10930,
+        "uniqueIds": 10930,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10927,
+        "existingImageReferenceRowsUnchanged": 14361,
+        "officialPrintsReviewed": 7,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2246": {
+          "name": "official-2246",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2246.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.826,
+          "log": "tmp/duema-target-10000/official-2246.log",
+          "passed": 0,
+          "logSha256": "dee30b240bfdb6cf62bc73d37a94eb6ff294090cad529caf2fad39d6cb257e27"
+        },
+        "focused-2246-all": {
+          "name": "focused-2246-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2246-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.698,
+          "log": "tmp/duema-target-10000/focused-2246-all.log",
+          "passed": 47,
+          "logSha256": "da162661edf1d0643661cdffbc6cd1cc7b21165ce70f057f5f12e6c8a9dc8622"
+        },
+        "related-2246": {
+          "name": "related-2246",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=Metamorphose actualnativeRightGLink|DiivoCraft|Diivo UNLINKED|Bloody linkedownEND|God of Zet places|Death joins|Death can link|Heavy can sacrifice",
+            "tests/standard1874-effects.test.mjs",
+            "tests/standard1878-effects.test.mjs",
+            "tests/standard1334-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.586,
+          "log": "tmp/duema-target-10000/related-2246.log",
+          "passed": 24,
+          "logSha256": "74d4334d7a8aa5cfcf1bc2908ba7ce880c1b2f07ba7ce907c6ef51d46f055517"
+        },
+        "check-2246": {
+          "name": "check-2246",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.755,
+          "log": "tmp/duema-target-10000/check-2246.log",
+          "passed": 0,
+          "logSha256": "78bab4574449ef6c806c26f33e6aff7d589854ffd238b1520347c80adbe0799c"
+        },
+        "audit-2246": {
+          "name": "audit-2246",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.377,
+          "log": "tmp/duema-target-10000/audit-2246.log",
+          "passed": 0,
+          "logSha256": "c6f0d03defb875d287f3323f6f83ba5aa19b56503701b678b7870c18089a90f7"
+        },
+        "invariants-2246": {
+          "name": "invariants-2246",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2246"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.278,
+          "log": "tmp/duema-target-10000/invariants-2246.log",
+          "passed": 0,
+          "logSha256": "a710eac220071792863de36f47d77244ae069aaf18858ec41390cdbe67001ea4"
+        }
+      },
+      "totalTestsPassed": 71,
+      "manifest": "tools/support-phase-2246.json",
+      "supported": 10930,
+      "pending": 919,
+      "engineVersion": "0.602.770",
+      "held": [],
+      "nextCandidates": [
+        "Other unsupported left/right God Nova enter-or-link abilities",
+        "Complete Central G Link as a separate complex batch"
+      ],
+      "verificationScope": "Native left/right God Nova link, including separate enter and link triggers for an entering linked God. Original physical sources, link-added breaker and all-source abilities. Restrict inappropriate original fixed Heavy links and Heavy lure only to actual Heavy definitions. Exact central-link QA43749/43751/43752 requires currently unsupported central-link cards and is recorded pending; ordinary pair and two entrant trigger timing are tested without claiming those literal scenarios.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        },
+        {
+          "cards": [
+            "dmr09-040",
+            "dmr09-041"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+        },
+        {
+          "cards": [
+            "dm23ex1-049"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2246-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2246-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.432,
+          "log": "tmp/duema-target-10000/focused-2246-all-previous-1796090386355449000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2246-all.log",
+          "reason": "Initial test used the pre-encryption host object after restoring a new game object. Rebound by the preserved UID; no engine failure in those eight assertions. Candidate Divo/Bigdiout discovery aborted before mutation because both were already registered, and neither is counted."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2245,
-    "nextPhase": 2246,
+    "lastVerifiedPhase": 2246,
+    "nextPhase": 2247,
     "workInProgress": null,
     "nextCandidates": [
-      "Giga Stand current errata replacement versus obsolete QA35021",
-      "Rastor whole discard event protection"
+      "Other unsupported left/right God Nova enter-or-link abilities",
+      "Complete Central G Link as a separate complex batch"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -661864,11 +662083,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2245,
-      "baseline": "6ece6b46fa05daa051032127a81ebbc22ea5749c",
-      "supportedNames": 10927,
-      "artifact": "tools/target10000-registration-checkpoint-2245.json",
-      "checkedAt": "2026-12-01T01:50:16.379Z"
+      "phase": 2246,
+      "baseline": "a06718a33c0acd884a42e00ad7e6dc41ccd263c8",
+      "supportedNames": 10930,
+      "artifact": "tools/target10000-registration-checkpoint-2246.json",
+      "checkedAt": "2026-12-01T02:01:35.324Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -664987,8 +665206,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10927,
-      "remaining": 428,
+      "currentNames": 10930,
+      "remaining": 425,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -664996,13 +665215,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2245,
+      "lastPhase": 2246,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2245.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2246.json",
       "nextCandidates": [
-        "Giga Stand current errata replacement versus obsolete QA35021",
-        "Rastor whole discard event protection"
+        "Other unsupported left/right God Nova enter-or-link abilities",
+        "Complete Central G Link as a separate complex batch"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -697387,7 +697606,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2245,
+      "phase": 2246,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -697412,6 +697631,21 @@
           ],
           "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
           "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        },
+        {
+          "cards": [
+            "dmr09-040",
+            "dmr09-041"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+        },
+        {
+          "cards": [
+            "dm23ex1-049"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
         }
       ],
       "fullSuiteStatus": "中断・合否未確認",
@@ -697577,8 +697811,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10927,
-      "remaining": 428,
+      "currentNames": 10930,
+      "remaining": 425,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -697586,13 +697820,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2245,
+      "lastPhase": 2246,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2245.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2246.json",
       "nextCandidates": [
-        "Giga Stand current errata replacement versus obsolete QA35021",
-        "Rastor whole discard event protection"
+        "Other unsupported left/right God Nova enter-or-link abilities",
+        "Complete Central G Link as a separate complex batch"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -749468,10 +749702,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2245,
+    "phase": 2246,
     "threshold": 11355,
-    "supportedNames": 10927,
-    "pendingNames": 922,
+    "supportedNames": 10930,
+    "pendingNames": 919,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -749480,7 +749714,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2245.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2246.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
