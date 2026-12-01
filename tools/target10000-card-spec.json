@@ -137956,5 +137956,441 @@
         }
       ]
     }
+  },
+  "dm23ex3-009": {
+    "phase": 2335,
+    "faces": [
+      {
+        "name": "「異形」の頂天 クリス=ゼ=ブブ",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 12,
+        "costText": "12",
+        "abilityText": "水晶ソウル３（このクリーチャーを召喚する時、自分のマナゾーンにある裏向きのカードのマナの数字は３になる）\nT・ブレイカー\n自分のクリーチャーが出た時、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。\nクリーチャーは、パワーではなくコストの大きさを比べてバトルする。\nエターナル・Κ（このクリーチャーが離れる時、かわりに自分のマナゾーンにある裏向きのカードを３枚、表向きにしてもよい）",
+        "race": "ゼニス・セレス",
+        "powerText": "13579",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g434CrystalSoul": 3,
+      "g1603Kappa": true,
+      "breaker": 3,
+      "g2335CostBattle": true,
+      "g468EntryWatch": {
+        "filter": {
+          "creature": true
+        },
+        "mode": "optionalFight"
+      }
+    }
+  },
+  "dm24bd6-024": {
+    "phase": 2335,
+    "faces": [
+      {
+        "name": "「異形」の頂天 クリス=ゼ=ブブ",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 12,
+        "costText": "12",
+        "abilityText": "水晶ソウル３（このクリーチャーを召喚する時、自分のマナゾーンにある裏向きのカードのマナの数字は３になる）\nT・ブレイカー\n自分のクリーチャーが出た時、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。\nクリーチャーは、パワーではなくコストの大きさを比べてバトルする。\nエターナル・Κ（このクリーチャーが離れる時、かわりに自分のマナゾーンにある裏向きのカードを３枚、表向きにしてもよい）",
+        "race": "ゼニス・セレス",
+        "powerText": "13579",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g434CrystalSoul": 3,
+      "g1603Kappa": true,
+      "breaker": 3,
+      "g2335CostBattle": true,
+      "g468EntryWatch": {
+        "filter": {
+          "creature": true
+        },
+        "mode": "optionalFight"
+      }
+    }
+  },
+  "dmrp10-m01": {
+    "phase": 2335,
+    "faces": [
+      {
+        "name": "C.A.P. アアルカイト",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "バトルゾーンに自分の水のGRクリーチャーが４体以上あれば、このクリーチャーのパワーを+7000し、「W・ブレイカー」を与える。\n超天フィーバー：相手のクリーチャーが攻撃する時、バトルゾーンに自分の水のGRクリーチャーが５体以上あれば、自分の他の水のGRクリーチャーを４体、自分の超GRの一番下に好きな順序で置いてもよい。そうしたら、そのターンの残りをとばす。",
+        "race": "トリックス/ワンダフォース",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gr": true,
+      "manaValue": 0,
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "filter": {
+              "creature": true,
+              "color": "水",
+              "g1428Gr": true
+            },
+            "min": 4
+          }
+        },
+        "grants": {
+          "power": 7000,
+          "breaker": 2
+        }
+      },
+      "g252AttackWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g370BattleCount": {
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "g1428Gr": true
+                },
+                "min": 5
+              }
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "battle",
+                "owner": "self",
+                "to": "gr",
+                "n": 4,
+                "optional": true,
+                "exactOptional": true,
+                "g173Targets": true,
+                "g193Select": true,
+                "g179Other": true,
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "g1428Gr": true
+                },
+                "after": [
+                  {
+                    "op": "Custom",
+                    "name": "endTurn"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dmex19-m27": {
+    "phase": 2335,
+    "faces": [
+      {
+        "name": "C.A.P. アアルカイト",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分の水のGRクリーチャーが４体以上あれば、このクリーチャーのパワーを+7000し、「W・ブレイカー」を与える。\n超天フィーバー：相手のクリーチャーが攻撃する時、自分の水のGRクリーチャーが５体以上あれば、自分の他の水のGRクリーチャーを４体、自分の超GRの下に好きな順序で置いてもよい。そうしたら、そのターンの残りをとばす。",
+        "race": "トリックス/ワンダフォース",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gr": true,
+      "manaValue": 0,
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "filter": {
+              "creature": true,
+              "color": "水",
+              "g1428Gr": true
+            },
+            "min": 4
+          }
+        },
+        "grants": {
+          "power": 7000,
+          "breaker": 2
+        }
+      },
+      "g252AttackWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g370BattleCount": {
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "g1428Gr": true
+                },
+                "min": 5
+              }
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "battle",
+                "owner": "self",
+                "to": "gr",
+                "n": 4,
+                "optional": true,
+                "exactOptional": true,
+                "g173Targets": true,
+                "g193Select": true,
+                "g179Other": true,
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "g1428Gr": true
+                },
+                "after": [
+                  {
+                    "op": "Custom",
+                    "name": "endTurn"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dmrp16-018": {
+    "phase": 2335,
+    "faces": [
+      {
+        "name": "アンヤク夜叉",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "クリーチャーが攻撃する時、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、このクリーチャーを自分の手札から相手に見せ、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体破壊する。\n鬼エンド：このクリーチャーがバトルゾーンに出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体破壊する。",
+        "race": "デモニオ/鬼札王国",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2335Anyaku": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g590AnyEmptyShields": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 6000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "promoy19-091": {
+    "phase": 2335,
+    "faces": [
+      {
+        "name": "アンヤク夜叉",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "クリーチャーが攻撃する時、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、このクリーチャーを自分の手札から相手に見せ、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体破壊する。\n鬼エンド：このクリーチャーがバトルゾーンに出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体破壊する。",
+        "race": "デモニオ/鬼札王国",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2335Anyaku": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g590AnyEmptyShields": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 6000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "promoy19-092": {
+    "phase": 2335,
+    "faces": [
+      {
+        "name": "アンヤク夜叉",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "クリーチャーが攻撃する時、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、このクリーチャーを自分の手札から相手に見せ、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体破壊する。\n鬼エンド：このクリーチャーがバトルゾーンに出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体破壊する。",
+        "race": "デモニオ/鬼札王国",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2335Anyaku": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g590AnyEmptyShields": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 6000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24ex3-TF11": {
+    "phase": 2335,
+    "faces": [
+      {
+        "name": "アンヤク夜叉",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "クリーチャーが攻撃する時、自分のマナゾーンに闇文明と火文明があれば、自分の手札にあるこのクリーチャーを表向きにし、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体選び、破壊する。\n鬼エンド：このクリーチャーが出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体選び、破壊する。",
+        "race": "デモニオ/鬼札王国",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2335Anyaku": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g590AnyEmptyShields": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 6000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24rp4-T01": {
+    "phase": 2335,
+    "faces": [
+      {
+        "name": "アンヤク夜叉",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "クリーチャーが攻撃する時、自分のマナゾーンに闇文明と火文明があれば、自分の手札にあるこのクリーチャーを表向きにし、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体選び、破壊する。\n鬼エンド：このクリーチャーが出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体選び、破壊する。",
+        "race": "デモニオ/鬼札王国",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2335Anyaku": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g590AnyEmptyShields": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 6000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }

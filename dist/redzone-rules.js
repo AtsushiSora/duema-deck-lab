@@ -16,7 +16,8 @@ export function createRedzoneRules(api){
   return {x,attacker};
  }
  const handRows=(s,p,flag,kind)=>s.players[p].hand.filter(x=>card(x)[flag]).map(x=>({uid:x.uid,source:x.cardId,origin:'hand',serial:x.zoneSerial||0,kind}));
- const declarationTasks={bal:'g23_BalWait',invade:'g23_Invade',ct:'g23_CT',psychic2331:'g23_PsychicChance2331'};
+ const declarationTasks={bal:'g23_BalWait',invade:'g23_Invade',ct:'g23_CT',psychic2331:'g23_PsychicChance2331',anyaku2335:'g23_Anyaku2335'};
+ const anyaku2335=(s,t)=>{const x=s.players[t.p].hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);return x&&!api.handAbilityIgnored(s,x)&&api.canMoveZone(s,t.p,'hand')&&['闇','火'].every(c=>s.players[t.p].mana.some(y=>api.manaColors(card(y),s,t.p).includes(c)))?x:null;};
  const pandoraPayment2331=(c,origin)=>({cost:c.pandora?.cost??2,civilizations:c.pandora?.civilizations??['水','火'],fixedPayment:true,summonOrigin:origin});
  function declaredCT(s,t){
   if((s.players[t.p].drawsThisTurn||0)<7||s.g790CTEntered?.[t.p]===s.turn)return null;
@@ -49,6 +50,7 @@ export function createRedzoneRules(api){
   if(x&&!api.handAbilityIgnored(s,x)&&api.canMoveZone(s,t.p,'hand'))choice(s,t,'宣言したサイキック・チャンスで超次元ゾーンに置く？',[opt('超次元ゾーンに置く',true,12,t.source),skip()]);
   break;
  }
+ case'g23_Anyaku2335':if(anyaku2335(s,t))choice(s,t,'宣言したアンヤク夜叉を公開し、山札の下に置きますか？',[opt('公開して山札の下に置く',true,creatures(s,1-t.p).some(x=>api.power(x,false,s)<=3000)?12:-1,t.source),skip()]);break;
  case'g23_Invade':{const x=own[t.origin].find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&!x.sealed),a=own.battle.find(x=>x.uid===s.attack?.attacker&&!x.sealed);if(x&&a&&x!==a&&matches(s,a,card(x))&&api.evolutionBases(s,t.p,card(x)).some(x=>x.uid===a.uid)&&(t.origin==='battle'||api.canEnter(s,t.p,card(x),{origin:t.origin,execution:false})))choice(s,t,'宣言した侵略を実行しますか？',[opt('攻撃中のクリーチャーに重ねる',true,45,t.source),skip()]);break;}
  case'g23_Black':{const list=creatures(s,1-t.p);if(list.length){const min=Math.min(...list.map(x=>power(x,x.uid===s.attack?.attacker,s)));api.seal(s,1-t.p,list.filter(x=>power(x,x.uid===s.attack?.attacker,s)===min).map(x=>x.uid));}break;}
  case'g23_Max':{const list=creatures(s,1-t.p);if(list.length){const max=Math.max(...list.map(x=>power(x,x.uid===s.attack?.attacker,s)));move(s,list.filter(x=>power(x,x.uid===s.attack?.attacker,s)===max).map(x=>({player:1-t.p,uid:x.uid,to:'grave'})));}break;}
@@ -99,6 +101,12 @@ export function createRedzoneRules(api){
   log(s,t.p,'psychicChance',card(x).name+'を超次元ゾーンへ置いた'+(attacker?'：攻撃クリーチャーのパワー+4000':''),{cardId:x.cardId});
  }break;
  case'g23_Invade':if(v)invade(s,t);break;
+ case'g23_Anyaku2335':if(v){
+  const x=anyaku2335(s,t);if(!x)break;
+  remove(own.hand,x.uid);clear(x,'deck');api.addZone(s,t.p,'deck',x);
+  log(s,t.p,'reveal',card(x).name+'を手札から公開して山札の下へ置いた',{cardId:x.cardId});
+  put(s,task('g34_Target',t.p,t.source,{to:'grave',filter:{creature:true,maxPower:3000,g199Power:true}}));
+ }break;
  case'g23_Unseal':api.moveSeal(s,t.p,v,'grave');break;
  case'g23_Purin':if(v){const x=live(s,t),serial=x.zoneSerial||0;put(s,task('g23_PurinAfter',t.p,t.source,{uid:x.uid,serial}));move(s,[{player:t.p,uid:x.uid,to:'extra',destroy:false}]);}break;
  case'g23_Alien':
@@ -133,7 +141,7 @@ export function createRedzoneRules(api){
    })
   });
  },
- attackStart(s,p,a){const old=s.g23Attacks?.[p],count=old?.turn===s.turn?old.count+1:1;(s.g23Attacks??=[null,null])[p]={turn:s.turn,count};const rows=['hand','grave','battle','extra','mana'].flatMap(origin=>s.players[p][origin].filter(x=>x.uid!==a.uid&&!x.sealed&&card(x).invasion?.origins.includes(origin)&&matches(s,a,card(x))).map(x=>({uid:x.uid,source:x.cardId,origin,serial:x.zoneSerial||0,kind:'invade'})));if(count===2&&s.g23BalEntered?.[p]!==s.turn)rows.push(...handRows(s,p,'balchuris','bal'));rows.push(...handRows(s,p,'g790AttackDeclare','ct'));if(colors(effective(a,s)).includes('自然'))rows.push(...handRows(s,p,'g2331PsychicChance','psychic2331').filter(r=>!api.handAbilityIgnored(s,s.players[p].hand.find(x=>x.uid===r.uid))).map(r=>({...r,attacker:{uid:a.uid,incarnation:a.incarnation||0}})));if(rows.length)put(s,task('g23_Declare',p,a.cardId,{remaining:rows,declared:[]}));},
+ attackStart(s,p,a){const old=s.g23Attacks?.[p],count=old?.turn===s.turn?old.count+1:1;(s.g23Attacks??=[null,null])[p]={turn:s.turn,count};const rows=['hand','grave','battle','extra','mana'].flatMap(origin=>s.players[p][origin].filter(x=>x.uid!==a.uid&&!x.sealed&&card(x).invasion?.origins.includes(origin)&&matches(s,a,card(x))).map(x=>({uid:x.uid,source:x.cardId,origin,serial:x.zoneSerial||0,kind:'invade'})));if(count===2&&s.g23BalEntered?.[p]!==s.turn)rows.push(...handRows(s,p,'balchuris','bal'));rows.push(...handRows(s,p,'g790AttackDeclare','ct'));if(colors(effective(a,s)).includes('自然'))rows.push(...handRows(s,p,'g2331PsychicChance','psychic2331').filter(r=>!api.handAbilityIgnored(s,s.players[p].hand.find(x=>x.uid===r.uid))).map(r=>({...r,attacker:{uid:a.uid,incarnation:a.incarnation||0}})));rows.push(...handRows(s,p,'g2335Anyaku','anyaku2335').filter(r=>!api.handAbilityIgnored(s,s.players[p].hand.find(x=>x.uid===r.uid))));const other=handRows(s,1-p,'g2335Anyaku','anyaku2335').filter(r=>!api.handAbilityIgnored(s,s.players[1-p].hand.find(x=>x.uid===r.uid)));put(s,...(rows.length?[task('g23_Declare',p,a.cardId,{remaining:rows,declared:[]})]:[]),...(other.length?[task('g23_Declare',1-p,a.cardId,{remaining:other,declared:[]})]:[]));},
  attackEnd(s,a,x){if(x&&a.number===1&&effective(x,s).redF)on(s,a.player,x,'g23_FEnd');},
  advanceAfter(s){if(!s.g23After?.length||s.attackLifecycle||s.attack||s.decision||s.pendingEffects?.length||s.extTasks?.length||s.triggers||s.judge||s.leaving||s.battleResolution||s.g19BreakSequence||s.g19Interrupt||s.breakContext||s.winner!==null)return;const rows=s.g23After;delete s.g23After;for(const r of rows)enqueue(s,r.p,{uid:r.uid,source:r.source,effect:'extended',task:{...r,op:'g23_BalPut'}});},
  mainActions(s,p){

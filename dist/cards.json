@@ -370645,22 +370645,167 @@
       ],
       "supportBatch": "phase-2334",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex3-009",
+      "name": "「異形」の頂天 クリス=ゼ=ブブ",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 13579,
+      "race": "ゼニス・セレス",
+      "text": "水晶ソウル３（このクリーチャーを召喚する時、自分のマナゾーンにある裏向きのカードのマナの数字は３になる）\nT・ブレイカー\n自分のクリーチャーが出た時、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。\nクリーチャーは、パワーではなくコストの大きさを比べてバトルする。\nエターナル・Κ（このクリーチャーが離れる時、かわりに自分のマナゾーンにある裏向きのカードを３枚、表向きにしてもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex3-009",
+      "limit": 4,
+      "g434CrystalSoul": 3,
+      "g1603Kappa": true,
+      "breaker": 3,
+      "g2335CostBattle": true,
+      "g468EntryWatch": {
+        "filter": {
+          "creature": true
+        },
+        "mode": "optionalFight"
+      },
+      "supportBatch": "phase-2335",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp10-m01",
+      "name": "C.A.P. アアルカイト",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 5,
+      "power": 2000,
+      "race": "トリックス/ワンダフォース",
+      "text": "バトルゾーンに自分の水のGRクリーチャーが４体以上あれば、このクリーチャーのパワーを+7000し、「W・ブレイカー」を与える。\n超天フィーバー：相手のクリーチャーが攻撃する時、バトルゾーンに自分の水のGRクリーチャーが５体以上あれば、自分の他の水のGRクリーチャーを４体、自分の超GRの一番下に好きな順序で置いてもよい。そうしたら、そのターンの残りをとばす。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp10-m01",
+      "limit": 4,
+      "gr": true,
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "filter": {
+              "creature": true,
+              "color": "水",
+              "g1428Gr": true
+            },
+            "min": 4
+          }
+        },
+        "grants": {
+          "power": 7000,
+          "breaker": 2
+        }
+      },
+      "g252AttackWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g370BattleCount": {
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "g1428Gr": true
+                },
+                "min": 5
+              }
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "battle",
+                "owner": "self",
+                "to": "gr",
+                "n": 4,
+                "optional": true,
+                "exactOptional": true,
+                "g173Targets": true,
+                "g193Select": true,
+                "g179Other": true,
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "g1428Gr": true
+                },
+                "after": [
+                  {
+                    "op": "Custom",
+                    "name": "endTurn"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2335",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-018",
+      "name": "アンヤク夜叉",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "デモニオ/鬼札王国",
+      "text": "クリーチャーが攻撃する時、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、このクリーチャーを自分の手札から相手に見せ、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体破壊する。\n鬼エンド：このクリーチャーがバトルゾーンに出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-018",
+      "limit": 4,
+      "g2335Anyaku": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g590AnyEmptyShields": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 6000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2335",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2334,
-    "checkedAt": "2026-12-01T17:42:36.019Z",
-    "baseCount": 11145,
+    "phase": 2335,
+    "checkedAt": "2026-12-01T17:49:39.303Z",
+    "baseCount": 11148,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11148,
+    "totalCount": 11151,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/33597/",
-      "https://dm.takaratomy.co.jp/rule/qa/31805/"
+      "https://dm.takaratomy.co.jp/rule/qa/39348/",
+      "https://dm.takaratomy.co.jp/rule/qa/39093/",
+      "https://dm.takaratomy.co.jp/rule/qa/32005/",
+      "https://dm.takaratomy.co.jp/rule/qa/39094/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -408502,6 +408647,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/41092/",
           "https://dm.takaratomy.co.jp/rule/qa/46506/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2334,
+        "checkedAt": "2026-12-01T17:42:36.019Z",
+        "baseCount": 11145,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11148,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/33597/",
+          "https://dm.takaratomy.co.jp/rule/qa/31805/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
