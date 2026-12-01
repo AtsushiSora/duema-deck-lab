@@ -366725,24 +366725,147 @@
       ],
       "supportBatch": "phase-2305",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex14-s01",
+      "name": "「新時代の福音」",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9500,
+      "race": "メタリカ/エンジェル・コマンド/チーム銀河",
+      "text": "ギャラクシールド [lw03]（このカードを使うコストの代わりに、 [lw03]を支払ってもよい。そうしたら、このカードを表向きにし、新しいシールドとしてシールドゾーンに置く）\n自分のターンのはじめに、このクリーチャーが表向きで自分のシールドゾーンにあれば、コストを支払ったものとして召喚する。\nW・ブレイカー\n誰もターンを追加できない。\n自分のクリーチャーがバトルゾーンを離れる時、かわりにいずれかのシールドゾーンにある表向きのカードを１枚選び、持ち主の墓地に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-s01",
+      "limit": 4,
+      "breaker": 2,
+      "g1412GalaxyShield": {
+        "cost": 3,
+        "civilizations": [
+          "光",
+          "水"
+        ]
+      },
+      "g1943NoExtraTurn": true,
+      "savakGuard": true,
+      "supportBatch": "phase-2306",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex3-S03",
+      "name": "「俺獅」の頂天 ライオネル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 13500,
+      "race": "ゼニス・セレス",
+      "text": "水晶ソウル３（このクリーチャーを召喚する時、自分のマナゾーンにある裏向きのカードのマナの数字は３になる）\nブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーが召喚によって出た時、自分の山札の上から２枚をシールド化する。その後、エレメントを１つ選び、シールド化してもよい。\n自分のシールドゾーンにあるオラクル、アンノウン、ゼニスすべてに、「S・トリガー」を与える。\nエターナル・Κ（このクリーチャーが離れる時、かわりに自分のマナゾーンにある裏向きのカードを３枚、表向きにしてもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex3-S03",
+      "limit": 4,
+      "g434CrystalSoul": 3,
+      "blocker": true,
+      "breaker": 3,
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop",
+          "n": 2,
+          "g779Simultaneous": true
+        },
+        {
+          "op": "Target",
+          "element": true,
+          "anyOwner": true,
+          "to": "shields",
+          "toOwnerShields": true,
+          "optional": true,
+          "filter": {
+            "faceUp": true
+          }
+        }
+      ],
+      "g1557ShieldTrigger": {
+        "g2056WholeCard": true,
+        "raceAny": [
+          "オラクル",
+          "アンノウン",
+          "ゼニス"
+        ]
+      },
+      "g1603Kappa": true,
+      "supportBatch": "phase-2306",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24bd6-002",
+      "name": "「祝福」の頂天 ウェディング",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 15500,
+      "race": "ゼニス・セレス",
+      "text": "水晶ソウル３（このクリーチャーを召喚する時、自分のマナゾーンにある裏向きのカードのマナの数字は３になる）\nブロッカー ブロッカー\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが召喚によって出た時、各相手は自身のクリーチャーを２体と自身の手札を２枚選び、シールド化する。\nこのクリーチャーが攻撃する時、各相手は自身のシールドを１つ選び、墓地に置く。\nエターナル・Κ（このクリーチャーが離れる時、かわりに自分のマナゾーンにある裏向きのカードを３枚、表向きにしてもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd6-002",
+      "limit": 4,
+      "g434CrystalSoul": 3,
+      "blocker": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "OpponentSelect",
+          "n": 2,
+          "to": "shields",
+          "toOwnerShields": true
+        },
+        {
+          "op": "OpponentSelect",
+          "origin": "hand",
+          "n": 2,
+          "to": "shields"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "OwnShieldGraves697",
+          "opponentOnly": true
+        }
+      ],
+      "g1603Kappa": true,
+      "supportBatch": "phase-2306",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2305,
-    "checkedAt": "2026-12-01T12:46:38.788Z",
-    "baseCount": 11065,
+    "phase": 2306,
+    "checkedAt": "2026-12-01T12:59:41.233Z",
+    "baseCount": 11068,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11068,
+    "totalCount": 11071,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/31650/",
-      "https://dm.takaratomy.co.jp/rule/qa/49020/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35039/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35040/"
+      "https://dm.takaratomy.co.jp/rule/qa/39394/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -404130,6 +404253,24 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2305,
+        "checkedAt": "2026-12-01T12:46:38.788Z",
+        "baseCount": 11065,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11068,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/31650/",
+          "https://dm.takaratomy.co.jp/rule/qa/49020/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35039/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35040/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
