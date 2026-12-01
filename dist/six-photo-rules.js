@@ -816,7 +816,8 @@ export function createSixPhotoRules(api){
  function discardDefs248(s,t,y){
   return t.defs.map(d=>d.g1703DiscardPower?{...d,filter:{...d.filter,...(card(y).power==='∞'?{}:{maxPower:card(y).power})}}:d.op==='DrawColors248'?{op:'Draw',n:discardColors248(y)}:
    d.op==='DiscardCost655'?{...d,costs:discardCosts655(s,t.p,y,d.g835Creature&&!d.g1048AnyDiscardedFace)}:
-   d.op==='DiscardPower1282'?{...d,power:card(y).power==='∞'?'-infinity':-card(y).power}:d);
+   d.op==='DiscardPower1282'?{...d,power:card(y).power==='∞'?'-infinity':-card(y).power}:
+   d.op==='RisingCopy2267'?{...d,copy:y.cardId}:d);
  }
  function discardScore248(s,t,y){const own=s.players[t.p],enemy=creatures(s,1-t.p).filter(x=>!x.sealed),d=t.defs[0];
   if(d.op==='AttackPaid2129')return 80-Math.min(50,cost(card(y)));
@@ -6139,6 +6140,14 @@ export function createSixPhotoRules(api){
   title:'手札または場から墓地に置く自分のカードを'+t.n+'枚選ぶ'});break;
  case'g34_Lose1779':api.finish(s,1-t.p,card(t.source).name+'：指定されたターンの終わりに敗北','loss');break;
  case'g34_Lose975':api.finish(s,1-t.p,card(t.source).name+'：自分のクリーチャーがこのクリーチャーだけなので敗北','loss');break;
+ case'g34_PrincessWin2267':{
+  // This condition is checked on resolution, including after the source left (QA38710).
+  const total=own.battle.filter(x=>!x.sealed&&api.isCreature(s,x)&&card(x).psychic)
+   .reduce((n,x)=>n+cost(effective(x,s)),0);
+  if(total>=100)api.finish(s,t.p,card(t.source).name+'：自分のサイキック・クリーチャーの合計コスト100以上で勝利');
+  break;
+ }
+ case'g34_RisingCopy2267':put(s,{...t,op:'g35_Custom',name:'copyEntry',g2267Required:true});break;
  case'g34_Win871':api.finish(s,t.p,card(t.source).name+'：'+(t.reason||'自分の同名クリーチャーが4体揃って勝利'));break;
  case'g34_DeckBase1067':{
   const host=sourceHost474(s,t);

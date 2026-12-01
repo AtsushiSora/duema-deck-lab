@@ -362950,17 +362950,124 @@
       ],
       "supportBatch": "phase-2266",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmbd13-007",
+      "name": "姫様宣言プリンプリン",
+      "civ": "水/火/自然",
+      "civilizations": [
+        "水",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 11000,
+      "race": "レッド・コマンド・ドラゴン/ハンター/エイリアン",
+      "text": "スピードアタッカー\nマッハファイター\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時またはバトルに勝った時、コスト10以下のサイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出す。\n自分のターンのはじめに、バトルゾーンにある自分のサイキック・クリーチャーのコストの合計が100以上なら、自分はゲームに勝つ。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd13-007",
+      "limit": 4,
+      "speedAttacker": true,
+      "machFighter": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "extra",
+          "n": 1,
+          "deploy": true,
+          "g1104PsychicFaces": true,
+          "filter": {
+            "creature": true,
+            "g1085Psychic": true,
+            "max": 10
+          }
+        }
+      ],
+      "g252WinWatch": {
+        "g1993SelfOnly": true,
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "extra",
+            "n": 1,
+            "deploy": true,
+            "g1104PsychicFaces": true,
+            "filter": {
+              "creature": true,
+              "g1085Psychic": true,
+              "max": 10
+            }
+          }
+        ]
+      },
+      "g174Start": [
+        {
+          "op": "PrincessWin2267"
+        }
+      ],
+      "supportBatch": "phase-2267",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy17-sp4d01",
+      "name": "ジョラゴン・ライジング",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ジョーカーズ",
+      "text": "このクリーチャーがバトルゾーンに出た時、カードを１枚引いてもよい。\nこのクリーチャーは、バトルゾーンに出たターンの間、相手プレイヤーを攻撃できる。\nこのクリーチャーが攻撃する時、コスト６以下のジョーカーズ・クリーチャーを１体、自分の手札から捨ててもよい。そうしたら、その「このクリーチャーがバトルゾーンに出た時」で始まる能力を１つ使う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy17-sp4d01",
+      "limit": 4,
+      "entryPlayerAttack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "DiscardFor248",
+          "n": 1,
+          "g770DiscardAttempt": true,
+          "g488DiscardFilter": {
+            "creature": true,
+            "race": "ジョーカーズ",
+            "max": 6
+          },
+          "defs": [
+            {
+              "op": "RisingCopy2267"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2267",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2266,
-    "checkedAt": "2026-12-01T04:44:54.535Z",
-    "baseCount": 10970,
+    "phase": 2267,
+    "checkedAt": "2026-12-01T04:56:47.161Z",
+    "baseCount": 10972,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10972,
+    "totalCount": 10974,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/38710/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -399730,6 +399837,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36300/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35758/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2266,
+        "checkedAt": "2026-12-01T04:44:54.535Z",
+        "baseCount": 10970,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10972,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

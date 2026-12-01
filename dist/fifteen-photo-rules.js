@@ -105,7 +105,7 @@ export function createFifteenPhotoRules(api){
  case'moujaDiscard':choice(s,t,'捨てる手札を1枚選ぶ',own.hand.map(y=>opt(card(y).name,y.uid,colors(card(y)).length>1?25:0,y.cardId)));break;
  case'brandDiscard':{const selected=t.selected||[];choice(s,{...t,selected},'捨てる手札を選ぶ（'+selected.length+'枚）',[...own.hand.filter(y=>!selected.includes(y.uid)).map(y=>opt(card(y).name,y.uid,creatures(s,1-t.p).filter(y=>api.power(y,false,s)<=6000).length>selected.length?5:-5,y.cardId)),opt('ここまでで確定',null,0)]);break;}
  case'joragonLoot':give(s,t,[E('Draw',{n:1}),E('Discard',{owner:'self',n:1})]);break;
- case'copyEntry':{const c=card(t.copy),entries=api.entryAbilities(s,t.p,t.copy,{source:t.source,uid:t.uid,incarnation:t.incarnation||0,jBig:t.jBig});if(entries.length&&c.g35Role!=='galaxy')choice(s,{...t,entries},c.name+'の登場時能力を1つ使う？',[...entries.map((e,i)=>opt(e.label,i,15,t.copy)),skip()]);break;}
+ case'copyEntry':{const c=card(t.copy),entries=api.entryAbilities(s,t.p,t.copy,{source:t.source,uid:t.uid,incarnation:t.incarnation||0,jBig:t.jBig});if(entries.length&&c.g35Role!=='galaxy')choice(s,{...t,entries},c.name+'の登場時能力を1つ'+(t.g2267Required?'使う':'使う？'),[...entries.map((e,i)=>opt(e.label,i,15,t.copy)),...(t.g2267Required?[]:[skip()])]);break;}
  case'melaventureDelay':break;
  case'melaSweep':if(jokerCount(s,t.p)>=7)give(s,t,[E('Sweep',{filter:{creature:true,blocker:true}})]);break;
  case'slotPromo1702':{

@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 10972,
-  "pendingNames": 877,
-  "phase": 2266,
+  "supportedNames": 10974,
+  "pendingNames": 875,
+  "phase": 2267,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -139,7 +139,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 417,
+    "クリーチャー": 415,
     "デュエルメイト呪文": 8,
     "呪文": 76,
     "S-MAX進化クリーチャー": 5,
@@ -195,7 +195,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 564,
+    "未対応の能力文": 562,
     "複数面・特殊カードタイプまたは情報不足": 263,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -666727,17 +666727,310 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "9beac567f6de39efad5e7449673302ecf514b5af"
+    },
+    {
+      "phase": 2267,
+      "checkedAt": "2026-12-01T05:03:04.313Z",
+      "baseline": "9beac567f6de39efad5e7449673302ecf514b5af",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10972,
+      "currentNames": 10974,
+      "remainingNames": 381,
+      "added": [
+        {
+          "id": "dmbd13-007",
+          "name": "姫様宣言プリンプリン"
+        },
+        {
+          "id": "promoy17-sp4d01",
+          "name": "ジョラゴン・ライジング"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2267,
+        "baseline": "9beac567f6de39efad5e7449673302ecf514b5af",
+        "originalDefinitionsUnchanged": 10972,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10974,
+        "uniqueIds": 10974,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10972,
+        "existingImageReferenceRowsUnchanged": 14440,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2267": {
+          "name": "official-2267",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2267.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.636,
+          "log": "tmp/duema-target-10000/official-2267.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2267-all": {
+          "name": "focused-2267-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2267-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.328,
+          "log": "tmp/duema-target-10000/focused-2267-all.log",
+          "passed": 37,
+          "logSha256": "0bd96a4716e8574cfe3e1f87ff61e4afeb6859d7892438f2c2be16d0b5f7339f"
+        },
+        "related-2267": {
+          "name": "related-2267",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=^(?!CPU forty-card).*",
+            "tests/standard248-effects.test.mjs",
+            "tests/standard770-effects.test.mjs",
+            "tests/standard1104-effects.test.mjs",
+            "tests/standard1095-effects.test.mjs",
+            "tests/standard1356-effects.test.mjs",
+            "tests/standard1539-effects.test.mjs",
+            "tests/standard1704-effects.test.mjs",
+            "tests/standard2133-effects.test.mjs",
+            "tests/requested393-joker.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 86.421,
+          "log": "tmp/duema-target-10000/related-2267.log",
+          "passed": 244,
+          "logSha256": "41f16b268430c6af71a2a5cdcf1264140aeaaa17f75202530b4f0a1833cb1867"
+        },
+        "check-2267": {
+          "name": "check-2267",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.988,
+          "log": "tmp/duema-target-10000/check-2267.log",
+          "passed": 0,
+          "logSha256": "c4a67b3b6e8886b5c79258b82d373544df520f2633e980f300f8c83e5082a203"
+        },
+        "audit-2267": {
+          "name": "audit-2267",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.868,
+          "log": "tmp/duema-target-10000/audit-2267.log",
+          "passed": 0,
+          "logSha256": "7f1eeca6b0a1918b2fa4f07162ff3f5e3c0a667f17094e3f70ff985f5651d0ed"
+        },
+        "invariants-2267": {
+          "name": "invariants-2267",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2267"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.455,
+          "log": "tmp/duema-target-10000/invariants-2267.log",
+          "passed": 0,
+          "logSha256": "5187904cf27b4ade4cf5e835f09e3eabf2e8aa69ef066c50662e2c66a370340d"
+        }
+      },
+      "totalTestsPassed": 281,
+      "manifest": "tools/support-phase-2267.json",
+      "supported": 10974,
+      "pending": 875,
+      "engineVersion": "0.602.791",
+      "held": [
+        {
+          "id": "dmd11-003",
+          "name": "EX秘伝カツトンファー",
+          "reason": "Official QA36888 confirms choice only after attack; exact handling of the attack already in progress when Attack Chance resolves needs confirmation. Do not implement a partial normal on-attack grant."
+        }
+      ],
+      "nextCandidates": [
+        "EX Katsutonfa after-current-attack timing",
+        "Replacement effects",
+        "Mother Brain Aura relocation"
+      ],
+      "verificationScope": "Full printed Princess SA/MF/W breaker, mandatory CIP and own battle-win Psychic deployment including both faces, own-start resolution-only 100-cost check with departed source; Rising optional CIP draw, player-only entry-turn attack, optional <=6 Joker creature discard attempt and mandatory exactly one entry ability, preserving copied source identity and encryption. Four official print images reviewed.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        },
+        {
+          "cards": [
+            "dmr09-040",
+            "dmr09-041"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+        },
+        {
+          "cards": [
+            "dm23ex1-049"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+        },
+        {
+          "cards": [
+            "dm23ex1-048"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+          "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+        },
+        {
+          "cards": [
+            "dmr11-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+        },
+        {
+          "cards": [
+            "dm23ex1-031"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+        },
+        {
+          "cards": [
+            "dm26ex2-053"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+          "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+        },
+        {
+          "cards": [
+            "dm26ex2-081"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+          "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+        },
+        {
+          "cards": [
+            "dm26ex2-077"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+          "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+        },
+        {
+          "phase": 2253,
+          "id": "dmr09-002",
+          "name": "聖霊左神ジャスティス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+          "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+          "tests": "tests/standard2253-effects.test.mjs"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2267-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2267-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.061,
+          "log": "tmp/duema-target-10000/focused-2267-all-previous-1796101145659453000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2267-all.log",
+          "reason": "Initial fixture-only failures corrected: typo of extra card ID, real seal objects, current back-face selection after AES restore, legal block-resolution window, exact awakened host UID, initialized GR zone, and encrypted manual mana payment. All37 focused tests pass."
+        },
+        {
+          "name": "focused-2267-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2267-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.503,
+          "log": "tmp/duema-target-10000/focused-2267-all-previous-1796101170128701000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2267-all.log",
+          "reason": "Initial fixture-only failures corrected: typo of extra card ID, real seal objects, current back-face selection after AES restore, legal block-resolution window, exact awakened host UID, initialized GR zone, and encrypted manual mana payment. All37 focused tests pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2266,
-    "nextPhase": 2267,
+    "lastVerifiedPhase": 2267,
+    "nextPhase": 2268,
     "workInProgress": null,
     "nextCandidates": [
-      "Joragon Big100 battle-result continuation",
-      "Remaining replacement effects",
-      "Ruby name data"
+      "EX Katsutonfa after-current-attack timing",
+      "Replacement effects",
+      "Mother Brain Aura relocation"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -667650,11 +667943,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2266,
-      "baseline": "66e4dce8da4d1dd90a7db9fd14c17890e451d47d",
-      "supportedNames": 10972,
-      "artifact": "tools/target10000-registration-checkpoint-2266.json",
-      "checkedAt": "2026-12-01T04:49:14.682Z"
+      "phase": 2267,
+      "baseline": "9beac567f6de39efad5e7449673302ecf514b5af",
+      "supportedNames": 10974,
+      "artifact": "tools/target10000-registration-checkpoint-2267.json",
+      "checkedAt": "2026-12-01T05:03:04.313Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -670773,8 +671066,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10972,
-      "remaining": 383,
+      "currentNames": 10974,
+      "remaining": 381,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -670782,14 +671075,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2266,
+      "lastPhase": 2267,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2266.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2267.json",
       "nextCandidates": [
-        "Joragon Big100 battle-result continuation",
-        "Remaining replacement effects",
-        "Ruby name data"
+        "EX Katsutonfa after-current-attack timing",
+        "Replacement effects",
+        "Mother Brain Aura relocation"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -703174,7 +703467,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2266,
+      "phase": 2267,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -703429,8 +703722,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10972,
-      "remaining": 383,
+      "currentNames": 10974,
+      "remaining": 381,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -703438,14 +703731,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2266,
+      "lastPhase": 2267,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2266.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2267.json",
       "nextCandidates": [
-        "Joragon Big100 battle-result continuation",
-        "Remaining replacement effects",
-        "Ruby name data"
+        "EX Katsutonfa after-current-attack timing",
+        "Replacement effects",
+        "Mother Brain Aura relocation"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -755321,10 +755614,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2266,
+    "phase": 2267,
     "threshold": 11355,
-    "supportedNames": 10972,
-    "pendingNames": 877,
+    "supportedNames": 10974,
+    "pendingNames": 875,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -755333,7 +755626,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2266.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2267.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
