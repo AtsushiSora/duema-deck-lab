@@ -124857,5 +124857,61 @@
         }
       ]
     }
+  },
+  "dmrp21-013": {
+    "phase": 2277,
+    "faces": [
+      {
+        "name": "ブルーバード5000RT",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーは攻撃できない。\n各ターンはじめて、自分の水のタマシードが出て、その能力がトリガーする時、その能力を１度のかわりに２度トリガーしてもよい。",
+        "race": "トリックス/レクスターズ",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "noAttack": true,
+      "g2277Blue": true
+    }
+  },
+  "dmex03-s02": {
+    "phase": 2277,
+    "faces": [
+      {
+        "name": "ノリのりん",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーがバトルゾーンに出た時、自分のクリーチャーを１体アンタップする。次の自分のターンのはじめまで、そのクリーチャーのパワーを+3000する。\n自分の他のジョーカーズ・クリーチャーがバトルゾーンに出て、その能力がトリガーする時、このクリーチャーをタップしてもよい。そうしたら、その能力は１度のかわりに２度トリガーする。",
+        "race": "ジョーカーズ/スペシャルズ",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2277Nori": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "untap": true,
+          "power": 3000,
+          "g521UntilStart": true
+        }
+      ]
+    }
   }
 }
