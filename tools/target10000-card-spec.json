@@ -136111,5 +136111,218 @@
       "breaker": 2,
       "g2328WhiteKnightUntap": true
     }
+  },
+  "dmex17-032": {
+    "phase": 2329,
+    "faces": [
+      {
+        "name": "超罪龍覇 ボロフHELL",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "NEO進化：闇のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nスレイヤー\nこのクリーチャーが出た時、自分の山札の上から３枚を墓地に置いてもよい。\nこのクリーチャーが出た時、自分のマナゾーンにあるカードと同じ文明を持つコスト３以下のドラグハート・ウエポンを１枚、自分の超次元ゾーンから出す。（このクリーチャーに装備して出す）",
+        "race": "マフィ・ギャング/ファンキー・ナイトメア/ドラグナー",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "slayer": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 3,
+          "optional": true,
+          "g1042Together": true
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "マナ文明のコスト3以下ウエポン装備",
+          "defs": [
+            {
+              "op": "DeployDragheart1361",
+              "weaponOnly": true,
+              "weaponMax": 3,
+              "g2329FollowHost": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25ex2-018": {
+    "phase": 2329,
+    "faces": [
+      {
+        "name": "ネオ・ボルメテウス・ホワイト・ドラゴン",
+        "typeText": "G-NEOクリーチャー",
+        "civilizationText": "水/闇/火",
+        "civilizations": [
+          "水",
+          "闇",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "G-NEO進化：水、闇、または火のクリーチャー１体の上に置いてもよい。\nNEO進化クリーチャーとして召喚するなら、このクリーチャーの召喚コストを２少なくする。\nW・ブレイカー\nこのクリーチャーが攻撃する時、コスト７以下の、呪文またはミリオン・フレイムを１つ、自分の手札または墓地からコストを支払わずに実行してもよい。こうして呪文を唱えたなら、それを唱えた後、墓地のかわりに山札の下に置く。\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gNeo": true,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "g1059NeoSummonDiscount": 2,
+      "breaker": 2,
+      "shieldBurn": true,
+      "g34Attack": [
+        {
+          "op": "Execute",
+          "zones": [
+            "hand",
+            "grave"
+          ],
+          "max": 7,
+          "g1324ExecuteRace": "ミリオン・フレイム",
+          "g1324SpellMax": 7,
+          "g2325SpellBottom": true,
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dm25ex2-ChoG10": {
+    "phase": 2329,
+    "faces": [
+      {
+        "name": "ネオ・ボルメテウス・ホワイト・ドラゴン",
+        "typeText": "G-NEOクリーチャー",
+        "civilizationText": "水/闇/火",
+        "civilizations": [
+          "水",
+          "闇",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "G-NEO進化：水、闇、または火のクリーチャー１体の上に置いてもよい。\nNEO進化クリーチャーとして召喚するなら、このクリーチャーの召喚コストを２少なくする。\nW・ブレイカー\nこのクリーチャーが攻撃する時、コスト７以下の、呪文またはミリオン・フレイムを１つ、自分の手札または墓地からコストを支払わずに実行してもよい。こうして呪文を唱えたなら、それを唱えた後、墓地のかわりに山札の下に置く。\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gNeo": true,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "g1059NeoSummonDiscount": 2,
+      "breaker": 2,
+      "shieldBurn": true,
+      "g34Attack": [
+        {
+          "op": "Execute",
+          "zones": [
+            "hand",
+            "grave"
+          ],
+          "max": 7,
+          "g1324ExecuteRace": "ミリオン・フレイム",
+          "g1324SpellMax": 7,
+          "g2325SpellBottom": true,
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dm26bd1-010": {
+    "phase": 2329,
+    "faces": [
+      {
+        "name": "ネオ・ボルメテウス・ホワイト・ドラゴン",
+        "typeText": "G-NEOクリーチャー",
+        "civilizationText": "水/闇/火",
+        "civilizations": [
+          "水",
+          "闇",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "NEO進化クリーチャーとして召喚するなら、このクリーチャーの召喚コストを２少なくする。\nG-NEO進化：水、闇、または火のクリーチャー１体の上に置いてもよい。\nW・ブレイカー\nこのクリーチャーが攻撃する時、コスト７以下の、呪文またはミリオン・フレイムを１つ、自分の手札または墓地からコストを支払わずに実行してもよい。こうして呪文を唱えたなら、それを唱えた後、墓地のかわりに山札の下に置く。\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gNeo": true,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "g1059NeoSummonDiscount": 2,
+      "breaker": 2,
+      "shieldBurn": true,
+      "g34Attack": [
+        {
+          "op": "Execute",
+          "zones": [
+            "hand",
+            "grave"
+          ],
+          "max": 7,
+          "g1324ExecuteRace": "ミリオン・フレイム",
+          "g1324SpellMax": 7,
+          "g2325SpellBottom": true,
+          "optional": true
+        }
+      ]
+    }
   }
 }

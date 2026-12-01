@@ -369765,19 +369765,116 @@
       "g2328WhiteKnightUntap": true,
       "supportBatch": "phase-2328",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex17-032",
+      "name": "超罪龍覇 ボロフHELL",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "マフィ・ギャング/ファンキー・ナイトメア/ドラグナー",
+      "text": "NEO進化：闇のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nスレイヤー\nこのクリーチャーが出た時、自分の山札の上から３枚を墓地に置いてもよい。\nこのクリーチャーが出た時、自分のマナゾーンにあるカードと同じ文明を持つコスト３以下のドラグハート・ウエポンを１枚、自分の超次元ゾーンから出す。（このクリーチャーに装備して出す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-032",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "slayer": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 3,
+          "optional": true,
+          "g1042Together": true
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "マナ文明のコスト3以下ウエポン装備",
+          "defs": [
+            {
+              "op": "DeployDragheart1361",
+              "weaponOnly": true,
+              "weaponMax": 3,
+              "g2329FollowHost": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2329",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-018",
+      "name": "ネオ・ボルメテウス・ホワイト・ドラゴン",
+      "civ": "水/闇/火",
+      "civilizations": [
+        "水",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 6000,
+      "race": "アーマード・ドラゴン",
+      "text": "G-NEO進化：水、闇、または火のクリーチャー１体の上に置いてもよい。\nNEO進化クリーチャーとして召喚するなら、このクリーチャーの召喚コストを２少なくする。\nW・ブレイカー\nこのクリーチャーが攻撃する時、コスト７以下の、呪文またはミリオン・フレイムを１つ、自分の手札または墓地からコストを支払わずに実行してもよい。こうして呪文を唱えたなら、それを唱えた後、墓地のかわりに山札の下に置く。\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-018",
+      "limit": 4,
+      "gNeo": true,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "g1059NeoSummonDiscount": 2,
+      "breaker": 2,
+      "shieldBurn": true,
+      "g34Attack": [
+        {
+          "op": "Execute",
+          "zones": [
+            "hand",
+            "grave"
+          ],
+          "max": 7,
+          "g1324ExecuteRace": "ミリオン・フレイム",
+          "g1324SpellMax": 7,
+          "g2325SpellBottom": true,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2329",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2328,
-    "checkedAt": "2026-12-01T16:41:00.187Z",
-    "baseCount": 11130,
+    "phase": 2329,
+    "checkedAt": "2026-12-01T16:50:43.078Z",
+    "baseCount": 11132,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11132,
+    "totalCount": 11134,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41548/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35954/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -407529,6 +407626,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43211/",
           "https://dm.takaratomy.co.jp/rule/qa/46960/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2328,
+        "checkedAt": "2026-12-01T16:41:00.187Z",
+        "baseCount": 11130,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11132,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41548/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35954/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

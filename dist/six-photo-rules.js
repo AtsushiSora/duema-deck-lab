@@ -10750,7 +10750,8 @@ export function createSixPhotoRules(api){
   const y=remove(own.extra,selected.uid);
   if(selected.dragheartFlipped)y.dragheartFlipped=true;
   if(card(y).type==='weapon'){
-   y.weaponTo={uid:t.uid,incarnation:t.incarnation||0};
+   const host=t.g2329FollowHost?sourceHost474(s,t)?.x:null;
+   y.weaponTo={uid:host?.uid??t.uid,incarnation:host?.incarnation??t.incarnation??0};
    own.hasWeapons1361=true;
   }
   enter(s,t.p,y,null,{origin:'extra',execution:false,effectController:t.controller??t.p});
