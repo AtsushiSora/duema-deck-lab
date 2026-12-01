@@ -373375,21 +373375,93 @@
       ],
       "supportBatch": "phase-2358",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-037",
+      "name": "行くよー！Jack-Pot、ハイチーズ！",
+      "civ": "光/水/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 8,
+      "power": 0,
+      "race": "ドラゴン娘の絆/Jack-Pot",
+      "text": "自分の山札の上から４枚までマナゾーンに置く。\n龍マナ武装７：自分のマナゾーンにドラゴン・クリーチャーが７体以上あれば、異なる名前のJack-Potを好きな数、自分の手札またはマナゾーンから出してもよい。\nこのターン、自分のドラゴンすべてに「スピードアタッカー」と「マッハファイター」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-037",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 4,
+          "optional": true
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 7,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン",
+                "faceUp": true
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "zones": [
+                "hand",
+                "mana"
+              ],
+              "n": 9007199254740991,
+              "optional": true,
+              "deploy": true,
+              "g1111DistinctNames": true,
+              "filter": {
+                "anyFaceRace": "Jack-Pot",
+                "faceUp": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "race": "ドラゴン",
+            "faceUp": true
+          },
+          "grant": {
+            "speedAttacker": true,
+            "machFighter": true
+          },
+          "spell": true,
+          "g2359Elements": true
+        }
+      ],
+      "supportBatch": "phase-2359",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2358,
-    "checkedAt": "2026-12-01T21:26:48.842Z",
-    "baseCount": 11209,
+    "phase": 2359,
+    "checkedAt": "2026-12-01T21:35:24.888Z",
+    "baseCount": 11210,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11210,
+    "totalCount": 11211,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49219/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -411611,6 +411683,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47681/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2358,
+        "checkedAt": "2026-12-01T21:26:48.842Z",
+        "baseCount": 11209,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11210,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49219/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

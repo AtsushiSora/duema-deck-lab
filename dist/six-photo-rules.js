@@ -2513,7 +2513,7 @@ export function createSixPhotoRules(api){
  }
  function groupPowerRows(s,t){
   const ps=t.owner==='both'?[0,1]:[t.owner==='self'?t.p:1-t.p];
-  return ps.flatMap(p=>creatures(s,p).filter(y=>!y.sealed&&y.uid!==t.excludeUid&&matches(s,p,y,t.filter)
+  return ps.flatMap(p=>(t.g2359Elements?s.players[p].battle:creatures(s,p)).filter(y=>!y.sealed&&y.uid!==t.excludeUid&&matches(s,p,y,t.filter)
    &&(!t.other||!api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0))
     ||t.otherUnlessRace&&race(effective(y,s),t.otherUnlessRace))).map(y=>({p,y})));
  }

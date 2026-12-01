@@ -145420,5 +145420,81 @@
         }
       ]
     }
+  },
+  "dm26ex3-037": {
+    "phase": 2359,
+    "faces": [
+      {
+        "name": "行くよー！Jack-Pot、ハイチーズ！",
+        "typeText": "呪文",
+        "civilizationText": "光/水/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "自分の山札の上から４枚までマナゾーンに置く。\n龍マナ武装７：自分のマナゾーンにドラゴン・クリーチャーが７体以上あれば、異なる名前のJack-Potを好きな数、自分の手札またはマナゾーンから出してもよい。\nこのターン、自分のドラゴンすべてに「スピードアタッカー」と「マッハファイター」を与える。",
+        "race": "ドラゴン娘の絆/Jack-Pot",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 4,
+          "optional": true
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 7,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン",
+                "faceUp": true
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "zones": [
+                "hand",
+                "mana"
+              ],
+              "n": 9007199254740991,
+              "optional": true,
+              "deploy": true,
+              "g1111DistinctNames": true,
+              "filter": {
+                "anyFaceRace": "Jack-Pot",
+                "faceUp": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "race": "ドラゴン",
+            "faceUp": true
+          },
+          "grant": {
+            "speedAttacker": true,
+            "machFighter": true
+          },
+          "spell": true,
+          "g2359Elements": true
+        }
+      ]
+    }
   }
 }
