@@ -7860,6 +7860,9 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
   break;
  }
+ case'g34_VulpTap2279':
+  if(own.shields.length>opp.shields.length)start(s,t,[{op:'Select',origin:'battle',owner:'opponent',n:2,filter:{creature:true},g173Targets:true,g193Select:true,g193Tap:true}]);
+  break;
  case'g34_SearchCast1641':{
   if(t.g2278OtherKnight&&!ownCondition(s,t.p,{g370BattleCount:{g557Elements:true,other:true,min:1,filter:{race:'ナイト'}}},t.uid,t.incarnation))break;
   const ids=look(s,{...t,n:own.deck.length}),options=ids.flatMap(uid=>{
