@@ -141743,5 +141743,69 @@
         }
       ]
     }
+  },
+  "dm25ex4-034": {
+    "phase": 2351,
+    "faces": [
+      {
+        "name": "魂蟲ヤヤ・ヘラクレス",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "ガードマン（このクリーチャーをタップして、相手クリーチャーの攻撃先を、自分の他のクリーチャーからこのクリーチャーに変更してもよい）\nこのクリーチャーは攻撃できない。\n自分のクリーチャーは封印されない。\n自分の、サイキックではないクリーチャーは、超次元ゾーンに置かれない。",
+        "race": "ジャイアント・インセクト/ハンター",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "guardman": true,
+      "noAttack": true,
+      "g2351Protection": true
+    }
+  },
+  "dm24ex1-003": {
+    "phase": 2351,
+    "faces": [
+      {
+        "name": "ジェニー&ガ:ナテハ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーを召喚する時、自分のデスパペットを３つ破壊してもよい。そうしたら、このクリーチャーの召喚コストを[dd02]にする。\nW・ブレイカー\nこのクリーチャーが出た時、相手の手札を２枚見ないで選び、捨てさせる。\n各ターンに一度、相手が手札を捨てた時、デスパペット・メクレイド５する。",
+        "race": "デスパペット/ノワールアビス",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1148DestroySummon": {
+        "count": 3,
+        "cost": 2,
+        "g2351Race": "デスパペット"
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Discard",
+          "n": 2,
+          "random": true
+        }
+      ],
+      "g1582OpponentDiscardWatch": [
+        {
+          "op": "JennyRaid2351"
+        }
+      ]
+    }
   }
 }

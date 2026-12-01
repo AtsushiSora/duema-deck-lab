@@ -5733,6 +5733,10 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'Execute',origin:'hand',spellOnly:true,optional:true,filter:{g228Face:{type:'spell'}},g1962BelowCost:limit}]);
   break;
  }
+ case'g34_JennyRaid2351':{
+  const key='jenny2351:'+t.uid+'@'+(t.incarnation||0);if(s.once?.[key]===s.turn)break;
+  (s.once??={})[key]=s.turn;start(s,t,[{op:'Raid767',race:'デスパペット',max:5}]);break;
+ }
  case'g34_FlareReveal2350':{
   const ids=look(s,{...t,n:2,public:true,g1826PublicReveal:true}),rows=ids.map(uid=>own.deck.find(y=>y.uid===uid)).filter(Boolean);
   const printed=rows.map(y=>api.zoneCard(s,t.p,y,'deck'));
@@ -14260,8 +14264,10 @@ const grave=s.players[p].grave.flatMap(x=>{
  namedEntryLocked1643:(s,p,c)=>aqcLock2214(s,p,c)||namedLock1643(s,p,[exactName(creatureFaceName(c))])||(s.extLimits||[]).some(l=>l.kind==='g2025NamedEntryLock'&&l.player===p&&l.names.includes(exactName(creatureFaceName(c)))),
  giantForcedBlock1825(s,p,a){return !!a&&!a.sealed&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&card(x).g1825MustBlockRace&&!api.ignored(s,x)&&race(effective(a,s,true),card(x).g1825MustBlockRace));},
  namedCombatLocked1643:(s,p,x)=>creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&y.tapped&&card(y).g1822TappedCombatLock&&!api.ignored(s,y))||!!card(x).psychic&&creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1734PsychicCombatLock)||namedLock1643(s,p,battleNames676(s,x)),
+ protected2351:(s,p)=>creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2351Protection),
  canLeave(s,p,x,context={}){
   const c=effective(x,s);
+  if(context.to==='extra'&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&!c.psychic&&hooks.protected2351(s,p))return false;
   if(c.g2336TripleGodStay&&x.godLinks?.length===2)return false;
   if(c.g2214EnemyCreatureStay&&!context.battleLoss&&!context.stateBased&&!context.replacement&&api.inheritedAbilityOrigin1362(s,s.g35ChoosingSource)===1-p)return false;
   if(c.g2080SummonedStay&&x.summonedTurn===s.turn)return false;
@@ -16455,7 +16461,7 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
   if(reducers.some(r=>!c.g2350AbyssCombined||!own.battle.some(y=>y.uid===r.uid&&(y.incarnation||0)===r.incarnation&&!y.sealed&&!y.faceDown&&effective(y,s).g1880AbyssSacrifice===r.amount)))return null;
   const permits=rule.origin===origin?[null]:[...new Set(api.costAltPermits568(s,p,x,c,origin))];
   if(!permits.length||rule.reduction&&creatures(s,1-p).some(y=>!y.sealed&&effective(y,s).noCostReduction))return null;
-  const rows=(rule.g1883Seeds?own.battle.filter(y=>api.isCreature(s,y)||api.zoneCard(s,p,y,'battle').type==='seed'||api.zoneCard(s,p,y,'battle').seedCreature||api.zoneCard(s,p,y,'battle').natureAce4):creatures(s,p)).filter(y=>!y.sealed&&!y.faceDown&&(rule.reduction||
+  const rows=(rule.g2351Race?own.battle.filter(y=>race(api.zoneCard(s,p,y,'battle'),rule.g2351Race)):rule.g1883Seeds?own.battle.filter(y=>api.isCreature(s,y)||api.zoneCard(s,p,y,'battle').type==='seed'||api.zoneCard(s,p,y,'battle').seedCreature||api.zoneCard(s,p,y,'battle').natureAce4):creatures(s,p)).filter(y=>!y.sealed&&!y.faceDown&&(rule.reduction||
    api.canLeave(s,p,y,{destroy:true})&&!hooks.destroySafe409(s,y)&&!hooks.zeroSafe(s,y)&&
    !(effective(y,s).caddy&&api.manaMoveForbidden(s,p))));
   if(rows.length<rule.count)return null;
