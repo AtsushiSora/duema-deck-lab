@@ -363276,22 +363276,97 @@
       ],
       "supportBatch": "phase-2270",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx17-v02",
+      "name": "勝利天帝 Gメビウス",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 12000,
+      "race": "ガイアール・コマンド・ドラゴン",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、相手のパワー6000以下のクリーチャーを１体破壊する。\nこのクリーチャーが各ターンはじめてタップされた時、アンタップする。\nバトル中、このクリーチャーのパワーは、自分の墓地にある火のカード１枚につき+1000される。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx17-v02",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 3,
+      "g191FirstTapUntap": true,
+      "g209BattlePower": {
+        "amount": 1000,
+        "graveFire": true
+      },
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "maxPower": 6000
+          }
+        }
+      ],
+      "supportBatch": "phase-2271",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy11-067",
+      "name": "戦場のピアニスト VAN・ビート",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "キング・コマンド・ドラゴン/ピアニスト",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、自分の山札の上からキング・コマンド・ドラゴンが出るまで、カードをすべてのプレイヤーに見せる。そのカードを自分の手札に加える。その後、山札をシャッフルする。\nこのクリーチャーが破壊された時、ドラゴンを１体、自分のマナゾーンまたは手札からバトルゾーンに出してもよい。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy11-067",
+      "limit": 4,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "VanSearch2271"
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "Select",
+          "zones": [
+            "hand",
+            "mana"
+          ],
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ドラゴン"
+          }
+        }
+      ],
+      "supportBatch": "phase-2271",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2270,
-    "checkedAt": "2026-12-01T05:32:26.253Z",
-    "baseCount": 10978,
+    "phase": 2271,
+    "checkedAt": "2026-12-01T05:47:31.600Z",
+    "baseCount": 10980,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10980,
+    "totalCount": 10982,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37213/",
-      "https://dm.takaratomy.co.jp/rule/qa/41286/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -400121,6 +400196,22 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2270,
+        "checkedAt": "2026-12-01T05:32:26.253Z",
+        "baseCount": 10978,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10980,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37213/",
+          "https://dm.takaratomy.co.jp/rule/qa/41286/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
         ]
       }
     ]

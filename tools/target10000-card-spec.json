@@ -124128,5 +124128,125 @@
         }
       ]
     }
+  },
+  "dmx17-v02": {
+    "phase": 2271,
+    "faces": [
+      {
+        "name": "勝利天帝 Gメビウス",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、相手のパワー6000以下のクリーチャーを１体破壊する。\nこのクリーチャーが各ターンはじめてタップされた時、アンタップする。\nバトル中、このクリーチャーのパワーは、自分の墓地にある火のカード１枚につき+1000される。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 3,
+      "g191FirstTapUntap": true,
+      "g209BattlePower": {
+        "amount": 1000,
+        "graveFire": true
+      },
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "maxPower": 6000
+          }
+        }
+      ]
+    }
+  },
+  "dmx26-v07": {
+    "phase": 2271,
+    "faces": [
+      {
+        "name": "勝利天帝 Gメビウス",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "スピードアタッカー\nT・ブレイカー\nこのクリーチャーが攻撃する時、相手のパワー6000以下のクリーチャーを１体破壊する。\nこのクリーチャーが各ターンはじめてタップした時、アンタップする。\nバトル中、このクリーチャーのパワーを、自分の墓地にある火のカード１枚につき+1000する。",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 3,
+      "g191FirstTapUntap": true,
+      "g209BattlePower": {
+        "amount": 1000,
+        "graveFire": true
+      },
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "maxPower": 6000
+          }
+        }
+      ]
+    }
+  },
+  "promoy11-067": {
+    "phase": 2271,
+    "faces": [
+      {
+        "name": "戦場のピアニスト VAN・ビート",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火/自然",
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、自分の山札の上からキング・コマンド・ドラゴンが出るまで、カードをすべてのプレイヤーに見せる。そのカードを自分の手札に加える。その後、山札をシャッフルする。\nこのクリーチャーが破壊された時、ドラゴンを１体、自分のマナゾーンまたは手札からバトルゾーンに出してもよい。\nT・ブレイカー",
+        "race": "キング・コマンド・ドラゴン/ピアニスト",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "VanSearch2271"
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "Select",
+          "zones": [
+            "hand",
+            "mana"
+          ],
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ドラゴン"
+          }
+        }
+      ]
+    }
   }
 }

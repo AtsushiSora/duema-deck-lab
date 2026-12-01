@@ -8859,6 +8859,11 @@ export function createSixPhotoRules(api){
   if(n)start(s,t,[{op:'Draw',n,optional:true}]);
   break;
  }
+ case'g34_VanSearch2271':{
+  const filter={creature:true,race:'キング・コマンド・ドラゴン'};
+  start(s,t,[{op:'Look',n:own.deck.length,public:true,g1660PublicReveal:true,g1603UntilFilter:filter,rest:'shuffle',stages:[{n:1,to:'hand',filter,optional:false}]}]);
+  break;
+ }
  case'g34_Mysterica2270':
   start(s,t,[{op:'Draw',n:Math.max(0,own.deck.length-2)},{op:'Execute',origin:'hand',spellOnly:true,trigger:true,g2270Repeat:true,g1164MustDeclineWhenUnavailable:true,g408Decline:[{op:'Execute',origin:'hand',creatureOnly:true,trigger:true,g2270Repeat:true,g1244NoEmptyOffer:true}]}]);
   break;
