@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.890';
+export const ENGINE_VERSION='0.602.891';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -307,9 +307,10 @@ function attachedAuras1352(s,p,host){
 }
 function auraDefs1808(s,p,host,defs){
  const n=defs.some(d=>d.op==='AstraBounce2315')?power(host,host.uid===s.attack?.attacker,s):undefined;
- return defs.map(d=>['AuraMinus1808','AuraGrPerCount1808','AuraHostPower1808','AuraDestroyCount1810','AstraBounce2315'].includes(d.op)?{
+ return defs.map(d=>['AuraMinus1808','AuraGrPerCount1808','AuraHostPower1808','AuraDestroyCount1810','AstraBounce2315','Yulian2366','AuraSacrifice2366'].includes(d.op)?{
   ...d,host:{uid:host.uid,incarnation:host.incarnation||0},
   ...(d.op==='AuraHostPower1808'?{}:{g1808AuraCount:attachedAuras1352(s,p,host).length}),
+  ...(d.op==='Yulian2366'?{g2366Auras:attachedAuras1352(s,p,host).map(a=>({uid:a.uid,incarnation:a.incarnation||0}))}:{}),
   ...(d.op==='AstraBounce2315'?{g2315HostPower:n===Infinity?'∞':n===-Infinity?'-∞':n}:{})
  }:d);
 }
@@ -4705,6 +4706,7 @@ function attachAura1352(s,p,aura,host,origin,options={}){
     host:{...aura.auraTo1352},max:c.g1354AttachFromGrave
    })});
  }
+ if(c.g2366Giga&&!options.g2366NoGR)extra.put(s,extra.task('g34_GigaRun2366',p,c.id,{uid:aura.uid,mode:'grOnly',left:1,newHosts:[]}));
  auraEvent1434(s,p,host,'g1808HostAttach');
  for(const source of s.players[p].battle){
   if(!source.auraTo1352||!card(source.cardId).g1352AuraDraw||abilitiesIgnored(s,source)||
@@ -4739,6 +4741,7 @@ function beginAura1352(s,p,inst,entryOptions){
   return;
  }
  s.aura1352={player:p,inst,origin,originIndex,...(entryOptions.paidMana?{paidMana:true}:{})};
+ if(card(inst).g2366Giga&&entryOptions.g1811AuraHost){const host=auraHost1352(s,p,entryOptions.g1811AuraHost);delete s.aura1352;if(host){attachAura1352(s,p,inst,host,origin,entryOptions);}else s.players[p][origin].splice(originIndex??s.players[p][origin].length,0,inst);return;}
  if(entryOptions.g1811AuraHost!==undefined){
   if(entryOptions.g1811AuraHost){
    const host=auraHost1352(s,p,entryOptions.g1811AuraHost);
@@ -4991,7 +4994,7 @@ function enterCreature(s,p,inst,baseUid=null,entryOptions={}){
  if(entryOptions.g781HyperEntry&&!inst.sealed&&isCreature(s,inst))
   extra.six.hyperEntry781(s,p,inst,entryOptions.g781HyperEntry);
  if(entryOptions.g1668Receipt)for(const follow of s.extTasks||[]){
-  const ref=follow.grRef;if(follow.op==='g34_GrFollow1668'&&ref?.uid===inst.uid&&ref.incarnation===(inst.incarnation||0)){follow.arrived=true;const n=power(inst,false,s);follow.grLastPower=n===Infinity?'∞':n===-Infinity?'-∞':n;}
+  const ref=follow.grRef;if(['g34_GrFollow1668','g34_GrFollow2366'].includes(follow.op)&&ref?.uid===inst.uid&&ref.incarnation===(inst.incarnation||0)){follow.arrived=true;const n=power(inst,false,s);follow.grLastPower=n===Infinity?'∞':n===-Infinity?'-∞':n;}
  }
  delete s.g24EntryMute;delete s.g1Entering;
  if(deferCommand&&!s.decision)advanceVictoryLink1356(s,p,entryOptions.ignoreEntry?null:inst);
@@ -6824,8 +6827,8 @@ function legalActionsCore1363(s){
   if(d.type==='aura1352'){
    const a=s.aura1352;
    if(!a)return [];
-   return [...auraTargets1352(s,p).map(x=>option('attachAura1352',card(x).name+'に付ける',{uid:x.uid,cardId:a.inst.cardId})),
-    ...(canSummonForAura1352(s,p)?[option('grAura1352','GR召喚して付ける',{cardId:a.inst.cardId})]:[])]
+   return [...auraTargets1352(s,p).map(x=>option('attachAura1352',card(x).name+(card(a.inst).g2366Giga?'に付けてGR召喚1回':'に付ける'),{uid:x.uid,cardId:a.inst.cardId})),
+    ...(canSummonForAura1352(s,p)?[option('grAura1352',card(a.inst).g2366Giga?'GR召喚2回して、そのうちの1体に付ける':'GR召喚して付ける',{cardId:a.inst.cardId})]:[])]
     .map((action,id)=>({...action,id,player:p}));
   }
   if(d.type==='drawReplacement'&&d.stage==='poseidon2230')return Array.from({length:d.count+1},(_,n)=>({...option('poseidonDraw2230',n+'枚多く引く',{extraDraws:n,cardId:d.source,score:n===0?0:s.players[p].deck.length>d.drawCount+n?10*n:-100}),id:n,player:p}));
@@ -7365,7 +7368,7 @@ function applyStepCore1363(s,action){
   s.decision=null;delete s.aura1352;attachAura1352(s,p,pending.inst,host,pending.origin,pending);
  }
  if(a.kind==='grAura1352'){
-  s.decision=null;s.aura1352.grUid=s.players[p].gr[0].uid;grSummon(s,p);
+  s.decision=null;if(card(s.aura1352.inst).g2366Giga)extra.put(s,extra.task('g34_GigaRun2366',p,s.aura1352.inst.cardId,{uid:s.aura1352.inst.uid,mode:'giga',left:2,newHosts:[]}));else{s.aura1352.grUid=s.players[p].gr[0].uid;grSummon(s,p);}
  }
  if(a.kind==='silent496'){const x=s.players[p].battle.find(c=>c.uid===d.uid),state=s.startStep;if(!state||state.stage!=='silent496'||!x||!canSilent496(s,x))throw Error('サイレントスキルを使えない状態です');if(a.yes)state.chosen.push({uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,defs:structuredClone(effectiveCard(x,s).g496Silent)});state.remaining.shift();s.decision=null;log(s,p,'ability',card(x).name+(a.yes?'：アンタップせずサイレントスキルを使う':'：サイレントスキルを使わずアンタップする'),{cardId:x.cardId});}
  if(a.kind==='psychicUnlink'){
