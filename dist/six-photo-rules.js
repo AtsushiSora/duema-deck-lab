@@ -4154,6 +4154,7 @@ export function createSixPhotoRules(api){
  case'g34_GraveShuffle545':put(s,task('g22Shuffle',t.p,t.source,
   {optional:t.optional,owner:t.owner,creaturesThenDraw:t.creaturesThenDraw}));break;
  case'g34_MillRecover545':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}clear(y);api.addZone(s,t.p,'grave',y);const matched=!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter);api.deckCheck(s,t.p);if(s.winner!==null)break;if(matched)zoneMove(s,t.p,'grave',y.uid,'hand',t);else start(s,t,t.elseDefs);break;}
+ case'g34_FionaMana2299':start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:true,filter:{creature:true,belowCost:own.mana.length}}]);break;
  case'g34_CountTarget544':start(s,t,[{...t.def,power:(own[t.zone]?.length||0)*t.amount}]);break;
  case'g34_ShinkaDelay543':if(sourceHost474(s,t)){const r={p:t.p,source:t.source,uid:t.uid,incarnation:t.incarnation||0};if(t.when==='end')(s.g537Delays??=[]).push({...r,when:'turnEnd',turn:s.turn,defs:[{op:'Untap',g191First:true}]});else(s.extLimits??=[]).push({kind:'g543Shinka',...r,when:t.when,expires:'end',who:s.active});}break;
  case'g34_MomoManaLock2227':(s.extLimits??=[]).push({kind:'g2227MomoMana',player:1-t.p,targetTurns:s.players[1-t.p].turns+1});break;
