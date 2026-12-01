@@ -132602,5 +132602,102 @@
         }
       ]
     }
+  },
+  "dmr03-004": {
+    "phase": 2316,
+    "faces": [
+      {
+        "name": "大宇宙ジオ・リバース",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "進化-自分の水または闇のクリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を見る。その中から、進化ではないクリーチャーを１体選び、このクリーチャーの下に置く。その後、残りを好きな順序で自分の山札の一番下に置く。\nW・ブレイカー\nこのクリーチャーが破壊された時、その下にある進化ではないクリーチャーをすべてバトルゾーンに出す。",
+        "race": "ジャイアント/エイリアン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "g255Distribute": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": 1,
+              "to": "under",
+              "filter": {
+                "creature": true,
+                "nonEvolution": true
+              }
+            }
+          ],
+          "g791OrderRest": true
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "GeoRevive2316",
+          "g960FormerBases": true
+        }
+      ]
+    }
+  },
+  "dm23ex2-046": {
+    "phase": 2316,
+    "faces": [
+      {
+        "name": "氷牙要塞クランヴィアV世",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "墓地呪文進化：呪文を１枚自分の墓地から選び、このクリーチャーをその上に重ねつつ出す。\n自分の手札から呪文を唱えた後、墓地に置くかわりにこのクリーチャーの下に置いてもよい。\nメテオバーン：このクリーチャーが攻撃する時、このクリーチャーの下にある呪文を１枚墓地に置いてもよい。その呪文が自分のマナゾーンにあるカードの枚数以下のコストであれば、コストを支払わずに唱えてもよい。",
+        "race": "マジック・リヴァイアサン/ナイト",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "g2211Spell": true
+          }
+        ],
+        "g2211SpellBases": true
+      },
+      "g1338ClanFinish": true,
+      "g34Attack": [
+        {
+          "op": "ClanBurn2316"
+        }
+      ]
+    }
   }
 }

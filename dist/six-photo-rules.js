@@ -7886,6 +7886,21 @@ export function createSixPhotoRules(api){
   else{api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);}
   break;
  }
+ case'g34_GeoRevive2316':{
+  const refs=(t.g960FormerBases||[]).filter(r=>own.grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&matches(s,t.p,x,{creature:true,nonEvolution:true})));
+  if(refs.length)start(s,t,[{op:'GraveArmy',n:refs.length,ids:refs.map(r=>r.uid),filter:{creature:true,nonEvolution:true},g960FormerBases:refs,g1675All:true,title:'元の進化元をすべて出す順序を選ぶ'}]);
+  break;
+ }
+ case'g34_ClanBurn2316':{
+  const host=sourceHost474(s,t)?.x,rows=host&&!host.sealed?(host.under||[]).flatMap(api.allLayers).filter(x=>!x.faceDown&&!x.sealed&&faces(card(x)).some(c=>c.type==='spell')):[];
+  if(rows.length)choice(s,t,'メテオバーン：下の呪文を1枚墓地に置く？',[...rows.map(x=>opt(card(x).name,x.uid,20,x.cardId)),skip()]);
+  break;
+ }
+ case'g34_ClanCast2316':{
+  const x=own.grave.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial),rows=x&&api.canMoveZone(s,t.p,'grave')?faces(api.zoneCard(s,t.p,x,'grave')).flatMap((c,face)=>c.type==='spell'&&cost(c)<=own.mana.length&&api.canCast(s,t.p,c,'grave')&&api.canExecuteUnpaid(s,t.p,c)?[opt(c.name,face,20+cost(c),x.cardId)]:[]):[];
+  if(rows.length)choice(s,t,'墓地に置いた呪文をコストを支払わずに唱える？',[...rows,skip()]);
+  break;
+ }
  case'g34_AttackProtect2315':{
   const host=t.g399Attacker&&sourceHost474(s,t.g399Attacker)?.x;
   if(host&&!host.sealed&&api.isCreature(s,host))applyGrant(s,{...t,g521UntilStart:true,g565External:true,g1058FollowUnit:true,grant:{g465DestroySafe:true}},host);
@@ -11102,6 +11117,8 @@ export function createSixPhotoRules(api){
  case'g34_DestroySummon1148':if(v)put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_PayFloor500':if(typeof v==='number'){const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g500Handled:true,g500Amount:v};api.cast(s,t.p,...args);}break;
  case'g34_ShntReveal2272':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'g34_ClanBurn2316':if(v){const host=sourceHost474(s,t)?.x,x=host&&(host.under||[]).flatMap(api.allLayers).find(x=>x.uid===v&&!x.faceDown&&!x.sealed&&faces(card(x)).some(c=>c.type==='spell'));if(x)start(s,t,[{op:'MeteorSources1796',n:1,to:'grave',picked:[x.uid],defs:[{op:'ClanCast2316',target:x.uid,serial:(x.zoneSerial||0)+1}]}]);}break;
+ case'g34_ClanCast2316':if(v!==null){const x=own.grave.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial),c=x&&faces(api.zoneCard(s,t.p,x,'grave'))[v];if(c?.type==='spell'&&cost(c)<=own.mana.length&&api.canMoveZone(s,t.p,'grave')&&api.canCast(s,t.p,c,'grave')&&api.canExecuteUnpaid(s,t.p,c))cast(s,t.p,x.uid,true,null,v,null,'grave',card(t.source).name);}break;
  case'g34_RudeReveal2314':if(v){const x=own.hand.find(x=>x.uid===v&&matches(s,t.p,x,{anyFaceRace:'Jack-Pot'}));if(x){api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});put(s,{...t,op:'g34_RudeCost2314',target:x.uid,serial:x.zoneSerial||0});}}break;
  case'g34_RudeCost2314':if(faces(card(own.hand.find(x=>x.uid===t.target))).some(c=>(cost(c)===Infinity?'∞':cost(c))===v))(s.extLimits??=[]).push({kind:'attack',player:1-t.p,controller:t.p,expires:'start',who:t.p,g1411MaxCost:v});break;
  case'g34_Gabble2314':if(t.ids.includes(v?.uid))put(s,{...t,op:'g34_GabbleBottom2314',selected:v,ordered:[]});break;
