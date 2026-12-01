@@ -2133,6 +2133,12 @@ export function createSixPhotoRules(api){
    put(s,{...t,op:'g34_JoeBottomOrder2133',refs});
    api.moveBattleCardSweep(s,rows.map(r=>({player:r.p,uid:r.uid})),t.controller??t.p,{g2033To:'deck',g2033PhysicalMove:true,g1805NotDestroyed:true});return;
   }
+  if(t.g1779PhysicalOwnCards&&t.g2330Bottom){
+   const rows=t.rows||[],all=api.physicalCards(s),refs=rows.flatMap(r=>{const x=all.find(y=>y.uid===r.uid);return x?[{uid:x.uid,owner:x.cardOwner??r.p,serial:(x.zoneSerial||0)+1}]:[];});
+   put(s,{...t,op:'g34_JoeBottomOrder2133',refs});
+   const handBottom2330=rows.filter(r=>r.origin==='hand').map(r=>({player:r.p,uid:r.uid,serial:s.players[r.p].hand.find(x=>x.uid===r.uid)?.zoneSerial||0}));
+   api.moveBattleCardSweep(s,rows.filter(r=>r.origin==='battle').map(r=>({player:r.p,uid:r.uid})),t.controller??t.p,{g2033PhysicalMove:true,g2033To:'deck',g1805NotDestroyed:true,handBottom2330});return;
+  }
   if(t.g1779PhysicalOwnCards){
    const owner=t.owner??t.p,rows=t.rows||[],hand=rows.filter(r=>r.origin==='hand').map(r=>r.uid);
    if(hand.length)api.discardSelected(s,owner,hand,t.source,t.controller??t.p);
@@ -6247,8 +6253,8 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_OwnCards1779':put(s,{...t,op:'g34_Select',p:1-t.p,owner:1-t.p,controller:t.controller??t.p,
-  g1779PhysicalOwnCards:true,n:t.n,selected:[],rows:[],to:'grave',filter:{},
-  title:'手札または場から墓地に置く自分のカードを'+t.n+'枚選ぶ'});break;
+  g1779PhysicalOwnCards:true,n:t.n,selected:[],rows:[],to:t.g2330Bottom?'deck':'grave',filter:{},
+  title:'手札または場から'+(t.g2330Bottom?'山札の下':'墓地')+'に置く自分のカードを'+t.n+'枚選ぶ'});break;
  case'g34_Lose1779':api.finish(s,1-t.p,card(t.source).name+'：指定されたターンの終わりに敗北','loss');break;
  case'g34_Lose975':api.finish(s,1-t.p,card(t.source).name+'：自分のクリーチャーがこのクリーチャーだけなので敗北','loss');break;
  case'g34_CurryPay2269':{

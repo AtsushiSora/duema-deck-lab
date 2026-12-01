@@ -1,0 +1,892 @@
+{
+  "phase": 2330,
+  "baseline": "8e9f4edc662f806172f6344178c9d2de73832192",
+  "checkedAt": "2026-12-01T17:01:30.407Z",
+  "baseCount": 11134,
+  "target": 11355,
+  "description": "DuoCommando conditional blocker/end untap, tap draw/deploy and Light-only replacement; Ooparts Dragon revolution change and opponent physical hand/battle two-card bottom choice",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp07-s02",
+      "name": "龍装者 デュオ・コマンドー",
+      "canonicalId": "dmrp07-s02",
+      "printId": "dmrp07-s02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp07-s02",
+      "faces": [
+        {
+          "name": "龍装者 デュオ・コマンドー",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "W・ブレイカー\nバトルゾーンにある自分のクリーチャーの数が相手より多ければ、このクリーチャーに「ブロッカー」を与え、自分のターンの終わりにアンタップする。\nこのクリーチャーがタップされた時、カードを１枚引く。その後、コスト５以下の進化ではないクリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\nこのクリーチャーがバトルゾーンを離れる時、かわりに自分の他の光のクリーチャーを１体破壊してもよい。",
+          "race": "ドラゴンギルド/メタリカ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g260Self": {
+          "filter": {
+            "g1176MoreCreatures": true
+          },
+          "grants": {
+            "blocker": true,
+            "g174End": [
+              {
+                "op": "Untap"
+              }
+            ]
+          }
+        },
+        "g188Tapped": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true,
+              "max": 5
+            }
+          }
+        ],
+        "aterGuard": "light2330"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp07-s02.jpg",
+      "imageSha256": "80e82b2e54892e825450a211da8661de5bfae4b45b9433ec5727833bed7e0398",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp07-s02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "50e8ddd5a191e8623dad38929a3c30141049991963d53ac24869a6fb74a5da64",
+        "allSearchIds": [
+          "dmrp11-025",
+          "dmrp04s-072",
+          "dmrp02-013",
+          "dmbd04-009",
+          "dmrp02-054",
+          "dmrp10-074",
+          "dmrp03-016",
+          "dm26rp3-056",
+          "dmrp01-042",
+          "dmrp06-009",
+          "dm25ex1-031",
+          "dm22ex1-034",
+          "dmrp02-041",
+          "promoy17-042",
+          "dmrp06-014",
+          "dmbd07-b-010",
+          "dmrp03-026",
+          "dmrp01-017",
+          "dmrp03-072",
+          "dmrp04s-066",
+          "dmrp07-s02",
+          "dm26rp3-058",
+          "dmrp07-021",
+          "dmrp01-014",
+          "dmex04-064",
+          "dmbd04-010",
+          "dmex16-087",
+          "dmex08-194",
+          "dmrp02-037",
+          "dmrp07-035",
+          "dmrp01-026",
+          "promoy19-028",
+          "promoy19-031",
+          "promoy17-079",
+          "dm24rp4-SP5",
+          "dm24ex4-PR032",
+          "dmex06-083",
+          "dmrp05-049",
+          "dm24bd1-018",
+          "dmbd15-017",
+          "dm23bd2-012",
+          "dmbd19-014",
+          "dm26sd1-w010",
+          "dm23ex2-077",
+          "dm24ex4-072",
+          "dmrp04s-014",
+          "dm26rp3-069",
+          "dmrp04s-087",
+          "dmrp04s-080",
+          "promoy22-051",
+          "dmrp10-053"
+        ],
+        "allExactPrints": [
+          "dmrp07-s02"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp11-025",
+            "name": "龍装者 “OGU”ヴァル/「静謐よ、世界に満ちよ」"
+          },
+          {
+            "id": "dmrp04s-072",
+            "name": "龍装者 アブゾード"
+          },
+          {
+            "id": "dmrp02-013",
+            "name": "龍装者 ヴァルハ"
+          },
+          {
+            "id": "dmbd04-009",
+            "name": "龍装者 ヴァルハ"
+          },
+          {
+            "id": "dmrp02-054",
+            "name": "龍装者 カカンロク"
+          },
+          {
+            "id": "dmrp10-074",
+            "name": "龍装者 ギアファン"
+          },
+          {
+            "id": "dmrp03-016",
+            "name": "龍装者 キリバイ"
+          },
+          {
+            "id": "dm26rp3-056",
+            "name": "龍装者 クシュトル"
+          },
+          {
+            "id": "dmrp01-042",
+            "name": "龍装者 グルド54号"
+          },
+          {
+            "id": "dmrp06-009",
+            "name": "龍装者 ジスタジオ"
+          },
+          {
+            "id": "dm25ex1-031",
+            "name": "龍装者 ジスタジオ"
+          },
+          {
+            "id": "dm22ex1-034",
+            "name": "龍装者 ジスタジオ"
+          },
+          {
+            "id": "dmrp02-041",
+            "name": "龍装者 ジバル84号"
+          },
+          {
+            "id": "promoy17-042",
+            "name": "龍装者 シャイニー/エッジ・スパーク"
+          },
+          {
+            "id": "dmrp06-014",
+            "name": "龍装者 シャイニー/エッジ・スパーク"
+          },
+          {
+            "id": "dmbd07-b-010",
+            "name": "龍装者 シャイニー/エッジ・スパーク"
+          },
+          {
+            "id": "dmrp03-026",
+            "name": "龍装者 ジュランジュ"
+          },
+          {
+            "id": "dmrp01-017",
+            "name": "龍装者 スペレート"
+          },
+          {
+            "id": "dmrp03-072",
+            "name": "龍装者 ダクマ65号"
+          },
+          {
+            "id": "dmrp04s-066",
+            "name": "龍装者 タルスーパ"
+          },
+          {
+            "id": "dm26rp3-058",
+            "name": "龍装者 ドヘブン"
+          },
+          {
+            "id": "dmrp07-021",
+            "name": "龍装者 トラッシュ・ナック/ 「お前もやったれや！」"
+          },
+          {
+            "id": "dmrp01-014",
+            "name": "龍装者 バーナイン"
+          },
+          {
+            "id": "dmex04-064",
+            "name": "龍装者 バーナイン"
+          },
+          {
+            "id": "dmbd04-010",
+            "name": "龍装者 バーナイン"
+          },
+          {
+            "id": "dmex16-087",
+            "name": "龍装者 バーナイン"
+          },
+          {
+            "id": "dmex08-194",
+            "name": "龍装者 バーナイン"
+          },
+          {
+            "id": "dmrp02-037",
+            "name": "龍装者 バヴェール"
+          },
+          {
+            "id": "dmrp07-035",
+            "name": "龍装者 バタラス/ネプタラン・ウェイブ"
+          },
+          {
+            "id": "dmrp01-026",
+            "name": "龍装者 ババルガ"
+          },
+          {
+            "id": "promoy19-028",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "promoy19-031",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "promoy17-079",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm24rp4-SP5",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm24ex4-PR032",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dmex06-083",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dmrp05-049",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm24bd1-018",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dmbd15-017",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm23bd2-012",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dmbd19-014",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm26sd1-w010",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm23ex2-077",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm24ex4-072",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dmrp04s-014",
+            "name": "龍装者 フィフス"
+          },
+          {
+            "id": "dm26rp3-069",
+            "name": "龍装者 プロチュリス / 「主役を目指すッス！」"
+          },
+          {
+            "id": "dmrp04s-087",
+            "name": "龍装者 ルガリゴゴ"
+          },
+          {
+            "id": "dmrp04s-080",
+            "name": "龍装者 レイバーン"
+          },
+          {
+            "id": "promoy22-051",
+            "name": "龍装者“JET”レミング / ローレンツ・タイフーン"
+          },
+          {
+            "id": "dmrp10-053",
+            "name": "龍装者“JET”レミング / ローレンツ・タイフーン"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:01:30.407Z",
+        "sha256": "a6d9ddd6e3ccb7c249811f75b7605c23775304fff2a8f6ea1042a27364eb4a61",
+        "facesMatched": true,
+        "imageSha256": "80e82b2e54892e825450a211da8661de5bfae4b45b9433ec5727833bed7e0398"
+      }
+    },
+    {
+      "id": "dmr23-s08",
+      "name": "完璧問題 オーパーツ",
+      "canonicalId": "dmr23-s08",
+      "printId": "dmr23-s08",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-s08",
+      "faces": [
+        {
+          "name": "完璧問題 オーパーツ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：水または闇のコスト５以上のドラゴン（自分の水または闇のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、カードを２枚引く。その後、相手はバトルゾーンまたは手札から、自身のカードを合計２枚選び、好きな順序で山札の一番下に置く。",
+          "race": "クリスタル・コマンド・ドラゴン/革命軍/テック団",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "colors": [
+            "水",
+            "闇"
+          ],
+          "min": 5
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Draw",
+            "n": 2
+          },
+          {
+            "op": "OwnCards1779",
+            "n": 2,
+            "g2330Bottom": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr23-s08.jpg",
+      "imageSha256": "8644d4deff4d9d5bea1a8f1761f5020250a1d5b374f2c1e4a57545f3fb67de61",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr23-s08-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "7adcabe0bb14e0594cc8e98f8afbe2e86d02b8826911db801f80ecda6ad5cc44",
+        "allSearchIds": [
+          "dmrp22-TR9",
+          "dmr23-s08",
+          "dm26rp2-SEC010",
+          "dm26rp2-S009"
+        ],
+        "allExactPrints": [
+          "dmr23-s08",
+          "dmrp22-TR9"
+        ],
+        "excluded": [
+          {
+            "id": "dm26rp2-SEC010",
+            "name": "完璧団長 オーパーツ銃"
+          },
+          {
+            "id": "dm26rp2-S009",
+            "name": "完璧団長 オーパーツ銃"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:01:30.407Z",
+        "sha256": "5a9ae67ccf2e5d7ece620abe3215ecbe1313b08a73ee875e15b7ea87dc1f8cb7",
+        "facesMatched": true,
+        "imageSha256": "8644d4deff4d9d5bea1a8f1761f5020250a1d5b374f2c1e4a57545f3fb67de61"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmrp22-TR9",
+      "name": "完璧問題 オーパーツ",
+      "canonicalId": "dmr23-s08",
+      "printId": "dmrp22-TR9",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-TR9",
+      "faces": [
+        {
+          "name": "完璧問題 オーパーツ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "革命チェンジ：水または闇のコスト５以上のドラゴン（自分の水または闇のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、カードを２枚引く。その後、相手はバトルゾーンまたは手札から、自身のカードを合計２枚選び、好きな順序で山札の下に置く。",
+          "race": "クリスタル・コマンド・ドラゴン/革命軍/テック団",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "colors": [
+            "水",
+            "闇"
+          ],
+          "min": 5
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Draw",
+            "n": 2
+          },
+          {
+            "op": "OwnCards1779",
+            "n": 2,
+            "g2330Bottom": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-TR9.jpg",
+      "imageSha256": "6191fa9787ce9dff31a8403a3105e3cc3168be918521468eeb90834334292e7a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-TR9-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "7adcabe0bb14e0594cc8e98f8afbe2e86d02b8826911db801f80ecda6ad5cc44",
+        "allSearchIds": [
+          "dmrp22-TR9",
+          "dmr23-s08",
+          "dm26rp2-SEC010",
+          "dm26rp2-S009"
+        ],
+        "allExactPrints": [
+          "dmr23-s08",
+          "dmrp22-TR9"
+        ],
+        "excluded": [
+          {
+            "id": "dm26rp2-SEC010",
+            "name": "完璧団長 オーパーツ銃"
+          },
+          {
+            "id": "dm26rp2-S009",
+            "name": "完璧団長 オーパーツ銃"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:01:30.407Z",
+        "sha256": "382d8fa87bbac05c267cf706c63663347d8f210068c8f5564078fe95750afb6c",
+        "facesMatched": true,
+        "imageSha256": "6191fa9787ce9dff31a8403a3105e3cc3168be918521468eeb90834334292e7a"
+      }
+    }
+  ],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dmr16s-vv01",
+      "name": "闘将銀河城 ハートバーン",
+      "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    },
+    {
+      "id": "dmx17-v01",
+      "name": "獅子頂龍 ライオネル",
+      "reason": "Both official images/full texts/reprints and QA45570 reviewed. Need whole optional leave replacement with opponent shield chooser and shield break as a replacement, including complete-duel break prohibition (101.5a), concurrent departures, zero-power repeated state actions and ST declaration order. Native Escape forbids ST and own-chooses, so cannot substitute it or count partial support."
+    },
+    {
+      "id": "dmrp02-016",
+      "name": "第４新都市 ウツボイド",
+      "reason": "Both official print images/full text and QA31567 reviewed. QA answer opens いいえ to question whether same-cost summon is allowed after later NEO, but explains NEO is checked at bounce and later NEO irrelevant, inconsistent with answer polarity. Hold exact ruling conflict before counting; no partial implementation."
+    },
+    {
+      "id": "dm25rp1-001",
+      "name": "回転の精霊ナイッショエル",
+      "reason": "Full official text/stats/both print images and QA46506 checked. Evolution destruction-to-shield replacement must let owner choose each former base/top individual shield position/order; current shield movement adds physical cards with fixed order. Hold until complete placement-choice framework, no partial implementation/count."
+    },
+    {
+      "id": "dmex18-027",
+      "name": "地震",
+      "reason": "Full text/basic information/all5 print images and QA40878 reviewed. Additional official QA42631 requires BOTH players shields to break simultaneously with all declarations before trigger resolution. Existing Break497 handles one defender at a time; do not implement as two sequential breaks. Hold until multi-player shield-break transaction is complete.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42631/",
+        "https://dm.takaratomy.co.jp/rule/qa/40878/"
+      ]
+    },
+    {
+      "id": "dmrp17-s10",
+      "name": "偽槍縫合 ヴィルジャベリン",
+      "reason": "Full text/basic info/all3 print images and QA42930 reviewed. Physical battle card, mana and blind hand must be selected before one simultaneous grave move; Jashin leave-replacement may spend the same selected hand card. Existing physicalSweep supports mana but not complete hand discard replacement/declaration transaction; hold without partial registration.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42930/"
+      ]
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Full official current/reprint text and archived QA35021 fetched. Archived same-batch AquaSoldier return followed by discard differs from current native reserved replacement ordering. Reconcile current comprehensive replacement rules and old QA before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa_old/35021/"
+      ]
+    },
+    {
+      "id": "dmr20-036",
+      "name": "音速 ライドン",
+      "reason": "Full official original text/basic info/image and exact-name no-reprint search reviewed. Entry stacks an untapped battlefield creature and its entire unit under an existing creature, then grants first attack-end untap. Complete God/Psychic/Aura component treatment and same-zone unit identity need a dedicated transaction; do not register a top-card-only shortcut.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-036"
+      ]
+    },
+    {
+      "id": "dm23ex3-008",
+      "name": "偽りの名 ワスプメリサ",
+      "reason": "Full official text/basic info/image and QA45055 reviewed. Printed-prefix-only entry suppression must preserve Voljaak once-per-turn self-entry watcher; broad native selfEntrySilence suppresses those too. Requires exact per-ability entry classification plus copies/entry doubling; do not count broad substitute.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/45055/"
+      ]
+    },
+    {
+      "id": "dm23bd4-002",
+      "name": "ガルチェンソ・ドラゴン",
+      "reason": "Full official text/basic info/image and QA44361 reviewed. Need independent entrant-based optional fight once per turn, including self-entry and copying both triggered abilities with Akashick Z. Native watcher choices require complete captured entrant reference and self-entry classification before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/44361/"
+      ]
+    },
+    {
+      "id": "dmsd17-001",
+      "name": "ボルシャック・大和・モモキング",
+      "reason": "Full originals/reprint images, text and QA40501/39543/39565/39568/39570 reviewed. QA39568 requires attached top Aura rather than evolved root to leave under Star replacement. Current generic reconstruction moves the Star root; complete shared Aura/Star transaction plus exact cost-sum mill including replacement and Twinpact chosen costs must be verified before registration. Not partially counted.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/39543/",
+        "https://dm.takaratomy.co.jp/rule/qa/39565/",
+        "https://dm.takaratomy.co.jp/rule/qa/39568/",
+        "https://dm.takaratomy.co.jp/rule/qa/39570/"
+      ]
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Both original/reprint images reviewed. Official DMC63 HTML says shields may be added, but both printed images say mandatory add. Resolve official text/image mismatch and fixed pre-discard count/replacement interpretation before claiming full support. All-shield hand move must retain no-ST, GS/SBack and castle-fall QA35725.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dm30-s02",
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmc63-007",
+        "https://dm.takaratomy.co.jp/rule/qa_old/35725/"
+      ]
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official full text/basic info/single print/image reviewed. Existing mana-origin1653 records deck origin but not top/bottom/selected-search provenance. Need precise from-top source including looked top subset and after JSON resume; must not substitute any-deck mana addition.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-025"
+      ]
+    },
+    {
+      "id": "dm22-s04",
+      "name": "超神星アポロヌス・ドラゲリオン",
+      "reason": "All5 official images/full text and QA39789/39790 reviewed. Permanent stacking power-attacker/world-breaker requires precise until-leave grants, and opponent choosing-time all-mana penalty needs full pre-selection timing across replacement/cost/implicit owner choices. Existing post-selection trigger is not equivalent; hold before partial support."
+    },
+    {
+      "id": "dm25ex1-016",
+      "name": "愛銀河ヴィーナス・コズミックノヴァ",
+      "reason": "Official original image/full text and analogous QA46960 reviewed. Need complete shield-GV3 physical cards including stacks/hidden identities, group-exit triggers and no-ST evolution base attachment; current generic grave/mana GV is not a substitute. Hold, no partial count."
+    },
+    {
+      "id": "dmrp20-s03",
+      "name": "ゲンムエンペラー ＜バロム.Star＞",
+      "reason": "Original official image/full text and QA40652 reviewed. Native optional2 discount and inherited end destruction available, but attack requires full simultaneous own up-to-hand discard actual count + opponent mixed creature/hand grave transaction including discard replacements/watchers; generic raw hand-to-grave move is not equivalent. Hold before partial support."
+    },
+    {
+      "id": "dmex12-018",
+      "name": "アカシック・ファイナル",
+      "reason": "All3 original/reprint images/full texts and QA40156 reviewed. Complete optional multicolorDragon discount minimum2 combinations and literal attack invasion->revolution-change weapon timing require currently unsupported FinalGlennMol/BatogaiBlade verification fixtures; hold as a complete future Dragonheart group rather than mark partial support."
+    },
+    {
+      "id": "dmbd14-007",
+      "name": "最終龍覇 グレンモルト",
+      "reason": "Full text/6 print metadata and official QA47681 reviewed. Optional any-Dragheart leave replacement and literal GaiLEGEND direct attack-removal ruling need complete related legendary weapon support; not registered partially."
+    },
+    {
+      "id": "dmex06-001",
+      "name": "爆銀王剣 バトガイ刃斗",
+      "reason": "Both face full texts/7 print metadata and official QA47684 reviewed. Second-Dragon entry history/weapon source departure plus literal GaiLEGEND newly-equipped direct attack ruling require full related implementation; move to a separate Dragonheart group."
+    },
+    {
+      "id": "promoy17-011",
+      "name": "フット坊主",
+      "reason": "Original official image/full text reviewed, but search/detail incorrectly labels a different Star evolution promoy21-002 with the same title and existing catalogue aliases already map that distinct ID to this original. Hold whole card until official/image-grounded separate name/ID compatibility and Star text verification are complete; no incomplete support or duplicate count."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Continue complete native families toward11355",
+      "Prepare mixed-choice return, linked God and native aura groups"
+    ],
+    "rulingScope": "All4 selected original/reprint images/texts/basic information reviewed. FootBozu official search has a different Star evolution with truncated title promoy21-002: excluded using image evidence, not a reprint, no existing ID changes. Full native JOE/simultaneous sweep, conditional traits, tap trigger; opt-in Light Ater sacrifice filter. Ooparts opponent chooses physical cards including buried cards, actual deck arrivals ordered by owner; simultaneous hand/battle return preserves replacement continuation and does not discard hand cards. Both seats, serialization, AES/service, ignored/restriction cases. FootBozu fully withheld due pre-existing alternate ID collision; original definition/pins/images/reference restored to baseline, no existing alias or saved-ID mapping modified.",
+    "resolvedAttempts": "FootBozu official search collision with Star evolution was discovered by evidence regression and whole original is withheld, so no partial support counted and baseline alias/images restored. Fixture uses only existing IDs (seed/evolution corrected), native revolution declaration then resolution, and allowLeave action. Light replacement mode must survive native row creation rather than boolean conversion; opt-in mode now preserved and regression passed. Conditional Duo end-untap is granted by continuous self-condition so already queued trigger does not recheck count. Remaining failures were fixture-only invalid IDs/declaration assumptions; final tests passed."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T17:01:30.407Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "promoy17-011": 4,
+      "dmrp07-s02": 4,
+      "dmr23-s08": 4,
+      "dmrp22-TR9": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "olderIncompleteVerificationPreserved": [
+    {
+      "name": "extra-related-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=random choices|production worker",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.058,
+      "log": "tmp/duema-target-10000/extra-related-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "ai-projection-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=random choices",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.009,
+      "log": "tmp/duema-target-10000/ai-projection-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "extra-related-2297",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard190-effects.test.mjs",
+        "tests/standard606-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 75.078,
+      "log": "tmp/duema-target-10000/extra-related-2297.log",
+      "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+    },
+    {
+      "phase": 2312,
+      "target": "tests/galaxy-effects.test.mjs No22 versus itself/tournament decks full simulation group",
+      "status": "中断・合否未確認",
+      "run": {
+        "name": "related-2312",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=CPU|forty|game|match|random choices|production worker",
+          "tests/standard408-effects.test.mjs",
+          "tests/standard577-effects.test.mjs",
+          "tests/standard1439-effects.test.mjs",
+          "tests/standard1939-effects.test.mjs",
+          "tests/standard1052-effects.test.mjs",
+          "tests/galaxy-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 96.61,
+        "log": "tmp/duema-target-10000/related-2312-previous-1796134030335111000.log",
+        "originalLog": "tmp/duema-target-10000/related-2312.log"
+      },
+      "termination": {
+        "signal": "SIGTERM",
+        "processGroup": 29652,
+        "reason": "New broad related invocation accidentally included unchanged long No22 simulation; stopped own group only at96.61s, no preexisting process touched."
+      },
+      "resume": "Do not rerun this unchanged long group. Native individual galaxy entry-replacement and effect regressions passed in smaller exclusion-based partition; aggregate separately from unconfirmed No22 simulation."
+    }
+  ],
+  "incompleteVerification": []
+}

@@ -369864,20 +369864,110 @@
       ],
       "supportBatch": "phase-2329",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp07-s02",
+      "name": "龍装者 デュオ・コマンドー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ドラゴンギルド/メタリカ",
+      "text": "W・ブレイカー\nバトルゾーンにある自分のクリーチャーの数が相手より多ければ、このクリーチャーに「ブロッカー」を与え、自分のターンの終わりにアンタップする。\nこのクリーチャーがタップされた時、カードを１枚引く。その後、コスト５以下の進化ではないクリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\nこのクリーチャーがバトルゾーンを離れる時、かわりに自分の他の光のクリーチャーを１体破壊してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp07-s02",
+      "limit": 4,
+      "breaker": 2,
+      "g260Self": {
+        "filter": {
+          "g1176MoreCreatures": true
+        },
+        "grants": {
+          "blocker": true,
+          "g174End": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      },
+      "g188Tapped": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "max": 5
+          }
+        }
+      ],
+      "aterGuard": "light2330",
+      "supportBatch": "phase-2330",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr23-s08",
+      "name": "完璧問題 オーパーツ",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11000,
+      "race": "クリスタル・コマンド・ドラゴン/革命軍/テック団",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：水または闇のコスト５以上のドラゴン（自分の水または闇のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、カードを２枚引く。その後、相手はバトルゾーンまたは手札から、自身のカードを合計２枚選び、好きな順序で山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-s08",
+      "limit": 4,
+      "rev": {
+        "colors": [
+          "水",
+          "闇"
+        ],
+        "min": 5
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 2
+        },
+        {
+          "op": "OwnCards1779",
+          "n": 2,
+          "g2330Bottom": true
+        }
+      ],
+      "supportBatch": "phase-2330",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2329,
-    "checkedAt": "2026-12-01T16:50:43.078Z",
-    "baseCount": 11132,
+    "phase": 2330,
+    "checkedAt": "2026-12-01T17:01:30.407Z",
+    "baseCount": 11134,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11134,
+    "totalCount": 11136,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -407642,6 +407732,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/41548/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35954/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2329,
+        "checkedAt": "2026-12-01T16:50:43.078Z",
+        "baseCount": 11132,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11134,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
