@@ -1225,7 +1225,7 @@ export function createSixPhotoRules(api){
    if(x.sealed||!card(x).g204SpellWatch?.g1189Tamaseed&&!api.isCreature(s,x))return [];
    const watch=effective(x,s).g204SpellWatch;
    if(!watch||(watch.who!=='both'&&owner!==(watch.who==='self'?caster:1-caster)))return [];
-   return (!watch.ownTurn||s.active===owner)&&(!watch.opponentTurn||s.active!==owner)&&(!watch.origin||watch.origin===origin)&&
+   return (!watch.ownTurn||s.active===owner)&&(!watch.opponentTurn||s.active!==owner)&&(!watch.origin||watch.origin===origin)&&(!watch.origins||watch.origins.includes(origin))&&
     useColorsMatch(watch,c)&&(!watch.race||race(c,watch.race))&&
     (!watch.g1252NameIncludes||exactName(c.name).includes(exactName(watch.g1252NameIncludes)))&&
     (!watch.g766Once||!used(s,'g766SpellUse',x))&&!watchUsed792(s,x,watch)?[{owner,x,watch}]:[];
@@ -7861,6 +7861,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_SearchCast1641':{
+  if(t.g2278OtherKnight&&!ownCondition(s,t.p,{g370BattleCount:{g557Elements:true,other:true,min:1,filter:{race:'ナイト'}}},t.uid,t.incarnation))break;
   const ids=look(s,{...t,n:own.deck.length}),options=ids.flatMap(uid=>{
    const y=own.deck.find(y=>y.uid===uid);
    return faces(card(y)).flatMap((c,face)=>c.type===t.kind&&(!t.color||colors(c).includes(t.color))&&(t.g2025SameSpell?exactName(c.name)===exactName(t.g2025SpellName):cost(c)<=4)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')&&
@@ -12471,6 +12472,11 @@ export function createSixPhotoRules(api){
   const entry=host&&api.attackAbilities(s,t.p,host,t)[v.index];
   if(entry){api.log(s,t.p,'borrowAttack',card(t.source).name+'で'+card(host).name+'の攻撃時能力を１つ使う',{cardId:t.source});api.resolveBorrowedAttack1370(s,entry);}break;
  }
+ case'g34_ByrasFinish2278':{
+  const f=s.extSpells?.find(f=>f.inst.uid===t.uid);
+  if(f)f.g2278Destination=v;
+  put(s,t.resume);break;
+ }
  case'g34_SpellManaFinish1647':{
   const f=s.extSpells?.find(f=>f.inst.uid===t.uid);
   if(f){f.g1647ManaDecided=true;if(v===true){f.to='mana';f.g1647ExternalFinish=true;}}
@@ -13479,6 +13485,24 @@ const grave=s.players[p].grave.flatMap(x=>{
  if(changes1646.length)d.g393CChangeCopies=[...(d.g393CChangeCopies||c.g393CChangeCopies||[]),...changes1646];
  const boosts=(x.g34Grants||[]).filter(g=>g.turn===s.turn&&g.g313Breaker&&
   (g.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:g.spellCost,spellSource:g.spellSource})));if(boosts.length){const counts=[c.breaker,d.breaker,...boosts.map(g=>g.g313Breaker)].filter(Boolean);d.breaker=counts.includes('∞')?'∞':Math.max(...counts);}return Object.keys(d).length?{...c,...d}:c;},
+ byrasFinish2278(s,t,f,fallback=false){
+  if(f.virtual||!f.spell?.g2278STUsed||f.g1647EarlyMoved||f.g416SelfFinish||f.g1647ExternalFinish||
+   f.inst.normalFinish||f.inst.crystalFinish||f.spell.g393PAfterExtra||f.g159FinishResolved||
+   !creatures(s,f.caster).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2278Byras))return false;
+  if(fallback&&f.to!=='grave')return false;
+  if(fallback||f.g2278Destination==='hand'){
+   f.to='hand';f.owner=f.caster;f.g1647ExternalFinish=true;return false;
+  }
+  if(f.g2278Destination==='other')return false;
+  const other=f.to!=='grave'||f.inst.g159SpellShield||f.inst.g159SYes||f.inst.g795CycleFinish||
+   s.players[f.caster].battle.some(x=>!x.sealed&&!x.faceDown&&(()=>{const c=effective(x,s);return c.g1647SpellMana||c.g1338ClanFinish||c.newWorld||c.g1088Twin;})());
+  if(!other){f.to='hand';f.owner=f.caster;f.g1647ExternalFinish=true;return false;}
+  choice(s,task('g34_ByrasFinish2278',f.caster,f.spell.id,{uid:f.inst.uid,resume:t}),
+   '唱え終えたS・トリガー呪文の移動先を選ぶ',[
+    opt('バイラス・ゲイルで手札に戻す','hand',20,f.inst.cardId),
+    opt('他の置換効果を使う','other',15,f.inst.cardId)]);
+  return true;
+ },
  spellManaFinish1647(s,t,f){
   if(f.virtual&&!f.shieldCast||f.g1647ManaDecided||f.g1647EarlyMoved||f.spell?.g44ManaSpell&&f.spell?.summonOrigin==='mana'||
    f.spell?.summonOrigin==='hand'&&!api.canHandMana(s,f.caster)||

@@ -696,6 +696,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
       break;
      }
     }
+    if(six.byrasFinish2278(s,t,f))break;
     const selfFinish=f.g416SelfFinish||f.g1647ExternalFinish||f.inst.normalFinish||f.inst.crystalFinish||f.spell?.graveCast&&f.to==='deck';if(!selfFinish&&!f.g159FinishResolved&&mado.finishSpell(s,t,f))break;if(!selfFinish&&six.spellManaFinish1647(s,t,f))break;
     if(!f.virtual&&!selfFinish&&f.to==='grave'&&f.spell?.summonOrigin==='hand'&&
        !f.spell.g393PAfterExtra&&f.owner===f.caster&&t.g1338Choice!==null){
@@ -738,6 +739,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
       }
      }
     }
+    six.byrasFinish2278(s,t,f,true);
     delete f.inst.g795CycleFinish;
     if(!selfFinish&&(f.inst.g159SpellShield||f.inst.g159SYes)&&!f.g159FinishResolved){if(api.canAddShield(s,f.owner)){if(f.to!=='grave'){choice(s,{...t,op:'photo159FinishSpell'},'唱え終えた呪文の移動先を選ぶ',[opt('イエス・ザナドゥで表向きのシールドにする','shields',20),opt(f.to==='mana'?'チャージャーでマナに置く':'元の移動先に置く',f.to,15)]);break;}f.to='shields';}f.g159FinishResolved=true;}s.extSpells.splice(i,1);if(f.virtual){six.afterSpell566(s,f);break;}delete f.inst.finishTo;delete f.inst.crystalFinish;delete f.inst.normalFinish;combat.finishSpell(s,f);if(f.spell?.g393PAfterExtra)f.to='extra';if(f.to==='shields'&&!api.canAddShield(s,f.owner))f.to='grave';// Ending a held spell in its original mana zone is not a move (rule 409.2a).
     if(f.to==='mana'&&f.spell?.summonOrigin==='mana'){
