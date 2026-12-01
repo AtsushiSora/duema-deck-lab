@@ -368099,19 +368099,166 @@
       ],
       "supportBatch": "phase-2317",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx22b-085",
+      "name": "ガルベリアス・ドラゴン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "アーマード・ドラゴン",
+      "text": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手の自然のクリーチャーがあれば、自分の山札の上から１枚目をマナゾーンに置く。\n相手の水のクリーチャーがあれば、このクリーチャーはブロックされない。\n相手の闇のクリーチャーがあれば、このクリーチャーに「スレイヤー」を与える。\n相手の光のクリーチャーがあれば、自分のターンの終わりに、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-085",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1564Opponent": {
+              "creature": true,
+              "color": "自然"
+            }
+          },
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g268ManaGrants": [
+        {
+          "filter": {
+            "g1564Opponent": {
+              "creature": true,
+              "color": "水"
+            }
+          },
+          "grants": {
+            "unblockable": true
+          }
+        },
+        {
+          "filter": {
+            "g1564Opponent": {
+              "creature": true,
+              "color": "闇"
+            }
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1564Opponent": {
+              "creature": true,
+              "color": "光"
+            }
+          },
+          "defs": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2318",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp22-7A",
+      "name": "ダイナボルト ＜カツキング.Star＞",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 25000,
+      "race": "ダイナマイト・ドラゴン/アウトレイジMAX/レクスターズ",
+      "text": "究極スター進化：進化レクスターズまたは火の進化クリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\n∞ ブレイカー（このクリーチャーは相手のシールドを好きな数ブレイクする）\nこのクリーチャーが攻撃する時、相手のパワー25000以下のクリーチャーを２体まで破壊する。\nこのカードが離れた時、コスト６以下の進化クリーチャーを１体、自分の手札から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-7A",
+      "limit": 4,
+      "evolution": {
+        "all": [
+          {
+            "evolution": true
+          },
+          {
+            "any": [
+              {
+                "race": "レクスターズ"
+              },
+              {
+                "civilization": "火"
+              }
+            ]
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": "∞",
+      "g34Attack": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "to": "grave",
+          "g173Targets": true,
+          "g193Select": true,
+          "filter": {
+            "creature": true,
+            "maxPower": 25000,
+            "g199Power": true
+          }
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "g195HandDeploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "evolution": true,
+            "max": 6
+          }
+        }
+      ],
+      "supportBatch": "phase-2318",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2317,
-    "checkedAt": "2026-12-01T14:51:57.824Z",
-    "baseCount": 11097,
-    "newEffectCards": 4,
+    "phase": 2318,
+    "checkedAt": "2026-12-01T15:06:52.861Z",
+    "baseCount": 11101,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11101,
+    "totalCount": 11103,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37802/",
-      "https://dm.takaratomy.co.jp/rule/qa/41117/"
+      "https://dm.takaratomy.co.jp/rule/qa/44405/",
+      "https://dm.takaratomy.co.jp/rule/qa/41445/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -405696,6 +405843,22 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2317,
+        "checkedAt": "2026-12-01T14:51:57.824Z",
+        "baseCount": 11097,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11101,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37802/",
+          "https://dm.takaratomy.co.jp/rule/qa/41117/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
