@@ -119128,5 +119128,49 @@
         ]
       }
     }
+  },
+  "dmrp19-002": {
+    "phase": 2233,
+    "faces": [
+      {
+        "name": "天聖王儀 アルカディア・グローリー",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "この呪文を唱える時、相手のクリーチャーを１体選ぶ。この呪文を唱えるコストを、そのクリーチャーのコストの数少なくする。ただし、コストは０以下にならない。\n相手のクリーチャーを１体選び、表向きにシールド化する。\nこのターン、自分のクリーチャーはすべてのバトルに勝つ。",
+        "race": "ジョーカーズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2233Glory": true,
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "shields",
+          "faceUp": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "g34AlwaysWin": true
+          },
+          "spell": true
+        }
+      ],
+      "effect": "sixPhoto"
+    }
   }
 }

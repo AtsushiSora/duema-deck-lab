@@ -303,6 +303,15 @@ export function createSixPhotoRules(api){
   const copy={...s,players:s.players.map((v,p)=>p===t.p?{...v,battle:v.battle.map(x=>selected.includes(x.uid)?{...x,tapped:true}:x)}:v)};
   return api.canPay(copy,t.p,c);
  }
+ function gloryTargets2233(s,p,c){
+  if(c.type!=='spell'||!c.g2233Glory||api.spellIgnored(s,c))return [];
+  return api.withEffect(s,p,()=>api.withAbilitySource(s,c.id,()=>targetOptions(s,p,creatures(s,1-p)),undefined,undefined,{g2027DelayedSpell:true,p}));
+ }
+ function gloryDiscount2233(s,p,c){
+  if(!c.g2233Glory||c.type!=='spell'||api.spellIgnored(s,c))return 0;
+  if(c.g2233Handled)return c.g2233Amount==='∞'?Infinity:c.g2233Amount||0;
+  return gloryTargets2233(s,p,c).reduce((n,o)=>{const x=creatures(s,1-p).find(x=>x.uid===o.value);return Math.max(n,x?cost(effective(x,s)):0);},0);
+ }
  function spellReductionMax485(s,p,c){
   if(!['spell','aura'].includes(c.type)||c.crossing)return 0;
   const self=c.type==='spell'&&c.g985SpellReduction;
@@ -3453,6 +3462,10 @@ export function createSixPhotoRules(api){
  }
  case'g34_NextOpponentCreatureAttackStop1937':(s.extLimits??=[]).push({kind:'g1937CreatureAttackStop',player:1-t.p,startsPlayer:1-t.p,active:false,expires:'end',who:1-t.p});break;
  case'g34_ODrive1439':overdrive1439(s,t);break;
+ case'g34_GloryPay2233':{
+  const options=gloryTargets2233(s,t.p,t.c).flatMap(o=>{const x=creatures(s,1-t.p).find(y=>y.uid===o.value),n=x&&cost(effective(x,s));if(n===undefined)return [];const payment={...t.c,g2233Handled:true,g2233Amount:n===Infinity?'∞':n};return api.canPay(s,t.p,payment)?[{...o,label:o.label+'を選ぶ（'+api.summonCost(s,t.p,payment)+'マナ）',value:{uid:x.uid,serial:x.incarnation||0,amount:n===Infinity?'∞':n},score:100-api.summonCost(s,t.p,payment)*5}]:[];});
+  choice(s,t,'コスト軽減に使う相手のクリーチャーを選ぶ',[...options,opt('唱えるのをやめる',null,-1000)]);break;
+ }
  case'g34_PaySpell485':paySpell485(s,t);break;
  case'g34_RevealPayment470':revealPayment470(s,t);break;
  case'g34_PayOnce464':payOnce464(s,t);break;
@@ -10507,6 +10520,7 @@ export function createSixPhotoRules(api){
  case'g34_TopZoneLook1450':if(v==='deck'||v==='gr')put(s,{...t,zone:v});break;
  case'g34_TopZoneBottom1450':if(v===true){const rows=own[t.zone],y=rows[0];if(y?.uid===t.target&&(y.zoneSerial||0)===t.serial){rows.shift();rows.push(y);}}break;
  case'g34_OrderGR1450':if(typeof v==='string')put(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'g34_GloryPay2233':if(v){const args=[...t.args],old=args[4],x=creatures(s,1-t.p).find(x=>x.uid===v.uid&&(x.incarnation||0)===v.serial);if(!x||!gloryTargets2233(s,t.p,t.c).some(o=>o.value===x.uid))break;args[4]={...(old===null||old===undefined?{}:typeof old==='object'?old:{cost:old}),g2233Handled:true,g2233Amount:v.amount};api.log(s,t.p,'costReduction',card(t.source).name+'の軽減に'+card(x).name+'を選んだ',{cardId:t.source});api.cast(s,t.p,...args);}break;
  case'g34_PaySpell485':if(typeof v==='number'){const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g485Handled:true,g485Amount:v};api.cast(s,t.p,...args);}break;
  case'g34_RevealPayment470':if(typeof v==='string')put(s,{...t,revealed:v});else if(v!==false){const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g470Handled:true,g470Amount:v??0,...(t.revealed?{g470Revealed:t.revealed}:{})};api.cast(s,t.p,...args);}break;
  case'g34_PayOnce464':if(typeof v==='string')put(s,{...t,selected:[...t.selected,v]});else if(v===null){
@@ -13087,11 +13101,15 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(reduction?.g2211Under)return n+(api.allLayers(x).length-1)*reduction.amount;
    if(reduction?.g1783BattleCards)return n+s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&matches(s,p,y,reduction.g1783BattleCards)).length*reduction.amount;
    return n+(typeof reduction==='number'?reduction:reduction&&colors(c).includes(reduction.color)?reduction.amount:0);
-  },spellReduction485(s,p,c));
+  },spellReduction485(s,p,c)+gloryDiscount2233(s,p,c));
  },
  selectNullBreaker471(s,p,x){const c=effective(x,s);if(!c.g471NullBreaker||s.attack.g471Breaker||!s.players[1-p].shields.length||!c.gBreaker&&c.breaker!=='∞'&&!(c.breaker>0))return false;const n=(c.extraBreak||0)+(s.attack.g1076ExtraBreaks||0);choice(s,task('g34_NullBreaker471',p,x.cardId,{uid:x.uid}), 'この攻撃で使うブレイカーを選ぶ',[opt('ヌル・ブレイカー（'+n+'枚ブレイク）','null',0),opt('ほかのブレイカーを使う','normal',20)]);return true;},
  beginPayment560(s,p,c,args){
   const alternative=args[4];
+  if(!args[1]&&!alternative?.fixedPayment&&!alternative?.g2233Handled&&c.g2233Glory&&gloryTargets2233(s,p,c).length){
+   const payment={...c,...(alternative===null?{}:typeof alternative==='object'?alternative:{cost:alternative}),printedCost:c.cost};
+   put(s,task('g34_GloryPay2233',p,c.id,{c:payment,args}));return true;
+  }
   if(!args[1]&&!alternative?.fixedPayment&&!alternative?.g2220Handled&&zaessaDiscount2220(s,p,c)&&!creatures(s,1-p).some(x=>effective(x,s).noCostReduction)){
    const payment={...c,...(alternative===null?{}:typeof alternative==='object'?alternative:{cost:alternative}),printedCost:c.cost};
    put(s,task('g34_ZaessaPay2220',p,c.id,{c:payment,args}));return true;

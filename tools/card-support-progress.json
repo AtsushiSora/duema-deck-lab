@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-11-30",
+  "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 10907,
-  "pendingNames": 942,
-  "phase": 2232,
-  "added": 2,
+  "supportedNames": 10908,
+  "pendingNames": 941,
+  "phase": 2233,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -141,7 +141,7 @@
   "pendingByType": {
     "クリーチャー": 461,
     "デュエルメイト呪文": 8,
-    "呪文": 84,
+    "呪文": 83,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 63,
     "スター進化クリーチャー": 22,
@@ -196,7 +196,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 620,
+    "未対応の能力文": 619,
     "複数面・特殊カードタイプまたは情報不足": 269,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -658230,15 +658230,247 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "fb11cbc96cc3c6dbd8c798b1c8368466b3d0908d"
+    },
+    {
+      "phase": 2233,
+      "checkedAt": "2026-12-01T00:10:02.020Z",
+      "baseline": "fb11cbc96cc3c6dbd8c798b1c8368466b3d0908d",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10907,
+      "currentNames": 10908,
+      "remainingNames": 447,
+      "added": [
+        {
+          "id": "dmrp19-002",
+          "name": "天聖王儀 アルカディア・グローリー"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2233,
+        "baseline": "fb11cbc96cc3c6dbd8c798b1c8368466b3d0908d",
+        "originalDefinitionsUnchanged": 10907,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10908,
+        "uniqueIds": 10908,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10907,
+        "existingImageReferenceRowsUnchanged": 14330,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2233": {
+          "name": "official-2233",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2233.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.447,
+          "log": "tmp/duema-target-10000/official-2233.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2233-all": {
+          "name": "focused-2233-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2233-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.352,
+          "log": "tmp/duema-target-10000/focused-2233-all.log",
+          "passed": 31,
+          "logSha256": "3162e2cdc3b09cf0a07ebef0bb103783558ad19b45e111911268c7c17d3424ab"
+        },
+        "related-2233": {
+          "name": "related-2233",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern",
+            "^(three different providers|only affordable reduction|canceling leaves|mandatory and optional spell|reduction prohibition|a free shield-trigger spell|manual mana selection uses|manual mana cancellation|cost queries and AI|Tactics affects|Both forced winners|Guard places|Guard still|Guard casts|Zaessa paid|Zaessa multiple|Saint creature)",
+            "tests/standard485-effects.test.mjs",
+            "tests/standard587-effects.test.mjs",
+            "tests/standard884-effects.test.mjs",
+            "tests/standard2220-effects.test.mjs",
+            "tests/standard2148-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.018,
+          "log": "tmp/duema-target-10000/related-2233.log",
+          "passed": 22,
+          "logSha256": "868882d59e046a008d9fe36900c9f967abd2e6b2bd7b58e2c19d8d5f4860e9b4"
+        },
+        "check-2233": {
+          "name": "check-2233",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.951,
+          "log": "tmp/duema-target-10000/check-2233.log",
+          "passed": 0,
+          "logSha256": "3a791af01ea4467cddfa85f04d7054bcc1fbef7db71c7928c9c1ede1bc269645"
+        },
+        "audit-2233": {
+          "name": "audit-2233",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.502,
+          "log": "tmp/duema-target-10000/audit-2233.log",
+          "passed": 0,
+          "logSha256": "2783ffc606213bfe326e634a1eac08e68d9fd602723e5094f50c5326ca66e659"
+        },
+        "invariants-2233": {
+          "name": "invariants-2233",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2233"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.28,
+          "log": "tmp/duema-target-10000/invariants-2233.log",
+          "passed": 0,
+          "logSha256": "0a55398181d9b18e866171e7116a6f8447a6f4936cad5b071a4c14a64f5f31eb"
+        }
+      },
+      "totalTestsPassed": 53,
+      "manifest": "tools/support-phase-2233.json",
+      "supported": 10908,
+      "pending": 941,
+      "engineVersion": "0.602.757",
+      "held": [
+        {
+          "id": "dmsd15-006",
+          "name": "キズグイ変怪",
+          "reason": "Official three prints and images checked. Full attacking Oni Time shield-zone immobility needs consistent move, raw shield swap and all cost-declaration paths; no partial implementation or new count."
+        },
+        {
+          "id": "dm08-s05",
+          "name": "超神龍バイラス・ゲイル",
+          "reason": "Await exact true-S-trigger finish handling and own/external spell destination replacement priority across both native/extended and shield-cast paths; not partially registered."
+        }
+      ],
+      "nextCandidates": [
+        "Gachinko revealed-card destination replacement family",
+        "Further complete native card families"
+      ],
+      "verificationScope": "Mandatory target-based spell cost reduction with independent resolution target, minimum and prohibition; native face-up shield movement of evolution, actual Deathszaku under four and attached aura/GR; all current own creatures win all battles this turn; encrypted choices and original data preserved.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2233-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2233-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.127,
+          "log": "tmp/duema-target-10000/focused-2233-all-previous-1796083572034248000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2233-all.log",
+          "reason": "Initial full-spell dispatch missing effect:sixPhoto corrected in pin/manifest/generated data. Test fixture zero-cost GR was actually cost4, replaced with actual zero-cost Zombie Pon supported by positive power modifier to avoid immediate state-based destruction; enemy untaps on turn start were reflected in post-expiry combat fixture. New encrypted mana-cancel test exposed omitted Glory choice in the pre-payment cancellable list, now included; final tests pass."
+        },
+        {
+          "name": "focused-2233-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2233-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.046,
+          "log": "tmp/duema-target-10000/focused-2233-all-previous-1796083593187925000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2233-all.log",
+          "reason": "Initial full-spell dispatch missing effect:sixPhoto corrected in pin/manifest/generated data. Test fixture zero-cost GR was actually cost4, replaced with actual zero-cost Zombie Pon supported by positive power modifier to avoid immediate state-based destruction; enemy untaps on turn start were reflected in post-expiry combat fixture. New encrypted mana-cancel test exposed omitted Glory choice in the pre-payment cancellable list, now included; final tests pass."
+        },
+        {
+          "name": "focused-2233-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2233-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.365,
+          "log": "tmp/duema-target-10000/focused-2233-all-previous-1796083680918556000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2233-all.log",
+          "reason": "Initial full-spell dispatch missing effect:sixPhoto corrected in pin/manifest/generated data. Test fixture zero-cost GR was actually cost4, replaced with actual zero-cost Zombie Pon supported by positive power modifier to avoid immediate state-based destruction; enemy untaps on turn start were reflected in post-expiry combat fixture. New encrypted mana-cancel test exposed omitted Glory choice in the pre-payment cancellable list, now included; final tests pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2232,
-    "nextPhase": 2233,
+    "lastVerifiedPhase": 2233,
+    "nextPhase": 2234,
     "workInProgress": null,
     "nextCandidates": [
-      "Yamato Kaigan named-source destruction watcher with copied/source-name identity tests",
+      "Gachinko revealed-card destination replacement family",
       "Further complete native card families"
     ],
     "steps": [
@@ -659152,11 +659384,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2232,
-      "baseline": "6746032a6cf278002c1f622511eb242d90a51ca0",
-      "supportedNames": 10907,
-      "artifact": "tools/target10000-registration-checkpoint-2232.json",
-      "checkedAt": "2026-11-30T23:59:29.874Z"
+      "phase": 2233,
+      "baseline": "fb11cbc96cc3c6dbd8c798b1c8368466b3d0908d",
+      "supportedNames": 10908,
+      "artifact": "tools/target10000-registration-checkpoint-2233.json",
+      "checkedAt": "2026-12-01T00:10:02.020Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -662275,8 +662507,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10907,
-      "remaining": 448,
+      "currentNames": 10908,
+      "remaining": 447,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -662284,12 +662516,12 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2232,
+      "lastPhase": 2233,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2232.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2233.json",
       "nextCandidates": [
-        "Yamato Kaigan named-source destruction watcher with copied/source-name identity tests",
+        "Gachinko revealed-card destination replacement family",
         "Further complete native card families"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
@@ -694675,7 +694907,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2232,
+      "phase": 2233,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -694857,8 +695089,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10907,
-      "remaining": 448,
+      "currentNames": 10908,
+      "remaining": 447,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -694866,12 +695098,12 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2232,
+      "lastPhase": 2233,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2232.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2233.json",
       "nextCandidates": [
-        "Yamato Kaigan named-source destruction watcher with copied/source-name identity tests",
+        "Gachinko revealed-card destination replacement family",
         "Further complete native card families"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
@@ -746748,10 +746980,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2232,
+    "phase": 2233,
     "threshold": 11355,
-    "supportedNames": 10907,
-    "pendingNames": 942,
+    "supportedNames": 10908,
+    "pendingNames": 941,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -746760,7 +746992,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2232.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2233.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
