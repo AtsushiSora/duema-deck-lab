@@ -4,6 +4,19 @@ import{createHash}from'node:crypto';
 import{parseDetail}from'./detail-parser.mjs';
 export async function verifiedOfficialFaces(html,row,fetchImage=async source=>{const r=await fetch(source,{signal:AbortSignal.timeout(30000)});assert.ok(r.ok&&r.headers.get('content-type')?.startsWith('image/'));return Buffer.from(await r.arrayBuffer());}){
  const faces=parseDetail(html,row).faces,evidence=row.faceImageEvidence,combined=row.kingCellCombinedEvidence;
+ // This promo's HTML lists Water, but its official image and all four other
+ // printings show Dark/Fire. Keep the exception confined to this exact mismatch.
+ if(row.dolmarksPromoCivilizationEvidence){
+  const ev=row.dolmarksPromoCivilizationEvidence;
+  assert.equal(row.id,'promoy3-001');assert.equal(row.name,'腐敗勇騎ドルマークス');
+  assert.equal(faces.length,1);assert.equal(faces[0].typeText,'クリーチャー');
+  assert.equal(faces[0].civilizationText,'火/水');assert.deepEqual(faces[0].civilizations,['水','火']);
+  assert.ok(ev.reviewedAt&&ev.reason);assert.match(ev.sha256,/^[a-f0-9]{64}$/);
+  const src=html.match(/class=["']card-img["'][^>]*>\s*<img[^>]*src=["']([^"']+)/)?.[1];assert.ok(src);
+  assert.equal(ev.source,new URL(src,row.source).href);assert.equal(new URL(ev.source).hostname,'dm.takaratomy.co.jp');
+  assert.equal(createHash('sha256').update(await fetchImage(ev.source)).digest('hex'),ev.sha256);
+  faces[0].civilizationText='闇/火';faces[0].civilizations=['闇','火'];return faces;
+ }
  if(combined){
   assert.equal(faces.length,2);assert.equal(faces[0].typeText,'キング・セル');
   assert.equal(faces[1].typeText,'');assert.equal(faces[1].abilityText,'');assert.ok(faces[1].missingFields.includes('type'));

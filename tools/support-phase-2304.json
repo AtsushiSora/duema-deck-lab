@@ -1,0 +1,1157 @@
+{
+  "phase": 2304,
+  "baseline": "f564377b5f22267a8afaed9f0b5b23b6595ba845",
+  "checkedAt": "2026-12-01T12:29:42.812Z",
+  "baseCount": 11062,
+  "target": 11355,
+  "description": "Dolmarks complete own/opponent sacrifice and mana loss, Rinshankaiho optional grave-spell shuffle payment and physical-card bounce, DarsisK triple alternative cost and summoned-only all-name resurrection",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37177/",
+    "https://dm.takaratomy.co.jp/rule/qa/39643/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37178/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+  ],
+  "cards": [
+    {
+      "id": "dm10-039",
+      "name": "腐敗勇騎ドルマークス",
+      "canonicalId": "dm10-039",
+      "printId": "dm10-039",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm10-039",
+      "faces": [
+        {
+          "name": "腐敗勇騎ドルマークス",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のクリーチャー１体と、自分のマナゾーンからカードを１枚選び、自分の墓地に置く。その後、相手はバトルゾーンにある自分自身のクリーチャー１体と、自分自身のマナゾーンからカードを１枚選び、持ち主の墓地に置く。",
+          "race": "ゴースト/ヒューマノイド",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "n": 1,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "to": "grave"
+          },
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "to": "grave"
+          },
+          {
+            "op": "OpponentSelect",
+            "origin": "mana",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm10-039.jpg",
+      "imageSha256": "911566d4c7b912636667bcaa7638d2b3fc6bad08cc1e6c0c88c49684325c6a74",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm10-039-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "aa2c2d06ae31b35499602c3c40b9c5931bff6da2670471648e8be9a2fe2d02ba",
+        "allSearchIds": [
+          "promoy3-001",
+          "dmc55-046",
+          "dmx09-030",
+          "dmd25-011",
+          "dm10-039"
+        ],
+        "allExactPrints": [
+          "dm10-039",
+          "promoy3-001",
+          "dmc55-046",
+          "dmx09-030",
+          "dmd25-011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:29:42.812Z",
+        "sha256": "eb97591c84230ec7c53829e96e4151b79fa9a8ccb1a19f1eeef703a976367871",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmr15-002",
+      "name": "龍素記号Mj リンシャンカイホ",
+      "canonicalId": "dmr15-002",
+      "printId": "dmr15-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-002",
+      "faces": [
+        {
+          "name": "龍素記号Mj リンシャンカイホ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "このクリーチャーを召喚する時、自分の墓地にある呪文を好きな数、山札に加えてシャッフルしてもよい。こうして山札に加えた呪文１枚につき、このクリーチャーの召喚コストを１少なくする。ただし、コストは１より少なくならない。\nT・ブレイカー\n自分の水の呪文を唱えた時、バトルゾーンにあるカードを１枚選び、持ち主の手札に戻してもよい。",
+          "race": "クリスタル・コマンド・ドラゴン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2304ShuffleSpells": true,
+        "g204SpellWatch": {
+          "who": "self",
+          "color": "水",
+          "defs": [
+            {
+              "op": "BattleCardMove579",
+              "anyOwner": true,
+              "to": "hand",
+              "toOwnerHand": true,
+              "optional": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-002.jpg",
+      "imageSha256": "cf8a6717c85c6e5f8904a101d9094552a81fe71d9420c057feb5f1badc1f9999",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr15-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "afbf91dae094ec72f47e8f7807fdb16598c9ad7e25bbba3f73dde3d89ad2beea",
+        "allSearchIds": [
+          "dmr15-002"
+        ],
+        "allExactPrints": [
+          "dmr15-002"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:29:42.812Z",
+        "sha256": "2fc25fad9699dc23f7ce6858ce58156115fb70b300294fcf0cc78f30e96ec936",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmr21-003",
+      "name": "暗黒鎧 ダースシスK",
+      "canonicalId": "dmr21-003",
+      "printId": "dmr21-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr21-003",
+      "faces": [
+        {
+          "name": "暗黒鎧 ダースシスK",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーの召喚コストを支払う時、かわりに自分のクリーチャーを１体破壊し、自分の山札の上から１枚目を墓地に置き、自分の手札を１枚捨ててもよい。\nこのクリーチャーが召喚によってバトルゾーンに出た時、このクリーチャーと同じ名前のクリーチャーをすべて、自分の墓地からバトルゾーンに出す。",
+          "race": "ダーク・ナイトメア/イニシャルズ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1148DestroySummon": {
+          "count": 1,
+          "cost": 0,
+          "g2304TripleCost": true
+        },
+        "summonedEntryOnly": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": "all",
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "g201ExactName": "暗黒鎧 ダースシスK"
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr21-003.jpg",
+      "imageSha256": "4a3ac80cd54ecbceb9563bc5b2ba195768fb1014c72b7bd2e7355296073be1ef",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr21-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "fa2882fc85cde9cdd3122053a435e244feb09b00ad80a42abb737cd7dee0ab99",
+        "allSearchIds": [
+          "dmr21-071",
+          "dmr18-020",
+          "dmx24-018",
+          "dmex18-063",
+          "dm23ex2-094",
+          "dmr19-068",
+          "dmd22-004",
+          "dmr17-021",
+          "dmx20-012",
+          "dmr17-075",
+          "dmr21-037",
+          "dmrp21-060",
+          "dmrp21-18A",
+          "dmr19-069",
+          "dmr18-035",
+          "dmex10-017",
+          "dmbd22-021",
+          "dmr20-058",
+          "dmr19-037",
+          "dmex06-030",
+          "dmr21-003",
+          "promoy13-098",
+          "dmr16s-026",
+          "dmr17-077",
+          "dmr17-044",
+          "dmr18-034"
+        ],
+        "allExactPrints": [
+          "dmr21-003",
+          "dmex06-030"
+        ],
+        "excluded": [
+          {
+            "id": "dmr21-071",
+            "name": "暗黒鎧 Kフック"
+          },
+          {
+            "id": "dmr18-020",
+            "name": "暗黒鎧 ヴェイダー"
+          },
+          {
+            "id": "dmx24-018",
+            "name": "暗黒鎧 ヴェイダー"
+          },
+          {
+            "id": "dmex18-063",
+            "name": "暗黒鎧 ギガリンα"
+          },
+          {
+            "id": "dm23ex2-094",
+            "name": "暗黒鎧 ギガリンα"
+          },
+          {
+            "id": "dmr19-068",
+            "name": "暗黒鎧 ギャーギャン"
+          },
+          {
+            "id": "dmd22-004",
+            "name": "暗黒鎧 キラーアイ"
+          },
+          {
+            "id": "dmr17-021",
+            "name": "暗黒鎧 キラード・アイ"
+          },
+          {
+            "id": "dmx20-012",
+            "name": "暗黒鎧 ギラン"
+          },
+          {
+            "id": "dmr17-075",
+            "name": "暗黒鎧 ゴルドバット"
+          },
+          {
+            "id": "dmr21-037",
+            "name": "暗黒鎧 サザンジ"
+          },
+          {
+            "id": "dmrp21-060",
+            "name": "暗黒鎧 ザベル・リント"
+          },
+          {
+            "id": "dmrp21-18A",
+            "name": "暗黒鎧 ザベル・リント"
+          },
+          {
+            "id": "dmr19-069",
+            "name": "暗黒鎧 ザライブ"
+          },
+          {
+            "id": "dmr18-035",
+            "name": "暗黒鎧 ザロスト"
+          },
+          {
+            "id": "dmex10-017",
+            "name": "暗黒鎧 ザロスト"
+          },
+          {
+            "id": "dmbd22-021",
+            "name": "暗黒鎧 ザロスト"
+          },
+          {
+            "id": "dmr20-058",
+            "name": "暗黒鎧 ジャガード"
+          },
+          {
+            "id": "dmr19-037",
+            "name": "暗黒鎧 ソノマンマ"
+          },
+          {
+            "id": "promoy13-098",
+            "name": "暗黒鎧 ディオデスター"
+          },
+          {
+            "id": "dmr16s-026",
+            "name": "暗黒鎧 ディオデスター"
+          },
+          {
+            "id": "dmr17-077",
+            "name": "暗黒鎧 ベネット"
+          },
+          {
+            "id": "dmr17-044",
+            "name": "暗黒鎧 ヘルミッション"
+          },
+          {
+            "id": "dmr18-034",
+            "name": "暗黒鎧 ホネデビル"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:29:42.812Z",
+        "sha256": "88920c3ddba5b135c8a61257d7466b50b639d110f48ed9d24ae70f34ae1c51d9",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "promoy3-001",
+      "name": "腐敗勇騎ドルマークス",
+      "canonicalId": "dm10-039",
+      "printId": "promoy3-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy3-001",
+      "faces": [
+        {
+          "name": "腐敗勇騎ドルマークス",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "このクリーチャーは、タップしてマナゾーンに置かれる。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のクリーチャー１体と、自分のマナゾーンからカードを１枚選び、自分の墓地に置く。その後、相手はバトルゾーンにある自分自身のクリーチャー１体と、自分自身のマナゾーンからカードを１枚選び、持ち主の墓地に置く。",
+          "race": "ゴースト/ヒューマノイド",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "n": 1,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "to": "grave"
+          },
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "to": "grave"
+          },
+          {
+            "op": "OpponentSelect",
+            "origin": "mana",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy3-001.jpg",
+      "imageSha256": "73f5f2fdf0f02cf5a212cd912e4f236498df5eb3615296b43e3c55d1e206684b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy3-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "aa2c2d06ae31b35499602c3c40b9c5931bff6da2670471648e8be9a2fe2d02ba",
+        "allSearchIds": [
+          "promoy3-001",
+          "dmc55-046",
+          "dmx09-030",
+          "dmd25-011",
+          "dm10-039"
+        ],
+        "allExactPrints": [
+          "dm10-039",
+          "promoy3-001",
+          "dmc55-046",
+          "dmx09-030",
+          "dmd25-011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:29:42.812Z",
+        "sha256": "5e0266f2e27ae627462482c95f163965409a1f794f45b2ca4fa17836454e48eb",
+        "facesMatched": true
+      },
+      "dolmarksPromoCivilizationEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy3-001.jpg",
+        "sha256": "73f5f2fdf0f02cf5a212cd912e4f236498df5eb3615296b43e3c55d1e206684b",
+        "reviewedAt": "2026-12-01T12:34:07.371794+00:00",
+        "reason": "Official promo image and original dm10-039 plus dmc55-046/dmx09-030/dmd25-011 all show Dark/Fire mana symbol; promo HTML alone says Water/Fire. No printed ability differs."
+      }
+    },
+    {
+      "id": "dmc55-046",
+      "name": "腐敗勇騎ドルマークス",
+      "canonicalId": "dm10-039",
+      "printId": "dmc55-046",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc55-046",
+      "faces": [
+        {
+          "name": "腐敗勇騎ドルマークス",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、自分のクリーチャーを１体破壊し、カードを１枚自分のマナゾーンから墓地に置く。その後、相手は自身のクリーチャーを１体破壊し、マナゾーンからカードを１枚選んで自身の墓地に置く。",
+          "race": "ゴースト/ヒューマノイド",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "n": 1,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "to": "grave"
+          },
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "to": "grave"
+          },
+          {
+            "op": "OpponentSelect",
+            "origin": "mana",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc55-046.jpg",
+      "imageSha256": "38a467ec19e8f69a82aeefbbe7378d492f83ee9f97a2079c8a9ab2f8dd35c11d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc55-046-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "aa2c2d06ae31b35499602c3c40b9c5931bff6da2670471648e8be9a2fe2d02ba",
+        "allSearchIds": [
+          "promoy3-001",
+          "dmc55-046",
+          "dmx09-030",
+          "dmd25-011",
+          "dm10-039"
+        ],
+        "allExactPrints": [
+          "dm10-039",
+          "promoy3-001",
+          "dmc55-046",
+          "dmx09-030",
+          "dmd25-011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:29:42.812Z",
+        "sha256": "8d20795e5ec12dcf6ceb11118d6250ef3dc3478d8ed41deb51d04184b88463ee",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmx09-030",
+      "name": "腐敗勇騎ドルマークス",
+      "canonicalId": "dm10-039",
+      "printId": "dmx09-030",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx09-030",
+      "faces": [
+        {
+          "name": "腐敗勇騎ドルマークス",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、自分のクリーチャー１体を破壊し、カードを１枚自分のマナゾーンから墓地に置く。その後、相手はバトルゾーンにある自身のクリーチャー１体を選んで破壊し、自身のマナゾーンからカードを１枚選んで墓地に置く。",
+          "race": "ゴースト/ヒューマノイド",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "n": 1,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "to": "grave"
+          },
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "to": "grave"
+          },
+          {
+            "op": "OpponentSelect",
+            "origin": "mana",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx09-030.jpg",
+      "imageSha256": "01880edc8039c3524a05f699d555486a11c1439ac4b48563d24f4316a10b82ad",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx09-030-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "aa2c2d06ae31b35499602c3c40b9c5931bff6da2670471648e8be9a2fe2d02ba",
+        "allSearchIds": [
+          "promoy3-001",
+          "dmc55-046",
+          "dmx09-030",
+          "dmd25-011",
+          "dm10-039"
+        ],
+        "allExactPrints": [
+          "dm10-039",
+          "promoy3-001",
+          "dmc55-046",
+          "dmx09-030",
+          "dmd25-011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:29:42.812Z",
+        "sha256": "d3d8c18177c9b4afeb3e8be1956449cdac3f2e5d3bcc2a705515df6b0d8dde2b",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmd25-011",
+      "name": "腐敗勇騎ドルマークス",
+      "canonicalId": "dm10-039",
+      "printId": "dmd25-011",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd25-011",
+      "faces": [
+        {
+          "name": "腐敗勇騎ドルマークス",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーがバトルゾーンに出た時、自分のクリーチャーを１体破壊し、カードを１枚自分のマナゾーンから墓地に置く。その後、相手は自身のクリーチャーを１体選んで破壊し、自身のマナゾーンからカードを１枚選んで墓地に置く。",
+          "race": "ゴースト/ヒューマノイド",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "n": 1,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "to": "grave"
+          },
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "to": "grave"
+          },
+          {
+            "op": "OpponentSelect",
+            "origin": "mana",
+            "n": 1,
+            "to": "grave"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmd25-011.jpg",
+      "imageSha256": "8edeb406d473bfba7ebafa9b5621fd28738f2862ba6abd53b5c38b56eb78f9b3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmd25-011-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "aa2c2d06ae31b35499602c3c40b9c5931bff6da2670471648e8be9a2fe2d02ba",
+        "allSearchIds": [
+          "promoy3-001",
+          "dmc55-046",
+          "dmx09-030",
+          "dmd25-011",
+          "dm10-039"
+        ],
+        "allExactPrints": [
+          "dm10-039",
+          "promoy3-001",
+          "dmc55-046",
+          "dmx09-030",
+          "dmd25-011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:29:42.812Z",
+        "sha256": "392bbda90429fd577230038248d325ca1b7a4e1c745cd26042add99ea1cb320e",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmex06-030",
+      "name": "暗黒鎧 ダースシスK",
+      "canonicalId": "dmr21-003",
+      "printId": "dmex06-030",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex06-030",
+      "faces": [
+        {
+          "name": "暗黒鎧 ダースシスK",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーの召喚コストを支払う時、かわりに自分のクリーチャーを１体破壊し、自分の山札の上から１枚目を墓地に置き、自分の手札を１枚捨ててもよい。\nこのクリーチャーが召喚によってバトルゾーンに出た時、このクリーチャーと同じ名前のクリーチャーをすべて、自分の墓地からバトルゾーンに出す。",
+          "race": "ダーク・ナイトメア/イニシャルズ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1148DestroySummon": {
+          "count": 1,
+          "cost": 0,
+          "g2304TripleCost": true
+        },
+        "summonedEntryOnly": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": "all",
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "g201ExactName": "暗黒鎧 ダースシスK"
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex06-030.jpg",
+      "imageSha256": "6e5294b91119e94f57d1748d2e31d4c177f9a76f151b1639101340f5fb99fe91",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex06-030-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "fa2882fc85cde9cdd3122053a435e244feb09b00ad80a42abb737cd7dee0ab99",
+        "allSearchIds": [
+          "dmr21-071",
+          "dmr18-020",
+          "dmx24-018",
+          "dmex18-063",
+          "dm23ex2-094",
+          "dmr19-068",
+          "dmd22-004",
+          "dmr17-021",
+          "dmx20-012",
+          "dmr17-075",
+          "dmr21-037",
+          "dmrp21-060",
+          "dmrp21-18A",
+          "dmr19-069",
+          "dmr18-035",
+          "dmex10-017",
+          "dmbd22-021",
+          "dmr20-058",
+          "dmr19-037",
+          "dmex06-030",
+          "dmr21-003",
+          "promoy13-098",
+          "dmr16s-026",
+          "dmr17-077",
+          "dmr17-044",
+          "dmr18-034"
+        ],
+        "allExactPrints": [
+          "dmr21-003",
+          "dmex06-030"
+        ],
+        "excluded": [
+          {
+            "id": "dmr21-071",
+            "name": "暗黒鎧 Kフック"
+          },
+          {
+            "id": "dmr18-020",
+            "name": "暗黒鎧 ヴェイダー"
+          },
+          {
+            "id": "dmx24-018",
+            "name": "暗黒鎧 ヴェイダー"
+          },
+          {
+            "id": "dmex18-063",
+            "name": "暗黒鎧 ギガリンα"
+          },
+          {
+            "id": "dm23ex2-094",
+            "name": "暗黒鎧 ギガリンα"
+          },
+          {
+            "id": "dmr19-068",
+            "name": "暗黒鎧 ギャーギャン"
+          },
+          {
+            "id": "dmd22-004",
+            "name": "暗黒鎧 キラーアイ"
+          },
+          {
+            "id": "dmr17-021",
+            "name": "暗黒鎧 キラード・アイ"
+          },
+          {
+            "id": "dmx20-012",
+            "name": "暗黒鎧 ギラン"
+          },
+          {
+            "id": "dmr17-075",
+            "name": "暗黒鎧 ゴルドバット"
+          },
+          {
+            "id": "dmr21-037",
+            "name": "暗黒鎧 サザンジ"
+          },
+          {
+            "id": "dmrp21-060",
+            "name": "暗黒鎧 ザベル・リント"
+          },
+          {
+            "id": "dmrp21-18A",
+            "name": "暗黒鎧 ザベル・リント"
+          },
+          {
+            "id": "dmr19-069",
+            "name": "暗黒鎧 ザライブ"
+          },
+          {
+            "id": "dmr18-035",
+            "name": "暗黒鎧 ザロスト"
+          },
+          {
+            "id": "dmex10-017",
+            "name": "暗黒鎧 ザロスト"
+          },
+          {
+            "id": "dmbd22-021",
+            "name": "暗黒鎧 ザロスト"
+          },
+          {
+            "id": "dmr20-058",
+            "name": "暗黒鎧 ジャガード"
+          },
+          {
+            "id": "dmr19-037",
+            "name": "暗黒鎧 ソノマンマ"
+          },
+          {
+            "id": "promoy13-098",
+            "name": "暗黒鎧 ディオデスター"
+          },
+          {
+            "id": "dmr16s-026",
+            "name": "暗黒鎧 ディオデスター"
+          },
+          {
+            "id": "dmr17-077",
+            "name": "暗黒鎧 ベネット"
+          },
+          {
+            "id": "dmr17-044",
+            "name": "暗黒鎧 ヘルミッション"
+          },
+          {
+            "id": "dmr18-034",
+            "name": "暗黒鎧 ホネデビル"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:29:42.812Z",
+        "sha256": "f02483217560e9a32076ef4a0370c39c21e2b75b013faf0a43259cff4672a217",
+        "facesMatched": true
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37177/",
+      "sha256": "3afd3ac28904700178b09439273e7b14adb2e0eafe658be2ed2b55b725fc6915",
+      "checkedAt": "2026-12-01T12:29:42.812Z",
+      "reproduced": true,
+      "tests": "tests/standard2304-effects.test.mjs",
+      "ruling": "よくある質問 Q《龍素記号Mj リンシャンカイホ》の能力で、バトルゾーンにある相手の進化クリーチャーを選びたい場合、どうなりますか？ A「バトルゾーンにあるカードを１枚選び」とあるので、そのクリーチャーに含まれているカードのうち好きなカードを自分が選ぶことができます。一番上のカードを選んだ場合、選んだ進化クリーチャーで指定されている進化元の数だけバトルゾーンにとどまります。下に重ねた進化元を選べば、その進化クリーチャーがバトルゾーンにとどまります。 ",
+      "evidence": "Both seats actual named native cards; QA37177 evolution top/base, QA39643 real Pokuchin no-mana alternative."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39643/",
+      "sha256": "bfa1b876b1ee0f293b5d5ea672355fc13847a247865f945297245e3d6bb33287",
+      "checkedAt": "2026-12-01T12:29:42.812Z",
+      "reproduced": true,
+      "tests": "tests/standard2304-effects.test.mjs",
+      "ruling": "よくある質問 Qコストを支払うかわりに自分のクリーチャーを１体破壊し、自分の山札の上から１枚目を墓地に置き、自分の手札を１枚捨てて《暗黒鎧 ダースシスK》を召喚した際、相手の《ポクチンちん》の「相手がコストを支払わずにクリーチャーを出した時」の能力はトリガーしますか？ Aはい、トリガーします。代替コストを支払った結果、マナコストを支払わなかった場合、《ポクチンちん》の能力の対象になります。 ",
+      "evidence": "Both seats actual named native cards; QA37177 evolution top/base, QA39643 real Pokuchin no-mana alternative."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37178/",
+      "sha256": "01f1609d3534471498be0ae8246a51cbe015ced781f0eaed6cba38b26cae65ae",
+      "checkedAt": "2026-12-01T12:34:27.314Z",
+      "reproduced": false,
+      "tests": "tests/standard2304-effects.test.mjs",
+      "ruling": "よくある質問 Q《龍素記号Mj リンシャンカイホ》の能力で、サイキック・スーパー・クリーチャーの一部になっているカードを選んだ場合、どうなりますか？ A選んだカードを超次元ゾーンに戻します。そうした後、サイキック・スーパー・クリーチャーはバラバラのセルになるので、残りのカードも超次元ゾーンに戻します。クリーチャーそのものがバトルゾーンを離れるわけではないので、リンク解除能力は使用できません。 ",
+      "evidence": "standard2304 all3 chosen cell positions, both seats; unchanged native rule806.1c regression standard1355.",
+      "status": "historical-superseded",
+      "currentRule": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=82",
+      "reason": "Historical card QA says Link Release cannot be used. Current rule806.1c explicitly allows it even when a constituent psychic cell leaves. Literal card configuration tested against the current rule; historical outcome is intentionally not reproduced, not unresolved."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=82",
+      "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "checkedAt": "2026-12-01T12:29:42.812Z",
+      "rule": "806.1c / 806.1e",
+      "reproduced": true,
+      "tests": "tests/standard2304-effects.test.mjs; tests/standard1355-effects.test.mjs",
+      "evidence": "A selected physical psychic cell still uses Link Release; owner selects the outgoing cell and remaining cells flip to creatures, without creature leave watchers."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dmr16s-vv01",
+      "name": "闘将銀河城 ハートバーン",
+      "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "AkasickFinal and real QA40156 Dragheart dependencies",
+      "Complete Dragheart Dragon Evasion family"
+    ],
+    "rulingScope": "All8 original/reprint physical images reviewed; five Dolmarks, one Rin, two Darsis. Full basic information/text/restrictions/print identity. Dolmarks own creature destruction and mana loss then opponent chooses own creature destruction and mana loss, even missing earlier cards. Rin optional any grave spells return to library then one shuffle and exact actual-card reduction floor1; no fabricated mana payment, native Water spell cast physical-card optional bounce incl evolution bases and linked psychic card: QAold37177 plus current806.1c superseding historical QAold37178. Darsis actual destruction+mill+discard in order as cost replacement, excludes committed source, all same-name grave creatures enter simultaneously only on summon, no false repeated summons; actual Pokuchin QA39643. Both seats, physical UID/serial, AES/manual mana/native service.",
+    "resolvedAttempts": "Fixture corrections: actual LiquidPeople evolution base, real Apul/Onikamasu IDs, manualMana true at every step, fresh physical reference after AES, Genmu battlefield abilities versus hand alternative. Initial supplementary historical QA37178 test expected all psychic cells to leave; current official rule806.1c explicitly applies Link Release to individual cell departures. Withdrew the attempted engine physical-cell change in full; retained current native Link Release and verified all3 initially selected cell positions and owner choice of a different outgoing cell without false creature-leave watcher. Existing1355 regression remains unchanged and passes. Promo HTML Fire/Water contradicted exact official image and four other prints; hash-checked narrow image-evidence correction preserves Dark/Fire."
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "olderIncompleteVerificationPreserved": [
+    {
+      "name": "extra-related-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=random choices|production worker",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.058,
+      "log": "tmp/duema-target-10000/extra-related-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "ai-projection-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=random choices",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.009,
+      "log": "tmp/duema-target-10000/ai-projection-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "extra-related-2297",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard190-effects.test.mjs",
+        "tests/standard606-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 75.078,
+      "log": "tmp/duema-target-10000/extra-related-2297.log",
+      "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+    }
+  ],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T12:29:42.812Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm10-039": 1,
+      "dmr15-002": 4,
+      "dmr21-003": 1,
+      "promoy3-001": 1,
+      "dmc55-046": 1,
+      "dmx09-030": 1,
+      "dmd25-011": 1,
+      "dmex06-030": 1
+    }
+  },
+  "incompleteVerification": []
+}

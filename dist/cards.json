@@ -366509,21 +366509,137 @@
       ],
       "supportBatch": "phase-2303",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm10-039",
+      "name": "腐敗勇騎ドルマークス",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ゴースト/ヒューマノイド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のクリーチャー１体と、自分のマナゾーンからカードを１枚選び、自分の墓地に置く。その後、相手はバトルゾーンにある自分自身のクリーチャー１体と、自分自身のマナゾーンからカードを１枚選び、持ち主の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm10-039",
+      "limit": 1,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "n": 1,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "to": "grave"
+        },
+        {
+          "op": "OpponentSelect",
+          "n": 1,
+          "to": "grave"
+        },
+        {
+          "op": "OpponentSelect",
+          "origin": "mana",
+          "n": 1,
+          "to": "grave"
+        }
+      ],
+      "supportBatch": "phase-2304",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr15-002",
+      "name": "龍素記号Mj リンシャンカイホ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 12000,
+      "race": "クリスタル・コマンド・ドラゴン",
+      "text": "このクリーチャーを召喚する時、自分の墓地にある呪文を好きな数、山札に加えてシャッフルしてもよい。こうして山札に加えた呪文１枚につき、このクリーチャーの召喚コストを１少なくする。ただし、コストは１より少なくならない。\nT・ブレイカー\n自分の水の呪文を唱えた時、バトルゾーンにあるカードを１枚選び、持ち主の手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-002",
+      "limit": 4,
+      "breaker": 3,
+      "g2304ShuffleSpells": true,
+      "g204SpellWatch": {
+        "who": "self",
+        "color": "水",
+        "defs": [
+          {
+            "op": "BattleCardMove579",
+            "anyOwner": true,
+            "to": "hand",
+            "toOwnerHand": true,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2304",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr21-003",
+      "name": "暗黒鎧 ダースシスK",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ダーク・ナイトメア/イニシャルズ",
+      "text": "このクリーチャーの召喚コストを支払う時、かわりに自分のクリーチャーを１体破壊し、自分の山札の上から１枚目を墓地に置き、自分の手札を１枚捨ててもよい。\nこのクリーチャーが召喚によってバトルゾーンに出た時、このクリーチャーと同じ名前のクリーチャーをすべて、自分の墓地からバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr21-003",
+      "limit": 1,
+      "g1148DestroySummon": {
+        "count": 1,
+        "cost": 0,
+        "g2304TripleCost": true
+      },
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": "all",
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "g201ExactName": "暗黒鎧 ダースシスK"
+          }
+        }
+      ],
+      "supportBatch": "phase-2304",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2303,
-    "checkedAt": "2026-12-01T12:18:32.808Z",
-    "baseCount": 11059,
+    "phase": 2304,
+    "checkedAt": "2026-12-01T12:29:42.812Z",
+    "baseCount": 11062,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11062,
+    "totalCount": 11065,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36071/",
-      "https://dm.takaratomy.co.jp/rule/qa/39847/",
-      "https://dm.takaratomy.co.jp/rule/qa/39845/",
-      "https://dm.takaratomy.co.jp/rule/qa/39846/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37177/",
+      "https://dm.takaratomy.co.jp/rule/qa/39643/"
     ],
     "next": [
       "手動で11,355種類へ。push・公開・Netlify更新なし。"
@@ -403877,6 +403993,24 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/41166/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2303,
+        "checkedAt": "2026-12-01T12:18:32.808Z",
+        "baseCount": 11059,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11062,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36071/",
+          "https://dm.takaratomy.co.jp/rule/qa/39847/",
+          "https://dm.takaratomy.co.jp/rule/qa/39845/",
+          "https://dm.takaratomy.co.jp/rule/qa/39846/"
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
