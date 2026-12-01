@@ -6,6 +6,15 @@ export function target10000OfficialFaces(row,phase){
  const p=pins[row?.id];if(!p||phase<p.phase)return row?.faces;
  if(row.status==='complete'&&isDeepStrictEqual(row.faces,p.faces))return structuredClone(p.faces);
  const raw=p.rawOfficialDetail,evidence=p.faceImageEvidence;
+ // Preserve the catalogue's original HTML snapshot when the official parser now expands printed icons.
+ const refresh=p.officialTextRefresh;
+ if(refresh&&row.status==='complete'&&p.rawOfficialDetail?.status==='complete'&&isDeepStrictEqual(row.faces,p.rawOfficialDetail.faces)){
+  assert.ok(refresh.reviewedAt&&refresh.reason);assert.match(refresh.sha256,/^[a-f0-9]{64}$/);
+  assert.equal(new URL(refresh.source).hostname,'dm.takaratomy.co.jp');assert.equal(p.faces.length,row.faces.length);
+  for(let i=0;i<p.faces.length;i++)assert.deepEqual({...p.faces[i],abilityText:''},{...row.faces[i],abilityText:''});
+  return structuredClone(p.faces);
+ }
+
  if(row.status!=='partial'||raw?.status!=='partial'||!isDeepStrictEqual(row.faces,raw.faces)||!evidence)
   throw Error('公式能力全文の不一致: '+row.id);
  assert.ok(evidence.reviewedAt&&evidence.reason);assert.match(evidence.sha256,/^[a-f0-9]{64}$/);

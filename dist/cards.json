@@ -362135,18 +362135,94 @@
       "g2256Ushi": true,
       "supportBatch": "phase-2256",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx08-031",
+      "name": "鬼姫ローリエ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ヒューマノイド/ハンター/エイリアン",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分のシールドが１枚もなければ、自分の山札を見る。その中から(ビクトリー)を持つクリーチャーを１体選び、相手に見せてもよい。それがこのクリーチャーから進化できるクリーチャーであれば、このクリーチャーの上に置く。そうでなければ、自分の手札に加える。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx08-031",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Laurel2257"
+        }
+      ],
+      "supportBatch": "phase-2257",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm39-021",
+      "name": "クルトSP",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3500,
+      "race": "ライトブリンガー",
+      "text": "【H・ソウル】 S・トリガー S・トリガー\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを４枚タップして次の t 能力を使ってもよい。 t バトルゾーンに自分の、名前に《ファイブスター》とあるサイキック・クリーチャーがなければ、《時空の幸運ファイブスター》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-021",
+      "limit": 4,
+      "trigger": true,
+      "g558Souls": [
+        "H"
+      ],
+      "g736AttackInstead": true,
+      "g804ManaTapCost": 4,
+      "g439Tap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "max": 0,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g819CreatureNameIncludes": "ファイブスター"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g201ExactName": "時空の幸運ファイブスター"
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2257",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2256,
-    "checkedAt": "2026-12-01T03:12:22.251Z",
-    "baseCount": 10951,
-    "newEffectCards": 1,
+    "phase": 2257,
+    "checkedAt": "2026-12-01T03:25:17.006Z",
+    "baseCount": 10952,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10952,
+    "totalCount": 10954,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41979/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36564/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -398765,6 +398841,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39062/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2256,
+        "checkedAt": "2026-12-01T03:12:22.251Z",
+        "baseCount": 10951,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10952,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41979/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

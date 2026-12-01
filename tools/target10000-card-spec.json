@@ -121793,5 +121793,226 @@
       ],
       "g2256Ushi": true
     }
+  },
+  "dmx08-031": {
+    "phase": 2257,
+    "faces": [
+      {
+        "name": "鬼姫ローリエ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分のシールドが１枚もなければ、自分の山札を見る。その中から(ビクトリー)を持つクリーチャーを１体選び、相手に見せてもよい。それがこのクリーチャーから進化できるクリーチャーであれば、このクリーチャーの上に置く。そうでなければ、自分の手札に加える。その後、山札をシャッフルする。",
+        "race": "ヒューマノイド/ハンター/エイリアン",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Laurel2257"
+        }
+      ]
+    }
+  },
+  "dm23ex1-073": {
+    "phase": 2257,
+    "faces": [
+      {
+        "name": "鬼姫ローリエ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーが出た時、自分のシールドが１つもなければ、自分の山札を見る。その中から {Victory Icon}（ビクトリー）を持つクリーチャーを１体選び、相手に見せてもよい。それがこのクリーチャーから進化できるクリーチャーであれば、このクリーチャーの上に置く。そうでなければ、自分の手札に加える。その後、山札をシャッフルする。",
+        "race": "ヒューマノイド/ハンター/エイリアン",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Laurel2257"
+        }
+      ]
+    }
+  },
+  "dmx11-006": {
+    "phase": 2257,
+    "faces": [
+      {
+        "name": "鬼姫ローリエ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分のシールドが１枚もなければ、自分の山札を見る。その中から (ビクトリー)を持つクリーチャーを１体選び、相手に見せてもよい。それがこのクリーチャーから進化できるクリーチャーであれば、このクリーチャーの上に置く。そうでなければ、自分の手札に加える。その後、山札をシャッフルする。",
+        "race": "ヒューマノイド/ハンター/エイリアン",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Laurel2257"
+        }
+      ]
+    }
+  },
+  "dm39-021": {
+    "phase": 2257,
+    "faces": [
+      {
+        "name": "クルトSP",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "【H・ソウル】 S・トリガー S・トリガー\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを４枚タップして次の t 能力を使ってもよい。 t バトルゾーンに自分の、名前に《ファイブスター》とあるサイキック・クリーチャーがなければ、《時空の幸運ファイブスター》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+        "race": "ライトブリンガー",
+        "powerText": "3500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g558Souls": [
+        "H"
+      ],
+      "g736AttackInstead": true,
+      "g804ManaTapCost": 4,
+      "g439Tap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "max": 0,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g819CreatureNameIncludes": "ファイブスター"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g201ExactName": "時空の幸運ファイブスター"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "rawOfficialDetail": {
+      "id": "dm39-021",
+      "name": "クルトSP",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-021",
+      "faces": [
+        {
+          "name": "クルトSP",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを４枚タップして次の能力を使ってもよい。\nバトルゾーンに自分の、名前に《ファイブスター》とあるサイキック・クリーチャーがなければ、《時空の幸運ファイブスター》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+          "race": "ライトブリンガー",
+          "powerText": "3500",
+          "missingFields": []
+        }
+      ],
+      "status": "complete",
+      "parserVersion": 2,
+      "checkedAt": "2026-10-20"
+    },
+    "officialTextRefresh": {
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-021",
+      "sha256": "4f3038396a7fa8b151b5d49e357d29f786465f4a0efa09b0184cbb12badc3ed5",
+      "reviewedAt": "2026-12-01T03:27:04.564Z",
+      "reason": "Current official parser expands printed H-Soul and tap icons and redundant trigger icon alt text; both original and VC card images reviewed. Ability substance and every non-text face field unchanged; original details.json snapshot retained."
+    }
+  },
+  "dm39-021VC": {
+    "phase": 2257,
+    "faces": [
+      {
+        "name": "クルトSP",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "{H-souls} 【H・ソウル】\nS・トリガー S・トリガー\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを４枚タップして次の {TT} 能力を使ってもよい。\n{TT} バトルゾーンに自分の、名前に《ファイブスター》とあるサイキック・クリーチャーがなければ、《時空の幸運ファイブスター》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+        "race": "ライトブリンガー",
+        "powerText": "3500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g558Souls": [
+        "H"
+      ],
+      "g736AttackInstead": true,
+      "g804ManaTapCost": 4,
+      "g439Tap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "max": 0,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g819CreatureNameIncludes": "ファイブスター"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "g201ExactName": "時空の幸運ファイブスター"
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }

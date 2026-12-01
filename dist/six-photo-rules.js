@@ -7547,6 +7547,13 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_Laurel2257':{
+  if(own.shields.length)break;
+  const ids=look(s,{...t,n:own.deck.length}),rows=own.deck.filter(x=>ids.includes(x.uid)&&matches(s,t.p,x,{creature:true,g1686Victory:true}));
+  if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からビクトリーを持つクリーチャーを1体まで見せる',[...rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},20+cost(card(x)),x.cardId)),skip()]);
+  else start(s,t,[{op:'Shuffle405'}]);
+  break;
+ }
  case'g34_JusticeLook2253':{
   const ids=look(s,{...t,n:5}),rows=own.deck.filter(x=>ids.includes(x.uid)).flatMap(x=>faces(card(x)).flatMap((c,face)=>c.type==='spell'&&cost(c)<=6&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')?[opt(c.name,{uid:x.uid,face,serial:x.zoneSerial||0},20+cost(c),x.cardId)]:[]));
   if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'確認した5枚からコスト6以下の呪文を1枚まで唱える',[...rows,skip()]);
@@ -10417,6 +10424,17 @@ export function createSixPhotoRules(api){
    queueExtraTurn(s,t.p,{source:t.source,g2255EndSweep:true});api.log(s,t.p,'extraTurn','鬼エンド：追加ターンを得て、そのターンの終わりに自分のクリーチャーをすべて破壊する',{cardId:t.source});
   }
   break;
+ case'g34_Laurel2257':{
+  const y=v&&own.deck.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
+  for(const uid of t.ids||[])release(s,t.p,uid);
+  put(s,{...t,op:'g34_Shuffle405'});
+  if(!y||!matches(s,t.p,y,{creature:true,g1686Victory:true}))break;
+  api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(y).name,{cardId:y.cardId});
+  const host=sourceHost474(s,t);
+  if(host?.p===t.p&&api.evolutionBases(s,t.p,card(y)).some(x=>x.uid===host.x.uid))doPut(s,{...t,origin:'deck',target:y.uid,execution:false},host.x.uid);
+  else zoneMove(s,t.p,'deck',y.uid,'hand',t);
+  break;
+ }
  case'g34_JusticeLook2253':{
   const y=v&&own.deck.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=y&&faces(card(y))[v.face];
   const valid=c?.type==='spell'&&cost(c)<=6&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck');
@@ -14025,7 +14043,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
   if(!y.sealed&&!y.faceDown&&matches(s,p,y,{g295Tamaseed:true}))for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2256Ushi&&!(source.uid===y.uid&&(options.selfMuted||api.selfStopped(s,p))))queue(s,p,source,[{op:'UshiSeed2256',seed:{uid:y.uid,incarnation:y.incarnation||0,serial:y.zoneSerial||0}}]);
-  if(creature&&!y.sealed&&!y.faceDown&&c.g2255EndJao&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y)&&!s.g31ExtraTurn&&s.players.some(x=>x.shields.length===0))queue(s,p,y,[{op:'EndJao2255'}]);
+  if(creature&&!y.sealed&&!y.faceDown&&c.g2255EndJao&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y))queue(s,p,y,[{op:'EndJao2255'}]);
   if(creature&&!y.faceDown&&decoNames2041(effective(y,s,true)).includes(exactName('幽幻人形キヨ＆ヨン＆シー')))s.players[p].g2213KiyoTurn=s.turn;
   if(creature&&!y.sealed&&!y.faceDown&&!options.ignoreEntry&&!options.allEntryMuted)for(const owner of[s.active,1-s.active])for(const source of creatures(s,owner))if(!source.sealed&&!source.faceDown&&effective(source,s).g2176Ikazuchi&&!(source.uid===y.uid&&(options.selfMuted||api.selfStopped(s,p))))queue(s,owner,source,[{op:'Ikazuchi2176'}]);
   // Count the first actual Hyper Creature even before an observer enters or is unmuted.
@@ -14841,7 +14859,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   // Leave-triggered abilities originate in battle even after the source has moved.
   const queueBattle=(s,owner,source,defs,id=source.cardId)=>queue(s,owner,source,defs,id,owner);
   const dl=snapshot?.g2253DLAuras?.find(r=>r.p===p&&r.uid===x.uid&&r.incarnation===(x.incarnation||0));
-  if(dl&&s.players[p].mana.length>=3&&manaCondition267(s,p,{color:'水',n:1}))queueBattle(s,p,x,[{op:'DLAuras2253',auras:dl.auras,origin:['deckTop','deckFourth'].includes(to)?'deck':to}]);
+  if(dl)queueBattle(s,p,x,[{op:'DLAuras2253',auras:dl.auras,origin:['deckTop','deckFourth'].includes(to)?'deck':to}]);
   if(to==='grave'&&destroy)for(const ref of snapshot?.g2229PhysicalDeath||[])if(ref.p===p&&key(ref)===key(x))queueBattle(s,p,x,ref.defs,ref.cardId);
   // An ability that sees its own move to the graveyard looks back only for its own card.
   const graveDefs=card(x).g838AnyGrave;
@@ -15100,7 +15118,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(s.active===p&&!x.sealed&&card(x).g767GraveRaid&&api.isCreature(s,x)&&effective(x,s).g767GraveRaid&&
    s.g767GraveEntries?.turn===s.turn&&s.g767GraveEntries.counts[1-p]>=2)
    add(x,[E('Raid767',{race:'アビス',max:5})]);
-  const drawLimit=card(x).g698EndDrawDiscard&&!x.sealed&&effective(x,s).g698EndDrawDiscard;if(drawLimit&&(s.players[1-p].drawsThisTurn||0)>=drawLimit)add(x,[E('EndDrawDiscard698')]);if(p!==s.active&&!x.sealed&&effective(x,s).g565OpponentEnd)add(x,effective(x,s).g565OpponentEnd);if(s.active===p){for(const defs of effective(x,s).g1976OwnEndAbilities||[])add(x,defs);if(effective(x,s).g2251Vaiker&&creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&card(y).gr).length>=3)add(x,[{op:'IfOwn',filter:{g370BattleCount:{min:3,filter:{creature:true,g1428Gr:true}}},defs:[{op:'Offer',title:'手札をすべて捨てて3枚引く？',defs:[{op:'Discard',owner:'self',g756All:true},{op:'Draw',n:3}]}]}]);if(effective(x,s).g174End)add(x,effective(x,s).g174End);for(const part of x.godLinks||[]){const def=card({...part,godLinks:[]});if(def.g174End)add(part,def.g174End,def.id);}if(x.tapped&&api.isCreature(s,x)&&effective(x,s).g405Kourin)add(x,[E('Kourin405',{rule:effective(x,s).g405Kourin})]);for(const {source,grants:g}of effective(x,s).g404Inherited||[]){if(g.g174End)add(x,g.g174End,source);if(g.g166EndUntap)add(x,[E('Untap',{g404Carrier:true})],source);}for(const {source,grants:g}of effective(x,s).g406Inherited||[])if(g.g174End)add(x,g.g174End,source);if(r==='musasabi')add(x,[E('Untap')]);if(r==='fourJustice')add(x,[E('Untap'),E('Draw',{n:1,optional:true})]);if(r==='superRoma')add(x,[select('mana','hand',1)]);if(r==='nameko'&&s.players[p].mana.length>=8)add(x,[select('mana','hand',1,{}, {optional:true})]);}}if(p!==s.active){for(const x of s.players[p].hand.filter(x=>card(x).g34Role==='happou'))add(x,[C('happouSummon')]);for(const x of s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g34Role==='mantraCastle'))add(x,[E('Draw',{n:1,optional:true})]);}}return out;},
+  const drawLimit=card(x).g698EndDrawDiscard&&!x.sealed&&effective(x,s).g698EndDrawDiscard;if(drawLimit&&(s.players[1-p].drawsThisTurn||0)>=drawLimit)add(x,[E('EndDrawDiscard698')]);if(p!==s.active&&!x.sealed&&effective(x,s).g565OpponentEnd)add(x,effective(x,s).g565OpponentEnd);if(s.active===p){for(const defs of effective(x,s).g1976OwnEndAbilities||[])add(x,defs);if(effective(x,s).g2251Vaiker)add(x,[{op:'IfOwn',filter:{g370BattleCount:{min:3,filter:{creature:true,g1428Gr:true}}},defs:[{op:'Offer',title:'手札をすべて捨てて3枚引く？',defs:[{op:'Discard',owner:'self',g756All:true},{op:'Draw',n:3}]}]}]);if(effective(x,s).g174End)add(x,effective(x,s).g174End);for(const part of x.godLinks||[]){const def=card({...part,godLinks:[]});if(def.g174End)add(part,def.g174End,def.id);}if(x.tapped&&api.isCreature(s,x)&&effective(x,s).g405Kourin)add(x,[E('Kourin405',{rule:effective(x,s).g405Kourin})]);for(const {source,grants:g}of effective(x,s).g404Inherited||[]){if(g.g174End)add(x,g.g174End,source);if(g.g166EndUntap)add(x,[E('Untap',{g404Carrier:true})],source);}for(const {source,grants:g}of effective(x,s).g406Inherited||[])if(g.g174End)add(x,g.g174End,source);if(r==='musasabi')add(x,[E('Untap')]);if(r==='fourJustice')add(x,[E('Untap'),E('Draw',{n:1,optional:true})]);if(r==='superRoma')add(x,[select('mana','hand',1)]);if(r==='nameko'&&s.players[p].mana.length>=8)add(x,[select('mana','hand',1,{}, {optional:true})]);}}if(p!==s.active){for(const x of s.players[p].hand.filter(x=>card(x).g34Role==='happou'))add(x,[C('happouSummon')]);for(const x of s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g34Role==='mantraCastle'))add(x,[E('Draw',{n:1,optional:true})]);}}return out;},
  // These effects wait through all end-of-attack work, including Kirifuda Dash (QA49406).
  advanceAfterAttack1197(s){
   if(!s.g1197AfterAttack?.length||s.attackLifecycle||s.attack||s.decision||s.pendingEffects?.length||
