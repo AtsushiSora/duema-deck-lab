@@ -372318,21 +372318,133 @@
       "g2348UseOnce": true,
       "supportBatch": "phase-2348",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm31-s05",
+      "name": "暗黒皇グレイテスト・シーザー",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 13000,
+      "race": "アーマード・ドラゴン/ドラゴン・ゾンビ/ナイト",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化V-自分のナイト・クリーチャーまたはドラゴンのいずれか２体を重ねた上に置く。\nこのクリーチャーが攻撃する時、自分の墓地にある闇または火の呪文を、コストの合計が７以下になるように好きな枚数選び、コストを支払わずに唱えてもよい。その後、その呪文を好きな順序で自分の山札の一番下に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm31-s05",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "any": [
+              {
+                "race": "ナイト"
+              },
+              {
+                "race": "ドラゴン"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "race": "ナイト"
+              },
+              {
+                "race": "ドラゴン"
+              }
+            ]
+          }
+        ]
+      },
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "SuspensePick2307",
+          "g2349Own": true
+        }
+      ],
+      "supportBatch": "phase-2349",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex01-032",
+      "name": "暗黒邪眼皇ロマノフ・シーザー",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 13000,
+      "race": "アーマード・ドラゴン/ドラゴン・ゾンビ/ナイト",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化V：自分の闇または火のクリーチャー２体の上に置く。\nT・ブレイカー\nメテオバーン：このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうしたら、自分の墓地にある闇または火の呪文をコストの合計が７以下になるように好きな枚数選び、コストを支払わずに唱える。その後、その呪文を好きな順序で自分の山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex01-032",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "any": [
+              {
+                "civilization": "闇"
+              },
+              {
+                "civilization": "火"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "civilization": "闇"
+              },
+              {
+                "civilization": "火"
+              }
+            ]
+          }
+        ]
+      },
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": 1,
+          "to": "grave",
+          "defs": [
+            {
+              "op": "SuspensePick2307",
+              "g2349Own": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2349",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2348,
-    "checkedAt": "2026-12-01T19:50:36.524Z",
-    "baseCount": 11184,
-    "newEffectCards": 4,
+    "phase": 2349,
+    "checkedAt": "2026-12-01T20:05:22.566Z",
+    "baseCount": 11188,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11188,
+    "totalCount": 11190,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36724/",
-      "https://dm.takaratomy.co.jp/rule/qa/40609/",
-      "https://dm.takaratomy.co.jp/rule/qa/47492/",
-      "https://dm.takaratomy.co.jp/rule/qa/34253/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37207/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -410402,6 +410514,24 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2348,
+        "checkedAt": "2026-12-01T19:50:36.524Z",
+        "baseCount": 11184,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11188,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36724/",
+          "https://dm.takaratomy.co.jp/rule/qa/40609/",
+          "https://dm.takaratomy.co.jp/rule/qa/47492/",
+          "https://dm.takaratomy.co.jp/rule/qa/34253/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

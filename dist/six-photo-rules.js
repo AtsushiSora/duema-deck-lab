@@ -3680,12 +3680,12 @@ export function createSixPhotoRules(api){
   start(s,{...t,p:1-t.p,controller:t.controller??t.p},[{op:'Select',zones:['battle','hand'],n:4,to:'shields',toOwnerShields:true,g187OwnPick:true,g1654CreatureOrMana:true,title:'シールド化する自分のクリーチャーか手札を合計4つ選ぶ'}]);
   break;
  case'g34_SuspensePick2307':{
-  const picks=t.picks||[],rows=api.canMoveZone(s,1-t.p,'grave')?opp.grave.flatMap(x=>x.faceDown||picks.some(r=>r.uid===x.uid)?[]:faces(card(x)).flatMap((c,face)=>c.type==='spell'?[opt(c.name,{uid:x.uid,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[])):[];
-  if(t.g2307Confirmed||picks.length>=3||!rows.length){
+  const owner=t.g2349Own?t.p:1-t.p,grave=s.players[owner].grave,picks=t.picks||[],spent=picks.reduce((n,r)=>n+(r.cost||0),0),rows=api.canMoveZone(s,owner,'grave')?grave.flatMap(x=>x.faceDown||picks.some(r=>r.uid===x.uid)?[]:faces(card(x)).flatMap((c,face)=>c.type==='spell'&&(!t.g2349Own||colors(c).some(v=>['闇','火'].includes(v))&&spent+cost(c)<=7)?[opt(c.name,{uid:x.uid,face,serial:x.zoneSerial||0,...(t.g2349Own?{cost:cost(c)}:{})},15+cost(c),x.cardId)]:[])):[];
+  if(t.g2307Confirmed||picks.length>=(t.g2349Own?Infinity:3)||!rows.length){
    const refs=[];
-   for(const ref of picks){const x=opp.grave.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);if(!x||!api.canMoveZone(s,1-t.p,'grave'))continue;remove(opp.grave,x.uid);x.cardOwner??=1-t.p;x.g5Origin='grave';x.g1337GraveHeld=true;(own.g34Holding??=[]).push(x);refs.push(ref);}
+   for(const ref of picks){const x=grave.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);if(!x||!api.canMoveZone(s,owner,'grave'))continue;remove(grave,x.uid);x.cardOwner??=owner;x.g5Origin='grave';x.g1337GraveHeld=true;(own.g34Holding??=[]).push(x);refs.push(ref);}
    put(s,{...t,op:'g34_SuspenseNext2307',refs,pending:refs});
-  }else choice(s,{...t,picks},'相手の墓地の呪文を3枚まで選ぶ',[...rows,opt('この内容で唱える',null,0)]);
+  }else choice(s,{...t,picks},t.g2349Own?'闇か火の呪文を合計コスト7以下で選ぶ（選択済み'+spent+'）':'相手の墓地の呪文を3枚まで選ぶ',[...rows,opt('この内容で唱える',null,0)]);
   break;
  }
  case'g34_SuspenseNext2307':{
@@ -3694,9 +3694,10 @@ export function createSixPhotoRules(api){
   choice(s,{...t,pending},'次に唱える呪文を選ぶ',pending.map(r=>{const x=own.g34Holding.find(x=>x.uid===r.uid);return opt(faces(card(x))[r.face].name,r,20,x.cardId);}));break;
  }
  case'g34_SuspenseBottom2307':{
-  const refs=api.canMoveZone(s,1-t.p,'grave')?(t.refs||[]).filter(r=>opp.grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)):[],ordered=(t.ordered||[]).filter(uid=>refs.some(r=>r.uid===uid)),left=refs.filter(r=>!ordered.includes(r.uid));
-  if(left.length>1){choice(s,{...t,refs,ordered},'山札の下に置く呪文の順序を選ぶ（上から）',left.map(r=>{const x=opp.grave.find(x=>x.uid===r.uid);return opt(card(x).name,r.uid,0,x.cardId);}),1-t.p);break;}
-  const ids=[...ordered,...left.map(r=>r.uid)],xs=ids.map(uid=>remove(opp.grave,uid)).filter(Boolean);for(const x of xs)clear(x,'deck');if(xs.length)api.addZone(s,1-t.p,'deck',...xs);break;
+  const owner=t.g2349Own?t.p:1-t.p,grave=s.players[owner].grave;
+  const refs=api.canMoveZone(s,owner,'grave')?(t.refs||[]).filter(r=>grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)):[],ordered=(t.ordered||[]).filter(uid=>refs.some(r=>r.uid===uid)),left=refs.filter(r=>!ordered.includes(r.uid));
+  if(left.length>1){choice(s,{...t,refs,ordered},'山札の下に置く呪文の順序を選ぶ（上から）',left.map(r=>{const x=grave.find(x=>x.uid===r.uid);return opt(card(x).name,r.uid,0,x.cardId);}),owner);break;}
+  const ids=[...ordered,...left.map(r=>r.uid)],xs=ids.map(uid=>remove(grave,uid)).filter(Boolean);for(const x of xs)clear(x,'deck');if(xs.length)api.addZone(s,owner,'deck',...xs);break;
  }
  case'g34_WeddingHands1603':{
   const n=t.n??creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&colors(effective(x,s)).length===0).length;
@@ -11362,8 +11363,8 @@ export function createSixPhotoRules(api){
   if(!t.pending.some(r=>r.uid===v?.uid&&r.face===v.face&&r.serial===v.serial))break;
   const x=own.g34Holding?.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);if(!x)break;
   put(s,{...t,pending:t.pending.filter(r=>r.uid!==v.uid)});
-  const c=faces(card(x))[v.face];
-  if(!api.canMoveZone(s,1-t.p,'grave')||!api.canExecuteUnpaid(s,t.p,c)||!api.canCast(s,t.p,c,'grave',1-t.p)){remove(own.g34Holding,x.uid);delete x.g5Origin;delete x.g1337GraveHeld;s.players[1-t.p].grave.push(x);break;}
+  const c=faces(card(x))[v.face],owner=t.g2349Own?t.p:1-t.p;
+  if(!api.canMoveZone(s,owner,'grave')||!api.canExecuteUnpaid(s,t.p,c)||!api.canCast(s,t.p,c,'grave',owner)){remove(own.g34Holding,x.uid);delete x.g5Origin;delete x.g1337GraveHeld;s.players[owner].grave.push(x);break;}
   x.finishTo='grave';cast(s,t.p,x.uid,true,null,v.face,null,'g34Holding',card(t.source).name);break;
  }
  case'g34_SuspenseBottom2307':if((t.refs||[]).some(r=>r.uid===v))put(s,{...t,ordered:[...(t.ordered||[]),v]});break;
