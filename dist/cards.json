@@ -371633,18 +371633,123 @@
       ],
       "supportBatch": "phase-2343",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr09-s06",
+      "name": "復活のメシア マジョラム",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "オラクル",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の他のクリーチャーを１体以上破壊してもよい。そうした場合、自分の山札を見る。こうして破壊されたクリーチャー１体につき、コスト７以下の無色ゴッドを１体、自分の山札からバトルゾーンに出してもよい。このようにして山札を見ていた場合、シャッフルする。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-s06",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Marjoram2344"
+        }
+      ],
+      "supportBatch": "phase-2344",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr19-005",
+      "name": "デュエにゃん皇帝",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ファンキー・ナイトメア/侵略者",
+      "text": "進化-自分のクリーチャー１体の上に置く。\n侵略―ファンキー・ナイトメア\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、コスト６以下の進化ではないファンキー・ナイトメアを１体、自分の墓地からこのクリーチャーの下に置く。\nこのクリーチャーが破壊された時、このクリーチャーの下にあったファンキー・ナイトメアをすべて、自分の墓地からバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr19-005",
+      "limit": 4,
+      "evolution": {
+        "creature": true
+      },
+      "invasion": {
+        "anyColor": true,
+        "categories": [
+          "ファンキー・ナイトメア"
+        ],
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "DuenyanUnder2344"
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "GraveArmy",
+          "n": "all",
+          "g960FormerBases": true,
+          "g1675All": true,
+          "filter": {
+            "creature": true,
+            "race": "ファンキー・ナイトメア"
+          }
+        }
+      ],
+      "supportBatch": "phase-2344",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx12b-023",
+      "name": "変幻の精霊ナイツ・オブ・コバルト",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 7000,
+      "race": "エンジェル・コマンド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nブロッカー\nこのクリーチャーが攻撃した時または攻撃された時、相手は自身の山札の上から１枚目を墓地に置く。それがクリーチャーであれば、そのターン中、このクリーチャーのパワーは+7000され、「T・ブレイカー」を得る。それが呪文であれば、自分がコストを支払わずに唱え、持ち主の墓地に置いてもよい。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx12b-023",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "CobaltMill2344"
+        }
+      ],
+      "g447Attacked": [
+        {
+          "op": "CobaltMill2344"
+        }
+      ],
+      "supportBatch": "phase-2344",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2343,
-    "checkedAt": "2026-12-01T18:53:16.170Z",
-    "baseCount": 11170,
-    "newEffectCards": 2,
+    "phase": 2344,
+    "checkedAt": "2026-12-01T19:00:50.710Z",
+    "baseCount": 11172,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11172,
+    "totalCount": 11175,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36056/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36819/",
+      "https://dm.takaratomy.co.jp/rule/qa/41996/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -409632,6 +409737,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/40878/",
           "https://dm.takaratomy.co.jp/rule/qa/42631/",
           "https://dm.takaratomy.co.jp/rule/qa/44602/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2343,
+        "checkedAt": "2026-12-01T18:53:16.170Z",
+        "baseCount": 11170,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11172,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36056/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

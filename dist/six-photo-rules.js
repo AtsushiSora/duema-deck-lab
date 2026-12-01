@@ -2107,6 +2107,16 @@ export function createSixPhotoRules(api){
   });
  }
  function finishSelect(s,{g585Peek,...t}){
+  if(t.g2344Marjoram){
+   const rows=(t.rows||[]).filter(r=>s.players[r.p].battle.some(x=>x.uid===r.uid)),groups=rows.map(r=>{
+    const x=s.players[r.p].battle.find(x=>x.uid===r.uid);
+    return [x,...(x.godLinks||[])].map(y=>({uid:y.uid,serial:(y.zoneSerial||0)+1}));
+   });
+   if(!groups.length)return;
+   const before=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].length:0;
+   put(s,{...t,op:'g34_MarjoramAfter2344',groups,before});
+   move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.p})));return;
+  }
   if(t.g2265Judgement){if(t.rows?.length)put(s,{...t,op:'g34_JudgeAssign2265',refs:t.rows.map(r=>({...r,incarnation:s.players[r.p].battle.find(x=>x.uid===r.uid)?.incarnation||0})),assigned:[]});return;}
 
   if(t.g2208Sard){const b=(t.rows||[]).filter(r=>r.origin==='battle'&&s.players[r.p].battle.some(x=>x.uid===r.uid));if(b.length)move(s,b.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.p})),{kind:'g2208Sard',player:t.p,source:t.source,uid:t.uid,incarnation:t.incarnation||0});return;}
@@ -7991,6 +8001,24 @@ export function createSixPhotoRules(api){
   if(y)zoneMove(s,t.p,'deck',y.uid,'mana',t);
   api.deckCheck(s,t.p);break;
  }
+ case'g34_Marjoram2344':start(s,t,[{op:'Select',origin:'battle',to:'grave',n:'all',optional:true,filter:{creature:true},g179Other:true,g2344Marjoram:true}]);break;
+ case'g34_MarjoramAfter2344':{
+  const history=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].slice(t.before):[],n=t.groups.filter(refs=>refs.some(r=>history.some(h=>h.uid===r.uid&&h.serial===r.serial))).length;
+  if(n)start(s,t,[{op:'Select',origin:'deck',n,deploy:true,optional:true,g405Search:true,filter:{creature:true,race:'ゴッド',noColor:true,max:7},after:[{op:'Shuffle405'}]}]);break;
+ }
+ case'g34_DuenyanUnder2344':{
+  const host=sourceHost474(s,t);if(!host||host.x.sealed||!api.isCreature(s,host.x)||!api.canMoveZone(s,t.p,'grave'))break;
+  const rows=own.grave.filter(x=>!x.faceDown&&matches(s,t.p,x,{creature:true,nonEvolution:true,race:'ファンキー・ナイトメア',max:6}));
+  if(rows.length)choice(s,t,'このクリーチャーの下に置くコスト6以下の進化ではないファンキー・ナイトメアを選ぶ',rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},10,x.cardId)));break;
+ }
+ case'g34_CobaltMill2344':{
+  const owner=1-t.p,moved=api.mill(s,owner,1,{together:true})||[],y=moved[0];
+  if(!y||s.winner!==null)break;
+  const defs=[];
+  if(faces(card(y)).some(c=>c.type==='creature'))defs.push({op:'SelfBoost313',power:7000,breaker:3,g536Source:true});
+  if(opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))defs.push({op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:card(t.source).name});
+  start(s,t,defs);break;
+ }
  case'g34_RabbitMill2323':{
   const owner=1-t.p,moved=api.mill(s,owner,1,{together:true})||[],y=moved[0];
   if(s.winner===null&&y&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))
@@ -11481,6 +11509,11 @@ export function createSixPhotoRules(api){
   (host.x.under??=[]).push(top);
   api.deckCheck(s,t.p);
   break;
+ }
+ case'g34_DuenyanUnder2344':{
+  const host=sourceHost474(s,t),x=v&&own.grave.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
+  if(!host||host.x.sealed||!api.isCreature(s,host.x)||!x||!api.canMoveZone(s,t.p,'grave')||!matches(s,t.p,x,{creature:true,nonEvolution:true,race:'ファンキー・ナイトメア',max:6}))break;
+  remove(own.grave,x.uid);clear(x,'under');(host.x.under??=[]).push(x);break;
  }
  case'g34_StackHand936':
  case'g34_StackShieldGrave651':if(v){
