@@ -121674,5 +121674,40 @@
         }
       ]
     }
+  },
+  "dmrp16-km2": {
+    "phase": 2255,
+    "faces": [
+      {
+        "name": "鬼ヶ王魔 エンド・ジャオウガ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 12,
+        "costText": "12",
+        "abilityText": "スピードアタッカー\nT・ブレイカー\n鬼タイム： 自分と相手のシールドの数が合計６つ以下なら、このクリーチャーの召喚コストを６少なくする。\n鬼エンド：このクリーチャーがバトルゾーンに出た時、シールドが１つもないプレイヤーがいて、追加ターン中でなければ、このターンの後もう一度自分のターンを行ってもよい。そうしたら、そのターンの終わりに自分のクリーチャーをすべて破壊する。",
+        "race": "デモニオ/鬼札王国",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 3,
+      "g261Discount": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "sumBoth": true,
+            "max": 6
+          }
+        },
+        "amount": 6
+      },
+      "g2255EndJao": true
+    }
   }
 }

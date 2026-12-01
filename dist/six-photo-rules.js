@@ -3721,6 +3721,9 @@ export function createSixPhotoRules(api){
    move(s,[{player,uid:attacker.uid,to:'mana',controller:player}]);
   break;
  }
+ case'g34_EndJao2255':
+  if(!s.g31ExtraTurn&&s.players.some(x=>x.shields.length===0)&&api.canAddTurn(s,t.p))choice(s,t,'鬼エンドで追加ターンを得る？',[opt('追加ターンを得る',true,20),skip()]);
+  break;
  case'g34_BolbalTurn2254':
   if(api.canAddTurn(s,t.p)){queueExtraTurn(s,t.p,{source:t.source,g2254EndLoss:true});api.log(s,t.p,'extraTurn','このターンの後に自分のターンを追加し、その追加ターンの終わりに敗北する',{cardId:t.source});}
   break;
@@ -10387,6 +10390,11 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_EndJao2255':
+  if(v&&!s.g31ExtraTurn&&s.players.some(x=>x.shields.length===0)&&api.canAddTurn(s,t.p)){
+   queueExtraTurn(s,t.p,{source:t.source,g2255EndSweep:true});api.log(s,t.p,'extraTurn','鬼エンド：追加ターンを得て、そのターンの終わりに自分のクリーチャーをすべて破壊する',{cardId:t.source});
+  }
+  break;
  case'g34_JusticeLook2253':{
   const y=v&&own.deck.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=y&&faces(card(y))[v.face];
   const valid=c?.type==='spell'&&cost(c)<=6&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck');
@@ -13994,6 +14002,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
+  if(creature&&!y.sealed&&!y.faceDown&&c.g2255EndJao&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y)&&!s.g31ExtraTurn&&s.players.some(x=>x.shields.length===0))queue(s,p,y,[{op:'EndJao2255'}]);
   if(creature&&!y.faceDown&&decoNames2041(effective(y,s,true)).includes(exactName('幽幻人形キヨ＆ヨン＆シー')))s.players[p].g2213KiyoTurn=s.turn;
   if(creature&&!y.sealed&&!y.faceDown&&!options.ignoreEntry&&!options.allEntryMuted)for(const owner of[s.active,1-s.active])for(const source of creatures(s,owner))if(!source.sealed&&!source.faceDown&&effective(source,s).g2176Ikazuchi&&!(source.uid===y.uid&&(options.selfMuted||api.selfStopped(s,p))))queue(s,owner,source,[{op:'Ikazuchi2176'}]);
   // Count the first actual Hyper Creature even before an observer enters or is unmuted.

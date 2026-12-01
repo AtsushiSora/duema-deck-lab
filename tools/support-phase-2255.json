@@ -1,0 +1,262 @@
+{
+  "phase": 2255,
+  "baseline": "b6e0a1509ebf2b6bc7e4b0c8d8252633aeccd9e9",
+  "checkedAt": "2026-12-01T03:06:24.898Z",
+  "baseCount": 10950,
+  "target": 11355,
+  "description": "End-Jaouga conditional own extra turn and destruction tied to its actual granted turn",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/39062/",
+    "https://dm.takaratomy.co.jp/rule/qa/39061/",
+    "https://dm.takaratomy.co.jp/rule/qa/39063/",
+    "https://dm.takaratomy.co.jp/rule/qa/39059/",
+    "https://dm.takaratomy.co.jp/rule/qa/39060/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp16-km2",
+      "name": "鬼ヶ王魔 エンド・ジャオウガ",
+      "canonicalId": "dmrp16-km2",
+      "printId": "dmrp16-km2",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-km2",
+      "faces": [
+        {
+          "name": "鬼ヶ王魔 エンド・ジャオウガ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "スピードアタッカー\nT・ブレイカー\n鬼タイム： 自分と相手のシールドの数が合計６つ以下なら、このクリーチャーの召喚コストを６少なくする。\n鬼エンド：このクリーチャーがバトルゾーンに出た時、シールドが１つもないプレイヤーがいて、追加ターン中でなければ、このターンの後もう一度自分のターンを行ってもよい。そうしたら、そのターンの終わりに自分のクリーチャーをすべて破壊する。",
+          "race": "デモニオ/鬼札王国",
+          "powerText": "17000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 3,
+        "g261Discount": {
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "sumBoth": true,
+              "max": 6
+            }
+          },
+          "amount": 6
+        },
+        "g2255EndJao": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp16-km2.jpg",
+      "imageSha256": "f3bd7207de474f648d352933f1fcdcb4744f9bf3f6cf48c59cc4f6dd3d8d48aa",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp16-km2-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c90906c068cb6c034cc49de74de27eb12af874408cb764f8186cdd4ab3e30dcf",
+        "allSearchIds": [
+          "dmrp16-km2"
+        ],
+        "allExactPrints": [
+          "dmrp16-km2"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T03:06:24.898Z",
+        "sha256": "07d710613f75626424514070791166c51deec27aedbf7e1956fcffec26832d03",
+        "facesMatched": true,
+        "imageSha256": "f3bd7207de474f648d352933f1fcdcb4744f9bf3f6cf48c59cc4f6dd3d8d48aa"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39062/",
+      "sha256": "ea724a278b49caf508a034b39393d5df7ea8a3276fcb2808b09d57df4c802e05",
+      "checkedAt": "2026-12-01T03:06:24.898Z",
+      "reproduced": true,
+      "tests": "tests/standard2255-effects.test.mjs",
+      "ruling": "よくある質問 Q相手のターン中に自分が《鬼ヶ王魔 エンド・ジャオウガ》をバトルゾーンに出し、「鬼エンド」能力で追加ターンを得ました。次に行われるターンは自分の追加ターンですか？自分の通常のターンですか？ A自分の追加ターンから行います。追加ターンの終了時、自分の通常のターンを行います。 （総合ルール 500.5） ",
+      "evidence": "tests/standard2255-effects.test.mjs: Literal39062 exact actual End-Jaouga scenario, both players and encrypted continuation."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39061/",
+      "sha256": "0fdafd5235cd006a97f6a7d78e0a9b80c952780d6957a23182670bd31870f705",
+      "checkedAt": "2026-12-01T03:08:00.128Z",
+      "reproduced": true,
+      "tests": "tests/standard2255-effects.test.mjs",
+      "ruling": "よくある質問 Q《鬼ヶ王魔 エンド・ジャオウガ》の「鬼エンド」能力で、自分のクリーチャーを破壊するのはいつですか？ A追加ターンの終わりに、自分のクリーチャーを破壊します。 ",
+      "evidence": "tests/standard2255-effects.test.mjs: Literal39061 exact actual End-Jaouga scenario, both players and encrypted continuation."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39063/",
+      "sha256": "fdc716aab9bd1b60fd4dd3984ecf247be6f84b6d538cb736d36cd502ddaf7851",
+      "checkedAt": "2026-12-01T03:08:01.412Z",
+      "reproduced": true,
+      "tests": "tests/standard2255-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の追加ターン中に自分の《鬼ヶ王魔 エンド・ジャオウガ》がバトルゾーンに出ました。いまは相手の追加ターン中ですが、自分は「鬼エンド」能力で追加ターンを得られますか？ Aいいえ、追加ターン中に《鬼ヶ王魔 エンド・ジャオウガ》の「鬼エンド」能力は解決できません。 ",
+      "evidence": "tests/standard2255-effects.test.mjs: Literal39063 exact actual End-Jaouga scenario, both players and encrypted continuation."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39059/",
+      "sha256": "cf2872319c950f476a186711fd868676dca3e394d43e3cff628cda8b92899ab1",
+      "checkedAt": "2026-12-01T03:08:01.982Z",
+      "reproduced": true,
+      "tests": "tests/standard2255-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のシールドが1つもない状況で、同じターン中に《鬼ヶ王魔 エンド・ジャオウガ》を2体バトルゾーンに出しました。このターンが追加ターンでない場合、自分は追加ターンを２つ得られますか？ Aはい、追加ターンを２つ得られます ",
+      "evidence": "tests/standard2255-effects.test.mjs: Literal39059 exact actual End-Jaouga scenario, both players and encrypted continuation."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39060/",
+      "sha256": "31d9fb130b5ea220fd2b9f60f947e5108b38f4ac6297a76dea991ab53ab31b34",
+      "checkedAt": "2026-12-01T03:08:02.538Z",
+      "reproduced": true,
+      "tests": "tests/standard2255-effects.test.mjs",
+      "ruling": "よくある質問 Q《鬼ヶ王魔 エンド・ジャオウガ》の「鬼エンド」能力で得た追加ターン中に《終末の時計 ザ・クロック》がバトルゾーンに出ました。そのターンの終わりに、自分のクリーチャーをすべて破壊しますか？ Aいいえ、ターンの残りをとばすので、自分のクリーチャーは破壊しません。「ターンの終わりに」の能力はトリガーせず、次の相手のターンを始めます。 ",
+      "evidence": "tests/standard2255-effects.test.mjs: Literal39060 exact actual End-Jaouga scenario, both players and encrypted continuation."
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "Top-deck mana provenance for Screamer",
+      "Wood2 mandatory mana replacement",
+      "Full left/right God Guld entries"
+    ],
+    "rulingScope": "Full speed attacker/T-breaker, OniTime six reduction with civilization/floor and no-reduction prohibition. Oni End triggers and resolves only with an empty shield owner and outside any additional turn, optional earned turn bound to the elected controller, destroy all own creatures at end of that exact granted turn. Normal continuation, skipped token, source departure, multiple copies and premature Clock end tested. Official QA39062 literal actual End-Jaouga scenario reproduced.",
+    "excludedRelatedRulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/39101/",
+        "reason": "Related-list sidebar item concerns unrelated Shonichirakubi/VividDraw, not this card; excluded from End-Jaouga ruling scope."
+      }
+    ],
+    "resolvedAttempts": "Initial foreign-owner fixture deployed a selected grave card under the effect controller rather than the intended original player. Replaced with the native owner-controlled Put task while the opponent remains active. All exact official scenarios and native paid manual service now pass.",
+    "resolvedEarlierVerification": [
+      {
+        "phase": 2254,
+        "source": "https://dm.takaratomy.co.jp/rule/qa/39062/",
+        "status": "literal actual End-Jaouga verified",
+        "tests": "tests/standard2255-effects.test.mjs"
+      }
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T03:06:24.898Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp16-km2": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    },
+    {
+      "phase": 2254,
+      "id": "dmrp21-005",
+      "name": "センメツ邪鬼 ＜ソルフェニ.鬼＞",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41979/",
+      "reason": "公式QA41979のウシミツ童子＜マルバス.鬼＞によるタマシード起点の再進化は、未対応ウシミツ童子の実装が必要。通常のタマシード/火/レクスターズ進化と、出た時・攻撃時・カードが離れた時の全文は検証済み。厳密な関連組合せ再現は未完。",
+      "tests": "tests/standard2254-effects.test.mjs"
+    }
+  ],
+  "incompleteVerification": []
+}
