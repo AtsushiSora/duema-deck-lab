@@ -1,3 +1,4 @@
+import {createPsychic2372} from './psychic2372-rules.js';
 import {createGNeo2371} from './gneo2371-rules.js';
 import {createGokudragon2369} from './gokudragon2369-rules.js';
 import {createPairedEffects2368} from './paired2368-rules.js';
@@ -28,6 +29,7 @@ export function createSixPhotoRules(api){
  const judgeEntry2301=createJudgeEntryReplacements2301(api);
  const graveShuffle2304=createGraveShuffleCosts2304(api);
  const zoneCosts2305=createZoneAlternativeCosts2305(api);
+ const psychic2372=createPsychic2372(api,{start:(...a)=>start(...a),host:sourceHost474});
  const gneo2371=createGNeo2371(api,{start:(...a)=>start(...a),matches:(...a)=>matches(...a),zoneMove:(...a)=>zoneMove(...a)});
  const gokudragon2369=createGokudragon2369(api,{start:(...a)=>start(...a),host:sourceHost474});
  const paired2368=createPairedEffects2368(api,{start:(...a)=>start(...a),unit:(...a)=>fightUnit240(...a)});
@@ -3059,7 +3061,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ function run(s,t){if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
    if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length) )return [];
@@ -10791,7 +10793,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_PegasaBorrow2303':{
   const y=creatures(s,t.p).find(y=>!y.sealed&&!y.faceDown&&y.uid===v);if(!y)break;
   const c=api.zoneCard(s,t.p,y,'battle');
@@ -14856,6 +14858,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     queue(s,1-p,x,[{op:'SelfDestroy'}]);
  },
  execution1088(s,p,executed){
+  if(executed&&executed.type!=='creature'&&cost(executed)>=5)for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2372MilAwaken)queue(s,p,x,[{op:'Awaken1095',g1102DirectAwaken:true}]);
   if(executed&&executed.type!=='creature')for(const owner of[s.active,1-s.active])for(const x of creatures(s,owner))
    if(!x.sealed&&!x.faceDown&&effective(x,s).g2006NonCreatureUse)queue(s,owner,x,[{op:'Untap',g191First:true},{op:'Draw',n:1,optional:true}]);
   if(ownCondition(s,p,{g603AttackThisTurn:true}))for(const x of creatures(s,p)){
