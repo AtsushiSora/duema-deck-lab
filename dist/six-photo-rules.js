@@ -4680,9 +4680,13 @@ export function createSixPhotoRules(api){
    ...(t.discarded?{power:t.power,g242PowerMinus:true}:{})}]);
   break;
  case'g34_IfHand246':if(own.hand.length<=t.max)start(s,t,t.defs);else if(t.elseDefs)start(s,t,t.elseDefs);break;
+ case'g34_Handshake2237':
+  api.log(s,t.p,'handshake','相手プレイヤーに握手を求めた',{cardId:t.source});
+  put(s,...[s.active,1-s.active].map(p=>task('g34_Offer',p,t.source,{controller:t.controller??t.p,title:'カードを3枚引く？',defs:[{op:'Draw',n:3}]})));
+  break;
  case'g34_NextCreatureGrant1218':
   (s.extLimits??=[]).push({kind:'g1218NextCreatureGrant',player:t.p,source:t.source,
-   turn:s.turn,who:s.active,expires:'end',grant:t.grant,...(t.g2099SummonOnly?{g2099SummonOnly:true}:{})});
+   turn:s.turn,who:s.active,expires:'end',grant:t.grant,...(t.power?{power:t.power}:{}),...(t.g2099SummonOnly?{g2099SummonOnly:true}:{})});
   break;
  case'g34_OniClock1303':(s.g1303OniClock??=[null,null])[t.p]=s.turn;break;
  case'g34_NightScream1865':
@@ -13783,6 +13787,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    s.extLimits=s.extLimits.filter(l=>{
     if(l.kind!=='g1218NextCreatureGrant'||l.player!==p||l.turn!==s.turn||l.g2099SummonOnly&&!options.execution)return true;
     applyGrant(s,{p,source:l.source,spell:true,grant:l.grant},y);
+    if(l.power)(y.powerModifiers??=[]).push({amount:l.power,expires:'end',who:s.active,spellSource:l.source,spellCost:cost(faces(card(l.source)).at(-1))});
     return false;
    });
   }

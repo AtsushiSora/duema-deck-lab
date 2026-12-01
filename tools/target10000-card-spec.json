@@ -119361,5 +119361,113 @@
       "noAttack": true,
       "g2236SkullStay": true
     }
+  },
+  "dmex14-060": {
+    "phase": 2237,
+    "faces": [
+      {
+        "name": "【ガチ】アイスバトルチャレンジ【対決】",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 1,
+        "costText": "1",
+        "abilityText": "このターン、次に自分が召喚するクリーチャーのコストを１少なくしてもよい。ただし、コストは０以下にはならない。そのターン、そのクリーチャーに「マッハファイター」を与える。（「マッハファイター」を持つクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nレインボーナス：バトルゾーンに自分の多色クリーチャーがあれば、このターン、次に召喚する自分のクリーチャーのパワーを+3000する。",
+        "race": "チームウェイブ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "NextReduction456",
+          "type": "creature",
+          "amount": 1,
+          "optional": true
+        },
+        {
+          "op": "NextCreatureGrant1218",
+          "grant": {
+            "machFighter": true
+          },
+          "g2099SummonOnly": true
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "creature": true,
+            "multicolor": true
+          },
+          "defs": [
+            {
+              "op": "NextCreatureGrant1218",
+              "grant": {},
+              "power": 3000,
+              "g2099SummonOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmx26-004": {
+    "phase": 2237,
+    "faces": [
+      {
+        "name": "新時代の幕明け",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー\n相手プレイヤーに握手を求める。\n各プレイヤーは３枚ずつカードを引いてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Handshake2237"
+        }
+      ],
+      "trigger": true
+    }
+  },
+  "dmex08-289": {
+    "phase": 2237,
+    "faces": [
+      {
+        "name": "新時代の幕明け",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー\n相手プレイヤーに握手を求める。\n各プレイヤーは３枚ずつカードを引いてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Handshake2237"
+        }
+      ],
+      "trigger": true
+    }
   }
 }

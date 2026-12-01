@@ -360855,18 +360855,92 @@
       "g2236SkullStay": true,
       "supportBatch": "phase-2236",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex14-060",
+      "name": "【ガチ】アイスバトルチャレンジ【対決】",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 1,
+      "power": 0,
+      "race": "チームウェイブ",
+      "text": "このターン、次に自分が召喚するクリーチャーのコストを１少なくしてもよい。ただし、コストは０以下にはならない。そのターン、そのクリーチャーに「マッハファイター」を与える。（「マッハファイター」を持つクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nレインボーナス：バトルゾーンに自分の多色クリーチャーがあれば、このターン、次に召喚する自分のクリーチャーのパワーを+3000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-060",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "NextReduction456",
+          "type": "creature",
+          "amount": 1,
+          "optional": true
+        },
+        {
+          "op": "NextCreatureGrant1218",
+          "grant": {
+            "machFighter": true
+          },
+          "g2099SummonOnly": true
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "creature": true,
+            "multicolor": true
+          },
+          "defs": [
+            {
+              "op": "NextCreatureGrant1218",
+              "grant": {},
+              "power": 3000,
+              "g2099SummonOnly": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2237",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx26-004",
+      "name": "新時代の幕明け",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー\n相手プレイヤーに握手を求める。\n各プレイヤーは３枚ずつカードを引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx26-004",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Handshake2237"
+        }
+      ],
+      "trigger": true,
+      "supportBatch": "phase-2237",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2236,
-    "checkedAt": "2026-12-01T00:32:29.824Z",
-    "baseCount": 10911,
-    "newEffectCards": 1,
+    "phase": 2237,
+    "checkedAt": "2026-12-01T00:38:32.947Z",
+    "baseCount": 10912,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10912,
+    "totalCount": 10914,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36174/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37930/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -397178,6 +397252,21 @@
         "totalCount": 10911,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2236,
+        "checkedAt": "2026-12-01T00:32:29.824Z",
+        "baseCount": 10911,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10912,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36174/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
