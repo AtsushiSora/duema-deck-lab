@@ -1792,10 +1792,15 @@ export function createSixPhotoRules(api){
   const seen=rows.flatMap(r=>r.seen.map(x=>({id:x.cardId,label:r.label})));
   if(t.hand)seen.push(...s.players[1-t.p].hand.map(x=>({id:x.cardId,label:'相手の手札'})));
   if(!seen.length)return;
-  const uid=t.swap||t.g1262GroupSwap||t.g1682MiniRobo||t.g1893HappyLucky?rows[0]?.x.uid:null;
+  const uid=t.swap||t.g1262GroupSwap||t.g1682MiniRobo||t.g1893HappyLucky||t.g2334GraveShield?rows[0]?.x.uid:null;
   const swap=uid&&(t.g1262GroupSwap?api.canSwapShieldGroup1262(s,t.p,uid):api.canSwapShield585(s,t.p,uid));
   const zone=t.opponentDeckTop?(t.hand?'相手の山札の上と手札':'相手の山札の上'):t.hand?'手札とシールド':'シールド';
   api.log(s,t.p,'look',card(t.source).name+'で'+zone+'を確認（内容は非公開）',{cardId:t.source});
+  if(t.g2334GraveShield){
+   choice(s,{...t,op:'g34_PeekRead585',g585Peek:seen,shieldUid:uid,shieldOwner:rows[0].p},
+    '確認したシールドを墓地に置き、新しいシールドを追加しますか？',
+    [opt('墓地に置いて追加する',true,8),opt('確認を終える',null,0)]);return;
+  }
   if(t.g2265Naos){
    const root=rows[0],owner=root.p,group=api.shieldGroup(root.x);
    choice(s,{...t,op:'g34_NaosReplace2265',group,refs:root.seen.map(x=>({uid:x.uid,serial:x.zoneSerial||0})),g585Peek:seen},'確認したシールドを相手の山札の上のカードと交換しますか？',[...(s.players[owner].deck.length&&!api.deckLocked(s,owner)&&api.canAddShield(s,owner)?[opt('交換する',true,10)]:[]),opt('確認を終える',null,0)]);return;
@@ -2905,7 +2910,7 @@ export function createSixPhotoRules(api){
    }
    const ps=t.both?[s.active,1-s.active]:[t.p],counts=ps.map(p=>t.fixedDraw??s.players[p].hand.length);
    put(s,task('g34_CycleDrawAll460',t.p,t.source,{ps,counts}));
-   for(const p of [...ps].reverse()){const added=[...s.players[p].hand];for(const x of added){remove(s.players[p].hand,x.uid);clear(x,'deck');}api.shuffleLibrary(s,p,added,t.source);}return;
+   for(const p of [...ps].reverse()){const added=[...s.players[p].hand];for(const x of added){remove(s.players[p].hand,x.uid);clear(x,'deck');}if(t.g2334ShuffleHandBottom)api.addZone(s,p,'deck',...api.shuffled(added,Math.floor(api.random(s)*4294967296)));else api.shuffleLibrary(s,p,added,t.source);}return;
   }
   if(t.optional&&!t.accepted){const n=t.fixedDraw??own.hand.length+(t.extra||0),score=n>=own.deck.length?-1000:10+(t.extra||0)*10;choice(s,t,'手札をすべて捨てて、'+(t.fixedDraw!==undefined?t.fixedDraw:'捨てた枚数'+(t.extra?'＋'+t.extra:''))+'枚引く？',[opt('入れ替える',true,score),skip()]);return;}
   const cap=Math.min(t.max??ids.length,ids.length),available=ids.filter(uid=>!selected.includes(uid)&&own.hand.some(x=>x.uid===uid));
@@ -11572,6 +11577,13 @@ export function createSixPhotoRules(api){
   else if(v){const row=peekRows585(s,t).find(r=>r.p===v.player&&r.x.uid===v.uid);if(row)showPeek585(s,{...t,viewed:[...(t.viewed||[]),v.uid]},[row]);}
   break;
  case'g34_PeekRead585':
+  if(t.g2334GraveShield){
+   if(v&&s.players[t.shieldOwner].shields.some(x=>x.uid===t.shieldUid)){
+    put(s,task('g34_ShieldTop',t.shieldOwner,t.source,{n:1,controller:t.p}));
+    api.moveShield(s,t.shieldOwner,t.shieldUid,'grave');
+   }
+   break;
+  }
   if(t.g2139DeckBottom){if(v){const deck=s.players[1-t.p].deck,i=deck.findIndex(x=>x.uid===t.g2139DeckUid&&(x.zoneSerial||0)===t.g2139DeckSerial);if(i>=0){const[x]=deck.splice(i,1);deck.push(x);api.log(s,t.p,'deckOrder',card(t.source).name+'：確認した相手の山札のカードを一番下に戻した',{cardId:t.source});}}break;}
   if(t.g1893HappyLucky){const moved=v?api.moveShield(s,t.p,t.shieldUid,'hand',{noST:true}):[];start(s,t,moved.length?[{op:'ShieldTop',n:1}]:[{op:'Draw',n:1}]);break;}
   if(t.g1682MiniRobo){if(v)put(s,{...t,op:'g34_MiniOrder1682',ordered:[]});break;}

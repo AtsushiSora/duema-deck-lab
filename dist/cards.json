@@ -370514,19 +370514,150 @@
       ],
       "supportBatch": "phase-2333",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 1000,
+      "race": "ジョーカーズ/チーム切札",
+      "text": "キリフダッシュ [fn04]（自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを[fn04]支払って召喚してもよい）\n相手のクリーチャーの、カードに書かれた一番大きいパワーを、このクリーチャーのパワーに追加する。\nスピードアタッカー\nマッハファイター\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-s11",
+      "limit": 4,
+      "kirifudaDash": 4,
+      "g402DashColors": [
+        "火",
+        "自然"
+      ],
+      "speedAttacker": true,
+      "machFighter": true,
+      "poweredBreaker": true,
+      "g2334LargestEnemyPrintedPower": true,
+      "supportBatch": "phase-2334",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex03-s04",
+      "name": "スチームオクトパンク",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "ムートピア/スペシャルズ",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\nマナ武装 ８：このクリーチャーがバトルゾーンに出た時、自分のマナゾーンに水のカードが８枚以上あれば、バトルゾーンにあるコスト８以下のカードを８枚まで選び、持ち主の手札に戻す。\nマナ武装 ４：このクリーチャーがバトルゾーンに出た時、自分のマナゾーンに多色カードが４枚以上あれば、各プレイヤーは自身の手札をすべてシャッフルし、それを山札の一番下に置き、その後、それぞれカードを８枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-s04",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g527ExtraEntry": [
+        {
+          "label": "水のマナ武装8：場のカードを8枚まで戻す",
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g267Mana": {
+                  "n": 8,
+                  "color": "水"
+                }
+              },
+              "defs": [
+                {
+                  "op": "PhysicalPick2033",
+                  "anyOwner": true,
+                  "max": 8,
+                  "n": 8,
+                  "optional": true,
+                  "to": "hand"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "多色のマナ武装4：両プレイヤーの手札を入れ替える",
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g267Mana": {
+                  "n": 4,
+                  "multi": true
+                }
+              },
+              "defs": [
+                {
+                  "op": "HandCycle460",
+                  "to": "deck",
+                  "both": true,
+                  "fixedDraw": 8,
+                  "g2334ShuffleHandBottom": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2334",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm21-042",
+      "name": "アイズ・カノープス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ディープ・マリーン",
+      "text": "スリリング・スリー：グランド・デビル(このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。表向きにしたグランド・デビル１体につき、次の能力を１回行ってもよい。その後、表向きにしたカードをすべて、好きな順序で山札の一番下に戻す)\n相手のシールドを１枚見る。それを持ち主の墓地に置いてもよい。そうした場合、相手は自分自身の山札の上から１枚目を裏向きのままシールドに加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm21-042",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Thrill443",
+          "races": [
+            "グランド・デビル"
+          ],
+          "defs": [
+            {
+              "op": "Peek585",
+              "n": 1,
+              "g2334GraveShield": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2334",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2333,
-    "checkedAt": "2026-12-01T17:28:17.546Z",
-    "baseCount": 11142,
+    "phase": 2334,
+    "checkedAt": "2026-12-01T17:42:36.019Z",
+    "baseCount": 11145,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11145,
+    "totalCount": 11148,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41092/",
-      "https://dm.takaratomy.co.jp/rule/qa/46506/"
+      "https://dm.takaratomy.co.jp/rule/qa/33597/",
+      "https://dm.takaratomy.co.jp/rule/qa/31805/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -408358,6 +408489,22 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2333,
+        "checkedAt": "2026-12-01T17:28:17.546Z",
+        "baseCount": 11142,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11145,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41092/",
+          "https://dm.takaratomy.co.jp/rule/qa/46506/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
