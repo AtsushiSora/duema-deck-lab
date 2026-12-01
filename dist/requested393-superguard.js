@@ -26,6 +26,11 @@ export function createRequested393SuperguardRules(api){
      out.push({row,kind:'returnOwn',mandatory:true,...ref(p,x),cardId:x.cardId});
     if(x.sealed||t.rows.some(r=>r.p===p&&r.uid===x.uid))continue;
     const c=effective(x,s),kinds=[...(c.superGuardman&&!x.tapped?['super']:[]),...(giant&&c.galacticBattle?['galactic']:[]),...(fire&&c.g588FireBattleReplace?['fire']:[])];
+    if(opposing&&!x.faceDown&&c.g2341BattleSubstitute){
+     if(c.g2341BattleSubstitute==='mandatory')out.push({row,kind:'mandatory2341',mandatory:true,...ref(p,x),cardId:x.cardId});
+     if(c.g2341BattleSubstitute==='tap'&&!x.tapped)kinds.push('tap2341');
+     if(c.g2341BattleSubstitute==='guardman'&&originalCard.guardman)kinds.push('guardman2341');
+    }
     if(opposing&&c.g1195BattleProxy&&!x.faceDown&&(!c.g1839ProxyRace||String(originalCard.race||'').includes(c.g1839ProxyRace)))kinds.push('proxy');
     if(c.g1071BattleProxy)kinds.push('kenji');
     if(originalCard.g762BattleProxyRace&&String(c.race||'').includes(originalCard.g762BattleProxyRace))kinds.push('raceProxy');
@@ -53,7 +58,7 @@ export function createRequested393SuperguardRules(api){
     if(r.kind==='moveBoth')return opt(card(x).name+'でバトルする2体をマナに置く',r,10,r.cardId);
     if(r.kind==='returnOwn')return opt(card(x).name+'を手札に戻す',r,10-api.cost(card(x)),x.cardId);
     const strong=other&&api.power(x,false,s)>api.power(other,false,s);
-    return opt(card(x).name+(r.kind==='super'?'をタップしてスーパーガードマン':'でバトルを肩代わり'),r,strong?20:-5,r.cardId);
+    return opt(card(x).name+(r.kind==='super'?'をタップしてスーパーガードマン':r.kind==='tap2341'?'をタップしてバトルを肩代わり':'でバトルを肩代わり'),r,strong?20:-5,r.cardId);
    }),
    ...(mandatory?[]:[skip()])
   ]);return true;
@@ -78,7 +83,7 @@ export function createRequested393SuperguardRules(api){
    })));
    return true;
   }
-  if(selected.kind==='super')api.tap(s,t.p,x);
+  if(selected.kind==='super'||selected.kind==='tap2341')api.tap(s,t.p,x);
   // Tapping is part of the replacement; abilities triggered by the tap wait
   // until the replacement battle has completed instead of interrupting it.
   api.log(s,t.p,'battleReplace',card(x).name+'がかわりにバトルする',{cardId:x.cardId});
