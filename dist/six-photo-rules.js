@@ -7099,7 +7099,7 @@ export function createSixPhotoRules(api){
   const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
   const rule=x&&!x.faceDown&&!api.handAbilityIgnored(s,x)&&card(x).g2123FirstField;
   if(!rule||!api.canMoveZone(s,t.p,'hand'))break;
-  const rows=own.hand.filter(y=>y.uid!==x.uid&&!y.faceDown&&faces(card(y)).some(c=>colors(c).some(color=>rule.colorsAny.includes(color))));
+  const rows=own.hand.filter(y=>y.uid!==x.uid&&!y.faceDown&&firstFieldReveal2243(s,t.p,rule,y));
   if(rows.length)choice(s,t,'手札を1枚表向きにしてフィールドを出す？',[
    ...rows.map(y=>opt(card(y).name,{uid:y.uid,serial:y.zoneSerial||0},10,y.cardId)),skip()]);
   break;
@@ -11723,7 +11723,7 @@ export function createSixPhotoRules(api){
  case'g34_FirstField2123':{
   const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial),rule=x&&!x.faceDown&&!api.handAbilityIgnored(s,x)&&card(x).g2123FirstField;
   const y=v&&own.hand.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial&&y.uid!==t.uid&&!y.faceDown);
-  if(rule&&y&&api.canMoveZone(s,t.p,'hand')&&faces(card(y)).some(c=>colors(c).some(color=>rule.colorsAny.includes(color)))){
+  if(rule&&y&&api.canMoveZone(s,t.p,'hand')&&firstFieldReveal2243(s,t.p,rule,y)){
    api.log(s,t.p,'g2123FieldReveal',card(x).name+'で手札を公開：'+card(y).name,{cardId:y.cardId});
    put(s,{...t,op:'g34_Put',origin:'hand',target:x.uid});
   }break;
@@ -12563,6 +12563,7 @@ export function createSixPhotoRules(api){
   const active=(s,p,role)=>s.players[p].battle.filter(x=>card(x).g34Role===role&&!api.ignored(s,x));
  const tappedCreatures843=(s,p)=>creatures(s,p).filter(x=>!x.sealed&&x.tapped).length;
  const E=(op,more={})=>({op,...more}),C=(name,more={})=>E('Custom',{name,...more});
+ const firstFieldReveal2243=(s,p,rule,x)=>rule.multicolor?new Set(faces(api.zoneCard(s,p,x,'hand')).flatMap(colors)).size>1:faces(card(x)).some(c=>colors(c).some(color=>rule.colorsAny.includes(color)));
  const exec=(origin,max,more={})=>E('Execute',{origin,max,...more}),select=(origin,to,n,filter={},more={})=>E('Select',{origin,to,n,filter,...more});
  const buff=(s,x,n)=>{(x.powerModifiers??=[]).push({amount:n,expires:'end',who:s.active});};
  function flushGrave838(s,count){
@@ -12573,6 +12574,7 @@ export function createSixPhotoRules(api){
    if(defs)for(let i=0;i<count;i++)queue(s,p,x,defs);
   }
  }
+ const ownFieldSources2243=(s,p,flag)=>s.players[p].battle.filter(x=>!x.faceDown&&!x.sealed&&effective(x,s)[flag]);
  function healingShield2242(s,p,refs){
   if(!refs?.length)return;
   for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2242Healing)
@@ -13527,6 +13529,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(!x.faceDown&&api.zoneCard(s,p,x).g449ManaReveal)send(s,p,x,'ManaReveal449',{serial:x.zoneSerial||0});
    const manaCard=x.faceDown?{civilizations:[],civ:'ゼロ',manaValue:1}:api.zoneCard(s,p,x,'mana');
    const actual=api.manaColors(manaCard,s,p);
+   if(actual.length>1)for(const source of ownFieldSources2243(s,p,'g2243FriendUntap'))api.enqueue(s,p,{uid:source.uid,incarnation:source.incarnation||0,source:source.cardId,effect:'extended',task:task('g159R_ManaUntap',p,source.cardId,{target:x.uid,serial:x.zoneSerial||0})});
    if(manaCard.spellFace){const prior=s.leaving?.snapshot?.six?.selfLeaves?.find(y=>y.p===p&&y.uid===x.uid);if(prior?.g1520TwinMana&&prior.g807ManaEntry)queue(s,p,prior,prior.g807ManaEntry,prior.cardId,p);if(prior?.g1520TwinManaUntap)api.enqueue(s,p,{uid:prior.uid,incarnation:prior.incarnation,source:prior.cardId,effect:'extended',task:task('g159R_ManaUntap',p,prior.cardId,{target:x.uid,serial:x.zoneSerial||0})});}
    const priorRaceUntap=s.leaving?.snapshot?.six?.selfLeaves?.find(y=>y.p===p&&y.uid===x.uid&&y.g1770ManaUntapRace);
    if(priorRaceUntap&&faces(manaCard).some(c=>race(c,priorRaceUntap.g1770ManaUntapRace)))api.enqueue(s,p,{uid:priorRaceUntap.uid,incarnation:priorRaceUntap.incarnation,source:priorRaceUntap.cardId,effect:'extended',task:task('g159R_ManaUntap',p,priorRaceUntap.cardId,{target:x.uid,serial:x.zoneSerial||0})});
@@ -15485,6 +15488,7 @@ externalProtection565,
    !api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})&&
    (!x||api.isCreature(s,x)&&api.allLayers(x).some(y=>l.refs.some(r=>key(r)===key(y)))));
  },
+ multiManaOne2243(s,p,x){const c=card(x);return !x.faceDown&&!c.forbiddenCore&&!c.psychic&&!c.dragheart&&!c.startCard&&!c.ritual&&api.manaColors(api.zoneCard(s,p,x,'mana'),s,p).length>1&&ownFieldSources2243(s,p,'g2243MultiManaOne').length>0;},
  manaValue1282(s,p){
   return s.players[p].battle.some(x=>{
    const condition=card(x).g1282ManaValue;

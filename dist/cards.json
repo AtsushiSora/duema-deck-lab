@@ -361250,17 +361250,86 @@
       "g2242Healing": true,
       "supportBatch": "phase-2242",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-049",
+      "name": "大雪原だョ！全員集合！",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "自分のマナゾーンにある多色カードのマナの数字を１にする。\nこのフィールドが出た時、自分のマナゾーンにすべての文明が揃っていれば、自分の山札の上から１枚目をマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-049",
+      "limit": 4,
+      "g2243MultiManaOne": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g568ManaColors": [
+              "光",
+              "水",
+              "闇",
+              "火",
+              "自然"
+            ]
+          },
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2243",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-163",
+      "name": "友情の誓い",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "自分の最初のターンのはじめに、このフィールドが自分の手札にあれば、自分の手札にある他の多色カードを１枚、相手に見せてもよい。そうしたら、このDMフィールドをバトルゾーンに出す。\n多色カードを自分のマナゾーンに置いた時、そのカードをアンタップする。\n自分のマナゾーンにある多色カードのマナの数字を１にする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-163",
+      "limit": 4,
+      "g2243MultiManaOne": true,
+      "g2243FriendUntap": true,
+      "g2123FirstField": {
+        "multicolor": true
+      },
+      "supportBatch": "phase-2243",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2242,
-    "checkedAt": "2026-12-01T01:18:59.957Z",
-    "baseCount": 10921,
+    "phase": 2243,
+    "checkedAt": "2026-12-01T01:29:17.472Z",
+    "baseCount": 10923,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10923,
+    "totalCount": 10925,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/40853/",
+      "https://dm.takaratomy.co.jp/rule/qa/40864/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -397662,6 +397731,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44107/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2242,
+        "checkedAt": "2026-12-01T01:18:59.957Z",
+        "baseCount": 10921,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10923,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

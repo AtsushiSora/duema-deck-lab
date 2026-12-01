@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 10923,
-  "pendingNames": 926,
-  "phase": 2242,
+  "supportedNames": 10925,
+  "pendingNames": 924,
+  "phase": 2243,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -189,15 +189,14 @@
     "ヒストリック・フィールド": 1,
     "ギガ・オレガ・オーラ": 1,
     "進化クリーチャー(墓地進化GV)": 1,
-    "フェアリー・フィールド": 1,
     "進化サイキック・クリーチャー(超無限進化)": 1,
-    "DMフィールド": 2,
+    "DMフィールド": 1,
     "進化クリーチャー(超無限進化)": 1,
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
     "未対応の能力文": 606,
-    "複数面・特殊カードタイプまたは情報不足": 269,
+    "複数面・特殊カードタイプまたは情報不足": 267,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
     "複雑な進化条件": 2,
@@ -660360,16 +660359,230 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "54b4823a4873a31da4cf33fc5e267b44679e1aa2"
+    },
+    {
+      "phase": 2243,
+      "checkedAt": "2026-12-01T01:34:31.086Z",
+      "baseline": "54b4823a4873a31da4cf33fc5e267b44679e1aa2",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10923,
+      "currentNames": 10925,
+      "remainingNames": 430,
+      "added": [
+        {
+          "id": "dmex18-049",
+          "name": "大雪原だョ！全員集合！"
+        },
+        {
+          "id": "dmex08-163",
+          "name": "友情の誓い"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2243,
+        "baseline": "54b4823a4873a31da4cf33fc5e267b44679e1aa2",
+        "originalDefinitionsUnchanged": 10923,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10925,
+        "uniqueIds": 10925,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10923,
+        "existingImageReferenceRowsUnchanged": 14355,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2243": {
+          "name": "official-2243",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2243.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.421,
+          "log": "tmp/duema-target-10000/official-2243.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2243-all": {
+          "name": "focused-2243-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2243-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.958,
+          "log": "tmp/duema-target-10000/focused-2243-all.log",
+          "passed": 35,
+          "logSha256": "f7fcdafed35757b42ba004745843195bcbac95aa8183c78a306a3d80226cf77e"
+        },
+        "related-2243": {
+          "name": "related-2243",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=FIRSTFIELD|OPTIONALmana|MANUALperCARD|AUTOMATICsolver|Fairy|World Barom|Yukigon",
+            "tests/standard2123-effects.test.mjs",
+            "tests/standard2020-effects.test.mjs",
+            "tests/standard1282-effects.test.mjs",
+            "tests/standard1157-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.068,
+          "log": "tmp/duema-target-10000/related-2243.log",
+          "passed": 49,
+          "logSha256": "742328209b21fa1882d5ab7780c20853dc2cdf61416df730e94bf6d7a07103ea"
+        },
+        "check-2243": {
+          "name": "check-2243",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.592,
+          "log": "tmp/duema-target-10000/check-2243.log",
+          "passed": 0,
+          "logSha256": "33e099811d70a3a08993c81251bbb597276c209d096d55cdabe8a1d0fae94586"
+        },
+        "audit-2243": {
+          "name": "audit-2243",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.726,
+          "log": "tmp/duema-target-10000/audit-2243.log",
+          "passed": 0,
+          "logSha256": "2c99e6824989d46d315407f060d2f55e1e54561909043ab5a62d3d8a969ac46d"
+        },
+        "invariants-2243": {
+          "name": "invariants-2243",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2243"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.312,
+          "log": "tmp/duema-target-10000/invariants-2243.log",
+          "passed": 0,
+          "logSha256": "60968ddb8c79e3d68aca30f77aa42d6b8cbed0e79a042cdb327284f2c61e16b7"
+        }
+      },
+      "totalTestsPassed": 84,
+      "manifest": "tools/support-phase-2243.json",
+      "supported": 10925,
+      "pending": 924,
+      "engineVersion": "0.602.767",
+      "held": [
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text, stats and exact print found. Current transient mana provenance records deck origin but not whether a card was moved from the top or selected by search. Full route distinction is required; no partial broad deck-origin trigger registered."
+        }
+      ],
+      "nextCandidates": [
+        "Further complete native families",
+        "Screamer held until every top-of-library route identifies top placement versus search"
+      ],
+      "verificationScope": "Preserve physical IDs and printed mana. Set own multicolor mana figures to one, excluding cards with no printed mana symbol. Native payment-time optional figures remain usable. Snowfield mandatory all-five-civilizations entry ramp; Friendship first-own-start optional reveal of another multicolor hand card, and actual triggered untap of each newly arrived multicolor mana card with identity/serial validation.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/40864/",
+          "reason": "First-own-start timing is tested before normal first draw and with a card drawn during the turn start. Literal Smith hand replacement is not yet reproduced because Smith is unregistered; research of dmex18-033 is next."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2243-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2243-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.162,
+          "log": "tmp/duema-target-10000/focused-2243-all-previous-1796088704314963000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2243-all.log",
+          "reason": "Initial run found a real payment-pool omission: manaValueAt displayed one but zero-printed mana cards were returned without an explicit paymentValue. Both automatic solver and manual pool now carry the adjusted one. Corrected fixtures to preserve first-start decisions rather than auto-declining them. Final35 focused plus49 related passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2242,
-    "nextPhase": 2243,
+    "lastVerifiedPhase": 2243,
+    "nextPhase": 2244,
     "workInProgress": null,
     "nextCandidates": [
-      "Additional complete native families",
-      "Emergency Premium Hall remains held for per-God-part ignored unlink"
+      "Further complete native families",
+      "Screamer held until every top-of-library route identifies top placement versus search"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -661282,11 +661495,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2242,
-      "baseline": "c5b05178aa42f0d1a536f7ef0fc7ca00ae6ed2cf",
-      "supportedNames": 10923,
-      "artifact": "tools/target10000-registration-checkpoint-2242.json",
-      "checkedAt": "2026-12-01T01:25:03.509Z"
+      "phase": 2243,
+      "baseline": "54b4823a4873a31da4cf33fc5e267b44679e1aa2",
+      "supportedNames": 10925,
+      "artifact": "tools/target10000-registration-checkpoint-2243.json",
+      "checkedAt": "2026-12-01T01:34:31.086Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -664405,8 +664618,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10923,
-      "remaining": 432,
+      "currentNames": 10925,
+      "remaining": 430,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -664414,13 +664627,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2242,
+      "lastPhase": 2243,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2242.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2243.json",
       "nextCandidates": [
-        "Additional complete native families",
-        "Emergency Premium Hall remains held for per-God-part ignored unlink"
+        "Further complete native families",
+        "Screamer held until every top-of-library route identifies top placement versus search"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -696805,7 +697018,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2242,
+      "phase": 2243,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -696822,6 +697035,21 @@
           ],
           "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
           "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/40864/",
+          "reason": "First-own-start timing is tested before normal first draw and with a card drawn during the turn start. Literal Smith hand replacement is not yet reproduced because Smith is unregistered; research of dmex18-033 is next."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
         }
       ],
       "fullSuiteStatus": "中断・合否未確認",
@@ -696987,8 +697215,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10923,
-      "remaining": 432,
+      "currentNames": 10925,
+      "remaining": 430,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -696996,13 +697224,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2242,
+      "lastPhase": 2243,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2242.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2243.json",
       "nextCandidates": [
-        "Additional complete native families",
-        "Emergency Premium Hall remains held for per-God-part ignored unlink"
+        "Further complete native families",
+        "Screamer held until every top-of-library route identifies top placement versus search"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -748878,10 +749106,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2242,
+    "phase": 2243,
     "threshold": 11355,
-    "supportedNames": 10923,
-    "pendingNames": 926,
+    "supportedNames": 10925,
+    "pendingNames": 924,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -748890,7 +749118,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2242.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2243.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
