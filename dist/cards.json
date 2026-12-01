@@ -373276,19 +373276,66 @@
       ],
       "supportBatch": "phase-2356",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmbd14-007",
+      "name": "最終龍覇 グレンモルト",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "スピードアタッカー\nパワード・ブレイカー\nバトルゾーンにある自分のドラグハート１枚につき、このクリーチャーのパワーを+3000する。\nこのクリーチャーがバトルゾーンに出た時、または自分のターンのはじめに、自分のマナゾーンにあるカードと同じ文明を持つ、コスト５以下のドラグハート・ウエポンを１枚、自分の超次元ゾーンからバトルゾーンに出す。（このクリーチャーに装備する）\nこのクリーチャーがバトルゾーンを離れる時、かわりに自分のドラグハートを１枚、超次元ゾーンに戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd14-007",
+      "limit": 4,
+      "speedAttacker": true,
+      "poweredBreaker": true,
+      "g207CountPower": {
+        "zone": "battle",
+        "g561Elements": true,
+        "filter": {
+          "g1451Dragheart": true
+        },
+        "amount": 3000
+      },
+      "g2357GlendStay": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DeployDragheart1361",
+          "weaponOnly": true,
+          "weaponMax": 5,
+          "g2269Gaiguren": true
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "DeployDragheart1361",
+          "weaponOnly": true,
+          "weaponMax": 5,
+          "g2269Gaiguren": true
+        }
+      ],
+      "supportBatch": "phase-2357",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2356,
-    "checkedAt": "2026-12-01T21:06:04.731Z",
-    "baseCount": 11206,
-    "newEffectCards": 2,
+    "phase": 2357,
+    "checkedAt": "2026-12-01T21:18:47.305Z",
+    "baseCount": 11208,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11208,
+    "totalCount": 11209,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40156/",
-      "https://dm.takaratomy.co.jp/rule/qa/49217/"
+      "https://dm.takaratomy.co.jp/rule/qa/47681/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -411485,6 +411532,22 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2356,
+        "checkedAt": "2026-12-01T21:06:04.731Z",
+        "baseCount": 11206,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11208,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40156/",
+          "https://dm.takaratomy.co.jp/rule/qa/49217/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

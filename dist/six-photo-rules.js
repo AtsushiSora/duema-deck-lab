@@ -1323,6 +1323,7 @@ export function createSixPhotoRules(api){
   const fits=({p,y})=>{
    if(t.zone==='battle'&&(y.sealed||y.faceDown||!t.g561Elements&&!api.isCreature(s,y)))return false;
    if(t.g1988Fortress){const d=api.zoneCard(s,p,y,t.zone);return !!d.dragheart&&d.type==='field';}
+   if(f.g1451Dragheart&&!api.zoneCard(s,p,y,t.zone).dragheart)return false;
    if(f.g1085Psychic&&!api.zoneCard(s,p,y,t.zone).psychic)return false;
    if(f.g1428Gr!==undefined&&!!api.zoneCard(s,p,y,t.zone).gr!==f.g1428Gr)return false;
    if(t.g1011CountColor&&!(t.zone==='battle'?[api.zoneCard(s,p,y,t.zone)]:faces(api.zoneCard(s,p,y,t.zone))).some(face=>colors(face).includes(t.g1011CountColor)))return false;
