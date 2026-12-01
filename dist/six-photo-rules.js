@@ -4489,7 +4489,9 @@ export function createSixPhotoRules(api){
   const remaining=slots.filter(uid=>!selected.includes(uid));
   const needed=count-selected.length;
   if(needed===0||remaining.length===needed){
-   put(s,{...t,op:'g34_HandBottomOrder1154',remaining:[...selected,...remaining.slice(0,needed)],ordered:[]});
+   const picked=[...selected,...remaining.slice(0,needed)];
+   if(t.g2326Reveal)for(const uid of picked){const y=own.hand.find(x=>x.uid===uid);if(y)api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(y).name,{cardId:y.cardId});}
+   put(s,{...t,op:'g34_HandBottomOrder1154',remaining:picked,ordered:[]});
    break;
   }
   choice(s,{...t,slots,selected},'山札の下に置く相手の手札を裏向きのまま'+count+'枚選ぶ',
@@ -6459,8 +6461,10 @@ export function createSixPhotoRules(api){
  }
  case'g34_BattleManaReturn1802':api.returnBattleAndMana1802(s,t.p);break;
  case'g34_MeteorSources1796':{
-  const host=sourceHost474(s,t),picked=t.picked||[],n=t.n??1;
+  const host=sourceHost474(s,t),picked=t.picked||[];
   const under=host&&!host.x.sealed&&api.isCreature(s,host.x)?(host.x.under||[]).flatMap(api.allLayers):[];
+  const n=t.g2326Variable?Math.min(t.n==='all'?under.length:t.n,under.length):t.n??1;
+  if(t.g2326Variable&&t.g2326Confirmed){if(picked.length&&host)put(s,{...t,op:'g34_MeteorReplace1796',host:{uid:host.x.uid,incarnation:host.x.incarnation||0},plans:[]});break;}
   if(!host||(!t.g2224Death&&under.length<n)||picked.some(uid=>!under.some(x=>x.uid===uid))||t.to==='shields'&&!api.canAddShield(s,t.p))break;
   if(picked.length===(t.g2224Death?Math.min(n,under.length):n)){if(picked.length)put(s,{...t,op:'g34_MeteorReplace1796',host:{uid:host.x.uid,incarnation:host.x.incarnation||0},plans:[]});break;}
   choice(s,t,'メテオバーン：下のカード'+n+'枚を選ぶ（'+picked.length+'枚選択済み）',[
@@ -6471,9 +6475,9 @@ export function createSixPhotoRules(api){
  case'g34_MeteorReplace1796':{
   const plans=t.plans||[],uid=t.picked[plans.length];
   if(uid===undefined){
-   const refs=t.g2224Death?plans.flatMap(r=>{const host=sourceHost474(s,t)?.x,x=host&&(host.under||[]).flatMap(api.allLayers).find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];}):[];
+   const refs=t.g2224Death||t.g2326Variable?plans.flatMap(r=>{const host=sourceHost474(s,t)?.x,x=host&&(host.under||[]).flatMap(api.allLayers).find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];}):[];
    if(api.moveMeteorSources1796(s,t.p,t.host,plans,t.p)){
-    start(s,t,t.g2224Death?[{op:'DeathPower2224',refs}]:t.g1804ShieldPlus?[{op:'ShieldPlusCost1804',paidUid:t.picked[0]}]:t.defs||[]);
+    start(s,t,t.g2326Variable?[{op:'MeteorCount2326',refs,mode:t.g2326Mode}]:t.g2224Death?[{op:'DeathPower2224',refs}]:t.g1804ShieldPlus?[{op:'ShieldPlusCost1804',paidUid:t.picked[0]}]:t.defs||[]);
     // A constant forbidden-zone loss must precede the queued victory (QA41756).
     api.powerCleanup(s);
    }
@@ -6484,6 +6488,13 @@ export function createSixPhotoRules(api){
    ...replacements.map(r=>opt(card(r.cardId).name+'を使う',true,10,r.cardId)),skip()
   ],1-t.p);
   else put(s,{...t,plans:[...plans,{uid,to:t.to}]});
+  break;
+ }
+ case'g34_MeteorCount2326':{
+  const n=t.refs.filter(r=>s.players.some(own=>own.grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial))).length;
+  if(!n)break;
+  if(t.mode==='hand')put(s,{...t,op:'g34_BlindHandBottom1154',p:1-t.p,n,g2326Reveal:true});
+  else start(s,t,Array.from({length:n},()=>({op:'Execute',origin:'grave',spellOnly:true,max:6,spellColorsAny:['闇','火'],g555FinishTo:'deck',g1164MustDeclineWhenUnavailable:true,optional:false})));
   break;
  }
  case'g34_DeathPower2224':{
@@ -11396,7 +11407,7 @@ export function createSixPhotoRules(api){
    (host.x.under??=[]).push(victim);
   }
  }break;
- case'g34_MeteorSources1796':if(v)put(s,{...t,picked:[...(t.picked||[]),v]});else if(t.g2224Death&&t.picked?.length){const host=sourceHost474(s,t);if(host)put(s,{...t,op:'g34_MeteorReplace1796',host:{uid:host.x.uid,incarnation:host.x.incarnation||0},plans:[]});}break;
+ case'g34_MeteorSources1796':if(v)put(s,{...t,picked:[...(t.picked||[]),v]});else if(t.g2326Variable&&t.picked?.length)put(s,{...t,g2326Confirmed:true});else if(t.g2224Death&&t.picked?.length){const host=sourceHost474(s,t);if(host)put(s,{...t,op:'g34_MeteorReplace1796',host:{uid:host.x.uid,incarnation:host.x.incarnation||0},plans:[]});}break;
  case'g34_MeteorReplace1796':put(s,{...t,plans:[...t.plans,{uid:t.picked[t.plans.length],to:v?'mana':t.to}]});break;
  case'g34_MeteorReload871':{
   release(s,t.p,t.target);

@@ -369383,21 +369383,202 @@
       ],
       "supportBatch": "phase-2325",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm35-s04",
+      "name": "超神羅ロマノフカイザー・NEX",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 25000,
+      "race": "アーマード・ドラゴン/ルナーズ・サンガイザー",
+      "text": "究極進化MAX-自分の究極進化クリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、相手のクリーチャーを２体破壊する。その後、カードを２枚相手のマナゾーンから選び、持ち主の墓地に置く。\nワールド・ブレイカー(このクリーチャーは相手のシールドをすべてブレイクする)\nこのクリーチャーがバトルゾーンを離れた時、自分の山札を見る。その中からアーマード・ドラゴンまたは名前に《ロマノフ》とあるクリーチャーを１体選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm35-s04",
+      "limit": 4,
+      "evolution": {
+        "ultimate": true
+      },
+      "ultimateEvolutionMax": true,
+      "breaker": "∞",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "to": "grave",
+          "n": 2,
+          "g173Targets": true,
+          "g193Select": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "owner": "opponent",
+          "to": "grave",
+          "n": 2
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "LookDeploy530",
+          "g201Search": true,
+          "g841DeckPeek": true,
+          "n": "all",
+          "limit": 1,
+          "optional": true,
+          "rest": "shuffle",
+          "filter": {
+            "creature": true,
+            "any": [
+              {
+                "race": "アーマード・ドラゴン"
+              },
+              {
+                "g819CreatureNameIncludes": "ロマノフ"
+              }
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2326",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-s03",
+      "name": "大邪眼B・ロマノフ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 12000,
+      "race": "ダークロード/ドラゴン・ゾンビ/ナイト",
+      "text": "墓地進化GV - 闇のクリーチャーを３体自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nメテオバーン - このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを好きな数選び墓地に置いてもよい。こうして墓地に置いたカード１枚につき、相手の手札から１枚見ないで選ぶ。その後、相手はそれを見せて、持ち主の山札の一番下に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-s03",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": "all",
+          "to": "grave",
+          "g2326Variable": true,
+          "g2326Mode": "hand"
+        }
+      ],
+      "supportBatch": "phase-2326",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmpcd03-b01",
+      "name": "煉獄邪神M・R・C・ロマノフ",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 20,
+      "power": 17000,
+      "race": "ゴッド/ダークロード/ナイト",
+      "text": "すべての墓地にあるカードの数だけ、このクリーチャーの召喚コストを１少なくする。ただし、コストは１以下にはならない。\n墓地進化GV：闇または火のクリーチャーを３体自分の墓地から選び、このクリーチャーをその上に重ねつつ出す。\nメテオバーン：このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを３枚まで、墓地に置いてもよい。こうして墓地に置いたカード１枚につき、闇または火の、コスト６以下の呪文を１枚自分の墓地からコストを支払わずに唱え、山札の下に置く。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmpcd03-b01",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "any": [
+              {
+                "civilization": "闇"
+              },
+              {
+                "civilization": "火"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "civilization": "闇"
+              },
+              {
+                "civilization": "火"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "civilization": "闇"
+              },
+              {
+                "civilization": "火"
+              }
+            ]
+          }
+        ]
+      },
+      "breaker": 3,
+      "g2326AllGraveReduction": true,
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": 3,
+          "to": "grave",
+          "g2326Variable": true,
+          "g2326Mode": "cast"
+        }
+      ],
+      "supportBatch": "phase-2326",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2325,
-    "checkedAt": "2026-12-01T16:20:54.318Z",
-    "baseCount": 11122,
+    "phase": 2326,
+    "checkedAt": "2026-12-01T16:27:26.989Z",
+    "baseCount": 11125,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11125,
+    "totalCount": 11128,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36304/"
+      "https://dm.takaratomy.co.jp/rule/qa/39645/",
+      "https://dm.takaratomy.co.jp/rule/qa/39675/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -407102,6 +407283,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2325,
+        "checkedAt": "2026-12-01T16:20:54.318Z",
+        "baseCount": 11122,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11125,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36304/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]
