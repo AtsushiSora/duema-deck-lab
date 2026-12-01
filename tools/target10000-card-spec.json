@@ -137544,5 +137544,277 @@
         "dm23ex2-087"
       ]
     }
+  },
+  "dmrp02-s02": {
+    "phase": 2333,
+    "faces": [
+      {
+        "name": "気高き魂 不動",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "NEO進化：自分の光のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nW・ブレイカー\n自分のNEOクリーチャーが攻撃する時、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに置いてもよい。\n自分のクリーチャーがバトルゾーンから自分の墓地以外のゾーンに置かれる時、かわりにバトルゾーンにとどまる。",
+        "race": "メタリカ",
+        "powerText": "6500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "g556Neo": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ShieldTop",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g1954NonGraveStay": true
+          }
+        }
+      ]
+    }
+  },
+  "dmex08-265": {
+    "phase": 2333,
+    "faces": [
+      {
+        "name": "気高き魂 不動",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "NEO進化：自分の光のクリーチャー１体の上に置いてもよい。\nW・ブレイカー\n自分のNEOクリーチャーが攻撃する時、自分の山札の上から１枚目を裏向きのまま、新しいシールドとしてシールドゾーンに置いてもよい。\n自分のクリーチャーがバトルゾーンから墓地以外のゾーンに置かれる時、かわりにバトルゾーンにとどまる。",
+        "race": "メタリカ",
+        "powerText": "6500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "g556Neo": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ShieldTop",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g1954NonGraveStay": true
+          }
+        }
+      ]
+    }
+  },
+  "dm25ex1-012": {
+    "phase": 2333,
+    "faces": [
+      {
+        "name": "オウ華武器・オウ禍武斗",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "NEO進化：自然のクリーチャー１体の上に置いてもよい。\nT・ブレイカー\n自分の進化クリーチャーすべてのパワーを２倍にし、「パワード・ブレイカー」を与える。それらは、それよりパワーが小さいクリーチャーにブロックされない。\n相手のパワーが12000より小さいクリーチャーが出て、その能力がトリガーする時、これが進化クリーチャーなら、かわりにその能力はトリガーしない。",
+        "race": "グランセクト",
+        "powerText": "17000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g2333EvolutionPowerDouble": true,
+      "g2333SmallEntrySilence": true,
+      "g569Aura": {
+        "filter": {
+          "creature": true,
+          "evolution": true
+        }
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "evolution": true
+          },
+          "grants": {
+            "poweredBreaker": true
+          }
+        }
+      ]
+    }
+  },
+  "dm25rp1-001": {
+    "phase": 2333,
+    "faces": [
+      {
+        "name": "回転の精霊ナイッショエル",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "NEO進化：光、水、または自然のクリーチャー１体の上に置いてもよい。\nNEO進化クリーチャーとして召喚するなら、このクリーチャーの召喚コストを２少なくする。\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。次の相手のターンのはじめに、それらはアンタップしない。\n自分の進化クリーチャーが破壊される時、墓地に置くかわりにシールド化してもよい。",
+        "race": "ジャイアント・エンジェル・コマンド",
+        "powerText": "7500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "g1059NeoSummonDiscount": 2,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "evolution": true
+          },
+          "grants": {
+            "g842OptionalDestroyShield": {},
+            "g2333ShieldOrder": true
+          }
+        }
+      ]
+    }
+  },
+  "dm25ex3-rp1001": {
+    "phase": 2333,
+    "faces": [
+      {
+        "name": "回転の精霊ナイッショエル",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "NEO進化：光、水、または自然のクリーチャー１体の上に置いてもよい。\nNEO進化クリーチャーとして召喚するなら、このクリーチャーの召喚コストを２少なくする。\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。次の相手のターンのはじめに、それらはアンタップしない。\n自分の進化クリーチャーが破壊される時、墓地に置くかわりにシールド化してもよい。",
+        "race": "ジャイアント・エンジェル・コマンド",
+        "powerText": "7500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "g1059NeoSummonDiscount": 2,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "evolution": true
+          },
+          "grants": {
+            "g842OptionalDestroyShield": {},
+            "g2333ShieldOrder": true
+          }
+        }
+      ]
+    }
   }
 }

@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.857';
+export const ENGINE_VERSION='0.602.858';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -3035,7 +3035,7 @@ function moveCreatures(s,moves,after=null){
  const shieldReplacement={
   ...(attachShield?{g1299DestroyToShield:true}:{}),
   ...((mandatoryShield||optionalShield)&&canAddShield(s,m.player)?
-   {g842DestroyShield:true,...(c.g1911FaceUpDestroyShield||taiyoShield2039?{g1911FaceUpDestroyShield:true}:{}),...(crossedShield?{g1231CrossShield:true}:{}),...(c.g1069DestroyShieldStack?{g1069DestroyShieldStack:true}:{}),...(optionalShield?{g842ShieldOptional:true}:{})}:{})
+   {g842DestroyShield:true,...(c.g1911FaceUpDestroyShield||taiyoShield2039?{g1911FaceUpDestroyShield:true}:{}),...(crossedShield?{g1231CrossShield:true}:{}),...(c.g1069DestroyShieldStack?{g1069DestroyShieldStack:true}:{}),...(optionalShield?{g842ShieldOptional:true,...(c.g2333ShieldOrder?{g2333ShieldOrder:true}:{})}:{})}:{})
  };
  const takonchu1274=c.g1274Takonchu&&isDestruction&&!m.replacement&&s.active!==m.player&&isCreature(s,top);
  const allyLeaveHand=!m.replacement&&m.to!=='hand'&&!m.godPart&&(!m.cardOnly||!top.under?.length)&&
@@ -3098,6 +3098,12 @@ function advanceLeaving(s){if(s.lossEvent)return;
    else if(opts.battleBottomSource)row.plan={kind:'battleBottom1190'};
   }
   const top=ownCardForRow(s,row);
+  if(row.plan.kind==='shield842'&&row.g2333ShieldOrder&&top){
+   const group=[...layers(top),...attachedAuras1352(s,row.player,top)];
+   if((row.plan.order1802?.length||0)<group.length-1){
+    s.decision={type:'leaveReplace',player:top.cardOwner??row.player,owner:row.player,uid:row.uid,underOrder1802:true,shieldOrder2333:true,title:'別々にシールド化するカードの順番を選ぶ'};return;
+   }
+  }
   if(row.plan.kind==='underNeo1661'&&top){
    const group=[top,...attachedAuras1352(s,row.player,top)];
    if((row.plan.order1802?.length||0)<group.length-1){
@@ -3187,6 +3193,7 @@ function advanceLeaving(s){if(s.lossEvent)return;
   row.plan={kind:'leave'};
  }
  for(const row of batch.rows)if(row.plan.kind==='shield842'){
+  if(row.g2333ShieldOrder)row.g2333ShieldOrdered=row.plan.order1802||[];
   if(row.plan.key){(s.once??={})[row.plan.key]=s.turn;row.toOwnerShields=true;}
   row.g1781ShieldReplacement=true;
   if(row.g1911FaceUpDestroyShield)row.faceUp=true;
@@ -3581,6 +3588,7 @@ function advanceLeaving(s){if(s.lossEvent)return;
    extra.leaving(s,row.player,top,row.leaveKaku,batch.snapshot,row.to,row.to==='grave'&&row.destroy!==false);if(row.to==='grave')rememberBattleGrave(s,row.player,[top],batch);clearBattleState(top,row.to);if(row.faceDown){top.faceDown=true;top.tapped=false;}else if(row.tapped&&row.to==='mana')top.tapped=true;if(row.faceUp&&row.to==='shields')top.faceUp=true;if(row.to==='deckTop')placeOnTop(row,[top]);else if(row.shieldAttach)addShieldCard(s,row.g2214ShieldOwner??row.player,row.shieldAttach,top,{replacement:!!(row.replacement||row.g1781ShieldReplacement)});else if(row.to==='deck'&&row.g731Shuffling)returnAndShuffle(row,[top],top.cardId);else addDepartingCards(s,row,row.to,[top]);if(batch.after?.kind==='g1900Aegis'&&row.to==='deck')(batch.g1900AegisDraws??=[0,0])[top.cardOwner??row.player]++;log(s,row.player,'reconstruct',`${card(top).name}だけが${({hand:'手札',mana:'マナ',grave:'墓地',deck:row.g731Shuffling?'山札':'山札の下',deckTop:'山札の上',shields:'シールド',extra:'超次元ゾーン'})[row.to]||row.to}へ移動し、下の${card(base).name}が残る`,{cardId:top.cardId});
   }
   else{remove(own.battle,top.uid);if(s.attack&&(s.attack.attacker===top.uid||s.attack.target===top.uid))s.attack=null;const to=row.to==='grave'&&row.death?row.death:row.to,auras=attachedAuras1352(s,row.player,top),creatureCards=layers(top),cards=[...creatureCards,...auras];
+   if(row.g2333ShieldOrdered?.length){const order=row.g2333ShieldOrdered;cards.sort((a,b)=>(order.includes(a.uid)?order.indexOf(a.uid):order.length)-(order.includes(b.uid)?order.indexOf(b.uid):order.length));}
    if(row.g2028SplitApplied){const below=creatureCards.slice(1);rememberEvolutionGraveSources(s,row.player,top,[top,...auras],batch);for(const aura of auras){remove(own.battle,aura.uid);extra.leaving(s,row.player,aura,false,batch.snapshot,'grave',false);}extra.leaving(s,row.player,top,false,batch.snapshot,'grave',false);for(const y of [...creatureCards,...auras])clearBattleState(y,below.includes(y)?'hand':'grave');addDepartingCards(s,{...row,replacement:true},'grave',[top,...auras]);addDepartingCards(s,{...row,replacement:true,toOwnerHand:true},'hand',below);log(s,row.player,'leave',card(top).name+'の一番上を墓地に置き、進化元'+below.length+'枚を手札に戻した',{cardId:top.cardId});continue;}
    for(const aura of auras){remove(own.battle,aura.uid);extra.leaving(s,row.player,aura,false,batch.snapshot,to,false);}if(to==='grave'||row.cardOnly)rememberEvolutionGraveSources(s,row.player,top,to==='grave'?cards:creatureCards.slice(1),batch);if(row.g1089OrderDeck&&to==='deck')for(const owner of [row.player,1-row.player]){const rows=bottomCards(row,top).filter(r=>(cards.find(x=>x.uid===r.uid)?.cardOwner??row.player)===owner);if(rows.length>1)(batch.bottomOrders??=[]).push(extra.task('g78_BottomOrder',owner,top.cardId,{rows,ordered:[],newCards:true}));}if(row.cardOnly){const rest=cards.splice(1,creatureCards.length-1);for(const x of rest)clearBattleState(x,'grave');addZone(s,own,'grave',...rest);}extra.leaving(s,row.player,top,row.leaveKaku,batch.snapshot,to,row.destroy!==false&&to==='grave');for(const x of cards){clearBattleState(x,to);if(row.faceDown){x.faceDown=true;x.tapped=false;}else if(row.tapped&&to==='mana')x.tapped=true;if(to==='shields'&&(row.faceUp||auras.includes(x)))x.faceUp=true;}if(to==='deckTop')placeOnTop(row,cards);else if(row.shieldAttach)for(const x of cards)addShieldCard(s,row.g2214ShieldOwner??row.player,row.shieldAttach,x);else if(to==='deck'&&row.g731Shuffling)returnAndShuffle(row,cards,top.cardId);else if(to==='shields'&&(auras.length||row.g1069DestroyShieldStack&&cards.length>1)){
    cards[0].shieldStack=cards.slice(1);
@@ -3750,6 +3758,10 @@ export function evolutionBases(s,p,c,options={}){if(c.g1725GearEvolution)return 
 ];if(c.g45MDeck)return s.players[p].deck.slice(0,1);if(extra.phoenix.complex(s,p,c))return extra.phoenix.bases(s,p,c,options);if(c.ultraEvolution){const list=ultraBases(s,p,c);return list.reduce((n,x)=>n+costValue(effectiveCard(x,s)),0)>=c.ultraEvolution?list:[];}const condition=c.evolution||c.neoEvolution;if(c.manaEvolution&&!canMoveZone(s,p,'mana'))return[];if(c.graveEvolution&&!canMoveZone(s,p,'grave'))return[];if(c.manaEvolution)return s.players[p].mana.filter(x=>!x.faceDown&&card(x).type==='creature'&&matchesEvolution(x,condition,s,c)&&!(s.players[p].g34ManaHeld||[]).includes(x.uid)&&!(s.players[p].g20Holding||[]).includes(x));if(c.graveEvolution)return s.players[p].grave.filter(x=>card(x).type==='creature');return condition?s.players[p].battle.filter(x=>(isCreature(s,x)||card(x).shinkalize)&&matchesEvolution(x,condition,s,c)):[];}
 export function isEvolution(inst){if(inst.g1357Copies?.length&&!inst.sealed&&!inst.faceDown)return inst.g1357Copies.at(-1).evolution;return !!(card(inst).g45MDeck||card(inst).g50ForbiddenEvolution||card(inst).g48HandEvolution&&inst.under?.length||card(inst).sMax||card(inst).evolution||(card(inst).neoEvolution&&inst.under?.length));}
 export function selfTriggersStopped(s,p){return s.players[1-p].battle.some(x=>effectiveCard(x,s).stopSelfEntryAttack&&isEvolution(x));}
+function smallEntrySilence2333(s,p,inst){
+ if(!isCreature(s,inst)||power(inst,false,s)>=12000)return null;
+ return s.players[1-p].battle.find(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&isEvolution(x)&&effectiveCard(x,s).g2333SmallEntrySilence);
+}
 function fixedPower1111(x,s){
  return (x.powerModifiers||[]).find(m=>m.fixedPower!==undefined&&
   (!s||m.spellCost===undefined||!spellIgnored(s,{type:'spell',cost:m.spellCost,spellSource:m.spellSource})))?.fixedPower;
@@ -3761,7 +3773,10 @@ function drakeSources2038(s,x,data=null){
  return s.players[owner].battle.filter(y=>!y.sealed&&!y.faceDown&&isCreature(s,y)&&effectiveCard(y,s,true).g2038Drake).length;
 }
 function powerMultiplier1147(x,s=null,data=null){
- return (s?extra.samuraiPowerMultiplier(s,x)*2**drakeSources2038(s,x,data):1)*(x.powerModifiers||[]).reduce((factor,m)=>factor*(m.multiplier??1),1);
+ const owner=s&&isEvolution(x)?s.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid)):-1;
+ const evolutionSources=owner>=0?s.players[owner].battle.filter(y=>
+  (card(y).g2333EvolutionPowerDouble||y.g393JCopies?.length)&&!y.sealed&&!y.faceDown&&isCreature(s,y)&&effectiveCard(y,s,true).g2333EvolutionPowerDouble).length:0;
+ return (s?extra.samuraiPowerMultiplier(s,x)*2**(drakeSources2038(s,x,data)+evolutionSources):1)*(x.powerModifiers||[]).reduce((factor,m)=>factor*(m.multiplier??1),1);
 }
 export function power(c,attacking=false,context=null){
  if(context&&c.g393JZero?.turn===context.turn)return 0;
@@ -4453,7 +4468,9 @@ function entryReplacements1364(s,p,inst){
   blue=seed&&civilizations(d).includes('水')?select(p,'g2277Blue'):[],
   nori=creature&&String(d.race||'').includes('ジョーカーズ')?select(p,'g2277Nori').filter(x=>x.uid!==inst.uid):[];
  if(!gyou&&!sonic.length&&!blue.length&&!nori.length)return null;
- const silence=creature?['entrySilence','g1275Brakkio','selfEntrySilence'].flatMap(key=>select(1-p,key))[0]:undefined;
+ const ouka=smallEntrySilence2333(s,p,inst);
+ const silence=(creature?['entrySilence','g1275Brakkio','selfEntrySilence'].flatMap(key=>select(1-p,key))[0]:undefined)||
+  (ouka?{uid:ouka.uid,incarnation:ouka.incarnation||0,cardId:ouka.cardId}:undefined);
  return {gyou,sonic,blue,nori,silence};
 }
 function entryReplacementOption1364(s,queue){
@@ -4842,8 +4859,9 @@ function enterCreature(s,p,inst,baseUid=null,entryOptions={}){
   ...(replacements?{replacements,definition:c.id}:{})};
  const brakkio=isCreature(s,inst)&&s.players[1-p].battle.find(x=>!x.sealed&&!x.faceDown&&
   card(x).g1275Brakkio&&isCreature(s,x)&&!abilitiesIgnored(s,x));
+ const oukaMuted=smallEntrySilence2333(s,p,inst);
  const allEntryMuted=graveMuted||isCreature(s,inst)&&(selfTriggersStopped(s,p)||extra.muteEntry(s,p));
- const selfMuted=allEntryMuted||!!brakkio;
+ const selfMuted=allEntryMuted||!!brakkio||oukaMuted;
  // Entry history and opposing watchers also see entries that suppress the entering card's abilities.
  if(entryOptions.g2024Duelist&&isCreature(s,inst))extra.six.duelistEntry2024(s,p,inst,entryOptions.g2024Duelist);
  extra.six.observedEntry(s,p,inst,{...entryOptions,allEntryMuted,selfMuted});
@@ -4870,9 +4888,9 @@ function enterCreature(s,p,inst,baseUid=null,entryOptions={}){
  if(firstNamedEntry)(s.g1086NamedEntries??=[[],[]])[p].push(c.name);
  // The turn player's replacement takes priority over an opponent's entry-trigger replacement (QA 33614).
  const doublePriority=s.active===p&&canDoubleEntry1300(s,p);
- const stopped=!replacements&&!doublePriority&&(graveMuted||!!brakkio)||c.g31God&&genmuActive(s)&&costValue(c)<=5||c.abakuOni&&oniTime1303(s,p)||entryOptions.ignoreEntry||(isCreature(s,inst)&&(!c.stackOnlyEntry&&selfTriggersStopped(s,p)||extra.muteEntry(s,p)))||abilitiesIgnored(s,inst);
+ const stopped=!replacements&&!doublePriority&&(graveMuted||!!brakkio||oukaMuted)||c.g31God&&genmuActive(s)&&costValue(c)<=5||c.abakuOni&&oniTime1303(s,p)||entryOptions.ignoreEntry||(isCreature(s,inst)&&(!c.stackOnlyEntry&&selfTriggersStopped(s,p)||extra.muteEntry(s,p)))||abilitiesIgnored(s,inst);
  extra.six.completeGodEntry1877(s,p,inst,godEntry1877,{...entryOptions,selfMuted:stopped,allEntryMuted});
- if(stopped&&(c.effect||c.dragonEntryTap))log(s,p,'triggerPrevented',`${c.name}自身の登場時能力は${abilitiesIgnored(s,inst)?'能力の無視':graveMuted?'ブラキオ龍樹':brakkio?card(brakkio).name:c.abakuOni&&oniTime1303(s,p)?'鬼タイム':extra.muteEntry(s,p)?'マリニャンX':'GG'}によりトリガーしない`,{cardId:c.id});
+ if(stopped&&(c.effect||c.dragonEntryTap))log(s,p,'triggerPrevented',`${c.name}自身の登場時能力は${abilitiesIgnored(s,inst)?'能力の無視':graveMuted?'ブラキオ龍樹':brakkio?card(brakkio).name:c.abakuOni&&oniTime1303(s,p)?'鬼タイム':extra.muteEntry(s,p)?'マリニャンX':oukaMuted?card(oukaMuted).name:'GG'}によりトリガーしない`,{cardId:c.id});
  if(!stopped){
   if(c.waveSummonCast&&entryOptions.execution)enqueueEffect(s,p,{uid:inst.uid,incarnation:inst.incarnation,source:c.id,effect:'extended',task:extra.task('waveGraveCast',p,c.id)});
   for(const index of entryOptions.g1994FortE||[]){const rule=c.g1994FortE?.[index];if(rule)enqueueEffect(s,p,{uid:inst.uid,incarnation:inst.incarnation,source:c.id,effect:'extended',task:extra.task('g34_Sequence',p,c.id,{uid:inst.uid,incarnation:inst.incarnation,defs:rule.defs.map(d=>d.g1996PaidPower?{...d,filter:{...d.filter,belowPower:entryOptions.g1996FortEPowers?.[index]??0}}:d)})});}
@@ -6793,8 +6811,8 @@ function legalActionsCore1363(s){
   }
   if(d.type==='leaveReplace'&&d.underOrder1802){
    const row=s.leaving.rows.find(x=>x.uid===d.uid&&x.player===d.owner),top=ownCardForRow(s,row);
-   return [top,...attachedAuras1352(s,row.player,top)].filter(x=>!(row.plan.order1802||[]).includes(x.uid))
-    .map(x=>({...option('orderUnderNeo1802',card(x).name+'を次に重ねる',{uid:x.uid,cardId:x.cardId}),player:p}));
+   return [...(d.shieldOrder2333?layers(top):[top]),...attachedAuras1352(s,row.player,top)].filter(x=>!(row.plan.order1802||[]).includes(x.uid))
+    .map(x=>({...option('orderUnderNeo1802',card(x).name+(d.shieldOrder2333?'を次にシールド化する':'を次に重ねる'),{uid:x.uid,cardId:x.cardId}),player:p}));
   }
   if(d.type==='leaveReplace'){
    const row=s.leaving.rows.find(x=>x.uid===d.uid&&x.player===(d.owner??p)),v=leaveOptions(s,row),name=card(s.players[row.player].battle.find(x=>x.uid===row.uid)).name;

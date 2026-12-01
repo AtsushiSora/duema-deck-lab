@@ -370363,23 +370363,173 @@
       ],
       "supportBatch": "phase-2332",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp02-s02",
+      "name": "気高き魂 不動",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6500,
+      "race": "メタリカ",
+      "text": "NEO進化：自分の光のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nW・ブレイカー\n自分のNEOクリーチャーが攻撃する時、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに置いてもよい。\n自分のクリーチャーがバトルゾーンから自分の墓地以外のゾーンに置かれる時、かわりにバトルゾーンにとどまる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp02-s02",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "g556Neo": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ShieldTop",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g1954NonGraveStay": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2333",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex1-012",
+      "name": "オウ華武器・オウ禍武斗",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 17000,
+      "race": "グランセクト",
+      "text": "NEO進化：自然のクリーチャー１体の上に置いてもよい。\nT・ブレイカー\n自分の進化クリーチャーすべてのパワーを２倍にし、「パワード・ブレイカー」を与える。それらは、それよりパワーが小さいクリーチャーにブロックされない。\n相手のパワーが12000より小さいクリーチャーが出て、その能力がトリガーする時、これが進化クリーチャーなら、かわりにその能力はトリガーしない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex1-012",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g2333EvolutionPowerDouble": true,
+      "g2333SmallEntrySilence": true,
+      "g569Aura": {
+        "filter": {
+          "creature": true,
+          "evolution": true
+        }
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "evolution": true
+          },
+          "grants": {
+            "poweredBreaker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2333",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-001",
+      "name": "回転の精霊ナイッショエル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7500,
+      "race": "ジャイアント・エンジェル・コマンド",
+      "text": "NEO進化：光、水、または自然のクリーチャー１体の上に置いてもよい。\nNEO進化クリーチャーとして召喚するなら、このクリーチャーの召喚コストを２少なくする。\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。次の相手のターンのはじめに、それらはアンタップしない。\n自分の進化クリーチャーが破壊される時、墓地に置くかわりにシールド化してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-001",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "g1059NeoSummonDiscount": 2,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LockUntap606",
+          "g1019Tap": true
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "evolution": true
+          },
+          "grants": {
+            "g842OptionalDestroyShield": {},
+            "g2333ShieldOrder": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2333",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2332,
-    "checkedAt": "2026-12-01T17:17:39.347Z",
-    "baseCount": 11139,
+    "phase": 2333,
+    "checkedAt": "2026-12-01T17:28:17.546Z",
+    "baseCount": 11142,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11142,
+    "totalCount": 11145,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43932/",
-      "https://dm.takaratomy.co.jp/rule/qa/49602/",
-      "https://dm.takaratomy.co.jp/rule/qa/46590/"
+      "https://dm.takaratomy.co.jp/rule/qa/41092/",
+      "https://dm.takaratomy.co.jp/rule/qa/46506/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -408188,6 +408338,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44372/",
           "https://dm.takaratomy.co.jp/rule/qa/40856/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2332,
+        "checkedAt": "2026-12-01T17:17:39.347Z",
+        "baseCount": 11139,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11142,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43932/",
+          "https://dm.takaratomy.co.jp/rule/qa/49602/",
+          "https://dm.takaratomy.co.jp/rule/qa/46590/"
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
