@@ -367407,18 +367407,152 @@
       ],
       "supportBatch": "phase-2311",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex13-036",
+      "name": "武鍵の鎖 スピンパンダ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 2500,
+      "race": "ビーストフォーク/暴拳王国",
+      "text": "アバレチェーン：自分のクリーチャーが攻撃する時、それがこのターン最初の攻撃なら、このターンの終わりにアンタップし、次の自分のターンのはじめまで、「ブロッカー」を与える。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）\nこのクリーチャーがバトルゾーンを離れる時、そのパワーが０より大きければ、離れるかわりにとどまる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex13-036",
+      "limit": 4,
+      "g577Stay": {},
+      "g252AttackWatch": {
+        "who": "self",
+        "first": true,
+        "filter": {
+          "creature": true
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "AttackEndUntap408",
+            "g2312Blocker": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2312",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-012",
+      "name": "芸魔紅虎 カラクレナイゴ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "マジック・モンスター/ゲーム・コマンド",
+      "text": "スピードアタッカー\nW・ブレイカー\n自分の、サイキック・クリーチャーまたはデュエルメイト・クリーチャーがあれば、このクリーチャーの召喚コストを１少なくする。\nこのクリーチャーが攻撃する時、プレイヤーを１人選び、そのプレイヤーの墓地を持ち主の超次元ゾーンに置いてもよい。\nこのクリーチャーが離れた時、火のコスト７以下のクリーチャーを１体、自分の超次元ゾーンから出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-012",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g261Discount": {
+        "filter": {
+          "g2312PsychicOrMate": true
+        },
+        "amount": 1
+      },
+      "g34Attack": [
+        {
+          "op": "KaraGrave2312"
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Select",
+          "origin": "extra",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "火",
+            "max": 7
+          }
+        }
+      ],
+      "supportBatch": "phase-2312",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-051",
+      "name": "吹貴ゼツ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "サイバー・コマンド・ドラゴン",
+      "text": "O・ドライブ (このカードを実行する時、次のコストを追加で支払ってもよい。支払ったコストに合う{o}能力を得る）\n{o} [ll01] このクリーチャーが出た時、コスト４以下の呪文を１枚、自分の手札からコストを支払わずに唱える。\n{o} [dd01] このクリーチャーが出た時、コスト４以下のクリーチャーを１体、自分の墓地から出す。\nこのクリーチャーが破壊される時、墓地に置くかわりに手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-051",
+      "limit": 4,
+      "destroyToHand": true,
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "光"
+            ],
+            "defs": [
+              {
+                "op": "Execute",
+                "origin": "hand",
+                "spellOnly": true,
+                "max": 4,
+                "optional": false
+              }
+            ]
+          },
+          {
+            "colors": [
+              "闇"
+            ],
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "max": 4
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "g2312SeparateODrive": true,
+      "supportBatch": "phase-2312",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2311,
-    "checkedAt": "2026-12-01T13:52:10.973Z",
-    "baseCount": 11082,
+    "phase": 2312,
+    "checkedAt": "2026-12-01T14:00:35.048Z",
+    "baseCount": 11085,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11085,
+    "totalCount": 11088,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39646/"
+      "https://dm.takaratomy.co.jp/rule/qa/34337/",
+      "https://dm.takaratomy.co.jp/rule/qa/49404/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -404910,6 +405044,21 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2311,
+        "checkedAt": "2026-12-01T13:52:10.973Z",
+        "baseCount": 11082,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11085,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39646/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

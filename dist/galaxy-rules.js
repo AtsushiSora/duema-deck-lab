@@ -44,6 +44,8 @@ export function createGalaxyRules(api){
  }return true;}
  // QA45461: a conditional consequence of alternative payment does not start with an entry trigger.
  function gaiaEntryText(c){
+  // Zetsu has no innate entry trigger: only paid O-drive grants one (QA49404).
+  if(c.g2312SeparateODrive)return !!c.g1439Compiled&&!!c.g34Tasks?.length;
   // QA46861: the printed reminder for Super Soul Raid starts with a creature entry.
   if(c.g27Raid)return true;
   const trigger=/このクリーチャー(?:が|を)(?:バトルゾーンに)?出(?:た|した)(?:時|とき)/;
