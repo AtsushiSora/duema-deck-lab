@@ -369203,21 +369203,201 @@
       ],
       "supportBatch": "phase-2324",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy12-001",
+      "name": "頼むぜ！カツドン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 1000,
+      "race": "アウトレイジ",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、そのターン、このクリーチャーのパワーは自分の墓地にあるクリーチャー１体につき+1000される。\nこのクリーチャーは、パワーが6000以上の時、「Ｗ・ブレイカー」を得る。\nこのクリーチャーが破壊された時、「もう一杯!!」と言ってもよい。そうした場合、このクリーチャーを自分の山札の一番上に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy12-001",
+      "limit": 4,
+      "speedAttacker": true,
+      "g135PowerBreaker": true,
+      "g34Attack": [
+        {
+          "op": "CountPower561",
+          "zone": "grave",
+          "filter": {
+            "g228Face": {
+              "type": "creature"
+            }
+          },
+          "amount": 1000,
+          "defs": [
+            {
+              "op": "SelfBoost313",
+              "g536Source": true,
+              "g561Scale": true,
+              "power": 0
+            }
+          ]
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "SelfGraveBottom839",
+          "g1615Top": true
+        }
+      ],
+      "supportBatch": "phase-2325",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr01-006",
+      "name": "破壊王エメラルド・バベル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "デーモン・コマンド/ハンター",
+      "text": "このクリーチャーまたは自分の他のハンターをバトルゾーンに出した時、相手のクリーチャーを１体破壊してもよい。そうした場合、相手の墓地から進化ではないクリーチャーを１体選ぶ。相手はそれをバトルゾーンに出す。\nハンティング(バトル中、このクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-006",
+      "limit": 4,
+      "breaker": 2,
+      "g166Hunting": true,
+      "g251EntryDraw": {
+        "selfAlways": true,
+        "filter": {
+          "creature": true,
+          "race": "ハンター"
+        },
+        "defs": [
+          {
+            "op": "Target",
+            "filter": {
+              "creature": true
+            },
+            "to": "grave",
+            "optional": true,
+            "g587AfterSelection": true,
+            "after": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "owner": "opponent",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "g803DeployForOwner": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2325",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-007",
+      "name": "邪眼鎧悪ロマノフⅣ世",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ダークロード/ドラゴン・ゾンビ/ナイト",
+      "text": "ブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から３枚まで墓地に置く。その後、コスト４以下の、クリーチャーではないカードを１枚、自分の墓地からコストを支払わずに実行してもよい。こうして呪文を唱えたなら、それを唱えた後、墓地のかわりに山札の下に置く。\nカードが自分のシールドゾーンに表向きで置かれた時、相手のクリーチャーを１体選び、破壊してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-007",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "title": "墓地に置く枚数を選ぶ（3枚まで）",
+          "modes": [
+            {
+              "label": "0枚",
+              "defs": []
+            },
+            {
+              "label": "1枚",
+              "defs": [
+                {
+                  "op": "Mill",
+                  "n": 1,
+                  "g1042Together": true
+                }
+              ]
+            },
+            {
+              "label": "2枚",
+              "defs": [
+                {
+                  "op": "Mill",
+                  "n": 2,
+                  "g1042Together": true
+                }
+              ]
+            },
+            {
+              "label": "3枚",
+              "defs": [
+                {
+                  "op": "Mill",
+                  "n": 3,
+                  "g1042Together": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "Execute",
+          "origin": "grave",
+          "max": 4,
+          "nonCreature": true,
+          "optional": true,
+          "g2325SpellBottom": true
+        }
+      ],
+      "g2325FaceUpShieldAdded": [
+        {
+          "op": "Target",
+          "filter": {
+            "creature": true
+          },
+          "to": "grave",
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2325",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2324,
-    "checkedAt": "2026-12-01T16:04:58.913Z",
-    "baseCount": 11119,
+    "phase": 2325,
+    "checkedAt": "2026-12-01T16:20:54.318Z",
+    "baseCount": 11122,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11122,
+    "totalCount": 11125,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/31567/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36304/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -406907,6 +407087,21 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2324,
+        "checkedAt": "2026-12-01T16:04:58.913Z",
+        "baseCount": 11119,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11122,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/31567/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
