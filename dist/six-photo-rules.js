@@ -2382,6 +2382,22 @@ export function createSixPhotoRules(api){
   controller:t.controller??t.p,...(t.toOwnerHand?{toOwnerHand:true}:{}),...(t.toOwnerMana?{toOwnerMana:true}:{}),...(t.toOwnerShields?{toOwnerShields:true}:{}),...(t.to==='mana'&&t.g1540ManaTapped?{tapped:true}:{})})));
  if(t.after)start(s,t,t.after);}}
  // A resolved group effect is a snapshot, not an aura. Match the source creature through its layers for "other".
+ function seraphinaRows2240(s,t){
+  const own=s.players[t.p],used=new Set((t.selected||[]).map(r=>r.uid)),remaining=4-(t.spent||0);
+  return (t.ids||[]).flatMap(uid=>{
+   const x=own.deck.find(x=>x.uid===uid);if(!x||used.has(uid))return [];
+   return faces(api.zoneCard(s,t.p,x,'deck')).flatMap((c,face)=>c.type==='spell'&&colors(c).some(color=>color==='光'||color==='闇')&&cost(c)<=remaining?
+    [{uid,serial:x.zoneSerial||0,face,cost:cost(c),name:c.name,cardId:x.cardId}]:[]);
+  });
+ }
+ function finishSeraphina2240(s,t){
+  const own=s.players[t.p];for(const uid of t.ids||[])release(s,t.p,uid);
+  const rows=(t.selected||[]).flatMap(r=>{const x=own.deck.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);if(!x||!api.canMoveZone(s,t.p,'deck'))return [];remove(own.deck,r.uid);clear(x,'grave');return [{x,face:r.face}];});
+  if(rows.length)api.addZone(s,t.p,'grave',...rows.map(r=>r.x));
+  const refs=rows.filter(r=>own.grave.includes(r.x)).map(r=>({uid:r.x.uid,serial:r.x.zoneSerial||0,face:r.face}));
+  api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);
+  if(refs.length&&s.winner===null)put(s,{...t,op:'g34_SeraphinaCast2240',refs});
+ }
  function groupPowerRows(s,t){
   const ps=t.owner==='both'?[0,1]:[t.owner==='self'?t.p:1-t.p];
   return ps.flatMap(p=>creatures(s,p).filter(y=>!y.sealed&&y.uid!==t.excludeUid&&matches(s,p,y,t.filter)
@@ -7723,6 +7739,25 @@ export function createSixPhotoRules(api){
    }
   }else put(s,{...t,op:'g34_Order',rest:t.rest||'top',g259OrderTop:true,ordered:[]});
   break;
+ case'g34_Seraphina2240':{
+  const ids=look(s,{...t,n:own.deck.length});
+  api.log(s,t.p,'look','光または闇の呪文を合計コスト4以下で探す（山札の内容は非公開）',{cardId:t.source});
+  put(s,{...t,op:'g34_SeraphinaPick2240',ids,selected:[],spent:0});break;
+ }
+ case'g34_SeraphinaPick2240':{
+  const rows=seraphinaRows2240(s,t);
+  if(rows.length)choice(s,t,'光または闇の呪文を選ぶ（合計 '+t.spent+'/4）',[...rows.map(r=>opt(r.name,{uid:r.uid,serial:r.serial,face:r.face},8+r.cost,r.cardId)),opt('選択を終える',null,0)]);
+  else finishSeraphina2240(s,t);
+  break;
+ }
+ case'g34_SeraphinaCast2240':{
+  const rows=api.canMoveZone(s,t.p,'grave')?(t.refs||[]).flatMap(r=>{
+   const x=own.grave.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial),c=x&&faces(card(x))[r.face];
+   return c?.type==='spell'&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'grave')?[{r,x,c}]:[];
+  }):[];
+  if(rows.length)choice(s,t,'選んだ呪文から次に唱えるものを選ぶ',rows.map(({r,x,c})=>opt(c.name,r,10+cost(c),x.cardId)));
+  break;
+ }
  case'g34_SearchSpell2165':{
   const ids=look(s,{...t,n:t.top??own.deck.length}),options=ids.flatMap(uid=>{
    const y=own.deck.find(x=>x.uid===uid);
@@ -11749,6 +11784,19 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Put':doPut(s,t,v);break;
+ case'g34_SeraphinaPick2240':{
+  if(!v){finishSeraphina2240(s,t);break;}
+  const row=seraphinaRows2240(s,t).find(r=>r.uid===v.uid&&r.serial===v.serial&&r.face===v.face);
+  if(row)put(s,{...t,selected:[...t.selected,{uid:row.uid,serial:row.serial,face:row.face}],spent:t.spent+row.cost});
+  break;
+ }
+ case'g34_SeraphinaCast2240':{
+  const x=v&&own.grave.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=x&&faces(card(x))[v.face];
+  if(!c||c.type!=='spell'||!api.canMoveZone(s,t.p,'grave')||!api.canExecuteUnpaid(s,t.p,c)||!api.canCast(s,t.p,c,'grave'))break;
+  put(s,{...t,refs:t.refs.filter(r=>r.uid!==v.uid)});
+  cast(s,t.p,x.uid,true,null,v.face,null,'grave',card(t.source).name+'の能力');
+  break;
+ }
  case'g34_SearchSpell2165':{
   const y=v&&t.ids.includes(v.uid)&&own.deck.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=y&&faces(card(y))[v.face];
   const selected=c&&c.type==='spell'&&(!t.triggerOnly||c.trigger||c.triggerPlus||c.superTrigger)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')?v:null;
