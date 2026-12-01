@@ -8859,6 +8859,36 @@ export function createSixPhotoRules(api){
   if(n)start(s,t,[{op:'Draw',n,optional:true}]);
   break;
  }
+ case'g34_Finale2274':{
+  const owner=1-t.p,y=api.takeTop(s,owner);if(!y){api.deckCheck(s,owner);break;}
+  const cs=faces(api.zoneCard(s,owner,y,'deck')),creature=cs.some(c=>c.type==='creature'),spell=cs.some(c=>c.type==='spell');
+  api.log(s,t.p,'reveal',card(t.source).name+'で相手の山札の上を公開：'+card(y).name,{cardId:y.cardId});
+  clear(y,'grave');api.addZone(s,owner,'grave',y);api.deckCheck(s,owner);
+  if(s.winner!==null)break;
+  start(s,t,[...(creature?[{op:'Target',to:'grave',spell:true}]:[]),...(spell?[{op:'FinaleCast2274',owner,target:y.uid,serial:y.zoneSerial||0}]:[]),...(!creature&&!spell?[{op:'Select',origin:'grave',n:1,deploy:true,optional:true,filter:{creature:true}}]:[])]);
+  break;
+ }
+ case'g34_FinaleCast2274':{
+  const y=s.players[t.owner].grave.find(y=>y.uid===t.target&&(y.zoneSerial||0)===t.serial);
+  if(!y||!api.canMoveZone(s,t.owner,'grave'))break;
+  const options=faces(card(y)).flatMap((c,face)=>c.type==='spell'&&api.canCast(s,t.p,c,'grave',t.owner)&&api.canExecuteUnpaid(s,t.p,c)?[opt(c.name,face,20+cost(c),y.cardId)]:[]);
+  if(options.length)choice(s,t,'墓地に置いた相手の呪文をコストを支払わずに唱える？',[...options,skip()]);break;
+ }
+ case'g34_Meteor2274':
+  if(own.hand.length)choice(s,t,'捨てる自分の手札を1枚選ぶ',own.hand.map(y=>opt(card(y).name,y.uid,-cost(card(y)),y.cardId)));
+  else put(s,{...t,op:'g34_MeteorDraw2274',costs:[0]});
+  break;
+ case'g34_MeteorDraw2274':
+  start(s,t,[{op:'Draw',n:2},{op:'MeteorBudget2274',costs:t.costs}]);break;
+ case'g34_MeteorBudget2274':{
+  const max=Math.max(0,...t.costs.map(n=>n==='∞'?Infinity:n));
+  start(s,t,[{op:'Select',origin:'battle',owner:'opponent',n:2,optional:true,to:'grave',g173Targets:true,g193Select:true,...(max===Infinity?{}:{g513CostBudget:max}),filter:{element:true}},
+   {op:'IfOwn',filter:{g286FaceDownMana:4},defs:[{op:'MeteorRevive2274'}]}]);break;
+ }
+ case'g34_MeteorRevive2274':{
+  const ids=own.grave.filter(y=>y.g2274GraveTurn===s.turn).map(y=>y.uid);
+  if(ids.length)start(s,t,[{op:'Select',origin:'grave',n:'all',deploy:true,optional:true,g1991FutureEvolution:true,g530Ids:ids,filter:{creature:true,color:'火'}}]);break;
+ }
  case'g34_Sideways2273':{
   const y=opp.deck[3];if(y){y.g11Sideways=true;api.log(s,t.p,'deckSideways',card(t.source).name+'で相手の山札の上から4枚目を横向きにした',{cardId:t.source});}
   break;
@@ -10694,6 +10724,16 @@ export function createSixPhotoRules(api){
   if(v)put(s,{...t,picks:[...(t.picks||[]),v]});
   else reserveKariyaSpells1337(s,t);
   break;
+ case'g34_FinaleCast2274':{
+  const y=v!==null&&s.players[t.owner].grave.find(y=>y.uid===t.target&&(y.zoneSerial||0)===t.serial),c=y&&faces(card(y))[v];
+  if(!c||c.type!=='spell'||!api.canMoveZone(s,t.owner,'grave')||!api.canCast(s,t.p,c,'grave',t.owner)||!api.canExecuteUnpaid(s,t.p,c))break;
+  remove(s.players[t.owner].grave,y.uid);y.cardOwner??=t.owner;y.g5Origin='grave';y.finishTo='grave';(own.g34Holding??=[]).push(y);cast(s,t.p,y.uid,true,null,v,null,'g34Holding',card(t.source).name);break;
+ }
+ case'g34_Meteor2274':{
+  const y=own.hand.find(y=>y.uid===v);if(!y)break;
+  const costs=[...new Set(faces(api.zoneCard(s,t.p,y,'hand')).map(c=>{const n=cost(c);return n===Infinity?'∞':n;}))];
+  api.discardSelected(s,t.p,[y.uid],t.source,t.p,null,{...t,op:'g34_MeteorDraw2274',costs});break;
+ }
  case'g34_GraveSpell594':{
   if(t.g1353DLSys)put(s,{...t,op:'g34_AuraReattach1353'});
   if(!v||!graveSpellOptions594(s,t).some(({value:r})=>r.owner===v.owner&&r.uid===v.uid&&r.face===v.face&&r.serial===v.serial))break;
@@ -14983,6 +15023,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  battleGrave1122(s,p,x){queue(s,p,x,card(x.cardId).g1122BattleGrave);},
  graveAdded(s,p,all){
+  for(const y of all)y.g2274GraveTurn=s.turn;
   if(s.g767GraveEntries?.turn!==s.turn)s.g767GraveEntries={turn:s.turn,counts:[0,0]};
   s.g767GraveEntries.counts[p]+=all.length;
   if(s.g20LeavingUids&&s.leaving)s.leaving.g838GraveCount=(s.leaving.g838GraveCount||0)+all.length;
