@@ -371152,15 +371152,150 @@
       ],
       "supportBatch": "phase-2338",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23-002",
+      "name": "回収機兵カイゾック",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "グレートメカオー",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分のシールドを見る。その中から１枚、自分の墓地に置いてもよい。そうした場合、自分の山札の上から１枚目を、裏向きにして自分のシールドに置く。\nL・ゲート：グレートメカオー(このクリーチャーが破壊される時、墓地に置くかわりに、グレートメカオーを１体、自分の墓地から手札に戻してもよい。そうした場合、このクリーチャーを山札の一番下に置く)\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23-002",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Peek585",
+          "who": "self",
+          "all": true
+        },
+        {
+          "op": "ShieldGrave",
+          "optional": true,
+          "then": [
+            {
+              "op": "ShieldTop",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g955LGate": "グレートメカオー",
+      "supportBatch": "phase-2339",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr12-048",
+      "name": "猛友情 五郎丸・G",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "アウトレイジMAX",
+      "text": "バトルゾーンにある自分の、名前に《友情》とあるエグザイル・クリーチャーはすべて、「パワーアタッカー+2000」を得、シールドをさらに１枚ブレイクする。\nドロン・ゴー：このクリーチャーが破壊された時、名前に《G》とあるエグザイル・クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n自分の他の、名前に《猛友情 五郎丸・G》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr12-048",
+      "limit": 4,
+      "g1490Exile": true,
+      "g1490ExileLimit": "猛友情 五郎丸・G",
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g1490Exile": true,
+            "g220NameAny": [
+              "G"
+            ]
+          }
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "g1490Exile": true,
+            "g227NameIncludes": "友情"
+          },
+          "grants": {
+            "attackBonus": 2000,
+            "extraBreak": 1
+          }
+        }
+      ],
+      "supportBatch": "phase-2339",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr11-006",
+      "name": "神豚槍 ブリティッシュROCK",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "アウトレイジMAX/オラクル",
+      "text": "このクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。その後、自分の墓地にあるカードの枚数よりコストが小さい相手のクリーチャーを１体、破壊する。\nW・ブレイカー\nドロン・ゴー：このクリーチャーが破壊された時、名前に《神》とあるエグザイル・クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n自分の他の、名前に《神》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-006",
+      "limit": 4,
+      "g1490Exile": true,
+      "g1490ExileLimit": "神",
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g1490Exile": true,
+            "g220NameAny": [
+              "神"
+            ]
+          }
+        }
+      ],
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Mill",
+          "n": 1,
+          "optional": true
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "g1086BelowGrave": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2339",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2338,
-    "checkedAt": "2026-12-01T18:16:12.450Z",
-    "baseCount": 11157,
-    "newEffectCards": 2,
+    "phase": 2339,
+    "checkedAt": "2026-12-01T18:25:10.240Z",
+    "baseCount": 11159,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11159,
+    "totalCount": 11162,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -409073,6 +409208,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36411/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36412/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2338,
+        "checkedAt": "2026-12-01T18:16:12.450Z",
+        "baseCount": 11157,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11159,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

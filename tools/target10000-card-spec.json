@@ -139063,5 +139063,256 @@
         }
       ]
     }
+  },
+  "dm23-002": {
+    "phase": 2339,
+    "faces": [
+      {
+        "name": "回収機兵カイゾック",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分のシールドを見る。その中から１枚、自分の墓地に置いてもよい。そうした場合、自分の山札の上から１枚目を、裏向きにして自分のシールドに置く。\nL・ゲート：グレートメカオー(このクリーチャーが破壊される時、墓地に置くかわりに、グレートメカオーを１体、自分の墓地から手札に戻してもよい。そうした場合、このクリーチャーを山札の一番下に置く)\nW・ブレイカー",
+        "race": "グレートメカオー",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Peek585",
+          "who": "self",
+          "all": true
+        },
+        {
+          "op": "ShieldGrave",
+          "optional": true,
+          "then": [
+            {
+              "op": "ShieldTop",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g955LGate": "グレートメカオー"
+    }
+  },
+  "dmr12-048": {
+    "phase": 2339,
+    "faces": [
+      {
+        "name": "猛友情 五郎丸・G",
+        "typeText": "エグザイル・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "バトルゾーンにある自分の、名前に《友情》とあるエグザイル・クリーチャーはすべて、「パワーアタッカー+2000」を得、シールドをさらに１枚ブレイクする。\nドロン・ゴー：このクリーチャーが破壊された時、名前に《G》とあるエグザイル・クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n自分の他の、名前に《猛友情 五郎丸・G》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+        "race": "アウトレイジMAX",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1490Exile": true,
+      "g1490ExileLimit": "猛友情 五郎丸・G",
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g1490Exile": true,
+            "g220NameAny": [
+              "G"
+            ]
+          }
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "g1490Exile": true,
+            "g227NameIncludes": "友情"
+          },
+          "grants": {
+            "attackBonus": 2000,
+            "extraBreak": 1
+          }
+        }
+      ]
+    }
+  },
+  "dmr12-048M": {
+    "phase": 2339,
+    "faces": [
+      {
+        "name": "猛友情 五郎丸・G",
+        "typeText": "エグザイル・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "バトルゾーンにある自分の、名前に《友情》とあるエグザイル・クリーチャーはすべて、「パワーアタッカー+2000」を得、シールドをさらに１枚ブレイクする。\nドロン・ゴー：このクリーチャーが破壊された時、名前に《G》とあるエグザイル・クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n自分の他の、名前に《猛友情 五郎丸・G》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+        "race": "アウトレイジMAX",
+        "powerText": "5000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1490Exile": true,
+      "g1490ExileLimit": "猛友情 五郎丸・G",
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g1490Exile": true,
+            "g220NameAny": [
+              "G"
+            ]
+          }
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "g1490Exile": true,
+            "g227NameIncludes": "友情"
+          },
+          "grants": {
+            "attackBonus": 2000,
+            "extraBreak": 1
+          }
+        }
+      ]
+    }
+  },
+  "dmr11-006": {
+    "phase": 2339,
+    "faces": [
+      {
+        "name": "神豚槍 ブリティッシュROCK",
+        "typeText": "エグザイル・クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。その後、自分の墓地にあるカードの枚数よりコストが小さい相手のクリーチャーを１体、破壊する。\nW・ブレイカー\nドロン・ゴー：このクリーチャーが破壊された時、名前に《神》とあるエグザイル・クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n自分の他の、名前に《神》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+        "race": "アウトレイジMAX/オラクル",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1490Exile": true,
+      "g1490ExileLimit": "神",
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g1490Exile": true,
+            "g220NameAny": [
+              "神"
+            ]
+          }
+        }
+      ],
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Mill",
+          "n": 1,
+          "optional": true
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "g1086BelowGrave": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dmr11-006M": {
+    "phase": 2339,
+    "faces": [
+      {
+        "name": "神豚槍 ブリティッシュROCK",
+        "typeText": "エグザイル・クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。その後、自分の墓地にあるカードの枚数よりコストが小さい相手のクリーチャーを１体、破壊する。\nW・ブレイカー\nドロン・ゴー：このクリーチャーが破壊された時、名前に《神》とあるエグザイル・クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n自分の他の、名前に《神》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+        "race": "アウトレイジMAX/オラクル",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1490Exile": true,
+      "g1490ExileLimit": "神",
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g1490Exile": true,
+            "g220NameAny": [
+              "神"
+            ]
+          }
+        }
+      ],
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Mill",
+          "n": 1,
+          "optional": true
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "g1086BelowGrave": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
   }
 }
