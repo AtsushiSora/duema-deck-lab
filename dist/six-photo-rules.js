@@ -1949,8 +1949,8 @@ export function createSixPhotoRules(api){
   if(moved[1])api.handMana(s,t.p,moved[1]);
  }
  function graveSpellOptions594(s,t){
-  return s.players.flatMap((owner,p)=>(!t.g1353DLSys||p!==t.p)&&api.canMoveZone(s,p,'grave')?owner.grave.flatMap(x=>faces(card(x)).flatMap((c,face)=>
-   c.type==='spell'&&(t.g1353DLSys||cost(c)<=t.max)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'grave',p)?[opt((p===t.p?'自分：':'相手：')+c.name,{uid:x.uid,owner:p,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[]
+  return s.players.flatMap((owner,p)=>(!(t.g1353DLSys||t.g2248EnemyGrave)||p!==t.p)&&api.canMoveZone(s,p,'grave')?owner.grave.flatMap(x=>faces(card(x)).flatMap((c,face)=>
+   c.type==='spell'&&(t.g1353DLSys||t.g2248EnemyGrave||cost(c)<=t.max)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'grave',p)?[opt((p===t.p?'自分：':'相手：')+c.name,{uid:x.uid,owner:p,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[]
   )):[]);
  }
  function adamSeeds1341(s,t){
@@ -9476,7 +9476,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_GraveSpell594':{
   const rows=graveSpellOptions594(s,t);
-  if(!t.g1353DLSys)choice(s,t,'コスト'+t.max+'以下の呪文をどちらかの墓地から唱える',[...rows,...(t.optional?[skip()]:[])]);
+  if(!t.g1353DLSys)choice(s,t,t.g2248EnemyGrave?'相手の墓地から呪文を1枚唱える？':'コスト'+t.max+'以下の呪文をどちらかの墓地から唱える',[...rows,...(t.optional?[skip()]:[])]);
   else if(rows.length)choice(s,t,'DL-Sys：相手の墓地の呪文を唱える？',[...rows,skip()]);
   else put(s,{...t,op:'g34_AuraReattach1353'});
   break;
@@ -13491,7 +13491,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if((s.extLimits||[]).some(l=>l.kind==='g2008AllShieldTriggers'&&l.player===p&&(l.max===undefined||cost(c)<=l.max)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))))return true;
   if(c.type==='creature'&&(c.evolution||c.neoEvolution)&&s.players[p].battle.some(y=>
    !y.sealed&&!y.faceDown&&!s.g20LeavingUids?.includes(y.uid)&&api.isCreature(s,y)&&effective(y,s).g1949EvoShieldTrigger))return true;
-  if(s.players[p].battle.some(y=>{if(y.sealed||y.faceDown||s.g20LeavingUids?.includes(y.uid)||!api.isCreature(s,y))return false;const rules=[effective(y,s).g1557ShieldTrigger,...(!api.ignored(s,y)?(y.godLinks||[]).map(part=>card({...part,godLinks:[]}).g1557ShieldTrigger):[])];return rules.some(r=>{if(!r)return false;const subject=r.g2056WholeCard?card(x):c;return (!r.faceUp||x.faceUp)&&(!r.condition||ownCondition(s,p,r.condition,y.uid))&&(!r.creature||subject.type==='creature')&&(!r.types||r.types.includes(subject.type))&&(!r.blocker||subject.blocker)&&(!r.civs||r.civs.some(color=>colors(subject).includes(color)))&&(!r.nameIncludes||String(subject.name).includes(r.nameIncludes))&&(!r.race||race(subject,r.race))&&(r.min===undefined||cost(subject)>=r.min)&&(r.max===undefined||cost(subject)<=r.max);});}))return true;
+  if(s.players[p].battle.some(y=>{if(y.sealed||y.faceDown||s.g20LeavingUids?.includes(y.uid)||!api.isCreature(s,y))return false;const rules=[effective(y,s).g1557ShieldTrigger,...(!api.ignored(s,y)?(y.godLinks||[]).map(part=>card({...part,godLinks:[]}).g1557ShieldTrigger):[])];return rules.some(r=>{if(!r)return false;const subject=r.g2056WholeCard?card(x):c;return (!r.linked||y.godLinks?.length)&&(!r.faceUp||x.faceUp)&&(!r.condition||ownCondition(s,p,r.condition,y.uid))&&(!r.creature||subject.type==='creature')&&(!r.types||r.types.includes(subject.type))&&(!r.blocker||subject.blocker)&&(!r.civs||r.civs.some(color=>colors(subject).includes(color)))&&(!r.nameIncludes||String(subject.name).includes(r.nameIncludes))&&(!r.race||race(subject,r.race))&&(r.min===undefined||cost(subject)>=r.min)&&(r.max===undefined||cost(subject)<=r.max);});}))return true;
   if(colors(c).includes('光')&&(s.extLimits||[]).some(l=>l.kind==='g1538LightShieldTriggers'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
   if(c.type==='creature'&&colors(c).includes('光')&&s.players[p].battle.some(y=>{
    if(y.sealed||y.faceDown||!card(y).g1266LightCreatureShieldTrigger||s.g20LeavingUids?.includes(y.uid))return false;
@@ -14323,9 +14323,9 @@ const grave=s.players[p].grave.flatMap(x=>{
    task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}]:[]),
    ...(c?.g404Inherited||[]).flatMap(r=>{const defs=r.grants.g189BattleWin?.filter(d=>!d.g752FirstOnly||w.g588FirstForUnit);return defs?.length?[{player:p,uid:x.uid,source:r.source,effect:'extended',task:task('g34_Sequence',p,r.source,{uid:x.uid,incarnation:x.incarnation||0,creatureOrigin:p,g1772CarrierCost:cost(c),defs})}]:[];}),
    ...(x&&!api.ignored(s,x)?[x,...(x.godLinks||[])].flatMap(part=>{
-    const defs=card({...part,godLinks:[]}).g1923GodBattleWin;
-    return defs?.length?[{player:p,uid:part.uid,source:part.cardId,effect:'extended',
-     task:task('g34_Sequence',p,part.cardId,{uid:part.uid,incarnation:part.incarnation||0,defs})}]:[];
+    const def=card({...part,godLinks:[]}),rules=[...(def.g1923GodBattleWin?.length?[{defs:def.g1923GodBattleWin}]:[]),...(def.g2248GodBattleWinAbilities||[])];
+    return rules.filter(r=>!r.linked||x.godLinks?.length).flatMap(({defs})=>defs?.length?[{player:p,uid:part.uid,source:part.cardId,effect:'extended',
+     task:task('g34_Sequence',p,part.cardId,{uid:part.uid,incarnation:part.incarnation||0,defs})}]:[]);
    }):[]),
    ...aegisEffects,...winWatches252(s,p,w),...rondoWins946(s,x,w),...boomerangWins1645(s,x)];
  },

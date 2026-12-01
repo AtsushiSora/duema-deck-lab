@@ -120668,5 +120668,173 @@
       },
       "race": "ゴッド・ノヴァ OMG/エンジェル・コマンド"
     }
+  },
+  "dmr11-003": {
+    "phase": 2248,
+    "faces": [
+      {
+        "name": "堕天左神エレクトラグライド",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーが攻撃する時、相手の墓地にある呪文を１枚、コストを支払わずに唱えてもよい。そうした場合、その後、相手はそのカードを自身の山札の一番下に置く。\nW・ブレイカー\n左G・リンク\nこのクリーチャーがゴッドとリンクした時、相手の山札の上から２枚を墓地に置かせてもよい。",
+        "race": "ゴッド・ノヴァ OMG/エンジェル・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "left",
+      "breaker": 2,
+      "g1878GodAttack": [
+        {
+          "op": "GraveSpell594",
+          "g2248EnemyGrave": true,
+          "optional": true
+        }
+      ],
+      "g1874GodLink": [
+        {
+          "op": "Offer",
+          "title": "相手の山札を2枚墓地に置く？",
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 2,
+              "opponent": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23ex1-031": {
+    "phase": 2248,
+    "faces": [
+      {
+        "name": "双魔左機 ミルク",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\n左G・リンク（このクリーチャーが出る時、「中央G・リンク」または「右G・リンク」を持つゴッドの左側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。離れる時は、その中の１枚を選ぶ）\nこのクリーチャーがリンクしている間、自分のシールドゾーンにあるゴッドすべてに「S・トリガー」を与える。",
+        "race": "メカ・ゴッド・ノヴァOMG/オラクル",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "left",
+      "trigger": true,
+      "g1557ShieldTrigger": {
+        "race": "ゴッド",
+        "linked": true
+      }
+    }
+  },
+  "dmr10-006": {
+    "phase": 2248,
+    "faces": [
+      {
+        "name": "真滅右神ジーザス・メリーチェーン",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーがバトルに勝った時、相手は自身のクリーチャーを１体選び、破壊する。\nW・ブレイカー\n右G・リンク（このクリーチャーをバトルゾーンに出す時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、その中の１枚を選ぶ）\nこのクリーチャーがリンクしている間、バトルに勝った時、無色カードを１枚、自分の墓地から手札に戻してもよい。",
+        "race": "ゴッド・ノヴァ/ドラゴン・ゾンビ",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "right",
+      "breaker": 2,
+      "g2248GodBattleWinAbilities": [
+        {
+          "defs": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "grave"
+            }
+          ]
+        },
+        {
+          "linked": true,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "noColor": true
+              },
+              "to": "hand"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr10-006M": {
+    "phase": 2248,
+    "faces": [
+      {
+        "name": "真滅右神ジーザス・メリーチェーン",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーがバトルに勝った時、相手は自身のクリーチャーを１体選び、破壊する。\nW・ブレイカー\n右G・リンク\nこのクリーチャーがリンクしている間、バトルに勝った時、無色カードを１枚、自分の墓地から手札に戻してもよい。",
+        "race": "ゴッド・ノヴァ/ドラゴン・ゾンビ",
+        "powerText": "9000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "right",
+      "breaker": 2,
+      "g2248GodBattleWinAbilities": [
+        {
+          "defs": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "grave"
+            }
+          ]
+        },
+        {
+          "linked": true,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "noColor": true
+              },
+              "to": "hand"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

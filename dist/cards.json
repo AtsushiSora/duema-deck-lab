@@ -361542,19 +361542,127 @@
       },
       "supportBatch": "phase-2247",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr11-003",
+      "name": "堕天左神エレクトラグライド",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "ゴッド・ノヴァ OMG/エンジェル・コマンド",
+      "text": "このクリーチャーが攻撃する時、相手の墓地にある呪文を１枚、コストを支払わずに唱えてもよい。そうした場合、その後、相手はそのカードを自身の山札の一番下に置く。\nW・ブレイカー\n左G・リンク\nこのクリーチャーがゴッドとリンクした時、相手の山札の上から２枚を墓地に置かせてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-003",
+      "limit": 4,
+      "g31God": "left",
+      "breaker": 2,
+      "g1878GodAttack": [
+        {
+          "op": "GraveSpell594",
+          "g2248EnemyGrave": true,
+          "optional": true
+        }
+      ],
+      "g1874GodLink": [
+        {
+          "op": "Offer",
+          "title": "相手の山札を2枚墓地に置く？",
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 2,
+              "opponent": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2248",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex1-031",
+      "name": "双魔左機 ミルク",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5500,
+      "race": "メカ・ゴッド・ノヴァOMG/オラクル",
+      "text": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\n左G・リンク（このクリーチャーが出る時、「中央G・リンク」または「右G・リンク」を持つゴッドの左側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。離れる時は、その中の１枚を選ぶ）\nこのクリーチャーがリンクしている間、自分のシールドゾーンにあるゴッドすべてに「S・トリガー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex1-031",
+      "limit": 4,
+      "g31God": "left",
+      "trigger": true,
+      "g1557ShieldTrigger": {
+        "race": "ゴッド",
+        "linked": true
+      },
+      "supportBatch": "phase-2248",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr10-006",
+      "name": "真滅右神ジーザス・メリーチェーン",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "ゴッド・ノヴァ/ドラゴン・ゾンビ",
+      "text": "このクリーチャーがバトルに勝った時、相手は自身のクリーチャーを１体選び、破壊する。\nW・ブレイカー\n右G・リンク（このクリーチャーをバトルゾーンに出す時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、その中の１枚を選ぶ）\nこのクリーチャーがリンクしている間、バトルに勝った時、無色カードを１枚、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-006",
+      "limit": 4,
+      "g31God": "right",
+      "breaker": 2,
+      "g2248GodBattleWinAbilities": [
+        {
+          "defs": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "grave"
+            }
+          ]
+        },
+        {
+          "linked": true,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "noColor": true
+              },
+              "to": "hand"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2248",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2247,
-    "checkedAt": "2026-12-01T02:02:49.041Z",
-    "baseCount": 10930,
+    "phase": 2248,
+    "checkedAt": "2026-12-01T02:07:36.987Z",
+    "baseCount": 10933,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10933,
+    "totalCount": 10936,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43754/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37032/"
+      "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "https://dm.takaratomy.co.jp/rule/qa/43752/"
     ],
     "next": [
       "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
@@ -398035,6 +398143,22 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2247,
+        "checkedAt": "2026-12-01T02:02:49.041Z",
+        "baseCount": 10930,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10933,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43754/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37032/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
         ]
       }
     ]

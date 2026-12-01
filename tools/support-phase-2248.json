@@ -1,0 +1,426 @@
+{
+  "phase": 2248,
+  "baseline": "b628cef300119011a39d54301eb5c8008fc7aaa1",
+  "checkedAt": "2026-12-01T02:07:36.987Z",
+  "baseCount": 10933,
+  "target": 11355,
+  "description": "Electraglide enemy grave spell, Milk linked shield triggers, and Merry Chain independent battle-win effects",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/43749/",
+    "https://dm.takaratomy.co.jp/rule/qa/43752/"
+  ],
+  "cards": [
+    {
+      "id": "dmr11-003",
+      "name": "堕天左神エレクトラグライド",
+      "canonicalId": "dmr11-003",
+      "printId": "dmr11-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-003",
+      "faces": [
+        {
+          "name": "堕天左神エレクトラグライド",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "このクリーチャーが攻撃する時、相手の墓地にある呪文を１枚、コストを支払わずに唱えてもよい。そうした場合、その後、相手はそのカードを自身の山札の一番下に置く。\nW・ブレイカー\n左G・リンク\nこのクリーチャーがゴッドとリンクした時、相手の山札の上から２枚を墓地に置かせてもよい。",
+          "race": "ゴッド・ノヴァ OMG/エンジェル・コマンド",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "left",
+        "breaker": 2,
+        "g1878GodAttack": [
+          {
+            "op": "GraveSpell594",
+            "g2248EnemyGrave": true,
+            "optional": true
+          }
+        ],
+        "g1874GodLink": [
+          {
+            "op": "Offer",
+            "title": "相手の山札を2枚墓地に置く？",
+            "defs": [
+              {
+                "op": "Mill",
+                "n": 2,
+                "opponent": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr11-003.jpg",
+      "imageSha256": "85b2b5f9347b0bd47128c27c5d20b91e72238f17ff96d434bbfa66c278dd3f0f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr11-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "50256628bf3f6b4843f17b28addbf2169fde4b5771dfb837e53611e1c1dce431",
+        "allSearchIds": [
+          "dmr11-003"
+        ],
+        "allExactPrints": [
+          "dmr11-003"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:07:36.987Z",
+        "sha256": "abfb847058a56319671aacea9edf2191e1cc7e0563ea6180cc0b9c05351789d1",
+        "facesMatched": true,
+        "imageSha256": "85b2b5f9347b0bd47128c27c5d20b91e72238f17ff96d434bbfa66c278dd3f0f"
+      }
+    },
+    {
+      "id": "dm23ex1-031",
+      "name": "双魔左機 ミルク",
+      "canonicalId": "dm23ex1-031",
+      "printId": "dm23ex1-031",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex1-031",
+      "faces": [
+        {
+          "name": "双魔左機 ミルク",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\n左G・リンク（このクリーチャーが出る時、「中央G・リンク」または「右G・リンク」を持つゴッドの左側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。離れる時は、その中の１枚を選ぶ）\nこのクリーチャーがリンクしている間、自分のシールドゾーンにあるゴッドすべてに「S・トリガー」を与える。",
+          "race": "メカ・ゴッド・ノヴァOMG/オラクル",
+          "powerText": "5500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "left",
+        "trigger": true,
+        "g1557ShieldTrigger": {
+          "race": "ゴッド",
+          "linked": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex1-031.jpg",
+      "imageSha256": "bf728c578d146c40f2949d190cdca404e9388ef126115e26d2d5040b43c7419b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex1-031-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "25023cda889ead81b19308d829c2c8bb4e3213c2cab6c404cc1549e72a6d6c64",
+        "allSearchIds": [
+          "dm23ex1-031",
+          "dm23ex3-015",
+          "dm26bd1-ex022",
+          "dmr09-052",
+          "dm26rp2-033"
+        ],
+        "allExactPrints": [
+          "dm23ex1-031"
+        ],
+        "excluded": [
+          {
+            "id": "dm23ex3-015",
+            "name": "救済のカルマ ミルク / リリーフ・水晶チャージャー"
+          },
+          {
+            "id": "dm26bd1-ex022",
+            "name": "救済のカルマ ミルク / リリーフ・水晶チャージャー"
+          },
+          {
+            "id": "dmr09-052",
+            "name": "救済のサトリ ミルク"
+          },
+          {
+            "id": "dm26rp2-033",
+            "name": "救済のラクシャ ミルク"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:07:36.987Z",
+        "sha256": "73a6408ab37ed70dd879ee13523b2bbacaedf4ca92a996c9e641b9f61c0b652a",
+        "facesMatched": true,
+        "imageSha256": "bf728c578d146c40f2949d190cdca404e9388ef126115e26d2d5040b43c7419b"
+      }
+    },
+    {
+      "id": "dmr10-006",
+      "name": "真滅右神ジーザス・メリーチェーン",
+      "canonicalId": "dmr10-006",
+      "printId": "dmr10-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-006",
+      "faces": [
+        {
+          "name": "真滅右神ジーザス・メリーチェーン",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーがバトルに勝った時、相手は自身のクリーチャーを１体選び、破壊する。\nW・ブレイカー\n右G・リンク（このクリーチャーをバトルゾーンに出す時、「中央G・リンク」または「左G・リンク」を持つゴッドの右側にリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕をすべて持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、その中の１枚を選ぶ）\nこのクリーチャーがリンクしている間、バトルに勝った時、無色カードを１枚、自分の墓地から手札に戻してもよい。",
+          "race": "ゴッド・ノヴァ/ドラゴン・ゾンビ",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "right",
+        "breaker": 2,
+        "g2248GodBattleWinAbilities": [
+          {
+            "defs": [
+              {
+                "op": "OpponentSelect",
+                "n": 1,
+                "to": "grave"
+              }
+            ]
+          },
+          {
+            "linked": true,
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "n": 1,
+                "optional": true,
+                "filter": {
+                  "noColor": true
+                },
+                "to": "hand"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr10-006.jpg",
+      "imageSha256": "f8179c1451ed06eb5c06c8d70cdd98709ff029aeb7e9d5c3aeff68379159816a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr10-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e74057b50959f18bb05e18a5d30bc527f352c5cf179611190bc2b6f5e089753d",
+        "allSearchIds": [
+          "dmr10-006",
+          "dmr10-006M"
+        ],
+        "allExactPrints": [
+          "dmr10-006",
+          "dmr10-006M"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:07:36.987Z",
+        "sha256": "39726a243d95683a3dbb0f19fac3d9d4dc5389cfe5786adaba027262e22b181e",
+        "facesMatched": true,
+        "imageSha256": "f8179c1451ed06eb5c06c8d70cdd98709ff029aeb7e9d5c3aeff68379159816a"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmr10-006M",
+      "name": "真滅右神ジーザス・メリーチェーン",
+      "canonicalId": "dmr10-006",
+      "printId": "dmr10-006M",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-006M",
+      "faces": [
+        {
+          "name": "真滅右神ジーザス・メリーチェーン",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーがバトルに勝った時、相手は自身のクリーチャーを１体選び、破壊する。\nW・ブレイカー\n右G・リンク\nこのクリーチャーがリンクしている間、バトルに勝った時、無色カードを１枚、自分の墓地から手札に戻してもよい。",
+          "race": "ゴッド・ノヴァ/ドラゴン・ゾンビ",
+          "powerText": "9000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31God": "right",
+        "breaker": 2,
+        "g2248GodBattleWinAbilities": [
+          {
+            "defs": [
+              {
+                "op": "OpponentSelect",
+                "n": 1,
+                "to": "grave"
+              }
+            ]
+          },
+          {
+            "linked": true,
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "n": 1,
+                "optional": true,
+                "filter": {
+                  "noColor": true
+                },
+                "to": "hand"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr10-006M.jpg",
+      "imageSha256": "ed6795c5429b59697bdeeff2805c36a64f874ac517cf27c3f5417d3796513901",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr10-006M-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e74057b50959f18bb05e18a5d30bc527f352c5cf179611190bc2b6f5e089753d",
+        "allSearchIds": [
+          "dmr10-006",
+          "dmr10-006M"
+        ],
+        "allExactPrints": [
+          "dmr10-006",
+          "dmr10-006M"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:07:36.987Z",
+        "sha256": "fa7c801faafb96cd964870ebda6f1461fed60a2f015ebc5bf98478bcc8aabfb2",
+        "facesMatched": true,
+        "imageSha256": "ed6795c5429b59697bdeeff2805c36a64f874ac517cf27c3f5417d3796513901"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "sha256": "dc1bed31aa733fc5446ea18219178d80f3d6874d371f15dcc6b6221844a7301d",
+      "checkedAt": "2026-12-01T02:07:36.987Z",
+      "reproduced": false,
+      "tests": "tests/standard2248-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《堕天左神エレクトラグライド》がバトルゾーンにいる状況で、自分は《プロジェクト・ゴッド》を唱えて《無法神類 G・イズモ》２枚を墓地に置きました。 《堕天左神エレクトラグライド》を《無法神類 G・イズモ》２枚とそれぞれリンクし、「リンクした時」の能力で相手の山札を上から４枚墓地に置けますか？ 類似例：《妖精左神パールジャム》《戦攻右神マッシヴ・アタック》 Aはい、能力が２回トリガーするので、合計４枚墓地に置けます。 クリーチャーは１体ずつバトルゾーンに出ます。１体目の《無法神類 G・イズモ》を《堕天左神エレクトラグライド》とリンクして出して、２体目を出す際に「中央G・リンク」で１体目の《無法神類 G・イズモ》と《堕天左神エレクトラグライド》のリンクを外し、２体目と《堕天左神エレクトラグライド》をリンクして出すことになり、合計２回リンクして、２回能力がトリガーします。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "sha256": "a357f34d8830561bda88d751f0ab2f2972d293ed5847b470e5cc5131b720fd70",
+      "checkedAt": "2026-12-01T02:07:36.987Z",
+      "reproduced": false,
+      "tests": "tests/standard2248-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のリンクしている《双魔左機 ミルク》《神人類 イズモ》と、リンクしている《「黒幕」》《悪魔右機 フリル》がバトルゾーンにいる状況です。 この状況で、自分が《聖霊左機 コットン》を出す際、《神人類 イズモ》と《「黒幕」》の「中央G・リンク」２つと、《悪魔右機 フリル》の「右G・リンク」をすべて解決できますか？ また、その際処理はどうなりますか？ Aはい、すべて解決できます。 まず、《神人類 イズモ》と《「黒幕」》の「中央G・リンク」で、好きな数のゴッドのリンクを１枚ずつ外してください。その後、《神人類 イズモ》と《「黒幕」》と、出そうとしている《聖霊左機 コットン》のリンク先をすべて選び、同時にリンクします。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "Other Gods using existing shield watches",
+      "Central G Link whole-entry simultaneous unlink/relink foundation"
+    ],
+    "rulingScope": "Each physical linked God retains independent attack, shield grant and battle-win abilities. Opponent-only spell face cast free from grave then owner bottom, with optional linked mill2. Milk normal S trigger and linked-only God shield grants including foreign spell shutdown and dynamic unlink timing. Merry two independently orderable win triggers, linked qualification recorded at trigger time, exact colorless grave card eligibility. Real two accounts and encrypted restores. Complex Central G Link QA43749/43752 remains pending real currently unimplemented cards.",
+    "resolvedPriorHeld": {
+      "phase": 2247,
+      "id": "dmr10-006",
+      "resolution": "Native God win hooks now queue each physical ability independently with separate battleWinOrder choices. Linked condition tested at trigger time; both physical roots and both controller-selected resolution orders pass."
+    },
+    "resolvedAttempts": "Battle test helper initially stopped in the normal block window, then expected ordinary effectOrder instead of native battleWinOrder. Helper and assertions now use actual legal battle flow. Losing comparison fixture corrected to Giliell11000. Final tests pass. Source-only new title changed from an undefined cost caption to the actual opponent-grave prompt; affected focused/check revalidated."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T02:07:36.987Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr11-003": 4,
+      "dm23ex1-031": 4,
+      "dmr10-006": 4,
+      "dmr10-006M": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    }
+  ],
+  "incompleteVerification": []
+}
