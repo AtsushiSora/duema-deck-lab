@@ -3565,6 +3565,36 @@ export function createSixPhotoRules(api){
   start(s,t,[...(found&&matches(s,t.p,found,filter)?[{op:'Put',origin:'deck',target:last}]:[]),{op:'RevealRelease514',ids},{op:'Shuffle405'}]);
   break;
  }
+ case'g34_LionelShield2307':{
+  const rows=own.shields.map((x,i)=>opt('相手のシールド '+(i+1),x.uid,10));
+  if(rows.length)choice(s,t,'ライオネル：相手のシールドを1つ選ぶ',rows,1-t.p);
+  break;
+ }
+ case'g34_LionelBreak2307':
+  if(own.shields.some(x=>x.uid===t.target))choice(s,t,'相手が選んだシールドをブレイクしますか？',[opt('ブレイクする',true,15),skip()]);
+  break;
+ case'g34_Wedding2307':
+  start(s,{...t,p:1-t.p,controller:t.controller??t.p},[{op:'Select',zones:['battle','hand'],n:4,to:'shields',toOwnerShields:true,g187OwnPick:true,g1654CreatureOrMana:true,title:'シールド化する自分のクリーチャーか手札を合計4つ選ぶ'}]);
+  break;
+ case'g34_SuspensePick2307':{
+  const picks=t.picks||[],rows=api.canMoveZone(s,1-t.p,'grave')?opp.grave.flatMap(x=>x.faceDown||picks.some(r=>r.uid===x.uid)?[]:faces(card(x)).flatMap((c,face)=>c.type==='spell'?[opt(c.name,{uid:x.uid,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[])):[];
+  if(t.g2307Confirmed||picks.length>=3||!rows.length){
+   const refs=[];
+   for(const ref of picks){const x=opp.grave.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);if(!x||!api.canMoveZone(s,1-t.p,'grave'))continue;remove(opp.grave,x.uid);x.cardOwner??=1-t.p;x.g5Origin='grave';x.g1337GraveHeld=true;(own.g34Holding??=[]).push(x);refs.push(ref);}
+   put(s,{...t,op:'g34_SuspenseNext2307',refs,pending:refs});
+  }else choice(s,{...t,picks},'相手の墓地の呪文を3枚まで選ぶ',[...rows,opt('この内容で唱える',null,0)]);
+  break;
+ }
+ case'g34_SuspenseNext2307':{
+  const pending=(t.pending||[]).filter(r=>own.g34Holding?.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial));
+  if(!pending.length){put(s,{...t,op:'g34_SuspenseBottom2307',ordered:[]});break;}
+  choice(s,{...t,pending},'次に唱える呪文を選ぶ',pending.map(r=>{const x=own.g34Holding.find(x=>x.uid===r.uid);return opt(faces(card(x))[r.face].name,r,20,x.cardId);}));break;
+ }
+ case'g34_SuspenseBottom2307':{
+  const refs=api.canMoveZone(s,1-t.p,'grave')?(t.refs||[]).filter(r=>opp.grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)):[],ordered=(t.ordered||[]).filter(uid=>refs.some(r=>r.uid===uid)),left=refs.filter(r=>!ordered.includes(r.uid));
+  if(left.length>1){choice(s,{...t,refs,ordered},'山札の下に置く呪文の順序を選ぶ（上から）',left.map(r=>{const x=opp.grave.find(x=>x.uid===r.uid);return opt(card(x).name,r.uid,0,x.cardId);}),1-t.p);break;}
+  const ids=[...ordered,...left.map(r=>r.uid)],xs=ids.map(uid=>remove(opp.grave,uid)).filter(Boolean);for(const x of xs)clear(x,'deck');if(xs.length)api.addZone(s,1-t.p,'deck',...xs);break;
+ }
  case'g34_WeddingHands1603':{
   const n=t.n??creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&colors(effective(x,s)).length===0).length;
   if(n>0&&opp.hand.length)choice(s,{...t,n},'自身の手札からシールド化するカードを1枚選ぶ（残り'+n+'枚）',[...opp.hand.map(x=>opt(card(x).name,x.uid,0,x.cardId)),...(t.optional?[skip()]:[])],1-t.p);
@@ -10982,6 +11012,18 @@ export function createSixPhotoRules(api){
   if(t.after)put(s,{...t.after,g464Reducers:t.selected});
   else{const args=[...t.args];args[18]=t.selected;api.cast(s,t.p,...args);}
  }break;
+ case'g34_LionelShield2307':if(own.shields.some(x=>x.uid===v))put(s,{...t,op:'g34_LionelBreak2307',target:v});break;
+ case'g34_LionelBreak2307':if(v===true&&own.shields.some(x=>x.uid===t.target))start(s,t,[{op:'Break497',owner:'self',n:1,selected:[t.target],g1342AlreadyCounted:true}]);break;
+ case'g34_SuspensePick2307':if(v)put(s,{...t,picks:[...(t.picks||[]),v]});else put(s,{...t,picks:t.picks||[],op:'g34_SuspensePick2307',g2307Confirmed:true});break;
+ case'g34_SuspenseNext2307':{
+  if(!t.pending.some(r=>r.uid===v?.uid&&r.face===v.face&&r.serial===v.serial))break;
+  const x=own.g34Holding?.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);if(!x)break;
+  put(s,{...t,pending:t.pending.filter(r=>r.uid!==v.uid)});
+  const c=faces(card(x))[v.face];
+  if(!api.canMoveZone(s,1-t.p,'grave')||!api.canExecuteUnpaid(s,t.p,c)||!api.canCast(s,t.p,c,'grave',1-t.p)){remove(own.g34Holding,x.uid);delete x.g5Origin;delete x.g1337GraveHeld;s.players[1-t.p].grave.push(x);break;}
+  x.finishTo='grave';cast(s,t.p,x.uid,true,null,v.face,null,'g34Holding',card(t.source).name);break;
+ }
+ case'g34_SuspenseBottom2307':if((t.refs||[]).some(r=>r.uid===v))put(s,{...t,ordered:[...(t.ordered||[]),v]});break;
  case'g34_WeddingHands1603':{
   const x=s.players[1-t.p].hand.find(x=>x.uid===v);if(x)zoneMove(s,1-t.p,'hand',v,'shields',{...t,g904ShieldOwner:x.cardOwner??1-t.p});
   if(t.n>1)put(s,{...t,n:t.n-1});

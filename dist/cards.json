@@ -366851,21 +366851,117 @@
       "g1603Kappa": true,
       "supportBatch": "phase-2306",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr05-v01",
+      "name": "「俺」の頂 ライオネル",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 13000,
+      "race": "アンノウン/ゼニス",
+      "text": "ブロッカー\nこのクリーチャーを召喚してバトルゾーンに出した時、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに加える。その後、自分のシールドをひとつ、相手に選ばせる。そのシールドを自分の手札に加えてもよい。\n自分の手札に加えるシールドカードはすべて「S・トリガー」を得る。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nエターナル・Ω(このクリーチャーがバトルゾーンを離れる時、かわりに手札に戻す)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-v01",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 3,
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        },
+        {
+          "op": "LionelShield2307"
+        }
+      ],
+      "g1557ShieldTrigger": {
+        "g2056WholeCard": true
+      },
+      "g34Omega": true,
+      "supportBatch": "phase-2307",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr06-s02",
+      "name": "「祝」の頂 ウェディング",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 11,
+      "power": 13000,
+      "race": "アンノウン/ゼニス",
+      "text": "このクリーチャーを召喚してバトルゾーンに出した時、相手はバトルゾーンの自分のクリーチャーまたは自身の手札から合計４枚選び、新しいシールドとして裏向きにし、自身のシールドゾーンに加える。\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを自身の手札に加えるかわりに墓地に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nエターナル・Ω(このクリーチャーがバトルゾーンを離れる時、かわりに手札に戻す)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-s02",
+      "limit": 4,
+      "breaker": 3,
+      "shieldBurn": true,
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Wedding2307"
+        }
+      ],
+      "g34Omega": true,
+      "supportBatch": "phase-2307",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex3-S05",
+      "name": "「呪怨」の頂天 サスペンス",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 13000,
+      "race": "ゼニス・セレス",
+      "text": "水晶ソウル３（このクリーチャーを召喚する時、自分のマナゾーンにある裏向きのカードのマナの数字は３になる）\nスレイヤー\nT・ブレイカー\nこのクリーチャーが召喚によって出た時、相手は自身の手札をすべて捨てる。\nこのクリーチャーが攻撃する時、相手の墓地にある呪文を３枚まで、自分がコストを支払わずに唱える。それらの呪文をすべて唱えた後、相手は好きな順序で山札の下に置く。\nエターナル・Κ（このクリーチャーが離れる時、かわりに自分のマナゾーンにある裏向きのカードを３枚、表向きにしてもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex3-S05",
+      "limit": 4,
+      "g434CrystalSoul": 3,
+      "slayer": true,
+      "breaker": 3,
+      "g1603Kappa": true,
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Discard",
+          "g756All": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "SuspensePick2307"
+        }
+      ],
+      "supportBatch": "phase-2307",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2306,
-    "checkedAt": "2026-12-01T12:59:41.233Z",
-    "baseCount": 11068,
+    "phase": 2307,
+    "checkedAt": "2026-12-01T13:13:45.018Z",
+    "baseCount": 11071,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11071,
+    "totalCount": 11074,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39394/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36565/",
+      "https://dm.takaratomy.co.jp/rule/qa/44183/",
+      "https://dm.takaratomy.co.jp/rule/qa/44611/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -404271,6 +404367,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2306,
+        "checkedAt": "2026-12-01T12:59:41.233Z",
+        "baseCount": 11068,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11071,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39394/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]
