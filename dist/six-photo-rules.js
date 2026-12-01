@@ -9240,6 +9240,10 @@ export function createSixPhotoRules(api){
   break;
  // Use the same physical top-card selector as normal milling.
  case'g34_MillMatch520':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}clear(y);api.addZone(s,t.p,'grave',y);const matched=!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter);api.deckCheck(s,t.p);if(s.winner!==null||!matched)break;if(t.defs){start(s,t,t.defs);break;}const host=sourceHost474(s,t);if(!host)break;const unit=host.x;if(t.untap){if(api.canUntap(unit)){const was=unit.tapped;unit.tapped=false;if(was)combined.untapped(s,host.p,unit);}}else{if(t.powerAttacker)(unit.powerModifiers??=[]).push({amount:t.powerAttacker,expires:'end',who:s.active,attackOnly:true,grantedAbility:true});if(t.breaker||t.unblockable||t.speedAttacker)(unit.g34Grants??=[]).push({turn:s.turn,...(t.breaker?{g313Breaker:t.breaker}:{}),...(t.unblockable?{unblockable:true}:{}),...(t.speedAttacker?{speedAttacker:true}:{})});}break;}
+ case'g34_ArashiRecover2340':{
+  const rows=(t.refs||[]).flatMap(r=>own.grave.filter(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial));
+  if(rows.length&&api.canMoveZone(s,t.p,'grave'))choice(s,t,'今墓地に置いたカードから1枚を手札に戻す',rows.map(x=>opt(card(x).name,x.uid,8+cost(card(x)),x.cardId)));break;
+ }
  case'g34_MillRecover791':{
   const milled=[];
   for(let i=0;i<t.n;i++){
@@ -9250,8 +9254,10 @@ export function createSixPhotoRules(api){
   }
   api.addZone(s,t.p,'grave',...milled);
   api.deckCheck(s,t.p);
-  if(s.winner===null&&milled.length)start(s,t,[{op:'Select',origin:'grave',to:'hand',n:1,optional:true,
-   g530Ids:milled.map(y=>y.uid),title:'今墓地に置いたカードを1枚まで手札に戻す'}]);
+  if(s.winner===null&&milled.length){
+   if(t.g2340Arashi)put(s,{...t,op:'g34_ArashiRecover2340',refs:milled.filter(y=>own.grave.some(x=>x.uid===y.uid)).map(y=>({uid:y.uid,serial:y.zoneSerial||0}))});
+   else start(s,t,[{op:'Select',origin:'grave',to:'hand',n:1,optional:true,g530Ids:milled.map(y=>y.uid),title:'今墓地に置いたカードを1枚まで手札に戻す'}]);
+  }
   break;
  }
  case'g34_MillExtraBreak745':{
@@ -11580,6 +11586,12 @@ export function createSixPhotoRules(api){
    put(s,{...t,op:'g34_Order',rest:'shuffle'});
   }else put(s,v?{...t,selected:[...t.selected,v]}:{...t,done:true});
   break;
+ case'g34_ArashiRecover2340':{
+  const ref=t.refs.find(r=>r.uid===v),x=ref&&own.grave.find(x=>x.uid===v&&(x.zoneSerial||0)===ref.serial);
+  if(!x||!api.canMoveZone(s,t.p,'grave'))break;
+  zoneMove(s,t.p,'grave',x.uid,'hand',t);
+  if(own.hand.includes(x)&&card(x).g1490Exile)start(s,t,[{op:'ShinkaGrant397',grant:{speedAttacker:true}}]);break;
+ }
  case'g34_Peek585':
   if(v&&t.g1078Exact)put(s,{...t,selected:[...(t.selected||[]),v]});
   else if(v){const row=peekRows585(s,t).find(r=>r.p===v.player&&r.x.uid===v.uid);if(row)showPeek585(s,{...t,viewed:[...(t.viewed||[]),v.uid]},[row]);}
@@ -15481,6 +15493,15 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  battleGrave1122(s,p,x){queue(s,p,x,card(x.cardId).g1122BattleGrave);},
+ handGrave2340(s,p,cards,origins){
+  const fromHand=new Set((origins||[]).filter(r=>r.p===p&&r.zone==='hand').map(r=>r.uid));
+  const n=cards.filter(x=>fromHand.has(x.uid)&&faces(api.zoneCard(s,p,x,'grave')).some(c=>c.type==='creature')).length;
+  if(!n)return;
+  for(const x of creatures(s,1-p)){
+   if(x.sealed||x.faceDown||s.g20LeavingUids?.includes(x.uid)||!(card(x).g2340HandGraveDraw||x.g393JCopies?.length||x.g1357Copies?.length)||!effective(x,s).g2340HandGraveDraw)continue;
+   for(let i=0;i<n;i++)queue(s,1-p,x,[{op:'Draw',n:1,optional:true}]);
+  }
+ },
  graveAdded(s,p,all){
   for(const y of all)y.g2274GraveTurn=s.turn;
   if(s.g767GraveEntries?.turn!==s.turn)s.g767GraveEntries={turn:s.turn,counts:[0,0]};
@@ -15668,7 +15689,7 @@ const grave=s.players[p].grave.flatMap(x=>{
       if(!defs.some(d=>d.g1633ColorlessVictimCost)||!victim.colors.length&&victim.g1145Cost!==undefined)
        queueBattle(s,p,watcher,defs.map(d=>d.g1633ColorlessVictimCost?{...d,filter:{...d.filter,exactCost:victim.g1145Cost}}:d));
      }
-   const watchers=before.filter(y=>y.p!==p&&(y.elementDraw||victim.creature&&y.opponentCreatureLeaves)||
+   const watchers=before.filter(y=>y.p!==p&&(y.elementDraw||victim.creature&&y.opponentCreatureLeaves&&(!y.opponentCreatureLeaves[0]?.g2340GraveOnly||to==='grave'))||
     to==='grave'&&victim.creature&&y.graveDraw&&key(y)!==key(victim));
    if(victim.creature)for(const y of before){
     if(y.p===p&&key(y)!==key(victim)&&card(y.cardId).g771Wing)watchers.push({...y,g771Wing:true});
