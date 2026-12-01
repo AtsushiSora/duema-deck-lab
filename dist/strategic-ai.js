@@ -9,7 +9,7 @@ export function createStrategicAI(api){
  const body=c=>c.type==='creature';
  const damage=c=>c.breaker==='∞'?20:Number(c.breaker??1)+(Number(c.extraBreak)||0);
  const key=a=>JSON.stringify(Object.fromEntries(Object.entries(a).filter(([k])=>k!=='id'&&k!=='label')));
- const publicCounters=['g1224Uses','g1131CreatureTapTurns','g618ShieldTurns','g612CreatureDeathTurn','g484BreakEnds','g481Attackers','g160FBad','g160FDiscardSerial','g160FDiscards','g160NAttacks','g160SAbisUses','g160SGraveTurn','g160SLost','g43Skip','g43UntapLimits','g47ManaLeft','g47ManaSeedUsed','g48MimiUsed','g49MolUsed','g50DiscardSerial','g42Lures','g41MomoUsed','g40Dachi','g40Summons','g40BadDebt','g39ClinnUsed','g37Gifts','g37Spells','g35BakuNoLose','g35SpellLocks','g35ZeroMana','g35AttackStops','g35Deferred','g35Permits','g35Terminal','g35FinalRev','g35Fuji','g35FirstGrave','g35Limone','g35GraveLeft','g34Executions','g34ShieldLeftTurn','g34Muku','g34Scarlet','g34Souzan','g34FirstTap','g34Discounts','g31Discounts','g31ExtraTurn','g29Grants','g29Delays','g29MolReady','challenge','g28DragonOnce','g27WestUsed','extLimits','once','extraTurns','noManaUse','creaturesEntered','finalUsed','finalHistory','g26Extreme','g26GardenUsed','darkTriggers',
+ const publicCounters=['g1224Uses','g1131CreatureTapTurns','g618ShieldTurns','g612CreatureDeathTurn','g484BreakEnds','g481Attackers','g160FBad','g160FDiscardSerial','g160FDiscards','g160NAttacks','g160SAbisUses','g160SGraveTurn','g160SLost','g43Skip','g43UntapLimits','g47ManaLeft','g47ManaSeedUsed','g48MimiUsed','g49MolUsed','g50DiscardSerial','g42Lures','g41MomoUsed','g40Dachi','g40Summons','g40BadDebt','g39ClinnUsed','g37Gifts','g37Spells','g35BakuNoLose','g35SpellLocks','g35ZeroMana','g35AttackStops','g35Deferred','g35Permits','g35Terminal','g35FinalRev','g35Fuji','g35FirstGrave','g35Limone','g35GraveLeft','g34Executions','g34ShieldLeftTurn','g34Muku','g34Scarlet','g34Souzan','g34FirstTap','g34Discounts','g31Discounts','g31ExtraTurn','g2254OrdinaryNext','g29Grants','g29Delays','g29MolReady','challenge','g28DragonOnce','g27WestUsed','extLimits','once','extraTurns','noManaUse','creaturesEntered','finalUsed','finalHistory','g26Extreme','g26GardenUsed','darkTriggers',
   'g13JagaUsed','g12LossUsed','g12NoLose','g15StarUsed','g16UsedMana','g17ManaUsed','g19MekraidUsed',
   'g20Attacks','g21ZenonUsed','g22UsedDiscount','g22UsedMana','g23Attacks','g23BalEntered','g25ManaUsed',
   'g2Spells','g3AttackSerial','g3CycleUsed','g3Debts','g3ReverseUsed','g5NextSummons','g7Battles',
@@ -32,6 +32,9 @@ export function createStrategicAI(api){
    rng:0x51a7,seed:0,actions:0,decision:null,after:[],log:[],
    metrics:[0,1].map(()=>({played:{},earlyPlayed:{},firstCreature:null,charges:0,breaks:0,triggers:0,turns:0}))};
   for(const k of publicCounters)if(s[k]!==undefined)out[k]=structuredClone(s[k]);
+  // Pending public end-of-turn losses affect planning without exposing private delayed selections.
+  const losses=(s.g537Delays||[]).filter(r=>r.when==='turnEnd'&&r.defs?.length===1&&r.defs[0].op==='Lose1779');
+  if(losses.length)out.g537Delays=losses.map(r=>({p:r.p,source:r.source,turn:r.turn,when:r.when,defs:[{op:'Lose1779'}]}));
   out.players=v.players.map((x,i)=>{
    const original=s.players[i],player={name:'Player '+i,turns:x.turns,
     hand:i===p?structuredClone(x.hand):x.hand.map((_,j)=>unknown('ai-hand-'+i+'-'+j)),

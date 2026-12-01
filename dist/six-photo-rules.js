@@ -3721,6 +3721,13 @@ export function createSixPhotoRules(api){
    move(s,[{player,uid:attacker.uid,to:'mana',controller:player}]);
   break;
  }
+ case'g34_BolbalTurn2254':
+  if(api.canAddTurn(s,t.p)){queueExtraTurn(s,t.p,{source:t.source,g2254EndLoss:true});api.log(s,t.p,'extraTurn','このターンの後に自分のターンを追加し、その追加ターンの終わりに敗北する',{cardId:t.source});}
+  break;
+ case'g34_SolpheniSweep2254':{
+  const rows=s.players[1-t.p].battle.filter(x=>!x.sealed&&!x.faceDown&&matches(s,1-t.p,x,{creatureOrSeed:true})),min=Math.min(...rows.map(x=>cost(effective(x,s))));
+  move(s,rows.filter(x=>cost(effective(x,s))===min).map(x=>({player:1-t.p,uid:x.uid,to:'grave',destroy:true,controller:t.p})));break;
+ }
  case'g34_ExtraTurn1795':
   if(t.attempted===10&&api.canAddTurn(s,t.p)){queueExtraTurn(s,t.p,{source:t.source});api.log(s,t.p,'extraTurn','このターンの後、もう一度自分のターンを行う',{cardId:t.source});}
   break;

@@ -1,0 +1,357 @@
+{
+  "phase": 2254,
+  "checkedAt": "2026-12-01T03:05:02.869Z",
+  "baseline": "06996bd64c31947878ff61814f804005ff87af7b",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10947,
+  "currentNames": 10950,
+  "remainingNames": 405,
+  "added": [
+    {
+      "id": "dm10-009",
+      "name": "無双竜機ボルバルザーク"
+    },
+    {
+      "id": "dmex16-011",
+      "name": "熱血英雄 モモギンガ"
+    },
+    {
+      "id": "dmrp21-005",
+      "name": "センメツ邪鬼 ＜ソルフェニ.鬼＞"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2254,
+    "baseline": "06996bd64c31947878ff61814f804005ff87af7b",
+    "originalDefinitionsUnchanged": 10947,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10950,
+    "uniqueIds": 10950,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10947,
+    "existingImageReferenceRowsUnchanged": 14394,
+    "officialPrintsReviewed": 7,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2254": {
+      "name": "official-2254",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2254.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.027,
+      "log": "tmp/duema-target-10000/official-2254.log",
+      "passed": 0,
+      "logSha256": "b82c1f90e05d6b5950577fa21217aba82715e79e70983f16a4ac6f246c4604ee"
+    },
+    "focused-2254-all": {
+      "name": "focused-2254-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2254-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.878,
+      "log": "tmp/duema-target-10000/focused-2254-all.log",
+      "passed": 77,
+      "logSha256": "e96568d7f04c894a789a6e09842c82e7a516086476e000c24ccc47c0f6080099"
+    },
+    "related-2254": {
+      "name": "related-2254",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=Landhead|turn already earned|Unknown paid summon|Unknown optional|super|Super|Kiyuri draws|Kiyuri may evolve|Tamaseed|Star Evolution|strategic planner never mutates|strategic policy is invariant",
+        "tests/standard574-effects.test.mjs",
+        "tests/standard1746-effects.test.mjs",
+        "tests/standard1779-effects.test.mjs",
+        "tests/standard1238-effects.test.mjs",
+        "tests/standard1052-effects.test.mjs",
+        "tests/strategic-ai.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.861,
+      "log": "tmp/duema-target-10000/related-2254.log",
+      "passed": 23,
+      "logSha256": "814bc74a44f5c0d7ebad819bfa4e7785eb5a90beb53f551d53acdaaf9a06a25e"
+    },
+    "check-2254": {
+      "name": "check-2254",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.979,
+      "log": "tmp/duema-target-10000/check-2254.log",
+      "passed": 0,
+      "logSha256": "8844eff98fb567a586e536f9ec27e4170533022e52576f3f8d61f8c08850f7a2"
+    },
+    "audit-2254": {
+      "name": "audit-2254",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.6,
+      "log": "tmp/duema-target-10000/audit-2254.log",
+      "passed": 0,
+      "logSha256": "d0d12811323c47c4439df89fea57a1d1e835a1857e4398a83b6baaf19faaeab4"
+    },
+    "invariants-2254": {
+      "name": "invariants-2254",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2254"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.294,
+      "log": "tmp/duema-target-10000/invariants-2254.log",
+      "passed": 0,
+      "logSha256": "1b10b4f32ad8c7a2db099579a204f75182109e34b7ae08586c235ec245dfc05f"
+    }
+  },
+  "totalTestsPassed": 100,
+  "manifest": "tools/support-phase-2254.json",
+  "supported": 10950,
+  "pending": 899,
+  "engineVersion": "0.602.778",
+  "held": [],
+  "nextCandidates": [
+    "Full top-deck mana provenance for Screamer",
+    "Wood2 competing replacement context",
+    "Monjiro exact ruby name matching"
+  ],
+  "verificationScope": "All seven official prints visually reviewed. Bolbalzark exact current-power6000 other-creature sweep and mandatory extra turn, loss bound only to the actual added turn (including token ordering/skip), current premium hall-of-fame limit maintained. Momoginga and Solpheni normal star evolution bases, attack effects, actual card-only departure and suppression; Solpheni seed-entry union-minimum creature/tamaseed sweep, mandatory discard then draw2. Physical UIDs and encrypted service/save continuation verified.",
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    },
+    {
+      "phase": 2254,
+      "id": "dmrp21-005",
+      "name": "センメツ邪鬼 ＜ソルフェニ.鬼＞",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41979/",
+      "reason": "公式QA41979のウシミツ童子＜マルバス.鬼＞によるタマシード起点の再進化は、未対応ウシミツ童子の実装が必要。通常のタマシード/火/レクスターズ進化と、出た時・攻撃時・カードが離れた時の全文は検証済み。厳密な関連組合せ再現は未完。",
+      "tests": "tests/standard2254-effects.test.mjs"
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2254-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2254-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.878,
+      "log": "tmp/duema-target-10000/focused-2254-all-previous-1796093858210279000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2254-all.log",
+      "reason": "Initial tests expected evolution decision name evolve instead of native evolution, used an incorrect fixed power modifier on the real dm01-108 power2000 card, and read extended choice targets through the wrong field. Corrected fixtures. Focused Rule500.5 regression then exposed an existing production bug: opponent-earned extra turns consumed the normal next turn. Fixed native nextTurn continuation with optional state, specific skip handling and AI public projection. Hypothetical planner test harness APIs completed; source card IDs/definitions and saved deck schemas remain unchanged."
+    },
+    {
+      "name": "focused-2254-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2254-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.285,
+      "log": "tmp/duema-target-10000/focused-2254-all-previous-1796093913756880000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2254-all.log",
+      "reason": "Initial tests expected evolution decision name evolve instead of native evolution, used an incorrect fixed power modifier on the real dm01-108 power2000 card, and read extended choice targets through the wrong field. Corrected fixtures. Focused Rule500.5 regression then exposed an existing production bug: opponent-earned extra turns consumed the normal next turn. Fixed native nextTurn continuation with optional state, specific skip handling and AI public projection. Hypothetical planner test harness APIs completed; source card IDs/definitions and saved deck schemas remain unchanged."
+    },
+    {
+      "name": "focused-2254-resume-before",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=Rule500.5",
+        "tests/standard2254-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.855,
+      "log": "tmp/duema-target-10000/focused-2254-resume-before.log",
+      "reason": "Initial tests expected evolution decision name evolve instead of native evolution, used an incorrect fixed power modifier on the real dm01-108 power2000 card, and read extended choice targets through the wrong field. Corrected fixtures. Focused Rule500.5 regression then exposed an existing production bug: opponent-earned extra turns consumed the normal next turn. Fixed native nextTurn continuation with optional state, specific skip handling and AI public projection. Hypothetical planner test harness APIs completed; source card IDs/definitions and saved deck schemas remain unchanged."
+    },
+    {
+      "name": "focused-2254-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2254-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.561,
+      "log": "tmp/duema-target-10000/focused-2254-all-previous-1796094228721263000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2254-all.log",
+      "reason": "Initial tests expected evolution decision name evolve instead of native evolution, used an incorrect fixed power modifier on the real dm01-108 power2000 card, and read extended choice targets through the wrong field. Corrected fixtures. Focused Rule500.5 regression then exposed an existing production bug: opponent-earned extra turns consumed the normal next turn. Fixed native nextTurn continuation with optional state, specific skip handling and AI public projection. Hypothetical planner test harness APIs completed; source card IDs/definitions and saved deck schemas remain unchanged."
+    },
+    {
+      "name": "focused-2254-ai",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=Strategic",
+        "tests/standard2254-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.712,
+      "log": "tmp/duema-target-10000/focused-2254-ai-previous-1796094183952099000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2254-ai.log",
+      "reason": "Initial tests expected evolution decision name evolve instead of native evolution, used an incorrect fixed power modifier on the real dm01-108 power2000 card, and read extended choice targets through the wrong field. Corrected fixtures. Focused Rule500.5 regression then exposed an existing production bug: opponent-earned extra turns consumed the normal next turn. Fixed native nextTurn continuation with optional state, specific skip handling and AI public projection. Hypothetical planner test harness APIs completed; source card IDs/definitions and saved deck schemas remain unchanged."
+    },
+    {
+      "name": "focused-2254-ai",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=Strategic",
+        "tests/standard2254-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.708,
+      "log": "tmp/duema-target-10000/focused-2254-ai-previous-1796094204577896000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2254-ai.log",
+      "reason": "Initial tests expected evolution decision name evolve instead of native evolution, used an incorrect fixed power modifier on the real dm01-108 power2000 card, and read extended choice targets through the wrong field. Corrected fixtures. Focused Rule500.5 regression then exposed an existing production bug: opponent-earned extra turns consumed the normal next turn. Fixed native nextTurn continuation with optional state, specific skip handling and AI public projection. Hypothetical planner test harness APIs completed; source card IDs/definitions and saved deck schemas remain unchanged."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}
