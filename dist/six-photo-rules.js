@@ -3308,6 +3308,27 @@ export function createSixPhotoRules(api){
   else for(const uid of ids)release(s,t.p,uid);break;
  }
  case'g34_JaouMill2305':{const rows=api.mill(s,t.p,3,{together:true})||[];if(s.winner===null){const refs=rows.filter(y=>own.grave.includes(y)).map(y=>({uid:y.uid,serial:y.zoneSerial||0}));if(refs.length)start(s,t,[{op:'Select',origin:'grave',n:1,optional:true,deploy:true,filter:{race:'デモニオ'},g530Ids:refs.map(r=>r.uid)}]);}break;}
+ case'g34_Harowei2347':{
+  const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
+  if(s.winner!==null)break;
+  if(y&&own.grave.includes(y)&&matches(s,t.p,y,{creature:true,nonEvolution:true,max:5}))start(s,t,[{op:'SelfDestroy'},{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
+  else start(s,t,[{op:'SelfBoost313',power:6000,breaker:2,g536Source:true},{op:'ShinkaGrant397',grant:{speedAttacker:true}}]);
+  break;
+ }
+ case'g34_RadioPick2347':{
+  const selected=t.selected||[],rows=creatures(s,1-t.p).filter(y=>!y.sealed&&!y.faceDown&&!selected.some(r=>r.uid===y.uid));
+  if(selected.length<3&&rows.length)choice(s,{...t,selected},'処理する自分のクリーチャーを3体選ぶ（'+selected.length+'/3）',rows.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},-api.power(y,false,s)/1000,y.cardId)),1-t.p);
+  else if(selected.length)put(s,{...t,op:'g34_RadioAssign2347',selected,index:0});
+  break;
+ }
+ case'g34_RadioAssign2347':{
+  if(t.index>=3)break;
+  const rows=t.selected.flatMap(r=>{const h=sourceHost474(s,r);return h?.p===1-t.p&&!h.x.sealed&&!h.x.faceDown&&api.isCreature(s,h.x)?[{r,x:h.x}]:[];});
+  if(!rows.length)break;
+  const to=['hand','mana','deck'][t.index];
+  choice(s,t,(['手札に加える','マナに置く','山札の下に置く'][t.index])+'自分のクリーチャーを選ぶ',rows.map(({r,x})=>opt(card(x).name,r,-api.power(x,false,s)/1000,x.cardId)),1-t.p);
+  break;
+ }
  case'g34_MillDeploy2171':{
   const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
   if(s.winner===null&&y&&own.grave.includes(y)&&matches(s,t.p,y,t.filter))start(s,t,[{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
@@ -5745,6 +5766,7 @@ export function createSixPhotoRules(api){
    {op:'Judge318',defs:[{op:'Offer',title:'エクストリーム・ブレインの効果をもう一度使う？',defs:[{op:'ExtremeBrain1953'}]}]}]);
   break;
  case'g34_BottomHand1953':
+  if(t.optional===false){if(own.deck.length)zoneMove(s,t.p,'deck',own.deck.at(-1).uid,'hand',t);api.deckCheck(s,t.p);break;}
   if(own.deck.length)choice(s,t,'山札の一番下のカードを手札に加える？',[
    opt('手札に加える',true,own.deck.length>1?12:-1000),opt('加えない',null,0)]);
   break;
@@ -12277,6 +12299,14 @@ export function createSixPhotoRules(api){
  case'g34_Launcher1955':
   put(s,v?{...t,selected:[...t.selected,v]}:{...t,op:'g34_LauncherFinish1955'});
   break;
+ case'g34_RadioPick2347':if(v)put(s,{...t,selected:[...t.selected,v]});break;
+ case'g34_RadioAssign2347':{
+  if(!t.selected.some(r=>r.uid===v?.uid&&r.incarnation===v.incarnation))break;
+  const h=sourceHost474(s,v),to=['hand','mana','deck'][t.index];
+  put(s,{...t,selected:t.selected.filter(r=>r.uid!==v.uid),index:t.index+1});
+  if(h?.p===1-t.p&&!h.x.sealed&&api.isCreature(s,h.x))move(s,[{player:h.p,uid:h.x.uid,to,destroy:false,controller:t.controller??t.p,...(to==='hand'?{toOwnerHand:true}:to==='deck'?{toOwnerDeck:true}:{toOwnerMana:true})}]);
+  break;
+ }
  case'g34_BottomHand1953':
   if(v&&own.deck.length)zoneMove(s,t.p,'deck',own.deck.at(-1).uid,'hand',t);
   api.deckCheck(s,t.p);

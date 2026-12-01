@@ -371953,23 +371953,202 @@
       ],
       "supportBatch": "phase-2346",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex1-003",
+      "name": "パルフェル・トリセラティ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5500,
+      "race": "メカ・デル・ディネロ",
+      "text": "エスケープ（このクリーチャーが破壊される時、墓地に置くかわりに自分のシールドを１つ手札に加えてもよい。ただし、その「S・トリガー」は使えない）\nこのクリーチャーが攻撃する時、自分のコスト４以下のクリーチャー１体につき、カードを１枚引いてもよい。\nシールドが１つ、自分のシールドゾーンを離れた時、光のコスト４以下のクリーチャーを１体、自分の手札から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-003",
+      "limit": 4,
+      "escape": true,
+      "g34Attack": [
+        {
+          "op": "CountDraw",
+          "zone": "battle",
+          "filter": {
+            "creature": true,
+            "max": 4
+          },
+          "optional": "each"
+        }
+      ],
+      "g2317ShieldGroupLeft": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "deploy": true,
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "max": 4
+          }
+        }
+      ],
+      "supportBatch": "phase-2347",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04s-023",
+      "name": "ハロウェーイ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "ジョーカーズ",
+      "text": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目を墓地に置く。それがコスト５以下の進化ではないクリーチャーなら、このクリーチャーを破壊して、そのクリーチャーをバトルゾーンに出す。それ以外なら、そのターン、このクリーチャーのパワーを+6000し、「スピードアタッカー」と「W・ブレイカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-023",
+      "limit": 4,
+      "joeDiscount": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Harowei2347"
+        }
+      ],
+      "supportBatch": "phase-2347",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04s-011",
+      "name": "ラジコンBOY",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 3000,
+      "race": "ジョーカーズ",
+      "text": "スーパー・S・トリガー スーパー・S・トリガー（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。その時自分のシールドが１つもなければ、このクリーチャーにxB能力を与える）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の一番下のカードを手札に加える。xBこのクリーチャーがバトルゾーンに出た時、相手は自身のクリーチャーを３体選び、そのうちの１体を自身の手札に加え、１体をマナゾーンに置き、１体を山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-011",
+      "limit": 4,
+      "superTrigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BottomHand1953",
+          "optional": false
+        }
+      ],
+      "g493SuperEntry": [
+        {
+          "op": "RadioPick2347",
+          "selected": []
+        }
+      ],
+      "supportBatch": "phase-2347",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex19-010",
+      "name": "ブランド ＜NEXT.Star＞",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "ビートジョッキー/ガイアール・コマンド・ドラゴン/ドラグナー/レクスターズ",
+      "text": "B・A・D２（このクリーチャーの召喚コストを２少なくしてもよい。そうしたら、このターンの終わりにこのクリーチャーを破壊する）\nスター進化：レクスターズまたは火のクリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手のパワー6000以下のクリーチャーを１体破壊する。その後、自分のマナゾーンに火のドラゴンが５体以上あれば、カードを１枚引いてもよい。そうしたら、自分の手札からドラゴンを１体出してもよい。\nこのカードが離れた時、その下にあったクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-010",
+      "limit": 4,
+      "bad": 2,
+      "g175Bad": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "maxPower": 6000,
+            "g199Power": true
+          }
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン",
+                "color": "火"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "deploy": true,
+                  "n": 1,
+                  "optional": true,
+                  "filter": {
+                    "creature": true,
+                    "race": "ドラゴン"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "UntapBase2260"
+        }
+      ],
+      "supportBatch": "phase-2347",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2346,
-    "checkedAt": "2026-12-01T19:28:45.081Z",
-    "baseCount": 11177,
-    "newEffectCards": 3,
+    "phase": 2347,
+    "checkedAt": "2026-12-01T19:38:37.438Z",
+    "baseCount": 11180,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11180,
+    "totalCount": 11184,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35477/",
-      "https://dm.takaratomy.co.jp/rule/qa/48123/",
-      "https://dm.takaratomy.co.jp/rule/qa/49089/"
+      "https://dm.takaratomy.co.jp/rule/qa/31656/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -410004,6 +410183,23 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2346,
+        "checkedAt": "2026-12-01T19:28:45.081Z",
+        "baseCount": 11177,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11180,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35477/",
+          "https://dm.takaratomy.co.jp/rule/qa/48123/",
+          "https://dm.takaratomy.co.jp/rule/qa/49089/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

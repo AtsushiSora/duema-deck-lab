@@ -140392,5 +140392,615 @@
         }
       ]
     }
+  },
+  "dm22ex1-003": {
+    "phase": 2347,
+    "faces": [
+      {
+        "name": "パルフェル・トリセラティ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "エスケープ（このクリーチャーが破壊される時、墓地に置くかわりに自分のシールドを１つ手札に加えてもよい。ただし、その「S・トリガー」は使えない）\nこのクリーチャーが攻撃する時、自分のコスト４以下のクリーチャー１体につき、カードを１枚引いてもよい。\nシールドが１つ、自分のシールドゾーンを離れた時、光のコスト４以下のクリーチャーを１体、自分の手札から出してもよい。",
+        "race": "メカ・デル・ディネロ",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "escape": true,
+      "g34Attack": [
+        {
+          "op": "CountDraw",
+          "zone": "battle",
+          "filter": {
+            "creature": true,
+            "max": 4
+          },
+          "optional": "each"
+        }
+      ],
+      "g2317ShieldGroupLeft": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "deploy": true,
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "max": 4
+          }
+        }
+      ]
+    }
+  },
+  "dm24ex4-006": {
+    "phase": 2347,
+    "faces": [
+      {
+        "name": "パルフェル・トリセラティ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "エスケープ（このクリーチャーが破壊される時、墓地に置くかわりに自分のシールドを１つ手札に加えてもよい。ただし、その「S・トリガー」は使えない）\nこのクリーチャーが攻撃する時、自分のコスト４以下のクリーチャー１体につき、カードを１枚引いてもよい。\n自分のシールドが離れた時、光のコスト４以下のクリーチャーを１体、自分の手札から出してもよい。",
+        "race": "メカ・デル・ディネロ",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "escape": true,
+      "g34Attack": [
+        {
+          "op": "CountDraw",
+          "zone": "battle",
+          "filter": {
+            "creature": true,
+            "max": 4
+          },
+          "optional": "each"
+        }
+      ],
+      "g2317ShieldGroupLeft": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "deploy": true,
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "max": 4
+          }
+        }
+      ]
+    }
+  },
+  "dmrp04s-023": {
+    "phase": 2347,
+    "faces": [
+      {
+        "name": "ハロウェーイ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目を墓地に置く。それがコスト５以下の進化ではないクリーチャーなら、このクリーチャーを破壊して、そのクリーチャーをバトルゾーンに出す。それ以外なら、そのターン、このクリーチャーのパワーを+6000し、「スピードアタッカー」と「W・ブレイカー」を与える。",
+        "race": "ジョーカーズ",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "joeDiscount": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Harowei2347"
+        }
+      ]
+    }
+  },
+  "promoy16-078": {
+    "phase": 2347,
+    "faces": [
+      {
+        "name": "ハロウェーイ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目を墓地に置く。それがコスト５以下の進化ではないクリーチャーなら、このクリーチャーを破壊して、そのクリーチャーをバトルゾーンに出す。それ以外なら、そのターン、このクリーチャーのパワーを+6000し、「スピードアタッカー」と「W・ブレイカー」を与える。",
+        "race": "ジョーカーズ",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "joeDiscount": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Harowei2347"
+        }
+      ]
+    }
+  },
+  "dmrp04s-011": {
+    "phase": 2347,
+    "faces": [
+      {
+        "name": "ラジコンBOY",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "スーパー・S・トリガー スーパー・S・トリガー（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。その時自分のシールドが１つもなければ、このクリーチャーにxB能力を与える）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の一番下のカードを手札に加える。xBこのクリーチャーがバトルゾーンに出た時、相手は自身のクリーチャーを３体選び、そのうちの１体を自身の手札に加え、１体をマナゾーンに置き、１体を山札の一番下に置く。",
+        "race": "ジョーカーズ",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "superTrigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BottomHand1953",
+          "optional": false
+        }
+      ],
+      "g493SuperEntry": [
+        {
+          "op": "RadioPick2347",
+          "selected": []
+        }
+      ]
+    }
+  },
+  "dmex19-010": {
+    "phase": 2347,
+    "faces": [
+      {
+        "name": "ブランド ＜NEXT.Star＞",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "B・A・D２（このクリーチャーの召喚コストを２少なくしてもよい。そうしたら、このターンの終わりにこのクリーチャーを破壊する）\nスター進化：レクスターズまたは火のクリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手のパワー6000以下のクリーチャーを１体破壊する。その後、自分のマナゾーンに火のドラゴンが５体以上あれば、カードを１枚引いてもよい。そうしたら、自分の手札からドラゴンを１体出してもよい。\nこのカードが離れた時、その下にあったクリーチャーをアンタップする。",
+        "race": "ビートジョッキー/ガイアール・コマンド・ドラゴン/ドラグナー/レクスターズ",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "bad": 2,
+      "g175Bad": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "maxPower": 6000,
+            "g199Power": true
+          }
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン",
+                "color": "火"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "deploy": true,
+                  "n": 1,
+                  "optional": true,
+                  "filter": {
+                    "creature": true,
+                    "race": "ドラゴン"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "UntapBase2260"
+        }
+      ]
+    }
+  },
+  "dm25ex2-027": {
+    "phase": 2347,
+    "faces": [
+      {
+        "name": "ブランド ＜NEXT.Star＞",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "B･A･D２（このクリーチャーの召喚コストを２少なくしてもよい。そうしたら、このターンの終わりにこのクリーチャーを破壊する）\nスター進化：レクスターズまたは火の、クリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手のパワー6000以下のクリーチャーを１体選び、破壊する。その後、自分のマナゾーンに火のドラゴン・クリーチャーが５体以上あれば、カードを１枚引いてもよい。そうしたら、自分の手札からドラゴン・クリーチャーを１体出してもよい。\nこのクリーチャーが離れた時、その下にあったクリーチャーをアンタップする。",
+        "race": "ビートジョッキー/ガイアール・コマンド・ドラゴン/ドラグナー/レクスターズ",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "bad": 2,
+      "g175Bad": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "maxPower": 6000,
+            "g199Power": true
+          }
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン",
+                "color": "火"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "deploy": true,
+                  "n": 1,
+                  "optional": true,
+                  "filter": {
+                    "creature": true,
+                    "race": "ドラゴン"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "UntapBase2260"
+        }
+      ]
+    }
+  },
+  "dm26rp3-STD011": {
+    "phase": 2347,
+    "faces": [
+      {
+        "name": "ブランド ＜NEXT.Star＞",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "B・A・D ２\nスター進化：レクスターズまたは火の、クリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手のパワー6000以下のクリーチャーを１体選び、破壊する。その後、自分のマナゾーンに火のドラゴン・クリーチャーが５体以上あれば、カードを１枚引いてもよい。そうしたら、自分の手札からドラゴン・クリーチャーを１体出してもよい。\nこのクリーチャーが離れた時、その下にあったクリーチャーをアンタップする。",
+        "race": "ビートジョッキー/ガイアール・コマンド・ドラゴン/ドラグナー/レクスターズ",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "bad": 2,
+      "g175Bad": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "maxPower": 6000,
+            "g199Power": true
+          }
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン",
+                "color": "火"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "deploy": true,
+                  "n": 1,
+                  "optional": true,
+                  "filter": {
+                    "creature": true,
+                    "race": "ドラゴン"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "UntapBase2260"
+        }
+      ]
+    }
+  },
+  "dm26rp3-STDCHOSEC011": {
+    "phase": 2347,
+    "faces": [
+      {
+        "name": "ブランド ＜NEXT.Star＞",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "B・A・D ２\nスター進化：レクスターズまたは火の、クリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手のパワー6000以下のクリーチャーを１体選び、破壊する。その後、自分のマナゾーンに火のドラゴン・クリーチャーが５体以上あれば、カードを１枚引いてもよい。そうしたら、自分の手札からドラゴン・クリーチャーを１体出してもよい。\nこのクリーチャーが離れた時、その下にあったクリーチャーをアンタップする。",
+        "race": "ビートジョッキー/ガイアール・コマンド・ドラゴン/ドラグナー/レクスターズ",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "bad": 2,
+      "g175Bad": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "maxPower": 6000,
+            "g199Power": true
+          }
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン",
+                "color": "火"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "deploy": true,
+                  "n": 1,
+                  "optional": true,
+                  "filter": {
+                    "creature": true,
+                    "race": "ドラゴン"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "UntapBase2260"
+        }
+      ]
+    }
+  },
+  "dm26rp3-STDSEC011": {
+    "phase": 2347,
+    "faces": [
+      {
+        "name": "ブランド ＜NEXT.Star＞",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "B・A・D ２\nスター進化：レクスターズまたは火の、クリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手のパワー6000以下のクリーチャーを１体選び、破壊する。その後、自分のマナゾーンに火のドラゴン・クリーチャーが５体以上あれば、カードを１枚引いてもよい。そうしたら、自分の手札からドラゴン・クリーチャーを１体出してもよい。\nこのクリーチャーが離れた時、その下にあったクリーチャーをアンタップする。",
+        "race": "ビートジョッキー/ガイアール・コマンド・ドラゴン/ドラグナー/レクスターズ",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "bad": 2,
+      "g175Bad": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "maxPower": 6000,
+            "g199Power": true
+          }
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン",
+                "color": "火"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                },
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "deploy": true,
+                  "n": 1,
+                  "optional": true,
+                  "filter": {
+                    "creature": true,
+                    "race": "ドラゴン"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "UntapBase2260"
+        }
+      ]
+    }
   }
 }
