@@ -360792,19 +360792,59 @@
       },
       "supportBatch": "phase-2234",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy11-040",
+      "name": "偽りの星夜 ラスト・プロポーズ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "エンジェル・コマンド/アンノウン",
+      "text": "このクリーチャーが攻撃する時、自分のシールドをひとつ墓地に置いてもよい。そうした場合、自分の墓地から闇のコマンドを２体まで、新しいシールドとして自分のシールドゾーンに裏向きにして加える。\nW・ブレイカー\nこのクリーチャーが破壊される時、墓地に置くかわりに自分の手札にある闇のクリーチャーを１体捨ててもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy11-040",
+      "limit": 4,
+      "breaker": 2,
+      "g1695DestroyDiscardRace": {
+        "color": "闇"
+      },
+      "g34Attack": [
+        {
+          "op": "ShieldGrave",
+          "optional": true,
+          "then": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "shields",
+              "n": 2,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "闇",
+                "race": "コマンド"
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2235",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2234,
-    "checkedAt": "2026-12-01T00:11:40.201Z",
-    "baseCount": 10908,
-    "newEffectCards": 2,
+    "phase": 2235,
+    "checkedAt": "2026-12-01T00:22:59.684Z",
+    "baseCount": 10910,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 10910,
+    "totalCount": 10911,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35651/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35661/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -397086,6 +397126,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/40276/",
           "https://dm.takaratomy.co.jp/rule/qa/40277/",
           "https://dm.takaratomy.co.jp/rule/qa/40279/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2234,
+        "checkedAt": "2026-12-01T00:11:40.201Z",
+        "baseCount": 10908,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10910,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35651/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35661/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

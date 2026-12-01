@@ -119268,5 +119268,50 @@
         }
       }
     }
+  },
+  "promoy11-040": {
+    "phase": 2235,
+    "faces": [
+      {
+        "name": "偽りの星夜 ラスト・プロポーズ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーが攻撃する時、自分のシールドをひとつ墓地に置いてもよい。そうした場合、自分の墓地から闇のコマンドを２体まで、新しいシールドとして自分のシールドゾーンに裏向きにして加える。\nW・ブレイカー\nこのクリーチャーが破壊される時、墓地に置くかわりに自分の手札にある闇のクリーチャーを１体捨ててもよい。",
+        "race": "エンジェル・コマンド/アンノウン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1695DestroyDiscardRace": {
+        "color": "闇"
+      },
+      "g34Attack": [
+        {
+          "op": "ShieldGrave",
+          "optional": true,
+          "then": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "shields",
+              "n": 2,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "闇",
+                "race": "コマンド"
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }
