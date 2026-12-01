@@ -373644,21 +373644,220 @@
       },
       "supportBatch": "phase-2363",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr15-004",
+      "name": "二刀龍覇 グレンモルト 「王」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 9000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "このクリーチャーをバトルゾーンに出した時、火のコスト５以下のウエポンを１枚、自分の超次元ゾーンからバトルゾーンに出す。（このクリーチャーに装備する）\nマナ武装 ７：このクリーチャーをバトルゾーンに出した時、自分のマナゾーンに火のカードが７枚以上あれば、火のコスト６以下のウエポンを１枚、自分の超次元ゾーンからバトルゾーンに出す。\n同じ名前のウエポンを２枚以上、このクリーチャーに装備することはできない。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-004",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ExtraElement1990",
+          "max": 5,
+          "g2364FollowHost": true,
+          "filter": {
+            "g2364Weapon": true,
+            "color": "火"
+          }
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "マナ武装7：火のコスト6以下を装備",
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g267Mana": {
+                  "n": 7,
+                  "filter": {
+                    "color": "火",
+                    "faceUp": true
+                  }
+                }
+              },
+              "defs": [
+                {
+                  "op": "ExtraElement1990",
+                  "max": 6,
+                  "g2364FollowHost": true,
+                  "filter": {
+                    "g2364Weapon": true,
+                    "color": "火"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2358DistinctWeapons": true,
+      "supportBatch": "phase-2364",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmd20-002",
+      "name": "次元龍覇 グレンモルト「覇」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "スピードアタッカー\nW・ブレイカー\nマナ武装 ７：このクリーチャーが攻撃する時、自分のマナゾーンに火のカードが７枚以上あれば、次のうちいずれかひとつを選ぶ。　▼コスト６以下のウエポンではないカードを１枚、自分の超次元ゾーンからバトルゾーンに出す。　▼このクリーチャーにウエポンが１枚も装備されていなければ、コスト６以下のウエポンを１枚、自分の超次元ゾーンからバトルゾーンに出す。（それをこのクリーチャーに装備して出す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd20-002",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 7,
+              "filter": {
+                "color": "火",
+                "faceUp": true
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "ウエポン以外のコスト6以下を超次元から出す",
+                  "defs": [
+                    {
+                      "op": "ExtraElement1990",
+                      "max": 6,
+                      "filter": {
+                        "g2364NotWeapon": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "装備がなければコスト6以下のウエポンを装備",
+                  "defs": [
+                    {
+                      "op": "NoWeapon2364",
+                      "defs": [
+                        {
+                          "op": "ExtraElement1990",
+                          "max": 6,
+                          "g2364FollowHost": true,
+                          "filter": {
+                            "g2364Weapon": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2364",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr15-vv01",
+      "name": "無敵王剣 ギガハート",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーは「スピードアタッカー」を得、攻撃中は破壊されない。\n龍解：自分のドラゴンが攻撃する時、そのターン２度目のドラゴンによる攻撃であれば、攻撃の後、このドラグハートをクリーチャー側に裏返し、アンタップする。\n【龍解面】\nスピードアタッカー\nこのクリーチャーが攻撃する時、または相手がこのクリーチャーを選んだ時、コスト10以下のドラグハート・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出す。そのクリーチャーはそのターン、「スピードアタッカー」を得る。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-vv01",
+      "limit": 4,
+      "dragheart": true,
+      "g2040Gaiheart": true,
+      "g2364DragonSecond": true,
+      "g1475WeaponGrants": {
+        "speedAttacker": true,
+        "g1475AttackDestroySafe": true
+      },
+      "dragheartBack": {
+        "name": "最強熱血 オウギンガ",
+        "type": "creature",
+        "cost": 11,
+        "power": 15000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "speedAttacker": true,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "ExtraElement1990",
+            "max": 10,
+            "g2364Speed": true,
+            "filter": {
+              "g1451Dragheart": true,
+              "creature": true
+            }
+          }
+        ],
+        "g447Selected": [
+          {
+            "op": "ExtraElement1990",
+            "max": 10,
+            "g2364Speed": true,
+            "filter": {
+              "g1451Dragheart": true,
+              "creature": true
+            }
+          }
+        ],
+        "g2040Gaiheart": false,
+        "g2364DragonSecond": false,
+        "g1475WeaponGrants": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-vv01b.jpg"
+      },
+      "supportBatch": "phase-2364",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2363,
-    "checkedAt": "2026-12-01T22:05:59.421Z",
-    "baseCount": 11215,
-    "newEffectCards": 1,
+    "phase": 2364,
+    "checkedAt": "2026-12-01T22:12:49.888Z",
+    "baseCount": 11216,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11216,
+    "totalCount": 11219,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46621/"
+      "https://dm.takaratomy.co.jp/rule/qa/40232/",
+      "https://dm.takaratomy.co.jp/rule/qa/41290/",
+      "https://dm.takaratomy.co.jp/rule/qa/44181/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -411953,6 +412152,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/46599/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2363,
+        "checkedAt": "2026-12-01T22:05:59.421Z",
+        "baseCount": 11215,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11216,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46621/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
