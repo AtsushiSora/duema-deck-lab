@@ -9487,6 +9487,7 @@ export function createSixPhotoRules(api){
   const current=host&&!host.x.sealed&&api.isCreature(s,host.x)?currentPower506(s,host.x):t.g692LastPower;
   if(current===undefined||current===-Infinity||current==='-∞')break;
   if(t.g2156ReviveBelow){start(s,t,[{op:'Select',origin:'grave',n:1,deploy:true,filter:{creature:true,belowPower:current===Infinity?'∞':current}}]);break;}
+  if(t.g2309Giant){start(s,t,[{op:'Target',to:'mana',toOwnerMana:true,g2309Giant:true,filter:{creature:true,belowPower:current===Infinity?'∞':current,g199Power:true}}]);break;}
   if(t.g2075PowerSweep){
    start(s,t,[{op:'Sweep',to:t.to||'grave',...(t.to==='mana'?{toOwnerMana:true}:{}),
     filter:{creature:true,belowPower:current===Infinity?'∞':current,g199Power:true}}]);
@@ -12622,6 +12623,12 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Target':
+  if(t.g2309Giant){
+   const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;
+   const n=currentPower506(s,y);
+   start(s,t,[{op:'Select',origin:'mana',deploy:true,n:1,optional:true,filter:{creature:true,nonEvolution:true,race:'ジャイアント',belowPower:n===Infinity?'∞':n}}]);
+   move(s,[{player:v.p,uid:y.uid,to:'mana',toOwnerMana:true,destroy:false,controller:t.controller??t.p}]);break;
+  }
   if(t.g2261NameShield){
    const selected=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);
    if(selected){const names=new Set(battleNames676(s,selected)),owner=1-t.p,rows=creatures(s,owner).filter(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).some(name=>names.has(name))).map(x=>({player:owner,uid:x.uid,to:'shields',faceUp:true,toOwnerShields:true,destroy:false,controller:t.controller??t.p}));if(rows.length)move(s,rows);}

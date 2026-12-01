@@ -131035,5 +131035,146 @@
         }
       ]
     }
+  },
+  "dm24-s09": {
+    "phase": 2309,
+    "faces": [
+      {
+        "name": "鎧亜の氷爪メフィスト",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nロスト・プリズム (このクリーチャーをバトルゾーンに出した時、自分の山札の上から１枚目を表向きにしてもよい。それが多色カードであれば、手札に加える)\nこのクリーチャーが破壊された時、自分の山札を見る。その中から自然または水の、コスト３以下のクリーチャーを２体まで選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。",
+        "race": "ロスト・クルセイダー",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "g359RevealAll": true,
+          "title": "山札の一番上を公開する？",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 1,
+              "public": true,
+              "stages": [
+                {
+                  "n": 1,
+                  "to": "hand",
+                  "filter": {
+                    "g223Multicolor": true
+                  }
+                }
+              ],
+              "rest": "top"
+            }
+          ]
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "LookDeploy530",
+          "g201Search": true,
+          "limit": 2,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 3,
+            "any": [
+              {
+                "color": "水"
+              },
+              {
+                "color": "自然"
+              }
+            ]
+          },
+          "rest": "shuffle"
+        }
+      ]
+    }
+  },
+  "dm25ex4-S14": {
+    "phase": 2309,
+    "faces": [
+      {
+        "name": "死命接続 グレイトフ・ル・フトイレグ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/自然",
+        "civilizations": [
+          "光",
+          "闇",
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーが出た時または攻撃する時、相手のクリーチャーを１体選び、持ち主の超次元ゾーンに置いてもよい。\n相手のマナゾーンにあるカードをタップせずに出る相手のクリーチャーは、タップして出る。",
+        "race": "ディスペクター/デーモン・コマンド/ガイア・コマンド",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "blocker": true,
+      "breaker": 3,
+      "g2309UnpaidTap": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "extra",
+          "toOwnerExtra": true,
+          "optional": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "extra",
+          "toOwnerExtra": true,
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dmr06-004": {
+    "phase": 2309,
+    "faces": [
+      {
+        "name": "真実の名 ジャイアント・マック",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、バトルゾーンにある、このクリーチャーよりパワーの小さい相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、その選んだクリーチャーよりパワーの小さい、進化ではないジャイアントを１体、自分のマナゾーンからバトルゾーンに出してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "ジャイアント/アンノウン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "TargetBelowSource692",
+          "g2309Giant": true
+        }
+      ]
+    }
   }
 }
