@@ -7886,6 +7886,43 @@ export function createSixPhotoRules(api){
   else{api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);}
   break;
  }
+ case'g34_RudeReveal2314':{
+  const rows=own.hand.filter(x=>matches(s,t.p,x,{anyFaceRace:'Jack-Pot'}));
+  if(rows.length)choice(s,t,'手札のJack-Potカードを1枚公開する？',[...rows.map(x=>opt(card(x).name,x.uid,20+Math.max(...faces(card(x)).map(cost)),x.cardId)),skip()]);
+  break;
+ }
+ case'g34_RudeCost2314':{
+  const x=own.hand.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);if(!x)break;
+  const costs=[...new Set(faces(card(x)).map(cost))];
+  if(costs.length>1)choice(s,t,'公開したカードのどちらのコストを参照する？',costs.map(n=>opt('コスト '+n,n===Infinity?'∞':n,n===Infinity?1000:n,x.cardId)));
+  else (s.extLimits??=[]).push({kind:'attack',player:1-t.p,controller:t.p,expires:'start',who:t.p,g1411MaxCost:costs[0]===Infinity?'∞':costs[0]});
+  break;
+ }
+ case'g34_Gabble2314':{
+  const owner=1-t.p,ids=look(s,{...t,p:owner,n:5,public:true},owner);
+  const rows=ids.flatMap(uid=>{const x=opp.deck.find(x=>x.uid===uid);return x?faces(api.zoneCard(s,owner,x,'deck')).flatMap((c,face)=>c.type==='spell'?[opt(c.name,{uid,face,serial:x.zoneSerial||0},20+cost(c),x.cardId)]:[]):[];});
+  if(rows.length)choice(s,{...t,ids},'公開した相手の呪文を1枚選ぶ',rows);
+  else put(s,{...t,op:'g34_GabbleBottom2314',ids,ordered:[]});
+  break;
+ }
+ case'g34_GabbleBottom2314':{
+  const ids=(t.ids||[]).filter(uid=>uid!==t.selected?.uid&&opp.deck.some(x=>x.uid===uid)),ordered=(t.ordered||[]).filter(uid=>ids.includes(uid)),left=ids.filter(uid=>!ordered.includes(uid));
+  if(left.length>1){choice(s,{...t,ids,ordered},'相手の山札の下に置く順序を選ぶ（上から）',left.map(uid=>{const x=opp.deck.find(x=>x.uid===uid);return opt(card(x).name,uid,0,x.cardId);}),1-t.p);break;}
+  const order=[...ordered,...left];
+  for(const uid of [...(t.ids||[]),...(t.selected?[t.selected.uid]:[])])release(s,1-t.p,uid);
+  const xs=order.map(uid=>remove(opp.deck,uid)).filter(Boolean);opp.deck.push(...xs);
+  if(t.selected)put(s,{...t,op:'g34_GabbleCast2314'});
+  break;
+ }
+ case'g34_GabbleCast2314':{
+  const r=t.selected,x=r&&opp.deck.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial),c=x&&faces(api.zoneCard(s,1-t.p,x,'deck'))[r.face];
+  // A selected spell that cannot be cast remains atop its owner's library (QA32484).
+  if(!c||!api.canMoveZone(s,1-t.p,'deck')||!api.canCast(s,t.p,c,'deck',1-t.p)||!api.canExecuteUnpaid(s,t.p,c))break;
+  remove(opp.deck,x.uid);x.cardOwner??=1-t.p;x.g5Origin='deck';x.finishTo='grave';(own.g34Holding??=[]).push(x);
+  api.deckCheck(s,1-t.p);
+  if(s.winner===null)cast(s,t.p,x.uid,true,null,r.face,null,'g34Holding',card(t.source).name);
+  break;
+ }
  case'g34_KaraGrave2312':choice(s,t,'墓地を超次元ゾーンに置くプレイヤーを選ぶ',[opt('自分',t.p,0),opt('相手',1-t.p,20)]);break;
  case'g34_KaraOffer2312':if(s.players[t.graveOwner].grave.length)start(s,t,[{op:'Offer',title:'選んだプレイヤーの墓地をすべて持ち主の超次元ゾーンへ置く？',defs:[{op:'KaraMove2312',graveOwner:t.graveOwner}]}]);break;
  case'g34_KaraMove2312':if(api.canMoveZone(s,t.graveOwner,'grave'))for(const y of s.players[t.graveOwner].grave.slice())zoneMove(s,t.graveOwner,'grave',y.uid,'extra',t);break;
@@ -11047,6 +11084,10 @@ export function createSixPhotoRules(api){
  case'g34_DestroySummon1148':if(v)put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_PayFloor500':if(typeof v==='number'){const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g500Handled:true,g500Amount:v};api.cast(s,t.p,...args);}break;
  case'g34_ShntReveal2272':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'g34_RudeReveal2314':if(v){const x=own.hand.find(x=>x.uid===v&&matches(s,t.p,x,{anyFaceRace:'Jack-Pot'}));if(x){api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});put(s,{...t,op:'g34_RudeCost2314',target:x.uid,serial:x.zoneSerial||0});}}break;
+ case'g34_RudeCost2314':if(faces(card(own.hand.find(x=>x.uid===t.target))).some(c=>(cost(c)===Infinity?'∞':cost(c))===v))(s.extLimits??=[]).push({kind:'attack',player:1-t.p,controller:t.p,expires:'start',who:t.p,g1411MaxCost:v});break;
+ case'g34_Gabble2314':if(t.ids.includes(v?.uid))put(s,{...t,op:'g34_GabbleBottom2314',selected:v,ordered:[]});break;
+ case'g34_GabbleBottom2314':if(t.ids.includes(v)&&!t.ordered.includes(v))put(s,{...t,ordered:[...t.ordered,v]});break;
  case'g34_PayCount499':if(typeof v==='number'){if(t.c.g2272RevealGod&&v>0){put(s,{...t,op:'g34_ShntReveal2272',amount:v,selected:[]});break;}const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g499Handled:true,g499Reduction:v};api.cast(s,t.p,...args);}break;
  case'g34_SeedDefense1201':
  case'g34_TapCast976':if(v)put(s,{...t,selected:[...t.selected,v]});break;

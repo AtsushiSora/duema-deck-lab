@@ -367607,21 +367607,103 @@
       },
       "supportBatch": "phase-2313",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-046",
+      "name": "ルード・ザーナ＜音が鳴いてる＞",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "サイバー・コマンド・ドラゴン/Jack-Pot",
+      "text": "W・ブレイカー\nこのクリーチャーが出た時、カードを２枚まで引く。その後、自分の手札からJack-Potカードを１枚表向きにしてもよい。そうしたら、次の自分のターンのはじめまで、こうして表向きにしたカード以下のコストの相手のクリーチャーは攻撃できない。\n龍マナ武装 5：自分のマナゾーンにドラゴン・クリーチャーが５体以上あれば、自分のシールドゾーンにあるこのクリーチャーに「S・トリガー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-046",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DrawUpTo",
+          "n": 2
+        },
+        {
+          "op": "RudeReveal2314"
+        }
+      ],
+      "g876ShieldTriggerCondition": {
+        "g267Mana": {
+          "n": 5,
+          "filter": {
+            "faceUp": true,
+            "g228Face": {
+              "type": "creature",
+              "raceAll": [
+                "ドラゴン"
+              ]
+            }
+          }
+        }
+      },
+      "supportBatch": "phase-2314",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy14-014",
+      "name": "超奇天烈 ギャブル",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "マジック・コマンド/侵略者",
+      "text": "進化―自分の水のクリーチャー１体の上に置く。\n侵略―水のコマンド（自分の水のコマンドが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手は自身の山札の上から５枚を表向きにする。その中から呪文を１枚選び、その後相手は残りを好きな順序で自身の山札の一番下に置く。選んだ呪文を自分がコストを支払わずに唱え、相手の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy14-014",
+      "limit": 4,
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "categories": [
+          "コマンド"
+        ],
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Gabble2314"
+        }
+      ],
+      "supportBatch": "phase-2314",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2313,
-    "checkedAt": "2026-12-01T14:11:41.092Z",
-    "baseCount": 11088,
+    "phase": 2314,
+    "checkedAt": "2026-12-01T14:22:16.192Z",
+    "baseCount": 11090,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11090,
+    "totalCount": 11092,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40166/"
+      "https://dm.takaratomy.co.jp/rule/qa/42056/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -405138,6 +405220,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/34337/",
           "https://dm.takaratomy.co.jp/rule/qa/49404/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2313,
+        "checkedAt": "2026-12-01T14:11:41.092Z",
+        "baseCount": 11088,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11090,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40166/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

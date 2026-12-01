@@ -85,14 +85,14 @@ test('own spells, opposing creature abilities, combat and state-based destructio
  }
 });
 
-test('opposing caster protection applies when the opponent uses the protected player’s own spell (QA35384)',()=>{
+test('borrowed own spell is not an opponent-owned spell (current QA42056 supersedes older QA35384)',()=>{
  const s=field(),x=add(s,1,'battle',DENDEN),spell=add(s,1,'hand',SPIRAL),base=add(s,0,'battle',WATER);
  const violet=add(s,0,'hand','dm26ex1-N015');
  act(s,'play',a=>a.uid===violet.uid);
  act(s,'evolve',a=>a.baseUid===base.uid);
  pick(s,true);
  target(s,x);drain(s);
- assert.ok(has(s,1,'battle',x));
+ assert.ok(has(s,1,'hand',x));
  assert.ok(has(s,1,'grave',spell));
 });
 

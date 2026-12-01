@@ -183,7 +183,7 @@ export function createExtendedRules(api){
    (l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))&&
    (l.g190Freeze&&l.ref?matchesRef(x,l.ref):!l.uid||layers(x).some(y=>y.uid===l.uid&&(y.incarnation||0)===(l.incarnation||0)))&&
    (!l.g2142Race||String(effective(x,s).race||'').includes(l.g2142Race))&&
-   (l.g1411MaxCost===undefined||cost(effective(x,s,true))<=l.g1411MaxCost)&&
+   (l.g1411MaxCost===undefined||cost(effective(x,s,true))<=(l.g1411MaxCost==='∞'?Infinity:l.g1411MaxCost))&&
    (l.g1961MinCost===undefined||cost(effective(x,s,true))>=(l.g1961MinCost==='∞'?Infinity:l.g1961MinCost))&&
    (l.cost===undefined||faces(card(x)).some(c=>cost(c)===(l.cost==='∞'?Infinity:Number(l.cost)))));
  };
