@@ -364102,20 +364102,79 @@
       ],
       "supportBatch": "phase-2282",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy17-001",
+      "name": "ジョニー＆ジョラゴン 〜Jの意志〜",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 12000,
+      "race": "マスター・ドラゴン/ジョーカーズ",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nT・ブレイカー（このクリーチャーはシールドを３つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーの各ブレイクの前に、相手のクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy17-001",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "grant": {
+            "g2283BeforeBreak": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "spell": false
+              }
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2283",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-077",
+      "name": "我竜塔第二層 ダルマンディ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "（G城は実行したら、表向きでシールド化される。このカードが表向きで自分のシールドゾーンを離れる時、かわりに墓地に置く）\n自分のクリーチャーが出た時、次の自分のターンのはじめまで、自分のクリーチャーすべてのハイパーモードを解放する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-077",
+      "limit": 4,
+      "gCastle": true,
+      "g1972CastleEntry": {
+        "race": "",
+        "defs": [
+          {
+            "op": "ReleaseAllHyper781",
+            "anyRace": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2283",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2282,
-    "checkedAt": "2026-12-01T07:37:50.084Z",
-    "baseCount": 11002,
+    "phase": 2283,
+    "checkedAt": "2026-12-01T07:48:12.171Z",
+    "baseCount": 11004,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11004,
+    "totalCount": 11006,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40369/",
-      "https://dm.takaratomy.co.jp/rule/qa/33077/",
-      "https://dm.takaratomy.co.jp/rule/qa/39782/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -401137,6 +401196,23 @@
         ],
         "next": [
           "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2282,
+        "checkedAt": "2026-12-01T07:37:50.084Z",
+        "baseCount": 11002,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11004,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40369/",
+          "https://dm.takaratomy.co.jp/rule/qa/33077/",
+          "https://dm.takaratomy.co.jp/rule/qa/39782/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

@@ -6029,7 +6029,7 @@ export function createSixPhotoRules(api){
  case'g34_BreakOrder1136':{
   if(t.sources.length===1){
    const [r]=t.sources;
-   put(s,...Array.from({length:r.count},()=>tasks(t.p,r.source,r.defs)).flat(),t.after);
+   put(s,...Array.from({length:r.count},()=>tasks(t.p,r.source,r.defs).map(d=>({...d,...(r.carrier||{})}))).flat(),t.after);
   }else choice(s,t,'ブレイク前に解決する能力を選ぶ',
    t.sources.map((r,i)=>opt(card(r.source).name+'（残り'+r.count+'回）',i,10,r.source)));
   break;
@@ -7188,7 +7188,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_ReleaseAllHyper781':
-  for(const y of creatures(s,t.p))if(exactRaces(effective(y,s)).includes('超化獣'))releaseHyper781(s,t.p,y);
+  for(const y of creatures(s,t.p))if(t.anyRace||exactRaces(effective(y,s)).includes('超化獣'))releaseHyper781(s,t.p,y);
   break;
  case'g34_ShowTime1117':
   put(s,{...t,op:'g34_Select',p:1-t.p,controller:t.controller??t.p,
@@ -10692,7 +10692,7 @@ export function createSixPhotoRules(api){
   break;
  case'g34_BreakOrder1136':{
   const r=t.sources[v],sources=t.sources.map((x,i)=>i===v?{...x,count:x.count-1}:x).filter(x=>x.count);
-  put(s,...tasks(t.p,r.source,r.defs),{...t,sources});
+  put(s,...tasks(t.p,r.source,r.defs).map(d=>({...d,...(r.carrier||{})})),{...t,sources});
   break;
  }
  case'g34_Assign1136':{
@@ -13481,6 +13481,10 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(target&&!target.sealed&&api.isCreature(s,target)&&cost(effective(target,s))<=c.g899AttackSlayerMax){d.g208SlayerCount=(c.g208SlayerCount||Number(!!(c.slayer||d.slayer)))+1;d.slayer=true;}
  }if(angel(c)&&cost(c)<=8&&active(s,p,'sirius').length)Object.assign(d,{cannotBeAttacked:true,unblockable:true,spellUntargetable:true});if(c.g34Role==='emotional'&&own.battle.some(y=>y.uid!==x.uid&&race(card(y),'オラクル')&&!api.ignored(s,y)))d.untargetable=true;if(c.g34Role==='nightmare'&&x.tapped)d.opponentTapEntry=true;if((s.extLimits||[]).some(l=>l.kind==='g34ForceAttack'&&l.player===p)||active(s,0,'baromreizu').length||active(s,1,'baromreizu').length||forceAttack224(s,p)||forced546(s,p,x)||
   c.g845RequiredAttacks&&(s.g481Attackers?.turn!==s.turn||s.g481Attackers.events.filter(e=>e.refs.includes(key(x))).length<c.g845RequiredAttacks))d.mustAttack=true;if(c.g736AttackInstead&&hasForce546(s,p,x,true))d.g736ForcedAttack=true;let slayers=d.g208SlayerCount??(c.g208SlayerCount||Number(!!(c.slayer||d.slayer)));for(const g of x.g34Grants||[])if((g.turn===s.turn||g.g774Permanent)&&(g.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:g.spellCost,spellSource:g.spellSource}))){if(g.slayer)slayers++;const attackBonus=g.attackBonus?(d.attackBonus??c.attackBonus??0)+g.attackBonus:null;Object.assign(d,g);if(attackBonus!==null)d.attackBonus=attackBonus;if(g.g1702ExtraBreak)d.extraBreak=(d.extraBreak??c.extraBreak??0)+g.g1702ExtraBreak;}if(slayers>1)d.g208SlayerCount=slayers;
+ // Each granted before-break ability remains an independent instance, including after copying/evolution.
+ const breakGrants2283=(x.g34Grants||[]).filter(g=>g.g2283BeforeBreak&&(g.turn===s.turn||g.g774Permanent)&&
+  (g.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:g.spellCost,spellSource:g.spellSource}))).map(g=>g.g2283BeforeBreak);
+ if(breakGrants2283.length)d.g2283BeforeBreaks=[...(c.g2283BeforeBreaks||[]),...breakGrants2283];
  // A granted J-change is an additional triggered ability, retaining printed and copied changes.
  const changes1646=(x.g34Grants||[]).filter(g=>(g.turn===s.turn||g.g774Permanent)&&
   (g.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:g.spellCost,spellSource:g.spellSource})))
@@ -14840,6 +14844,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(!x||x.sealed)return false;
   const c=effective(x,s);
   const sources=[...(c.g1136BeforeBreak?[{source:x.cardId,defs:c.g1136BeforeBreak}]:[]),...(c.g2282BeforeBreak?[{source:x.cardId,defs:c.g2282BeforeBreak,grouped:true}]:[]),
+   ...(api.ignored(s,x)?[]:c.g2283BeforeBreaks||[]).map(defs=>({source:x.cardId,defs,carrier:{uid:x.uid,incarnation:x.incarnation||0,creatureOrigin:p,g1772CarrierCost:cost(c)===Infinity?'∞':cost(c)}})),
    ...(c.g404Inherited||[]).filter(r=>r.grants.g1136BeforeBreak)
     .map(r=>({source:r.source,defs:r.grants.g1136BeforeBreak}))];
   if(!sources.length)return false;
