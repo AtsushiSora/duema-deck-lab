@@ -1347,6 +1347,8 @@ export function createSixPhotoRules(api){
  // recursively decorating other aura recipients; ignored recipients never reach this hook.
  function grantAuras(s,owner,x,c,racesOnly=false){
   if(c.type!=='creature')return c;
+  // Apply race-changing continuous effects before matching race-dependent grants.
+  if(!racesOnly)c=grantAuras(s,owner,x,c,true);
   const fits=f=>(!f.g436Crossed||ownCondition(s,owner,{g436Crossed:true},x.uid,x.incarnation||0))&&(f.g1085Psychic===undefined||!!c.psychic===f.g1085Psychic)&&(!f.g1942Twin||!!card(x).spellFace)&&(!f.g1705ExactBattleName||battleNames676(s,x).includes(exactName(f.g1705ExactBattleName)))&&(!f.g1686Victory||physicalVictory1686(x))&&(!f.g1503NonGR||!c.gr)&&(!f.g1490Exile||!!c.g1490Exile)&&(!f.speedAttacker||!!c.speedAttacker)&&(!f.g1428Gr||!!c.gr)&&(!f.g856Souls||f.g856Souls.some(soul=>hasSoul(card(x),soul)))&&(f.g562MaxCost===undefined||cost(c)<=f.g562MaxCost)&&(!f.g717Silent||!!c.g496Silent)&&(!f.multi||colors(c).length>1)&&(!f.tapped||x.tapped)&&(!f.untapped||!x.tapped)&&(!f.g227NameIncludes||String(c.name).normalize('NFKC').includes(f.g227NameIncludes))&&(!f.g819CreatureNameIncludes||battleNames676(s,x).some(name=>name.includes(f.g819CreatureNameIncludes)))&&(!f.color||colors(c).includes(f.color))&&(!f.colorsAny||f.colorsAny.some(q=>colors(c).includes(q)))&&(!f.g724ExactRace||exactRaces(c).includes(f.g724ExactRace))&&(!f.race||race(c,f.race))&&(!f.raceAny||f.raceAny.some(q=>race(c,q)))&&(!f.raceAll||f.raceAll.every(q=>race(c,q)))&&(!f.notRace||!race(c,f.notRace))&&(!f.evolution||api.isEvolution(x))&&(f.min===undefined||cost(c)>=f.min);
   let out=c,slayers=c.g208SlayerCount||Number(!!c.slayer);
   for(const p of [0,1])for(const source of s.players[p].battle){
@@ -1354,6 +1356,7 @@ export function createSixPhotoRules(api){
    if(!auras||source.sealed||source.faceDown||api.ignored(s,source))continue;
    if(!api.isCreature(s,source)&&sourceCard.type!=='seed'&&!(sourceCard.type==='field'&&(sourceCard.d2Field||sourceCard.g1458FieldAura)))continue;
    for(const aura of auras){
+    if(racesOnly&&!aura.grants.raceAdd)continue;
     if(aura.opponentTurn&&s.active===p||(!aura.both&&(aura.opponentsOnly?owner===p:owner!==p))||aura.other&&source.uid===x.uid||!fits(aura.filter))continue;
     if(aura.g1954MinCreatures&&creatures(s,p).filter(y=>!y.sealed&&!y.faceDown).length<aura.g1954MinCreatures)continue;
     const condition=aura.g557Condition;
@@ -1573,6 +1576,11 @@ export function createSixPhotoRules(api){
   return cs.filter(color=>color!=='ゼロ').length>1;
  }
  // Restrict deployment to the recorded grave visit or the matching creature face in mana.
+ function useOnce2348Blocked(s,p){
+  if(s.active!==p)return false;
+  const summon=s.g463Summons?.[p],spell=s.g37Spells?.[p],used=(summon?.turn===s.turn?summon.n:0)+(spell?.turn===s.turn?spell.n:0);
+  return used>0&&creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&!api.ignored(s,y)&&effective(y,s).g2348UseOnce);
+ }
  function matchesDeathDeployment960(t,x){
   if(t.g960FormerBases){
    return (!t.deploy||!card(x).gCastle)&&t.g960FormerBases.some(ref=>ref.uid===x.uid&&ref.serial===(x.zoneSerial||0));
@@ -3308,6 +3316,22 @@ export function createSixPhotoRules(api){
   else for(const uid of ids)release(s,t.p,uid);break;
  }
  case'g34_JaouMill2305':{const rows=api.mill(s,t.p,3,{together:true})||[];if(s.winner===null){const refs=rows.filter(y=>own.grave.includes(y)).map(y=>({uid:y.uid,serial:y.zoneSerial||0}));if(refs.length)start(s,t,[{op:'Select',origin:'grave',n:1,optional:true,deploy:true,filter:{race:'デモニオ'},g530Ids:refs.map(r=>r.uid)}]);}break;}
+ case'g34_FunkRevive2348':
+  choice(s,t,'同じ名前のクリーチャーを探すゾーンを選ぶ',[opt('山札','deck',20),opt('マナゾーン','mana',0),opt('手札','hand',10)]);
+  break;
+ case'g34_ZeroName2348':{
+  const rows=creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&matches(s,t.p,y,{raceAny:['ディスタス','ディスペクター']}));
+  if(rows.length)choice(s,t,'基準にする自分のディスタスまたはディスペクターを1体選ぶ',targetOptions(s,t.p,rows));
+  break;
+ }
+ case'g34_ZeroPick2348':{
+  const selected=t.selected||[],max=own.entryLimitThisTurn?Math.max(0,1-(own.enteredThisTurn||0)):Infinity;
+  const filter={creature:true,any:t.names.map(g201ExactName=>({g201ExactName}))};
+  const rows=selected.length>=max?[]:['hand','mana','grave'].flatMap(origin=>own[origin].filter(y=>!selected.some(r=>r.uid===y.uid)&&!y.faceDown&&matches(s,t.p,y,filter)&&canPut(s,t.p,y,origin)&&api.canEnter(s,t.p,card(y),{origin,execution:false,pendingEntries:selected.length})).map(y=>opt(card(y).name+'（'+({hand:'手札',mana:'マナ',grave:'墓地'}[origin])+'）',{origin,uid:y.uid,serial:y.zoneSerial||0},20+cost(card(y)),y.cardId)));
+  if(rows.length)choice(s,{...t,selected},'同じ名前のクリーチャーを好きな数選ぶ（'+selected.length+'体）',[...rows,skip()]);
+  else put(s,...selected.map(r=>({...t,op:'g34_Put',origin:r.origin,target:r.uid,g2002Serial:r.serial})));
+  break;
+ }
  case'g34_Harowei2347':{
   const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
   if(s.winner!==null)break;
@@ -12299,6 +12323,22 @@ export function createSixPhotoRules(api){
  case'g34_Launcher1955':
   put(s,v?{...t,selected:[...t.selected,v]}:{...t,op:'g34_LauncherFinish1955'});
   break;
+ case'g34_FunkRevive2348':{
+  if(!['deck','mana','hand'].includes(v))break;
+  const filter={creature:true,any:(t.g960DeathNames||[]).map(g201ExactName=>({g201ExactName}))};
+  if(v==='deck')start(s,t,[{op:'Look',n:'all',g201Search:true,g841DeckPeek:true,rest:'shuffle',stages:[{to:'battle',n:1,optional:false,filter}]}]);
+  else start(s,t,[{op:'Select',origin:v,n:1,deploy:true,optional:false,filter}]);
+  break;
+ }
+ case'g34_ZeroName2348':{
+  const y=own.battle.find(y=>y.uid===v&&!y.sealed&&!y.faceDown&&api.isCreature(s,y));
+  if(y&&matches(s,t.p,y,{raceAny:['ディスタス','ディスペクター']}))put(s,{...t,op:'g34_ZeroPick2348',names:battleNames676(s,y),selected:[]});
+  break;
+ }
+ case'g34_ZeroPick2348':
+  if(v)put(s,{...t,selected:[...t.selected,v]});
+  else put(s,...t.selected.map(r=>({...t,op:'g34_Put',origin:r.origin,target:r.uid,g2002Serial:r.serial})));
+  break;
  case'g34_RadioPick2347':if(v)put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_RadioAssign2347':{
   if(!t.selected.some(r=>r.uid===v?.uid&&r.incarnation===v.incarnation))break;
@@ -14158,7 +14198,9 @@ const grave=s.players[p].grave.flatMap(x=>{
    return creatures(s,p).some(x=>!x.sealed&&count<=effective(x,s).g687OnlyLightSpells);
   });
  },
+ useOnce2348Blocked,
  allowedCast(s,p,c){
+  if(c.type==='spell'&&useOnce2348Blocked(s,p))return false;
   if(c.type==='creature'&&s.active===p&&(s.extLimits||[]).some(l=>l.kind==='g2324ExactSummonLock'&&l.player===p&&l.active&&s.players[p].turns>l.afterTurns&&cost(c)===(l.cost==='∞'?Infinity:l.cost)))return false;
   if(c.g2305Poison&&!api.spellIgnored(s,c)&&!creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&colors(effective(x,s)).includes('闇')))return false;
   if(c.type==='creature'&&s.attack&&s.active===1-p){const a=s.players[1-p].battle.find(x=>x.uid===s.attack.attacker);if(a&&!a.sealed&&!a.faceDown&&!api.ignored(s,a)&&effective(a,s).g2210SummonLock&&creatureCosts2210(s,1-p).has(cost(c)))return false;}

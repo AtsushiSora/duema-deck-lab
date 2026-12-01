@@ -141002,5 +141002,288 @@
         }
       ]
     }
+  },
+  "dmr07-020": {
+    "phase": 2348,
+    "faces": [
+      {
+        "name": "希望のファンクラップソディ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンにある自分のハンターとエイリアンはすべて、「スピードアタッカー」を得る。\nW・ブレイカー\n自分のハンターまたはエイリアンが破壊された時、自分の山札、マナゾーン、または手札を見る。その中から、破壊されたクリーチャーと同じ名前を持つクリーチャーを１体選び、バトルゾーンに出す。このようにして山札を見ていた場合、その後シャッフルする。",
+        "race": "エンジェル・コマンド/アーマード・ドラゴン/デーモン・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1880DeathNames": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "ハンター",
+              "エイリアン"
+            ]
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g303DeathWatch": {
+        "raceAny": [
+          "ハンター",
+          "エイリアン"
+        ],
+        "self": true,
+        "selfFilter": true,
+        "g891LookBackSelf": true,
+        "defs": [
+          {
+            "op": "FunkRevive2348",
+            "g960DeathNames": true
+          }
+        ]
+      }
+    }
+  },
+  "dmr07-020M": {
+    "phase": 2348,
+    "faces": [
+      {
+        "name": "希望のファンクラップソディ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンにある自分のハンターとエイリアンはすべて、「スピードアタッカー」を得る。\nW・ブレイカー\n自分のハンターまたはエイリアンが破壊された時、自分の山札、マナゾーン、または手札を見る。その中から、破壊されたクリーチャーと同じ名前を持つクリーチャーを１体選び、バトルゾーンに出す。このようにして山札を見ていた場合、その後シャッフルする。",
+        "race": "エンジェル・コマンド/アーマード・ドラゴン/デーモン・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1880DeathNames": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "ハンター",
+              "エイリアン"
+            ]
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g303DeathWatch": {
+        "raceAny": [
+          "ハンター",
+          "エイリアン"
+        ],
+        "self": true,
+        "selfFilter": true,
+        "g891LookBackSelf": true,
+        "defs": [
+          {
+            "op": "FunkRevive2348",
+            "g960DeathNames": true
+          }
+        ]
+      }
+    }
+  },
+  "dmrp19-010": {
+    "phase": 2348,
+    "faces": [
+      {
+        "name": "零獄王秘伝 ZERO×STRIKE",
+        "typeText": "呪文",
+        "civilizationText": "光/闇/自然",
+        "civilizations": [
+          "光",
+          "闇",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "アタック・チャンス：光と闇と自然を持つディスペクター（自分の光と闇と自然のすべてを持つディスペクターが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶自分の山札の上から、１枚目をシールド化し、次の１枚をマナゾーンに置き、さらにもう１枚を墓地に置く。\n▶自分のディスタスまたはディスペクターを１体選ぶ。それと同じ名前を持つクリーチャーを好きな数、自分の手札、マナゾーン、または墓地から出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g417Chance": {
+        "creature": true,
+        "race": "ディスペクター",
+        "colorsAll": [
+          "光",
+          "闇",
+          "自然"
+        ]
+      },
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "山札の上からシールド・マナ・墓地に1枚ずつ置く",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 1
+                },
+                {
+                  "op": "Ramp",
+                  "n": 1
+                },
+                {
+                  "op": "Mill",
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "label": "同じ名前のクリーチャーを手札・マナ・墓地から好きな数出す",
+              "defs": [
+                {
+                  "op": "ZeroName2348"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp04s-s07": {
+    "phase": 2348,
+    "faces": [
+      {
+        "name": "王盟合体 サンダイオー",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "Ｊ・Ｏ・Ｅ ３ (このクリーチャーを、コストを３少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーの攻撃先は変更できない。\nこのクリーチャーがシールドをブレイクする時、バトルゾーンまたはマナゾーンに自分のジョーカーズが10枚以上あれば、相手はかわりにそのシールドを墓地に置く。",
+        "race": "ジョーカーズ",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "joeDiscount": 3,
+      "speedAttacker": true,
+      "breaker": 2,
+      "attackUnredirectable": true,
+      "g260Self": {
+        "filter": {
+          "g539Jokers": 10
+        },
+        "grants": {
+          "shieldBurn": true
+        }
+      }
+    }
+  },
+  "dmex08-212": {
+    "phase": 2348,
+    "faces": [
+      {
+        "name": "王盟合体 サンダイオー",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "Ｊ・Ｏ・Ｅ ３ (このクリーチャーを、コストを３少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーの攻撃先は変更できない。\nこのクリーチャーがシールドをブレイクする時、バトルゾーンまたはマナゾーンに自分のジョーカーズが合計10枚以上あれば、相手はかわりにそのシールドを墓地に置く。",
+        "race": "ジョーカーズ",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "joeDiscount": 3,
+      "speedAttacker": true,
+      "breaker": 2,
+      "attackUnredirectable": true,
+      "g260Self": {
+        "filter": {
+          "g539Jokers": 10
+        },
+        "grants": {
+          "shieldBurn": true
+        }
+      }
+    }
+  },
+  "dmrp15-s07": {
+    "phase": 2348,
+    "faces": [
+      {
+        "name": "我怒の鎖 パンサーベア",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/自然",
+        "civilizations": [
+          "光",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マッハファイター（このクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nT・ブレイカー\nアバレチェーン：自分のクリーチャーが攻撃する時、それがこのターン最初の攻撃なら、このターン、そのクリーチャーのパワーを +20000し、「ワールド・ブレイカー」を与える。（「ワールド・ブレイカー」を持つクリーチャーは相手のシールドをすべてブレイクする）\n相手は、自身のターンにクリーチャーを召喚するか呪文を唱えたら、そのターンの間、召喚も唱えることもできない。",
+        "race": "ビーストフォーク/暴拳王国",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "breaker": 3,
+      "g252AttackWatch": {
+        "who": "self",
+        "first": true,
+        "filter": {
+          "creature": true
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "AttackGrant399",
+            "power": 20000,
+            "grant": {
+              "worldBreaker": true,
+              "breaker": "∞"
+            }
+          }
+        ]
+      },
+      "g2348UseOnce": true
+    }
   }
 }
