@@ -121,13 +121,14 @@ test('Romanov needs a qualifying dark creature in its own graveyard',()=>{
  assert.ok(!e.getLegalActions(s).some(x=>x.kind==='play'&&x.uid===source.uid));
 });
 
-test('Gaia replaces Romanov entry without consuming its grave evolution base',()=>{
+test('Current QA48906 Gaia replaces Romanov with its grave evolution base as separate mana cards',()=>{
  const s=field(),source=add(s,0,'hand',ROMANOV),base=add(s,0,'grave',DARK);
  add(s,1,'battle',GAIA);
  const before=ids(s.players[0].deck);
  play(s,source);
  if(s.decision?.task?.op==='g31_Bases')pick(s,base.uid);
- assert.ok(has(s,0,'mana',source)&&has(s,0,'grave',base));
+ assert.ok(has(s,0,'mana',source)&&has(s,0,'mana',base));
+ assert.ok(!has(s,0,'grave',base));
  assert.deepEqual(ids(s.players[0].deck),before);
 });
 
