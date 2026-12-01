@@ -362723,21 +362723,84 @@
       ],
       "supportBatch": "phase-2263",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm32-027",
+      "name": "ギガジョーカー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "キマイラ",
+      "text": "相手のターンのはじめに、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは、可能であれば自分の進化クリーチャーを攻撃する。\nバトルゾーンにある自分の進化クリーチャーはすべて「スレイヤー」を得る。(「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-027",
+      "limit": 4,
+      "g179OpponentStart": [
+        {
+          "op": "Target",
+          "optional": true,
+          "g2264Giga": true
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "evolution": true
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2264",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy1-011",
+      "name": "超竜ザシャック",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 11000,
+      "race": "アーマード・ドラゴン",
+      "text": "進化-自分のアーマード・ドラゴン１体の上に置く。 クルー・ブレイカー-アーマード・ドラゴン（各ターン、このクリーチャーがはじめてシールドをブレイクしたとき、バトルゾーンにある自分の他のアーマード・ドラゴン１体につき、さらにシールドをもう１枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy1-011",
+      "limit": 4,
+      "evolution": {
+        "race": "アーマード・ドラゴン"
+      },
+      "g444Crew": {
+        "other": true,
+        "filter": {
+          "race": "アーマード・ドラゴン"
+        }
+      },
+      "supportBatch": "phase-2264",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2263,
-    "checkedAt": "2026-12-01T04:21:01.932Z",
-    "baseCount": 10964,
-    "newEffectCards": 1,
+    "phase": 2264,
+    "checkedAt": "2026-12-01T04:27:01.935Z",
+    "baseCount": 10965,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10965,
+    "totalCount": 10967,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35183/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35821/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37305/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -399457,6 +399520,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/49533/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2263,
+        "checkedAt": "2026-12-01T04:21:01.932Z",
+        "baseCount": 10964,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10965,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35183/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

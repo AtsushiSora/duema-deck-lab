@@ -1,0 +1,304 @@
+{
+  "phase": 2264,
+  "checkedAt": "2026-12-01T04:31:11.651Z",
+  "baseline": "a848b259f1df3ae407642129ff3045e0d71377c3",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10965,
+  "currentNames": 10967,
+  "remainingNames": 388,
+  "added": [
+    {
+      "id": "dm32-027",
+      "name": "ギガジョーカー"
+    },
+    {
+      "id": "promoy1-011",
+      "name": "超竜ザシャック"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2264,
+    "baseline": "a848b259f1df3ae407642129ff3045e0d71377c3",
+    "originalDefinitionsUnchanged": 10965,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10967,
+    "uniqueIds": 10967,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10965,
+    "existingImageReferenceRowsUnchanged": 14428,
+    "officialPrintsReviewed": 4,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2264": {
+      "name": "official-2264",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2264.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.379,
+      "log": "tmp/duema-target-10000/official-2264.log",
+      "passed": 0,
+      "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+    },
+    "focused-2264-all": {
+      "name": "focused-2264-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2264-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.494,
+      "log": "tmp/duema-target-10000/focused-2264-all.log",
+      "passed": 29,
+      "logSha256": "ee9b0976a24780cf80b1bf6ba8c03e4ab50e3a229e5b28dabf0cf8c343e6c97e"
+    },
+    "related-2264": {
+      "name": "related-2264",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=forced|force|Force|attack|Attack|crew|Crew|Slayer|slayer|Mizu|Shu",
+        "tests/standard444-effects.test.mjs",
+        "tests/standard847-effects.test.mjs",
+        "tests/standard1089-effects.test.mjs",
+        "tests/standard1106-effects.test.mjs",
+        "tests/standard1673-effects.test.mjs",
+        "tests/standard2227-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 12.425,
+      "log": "tmp/duema-target-10000/related-2264.log",
+      "passed": 46,
+      "logSha256": "d9b07bb9ec476d25a136ecbb2294520cc86d8b53af6788f2528f5893db0893bd"
+    },
+    "check-2264": {
+      "name": "check-2264",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.295,
+      "log": "tmp/duema-target-10000/check-2264.log",
+      "passed": 0,
+      "logSha256": "0491c13de00981aa4323ff7c96135a505c8cb69e45e5af84d7c2fa99c1deb32b"
+    },
+    "audit-2264": {
+      "name": "audit-2264",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.256,
+      "log": "tmp/duema-target-10000/audit-2264.log",
+      "passed": 0,
+      "logSha256": "4df565f5ad5b564d7840b45af53f49719442c1735ac8fa951da6163f0b3fd5b9"
+    },
+    "invariants-2264": {
+      "name": "invariants-2264",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2264"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.283,
+      "log": "tmp/duema-target-10000/invariants-2264.log",
+      "passed": 0,
+      "logSha256": "f249684a1cea18246c49338aae09bdb2e822cb3ff3c1b6f6fb577689bba31cd5"
+    }
+  },
+  "totalTestsPassed": 75,
+  "manifest": "tools/support-phase-2264.json",
+  "supported": 10967,
+  "pending": 882,
+  "engineVersion": "0.602.788",
+  "held": [
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "Official42472 substring and42474 actual ruby comparison require complete nature-card ruby-name metadata in addition to current battle names. Need retain all saved IDs while adding authoritative metadata; exact-equality partial implementation excluded."
+    }
+  ],
+  "nextCandidates": [
+    "Monjiro complete ruby-aware same-name matching",
+    "Yaya Hercules seal/extra movement prohibition",
+    "Remaining shared replacements"
+  ],
+  "verificationScope": "Exact optional opposing-turn-start targeted attack requirement, only legal evolution targets restrict attacks and end turn, obligation met at declaration and independent of source leaving, Slayer grants only to actual own evolution creatures. Zashack latest2004 official printing supersedes original2002 first-per-turn reminder under109.1; native Armored Dragon evolution and dynamic crew count each break. Every used printing image verified. Tested actual35821 all tapped/untapped/noAttack/cannotBeAttacked cases, source departure, changing legal targets, optional decline, Slayer on NEO vs unevolved NEO, paid summon through encrypted service both seats. Crew literal37305 uses actual dm01-008 twice and verifies repeated attack according to latest2004 print, not outdated reminder. Native normal-evolution pin corrected before verification.",
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2264-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2264-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.716,
+      "log": "tmp/duema-target-10000/focused-2264-all-previous-1796099319848910000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2264-all.log",
+      "reason": "Native evolution condition must be {race:...}, not an unsupported string; corrected all three new Zashack print pins and rebuilt. Fixture IDs corrected using live definitions (actual Bolshack dm01-008; Aqua Guard noAttack); encrypted native start proceeds through skipCharge before attack. Latest focused29 pass."
+    },
+    {
+      "name": "focused-2264-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2264-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.056,
+      "log": "tmp/duema-target-10000/focused-2264-all-previous-1796099359754753000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2264-all.log",
+      "reason": "Native evolution condition must be {race:...}, not an unsupported string; corrected all three new Zashack print pins and rebuilt. Fixture IDs corrected using live definitions (actual Bolshack dm01-008; Aqua Guard noAttack); encrypted native start proceeds through skipCharge before attack. Latest focused29 pass."
+    },
+    {
+      "name": "focused-2264-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2264-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.451,
+      "log": "tmp/duema-target-10000/focused-2264-all-previous-1796099399529107000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2264-all.log",
+      "reason": "Native evolution condition must be {race:...}, not an unsupported string; corrected all three new Zashack print pins and rebuilt. Fixture IDs corrected using live definitions (actual Bolshack dm01-008; Aqua Guard noAttack); encrypted native start proceeds through skipCharge before attack. Latest focused29 pass."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

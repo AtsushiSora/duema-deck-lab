@@ -12557,6 +12557,11 @@ export function createSixPhotoRules(api){
    if(n)start(s,t,[{op:'Ramp',n,g809Together:true}]);
    break;
   }
+  if(t.g2264Giga){
+   const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);
+   if(y)(s.extLimits??=[]).push({kind:'g2264Giga',player:v.p,controller:t.p,turn:s.turn,refs:api.allLayers(y).map(key),expires:'end',who:s.active});
+   break;
+  }
   if(t.g2263Mother){
    const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;
    const manaOwner=y.cardOwner??v.p;
@@ -15294,6 +15299,19 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(!permit.startsWith('g450:'))return '';
   const i=s.players[p].battle.findIndex(y=>permit==='g450:'+y.uid+'@'+(y.incarnation||0));
   return i<0?'':'（場'+(i+1)+' '+effective(s.players[p].battle[i],s).name+'の能力）';
+ },
+ gigaActions2264(s,p,actions){
+  const restrictions=(s.extLimits||[]).filter(l=>l.kind==='g2264Giga'&&l.player===p&&l.turn===s.turn&&!l.fulfilled);
+  let out=actions;
+  for(const l of restrictions){
+   const host=s.players[p].battle.find(x=>!x.sealed&&!x.faceDown&&api.allLayers(x).some(y=>l.refs.includes(key(y))));if(!host)continue;
+   const targets=new Set(out.filter(a=>a.kind==='attack'&&a.uid===host.uid&&s.players[l.controller].battle.some(y=>y.uid===a.target&&api.isEvolution(y))).map(a=>a.target));
+   if(targets.size)out=out.filter(a=>a.kind!=='endTurn'&&(a.uid!==host.uid||!a.requiresUnforcedAttack&&!(a.kind==='tapAbility'&&effective(host,s).g736AttackInstead)&&(a.kind!=='attack'||targets.has(a.target))));
+  }return out;
+ },
+ gigaDeclared2264(s,p,attacker,target){
+  const refs=api.allLayers(attacker).map(key);
+  for(const l of s.extLimits||[])if(l.kind==='g2264Giga'&&l.player===p&&l.turn===s.turn&&!l.fulfilled&&l.refs.some(r=>refs.includes(r))&&s.players[l.controller].battle.some(y=>y.uid===target&&!y.sealed&&api.isEvolution(y)))l.fulfilled=true;
  },
  crewBreak444(s,p,x,c){const rule=c.g444Crew,f=rule.filter;return 1+s.players[p].battle.filter(y=>!y.sealed&&api.isCreature(s,y)&&(!rule.other||y.uid!==x.uid)).filter(y=>{const d=effective(y,s,true);return(!f.race||race(d,f.race))&&(!f.multi||colors(d).length>1)&&(!f.blocker||d.blocker);}).length;},
  tapScore439(s,p,x,sourceDefs=null){
