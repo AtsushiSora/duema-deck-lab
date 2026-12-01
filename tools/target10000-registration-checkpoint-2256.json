@@ -1,0 +1,276 @@
+{
+  "phase": 2256,
+  "checkedAt": "2026-12-01T03:17:45.510Z",
+  "baseline": "6bfc423422fa2808e47de505a8f7deff5d1b5b14",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10951,
+  "currentNames": 10952,
+  "remainingNames": 403,
+  "added": [
+    {
+      "id": "dmrp22-015",
+      "name": "ウシミツ童子 ＜マルバス.鬼＞"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2256,
+    "baseline": "6bfc423422fa2808e47de505a8f7deff5d1b5b14",
+    "originalDefinitionsUnchanged": 10951,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10952,
+    "uniqueIds": 10952,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10951,
+    "existingImageReferenceRowsUnchanged": 14402,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2256": {
+      "name": "official-2256",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2256.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.377,
+      "log": "tmp/duema-target-10000/official-2256.log",
+      "passed": 0,
+      "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+    },
+    "focused-2256-all": {
+      "name": "focused-2256-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2256-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.027,
+      "log": "tmp/duema-target-10000/focused-2256-all.log",
+      "passed": 31,
+      "logSha256": "634025ff1f049b506b22c1175de76dd61ae1267c0fe0ae748485b46745db5894"
+    },
+    "related-2256": {
+      "name": "related-2256",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=Solpheni|Kiyuri|Kamakiri|Tamaseed|Star Evolution",
+        "tests/standard2254-effects.test.mjs",
+        "tests/standard1238-effects.test.mjs",
+        "tests/standard1052-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.02,
+      "log": "tmp/duema-target-10000/related-2256.log",
+      "passed": 30,
+      "logSha256": "0f17174fd0c2ec590858efd1fef66ab3f9f76e3c3dbeff36480fa7aca2fdbdc4"
+    },
+    "check-2256": {
+      "name": "check-2256",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.747,
+      "log": "tmp/duema-target-10000/check-2256.log",
+      "passed": 0,
+      "logSha256": "356689ac3bdf99365a6e58ff0e8a356ebab43aa3e182762eb09129f489ca330b"
+    },
+    "audit-2256": {
+      "name": "audit-2256",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.228,
+      "log": "tmp/duema-target-10000/audit-2256.log",
+      "passed": 0,
+      "logSha256": "ce31351a78a075f83f98ea12c5b1f74ee0660e53957543ec74b77a77dadd2cff"
+    },
+    "invariants-2256": {
+      "name": "invariants-2256",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2256"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.352,
+      "log": "tmp/duema-target-10000/invariants-2256.log",
+      "passed": 0,
+      "logSha256": "348abb990037b1a233e37a4838d382fc7fc04b013535aec719082fa9df0be5bd"
+    }
+  },
+  "totalTestsPassed": 61,
+  "manifest": "tools/support-phase-2256.json",
+  "supported": 10952,
+  "pending": 897,
+  "engineVersion": "0.602.780",
+  "held": [],
+  "nextCandidates": [
+    "Top-deck mana provenance for Screamer",
+    "Wood2 mandatory mana replacement",
+    "Additional legacy battle/evolution abilities"
+  ],
+  "verificationScope": "Full star evolution on Dark/RexStar bases, W breaker, optional exactly-three top mill and every own Tamaseed entry optional grave evolution cost4 on that same physical seed. Exact official41979 double evolution requires eligibility on both the original Tamaseed and its current evolved host. Native evolution restrictions, source/host suppression, zone serial identity, grave movement locks, encrypted legal action continuation and no format changes.",
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2256-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2256-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.241,
+      "log": "tmp/duema-target-10000/focused-2256-all-previous-1796094979909804000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2256-all.log",
+      "reason": "Initial 27 focused tests passed. Strengthened Tokoshie fixture needed native effect ordering and the real Storie seed entry draw: resolve Ushi first, then account for Storie drawing exactly one, not a hypothetical Ushi mill3. Final full focused tests and encrypted service pass. Finalization guard rejected an attempted premature finalize while the strengthened fixture was failing; nothing was staged or committed from that failed attempt."
+    },
+    {
+      "name": "focused-2256-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2256-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.138,
+      "log": "tmp/duema-target-10000/focused-2256-all-previous-1796095049549162000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2256-all.log",
+      "reason": "Initial 27 focused tests passed. Strengthened Tokoshie fixture needed native effect ordering and the real Storie seed entry draw: resolve Ushi first, then account for Storie drawing exactly one, not a hypothetical Ushi mill3. Final full focused tests and encrypted service pass. Finalization guard rejected an attempted premature finalize while the strengthened fixture was failing; nothing was staged or committed from that failed attempt."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

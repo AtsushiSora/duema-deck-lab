@@ -176,6 +176,18 @@ export function createSixPhotoRules(api){
  function sourceHost474(s,t){if(!t)return null;for(const p of[0,1]){const x=s.players[p].battle.find(y=>api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0)));if(x)return{p,x};}return null;}
  function kinHost2055(s,p,ref){return s.players[p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation&&!x.sealed&&!x.faceDown&&api.isCreature(s,x));}
  function kinMana2055(s,p,ref){const host=kinHost2055(s,p,ref);return host?s.players[p].mana.filter(y=>matches(s,p,y,{creature:true,evolution:true,color:'自然',race:'侵略者'})&&manaEvolution1701(s,p,host,y,Infinity)):[];}
+ // QA41979 follows the original seed through evolution, while checking BOTH bases.
+ function ushiRows2256(s,t){
+  const own=s.players[t.p],ref=t.seed;
+  if(!ref||!api.canMoveZone(s,t.p,'grave'))return [];
+  const host=own.battle.find(x=>!x.sealed&&!x.faceDown&&api.allLayers(x).some(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation&&(y.zoneSerial||0)===ref.serial));
+  if(!host)return [];
+  const original=api.allLayers(host).find(x=>x.uid===ref.uid),view=host===original?s:{...s,players:s.players.map((p,i)=>i===t.p?{...p,battle:p.battle.map(x=>x===host?original:x)}:p)};
+  return own.grave.flatMap(y=>{
+   const c=card(y);
+   return !y.faceDown&&c.type==='creature'&&c.evolution&&cost(c)<=4&&api.canEnter(s,t.p,c,{origin:'grave',execution:false})&&api.evolutionBases(view,t.p,c).some(x=>x.uid===original.uid)&&api.evolutionBases(s,t.p,c).some(x=>x.uid===host.uid)?[{x:y,host}]:[];
+  });
+ }
  function manaEvolution1701(s,p,host,y,max,origin='mana'){
   if(!host||!s.players[p].battle.includes(host)||host.sealed||host.faceDown||!api.isCreature(s,host)||y.faceDown||!api.canMoveZone(s,p,origin))return false;
   const c=api.zoneCard(s,p,y,origin);
@@ -3719,6 +3731,11 @@ export function createSixPhotoRules(api){
   const player=1-t.p,attacker=attackHost408(s,{...t,p:player});
   if(attacker&&!attacker.sealed&&api.isCreature(s,attacker))
    move(s,[{player,uid:attacker.uid,to:'mana',controller:player}]);
+  break;
+ }
+ case'g34_UshiSeed2256':{
+  const rows=ushiRows2256(s,t);
+  if(rows.length)choice(s,t,'出たタマシードの上に重ねるコスト4以下の墓地の進化クリーチャーを選ぶ',[...rows.map(({x,host})=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0,host:host.uid,hostIncarnation:host.incarnation||0},20+cost(card(x)),x.cardId)),skip()]);
   break;
  }
  case'g34_EndJao2255':
@@ -10390,6 +10407,11 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_UshiSeed2256':{
+  const row=v&&ushiRows2256(s,t).find(({x,host})=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial&&host.uid===v.host&&(host.incarnation||0)===v.hostIncarnation);
+  if(row)doPut(s,{...t,origin:'grave',target:row.x.uid,execution:false},row.host.uid);
+  break;
+ }
  case'g34_EndJao2255':
   if(v&&!s.g31ExtraTurn&&s.players.some(x=>x.shields.length===0)&&api.canAddTurn(s,t.p)){
    queueExtraTurn(s,t.p,{source:t.source,g2255EndSweep:true});api.log(s,t.p,'extraTurn','鬼エンド：追加ターンを得て、そのターンの終わりに自分のクリーチャーをすべて破壊する',{cardId:t.source});
@@ -14002,6 +14024,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
+  if(!y.sealed&&!y.faceDown&&matches(s,p,y,{g295Tamaseed:true}))for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2256Ushi&&!(source.uid===y.uid&&(options.selfMuted||api.selfStopped(s,p))))queue(s,p,source,[{op:'UshiSeed2256',seed:{uid:y.uid,incarnation:y.incarnation||0,serial:y.zoneSerial||0}}]);
   if(creature&&!y.sealed&&!y.faceDown&&c.g2255EndJao&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y)&&!s.g31ExtraTurn&&s.players.some(x=>x.shields.length===0))queue(s,p,y,[{op:'EndJao2255'}]);
   if(creature&&!y.faceDown&&decoNames2041(effective(y,s,true)).includes(exactName('幽幻人形キヨ＆ヨン＆シー')))s.players[p].g2213KiyoTurn=s.turn;
   if(creature&&!y.sealed&&!y.faceDown&&!options.ignoreEntry&&!options.allEntryMuted)for(const owner of[s.active,1-s.active])for(const source of creatures(s,owner))if(!source.sealed&&!source.faceDown&&effective(source,s).g2176Ikazuchi&&!(source.uid===y.uid&&(options.selfMuted||api.selfStopped(s,p))))queue(s,owner,source,[{op:'Ikazuchi2176'}]);
