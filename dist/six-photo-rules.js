@@ -13678,7 +13678,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   put(s,task('g34_FrogPay2173',p,c.id,{c,args,selected:[]}));return true;
  },
  beginPayment485(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g485Handled||!spellReductionMax485(s,p,c)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PaySpell485',p,c.id,{c:payment,args}));return true;},
- beginManaTapCost2292:manaTap2292.begin,validManaTapCost2292:manaTap2292.valid,
+ hasManaTapCost2292:(s,p,c)=>manaTap2292.available(s,p,c).length>0,beginManaTapCost2292:manaTap2292.begin,validManaTapCost2292:manaTap2292.valid,
  beginPayment470(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g470Handled||!c.g470RevealReduction||!revealCards470(s,p,c).length)return false;put(s,task('g34_RevealPayment470',p,c.id,{c,args,revealed:null}));return true;},
  revealDiscount470(s,p,c){if(c.type!=='creature'||c.crossing||!c.g470RevealReduction)return 0;const rows=revealCards470(s,p,c);return c.g470Handled?rows.some(x=>x.uid===c.g470Revealed)?Math.max(0,Math.min(c.g470RevealReduction.amount,c.g470Amount||0)):0:rows.length?c.g470RevealReduction.amount:0;},
  revealCommitted470(s,p,c,payment){if(payment?.g470Revealed){const x=s.players[p].hand.find(x=>x.uid===payment.g470Revealed);if(x)api.log(s,p,'reveal',c.name+'の召喚のため手札を公開：'+card(x).name,{cardId:x.cardId,source:c.id});}},
@@ -14045,6 +14045,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  recordGRSummon2074(s,p,c){recordSummon463(s,p,c);},
  alchemistSummoned1670(s,p){alchemistUse1670(s,p);},
  played(s,p,c,x,origin,permit){
+  if(origin==='extra'&&typeof permit==='string'&&permit.startsWith('g2295:'))api.extra2295.consume(s,p,c,permit);
   if(origin==='hand'&&s.active===1-p)for(const watcher of creatures(s,1-p))
    if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2081OpponentHandUntap)
     queue(s,1-p,watcher,[{op:'Untap',g191First:true}]);
@@ -15654,7 +15655,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return score;
  },
  summonTapDonors1293,projectSummonTap1293,ladyAura2030,
- mainActions(s,p){const own=s.players[p],out=[...graveActions1226(s,p),...manaTap2292.actions(s,p)];
+ mainActions(s,p){const own=s.players[p],out=[...graveActions1226(s,p),...manaTap2292.actions(s,p),...api.extra2295.actions(s,p)];
   const giigas=giigaPermits2219(s,p);
   for(const x of giigas.length?own.extra:[])for(const[face,c]of faces(card(x)).entries()){
    const payment={...c,summonOrigin:'extra',executionUid:x.uid};
@@ -15804,6 +15805,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
 for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand')||c.type==='creature'&&!api.canEnter(s,p,c,{origin:'hand',execution:true}))continue;let okay=false;if(r==='sirius')okay=creatures(s,p).filter(y=>angel(effective(y,s))&&!y.tapped&&api.canUntap(y)).length>=5;if(r==='zero')okay=own.hand.filter(y=>y!==x&&colors(card(y)).includes('闇')).length>=3&&creatures(s,p).filter(y=>colors(effective(y,s)).includes('闇')&&api.canLeave(s,p,y)).length>=3;if(r==='reiai')okay=own.battle.filter(y=>api.canLeave(s,p,y)).length>=2&&api.canPay(s,p,{...c,cost:5,civilizations:['光','闇','自然'],fixedPayment:true});if(okay)out.push({kind:'play',alternative:'sixPhoto',uid:x.uid,cardId:x.cardId,role:r,label:c.name+'を代替コストで使う',cost:r==='reiai'?5:0});}return out;},
  alternative(s,p,a){
+  if(a.role==='extraExecute2295'){api.extra2295.alternative(s,p,a);return;}
   if(a.role==='manaTap2292'){manaTap2292.alternative(s,p,a);return;}
   if(a.role==='giiga2219'){
    if(!giigaPermits2219(s,p).some(x=>x.uid===a.g2219Permit?.uid&&(x.incarnation||0)===a.g2219Permit.incarnation))throw Error('ギーガの使用済み・不在の能力は使えません');

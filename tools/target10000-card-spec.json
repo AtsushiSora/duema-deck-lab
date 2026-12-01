@@ -127359,5 +127359,158 @@
       "g2170AllBattleColors": true,
       "g2294AllDeckColors": true
     }
+  },
+  "dm24ex2-039": {
+    "phase": 2295,
+    "faces": [
+      {
+        "name": "戦闘の天才 ムロク",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/火",
+        "civilizations": [
+          "光",
+          "水",
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ジャストダイバー\nこのクリーチャーが出た時、相手のコスト３以下のクリーチャーを１体選び、破壊する。\n自分の超次元ゾーンから、カードを使ってもよい。（コストは支払う。こうしてウエポンを出したら、このクリーチャーに装備する）",
+        "race": "スターノイド/ドラグナー",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaTapped": true,
+      "justDiver": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "max": 3
+          }
+        }
+      ],
+      "g2295ExtraPermission": {
+        "weaponHost": "source"
+      }
+    }
+  },
+  "dm25ex4-TR20": {
+    "phase": 2295,
+    "faces": [
+      {
+        "name": "戦闘の天才 ムロク",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/火",
+        "civilizations": [
+          "光",
+          "水",
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ジャストダイバー\nこのクリーチャーが出た時、相手のコスト３以下のクリーチャーを１体選び、破壊する。\n自分の超次元ゾーンから、カードを実行してもよい。こうしてウエポンを出したら、このクリーチャーに装備する。（コストは支払う）",
+        "race": "スターノイド/ドラグナー",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaTapped": true,
+      "justDiver": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "max": 3
+          }
+        }
+      ],
+      "g2295ExtraPermission": {
+        "weaponHost": "source"
+      }
+    }
+  },
+  "dmex18-031": {
+    "phase": 2295,
+    "faces": [
+      {
+        "name": "スリヴァーの女王",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分の超次元ゾーンから、クリーチャーを召喚してもよい。（コストは支払う）\n自分のクリーチャーは種族にスリヴァーとサバイバーを追加する。\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+        "race": "スリヴァー",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 0,
+      "breaker": 2,
+      "g2295ExtraPermission": {
+        "types": [
+          "creature"
+        ]
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "raceAdd": [
+              "スリヴァー",
+              "サバイバー"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "dm26ex4-075": {
+    "phase": 2295,
+    "faces": [
+      {
+        "name": "切り離された森 旧パンドラ",
+        "typeText": "ヒストリック・フィールド",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "各ターンに１度、自分の超次元ゾーンからカードを実行してもよい。それがウエポンなら、自分のクリーチャーに装備する。（コストは支払う）\n自分の超次元ゾーンからカードを実行する時、自分のマナゾーンにあるカードをすべての文明を持つかのようにタップしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "power": 0,
+      "manaTapped": true,
+      "g2295ExtraPermission": {
+        "once": true,
+        "weaponHost": "choose"
+      },
+      "g2295ExtraManaAll": true
+    }
   }
 }

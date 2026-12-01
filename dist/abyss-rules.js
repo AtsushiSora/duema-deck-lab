@@ -20,19 +20,21 @@ export function createAbyssRules(api){
   const declared=new Set(t.declared??[]);
   if(t.escapeSBDeclaration)for(const pending of s.extTasks??[])
    if(pending.escapeSBResolution&&pending.p===t.p)declared.add(pending.uid);
-  const sources=own.hand.filter(x=>!entering.has(x.uid)&&!declared.has(x.uid));
+  const sources=[...own.hand,...own.extra.filter(x=>api.extra2295.permits(s,t.p,x,card(x)).length)].filter(x=>!entering.has(x.uid)&&!declared.has(x.uid));
   return sources.flatMap(x=>strikeBackVariants2097(s,t.p,x,api).flatMap(variant=>{
    const payments=t.costs.map(uid=>own.hand.find(y=>y.uid===uid)).filter(y=>y&&y.uid!==x.uid&&strikeBackPayment2097(y,variant,api));
-   return payments.map(y=>opt(variant.c.name+'：'+card(y).name+'を捨ててS・バック',
-    {uid:x.uid,cost:y.uid,...(variant.face?{face:variant.face}:{})},35,x.cardId));
+   const origin=own.extra.includes(x)?'extra':'hand',reserved=[...Object.values(t.origins2295||{}),...Object.values(s.triggers?.sbOrigins2295||{})];
+   const permits=origin==='extra'?api.extra2295.permits(s,t.p,x,variant.c).filter(permit=>!api.extra2295.source(s,t.p,variant.c,permit)?.rule.once||!reserved.some(r=>r.permit===permit)):[null];
+   return permits.flatMap(permit=>payments.map(y=>opt(variant.c.name+'：'+card(y).name+'を捨ててS・バック',
+    {uid:x.uid,cost:y.uid,...(origin==='extra'?{origin,permit,serial:x.zoneSerial||0}:{}),...(variant.face?{face:variant.face}:{})},35,x.cardId)));
   }));
  }
  function finishSB(s,t){
   if(t.window)return;
   put(s,...(t.declared??[]).map(uid=>{
-   if(!t.escapeSBDeclaration)return task('g13_SBCast',t.p,t.source,{uid,...(t.faces2097?.[uid]?{face:t.faces2097[uid]}:{})});
-   const source=s.players[t.p].hand.find(x=>x.uid===uid);
-   return source&&task('g13_SBCast',t.p,source.cardId,{uid,serial:source.zoneSerial||0,escapeSBResolution:true,...(t.faces2097?.[uid]?{face:t.faces2097[uid]}:{})});
+   if(!t.escapeSBDeclaration)return task('g13_SBCast',t.p,t.source,{uid,...(t.origins2295?.[uid]||{}),...(t.faces2097?.[uid]?{face:t.faces2097[uid]}:{})});
+   const source=s.players[t.p][t.origins2295?.[uid]?.origin||'hand'].find(x=>x.uid===uid);
+   return source&&task('g13_SBCast',t.p,source.cardId,{uid,...(t.origins2295?.[uid]||{}),serial:source.zoneSerial||0,escapeSBResolution:true,...(t.faces2097?.[uid]?{face:t.faces2097[uid]}:{})});
   }));
  }
  function run(s,t){if(!t.op.startsWith('g13_'))return false;const own=s.players[t.p];switch(t.op){
@@ -73,7 +75,7 @@ export function createAbyssRules(api){
   else finishSB(s,t);
   break;
  }
- case'g13_SBCast':{const x=own.hand.find(x=>x.uid===t.uid&&(t.serial===undefined||(x.zoneSerial||0)===t.serial)),c=x&&faces(card(x))[t.face||0];if(c&&api.canCast(s,t.p,c)){if(c.evolution)put(s,task('g32_SBBase',t.p,x.cardId,{target:x.uid}));else cast(s,t.p,x.uid,true,null,t.face||0,null,'hand','S・バック');}break;}
+ case'g13_SBCast':{const origin=t.origin||'hand',x=own[origin].find(x=>x.uid===t.uid&&(t.serial===undefined||(x.zoneSerial||0)===t.serial)),c=x&&faces(card(x))[t.face||0];if(c&&api.canCast(s,t.p,c,origin)&&(origin!=='extra'||api.extra2295.permits(s,t.p,x,c).includes(t.permit))){if(c.evolution||c.neoEvolution)put(s,task('g32_SBBase',t.p,x.cardId,{target:x.uid,origin,permit:t.permit,face:t.face||0}));else cast(s,t.p,x.uid,true,null,t.face||0,null,origin,'S・バック',false,t.permit??null);}break;}
  default:throw Error('未実装のアビス効果：'+t.op);
  }return true;}
  function chosen(s,t,v){if(!t.op.startsWith('g13_'))return false;const own=s.players[t.p];switch(t.op){
@@ -103,7 +105,7 @@ export function createAbyssRules(api){
  default:throw Error('未実装のアビス選択：'+t.op);
  }return true;}
  function declareSB(s,t,v){
-  const own=s.players[t.p],source=own.hand.find(x=>x.uid===v.uid);
+  const own=s.players[t.p],source=own[v.origin||'hand'].find(x=>x.uid===v.uid);if(!source)throw Error('S・バックのカードがありません');
   const window=t.window?s.triggers:null;
   if(window?.gsUndeclared?.includes(v.cost)){
    const payment=own.hand.find(x=>x.uid===v.cost);
@@ -118,8 +120,9 @@ export function createAbyssRules(api){
    (window.sbDeclared??=[]).push(v.uid);
    (window.sbSerials??={})[v.uid]=source.zoneSerial||0;
    window.faceByUid[v.uid]=v.face||0;
+   if(v.origin==='extra')(window.sbOrigins2295??={})[v.uid]={origin:v.origin,permit:v.permit,serial:v.serial};
   }
-  put(s,{...t,costs:t.costs.filter(uid=>uid!==v.cost),declared:[...(t.declared||[]),source.uid],...(v.face?{faces2097:{...t.faces2097,[source.uid]:v.face}}:{})});
+  put(s,{...t,costs:t.costs.filter(uid=>uid!==v.cost),declared:[...(t.declared||[]),source.uid],...(v.origin==='extra'?{origins2295:{...t.origins2295,[v.uid]:{origin:v.origin,permit:v.permit,serial:v.serial}}}:{}),...(v.face?{faces2097:{...t.faces2097,[source.uid]:v.face}}:{})});
   api.discardSelected(s,task('discard',t.p,source.cardId,{n:1,causedBy:t.p,...(t.escapeSBDeclaration?{escapeSBDeclaration:true}:{})}),[v.cost]);
  }
  return {run(s,t){if(t.op==='g13_BellaRamp'){api.resolveEffect(s,t.p,{...card(t.source),effect:'ramp1'});return true;}return run(s,t);},chosen,

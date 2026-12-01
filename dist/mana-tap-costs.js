@@ -1,7 +1,7 @@
 // Alternative execution costs assign each distinct mana card to one civilization slot.
 export function createManaTapCosts2292(api){
  const {card,faces,effective,creatures,put,task,choice,opt,skip,cast}=api;
- const types=new Set(['creature','spell','seed','gear','field','aura','castle','artifact','duelist']);
+ const types=new Set(['creature','spell','seed','gear','field','aura','castle','artifact','duelist','weapon']);
  const ref=x=>({uid:x.uid,incarnation:x.incarnation||0});
  const same=(a,b)=>a?.uid===b?.uid&&(a.incarnation||0)===(b.incarnation||0);
  function methods(s,p,c){
@@ -28,7 +28,7 @@ export function createManaTapCosts2292(api){
  }
  function begin(s,p,c,args){
   const old=args[4],forced=old?.g2292Pick;
-  if(args[1]||old?.g2292Handled||old?.g2292Paid||old&&!forced&&Object.keys(old).some(k=>k!=='g1411BuzzN'))return false;
+  if(args[1]||old?.g2292Handled||old?.g2292Paid||old&&!forced&&Object.keys(old).some(k=>!['g1411BuzzN','g1321PsychicBack','g2295DragheartBack','g2295Host'].includes(k)))return false;
   const options=available(s,p,c).filter(m=>!forced?.source||same(m.source,forced.source));
   if(!options.length)return false;
   const base={args,c};
@@ -89,5 +89,5 @@ export function createManaTapCosts2292(api){
   if(!c||!permits(s,p,x,c,origin).includes(a.manaPermit??null)||!available(s,p,c).some(m=>same(m.source,a.g2292Method)))throw Error('マナをタップする代替コストを使えません');
   cast(s,p,a.uid,false,a.baseUid??null,a.face||0,{g2292Pick:{source:a.g2292Method},g40PayNormally:true},origin,'マナをタップする代替コスト',false,a.manaPermit??null);
  }
- return {begin,run,chosen,actions,alternative,valid};
+ return {begin,run,chosen,actions,alternative,valid,available};
 }

@@ -365182,22 +365182,124 @@
       "g2294AllDeckColors": true,
       "supportBatch": "phase-2294",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-039",
+      "name": "戦闘の天才 ムロク",
+      "civ": "光/水/火",
+      "civilizations": [
+        "光",
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "スターノイド/ドラグナー",
+      "text": "ジャストダイバー\nこのクリーチャーが出た時、相手のコスト３以下のクリーチャーを１体選び、破壊する。\n自分の超次元ゾーンから、カードを使ってもよい。（コストは支払う。こうしてウエポンを出したら、このクリーチャーに装備する）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-039",
+      "limit": 4,
+      "manaTapped": true,
+      "justDiver": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "max": 3
+          }
+        }
+      ],
+      "g2295ExtraPermission": {
+        "weaponHost": "source"
+      },
+      "supportBatch": "phase-2295",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-031",
+      "name": "スリヴァーの女王",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "スリヴァー",
+      "text": "自分の超次元ゾーンから、クリーチャーを召喚してもよい。（コストは支払う）\n自分のクリーチャーは種族にスリヴァーとサバイバーを追加する。\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-031",
+      "limit": 4,
+      "breaker": 2,
+      "g2295ExtraPermission": {
+        "types": [
+          "creature"
+        ]
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "raceAdd": [
+              "スリヴァー",
+              "サバイバー"
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2295",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-075",
+      "name": "切り離された森 旧パンドラ",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "各ターンに１度、自分の超次元ゾーンからカードを実行してもよい。それがウエポンなら、自分のクリーチャーに装備する。（コストは支払う）\n自分の超次元ゾーンからカードを実行する時、自分のマナゾーンにあるカードをすべての文明を持つかのようにタップしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-075",
+      "limit": 4,
+      "manaTapped": true,
+      "g2295ExtraPermission": {
+        "once": true,
+        "weaponHost": "choose"
+      },
+      "g2295ExtraManaAll": true,
+      "supportBatch": "phase-2295",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2294,
-    "checkedAt": "2026-12-01T10:25:58.038Z",
-    "baseCount": 11032,
-    "newEffectCards": 1,
+    "phase": 2295,
+    "checkedAt": "2026-12-01T10:41:28.150Z",
+    "baseCount": 11033,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11033,
+    "totalCount": 11036,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44593/",
-      "https://dm.takaratomy.co.jp/rule/qa/39973/"
+      "https://dm.takaratomy.co.jp/rule/qa/48141/",
+      "https://dm.takaratomy.co.jp/rule/qa/40867/"
     ],
     "next": [
-      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -402404,6 +402506,22 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2294,
+        "checkedAt": "2026-12-01T10:25:58.038Z",
+        "baseCount": 11032,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11033,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44593/",
+          "https://dm.takaratomy.co.jp/rule/qa/39973/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
         ]
       }
     ]

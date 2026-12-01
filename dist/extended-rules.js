@@ -1,3 +1,4 @@
+import {createExtraExecutionPermissions2295} from './extra-execution-permissions.js';
 import {createGZeroRules} from './gzero-rules.js?v=0.722.3';
 import {createRequested394Rules} from './requested394-rules.js?v=0.722.3';
 import {createRequested393SuperguardRules} from './requested393-superguard.js?v=0.722.33-tabletop-20261130';
@@ -135,6 +136,8 @@ export function createExtendedRules(api){
   if(playerChoices2231.has(t.op)&&six.playerSelector2231(s))options=options.filter(o=>![0,1].includes(o.value)||!six.memoryProtected2231(s,o.value));if(!api.implicitChoice1369(t)&&options.some(o=>{const uid=typeof o.value==='string'?o.value:o.value?.uid,x=uid&&s.players.flatMap(own=>own.battle.flatMap(api.layers)).find(x=>x.uid===uid);return x&&api.battleChooser1369(s,chooser,x)!==chooser;}))options=options.filter(o=>{const uid=typeof o.value==='string'?o.value:o.value?.uid,owner=uid?s.players.findIndex(own=>own.battle.some(top=>api.layers(top).some(x=>x.uid===uid))):-1;if(owner<0)return true;const x=s.players[owner].battle.flatMap(api.layers).find(x=>x.uid===uid);return targetable(s,chooser,owner,x);});if(options.length)s.decision=api.replaceExtendedChoice1369(s,{type:'extended',player:chooser,source:t.source,title,task:t,choices:options});};
  const opt=(label,value,score=0,cardId=null)=>({label,value,score:Number.isFinite(score)?Math.max(-1000,Math.min(1000,score)):score>0?1000:-1000,...(cardId?{cardId}:{})});
  const skip=()=>opt('使わない',null,0);
+ const extra2295=createExtraExecutionPermissions2295({...api,hasManaTapCost2292:(s,p,c)=>six.hasManaTapCost2292(s,p,c),creatures,put,task,choice,opt,skip});
+ api={...api,extra2295};
  const targetOptions=(s,p,list)=>forceTargets(s,p,list.filter(x=>{const owner=s.players.findIndex(y=>y.battle.some(z=>z.uid===x.uid));return owner<0||targetable(s,p,owner,x);})).map(x=>opt(card(x).name,x.uid,cost(card(x))*3,card(x).id));
  const forcedCreatureTarget=(s,p,owner,x)=>owner>=0&&owner!==api.battleChooser1369(s,p,x)&&api.isCreature(s,x)&&
   (effective(x,s).forceTarget||forcedByGitaro1258(s,p,owner,x));
@@ -232,8 +235,8 @@ export function createExtendedRules(api){
   discardSelected:(s,p,ids,source,causedBy,afterDiscard248=null,afterDiscard321=null,afterDiscardCount=null)=>
    beginDiscardBatch(s,{p,source,causedBy,n:ids.length,...(afterDiscard248?{afterDiscard248}:{}),
     ...(afterDiscard321?{afterDiscard321}:{}),...(afterDiscardCount?{afterDiscardCount}:{})},ids)});
- const costAltPermits568=(s,p,x,c,origin)=>origin==='hand'?[null]:origin==='mana'?[...((c.manaSummon||c.g568Alt?.origin==='mana')?[null]:[]),...giant.manaPermissions396(s,p,x),...galaxy.manaPermits(s,p,x),...kenji.manaPermits(s,p,x),...gran.manaPermits(s,p,x),...girls.manaPermits(s,p,x),...six.manaPermits297(s,p,x,c),...six.fifteen.zonePermits396(s,p,x,c,origin)]:[...(c.graveSummon||c.g38GraveSummon?[null]:[]),...utilityDispectorSeeds.gravePermits(s,p,x,c),...six.gravePermits294(s,p,x,c),...six.fifteen.zonePermits396(s,p,x,c,origin),...six.gravePermits1226(s,p,x,c),...(c.abyssRush||String(c.race).includes('アビス')&&creatures(s,p).some(y=>effective(y,s).abyssLordGrave)?['abyssRush']:[])];
- const zero396=createGZeroRules({...api,condition:(s,p,f)=>six.ownCondition(s,p,f),permits:(s,p,x,c,origin)=>origin==='hand'?[null]:origin==='mana'?[...(c.type==='creature'?[...giant.manaPermissions396(s,p,x),...galaxy.manaPermits(s,p,x),...kenji.manaPermits(s,p,x),...gran.manaPermits(s,p,x),...girls.manaPermits(s,p,x),...six.manaPermits297(s,p,x,c)]:[]),...six.fifteen.zonePermits396(s,p,x,c,origin)]:[...(c.graveSummon||c.g38GraveSummon?[null]:[]),...utilityDispectorSeeds.gravePermits(s,p,x,c),...six.gravePermits294(s,p,x,c),...six.fifteen.zonePermits396(s,p,x,c,origin),...six.gravePermits1226(s,p,x,c)]});
+ const costAltPermits568=(s,p,x,c,origin)=>origin==='extra'?extra2295.permits(s,p,x,c):origin==='hand'?[null]:origin==='mana'?[...((c.manaSummon||c.g568Alt?.origin==='mana')?[null]:[]),...giant.manaPermissions396(s,p,x),...galaxy.manaPermits(s,p,x),...kenji.manaPermits(s,p,x),...gran.manaPermits(s,p,x),...girls.manaPermits(s,p,x),...six.manaPermits297(s,p,x,c),...six.fifteen.zonePermits396(s,p,x,c,origin)]:[...(c.graveSummon||c.g38GraveSummon?[null]:[]),...utilityDispectorSeeds.gravePermits(s,p,x,c),...six.gravePermits294(s,p,x,c),...six.fifteen.zonePermits396(s,p,x,c,origin),...six.gravePermits1226(s,p,x,c),...(c.abyssRush||String(c.race).includes('アビス')&&creatures(s,p).some(y=>effective(y,s).abyssLordGrave)?['abyssRush']:[])];
+ const zero396=createGZeroRules({...api,condition:(s,p,f)=>six.ownCondition(s,p,f),permits:(s,p,x,c,origin)=>origin==='extra'?extra2295.permits(s,p,x,c):origin==='hand'?[null]:origin==='mana'?[...(c.type==='creature'?[...giant.manaPermissions396(s,p,x),...galaxy.manaPermits(s,p,x),...kenji.manaPermits(s,p,x),...gran.manaPermits(s,p,x),...girls.manaPermits(s,p,x),...six.manaPermits297(s,p,x,c)]:[]),...six.fifteen.zonePermits396(s,p,x,c,origin)]:[...(c.graveSummon||c.g38GraveSummon?[null]:[]),...utilityDispectorSeeds.gravePermits(s,p,x,c),...six.gravePermits294(s,p,x,c),...six.fifteen.zonePermits396(s,p,x,c,origin),...six.gravePermits1226(s,p,x,c)]});
  const requested393Api={...api,creatures,put,task,choice,opt,skip,targetOptions,canLeave,lock,targetable};
  const requested393C=createRequested393ChangeRules({...requested393Api,entryWouldReplace393:(s,p,c,origin)=>galaxy.entryWouldReplace(s,p,c,origin,false),swapped393:(s,old,x)=>magic.swapped(s,old,x),destroyToHand393:six.destroyToHand390});
  const requested393D=createRequested393DispectorRules({...requested393Api,discardSelected:(s,p,ids,source,causedBy,afterDiscard248=null,afterDiscard321=null)=>beginDiscardBatch(s,{p,source,causedBy,n:ids.length,...(afterDiscard248?{afterDiscard248}:{}),...(afterDiscard321?{afterDiscard321}:{})},ids)});
@@ -376,7 +379,7 @@ export function createExtendedRules(api){
  function ninjaKDonors2281(s,p,min){return creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&
   cost(effective(y,s))>=min&&/メカ|シノビ/.test(effective(y,s).race||''));}
  function ninjaZoneRows2094(s,p){
-  return ['mana','grave'].flatMap(origin=>s.players[p][origin].flatMap(x=>{
+  return ['mana','grave','extra'].flatMap(origin=>s.players[p][origin].flatMap(x=>{
    const c=card(x);
    if(x.faceDown||!c.ninjaStrike||!ninjaAllowed(s,p,c)||api.handAbilityIgnored(s,x)||
     !canCast(s,p,c,origin)||!canEnter(s,p,c,{origin,execution:true})||!api.canExecuteUnpaid(s,p,c))return [];
@@ -1185,7 +1188,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   case 'darkFight':if(value){const x=nowCreature(s,t.p,t.uid),y=nowCreature(s,1-t.p,value);if(x&&y){(s.darkFights??={})[t.uid+'@'+(x.incarnation||0)]=s.turn;api.battle(s,t.p,x,1-t.p,y,s.attack?.attacker);}}break;
   default:if(!phoenix.chosen(s,t,value)&&!bolshack.chosen(s,t,value)&&!bande.chosen(s,t,value)&&!golgy.chosen(s,t,value)&&!viride.chosen(s,t,value)&&!hachi.chosen(s,t,value)&&!abyss.chosen(s,t,value)&&!redzone.chosen(s,t,value)&&!mado.chosen(s,t,value)&&!girls.chosen(s,t,value)&&!maruru.chosen(s,t,value)&&!grave.chosen(s,t,value)&&!travel.chosen(s,t,value)&&!kenji.chosen(s,t,value)&&!lionel.chosen(s,t,value)&&!samurai.chosen(s,t,value)&&!gachi.chosen(s,t,value)&&!giant.chosen(s,t,value)&&!jaou.chosen(s,t,value)&&!zard.chosen(s,t,value)&&!hunter.chosen(s,t,value)&&!armored.chosen(s,t,value)&&!magic.chosen(s,t,value)&&!mecha.chosen(s,t,value)&&!kiyo.chosen(s,t,value)&&!gran.chosen(s,t,value)&&!gate.chosen(s,t,value)&&!galaxy.chosen(s,t,value)&&!gospel.chosen(s,t,value)&&!starter.chosen(s,t,value))throw Error('未実装の選択です：'+t.op);
  }}
- return {
+ return {extra2295,
   entryWouldReplace753:(s,p,c)=>galaxy.entryWouldReplace(s,p,c,'mana',false),swapped753:magic.swapped,
   requested393C,requested393D,requested393J,requested393P,photo160,photo159,utilityLightControl,utilityTwinSupport,utilityRaid,utilityGraveKnights,utilityRomano,utilityNatureSupport,utilityGuard,utilityDragon,utilityTide,utilityTop,utilityControl,spellTax:(s,p,c)=>utilityControl.spellTax(s,p,c)+samurai.spellTax(s,p,c),utilityExpansion,utilityWater,utilityNature,utilityDark,saga,control,seed,cyber,firebird,combat,junior,history,revisions,continuation,original,environment,recommended,six,photo,golgy,viride,originAllowed:viride.originAllowed,everSaver:viride.everSaver,virideDiscount:viride.discount,
   replacementDiscard2065(s,p,uids,context){

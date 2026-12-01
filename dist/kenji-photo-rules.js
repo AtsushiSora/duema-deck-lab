@@ -3,7 +3,7 @@ import {policyLook} from './champion-zone-policy.js';
 import {policyTake} from './champion-zone-policy.js';
 // Screenshot Kenji deck: each reveal, source card and replacement stays physical.
 export function createKenjiPhotoRules(api){
- const {card,cost,effective,creatures,layers,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
+ const {card,faces,cost,effective,creatures,layers,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
  const key=x=>x.uid+'@'+(x.incarnation||0),live=(s,t)=>s.players[t.p].battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0));
  const on=(s,p,x,op,more={})=>api.enqueue(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:task('g32_'+op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
  const canPut=(s,p,x,zone,bases=null)=>card(x).type==='creature'&&api.canEnter(s,p,card(x),{origin:zone,execution:false})&&(!card(x).evolution||api.evolutionBases(s,p,card(x)).some(x=>!bases||bases.includes(x.uid)));
@@ -30,7 +30,7 @@ export function createKenjiPhotoRules(api){
  case'g32_DrawChoice':choice(s,t,'Dol-Fal-20th：カードを1枚引く？',[opt('引く',true,own.deck.length>3?10:-100),skip()]);break;
  case'g32_LockMana':choice(s,t,'相手のマナ1枚をタップし、次の自分のターンまでアンタップを封じる',opp.mana.map(y=>opt(card(y).name,y.uid,y.tapped?2:8,y.cardId)));break;
  case'g32_HawkEnd':put(s,...[s.active,1-s.active].map(p=>task('discard',p,t.source,{n:s.players[p].hand.length,causedBy:t.p})));break;
- case'g32_SBBase':{const y=own.hand.find(y=>y.uid===t.target);if(y&&api.canCast(s,t.p,card(y))&&api.canEnter(s,t.p,card(y)))choice(s,t,'S・バック：進化元を選ぶ',api.evolutionBases(s,t.p,card(y)).map(b=>opt(card(b).name,b.uid,5,b.cardId)));break;}
+ case'g32_SBBase':{const origin=t.origin||'hand',y=own[origin].find(y=>y.uid===t.target),c=y&&faces(card(y))[t.face||0];if(c&&api.canCast(s,t.p,c,origin)&&api.canEnter(s,t.p,c,{origin,execution:true}))choice(s,t,'S・バック：進化元を選ぶ',[...(c.neoEvolution?[opt('進化させずに召喚',null,0)]:[]),...api.evolutionBases(s,t.p,c).map(b=>opt(card(b).name,b.uid,5,b.cardId))]);break;}
  default:throw Error('未実装の画像ケンジ効果：'+t.op);
  }return true;}
  function deploy(s,t,base){if(t.batch)put(s,t.batch);const y=remove(s.players[t.p][t.origin],t.target);if(y)enter(s,t.p,y,base,{origin:t.origin,execution:false});}
@@ -47,7 +47,7 @@ export function createKenjiPhotoRules(api){
  case'g32_ComplexAttack':if(v&&x){const y=x.under?.find(z=>z.uid===v);if(y){const all=layers(y);api.rememberEvolutionGraveSources?.(s,t.p,x,all);remove(x.under,v);for(const z of all)clear(z,'grave');api.addZone(s,own,'grave',...all);if(card(y).type==='creature'&&canPut(s,t.p,y,'grave'))put(s,{...t,op:'g32_Put',target:y.uid,origin:'grave'});}}break;
  case'g32_DrawChoice':if(v)api.draw(s,t.p,1);break;
  case'g32_LockMana':{const y=s.players[1-t.p].mana.find(y=>y.uid===v);if(y){y.tapped=true;(y.tapLocks??=[]).push({who:t.p,afterTurns:own.turns});}}break;
- case'g32_SBBase':cast(s,t.p,t.target,true,v,0,null,'hand','S・バック');break;
+ case'g32_SBBase':cast(s,t.p,t.target,true,v,t.face||0,null,t.origin||'hand','S・バック',false,t.permit??null);break;
  default:throw Error('未実装の画像ケンジ選択：'+t.op);
  }return true;}
  return{run,chosen,
