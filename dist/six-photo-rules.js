@@ -10432,6 +10432,7 @@ export function createSixPhotoRules(api){
     if(!matches(s,t.p,{...y,cardId:y.cardId},t.filter))return [];
     return faces(card(y)).flatMap((c,face)=>{
      if(t.g2214Amida&&!(c.type==='spell'&&colors(c).includes('光')||race(c,'メタリカ')))return [];
+     if(t.g2322SeedOrSpell&&!(c.type==='spell'||c.type==='seed'||c.seedCreature||c.natureAce4))return [];
      if(t.g2086Face!==undefined&&face!==t.g2086Face)return [];
      if(t.g2109TrapSpell&&!c.name.includes('トラップ')&&!c.g1660TrapReading)return [];
      const type=c.type;
