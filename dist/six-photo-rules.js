@@ -17,7 +17,7 @@ export function createSixPhotoRules(api){
  const raid764=createChampionRaid(api,'g34_');
  const attackConditionReading481=new WeakSet(),playerStopReading567=new WeakSet();
  const yagyuConditionReading1899=new WeakSet(),battleColorReading1905=new WeakSet();
- const shieldAdds918=new WeakMap();
+ const shieldAdds918=new WeakMap(),firstShieldAdds2242=new WeakMap();
  const shieldGrave2004=new WeakMap();
  const shieldAdds1737=new WeakMap();
  const secondManaAdds1205=new WeakMap();
@@ -12573,6 +12573,11 @@ export function createSixPhotoRules(api){
    if(defs)for(let i=0;i<count;i++)queue(s,p,x,defs);
   }
  }
+ function healingShield2242(s,p,refs){
+  if(!refs?.length)return;
+  for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2242Healing)
+   queue(s,p,x,[{op:'ShieldPlus414',g2242Refs:refs}]);
+ }
  function triggerShieldAdded918(s,p,count){
   if(!count)return;
   for(const x of s.players[p].hand){
@@ -13322,8 +13327,9 @@ const grave=s.players[p].grave.flatMap(x=>{
  extraBreak412:(s,p,x)=>canis2211(s,p)+psychicExtra2202(s,p)+2*chomo2201(s,p,x)+(p>=0&&x.godLinks?.length&&!api.ignored(s,x)?[x,...x.godLinks].reduce((n,part)=>n+(card(part.cardId).g1875LinkedExtra||0),0):0)+(p>=0&&card(x).g1866SpellExtraBreak&&!api.ignored(s,x)?s.players[p].spellsThisTurn||0:0)+(s.extLimits||[]).filter(l=>l.kind==='g412ExtraBreak'&&(l.g969FollowControl||l.player===p)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation)).reduce((n,l)=>n+l.amount,0),
  shikiProtect2214,
  winBattle(s,x){
-  const c=effective(x,s);
-  return !!c.g34AlwaysWin||!!c.g587AttackWins&&attacking587(s,x)||!!c.g587UntappedWins&&!x.tapped||
+  const c=effective(x,s),p=s.players.findIndex(own=>own.battle.includes(x));
+  const victory=p>=0&&api.isCreature(s,x)&&(creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2242Victory)||!api.shieldAbilitiesMuted(s,p)&&s.players[p].shields.flatMap(api.shieldCards).some(y=>y.faceUp&&card(y).g2242Victory));
+  return victory||!!c.g34AlwaysWin||!!c.g587AttackWins&&attacking587(s,x)||!!c.g587UntappedWins&&!x.tapped||
    hooks.attackEffect409(s,x,'win')||hooks.zeroSafe(s,x)||battleAuras466(s,x).some(r=>r.win);
  },
  battlePower446:(s,x)=>(s?.extLimits||[]).filter(l=>l.kind==='g446BattlePower'&&
@@ -13656,9 +13662,17 @@ const grave=s.players[p].grave.flatMap(x=>{
   for(const x of s.players[p].grave)if(!x.faceDown&&card(x).g847SpellGraveReturn)
    send(s,p,x,'GraveReturn754',{serial:x.zoneSerial||0});
  },
- shieldAdded918(s,p,count=1){
+ shieldAdded918(s,p,count=1,cards=[]){
   if(s.g1204ShieldPlacements?.turn!==s.turn)s.g1204ShieldPlacements={turn:s.turn,counts:[0,0]};
+  const first=s.g1204ShieldPlacements.counts[p]===0;
   s.g1204ShieldPlacements.counts[p]+=count;
+  const refs=cards.map(x=>({uid:x.uid,serial:x.zoneSerial||0}));
+  if(s.g20LeavingUids&&s.leaving){
+   const firstRefs=firstShieldAdds2242.get(s.leaving)||[null,null];
+   if(first)firstRefs[p]=[];
+   if(firstRefs[p])firstRefs[p].push(...refs);
+   firstShieldAdds2242.set(s.leaving,firstRefs);
+  }else if(first)healingShield2242(s,p,refs);
   if(s.g20LeavingUids&&s.leaving){
    const counts=shieldAdds918.get(s.leaving)||[0,0];
    counts[p]+=count;
@@ -13674,6 +13688,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   }else triggerEnemyShieldAdded1737(s,p,1);
  },
  flushShieldAdded918(s,batch){
+  const firstRefs=firstShieldAdds2242.get(batch);
+  if(firstRefs){firstShieldAdds2242.delete(batch);for(const p of [s.active,1-s.active])healingShield2242(s,p,firstRefs[p]);}
   const other=shieldAdds1737.get(batch);
   if(other){
    shieldAdds1737.delete(batch);

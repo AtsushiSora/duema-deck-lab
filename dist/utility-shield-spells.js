@@ -4,6 +4,7 @@ export function createUtilityShieldSpells(api){
  const living=(s,p)=>creatures(s,p).filter(x=>!x.sealed);
  const currentPower=(s,x)=>power(x,x.uid===s.attack?.attacker||s.attackLifecycle?.uid===x.uid&&(s.attackLifecycle.incarnation||0)===(x.incarnation||0),s);
  const follow=(t,op,more={})=>({...t,op:'g71_'+op,...more});
+ const healingShield=(t,x)=>!t.g2242Refs||api.shieldCards(x).some(y=>t.g2242Refs.some(r=>r.uid===y.uid&&r.serial===(y.zoneSerial||0)));
  function run(s,t){if(!t.op.startsWith('g71_'))return false;const own=s.players[t.p];switch(t.op){
  case'g71_Critical':choice(s,t,'破壊する相手のブロッカーを1体選ぶ',targetOptions(s,t.p,living(s,1-t.p).filter(x=>effective(x,s).blocker)));break;
  case'g71_Plus':{
@@ -11,7 +12,7 @@ export function createUtilityShieldSpells(api){
   const max=Math.min(t.n??1,own.deck.length);
   if(max<=0)break;
   const amounts=t.g1804ExactPlus?[max]:Array.from({length:max},(_,j)=>j+1);
-  const options=own.shields.flatMap((x,i)=>amounts.map(amount=>{
+  const options=own.shields.flatMap((x,i)=>!healingShield(t,x)?[]:amounts.map(amount=>{
    const group=api.shieldGroup(x),stack=api.shieldCards(x).length;
    return opt('シールド '+(i+1)+'（カード'+stack+'枚）'+(t.n>1?'に'+amount+'枚重ねる':''),
     t.n>1?{group,amount}:group,t.optional?(own.deck.length<=amount?-1000:amount*10-stack):-stack);
@@ -32,7 +33,7 @@ export function createUtilityShieldSpells(api){
  case'g71_StrongDraw':if(v)api.draw(s,t.p,1);break;
  case'g71_Plus':{
   const group=v?.group??v;
-  if(!group||!api.canAddShield(s,t.p)||!api.findShield(own,group))break;
+  if(!group||!api.canAddShield(s,t.p)||!api.findShield(own,group)||!healingShield(t,api.findShield(own,group)))break;
   const beforePlus1659=api.shieldCards(api.findShield(own,group)).length;
   const cards=[];
   for(let i=0;i<(v?.amount??1);i++){

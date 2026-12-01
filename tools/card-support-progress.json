@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 10921,
-  "pendingNames": 928,
-  "phase": 2241,
-  "added": 1,
+  "supportedNames": 10923,
+  "pendingNames": 926,
+  "phase": 2242,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -139,7 +139,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 453,
+    "クリーチャー": 451,
     "デュエルメイト呪文": 8,
     "呪文": 79,
     "S-MAX進化クリーチャー": 5,
@@ -196,7 +196,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 608,
+    "未対応の能力文": 606,
     "複数面・特殊カードタイプまたは情報不足": 269,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -660150,16 +660150,226 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "c5b05178aa42f0d1a536f7ef0fc7ca00ae6ed2cf"
+    },
+    {
+      "phase": 2242,
+      "checkedAt": "2026-12-01T01:25:03.509Z",
+      "baseline": "c5b05178aa42f0d1a536f7ef0fc7ca00ae6ed2cf",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10921,
+      "currentNames": 10923,
+      "remainingNames": 432,
+      "added": [
+        {
+          "id": "dmex11-s01",
+          "name": "「勝利の栄光」"
+        },
+        {
+          "id": "dmrp14-006",
+          "name": "「慈愛の衛生姫」"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2242,
+        "baseline": "c5b05178aa42f0d1a536f7ef0fc7ca00ae6ed2cf",
+        "originalDefinitionsUnchanged": 10921,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10923,
+        "uniqueIds": 10923,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10921,
+        "existingImageReferenceRowsUnchanged": 14353,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2242": {
+          "name": "official-2242",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2242.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.886,
+          "log": "tmp/duema-target-10000/official-2242.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2242-all": {
+          "name": "focused-2242-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2242-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.211,
+          "log": "tmp/duema-target-10000/focused-2242-all.log",
+          "passed": 47,
+          "logSha256": "b10886b2fa45e765c3ecb13160d69258c7409dff35681389dff8b7472c1c33fe"
+        },
+        "related-2242": {
+          "name": "related-2242",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=Ikari|Elnaric|Arcaizum|Zieg|face-up Paranormals|a released Dokindam|Tactics|Five Star tests|Rururu|Light Duel|FENIXXX|Both forced|Liger|Climax|Gaisen|Aerial|Gospel",
+            "tests/standard918-effects.test.mjs",
+            "tests/standard1204-effects.test.mjs",
+            "tests/standard1804-effects.test.mjs",
+            "tests/standard1343-effects.test.mjs",
+            "tests/standard587-effects.test.mjs",
+            "tests/standard1412-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.803,
+          "log": "tmp/duema-target-10000/related-2242.log",
+          "passed": 46,
+          "logSha256": "bb24635204b8224e97c774ca6430033fcae2d11c99331b758264dce52b0e099d"
+        },
+        "check-2242": {
+          "name": "check-2242",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.556,
+          "log": "tmp/duema-target-10000/check-2242.log",
+          "passed": 0,
+          "logSha256": "d9545529a6fc4f668cc5ed4a3cbf871ece647a41912ff30b4afa375fc20f774a"
+        },
+        "audit-2242": {
+          "name": "audit-2242",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.381,
+          "log": "tmp/duema-target-10000/audit-2242.log",
+          "passed": 0,
+          "logSha256": "5b4c14fc5bd879f6a8fea24453fc216918c97ffbbc3ac34ea872ef6156d09e69"
+        },
+        "invariants-2242": {
+          "name": "invariants-2242",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2242"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.238,
+          "log": "tmp/duema-target-10000/invariants-2242.log",
+          "passed": 0,
+          "logSha256": "688f39e1401eb8ec18b2f4b2d213c4402b2b34aa59b5cdc37e9e52e2a016f59c"
+        }
+      },
+      "totalTestsPassed": 93,
+      "manifest": "tools/support-phase-2242.json",
+      "supported": 10923,
+      "pending": 926,
+      "engineVersion": "0.602.766",
+      "held": [],
+      "nextCandidates": [
+        "Additional complete native families",
+        "Emergency Premium Hall remains held for per-God-part ignored unlink"
+      ],
+      "verificationScope": "Actual paid Galaxyshield and start-of-turn summon. Victory external continuous battle wins from battlefield or active face-up shield. Healing counts global first committed placement each turn, once per simultaneous event, only while on battlefield, with exact physical shield identity and native optional face-down shield stacking.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2242-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2242-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.703,
+          "log": "tmp/duema-target-10000/focused-2242-all-previous-1796088101363892000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2242-all.log",
+          "reason": "Initial fixtures used a non-Slayer ID, a nonexistent generic Self task, an incorrect Wind power threshold and wrong break action key; corrected using actual Bone Assassin, SelfHand299, -2000 and shields. A real simultaneous placement issue was exposed: count-based shieldTop sent per-card arrivals, and battle-to-shield arrivals needed a deferred first-event reference list. Count placements now commit together; battle move batches collect exact first-event refs and trigger only surviving battlefield sources at the existing flush boundary. Final focused run passed47; related46."
+        },
+        {
+          "name": "focused-2242-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2242-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.181,
+          "log": "tmp/duema-target-10000/focused-2242-all-previous-1796088190752011000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2242-all.log",
+          "reason": "Initial fixtures used a non-Slayer ID, a nonexistent generic Self task, an incorrect Wind power threshold and wrong break action key; corrected using actual Bone Assassin, SelfHand299, -2000 and shields. A real simultaneous placement issue was exposed: count-based shieldTop sent per-card arrivals, and battle-to-shield arrivals needed a deferred first-event reference list. Count placements now commit together; battle move batches collect exact first-event refs and trigger only surviving battlefield sources at the existing flush boundary. Final focused run passed47; related46."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2241,
-    "nextPhase": 2242,
+    "lastVerifiedPhase": 2242,
+    "nextPhase": 2243,
     "workInProgress": null,
     "nextCandidates": [
-      "緊急プレミアム殿堂 dmex08-169",
-      "Additional complete native families"
+      "Additional complete native families",
+      "Emergency Premium Hall remains held for per-God-part ignored unlink"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -661072,11 +661282,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2241,
-      "baseline": "df24e84bfb133be37c9893034dd85644a262cba3",
-      "supportedNames": 10921,
-      "artifact": "tools/target10000-registration-checkpoint-2241.json",
-      "checkedAt": "2026-12-01T01:12:33.980Z"
+      "phase": 2242,
+      "baseline": "c5b05178aa42f0d1a536f7ef0fc7ca00ae6ed2cf",
+      "supportedNames": 10923,
+      "artifact": "tools/target10000-registration-checkpoint-2242.json",
+      "checkedAt": "2026-12-01T01:25:03.509Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -664195,8 +664405,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10921,
-      "remaining": 434,
+      "currentNames": 10923,
+      "remaining": 432,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -664204,13 +664414,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2241,
+      "lastPhase": 2242,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2241.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2242.json",
       "nextCandidates": [
-        "緊急プレミアム殿堂 dmex08-169",
-        "Additional complete native families"
+        "Additional complete native families",
+        "Emergency Premium Hall remains held for per-God-part ignored unlink"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -696595,7 +696805,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2241,
+      "phase": 2242,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -696777,8 +696987,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10921,
-      "remaining": 434,
+      "currentNames": 10923,
+      "remaining": 432,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -696786,13 +696996,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2241,
+      "lastPhase": 2242,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2241.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2242.json",
       "nextCandidates": [
-        "緊急プレミアム殿堂 dmex08-169",
-        "Additional complete native families"
+        "Additional complete native families",
+        "Emergency Premium Hall remains held for per-God-part ignored unlink"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -748668,10 +748878,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2241,
+    "phase": 2242,
     "threshold": 11355,
-    "supportedNames": 10921,
-    "pendingNames": 928,
+    "supportedNames": 10923,
+    "pendingNames": 926,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -748680,7 +748890,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2241.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2242.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
