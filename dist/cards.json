@@ -371737,22 +371737,122 @@
       ],
       "supportBatch": "phase-2344",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-S01",
+      "name": "大影罪 ハデ・スザーク",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 13000,
+      "race": "マスター・ドルスザク/マフィ・ギャング",
+      "text": "罪・無月の影罪（自分の墓地にあるマフィ・ギャング１体につき、このクリーチャーの召喚コストを１少なくしてもよい。そうしたら、このターンの終わりに、自分のクリーチャーを１体破壊する。このクリーチャーのコストは０以下にはならない）\n進化：闇のクリーチャー\nT・ブレイカー\nこのクリーチャーが出た時、またはこのクリーチャーが攻撃する時、コスト８以下のマフィ・ギャングを１体、自分の墓地から出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-S01",
+      "limit": 4,
+      "evolution": {
+        "civilization": "闇"
+      },
+      "breaker": 3,
+      "g212CountDiscount": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "race": "マフィ・ギャング"
+        },
+        "amount": 1,
+        "minimum": 1,
+        "optional": true
+      },
+      "g2345SinDiscount": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "deploy": true,
+          "n": 1,
+          "filter": {
+            "creature": true,
+            "race": "マフィ・ギャング",
+            "max": 8
+          }
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "deploy": true,
+          "n": 1,
+          "filter": {
+            "creature": true,
+            "race": "マフィ・ギャング",
+            "max": 8
+          }
+        }
+      ],
+      "supportBatch": "phase-2345",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-006",
+      "name": "芸夢鯨鯢 バンキング",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "マジック・リヴァイアサン",
+      "text": "このクリーチャーを [ww03]支払って召喚してもよい。そうしたら、このクリーチャーをバトルゾーンから超次元ゾーンに置く。\nジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、数字を１つ選ぶ。次の自分のターンのはじめまで、相手はその数字と同じコストの呪文を唱えられず、同じコストの相手のクリーチャーは攻撃もブロックもできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-006",
+      "limit": 4,
+      "justDiver": true,
+      "breaker": 2,
+      "g568Alt": {
+        "cost": 3,
+        "paymentColors": [
+          "水"
+        ],
+        "g1117MoveToExtra": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "g9Number",
+          "family": "shuffle"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "g9Number",
+          "family": "shuffle"
+        }
+      ],
+      "supportBatch": "phase-2345",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2344,
-    "checkedAt": "2026-12-01T19:00:50.710Z",
-    "baseCount": 11172,
-    "newEffectCards": 3,
+    "phase": 2345,
+    "checkedAt": "2026-12-01T19:09:31.106Z",
+    "baseCount": 11175,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11175,
+    "totalCount": 11177,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36819/",
-      "https://dm.takaratomy.co.jp/rule/qa/41996/"
+      "https://dm.takaratomy.co.jp/rule/qa/42669/",
+      "https://dm.takaratomy.co.jp/rule/qa/48123/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -409752,6 +409852,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36056/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2344,
+        "checkedAt": "2026-12-01T19:00:50.710Z",
+        "baseCount": 11172,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11175,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36819/",
+          "https://dm.takaratomy.co.jp/rule/qa/41996/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

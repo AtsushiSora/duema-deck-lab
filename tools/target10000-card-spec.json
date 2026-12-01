@@ -140117,5 +140117,111 @@
         }
       ]
     }
+  },
+  "dm22ex2-S01": {
+    "phase": 2345,
+    "faces": [
+      {
+        "name": "大影罪 ハデ・スザーク",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "罪・無月の影罪（自分の墓地にあるマフィ・ギャング１体につき、このクリーチャーの召喚コストを１少なくしてもよい。そうしたら、このターンの終わりに、自分のクリーチャーを１体破壊する。このクリーチャーのコストは０以下にはならない）\n進化：闇のクリーチャー\nT・ブレイカー\nこのクリーチャーが出た時、またはこのクリーチャーが攻撃する時、コスト８以下のマフィ・ギャングを１体、自分の墓地から出す。",
+        "race": "マスター・ドルスザク/マフィ・ギャング",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "闇"
+      },
+      "breaker": 3,
+      "g212CountDiscount": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "race": "マフィ・ギャング"
+        },
+        "amount": 1,
+        "minimum": 1,
+        "optional": true
+      },
+      "g2345SinDiscount": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "deploy": true,
+          "n": 1,
+          "filter": {
+            "creature": true,
+            "race": "マフィ・ギャング",
+            "max": 8
+          }
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "deploy": true,
+          "n": 1,
+          "filter": {
+            "creature": true,
+            "race": "マフィ・ギャング",
+            "max": 8
+          }
+        }
+      ]
+    }
+  },
+  "dm25ex4-006": {
+    "phase": 2345,
+    "faces": [
+      {
+        "name": "芸夢鯨鯢 バンキング",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーを [ww03]支払って召喚してもよい。そうしたら、このクリーチャーをバトルゾーンから超次元ゾーンに置く。\nジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、数字を１つ選ぶ。次の自分のターンのはじめまで、相手はその数字と同じコストの呪文を唱えられず、同じコストの相手のクリーチャーは攻撃もブロックもできない。",
+        "race": "マジック・リヴァイアサン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "justDiver": true,
+      "breaker": 2,
+      "g568Alt": {
+        "cost": 3,
+        "paymentColors": [
+          "水"
+        ],
+        "g1117MoveToExtra": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "g9Number",
+          "family": "shuffle"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "g9Number",
+          "family": "shuffle"
+        }
+      ]
+    }
   }
 }
