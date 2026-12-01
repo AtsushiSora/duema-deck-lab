@@ -6140,6 +6140,24 @@ export function createSixPhotoRules(api){
   title:'手札または場から墓地に置く自分のカードを'+t.n+'枚選ぶ'});break;
  case'g34_Lose1779':api.finish(s,1-t.p,card(t.source).name+'：指定されたターンの終わりに敗北','loss');break;
  case'g34_Lose975':api.finish(s,1-t.p,card(t.source).name+'：自分のクリーチャーがこのクリーチャーだけなので敗北','loss');break;
+ case'g34_MotherAuras2268':{
+  const host=sourceHost474(s,t),selected=t.selected||[];
+  if(!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x))break;
+  const rows=own.battle.filter(x=>!x.sealed&&!x.faceDown&&card(x).type==='aura'&&
+   !selected.some(r=>r.uid===x.uid)&&api.targetable(s,t.p,t.p,x));
+  if(!t.done&&rows.length){
+   choice(s,{...t,selected},'マザーブレインに付けるオーラを選ぶ（'+selected.length+'枚）',[
+    ...rows.map(x=>opt(card(x).name,x.uid,x.auraTo1352?.uid===host.x.uid?0:10,x.cardId)),
+    opt('この枚数で確定',null,0)]);
+   break;
+  }
+  // The entire set is chosen before any attachment (including a reattachment).
+  for(const ref of selected){
+   const aura=own.battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation&&card(x).type==='aura');
+   if(aura)api.attachAura1352(s,t.p,aura,host.x,'battle');
+  }
+  break;
+ }
  case'g34_PrincessWin2267':{
   // This condition is checked on resolution, including after the source left (QA38710).
   const total=own.battle.filter(x=>!x.sealed&&api.isCreature(s,x)&&card(x).psychic)
@@ -11417,6 +11435,12 @@ export function createSixPhotoRules(api){
   else if(v&&t.discard)api.discardSelected(s,1-t.p,t.discardIds,t.source,t.p);
   if(t.after)start(s,t,t.after);
   break;
+ case'g34_MotherAuras2268':{
+  const aura=v&&own.battle.find(x=>x.uid===v&&card(x).type==='aura');
+  if(aura)put(s,{...t,selected:[...(t.selected||[]),{uid:aura.uid,incarnation:aura.incarnation||0}]});
+  else if(v===null)put(s,{...t,done:true});
+  break;
+ }
  case'g34_DiscardAll244':if(v)put(s,{...t,accepted:true});break;
  case'g34_OpponentDiscardOrDraw1012':{
   const after={...t,op:'g34_DrawUnlessDiscarded1012'};
