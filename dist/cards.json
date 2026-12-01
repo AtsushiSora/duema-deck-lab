@@ -365134,18 +365134,67 @@
       ],
       "supportBatch": "phase-2293",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex16-031",
+      "name": "覇王類虹色目 イメン＝ボアロ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "ビーストフォーク號/ジュラシック・コマンド・ドラゴン",
+      "text": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、コスト５以下のクリーチャーを１体、自分のマナゾーンから出してもよい。\nバトルゾーンと山札にある自分のカードを、すべての文明のカードとして扱う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-031",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 5
+          }
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 5
+          }
+        }
+      ],
+      "g2170AllBattleColors": true,
+      "g2294AllDeckColors": true,
+      "supportBatch": "phase-2294",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2293,
-    "checkedAt": "2026-12-01T10:16:04.367Z",
-    "baseCount": 11030,
-    "newEffectCards": 2,
+    "phase": 2294,
+    "checkedAt": "2026-12-01T10:25:58.038Z",
+    "baseCount": 11032,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11032,
+    "totalCount": 11033,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36005/"
+      "https://dm.takaratomy.co.jp/rule/qa/44593/",
+      "https://dm.takaratomy.co.jp/rule/qa/39973/"
     ],
     "next": [
       "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
@@ -402337,6 +402386,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40948/",
           "https://dm.takaratomy.co.jp/rule/qa/40948/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2293,
+        "checkedAt": "2026-12-01T10:16:04.367Z",
+        "baseCount": 11030,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11032,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36005/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
