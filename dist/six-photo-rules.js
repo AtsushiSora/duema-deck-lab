@@ -7095,6 +7095,19 @@ export function createSixPhotoRules(api){
   break;
 
 
+ case'g34_Smith2244':{
+  const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+  if(x&&!x.faceDown&&card(x).g2244Smith&&!api.handAbilityIgnored(s,x)&&api.canMoveZone(s,t.p,'hand'))
+   choice(s,t,'このカードを超次元ゾーンに置き、手札を入れ替える？',[opt('手札を入れ替える',true,own.hand.length<6?10:-1),skip()]);
+  break;
+ }
+ case'g34_SmithTake2244':{
+  const cards=[];
+  if(api.canMoveZone(s,t.p,'deck'))for(let i=0;i<5;i++){const x=api.takeTop(s,t.p);if(!x)break;clear(x,'hand');cards.push(x);}
+  if(cards.length)api.addZone(s,t.p,'hand',...cards);
+  api.log(s,t.p,'smithHand',card(t.source).name+'：山札の上から'+cards.filter(x=>own.hand.includes(x)).length+'枚を手札に加えた',{cardId:t.source});
+  api.deckCheck(s,t.p);break;
+ }
  case'g34_FirstField2123':{
   const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
   const rule=x&&!x.faceDown&&!api.handAbilityIgnored(s,x)&&card(x).g2123FirstField;
@@ -11720,6 +11733,16 @@ export function createSixPhotoRules(api){
  case'g34_TrainElement2032':{const x=trainSource2032(s,t);if(x&&v&&trainDonors2032(s,t.p,x,t.origin).some(y=>y.uid===v)){put(s,{...t,op:'g34_TrainPay2032'});move(s,[{player:t.p,uid:v,to:'mana',destroy:false,controller:t.p}]);}break;}
 
 
+ case'g34_Smith2244':{
+  const x=v&&own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&!x.faceDown);
+  if(!x||!card(x).g2244Smith||api.handAbilityIgnored(s,x)||!api.canMoveZone(s,t.p,'hand'))break;
+  remove(own.hand,x.uid);clear(x,'extra');api.addZone(s,t.p,'extra',x);
+  if(!own.extra.includes(x))break;
+  const added=policyTake(s,t.p,'hand',api);for(const y of added)clear(y,'deck');
+  start(s,t,[{op:'SmithTake2244'}]);
+  api.shuffleLibrary(s,t.p,added,t.source);
+  api.log(s,t.p,'smithShuffle',card(t.source).name+'を超次元ゾーンに置き、手札を山札へ戻した',{cardId:t.source});break;
+ }
  case'g34_FirstField2123':{
   const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial),rule=x&&!x.faceDown&&!api.handAbilityIgnored(s,x)&&card(x).g2123FirstField;
   const y=v&&own.hand.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial&&y.uid!==t.uid&&!y.faceDown);
@@ -12994,8 +13017,8 @@ export function createSixPhotoRules(api){
 
  firstFields2123(s,p){
   if(s.players[p].turns!==1)return[];
-  return s.players[p].hand.filter(x=>!x.faceDown&&card(x).g2123FirstField&&!api.handAbilityIgnored(s,x)).map(x=>({
-   player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_FirstField2123',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}));
+  return s.players[p].hand.filter(x=>!x.faceDown&&(card(x).g2123FirstField||card(x).g2244Smith&&s.first===1-p)&&!api.handAbilityIgnored(s,x)).map(x=>({
+   player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task(card(x).g2244Smith?'g34_Smith2244':'g34_FirstField2123',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}));
  },
  turnStart(s,p,tappedBefore){if(s.extLimits){s.extLimits=s.extLimits.filter(l=>l.kind!=='g2227MomoMana'||s.players[l.player].turns<=l.targetTurns);s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&l.activeTurn!==undefined&&l.activeTurn!==s.turn));for(const l of s.extLimits)if(l.kind==='g546Force'&&l.when==='nextOpponent'&&p===1-l.controller&&s.turn>l.turn)l.activeTurn=s.turn;}const delayed537=collect537(s,'nextOwnStart',p),generic=[p,1-p].flatMap(controller=>s.players[controller].battle.filter(x=>!x.sealed&&(api.isCreature(s,x)||card(x).g2034Lotus||card(x).type==='aura'||card(x).type==='field'&&(card(x).dragheart||effective(x,s).g1651BounceStopRace||effective(x,s).g1669D2Start)||effective(x,s).g461TurnPlayer)).flatMap(x=>{const c=effective(x,s),defs=c[controller===p?'g174Start':'g179OpponentStart']||(controller===p&&c.g2034Lotus?[{op:'LotusUpkeep2034'}]:undefined);if(defs?.[0]?.op==='PsychicLink1355'&&!psychicLinkChoices1358(s,controller,x,defs[0]).length)return [];if(c.g754StartTapped&&!(controller===p?tappedBefore?.has(x.uid):x.tapped))return [];const abilities=[...(defs?[{defs}]:[]),...(controller===p?c.g1730OwnStartAbilities||[]:[]),...(controller===p&&c.g1974Jaguar&&x.g1974Entry?.active===p&&x.g1974Entry.ownTurn===s.players[p].turns-1?[{defs:[{op:'JaguarUpkeep1974'}]}]:[])];
  return abilities.map(({defs,label})=>({player:controller,uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',...(label?{label}:{}),task:task('g34_Sequence',controller,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}));})); for(const host of s.players[p].battle)if(!host.sealed&&!host.faceDown&&host.godLinks?.length&&!api.ignored(s,host))for(const part of[host,...host.godLinks]){

@@ -1,0 +1,159 @@
+{
+  "phase": 2244,
+  "baseline": "cc6b6471e6017d52169275bdb2d8be8712c2380d",
+  "checkedAt": "2026-12-01T01:36:12.903Z",
+  "baseCount": 10925,
+  "target": 11355,
+  "description": "Smith second-player first-turn hand replacement and literal Friendship ruling",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40863/"
+  ],
+  "cards": [
+    {
+      "id": "dmex18-033",
+      "name": "砕界の左手 スミス",
+      "canonicalId": "dmex18-033",
+      "printId": "dmex18-033",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-033",
+      "faces": [
+        {
+          "name": "砕界の左手 スミス",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "自分の最初のターンのはじめに、このカードが自分の手札にあり、自分が後攻なら、このカードを超次元ゾーンに置いてもよい。そうしたら、自分の手札をすべて山札に加えてシャッフルし、その後、自分の山札の上から５枚を手札に加える。",
+          "race": "アウトレイジ",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2244Smith": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex18-033.jpg",
+      "imageSha256": "0ffb23946effef591173e008915594acb3d33d8ad6e4fda30113db9fe053c0d1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex18-033-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0d4f9ba6e0283c424a8d8cc90dce7eeb41e27dc3517f1154f0c91827140b88d3",
+        "allSearchIds": [
+          "dm23ex2-101",
+          "dmr07-008",
+          "dmex18-033",
+          "dmx13-026"
+        ],
+        "allExactPrints": [
+          "dmex18-033"
+        ],
+        "excluded": [
+          {
+            "id": "dm23ex2-101",
+            "name": "伝印る両手 スミスモンド"
+          },
+          {
+            "id": "dmr07-008",
+            "name": "光器パティ・スミス"
+          },
+          {
+            "id": "dmx13-026",
+            "name": "破界の右手 スミス"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T01:36:12.903Z",
+        "sha256": "3e50970539bff76a5fd9281ee9777016c4ab6d1aaba970522eaf394e142ce7b3",
+        "facesMatched": true,
+        "imageSha256": "0ffb23946effef591173e008915594acb3d33d8ad6e4fda30113db9fe053c0d1"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40863/",
+      "sha256": "dee72b6b55b7520a61b0dd9c74f3a86803a0453bb42380ed66bc7c36970b04e9",
+      "checkedAt": "2026-12-01T01:36:12.903Z",
+      "reproduced": true,
+      "tests": "tests/standard2244-effects.test.mjs",
+      "ruling": "よくある質問 Q《砕界の左手 スミス》が自分の手札に２枚あり、「自分の最初のターンのはじめに」の能力を２枚宣言しました。自分は「そうしたら」以降の効果を２回使えますか？ Aいいえ、使えません。１体目の《砕界の左手 スミス》の効果が解決してしまうと、宣言した２枚目の《砕界の左手 スミス》が手札を離れてしまうため、超次元ゾーンに置けません。また、１体目の効果で手札に加えた５枚の中に別の《砕界の左手 スミス》があったとしても、「自分の最初のターンのはじめに」のタイミングを過ぎていますので、やはり超次元ゾーンに置けません。 （総合ルール 400.5） "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40864/",
+      "sha256": "302eeac2f6b5aecda2eb91349948c044a925b4d15bd923517548d0fe7099c8ac",
+      "checkedAt": "2026-12-01T01:29:17.472Z",
+      "reproduced": true,
+      "tests": "tests/standard2244-effects.test.mjs",
+      "ruling": "よくある質問 Q《砕界の左手 スミス》の「自分の最初のターンのはじめに」の能力で手札に加えたカードの中に《友情の誓い》がありました。多色カードを相手に見せて、このフィールドを出せますか？ Aいいえ、出せません。《砕界の左手 スミス》の効果が解決した時点で「自分の最初のターンのはじめに、」というタイミングは既に過ぎてしまっているためです。 最初から手札に《砕界の左手 スミス》と《友情の誓い》が両方あった場合は、先に《友情の誓い》の効果を解決することで、両方の効果を解決できます。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "Further complete native families",
+      "Resolve static one versus conditional static two only with authoritative ruling"
+    ],
+    "rulingScope": "Optional initial hand Smith on first own start only for the second player. Physical self to extra must succeed, then all remaining hand shuffled into deck and five blind top cards added to hand, not drawn. Preserve per-card zone serial so a second declared Smith returned and re-added cannot resolve. Normal first draw follows; native QQ insertion, hand restrictions, privacy, game opening, and room continuation are tested.",
+    "resolvedCardVerification": [
+      {
+        "cards": [
+          "dmex08-163"
+        ],
+        "source": "https://dm.takaratomy.co.jp/rule/qa/40864/",
+        "tests": "tests/standard2244-effects.test.mjs",
+        "result": "Literal Smith-then-new-Friendship case, initial-Friendship-before-Smith case and same-physical redrawn stale-pending case all passed for both seats."
+      }
+    ],
+    "supplementaryRules": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35234/",
+        "scope": "Only normal draw and explicit draw instructions count as draws. Smith top-five hand addition is separately tested with actual Amodegoras; first normal draw remains one."
+      }
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T01:36:12.903Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmex18-033": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    }
+  ],
+  "incompleteVerification": []
+}
