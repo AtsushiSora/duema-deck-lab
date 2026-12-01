@@ -1,0 +1,276 @@
+{
+  "phase": 2270,
+  "baseline": "02ae7ba93678ab91ad8c0ed673639e59e701db90",
+  "checkedAt": "2026-12-01T05:32:26.253Z",
+  "baseCount": 10978,
+  "target": 11355,
+  "description": "Chronopagyara existing-grave payment and Mysterica untap hand trigger execution in spell then creature order",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37213/",
+    "https://dm.takaratomy.co.jp/rule/qa/41286/"
+  ],
+  "cards": [
+    {
+      "id": "dmr16g-s01",
+      "name": "罪英雄 クロノパギャラ",
+      "canonicalId": "dmr16g-s01",
+      "printId": "dmr16g-s01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr16g-s01",
+      "faces": [
+        {
+          "name": "罪英雄 クロノパギャラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ブロッカー ブロッカー\n相手のターンのはじめに、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのクリーチャーは、そのターン、可能であれば攻撃する。\nW・ブレイカー\nマナ武装 ７：このクリーチャーがバトルゾーンを離れる時、自分のマナゾーンに闇のカードが７枚以上あれば、離れるかわりにカードを５枚、自分の墓地から山札の一番下に置いてもよい。",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "breaker": 2,
+        "g179OpponentStart": [
+          {
+            "op": "Target",
+            "g546Force": "thisTurn"
+          }
+        ],
+        "g260Self": {
+          "filter": {
+            "g267Mana": {
+              "color": "闇",
+              "n": 7
+            }
+          },
+          "grants": {
+            "g1202GraveBottomStay": 5
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16g-s01.jpg",
+      "imageSha256": "5e304eb62dcdee59158deb8b57467e0062ec2dcfe49307e2f7f334c8cf8ed169",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr16g-s01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ce8e01a217fea65ac5d77693b916f6368e1d744f6879392d3a5a98c84610ce1b",
+        "allSearchIds": [
+          "dmr16g-s01"
+        ],
+        "allExactPrints": [
+          "dmr16g-s01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T05:32:26.253Z",
+        "sha256": "019fc4a4748bc1c7255f5b424a50c7233bb7e348ae1f422a2de9dfe205116287",
+        "facesMatched": true,
+        "imageSha256": "5e304eb62dcdee59158deb8b57467e0062ec2dcfe49307e2f7f334c8cf8ed169"
+      }
+    },
+    {
+      "id": "dmr02-s01",
+      "name": "聖霊王ガガ・ラスト・ミステリカ",
+      "canonicalId": "dmr02-s01",
+      "printId": "dmr02-s01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-s01",
+      "faces": [
+        {
+          "name": "聖霊王ガガ・ラスト・ミステリカ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "進化-自分の光のクリーチャー１体の上に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nこのクリーチャーがアンタップされた時、自分の山札を一番下の２枚を残してすべて引く。その後、「S・トリガー」付き呪文を好きな枚数コストを支払わずに唱え、「S・トリガー」付きクリーチャーを好きな数コストを支払わずに召喚してもよい。",
+          "race": "エンジェル・コマンド/エイリアン",
+          "powerText": "13000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "光"
+        },
+        "breaker": 3,
+        "g299Untapped": [
+          {
+            "op": "Mysterica2270"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr02-s01.jpg",
+      "imageSha256": "004811dbc3f87bfcfd95ae9fb4605a37484d1b1b5ee43176de04eb718782e942",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr02-s01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "49e74830c37eff6818eafd340d3ced7ce1cdf7290dd790910c04fd2bdec747d7",
+        "allSearchIds": [
+          "dmr02-s01"
+        ],
+        "allExactPrints": [
+          "dmr02-s01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T05:32:26.253Z",
+        "sha256": "349ee694d726a3c8108783a234454b177093f863f2ed35e9e3d468b0b2ca95e0",
+        "facesMatched": true,
+        "imageSha256": "004811dbc3f87bfcfd95ae9fb4605a37484d1b1b5ee43176de04eb718782e942"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37213/",
+      "sha256": "65d3608d69056d693d3d4c2e31bc03b5317583825a414ab4a584f231baf651f8",
+      "checkedAt": "2026-12-01T05:32:26.253Z",
+      "reproduced": true,
+      "tests": "tests/standard2270-effects.test.mjs",
+      "ruling": "よくある質問 Qマナゾーンに闇のカードが７枚あり、墓地にカードが４枚あります。このとき、《罪英雄 クロノパギャラ》ともう１体自分の別のクリーチャーが破壊されることになりました。もう１体を先に墓地において、それを含めた５枚を山札の下に置けば《罪英雄 クロノパギャラ》を生き残らせることができますか？ Aいいえ、同時に破壊されることになった時点で能力を使わなければいけません。クリーチャーが墓地に置かれるのは同時であり、どちらか一方を先に置くことはできません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41286/",
+      "sha256": "e28260b6269ebd16cfd369263b96050e34673075c1a52afa16b573dbd702ae6f",
+      "checkedAt": "2026-12-01T05:32:26.253Z",
+      "reproduced": true,
+      "tests": "tests/standard2270-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《聖霊王ガガ・ラスト・ミステリカ》の「このクリーチャーがアンタップされた時」の能力で自分の山札を一番下の２枚を残してすべて引き、その後、コストを支払わずに唱える効果で《ミスティック・クリエーション》を唱えました。《ミスティック・クリエーション》の効果で自分のマナゾーンから手札に戻した「S・トリガー」を持つクリーチャーを、《聖霊王ガガ・ラスト・ミステリカ》の効果でコストを支払わずに召喚できますか？ Aはい、召喚できます。呪文を唱えた後にクリーチャーを出す効果を処理します。この効果で召喚するクリーチャーは、呪文をすべて唱え終わった後に選ぶので、呪文の効果によって新たに手札に加えたクリーチャーも好きな数召喚できます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm23ex1-020",
+      "name": "ボルシャック・大和・ドラゴン「開眼」",
+      "reason": "Requires actual Musha effect destruction provenance, including copied effects and simultaneous destruction; battle destruction must not count."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Bolshack Yamato Kaigan destruction provenance",
+      "Wood2 nonhand mana replacement"
+    ],
+    "rulingScope": "All printed abilities, mana armament seven conditional five-card grave-bottom leave replacement with simultaneous deaths/reservations; mandatory draw to two on untap, repeated optional hand STrigger spells then hand STrigger creatures including literal QA41286 Mystic Creation recovered creature. Existing IDs and saved formats retained.",
+    "resolvedAttempts": "Initial evolution spec used unsupported color instead of civilization; corrected full evolution legality. Initial tests drained opponent-start choice and expected a redundant empty spell choice; corrected to observe actual mandatory target and native automatic advance. First expansion was attempted before official verification finished and rejected without card mutation; rerun after successful verification. No failed check remains."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T05:32:26.253Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr16g-s01": 4,
+      "dmr02-s01": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    }
+  ],
+  "incompleteVerification": []
+}

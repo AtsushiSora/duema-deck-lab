@@ -363212,22 +363212,86 @@
       ],
       "supportBatch": "phase-2269",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr16g-s01",
+      "name": "罪英雄 クロノパギャラ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "デーモン・コマンド・ドラゴン",
+      "text": "ブロッカー ブロッカー\n相手のターンのはじめに、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのクリーチャーは、そのターン、可能であれば攻撃する。\nW・ブレイカー\nマナ武装 ７：このクリーチャーがバトルゾーンを離れる時、自分のマナゾーンに闇のカードが７枚以上あれば、離れるかわりにカードを５枚、自分の墓地から山札の一番下に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr16g-s01",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g179OpponentStart": [
+        {
+          "op": "Target",
+          "g546Force": "thisTurn"
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g267Mana": {
+            "color": "闇",
+            "n": 7
+          }
+        },
+        "grants": {
+          "g1202GraveBottomStay": 5
+        }
+      },
+      "supportBatch": "phase-2270",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr02-s01",
+      "name": "聖霊王ガガ・ラスト・ミステリカ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 13000,
+      "race": "エンジェル・コマンド/エイリアン",
+      "text": "進化-自分の光のクリーチャー１体の上に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nこのクリーチャーがアンタップされた時、自分の山札を一番下の２枚を残してすべて引く。その後、「S・トリガー」付き呪文を好きな枚数コストを支払わずに唱え、「S・トリガー」付きクリーチャーを好きな数コストを支払わずに召喚してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-s01",
+      "limit": 4,
+      "evolution": {
+        "civilization": "光"
+      },
+      "breaker": 3,
+      "g299Untapped": [
+        {
+          "op": "Mysterica2270"
+        }
+      ],
+      "supportBatch": "phase-2270",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2269,
-    "checkedAt": "2026-12-01T05:14:49.661Z",
-    "baseCount": 10975,
-    "newEffectCards": 3,
+    "phase": 2270,
+    "checkedAt": "2026-12-01T05:32:26.253Z",
+    "baseCount": 10978,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10978,
+    "totalCount": 10980,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46957/",
-      "https://dm.takaratomy.co.jp/rule/qa/40855/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37213/",
+      "https://dm.takaratomy.co.jp/rule/qa/41286/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -400038,6 +400102,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/34388/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2269,
+        "checkedAt": "2026-12-01T05:14:49.661Z",
+        "baseCount": 10975,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10978,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46957/",
+          "https://dm.takaratomy.co.jp/rule/qa/40855/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

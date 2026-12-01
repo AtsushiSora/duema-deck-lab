@@ -124058,5 +124058,75 @@
         }
       ]
     }
+  },
+  "dmr16g-s01": {
+    "phase": 2270,
+    "faces": [
+      {
+        "name": "罪英雄 クロノパギャラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ブロッカー ブロッカー\n相手のターンのはじめに、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのクリーチャーは、そのターン、可能であれば攻撃する。\nW・ブレイカー\nマナ武装 ７：このクリーチャーがバトルゾーンを離れる時、自分のマナゾーンに闇のカードが７枚以上あれば、離れるかわりにカードを５枚、自分の墓地から山札の一番下に置いてもよい。",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "g179OpponentStart": [
+        {
+          "op": "Target",
+          "g546Force": "thisTurn"
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g267Mana": {
+            "color": "闇",
+            "n": 7
+          }
+        },
+        "grants": {
+          "g1202GraveBottomStay": 5
+        }
+      }
+    }
+  },
+  "dmr02-s01": {
+    "phase": 2270,
+    "faces": [
+      {
+        "name": "聖霊王ガガ・ラスト・ミステリカ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "進化-自分の光のクリーチャー１体の上に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nこのクリーチャーがアンタップされた時、自分の山札を一番下の２枚を残してすべて引く。その後、「S・トリガー」付き呪文を好きな枚数コストを支払わずに唱え、「S・トリガー」付きクリーチャーを好きな数コストを支払わずに召喚してもよい。",
+        "race": "エンジェル・コマンド/エイリアン",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "光"
+      },
+      "breaker": 3,
+      "g299Untapped": [
+        {
+          "op": "Mysterica2270"
+        }
+      ]
+    }
   }
 }
