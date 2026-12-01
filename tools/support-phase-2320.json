@@ -1,0 +1,1189 @@
+{
+  "phase": 2320,
+  "baseline": "6162f9ea781e19f1a5a44a5c6d90a5ee87ededca",
+  "checkedAt": "2026-12-01T15:22:34.196Z",
+  "baseCount": 11107,
+  "target": 11355,
+  "description": "Doguraiter full Revolution/creature discard D2 revival and conditional own leave retaliation; Baiken Vision Shinkalize own-end loot and seed self-sacrifice Water blocker with end return; Ishin mana gear free cross and attached-count breaks/opposing-spell cross sacrifice",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/43356/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35704/"
+  ],
+  "cards": [
+    {
+      "id": "dmr23-s09",
+      "name": "D2M2 ドグライーター",
+      "canonicalId": "dmr23-s09",
+      "printId": "dmr23-s09",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-s09",
+      "faces": [
+        {
+          "name": "D2M2 ドグライーター",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：闇または火のコスト５以上のドラゴン\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、クリーチャーを１体、自分の手札から捨ててもよい。そうしたら、D２フィールドを１枚、自分の墓地からバトルゾーンに出す。\nこのクリーチャーまたは自分の他のクリーチャーがバトルゾーンを離れた時、バトルゾーンに自分のD２フィールドがあれば、相手は自身のクリーチャーを１体選び、破壊する。",
+          "race": "デーモン・コマンド・ドラゴン/マスター・イニシャルズ/アクミ団",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "colors": [
+            "闇",
+            "火"
+          ],
+          "min": 5
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "DiscardFor248",
+            "g488DiscardFilter": {
+              "creature": true
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "g228Face": {
+                    "type": "field",
+                    "d2": true
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "g891OwnCreatureLeaves": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g228Face": {
+                "type": "field",
+                "d2": true
+              }
+            },
+            "defs": [
+              {
+                "op": "OpponentSelect",
+                "n": 1,
+                "to": "grave"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr23-s09.jpg",
+      "imageSha256": "18356273be18b827ecb878ca5d163d1d314a70437c231576a7cb665c161a6783",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr23-s09-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "96cfd9997c8babd9cda3fe826331dbe58f5be9b5cde933e74d7389956dbb7289",
+        "allSearchIds": [
+          "dmr23-s09"
+        ],
+        "allExactPrints": [
+          "dmr23-s09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:22:34.196Z",
+        "sha256": "31147cba0beee73356ee63b673d9f6adab6a92ec883dd503a534361b946b48ae",
+        "facesMatched": true,
+        "imageSha256": "18356273be18b827ecb878ca5d163d1d314a70437c231576a7cb665c161a6783"
+      }
+    },
+    {
+      "id": "dmrp22-002",
+      "name": "バイケンの海幻",
+      "canonicalId": "dmrp22-002",
+      "printId": "dmrp22-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-002",
+      "faces": [
+        {
+          "name": "バイケンの海幻",
+          "typeText": "タマシード",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\n自分のターンの終わりに、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n相手のクリーチャーが自分を攻撃する時、このタマシードを破壊してもよい。そうしたら、水のコスト６以下のクリーチャーを１体自分の手札から出し、このターン、そのクリーチャーに「ブロッカー」を与える。このターンの終わりに、そのクリーチャーを手札に戻す。",
+          "race": "ポセイディア・ドラゴン/シノビ/レクスターズ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "seed",
+        "shinkalize": true,
+        "g174End": [
+          {
+            "op": "Offer",
+            "title": "1枚引いて手札を1枚捨てる？",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "Discard",
+                "owner": "self",
+                "n": 1
+              }
+            ]
+          }
+        ],
+        "g252AttackWatch": {
+          "who": "opponent",
+          "playerAttack": true,
+          "defs": [
+            {
+              "op": "SelfSacrifice407",
+              "g1281SelfSeed": true,
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "color": "水",
+                    "max": 6
+                  },
+                  "grant": {
+                    "blocker": true
+                  },
+                  "delayed": "hand"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-002.jpg",
+      "imageSha256": "702273e6a77998de74762f797b405ef3542c78a40ba7e3612a375a3b3076dcc5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0ec7954e523be9ffb04124b549a33b2563aa7d9078e5cdb81d13a5a7cf08d489",
+        "allSearchIds": [
+          "dm23rp3-TR08",
+          "dm25rp3-TD2",
+          "dmrp22-002",
+          "dmrp22-9A",
+          "dm26ex3-029"
+        ],
+        "allExactPrints": [
+          "dmrp22-002",
+          "dm23rp3-TR08",
+          "dm25rp3-TD2",
+          "dmrp22-9A",
+          "dm26ex3-029"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:22:34.196Z",
+        "sha256": "1265ccb2b12fe72a7c1510eeecee3fc1b850418ba0ef5a66bdee1c01b9920fb6",
+        "facesMatched": true,
+        "imageSha256": "702273e6a77998de74762f797b405ef3542c78a40ba7e3612a375a3b3076dcc5"
+      }
+    },
+    {
+      "id": "dm29-019",
+      "name": "維新の超人",
+      "canonicalId": "dm29-019",
+      "printId": "dm29-019",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm29-019",
+      "faces": [
+        {
+          "name": "維新の超人",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、クロスギアを１枚、自分のマナゾーンからバトルゾーンに出してもよい。その後、そのクロスギアをこのクリーチャーに、コストを支払わずにクロスする。\nこのクリーチャーは、このクリーチャーにクロスされたクロスギア１枚につき、シールドをさらに１枚ブレイクする。\n相手の呪文によってこのクリーチャーがバトルゾーンを離れる時、かわりに、このクリーチャーにクロスしてあるクロスギアを１枚墓地に置いてもよい。",
+          "race": "ジャイアント/サムライ",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "g228Face": {
+                "type": "gear"
+              }
+            },
+            "g1640CrossToSource": true
+          }
+        ],
+        "g876BreakPerCount": true,
+        "g207CountPower": {
+          "zone": "battle",
+          "g2320Crossed": true,
+          "amount": 0
+        },
+        "g2320CrossSpellSaver": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm29-019.jpg",
+      "imageSha256": "5aca9d3cb1f21e370fda37fb789f82a6ac33dfde012521c639291a832c644639",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm29-019-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "42349431a58a6dae3eb4b8a40375705bd76ead8d546d6816b372ca3b10c6904c",
+        "allSearchIds": [
+          "dm29-019",
+          "dm29-019HC",
+          "dmc59-006"
+        ],
+        "allExactPrints": [
+          "dm29-019",
+          "dm29-019HC",
+          "dmc59-006"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:22:34.196Z",
+        "sha256": "b999cd5f5d5e0bad9dd951a98f6e6eda892c9bf87fdead9a4018045fa0c98aab",
+        "facesMatched": true,
+        "imageSha256": "5aca9d3cb1f21e370fda37fb789f82a6ac33dfde012521c639291a832c644639"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm23rp3-TR08",
+      "name": "バイケンの海幻",
+      "canonicalId": "dmrp22-002",
+      "printId": "dm23rp3-TR08",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp3-TR08",
+      "faces": [
+        {
+          "name": "バイケンの海幻",
+          "typeText": "タマシード",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\n自分のターンの終わりに、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n相手のクリーチャーが自分を攻撃する時、このタマシードを破壊してもよい。そうしたら、水のコスト６以下のクリーチャーを１体自分の手札から出し、このターン、そのクリーチャーに「ブロッカー」を与える。このターンの終わりに、そのクリーチャーを手札に戻す。",
+          "race": "ポセイディア・ドラゴン/シノビ/レクスターズ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "seed",
+        "shinkalize": true,
+        "g174End": [
+          {
+            "op": "Offer",
+            "title": "1枚引いて手札を1枚捨てる？",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "Discard",
+                "owner": "self",
+                "n": 1
+              }
+            ]
+          }
+        ],
+        "g252AttackWatch": {
+          "who": "opponent",
+          "playerAttack": true,
+          "defs": [
+            {
+              "op": "SelfSacrifice407",
+              "g1281SelfSeed": true,
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "color": "水",
+                    "max": 6
+                  },
+                  "grant": {
+                    "blocker": true
+                  },
+                  "delayed": "hand"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp3-TR08.jpg",
+      "imageSha256": "e495a0a2aac6400d70753a8e4783a3b1808d7b577f33ea76139906f786842ca1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp3-TR08-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0ec7954e523be9ffb04124b549a33b2563aa7d9078e5cdb81d13a5a7cf08d489",
+        "allSearchIds": [
+          "dm23rp3-TR08",
+          "dm25rp3-TD2",
+          "dmrp22-002",
+          "dmrp22-9A",
+          "dm26ex3-029"
+        ],
+        "allExactPrints": [
+          "dmrp22-002",
+          "dm23rp3-TR08",
+          "dm25rp3-TD2",
+          "dmrp22-9A",
+          "dm26ex3-029"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:22:34.196Z",
+        "sha256": "dacce839151a994b6bf73e904f4fa131dc47b718d807103fa8b62b7360b9ca30",
+        "facesMatched": true,
+        "imageSha256": "e495a0a2aac6400d70753a8e4783a3b1808d7b577f33ea76139906f786842ca1"
+      }
+    },
+    {
+      "id": "dm25rp3-TD2",
+      "name": "バイケンの海幻",
+      "canonicalId": "dmrp22-002",
+      "printId": "dm25rp3-TD2",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-TD2",
+      "faces": [
+        {
+          "name": "バイケンの海幻",
+          "typeText": "タマシード",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "シンカライズ\n自分のターンの終わりに、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n相手のクリーチャーが自分を攻撃する時、このタマシードを破壊してもよい。そうしたら、水のコスト６以下のクリーチャーを１体自分の手札から出し、このターン、そのクリーチャーに「ブロッカー」を与える。このターンの終わりに、そのクリーチャーを手札に戻す。",
+          "race": "ポセイディア・ドラゴン/シノビ/レクスターズ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "seed",
+        "shinkalize": true,
+        "g174End": [
+          {
+            "op": "Offer",
+            "title": "1枚引いて手札を1枚捨てる？",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "Discard",
+                "owner": "self",
+                "n": 1
+              }
+            ]
+          }
+        ],
+        "g252AttackWatch": {
+          "who": "opponent",
+          "playerAttack": true,
+          "defs": [
+            {
+              "op": "SelfSacrifice407",
+              "g1281SelfSeed": true,
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "color": "水",
+                    "max": 6
+                  },
+                  "grant": {
+                    "blocker": true
+                  },
+                  "delayed": "hand"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp3-TD2.jpg",
+      "imageSha256": "95b0ab4fb5321bb80797d3b86381a421a5833fce7e341073ba7fe4bea8eb431c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp3-TD2-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0ec7954e523be9ffb04124b549a33b2563aa7d9078e5cdb81d13a5a7cf08d489",
+        "allSearchIds": [
+          "dm23rp3-TR08",
+          "dm25rp3-TD2",
+          "dmrp22-002",
+          "dmrp22-9A",
+          "dm26ex3-029"
+        ],
+        "allExactPrints": [
+          "dmrp22-002",
+          "dm23rp3-TR08",
+          "dm25rp3-TD2",
+          "dmrp22-9A",
+          "dm26ex3-029"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:22:34.196Z",
+        "sha256": "33153d9392b3ec814e173e44741df3c336ff563fb500fa3bfe9f7383a9df85f1",
+        "facesMatched": true,
+        "imageSha256": "95b0ab4fb5321bb80797d3b86381a421a5833fce7e341073ba7fe4bea8eb431c"
+      }
+    },
+    {
+      "id": "dmrp22-9A",
+      "name": "バイケンの海幻",
+      "canonicalId": "dmrp22-002",
+      "printId": "dmrp22-9A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-9A",
+      "faces": [
+        {
+          "name": "バイケンの海幻",
+          "typeText": "タマシード",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\n自分のターンの終わりに、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n相手のクリーチャーが自分を攻撃する時、このタマシードを破壊してもよい。そうしたら、水のコスト６以下のクリーチャーを１体自分の手札から出し、このターン、そのクリーチャーに「ブロッカー」を与える。このターンの終わりに、そのクリーチャーを手札に戻す。",
+          "race": "ポセイディア・ドラゴン/シノビ/レクスターズ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "seed",
+        "shinkalize": true,
+        "g174End": [
+          {
+            "op": "Offer",
+            "title": "1枚引いて手札を1枚捨てる？",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "Discard",
+                "owner": "self",
+                "n": 1
+              }
+            ]
+          }
+        ],
+        "g252AttackWatch": {
+          "who": "opponent",
+          "playerAttack": true,
+          "defs": [
+            {
+              "op": "SelfSacrifice407",
+              "g1281SelfSeed": true,
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "color": "水",
+                    "max": 6
+                  },
+                  "grant": {
+                    "blocker": true
+                  },
+                  "delayed": "hand"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-9A.jpg",
+      "imageSha256": "58b11d3bdb604da97298659fe12dd809221ec9768e2cba1f609c34c453db03cc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-9A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0ec7954e523be9ffb04124b549a33b2563aa7d9078e5cdb81d13a5a7cf08d489",
+        "allSearchIds": [
+          "dm23rp3-TR08",
+          "dm25rp3-TD2",
+          "dmrp22-002",
+          "dmrp22-9A",
+          "dm26ex3-029"
+        ],
+        "allExactPrints": [
+          "dmrp22-002",
+          "dm23rp3-TR08",
+          "dm25rp3-TD2",
+          "dmrp22-9A",
+          "dm26ex3-029"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:22:34.196Z",
+        "sha256": "08d8c87ea71e6512a754e7718156dabb2c088aa8bb7028fec03ee4166464f63f",
+        "facesMatched": true,
+        "imageSha256": "58b11d3bdb604da97298659fe12dd809221ec9768e2cba1f609c34c453db03cc"
+      }
+    },
+    {
+      "id": "dm26ex3-029",
+      "name": "バイケンの海幻",
+      "canonicalId": "dmrp22-002",
+      "printId": "dm26ex3-029",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-029",
+      "faces": [
+        {
+          "name": "バイケンの海幻",
+          "typeText": "タマシード",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\n自分のターンの終わりに、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n相手のクリーチャーが自分を攻撃する時、このタマシードを破壊してもよい。そうしたら、水のコスト６以下のクリーチャーを１体自分の手札から出し、このターン、そのクリーチャーに「ブロッカー」を与える。このターンの終わりに、そのクリーチャーを手札に戻す。",
+          "race": "ポセイディア・ドラゴン/シノビ/レクスターズ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "seed",
+        "shinkalize": true,
+        "g174End": [
+          {
+            "op": "Offer",
+            "title": "1枚引いて手札を1枚捨てる？",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "Discard",
+                "owner": "self",
+                "n": 1
+              }
+            ]
+          }
+        ],
+        "g252AttackWatch": {
+          "who": "opponent",
+          "playerAttack": true,
+          "defs": [
+            {
+              "op": "SelfSacrifice407",
+              "g1281SelfSeed": true,
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "creature": true,
+                    "color": "水",
+                    "max": 6
+                  },
+                  "grant": {
+                    "blocker": true
+                  },
+                  "delayed": "hand"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-029.jpg",
+      "imageSha256": "ba02d0b090e4d55436c8daa010029adbbd0f1606c9ddca152197b3b73194b557",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-029-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0ec7954e523be9ffb04124b549a33b2563aa7d9078e5cdb81d13a5a7cf08d489",
+        "allSearchIds": [
+          "dm23rp3-TR08",
+          "dm25rp3-TD2",
+          "dmrp22-002",
+          "dmrp22-9A",
+          "dm26ex3-029"
+        ],
+        "allExactPrints": [
+          "dmrp22-002",
+          "dm23rp3-TR08",
+          "dm25rp3-TD2",
+          "dmrp22-9A",
+          "dm26ex3-029"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:22:34.196Z",
+        "sha256": "9f7273aa228dc983fb6d85f77a1b1ead8fd72dd04f3d14eb91ae1ac1829d7a1d",
+        "facesMatched": true,
+        "imageSha256": "ba02d0b090e4d55436c8daa010029adbbd0f1606c9ddca152197b3b73194b557"
+      }
+    },
+    {
+      "id": "dm29-019HC",
+      "name": "維新の超人",
+      "canonicalId": "dm29-019",
+      "printId": "dm29-019HC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm29-019HC",
+      "faces": [
+        {
+          "name": "維新の超人",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、クロスギアを１枚、自分のマナゾーンからバトルゾーンに出してもよい。その後、そのクロスギアをこのクリーチャーに、コストを支払わずにクロスする。\nこのクリーチャーは、このクリーチャーにクロスされたクロスギア１枚につき、シールドをさらに１枚ブレイクする。\n相手の呪文によってこのクリーチャーがバトルゾーンを離れる時、かわりに、このクリーチャーにクロスしてあるクロスギアを１枚墓地に置いてもよい。",
+          "race": "ジャイアント/サムライ",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "g228Face": {
+                "type": "gear"
+              }
+            },
+            "g1640CrossToSource": true
+          }
+        ],
+        "g876BreakPerCount": true,
+        "g207CountPower": {
+          "zone": "battle",
+          "g2320Crossed": true,
+          "amount": 0
+        },
+        "g2320CrossSpellSaver": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm29-019HC.jpg",
+      "imageSha256": "aba193eb73822f35a226a111cce38db26e3ead0be9e278c35092bad88dd891a8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm29-019HC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "42349431a58a6dae3eb4b8a40375705bd76ead8d546d6816b372ca3b10c6904c",
+        "allSearchIds": [
+          "dm29-019",
+          "dm29-019HC",
+          "dmc59-006"
+        ],
+        "allExactPrints": [
+          "dm29-019",
+          "dm29-019HC",
+          "dmc59-006"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:22:34.196Z",
+        "sha256": "56f5300c643511a39562c762d15d979e199b75d402d0de19b271b98dabe87f3b",
+        "facesMatched": true,
+        "imageSha256": "aba193eb73822f35a226a111cce38db26e3ead0be9e278c35092bad88dd891a8"
+      }
+    },
+    {
+      "id": "dmc59-006",
+      "name": "維新の超人",
+      "canonicalId": "dm29-019",
+      "printId": "dmc59-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc59-006",
+      "faces": [
+        {
+          "name": "維新の超人",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、クロスギアを１枚、自分のマナゾーンからバトルゾーンに出してもよい。その後、そのクロスギアをこのクリーチャーに、コストを支払わずにクロスする。\nこのクリーチャーは、このクリーチャーにクロスされたクロスギア１枚につき、シールドをさらに１枚ブレイクする。\n相手の呪文によってこのクリーチャーがバトルゾーンを離れる時、かわりに、このクリーチャーにクロスしてあるクロスギアを１枚墓地に置いてもよい。",
+          "race": "ジャイアント/サムライ",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "g228Face": {
+                "type": "gear"
+              }
+            },
+            "g1640CrossToSource": true
+          }
+        ],
+        "g876BreakPerCount": true,
+        "g207CountPower": {
+          "zone": "battle",
+          "g2320Crossed": true,
+          "amount": 0
+        },
+        "g2320CrossSpellSaver": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc59-006.jpg",
+      "imageSha256": "dd660250c26b839fa0fd98d6b77a0595647eddec05121991db726356c59de3cf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc59-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "42349431a58a6dae3eb4b8a40375705bd76ead8d546d6816b372ca3b10c6904c",
+        "allSearchIds": [
+          "dm29-019",
+          "dm29-019HC",
+          "dmc59-006"
+        ],
+        "allExactPrints": [
+          "dm29-019",
+          "dm29-019HC",
+          "dmc59-006"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:22:34.196Z",
+        "sha256": "41ccc3d743b842a0c8deee220b3c4ad207cc0a31786bb0f769d64af8e2bfb4d8",
+        "facesMatched": true,
+        "imageSha256": "dd660250c26b839fa0fd98d6b77a0595647eddec05121991db726356c59de3cf"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43356/",
+      "sha256": "191fe1d9abc5c8c4ecbeb6464a8289a5ff4262f7215ad80450e7a6398e84648f",
+      "checkedAt": "2026-12-01T15:22:34.196Z",
+      "reproduced": true,
+      "tests": "tests/standard2320-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《超球の超人 / 父なるタッチダウン》がいる状況で、自分は《Dの牢閣 メメント守神宮》の「Dスイッチ」や、《バイケンの海幻》の「相手のクリーチャーが自分を攻撃する時」の能力を使えますか？ Aはい、使えます。相手の≪超球の超人≫がいても、自分のクリーチャー以外のカードの能力は使えます。 ≪超球の超人≫の能力によってできなくなるのは\"カードの使用\"です。\"カードの使用\"が禁止されていても、カードの能力は禁止されません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35704/",
+      "sha256": "66ea817f82c1672d43bfacb3b2e64a7a682012a3ea8d20451e556dd6c5b88a73",
+      "checkedAt": "2026-12-01T15:22:34.196Z",
+      "reproduced": true,
+      "tests": "tests/standard2320-effects.test.mjs",
+      "ruling": "よくある質問 Q《維新の超人》の最後の能力はどうプレイすればいいのですか？ Aバトルゾーンにある《維新の超人》を他のゾーンに移動させようとする効果であれば、どの呪文でもOKです。 移動先がどのゾーンであるかも関係ありません。また、 破壊によって墓地に置かれる、という形の移動でもトリガーされます。このうちのいずれかをさせる呪文を相手が唱えたら、その効果がすべて通常どおり解決されることになりますが、その時このクリーチャーを移動させるかわりにクロスしてあるクロスギアを１枚墓地に置くことができます。そうした場合、《維新の超人》はバトルゾーンにとどまります。そして呪文のまだ解決されていない部分を実行します。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dmr16s-vv01",
+      "name": "闘将銀河城 ハートバーン",
+      "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    },
+    {
+      "id": "dmx17-v01",
+      "name": "獅子頂龍 ライオネル",
+      "reason": "Both official images/full texts/reprints and QA45570 reviewed. Need whole optional leave replacement with opponent shield chooser and shield break as a replacement, including complete-duel break prohibition (101.5a), concurrent departures, zero-power repeated state actions and ST declaration order. Native Escape forbids ST and own-chooses, so cannot substitute it or count partial support."
+    },
+    {
+      "id": "dmrp02-016",
+      "name": "第４新都市 ウツボイド",
+      "reason": "Both official print images/full text and QA31567 reviewed. QA answer opens いいえ to question whether same-cost summon is allowed after later NEO, but explains NEO is checked at bounce and later NEO irrelevant, inconsistent with answer polarity. Hold exact ruling conflict before counting; no partial implementation."
+    },
+    {
+      "id": "dm25rp1-001",
+      "name": "回転の精霊ナイッショエル",
+      "reason": "Full official text/stats/both print images and QA46506 checked. Evolution destruction-to-shield replacement must let owner choose each former base/top individual shield position/order; current shield movement adds physical cards with fixed order. Hold until complete placement-choice framework, no partial implementation/count."
+    },
+    {
+      "id": "dmex18-027",
+      "name": "地震",
+      "reason": "Full text/basic information/all5 print images and QA40878 reviewed. Additional official QA42631 requires BOTH players shields to break simultaneously with all declarations before trigger resolution. Existing Break497 handles one defender at a time; do not implement as two sequential breaks. Hold until multi-player shield-break transaction is complete.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42631/",
+        "https://dm.takaratomy.co.jp/rule/qa/40878/"
+      ]
+    },
+    {
+      "id": "dmrp17-s10",
+      "name": "偽槍縫合 ヴィルジャベリン",
+      "reason": "Full text/basic info/all3 print images and QA42930 reviewed. Physical battle card, mana and blind hand must be selected before one simultaneous grave move; Jashin leave-replacement may spend the same selected hand card. Existing physicalSweep supports mana but not complete hand discard replacement/declaration transaction; hold without partial registration.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42930/"
+      ]
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Full official current/reprint text and archived QA35021 fetched. Archived same-batch AquaSoldier return followed by discard differs from current native reserved replacement ordering. Reconcile current comprehensive replacement rules and old QA before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa_old/35021/"
+      ]
+    },
+    {
+      "id": "dmr20-036",
+      "name": "音速 ライドン",
+      "reason": "Full official original text/basic info/image and exact-name no-reprint search reviewed. Entry stacks an untapped battlefield creature and its entire unit under an existing creature, then grants first attack-end untap. Complete God/Psychic/Aura component treatment and same-zone unit identity need a dedicated transaction; do not register a top-card-only shortcut.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-036"
+      ]
+    },
+    {
+      "id": "dm23ex3-008",
+      "name": "偽りの名 ワスプメリサ",
+      "reason": "Full official text/basic info/image and QA45055 reviewed. Printed-prefix-only entry suppression must preserve Voljaak once-per-turn self-entry watcher; broad native selfEntrySilence suppresses those too. Requires exact per-ability entry classification plus copies/entry doubling; do not count broad substitute.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/45055/"
+      ]
+    },
+    {
+      "id": "dm23bd4-002",
+      "name": "ガルチェンソ・ドラゴン",
+      "reason": "Full official text/basic info/image and QA44361 reviewed. Need independent entrant-based optional fight once per turn, including self-entry and copying both triggered abilities with Akashick Z. Native watcher choices require complete captured entrant reference and self-entry classification before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/44361/"
+      ]
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Continue complete native card families toward11355",
+      "Investigate exact strict-entry prefix classification and complete unit transactions"
+    ],
+    "rulingScope": "All9 originals/reprint images/full official text/basic info/reprint searches/limits and QA43356/archived35704 reviewed. Baiken non-creature ability works while card execution forbidden, grants blocker before block step and returns exact unit end; normal hand deployment includes evolution bases. Doguraiter self/all own departures and D2 condition evaluated on resolution per current603.4, actual discard cost/replacements and true D2 origin. Ishin any opposing-spell destination, optional exact crossed gear using native Saver replacement, physical spell owner QA42056, count only current crossed UID/incarnation, not merely owned gears. Both seats, paid/free/ignored/replacements, AES and encrypted service.",
+    "resolvedAttempts": "Ishin reuses native crossed-gear Saver, expanded only for new source flag and any opposing-spell destination. Initial eligibility vanished after choosing-source context ended: capture g2320OpposingSpell on the exact movement row before replacement decision, surviving AES. Physical-owner semantics verified with own spell borrowed by opponent. Cross count reuses full UID/incarnation cross links. Fixture corrections: actual Carol dmx14-031, freshly summoned Ishin cannot attack, physical baseline after adding native cast spell, and CrystalPaladin receives blocker before CIP thus bounces itself; separately verify CrystalLancer end return. Final guards restrict Ishin to captured non-state-based non-replacement opposing-spell moves: power-zero destruction cannot spend a gear; actual crest shield destination can. Shield assignment is chosen before movement replacement in native crest flow. All57 focused and254 relevant regressions passed."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T15:22:34.196Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr23-s09": 4,
+      "dmrp22-002": 4,
+      "dm29-019": 4,
+      "dm23rp3-TR08": 4,
+      "dm25rp3-TD2": 4,
+      "dmrp22-9A": 4,
+      "dm26ex3-029": 4,
+      "dm29-019HC": 4,
+      "dmc59-006": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "olderIncompleteVerificationPreserved": [
+    {
+      "name": "extra-related-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=random choices|production worker",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.058,
+      "log": "tmp/duema-target-10000/extra-related-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "ai-projection-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=random choices",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.009,
+      "log": "tmp/duema-target-10000/ai-projection-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "extra-related-2297",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard190-effects.test.mjs",
+        "tests/standard606-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 75.078,
+      "log": "tmp/duema-target-10000/extra-related-2297.log",
+      "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+    },
+    {
+      "phase": 2312,
+      "target": "tests/galaxy-effects.test.mjs No22 versus itself/tournament decks full simulation group",
+      "status": "中断・合否未確認",
+      "run": {
+        "name": "related-2312",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=CPU|forty|game|match|random choices|production worker",
+          "tests/standard408-effects.test.mjs",
+          "tests/standard577-effects.test.mjs",
+          "tests/standard1439-effects.test.mjs",
+          "tests/standard1939-effects.test.mjs",
+          "tests/standard1052-effects.test.mjs",
+          "tests/galaxy-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 96.61,
+        "log": "tmp/duema-target-10000/related-2312-previous-1796134030335111000.log",
+        "originalLog": "tmp/duema-target-10000/related-2312.log"
+      },
+      "termination": {
+        "signal": "SIGTERM",
+        "processGroup": 29652,
+        "reason": "New broad related invocation accidentally included unchanged long No22 simulation; stopped own group only at96.61s, no preexisting process touched."
+      },
+      "resume": "Do not rerun this unchanged long group. Native individual galaxy entry-replacement and effect regressions passed in smaller exclusion-based partition; aggregate separately from unconfirmed No22 simulation."
+    }
+  ],
+  "incompleteVerification": []
+}

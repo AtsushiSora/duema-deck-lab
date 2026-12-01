@@ -1297,6 +1297,7 @@ export function createSixPhotoRules(api){
  function countPower(s,x,c,attacking=false,t=c.g207CountPower){if(!t)return 0;const owner=s.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid));
   if(!t||owner<0||x.sealed||c.type!=='creature'||t.evolution&&!api.isEvolution(x)||t.attackOnly&&!attacking||t.turn==='own'&&s.active!==owner||t.turn==='opponent'&&s.active===owner)return 0;
   const owners=t.both?[0,1]:[t.opponent?1-owner:owner];
+  if(t.g2320Crossed)return t.amount*crossedCount728(s,x);
   if(t.zone==='under')return t.amount*(t.g2219IncludeSelf?api.allLayers(x).length:(x.under||[]).flatMap(api.allLayers).length);
   if(t.graveName)return t.amount*graveNameCount698(s,owners,t.graveName);
   if(t.zone==='shields')return t.amount*owners.reduce((n,p)=>n+(typeof s.players[p].shields==='number'?s.players[p].shields:t.g333ShieldCards?s.players[p].shields.reduce((n,x)=>n+api.shieldCards(x).length,0):s.players[p].shields.length),0);

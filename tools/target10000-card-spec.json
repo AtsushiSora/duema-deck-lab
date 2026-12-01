@@ -133671,5 +133671,543 @@
       },
       "g2312SeparateODrive": true
     }
+  },
+  "dmr23-s09": {
+    "phase": 2320,
+    "faces": [
+      {
+        "name": "D2M2 ドグライーター",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：闇または火のコスト５以上のドラゴン\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、クリーチャーを１体、自分の手札から捨ててもよい。そうしたら、D２フィールドを１枚、自分の墓地からバトルゾーンに出す。\nこのクリーチャーまたは自分の他のクリーチャーがバトルゾーンを離れた時、バトルゾーンに自分のD２フィールドがあれば、相手は自身のクリーチャーを１体選び、破壊する。",
+        "race": "デーモン・コマンド・ドラゴン/マスター・イニシャルズ/アクミ団",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "colors": [
+          "闇",
+          "火"
+        ],
+        "min": 5
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DiscardFor248",
+          "g488DiscardFilter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "g228Face": {
+                  "type": "field",
+                  "d2": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "g891OwnCreatureLeaves": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g228Face": {
+              "type": "field",
+              "d2": true
+            }
+          },
+          "defs": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "grave"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp22-002": {
+    "phase": 2320,
+    "faces": [
+      {
+        "name": "バイケンの海幻",
+        "typeText": "タマシード",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\n自分のターンの終わりに、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n相手のクリーチャーが自分を攻撃する時、このタマシードを破壊してもよい。そうしたら、水のコスト６以下のクリーチャーを１体自分の手札から出し、このターン、そのクリーチャーに「ブロッカー」を与える。このターンの終わりに、そのクリーチャーを手札に戻す。",
+        "race": "ポセイディア・ドラゴン/シノビ/レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "shinkalize": true,
+      "g174End": [
+        {
+          "op": "Offer",
+          "title": "1枚引いて手札を1枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "opponent",
+        "playerAttack": true,
+        "defs": [
+          {
+            "op": "SelfSacrifice407",
+            "g1281SelfSeed": true,
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "hand",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "max": 6
+                },
+                "grant": {
+                  "blocker": true
+                },
+                "delayed": "hand"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm23rp3-TR08": {
+    "phase": 2320,
+    "faces": [
+      {
+        "name": "バイケンの海幻",
+        "typeText": "タマシード",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\n自分のターンの終わりに、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n相手のクリーチャーが自分を攻撃する時、このタマシードを破壊してもよい。そうしたら、水のコスト６以下のクリーチャーを１体自分の手札から出し、このターン、そのクリーチャーに「ブロッカー」を与える。このターンの終わりに、そのクリーチャーを手札に戻す。",
+        "race": "ポセイディア・ドラゴン/シノビ/レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "shinkalize": true,
+      "g174End": [
+        {
+          "op": "Offer",
+          "title": "1枚引いて手札を1枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "opponent",
+        "playerAttack": true,
+        "defs": [
+          {
+            "op": "SelfSacrifice407",
+            "g1281SelfSeed": true,
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "hand",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "max": 6
+                },
+                "grant": {
+                  "blocker": true
+                },
+                "delayed": "hand"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm25rp3-TD2": {
+    "phase": 2320,
+    "faces": [
+      {
+        "name": "バイケンの海幻",
+        "typeText": "タマシード",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "シンカライズ\n自分のターンの終わりに、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n相手のクリーチャーが自分を攻撃する時、このタマシードを破壊してもよい。そうしたら、水のコスト６以下のクリーチャーを１体自分の手札から出し、このターン、そのクリーチャーに「ブロッカー」を与える。このターンの終わりに、そのクリーチャーを手札に戻す。",
+        "race": "ポセイディア・ドラゴン/シノビ/レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "shinkalize": true,
+      "g174End": [
+        {
+          "op": "Offer",
+          "title": "1枚引いて手札を1枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "opponent",
+        "playerAttack": true,
+        "defs": [
+          {
+            "op": "SelfSacrifice407",
+            "g1281SelfSeed": true,
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "hand",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "max": 6
+                },
+                "grant": {
+                  "blocker": true
+                },
+                "delayed": "hand"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dmrp22-9A": {
+    "phase": 2320,
+    "faces": [
+      {
+        "name": "バイケンの海幻",
+        "typeText": "タマシード",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\n自分のターンの終わりに、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n相手のクリーチャーが自分を攻撃する時、このタマシードを破壊してもよい。そうしたら、水のコスト６以下のクリーチャーを１体自分の手札から出し、このターン、そのクリーチャーに「ブロッカー」を与える。このターンの終わりに、そのクリーチャーを手札に戻す。",
+        "race": "ポセイディア・ドラゴン/シノビ/レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "shinkalize": true,
+      "g174End": [
+        {
+          "op": "Offer",
+          "title": "1枚引いて手札を1枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "opponent",
+        "playerAttack": true,
+        "defs": [
+          {
+            "op": "SelfSacrifice407",
+            "g1281SelfSeed": true,
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "hand",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "max": 6
+                },
+                "grant": {
+                  "blocker": true
+                },
+                "delayed": "hand"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm26ex3-029": {
+    "phase": 2320,
+    "faces": [
+      {
+        "name": "バイケンの海幻",
+        "typeText": "タマシード",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\n自分のターンの終わりに、カードを１枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\n相手のクリーチャーが自分を攻撃する時、このタマシードを破壊してもよい。そうしたら、水のコスト６以下のクリーチャーを１体自分の手札から出し、このターン、そのクリーチャーに「ブロッカー」を与える。このターンの終わりに、そのクリーチャーを手札に戻す。",
+        "race": "ポセイディア・ドラゴン/シノビ/レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "shinkalize": true,
+      "g174End": [
+        {
+          "op": "Offer",
+          "title": "1枚引いて手札を1枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "opponent",
+        "playerAttack": true,
+        "defs": [
+          {
+            "op": "SelfSacrifice407",
+            "g1281SelfSeed": true,
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "hand",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "color": "水",
+                  "max": 6
+                },
+                "grant": {
+                  "blocker": true
+                },
+                "delayed": "hand"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm29-019": {
+    "phase": 2320,
+    "faces": [
+      {
+        "name": "維新の超人",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、クロスギアを１枚、自分のマナゾーンからバトルゾーンに出してもよい。その後、そのクロスギアをこのクリーチャーに、コストを支払わずにクロスする。\nこのクリーチャーは、このクリーチャーにクロスされたクロスギア１枚につき、シールドをさらに１枚ブレイクする。\n相手の呪文によってこのクリーチャーがバトルゾーンを離れる時、かわりに、このクリーチャーにクロスしてあるクロスギアを１枚墓地に置いてもよい。",
+        "race": "ジャイアント/サムライ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g228Face": {
+              "type": "gear"
+            }
+          },
+          "g1640CrossToSource": true
+        }
+      ],
+      "g876BreakPerCount": true,
+      "g207CountPower": {
+        "zone": "battle",
+        "g2320Crossed": true,
+        "amount": 0
+      },
+      "g2320CrossSpellSaver": true
+    }
+  },
+  "dm29-019HC": {
+    "phase": 2320,
+    "faces": [
+      {
+        "name": "維新の超人",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、クロスギアを１枚、自分のマナゾーンからバトルゾーンに出してもよい。その後、そのクロスギアをこのクリーチャーに、コストを支払わずにクロスする。\nこのクリーチャーは、このクリーチャーにクロスされたクロスギア１枚につき、シールドをさらに１枚ブレイクする。\n相手の呪文によってこのクリーチャーがバトルゾーンを離れる時、かわりに、このクリーチャーにクロスしてあるクロスギアを１枚墓地に置いてもよい。",
+        "race": "ジャイアント/サムライ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g228Face": {
+              "type": "gear"
+            }
+          },
+          "g1640CrossToSource": true
+        }
+      ],
+      "g876BreakPerCount": true,
+      "g207CountPower": {
+        "zone": "battle",
+        "g2320Crossed": true,
+        "amount": 0
+      },
+      "g2320CrossSpellSaver": true
+    }
+  },
+  "dmc59-006": {
+    "phase": 2320,
+    "faces": [
+      {
+        "name": "維新の超人",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、クロスギアを１枚、自分のマナゾーンからバトルゾーンに出してもよい。その後、そのクロスギアをこのクリーチャーに、コストを支払わずにクロスする。\nこのクリーチャーは、このクリーチャーにクロスされたクロスギア１枚につき、シールドをさらに１枚ブレイクする。\n相手の呪文によってこのクリーチャーがバトルゾーンを離れる時、かわりに、このクリーチャーにクロスしてあるクロスギアを１枚墓地に置いてもよい。",
+        "race": "ジャイアント/サムライ",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g228Face": {
+              "type": "gear"
+            }
+          },
+          "g1640CrossToSource": true
+        }
+      ],
+      "g876BreakPerCount": true,
+      "g207CountPower": {
+        "zone": "battle",
+        "g2320Crossed": true,
+        "amount": 0
+      },
+      "g2320CrossSpellSaver": true
+    }
   }
 }
