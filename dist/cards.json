@@ -360929,18 +360929,114 @@
       "trigger": true,
       "supportBatch": "phase-2237",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy19-065",
+      "name": "「祝え！この物語の終幕を！」",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "美孔麗王国",
+      "text": "ビビッドロー [wf04]（自分のターン中、攻撃の前にこの呪文をドローした時、表向きにしてもよい。そうしたら、このターンこの呪文を [wf04]支払って唱えてもよい）\nカードを１枚引く。その後、水または火のコスト７以下のクリーチャーを１体、自分の手札からバトルゾーンに出す。そのクリーチャーに「スピードアタッカー」を与える。このターンの終わりに、そのクリーチャーを山札の上に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy19-065",
+      "limit": 4,
+      "g1335VividDraw": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "max": 7,
+            "any": [
+              {
+                "color": "水"
+              },
+              {
+                "color": "火"
+              }
+            ]
+          },
+          "grant": {
+            "speedAttacker": true
+          },
+          "delayed": "deckTop"
+        }
+      ],
+      "supportBatch": "phase-2238",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy24-113",
+      "name": "愛の終淵 ジャシン帝",
+      "civ": "水/闇/火",
+      "civilizations": [
+        "水",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "アビスロイヤル",
+      "text": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、カードを４枚、自分の墓地から好きな順序で山札の下に置いてもよい。そうしたら、名前に《ジャシン》とあるクリーチャーを１体、自分の墓地から出す。このターン、そのクリーチャーは相手プレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy24-113",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "deck",
+          "n": 4,
+          "optional": true,
+          "g837Reikon": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "g1705CreatureNameIncludes": "ジャシン"
+              },
+              "grant": {
+                "entryPlayerAttack": true
+              },
+              "delayed": "deck"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2238",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2237,
-    "checkedAt": "2026-12-01T00:38:32.947Z",
-    "baseCount": 10912,
+    "phase": 2238,
+    "checkedAt": "2026-12-01T00:43:21.703Z",
+    "baseCount": 10914,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10914,
+    "totalCount": 10916,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37930/"
+      "https://dm.takaratomy.co.jp/rule/qa/40940/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -397267,6 +397363,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36174/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2237,
+        "checkedAt": "2026-12-01T00:38:32.947Z",
+        "baseCount": 10912,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10914,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37930/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -2921,8 +2921,10 @@ export function createSixPhotoRules(api){
  function run(s,t){if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
-   if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length)||!api.canPay(s,t.p,{...c,summonOrigin:origin}))return [];
-   return [opt(c.name+'を'+(origin==='grave'?'墓地':'手札')+'から'+(c.type==='creature'?'召喚':'唱える'),{uid:y.uid,face,origin,serial:y.zoneSerial||0},10+cost(c),y.cardId)];
+   if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length) )return [];
+   const normal=api.canPay(s,t.p,{...c,summonOrigin:origin})?[opt(c.name+'を'+(origin==='grave'?'墓地':'手札')+'から'+(c.type==='creature'?'召喚':'唱える'),{uid:y.uid,face,origin,serial:y.zoneSerial||0},10+cost(c),y.cardId)]:[];
+   const vivid=origin==='hand'&&c.g1335VividDraw&&api.vividRevealed1335(s,t.p,y)&&api.canPay(s,t.p,{...c,cost:c.g1335VividDraw,printedCost:c.cost,summonOrigin:origin})?[opt(c.name+'をビビッドローで使う',{uid:y.uid,face,origin,serial:y.zoneSerial||0,vivid:true},12+cost(c),y.cardId)]:[];
+   return [...normal,...vivid];
   })):[]);
   if(rows.length)choice(s,t,'コストを支払って使うカードを1枚まで選ぶ',[...rows,skip()]);break;
  }
@@ -12439,7 +12441,12 @@ export function createSixPhotoRules(api){
  }
  case'g34_Latrie1976':if(v===true)put(s,{...t,op:'g34_LatrieChoose1976',selected:[]});break;
  case'g34_LatrieChoose1976':put(s,{...t,groups:t.groups.slice(1),selected:[...(t.selected||[]),v]});break;
- case'g34_PaidChoice2000':{const y=v&&own[v.origin]?.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);if(y)cast(s,t.p,y.uid,false,null,v.face,null,v.origin,card(t.source).name);break;}
+ case'g34_PaidChoice2000':{
+  const y=v&&own[v.origin]?.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=y&&faces(card(y))[v.face||0];
+  if(v?.vivid&&(!y||v.origin!=='hand'||!c.g1335VividDraw||!api.vividRevealed1335(s,t.p,y)))break;
+  if(y)cast(s,t.p,y.uid,false,null,v.face,v.vivid?{cost:c.g1335VividDraw}:null,v.origin,v.vivid?'ビビッドロー':card(t.source).name);
+  break;
+ }
  case'g34_AstiWheel1996':if(v===0||v===1)start(s,{...t,p:v,controller:t.controller??t.p},[{op:'HandCycle460',to:'deck'}]);break;
  case'g34_RevealPair1996':if(v&&s.players[v.p]?.shields.some(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial))put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_HandEndDeclare2118':
