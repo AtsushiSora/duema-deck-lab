@@ -372574,22 +372574,157 @@
       ],
       "supportBatch": "phase-2351",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex1-023",
+      "name": "偽神類 ゾロスター",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "メカ・ゴッド・ノヴァOMG/オラクル",
+      "text": "ブロッカー ブロッカー\nスレイヤー\nパワード・ブレイカー\n自分のターンのはじめに、ゴッド・メクレイド５する。（ゴッド・メクレイド５：自分の山札の上から３枚を見る。その中から、コスト５以下のゴッドを１枚、コストを支払わずに使ってもよい。残りを好きな順序で山札の下に置く）\n中央G・リンク（このクリーチャーまたは自分の他のゴッドが出る時、自分の好きな数のゴッドからカードを１枚ずつリンクを外してもよい。その後、このクリーチャーを、「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex1-023",
+      "limit": 4,
+      "g31God": "central",
+      "blocker": true,
+      "slayer": true,
+      "poweredBreaker": true,
+      "g174Start": [
+        {
+          "op": "Raid767",
+          "race": "ゴッド",
+          "max": 5
+        }
+      ],
+      "supportBatch": "phase-2352",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp18-s08",
+      "name": "熱核連結 ガイアトム・シックス",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9500,
+      "race": "ディスペクター/ガイアール・コマンド・ドラゴン/ゴッド",
+      "text": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、またはこのクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時、相手のパワー9000以下のクリーチャーを１体破壊する。\n相手がこのクリーチャーを選んだ時、相手は自分の手札をすべて捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp18-s08",
+      "limit": 4,
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 9000
+          },
+          "optional": false
+        }
+      ],
+      "g1133ExLifeLeft": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 9000
+          },
+          "optional": false
+        }
+      ],
+      "g447Selected": [
+        {
+          "op": "Discard",
+          "g756All": true
+        }
+      ],
+      "supportBatch": "phase-2352",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmsp02-006",
+      "name": "神帝ルナティック・ゴッド GS",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 21,
+      "power": 21000,
+      "race": "ゴッド/オリジン",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーを召喚する時、自分のマナゾーンにあるゴッドのマナの数字は、１のかわりに３になる。\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを３体まで選び、持ち主の手札に戻す。その後、カードを３枚引いてもよい。\nこのクリーチャーの攻撃の終わりに、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsp02-006",
+      "limit": 4,
+      "gStrike": true,
+      "g2352GodManaTriple": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 3,
+          "optional": true,
+          "to": "hand",
+          "toOwnerHand": true,
+          "g173Targets": true,
+          "g193Select": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Offer",
+          "title": "カードを3枚引く？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "g474AttackEnd": [
+        {
+          "op": "Untap"
+        }
+      ],
+      "supportBatch": "phase-2352",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2351,
-    "checkedAt": "2026-12-01T20:17:13.386Z",
-    "baseCount": 11192,
-    "newEffectCards": 2,
+    "phase": 2352,
+    "checkedAt": "2026-12-01T20:22:29.764Z",
+    "baseCount": 11194,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11194,
+    "totalCount": 11197,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48928/",
-      "https://dm.takaratomy.co.jp/rule/qa/45218/"
+      "https://dm.takaratomy.co.jp/rule/qa/39844/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -410702,6 +410837,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/46527/",
           "https://dm.takaratomy.co.jp/rule/qa/43586/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2351,
+        "checkedAt": "2026-12-01T20:17:13.386Z",
+        "baseCount": 11192,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11194,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48928/",
+          "https://dm.takaratomy.co.jp/rule/qa/45218/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
