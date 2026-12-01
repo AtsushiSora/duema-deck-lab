@@ -129541,5 +129541,150 @@
         "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16s-004b.jpg"
       }
     }
+  },
+  "dmex19-019": {
+    "phase": 2303,
+    "faces": [
+      {
+        "name": "そのウサギ、クセ者につき",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "NEO進化：多色クリーチャー１体の上に置いてもよい。（カードが下にあれば、これをNEO進化クリーチャーとして扱う）\nこのクリーチャーが出た時、自分の手札を１枚、マナゾーンに置いてもよい。\n自分のマナゾーンにあるカードを、すべての文明のカードとして扱う。\nこれがNEO進化クリーチャーなら、このクリーチャーに「パワード・ブレイカー」を与え、バトルゾーンにある自分の文明１つにつき、このクリーチャーのパワーを+2000する。",
+        "race": "ドリームメイト/ヒューマノイド/ハンター",
+        "powerText": "2000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "multicolor": true
+          }
+        ]
+      },
+      "g51Courtney": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "to": "mana",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g563Neo": true
+        },
+        "grants": {
+          "poweredBreaker": true,
+          "g207CountPower": {
+            "zone": "battle",
+            "civilizations": true,
+            "g561Battle": true,
+            "amount": 2000
+          }
+        }
+      }
+    }
+  },
+  "dm36-s08": {
+    "phase": 2303,
+    "faces": [
+      {
+        "name": "ディープ・パープルドラゴン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "W・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\n水の呪文または水のクリーチャーの能力によって、相手がバトルゾーンにあるクリーチャーを選ぶ時、このクリーチャーを選ぶことはできない。\nこのクリーチャーまたは自分の他のクリーチャーがバトルゾーンから自分の手札に戻された時、自分の山札の上から１枚目を表向きにする。それが火のクリーチャーであれば、バトルゾーンに出してもよい。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g2303Purple": true,
+      "g1676BounceLeaves": true,
+      "g891OwnCreatureLeaves": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "g228Face": {
+              "type": "creature",
+              "color": "火"
+            }
+          },
+          "to": "battle",
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dmrp18-s06": {
+    "phase": 2303,
+    "faces": [
+      {
+        "name": "アアルカイト ＜ペガサ.Star＞",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "スター進化：レクスターズ、水のクリーチャー、または自然のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から１枚目を表向きにする。それが進化ではないクリーチャーなら出し、それ以外なら手札に加える。\nこのクリーチャーが攻撃する時、自分の他のクリーチャー１体の、そのクリーチャーが出ることによってトリガーする能力を使ってもよい。",
+        "race": "トリックス/ペガサス/レクスターズ",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          },
+          "to": "battle",
+          "elseTo": "hand"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "PegasaBorrow2303"
+        }
+      ]
+    }
   }
 }

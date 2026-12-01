@@ -366373,18 +366373,157 @@
       },
       "supportBatch": "phase-2302",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex19-019",
+      "name": "そのウサギ、クセ者につき",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "ドリームメイト/ヒューマノイド/ハンター",
+      "text": "NEO進化：多色クリーチャー１体の上に置いてもよい。（カードが下にあれば、これをNEO進化クリーチャーとして扱う）\nこのクリーチャーが出た時、自分の手札を１枚、マナゾーンに置いてもよい。\n自分のマナゾーンにあるカードを、すべての文明のカードとして扱う。\nこれがNEO進化クリーチャーなら、このクリーチャーに「パワード・ブレイカー」を与え、バトルゾーンにある自分の文明１つにつき、このクリーチャーのパワーを+2000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-019",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "multicolor": true
+          }
+        ]
+      },
+      "g51Courtney": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "to": "mana",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g563Neo": true
+        },
+        "grants": {
+          "poweredBreaker": true,
+          "g207CountPower": {
+            "zone": "battle",
+            "civilizations": true,
+            "g561Battle": true,
+            "amount": 2000
+          }
+        }
+      },
+      "supportBatch": "phase-2303",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm36-s08",
+      "name": "ディープ・パープルドラゴン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "アーマード・ドラゴン",
+      "text": "W・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\n水の呪文または水のクリーチャーの能力によって、相手がバトルゾーンにあるクリーチャーを選ぶ時、このクリーチャーを選ぶことはできない。\nこのクリーチャーまたは自分の他のクリーチャーがバトルゾーンから自分の手札に戻された時、自分の山札の上から１枚目を表向きにする。それが火のクリーチャーであれば、バトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-s08",
+      "limit": 4,
+      "breaker": 2,
+      "g2303Purple": true,
+      "g1676BounceLeaves": true,
+      "g891OwnCreatureLeaves": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "g228Face": {
+              "type": "creature",
+              "color": "火"
+            }
+          },
+          "to": "battle",
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2303",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp18-s06",
+      "name": "アアルカイト ＜ペガサ.Star＞",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 12000,
+      "race": "トリックス/ペガサス/レクスターズ",
+      "text": "スター進化：レクスターズ、水のクリーチャー、または自然のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から１枚目を表向きにする。それが進化ではないクリーチャーなら出し、それ以外なら手札に加える。\nこのクリーチャーが攻撃する時、自分の他のクリーチャー１体の、そのクリーチャーが出ることによってトリガーする能力を使ってもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp18-s06",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "creature": true,
+            "nonEvolution": true
+          },
+          "to": "battle",
+          "elseTo": "hand"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "PegasaBorrow2303"
+        }
+      ],
+      "supportBatch": "phase-2303",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2302,
-    "checkedAt": "2026-12-01T12:07:41.640Z",
-    "baseCount": 11056,
+    "phase": 2303,
+    "checkedAt": "2026-12-01T12:18:32.808Z",
+    "baseCount": 11059,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11059,
+    "totalCount": 11062,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41166/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36071/",
+      "https://dm.takaratomy.co.jp/rule/qa/39847/",
+      "https://dm.takaratomy.co.jp/rule/qa/39845/",
+      "https://dm.takaratomy.co.jp/rule/qa/39846/"
     ],
     "next": [
       "手動で11,355種類へ。push・公開・Netlify更新なし。"
@@ -403726,6 +403865,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2302,
+        "checkedAt": "2026-12-01T12:07:41.640Z",
+        "baseCount": 11056,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11059,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41166/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]
