@@ -7886,6 +7886,24 @@ export function createSixPhotoRules(api){
   else{api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);}
   break;
  }
+ case'g34_AttackProtect2315':{
+  const host=t.g399Attacker&&sourceHost474(s,t.g399Attacker)?.x;
+  if(host&&!host.sealed&&api.isCreature(s,host))applyGrant(s,{...t,g521UntilStart:true,g565External:true,g1058FollowUnit:true,grant:{g465DestroySafe:true}},host);
+  break;
+ }
+ case'g34_AstraBounce2315':{
+  const host=auraHost1808(s,t),n=host?api.power(host,host.uid===s.attack?.attacker,s):t.g2315HostPower==='∞'?Infinity:t.g2315HostPower==='-∞'?-Infinity:t.g2315HostPower;
+  if(n===undefined)break;
+  const xs=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown&&api.power(x,x.uid===s.attack?.attacker,s)<n);
+  const units=xs.map(x=>[x,...(x.godLinks||[])].map(y=>({uid:y.uid,serial:(y.zoneSerial||0)+1})));
+  if(xs.length){put(s,{...t,op:'g34_AstraReturned2315',units});move(s,xs.map(x=>({player:1-t.p,uid:x.uid,to:'hand',destroy:false,toOwnerHand:true,controller:t.p})));}
+  break;
+ }
+ case'g34_AstraReturned2315':{
+  const n=t.units.filter(refs=>s.players.some(own=>own.hand.some(x=>refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0))))).length;
+  if(n>=6&&api.canAddTurn(s,t.p)){queueExtraTurn(s,t.p,{source:t.source});api.log(s,t.p,'extraTurn','ア・ストラ・ゼーレ：6体以上が手札に戻り、追加ターンを得る',{cardId:t.source});}
+  break;
+ }
  case'g34_RudeReveal2314':{
   const rows=own.hand.filter(x=>matches(s,t.p,x,{anyFaceRace:'Jack-Pot'}));
   if(rows.length)choice(s,t,'手札のJack-Potカードを1枚公開する？',[...rows.map(x=>opt(card(x).name,x.uid,20+Math.max(...faces(card(x)).map(cost)),x.cardId)),skip()]);

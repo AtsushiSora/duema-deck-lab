@@ -367689,21 +367689,137 @@
       ],
       "supportBatch": "phase-2314",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp19-023",
+      "name": "常氷接続 オプティマス・ブリザード",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7500,
+      "race": "ディスペクター/グレートメカオー/スノーフェアリー",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nEXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分のターンの終わりに、このターン、カードが自分のシールドゾーンに置かれていたら、自分の山札の上から１枚目をマナゾーンに置き、その後、カードを１枚自分のマナゾーンから手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-023",
+      "limit": 4,
+      "gStrike": true,
+      "exLife": true,
+      "breaker": 2,
+      "g1032ShieldAddedEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1629OwnTurn": true
+          },
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1
+            },
+            {
+              "op": "Select",
+              "origin": "mana",
+              "to": "hand",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2315",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-s07",
+      "name": "兵繰凄の鎖 サイノ・ブサイ",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9500,
+      "race": "ビーストフォーク/暴拳王国",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、クリーチャーを２体まで選び、それぞれタップまたはアンタップする。\n各ターン、相手がはじめてクリーチャーで攻撃する時、可能ならクリーチャーを攻撃する。\nアバレチェーン：自分のクリーチャーが攻撃する時、それがこのターン最初の攻撃なら、次の自分のターンのはじめまで、そのクリーチャーは破壊されない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-s07",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "anyOwner": true,
+          "n": 2,
+          "optional": true,
+          "g173Targets": true,
+          "g763TapOrUntap": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g2315FirstCreatureTarget": true,
+      "g252AttackWatch": {
+        "who": "self",
+        "first": true,
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "AttackProtect2315"
+          }
+        ]
+      },
+      "supportBatch": "phase-2315",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp09-m03",
+      "name": "ア・ストラ・ゼーレ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "aura",
+      "cost": 6,
+      "power": 0,
+      "race": "トリックス/デリートロン",
+      "text": "これを付けたクリーチャーに「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこれをクリーチャーに付けた時、そのクリーチャーよりパワーが小さい相手のクリーチャーをすべて、持ち主の手札に戻す。こうして６体以上が手札に戻されたなら、このターンの後にもう一度自分のターンを行う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp09-m03",
+      "limit": 4,
+      "auraPower": 6000,
+      "g1352Powered": true,
+      "g1421AuraAttach": [
+        {
+          "op": "AstraBounce2315"
+        }
+      ],
+      "supportBatch": "phase-2315",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2314,
-    "checkedAt": "2026-12-01T14:22:16.192Z",
-    "baseCount": 11090,
-    "newEffectCards": 2,
+    "phase": 2315,
+    "checkedAt": "2026-12-01T14:33:23.657Z",
+    "baseCount": 11092,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11092,
+    "totalCount": 11095,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42056/"
+      "https://dm.takaratomy.co.jp/rule/qa/40253/",
+      "https://dm.takaratomy.co.jp/rule/qa/39128/",
+      "https://dm.takaratomy.co.jp/rule/qa/40496/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -405238,6 +405354,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2314,
+        "checkedAt": "2026-12-01T14:22:16.192Z",
+        "baseCount": 11090,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11092,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42056/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]
