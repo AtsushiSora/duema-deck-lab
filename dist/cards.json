@@ -364778,22 +364778,201 @@
       ],
       "supportBatch": "phase-2290",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmsd20-006",
+      "name": "「楯騎士」 ＜アブソリュート.Star＞",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "メタリカ/フェニックス/レクスターズ",
+      "text": "タマシードから進化するなら、このクリーチャーの召喚コストを２少なくする。\nスター進化：レクスターズまたは光のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手の、コスト４以下のクリーチャー１体またはコスト４以下のタマシードを１枚選ぶ。相手はそれをシールド化する。\n▶自分の山札の上から１枚目をシールド化してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsd20-006",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g1869SeedBaseReduction": 2,
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "コスト4以下の相手クリーチャーかタマシードをシールド化",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "shields",
+                  "toOwnerShields": true,
+                  "moveByTargetController": true,
+                  "filter": {
+                    "max": 4,
+                    "any": [
+                      {
+                        "creature": true
+                      },
+                      {
+                        "g295Tamaseed": true
+                      }
+                    ]
+                  },
+                  "element": true
+                }
+              ]
+            },
+            {
+              "label": "山札の上1枚をシールド化してもよい",
+              "defs": [
+                {
+                  "op": "Offer",
+                  "defs": [
+                    {
+                      "op": "ShieldTop",
+                      "n": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2291",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp19-008",
+      "name": "ゴリオ・ブゴリ",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 6000,
+      "race": "ビーストフォーク/アース・ドラゴン/レクスターズ",
+      "text": "スター進化：レクスターズ、光のクリーチャー、または自然のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nマッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nW・ブレイカー\n自分のクリーチャーがバトルする時、そのバトル中、そのクリーチャーのパワーを２倍にする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-008",
+      "limit": 4,
+      "additionalNames": [
+        "ゴリオ・ブゴリ ＜バイラス・ゲイル.Star＞"
+      ],
+      "manaTapped": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "machFighter": true,
+      "breaker": 2,
+      "g2291BattleDoubleAura": true,
+      "supportBatch": "phase-2291",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp17-s04",
+      "name": "ダイナボルト ＜エタフェニ.Star＞",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 12000,
+      "race": "ダイナマイト・ドラゴン/フェニックス/レクスターズ",
+      "text": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nT・ブレイカー\n自分のクリーチャーすべてに「スピードアタッカー」を与える。\nこのクリーチャーが相手プレイヤーを攻撃する時、次のうちいずれか１つを選ぶ。\n▶︎バトルゾーンにあるクリーチャー以外のカードを１枚選び、持ち主の墓地に置く。\n▶︎相手のコスト４以下のクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp17-s04",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 3,
+      "gachiTeamSpeed": true,
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "g764PlayerAttack": true,
+          "modes": [
+            {
+              "label": "場のクリーチャー以外のカードを墓地へ",
+              "defs": [
+                {
+                  "op": "BattleCardMove579",
+                  "nonCreature": true,
+                  "anyOwner": true,
+                  "to": "grave"
+                }
+              ]
+            },
+            {
+              "label": "コスト4以下の相手クリーチャーを破壊",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "creature": true,
+                    "max": 4
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2291",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2290,
-    "checkedAt": "2026-12-01T09:37:37.147Z",
-    "baseCount": 11023,
-    "newEffectCards": 2,
+    "phase": 2291,
+    "checkedAt": "2026-12-01T09:46:27.062Z",
+    "baseCount": 11025,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11025,
+    "totalCount": 11028,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39065/",
-      "https://dm.takaratomy.co.jp/rule/qa/39383/"
+      "https://dm.takaratomy.co.jp/rule/qa/41074/",
+      "https://dm.takaratomy.co.jp/rule/qa/40267/",
+      "https://dm.takaratomy.co.jp/rule/qa/39948/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -401933,6 +402112,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39064/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2290,
+        "checkedAt": "2026-12-01T09:37:37.147Z",
+        "baseCount": 11023,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11025,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39065/",
+          "https://dm.takaratomy.co.jp/rule/qa/39383/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
