@@ -505,7 +505,7 @@ export function createSixPhotoRules(api){
   const op=/^(?:g31_|g35_|g393[CDJP]_|g9Number$)/.test(d.op)?d.op:'g34_'+d.op;
   return task(op,p,source,{...more,...d,op,p:d.p??p,source});
  });
- const start=(s,t,defs)=>put(s,...tasks(t.p,t.source,defs,{uid:t.uid,incarnation:t.incarnation||0,controller:t.controller??t.p,moved:t.moved||0,...(t.g1772CarrierCost!==undefined?{g1772CarrierCost:t.g1772CarrierCost}:{}),...(t.g1771HostCost!==undefined?{g1771HostCost:t.g1771HostCost}:{}),...(t.lastKnownCount!==undefined?{lastKnownCount:t.lastKnownCount}:{}),...(t.g692LastPower!==undefined?{g692LastPower:t.g692LastPower}:{}),...(t.g1184LastRaces!==undefined?{g1184LastRaces:t.g1184LastRaces}:{}),...(t.g1059LastEvolution!==undefined?{g1059LastEvolution:t.g1059LastEvolution}:{}),...(t.g1064LastTapped!==undefined?{g1064LastTapped:t.g1064LastTapped}:{}),...(t.g694Defender?{g694Defender:t.g694Defender}:{}),...(t.g399Attacker?{g399Attacker:t.g399Attacker}:{})}));
+ const start=(s,t,defs)=>put(s,...tasks(t.p,t.source,defs,{uid:t.uid,incarnation:t.incarnation||0,controller:t.controller??t.p,moved:t.moved||0,...(t.g2272LastGraveArrival!==undefined?{g2272LastGraveArrival:t.g2272LastGraveArrival}:{}),...(t.g1772CarrierCost!==undefined?{g1772CarrierCost:t.g1772CarrierCost}:{}),...(t.g1771HostCost!==undefined?{g1771HostCost:t.g1771HostCost}:{}),...(t.lastKnownCount!==undefined?{lastKnownCount:t.lastKnownCount}:{}),...(t.g692LastPower!==undefined?{g692LastPower:t.g692LastPower}:{}),...(t.g1184LastRaces!==undefined?{g1184LastRaces:t.g1184LastRaces}:{}),...(t.g1059LastEvolution!==undefined?{g1059LastEvolution:t.g1059LastEvolution}:{}),...(t.g1064LastTapped!==undefined?{g1064LastTapped:t.g1064LastTapped}:{}),...(t.g694Defender?{g694Defender:t.g694Defender}:{}),...(t.g399Attacker?{g399Attacker:t.g399Attacker}:{})}));
  function auraHost1808(s,t){
   const ref=t.host;if(!ref)return null;
   return s.players[t.p].battle.find(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&
@@ -8859,6 +8859,19 @@ export function createSixPhotoRules(api){
   if(n)start(s,t,[{op:'Draw',n,optional:true}]);
   break;
  }
+ case'g34_Korok2272':{
+  const host=sourceHost474(s,t),fromGrave=(host?host.x.g1236GraveArrival:t.g2272LastGraveArrival)===s.turn;
+  start(s,t,[{op:'Select',origin:'grave',to:'hand',n:1,optional:true,filter:{color:'闇'}},...(fromGrave?[{op:'Target',to:'grave'}]:[])]);
+  break;
+ }
+ case'g34_ShntReveal2272':{
+  const selected=t.selected||[],source=t.c.executionUid??t.args[0],rows=own.hand.filter(y=>y.uid!==source&&!selected.includes(y.uid)&&matches(s,t.p,y,{creature:true,race:'ゴッド'}));
+  if(selected.length===t.amount){
+   for(const uid of selected){const y=own.hand.find(y=>y.uid===uid);if(y)api.log(s,t.p,'reveal',card(t.source).name+'でゴッドを公開：'+card(y).name,{cardId:y.cardId});}
+   const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g499Handled:true,g499Reduction:t.amount};api.cast(s,t.p,...args);
+  }else if(rows.length)choice(s,t,'軽減で見せるゴッドを選ぶ（'+selected.length+'/'+t.amount+'）',rows.map(y=>opt(card(y).name,y.uid,10,y.cardId)));
+  break;
+ }
  case'g34_VanSearch2271':{
   const filter={creature:true,race:'キング・コマンド・ドラゴン'};
   start(s,t,[{op:'Look',n:own.deck.length,public:true,g1660PublicReveal:true,g1603UntilFilter:filter,rest:'shuffle',stages:[{n:1,to:'hand',filter,optional:false}]}]);
@@ -10804,7 +10817,8 @@ export function createSixPhotoRules(api){
  case'g34_PayAura560':if(typeof v==='number'){const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g560Handled:true,g560Amount:v};api.cast(s,t.p,...args);}break;
  case'g34_DestroySummon1148':if(v)put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_PayFloor500':if(typeof v==='number'){const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g500Handled:true,g500Amount:v};api.cast(s,t.p,...args);}break;
- case'g34_PayCount499':if(typeof v==='number'){const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g499Handled:true,g499Reduction:v};api.cast(s,t.p,...args);}break;
+ case'g34_ShntReveal2272':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'g34_PayCount499':if(typeof v==='number'){if(t.c.g2272RevealGod&&v>0){put(s,{...t,op:'g34_ShntReveal2272',amount:v,selected:[]});break;}const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g499Handled:true,g499Reduction:v};api.cast(s,t.p,...args);}break;
  case'g34_SeedDefense1201':
  case'g34_TapCast976':if(v)put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_ODrive1439':if(typeof v==='number'){const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),...overdrivePayment1439({...t.c,...(typeof old==='object'?old:old!==null?{cost:old}:{})},v)};api.cast(s,t.p,...args);}break;
@@ -12884,7 +12898,7 @@ export function createSixPhotoRules(api){
   const active=(s,p,role)=>s.players[p].battle.filter(x=>card(x).g34Role===role&&!api.ignored(s,x));
  const tappedCreatures843=(s,p)=>creatures(s,p).filter(x=>!x.sealed&&x.tapped).length;
  const E=(op,more={})=>({op,...more}),C=(name,more={})=>E('Custom',{name,...more});
- const firstFieldReveal2243=(s,p,rule,x)=>rule.multicolor?new Set(faces(api.zoneCard(s,p,x,'hand')).flatMap(colors)).size>1:faces(card(x)).some(c=>colors(c).some(color=>rule.colorsAny.includes(color)));
+ const firstFieldReveal2243=(s,p,rule,x)=>rule.race?faces(api.zoneCard(s,p,x,'hand')).some(c=>race(c,rule.race)):rule.multicolor?new Set(faces(api.zoneCard(s,p,x,'hand')).flatMap(colors)).size>1:faces(card(x)).some(c=>colors(c).some(color=>rule.colorsAny.includes(color)));
  const exec=(origin,max,more={})=>E('Execute',{origin,max,...more}),select=(origin,to,n,filter={},more={})=>E('Select',{origin,to,n,filter,...more});
  const buff=(s,x,n)=>{(x.powerModifiers??=[]).push({amount:n,expires:'end',who:s.active});};
  function flushGrave838(s,count){
@@ -15915,7 +15929,7 @@ externalProtection565,
   const defs=c.g437Super?(c.g2251SuperFirst?[...(entry?.super?c.g437Super:[]),...(c.g34Tasks||[])]:[...(c.g34Tasks||[]),...(entry?.super?c.g437Super:[])]):entry?.plus&&c.g34Plus?
    (c.g451PlusAfter?[...(c.g34Tasks||[]),...c.g34Plus]:[...c.g34Plus,...(c.g34Tasks||[])]):c.g34Tasks;
   const body=entry?.g1118KnightBodyOnly?defs?.filter(d=>d.op!=='KnightMagic1118'&&d.op!=='KingKnightMagic1115'):defs;
-  start(s,{p,source:c.id,uid,incarnation,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution},body?.map(def=>def.op==='BouncePerSourceCard1060'?
+  start(s,{p,source:c.id,uid,incarnation,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival},body?.map(def=>def.op==='BouncePerSourceCard1060'?
    {...def,lastKnownCount:entry?.lastKnownCount}:def));
   return true;
  },

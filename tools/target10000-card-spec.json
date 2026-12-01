@@ -124248,5 +124248,109 @@
         }
       ]
     }
+  },
+  "dmex15-b037": {
+    "phase": 2272,
+    "faces": [
+      {
+        "name": "熱血の誓い",
+        "typeText": "DMフィールド",
+        "civilizationText": "水/火/自然",
+        "civilizations": [
+          "水",
+          "火",
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分の最初のターンのはじめに、このフィールドが自分の手札にあれば、自分の手札にある他のドラゴンを１枚相手に見せてもよい。そうしたら、このフィールドを出す。\nすべてのゾーンにある自分のクリーチャーは種族にワールド・ドラゴンを追加する。",
+        "race": "ドラゴン・ワールド",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "g2123FirstField": {
+        "race": "ドラゴン"
+      },
+      "g2272WorldDragon": true
+    }
+  },
+  "promoy24-003": {
+    "phase": 2272,
+    "faces": [
+      {
+        "name": "技悪 コロック＝ギーゼン",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、闇のカードを１枚、自分の墓地から手札に戻してもよい。さらにこのターン、このクリーチャーが墓地から出ていたら、相手のクリーチャーを１体選び、破壊する。",
+        "race": "アビスロイヤル",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Korok2272"
+        }
+      ]
+    }
+  },
+  "dmr11-016": {
+    "phase": 2272,
+    "faces": [
+      {
+        "name": "破戒のインガ シャンツァイ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーを召喚する時、自分の手札から好きな枚数のゴッドを相手に見せる。このようにして見せたゴッド１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは２より少なくならない。\nバトル中、自分のオラクルとゴッドのパワーは+3000される。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "オラクル/デーモン・コマンド/エンジェル・コマンド",
+        "powerText": "6500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g2272RevealGod": true,
+      "g212CountDiscount": {
+        "zone": "hand",
+        "filter": {
+          "creature": true,
+          "race": "ゴッド"
+        },
+        "amount": 1,
+        "minimum": 2,
+        "optional": true
+      },
+      "g466BattleAura": {
+        "filter": {
+          "any": [
+            {
+              "race": "オラクル"
+            },
+            {
+              "race": "ゴッド"
+            }
+          ]
+        },
+        "power": 3000
+      }
+    }
   }
 }

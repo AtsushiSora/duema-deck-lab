@@ -363353,17 +363353,113 @@
       ],
       "supportBatch": "phase-2271",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex15-b037",
+      "name": "熱血の誓い",
+      "civ": "水/火/自然",
+      "civilizations": [
+        "水",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 3,
+      "power": 0,
+      "race": "ドラゴン・ワールド",
+      "text": "自分の最初のターンのはじめに、このフィールドが自分の手札にあれば、自分の手札にある他のドラゴンを１枚相手に見せてもよい。そうしたら、このフィールドを出す。\nすべてのゾーンにある自分のクリーチャーは種族にワールド・ドラゴンを追加する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-b037",
+      "limit": 4,
+      "g2123FirstField": {
+        "race": "ドラゴン"
+      },
+      "g2272WorldDragon": true,
+      "supportBatch": "phase-2272",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy24-003",
+      "name": "技悪 コロック＝ギーゼン",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アビスロイヤル",
+      "text": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、闇のカードを１枚、自分の墓地から手札に戻してもよい。さらにこのターン、このクリーチャーが墓地から出ていたら、相手のクリーチャーを１体選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy24-003",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Korok2272"
+        }
+      ],
+      "supportBatch": "phase-2272",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr11-016",
+      "name": "破戒のインガ シャンツァイ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 6500,
+      "race": "オラクル/デーモン・コマンド/エンジェル・コマンド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーを召喚する時、自分の手札から好きな枚数のゴッドを相手に見せる。このようにして見せたゴッド１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは２より少なくならない。\nバトル中、自分のオラクルとゴッドのパワーは+3000される。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-016",
+      "limit": 4,
+      "breaker": 2,
+      "g2272RevealGod": true,
+      "g212CountDiscount": {
+        "zone": "hand",
+        "filter": {
+          "creature": true,
+          "race": "ゴッド"
+        },
+        "amount": 1,
+        "minimum": 2,
+        "optional": true
+      },
+      "g466BattleAura": {
+        "filter": {
+          "any": [
+            {
+              "race": "オラクル"
+            },
+            {
+              "race": "ゴッド"
+            }
+          ]
+        },
+        "power": 3000
+      },
+      "supportBatch": "phase-2272",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2271,
-    "checkedAt": "2026-12-01T05:47:31.600Z",
-    "baseCount": 10980,
-    "newEffectCards": 2,
+    "phase": 2272,
+    "checkedAt": "2026-12-01T05:52:55.013Z",
+    "baseCount": 10982,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10982,
+    "totalCount": 10985,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/41067/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36999/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -400212,6 +400308,20 @@
         ],
         "next": [
           "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2271,
+        "checkedAt": "2026-12-01T05:47:31.600Z",
+        "baseCount": 10980,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10982,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
