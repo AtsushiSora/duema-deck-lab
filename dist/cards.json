@@ -367155,18 +367155,160 @@
       ],
       "supportBatch": "phase-2309",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmbd18-004",
+      "name": "蒼狼の王妃 イザナミテラス",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 4000,
+      "race": "サムライ/オリジン/ポセイディア・ドラゴン",
+      "text": "このクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーをすべて持ち主のマナゾーンに置く。\n▶自分の山札の上から１枚目を見て、手札に加えるかマナゾーンに置く。その後、このクリーチャーから進化できる、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分の手札またはマナゾーンから選び、このクリーチャーの上に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd18-004",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "相手のパワー3000以下をすべてマナへ",
+              "defs": [
+                {
+                  "op": "Sweep",
+                  "to": "mana",
+                  "toOwnerMana": true,
+                  "filter": {
+                    "creature": true,
+                    "maxPower": 3000,
+                    "g199Power": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "山札の上を手札かマナへ、その後この上に進化",
+              "defs": [
+                {
+                  "op": "Look",
+                  "n": 1,
+                  "stages": [
+                    {
+                      "n": 1,
+                      "g467Destinations": [
+                        "hand",
+                        "mana"
+                      ]
+                    }
+                  ],
+                  "rest": "bottom"
+                },
+                {
+                  "op": "IzanamiEvolution2310"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2310",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23sd3-001",
+      "name": "芸魔龍王 アメイジン",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "マジック・ドラゴン/ゲーム・コマンド",
+      "text": "革命チェンジ：コスト５以上のマジック（自分のコスト５以上のマジックが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、好きな枚数の呪文を自分の墓地から手札に戻してもよい。次の自分のターンのはじめまで、自分の手札の枚数以下のコストを持つ相手のクリーチャーはすべて、攻撃もブロックもできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23sd3-001",
+      "limit": 4,
+      "rev": {
+        "race": "マジック",
+        "min": 5,
+        "g486Current": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": "all",
+          "to": "hand",
+          "optional": true,
+          "filter": {
+            "spell": true
+          }
+        },
+        {
+          "op": "AMeijin2310"
+        }
+      ],
+      "supportBatch": "phase-2310",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr01-008",
+      "name": "熱血ボス！バルス・カイザー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "レッド・コマンド・ドラゴン/ハンター",
+      "text": "自分のハンターが攻撃する時、自分の山札の上から１枚目を墓地に置く。そのカードが、攻撃している自分のハンターよりコストが小さい、進化ではないハンター・クリーチャーであれば、バトルゾーンに出してもよい。\nハンティング(バトル中、このクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-008",
+      "limit": 4,
+      "breaker": 2,
+      "g166Hunting": true,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "race": "ハンター"
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "BalsMill2310"
+          }
+        ]
+      },
+      "supportBatch": "phase-2310",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2309,
-    "checkedAt": "2026-12-01T13:29:30.047Z",
-    "baseCount": 11076,
+    "phase": 2310,
+    "checkedAt": "2026-12-01T13:41:00.206Z",
+    "baseCount": 11079,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11079,
+    "totalCount": 11082,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36633/"
+      "https://dm.takaratomy.co.jp/rule/qa/46521/",
+      "https://dm.takaratomy.co.jp/rule/qa/43937/",
+      "https://dm.takaratomy.co.jp/rule/qa/43770/",
+      "https://dm.takaratomy.co.jp/rule/qa/43771/",
+      "https://dm.takaratomy.co.jp/rule/qa/43772/",
+      "https://dm.takaratomy.co.jp/rule/qa/43773/"
     ],
     "next": [
       "手動で11,355種類へ。push・公開・Netlify更新なし。"
@@ -404623,6 +404765,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2309,
+        "checkedAt": "2026-12-01T13:29:30.047Z",
+        "baseCount": 11076,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11079,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36633/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

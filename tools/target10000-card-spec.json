@@ -131176,5 +131176,440 @@
         }
       ]
     }
+  },
+  "dmbd18-004": {
+    "phase": 2310,
+    "faces": [
+      {
+        "name": "蒼狼の王妃 イザナミテラス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーをすべて持ち主のマナゾーンに置く。\n▶自分の山札の上から１枚目を見て、手札に加えるかマナゾーンに置く。その後、このクリーチャーから進化できる、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分の手札またはマナゾーンから選び、このクリーチャーの上に置く。",
+        "race": "サムライ/オリジン/ポセイディア・ドラゴン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "相手のパワー3000以下をすべてマナへ",
+              "defs": [
+                {
+                  "op": "Sweep",
+                  "to": "mana",
+                  "toOwnerMana": true,
+                  "filter": {
+                    "creature": true,
+                    "maxPower": 3000,
+                    "g199Power": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "山札の上を手札かマナへ、その後この上に進化",
+              "defs": [
+                {
+                  "op": "Look",
+                  "n": 1,
+                  "stages": [
+                    {
+                      "n": 1,
+                      "g467Destinations": [
+                        "hand",
+                        "mana"
+                      ]
+                    }
+                  ],
+                  "rest": "bottom"
+                },
+                {
+                  "op": "IzanamiEvolution2310"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm22ex1-067": {
+    "phase": 2310,
+    "faces": [
+      {
+        "name": "蒼狼の王妃 イザナミテラス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーをすべて持ち主のマナゾーンに置く。\n▶自分の山札の上から１枚目を見て、手札に加えるかマナゾーンに置く。その後、このクリーチャーから進化できる、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分の手札またはマナゾーンから選び、このクリーチャーの上に置く。",
+        "race": "サムライ/オリジン/ポセイディア・ドラゴン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "相手のパワー3000以下をすべてマナへ",
+              "defs": [
+                {
+                  "op": "Sweep",
+                  "to": "mana",
+                  "toOwnerMana": true,
+                  "filter": {
+                    "creature": true,
+                    "maxPower": 3000,
+                    "g199Power": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "山札の上を手札かマナへ、その後この上に進化",
+              "defs": [
+                {
+                  "op": "Look",
+                  "n": 1,
+                  "stages": [
+                    {
+                      "n": 1,
+                      "g467Destinations": [
+                        "hand",
+                        "mana"
+                      ]
+                    }
+                  ],
+                  "rest": "bottom"
+                },
+                {
+                  "op": "IzanamiEvolution2310"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24ex2-057": {
+    "phase": 2310,
+    "faces": [
+      {
+        "name": "蒼狼の王妃 イザナミテラス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーをすべて持ち主のマナゾーンに置く。\n▶自分の山札の上から１枚目を見て、手札に加えるかマナゾーンに置く。その後、このクリーチャーから進化できる、自分のマナゾーンにあるカードの枚数以下のコストのクリーチャーを１体、自分の手札またはマナゾーンから選び、このクリーチャーの上に置く。",
+        "race": "サムライ/オリジン/ポセイディア・ドラゴン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "相手のパワー3000以下をすべてマナへ",
+              "defs": [
+                {
+                  "op": "Sweep",
+                  "to": "mana",
+                  "toOwnerMana": true,
+                  "filter": {
+                    "creature": true,
+                    "maxPower": 3000,
+                    "g199Power": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "山札の上を手札かマナへ、その後この上に進化",
+              "defs": [
+                {
+                  "op": "Look",
+                  "n": 1,
+                  "stages": [
+                    {
+                      "n": 1,
+                      "g467Destinations": [
+                        "hand",
+                        "mana"
+                      ]
+                    }
+                  ],
+                  "rest": "bottom"
+                },
+                {
+                  "op": "IzanamiEvolution2310"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmbd18-be03": {
+    "phase": 2310,
+    "faces": [
+      {
+        "name": "蒼狼の王妃 イザナミテラス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーをすべて持ち主のマナゾーンに置く。\n▶自分の山札の上から１枚目を見て、手札に加えるかマナゾーンに置く。その後、このクリーチャーから進化できる、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分の手札またはマナゾーンから選び、このクリーチャーの上に置く。",
+        "race": "サムライ/オリジン/ポセイディア・ドラゴン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "相手のパワー3000以下をすべてマナへ",
+              "defs": [
+                {
+                  "op": "Sweep",
+                  "to": "mana",
+                  "toOwnerMana": true,
+                  "filter": {
+                    "creature": true,
+                    "maxPower": 3000,
+                    "g199Power": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "山札の上を手札かマナへ、その後この上に進化",
+              "defs": [
+                {
+                  "op": "Look",
+                  "n": 1,
+                  "stages": [
+                    {
+                      "n": 1,
+                      "g467Destinations": [
+                        "hand",
+                        "mana"
+                      ]
+                    }
+                  ],
+                  "rest": "bottom"
+                },
+                {
+                  "op": "IzanamiEvolution2310"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23sd3-001": {
+    "phase": 2310,
+    "faces": [
+      {
+        "name": "芸魔龍王 アメイジン",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "革命チェンジ：コスト５以上のマジック（自分のコスト５以上のマジックが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、好きな枚数の呪文を自分の墓地から手札に戻してもよい。次の自分のターンのはじめまで、自分の手札の枚数以下のコストを持つ相手のクリーチャーはすべて、攻撃もブロックもできない。",
+        "race": "マジック・ドラゴン/ゲーム・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "race": "マジック",
+        "min": 5,
+        "g486Current": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": "all",
+          "to": "hand",
+          "optional": true,
+          "filter": {
+            "spell": true
+          }
+        },
+        {
+          "op": "AMeijin2310"
+        }
+      ]
+    }
+  },
+  "dm24ex3-rp3TR7": {
+    "phase": 2310,
+    "faces": [
+      {
+        "name": "芸魔龍王 アメイジン",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "革命チェンジ：コスト５以上のマジック（自分のコスト５以上のマジックが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、好きな枚数の呪文を自分の墓地から手札に戻してもよい。次の自分のターンのはじめまで、自分の手札の枚数以下のコストを持つ相手のクリーチャーはすべて、攻撃もブロックもできない。",
+        "race": "マジック・ドラゴン/ゲーム・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "race": "マジック",
+        "min": 5,
+        "g486Current": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": "all",
+          "to": "hand",
+          "optional": true,
+          "filter": {
+            "spell": true
+          }
+        },
+        {
+          "op": "AMeijin2310"
+        }
+      ]
+    }
+  },
+  "dm24rp3-TR07": {
+    "phase": 2310,
+    "faces": [
+      {
+        "name": "芸魔龍王 アメイジン",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "革命チェンジ：コスト５以上のマジック（自分のコスト５以上のマジックが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、好きな枚数の呪文を自分の墓地から手札に戻してもよい。次の自分のターンのはじめまで、自分の手札の枚数以下のコストを持つ相手のクリーチャーはすべて、攻撃もブロックもできない。",
+        "race": "マジック・ドラゴン/ゲーム・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "race": "マジック",
+        "min": 5,
+        "g486Current": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": "all",
+          "to": "hand",
+          "optional": true,
+          "filter": {
+            "spell": true
+          }
+        },
+        {
+          "op": "AMeijin2310"
+        }
+      ]
+    }
+  },
+  "dmr01-008": {
+    "phase": 2310,
+    "faces": [
+      {
+        "name": "熱血ボス！バルス・カイザー",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分のハンターが攻撃する時、自分の山札の上から１枚目を墓地に置く。そのカードが、攻撃している自分のハンターよりコストが小さい、進化ではないハンター・クリーチャーであれば、バトルゾーンに出してもよい。\nハンティング(バトル中、このクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "レッド・コマンド・ドラゴン/ハンター",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g166Hunting": true,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "race": "ハンター"
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "BalsMill2310"
+          }
+        ]
+      }
+    }
   }
 }

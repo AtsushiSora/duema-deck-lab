@@ -174,7 +174,8 @@ export function createExtendedRules(api){
    l.refs.some(ref=>matchesRef(x,ref))&&cost(effective(x,s,true))%2===l.parity))return true;
   if(kind==='attack'&&utilityLightControl.locked(s,x))return true;
   if((kind==='attack'||kind==='block')&&(s.extLimits||[]).some(l=>
-   l.kind==='g1257AttackCreatureLock'&&(kind==='attack'||l.block)&&matchesRef(x,l.ref)))return true;
+   l.kind==='g1257AttackCreatureLock'&&(kind==='attack'||l.block)&&matchesRef(x,l.ref)&&
+   (l.g2310HandController===undefined||cost(effective(x,s,true))<=s.players[l.g2310HandController].hand.length)))return true;
   if(kind==='attack'&&x.entered===s.turn&&effective(x,s).speedAttacker&&[0,1].some(q=>creatures(s,q).some(y=>effective(y,s).g163Dione)))return true;
   if(['attack','block'].includes(kind)&&s.g4Combat?.[p]?.turn===s.turn&&(s.extLimits||[]).some(l=>l.kind==='g4Combat'&&l.player===p&&s.g4Combat[p].count>=(l.max??1)&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
   if((s.extLimits||[]).some(l=>l.kind==='numberLock'&&(l.creatureSource||!api.spellIgnored(s,{type:'spell',cost:2}))&&l.player===p&&x.g9LockScopes?.includes(l.scope)&&cost(card(x))===(l.cost==='∞'?Infinity:l.cost)))return true;

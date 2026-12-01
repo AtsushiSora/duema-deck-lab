@@ -1135,7 +1135,7 @@ export function createSixPhotoRules(api){
     if(watch.g814ShieldBroken&&!s.players[owner].brokenThisTurn)continue;
     if((watch.who==='both'||(watch.who==='self'?owner===p:owner!==p))&&!(x.uid===attacker.uid&&(watch.other||api.selfStopped(s,p)))&&(!watch.first||first||number===2&&String(card(x).text||'').includes('アバレチェーン')&&creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2196AbareTwo))&&(!watch.g2109FirstOverall||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.length)&&(!watch.g768AttackNumber||watch.g768AttackNumber===number)&&(!watch.g764FirstCostSix||firstCostSix)&&(!watch.g1222FirstDragon||firstDragon)&&(!watch.g1236FirstAbyss||firstAbyss)&&(!watch.entryTurn||attacker.entered===s.turn)&&(!watch.playerAttack||s.attack?.target==='player')&&(!watch.g799FirstPlayer||firstPlayer)&&(!watch.defs.some(d=>d.g747Once)||!parottaUsed747(s,x))&&!used792(s,x,watch.defs[0])&&matches(s,p,attacker,watch.filter)){
      if(watch.defs.some(d=>d.g1197Attacker)&&s.attack)s.attack.g1197Watched=true;
-     if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
+     if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652'||d.op==='BalsMill2310')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
    }
   }
  }
@@ -7882,10 +7882,21 @@ export function createSixPhotoRules(api){
   else{api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);}
   break;
  }
+ case'g34_IzanamiEvolution2310':start(s,t,[{op:'SelfManaEvolution1701',origins:['hand','mana'],max:own.mana.length,optional:false}]);break;
+ case'g34_AMeijin2310':
+  for(const y of creatures(s,1-t.p))if(!y.sealed&&!y.faceDown)(s.extLimits??=[]).push({kind:'g1257AttackCreatureLock',g1058FollowUnit:true,ref:{uid:y.uid,incarnation:y.incarnation||0},expires:'start',who:t.p,block:true,g2310HandController:t.p});
+  break;
+ case'g34_BalsMill2310':{
+  const host=sourceHost474(s,t.g399Attacker)?.x,n=host?cost(effective(host,s)):t.g399Attacker?.cost==='∞'?Infinity:t.g399Attacker?.cost;
+  const moved=api.mill(s,t.p,1,{together:true});
+  const y=moved?.find(y=>own.grave.includes(y)&&matches(s,t.p,y,{creature:true,nonEvolution:true,race:'ハンター',belowCost:n}));
+  if(s.winner===null&&y&&n!==undefined)start(s,t,[{op:'Offer',title:'墓地に置いたハンターを出す？',defs:[{op:'Put',origin:'grave',target:y.uid}]}]);
+  break;
+ }
  case'g34_SelfManaEvolution1701':{
-  const origin=t.origin||'mana',host=sourceHost474(s,t)?.x,rows=own[origin].filter(y=>manaEvolution1701(s,t.p,host,y,t.max,origin));
-  if(rows.length)choice(s,t,'このクリーチャーの上に進化させる'+(origin==='grave'?'墓地':'マナ')+'のクリーチャーを選ぶ（任意）',[
-   ...rows.map(y=>opt(card(y).name,{uid:y.uid,serial:y.zoneSerial||0},20+cost(card(y)),y.cardId)),skip()
+  const origins=t.origins||[t.origin||'mana'],host=sourceHost474(s,t)?.x,rows=origins.flatMap(origin=>own[origin].filter(y=>manaEvolution1701(s,t.p,host,y,t.max,origin)).map(y=>({y,origin})));
+  if(rows.length)choice(s,t,'このクリーチャーの上に進化させるクリーチャーを選ぶ'+(t.optional===false?'':'（任意）'),[
+   ...rows.map(({y,origin})=>opt(card(y).name+(t.origins?'（'+(origin==='hand'?'手札':'マナ')+'）':''),{uid:y.uid,serial:y.zoneSerial||0,...(t.origins?{origin}:{})},20+cost(card(y)),y.cardId)),...(t.optional===false?[]:[skip()])
   ]);
   break;
  }
@@ -12232,7 +12243,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_SelfManaEvolution1701':{
-  const origin=t.origin||'mana',host=sourceHost474(s,t)?.x,y=v&&own[origin].find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
+  const origin=t.origins?.includes(v?.origin)?v.origin:t.origin||'mana',host=sourceHost474(s,t)?.x,y=v&&own[origin].find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
   if(y&&manaEvolution1701(s,t.p,host,y,t.max,origin)){
    if(origin!=='mana'){put(s,{...t,op:'g34_Put',origin,target:y.uid,g1897Host:{uid:host.uid,incarnation:host.incarnation||0},g1897OnSourceMax:t.max,execution:false});break;}
    remove(own.mana,y.uid);clear(y,'battle');
