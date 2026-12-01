@@ -209,7 +209,7 @@ export function createExtendedRules(api){
   offerExecution464:(...args)=>six.offerExecution464(...args),
   consumeExecution464:(...args)=>six.consumeExecution464(...args)
  };
- const seed=createSeedChampionRules(shared),cyber=createChampionCyberRules(shared),firebird=createChampionFirebirdRules({...shared,discardSelected:(s,t,ids)=>beginDiscardBatch(s,t,ids)}),combat=createCombatChampionRules({...shared,...optionalExecution});
+ const seed=createSeedChampionRules(shared),cyber=createChampionCyberRules(shared),firebird=createChampionFirebirdRules({...shared,discardSelected:(s,t,ids)=>beginDiscardBatch(s,t,ids)}),combat=createCombatChampionRules({...shared,...optionalExecution,battleNames1664:(s,x)=>six.battleNames1664(s,x)});
  const junior=createJuniorChampionRules({...api,creatures,put,task,choice,opt,skip,targetOptions});
  const history=createChampion2025Rules({...api,creatures,put,task,choice,opt,skip,targetOptions});
  const canLeave=(s,p,x,context={})=>{

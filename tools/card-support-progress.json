@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 11002,
-  "pendingNames": 847,
-  "phase": 2281,
-  "added": 1,
+  "supportedNames": 11004,
+  "pendingNames": 845,
+  "phase": 2282,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -31,7 +31,7 @@
     },
     {
       "ability": "GR召喚",
-      "pendingNames": 10,
+      "pendingNames": 9,
       "examples": [
         {
           "id": "dmrp09-s09",
@@ -139,12 +139,12 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 403,
+    "クリーチャー": 402,
     "デュエルメイト呪文": 8,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 57,
     "スター進化クリーチャー": 18,
-    "呪文": 66,
+    "呪文": 65,
     "デュエルメイト・クリーチャー": 4,
     "ルール・プラス": 1,
     "NEOクリーチャー": 22,
@@ -194,7 +194,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 535,
+    "未対応の能力文": 533,
     "複数面・特殊カードタイプまたは情報不足": 262,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -671090,17 +671090,324 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "b4fdcfe2380320574f9354a558bbbc5b682cf17d"
+    },
+    {
+      "phase": 2282,
+      "checkedAt": "2026-12-01T07:43:24.210Z",
+      "baseline": "b4fdcfe2380320574f9354a558bbbc5b682cf17d",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 11002,
+      "currentNames": 11004,
+      "remainingNames": 351,
+      "added": [
+        {
+          "id": "dmrp12-m02",
+          "name": "ジョギラスタ・ザ・ジョニー"
+        },
+        {
+          "id": "promoy18-077",
+          "name": "ジョギライド・ファイナルフィーバー"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2282,
+        "baseline": "b4fdcfe2380320574f9354a558bbbc5b682cf17d",
+        "originalDefinitionsUnchanged": 11002,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11004,
+        "uniqueIds": 11004,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11002,
+        "existingImageReferenceRowsUnchanged": 14485,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2282": {
+          "name": "official-2282",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2282.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.252,
+          "log": "tmp/duema-target-10000/official-2282.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2282-all": {
+          "name": "focused-2282-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2282-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.83,
+          "log": "tmp/duema-target-10000/focused-2282-all.log",
+          "passed": 61,
+          "logSha256": "a66f62fbe2fbb783a87d953e28fe6a9521debbed22d576f0091e440e1ccfdcaa"
+        },
+        "related-2282": {
+          "name": "related-2282",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-skip-pattern=CPU|forty|game|match",
+            "tests/standard1136-effects.test.mjs",
+            "tests/standard1685-effects.test.mjs",
+            "tests/standard1698-effects.test.mjs",
+            "tests/standard1830-effects.test.mjs",
+            "tests/standard2065-effects.test.mjs",
+            "tests/standard2093-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.165,
+          "log": "tmp/duema-target-10000/related-2282.log",
+          "passed": 378,
+          "logSha256": "7ca09f8485b97fe77adb67a2d93566a2fb574dbb99ac92fbfaa44ca277f0b41f"
+        },
+        "check-2282": {
+          "name": "check-2282",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.976,
+          "log": "tmp/duema-target-10000/check-2282.log",
+          "passed": 0,
+          "logSha256": "97667e79023c3b9243913ae384fb85d4c460db7e8157d41fbd6fd72e1bc14898"
+        },
+        "audit-2282": {
+          "name": "audit-2282",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.071,
+          "log": "tmp/duema-target-10000/audit-2282.log",
+          "passed": 0,
+          "logSha256": "01f133f5195360b34976d723772cc1458424484d7732066469e31aec18cfe14f"
+        },
+        "invariants-2282": {
+          "name": "invariants-2282",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2282"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.357,
+          "log": "tmp/duema-target-10000/invariants-2282.log",
+          "passed": 0,
+          "logSha256": "32b0afa81f96267d7a7bc37255e2d304f22c67ff96d8bc49e61c595f08cb8054"
+        }
+      },
+      "totalTestsPassed": 439,
+      "manifest": "tools/support-phase-2282.json",
+      "supported": 11004,
+      "pending": 845,
+      "engineVersion": "0.602.806",
+      "held": [],
+      "nextCandidates": [
+        "Trial Fairy destination-aware library prohibition",
+        "Larsa Holy Field resolution",
+        "Gasigasi simultaneous battle-loss replacement"
+      ],
+      "verificationScope": "Latest reprint corrected wording and original official erratum31625: Jogirasta itself breaks the replacement shield and MasterJGR triggers once per simultaneous break, QA33077/40369/39782. First break timing tracked even when other replacement prevents it, turn-player replacement priority and competing shield protection preserved; replacement break cannot chain another replacement. Full GR summon and optional all-or-none draws, win-battle GR1+draw1. Final Fever normal paid3 and precise hand serial counter on enemy creature attack to player while own named Jogirasta is present at trigger/resolution, ignored hand ability and unpaid execution restrictions. All printed abilities, both seats AES and service and physical IDs.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        },
+        {
+          "cards": [
+            "dmr09-040",
+            "dmr09-041"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+        },
+        {
+          "cards": [
+            "dm23ex1-049"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+        },
+        {
+          "cards": [
+            "dm23ex1-048"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+          "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+        },
+        {
+          "cards": [
+            "dmr11-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+        },
+        {
+          "cards": [
+            "dm23ex1-031"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+        },
+        {
+          "cards": [
+            "dm26ex2-053"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+          "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+        },
+        {
+          "cards": [
+            "dm26ex2-081"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+          "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+        },
+        {
+          "cards": [
+            "dm26ex2-077"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+          "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+        },
+        {
+          "phase": 2253,
+          "id": "dmr09-002",
+          "name": "聖霊左神ジャスティス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+          "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+          "tests": "tests/standard2253-effects.test.mjs"
+        },
+        {
+          "phase": 2278,
+          "id": "dm29-s03",
+          "name": "邪眼皇アレクサンドルIII世",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+          "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+          "tests": "tests/standard2278-effects.test.mjs"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2282-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2282-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.593,
+          "log": "tmp/duema-target-10000/focused-2282-all-previous-1796110803522974000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2282-all.log",
+          "reason": "Initial test fixture omitted finish helper; native Draw(optional1) uses numeric0/1 not Offer, mach-fighter requires entered current turn, next turn uses actual end/start cleanup, DragonW intentionally chooses new shields instead of AI stack, dmc27-004 is T breaker3 not W2. Corrected fixtures without relaxing printed behavior. Expansion was attempted before official verification and rejected with no card mutation; rebuilt in correct verified order."
+        },
+        {
+          "name": "focused-2282-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2282-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.472,
+          "log": "tmp/duema-target-10000/focused-2282-all-previous-1796110878087125000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2282-all.log",
+          "reason": "Initial test fixture omitted finish helper; native Draw(optional1) uses numeric0/1 not Offer, mach-fighter requires entered current turn, next turn uses actual end/start cleanup, DragonW intentionally chooses new shields instead of AI stack, dmc27-004 is T breaker3 not W2. Corrected fixtures without relaxing printed behavior. Expansion was attempted before official verification and rejected with no card mutation; rebuilt in correct verified order."
+        },
+        {
+          "name": "focused-2282-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2282-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.254,
+          "log": "tmp/duema-target-10000/focused-2282-all-previous-1796110923834810000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2282-all.log",
+          "reason": "Initial test fixture omitted finish helper; native Draw(optional1) uses numeric0/1 not Offer, mach-fighter requires entered current turn, next turn uses actual end/start cleanup, DragonW intentionally chooses new shields instead of AI stack, dmc27-004 is T breaker3 not W2. Corrected fixtures without relaxing printed behavior. Expansion was attempted before official verification and rejected with no card mutation; rebuilt in correct verified order."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2281,
-    "nextPhase": 2282,
+    "lastVerifiedPhase": 2282,
+    "nextPhase": 2283,
     "workInProgress": null,
     "nextCandidates": [
-      "Jogirasta and Final Fever together",
-      "Trial Fairy library destination prohibitions",
-      "Larsa Holy Field resolution"
+      "Trial Fairy destination-aware library prohibition",
+      "Larsa Holy Field resolution",
+      "Gasigasi simultaneous battle-loss replacement"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -672013,11 +672320,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2281,
-      "baseline": "b25c830daf89fde02e4d48fe90016737d1940d10",
-      "supportedNames": 11002,
-      "artifact": "tools/target10000-registration-checkpoint-2281.json",
-      "checkedAt": "2026-12-01T07:33:41.356Z"
+      "phase": 2282,
+      "baseline": "b4fdcfe2380320574f9354a558bbbc5b682cf17d",
+      "supportedNames": 11004,
+      "artifact": "tools/target10000-registration-checkpoint-2282.json",
+      "checkedAt": "2026-12-01T07:43:24.210Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -675136,8 +675443,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 11002,
-      "remaining": 353,
+      "currentNames": 11004,
+      "remaining": 351,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -675145,14 +675452,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2281,
+      "lastPhase": 2282,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2281.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2282.json",
       "nextCandidates": [
-        "Jogirasta and Final Fever together",
-        "Trial Fairy library destination prohibitions",
-        "Larsa Holy Field resolution"
+        "Trial Fairy destination-aware library prohibition",
+        "Larsa Holy Field resolution",
+        "Gasigasi simultaneous battle-loss replacement"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -707537,7 +707844,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2281,
+      "phase": 2282,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -707800,8 +708107,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 11002,
-      "remaining": 353,
+      "currentNames": 11004,
+      "remaining": 351,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -707809,14 +708116,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2281,
+      "lastPhase": 2282,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2281.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2282.json",
       "nextCandidates": [
-        "Jogirasta and Final Fever together",
-        "Trial Fairy library destination prohibitions",
-        "Larsa Holy Field resolution"
+        "Trial Fairy destination-aware library prohibition",
+        "Larsa Holy Field resolution",
+        "Gasigasi simultaneous battle-loss replacement"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -759692,10 +759999,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2281,
+    "phase": 2282,
     "threshold": 11355,
-    "supportedNames": 11002,
-    "pendingNames": 847,
+    "supportedNames": 11004,
+    "pendingNames": 845,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -759704,7 +760011,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2281.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2282.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

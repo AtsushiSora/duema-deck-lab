@@ -6731,7 +6731,7 @@ export function createSixPhotoRules(api){
     ...(triggeredBreaker||t.g909AfterBreak?{incarnation:host?.incarnation??t.incarnation??0}:{}),
     ...(triggeredBreaker&&!host?{g913DepartedBreaker:true}:{}),
     ...(t.g909AfterBreak?{g909RequireBreak:true}:{}),
-    ...(host?{incarnation:host.incarnation||0,...(c.g122NoST?{noST:true}:{}),reverse:!!c.reverseBurn,burn:!!c.shieldBurn,...(c.g1577BottomBurn?{g1577BottomBurn:true}:{}),...(c.qqLock?{qqBreak:true}:{})}:{})});
+    ...(host?{incarnation:host.incarnation||0,...(c.g122NoST?{noST:true}:{}),reverse:!!c.reverseBurn,burn:!!c.shieldBurn,...(c.g1577BottomBurn?{g1577BottomBurn:true}:{}),...(c.qqLock?{qqBreak:true}:{})}:{}),...(t.g2282Replacement?{replacementBreak:true,g2282JogiReplacement:true}:{})});
   break;
  }
  case'g34_ShieldCardManaDeploy1317':{
@@ -14839,13 +14839,13 @@ const grave=s.players[p].grave.flatMap(x=>{
    (context.incarnation===undefined||(y.incarnation||0)===context.incarnation));
   if(!x||x.sealed)return false;
   const c=effective(x,s);
-  const sources=[...(c.g1136BeforeBreak?[{source:x.cardId,defs:c.g1136BeforeBreak}]:[]),
+  const sources=[...(c.g1136BeforeBreak?[{source:x.cardId,defs:c.g1136BeforeBreak}]:[]),...(c.g2282BeforeBreak?[{source:x.cardId,defs:c.g2282BeforeBreak,grouped:true}]:[]),
    ...(c.g404Inherited||[]).filter(r=>r.grants.g1136BeforeBreak)
     .map(r=>({source:r.source,defs:r.grants.g1136BeforeBreak}))];
   if(!sources.length)return false;
   context.g1136Prepared=true;
   const after=task('g19BeforeCommit',p,x.cardId,{defender,uids:[...uids],context:structuredClone(context)});
-  put(s,task('g34_BreakOrder1136',p,x.cardId,{sources:sources.map(r=>({...r,count:uids.length})),after}));
+  put(s,task('g34_BreakOrder1136',p,x.cardId,{sources:sources.map(r=>({...r,count:r.grouped?1:uids.length})),after}));
   return true;
  },
  // Capture the creature before shield replacement windows can move it.

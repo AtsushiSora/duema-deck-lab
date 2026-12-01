@@ -6,6 +6,8 @@ export function createCombatChampionRules(api){
  const on=(s,p,x,op,more={})=>api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('g50_'+op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
  const race=(c,q)=>String(c.race).includes(q),dragon=c=>race(c,'ドラゴン'),rek=c=>race(c,'レクスターズ'),fire=c=>colors(c).includes('火');
  const sourcePlayer=t=>t.creatureOrigin??t.p;
+ const jogi2282=(s,p)=>creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&api.battleNames1664(s,x).includes('ジョギラスタ・ザ・ジョニー'));
+ const fever2282=(s,t)=>{const y=s.players[t.p].hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);return y&&card(y).g2282Fever&&jogi2282(s,t.p)&&!api.handAbilityIgnored(s,y)&&api.canCast(s,t.p,card(y),'hand')&&api.canExecuteUnpaid(s,t.p,card(y))?y:null;};
  const live=(s,t)=>s.players[sourcePlayer(t)].battle.find(x=>api.layers(x).some(y=>(t.track||[{uid:t.uid,incarnation:t.incarnation||0}]).some(r=>y.uid===r.uid&&(y.incarnation||0)===r.incarnation)));
  const allowedZone=(s,p,z)=>!api.canMoveZone||api.canMoveZone(s,p,z),lookN=(s,p,n)=>api.lookCount?api.lookCount(s,p,n):api.deckLocked(s,p)?0:n;
  const reserved=own=>new Set(Object.entries(own).filter(([k,v])=>Array.isArray(v)&&/Protected$|Reveals$/.test(k)).flatMap(([,v])=>v));
@@ -94,6 +96,7 @@ export function createCombatChampionRules(api){
  case'g50_HadoukSuper':{const ids=look(s,t,5),rows=pool(s,{...t,ids}).filter(y=>card(y).type==='creature'&&!api.isEvolution(y)&&fire(card(y))&&canPut(s,t.p,y,'deck'));choice(s,{...t,ids},'スーパーS・トリガー：火の進化でないクリーチャーを出す？',[...rows.map(y=>opt(card(y).name,y.uid,40+cost(card(y)),y.cardId)),skip()]);break;}
  case'g50_HadoukBattle':{const y=own.battle.find(y=>y.uid===t.putUid);if(y)put(s,{...t,op:'g50_Battle',uid:y.uid,incarnation:y.incarnation||0,optional:false});break;}
  case'g50_Rev0Offer':{const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);if(y&&s.attack?.target==='player'&&!own.shields.length)choice(s,t,'革命0トリガー：'+card(y).name+'を公開する？',[opt('公開して山札の上を確認',true,60,y.cardId),skip()]);break;}
+ case'g50_Fever2282':{const y=fever2282(s,t);if(y)choice(s,t,'ジョギライド・ファイナルフィーバーをコストを支払わず唱える？',[opt('唱える',true,60,y.cardId),skip()]);break;}
  case'g50_Rev0Spell2093':{const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial),c=y&&card(y);
   if(y&&c.g2093RevZeroSpell&&s.attack?.target==='player'&&!own.shields.length&&!api.handAbilityIgnored(s,y)&&api.canCast(s,t.p,c,'hand')&&api.canExecuteUnpaid(s,t.p,c))
    choice(s,t,'革命0トリガー：'+c.name+'を唱える？',[opt('コストを支払わず唱える',true,60,y.cardId),skip()]);break;
@@ -133,6 +136,7 @@ export function createCombatChampionRules(api){
  case'g50_HadoukPick':if(v){const y=s.players[1-t.p].battle.find(y=>y.uid===v);queue(s,t,'HadoukPick',{selected:[...t.selected,v],total:t.total+cost(effective(y,s))});}else queue(s,t,'HadoukDestroy');break;
  case'g50_HadoukSuper':if(v)put(s,{...t,op:'g50_Deploy',target:v,origin:'deck'},{...t,op:'g50_HadoukBattle',putUid:v},{...t,op:'g50_OrderBottom'});else queue(s,t,'OrderBottom');break;
  case'g50_Rev0Offer':if(v)queue(s,t,'Rev0');break;
+ case'g50_Fever2282':{const y=v&&fever2282(s,t);if(y)api.cast(s,t.p,y.uid,true,null,0,null,'hand','ジョギライド・ファイナルフィーバー');break;}
  case'g50_Rev0Spell2093':if(v){const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
   if(y&&s.attack?.target==='player'&&!own.shields.length&&!api.handAbilityIgnored(s,y))api.cast(s,t.p,y.uid,true,null,0,null,'hand','革命0トリガー');break;
  }
@@ -161,7 +165,7 @@ export function createCombatChampionRules(api){
  allowedCast(s,p,c){if(c.type==='cell')return false;return c.type!=='creature'||cost(c)>4||!s.players.some(own=>own.battle.some(x=>card(x).g50Cross&&!api.ignored(s,x)));},
  allowedEntry(s,p,c,options={}){return !options.execution||!c||c.type!=='creature'||this.allowedCast(s,p,c);},
  attack(s,p,x){const c=effective(x,s);if(api.selfStopped(s,p))return;if(c.g50Jo)on(s,p,x,'JoEvolve');if(c.g50Nex)on(s,p,x,'Nex');if(c.g50Dogi)on(s,p,x,'Battle');if(c.g50Secret)on(s,p,x,'Secret');if(c.g50Varga)on(s,p,x,'VargaAttack');if(c.g50Volzeos)api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('discard',1-p,x.cardId,{causedBy:p,n:s.players[1-p].hand.length,all:true})});},
- attackStart(s,p,x){const c=effective(x,s);if(dragon(c)&&cost(c)>=7&&colors(c).some(c=>['火','自然'].includes(c)))for(const y of s.players[p].hand)if(card(y).g50Secret)on(s,p,y,'Chance',{serial:y.zoneSerial||0});if(s.attack?.target==='player')for(const y of s.players[1-p].hand){const c=card(y);if(c.g50Dogi||c.g50RevolutionColor)on(s,1-p,y,'Rev0Offer',{serial:y.zoneSerial||0});if(c.g2093RevZeroSpell)on(s,1-p,y,'Rev0Spell2093',{serial:y.zoneSerial||0});}},
+ attackStart(s,p,x){const c=effective(x,s);if(dragon(c)&&cost(c)>=7&&colors(c).some(c=>['火','自然'].includes(c)))for(const y of s.players[p].hand)if(card(y).g50Secret)on(s,p,y,'Chance',{serial:y.zoneSerial||0});if(s.attack?.target==='player')for(const y of s.players[1-p].hand){const c=card(y);if(c.g50Dogi||c.g50RevolutionColor)on(s,1-p,y,'Rev0Offer',{serial:y.zoneSerial||0});if(c.g2093RevZeroSpell)on(s,1-p,y,'Rev0Spell2093',{serial:y.zoneSerial||0});if(c.g2282Fever&&jogi2282(s,1-p))on(s,1-p,y,'Fever2282',{serial:y.zoneSerial||0});}},
  evolutionBase(s,p,x){if(api.ignored(s,x))return;for(const[k,flag]of[['g50Jo','g50Jo'],['g50Rx','g50Rx']])if(effective(x,s)[flag])x[k]={turn:s.turn,n:(x[k]?.turn===s.turn?x[k].n:0)+1};},
  inherit(s,a,b){for(const k of['g50Jo','g50Rx','g50OrderGrant','g50PolecoBroke'])if(a[k]!==undefined)b[k]=structuredClone(a[k]);},
  attackEnd(s,a,x){if(!x)return;const track=api.layers(x).map(y=>({uid:y.uid,incarnation:y.incarnation||0}));if(effective(x,s).g50God)on(s,a.player,x,'GodEnd',{track});if(x.g50Jo?.turn===s.turn&&!api.ignored(s,x))for(let i=0;i<x.g50Jo.n;i++)on(s,a.player,x,'JoEnd',{track});},

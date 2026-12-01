@@ -125323,5 +125323,152 @@
         }
       ]
     }
+  },
+  "dmrp12-m02": {
+    "phase": 2282,
+    "faces": [
+      {
+        "name": "ジョギラスタ・ザ・ジョニー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火/自然",
+        "civilizations": [
+          "水",
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "スピードアタッカー\nマッハファイター\nT・ブレイカー\nこのクリーチャーがバトルに勝った時、GR召喚する。その後、カードを１枚引いてもよい。\nマスターJGR：このクリーチャーがシールドを１つ以上ブレイクする前に、GR召喚を２回する。その後、カードを２枚引いてもよい。\n各ターンはじめて自分のシールドが１つ以上ブレイクされる時、かわりに相手のシールドを１つブレイクする。",
+        "race": "ジョーカーズ/ワンダフォース",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "machFighter": true,
+      "breaker": 3,
+      "g2282Jogi": true,
+      "g189BattleWin": [
+        {
+          "op": "AuraGr1353"
+        },
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g2282BeforeBreak": [
+        {
+          "op": "AuraGr1353"
+        },
+        {
+          "op": "AuraGr1353"
+        },
+        {
+          "op": "Offer",
+          "title": "カードを2枚引く？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex19-ms09": {
+    "phase": 2282,
+    "faces": [
+      {
+        "name": "ジョギラスタ・ザ・ジョニー",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火/自然",
+        "civilizations": [
+          "水",
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "スピードアタッカー\nマッハファイター\nT・ブレイカー\nこのクリーチャーがバトルに勝った時、GR召喚する。その後、カードを１枚引いてもよい。\nマスターJGR：このクリーチャーがシールドを１つ以上ブレイクする前に、GR召喚を２回する。その後、カードを２枚引いてもよい。\n各ターンはじめて自分のシールドが１つ以上ブレイクされる時、かわりにこのクリーチャーは相手のシールドを１つブレイクする。",
+        "race": "ジョーカーズ/ワンダフォース",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "machFighter": true,
+      "breaker": 3,
+      "g2282Jogi": true,
+      "g189BattleWin": [
+        {
+          "op": "AuraGr1353"
+        },
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g2282BeforeBreak": [
+        {
+          "op": "AuraGr1353"
+        },
+        {
+          "op": "AuraGr1353"
+        },
+        {
+          "op": "Offer",
+          "title": "カードを2枚引く？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "promoy18-077": {
+    "phase": 2282,
+    "faces": [
+      {
+        "name": "ジョギライド・ファイナルフィーバー",
+        "typeText": "呪文",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "相手のクリーチャーが自分を攻撃する時、バトルゾーンに自分の《ジョギラスタ・ザ・ジョニー》があれば、この呪文をコストを支払わずに唱えてもよい。\nクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを+2000 する。\n自分と相手のクリーチャーを１体ずつ選び、その２体をバトルさせる。",
+        "race": "ジョーカーズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2282Fever": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "power": 2000,
+          "g419Boost": true,
+          "spell": true
+        },
+        {
+          "op": "Fight240",
+          "optional": false
+        }
+      ]
+    }
   }
 }

@@ -364016,21 +364016,109 @@
       ],
       "supportBatch": "phase-2281",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp12-m02",
+      "name": "ジョギラスタ・ザ・ジョニー",
+      "civ": "水/火/自然",
+      "civilizations": [
+        "水",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 15000,
+      "race": "ジョーカーズ/ワンダフォース",
+      "text": "スピードアタッカー\nマッハファイター\nT・ブレイカー\nこのクリーチャーがバトルに勝った時、GR召喚する。その後、カードを１枚引いてもよい。\nマスターJGR：このクリーチャーがシールドを１つ以上ブレイクする前に、GR召喚を２回する。その後、カードを２枚引いてもよい。\n各ターンはじめて自分のシールドが１つ以上ブレイクされる時、かわりに相手のシールドを１つブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-m02",
+      "limit": 4,
+      "speedAttacker": true,
+      "machFighter": true,
+      "breaker": 3,
+      "g2282Jogi": true,
+      "g189BattleWin": [
+        {
+          "op": "AuraGr1353"
+        },
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g2282BeforeBreak": [
+        {
+          "op": "AuraGr1353"
+        },
+        {
+          "op": "AuraGr1353"
+        },
+        {
+          "op": "Offer",
+          "title": "カードを2枚引く？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2282",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy18-077",
+      "name": "ジョギライド・ファイナルフィーバー",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "ジョーカーズ",
+      "text": "相手のクリーチャーが自分を攻撃する時、バトルゾーンに自分の《ジョギラスタ・ザ・ジョニー》があれば、この呪文をコストを支払わずに唱えてもよい。\nクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを+2000 する。\n自分と相手のクリーチャーを１体ずつ選び、その２体をバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy18-077",
+      "limit": 4,
+      "g2282Fever": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "power": 2000,
+          "g419Boost": true,
+          "spell": true
+        },
+        {
+          "op": "Fight240",
+          "optional": false
+        }
+      ],
+      "supportBatch": "phase-2282",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2281,
-    "checkedAt": "2026-12-01T07:25:11.868Z",
-    "baseCount": 11001,
-    "newEffectCards": 1,
+    "phase": 2282,
+    "checkedAt": "2026-12-01T07:37:50.084Z",
+    "baseCount": 11002,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11002,
+    "totalCount": 11004,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46958/"
+      "https://dm.takaratomy.co.jp/rule/qa/40369/",
+      "https://dm.takaratomy.co.jp/rule/qa/33077/",
+      "https://dm.takaratomy.co.jp/rule/qa/39782/"
     ],
     "next": [
-      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -401031,6 +401119,21 @@
         "totalCount": 11001,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2281,
+        "checkedAt": "2026-12-01T07:25:11.868Z",
+        "baseCount": 11001,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11002,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46958/"
         ],
         "next": [
           "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
