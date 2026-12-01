@@ -134747,5 +134747,89 @@
         }
       ]
     }
+  },
+  "dmex02-078": {
+    "phase": 2323,
+    "faces": [
+      {
+        "name": "潜水兎 ウミラビット",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "NEO進化：自分のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nW・ブレイカー\n自分のNEOクリーチャーが攻撃する時、相手は自身の山札の上から１枚目を墓地に置く。それが呪文なら、自分がコストを支払わずに唱えてもよい。そうしたら、唱えた後、持ち主の墓地に置く。",
+        "race": "ムートピア",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "creature": true
+          }
+        ]
+      },
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "g556Neo": true
+        },
+        "defs": [
+          {
+            "op": "RabbitMill2323"
+          }
+        ]
+      }
+    }
+  },
+  "dmx26-005": {
+    "phase": 2323,
+    "faces": [
+      {
+        "name": "神曲の法皇 ミラダンテ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nT・ブレイカー\n相手クリーチャーが攻撃してブロックされなかった時、攻撃の後、そのターンを終了する。\nこのクリーチャーがバトルゾーンを離れる時、このクリーチャーのパワーが０より大きく、バトルゾーンに自分の光のクリーチャーが５体以上あれば、バトルゾーンを離れるかわりにとどまる。",
+        "race": "エンジェル・コマンド・ドラゴン/革命軍/ドレミ団",
+        "powerText": "12500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g870DefenderUnblocked": [
+        {
+          "op": "AfterAttack542",
+          "defs": [
+            {
+              "op": "Custom",
+              "name": "endTurn"
+            }
+          ]
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "creature": true,
+          "color": "光",
+          "g258Civil": 5
+        },
+        "grants": {
+          "g577Stay": {}
+        }
+      }
+    }
   }
 }

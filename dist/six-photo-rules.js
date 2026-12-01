@@ -7904,6 +7904,12 @@ export function createSixPhotoRules(api){
   if(y)zoneMove(s,t.p,'deck',y.uid,'mana',t);
   api.deckCheck(s,t.p);break;
  }
+ case'g34_RabbitMill2323':{
+  const owner=1-t.p,moved=api.mill(s,owner,1,{together:true})||[],y=moved[0];
+  if(s.winner===null&&y&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))
+   start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:'ウミラビット'}]);
+  break;
+ }
  case'g34_Bidadaman2317':{
   const owner=1-t.p,ids=look(s,{...t,p:owner,n:opp.deck.length,public:true,g1603UntilFilter:{g228Face:{type:'spell'}}},owner),uid=ids.at(-1),x=opp.deck.find(x=>x.uid===uid&&faces(api.zoneCard(s,owner,x,'deck')).some(c=>c.type==='spell'));
   const ref=x?{owner,uid:x.uid,serial:(x.zoneSerial||0)+1}:null;

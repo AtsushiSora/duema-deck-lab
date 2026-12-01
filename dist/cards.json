@@ -369023,21 +369023,98 @@
       ],
       "supportBatch": "phase-2322",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex02-078",
+      "name": "潜水兎 ウミラビット",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "ムートピア",
+      "text": "NEO進化：自分のクリーチャー１体の上に置いてもよい。（クリーチャーが下にあれば、これをNEO進化クリーチャーとして扱う）\nW・ブレイカー\n自分のNEOクリーチャーが攻撃する時、相手は自身の山札の上から１枚目を墓地に置く。それが呪文なら、自分がコストを支払わずに唱えてもよい。そうしたら、唱えた後、持ち主の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex02-078",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "creature": true
+          }
+        ]
+      },
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "g556Neo": true
+        },
+        "defs": [
+          {
+            "op": "RabbitMill2323"
+          }
+        ]
+      },
+      "supportBatch": "phase-2323",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx26-005",
+      "name": "神曲の法皇 ミラダンテ",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12500,
+      "race": "エンジェル・コマンド・ドラゴン/革命軍/ドレミ団",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nT・ブレイカー\n相手クリーチャーが攻撃してブロックされなかった時、攻撃の後、そのターンを終了する。\nこのクリーチャーがバトルゾーンを離れる時、このクリーチャーのパワーが０より大きく、バトルゾーンに自分の光のクリーチャーが５体以上あれば、バトルゾーンを離れるかわりにとどまる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx26-005",
+      "limit": 4,
+      "breaker": 3,
+      "g870DefenderUnblocked": [
+        {
+          "op": "AfterAttack542",
+          "defs": [
+            {
+              "op": "Custom",
+              "name": "endTurn"
+            }
+          ]
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "creature": true,
+          "color": "光",
+          "g258Civil": 5
+        },
+        "grants": {
+          "g577Stay": {}
+        }
+      },
+      "supportBatch": "phase-2323",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2322,
-    "checkedAt": "2026-12-01T15:45:38.246Z",
-    "baseCount": 11114,
-    "newEffectCards": 3,
+    "phase": 2323,
+    "checkedAt": "2026-12-01T15:56:27.460Z",
+    "baseCount": 11117,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11117,
+    "totalCount": 11119,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43291/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -406695,6 +406772,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40239/",
           "https://dm.takaratomy.co.jp/rule/qa/40239/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2322,
+        "checkedAt": "2026-12-01T15:45:38.246Z",
+        "baseCount": 11114,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11117,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43291/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
