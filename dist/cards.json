@@ -374328,23 +374328,159 @@
       ],
       "supportBatch": "phase-2369",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmpcd03-a01",
+      "name": "ガイアール・カイザーP'S",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 8,
+      "power": 6000,
+      "race": "レッド・コマンド・ドラゴン/ハンター",
+      "text": "スピードアタッカー\nW・ブレイカー\n自分のシールドがブレイクされる時、そのシールドを見る。それを手札に加えるかわりに墓地に置いてもよい。そうしたら、こうして墓地に置いたカードのいずれかと同じコストのハンター・サイキック・クリーチャーを１体、自分の超次元ゾーンから出す。\n【覚醒リンク面】\n",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmpcd03-a01",
+      "limit": 4,
+      "psychic": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g1685ShieldCall": true,
+      "g1355LinkedFace": {
+        "name": "激竜王ガイアール・オウドラゴンP'S",
+        "type": "creature",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 24,
+        "power": 25000,
+        "race": "キング・コマンド・ドラゴン/ハンター",
+        "breaker": "∞",
+        "worldBreaker": true,
+        "g1355Unlink": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmpcd03-a01b.jpg",
+        "g34Attack": [
+          {
+            "op": "TargetBelowSource692",
+            "g745Sweep": "opponent"
+          }
+        ]
+      },
+      "supportBatch": "phase-2370",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmpcd03-a02",
+      "name": "ドラゴニック・ピッピーP'S",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ファイアー・バード/ハンター",
+      "text": "ハンティング（バトル中、このクリーチャーのパワーを、自分のハンター１体につき+1000する）\nP’S覚醒リンク： 自分のターンのはじめに、または、自分の《ガイアール・カイザーP'S》が出た時、自分の《ガイアール・カイザーP'S》と《ブーストグレンオーP'S》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【覚醒リンク面】\n",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmpcd03-a02",
+      "limit": 4,
+      "psychic": true,
+      "g166Hunting": true,
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partners": [
+            "dmpcd03-a01",
+            "dmpcd03-a03"
+          ]
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "激竜王ガイアール・オウドラゴンP'S",
+        "type": "creature",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 24,
+        "power": 25000,
+        "race": "キング・コマンド・ドラゴン/ハンター",
+        "breaker": "∞",
+        "worldBreaker": true,
+        "g1355Unlink": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmpcd03-a02b.jpg",
+        "g34Attack": [
+          {
+            "op": "TargetBelowSource692",
+            "g745Sweep": "opponent"
+          }
+        ]
+      },
+      "g2370GaialEntryLink": true,
+      "supportBatch": "phase-2370",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmpcd03-a03",
+      "name": "ブーストグレンオーP'S",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "フレイム・モンスター/ハンター",
+      "text": "このクリーチャーが出た時、このクリーチャーよりパワーが小さい相手のクリーチャーを１体破壊する。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【覚醒リンク面】\nこのクリーチャーが攻撃する時、このクリーチャーよりパワーが小さい相手のクリーチャーをすべて破壊する。\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nリンク解除（このクリーチャーが離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmpcd03-a03",
+      "limit": 4,
+      "psychic": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "TargetBelowSource692",
+          "to": "grave",
+          "optional": false
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "激竜王ガイアール・オウドラゴンP'S",
+        "type": "creature",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 24,
+        "power": 25000,
+        "race": "キング・コマンド・ドラゴン/ハンター",
+        "breaker": "∞",
+        "worldBreaker": true,
+        "g1355Unlink": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmpcd03-a03b.jpg",
+        "g34Attack": [
+          {
+            "op": "TargetBelowSource692",
+            "g745Sweep": "opponent"
+          }
+        ]
+      },
+      "supportBatch": "phase-2370",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2369,
-    "checkedAt": "2026-12-01T23:11:04.375Z",
-    "baseCount": 11229,
+    "phase": 2370,
+    "checkedAt": "2026-12-01T23:19:27.698Z",
+    "baseCount": 11232,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11232,
+    "totalCount": 11235,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40168/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36548/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36549/",
-      "https://dm.takaratomy.co.jp/rule/rulechange/31421/",
-      "https://dm.takaratomy.co.jp/rule/qa/33284/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36543/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -412744,6 +412880,26 @@
         "totalCount": 11229,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2369,
+        "checkedAt": "2026-12-01T23:11:04.375Z",
+        "baseCount": 11229,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11232,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40168/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36548/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36549/",
+          "https://dm.takaratomy.co.jp/rule/rulechange/31421/",
+          "https://dm.takaratomy.co.jp/rule/qa/33284/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36543/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
