@@ -132699,5 +132699,338 @@
         }
       ]
     }
+  },
+  "dmr20-s02": {
+    "phase": 2317,
+    "faces": [
+      {
+        "name": "超奇天烈 ガチダイオー",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "進化―自分の水のクリーチャー１体の上に置く。\n侵略―水のコスト５以上のクリーチャー（自分の水のコスト５以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主の手札に戻してもよい。このクリーチャーの下にカードが３枚以上重ねてあれば、相手のクリーチャーを１体のかわりに３体まで選び、持ち主の手札に戻す。",
+        "race": "マジック・コマンド/グレートメカオー/侵略者",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "min": 5,
+        "origins": [
+          "hand"
+        ],
+        "anyCreature": true
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g650SourceCards": 4
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "owner": "opponent",
+              "origin": "battle",
+              "n": 3,
+              "optional": true,
+              "to": "hand",
+              "toOwnerHand": true,
+              "g173Targets": true,
+              "g193Select": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ],
+          "elseDefs": [
+            {
+              "op": "Select",
+              "owner": "opponent",
+              "origin": "battle",
+              "n": 1,
+              "optional": true,
+              "to": "hand",
+              "toOwnerHand": true,
+              "g173Targets": true,
+              "g193Select": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex13-003": {
+    "phase": 2317,
+    "faces": [
+      {
+        "name": "不可思議 ビダダ魔ン",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ムゲンクライム ３（自分のクリーチャーを３体タップし、 [wd03]支払って、このクリーチャーを自分の手札または墓地から召喚してもよい）\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手は自身の山札の上から呪文が出るまでカードを表向きにする。相手はその呪文を墓地に置き、その後、山札をシャッフルする。自分がその呪文をコストを支払わずに唱え、持ち主の墓地に置く。",
+        "race": "デーモン・コマンド/チーム零",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "mugenCrime": 3,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Bidadaman2317"
+        }
+      ]
+    }
+  },
+  "dmrp21-4A": {
+    "phase": 2317,
+    "faces": [
+      {
+        "name": "ゲンム-MAX",
+        "typeText": "S-MAX進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《ゲンム-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nパワード・ブレイカー\nスレイヤー\n自分のシールド１つにつき、このクリーチャーのパワーを-2000する。\nこのクリーチャーが出た時または攻撃する時、自分のシールドを１つブレイクしてもよい。\n自分のシールドが１つシールドゾーンを離れるたび、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。",
+        "race": "∞・ドラゴン/レクスターズ",
+        "powerText": "15000-",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "sMax": true,
+      "g34SmaxLoss": true,
+      "poweredBreaker": true,
+      "slayer": true,
+      "g207CountPower": {
+        "zone": "shields",
+        "amount": -2000
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "optional": true,
+          "g1781UpTo": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "optional": true,
+          "g1781UpTo": true
+        }
+      ],
+      "g2317ShieldGroupLeft": [
+        {
+          "op": "Target",
+          "power": -4000,
+          "g242PowerMinus": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dmrp21-S4": {
+    "phase": 2317,
+    "faces": [
+      {
+        "name": "ゲンム-MAX",
+        "typeText": "S-MAX進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《ゲンム-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nパワード・ブレイカー\nスレイヤー\n自分のシールド１つにつき、このクリーチャーのパワーを-2000する。\nこのクリーチャーが出た時または攻撃する時、自分のシールドを１つブレイクしてもよい。\n自分のシールドが１つシールドゾーンを離れるたび、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。",
+        "race": "∞・ドラゴン/レクスターズ",
+        "powerText": "15000-",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "sMax": true,
+      "g34SmaxLoss": true,
+      "poweredBreaker": true,
+      "slayer": true,
+      "g207CountPower": {
+        "zone": "shields",
+        "amount": -2000
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "optional": true,
+          "g1781UpTo": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "optional": true,
+          "g1781UpTo": true
+        }
+      ],
+      "g2317ShieldGroupLeft": [
+        {
+          "op": "Target",
+          "power": -4000,
+          "g242PowerMinus": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dmrp21-6B": {
+    "phase": 2317,
+    "faces": [
+      {
+        "name": "ゲンム-MAX",
+        "typeText": "S-MAX進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《ゲンム-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nパワード・ブレイカー\nスレイヤー\n自分のシールド１つにつき、このクリーチャーのパワーを-2000する。\nこのクリーチャーが出た時または攻撃する時、自分のシールドを１つブレイクしてもよい。\n自分のシールドが１つシールドゾーンを離れるたび、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。",
+        "race": "∞・ドラゴン/レクスターズ",
+        "powerText": "15000-",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "sMax": true,
+      "g34SmaxLoss": true,
+      "poweredBreaker": true,
+      "slayer": true,
+      "g207CountPower": {
+        "zone": "shields",
+        "amount": -2000
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "optional": true,
+          "g1781UpTo": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "optional": true,
+          "g1781UpTo": true
+        }
+      ],
+      "g2317ShieldGroupLeft": [
+        {
+          "op": "Target",
+          "power": -4000,
+          "g242PowerMinus": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dmrp04s-014": {
+    "phase": 2317,
+    "faces": [
+      {
+        "name": "龍装者 フィフス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スーパー・S・トリガー スーパー・S・トリガー（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。その時自分のシールドが１つもなければ、このクリーチャーにxB能力を与える）\nこのクリーチャーがバトルゾーンに出た時、コスト３以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。xBこのクリーチャーがバトルゾーンに出た時、そのターン、自分のクリーチャーはバトルゾーンを離れず、次の自分のターンのはじめまで「ブロッカー」を得る。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）",
+        "race": "ドラゴンギルド/メタリカ",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "superTrigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "spellOnly": true,
+          "max": 3,
+          "optional": true
+        }
+      ],
+      "g493SuperEntry": [
+        {
+          "op": "GroupStay627",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "g2211UntilEnd": true
+        },
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "g521UntilStart": true,
+          "g1058FollowUnit": true,
+          "grant": {
+            "blocker": true
+          }
+        }
+      ]
+    }
   }
 }

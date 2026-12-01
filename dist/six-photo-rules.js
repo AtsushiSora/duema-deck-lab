@@ -158,6 +158,9 @@ export function createSixPhotoRules(api){
  function godSources2249(s,p,flag){
   return creatures(s,p).flatMap(host=>host.sealed||host.faceDown||api.ignored(s,host)?[]:[host,...(host.godLinks||[])].filter(part=>card(part.cardId)[flag]));
  }
+ function shieldGroupDeparture2317(s,p){
+  for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown){const defs=effective(x,s).g2317ShieldGroupLeft;if(defs)queue(s,p,x,defs);}
+ }
  function shieldDeparture536(s,p){
   for(const x of creatures(s,p)){
    if(x.sealed)continue;
@@ -2010,7 +2013,7 @@ export function createSixPhotoRules(api){
  }
  function graveSpellOptions594(s,t){
   return s.players.flatMap((owner,p)=>(!t.g2308OwnGrave||p===t.p)&&(!(t.g1353DLSys||t.g2248EnemyGrave)||p!==t.p)&&api.canMoveZone(s,p,'grave')?owner.grave.flatMap(x=>faces(card(x)).flatMap((c,face)=>
-   c.type==='spell'&&(!t.g2250Colorless||colors(c).length===0)&&(t.g1353DLSys||t.g2248EnemyGrave||cost(c)<=t.max)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'grave',p)?[opt((p===t.p?'自分：':'相手：')+c.name,{uid:x.uid,owner:p,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[]
+   c.type==='spell'&&(!t.g2317Ref||t.g2317Ref.owner===p&&t.g2317Ref.uid===x.uid&&t.g2317Ref.serial===(x.zoneSerial||0))&&(!t.g2250Colorless||colors(c).length===0)&&(t.g1353DLSys||t.g2248EnemyGrave||cost(c)<=t.max)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'grave',p)?[opt((p===t.p?'自分：':'相手：')+c.name,{uid:x.uid,owner:p,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[]
   )):[]);
  }
  function adamSeeds1341(s,t){
@@ -7886,6 +7889,15 @@ export function createSixPhotoRules(api){
   else{api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);}
   break;
  }
+ case'g34_Bidadaman2317':{
+  const owner=1-t.p,ids=look(s,{...t,p:owner,n:opp.deck.length,public:true,g1603UntilFilter:{g228Face:{type:'spell'}}},owner),uid=ids.at(-1),x=opp.deck.find(x=>x.uid===uid&&faces(api.zoneCard(s,owner,x,'deck')).some(c=>c.type==='spell'));
+  const ref=x?{owner,uid:x.uid,serial:(x.zoneSerial||0)+1}:null;
+  for(const id of ids)release(s,owner,id);
+  if(x)zoneMove(s,owner,'deck',x.uid,'grave',t);
+  api.shuffleLibrary(s,owner);api.deckCheck(s,owner);
+  if(s.winner===null&&ref)start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:ref,optional:false}]);
+  break;
+ }
  case'g34_GeoRevive2316':{
   const refs=(t.g960FormerBases||[]).filter(r=>own.grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&matches(s,t.p,x,{creature:true,nonEvolution:true})));
   if(refs.length)start(s,t,[{op:'GraveArmy',n:refs.length,ids:refs.map(r=>r.uid),filter:{creature:true,nonEvolution:true},g960FormerBases:refs,g1675All:true,title:'元の進化元をすべて出す順序を選ぶ'}]);
@@ -10994,7 +11006,7 @@ export function createSixPhotoRules(api){
   const foreign=v.owner!==t.p,origin=foreign?'g34Holding':'grave',grave=s.players[v.owner].grave;
   const x=foreign?remove(grave,v.uid):grave.find(x=>x.uid===v.uid);
   if(foreign){x.cardOwner=v.owner;x.g5Origin='grave';(own.g34Holding??=[]).push(x);}
-  x.finishTo='deck';
+  x.finishTo=t.g2317Ref?'grave':'deck';
   cast(s,t.p,x.uid,true,null,v.face,null,origin,t.castLabel||(t.g1353DLSys?'DL-Sys':'スーパー・S・トリガー'));
   break;
  }
@@ -15266,6 +15278,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    }
  },
  shieldLeft(s,p,shield,group){
+  if(group!=null){if(s.leaving)(s.g2317ShieldDepartures??=[]).push(p);else shieldGroupDeparture2317(s,p);}
   if(shield.faceUp)for(const y of creatures(s,1-p))if(!y.sealed&&!y.faceDown&&effective(y,s).g2173EnemyFaceUpLeft)queue(s,1-p,y,[{op:'Offer',defs:[{op:'ShieldTop',n:1,faceUp:true}]}]);
   if(group!==null&&group!==undefined){
    let refs=shieldGrave2004.get(s);if(!refs){refs=new Map();shieldGrave2004.set(s,refs);}
@@ -15288,7 +15301,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    }else queue(s,y.p,y,y.g1139OtherCreatureLeaves||y.opponentCreatureLeaves||[E('Draw',{n:1,optional:true})]);
   }
  },
- flushShield536(s){if(s.leaving)return;const departed=s.g536ShieldDepartures||[];delete s.g536ShieldDepartures;for(const p of departed)shieldDeparture536(s,p);},
+ flushShield536(s){if(s.leaving)return;const groups=s.g2317ShieldDepartures||[];delete s.g2317ShieldDepartures;for(const p of groups)shieldGroupDeparture2317(s,p);const departed=s.g536ShieldDepartures||[];delete s.g536ShieldDepartures;for(const p of departed)shieldDeparture536(s,p);},
  ownShieldBroken1012(s,p,count,context=null){
   for(const x of creatures(s,p)){
    const c=!x.sealed&&effective(x,s);

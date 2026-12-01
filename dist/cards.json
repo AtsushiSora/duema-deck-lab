@@ -367894,21 +367894,227 @@
       ],
       "supportBatch": "phase-2316",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-s02",
+      "name": "超奇天烈 ガチダイオー",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 12000,
+      "race": "マジック・コマンド/グレートメカオー/侵略者",
+      "text": "進化―自分の水のクリーチャー１体の上に置く。\n侵略―水のコスト５以上のクリーチャー（自分の水のコスト５以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主の手札に戻してもよい。このクリーチャーの下にカードが３枚以上重ねてあれば、相手のクリーチャーを１体のかわりに３体まで選び、持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-s02",
+      "limit": 4,
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "min": 5,
+        "origins": [
+          "hand"
+        ],
+        "anyCreature": true
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g650SourceCards": 4
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "owner": "opponent",
+              "origin": "battle",
+              "n": 3,
+              "optional": true,
+              "to": "hand",
+              "toOwnerHand": true,
+              "g173Targets": true,
+              "g193Select": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ],
+          "elseDefs": [
+            {
+              "op": "Select",
+              "owner": "opponent",
+              "origin": "battle",
+              "n": 1,
+              "optional": true,
+              "to": "hand",
+              "toOwnerHand": true,
+              "g173Targets": true,
+              "g193Select": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2317",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex13-003",
+      "name": "不可思議 ビダダ魔ン",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "デーモン・コマンド/チーム零",
+      "text": "ムゲンクライム ３（自分のクリーチャーを３体タップし、 [wd03]支払って、このクリーチャーを自分の手札または墓地から召喚してもよい）\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手は自身の山札の上から呪文が出るまでカードを表向きにする。相手はその呪文を墓地に置き、その後、山札をシャッフルする。自分がその呪文をコストを支払わずに唱え、持ち主の墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex13-003",
+      "limit": 4,
+      "mugenCrime": 3,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Bidadaman2317"
+        }
+      ],
+      "supportBatch": "phase-2317",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-4A",
+      "name": "ゲンム-MAX",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 15000,
+      "race": "∞・ドラゴン/レクスターズ",
+      "text": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《ゲンム-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nパワード・ブレイカー\nスレイヤー\n自分のシールド１つにつき、このクリーチャーのパワーを-2000する。\nこのクリーチャーが出た時または攻撃する時、自分のシールドを１つブレイクしてもよい。\n自分のシールドが１つシールドゾーンを離れるたび、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-4A",
+      "limit": 4,
+      "sMax": true,
+      "g34SmaxLoss": true,
+      "poweredBreaker": true,
+      "slayer": true,
+      "g207CountPower": {
+        "zone": "shields",
+        "amount": -2000
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "optional": true,
+          "g1781UpTo": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Break497",
+          "owner": "self",
+          "n": 1,
+          "optional": true,
+          "g1781UpTo": true
+        }
+      ],
+      "g2317ShieldGroupLeft": [
+        {
+          "op": "Target",
+          "power": -4000,
+          "g242PowerMinus": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2317",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04s-014",
+      "name": "龍装者 フィフス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ドラゴンギルド/メタリカ",
+      "text": "スーパー・S・トリガー スーパー・S・トリガー（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。その時自分のシールドが１つもなければ、このクリーチャーにxB能力を与える）\nこのクリーチャーがバトルゾーンに出た時、コスト３以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。xBこのクリーチャーがバトルゾーンに出た時、そのターン、自分のクリーチャーはバトルゾーンを離れず、次の自分のターンのはじめまで「ブロッカー」を得る。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-014",
+      "limit": 4,
+      "superTrigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "spellOnly": true,
+          "max": 3,
+          "optional": true
+        }
+      ],
+      "g493SuperEntry": [
+        {
+          "op": "GroupStay627",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "g2211UntilEnd": true
+        },
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "g521UntilStart": true,
+          "g1058FollowUnit": true,
+          "grant": {
+            "blocker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2317",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2316,
-    "checkedAt": "2026-12-01T14:43:25.216Z",
-    "baseCount": 11095,
-    "newEffectCards": 2,
+    "phase": 2317,
+    "checkedAt": "2026-12-01T14:51:57.824Z",
+    "baseCount": 11097,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11097,
+    "totalCount": 11101,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36449/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37802/",
+      "https://dm.takaratomy.co.jp/rule/qa/41117/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -405475,6 +405681,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2316,
+        "checkedAt": "2026-12-01T14:43:25.216Z",
+        "baseCount": 11095,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11097,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36449/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

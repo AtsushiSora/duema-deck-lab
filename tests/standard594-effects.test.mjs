@@ -87,9 +87,9 @@ test('last-shield trigger can cast from either grave, including the card just di
  }
 });
 
-test('checks the grave owner’s movement lock and preserves a borrowed Charger’s own replacement',()=>{
+test('checks Genka grave owner movement lock and preserves a borrowed Charger replacement',()=>{
  const s=field(),charger=place(s,0,'grave',CHARGER);
- place(s,0,'battle',APUL);
+ place(s,0,'battle','dmrp08-014');
  const locked=place(s,1,'grave',DRAW);
  trigger(s);
  pick(s,s.players[1].hand[0].uid);
@@ -110,3 +110,5 @@ test('both grave zones locked leaves the base draw and discard intact',()=>{
  assert.equal(s.players[1].hand.length,2);
  assert.ok(s.players.every(p=>p.grave.some(x=>x.cardId===DRAW)));
 });
+
+test('QA44363 opposing Apul prevents casting even from Apul controllers grave',()=>{const s=field(),charger=place(s,0,'grave',CHARGER);place(s,0,'battle',APUL);trigger(s);pick(s,s.players[1].hand[0].uid);assert.equal(s.decision,null);assert.ok(s.players[0].grave.some(x=>x.uid===charger.uid));});
