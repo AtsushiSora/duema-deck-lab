@@ -138632,5 +138632,271 @@
         }
       ]
     }
+  },
+  "dmx05-001": {
+    "phase": 2337,
+    "faces": [
+      {
+        "name": "ホワイト・TENMTH・カイザー",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーが攻撃する時、呪文を１枚、自分の墓地から手札に戻してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+        "race": "ホワイト・コマンド・ドラゴン/エイリアン",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "シャチホコ・GOLDEN・ドラゴン",
+        "typeText": "サイキック・スーパー・クリーチャー",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 39,
+        "costText": "39",
+        "abilityText": "バトルゾーンにある自分のクリーチャーを相手が選ぶ時、このクリーチャーを選ぶことはできない。(ただし、このクリーチャーを攻撃またはブロックしてもよい)\nこのクリーチャーが攻撃する時、呪文を３枚まで、自分の墓地から手札に戻してもよい。その後、そのターン、バトルゾーンにある他のクリーチャーすべてのパワーは-9000される。(パワー０以下のクリーチャーは破壊される)\nワールド・ブレイカー(このクリーチャーは相手のシールドをすべてブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(レッド・ABYTHEN・カイザー/ホワイト・TENMTH・カイザー/ブラック・WILLOW・カイザー)",
+        "race": "キング・コマンド・ドラゴン/エイリアン",
+        "powerText": "39000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "breaker": 2,
+      "g1355LinkedFace": {
+        "name": "シャチホコ・GOLDEN・ドラゴン",
+        "type": "creature",
+        "civ": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 39,
+        "power": 39000,
+        "race": "キング・コマンド・ドラゴン/エイリアン",
+        "untargetable": true,
+        "breaker": "∞",
+        "worldBreaker": true,
+        "g1355Unlink": true,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 3,
+            "optional": true,
+            "filter": {
+              "spell": true
+            }
+          },
+          {
+            "op": "GroupPower",
+            "owner": "both",
+            "other": true,
+            "power": -9000
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx05-001b.jpg"
+      },
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "spell": true
+          }
+        }
+      ]
+    }
+  },
+  "dmx05-002": {
+    "phase": 2337,
+    "faces": [
+      {
+        "name": "ブラック・WILLOW・カイザー",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーが攻撃する時、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-3000される。(パワー０以下のクリーチャーは破壊される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\n覚醒(サイキック)リンク - 自分のターンのはじめに、バトルゾーンに自分の《レッド・ABYTHEN・カイザー》と《ホワイト・TENMTH・カイザー》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+        "race": "ブラック・コマンド・ドラゴン/エイリアン",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "シャチホコ・GOLDEN・ドラゴン",
+        "typeText": "サイキック・スーパー・クリーチャー",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 39,
+        "costText": "39",
+        "abilityText": "バトルゾーンにある自分のクリーチャーを相手が選ぶ時、このクリーチャーを選ぶことはできない。(ただし、このクリーチャーを攻撃またはブロックしてもよい)\nこのクリーチャーが攻撃する時、呪文を３枚まで、自分の墓地から手札に戻してもよい。その後、そのターン、バトルゾーンにある他のクリーチャーすべてのパワーは-9000される。(パワー０以下のクリーチャーは破壊される)\nワールド・ブレイカー(このクリーチャーは相手のシールドをすべてブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(レッド・ABYTHEN・カイザー/ホワイト・TENMTH・カイザー/ブラック・WILLOW・カイザー)",
+        "race": "キング・コマンド・ドラゴン/エイリアン",
+        "powerText": "39000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "breaker": 2,
+      "g1355LinkedFace": {
+        "name": "シャチホコ・GOLDEN・ドラゴン",
+        "type": "creature",
+        "civ": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 39,
+        "power": 39000,
+        "race": "キング・コマンド・ドラゴン/エイリアン",
+        "untargetable": true,
+        "breaker": "∞",
+        "worldBreaker": true,
+        "g1355Unlink": true,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 3,
+            "optional": true,
+            "filter": {
+              "spell": true
+            }
+          },
+          {
+            "op": "GroupPower",
+            "owner": "both",
+            "other": true,
+            "power": -9000
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx05-002b.jpg"
+      },
+      "g34Attack": [
+        {
+          "op": "Target",
+          "power": -3000,
+          "g242PowerMinus": true
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partners": [
+            "dmx05-v01",
+            "dmx05-001"
+          ]
+        }
+      ]
+    }
+  },
+  "dmx05-v01": {
+    "phase": 2337,
+    "faces": [
+      {
+        "name": "レッド・ABYTHEN・カイザー",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "相手がこのクリーチャーを選ぶ時、相手のマナゾーンにあるカードをすべて持ち主の墓地に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする) (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+        "race": "レッド・コマンド・ドラゴン/エイリアン",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "シャチホコ・GOLDEN・ドラゴン",
+        "typeText": "サイキック・スーパー・クリーチャー",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 39,
+        "costText": "39",
+        "abilityText": "バトルゾーンにある自分のクリーチャーを相手が選ぶ時、このクリーチャーを選ぶことはできない。(ただし、このクリーチャーを攻撃またはブロックしてもよい)\nこのクリーチャーが攻撃する時、呪文を３枚まで、自分の墓地から手札に戻してもよい。その後、そのターン、バトルゾーンにある他のクリーチャーすべてのパワーは-9000される。(パワー０以下のクリーチャーは破壊される)\nワールド・ブレイカー(このクリーチャーは相手のシールドをすべてブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(レッド・ABYTHEN・カイザー/ホワイト・TENMTH・カイザー/ブラック・WILLOW・カイザー)",
+        "race": "キング・コマンド・ドラゴン/エイリアン",
+        "powerText": "39000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "breaker": 2,
+      "g1355LinkedFace": {
+        "name": "シャチホコ・GOLDEN・ドラゴン",
+        "type": "creature",
+        "civ": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 39,
+        "power": 39000,
+        "race": "キング・コマンド・ドラゴン/エイリアン",
+        "untargetable": true,
+        "breaker": "∞",
+        "worldBreaker": true,
+        "g1355Unlink": true,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "hand",
+            "n": 3,
+            "optional": true,
+            "filter": {
+              "spell": true
+            }
+          },
+          {
+            "op": "GroupPower",
+            "owner": "both",
+            "other": true,
+            "power": -9000
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx05-v01b.jpg"
+      },
+      "g447Selected": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "mana",
+          "to": "grave",
+          "g1009SelectAll": true,
+          "g583Group": true
+        }
+      ]
+    }
   }
 }

@@ -7495,7 +7495,7 @@ export function createSixPhotoRules(api){
   }
   if(t.g1009SelectAll){
    const rows=list(s,t).map(({x,p})=>({uid:x.uid,p}));
-   if(rows.length)moveZoneSelection583(s,t,rows);
+   for(const owner of new Set(rows.map(r=>r.p)))moveZoneSelection583(s,t,rows.filter(r=>r.p===owner),owner);
    break;
   }
   const limit=t.g746OwnManaCost?{filter:{...t.filter,max:own.mana.length}}:{};
