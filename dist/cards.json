@@ -374777,21 +374777,303 @@
       },
       "supportBatch": "phase-2372",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm37-s01",
+      "name": "時空の精圧ドラヴィタ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 5500,
+      "race": "エンジェル・コマンド",
+      "text": "相手が呪文を唱えた時、バトルゾーンにある相手のクリーチャーを１体選び、タップしてもよい。\nこのクリーチャーがバトルに勝った時、このクリーチャーをアンタップしてもよい。\n覚醒-自分のターンのはじめに、バトルゾーンに自分の、フレイム・コマンドまたは名前に《NEX》とあるクリーチャーが合わせて２体以上あれば、このクリーチャーをコストの大きいほうに裏返す。\n【呪文面】\n相手は呪文を唱えることができない。\nこのクリーチャーは、タップされていないクリーチャーを攻撃できる。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n解除(このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、コストの小さいほうに裏返す)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm37-s01",
+      "limit": 4,
+      "psychic": true,
+      "g204SpellWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "Target",
+            "filter": {
+              "creature": true
+            },
+            "tap": true,
+            "optional": true
+          }
+        ]
+      },
+      "g189BattleWin": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 2,
+              "filter": {
+                "creature": true,
+                "any": [
+                  {
+                    "race": "フレイム・コマンド"
+                  },
+                  {
+                    "g819CreatureNameIncludes": "NEX"
+                  }
+                ]
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Awaken1095",
+              "g1102DirectAwaken": true
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "龍圧の覚醒者ヴァーミリオン・ドラヴィタ",
+        "type": "creature",
+        "cost": 14,
+        "power": 12000,
+        "race": "エンジェル・コマンド/アーマード・ドラゴン",
+        "civ": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm37-s01b.jpg",
+        "breaker": 3,
+        "g204SpellWatch": null,
+        "g189BattleWin": [],
+        "g174Start": [],
+        "g473OpponentSpellLock": true,
+        "attackUntapped": true,
+        "g1085Release": true
+      },
+      "supportBatch": "phase-2373",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm36-s03",
+      "name": "時空の尖塔ルナ・アレグル",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 5000,
+      "race": "サイバー・ムーン",
+      "text": "自分がカードを引いた時、自分の山札の上から１枚目を見てもよい。\n覚醒-自分のターンのはじめに、バトルゾーンに自分のコスト２、コスト３、コスト４のクリーチャーがそれぞれあれば、このクリーチャーをコストの大きいほうに裏返す。\n【呪文面】\nどちらかのプレイヤーがクリーチャーを召喚した時または呪文を唱えた時、カードを１枚引いてもよい。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n解除(このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、コストの小さいほうに裏返す)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-s03",
+      "limit": 4,
+      "psychic": true,
+      "g558Souls": [
+        "M"
+      ],
+      "g1528OwnDraw": [
+        {
+          "op": "LunaPeek2373"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "all": [
+              {
+                "g370BattleCount": {
+                  "min": 1,
+                  "filter": {
+                    "creature": true,
+                    "exactCost": 2
+                  }
+                }
+              },
+              {
+                "g370BattleCount": {
+                  "min": 1,
+                  "filter": {
+                    "creature": true,
+                    "exactCost": 3
+                  }
+                }
+              },
+              {
+                "g370BattleCount": {
+                  "min": 1,
+                  "filter": {
+                    "creature": true,
+                    "exactCost": 4
+                  }
+                }
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "Awaken1095",
+              "g1102DirectAwaken": true
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "要塞の覚醒者ルナ・アレグリア",
+        "type": "creature",
+        "cost": 14,
+        "power": 13000,
+        "race": "",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm36-s03b.jpg",
+        "breaker": 3,
+        "g558Souls": [
+          "M"
+        ],
+        "g1528OwnDraw": [],
+        "g174Start": [],
+        "g2373SummonDraw": true,
+        "g204SpellWatch": {
+          "who": "both",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        },
+        "g1085Release": true
+      },
+      "supportBatch": "phase-2373",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm38-s02",
+      "name": "時空の邪眼ロマノフZ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 10,
+      "power": 7000,
+      "race": "デーモン・コマンド/ドラゴン・ゾンビ/ナイト",
+      "text": "自分のターンのはじめに、自分の山札の上から１枚目を墓地に置く。\n覚醒 - 自分のターンのはじめに、自分の墓地に呪文が10枚以上あれば、墓地のカードをすべて山札に加えてシャッフルする。その後、このクリーチャーをコストの大きいほうに裏返す。\nW・ブレイカー(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【呪文面】\nこのクリーチャーが攻撃する時、自分の山札の上から２枚を墓地に置く。その後、自分の墓地にある闇の呪文を１枚、コストを支払わずに唱えてもよい。そうした場合、その呪文を山札の一番下に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm38-s02",
+      "limit": 4,
+      "psychic": true,
+      "breaker": 2,
+      "g1730OwnStartAbilities": [
+        {
+          "label": "山札の上1枚を墓地に置く",
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "label": "墓地の呪文10枚以上で全墓地を山札に戻して覚醒",
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g273Grave": {
+                  "n": 10,
+                  "filter": {
+                    "spell": true
+                  }
+                }
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "to": "deck",
+                  "n": "all",
+                  "after": [
+                    {
+                      "op": "Shuffle405"
+                    },
+                    {
+                      "op": "Awaken1095",
+                      "g1102DirectAwaken": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "邪神の覚醒者ロマノフ・Ｚ・ウィザード",
+        "type": "creature",
+        "cost": 20,
+        "power": 14000,
+        "race": "デーモン・コマンド/ドラゴン・ゾンビ/ナイト",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm38-s02b.jpg",
+        "breaker": 3,
+        "g1730OwnStartAbilities": [],
+        "g34Attack": [
+          {
+            "op": "Mill",
+            "n": 2
+          },
+          {
+            "op": "Execute",
+            "zones": [
+              "grave"
+            ],
+            "spellOnly": true,
+            "g556SpellColor": "闇",
+            "g2325SpellBottom": true,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2373",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2372,
-    "checkedAt": "2026-12-01T23:37:36.662Z",
-    "baseCount": 11238,
+    "phase": 2373,
+    "checkedAt": "2026-12-01T23:47:01.535Z",
+    "baseCount": 11241,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11241,
+    "totalCount": 11244,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48132/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -413240,6 +413522,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2372,
+        "checkedAt": "2026-12-01T23:37:36.662Z",
+        "baseCount": 11238,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11241,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48132/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

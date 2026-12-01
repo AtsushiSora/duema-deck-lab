@@ -26,5 +26,31 @@
       "observed": "true !== false",
       "status": "pre-existing, unresolved; excluded only from scoped related pass"
     }
-  ]
+  ],
+  "resolution": {
+    "phase": 2373,
+    "status": "resolved-outdated-test-expectation",
+    "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-005",
+    "reason": "Official text explicitly ignores abilities prohibiting Mado or Dolsuzaku spells. Existing product early permission is correct; standard277 expected false incorrectly.",
+    "test": "New World explicitly ignores Niji casting prohibition for a real magic spell",
+    "run": {
+      "name": "related-2373",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=CPU|forty|game|match|random|worker|No.?22|compiler|No.?27|AI|no additional name|strict|recognition|initiatives",
+        "tests/standard277-effects.test.mjs",
+        "tests/standard1730-effects.test.mjs",
+        "tests/standard2372-effects.test.mjs",
+        "tests/standard1528-effects.test.mjs",
+        "tests/standard1670-effects.test.mjs",
+        "tests/standard204-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 10.619,
+      "log": "tmp/duema-target-10000/related-2373.log"
+    },
+    "logSha256": "acaa7037c6674ba137bdf8273f3915c88b6366faaa371f93420df5f74a0b5832"
+  }
 }
