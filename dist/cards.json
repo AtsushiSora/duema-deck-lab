@@ -364164,17 +364164,92 @@
       },
       "supportBatch": "phase-2283",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr09-101",
+      "name": "無法秘伝 悪・即・斬",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "アタック・チャンス-アウトレイジ（自分のアウトレイジが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nバトルゾーンにある自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーがゴッド相手のバトルに勝った時、そのクリーチャーをアンタップする。そのクリーチャーがゴッド以外のクリーチャー相手のバトルにこのターンはじめて勝った時、そのクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-101",
+      "limit": 4,
+      "g417Chance": {
+        "race": "アウトレイジ"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g946BattleWinUntap": true,
+          "g962EveryWin": true,
+          "g2284GodWins": true,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2284",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmc55-002",
+      "name": "暗黒導師ブラック・ルシファー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "デーモン・コマンド",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から５枚を自分の墓地に置く。\nこのクリーチャーのパワーは、自分の墓地にあるデーモン・コマンド１体につき+1000される。\nW・ブレイカー\nこのクリーチャーが破壊される時、このクリーチャーを墓地におくかわりに、進化デーモン・コマンドを１体、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc55-002",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 5
+        }
+      ],
+      "g207CountPower": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "race": "デーモン・コマンド"
+        },
+        "amount": 1000
+      },
+      "g1202GraveBottomStay": 1,
+      "g1223DestroyOnlyStay": true,
+      "g2011GraveStayFilter": {
+        "creature": true,
+        "evolution": true,
+        "race": "デーモン・コマンド"
+      },
+      "g2284GraveHandStay": true,
+      "supportBatch": "phase-2284",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2283,
-    "checkedAt": "2026-12-01T07:48:12.171Z",
-    "baseCount": 11004,
+    "phase": 2284,
+    "checkedAt": "2026-12-01T07:55:38.115Z",
+    "baseCount": 11006,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11006,
+    "totalCount": 11008,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36857/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -401210,6 +401285,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/40369/",
           "https://dm.takaratomy.co.jp/rule/qa/33077/",
           "https://dm.takaratomy.co.jp/rule/qa/39782/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2283,
+        "checkedAt": "2026-12-01T07:48:12.171Z",
+        "baseCount": 11004,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11006,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

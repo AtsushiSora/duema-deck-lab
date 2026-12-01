@@ -125582,5 +125582,120 @@
         ]
       }
     }
+  },
+  "dmr09-101": {
+    "phase": 2284,
+    "faces": [
+      {
+        "name": "無法秘伝 悪・即・斬",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "アタック・チャンス-アウトレイジ（自分のアウトレイジが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nバトルゾーンにある自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーがゴッド相手のバトルに勝った時、そのクリーチャーをアンタップする。そのクリーチャーがゴッド以外のクリーチャー相手のバトルにこのターンはじめて勝った時、そのクリーチャーをアンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g417Chance": {
+        "race": "アウトレイジ"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g946BattleWinUntap": true,
+          "g962EveryWin": true,
+          "g2284GodWins": true,
+          "spell": true
+        }
+      ]
+    }
+  },
+  "dmr09-101M": {
+    "phase": 2284,
+    "faces": [
+      {
+        "name": "無法秘伝 悪・即・斬",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "アタック・チャンス-アウトレイジ（自分のアウトレイジが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nバトルゾーンにある自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーがゴッド相手のバトルに勝った時、そのクリーチャーをアンタップする。そのクリーチャーがゴッド以外のクリーチャー相手のバトルにこのターンはじめて勝った時、そのクリーチャーをアンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g417Chance": {
+        "race": "アウトレイジ"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g946BattleWinUntap": true,
+          "g962EveryWin": true,
+          "g2284GodWins": true,
+          "spell": true
+        }
+      ]
+    }
+  },
+  "dmc55-002": {
+    "phase": 2284,
+    "faces": [
+      {
+        "name": "暗黒導師ブラック・ルシファー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から５枚を自分の墓地に置く。\nこのクリーチャーのパワーは、自分の墓地にあるデーモン・コマンド１体につき+1000される。\nW・ブレイカー\nこのクリーチャーが破壊される時、このクリーチャーを墓地におくかわりに、進化デーモン・コマンドを１体、自分の墓地から手札に戻してもよい。",
+        "race": "デーモン・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 5
+        }
+      ],
+      "g207CountPower": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "race": "デーモン・コマンド"
+        },
+        "amount": 1000
+      },
+      "g1202GraveBottomStay": 1,
+      "g1223DestroyOnlyStay": true,
+      "g2011GraveStayFilter": {
+        "creature": true,
+        "evolution": true,
+        "race": "デーモン・コマンド"
+      },
+      "g2284GraveHandStay": true
+    }
   }
 }

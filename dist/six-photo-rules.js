@@ -1118,7 +1118,7 @@ export function createSixPhotoRules(api){
  function rondoWins946(s,winner,result){
   if(!winner)return [];
   return (s.extLimits||[]).flatMap(rule=>{
-   if(rule.kind!=='g946BattleWinUntap'||rule.turn!==s.turn||!rule.g962EveryWin&&!result.g588FirstForUnit||
+   if(rule.kind!=='g946BattleWinUntap'||rule.turn!==s.turn||!rule.g962EveryWin&&!result.g588FirstForUnit||rule.g2284GodWins&&!result.g2284LoserGod&&!result.g2284FirstNonGod||
     !api.allLayers(winner).some(layer=>key(layer)===key(rule.ref)))return [];
    const {source,controller,ref}=rule,spellCost=cost(faces(card(source)).find(c=>c.type==='spell')??card(source));
    if(api.spellIgnored(s,{type:'spell',cost:spellCost,spellSource:source}))return [];
@@ -12599,7 +12599,7 @@ export function createSixPhotoRules(api){
    const target=own.battle.find(y=>y.uid===v.uid);
    if(target)(s.extLimits??=[]).push({kind:'g946BattleWinUntap',source:t.source,controller:t.p,
     ref:{uid:target.uid,incarnation:target.incarnation||0},turn:s.turn,expires:'end',who:s.active,
-    ...(t.g962EveryWin?{g962EveryWin:true}:{})});
+    ...(t.g962EveryWin?{g962EveryWin:true}:{}),...(t.g2284GodWins?{g2284GodWins:true}:{})});
   }
   if(t.g940Reload){
    const y=v&&own.battle.find(y=>y.uid===v.uid);

@@ -1,0 +1,369 @@
+{
+  "phase": 2284,
+  "baseline": "9e89fc62409824ddb3f98215ba531ce0c099f846",
+  "checkedAt": "2026-12-01T07:55:38.115Z",
+  "baseCount": 11006,
+  "target": 11355,
+  "description": "Aokusokuzan God/nonGod win untap and Black Lucifer evolution Demon hand-return destruction replacement",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36857/"
+  ],
+  "cards": [
+    {
+      "id": "dmr09-101",
+      "name": "無法秘伝 悪・即・斬",
+      "canonicalId": "dmr09-101",
+      "printId": "dmr09-101",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-101",
+      "faces": [
+        {
+          "name": "無法秘伝 悪・即・斬",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "アタック・チャンス-アウトレイジ（自分のアウトレイジが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nバトルゾーンにある自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーがゴッド相手のバトルに勝った時、そのクリーチャーをアンタップする。そのクリーチャーがゴッド以外のクリーチャー相手のバトルにこのターンはじめて勝った時、そのクリーチャーをアンタップする。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g417Chance": {
+          "race": "アウトレイジ"
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g946BattleWinUntap": true,
+            "g962EveryWin": true,
+            "g2284GodWins": true,
+            "spell": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr09-101.jpg",
+      "imageSha256": "9c3375ba76999a1df8d00c3bbe2736e11f380b9cb68a09340e200c664c998325",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr09-101-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a555faa9497445b10c5f94a5277551741b4724d288e54aba4460dc7d020011c5",
+        "allSearchIds": [
+          "dmr09-101",
+          "dmr09-101M"
+        ],
+        "allExactPrints": [
+          "dmr09-101",
+          "dmr09-101M"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T07:55:38.115Z",
+        "sha256": "03b7a65e046588ef81dfac2d7a1b691f98637a51152fa1ea239a4ca4f045ab29",
+        "facesMatched": true,
+        "imageSha256": "9c3375ba76999a1df8d00c3bbe2736e11f380b9cb68a09340e200c664c998325"
+      }
+    },
+    {
+      "id": "dmc55-002",
+      "name": "暗黒導師ブラック・ルシファー",
+      "canonicalId": "dmc55-002",
+      "printId": "dmc55-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc55-002",
+      "faces": [
+        {
+          "name": "暗黒導師ブラック・ルシファー",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から５枚を自分の墓地に置く。\nこのクリーチャーのパワーは、自分の墓地にあるデーモン・コマンド１体につき+1000される。\nW・ブレイカー\nこのクリーチャーが破壊される時、このクリーチャーを墓地におくかわりに、進化デーモン・コマンドを１体、自分の墓地から手札に戻してもよい。",
+          "race": "デーモン・コマンド",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Mill",
+            "n": 5
+          }
+        ],
+        "g207CountPower": {
+          "zone": "grave",
+          "filter": {
+            "creature": true,
+            "race": "デーモン・コマンド"
+          },
+          "amount": 1000
+        },
+        "g1202GraveBottomStay": 1,
+        "g1223DestroyOnlyStay": true,
+        "g2011GraveStayFilter": {
+          "creature": true,
+          "evolution": true,
+          "race": "デーモン・コマンド"
+        },
+        "g2284GraveHandStay": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc55-002.jpg",
+      "imageSha256": "6df6740a7075d4786a1beb30bcf267a1a8ef879256de8208ef4218c42bbbc547",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc55-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "498206b7e4f763f9b165e8bbcec77d72b589e1a1758bbc65acee465018c0daf8",
+        "allSearchIds": [
+          "dmc55-002"
+        ],
+        "allExactPrints": [
+          "dmc55-002"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T07:55:38.115Z",
+        "sha256": "f25af57365159c0eed7be686685ebe5e782d00b9f8d2b251c565242d24a48923",
+        "facesMatched": true,
+        "imageSha256": "6df6740a7075d4786a1beb30bcf267a1a8ef879256de8208ef4218c42bbbc547"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmr09-101M",
+      "name": "無法秘伝 悪・即・斬",
+      "canonicalId": "dmr09-101",
+      "printId": "dmr09-101M",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-101M",
+      "faces": [
+        {
+          "name": "無法秘伝 悪・即・斬",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "アタック・チャンス-アウトレイジ（自分のアウトレイジが攻撃する時、この呪文をコストを支払わずに唱えてもよい）\nバトルゾーンにある自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーがゴッド相手のバトルに勝った時、そのクリーチャーをアンタップする。そのクリーチャーがゴッド以外のクリーチャー相手のバトルにこのターンはじめて勝った時、そのクリーチャーをアンタップする。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g417Chance": {
+          "race": "アウトレイジ"
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g946BattleWinUntap": true,
+            "g962EveryWin": true,
+            "g2284GodWins": true,
+            "spell": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr09-101M.jpg",
+      "imageSha256": "a05acf94b2ae656f0b534a21bfd0b3205b1ea455ff325abe02e73d3456bf475a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr09-101M-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a555faa9497445b10c5f94a5277551741b4724d288e54aba4460dc7d020011c5",
+        "allSearchIds": [
+          "dmr09-101",
+          "dmr09-101M"
+        ],
+        "allExactPrints": [
+          "dmr09-101",
+          "dmr09-101M"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T07:55:38.115Z",
+        "sha256": "3f00a296eed881d6ff0ddff26bab8a487542dbde3eb40f7cfe303128051626d8",
+        "facesMatched": true,
+        "imageSha256": "a05acf94b2ae656f0b534a21bfd0b3205b1ea455ff325abe02e73d3456bf475a"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36857/",
+      "sha256": "dcb5abe6bb2bf5a53335b55ce1212163ed3fdb744dd641b38922e4f64ac96450",
+      "checkedAt": "2026-12-01T07:55:38.115Z",
+      "reproduced": true,
+      "tests": "tests/standard2284-effects.test.mjs literal QA36857 real Riki/Gou linked God both seats",
+      "ruling": "よくある質問 Q《無法秘伝 悪・即・斬》の効果で選んだクリーチャーがリンクしているゴッド相手のバトルに勝ち、アンタップされました。その後すぐ同じゴッドを攻撃することはできますか？ Aはい。リンクしているゴッドは、バトルに負けるたびにリンクしているクリーチャーのうち１体が墓地に置かれますが、残りはタップしているままなので、攻撃の対象にすることができます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm25rp1-001",
+      "name": "回転の精霊ナイッショエル",
+      "reason": "QA46506 requires separate shields for every evolution layer and controller-selected insertion positions/order. Implement shield placement choice alongside full NEO summon reduction and own evolution destruction replacement before registering; no partial entry."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Naisshoel separate shield-group placement QA46506 and NEO payment reduction",
+      "Silver Glory G-castle exact physical shield attachment",
+      "Monji ruby-aware name index"
+    ],
+    "rulingScope": "Two full cards all3 original/reprint images reviewed. Outrage attack chance, paid4 and selected own creature mandatory untap every God battle win vs only first nonGod win of turn, including wins earlier than spell resolution; linked God literal QA36857. Black Lucifer paid6 mills5, dynamic own grave Demon count+1000 W2, optional destruction-only replacement returns one current grave evolution Demon to hand and creature stays, alternative payments reserved over simultaneous destruction. Native existing grave restrictions, once markers, AES/service both seats; no storage format or ID changes.",
+    "extraRegression": {
+      "name": "related-2284-graveHand",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-skip-pattern=CPU|forty|game|match",
+        "tests/standard1967-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 134.77,
+      "log": "tmp/duema-target-10000/related-2284-graveHand.log",
+      "passed": 89,
+      "logSha256": "ec02c20a435e2e2cde0e062ad0b229ec86a4e05da872824b5b2b36481411e728"
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T07:55:38.115Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr09-101": 4,
+      "dmc55-002": 4,
+      "dmr09-101M": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "incompleteVerification": []
+}
