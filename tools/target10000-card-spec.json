@@ -123436,5 +123436,126 @@
         }
       ]
     }
+  },
+  "dm25ex2-013": {
+    "phase": 2266,
+    "faces": [
+      {
+        "name": "神化混成 ボルナティックス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nスピードアタッカー\nW・ブレイカー\n他のクリーチャーが離れた時、このクリーチャーをアンタップする。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選び、持ち主の手札に戻してもよい。",
+        "race": "ディスペクター/アーマード・ドラゴン/ゴッド",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g1139OtherCreatureLeaves": [
+        {
+          "op": "Untap",
+          "g191First": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dm23bd1-005": {
+    "phase": 2266,
+    "faces": [
+      {
+        "name": "頂竜連結 バジュエン・ザ・ローラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "EXライフ\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手のパワー3000以下のクリーチャーをすべて破壊する。\n相手のターン中、このクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時、相手のマナゾーンのカードをすべてタップする。次の相手のターンのはじめに、それらのカードはアンタップしない。",
+        "race": "ディスペクター/アーマード・ドラゴン/デーモン・コマンド",
+        "powerText": "12500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "filter": {
+            "creature": true,
+            "maxPower": 3000
+          }
+        }
+      ],
+      "g1133ExLifeLeft": [
+        {
+          "op": "BajuenMana2266"
+        }
+      ]
+    }
+  },
+  "dm23bd1-BE003": {
+    "phase": 2266,
+    "faces": [
+      {
+        "name": "頂竜連結 バジュエン・ザ・ローラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "EXライフ\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手のパワー3000以下のクリーチャーをすべて破壊する。\n相手のターン中、このクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時、相手のマナゾーンのカードをすべてタップする。次の相手のターンのはじめに、それらのカードはアンタップしない。",
+        "race": "ディスペクター/アーマード・ドラゴン/デーモン・コマンド",
+        "powerText": "12500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "filter": {
+            "creature": true,
+            "maxPower": 3000
+          }
+        }
+      ],
+      "g1133ExLifeLeft": [
+        {
+          "op": "BajuenMana2266"
+        }
+      ]
+    }
   }
 }

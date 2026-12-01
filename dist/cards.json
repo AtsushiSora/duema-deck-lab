@@ -362876,19 +362876,91 @@
       ],
       "supportBatch": "phase-2265",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-013",
+      "name": "神化混成 ボルナティックス",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "ディスペクター/アーマード・ドラゴン/ゴッド",
+      "text": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nスピードアタッカー\nW・ブレイカー\n他のクリーチャーが離れた時、このクリーチャーをアンタップする。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選び、持ち主の手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-013",
+      "limit": 4,
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g1139OtherCreatureLeaves": [
+        {
+          "op": "Untap",
+          "g191First": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2266",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23bd1-005",
+      "name": "頂竜連結 バジュエン・ザ・ローラ",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 12500,
+      "race": "ディスペクター/アーマード・ドラゴン/デーモン・コマンド",
+      "text": "EXライフ\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手のパワー3000以下のクリーチャーをすべて破壊する。\n相手のターン中、このクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時、相手のマナゾーンのカードをすべてタップする。次の相手のターンのはじめに、それらのカードはアンタップしない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd1-005",
+      "limit": 4,
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "filter": {
+            "creature": true,
+            "maxPower": 3000
+          }
+        }
+      ],
+      "g1133ExLifeLeft": [
+        {
+          "op": "BajuenMana2266"
+        }
+      ],
+      "supportBatch": "phase-2266",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2265,
-    "checkedAt": "2026-12-01T04:34:17.731Z",
-    "baseCount": 10967,
-    "newEffectCards": 3,
+    "phase": 2266,
+    "checkedAt": "2026-12-01T04:44:54.535Z",
+    "baseCount": 10970,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 10970,
+    "totalCount": 10972,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36300/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35758/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -399645,6 +399717,22 @@
         ],
         "next": [
           "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2265,
+        "checkedAt": "2026-12-01T04:34:17.731Z",
+        "baseCount": 10967,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10970,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36300/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35758/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

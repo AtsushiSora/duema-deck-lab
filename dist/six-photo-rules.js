@@ -7557,6 +7557,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_BajuenMana2266':if(s.active!==t.p){for(const x of opp.mana){x.tapped=true;x.skipUntap=true;}api.log(s,t.p,'tapMana',card(t.source).name+'で相手のマナをすべてタップ（次のターン開始時にアンタップしない）',{cardId:t.source});}break;
  case'g34_NaosOrder2265':{
   const owner=1-t.p,rows=t.refs.flatMap(r=>s.players[owner].shields.flatMap(api.shieldCards).filter(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)),left=rows.filter(x=>!t.ordered.includes(x.uid));
   if(left.length>1)choice(s,t,'確認したシールドを山札の下へ置く順番を選ぶ',left.map((x,i)=>opt(x.faceUp?card(x).name:'裏向きのカード '+(i+1),x.uid,0,x.faceUp?x.cardId:undefined)),owner);
