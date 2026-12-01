@@ -96,6 +96,36 @@ export function createPhoenixRules(api){
    api.canEnter(s,p,c,options)&&bases(s,p,c,options).length>0;
  }
  function run(s,t){if(!t.op.startsWith('g31_'))return false;const own=s.players[t.p],opp=s.players[1-t.p];switch(t.op){
+ case'g31_GodGate2241':{
+  const viewed=api.deckLocked(s,t.p)?[]:policyLook(s,t.p,5,own.deck,api),refs=viewed.map(x=>({uid:x.uid,serial:x.zoneSerial||0}));
+  const options=refs.flatMap(r=>{const x=own.deck.find(x=>x.uid===r.uid),c=x&&api.zoneCard(s,t.p,x,'deck');
+   const projected={...s,players:s.players.map((q,p)=>p===t.p?{...q,deck:q.deck.filter(y=>y.uid!==x.uid)}:q)};
+   return c?.type==='creature'&&String(c.race).includes('ゴッド')&&cost(c)<=9&&api.canEnter(s,t.p,c,{origin:'deck',execution:false})&&(!c.evolution||api.evolutionBases(projected,t.p,c,{execution:false}).length)?[opt(c.name,r,20+cost(c),x.cardId)]:[];
+  });
+  api.log(s,t.p,'look','山札の上から5枚を確認（内容は非公開）',{cardId:t.source});
+  if(viewed.length)choice(s,{...t,refs},'コスト9以下のゴッドを1体出す？',[...options,skip()]);
+  break;
+ }
+ case'g31_GateBottom2241':{
+  const left=t.refs.filter(r=>!t.ordered.includes(r.uid)&&own.deck.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial));
+  if(left.length)choice(s,t,'確認した残りを山札の下に置く順番を選ぶ',left.map(r=>{const x=own.deck.find(x=>x.uid===r.uid);return opt(card(x).name,r.uid,0,x.cardId);}));
+  else{
+   const moved=t.ordered.map(uid=>policyRemove(s,t.p,'deck',uid,api)).filter(Boolean);
+   for(const x of moved)clear(x,'deck');if(moved.length)api.addZone(s,t.p,'deck',...moved);
+   api.deckCheck(s,t.p);
+   if(t.first&&s.winner===null)put(s,{...t,op:'g31_GateHand2241'});
+  }
+  break;
+ }
+ case'g31_GateHand2241':{
+  const root=own.battle.find(x=>!x.sealed&&godParts(x).some(y=>y.uid===t.first.uid&&(y.incarnation||0)===t.first.incarnation));
+  if(!root||!api.isCreature(s,root))break;
+  const options=own.hand.flatMap(x=>{const c=card(x);if(c.type!=='creature'||!c.g31God||!String(c.race).includes('ゴッド')||!api.canCast(s,t.p,c,'hand')||!api.canExecuteUnpaid(s,t.p,c)||!api.canEnter(s,t.p,c,{origin:'hand',execution:true}))return [];
+   return linkOptions(s,t.p,c).filter(o=>(o.value?.roots||[o.value].flat()).includes(root.uid)).map(o=>opt(c.name+'：'+o.label,{uid:x.uid,serial:x.zoneSerial||0,partner:o.value},o.score,c.id));
+  });
+  if(options.length)choice(s,t,'最初に出したゴッドとリンクするゴッドを手札から召喚する？',[...options,skip()]);
+  break;
+ }
  case'g31_Zephis2239':{
   const viewed=api.deckLocked(s,t.p)?[]:policyLook(s,t.p,own.deck.length,own.deck,api);
   const options=viewed.flatMap(x=>{
@@ -302,6 +332,21 @@ export function createPhoenixRules(api){
  case'g31_ApolloShields':put(s,{...t,selected:[...t.selected,v]});break;
  case'g31_Xeno':if(v){const base=live(s,t),x=remove(own.hand,v);if(x&&base){enter(s,t.p,x,base.uid,{origin:'hand',execution:false,g31Force:true});const top=own.battle.find(y=>api.layers(y).some(z=>z.uid===x.uid));if(top)(top.g31EndDeath??=[]).push({turn:s.turn,uid:x.uid,incarnation:x.incarnation||0});}}break;
  case'g31_XenoReturn':if(v){const x=policyRemove(s,t.p,'grave',t.uid,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
+ case'g31_GodGate2241':{
+  const x=v&&t.refs.some(r=>r.uid===v.uid&&r.serial===v.serial)&&own.deck.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
+  const first=x?{uid:x.uid,incarnation:(x.incarnation||0)+1}:null;
+  const follow={...t,op:'g31_GateBottom2241',refs:t.refs.filter(r=>r.uid!==x?.uid),ordered:[],first};
+  if(x)put(s,{...t,op:'g34_Put',origin:'deck',target:x.uid},follow);
+  else put(s,follow);
+  break;
+ }
+ case'g31_GateBottom2241':if(v)put(s,{...t,ordered:[...t.ordered,v]});break;
+ case'g31_GateHand2241':{
+  if(!v)break;const x=own.hand.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),root=own.battle.find(x=>!x.sealed&&godParts(x).some(y=>y.uid===t.first.uid&&(y.incarnation||0)===t.first.incarnation));
+  if(!x||!root||!linkOptions(s,t.p,card(x)).some(o=>JSON.stringify(o.value)===JSON.stringify(v.partner)&&(o.value?.roots||[o.value].flat()).includes(root.uid)))break;
+  cast(s,t.p,x.uid,true,null,0,{g2241Partner:v.partner},'hand',card(t.source).name+'の能力');
+  break;
+ }
  case'g31_Zephis2239':{
   put(s,task('g34_Shuffle405',t.p,t.source));
   const x=v&&own.deck.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);

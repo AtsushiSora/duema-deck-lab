@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 10920,
-  "pendingNames": 929,
-  "phase": 2240,
+  "supportedNames": 10921,
+  "pendingNames": 928,
+  "phase": 2241,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -141,7 +141,7 @@
   "pendingByType": {
     "クリーチャー": 453,
     "デュエルメイト呪文": 8,
-    "呪文": 80,
+    "呪文": 79,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 62,
     "スター進化クリーチャー": 22,
@@ -196,7 +196,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 609,
+    "未対応の能力文": 608,
     "複数面・特殊カードタイプまたは情報不足": 269,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -659932,16 +659932,234 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "df24e84bfb133be37c9893034dd85644a262cba3"
+    },
+    {
+      "phase": 2241,
+      "checkedAt": "2026-12-01T01:12:33.980Z",
+      "baseline": "df24e84bfb133be37c9893034dd85644a262cba3",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10920,
+      "currentNames": 10921,
+      "remainingNames": 434,
+      "added": [
+        {
+          "id": "dmex17-052",
+          "name": "ゴッド・ゲート"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2241,
+        "baseline": "df24e84bfb133be37c9893034dd85644a262cba3",
+        "originalDefinitionsUnchanged": 10920,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10921,
+        "uniqueIds": 10921,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10920,
+        "existingImageReferenceRowsUnchanged": 14350,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2241": {
+          "name": "official-2241",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2241.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.041,
+          "log": "tmp/duema-target-10000/official-2241.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2241-all": {
+          "name": "focused-2241-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2241-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.988,
+          "log": "tmp/duema-target-10000/focused-2241-all.log",
+          "passed": 29,
+          "logSha256": "77ea14246b83d18ac812e0d897b47e51d7bf712927e3028f42c3cd7cbb429b96"
+        },
+        "related-2241": {
+          "name": "related-2241",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern",
+            "^(Zephis|Literal35621|Project God|PROJECT|ProjectGod|PROJECTGOD|Literal43748)",
+            "tests/standard2239-effects.test.mjs",
+            "tests/standard2231-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.116,
+          "log": "tmp/duema-target-10000/related-2241.log",
+          "passed": 22,
+          "logSha256": "e0595c30c9bbc757aa2759c7054dd37fca5bda2658789135821da42cc656a2ce"
+        },
+        "check-2241": {
+          "name": "check-2241",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.819,
+          "log": "tmp/duema-target-10000/check-2241.log",
+          "passed": 0,
+          "logSha256": "020f6880b6e516d3e4db3004c4f7aec837fefc661ddabeb65b428993ca03bafd"
+        },
+        "audit-2241": {
+          "name": "audit-2241",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.561,
+          "log": "tmp/duema-target-10000/audit-2241.log",
+          "passed": 0,
+          "logSha256": "c973ea2136c313167f3cb4df5a0c65665f936b70d13274314d17047f7719159d"
+        },
+        "invariants-2241": {
+          "name": "invariants-2241",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2241"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.349,
+          "log": "tmp/duema-target-10000/invariants-2241.log",
+          "passed": 0,
+          "logSha256": "f464f519ff8fcb34db2349485d37a68477c3269a35b6c986589da835f0ca49d3"
+        }
+      },
+      "totalTestsPassed": 51,
+      "manifest": "tools/support-phase-2241.json",
+      "supported": 10921,
+      "pending": 928,
+      "engineVersion": "0.602.765",
+      "held": [],
+      "nextCandidates": [
+        "緊急プレミアム殿堂 dmex08-169",
+        "Additional complete native families"
+      ],
+      "verificationScope": "Optional cost<=9 God from private top five, normal optional G Link if existing partner, remaining viewed cards bottom in chosen order, then optional actual free summon of one hand God forced to link specifically to the first entered God. Native source incarnation, legal slots, entry replacements, summon counters, trigger waiting and encrypted continuation.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2241-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2241-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.081,
+          "log": "tmp/duema-target-10000/focused-2241-all-previous-1796087403569266000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2241-all.log",
+          "reason": "Initial 19-test run passed 17; Saga fixture had its hand God discarded by the required Saga CIP and its library length was miscounted. Asserted actual no-summon metric and correct 17-card deck. Added Star evolution coverage, which exposed direct enter without base selection; routed first deployment through native g34_Put, then 29 tests passed including Star base, EX-life taking an inspected card, real S-trigger and short library. Corrected the older Zephis fixture label from Tokoshie to Kira entry lock for ID dmrp17-033 and added actual Tokoshie dmrp17-025 replacement coverage. Native God replacement rule 804.1d is recorded; no analogous case is labeled as the literal QA44107."
+        },
+        {
+          "name": "focused-2241-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2241-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.003,
+          "log": "tmp/duema-target-10000/focused-2241-all-previous-1796087466743917000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2241-all.log",
+          "reason": "Initial 19-test run passed 17; Saga fixture had its hand God discarded by the required Saga CIP and its library length was miscounted. Asserted actual no-summon metric and correct 17-card deck. Added Star evolution coverage, which exposed direct enter without base selection; routed first deployment through native g34_Put, then 29 tests passed including Star base, EX-life taking an inspected card, real S-trigger and short library. Corrected the older Zephis fixture label from Tokoshie to Kira entry lock for ID dmrp17-033 and added actual Tokoshie dmrp17-025 replacement coverage. Native God replacement rule 804.1d is recorded; no analogous case is labeled as the literal QA44107."
+        },
+        {
+          "name": "focused-2241-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2241-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.1,
+          "log": "tmp/duema-target-10000/focused-2241-all-previous-1796087499715563000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2241-all.log",
+          "reason": "Initial 19-test run passed 17; Saga fixture had its hand God discarded by the required Saga CIP and its library length was miscounted. Asserted actual no-summon metric and correct 17-card deck. Added Star evolution coverage, which exposed direct enter without base selection; routed first deployment through native g34_Put, then 29 tests passed including Star base, EX-life taking an inspected card, real S-trigger and short library. Corrected the older Zephis fixture label from Tokoshie to Kira entry lock for ID dmrp17-033 and added actual Tokoshie dmrp17-025 replacement coverage. Native God replacement rule 804.1d is recorded; no analogous case is labeled as the literal QA44107."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2240,
-    "nextPhase": 2241,
+    "lastVerifiedPhase": 2241,
+    "nextPhase": 2242,
     "workInProgress": null,
     "nextCandidates": [
-      "ゴッド・ゲート dmex17-052",
-      "緊急プレミアム殿堂 dmex08-169"
+      "緊急プレミアム殿堂 dmex08-169",
+      "Additional complete native families"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -660854,11 +661072,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2240,
-      "baseline": "4ef508f6cf505e25070ddd8531545f7bfe035b61",
-      "supportedNames": 10920,
-      "artifact": "tools/target10000-registration-checkpoint-2240.json",
-      "checkedAt": "2026-12-01T01:03:25.077Z"
+      "phase": 2241,
+      "baseline": "df24e84bfb133be37c9893034dd85644a262cba3",
+      "supportedNames": 10921,
+      "artifact": "tools/target10000-registration-checkpoint-2241.json",
+      "checkedAt": "2026-12-01T01:12:33.980Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -663977,8 +664195,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10920,
-      "remaining": 435,
+      "currentNames": 10921,
+      "remaining": 434,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -663986,13 +664204,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2240,
+      "lastPhase": 2241,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2240.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2241.json",
       "nextCandidates": [
-        "ゴッド・ゲート dmex17-052",
-        "緊急プレミアム殿堂 dmex08-169"
+        "緊急プレミアム殿堂 dmex08-169",
+        "Additional complete native families"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -696377,7 +696595,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2240,
+      "phase": 2241,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -696559,8 +696777,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10920,
-      "remaining": 435,
+      "currentNames": 10921,
+      "remaining": 434,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -696568,13 +696786,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2240,
+      "lastPhase": 2241,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2240.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2241.json",
       "nextCandidates": [
-        "ゴッド・ゲート dmex17-052",
-        "緊急プレミアム殿堂 dmex08-169"
+        "緊急プレミアム殿堂 dmex08-169",
+        "Additional complete native families"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -748450,10 +748668,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2240,
+    "phase": 2241,
     "threshold": 11355,
-    "supportedNames": 10920,
-    "pendingNames": 929,
+    "supportedNames": 10921,
+    "pendingNames": 928,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -748462,7 +748680,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2240.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2241.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
