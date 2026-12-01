@@ -366627,22 +366627,122 @@
       ],
       "supportBatch": "phase-2304",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04s-008",
+      "name": "ニクジール・ブッシャー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ジョーカーズ",
+      "text": "コストを支払うかわりに、クリーチャー１体とシールド１つ、そして手札１枚を自分の山札の一番下に置いて、このクリーチャーを召喚してもよい。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-008",
+      "limit": 4,
+      "breaker": 2,
+      "g2305Bussher": true,
+      "supportBatch": "phase-2305",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex19-s19",
+      "name": "鬼ヶ邪王 ジャオウガ・ゼロ",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "デモニオ",
+      "text": "コストを支払うかわりに、自分の墓地にある闇または火のカードを合計８枚、シャッフルしてから山札の下に置いて、このクリーチャーを召喚してもよい。\n自分のクリーチャーすべてに「スピードアタッカー」を与える。\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から３枚を墓地に置く。その中からデモニオを１体出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-s19",
+      "limit": 4,
+      "breaker": 2,
+      "g2305Jaou": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "JaouMill2305"
+        }
+      ],
+      "supportBatch": "phase-2305",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm03-029",
+      "name": "魔流毒",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 1,
+      "power": 0,
+      "race": "",
+      "text": "S(シールド)・トリガー(このカードをシールドゾーンから手札に加えるとき、コストを支払わずにすぐ使ってよい)\nバトルゾーンにある自分の闇のクリーチャーを１体選び、自分の墓地に置かなければ、この呪文を唱えることはできない。\n自分のマナゾーンからクリーチャーを１体選び、自分の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm03-029",
+      "limit": 4,
+      "trigger": true,
+      "g2305Poison": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "to": "grave",
+          "n": 1,
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          }
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "hand",
+          "n": 1,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2305",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2304,
-    "checkedAt": "2026-12-01T12:29:42.812Z",
-    "baseCount": 11062,
+    "phase": 2305,
+    "checkedAt": "2026-12-01T12:46:38.788Z",
+    "baseCount": 11065,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11065,
+    "totalCount": 11068,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37177/",
-      "https://dm.takaratomy.co.jp/rule/qa/39643/"
+      "https://dm.takaratomy.co.jp/rule/qa/31650/",
+      "https://dm.takaratomy.co.jp/rule/qa/49020/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35039/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35040/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -404011,6 +404111,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/39847/",
           "https://dm.takaratomy.co.jp/rule/qa/39845/",
           "https://dm.takaratomy.co.jp/rule/qa/39846/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2304,
+        "checkedAt": "2026-12-01T12:29:42.812Z",
+        "baseCount": 11062,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11065,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37177/",
+          "https://dm.takaratomy.co.jp/rule/qa/39643/"
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"

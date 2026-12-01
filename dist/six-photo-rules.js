@@ -1,3 +1,4 @@
+import {createZoneAlternativeCosts2305} from './zone-alternative-costs.js';
 import {createGraveShuffleCosts2304} from './grave-shuffle-costs.js';
 import {createJudgeEntryReplacements2301} from './judge-entry-replacements.js';
 import {createManaTapCosts2292} from './mana-tap-costs.js';
@@ -21,6 +22,7 @@ export function createSixPhotoRules(api){
  const manaTap2292=createManaTapCosts2292(api);
  const judgeEntry2301=createJudgeEntryReplacements2301(api);
  const graveShuffle2304=createGraveShuffleCosts2304(api);
+ const zoneCosts2305=createZoneAlternativeCosts2305(api);
  const attackConditionReading481=new WeakSet(),playerStopReading567=new WeakSet();
  const yagyuConditionReading1899=new WeakSet(),battleColorReading1905=new WeakSet();
  const shieldAdds918=new WeakMap(),firstShieldAdds2242=new WeakMap();
@@ -2992,7 +2994,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ function run(s,t){if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
    if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length) )return [];
@@ -3270,6 +3272,7 @@ export function createSixPhotoRules(api){
    choice(s,{...t,target:y.uid,serial:y.zoneSerial||0},'公開した同じコストのクリーチャーを出す？',[opt('出す',true,20,y.cardId),skip()]);
   else for(const uid of ids)release(s,t.p,uid);break;
  }
+ case'g34_JaouMill2305':{const rows=api.mill(s,t.p,3,{together:true})||[];if(s.winner===null){const refs=rows.filter(y=>own.grave.includes(y)).map(y=>({uid:y.uid,serial:y.zoneSerial||0}));if(refs.length)start(s,t,[{op:'Select',origin:'grave',n:1,optional:true,deploy:true,filter:{race:'デモニオ'},g530Ids:refs.map(r=>r.uid)}]);}break;}
  case'g34_MillDeploy2171':{
   const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
   if(s.winner===null&&y&&own.grave.includes(y)&&matches(s,t.p,y,t.filter))start(s,t,[{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
@@ -10338,7 +10341,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_PegasaBorrow2303':{
   const y=creatures(s,t.p).find(y=>!y.sealed&&!y.faceDown&&y.uid===v);if(!y)break;
   const c=api.zoneCard(s,t.p,y,'battle');
@@ -13743,6 +13746,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   });
  },
  allowedCast(s,p,c){
+  if(c.g2305Poison&&!api.spellIgnored(s,c)&&!creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&colors(effective(x,s)).includes('闇')))return false;
   if(c.type==='creature'&&s.attack&&s.active===1-p){const a=s.players[1-p].battle.find(x=>x.uid===s.attack.attacker);if(a&&!a.sealed&&!a.faceDown&&!api.ignored(s,a)&&effective(a,s).g2210SummonLock&&creatureCosts2210(s,1-p).has(cost(c)))return false;}
   if(c.type==='creature'&&race(c,'ゼニス')&&s.players.some(own=>own.battle.some(x=>!x.sealed&&api.isCreature(s,x)&&effective(x,s).g1535ZenithSummonLock)))return false;
   if(c.type==='spell'&&(s.extLimits||[]).some(l=>l.kind==='g1372ExactSpellLock'&&l.player===p&&cost(c)===(l.cost==='∞'?Infinity:l.cost)))return false;
@@ -15693,7 +15697,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return score;
  },
  summonTapDonors1293,projectSummonTap1293,ladyAura2030,
- mainActions(s,p){const own=s.players[p],out=[...graveActions1226(s,p),...manaTap2292.actions(s,p),...api.extra2295.actions(s,p)];
+ mainActions(s,p){const own=s.players[p],out=[...graveActions1226(s,p),...manaTap2292.actions(s,p),...api.extra2295.actions(s,p),...zoneCosts2305.actions(s,p)];
   const giigas=giigaPermits2219(s,p);
   for(const x of giigas.length?own.extra:[])for(const[face,c]of faces(card(x)).entries()){
    const payment={...c,summonOrigin:'extra',executionUid:x.uid};
@@ -15843,6 +15847,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
 for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand')||c.type==='creature'&&!api.canEnter(s,p,c,{origin:'hand',execution:true}))continue;let okay=false;if(r==='sirius')okay=creatures(s,p).filter(y=>angel(effective(y,s))&&!y.tapped&&api.canUntap(y)).length>=5;if(r==='zero')okay=own.hand.filter(y=>y!==x&&colors(card(y)).includes('闇')).length>=3&&creatures(s,p).filter(y=>colors(effective(y,s)).includes('闇')&&api.canLeave(s,p,y)).length>=3;if(r==='reiai')okay=own.battle.filter(y=>api.canLeave(s,p,y)).length>=2&&api.canPay(s,p,{...c,cost:5,civilizations:['光','闇','自然'],fixedPayment:true});if(okay)out.push({kind:'play',alternative:'sixPhoto',uid:x.uid,cardId:x.cardId,role:r,label:c.name+'を代替コストで使う',cost:r==='reiai'?5:0});}return out;},
  alternative(s,p,a){
+  if(a.role==='zoneCost2305'){zoneCosts2305.alternative(s,p,a);return;}
   if(a.role==='extraExecute2295'){api.extra2295.alternative(s,p,a);return;}
   if(a.role==='manaTap2292'){manaTap2292.alternative(s,p,a);return;}
   if(a.role==='giiga2219'){
