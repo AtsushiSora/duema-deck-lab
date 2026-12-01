@@ -367292,26 +367292,136 @@
       },
       "supportBatch": "phase-2310",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm32-030",
+      "name": "火之鳥ペリュトン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "ファイアー・バード",
+      "text": "デッキ進化-自分の山札の上から１枚目を表向きにする。そのカードがクリーチャーであれば、このクリーチャーをその上に重ねつつバトルゾーンに出す。そのカードがクリーチャー以外であれば、このクリーチャーを自分の手札に戻す。\nこのクリーチャーが破壊された時、このクリーチャーの進化元であったカードを１枚、墓地からバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-030",
+      "limit": 4,
+      "g45MDeck": true,
+      "g831SingleDeckEvolution": true,
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "g960FormerBases": true,
+          "title": "墓地から元の進化元を1枚出す？"
+        }
+      ],
+      "supportBatch": "phase-2311",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr21-s07",
+      "name": "秘革の求答士 クエスチョン",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "クリスタル・コマンド・ドラゴン/革命軍/テック団",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ-水または闇のドラゴン（自分の水または闇のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選ぶ。相手はそれを破壊してもよい。相手が破壊しなかったら、相手のクリーチャーをすべて持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr21-s07",
+      "limit": 4,
+      "breaker": 2,
+      "rev": {
+        "race": "ドラゴン",
+        "colors": [
+          "水",
+          "闇"
+        ],
+        "g486Current": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "YabaRap1840",
+          "g2311Question": true,
+          "declineDefs": [
+            {
+              "op": "Sweep",
+              "to": "hand",
+              "toOwnerHand": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2311",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr17-s03",
+      "name": "超奇天烈 ベガスダラー",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "マジック・コマンド/侵略者",
+      "text": "進化-自分の水のクリーチャー１体の上に置く。\n侵略―水のコマンド（自分の水のコマンドが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手は自身の山札の上から１枚目を見せ、その後山札の一番下に置く。そのカードのコストが５以上なら、バトルゾーンにある相手のクリーチャーをすべて手札に戻す。それ以外なら、カードを２枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr17-s03",
+      "limit": 4,
+      "evolution": {
+        "civilization": "水"
+      },
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "categories": [
+          "コマンド"
+        ],
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "VegasDollar2311"
+        }
+      ],
+      "supportBatch": "phase-2311",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2310,
-    "checkedAt": "2026-12-01T13:41:00.206Z",
-    "baseCount": 11079,
+    "phase": 2311,
+    "checkedAt": "2026-12-01T13:52:10.973Z",
+    "baseCount": 11082,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11082,
+    "totalCount": 11085,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46521/",
-      "https://dm.takaratomy.co.jp/rule/qa/43937/",
-      "https://dm.takaratomy.co.jp/rule/qa/43770/",
-      "https://dm.takaratomy.co.jp/rule/qa/43771/",
-      "https://dm.takaratomy.co.jp/rule/qa/43772/",
-      "https://dm.takaratomy.co.jp/rule/qa/43773/"
+      "https://dm.takaratomy.co.jp/rule/qa/39646/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -404777,6 +404887,26 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36633/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2310,
+        "checkedAt": "2026-12-01T13:41:00.206Z",
+        "baseCount": 11079,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11082,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46521/",
+          "https://dm.takaratomy.co.jp/rule/qa/43937/",
+          "https://dm.takaratomy.co.jp/rule/qa/43770/",
+          "https://dm.takaratomy.co.jp/rule/qa/43771/",
+          "https://dm.takaratomy.co.jp/rule/qa/43772/",
+          "https://dm.takaratomy.co.jp/rule/qa/43773/"
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"

@@ -1,0 +1,689 @@
+{
+  "phase": 2311,
+  "baseline": "312baff77332ad13d4b161abfbacb2718c10bb3b",
+  "checkedAt": "2026-12-01T13:52:10.973Z",
+  "baseCount": 11082,
+  "target": 11355,
+  "description": "Peryuton complete deck-evolution former-base revival; Question native opponent optional sacrifice; VegasDollar public enemy-top bottom and cost branch",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/39646/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+    "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
+  ],
+  "cards": [
+    {
+      "id": "dm32-030",
+      "name": "火之鳥ペリュトン",
+      "canonicalId": "dm32-030",
+      "printId": "dm32-030",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-030",
+      "faces": [
+        {
+          "name": "火之鳥ペリュトン",
+          "typeText": "進化クリーチャー(デッキ進化)",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "デッキ進化-自分の山札の上から１枚目を表向きにする。そのカードがクリーチャーであれば、このクリーチャーをその上に重ねつつバトルゾーンに出す。そのカードがクリーチャー以外であれば、このクリーチャーを自分の手札に戻す。\nこのクリーチャーが破壊された時、このクリーチャーの進化元であったカードを１枚、墓地からバトルゾーンに出してもよい。",
+          "race": "ファイアー・バード",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g45MDeck": true,
+        "g831SingleDeckEvolution": true,
+        "g172Death": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "g960FormerBases": true,
+            "title": "墓地から元の進化元を1枚出す？"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm32-030.jpg",
+      "imageSha256": "b0d4ab05a24168b504a3a8290be84e0ac111a61af2f5a91d19be4bfc3f169177",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm32-030-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "175ab51ce5b38280197bd0036274420ca27b382220b9e0e8f91b11fc0616c381",
+        "allSearchIds": [
+          "dmc64-026",
+          "dm32-030"
+        ],
+        "allExactPrints": [
+          "dm32-030",
+          "dmc64-026"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:52:10.973Z",
+        "sha256": "e6956723232efbfae3d1fa7a5aefb2063f43aa48600bd113169f817e6df32f15",
+        "facesMatched": true,
+        "imageSha256": "b0d4ab05a24168b504a3a8290be84e0ac111a61af2f5a91d19be4bfc3f169177"
+      }
+    },
+    {
+      "id": "dmr21-s07",
+      "name": "秘革の求答士 クエスチョン",
+      "canonicalId": "dmr21-s07",
+      "printId": "dmr21-s07",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr21-s07",
+      "faces": [
+        {
+          "name": "秘革の求答士 クエスチョン",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ-水または闇のドラゴン（自分の水または闇のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選ぶ。相手はそれを破壊してもよい。相手が破壊しなかったら、相手のクリーチャーをすべて持ち主の手札に戻す。",
+          "race": "クリスタル・コマンド・ドラゴン/革命軍/テック団",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "rev": {
+          "race": "ドラゴン",
+          "colors": [
+            "水",
+            "闇"
+          ],
+          "g486Current": true
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "YabaRap1840",
+            "g2311Question": true,
+            "declineDefs": [
+              {
+                "op": "Sweep",
+                "to": "hand",
+                "toOwnerHand": true,
+                "filter": {
+                  "creature": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr21-s07.jpg",
+      "imageSha256": "c7f7065294d6be4c027f8593192c7ba39cb8ddd487fef947dab8b1beefbe72ae",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr21-s07-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "31b4aeee2d615a25b636bf1d2509b42071961b2ad4b86e9f1ad682e8cc8adeca",
+        "allSearchIds": [
+          "dmex03-007",
+          "dmex08-210",
+          "dmr21-s07",
+          "dmex08-232"
+        ],
+        "allExactPrints": [
+          "dmr21-s07",
+          "dmex08-232"
+        ],
+        "excluded": [
+          {
+            "id": "dmex03-007",
+            "name": "ナンバークエスチョン"
+          },
+          {
+            "id": "dmex08-210",
+            "name": "ナンバークエスチョン"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:52:10.973Z",
+        "sha256": "b6cbd4e204a9c2cd1a6aa265a860629ca433249a411bae2362e07a4887fcecb3",
+        "facesMatched": true,
+        "imageSha256": "c7f7065294d6be4c027f8593192c7ba39cb8ddd487fef947dab8b1beefbe72ae"
+      }
+    },
+    {
+      "id": "dmr17-s03",
+      "name": "超奇天烈 ベガスダラー",
+      "canonicalId": "dmr17-s03",
+      "printId": "dmr17-s03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr17-s03",
+      "faces": [
+        {
+          "name": "超奇天烈 ベガスダラー",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化-自分の水のクリーチャー１体の上に置く。\n侵略―水のコマンド（自分の水のコマンドが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手は自身の山札の上から１枚目を見せ、その後山札の一番下に置く。そのカードのコストが５以上なら、バトルゾーンにある相手のクリーチャーをすべて手札に戻す。それ以外なら、カードを２枚引く。",
+          "race": "マジック・コマンド/侵略者",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "水"
+        },
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "categories": [
+            "コマンド"
+          ],
+          "origins": [
+            "hand"
+          ]
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "VegasDollar2311"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr17-s03.jpg",
+      "imageSha256": "f84956456592c274568e4a79d4c8202f62c05717b47076c1f22a3c5b9d3d7ef3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr17-s03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "77ee0cf0da282699bf680f0da2067869a465410da13208606e42342300116c8b",
+        "allSearchIds": [
+          "dmr20-s02",
+          "promoy14-014",
+          "dmex12-s06",
+          "dmx20-002",
+          "dmx22b-117",
+          "dmr17-s03",
+          "dmr18-s02",
+          "dmd35-006"
+        ],
+        "allExactPrints": [
+          "dmr17-s03"
+        ],
+        "excluded": [
+          {
+            "id": "dmr20-s02",
+            "name": "超奇天烈 ガチダイオー"
+          },
+          {
+            "id": "promoy14-014",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmex12-s06",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmx20-002",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmx22b-117",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmr18-s02",
+            "name": "超奇天烈 マスターG"
+          },
+          {
+            "id": "dmd35-006",
+            "name": "轟烈X ベガスダラー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:52:10.973Z",
+        "sha256": "afe699832ea192af6eafb2c316e8c01e965abe6e415c8a3f79883161841fd81a",
+        "facesMatched": true,
+        "imageSha256": "f84956456592c274568e4a79d4c8202f62c05717b47076c1f22a3c5b9d3d7ef3"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmc64-026",
+      "name": "火之鳥ペリュトン",
+      "canonicalId": "dm32-030",
+      "printId": "dmc64-026",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc64-026",
+      "faces": [
+        {
+          "name": "火之鳥ペリュトン",
+          "typeText": "進化クリーチャー(デッキ進化)",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "デッキ進化-自分の山札の上から１枚目をすべてのプレイヤーに見せる。そのカードがクリーチャーであれば、このクリーチャーをその上に重ねつつバトルゾーンに出す。そのカードがクリーチャー以外であれば、このクリーチャーを自分の手札に戻す。\nこのクリーチャーが破壊された時、このクリーチャーの下に重ねたカードを１枚、墓地からバトルゾーンに出してもよい。",
+          "race": "ファイアー・バード",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g45MDeck": true,
+        "g831SingleDeckEvolution": true,
+        "g172Death": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "g960FormerBases": true,
+            "title": "墓地から元の進化元を1枚出す？"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc64-026.jpg",
+      "imageSha256": "b4570c6f989e350109a657a54148789fc9a0132d8d5b2ef8bd68eb619a6034a7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc64-026-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "175ab51ce5b38280197bd0036274420ca27b382220b9e0e8f91b11fc0616c381",
+        "allSearchIds": [
+          "dmc64-026",
+          "dm32-030"
+        ],
+        "allExactPrints": [
+          "dm32-030",
+          "dmc64-026"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:52:10.973Z",
+        "sha256": "1646ec430d383377ecd05c9b54bc01824ac57e4608e0b0acc760607d079795d5",
+        "facesMatched": true,
+        "imageSha256": "b4570c6f989e350109a657a54148789fc9a0132d8d5b2ef8bd68eb619a6034a7"
+      }
+    },
+    {
+      "id": "dmex08-232",
+      "name": "秘革の求答士 クエスチョン",
+      "canonicalId": "dmr21-s07",
+      "printId": "dmex08-232",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-232",
+      "faces": [
+        {
+          "name": "秘革の求答士 クエスチョン",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：水または闇のドラゴン（自分の水または闇のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選ぶ。相手はそれを破壊してもよい。相手が破壊しなかったら、相手のクリーチャーをすべて持ち主の手札に戻す。",
+          "race": "クリスタル・コマンド・ドラゴン/革命軍/テック団",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "rev": {
+          "race": "ドラゴン",
+          "colors": [
+            "水",
+            "闇"
+          ],
+          "g486Current": true
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "YabaRap1840",
+            "g2311Question": true,
+            "declineDefs": [
+              {
+                "op": "Sweep",
+                "to": "hand",
+                "toOwnerHand": true,
+                "filter": {
+                  "creature": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-232.jpg",
+      "imageSha256": "abd6770763bcfc5af761dfff82950192b3f8158dfa79350f4f58100199fdb1f7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-232-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "31b4aeee2d615a25b636bf1d2509b42071961b2ad4b86e9f1ad682e8cc8adeca",
+        "allSearchIds": [
+          "dmex03-007",
+          "dmex08-210",
+          "dmr21-s07",
+          "dmex08-232"
+        ],
+        "allExactPrints": [
+          "dmr21-s07",
+          "dmex08-232"
+        ],
+        "excluded": [
+          {
+            "id": "dmex03-007",
+            "name": "ナンバークエスチョン"
+          },
+          {
+            "id": "dmex08-210",
+            "name": "ナンバークエスチョン"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:52:10.973Z",
+        "sha256": "70aaeff831a8ce6b6b382e2905b0a925f1bee304fe8949fcb5510fd8afbc2d03",
+        "facesMatched": true,
+        "imageSha256": "abd6770763bcfc5af761dfff82950192b3f8158dfa79350f4f58100199fdb1f7"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39646/",
+      "sha256": "dac09b28bf6016916445067d3f09abdbe19297cf682d6260796540f75c72abaf",
+      "checkedAt": "2026-12-01T13:52:10.973Z",
+      "reproduced": true,
+      "tests": "tests/standard2311-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《ボルシャック・モモキングNEX》の「出た時または攻撃する時」の能力で表向きにした山札の一番上のカードが《自由の目紙》でした。「デッキ進化」クリーチャーですが、この場合、どうなりますか？ A《自由の目紙》の下にあるカードを表向きにし、クリーチャーであれば「デッキ進化」してバトルゾーンに出ます。クリーチャーではなかった場合、《自由の目紙》は手札に加わります。 ",
+      "evidence": "tests/standard2311-effects.test.mjs uses actual MomokingNEX revealing Peryuton then next card; related standard1883 literal QA39646 FreedomPaper both success/failure."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dmr16s-vv01",
+      "name": "闘将銀河城 ハートバーン",
+      "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    },
+    {
+      "id": "dmx17-v01",
+      "name": "獅子頂龍 ライオネル",
+      "reason": "Both official images/full texts/reprints and QA45570 reviewed. Need whole optional leave replacement with opponent shield chooser and shield break as a replacement, including complete-duel break prohibition (101.5a), concurrent departures, zero-power repeated state actions and ST declaration order. Native Escape forbids ST and own-chooses, so cannot substitute it or count partial support."
+    },
+    {
+      "id": "dmrp02-016",
+      "name": "第４新都市 ウツボイド",
+      "reason": "Both official print images/full text and QA31567 reviewed. QA answer opens いいえ to question whether same-cost summon is allowed after later NEO, but explains NEO is checked at bounce and later NEO irrelevant, inconsistent with answer polarity. Hold exact ruling conflict before counting; no partial implementation."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Additional full effect implementations toward11355",
+      "Exclude official alternate names/reprints before unique count"
+    ],
+    "rulingScope": "All5 registered print images reviewed with full official text, stats, restrictions, reprints and linked QA39646. Peryuton Fire5/3000 single top deck evolution and death optional exact former-base card grave deployment. Question WaterDark7/8000 revolutionchange Water/Dark Dragon/W2, mandatory enemy target then enemy may destroy, refusal enemy all owner-hand. VegasWater7/8000 WaterCreatureEvolution/invasion WaterCommand/W2; enemy reveals top then bottoms, cost>=5 all enemy owner-hand else ownDraw2; twin owner chooses relevant cost, public info never opponent-private. Both seats, native paid/free entry, save/encrypted service and related regressions.",
+    "resolvedAttempts": "Corrected test fixtures only: added DemonHand creates one new physical UID; dm01-055 is Ghost not Dragon, replaced by actual cost3 WaterDragon Tydalion; native invasion declares g23_Declare then g23_Invade. Deck-look restriction tested with actual QQ-QX dmrp07-m01 rather than wrong Slotton ID.",
+    "notAdded": [
+      {
+        "id": "dmart10-004",
+        "canonicalId": "dmr17-s04",
+        "name": "スカージ [ガチャンコ ガチロボ]",
+        "status": "alternate-name-not-new-type",
+        "reason": "Official full text/image identical Gacharobo; rule202.6 alternate name row treated as lower card name only. Not counted or implemented separately.",
+        "sources": [
+          "https://dm.takaratomy.co.jp/product/kamiart05/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+        ]
+      },
+      {
+        "id": "dm29+1d-001",
+        "candidateExistingId": "dmc55-002",
+        "name": "暗黒導師ブラックルシファー",
+        "status": "canonical-spelling-review-not-added",
+        "reason": "All8 print images reviewed; existing phase2284 DarkTutorBlack-Lucifer has identical stats/full abilities and middle-dot spelling. Do not count before resolving official canonical name/errata identity."
+      }
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T13:52:10.973Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm32-030": 4,
+      "dmr21-s07": 4,
+      "dmr17-s03": 4,
+      "dmc64-026": 4,
+      "dmex08-232": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "olderIncompleteVerificationPreserved": [
+    {
+      "name": "extra-related-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=random choices|production worker",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.058,
+      "log": "tmp/duema-target-10000/extra-related-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "ai-projection-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=random choices",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.009,
+      "log": "tmp/duema-target-10000/ai-projection-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "extra-related-2297",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard190-effects.test.mjs",
+        "tests/standard606-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 75.078,
+      "log": "tmp/duema-target-10000/extra-related-2297.log",
+      "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+    }
+  ],
+  "incompleteVerification": []
+}

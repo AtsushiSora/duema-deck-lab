@@ -5966,6 +5966,7 @@ export function createSixPhotoRules(api){
  case'g34_YabaRap1840':{
   const rows=targetOptions(s,t.p,creatures(s,1-t.p));
   if(rows.length)choice(s,t,'相手が破壊するか選ぶクリーチャーを1体選ぶ',rows);
+  else if(t.g2311Question)start(s,t,t.declineDefs);
   break;
  }
  case'g34_YabaChoice1840':{
@@ -7880,6 +7881,18 @@ export function createSixPhotoRules(api){
    ...rows.map(y=>opt(card(y).name,y.uid,15+Math.max(...faces(card(y)).map(cost)),y.cardId)),skip()
   ]);
   else{api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);}
+  break;
+ }
+ case'g34_VegasDollar2311':{
+  const owner=1-t.p,locked=api.deckLocked(s,owner),y=api.takeTop(s,owner);
+  if(!y){api.deckCheck(s,owner);break;}
+  const branches=locked?[false]:[...new Set(faces(api.zoneCard(s,owner,y,'deck')).map(c=>cost(c)>=5))];
+  if(!locked)api.log(s,t.p,'reveal',card(t.source).name+'：相手の山札の上を公開 '+card(y).name,{cardId:y.cardId});
+  // This reorders one library; it never empties that library between instructions.
+  s.players[owner].deck.push(y);
+  api.log(s,t.p,'deckOrder',card(t.source).name+'：相手の山札の上を一番下へ',{cardId:t.source});
+  if(branches.length===1)start(s,t,branches[0]?[{op:'Sweep',to:'hand',toOwnerHand:true,filter:{creature:true}}]:[{op:'Draw',n:2}]);
+  else choice(s,{...t,op:'g34_VegasCost2311'},'公開したツインパクトのどちらのコストを参照する？',branches.map(v=>opt(v?'コスト5以上：自分のクリーチャーをすべて手札へ':'コスト4以下：相手が2枚引く',v,v?-20:0,y.cardId)),owner);
   break;
  }
  case'g34_IzanamiEvolution2310':start(s,t,[{op:'SelfManaEvolution1701',origins:['hand','mana'],max:own.mana.length,optional:false}]);break;
@@ -11862,7 +11875,7 @@ export function createSixPhotoRules(api){
   if(!y)break;
   // 101.3a: agreeing to the destruction attempt is sufficient, even if replaced.
   if(v===true)move(s,[{player:t.p,uid:y.uid,to:'grave',destroy:true,controller:t.p}]);
-  else if(v===false)start(s,{...t,p:t.caster},[{op:'Select',zones:['hand','grave'],n:1,deploy:true,optional:true,filter:{creature:true}}]);
+  else if(v===false)start(s,{...t,p:t.caster},t.declineDefs||[{op:'Select',zones:['hand','grave'],n:1,deploy:true,optional:true,filter:{creature:true}}]);
   break;
  }
  case'g34_SacrificeAlly413':{
@@ -12242,6 +12255,7 @@ export function createSixPhotoRules(api){
   else api.deckCheck(s,t.p);
   break;
  }
+ case'g34_VegasCost2311':start(s,t,v?[{op:'Sweep',to:'hand',toOwnerHand:true,filter:{creature:true}}]:[{op:'Draw',n:2}]);break;
  case'g34_SelfManaEvolution1701':{
   const origin=t.origins?.includes(v?.origin)?v.origin:t.origin||'mana',host=sourceHost474(s,t)?.x,y=v&&own[origin].find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
   if(y&&manaEvolution1701(s,t.p,host,y,t.max,origin)){
