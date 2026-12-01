@@ -366229,25 +366229,165 @@
       },
       "supportBatch": "phase-2301",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-016",
+      "name": "ZEROの急襲 フォールアウト",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ソニック・コマンド",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分のターンの終わりに、このターン、相手のカードが３枚以上どこからでも墓地に置かれていたら、このクリーチャーを手札から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-016",
+      "limit": 4,
+      "gStrike": true,
+      "blocker": true,
+      "breaker": 2,
+      "g2302Fallout": true,
+      "supportBatch": "phase-2302",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx17-005",
+      "name": "革命槍 ジャンヌ・ミゼル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーが攻撃する時、バトルゾーンにある相手のクリーチャーを１体選び、タップしてもよい。\n龍解：自分のターンの終わりに、これを装備したクリーチャーがタップされていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。 （ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\nこのクリーチャーが攻撃またはブロックした時、またはバトルゾーンを離れた時、バトルゾーンにある相手のクリーチャーを１体選び、タップしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx17-005",
+      "limit": 4,
+      "dragheart": true,
+      "g2302WeaponAttack": [
+        {
+          "op": "Target",
+          "tap": true,
+          "optional": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g1475TappedRelease": true,
+      "dragheartBack": {
+        "name": "聖槍の精霊龍 ダルク・アン・シエル",
+        "type": "creature",
+        "cost": 5,
+        "power": 5500,
+        "race": "エンジェル・コマンド・ドラゴン",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "blocker": true,
+        "g178Block": [
+          {
+            "op": "Target",
+            "tap": true,
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "Target",
+            "tap": true,
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g2302WeaponAttack": null,
+        "g1475TappedRelease": false,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx17-005b.jpg",
+        "g34Attack": [
+          {
+            "op": "Target",
+            "tap": true,
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2302",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr16s-004",
+      "name": "恐龍界樹 ジュダイオウ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "相手の、パワー4000以下のクリーチャーは攻撃できない。\n龍解：自分のターンのはじめに、バトルゾーンにある自分のクリーチャーのコストの合計が25以上であれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nQ・ブレイカー（このクリーチャーはシールドを４枚ブレイクする）\n自分のシールドが１枚もない場合、このクリーチャーよりパワーの小さい相手のクリーチャーは攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr16s-004",
+      "limit": 4,
+      "dragheart": true,
+      "g2302JudaiRelease": true,
+      "g2302AttackLock": {
+        "max": 4000
+      },
+      "g174Start": [
+        {
+          "op": "JudaiRelease2302"
+        }
+      ],
+      "dragheartBack": {
+        "name": "恐・古代王 サウザールピオ",
+        "type": "creature",
+        "cost": 8,
+        "power": 18000,
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "breaker": 4,
+        "g2302JudaiRelease": false,
+        "g2302AttackLock": {
+          "zeroShields": true,
+          "sourcePower": true
+        },
+        "g174Start": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16s-004b.jpg"
+      },
+      "supportBatch": "phase-2302",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2301,
-    "checkedAt": "2026-12-01T11:51:49.410Z",
-    "baseCount": 11054,
-    "newEffectCards": 2,
+    "phase": 2302,
+    "checkedAt": "2026-12-01T12:07:41.640Z",
+    "baseCount": 11056,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11056,
+    "totalCount": 11059,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48931/",
-      "https://dm.takaratomy.co.jp/rule/qa/38656/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36720/",
-      "https://dm.takaratomy.co.jp/rule/qa/39889/",
-      "https://dm.takaratomy.co.jp/rule/qa/38694/"
+      "https://dm.takaratomy.co.jp/rule/qa/41166/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -403564,6 +403704,25 @@
           "https://dm.takaratomy.co.jp/rule/qa/42077/",
           "https://dm.takaratomy.co.jp/rule/qa/31678/",
           "https://dm.takaratomy.co.jp/rule/qa/42077/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2301,
+        "checkedAt": "2026-12-01T11:51:49.410Z",
+        "baseCount": 11054,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11056,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48931/",
+          "https://dm.takaratomy.co.jp/rule/qa/38656/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36720/",
+          "https://dm.takaratomy.co.jp/rule/qa/39889/",
+          "https://dm.takaratomy.co.jp/rule/qa/38694/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
