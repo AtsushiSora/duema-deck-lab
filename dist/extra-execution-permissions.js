@@ -14,7 +14,7 @@ export function createExtraExecutionPermissions2295(api){
  function consume(s,p,c,permit){const row=source(s,p,c,permit);if(!row)return;const x=s.players[p].battle.find(x=>key(x)===row.source.uid+'@'+row.source.incarnation);if(row.rule.once&&x)x.g2295ExtraUsed={turn:s.turn,incarnation:x.incarnation||0};}
  function forms(x){const c=card(x.cardId);return[x,...(c.g1085Back?[{...x,g1085Awakened:true}]:[]),...(c.dragheartBack?[{...x,dragheartFlipped:true}]:[])].flatMap(form=>faces(card(form)).map((c,face)=>({c,face,psychicBack:!!form.g1085Awakened,dragheartBack:!!form.dragheartFlipped})));}
  function allMana(s,p,c){return c?.summonOrigin==='extra'&&s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2295ExtraManaAll);}
- function hosts(s,p,row,c){if(c.type!=='weapon')return[null];const own=api.creatures(s,p).filter(x=>!x.sealed&&!x.faceDown);return row.rule.weaponHost==='source'?own.filter(x=>key(x)===row.source.uid+'@'+row.source.incarnation):own;}
+ function hosts(s,p,row,c){if(c.type!=='weapon')return[null];const own=api.creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&api.canEquip2358(s,p,x,c));return row.rule.weaponHost==='source'?own.filter(x=>key(x)===row.source.uid+'@'+row.source.incarnation):own;}
  function actions(s,p){
   const out=[];if(![...s.players[p].battle,...s.players[p].extra].some(x=>card(x).g2295ExtraPermission||effective(x,s).g2295ExtraPermission))return out;
   for(const x of s.players[p].extra)for(const form of forms(x)){const {c,face}=form;

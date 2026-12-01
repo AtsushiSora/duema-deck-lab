@@ -373324,18 +373324,69 @@
       ],
       "supportBatch": "phase-2357",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22bd1-010",
+      "name": "爆炎龍覇 モルトSAGA",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 10000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "W・ブレイカー\nスピードアタッカー\n同じ名前のウエポンを２枚以上、このクリーチャーに装備できない。\nこのクリーチャーが出た時、火のドラグハートを、コストの合計が自分のマナゾーンにあるドラゴンの数以下になるように好きな数選び、自分の超次元ゾーンから選んで出す。（それがウエポンであれば、このクリーチャーに装備して出す）\nマナ武装７：このクリーチャーが攻撃する時、自分のマナゾーンに火のカードが７枚以上あれば、その攻撃の終わりに、自分のドラグハートをすべてクリーチャー側に裏返し、アンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22bd1-010",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g2358DistinctWeapons": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SagaPick2358"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 7,
+              "filter": {
+                "color": "火",
+                "faceUp": true
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "AfterAttack542",
+              "defs": [
+                {
+                  "op": "SagaRelease2358"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2358",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2357,
-    "checkedAt": "2026-12-01T21:18:47.305Z",
-    "baseCount": 11208,
+    "phase": 2358,
+    "checkedAt": "2026-12-01T21:26:48.842Z",
+    "baseCount": 11209,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11209,
+    "totalCount": 11210,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47681/"
+      "https://dm.takaratomy.co.jp/rule/qa/49219/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -411545,6 +411596,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40156/",
           "https://dm.takaratomy.co.jp/rule/qa/49217/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2357,
+        "checkedAt": "2026-12-01T21:18:47.305Z",
+        "baseCount": 11208,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11209,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47681/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

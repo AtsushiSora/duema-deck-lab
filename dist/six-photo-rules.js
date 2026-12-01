@@ -556,10 +556,10 @@ export function createSixPhotoRules(api){
  const physicalVictory1686=x=>[x,...(x.godLinks||[])].some(y=>hasVictoryRarity1686(card({...y,godLinks:null,g1357Copies:null,g393JCopies:null}).name));
  const cJoe1704=x=>card(x).joeDiscount!==undefined;
  function gaiaReady2355(s,p){return s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'ドラグナー')).length+s.players[p].mana.filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,'mana')).some(c=>race(c,'ドラグナー'))).length>=10;}
- function gaiaHosts2355(s,p){return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).some(n=>n.includes('モルト')));}
+ function gaiaHosts2355(s,p,seed){return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).some(n=>n.includes('モルト'))&&(!seed||api.canEquip2358(s,p,x,{...seed,dragheartFlipped:true})));}
  function extraElements1990(s,t){
   if(!api.canMoveZone(s,t.p,'extra'))return [];
-  return s.players[t.p].extra.flatMap(y=>[y,...(card(y.cardId).g1085Back?[psychicBack1104(y)]:[]),...(card(y.cardId).dragheartBack?[{...y,dragheartFlipped:true}]:[])].filter(x=>exchangeElement753(card(x))&&cost(card(x))<=(t.max??4)&&(!t.g2354Host||card(x).type!=='weapon'||((h)=>h?.p===t.p&&!h.x.sealed&&api.isCreature(s,h.x))(sourceHost474(s,t)))&&canPut(s,t.p,x,'extra',false,true)).map(x=>({x,value:{uid:y.uid,serial:y.zoneSerial||0,...(x.g1085Awakened?{g1104Back:true}:{}),...(x.dragheartFlipped?{g1984DragheartBack:true}:{})}})));
+  return s.players[t.p].extra.flatMap(y=>[y,...(card(y.cardId).g1085Back?[psychicBack1104(y)]:[]),...(card(y.cardId).dragheartBack?[{...y,dragheartFlipped:true}]:[])].filter(x=>exchangeElement753(card(x))&&cost(card(x))<=(t.max??4)&&(!t.g2354Host||card(x).type!=='weapon'||((h)=>h?.p===t.p&&!h.x.sealed&&api.isCreature(s,h.x))(sourceHost474(s,t)))&&(card(x).type!=='weapon'||api.canEquip2358(s,t.p,sourceHost474(s,t)?.x,x))&&canPut(s,t.p,x,'extra',false,true)).map(x=>({x,value:{uid:y.uid,serial:y.zoneSerial||0,...(x.g1085Awakened?{g1104Back:true}:{}),...(x.dragheartFlipped?{g1984DragheartBack:true}:{})}})));
  }
  function hikkuriRows1984(s,t){
   if(!api.canMoveZone(s,t.p,'extra'))return [];
@@ -1886,6 +1886,13 @@ export function createSixPhotoRules(api){
   }
   return groups;
  }
+ function sagaPut2358(s,t,r){
+  const y=s.players[t.p].extra.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial),host=sourceHost474(s,t),c=y&&card({...y,dragheartFlipped:r.back});
+  put(s,{...t,op:'g34_SagaOrder2358',remaining:t.remaining.filter(x=>x.uid!==r.uid)});
+  if(!y||!canPut(s,t.p,{...y,dragheartFlipped:r.back},'extra',false,true))return;
+  if(c.type==='weapon'&&(!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x)||!api.canEquip2358(s,t.p,host.x,{...y,dragheartFlipped:r.back})))return;
+  put(s,{...t,op:'g34_Put',origin:'extra',target:r.uid,g1984DragheartBack:r.back,g1990Equip:true,uid:host?.x.uid??t.uid,incarnation:host?.x.incarnation??t.incarnation??0});
+ }
  function dragheartOptions1361(s,t){
   const own=s.players[t.p];
   const mana=t.weaponOnly?new Set(own.mana.flatMap(x=>x.faceDown?[]:api.manaColors(card(x),s,t.p))):null;
@@ -1894,7 +1901,7 @@ export function createSixPhotoRules(api){
    if(!c.dragheart)return false;
    if(t.g2269Gaiguren&&c.type==='weapon'){
     const host=sourceHost474(s,t);
-    if(!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x))return false;
+    if(!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x)||!api.canEquip2358(s,t.p,host.x,x))return false;
    }
    if(t.options)return t.options.some(r=>cost(c)<=r.max&&(!r.color||colors(c).includes(r.color))&&(!r.type||c.type===r.type));
    if(t.max!==undefined)return cost(c)<=t.max;
@@ -3366,7 +3373,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_ExtraHost2167':{
-  const rows=creatures(s,t.p).filter(y=>!y.sealed);
+  const selected=own.extra.find(x=>x.uid===t.deploy?.target),rows=creatures(s,t.p).filter(y=>!y.sealed&&(!selected||api.canEquip2358(s,t.p,y,selected)));
   if(rows.length)choice(s,t,'ウエポンを装備する自分のクリーチャーを選ぶ',rows.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},cost(card(y)),y.cardId)));
   else if(!t.g2353OnlyHost)start(s,{...t,uid:null,incarnation:0},[t.deploy]);
   break;
@@ -3480,6 +3487,30 @@ export function createSixPhotoRules(api){
   }
   const weapons=selected.map(uid=>own.extra.find(y=>y.uid===uid)).filter(Boolean);
   for(const y of weapons){remove(own.extra,y.uid);y.weaponTo={uid:host.uid,incarnation:host.incarnation||0};own.hasWeapons1361=true;enter(s,t.p,y,null,{origin:'extra',execution:false,effectController:t.controller??t.p});}
+  break;
+ }
+ case'g34_SagaPick2358':{
+  const selected=t.selected||[],budget=t.budget??own.mana.filter(y=>!y.faceDown&&faces(api.zoneCard(s,t.p,y,'mana')).some(c=>race(c,'ドラゴン'))).length;
+  const spent=selected.reduce((n,r)=>n+r.cost,0),host=sourceHost474(s,t)?.x,distinct=host&&!host.sealed&&effective(host,s).g2358DistinctWeapons;
+  const rows=dragheartOptions1361(s,{...t,options:[{max:budget-spent,color:'火'}],g2269Gaiguren:true}).filter(y=>!selected.some(r=>r.uid===y.uid)&&
+   (!distinct||card(y).type!=='weapon'||!selected.some(r=>r.weapon&&r.name===exactName(card(y).name))));
+  if(!rows.length){put(s,{...t,op:'g34_SagaOrder2358',remaining:selected});break;}
+  choice(s,{...t,selected,budget},'火のドラグハートをすべて選ぶ：合計'+spent+'/'+budget,[...rows.map(y=>opt(card(y).name,{uid:y.uid,serial:y.zoneSerial||0,back:!!y.dragheartFlipped,cost:cost(card(y)),name:exactName(card(y).name),weapon:card(y).type==='weapon'},20+cost(card(y)),y.cardId)),skip()]);break;
+ }
+ case'g34_SagaOrder2358':{
+  const remaining=(t.remaining||[]).filter(r=>own.extra.some(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial));
+  if(!remaining.length)break;
+  if(remaining.length===1)sagaPut2358(s,{...t,remaining},remaining[0]);
+  else choice(s,{...t,remaining},'選んだドラグハートを出す順番を選ぶ',remaining.map(r=>{const y=own.extra.find(y=>y.uid===r.uid);return opt(card({...y,dragheartFlipped:r.back}).name,r,20,y.cardId);}));
+  break;
+ }
+ case'g34_SagaRelease2358':{
+  for(const y of [...own.battle]){
+   if(y.sealed||y.faceDown||!card(y).dragheart)continue;
+   const base=card(y.cardId);
+   if(card(y).type!=='creature'&&base.dragheartBack?.type==='creature')api.dragonRelease1361(s,t.p,y,{fortress:true,noUntap2358:true});
+   api.untap(s,t.p,y);
+  }
   break;
  }
  case'g34_DeployDragheart1361':{
@@ -5738,7 +5769,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_GaiaSoul2355':{
   const h=sourceHost474(s,t);if(!h||h.p!==t.p||h.x.sealed||!effective(h.x,s).g2355Gaia||!gaiaReady2355(s,t.p))break;
-  const hosts=gaiaHosts2355(s,t.p);if(hosts.length)choice(s,t,'龍魂解放：装備するモルトを選ぶ（任意）',[...hosts.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},20,y.cardId)),skip()]);break;
+  const hosts=gaiaHosts2355(s,t.p,h.x);if(hosts.length)choice(s,t,'龍魂解放：装備するモルトを選ぶ（任意）',[...hosts.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},20,y.cardId)),skip()]);break;
  }
  case'g34_BatogaiRelease2355':{const h=sourceHost474(s,t);if(h?.p===t.p&&!h.x.sealed&&effective(h.x,s).g2355Batogai)choice(s,t,'バトガイ刃斗を龍解する？',[opt('龍解する',true,20,t.source),skip()]);break;}
  case'g34_MoltExtra2354':{
@@ -10914,6 +10945,8 @@ export function createSixPhotoRules(api){
 
   break;
  }
+ case'g34_SagaPick2358':if(v)put(s,{...t,selected:[...t.selected,v]});else put(s,{...t,op:'g34_SagaOrder2358',remaining:t.selected});break;
+ case'g34_SagaOrder2358':sagaPut2358(s,t,v);break;
  case'g34_DeployDragheart1361':{
   const selected=dragheartOptions1361(s,t).find(y=>y.uid===(v?.uid??v)&&!!y.dragheartFlipped===!!v?.back);
   if(!selected)break;
@@ -10927,7 +10960,7 @@ export function createSixPhotoRules(api){
   enter(s,t.p,y,null,{origin:'extra',execution:false,effectController:t.controller??t.p});
   break;
  }
- case'g34_GaiaSoul2355':{const h=sourceHost474(s,t),target=v&&gaiaHosts2355(s,t.p).find(x=>key(x)===key(v));if(h?.p===t.p&&!h.x.sealed&&effective(h.x,s).g2355Gaia&&target&&gaiaReady2355(s,t.p))api.dragonRelease1361(s,t.p,h.x,{soulRelease2355:v});break;}
+ case'g34_GaiaSoul2355':{const h=sourceHost474(s,t),target=v&&gaiaHosts2355(s,t.p,h?.x).find(x=>key(x)===key(v));if(h?.p===t.p&&!h.x.sealed&&effective(h.x,s).g2355Gaia&&target&&gaiaReady2355(s,t.p))api.dragonRelease1361(s,t.p,h.x,{soulRelease2355:v});break;}
  case'g34_BatogaiRelease2355':{const h=sourceHost474(s,t);if(v===true&&h?.p===t.p&&!h.x.sealed&&effective(h.x,s).g2355Batogai)api.dragonRelease1361(s,t.p,h.x,{fortress:true});break;}
  case'g34_YurufuwaDeclare1293':{
   const row=t.declaring;
