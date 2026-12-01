@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 10926,
-  "pendingNames": 923,
-  "phase": 2244,
+  "supportedNames": 10927,
+  "pendingNames": 922,
+  "phase": 2245,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -139,7 +139,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 450,
+    "クリーチャー": 449,
     "デュエルメイト呪文": 8,
     "呪文": 79,
     "S-MAX進化クリーチャー": 5,
@@ -195,7 +195,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 605,
+    "未対応の能力文": 604,
     "複数面・特殊カードタイプまたは情報不足": 267,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -660752,16 +660752,206 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "6ece6b46fa05daa051032127a81ebbc22ea5749c"
+    },
+    {
+      "phase": 2245,
+      "checkedAt": "2026-12-01T01:50:16.379Z",
+      "baseline": "6ece6b46fa05daa051032127a81ebbc22ea5749c",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10926,
+      "currentNames": 10927,
+      "remainingNames": 428,
+      "added": [
+        {
+          "id": "promoy3-020",
+          "name": "緑神龍ソウルガルダス"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2245,
+        "baseline": "6ece6b46fa05daa051032127a81ebbc22ea5749c",
+        "originalDefinitionsUnchanged": 10926,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10927,
+        "uniqueIds": 10927,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10926,
+        "existingImageReferenceRowsUnchanged": 14359,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2245": {
+          "name": "official-2245",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2245.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.615,
+          "log": "tmp/duema-target-10000/official-2245.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2245-all": {
+          "name": "focused-2245-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2245-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.554,
+          "log": "tmp/duema-target-10000/focused-2245-all.log",
+          "passed": 47,
+          "logSha256": "6cd6cf3848802824491b35fdd7768875b43ecfcc34e28aa8f878cc2080ae4755"
+        },
+        "related-2245": {
+          "name": "related-2245",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=QA36488|Simultaneously destroyed Kaisers|Kaiser.*guard|Kaiser accepts|GOLF nativeFOUR|GOLF THREE|GOLF selfMANA|GOLF replacementMANA",
+            "tests/standard1662-effects.test.mjs",
+            "tests/standard2066-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.082,
+          "log": "tmp/duema-target-10000/related-2245.log",
+          "passed": 46,
+          "logSha256": "8953bf748a69ddf1f77e62c8e65fd58b7119a1b6e8fbc26bc7adf10b8808f2de"
+        },
+        "check-2245": {
+          "name": "check-2245",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.73,
+          "log": "tmp/duema-target-10000/check-2245.log",
+          "passed": 0,
+          "logSha256": "f7b386572e498a89d3b04c246f6e219f5aaf26d35f426db3077500374c1f64c6"
+        },
+        "audit-2245": {
+          "name": "audit-2245",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.721,
+          "log": "tmp/duema-target-10000/audit-2245.log",
+          "passed": 0,
+          "logSha256": "e2e72e2b2c928521b642249a3c9e1aa96c20f3f62209a70947ae153f317c1a08"
+        },
+        "invariants-2245": {
+          "name": "invariants-2245",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2245"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.294,
+          "log": "tmp/duema-target-10000/invariants-2245.log",
+          "passed": 0,
+          "logSha256": "4ce0f3735ff1b8894609826d9c86112658de2d1d5581af77f6765c8173a56470"
+        }
+      },
+      "totalTestsPassed": 93,
+      "manifest": "tools/support-phase-2245.json",
+      "supported": 10927,
+      "pending": 922,
+      "engineVersion": "0.602.769",
+      "held": [
+        {
+          "id": "dm02-044",
+          "name": "ギガスタンド",
+          "reason": "Current dmex08-042 errata is destruction replacement plus a subsequent self-return. Old QA35021 allows an Aqua Soldier death-trigger card to fund the same simultaneous destruction, conflicting with current replacement reservation timing in rule609.9. Old result must not be asserted as current; return-after-payment and old ruling audit need separate implementation."
+        },
+        {
+          "id": "dm16-006",
+          "name": "円舞の使徒ラストル",
+          "reason": "Official QA35342 confirms one source protects the whole multiselect discard. Need event-level whole-hand replacement before per-card discard alternatives and destruction payment; not a per-discard-card partial flag."
+        }
+      ],
+      "nextCandidates": [
+        "Giga Stand current errata replacement versus obsolete QA35021",
+        "Rastor whole discard event protection"
+      ],
+      "verificationScope": "Power attacker2000. Optional destruction-only stay replaces destruction with one physical Fire Bird creature plus one distinct Earth Dragon creature from own mana into own grave. Native replacement selection, exact two reservations across simultaneous rows, mana move prohibitions, suppressed sources, actual simultaneous mana sacrifice, state-based destruction and encrypted continuation.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2244,
-    "nextPhase": 2245,
+    "lastVerifiedPhase": 2245,
+    "nextPhase": 2246,
     "workInProgress": null,
     "nextCandidates": [
-      "Further complete native families",
-      "Resolve static one versus conditional static two only with authoritative ruling"
+      "Giga Stand current errata replacement versus obsolete QA35021",
+      "Rastor whole discard event protection"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -661674,11 +661864,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2244,
-      "baseline": "cc6b6471e6017d52169275bdb2d8be8712c2380d",
-      "supportedNames": 10926,
-      "artifact": "tools/target10000-registration-checkpoint-2244.json",
-      "checkedAt": "2026-12-01T01:42:41.419Z"
+      "phase": 2245,
+      "baseline": "6ece6b46fa05daa051032127a81ebbc22ea5749c",
+      "supportedNames": 10927,
+      "artifact": "tools/target10000-registration-checkpoint-2245.json",
+      "checkedAt": "2026-12-01T01:50:16.379Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -664797,8 +664987,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10926,
-      "remaining": 429,
+      "currentNames": 10927,
+      "remaining": 428,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -664806,13 +664996,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2244,
+      "lastPhase": 2245,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2244.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2245.json",
       "nextCandidates": [
-        "Further complete native families",
-        "Resolve static one versus conditional static two only with authoritative ruling"
+        "Giga Stand current errata replacement versus obsolete QA35021",
+        "Rastor whole discard event protection"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -697197,7 +697387,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2244,
+      "phase": 2245,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -697387,8 +697577,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10926,
-      "remaining": 429,
+      "currentNames": 10927,
+      "remaining": 428,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -697396,13 +697586,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2244,
+      "lastPhase": 2245,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2244.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2245.json",
       "nextCandidates": [
-        "Further complete native families",
-        "Resolve static one versus conditional static two only with authoritative ruling"
+        "Giga Stand current errata replacement versus obsolete QA35021",
+        "Rastor whole discard event protection"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -749278,10 +749468,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2244,
+    "phase": 2245,
     "threshold": 11355,
-    "supportedNames": 10926,
-    "pendingNames": 923,
+    "supportedNames": 10927,
+    "pendingNames": 922,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -749290,7 +749480,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2244.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2245.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
