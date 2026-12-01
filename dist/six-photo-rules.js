@@ -3460,6 +3460,11 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_JudgeResume2301':api.resumeJudge2301(s);break;
+ case'g34_ChosenPowerGuard2346':{
+  const rows=creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown);
+  if(rows.length)choice(s,t,'攻撃を防ぐパワーの基準にする自分のクリーチャーを1体選ぶ',rows.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},api.power(y,false,s)/1000,y.cardId)));
+  break;
+ }
  case'g34_PowerAttack593':{
   const lock={kind:'g593AttackPower',player:t.both?null:1-t.p,max:t.max,playerOnly:!!t.playerOnly,expires:t.g2301UntilEnd?'end':'start',who:t.g2301UntilEnd?s.active:t.p};
   if(t.g1063SourcePower){
@@ -8080,9 +8085,9 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Gabble2314':{
-  const owner=1-t.p,ids=look(s,{...t,p:owner,n:5,public:true},owner);
+  const owner=1-t.p,ids=look(s,{...t,p:owner,n:t.n??5,public:true},owner);
   const rows=ids.flatMap(uid=>{const x=opp.deck.find(x=>x.uid===uid);return x?faces(api.zoneCard(s,owner,x,'deck')).flatMap((c,face)=>c.type==='spell'?[opt(c.name,{uid,face,serial:x.zoneSerial||0},20+cost(c),x.cardId)]:[]):[];});
-  if(rows.length)choice(s,{...t,ids},'公開した相手の呪文を1枚選ぶ',rows);
+  if(rows.length)choice(s,{...t,ids},t.optional?'公開した相手の呪文を1枚選ぶ？':'公開した相手の呪文を1枚選ぶ',[...rows,...(t.optional?[skip()]:[])]);
   else put(s,{...t,op:'g34_GabbleBottom2314',ids,ordered:[]});
   break;
  }
@@ -11277,7 +11282,12 @@ export function createSixPhotoRules(api){
  case'g34_ClanCast2316':if(v!==null){const x=own.grave.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial),c=x&&faces(api.zoneCard(s,t.p,x,'grave'))[v];if(c?.type==='spell'&&cost(c)<=own.mana.length&&api.canMoveZone(s,t.p,'grave')&&api.canCast(s,t.p,c,'grave')&&api.canExecuteUnpaid(s,t.p,c))cast(s,t.p,x.uid,true,null,v,null,'grave',card(t.source).name);}break;
  case'g34_RudeReveal2314':if(v){const x=own.hand.find(x=>x.uid===v&&matches(s,t.p,x,{anyFaceRace:'Jack-Pot'}));if(x){api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});put(s,{...t,op:'g34_RudeCost2314',target:x.uid,serial:x.zoneSerial||0});}}break;
  case'g34_RudeCost2314':if(faces(card(own.hand.find(x=>x.uid===t.target))).some(c=>(cost(c)===Infinity?'∞':cost(c))===v))(s.extLimits??=[]).push({kind:'attack',player:1-t.p,controller:t.p,expires:'start',who:t.p,g1411MaxCost:v});break;
- case'g34_Gabble2314':if(t.ids.includes(v?.uid))put(s,{...t,op:'g34_GabbleBottom2314',selected:v,ordered:[]});break;
+ case'g34_ChosenPowerGuard2346':{
+  const y=own.battle.find(y=>y.uid===v?.uid&&(y.incarnation||0)===v.incarnation&&!y.sealed&&!y.faceDown&&api.isCreature(s,y));
+  if(y)(s.extLimits??=[]).push({kind:'g593AttackPower',player:1-t.p,playerOnly:true,ref:{uid:y.uid,incarnation:y.incarnation||0},expires:'start',who:t.p});
+  break;
+ }
+ case'g34_Gabble2314':if(t.ids.includes(v?.uid)||v===null&&t.optional)put(s,{...t,op:'g34_GabbleBottom2314',selected:v,ordered:[]});break;
  case'g34_GabbleBottom2314':if(t.ids.includes(v)&&!t.ordered.includes(v))put(s,{...t,ordered:[...t.ordered,v]});break;
  case'g34_PayCount499':if(typeof v==='number'){if(t.c.g2272RevealGod&&v>0){put(s,{...t,op:'g34_ShntReveal2272',amount:v,selected:[]});break;}const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g499Handled:true,g499Reduction:v};api.cast(s,t.p,...args);}break;
  case'g34_SeedDefense1201':

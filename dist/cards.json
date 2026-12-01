@@ -371837,22 +371837,139 @@
       ],
       "supportBatch": "phase-2345",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm21-019",
+      "name": "囚われのパコネコ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "ドリームメイト",
+      "text": "バトルゾーンにある自分の他のドリームメイトすべてのパワーは+1000される。\nこのクリーチャーがバトルを始める時、バトルゾーンにある自分の他のドリームメイトをかわりにバトルさせてもよい。\n相手がバトルゾーンにあるクリーチャーを選ぶ時、バトルゾーンに自分のビークル・ビーが１体でもあれば、相手はこのクリーチャーを選ぶことはできない。(ただし、このクリーチャーを攻撃またはブロックしてもよい)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm21-019",
+      "limit": 4,
+      "g205Aura": {
+        "other": true,
+        "power": 1000,
+        "filter": {
+          "creature": true,
+          "race": "ドリームメイト"
+        }
+      },
+      "g762BattleProxyRace": "ドリームメイト",
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "filter": {
+              "creature": true,
+              "race": "ビークル・ビー"
+            },
+            "min": 1
+          }
+        },
+        "grants": {
+          "untargetable": true
+        }
+      },
+      "supportBatch": "phase-2346",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-015",
+      "name": "無敵の超人",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 12000,
+      "race": "ジャイアント",
+      "text": "このクリーチャーを[nn02]支払って召喚してもよい。そうしたら、このクリーチャーをバトルゾーンから超次元ゾーンに置く。\nT・ブレイカー\nこのクリーチャーが出た時、自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、自分はそれよりパワーが小さいクリーチャーに攻撃されない。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-015",
+      "limit": 4,
+      "breaker": 3,
+      "g568Alt": {
+        "cost": 2,
+        "paymentColors": [
+          "自然"
+        ],
+        "g1117MoveToExtra": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ChosenPowerGuard2346"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Fight240",
+          "self": true,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2346",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex2-005",
+      "name": "嵐神 ミヅハノクエビコ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 8000,
+      "race": "ミズガミ/ロスト・クルセイダー・ドラゴン",
+      "text": "ブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーは、呪文によって相手に選ばれない。\nこのクリーチャーが出た時または自分のターンのはじめに、相手は自身の山札の上から３枚を表向きにする。自分はその中から呪文を１枚選んでもよい。相手は残りを好きな順序で山札の下に置き、自分は選んだ呪文をコストを支払わずに唱える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-005",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Gabble2314",
+          "n": 3,
+          "optional": true
+        }
+      ],
+      "spellUntargetable": true,
+      "g174Start": [
+        {
+          "op": "Gabble2314",
+          "n": 3,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2346",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2345,
-    "checkedAt": "2026-12-01T19:09:31.106Z",
-    "baseCount": 11175,
-    "newEffectCards": 2,
+    "phase": 2346,
+    "checkedAt": "2026-12-01T19:28:45.081Z",
+    "baseCount": 11177,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11177,
+    "totalCount": 11180,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42669/",
-      "https://dm.takaratomy.co.jp/rule/qa/48123/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35477/",
+      "https://dm.takaratomy.co.jp/rule/qa/48123/",
+      "https://dm.takaratomy.co.jp/rule/qa/49089/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -409871,6 +409988,22 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2345,
+        "checkedAt": "2026-12-01T19:09:31.106Z",
+        "baseCount": 11175,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11177,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42669/",
+          "https://dm.takaratomy.co.jp/rule/qa/48123/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

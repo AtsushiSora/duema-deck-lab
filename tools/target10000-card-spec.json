@@ -140223,5 +140223,174 @@
         }
       ]
     }
+  },
+  "dm21-019": {
+    "phase": 2346,
+    "faces": [
+      {
+        "name": "囚われのパコネコ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "バトルゾーンにある自分の他のドリームメイトすべてのパワーは+1000される。\nこのクリーチャーがバトルを始める時、バトルゾーンにある自分の他のドリームメイトをかわりにバトルさせてもよい。\n相手がバトルゾーンにあるクリーチャーを選ぶ時、バトルゾーンに自分のビークル・ビーが１体でもあれば、相手はこのクリーチャーを選ぶことはできない。(ただし、このクリーチャーを攻撃またはブロックしてもよい)",
+        "race": "ドリームメイト",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g205Aura": {
+        "other": true,
+        "power": 1000,
+        "filter": {
+          "creature": true,
+          "race": "ドリームメイト"
+        }
+      },
+      "g762BattleProxyRace": "ドリームメイト",
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "filter": {
+              "creature": true,
+              "race": "ビークル・ビー"
+            },
+            "min": 1
+          }
+        },
+        "grants": {
+          "untargetable": true
+        }
+      }
+    }
+  },
+  "dmc47-017": {
+    "phase": 2346,
+    "faces": [
+      {
+        "name": "囚われのパコネコ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "バトルゾーンにある自分の他のドリームメイトすべてのパワーは+1000される。\nこのクリーチャーがバトルを始める時、バトルゾーンにある自分の他のドリームメイトをかわりにバトルさせてもよい。\n相手がバトルゾーンにあるクリーチャーを選ぶ時、バトルゾーンに自分のビークル・ビーが１体でもあれば、相手はこのクリーチャーを選ぶことはできない。(ただし、このクリーチャーを攻撃またはブロックしてもよい)",
+        "race": "ドリームメイト",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g205Aura": {
+        "other": true,
+        "power": 1000,
+        "filter": {
+          "creature": true,
+          "race": "ドリームメイト"
+        }
+      },
+      "g762BattleProxyRace": "ドリームメイト",
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "filter": {
+              "creature": true,
+              "race": "ビークル・ビー"
+            },
+            "min": 1
+          }
+        },
+        "grants": {
+          "untargetable": true
+        }
+      }
+    }
+  },
+  "dm25ex4-015": {
+    "phase": 2346,
+    "faces": [
+      {
+        "name": "無敵の超人",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーを[nn02]支払って召喚してもよい。そうしたら、このクリーチャーをバトルゾーンから超次元ゾーンに置く。\nT・ブレイカー\nこのクリーチャーが出た時、自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、自分はそれよりパワーが小さいクリーチャーに攻撃されない。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+        "race": "ジャイアント",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g568Alt": {
+        "cost": 2,
+        "paymentColors": [
+          "自然"
+        ],
+        "g1117MoveToExtra": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ChosenPowerGuard2346"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Fight240",
+          "self": true,
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dm26ex2-005": {
+    "phase": 2346,
+    "faces": [
+      {
+        "name": "嵐神 ミヅハノクエビコ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーは、呪文によって相手に選ばれない。\nこのクリーチャーが出た時または自分のターンのはじめに、相手は自身の山札の上から３枚を表向きにする。自分はその中から呪文を１枚選んでもよい。相手は残りを好きな順序で山札の下に置き、自分は選んだ呪文をコストを支払わずに唱える。",
+        "race": "ミズガミ/ロスト・クルセイダー・ドラゴン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Gabble2314",
+          "n": 3,
+          "optional": true
+        }
+      ],
+      "spellUntargetable": true,
+      "g174Start": [
+        {
+          "op": "Gabble2314",
+          "n": 3,
+          "optional": true
+        }
+      ]
+    }
   }
 }
