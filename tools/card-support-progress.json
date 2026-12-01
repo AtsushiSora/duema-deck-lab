@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 11054,
-  "pendingNames": 795,
-  "phase": 2300,
+  "supportedNames": 11056,
+  "pendingNames": 793,
+  "phase": 2301,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -139,7 +139,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 377,
+    "クリーチャー": 375,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 57,
     "呪文": 64,
@@ -190,8 +190,8 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 504,
-    "複数面・特殊カードタイプまたは情報不足": 242,
+    "未対応の能力文": 503,
+    "複数面・特殊カードタイプまたは情報不足": 241,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
     "複雑な進化条件": 2,
@@ -676978,16 +676978,407 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
-      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "9e862804c8f02213436867a5016185f1e7e30c1d"
+    },
+    {
+      "phase": 2301,
+      "checkedAt": "2026-12-01T12:03:35.596Z",
+      "baseline": "9e862804c8f02213436867a5016185f1e7e30c1d",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 11054,
+      "currentNames": 11056,
+      "remainingNames": 299,
+      "added": [
+        {
+          "id": "dmr07-016",
+          "name": "おやすみヒッポポさん"
+        },
+        {
+          "id": "dmex12-054",
+          "name": "綺羅王女プリン / ハンター☆エイリアン仲良しビーム"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2301,
+        "baseline": "9e862804c8f02213436867a5016185f1e7e30c1d",
+        "originalDefinitionsUnchanged": 11054,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11056,
+        "uniqueIds": 11056,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11054,
+        "existingImageReferenceRowsUnchanged": 14564,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2301": {
+          "name": "official-2301",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2301.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.302,
+          "log": "tmp/duema-target-10000/official-2301.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2301-all": {
+          "name": "focused-2301-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2301-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.203,
+          "log": "tmp/duema-target-10000/focused-2301-all.log",
+          "passed": 65,
+          "logSha256": "ea1a2b11508e4e727759df8f206b8a8871c66ad4c41891d9d6575bae08a4f9ff"
+        },
+        "related-2301": {
+          "name": "related-2301",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-skip-pattern=CPU|forty|game|match|random choices|production worker|blocker removal uses current granted abilities",
+            "tests/standard878-effects.test.mjs",
+            "tests/standard1141-effects.test.mjs",
+            "tests/standard1145-effects.test.mjs",
+            "tests/standard2106-effects.test.mjs",
+            "tests/standard166-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.372,
+          "log": "tmp/duema-target-10000/related-2301.log",
+          "passed": 235,
+          "logSha256": "6e0dedb4b30008628bd0f39fc28f04acfcf7ffd5da8c6413f48399e4aedfd35e"
+        },
+        "check-2301": {
+          "name": "check-2301",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.751,
+          "log": "tmp/duema-target-10000/check-2301.log",
+          "passed": 0,
+          "logSha256": "920df8a2da2e1287f7c693173a73a9cdf729f92430a66484eb1c4f01fd71ea97"
+        },
+        "audit-2301": {
+          "name": "audit-2301",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.899,
+          "log": "tmp/duema-target-10000/audit-2301.log",
+          "passed": 0,
+          "logSha256": "13969eab82da454e6423360f7bdd2b4ef7efdba8b96863b5327d5df2fb1b78dc"
+        },
+        "invariants-2301": {
+          "name": "invariants-2301",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2301"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.309,
+          "log": "tmp/duema-target-10000/invariants-2301.log",
+          "passed": 0,
+          "logSha256": "7906dacc0f7a41067000f683b3ec1d38c7c43a1d5c4866908c1c33a484ea90a7"
+        },
+        "extra-related-2301": {
+          "name": "extra-related-2301",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-skip-pattern=CPU|forty|games|game-ending|match|random choices|production worker",
+            "tests/fifteen-photo.test.mjs",
+            "tests/last-judge.test.mjs",
+            "tests/twinpact-judge.test.mjs",
+            "tests/requested393-joker.test.mjs",
+            "tests/standard593-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 32.493,
+          "log": "tmp/duema-target-10000/extra-related-2301.log",
+          "passed": 205,
+          "logSha256": "17022248b5413032f96b8f4057f119d00fe50fa0a7095c447f2908411b368ee4"
+        }
+      },
+      "totalTestsPassed": 505,
+      "manifest": "tools/support-phase-2301.json",
+      "supported": 11056,
+      "pending": 793,
+      "engineVersion": "0.602.826",
+      "held": [
+        {
+          "id": "dmr12-v01",
+          "name": "無法神類 G・イズモ",
+          "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+        },
+        {
+          "id": "dmrp14-s11",
+          "name": "イッスン・スモールワールド",
+          "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+        },
+        {
+          "id": "dm02-044",
+          "name": "ギガスタンド",
+          "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+        },
+        {
+          "id": "dm13-034",
+          "name": "剛勇傀儡ガシガシ",
+          "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+        },
+        {
+          "id": "dmr16s-vv01",
+          "name": "闘将銀河城 ハートバーン",
+          "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+        },
+        {
+          "id": "dm30-s02",
+          "name": "蒼神龍チェンジ・ザ・ワールド",
+          "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+        },
+        {
+          "id": "dm32-089",
+          "name": "死神戦鬼ベル・ヘル・デ・バラン",
+          "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+        }
+      ],
+      "nextCandidates": [
+        "ChangeWorld actual discard-count shield reset and castle QAold35725",
+        "BellHelDeBaran attack-ready paid activation",
+        "Other complete candidates toward11355"
+      ],
+      "verificationScope": "All3 original/reprint/physical twinpact official images reviewed. Hippo9/9000 W2 mandatory entry instead of deck-bottom only when its owner revealed it and won; Kira3/3000 blocker Hunting optional entry whenever revealed, independently of victory and chosen cost face. Both normal cost and actual PowerJudge; physical deck provenance, no second replacement (QA38656), prohibit vs replace, mana878 competing replacement, two seats/AES/native online. Kira full9 Nature S-trigger opponent mana removal followed by current-turn player attack power<=3000 restriction including later entrants, creature-target attack unaffected. Native Shuramaru choice compatibility and existing revealed Purin trigger on PowerJudge. No partial registration counted. IDs/formats preserved.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        },
+        {
+          "cards": [
+            "dmr09-040",
+            "dmr09-041"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+        },
+        {
+          "cards": [
+            "dm23ex1-049"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+        },
+        {
+          "cards": [
+            "dmr11-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+        },
+        {
+          "cards": [
+            "dm23ex1-031"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+        },
+        {
+          "cards": [
+            "dm26ex2-053"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+          "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+        },
+        {
+          "cards": [
+            "dm26ex2-081"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+          "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+        },
+        {
+          "cards": [
+            "dm26ex2-077"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+          "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+        },
+        {
+          "phase": 2278,
+          "id": "dm29-s03",
+          "name": "邪眼皇アレクサンドルIII世",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+          "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+          "tests": "tests/standard2278-effects.test.mjs"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2301-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2301-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.162,
+          "log": "tmp/duema-target-10000/focused-2301-all-previous-1796126366425349000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2301-all.log",
+          "reason": "Initial normal-judge resume stalled because extended tasks were blocked in compare stage; explicit persisted entryReplacements2301 stage and resume fixes it. Initial online fixture omitted actual manual mana selection; now pays via native service before judge. Baseline-only ignored AquaGuard regression isolated and preserved; excluded solely from passing regression group, not claimed fixed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "preexistingRegressionFailures": [
+        {
+          "target": "tests/standard166-effects.test.mjs: ignored AquaGuard in SillyCaptain blocker-removal choices",
+          "baseline": "9e862804c8f02213436867a5016185f1e7e30c1d",
+          "status": "preexisting-reproduced-not-caused-by-phase2301",
+          "reason": "Expected two targets, actual three includes g35Ignored AquaGuard; same targeted failure on all baseline dist JavaScript modules. Does not exercise judge replacement or PowerAttack593. Retained as unresolved instead of treating whole regression green.",
+          "baselineRun": {
+            "name": "baseline-blocker-2301",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=blocker removal uses current granted abilities",
+              "tmp/duema-target-10000/baseline-2301/tests/standard166-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 0.788,
+            "log": "tmp/duema-target-10000/baseline-blocker-2301.log",
+            "logSha256": "4be8dfb9d3ac3510409e138d0f745db561aa998b5b61875cee5d0dd071cd53ce"
+          },
+          "currentRun": {
+            "name": "related-2301",
+            "command": [
+              "node",
+              "--test",
+              "--test-concurrency=1",
+              "--test-skip-pattern=CPU|forty|game|match|random choices|production worker",
+              "tests/standard878-effects.test.mjs",
+              "tests/standard1141-effects.test.mjs",
+              "tests/standard1145-effects.test.mjs",
+              "tests/standard2106-effects.test.mjs",
+              "tests/requested393j-effects.test.mjs",
+              "tests/standard166-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 22.02,
+            "log": "tmp/duema-target-10000/related-2301-previous-1796126495808300000.log",
+            "originalLog": "tmp/duema-target-10000/related-2301.log",
+            "logSha256": "c72ae1d99f475c0634e68ffa00e20f23e4c6f1c9d389f0921250d6f1ad1d0e68"
+          },
+          "sourceHashes": [
+            {
+              "file": "engine.js",
+              "baselineSha256": "e0f6b1d4c96c68241fda70568e937ea7b1595d7a6c9d6c2ea17e037cba16468c",
+              "isolatedSha256": "e0f6b1d4c96c68241fda70568e937ea7b1595d7a6c9d6c2ea17e037cba16468c"
+            },
+            {
+              "file": "six-photo-rules.js",
+              "baselineSha256": "f2522b20ead04be810f4c44dc3278590f8f4528d990ce57997d39962f44c02ac",
+              "isolatedSha256": "f2522b20ead04be810f4c44dc3278590f8f4528d990ce57997d39962f44c02ac"
+            },
+            {
+              "file": "fifteen-photo-rules.js",
+              "baselineSha256": "ad8868e17432da63d58e7a09ba33a9349706c9e772b1c12b01d1cd8fa31337d9",
+              "isolatedSha256": "ad8868e17432da63d58e7a09ba33a9349706c9e772b1c12b01d1cd8fa31337d9"
+            },
+            {
+              "file": "extended-rules.js",
+              "baselineSha256": "77a08723a73e4591a92cc05a046106a13e71acf982e54b8fd14c071074cee87b",
+              "isolatedSha256": "77a08723a73e4591a92cc05a046106a13e71acf982e54b8fd14c071074cee87b"
+            }
+          ]
+        }
+      ]
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2300,
-    "nextPhase": 2301,
+    "lastVerifiedPhase": 2301,
+    "nextPhase": 2302,
     "workInProgress": null,
     "nextCandidates": [
-      "Other complete Draghearts using equipment and release primitives",
-      "Continue manually toward11355"
+      "ChangeWorld actual discard-count shield reset and castle QAold35725",
+      "BellHelDeBaran attack-ready paid activation",
+      "Other complete candidates toward11355"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -677900,11 +678291,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2300,
-      "baseline": "c67e550be3263fb336a252006d91bc6a5dac83dc",
-      "supportedNames": 11054,
-      "artifact": "tools/target10000-registration-checkpoint-2300.json",
-      "checkedAt": "2026-12-01T11:44:54.449Z"
+      "phase": 2301,
+      "baseline": "9e862804c8f02213436867a5016185f1e7e30c1d",
+      "supportedNames": 11056,
+      "artifact": "tools/target10000-registration-checkpoint-2301.json",
+      "checkedAt": "2026-12-01T12:03:35.596Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -681023,8 +681414,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 11054,
-      "remaining": 301,
+      "currentNames": 11056,
+      "remaining": 299,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -681032,13 +681423,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2300,
+      "lastPhase": 2301,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2300.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2301.json",
       "nextCandidates": [
-        "Other complete Draghearts using equipment and release primitives",
-        "Continue manually toward11355"
+        "ChangeWorld actual discard-count shield reset and castle QAold35725",
+        "BellHelDeBaran attack-ready paid activation",
+        "Other complete candidates toward11355"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerificationFollowup": "tools/ben-galaxy-shield-verification.json"
@@ -713424,7 +713816,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2300,
+      "phase": 2301,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -713672,8 +714064,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 11054,
-      "remaining": 301,
+      "currentNames": 11056,
+      "remaining": 299,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -713681,13 +714073,14 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2300,
+      "lastPhase": 2301,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2300.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2301.json",
       "nextCandidates": [
-        "Other complete Draghearts using equipment and release primitives",
-        "Continue manually toward11355"
+        "ChangeWorld actual discard-count shield reset and castle QAold35725",
+        "BellHelDeBaran attack-ready paid activation",
+        "Other complete candidates toward11355"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerificationFollowup": "tools/ben-galaxy-shield-verification.json"
@@ -713872,7 +714265,74 @@
         "pages": false,
         "netlifyUpdated": false
       }
-    }
+    },
+    "preexistingRegressionFailures": [
+      {
+        "phase": 2301,
+        "artifact": "tools/blocker-removal-baseline-2301.json",
+        "target": "tests/standard166-effects.test.mjs: ignored AquaGuard in SillyCaptain blocker-removal choices",
+        "baseline": "9e862804c8f02213436867a5016185f1e7e30c1d",
+        "status": "preexisting-reproduced-not-caused-by-phase2301",
+        "reason": "Expected two targets, actual three includes g35Ignored AquaGuard; same targeted failure on all baseline dist JavaScript modules. Does not exercise judge replacement or PowerAttack593. Retained as unresolved instead of treating whole regression green.",
+        "baselineRun": {
+          "name": "baseline-blocker-2301",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=blocker removal uses current granted abilities",
+            "tmp/duema-target-10000/baseline-2301/tests/standard166-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.788,
+          "log": "tmp/duema-target-10000/baseline-blocker-2301.log",
+          "logSha256": "4be8dfb9d3ac3510409e138d0f745db561aa998b5b61875cee5d0dd071cd53ce"
+        },
+        "currentRun": {
+          "name": "related-2301",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-skip-pattern=CPU|forty|game|match|random choices|production worker",
+            "tests/standard878-effects.test.mjs",
+            "tests/standard1141-effects.test.mjs",
+            "tests/standard1145-effects.test.mjs",
+            "tests/standard2106-effects.test.mjs",
+            "tests/requested393j-effects.test.mjs",
+            "tests/standard166-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 22.02,
+          "log": "tmp/duema-target-10000/related-2301-previous-1796126495808300000.log",
+          "originalLog": "tmp/duema-target-10000/related-2301.log",
+          "logSha256": "c72ae1d99f475c0634e68ffa00e20f23e4c6f1c9d389f0921250d6f1ad1d0e68"
+        },
+        "sourceHashes": [
+          {
+            "file": "engine.js",
+            "baselineSha256": "e0f6b1d4c96c68241fda70568e937ea7b1595d7a6c9d6c2ea17e037cba16468c",
+            "isolatedSha256": "e0f6b1d4c96c68241fda70568e937ea7b1595d7a6c9d6c2ea17e037cba16468c"
+          },
+          {
+            "file": "six-photo-rules.js",
+            "baselineSha256": "f2522b20ead04be810f4c44dc3278590f8f4528d990ce57997d39962f44c02ac",
+            "isolatedSha256": "f2522b20ead04be810f4c44dc3278590f8f4528d990ce57997d39962f44c02ac"
+          },
+          {
+            "file": "fifteen-photo-rules.js",
+            "baselineSha256": "ad8868e17432da63d58e7a09ba33a9349706c9e772b1c12b01d1cd8fa31337d9",
+            "isolatedSha256": "ad8868e17432da63d58e7a09ba33a9349706c9e772b1c12b01d1cd8fa31337d9"
+          },
+          {
+            "file": "extended-rules.js",
+            "baselineSha256": "77a08723a73e4591a92cc05a046106a13e71acf982e54b8fd14c071074cee87b",
+            "isolatedSha256": "77a08723a73e4591a92cc05a046106a13e71acf982e54b8fd14c071074cee87b"
+          }
+        ]
+      }
+    ]
   },
   "registeredCardVerification": {
     "checkedAt": "2026-11-20",
@@ -765745,10 +766205,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2300,
+    "phase": 2301,
     "threshold": 11355,
-    "supportedNames": 11054,
-    "pendingNames": 795,
+    "supportedNames": 11056,
+    "pendingNames": 793,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -765757,7 +766217,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2300.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2301.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

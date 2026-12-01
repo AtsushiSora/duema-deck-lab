@@ -1,0 +1,63 @@
+{
+  "target": "tests/standard166-effects.test.mjs: ignored AquaGuard in SillyCaptain blocker-removal choices",
+  "baseline": "9e862804c8f02213436867a5016185f1e7e30c1d",
+  "status": "preexisting-reproduced-not-caused-by-phase2301",
+  "reason": "Expected two targets, actual three includes g35Ignored AquaGuard; same targeted failure on all baseline dist JavaScript modules. Does not exercise judge replacement or PowerAttack593. Retained as unresolved instead of treating whole regression green.",
+  "baselineRun": {
+    "name": "baseline-blocker-2301",
+    "command": [
+      "node",
+      "--test",
+      "--test-name-pattern=blocker removal uses current granted abilities",
+      "tmp/duema-target-10000/baseline-2301/tests/standard166-effects.test.mjs"
+    ],
+    "code": 1,
+    "timedout": false,
+    "seconds": 0.788,
+    "log": "tmp/duema-target-10000/baseline-blocker-2301.log",
+    "logSha256": "4be8dfb9d3ac3510409e138d0f745db561aa998b5b61875cee5d0dd071cd53ce"
+  },
+  "currentRun": {
+    "name": "related-2301",
+    "command": [
+      "node",
+      "--test",
+      "--test-concurrency=1",
+      "--test-skip-pattern=CPU|forty|game|match|random choices|production worker",
+      "tests/standard878-effects.test.mjs",
+      "tests/standard1141-effects.test.mjs",
+      "tests/standard1145-effects.test.mjs",
+      "tests/standard2106-effects.test.mjs",
+      "tests/requested393j-effects.test.mjs",
+      "tests/standard166-effects.test.mjs"
+    ],
+    "code": 1,
+    "timedout": false,
+    "seconds": 22.02,
+    "log": "tmp/duema-target-10000/related-2301-previous-1796126495808300000.log",
+    "originalLog": "tmp/duema-target-10000/related-2301.log",
+    "logSha256": "c72ae1d99f475c0634e68ffa00e20f23e4c6f1c9d389f0921250d6f1ad1d0e68"
+  },
+  "sourceHashes": [
+    {
+      "file": "engine.js",
+      "baselineSha256": "e0f6b1d4c96c68241fda70568e937ea7b1595d7a6c9d6c2ea17e037cba16468c",
+      "isolatedSha256": "e0f6b1d4c96c68241fda70568e937ea7b1595d7a6c9d6c2ea17e037cba16468c"
+    },
+    {
+      "file": "six-photo-rules.js",
+      "baselineSha256": "f2522b20ead04be810f4c44dc3278590f8f4528d990ce57997d39962f44c02ac",
+      "isolatedSha256": "f2522b20ead04be810f4c44dc3278590f8f4528d990ce57997d39962f44c02ac"
+    },
+    {
+      "file": "fifteen-photo-rules.js",
+      "baselineSha256": "ad8868e17432da63d58e7a09ba33a9349706c9e772b1c12b01d1cd8fa31337d9",
+      "isolatedSha256": "ad8868e17432da63d58e7a09ba33a9349706c9e772b1c12b01d1cd8fa31337d9"
+    },
+    {
+      "file": "extended-rules.js",
+      "baselineSha256": "77a08723a73e4591a92cc05a046106a13e71acf982e54b8fd14c071074cee87b",
+      "isolatedSha256": "77a08723a73e4591a92cc05a046106a13e71acf982e54b8fd14c071074cee87b"
+    }
+  ]
+}

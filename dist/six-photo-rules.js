@@ -1,3 +1,4 @@
+import {createJudgeEntryReplacements2301} from './judge-entry-replacements.js';
 import {createManaTapCosts2292} from './mana-tap-costs.js';
 import {queueExtraTurn} from './extra-turns.js?v=0.722.33-tabletop-20261130';
 import {buzzEntry1411} from './requested1411-rules.js?v=0.722.33-tabletop-20261130';
@@ -17,6 +18,7 @@ export function createSixPhotoRules(api){
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
  const raid764=createChampionRaid(api,'g34_');
  const manaTap2292=createManaTapCosts2292(api);
+ const judgeEntry2301=createJudgeEntryReplacements2301(api);
  const attackConditionReading481=new WeakSet(),playerStopReading567=new WeakSet();
  const yagyuConditionReading1899=new WeakSet(),battleColorReading1905=new WeakSet();
  const shieldAdds918=new WeakMap(),firstShieldAdds2242=new WeakMap();
@@ -2985,7 +2987,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ function run(s,t){if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
    if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length) )return [];
@@ -3412,8 +3414,9 @@ export function createSixPhotoRules(api){
   choice(s,t,'攻撃できる自分のクリーチャーを1体選ぶ',options,player);
   break;
  }
+ case'g34_JudgeResume2301':api.resumeJudge2301(s);break;
  case'g34_PowerAttack593':{
-  const lock={kind:'g593AttackPower',player:t.both?null:1-t.p,max:t.max,playerOnly:!!t.playerOnly,expires:'start',who:t.p};
+  const lock={kind:'g593AttackPower',player:t.both?null:1-t.p,max:t.max,playerOnly:!!t.playerOnly,expires:t.g2301UntilEnd?'end':'start',who:t.g2301UntilEnd?s.active:t.p};
   if(t.g1063SourcePower){
    lock.ref={uid:t.uid,incarnation:t.incarnation};
   }else{
@@ -10321,7 +10324,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_ZeroRinne2087':if(v)start(s,t,[{op:'ZeroRinneCast2087'},{op:'Ramp',n:5,g809Together:true}]);break;
  case'g34_RainbowRecover2087':put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_DaijagenChoose2086':
@@ -15619,7 +15622,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return chooser!==owner&&api.isSpellChoice(s)&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&
    s.players[owner].battle.some(field=>!field.sealed&&!field.faceDown&&effective(field,s).g1674SpellProtection);
  },
- forced546,jokerCount539,gravePermits294,manaPermits297,protects608,gravePermits1226,consumeGraveUse1226,blockerAura1226,
+ judgeEntry2301:judgeEntry2301.schedule,forced546,jokerCount539,gravePermits294,manaPermits297,protects608,gravePermits1226,consumeGraveUse1226,blockerAura1226,
  permitLabel450(s,p,permit){
   if(typeof permit!=='string')return '';
   if(permit.startsWith('g1288:')){
@@ -15939,7 +15942,7 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
  }
  function countExecution(s,p,c){const prev=s.g34Executions?.[p];(s.g34Executions??=[null,null])[p]={turn:s.turn,n:prev?.turn===s.turn?prev.n+1:1};if(s.active===p&&cost(c)<=9)for(const x of active(s,1-p,'dokindante'))queue(s,1-p,x,[E('Draw',{n:1,optional:true}),exec('hand',9,{spellOnly:true})]);}
 
- const fifteen=createFifteenPhotoRules({...api,start,tasks,send,key,live,matches,canPut,notifyUntapped:(s,p,x)=>combined.untapped(s,p,x)});
+ const fifteen=createFifteenPhotoRules({...api,judgeEntry2301:judgeEntry2301.schedule,start,tasks,send,key,live,matches,canPut,notifyUntapped:(s,p,x)=>combined.untapped(s,p,x)});
  const combined={...hooks};
  for(const k of ['entry','attack','attackStart','tapped','untapped','shieldLeft','graveAdded','played','spellCast','leaving','attackEnd','expire','inherit']){const a=hooks[k],b=fifteen[k];if(b)combined[k]=(...args)=>{a?.(...args);b(...args);};}
  for(const k of ['turnStart','end','mainActions'])combined[k]=(...args)=>[...(hooks[k]?.(...args)||[]),...(fifteen[k]?.(...args)||[])];

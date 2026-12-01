@@ -128951,5 +128951,123 @@
         "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy13-015b.jpg"
       }
     }
+  },
+  "dmr07-016": {
+    "phase": 2301,
+    "faces": [
+      {
+        "name": "おやすみヒッポポさん",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "自分がこのクリーチャーを見せてガチンコ・ジャッジに勝った時、このクリーチャーを山札の下に置くかわりにバトルゾーンに出す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "ドリームメイト",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g2301JudgeEntry": {
+        "winOnly": true
+      }
+    }
+  },
+  "dmex12-040": {
+    "phase": 2301,
+    "faces": [
+      {
+        "name": "おやすみヒッポポさん",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分がこのクリーチャーを見せてガチンコ・ジャッジに勝った時、このクリーチャーを山札の一番下に置くかわりにバトルゾーンに出す。",
+        "race": "ドリームメイト",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g2301JudgeEntry": {
+        "winOnly": true
+      }
+    }
+  },
+  "dmex12-054": {
+    "phase": 2301,
+    "faces": [
+      {
+        "name": "綺羅王女プリン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ブロッカーブロッカー\nハンティング（バトル中、このクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される）\nガチンコ・ジャッジでこのクリーチャーを見せた時、山札の一番下に置くかわりにバトルゾーンに出してもよい。",
+        "race": "ハンター/エイリアン",
+        "powerText": "3000",
+        "missingFields": []
+      },
+      {
+        "name": "ハンター☆エイリアン仲良しビーム",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。\nこのターン、パワー3000以下のクリーチャーは自分を攻撃できない。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g166Hunting": true,
+      "g2301JudgeEntry": {
+        "optional": true
+      },
+      "spellFace": {
+        "name": "ハンター☆エイリアン仲良しビーム",
+        "type": "spell",
+        "cost": 9,
+        "power": 0,
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "race": "",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "filter": {
+              "creature": true
+            }
+          },
+          {
+            "op": "PowerAttack593",
+            "max": 3000,
+            "playerOnly": true,
+            "g2301UntilEnd": true
+          }
+        ]
+      }
+    }
   }
 }

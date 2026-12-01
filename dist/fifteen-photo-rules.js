@@ -70,13 +70,19 @@ export function createFifteenPhotoRules(api){
  const queue=(s,p,x,defs)=>api.send(s,p,x,'Sequence',{defs});
  function zoneMove(s,p,origin,uid,to,t={}){if(!api.canMoveZone(s,p,origin))return;if(to==='shields'&&!api.canAddShield(s,p)){if(origin==='deck')s.players[p].g35Protected=(s.players[p].g35Protected||[]).filter(x=>x!==uid);return;}if(origin==='battle'){move(s,[{player:p,uid,to,destroy:to==='grave',controller:t.controller??t.p}]);return;}const own=s.players[p],x=remove(own[origin],uid);if(!x)return;own.g35Protected=(own.g35Protected||[]).filter(id=>id!==uid);const fallback=origin==='deck'&&['mana','shields'].includes(to)&&api.deckRedirect(s,p)||to==='mana'&&api.manaRedirect(s,p)?'grave':to,dest=origin==='deck'?api.deckDestination1365(s,p,to,fallback):fallback;clear(x,dest);if(t.tapped&&dest==='mana')x.tapped=true;if(dest==='under'){const u=unit(s,t);if(u)(u.under??=[]).push(x);else api.addZone(s,p,'grave',x);}else api.addZone(s,p,dest,x);if(dest==='shields')api.notifyShieldAdded(s,p,x);}
  function reveal(s,t,n,p=t.p){if(api.deckLocked(s,p))return[];const own=s.players[p],reserved=new Set(Object.entries(own).filter(([k,v])=>/Protected$|Reveals$/.test(k)&&Array.isArray(v)).flatMap(([,v])=>v)),ids=policyLook(s,p,n,own.deck.filter(x=>!reserved.has(x.uid)),api).map(x=>x.uid);(own.g35Protected??=[]).push(...ids);api.log(s,t.p,'reveal',card(t.source).name+'：'+ids.map(id=>card(own.deck.find(x=>x.uid===id)).name).join('・'),{cardId:t.source});return ids;}
- function order(s,t,ids,p=t.p,top=false){put(s,task('g35_Order',p,t.source,{ids,ordered:[],top}));}
+ function order(s,t,ids,p=t.p,top=false){const next=task('g35_Order',p,t.source,{ids,ordered:[],top}),x=ids.length===1&&s.players[p].deck.find(x=>x.uid===ids[0]),mark=x?.g2301PowerJudge;if(!top&&mark){delete x.g2301PowerJudge;if(mark.serial===(x.zoneSerial||0)&&api.judgeEntry2301(s,p,x.uid,mark.won,[next]))return;}put(s,next);}
  function powerJudge(s,t){
   const first=reveal(s,t,1),second=reveal(s,t,1,1-t.p);
   const a=data(s,t).deck.find(x=>x.uid===first[0]),b=s.players[1-t.p].deck.find(x=>x.uid===second[0]);
   // A revealed card beats an unavailable reveal, and the ability's user wins ties (QA43489, QA47365).
   const power=x=>x?api.revealedPower(x,s):-Infinity;
-  return {first,second,a,won:power(a)>=power(b)};
+  const won=power(a)>=power(b);
+  for(const [p,ids,win]of[[t.p,first,won],[1-t.p,second,!won]]){
+   const x=s.players[p].deck.find(x=>x.uid===ids[0]);if(!x)continue;
+   api.judgeRevealed2301(s,p,x);
+   if(card(x).g2301JudgeEntry)x.g2301PowerJudge={won:win,serial:x.zoneSerial||0};
+  }
+  return {first,second,a,won};
  }
  function deploy(s,t,origin,uid,more={}){give(s,t,[E('Put',{origin,target:uid,...more})]);}
  function execute(s,t,origin,uid,face=0,more={}){give(s,t,[C('executeCard',{origin,target:uid,face,...more})]);}
