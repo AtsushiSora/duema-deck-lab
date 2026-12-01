@@ -3572,17 +3572,23 @@ export function createSixPhotoRules(api){
    cast(s,p,t.uid,false,null,0,t.payment,origin,'破壊を伴う召喚',false,t.permit);
    break;
   }
-  const plan=destroySummon1148(s,p,cardInZone,origin);
+  const plan=destroySummon1148(s,p,cardInZone,origin,t.g2350Reducers||[]);
   if(!plan||!plan.permits.includes(t.permit))break;
   const remaining=plan.rows.filter(y=>!t.selected.includes(y.uid));
   if(t.selected.length===rule.count){
-   put(s,{...t,...(rule.g2304TripleCost?{op:'g34_DarsisMill2304'}:{}),payment:{...plan.payment,cost:plan.amount,fixedPayment:true}});
+   put(s,{...t,...(t.g2350Reducers?.length?{op:'g34_DestroyReducers2350'}:rule.g2304TripleCost?{op:'g34_DarsisMill2304'}:{}),payment:{...plan.payment,cost:plan.amount,fixedPayment:true}});
    move(s,t.selected.map(uid=>({player:p,uid,to:'grave',destroy:true,toOwnerGrave:true,controller:p,
     ...(!rule.reduction?{replacement:true}:{}),...(rule.g1202Unreplaceable?{selfDeath:true}:{})})));
   }else if(remaining.length>=rule.count-t.selected.length){
    choice(s,t,'召喚のため破壊する自分のクリーチャーを選ぶ（'+t.selected.length+'/'+rule.count+'）',
     [...remaining.map(y=>opt(card(y).name,y.uid,-cost(effective(y,s)),y.cardId)),opt('召喚をやめる',null,-1000)]);
   }
+  break;
+ }
+ case'g34_DestroyReducers2350':{
+  const refs=t.g2350Reducers||[],ref=refs[0];if(!ref){put(s,{...t,op:'g34_DestroySummon1148'});break;}
+  put(s,{...t,g2350Reducers:refs.slice(1)});
+  const x=own.battle.find(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation);if(x)move(s,[{player:t.p,uid:x.uid,to:'grave',destroy:true,toOwnerGrave:true,controller:t.p}]);
   break;
  }
  case'g34_DarsisMill2304':{api.mill(s,t.p,1,{together:true,replacement:true});if(s.winner===null)put(s,{...t,op:'g34_DarsisDiscard2304'});break;}
@@ -5727,9 +5733,19 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'Execute',origin:'hand',spellOnly:true,optional:true,filter:{g228Face:{type:'spell'}},g1962BelowCost:limit}]);
   break;
  }
+ case'g34_FlareReveal2350':{
+  const ids=look(s,{...t,n:2,public:true,g1826PublicReveal:true}),rows=ids.map(uid=>own.deck.find(y=>y.uid===uid)).filter(Boolean);
+  const printed=rows.map(y=>api.zoneCard(s,t.p,y,'deck'));
+  const infinite=printed.filter(c=>cost(c)===Infinity).length,finite=printed.reduce((n,c)=>n+(cost(c)===Infinity?0:cost(c)),0);
+  // QA46527: infinity plus a positive cost is greater than a single infinity.
+  const enough=rows.length===2&&printed.every(c=>c.type==='creature')&&(t.costs||[]).some(n=>n==='∞'?infinite===0||infinite===1&&finite===0:infinite===0&&finite<=n);
+  if(enough)start(s,t,[{op:'Select',origin:'deck',g530Ids:ids,n:'all',allMatches:true,deploy:true,g1991FutureEvolution:true,filter:{creature:true},after:[{op:'RevealRelease514',ids}]}]);
+  else start(s,t,[{op:'Select',origin:'deck',g530Ids:ids,n:'all',allMatches:true,to:'hand',after:[{op:'RevealRelease514',ids}]}]);
+  break;
+ }
  case'g34_DiscardCost1961':{
   const owner=t.mode==='evil'?t.p:1-t.p,hand=s.players[owner].hand;
-  if(!hand.length)break;
+  if(!hand.length){if(t.g2350Flare)put(s,{...t,op:'g34_FlareReveal2350',costs:[]});break;}
   if(t.mode==='wolf'){
    if(api.handProtected(s,{p:owner,source:t.source,causedBy:t.p}))break;
    const y=hand[Math.floor(api.random(s)*hand.length)];
@@ -5745,6 +5761,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_DiscardResult1961':{
+  if(t.g2350Flare){put(s,{...t,op:'g34_FlareReveal2350',costs:t.discarded?t.costs:[]});break;}
   if(t.mode!=='touch'&&!t.discarded)break;
   if(t.costs.length===1)put(s,{...t,op:'g34_DiscardReference1961',reference:t.costs[0]});
   else choice(s,{...t,op:'g34_DiscardReference1961'},'捨てたカードの参照するコストを選ぶ',t.costs.map(n=>opt('コスト '+n,n,t.stage1961==='lock'?(n==='∞'?-100:100-n):(n==='∞'?100:n))));
@@ -16262,13 +16279,17 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   for(const origin of ['hand','mana','grave'])for(const x of own[origin]){
    if(x.faceDown||!card(x).g1148DestroySummon)continue;
-   const plan=destroySummon1148(s,p,x,origin);
+   const reducerRows=card(x).g2350AbyssCombined?creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1880AbyssSacrifice):[];
+   const combinations=reducerRows.reduce((all,y)=>[...all,...all.map(refs=>[...refs,{uid:y.uid,incarnation:y.incarnation||0,amount:effective(y,s).g1880AbyssSacrifice}])],[[]]);
+   for(const g2350Reducers of combinations){
+   const plan=destroySummon1148(s,p,x,origin,g2350Reducers);
    if(!plan)continue;
    const {c,rule,amount,permits}=plan;
    const zone=origin==='grave'?'墓地から':origin==='mana'?'マナから':'';
    for(const permit of permits)out.push({kind:'play',alternative:'sixPhoto',role:'destroySummon1148',
-    uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,cost:amount,
-    label:c.name+'を'+zone+'召喚（自分の'+rule.count+'体を破壊'+(amount?'・'+amount+'マナ':'')+'）'});
+    uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,cost:amount,...(g2350Reducers.length?{g2350Reducers}:{}),
+    label:c.name+'を'+zone+'召喚（自分の'+rule.count+'体を破壊'+(g2350Reducers.length?'・追加軽減'+g2350Reducers.length+'体':'')+(amount?'・'+amount+'マナ':'')+'）'});
+   }
   }
   // Alternative payment changes neither printed civilizations nor zone permissions.
   for(const origin of['hand','mana','grave'])for(const x of own[origin]){
@@ -16362,7 +16383,7 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
    return;
   }
   if(a.role==='destroySummon1148'){
-   put(s,task('g34_DestroySummon1148',p,a.cardId,{uid:a.uid,origin:a.origin,permit:a.manaPermit??null,selected:[]}));
+   put(s,task('g34_DestroySummon1148',p,a.cardId,{uid:a.uid,origin:a.origin,permit:a.manaPermit??null,selected:[],...(a.g2350Reducers?{g2350Reducers:a.g2350Reducers}:{})}));
    return;
   }
   if(a.role==='tapCast976'){
@@ -16426,18 +16447,19 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
   }):creatures(s,p);
   return eligible.filter(x=>!x.sealed&&!x.faceDown&&!x.tapped&&(!color||colors(effective(x,s,true)).includes(color))&&(!filter||matches(s,p,x,filter)));
  }
- function destroySummon1148(s,p,x,origin){
+ function destroySummon1148(s,p,x,origin,reducers=[]){
   const c=api.zoneCard(s,p,x,origin),rule=c.g1148DestroySummon,own=s.players[p];
-  if(!rule||rule.origin&&rule.origin!==origin||own.shields.length<(rule.minShields??0)||
+  if(!rule||c.g2350AbyssCombined&&api.handAbilityIgnored(s,x)||rule.origin&&rule.origin!==origin||own.shields.length<(rule.minShields??0)||
    !api.canCast(s,p,c,origin)||!api.canEnter(s,p,c,{origin,execution:true}))return null;
   if(rule.g2304TripleCost&&(api.handAbilityIgnored(s,x)||!own.deck.length||!own.hand.some(y=>origin!=='hand'||y.uid!==x.uid)))return null;
+  if(reducers.some(r=>!c.g2350AbyssCombined||!own.battle.some(y=>y.uid===r.uid&&(y.incarnation||0)===r.incarnation&&!y.sealed&&!y.faceDown&&effective(y,s).g1880AbyssSacrifice===r.amount)))return null;
   const permits=rule.origin===origin?[null]:[...new Set(api.costAltPermits568(s,p,x,c,origin))];
   if(!permits.length||rule.reduction&&creatures(s,1-p).some(y=>!y.sealed&&effective(y,s).noCostReduction))return null;
   const rows=(rule.g1883Seeds?own.battle.filter(y=>api.isCreature(s,y)||api.zoneCard(s,p,y,'battle').type==='seed'||api.zoneCard(s,p,y,'battle').seedCreature||api.zoneCard(s,p,y,'battle').natureAce4):creatures(s,p)).filter(y=>!y.sealed&&!y.faceDown&&(rule.reduction||
    api.canLeave(s,p,y,{destroy:true})&&!hooks.destroySafe409(s,y)&&!hooks.zeroSafe(s,y)&&
    !(effective(y,s).caddy&&api.manaMoveForbidden(s,p))));
   if(rows.length<rule.count)return null;
-  const payment=rule.reduction?{g39Reduction:rule.reduction}:rule.cost===0?
+  const payment=rule.reduction?{g39Reduction:rule.reduction+reducers.reduce((n,r)=>n+r.amount,0)}:rule.cost===0?
    {cost:0,g568PaymentColors:[],fixedPayment:true}:{cost:rule.cost,g568PaymentColors:['闇']};
   const quote={...c,...payment,printedCost:c.cost,summonOrigin:origin,executionUid:x.uid};
    const amount=api.summonCost(s,p,quote);

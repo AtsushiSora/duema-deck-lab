@@ -372433,18 +372433,102 @@
       ],
       "supportBatch": "phase-2349",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-007",
+      "name": "悪魔神フレアスポーン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "デーモン・コマンド",
+      "text": "NEO進化：闇、火、または自然のクリーチャー１体の上に置いてもよい。\nNEO進化クリーチャーとして召喚するなら、このクリーチャーの召喚コストを２少なくする。\nW・ブレイカー\nこのクリーチャーが出た時、自分の手札を１枚捨て、その後、自分の山札の上から２枚を表向きにする。こうして表向きにしたカードがすべてクリーチャーで、コストの合計がその捨てたカードのコスト以下なら、表向きにした２体を出す。そうでなければ、表向きにした２枚を手札に加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-007",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "g1059NeoSummonDiscount": 2,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DiscardCost1961",
+          "mode": "evil",
+          "g2350Flare": true
+        }
+      ],
+      "supportBatch": "phase-2350",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp2-004",
+      "name": "ラーテ:ガ:フヨーキ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 11000,
+      "race": "ノワールアビス",
+      "text": "このクリーチャーを召喚する時、自分のクリーチャーを２体破壊してもよい。そうしたら、このクリーチャーの召喚コストを３少なくする。\nW・ブレイカー\nこのクリーチャーが召喚によって出た時、アビス・W・メクレイド８する。（アビス・W・メクレイド８：自分の山札の上から６枚を見る。その中から、コスト８以下のアビスを２枚まで、コストを支払わずに使う。残りを好きな順序で山札の下に置く）\n自分のアビス・クリーチャーすべてに「スレイヤー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp2-004",
+      "limit": 4,
+      "g1148DestroySummon": {
+        "count": 2,
+        "reduction": 3
+      },
+      "g2350AbyssCombined": true,
+      "breaker": 2,
+      "g1087SummonEntry": [
+        {
+          "op": "DoubleRaid1206",
+          "race": "アビス",
+          "max": 8
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "アビス"
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2350",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2349,
-    "checkedAt": "2026-12-01T20:05:22.566Z",
-    "baseCount": 11188,
+    "phase": 2350,
+    "checkedAt": "2026-12-01T20:12:01.160Z",
+    "baseCount": 11190,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11190,
+    "totalCount": 11192,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37207/"
+      "https://dm.takaratomy.co.jp/rule/qa/46527/",
+      "https://dm.takaratomy.co.jp/rule/qa/43586/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -410529,6 +410613,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/40609/",
           "https://dm.takaratomy.co.jp/rule/qa/47492/",
           "https://dm.takaratomy.co.jp/rule/qa/34253/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2349,
+        "checkedAt": "2026-12-01T20:05:22.566Z",
+        "baseCount": 11188,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11190,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37207/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
