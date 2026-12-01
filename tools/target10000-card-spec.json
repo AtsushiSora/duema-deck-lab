@@ -136035,5 +136035,81 @@
         }
       ]
     }
+  },
+  "dmex19-007": {
+    "phase": 2328,
+    "faces": [
+      {
+        "name": "∞大龍 ゲンムエンペラー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ムゲンクライム ４（自分のクリーチャーを４体タップし、 [dd04]支払って、このクリーチャーを自分の手札または墓地から召喚してもよい）\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から８枚を墓地に置いてもよい。\n自分の墓地にあるクリーチャーすべてに「ムゲンクライム [dd03]」を与える。\n自分のクリーチャーすべてに「セイバー：闇のドラゴン」を与える。（自分の闇のドラゴンが破壊される時、かわりに自分の「セイバー：闇のドラゴン」を持つクリーチャーを１体破壊してもよい）",
+        "race": "∞・ドラゴン/チーム零",
+        "powerText": "8888",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "mugenCrime": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 8,
+          "optional": true,
+          "g1042Together": true
+        }
+      ],
+      "g2328GraveMugen": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g571Saver": {
+              "filter": {
+                "creature": true,
+                "color": "闇",
+                "race": "ドラゴン"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "dm35-s01": {
+    "phase": 2328,
+    "faces": [
+      {
+        "name": "白騎士の聖霊王コバルト・ウルフェリオン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\n進化-自分の、名前に《白騎士》とあるクリーチャー１体の上に置く。\nバトルゾーンにある自分の、名前に《白騎士》とあるクリーチャーが、各ターンはじめてタップした時、アンタップする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "エンジェル・コマンド",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "evolution": {
+        "nameIncludes": "白騎士"
+      },
+      "breaker": 2,
+      "g2328WhiteKnightUntap": true
+    }
   }
 }

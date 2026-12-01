@@ -369695,19 +369695,89 @@
       ],
       "supportBatch": "phase-2327",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex19-007",
+      "name": "∞大龍 ゲンムエンペラー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8888,
+      "race": "∞・ドラゴン/チーム零",
+      "text": "ムゲンクライム ４（自分のクリーチャーを４体タップし、 [dd04]支払って、このクリーチャーを自分の手札または墓地から召喚してもよい）\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から８枚を墓地に置いてもよい。\n自分の墓地にあるクリーチャーすべてに「ムゲンクライム [dd03]」を与える。\n自分のクリーチャーすべてに「セイバー：闇のドラゴン」を与える。（自分の闇のドラゴンが破壊される時、かわりに自分の「セイバー：闇のドラゴン」を持つクリーチャーを１体破壊してもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-007",
+      "limit": 4,
+      "mugenCrime": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 8,
+          "optional": true,
+          "g1042Together": true
+        }
+      ],
+      "g2328GraveMugen": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g571Saver": {
+              "filter": {
+                "creature": true,
+                "color": "闇",
+                "race": "ドラゴン"
+              }
+            }
+          }
+        }
+      ],
+      "supportBatch": "phase-2328",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm35-s01",
+      "name": "白騎士の聖霊王コバルト・ウルフェリオン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "エンジェル・コマンド",
+      "text": "ブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\n進化-自分の、名前に《白騎士》とあるクリーチャー１体の上に置く。\nバトルゾーンにある自分の、名前に《白騎士》とあるクリーチャーが、各ターンはじめてタップした時、アンタップする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm35-s01",
+      "limit": 4,
+      "blocker": true,
+      "evolution": {
+        "nameIncludes": "白騎士"
+      },
+      "breaker": 2,
+      "g2328WhiteKnightUntap": true,
+      "supportBatch": "phase-2328",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2327,
-    "checkedAt": "2026-12-01T16:34:16.142Z",
-    "baseCount": 11128,
+    "phase": 2328,
+    "checkedAt": "2026-12-01T16:41:00.187Z",
+    "baseCount": 11130,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11130,
+    "totalCount": 11132,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43211/",
-      "https://dm.takaratomy.co.jp/rule/qa/46960/"
+      "https://dm.takaratomy.co.jp/rule/qa/41548/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35954/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -407443,6 +407513,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39645/",
           "https://dm.takaratomy.co.jp/rule/qa/39675/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2327,
+        "checkedAt": "2026-12-01T16:34:16.142Z",
+        "baseCount": 11128,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11130,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43211/",
+          "https://dm.takaratomy.co.jp/rule/qa/46960/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

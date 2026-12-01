@@ -15184,7 +15184,10 @@ const grave=s.players[p].grave.flatMap(x=>{
    });
   }
   const counts=s.g2228TapCounts??={},oldCount=counts[key(x)],tapNumber=oldCount?.turn===s.turn?oldCount.n+1:1;counts[key(x)]={turn:s.turn,n:tapNumber};
-  const c=effective(x,s),first=!used(s,'g191Tapped',x);mark(s,'g191Tapped',x);if(first&&!x.sealed&&!x.faceDown&&api.isCreature(s,x))for(const weapon of s.players[p].battle)if(!weapon.sealed&&!weapon.faceDown&&weapon.weaponTo?.uid===x.uid&&weapon.weaponTo.incarnation===(x.incarnation||0)&&effective(weapon,s).g2300Protoheart)queue(s,p,weapon,[{op:'Untap',g904Refs:api.allLayers(x).map(key)}]);if(c.g2228FirstTwoTap&&tapNumber<=2)queue(s,p,x,[E('Untap',{g191First:true})]);if(first&&c.g219FirstTap)queue(s,p,x,c.g219FirstTap);if(first&&c.g191FirstTapUntap)queue(s,p,x,[E('Untap',{g191First:true})]);if(c.g188Tapped)queue(s,p,x,c.g188Tapped);if(c.g34Role==='fourJustice')queue(s,p,x,[C('justiceBreak')]);if(ninja(effective(x,s)))for(const y of active(s,p,'mukade'))if(!used(s,'g34FirstTap',y)){mark(s,'g34FirstTap',y);queue(s,p,y,[E('Draw',{n:1,optional:true})]);}},
+  const c=effective(x,s),first=!used(s,'g191Tapped',x);mark(s,'g191Tapped',x);
+  if(first&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&matches(s,p,x,{g819CreatureNameIncludes:'白騎士'}))for(const watcher of creatures(s,p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2328WhiteKnightUntap)
+   queue(s,p,watcher,[{op:'Untap',g904Refs:api.allLayers(x).map(key)}]);
+  if(first&&!x.sealed&&!x.faceDown&&api.isCreature(s,x))for(const weapon of s.players[p].battle)if(!weapon.sealed&&!weapon.faceDown&&weapon.weaponTo?.uid===x.uid&&weapon.weaponTo.incarnation===(x.incarnation||0)&&effective(weapon,s).g2300Protoheart)queue(s,p,weapon,[{op:'Untap',g904Refs:api.allLayers(x).map(key)}]);if(c.g2228FirstTwoTap&&tapNumber<=2)queue(s,p,x,[E('Untap',{g191First:true})]);if(first&&c.g219FirstTap)queue(s,p,x,c.g219FirstTap);if(first&&c.g191FirstTapUntap)queue(s,p,x,[E('Untap',{g191First:true})]);if(c.g188Tapped)queue(s,p,x,c.g188Tapped);if(c.g34Role==='fourJustice')queue(s,p,x,[C('justiceBreak')]);if(ninja(effective(x,s)))for(const y of active(s,p,'mukade'))if(!used(s,'g34FirstTap',y)){mark(s,'g34FirstTap',y);queue(s,p,y,[E('Draw',{n:1,optional:true})]);}},
  beforeBreak1136(s,defender,uids){
   const context=s.breakContext;
   if(!context||context.g1136Prepared)return false;
