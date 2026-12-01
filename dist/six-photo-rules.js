@@ -8859,6 +8859,25 @@ export function createSixPhotoRules(api){
   if(n)start(s,t,[{op:'Draw',n,optional:true}]);
   break;
  }
+ case'g34_CoinShield2276':{
+  if(!api.canAddShield(s,t.p))break;
+  const options=own.hand.map(y=>opt(card(y).name,{origin:'hand',uid:y.uid,serial:y.zoneSerial||0},5,y.cardId));
+  if(api.hasAvailableDeckCard(s,t.p))options.push(opt('山札の上から1枚をシールド化',{origin:'deck'},10));
+  if(options.length)choice(s,t,'自分の手札か山札の上から1枚をシールド化する',options);break;
+ }
+ case'g34_DeathRecast2276':{
+  const r=recastHandSpell1245(s,t);
+  if(r&&api.canExecuteUnpaid(s,t.p,r.c))choice(s,t,'鬼タイム：墓地から死刀露をもう一度唱える？',[opt('唱える',true,25,r.x.cardId),skip()]);break;
+ }
+ case'g34_RakuDeclare2276':{
+  const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(y&&!api.handAbilityIgnored(s,y))choice(s,t,'楽楽楽の使用を宣言する？',[opt('宣言する',true,25,y.cardId),skip()]);break;
+ }
+ case'g34_RakuCast2276':{
+  const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(y&&api.canCast(s,t.p,card(y),'hand')&&api.canExecuteUnpaid(s,t.p,card(y))&&manaCondition267(s,t.p,{color:'水',n:1}))
+   choice(s,t,'宣言した楽楽楽をコストを支払わずに唱える？',[opt('唱える',true,25,y.cardId),skip()]);break;
+ }
  case'g34_Finale2274':{
   const owner=1-t.p,y=api.takeTop(s,owner);if(!y){api.deckCheck(s,owner);break;}
   const cs=faces(api.zoneCard(s,owner,y,'deck')),creature=cs.some(c=>c.type==='creature'),spell=cs.some(c=>c.type==='spell');
@@ -10724,6 +10743,25 @@ export function createSixPhotoRules(api){
   if(v)put(s,{...t,picks:[...(t.picks||[]),v]});
   else reserveKariyaSpells1337(s,t);
   break;
+ case'g34_CoinShield2276':
+  if(v?.origin==='deck')api.shieldTop(s,t.p,card(t.source));
+  else if(v?.origin==='hand'&&own.hand.some(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial))zoneMove(s,t.p,'hand',v.uid,'shields',t);
+  break;
+ case'g34_DeathRecast2276':{
+  const r=recastHandSpell1245(s,t);if(v===true&&r&&api.canExecuteUnpaid(s,t.p,r.c))cast(s,t.p,r.x.uid,true,null,t.face,null,'grave',card(t.source).name);break;
+ }
+ case'g34_RakuDeclare2276':{
+  const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(v===true&&y&&!api.handAbilityIgnored(s,y)){
+   api.log(s,t.p,'declare',card(y).name+'の使用を宣言',{cardId:y.cardId});
+   api.enqueue(s,t.p,{uid:y.uid,source:y.cardId,effect:'extended',task:{...t,op:'g34_RakuCast2276'}});
+  }break;
+ }
+ case'g34_RakuCast2276':{
+  const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(v===true&&y&&manaCondition267(s,t.p,{color:'水',n:1})&&api.canCast(s,t.p,card(y),'hand')&&api.canExecuteUnpaid(s,t.p,card(y)))cast(s,t.p,y.uid,true,null,0,null,'hand','楽楽楽');
+  break;
+ }
  case'g34_FinaleCast2274':{
   const y=v!==null&&s.players[t.owner].grave.find(y=>y.uid===t.target&&(y.zoneSerial||0)===t.serial),c=y&&faces(card(y))[v];
   if(!c||c.type!=='spell'||!api.canMoveZone(s,t.owner,'grave')||!api.canCast(s,t.p,c,'grave',t.owner)||!api.canExecuteUnpaid(s,t.p,c))break;
@@ -14320,6 +14358,11 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
+  // Hand use must be declared before any entry trigger can draw a new copy (QA45443).
+  if(creature&&options.execution&&!y.sealed&&!y.faceDown&&cost(effective(y,s))>=6&&manaCondition267(s,p,{color:'水',n:1})){
+   const declarations=s.players[p].hand.filter(h=>card(h).g2276Raku&&!api.handAbilityIgnored(s,h));
+   put(s,...declarations.map(h=>task('g34_RakuDeclare2276',p,h.cardId,{uid:h.uid,serial:h.zoneSerial||0})));
+  }
   if(creature&&!y.sealed&&!y.faceDown&&s.g2259PowerEntryTurns?.[p]!==s.turn&&api.power(y,false,s)>=7000)(s.g2259PowerEntryTurns??=[null,null])[p]=s.turn;
   if(!y.sealed&&!y.faceDown&&matches(s,p,y,{g295Tamaseed:true}))for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2256Ushi&&!(source.uid===y.uid&&(options.selfMuted||api.selfStopped(s,p))))queue(s,p,source,[{op:'UshiSeed2256',seed:{uid:y.uid,incarnation:y.incarnation||0,serial:y.zoneSerial||0}}]);
   if(creature&&!y.sealed&&!y.faceDown&&c.g2255EndJao&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y))queue(s,p,y,[{op:'EndJao2255'}]);
@@ -14846,6 +14889,9 @@ const grave=s.players[p].grave.flatMap(x=>{
   const c=effective(x,s);
   if(c.g484BreakEndReturn)queue(s,p,x,[E('BreakDelay484')]);
   if(c.g915AfterSelfBreak&&context.g756Breaker?.length&&!s.endStep)queue(s,p,x,c.g915AfterSelfBreak);
+  if(context.g756Breaker?.length&&!api.ignored(s,x)&&!api.selfStopped(s,p))for(const g of x.g34Grants||[])
+   if(g.g2276Coin&&g.turn===s.turn&&!api.spellIgnored(s,{type:'spell',cost:g.spellCost,spellSource:g.spellSource}))
+    queue(s,p,{uid:x.uid,incarnation:x.incarnation||0,cardId:g.spellSource},[{op:'CoinShield2276'}]);
  },
  attackNames1081,
  unblocked482(s,p,x){
@@ -15862,7 +15908,7 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
   if(spell?.g566EvoCharger&&!api.spellIgnored(s,spell))put(s,task('g34_EvoCharge566',p,spell.id,{}));
   if(!f.virtual&&spell?.g1284CivilRecast&&spell.summonOrigin==='hand'&&f.owner===p&&f.to==='grave'&&
      !api.spellIgnored(s,spell)&&ownCondition(s,p,spell.g1284CivilRecast))
-   put(s,task('g34_RecastFromGrave1245',p,spell.id,{target:f.inst.uid,serial:f.inst.zoneSerial||0,face:0}));
+   put(s,task(spell.g2276RecastOptional?'g34_DeathRecast2276':'g34_RecastFromGrave1245',p,spell.id,{target:f.inst.uid,serial:f.inst.zoneSerial||0,face:0}));
  },
 weakerBlock569(s,a,b){const p=s.players.findIndex(own=>own.battle.includes(a));if(p<0)return false;const fromSpell=(s.extLimits||[]).some(l=>l.kind==='g569WeakerBlock'&&api.allLayers(a).some(y=>key(y)===key(l.ref))&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})),fromAura=creatures(s,p).some(x=>{if(x.sealed||api.ignored(s,x))return false;const r=effective(x,s).g569Aura;return r&&(!r.other||x.uid!==a.uid)&&matches(s,p,a,r.filter)&&(!r.mana||s.players[p].mana.filter(y=>api.manaColors(card(y),s,p).includes(r.mana.color)).length>=r.mana.n);});return (fromSpell||fromAura)&&api.power(b,false,s)<api.power(a,true,s);},
 attackPower593(s,p,x,playerOnly){

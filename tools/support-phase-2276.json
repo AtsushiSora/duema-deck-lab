@@ -1,0 +1,414 @@
+{
+  "phase": 2276,
+  "baseline": "e5284a229de33af240ee61ca4d027dffb43bc7f0",
+  "checkedAt": "2026-12-01T06:35:51.063Z",
+  "baseCount": 10992,
+  "target": 11355,
+  "description": "Death Sword cost-plus-one revival and Oni Time grave recast; Coin break-shield grant; Raku declared hand spell after own large summons",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/39068/",
+    "https://dm.takaratomy.co.jp/rule/qa/45443/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp16-010",
+      "name": "終の鬼術 死刀露",
+      "canonicalId": "dmrp16-010",
+      "printId": "dmrp16-010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-010",
+      "faces": [
+        {
+          "name": "終の鬼術 死刀露",
+          "typeText": "呪文",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分のクリーチャーを１体破壊する。その後、それよりコストが１大きいクリーチャーを１体、自分の墓地からバトルゾーンに出す。このターン、そのクリーチャーに「スピードアタッカー」を与える。\n鬼タイム：この呪文を手札から唱えた後、自分と相手のシールドの数が合計６つ以下なら、この呪文を墓地からコストを支払わずに唱えてもよい。",
+          "race": "鬼札王国",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SacrificeAlly413",
+            "mandatory": true,
+            "g1839CostPlusOne": true,
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "n": 1,
+                "deploy": true,
+                "g771DeploySpeed": true,
+                "filter": {
+                  "creature": true
+                }
+              }
+            ]
+          }
+        ],
+        "g1284CivilRecast": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "sumBoth": true,
+            "max": 6
+          }
+        },
+        "g2276RecastOptional": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp16-010.jpg",
+      "imageSha256": "2100457eae4168ee21bd56842ed71ff199d7dcd565bf23c5b528081de070e269",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp16-010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a6ae979c65ca87e332a390aeb5a17627da598d29e25cddd524b5a442f61c729d",
+        "allSearchIds": [
+          "dmrp16-010"
+        ],
+        "allExactPrints": [
+          "dmrp16-010"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T06:35:51.063Z",
+        "sha256": "5c1a22c01df34ced1f879c0cc874b1bc35b736ba4fdff62c50c9c518cb17ebac",
+        "facesMatched": true,
+        "imageSha256": "2100457eae4168ee21bd56842ed71ff199d7dcd565bf23c5b528081de070e269"
+      }
+    },
+    {
+      "id": "dm25rp3-032",
+      "name": "♪減れば増える コインは天下の まわりモノ",
+      "canonicalId": "dm25rp3-032",
+      "printId": "dm25rp3-032",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-032",
+      "faces": [
+        {
+          "name": "♪減れば増える コインは天下の まわりモノ",
+          "typeText": "呪文",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\n自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーがシールドをブレイクした時、カードを１枚、自分の、手札または山札の上からシールド化する。",
+          "race": "マジック・ソング",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "spell": true,
+            "grant": {
+              "g2276Coin": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp3-032.jpg",
+      "imageSha256": "10457148f7457814dec94345309dbeb7dd41cd703efbe29798fc736d194ddcd2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp3-032-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "033b43ab168a0be769c7acf989075d21ca87a97cd0fffa30d55359fc33a2eebf",
+        "allSearchIds": [
+          "dm25rp3-032"
+        ],
+        "allExactPrints": [
+          "dm25rp3-032"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T06:35:51.063Z",
+        "sha256": "91fb9200554579b6663faccbb48f07f32bbe6de2f0cc68c48f47ef430c3a3d5e",
+        "facesMatched": true,
+        "imageSha256": "10457148f7457814dec94345309dbeb7dd41cd703efbe29798fc736d194ddcd2"
+      }
+    },
+    {
+      "id": "dm24rp3-038",
+      "name": "♪楽楽楽 楽楽楽楽 楽楽楽",
+      "canonicalId": "dm24rp3-038",
+      "printId": "dm24rp3-038",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-038",
+      "faces": [
+        {
+          "name": "♪楽楽楽 楽楽楽楽 楽楽楽",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のコスト６以上のクリーチャーが召喚によって出た時、自分のマナゾーンに水文明があれば、この呪文を自分の手札から、コストを支払わずに唱えてもよい。\n相手のクリーチャーを１体選ぶ。相手はそれを山札の上か下に置く。",
+          "race": "マジック・ソング",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "g2276Raku": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "g467Destinations": [
+              "deckTop",
+              "deck"
+            ],
+            "g472OwnerDestination": true,
+            "g1089OrderDeck": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24rp3-038.jpg",
+      "imageSha256": "3c7d26c694990f845db795cb9e4bd99ff2d3bbb321edf72adf199276b3639f79",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24rp3-038-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "dc20a98886ceb9f498c7f9e7ff88d9fb36b0a36780cf50590251a89bf9b0166e",
+        "allSearchIds": [
+          "dm24ex3-058",
+          "dm24rp3-038"
+        ],
+        "allExactPrints": [
+          "dm24rp3-038",
+          "dm24ex3-058"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T06:35:51.063Z",
+        "sha256": "83c873168a5268db2c21c1bbbba5fe7e25f3987121b42022955a34db302149b4",
+        "facesMatched": true,
+        "imageSha256": "3c7d26c694990f845db795cb9e4bd99ff2d3bbb321edf72adf199276b3639f79"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm24ex3-058",
+      "name": "♪楽楽楽 楽楽楽楽 楽楽楽",
+      "canonicalId": "dm24rp3-038",
+      "printId": "dm24ex3-058",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex3-058",
+      "faces": [
+        {
+          "name": "♪楽楽楽 楽楽楽楽 楽楽楽",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のコスト６以上のクリーチャーが召喚によって出た時、自分のマナゾーンに水文明があれば、この呪文を自分の手札から、コストを支払わずに唱えてもよい。\n相手のクリーチャーを１体選ぶ。相手はそれを山札の上か下に置く。",
+          "race": "マジック・ソング",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "g2276Raku": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "g467Destinations": [
+              "deckTop",
+              "deck"
+            ],
+            "g472OwnerDestination": true,
+            "g1089OrderDeck": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex3-058.jpg",
+      "imageSha256": "ac9639375b12e8a38e9ce99aa6507dc37329d2c4b0c9f8a30df3a700510b46e3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex3-058-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "dc20a98886ceb9f498c7f9e7ff88d9fb36b0a36780cf50590251a89bf9b0166e",
+        "allSearchIds": [
+          "dm24ex3-058",
+          "dm24rp3-038"
+        ],
+        "allExactPrints": [
+          "dm24rp3-038",
+          "dm24ex3-058"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T06:35:51.063Z",
+        "sha256": "df26ce1477094cfccebfd9364a10bf70087f0086aede9c315484dda5169ae6ff",
+        "facesMatched": true,
+        "imageSha256": "ac9639375b12e8a38e9ce99aa6507dc37329d2c4b0c9f8a30df3a700510b46e3"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39068/",
+      "sha256": "8eaa44e999b4f0daa79641ba5402246e8bb990734cb6767d7dc8282d7f130d57",
+      "checkedAt": "2026-12-01T06:35:51.063Z",
+      "reproduced": true,
+      "tests": "tests/standard2276-effects.test.mjs",
+      "ruling": "よくある質問 Qバトルゾーンに自分のクリーチャーが1体もいない状況で《終の鬼術 死刀露》を唱えました。自分は墓地からコストが1の《凶戦士ブレイズ・クロー》をバトルゾーンに出せますか？ 類似例：《ヒラメキ・プログラム》 Aいいえ、出せません。クリーチャーを破壊できない場合、墓地からクリーチャーを出すこともできません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45443/",
+      "sha256": "41e5cca391a799dd9ac9e3ecaef7d4d558c61996a30dbd424a3ace9ab47be22a",
+      "checkedAt": "2026-12-01T06:35:51.063Z",
+      "reproduced": true,
+      "tests": "tests/standard2276-effects.test.mjs",
+      "ruling": "よくある質問 Q相手のターンの終わりに、相手がそのターン中、マナゾーンのカードをタップせずにクリーチャーを出したので、自分は 《流星のガイアッシュ・カイザー》を召喚しました。 この「出た時」の能力でカードを２枚引いた中に《♪楽楽楽 楽楽楽楽 楽楽楽》があれば、「自分のコスト６以上のクリーチャーが召喚によって出た時」の能力で唱えられますか？ Aいいえ、唱えられません。 《♪楽楽楽 楽楽楽楽 楽楽楽》をコストを支払わずに唱えたい場合、自分のコスト６以上のクリーチャーが召喚によって出た時に、他の能力の解決を行う前に使用宣言を行い、《♪楽楽楽 楽楽楽楽 楽楽楽》を相手に見せる必要があります。 そのため、《流星のガイアッシュ・カイザー》の「出た時」の能力で引いた《♪楽楽楽 楽楽楽楽 楽楽楽》は能力では唱えられません。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "Kengren evolution chain",
+      "Alexandre same-name spell search"
+    ],
+    "rulingScope": "Three complete printed spells, four official original/reprint images reviewed. Death Sword uses native sacrifice attempt and exact cost+1 mandatory grave creature with spell-attributed current-turn speed, Oni Time recast only after hand cast and same first physical grave arrival; no creature means no cost1 revival literal39068. Coin GS plus additive per-creature triggered abilities after each actual break event, choose hand card or unknown library top shield. Raku ST plus declaration from exact preexisting hand before CIP draw, own summon creature current cost>=6 and Water mana; no newly drawn copy use literal45443. Both-seat encrypted save/service and existing IDs/formats preservation.",
+    "resolvedAttempts": "Raku optional declarations captured before CIP draw and retain exact hand incarnation. Death Sword uses existing exact-cost sacrifice/deployment/haste but a scoped optional grave recast choice so native direct recast does not force this printed may ability. Patch guard stopped ambiguous duplicate run/choose label before writing; reapplied to unique branch. Fixed WBreaker fixture to complete shield selection and multi-effect ordering before Coin trigger. Infinite-cost comparison fixture uses actual Infinity Sirius to avoid Genmu suppression of the cost5 spell. Final tests include actual GS, evolution inheritance, source death before granted trigger resolution and literal Gaiaash opponent-end declaration exclusion."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T06:35:51.063Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp16-010": 4,
+      "dm25rp3-032": 4,
+      "dm24rp3-038": 4,
+      "dm24ex3-058": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    }
+  ],
+  "incompleteVerification": []
+}

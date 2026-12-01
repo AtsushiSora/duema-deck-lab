@@ -124704,5 +124704,158 @@
       ],
       "g1607OpponentPlayerPowerMax": 5000
     }
+  },
+  "dmrp16-010": {
+    "phase": 2276,
+    "faces": [
+      {
+        "name": "終の鬼術 死刀露",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分のクリーチャーを１体破壊する。その後、それよりコストが１大きいクリーチャーを１体、自分の墓地からバトルゾーンに出す。このターン、そのクリーチャーに「スピードアタッカー」を与える。\n鬼タイム：この呪文を手札から唱えた後、自分と相手のシールドの数が合計６つ以下なら、この呪文を墓地からコストを支払わずに唱えてもよい。",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SacrificeAlly413",
+          "mandatory": true,
+          "g1839CostPlusOne": true,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "g771DeploySpeed": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "g1284CivilRecast": {
+        "g334ZoneCount": {
+          "zone": "shields",
+          "sumBoth": true,
+          "max": 6
+        }
+      },
+      "g2276RecastOptional": true
+    }
+  },
+  "dm25rp3-032": {
+    "phase": 2276,
+    "faces": [
+      {
+        "name": "♪減れば増える コインは天下の まわりモノ",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\n自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーがシールドをブレイクした時、カードを１枚、自分の、手札または山札の上からシールド化する。",
+        "race": "マジック・ソング",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "spell": true,
+          "grant": {
+            "g2276Coin": true
+          }
+        }
+      ]
+    }
+  },
+  "dm24rp3-038": {
+    "phase": 2276,
+    "faces": [
+      {
+        "name": "♪楽楽楽 楽楽楽楽 楽楽楽",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のコスト６以上のクリーチャーが召喚によって出た時、自分のマナゾーンに水文明があれば、この呪文を自分の手札から、コストを支払わずに唱えてもよい。\n相手のクリーチャーを１体選ぶ。相手はそれを山札の上か下に置く。",
+        "race": "マジック・ソング",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g2276Raku": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "g467Destinations": [
+            "deckTop",
+            "deck"
+          ],
+          "g472OwnerDestination": true,
+          "g1089OrderDeck": true
+        }
+      ]
+    }
+  },
+  "dm24ex3-058": {
+    "phase": 2276,
+    "faces": [
+      {
+        "name": "♪楽楽楽 楽楽楽楽 楽楽楽",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のコスト６以上のクリーチャーが召喚によって出た時、自分のマナゾーンに水文明があれば、この呪文を自分の手札から、コストを支払わずに唱えてもよい。\n相手のクリーチャーを１体選ぶ。相手はそれを山札の上か下に置く。",
+        "race": "マジック・ソング",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g2276Raku": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "g467Destinations": [
+            "deckTop",
+            "deck"
+          ],
+          "g472OwnerDestination": true,
+          "g1089OrderDeck": true
+        }
+      ]
+    }
   }
 }

@@ -363690,22 +363690,128 @@
       "g1607OpponentPlayerPowerMax": 5000,
       "supportBatch": "phase-2275",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-010",
+      "name": "終の鬼術 死刀露",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "鬼札王国",
+      "text": "自分のクリーチャーを１体破壊する。その後、それよりコストが１大きいクリーチャーを１体、自分の墓地からバトルゾーンに出す。このターン、そのクリーチャーに「スピードアタッカー」を与える。\n鬼タイム：この呪文を手札から唱えた後、自分と相手のシールドの数が合計６つ以下なら、この呪文を墓地からコストを支払わずに唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-010",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SacrificeAlly413",
+          "mandatory": true,
+          "g1839CostPlusOne": true,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "g771DeploySpeed": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "g1284CivilRecast": {
+        "g334ZoneCount": {
+          "zone": "shields",
+          "sumBoth": true,
+          "max": 6
+        }
+      },
+      "g2276RecastOptional": true,
+      "supportBatch": "phase-2276",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-032",
+      "name": "♪減れば増える コインは天下の まわりモノ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "マジック・ソング",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\n自分のクリーチャーを１体選ぶ。このターン、そのクリーチャーがシールドをブレイクした時、カードを１枚、自分の、手札または山札の上からシールド化する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-032",
+      "limit": 4,
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "spell": true,
+          "grant": {
+            "g2276Coin": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2276",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp3-038",
+      "name": "♪楽楽楽 楽楽楽楽 楽楽楽",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "マジック・ソング",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分のコスト６以上のクリーチャーが召喚によって出た時、自分のマナゾーンに水文明があれば、この呪文を自分の手札から、コストを支払わずに唱えてもよい。\n相手のクリーチャーを１体選ぶ。相手はそれを山札の上か下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-038",
+      "limit": 4,
+      "trigger": true,
+      "g2276Raku": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "g467Destinations": [
+            "deckTop",
+            "deck"
+          ],
+          "g472OwnerDestination": true,
+          "g1089OrderDeck": true
+        }
+      ],
+      "supportBatch": "phase-2276",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2275,
-    "checkedAt": "2026-12-01T06:25:32.027Z",
-    "baseCount": 10989,
+    "phase": 2276,
+    "checkedAt": "2026-12-01T06:35:51.063Z",
+    "baseCount": 10992,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10992,
+    "totalCount": 10995,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46956/",
-      "https://dm.takaratomy.co.jp/rule/qa/31673/",
-      "https://dm.takaratomy.co.jp/rule/qa/31674/",
-      "https://dm.takaratomy.co.jp/rule/qa/33287/",
-      "https://dm.takaratomy.co.jp/rule/qa/46956/"
+      "https://dm.takaratomy.co.jp/rule/qa/39068/",
+      "https://dm.takaratomy.co.jp/rule/qa/45443/"
     ],
     "next": [
       "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
@@ -400616,6 +400722,25 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2275,
+        "checkedAt": "2026-12-01T06:25:32.027Z",
+        "baseCount": 10989,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 10992,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46956/",
+          "https://dm.takaratomy.co.jp/rule/qa/31673/",
+          "https://dm.takaratomy.co.jp/rule/qa/31674/",
+          "https://dm.takaratomy.co.jp/rule/qa/33287/",
+          "https://dm.takaratomy.co.jp/rule/qa/46956/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
         ]
       }
     ]
