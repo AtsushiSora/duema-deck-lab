@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-01",
   "catalogueNames": 11849,
-  "supportedNames": 10942,
-  "pendingNames": 907,
-  "phase": 2250,
-  "added": 3,
+  "supportedNames": 10944,
+  "pendingNames": 905,
+  "phase": 2251,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -31,19 +31,19 @@
     },
     {
       "ability": "GR召喚",
-      "pendingNames": 13,
+      "pendingNames": 11,
       "examples": [
-        {
-          "id": "dmex07-m02",
-          "name": "♪君は煌銀河の正義を見たか？"
-        },
         {
           "id": "dmrp09-s09",
           "name": "BAKUOOON・ミッツァイル"
         },
         {
-          "id": "dmrp11-026",
-          "name": "BUNBUN・ヴァイカー"
+          "id": "dm26ex4-018",
+          "name": "NIGHTMAREの逆転撃"
+        },
+        {
+          "id": "dmex08-108",
+          "name": "ガチャレンジ ガチャロボ"
         }
       ]
     },
@@ -139,9 +139,9 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 434,
+    "クリーチャー": 433,
     "デュエルメイト呪文": 8,
-    "呪文": 79,
+    "呪文": 78,
     "S-MAX進化クリーチャー": 5,
     "進化クリーチャー": 62,
     "スター進化クリーチャー": 22,
@@ -195,7 +195,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 589,
+    "未対応の能力文": 587,
     "複数面・特殊カードタイプまたは情報不足": 267,
     "未対応の召喚時能力": 9,
     "未対応のD2フィールド能力": 8,
@@ -662157,16 +662157,299 @@
         "state": "not present in initial process audit",
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
+      "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "verifiedCodeCommit": "c08f5956028aabbb6261b96c84482fd5d8c7afee"
+    },
+    {
+      "phase": 2251,
+      "checkedAt": "2026-12-01T02:35:29.970Z",
+      "baseline": "c08f5956028aabbb6261b96c84482fd5d8c7afee",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add500",
+      "target": 11355,
+      "before": 10942,
+      "currentNames": 10944,
+      "remainingNames": 411,
+      "added": [
+        {
+          "id": "dmrp11-026",
+          "name": "BUNBUN・ヴァイカー"
+        },
+        {
+          "id": "dmex07-m02",
+          "name": "♪君は煌銀河の正義を見たか？"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2251,
+        "baseline": "c08f5956028aabbb6261b96c84482fd5d8c7afee",
+        "originalDefinitionsUnchanged": 10942,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 10944,
+        "uniqueIds": 10944,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 10942,
+        "existingImageReferenceRowsUnchanged": 14382,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2251": {
+          "name": "official-2251",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2251.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.324,
+          "log": "tmp/duema-target-10000/official-2251.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2251-all": {
+          "name": "focused-2251-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2251-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.283,
+          "log": "tmp/duema-target-10000/focused-2251-all.log",
+          "passed": 37,
+          "logSha256": "5684715965e347df10e47bbdd4af25a40de0257eeebfac0037f6836f976a5017"
+        },
+        "related-2251": {
+          "name": "related-2251",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-name-pattern=Pikanti selects|a simultaneous final double break|Ikari triggers|Ikari sees a card added|Vaiker requires GR3",
+            "tests/standard437-effects.test.mjs",
+            "tests/standard918-effects.test.mjs",
+            "tests/standard2251-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.135,
+          "log": "tmp/duema-target-10000/related-2251.log",
+          "passed": 7,
+          "logSha256": "e23e8ede6d9d029591c142e1040fc6f4b5f08a4eb9aaef4283d6ac2167733eac"
+        },
+        "check-2251": {
+          "name": "check-2251",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.734,
+          "log": "tmp/duema-target-10000/check-2251.log",
+          "passed": 0,
+          "logSha256": "59d5de1501d94ca4ae21f603d942e38b39af533d1b5f17e695c5d8e2a91a5679"
+        },
+        "audit-2251": {
+          "name": "audit-2251",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.253,
+          "log": "tmp/duema-target-10000/audit-2251.log",
+          "passed": 0,
+          "logSha256": "0edc11001af1683a8feea959f66ca495598078bd26ed1f842f9a2019b118d017"
+        },
+        "invariants-2251": {
+          "name": "invariants-2251",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2251"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.349,
+          "log": "tmp/duema-target-10000/invariants-2251.log",
+          "passed": 0,
+          "logSha256": "80bf9ffd37fcc6367658b66472af1a77b9a2ef50ff2e4c88bcb57b2d94354be8"
+        }
+      },
+      "totalTestsPassed": 44,
+      "manifest": "tools/support-phase-2251.json",
+      "supported": 10944,
+      "pending": 905,
+      "engineVersion": "0.602.775",
+      "held": [
+        {
+          "id": "dmex05-005",
+          "name": "接続 CS-20",
+          "reason": "All official print IDs and QA31942 identified; images not yet visually reviewed. Optional cost reduction must force exactly the chosen source as aura host across all paid origins, while normal payment retains all legal hosts. Existing generic discounts do not enforce that source-specific attachment; not partially registered."
+        },
+        {
+          "id": "dmrp12-s05",
+          "name": "マザーブレイン",
+          "reason": "Full official text and image reviewed. Start spell and native GR straightforward, but any-number aura attachment to non-GR self, multiple attach effects and already-attached aura selection need authoritative attachment handling verification before registration."
+        }
+      ],
+      "nextCandidates": [
+        "CS20 optional aura reduction tied to selected physical GR host",
+        "Motherbrain full aura selection and attachment rules"
+      ],
+      "verificationScope": "Full speed attacker, attack-end watcher based on actual broken shields even if the attacking unit departed (QA33329), per-source GR summon and own-end optional entire-hand discard/draw3 with at least three actual GR creatures checked at trigger and resolution. Galaxy Justice normal paid cast and true S/super trigger, (S) shield top before mandatory public shield-plus, followed by GR summons counted from all physical face-up own shield cards at resolution. Two-card batch chosen rather than counting incomplete aura-host payment/reattachment behavior.",
+      "registeredCardVerificationPending": [
+        {
+          "cards": [
+            "dm27-027",
+            "dm27-009",
+            "dm27-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+        },
+        {
+          "cards": [
+            "dmrp04s-050"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+        },
+        {
+          "cards": [
+            "dmex18-049",
+            "dmex08-163"
+          ],
+          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+        },
+        {
+          "cards": [
+            "dmr09-040",
+            "dmr09-041"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+        },
+        {
+          "cards": [
+            "dm23ex1-049"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+        },
+        {
+          "cards": [
+            "dm23ex1-048"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+          "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+        },
+        {
+          "cards": [
+            "dmr11-003"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+          "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+        },
+        {
+          "cards": [
+            "dm23ex1-031"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+          "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+        },
+        {
+          "cards": [
+            "dm26ex2-053"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+          "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+        },
+        {
+          "cards": [
+            "dm26ex2-081"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+          "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+        },
+        {
+          "cards": [
+            "dm26ex2-077"
+          ],
+          "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+          "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2251-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2251-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.595,
+          "log": "tmp/duema-target-10000/focused-2251-all-previous-1796092305540448000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2251-all.log",
+          "reason": "Initial fixtures used Dimension Gate instead of Demon Hand, non-blocker Ryuzol instead of La Ura Giga, and expected a spell to stay in battle in the generic service fixture. Corrected actual IDs and destination by printed type. Native delayed GR-return assertion corrected to GR zone by the actual GR rule. Removed an inaccurate deck-empty label and replaced it with an actual Calieko shield-plus redirection scenario. All final tests pass."
+        },
+        {
+          "name": "focused-2251-all",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/standard2251-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.976,
+          "log": "tmp/duema-target-10000/focused-2251-all-previous-1796092377944229000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2251-all.log",
+          "reason": "Initial fixtures used Dimension Gate instead of Demon Hand, non-blocker Ryuzol instead of La Ura Giga, and expected a spell to stay in battle in the generic service fixture. Corrected actual IDs and destination by printed type. Native delayed GR-return assertion corrected to GR zone by the actual GR rule. Removed an inaccurate deck-empty label and replaced it with an actual Calieko shield-plus redirection scenario. All final tests pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
       "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2250,
-    "nextPhase": 2251,
+    "lastVerifiedPhase": 2251,
+    "nextPhase": 2252,
     "workInProgress": null,
     "nextCandidates": [
-      "Remaining God Guld left/right abilities",
-      "Central G Link full framework including real Izumo"
+      "CS20 optional aura reduction tied to selected physical GR host",
+      "Motherbrain full aura selection and attachment rules"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -663079,11 +663362,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2250,
-      "baseline": "a6cc799a8cd9fee17c1eacaafd5408443e10571f",
-      "supportedNames": 10942,
-      "artifact": "tools/target10000-registration-checkpoint-2250.json",
-      "checkedAt": "2026-12-01T02:25:38.766Z"
+      "phase": 2251,
+      "baseline": "c08f5956028aabbb6261b96c84482fd5d8c7afee",
+      "supportedNames": 10944,
+      "artifact": "tools/target10000-registration-checkpoint-2251.json",
+      "checkedAt": "2026-12-01T02:35:29.970Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -666202,8 +666485,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10942,
-      "remaining": 413,
+      "currentNames": 10944,
+      "remaining": 411,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -666211,13 +666494,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2250,
+      "lastPhase": 2251,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2250.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2251.json",
       "nextCandidates": [
-        "Remaining God Guld left/right abilities",
-        "Central G Link full framework including real Izumo"
+        "CS20 optional aura reduction tied to selected physical GR host",
+        "Motherbrain full aura selection and attachment rules"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     },
@@ -698602,7 +698885,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2250,
+      "phase": 2251,
       "registeredCardVerificationPending": [
         {
           "cards": [
@@ -698849,8 +699132,8 @@
       "startNames": 10855,
       "additionalNamesRequested": 500,
       "target": 11355,
-      "currentNames": 10942,
-      "remaining": 413,
+      "currentNames": 10944,
+      "remaining": 411,
       "startedAt": "2026-11-30T20:37:47.824Z",
       "userInstruction": "500種類追加して",
       "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
@@ -698858,13 +699141,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2250,
+      "lastPhase": 2251,
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2250.json",
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2251.json",
       "nextCandidates": [
-        "Remaining God Guld left/right abilities",
-        "Central G Link full framework including real Izumo"
+        "CS20 optional aura reduction tied to selected physical GR host",
+        "Motherbrain full aura selection and attachment rules"
       ],
       "resumeProcedure": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
@@ -750740,10 +751023,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2250,
+    "phase": 2251,
     "threshold": 11355,
-    "supportedNames": 10942,
-    "pendingNames": 907,
+    "supportedNames": 10944,
+    "pendingNames": 905,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -750752,7 +751035,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add854",
     "userInstruction": "854種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2250.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2251.json",
     "resume": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
