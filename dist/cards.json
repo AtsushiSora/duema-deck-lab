@@ -373508,17 +373508,58 @@
       ],
       "supportBatch": "phase-2360",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp09-s10",
+      "name": "龍装砲 アルティマキャノン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ドラゴンギルド/ビートジョッキー",
+      "text": "スピードアタッカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このターン、このクリーチャーのパワーは+5000され、シールドをさらに１つブレイクする。攻撃の後、このクリーチャーがこの攻撃でブレイクしたシールド１つにつき、これよりパワーが小さい相手のクリーチャーを１体、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp09-s10",
+      "limit": 4,
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Attack": [
+        {
+          "op": "Select",
+          "owner": "self",
+          "origin": "battle",
+          "n": "all",
+          "optional": true,
+          "g179Other": true,
+          "filter": {
+            "creature": true
+          },
+          "g193Tap": true,
+          "g193Select": true,
+          "g2198TapPower": 5000,
+          "g2361TapBreak": true
+        },
+        {
+          "op": "UltimaSchedule2361"
+        }
+      ],
+      "supportBatch": "phase-2361",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2360,
-    "checkedAt": "2026-12-01T21:39:53.169Z",
-    "baseCount": 11211,
-    "newEffectCards": 2,
+    "phase": 2361,
+    "checkedAt": "2026-12-01T21:47:34.733Z",
+    "baseCount": 11213,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11213,
+    "totalCount": 11214,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/32469/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -411775,6 +411816,20 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2360,
+        "checkedAt": "2026-12-01T21:39:53.169Z",
+        "baseCount": 11211,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11213,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

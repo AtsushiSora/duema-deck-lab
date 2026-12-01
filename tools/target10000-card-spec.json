@@ -145628,5 +145628,48 @@
         }
       ]
     }
+  },
+  "dmrp09-s10": {
+    "phase": 2361,
+    "faces": [
+      {
+        "name": "龍装砲 アルティマキャノン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このターン、このクリーチャーのパワーは+5000され、シールドをさらに１つブレイクする。攻撃の後、このクリーチャーがこの攻撃でブレイクしたシールド１つにつき、これよりパワーが小さい相手のクリーチャーを１体、破壊する。",
+        "race": "ドラゴンギルド/ビートジョッキー",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Attack": [
+        {
+          "op": "Select",
+          "owner": "self",
+          "origin": "battle",
+          "n": "all",
+          "optional": true,
+          "g179Other": true,
+          "filter": {
+            "creature": true
+          },
+          "g193Tap": true,
+          "g193Select": true,
+          "g2198TapPower": 5000,
+          "g2361TapBreak": true
+        },
+        {
+          "op": "UltimaSchedule2361"
+        }
+      ]
+    }
   }
 }

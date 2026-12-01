@@ -2489,6 +2489,7 @@ export function createSixPhotoRules(api){
    if(t.g210TapLock||t.g743NeoLock&&sourceNeo563(s,t))startUntapLock210(t,x);
   }
   if(t.g2198TapPower&&newlyTapped2198){const host=sourceHost474(s,t);if(host&&!host.x.sealed&&api.isCreature(s,host.x))(host.x.powerModifiers??=[]).push({amount:t.g2198TapPower*newlyTapped2198,expires:'end',who:s.active});}
+  if(t.g2361TapBreak&&newlyTapped2198){const host=sourceHost474(s,t);if(host&&!host.x.sealed&&api.isCreature(s,host.x))(s.extLimits??=[]).push({kind:'g412ExtraBreak',player:host.p,ref:{uid:host.x.uid,incarnation:host.x.incarnation||0},amount:newlyTapped2198,expires:'end',who:s.active});}
   if(t.g210TapLockIf&&ownCondition(s,t.p,t.g210TapLockIf))
    for(const {x} of targets)startUntapLock210(t,x);
  }if(t.g510Untap)for(const r of rows){const x=s.players[r.p].battle.find(x=>x.uid===r.uid);if(x?.tapped&&api.canUntap(x)){x.tapped=false;combined.untapped(s,r.p,x);}}if(t.g335Grant)for(const r of rows){const x=s.players[r.p].battle.find(x=>x.uid===r.uid);if(x)(x.g34Grants??=[]).push(timedGrant335(s,t,t.g335Grant));}if(t.g210ManaUntap){let n=0;for(const r of rows){const x=s.players[r.p].mana.find(x=>x.uid===r.uid);if(x&&api.canUntap(x)){if(x.tapped)n++;x.tapped=false;}}api.log(s,t.p,'untapMana',card(t.source).name+'：マナを'+n+'枚アンタップ',{cardId:t.source});}const b=rows.filter(r=>r.origin==='battle');for(const r of rows.filter(r=>r.origin!=='battle'))if(t.to)zoneMove(s,r.p,r.origin,r.uid,t.to,t);if(b.length&&t.to)move(s,b.map(r=>({player:r.p,uid:r.uid,to:t.to,destroy:t.to==='grave',
@@ -6256,6 +6257,13 @@ export function createSixPhotoRules(api){
   if(host&&s.attackLifecycle&&s.attack?.attacker===host.uid)
    s.attackLifecycle.g807DoubleBreaker={uid:t.uid,incarnation:t.incarnation||0};
   break;
+ }
+ case'g34_UltimaSchedule2361':if(s.attackLifecycle)(s.attackLifecycle.g2361Ultima??=[]).push({p:t.p,source:t.source,uid:t.uid,incarnation:t.incarnation||0,broken:0});break;
+ case'g34_UltimaEnd2361':{
+  if(!t.n)break;
+  const host=sourceHost474(s,t),n=host&&!host.x.sealed&&api.isCreature(s,host.x)?api.power(host.x,false,s):t.lastPower;
+  if(n===undefined||n===-Infinity||n==='-∞')break;
+  start(s,t,[{op:'Select',owner:'opponent',origin:'battle',n:t.n,to:'grave',g173Targets:true,g193Select:true,filter:{creature:true,belowPower:n===Infinity?'∞':n,g199Power:true}}]);break;
  }
  case'g34_AfterAttack542':if(s.attackLifecycle)(s.attackLifecycle.g542After??=[]).push({p:t.p,source:t.source,uid:t.uid,incarnation:t.incarnation||0,defs:structuredClone(t.defs)});break;
  case'g34_Schedule537':{
@@ -15505,6 +15513,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(attack?.player===context.player&&refs.includes(key(attack))){
    attack.g1075BrokeShield=true;
    attack.g1812BrokenShields=(attack.g1812BrokenShields||0)+count;
+   if(context.g2065AttackBreak)for(const r of attack.g2361Ultima||[]){const h=sourceHost474(s,r);if(h?.p===context.player&&!h.x.sealed&&refs.includes(key(h.x)))r.broken+=count;}
    const x=s.players[attack.player].battle.find(x=>key(x)===key(attack));
    if(x&&card(x).g1271BreakBonus){
     const counts=(attack.g1271BreakCounts??={});
@@ -16132,6 +16141,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    queue(s,t.p,x,[{op:'HellReikon1271',repeat:true}]);
  },
  attackEnd(s,a,x){
+  for(const r of a.g2361Ultima||[])if(r.broken)api.enqueue(s,r.p,{source:r.source,effect:'extended',task:task('g34_ResolveDelay537',r.p,r.source,{uid:r.uid,incarnation:r.incarnation,defs:[{op:'UltimaEnd2361',n:r.broken,...(r.lastPower===undefined?{}:{lastPower:r.lastPower})}]})});
   if(a.g1812BrokenShields>0)for(const watcher of creatures(s,a.player))
    if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2251Vaiker)queue(s,a.player,watcher,[{op:'AuraGr1353'}]);
   for(const boost of a.g2018Goldoza||[]){
