@@ -363094,18 +363094,137 @@
       ],
       "supportBatch": "phase-2268",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25bd3-012",
+      "name": "伝説事変 ガイグレン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 10000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "{GS} G・ストライク\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、火のコスト６以下のドラグハートを１つ、自分の超次元ゾーンから出す。それがウエポンなら、このクリーチャーに装備する。\n龍マナ武装７：このクリーチャーが攻撃する時、自分のマナゾーンに火のドラゴン・クリーチャーが７体以上あれば、ドラグナー・メクレイド10する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25bd3-012",
+      "limit": 4,
+      "gStrike": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DeployDragheart1361",
+          "options": [
+            {
+              "color": "火",
+              "max": 6
+            }
+          ],
+          "g2269Gaiguren": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 7,
+              "filter": {
+                "creature": true,
+                "race": "ドラゴン",
+                "color": "火"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "MagicRaid764",
+              "race": "ドラグナー",
+              "max": 10
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2269",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex1-028",
+      "name": "運命の決闘",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "ファイアー・バード・ワード",
+      "text": "アタック・チャンス：フェニックス（自分のフェニックスが攻撃する時、このカードをコストを支払わずに実行してもよい）\n自分の墓地にある好きな数のクリーチャーを、好きな数のフェニックス・クリーチャーの下に置いてもよい。\n次の自分のターンのはじめまで、自分のフェニックス・クリーチャーがあれば、自分はゲームに負けない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex1-028",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FateUnder2269"
+        },
+        {
+          "op": "FateProtect2269"
+        }
+      ],
+      "g417Chance": {
+        "creature": true,
+        "race": "フェニックス"
+      },
+      "supportBatch": "phase-2269",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-047",
+      "name": "「カレーパンを食ってやるぜぇ！」",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "自分のマナゾーンに自然のカードがあれば、コストを支払うかわりに、自然のカードを１枚、自分の手札から超次元ゾーンに置いて、この呪文を唱えてもよい。\nこのターン、自分のクリーチャー１体のパワーを+6000し、「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-047",
+      "limit": 4,
+      "g2269Curry": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "power": 6000,
+          "grant": {
+            "poweredBreaker": true
+          },
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2269",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2268,
-    "checkedAt": "2026-12-01T05:06:02.589Z",
-    "baseCount": 10974,
-    "newEffectCards": 1,
+    "phase": 2269,
+    "checkedAt": "2026-12-01T05:14:49.661Z",
+    "baseCount": 10975,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10975,
+    "totalCount": 10978,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/34388/"
+      "https://dm.takaratomy.co.jp/rule/qa/46957/",
+      "https://dm.takaratomy.co.jp/rule/qa/40855/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -399904,6 +400023,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/38710/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2268,
+        "checkedAt": "2026-12-01T05:06:02.589Z",
+        "baseCount": 10974,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 10975,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/34388/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -845,6 +845,11 @@ export function createSixPhotoRules(api){
  const shikiProtect2214=(s,p,x,c)=>p>=0&&!x.sealed&&!x.faceDown&&c.type==='creature'&&race(c,'メカ')&&(typeof s.players[p].shields==='number'?s.players[p].shields:s.players[p].shields.length)>=10&&s.players[p].battle.some(y=>!y.sealed&&!y.faceDown&&card(y).g2214Shiki&&!api.ignored(s,y));
  const aqcLock2214=(s,p,c)=>c.type==='creature'&&creatures(s,1-p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2214Aqc)&&(Array.isArray(s.players[p].shields)?s.players[p].shields:s.players[p].publicShields||[]).flatMap(api.shieldCards).some(x=>x.faceUp&&card(x).type==='creature'&&decoNames2041(card(x)).some(n=>decoNames2041(c).includes(n)));
  const manaCondition267=(s,p,f)=>s.players[p].mana.filter(y=>{if(f.filter)return matches(s,p,y,f.filter);const cs=api.manaColors(card(y),s,p);return f.multi?cs.length>1:cs.includes(f.color);}).length>=f.n;
+ function curryCards2269(s,p,c){
+  if(!c.g2269Curry||c.g2269Normal||api.spellIgnored(s,c)||!api.canMoveZone(s,p,'hand')||!manaCondition267(s,p,{color:'自然',n:1}))return [];
+  const sourceUid=c.executionUid??s.players[p][c.summonOrigin||'hand']?.find(x=>x.cardId===c.id)?.uid;
+  return s.players[p].hand.filter(x=>x.uid!==sourceUid&&!x.faceDown&&faces(api.zoneCard(s,p,x,'hand')).some(face=>colors(face).includes('自然')));
+ }
  function manaCivilizationCount(s,p){
   const colors=s.players[p].mana.flatMap(y=>api.manaColors(card(y),s,p,true));
   return new Set(colors.filter(q=>['光','水','闇','火','自然'].includes(q))).size;
@@ -1833,6 +1838,10 @@ export function createSixPhotoRules(api){
   return own.extra.flatMap(x=>card(x).g1824DoubleFortress?[x,{...x,dragheartFlipped:true}]:[x]).filter(x=>{
    const c=api.zoneCard(s,t.p,x,'extra');
    if(!c.dragheart)return false;
+   if(t.g2269Gaiguren&&c.type==='weapon'){
+    const host=sourceHost474(s,t);
+    if(!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x))return false;
+   }
    if(t.options)return t.options.some(r=>cost(c)<=r.max&&(!r.color||colors(c).includes(r.color))&&(!r.type||c.type===r.type));
    if(t.max!==undefined)return cost(c)<=t.max;
    return t.weaponOnly?c.type==='weapon'&&cost(c)<=(t.weaponMax??4)&&colors(c).some(color=>mana.has(color)):
@@ -6140,6 +6149,37 @@ export function createSixPhotoRules(api){
   title:'手札または場から墓地に置く自分のカードを'+t.n+'枚選ぶ'});break;
  case'g34_Lose1779':api.finish(s,1-t.p,card(t.source).name+'：指定されたターンの終わりに敗北','loss');break;
  case'g34_Lose975':api.finish(s,1-t.p,card(t.source).name+'：自分のクリーチャーがこのクリーチャーだけなので敗北','loss');break;
+ case'g34_CurryPay2269':{
+  const source=own[t.args[5]||'hand']?.find(x=>x.uid===t.uid);
+  if(!source)break;
+  const rows=curryCards2269(s,t.p,{...card(source),executionUid:t.uid});
+  const normal={...card(source),summonOrigin:t.args[5]||'hand',executionUid:t.uid,g2269Normal:true};
+  choice(s,t,'自然の手札1枚を超次元ゾーンに置いて唱える？',[
+   ...rows.map(x=>opt(card(x).name+'を超次元ゾーンに置く',x.uid,10,x.cardId)),
+   ...(api.canPay(s,t.p,normal)?[opt('通常のコストを支払う',false,0)]:[])]);
+  break;
+ }
+ case'g34_FateProtect2269':
+  (s.extLimits??=[]).push({kind:'g2269PhoenixGuard',player:t.p,source:t.source,spellCost:cost(card(t.source)),expires:'start',who:t.p});
+  break;
+ case'g34_FateUnder2269':{
+  const plans=t.plans||[],hosts=creatures(s,t.p).filter(x=>!x.sealed&&race(effective(x,s),'フェニックス'));
+  const rows=api.canMoveZone(s,t.p,'grave')?own.grave.filter(x=>!plans.some(r=>r.uid===x.uid)&&faces(api.zoneCard(s,t.p,x,'grave')).some(c=>c.type==='creature')):[];
+  if(!t.done&&hosts.length&&rows.length){
+   if(t.picking)choice(s,t,'選んだ墓地のクリーチャーを下に置くフェニックスを選ぶ',targetOptions(s,t.p,hosts));
+   else choice(s,t,'フェニックスの下に置く墓地のクリーチャーを選ぶ（'+plans.length+'枚）',[
+    ...rows.map(x=>opt(card(x).name,x.uid,5,x.cardId)),opt('この枚数で確定',null,0)]);
+   break;
+  }
+  // All grave cards and recipients are assigned before any movement.
+  for(const r of plans){
+   const host=sourceHost474(s,{uid:r.host.uid,incarnation:r.host.incarnation});
+   const y=own.grave.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);
+   if(!y||!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x)||!race(effective(host.x,s),'フェニックス')||!api.canMoveZone(s,t.p,'grave'))continue;
+   remove(own.grave,y.uid);clear(y,'under');(host.x.under??=[]).push(y);
+  }
+  break;
+ }
  case'g34_MotherAuras2268':{
   const host=sourceHost474(s,t),selected=t.selected||[];
   if(!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x))break;
@@ -11435,6 +11475,28 @@ export function createSixPhotoRules(api){
   else if(v&&t.discard)api.discardSelected(s,1-t.p,t.discardIds,t.source,t.p);
   if(t.after)start(s,t,t.after);
   break;
+ case'g34_CurryPay2269':{
+  const args=[...t.args],source=own[args[5]||'hand']?.find(x=>x.uid===t.uid);
+  if(!source)break;
+  const c={...card(source),executionUid:source.uid};
+  if(v!==false){
+   const payment=curryCards2269(s,t.p,c).find(x=>x.uid===v);
+   if(!payment||!zoneMove(s,t.p,'hand',payment.uid,'extra'))break;
+   args[1]=true;args[4]={g2269Normal:true};args[6]='カレーパンの代替コスト';
+  }else args[4]={...(args[4]||{}),g2269Normal:true};
+  api.cast(s,t.p,...args);break;
+ }
+ case'g34_FateUnder2269':{
+  if(v===null){put(s,{...t,done:true});break;}
+  if(t.picking){
+   const host=own.battle.find(x=>x.uid===v&&!x.sealed&&api.isCreature(s,x)&&race(effective(x,s),'フェニックス'));
+   if(host)put(s,{...t,picking:null,plans:[...(t.plans||[]),{...t.picking,host:{uid:host.uid,incarnation:host.incarnation||0}}]});
+  }else{
+   const x=own.grave.find(x=>x.uid===v);
+   if(x)put(s,{...t,picking:{uid:x.uid,serial:x.zoneSerial||0}});
+  }
+  break;
+ }
  case'g34_MotherAuras2268':{
   const aura=v&&own.battle.find(x=>x.uid===v&&card(x).type==='aura');
   if(aura)put(s,{...t,selected:[...(t.selected||[]),{uid:aura.uid,incarnation:aura.incarnation||0}]});
@@ -13453,6 +13515,13 @@ const grave=s.players[p].grave.flatMap(x=>{
  beginPayment470(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g470Handled||!c.g470RevealReduction||!revealCards470(s,p,c).length)return false;put(s,task('g34_RevealPayment470',p,c.id,{c,args,revealed:null}));return true;},
  revealDiscount470(s,p,c){if(c.type!=='creature'||c.crossing||!c.g470RevealReduction)return 0;const rows=revealCards470(s,p,c);return c.g470Handled?rows.some(x=>x.uid===c.g470Revealed)?Math.max(0,Math.min(c.g470RevealReduction.amount,c.g470Amount||0)):0:rows.length?c.g470RevealReduction.amount:0;},
  revealCommitted470(s,p,c,payment){if(payment?.g470Revealed){const x=s.players[p].hand.find(x=>x.uid===payment.g470Revealed);if(x)api.log(s,p,'reveal',c.name+'の召喚のため手札を公開：'+card(x).name,{cardId:x.cardId,source:c.id});}},
+ curryAlternative2269(s,p,c){
+  return curryCards2269(s,p,c).length>0&&api.canExecuteUnpaid(s,p,c);
+ },
+ beginCurry2269(s,p,c,args){
+  if(args[1]||!c.g2269Curry||args[4]?.g2269Normal||!hooks.curryAlternative2269(s,p,c))return false;
+  put(s,task('g34_CurryPay2269',p,c.id,{uid:args[0],args}));return true;
+ },
  beginPayment464(s,p,c,args){
   if(args[1]||args[4]?.fixedPayment||c.g464Reducers!==undefined)return false;
   const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};
@@ -13684,8 +13753,9 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(source){api.finish(s,p,card(source).name+'：シールド10以上で勝利');return;}
   }
  },
- noLose(s,p){
-  return creatures(s,p).length>creatures(s,1-p).length&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2232MoreCreatureNoLose)||creatures(s,p).some(x=>x.tapped&&!x.sealed&&effective(x,s).g1468TappedNoLose)||hasBouncer1294(s,p)||(s.extLimits||[]).some(l=>l.kind==='g34NoLose'&&l.player===p)||
+ noLose(s,p,kind){
+  const phoenix=kind!=='win'&&kind!=='replacementWin'&&(s.extLimits||[]).some(l=>l.kind==='g2269PhoenixGuard'&&l.player===p&&!spellGrantIgnored(s,l))&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'フェニックス'));
+  return phoenix||creatures(s,p).length>creatures(s,1-p).length&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2232MoreCreatureNoLose)||creatures(s,p).some(x=>x.tapped&&!x.sealed&&effective(x,s).g1468TappedNoLose)||hasBouncer1294(s,p)||(s.extLimits||[]).some(l=>l.kind==='g34NoLose'&&l.player===p)||
    active(s,p,'valhalla').some(()=>s.players[p].mana.filter(x=>api.manaColors(card(x),s,p).includes('光')).length>=9)||
    creatures(s,1-p).some(x=>!x.sealed&&effective(x,s).g995OpponentCannotLose);
  },
