@@ -1,0 +1,310 @@
+{
+  "phase": 2275,
+  "checkedAt": "2026-12-01T06:32:38.793Z",
+  "baseline": "abd737f9300ac2fa524ddd87e50f1e0cb50bec2d",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10989,
+  "currentNames": 10992,
+  "remainingNames": 363,
+  "added": [
+    {
+      "id": "dmr20-s04",
+      "name": "超不死 デスマトメル"
+    },
+    {
+      "id": "dmrp04m-s07",
+      "name": "スペリオル・シルキード"
+    },
+    {
+      "id": "dm25ex1-030",
+      "name": "天地革命 バラギアラ"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2275,
+    "baseline": "abd737f9300ac2fa524ddd87e50f1e0cb50bec2d",
+    "originalDefinitionsUnchanged": 10989,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10992,
+    "uniqueIds": 10992,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10989,
+    "existingImageReferenceRowsUnchanged": 14465,
+    "officialPrintsReviewed": 3,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2275": {
+      "name": "official-2275",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2275.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.372,
+      "log": "tmp/duema-target-10000/official-2275.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-2275-all": {
+      "name": "focused-2275-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2275-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.543,
+      "log": "tmp/duema-target-10000/focused-2275-all.log",
+      "passed": 59,
+      "logSha256": "7d25e1e58b7bc82563bea0861047e9ae4046b44eaa69721d8e7fe50f105aacd6"
+    },
+    "related-2275": {
+      "name": "related-2275",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(?!.*(?:CPU|forty|game|match)).*$",
+        "tests/standard2176-effects.test.mjs",
+        "tests/standard2142-effects.test.mjs",
+        "tests/standard1807-effects.test.mjs",
+        "tests/standard1741-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.539,
+      "log": "tmp/duema-target-10000/related-2275.log",
+      "passed": 253,
+      "logSha256": "a0b8bbddfbaeb4ab4c38847ff70d313fb0155157cda3ea84592105e32d60bd35"
+    },
+    "check-2275": {
+      "name": "check-2275",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.249,
+      "log": "tmp/duema-target-10000/check-2275.log",
+      "passed": 0,
+      "logSha256": "83df0e5b56b7774e66935e122525d58bd263f6d996548468fddd02ba5c867c05"
+    },
+    "audit-2275": {
+      "name": "audit-2275",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.731,
+      "log": "tmp/duema-target-10000/audit-2275.log",
+      "passed": 0,
+      "logSha256": "7d2fc21e1c7e7a94cb034348e5f0af45d9bbcd061192fbbe3c98c7e9b0bb8113"
+    },
+    "invariants-2275": {
+      "name": "invariants-2275",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2275"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.291,
+      "log": "tmp/duema-target-10000/invariants-2275.log",
+      "passed": 0,
+      "logSha256": "2e9c152fb8fa3f944cdb13867f9b85b2ccaae69d9970f9f57dfef6ca630456ed"
+    }
+  },
+  "totalTestsPassed": 312,
+  "manifest": "tools/support-phase-2275.json",
+  "supported": 10992,
+  "pending": 857,
+  "engineVersion": "0.602.799",
+  "held": [
+    {
+      "id": "dm08-s05",
+      "name": "超神龍バイラス・ゲイル",
+      "reason": "Official original image/text reviewed; confirm cast-time versus finish-time source presence semantics and spell-own destination replacement precedence before enabling."
+    },
+    {
+      "id": "dmsd15-006",
+      "name": "キズグイ変怪",
+      "reason": "All three original/reprint images reviewed; shield-stay restriction requires consistent support through every direct shield movement and swap path; defer whole card."
+    }
+  ],
+  "nextCandidates": [
+    "Byras-Gale Shield Trigger spell finish replacement",
+    "Kizugui dynamic shield movement restriction"
+  ],
+  "verificationScope": "Three complete printed creatures, three official images reviewed. All dark grave evolution subsets, choose exactly three physical bases before simultaneous grave movement, destruction only. Silkyde strict 12000 sweep owner mana, optional non-evolution own mana cost10 deployment on leave, no live base/seal/aura over it and literal official QAs31673/31674/33287/46956. Baragiara NEO evolution, native Nature rev0, optional enemy mana CIP and continuous opponent power5000 player-attack restriction. Both-seat encrypted save/service preservation.",
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2275-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2275-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.444,
+      "log": "tmp/duema-target-10000/focused-2275-all-previous-1796106511078555000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2275-all.log",
+      "reason": "Corrected NEO specification to native any/civilization object; native variable base selection auto-finishes when no candidates remain, so no extra null action is required. Corrected non-evolving NEO action to evolve with omitted baseUid; current power fixtures use actual 12000 GT and powerModifiers rather than legacy buff fields. Added zero-power finite replacement, nested physical bases, simultaneous three grave arrivals and face-down choice privacy cases. No existing card definition changed."
+    },
+    {
+      "name": "focused-2275-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2275-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.811,
+      "log": "tmp/duema-target-10000/focused-2275-all-previous-1796106558800589000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2275-all.log",
+      "reason": "Corrected NEO specification to native any/civilization object; native variable base selection auto-finishes when no candidates remain, so no extra null action is required. Corrected non-evolving NEO action to evolve with omitted baseUid; current power fixtures use actual 12000 GT and powerModifiers rather than legacy buff fields. Added zero-power finite replacement, nested physical bases, simultaneous three grave arrivals and face-down choice privacy cases. No existing card definition changed."
+    },
+    {
+      "name": "focused-2275-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2275-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.215,
+      "log": "tmp/duema-target-10000/focused-2275-all-previous-1796106608175376000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2275-all.log",
+      "reason": "Corrected NEO specification to native any/civilization object; native variable base selection auto-finishes when no candidates remain, so no extra null action is required. Corrected non-evolving NEO action to evolve with omitted baseUid; current power fixtures use actual 12000 GT and powerModifiers rather than legacy buff fields. Added zero-power finite replacement, nested physical bases, simultaneous three grave arrivals and face-down choice privacy cases. No existing card definition changed."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

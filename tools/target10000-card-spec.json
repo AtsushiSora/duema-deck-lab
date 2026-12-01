@@ -124569,5 +124569,140 @@
         }
       ]
     }
+  },
+  "dmr20-s04": {
+    "phase": 2275,
+    "faces": [
+      {
+        "name": "超不死 デスマトメル",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "超無限墓地進化―闇のクリーチャーを１体以上自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nT・ブレイカー\nこのクリーチャーが攻撃する時、そのターン、相手のクリーチャーすべてのパワーを–5000する。\nこのクリーチャーが破壊される時、かわりにその下に重ねたカードを３枚、自分の墓地に置いてもよい。",
+        "race": "デーモン・コマンド/侵略者",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          }
+        ],
+        "variable": true
+      },
+      "breaker": 3,
+      "g2275UnderStay": 3,
+      "g34Attack": [
+        {
+          "op": "GroupPower",
+          "owner": "opponent",
+          "power": -5000,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dmrp04m-s07": {
+    "phase": 2275,
+    "faces": [
+      {
+        "name": "スペリオル・シルキード",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "Q・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、パワーが12000より小さいクリーチャーをすべて持ち主のマナゾーンに置く。\nこのクリーチャーがバトルゾーンを離れた時、コストが10以下の進化ではないクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\nカードをこのクリーチャーの上に置くことはできない。",
+        "race": "グランセクト",
+        "powerText": "21000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 4,
+      "g2275NoAbove": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true,
+            "belowPower": 12000
+          },
+          "both": true
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "max": 10
+          }
+        }
+      ]
+    }
+  },
+  "dm25ex1-030": {
+    "phase": 2275,
+    "faces": [
+      {
+        "name": "天地革命 バラギアラ",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "革命０トリガー：クリーチャーが自分を攻撃する時、自分のシールドが１つもなければ、自分の手札にあるこのクリーチャーを表向きにしてもよい。そうしたら、自分の山札の上から１枚を表向きにする。それが自然の進化ではないクリーチャーなら出し、このクリーチャーをその上に置く。\nNEO進化：自然のクリーチャー１体の上に置いてもよい。\nT・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。\n相手のパワー5000以下のクリーチャーは、自分を攻撃できない。",
+        "race": "マスター・ハザード/グランセクト",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "g50RevolutionColor": "自然",
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true
+        }
+      ],
+      "g1607OpponentPlayerPowerMax": 5000
+    }
   }
 }

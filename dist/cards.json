@@ -363564,22 +363564,151 @@
       ],
       "supportBatch": "phase-2274",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-s04",
+      "name": "超不死 デスマトメル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 13000,
+      "race": "デーモン・コマンド/侵略者",
+      "text": "超無限墓地進化―闇のクリーチャーを１体以上自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nT・ブレイカー\nこのクリーチャーが攻撃する時、そのターン、相手のクリーチャーすべてのパワーを–5000する。\nこのクリーチャーが破壊される時、かわりにその下に重ねたカードを３枚、自分の墓地に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-s04",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          }
+        ],
+        "variable": true
+      },
+      "breaker": 3,
+      "g2275UnderStay": 3,
+      "g34Attack": [
+        {
+          "op": "GroupPower",
+          "owner": "opponent",
+          "power": -5000,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2275",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04m-s07",
+      "name": "スペリオル・シルキード",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 21000,
+      "race": "グランセクト",
+      "text": "Q・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、パワーが12000より小さいクリーチャーをすべて持ち主のマナゾーンに置く。\nこのクリーチャーがバトルゾーンを離れた時、コストが10以下の進化ではないクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\nカードをこのクリーチャーの上に置くことはできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04m-s07",
+      "limit": 4,
+      "breaker": 4,
+      "g2275NoAbove": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true,
+            "belowPower": 12000
+          },
+          "both": true
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "max": 10
+          }
+        }
+      ],
+      "supportBatch": "phase-2275",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex1-030",
+      "name": "天地革命 バラギアラ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 17000,
+      "race": "マスター・ハザード/グランセクト",
+      "text": "革命０トリガー：クリーチャーが自分を攻撃する時、自分のシールドが１つもなければ、自分の手札にあるこのクリーチャーを表向きにしてもよい。そうしたら、自分の山札の上から１枚を表向きにする。それが自然の進化ではないクリーチャーなら出し、このクリーチャーをその上に置く。\nNEO進化：自然のクリーチャー１体の上に置いてもよい。\nT・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。\n相手のパワー5000以下のクリーチャーは、自分を攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex1-030",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "g50RevolutionColor": "自然",
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true
+        }
+      ],
+      "g1607OpponentPlayerPowerMax": 5000,
+      "supportBatch": "phase-2275",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2274,
-    "checkedAt": "2026-12-01T06:11:22.497Z",
-    "baseCount": 10987,
-    "newEffectCards": 2,
+    "phase": 2275,
+    "checkedAt": "2026-12-01T06:25:32.027Z",
+    "baseCount": 10989,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10989,
+    "totalCount": 10992,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/33222/",
-      "https://dm.takaratomy.co.jp/rule/qa/44598/"
+      "https://dm.takaratomy.co.jp/rule/qa/46956/",
+      "https://dm.takaratomy.co.jp/rule/qa/31673/",
+      "https://dm.takaratomy.co.jp/rule/qa/31674/",
+      "https://dm.takaratomy.co.jp/rule/qa/33287/",
+      "https://dm.takaratomy.co.jp/rule/qa/46956/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -400471,6 +400600,22 @@
         ],
         "next": [
           "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2274,
+        "checkedAt": "2026-12-01T06:11:22.497Z",
+        "baseCount": 10987,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10989,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/33222/",
+          "https://dm.takaratomy.co.jp/rule/qa/44598/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
