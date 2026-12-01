@@ -1,3 +1,4 @@
+import {createManaTapCosts2292} from './mana-tap-costs.js';
 import {queueExtraTurn} from './extra-turns.js?v=0.722.33-tabletop-20261130';
 import {buzzEntry1411} from './requested1411-rules.js?v=0.722.33-tabletop-20261130';
 import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablished} from './element-entry-batch.js';
@@ -15,6 +16,7 @@ import {hasKnightMagic} from './utility-knight-rules.js?v=0.124.0';
 export function createSixPhotoRules(api){
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
  const raid764=createChampionRaid(api,'g34_');
+ const manaTap2292=createManaTapCosts2292(api);
  const attackConditionReading481=new WeakSet(),playerStopReading567=new WeakSet();
  const yagyuConditionReading1899=new WeakSet(),battleColorReading1905=new WeakSet();
  const shieldAdds918=new WeakMap(),firstShieldAdds2242=new WeakMap();
@@ -2983,7 +2985,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ function run(s,t){if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
    if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length) )return [];
@@ -8637,6 +8639,7 @@ export function createSixPhotoRules(api){
  case'g34_DrawAfterGear816':
   if(own.grave.some(y=>y.uid===t.target))start(s,t,[{op:'DrawUpTo',n:2}]);
   break;
+ case'g34_TeamUntapped2292':(s.extLimits??=[]).push({kind:'g2292TeamUntapped',player:t.p,turn:s.turn,expires:'end',who:s.active});break;
  case'g34_MachineIzumo2288':{
   const host=godSource2287(s,t),count=host&&!host.sealed?1+(host.godLinks?.length||0):t.g2287GodSource?.lastGodCount??1;
   if(count===3){const rows=[0,1].flatMap(p=>creatures(s,p).filter(x=>!/(?:ゴッド|クリエイター|オラクル)/.test(String(effective(x,s).race))).map(x=>({player:p,uid:x.uid,to:'grave'})));if(rows.length)move(s,rows);}
@@ -10315,7 +10318,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_ZeroRinne2087':if(v)start(s,t,[{op:'ZeroRinneCast2087'},{op:'Ramp',n:5,g809Together:true}]);break;
  case'g34_RainbowRecover2087':put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_DaijagenChoose2086':
@@ -13674,6 +13677,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   put(s,task('g34_FrogPay2173',p,c.id,{c,args,selected:[]}));return true;
  },
  beginPayment485(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g485Handled||!spellReductionMax485(s,p,c)||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;const payment={...c,...(args[4]===null?{}:typeof args[4]==='object'?args[4]:{cost:args[4]}),printedCost:c.cost};put(s,task('g34_PaySpell485',p,c.id,{c:payment,args}));return true;},
+ beginManaTapCost2292:manaTap2292.begin,validManaTapCost2292:manaTap2292.valid,
  beginPayment470(s,p,c,args){if(args[1]||args[4]?.fixedPayment||args[4]?.g470Handled||!c.g470RevealReduction||!revealCards470(s,p,c).length)return false;put(s,task('g34_RevealPayment470',p,c.id,{c,args,revealed:null}));return true;},
  revealDiscount470(s,p,c){if(c.type!=='creature'||c.crossing||!c.g470RevealReduction)return 0;const rows=revealCards470(s,p,c);return c.g470Handled?rows.some(x=>x.uid===c.g470Revealed)?Math.max(0,Math.min(c.g470RevealReduction.amount,c.g470Amount||0)):0:rows.length?c.g470RevealReduction.amount:0;},
  revealCommitted470(s,p,c,payment){if(payment?.g470Revealed){const x=s.players[p].hand.find(x=>x.uid===payment.g470Revealed);if(x)api.log(s,p,'reveal',c.name+'の召喚のため手札を公開：'+card(x).name,{cardId:x.cardId,source:c.id});}},
@@ -15649,7 +15653,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return score;
  },
  summonTapDonors1293,projectSummonTap1293,ladyAura2030,
- mainActions(s,p){const own=s.players[p],out=graveActions1226(s,p);
+ mainActions(s,p){const own=s.players[p],out=[...graveActions1226(s,p),...manaTap2292.actions(s,p)];
   const giigas=giigaPermits2219(s,p);
   for(const x of giigas.length?own.extra:[])for(const[face,c]of faces(card(x)).entries()){
    const payment={...c,summonOrigin:'extra',executionUid:x.uid};
@@ -15799,6 +15803,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
 for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand')||c.type==='creature'&&!api.canEnter(s,p,c,{origin:'hand',execution:true}))continue;let okay=false;if(r==='sirius')okay=creatures(s,p).filter(y=>angel(effective(y,s))&&!y.tapped&&api.canUntap(y)).length>=5;if(r==='zero')okay=own.hand.filter(y=>y!==x&&colors(card(y)).includes('闇')).length>=3&&creatures(s,p).filter(y=>colors(effective(y,s)).includes('闇')&&api.canLeave(s,p,y)).length>=3;if(r==='reiai')okay=own.battle.filter(y=>api.canLeave(s,p,y)).length>=2&&api.canPay(s,p,{...c,cost:5,civilizations:['光','闇','自然'],fixedPayment:true});if(okay)out.push({kind:'play',alternative:'sixPhoto',uid:x.uid,cardId:x.cardId,role:r,label:c.name+'を代替コストで使う',cost:r==='reiai'?5:0});}return out;},
  alternative(s,p,a){
+  if(a.role==='manaTap2292'){manaTap2292.alternative(s,p,a);return;}
   if(a.role==='giiga2219'){
    if(!giigaPermits2219(s,p).some(x=>x.uid===a.g2219Permit?.uid&&(x.incarnation||0)===a.g2219Permit.incarnation))throw Error('ギーガの使用済み・不在の能力は使えません');
    cast(s,p,a.uid,false,null,a.face||0,{g2219Permit:a.g2219Permit},'extra','ギーガの能力');return;

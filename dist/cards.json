@@ -364956,23 +364956,106 @@
       ],
       "supportBatch": "phase-2291",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr15-017",
+      "name": "龍覇 ザ=デッドマン",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+      "text": "このクリーチャーをバトルゾーンに出した時、自然のコスト５以下のドラグハートを１枚、自分の超次元ゾーンからバトルゾーンに出す。（それがウエポンであれば、このクリーチャーに装備して出す）\nコストを支払ってクリーチャーを召喚する時または呪文を唱える時、そのコストを支払うかわりに自分のマナゾーンにある光のカード、水のカード、闇のカード、火のカード、自然のカードをそれぞれ１枚ずつタップしてもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-017",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DeployDragheart1361",
+          "options": [
+            {
+              "max": 5,
+              "color": "自然"
+            }
+          ]
+        }
+      ],
+      "g2292ManaTapCost": {
+        "types": [
+          "creature",
+          "spell"
+        ],
+        "slots": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ]
+      },
+      "supportBatch": "phase-2292",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp20-s11",
+      "name": "DS電融 ザ＝デッドNEXT",
+      "civ": "水/火/自然",
+      "civilizations": [
+        "水",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 17000,
+      "race": "ディスペクター/ヒューマノイド爆/ジュラシック・コマンド・ドラゴン/ドラグナー",
+      "text": "EXライフ\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、このターン、自分のクリーチャーはアンタップしているクリーチャーを攻撃できる。\n自分がカードを使う時、そのコストを支払うかわりに自分のマナゾーンにある水のカード、火のカード、自然のカードをそれぞれ２枚ずつタップしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp20-s11",
+      "limit": 4,
+      "manaTapped": true,
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "TeamUntapped2292"
+        }
+      ],
+      "g2292ManaTapCost": {
+        "slots": [
+          "水",
+          "水",
+          "火",
+          "火",
+          "自然",
+          "自然"
+        ]
+      },
+      "supportBatch": "phase-2292",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2291,
-    "checkedAt": "2026-12-01T09:46:27.062Z",
-    "baseCount": 11025,
-    "newEffectCards": 3,
+    "phase": 2292,
+    "checkedAt": "2026-12-01T09:54:58.288Z",
+    "baseCount": 11028,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11028,
+    "totalCount": 11030,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41074/",
-      "https://dm.takaratomy.co.jp/rule/qa/40267/",
-      "https://dm.takaratomy.co.jp/rule/qa/39948/"
+      "https://dm.takaratomy.co.jp/rule/qa/40948/",
+      "https://dm.takaratomy.co.jp/rule/qa/40948/"
     ],
     "next": [
-      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -402131,6 +402214,23 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2291,
+        "checkedAt": "2026-12-01T09:46:27.062Z",
+        "baseCount": 11025,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11028,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41074/",
+          "https://dm.takaratomy.co.jp/rule/qa/40267/",
+          "https://dm.takaratomy.co.jp/rule/qa/39948/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
         ]
       }
     ]
