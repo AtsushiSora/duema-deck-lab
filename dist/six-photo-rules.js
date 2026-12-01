@@ -1304,6 +1304,7 @@ export function createSixPhotoRules(api){
  function countPower(s,x,c,attacking=false,t=c.g207CountPower){if(!t)return 0;const owner=s.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid));
   if(!t||owner<0||x.sealed||c.type!=='creature'||t.evolution&&!api.isEvolution(x)||t.attackOnly&&!attacking||t.turn==='own'&&s.active!==owner||t.turn==='opponent'&&s.active===owner)return 0;
   const owners=t.both?[0,1]:[t.opponent?1-owner:owner];
+  if(t.g2342FaceDown)return t.amount*owners.reduce((n,p)=>n+s.players[p].mana.filter(y=>y.faceDown).length,0);
   if(t.g2320Crossed)return t.amount*crossedCount728(s,x);
   if(t.zone==='under')return t.amount*(t.g2219IncludeSelf?api.allLayers(x).length:(x.under||[]).flatMap(api.allLayers).length);
   if(t.graveName)return t.amount*graveNameCount698(s,owners,t.graveName);
@@ -6846,6 +6847,18 @@ export function createSixPhotoRules(api){
   const rows=[t.p,1-t.p].flatMap(p=>s.players[p].shields.map((x,i)=>opt((p===t.p?'自分':'相手')+'のシールド'+(i+1),{p,uid:x.uid},p===t.p?-5:10)));
   if(rows.length)choice(s,t,'ブレイクするシールドを選ぶ',rows);break;
  }
+ case'g34_Earthquake2342':{
+  const selected=t.selected||[],pool=own.mana.filter(x=>!x.tapped&&!selected.includes(x.uid));
+  choice(s,{...t,selected},'効果でタップするマナを選ぶ（'+selected.length+'枚選択済み）',[
+   ...pool.map(x=>opt(x.faceDown?'裏向きのマナ':card(x).name,x.uid,5,x.faceDown?undefined:x.cardId)),opt('この枚数でタップする',null,selected.length?10:0)]);break;
+ }
+ case'g34_EarthquakeBreak2342':{
+  const owner=(t.owners||[t.p,1-t.p])[0],owners=t.owners||[t.p,1-t.p],rows=t.rows||[];
+  if(owner===undefined){api.beginDGBreak1366(s,{...t,g2342SelfBreak:true},rows);break;}
+  const shields=s.players[owner].shields,selected=(t.selected||[]).filter(uid=>shields.some(x=>x.uid===uid)),n=Math.min(t.n,shields.length);
+  if(selected.length<n){choice(s,{...t,owners,rows,selected},'自分がブレイクするシールドを'+n+'つ選ぶ',shields.flatMap((x,i)=>selected.includes(x.uid)?[]:[opt('シールド'+(i+1),x.uid,5)]),owner);break;}
+  put(s,{...t,owners:owners.slice(1),rows:[...rows,{player:owner,uids:selected}],selected:[]});break;
+ }
  case'g34_AllShieldsBoth2336':{
   const host=sourceHost474(s,t)?.x,c=host&&!host.sealed&&api.isCreature(s,host)?effective(host,s):null;
   if(c?.g977CannotBreak)break;
@@ -11737,6 +11750,14 @@ export function createSixPhotoRules(api){
   start(s,t,t.defs);
   break;
  }
+ case'g34_Earthquake2342':if(v!==null)put(s,{...t,selected:[...t.selected,v]});else{
+  const tapped=t.selected.map(uid=>own.mana.find(x=>x.uid===uid&&!x.tapped)).filter(Boolean);
+  for(const x of tapped)x.tapped=true;
+  const n=tapped.length,rows=[0,1].flatMap(player=>creatures(s,player).filter(x=>!x.sealed&&!x.faceDown&&!effective(x,s).flying&&api.power(x,x.uid===s.attack?.attacker,s)<=1000*n).map(x=>({player,uid:x.uid,to:'grave',destroy:true,controller:t.p})));
+  if(n>=4)put(s,{...t,op:'g34_EarthquakeBreak2342',n:Math.floor(n/4),selected:[],owners:[t.p,1-t.p],rows:[]});
+  move(s,rows);break;
+ }break;
+ case'g34_EarthquakeBreak2342':put(s,{...t,selected:[...t.selected,v]});break;
  case'g34_TapManaColors698':if(v){
   const selected=[...(t.selected||[]),v];
   if(selected.length<(t.n??t.colors.length)){put(s,{...t,selected});break;}
