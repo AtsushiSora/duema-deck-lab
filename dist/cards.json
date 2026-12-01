@@ -363977,17 +363977,57 @@
       },
       "supportBatch": "phase-2280",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex1-026",
+      "name": "裏切の決闘",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "シノビ・ワード",
+      "text": "ニンジャ・K３（相手のクリーチャーが攻撃またはブロックした時、その攻撃中に自分が「ニンジャ」能力を使っていなければ、自分のコスト３以上の、メカまたはシノビのクリーチャーを１体、手札に戻してもよい。そうしたら、この呪文をコストを支払わずに唱える）\n相手のクリーチャーを１体選び、破壊する。\n自分の山札の上から３枚を墓地に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex1-026",
+      "limit": 4,
+      "g2281NinjaK": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "spell": true
+        },
+        {
+          "op": "Offer",
+          "title": "自分の山札の上から3枚を墓地に置く？",
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 3,
+              "spell": true
+            }
+          ],
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2281",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2280,
-    "checkedAt": "2026-12-01T07:18:41.456Z",
-    "baseCount": 11000,
+    "phase": 2281,
+    "checkedAt": "2026-12-01T07:25:11.868Z",
+    "baseCount": 11001,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11001,
+    "totalCount": 11002,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/46958/"
     ],
     "next": [
       "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
@@ -400980,6 +401020,20 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2280,
+        "checkedAt": "2026-12-01T07:18:41.456Z",
+        "baseCount": 11000,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11001,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
         ]
       }
     ]

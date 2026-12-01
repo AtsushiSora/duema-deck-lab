@@ -125281,5 +125281,47 @@
         ]
       }
     }
+  },
+  "dm25ex1-026": {
+    "phase": 2281,
+    "faces": [
+      {
+        "name": "裏切の決闘",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "ニンジャ・K３（相手のクリーチャーが攻撃またはブロックした時、その攻撃中に自分が「ニンジャ」能力を使っていなければ、自分のコスト３以上の、メカまたはシノビのクリーチャーを１体、手札に戻してもよい。そうしたら、この呪文をコストを支払わずに唱える）\n相手のクリーチャーを１体選び、破壊する。\n自分の山札の上から３枚を墓地に置いてもよい。",
+        "race": "シノビ・ワード",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2281NinjaK": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "spell": true
+        },
+        {
+          "op": "Offer",
+          "title": "自分の山札の上から3枚を墓地に置く？",
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 3,
+              "spell": true
+            }
+          ],
+          "spell": true
+        }
+      ]
+    }
   }
 }
