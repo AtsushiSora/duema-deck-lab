@@ -96,6 +96,17 @@ export function createPhoenixRules(api){
    api.canEnter(s,p,c,options)&&bases(s,p,c,options).length>0;
  }
  function run(s,t){if(!t.op.startsWith('g31_'))return false;const own=s.players[t.p],opp=s.players[1-t.p];switch(t.op){
+ case'g31_Zephis2239':{
+  const viewed=api.deckLocked(s,t.p)?[]:policyLook(s,t.p,own.deck.length,own.deck,api);
+  const options=viewed.flatMap(x=>{
+   const c=card(x);if(!c.g31God||!String(c.race).includes('ゴッド')||!api.canEnter(s,t.p,c,{origin:'deck',execution:false}))return [];
+   return linkOptions(s,t.p,c).map(o=>opt(c.name+'：'+o.label,{uid:x.uid,serial:x.zoneSerial||0,partner:o.value},o.score,c.id));
+  });
+  api.log(s,t.p,'look','山札から、場のゴッドとすぐにリンクできるゴッドを探す（内容は非公開）',{cardId:t.source});
+  if(options.length)choice(s,t,'すぐにリンクできるゴッドを山札から出す？',[...options,skip()]);
+  else put(s,task('g34_Shuffle405',t.p,t.source));
+  break;
+ }
  case'g31_ProjectGod2231':{
   const ids=new Set(own.deck.slice(0,5).map(x=>x.uid));
   api.mill(s,t.p,5,{together:true});
@@ -291,6 +302,14 @@ export function createPhoenixRules(api){
  case'g31_ApolloShields':put(s,{...t,selected:[...t.selected,v]});break;
  case'g31_Xeno':if(v){const base=live(s,t),x=remove(own.hand,v);if(x&&base){enter(s,t.p,x,base.uid,{origin:'hand',execution:false,g31Force:true});const top=own.battle.find(y=>api.layers(y).some(z=>z.uid===x.uid));if(top)(top.g31EndDeath??=[]).push({turn:s.turn,uid:x.uid,incarnation:x.incarnation||0});}}break;
  case'g31_XenoReturn':if(v){const x=policyRemove(s,t.p,'grave',t.uid,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
+ case'g31_Zephis2239':{
+  put(s,task('g34_Shuffle405',t.p,t.source));
+  const x=v&&own.deck.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
+  if(!x||!linkOptions(s,t.p,card(x)).some(o=>JSON.stringify(o.value)===JSON.stringify(v.partner))||!api.canEnter(s,t.p,card(x),{origin:'deck',execution:false}))break;
+  const moved=policyRemove(s,t.p,'deck',x.uid,api);
+  if(moved)enter(s,t.p,moved,null,{origin:'deck',execution:false,g31Linked:true,g31Partner:v.partner});
+  break;
+ }
  case'g31_ProjectPick2231':{
   if(!v)break;
   const x=own.grave.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);

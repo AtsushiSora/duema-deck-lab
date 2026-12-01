@@ -119727,5 +119727,172 @@
         }
       ]
     }
+  },
+  "dm27-019": {
+    "phase": 2239,
+    "faces": [
+      {
+        "name": "鎧亜の神将ゼフィス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーで攻撃するかわりに、タップして次の能力を使ってもよい。\n自分の山札を見る。その中から、バトルゾーンに出ているゴッドとリンクできるゴッドを１体選び、バトルゾーンに出してそのゴッドとリンクさせてもよい。その後、山札をシャッフルする。",
+        "race": "ロスト・クルセイダー",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g439Tap": [
+        {
+          "op": "g31_Zephis2239"
+        }
+      ],
+      "manaValue": 0
+    }
+  },
+  "dmx11-008": {
+    "phase": 2239,
+    "faces": [
+      {
+        "name": "偽りの王 ルードヴィヒ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 14,
+        "costText": "14",
+        "abilityText": "このクリーチャーを召喚する時、自分のマナゾーンにあるドラゴンを好きな数選び、そのマナの数字を１のかわりに２にしてもよい。\nスピードアタッカー(このクリーチャーは召喚酔いしない)このクリーチャーが攻撃する時、相手のパワー7000以下のクリーチャーを１体破壊する。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+        "race": "キング・コマンド・ドラゴン/アンノウン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2239DragonManaDouble": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 7000,
+            "g199Power": true
+          }
+        }
+      ]
+    }
+  },
+  "dmx19-v01": {
+    "phase": 2239,
+    "faces": [
+      {
+        "name": "偽りの王 ルードヴィヒ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 14,
+        "costText": "14",
+        "abilityText": "このクリーチャーを召喚する時、自分のマナゾーンにあるドラゴンを好きな数選び、そのマナの数字を１のかわりに２にしてもよい。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、相手のパワー7000以下のクリーチャーを１体破壊する。\nT・ブレイカー",
+        "race": "キング・コマンド・ドラゴン/アンノウン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2239DragonManaDouble": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 7000,
+            "g199Power": true
+          }
+        }
+      ]
+    }
+  },
+  "dmex08-285": {
+    "phase": 2239,
+    "faces": [
+      {
+        "name": "Ultimate Tatsurion",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "進化V：自分の火のクリーチャーまたは自然のクリーチャーのいずれか２体を重ねた上に置く。\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nホールド・ナッシング・バック！ ：このクリーチャーがバトルゾーンに出た時、そのターン、自分の他のクリーチャーは、アンタップしているクリーチャーを攻撃でき、クリーチャーを攻撃中ブロックされない。",
+        "race": "アーマード・ドラゴン/ビーストフォーク",
+        "powerText": "24000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "any": [
+              {
+                "civilization": "火"
+              },
+              {
+                "civilization": "自然"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "civilization": "火"
+              },
+              {
+                "civilization": "自然"
+              }
+            ]
+          }
+        ]
+      },
+      "breaker": "∞",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "attackUntapped": true,
+            "g737CreatureAttackUnblockable": true
+          },
+          "other": true
+        }
+      ],
+      "evolution": {
+        "g31": true
+      }
+    }
   }
 }

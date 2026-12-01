@@ -361025,18 +361025,140 @@
       ],
       "supportBatch": "phase-2238",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm27-019",
+      "name": "鎧亜の神将ゼフィス",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ロスト・クルセイダー",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーで攻撃するかわりに、タップして次の能力を使ってもよい。\n自分の山札を見る。その中から、バトルゾーンに出ているゴッドとリンクできるゴッドを１体選び、バトルゾーンに出してそのゴッドとリンクさせてもよい。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27-019",
+      "limit": 4,
+      "g439Tap": [
+        {
+          "op": "g31_Zephis2239"
+        }
+      ],
+      "supportBatch": "phase-2239",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx11-008",
+      "name": "偽りの王 ルードヴィヒ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 14,
+      "power": 12000,
+      "race": "キング・コマンド・ドラゴン/アンノウン",
+      "text": "このクリーチャーを召喚する時、自分のマナゾーンにあるドラゴンを好きな数選び、そのマナの数字を１のかわりに２にしてもよい。\nスピードアタッカー(このクリーチャーは召喚酔いしない)このクリーチャーが攻撃する時、相手のパワー7000以下のクリーチャーを１体破壊する。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-008",
+      "limit": 4,
+      "g2239DragonManaDouble": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 7000,
+            "g199Power": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2239",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-285",
+      "name": "Ultimate Tatsurion",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 24000,
+      "race": "アーマード・ドラゴン/ビーストフォーク",
+      "text": "進化V：自分の火のクリーチャーまたは自然のクリーチャーのいずれか２体を重ねた上に置く。\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nホールド・ナッシング・バック！ ：このクリーチャーがバトルゾーンに出た時、そのターン、自分の他のクリーチャーは、アンタップしているクリーチャーを攻撃でき、クリーチャーを攻撃中ブロックされない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-285",
+      "limit": 4,
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "any": [
+              {
+                "civilization": "火"
+              },
+              {
+                "civilization": "自然"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "civilization": "火"
+              },
+              {
+                "civilization": "自然"
+              }
+            ]
+          }
+        ]
+      },
+      "breaker": "∞",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "attackUntapped": true,
+            "g737CreatureAttackUnblockable": true
+          },
+          "other": true
+        }
+      ],
+      "evolution": {
+        "g31": true
+      },
+      "supportBatch": "phase-2239",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2238,
-    "checkedAt": "2026-12-01T00:43:21.703Z",
-    "baseCount": 10914,
-    "newEffectCards": 2,
+    "phase": 2239,
+    "checkedAt": "2026-12-01T00:51:26.874Z",
+    "baseCount": 10916,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 10916,
+    "totalCount": 10919,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40940/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35621/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -397378,6 +397500,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37930/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2238,
+        "checkedAt": "2026-12-01T00:43:21.703Z",
+        "baseCount": 10914,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10916,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40940/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
