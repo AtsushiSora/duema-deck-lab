@@ -122771,5 +122771,69 @@
         }
       }
     }
+  },
+  "dmrp18-s03": {
+    "phase": 2260,
+    "faces": [
+      {
+        "name": "ガヨウ神 ＜シューマッハ.Star＞",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー\nこのクリーチャーが出た時、自分の手札を１枚捨て、その後、カードを２枚引く。こうして捨てた手札がジョーカーズなら、相手のパワー6000以下のクリーチャーを１体破壊する。\nこのカードが離れた時、下にあったクリーチャーをアンタップする。",
+        "race": "ジョーカーズ/アウトレイジMAX/レクスターズ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandFollow584",
+          "owner": "self",
+          "filter": {
+            "race": "ジョーカーズ"
+          },
+          "always": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ],
+          "then": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "maxPower": 6000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "UntapBase2260"
+        }
+      ]
+    }
   }
 }

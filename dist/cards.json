@@ -362520,18 +362520,78 @@
       },
       "supportBatch": "phase-2259",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp18-s03",
+      "name": "ガヨウ神 ＜シューマッハ.Star＞",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 6000,
+      "race": "ジョーカーズ/アウトレイジMAX/レクスターズ",
+      "text": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー\nこのクリーチャーが出た時、自分の手札を１枚捨て、その後、カードを２枚引く。こうして捨てた手札がジョーカーズなら、相手のパワー6000以下のクリーチャーを１体破壊する。\nこのカードが離れた時、下にあったクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp18-s03",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandFollow584",
+          "owner": "self",
+          "filter": {
+            "race": "ジョーカーズ"
+          },
+          "always": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ],
+          "then": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "maxPower": 6000,
+                "g199Power": true
+              }
+            }
+          ]
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "UntapBase2260"
+        }
+      ],
+      "supportBatch": "phase-2260",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2259,
-    "checkedAt": "2026-12-01T03:39:45.781Z",
-    "baseCount": 10957,
-    "newEffectCards": 2,
+    "phase": 2260,
+    "checkedAt": "2026-12-01T03:48:53.097Z",
+    "baseCount": 10959,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 10959,
+    "totalCount": 10960,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36268/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -399198,6 +399258,21 @@
         ],
         "next": [
           "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2259,
+        "checkedAt": "2026-12-01T03:39:45.781Z",
+        "baseCount": 10957,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 10959,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36268/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
