@@ -366945,20 +366945,97 @@
       ],
       "supportBatch": "phase-2307",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr08-s01",
+      "name": "「十尾」の頂 バック・トゥ・ザ・オレ",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 11000,
+      "race": "エンジェル・コマンド/ゼニス",
+      "text": "このクリーチャーを召喚してバトルゾーンに出した時、自分の山札を見る。その中からコスト６以下の呪文を２枚選び、相手に見せてもよい。その後、山札をシャッフルする。選んだ呪文のうち１枚を相手に選ばせて墓地に置く。もう１枚をコストを支払わずに唱える。\nこのクリーチャーが攻撃する時、コスト６以下の呪文を１枚、自分の墓地からコストを支払わずに唱えてもよい。その後、その呪文を自分の山札の一番下に置く。\nW・ブレイカー\nエターナル・Ω",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08-s01",
+      "limit": 4,
+      "breaker": 2,
+      "g34Omega": true,
+      "summonedEntryOnly": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "BackSearch2308"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "GraveSpell594",
+          "g2308OwnGrave": true,
+          "max": 6,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2308",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm33-s02",
+      "name": "神羅カリビアン・ムーン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "ルナティック・エンペラー/サイバー・コマンド",
+      "text": "究極進化-自分の進化クリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、またはこのクリーチャーが攻撃する時、またはこのクリーチャーがバトルゾーンを離れた時、相手の墓地にある呪文を１枚コストを支払わずに唱えてもよい。その後、そのカードを持ち主の山札の一番下に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm33-s02",
+      "limit": 4,
+      "evolution": {
+        "evolution": true
+      },
+      "ultimateEvolution": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GraveSpell594",
+          "g2248EnemyGrave": true,
+          "optional": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "GraveSpell594",
+          "g2248EnemyGrave": true,
+          "optional": true
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "GraveSpell594",
+          "g2248EnemyGrave": true,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2308",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2307,
-    "checkedAt": "2026-12-01T13:13:45.018Z",
-    "baseCount": 11071,
-    "newEffectCards": 3,
+    "phase": 2308,
+    "checkedAt": "2026-12-01T13:23:27.679Z",
+    "baseCount": 11074,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11074,
+    "totalCount": 11076,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36565/",
-      "https://dm.takaratomy.co.jp/rule/qa/44183/",
-      "https://dm.takaratomy.co.jp/rule/qa/44611/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36783/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35873/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -404382,6 +404459,23 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2307,
+        "checkedAt": "2026-12-01T13:13:45.018Z",
+        "baseCount": 11071,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11074,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36565/",
+          "https://dm.takaratomy.co.jp/rule/qa/44183/",
+          "https://dm.takaratomy.co.jp/rule/qa/44611/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

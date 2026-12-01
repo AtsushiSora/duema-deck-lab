@@ -2007,7 +2007,7 @@ export function createSixPhotoRules(api){
   if(moved[1])api.handMana(s,t.p,moved[1]);
  }
  function graveSpellOptions594(s,t){
-  return s.players.flatMap((owner,p)=>(!(t.g1353DLSys||t.g2248EnemyGrave)||p!==t.p)&&api.canMoveZone(s,p,'grave')?owner.grave.flatMap(x=>faces(card(x)).flatMap((c,face)=>
+  return s.players.flatMap((owner,p)=>(!t.g2308OwnGrave||p===t.p)&&(!(t.g1353DLSys||t.g2248EnemyGrave)||p!==t.p)&&api.canMoveZone(s,p,'grave')?owner.grave.flatMap(x=>faces(card(x)).flatMap((c,face)=>
    c.type==='spell'&&(!t.g2250Colorless||colors(c).length===0)&&(t.g1353DLSys||t.g2248EnemyGrave||cost(c)<=t.max)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'grave',p)?[opt((p===t.p?'自分：':'相手：')+c.name,{uid:x.uid,owner:p,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[]
   )):[]);
  }
@@ -3564,6 +3564,24 @@ export function createSixPhotoRules(api){
   if(found&&matches(s,t.p,found,filter))release(s,t.p,last);
   start(s,t,[...(found&&matches(s,t.p,found,filter)?[{op:'Put',origin:'deck',target:last}]:[]),{op:'RevealRelease514',ids},{op:'Shuffle405'}]);
   break;
+ }
+ case'g34_BackSearch2308':{
+  if(!t.ids)t={...t,ids:look(s,{...t,n:own.deck.length}),picks:[]};
+  const picks=t.picks||[],rows=t.ids.flatMap(uid=>{const x=own.deck.find(x=>x.uid===uid);return !x||picks.some(r=>r.uid===uid)?[]:faces(card(x)).flatMap((c,face)=>c.type==='spell'&&cost(c)<=6?[opt(c.name,{uid,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[]);});
+  if(t.confirmed||picks.length>=2||!rows.length){
+   for(const uid of t.ids)release(s,t.p,uid);
+   for(const r of picks){const x=own.deck.find(x=>x.uid===r.uid);if(x)api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});}
+   api.shuffleLibrary(s,t.p);put(s,{...t,op:'g34_BackEnemy2308'});break;
+  }
+  choice(s,{...t,picks},'山札からコスト6以下の呪文を2枚まで選ぶ',[...rows,opt('選択を終える',null,0)]);break;
+ }
+ case'g34_BackEnemy2308':{
+  const refs=(t.picks||[]).filter(r=>own.deck.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial));
+  if(refs.length)choice(s,{...t,picks:refs},'墓地に置く相手の呪文を1枚選ぶ',refs.map(r=>{const x=own.deck.find(x=>x.uid===r.uid);return opt(faces(card(x))[r.face].name,r,0,x.cardId);}),1-t.p);break;
+ }
+ case'g34_BackCast2308':{
+  const r=t.picks[0],x=r&&own.deck.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial),c=x&&faces(card(x))[r.face];
+  if(c?.type==='spell'&&cost(c)<=6&&api.canMoveZone(s,t.p,'deck')&&api.canCast(s,t.p,c,'deck')&&api.canExecuteUnpaid(s,t.p,c))cast(s,t.p,x.uid,true,null,r.face,null,'deck',card(t.source).name);break;
  }
  case'g34_LionelShield2307':{
   const rows=own.shields.map((x,i)=>opt('相手のシールド '+(i+1),x.uid,10));
@@ -11012,6 +11030,12 @@ export function createSixPhotoRules(api){
   if(t.after)put(s,{...t.after,g464Reducers:t.selected});
   else{const args=[...t.args];args[18]=t.selected;api.cast(s,t.p,...args);}
  }break;
+ case'g34_BackSearch2308':put(s,{...t,...(v?{picks:[...t.picks,v]}:{confirmed:true})});break;
+ case'g34_BackEnemy2308':{
+  const r=t.picks.find(r=>r.uid===v?.uid&&r.face===v.face&&r.serial===v.serial);if(!r)break;
+  const x=own.deck.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);if(!x)break;
+  put(s,{...t,op:'g34_BackCast2308',picks:t.picks.filter(q=>q.uid!==r.uid)});zoneMove(s,t.p,'deck',x.uid,'grave',t);break;
+ }
  case'g34_LionelShield2307':if(own.shields.some(x=>x.uid===v))put(s,{...t,op:'g34_LionelBreak2307',target:v});break;
  case'g34_LionelBreak2307':if(v===true&&own.shields.some(x=>x.uid===t.target))start(s,t,[{op:'Break497',owner:'self',n:1,selected:[t.target],g1342AlreadyCounted:true}]);break;
  case'g34_SuspensePick2307':if(v)put(s,{...t,picks:[...(t.picks||[]),v]});else put(s,{...t,picks:t.picks||[],op:'g34_SuspensePick2307',g2307Confirmed:true});break;
