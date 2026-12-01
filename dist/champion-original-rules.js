@@ -32,7 +32,7 @@ export function createOriginalChampionRules(api){
  }
  const destroySasage=(s,p,uids)=>move(s,uids.map(uid=>({player:p,uid,to:'grave',destroy:true,controller:p})));
  function release(s,p,ids){s.players[p].g39Protected=(s.players[p].g39Protected||[]).filter(uid=>!ids.includes(uid));}
- function finishSasage2152(s,t,amount){const own=s.players[t.p],cast={...t,op:'g39_SasageCast',amount};
+ function finishSasage2152(s,t,amount){const own=s.players[t.p],grant=Object.assign({},...t.sasage.flatMap(uid=>{const donor=own.battle.find(x=>x.uid===uid),g=donor&&effective(donor,s).g2321SasageGrant;return g?[g]:[];})),cast={...t,op:'g39_SasageCast',amount,...(Object.keys(grant).length?{g1498Grant:{grant,source:t.source,controller:t.p}}:{})};
   if(new Set(t.sasage).size===t.sasage.length){
    put(s,cast);
    destroySasage(s,t.p,t.sasage);
@@ -81,7 +81,7 @@ export function createOriginalChampionRules(api){
  case'g39_SasageCast':{
   const x=own[t.origin].find(x=>x.uid===t.target);
   if(!x)break;
-  const c=faces(card(x))[t.face||0],payment={cost:t.amount,fixedPayment:true};
+  const c=faces(card(x))[t.face||0],payment={cost:t.amount,fixedPayment:true,...(t.g1498Grant?{g1498Grant:t.g1498Grant}:{})};
   // QA46503: losing the chosen NEO base keeps the card in hand but still pays the declared cost.
   if(t.base&&!api.evolutionBases(s,t.p,c).some(base=>base.uid===t.base)){
    api.pay(s,t.p,{...c,...payment,summonOrigin:t.origin});

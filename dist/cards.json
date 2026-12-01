@@ -368667,19 +368667,190 @@
       "g2320CrossSpellSaver": true,
       "supportBatch": "phase-2320",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmsd19-003",
+      "name": "仙祖電融 テラスネスク",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ディスペクター/アーマード・ドラゴン/オリジン",
+      "text": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nブロッカー ブロッカー\nジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、コスト４以下のカードを１枚、自分の手札からコストを支払わずに使ってもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsd19-003",
+      "limit": 4,
+      "exLife": true,
+      "blocker": true,
+      "justDiver": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "max": 4,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2321",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-054",
+      "name": "イキナリ・スナイパー",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "このカードが自分の手札にあり、相手のクリーチャーが３体以上あれば、この呪文に「S・バック：水または闇」を与える。（水または闇のカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうしたら、コストを支払わずにこのカードを実行する）\n次のうちいずれか１つを選ぶ。\n▶このターン、相手のクリーチャーすべてのパワーを－3000する。\n▶相手のエレメントを１つ選び、持ち主の超次元ゾーンに置く。\n▶相手の手札を２枚見ないで選び、捨てさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-054",
+      "limit": 4,
+      "strikeBack": true,
+      "strikeBackColors": [
+        "水",
+        "闇"
+      ],
+      "g2321StrikeBackEnemyCount": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "相手のクリーチャーすべてを-3000",
+              "defs": [
+                {
+                  "op": "GroupPower",
+                  "owner": "opponent",
+                  "power": -3000,
+                  "filter": {
+                    "creature": true
+                  },
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "相手のエレメント1つを超次元へ",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "filter": {
+                    "faceUp": true
+                  },
+                  "to": "extra",
+                  "toOwnerExtra": true,
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "相手の手札2枚を見ないで捨てさせる",
+              "defs": [
+                {
+                  "op": "Discard",
+                  "n": 2,
+                  "random": true,
+                  "spell": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2321",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23sd2-002",
+      "name": "聖沌大忍者 ハラギャティ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 10000,
+      "race": "メカ・デル・ソル/シノビ",
+      "text": "シンパシー：クリーチャー（自分のクリーチャー１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは０以下にはならない）\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、メカ・メクレイド５する。（メカ・メクレイド５：自分の山札の上から３枚を見る。その中から、コスト５以下のメカを１枚、コストを支払わずに使ってもよい。残りを好きな順序で山札の下に置く）\n自分のクリーチャーが破壊される時、かわりに自分の他のシノビを１つ破壊してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23sd2-002",
+      "limit": 4,
+      "g211Sympathy": {
+        "amount": 1,
+        "filter": {
+          "creature": true
+        }
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Raid767",
+          "race": "メカ",
+          "max": 5
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Raid767",
+          "race": "メカ",
+          "max": 5
+        }
+      ],
+      "g2321ShinobiDestroySaver": true,
+      "supportBatch": "phase-2321",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp19-054",
+      "name": "機勇 スタバ-２",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "ヒューマノイド/ビーストフォーク/ディスタス",
+      "text": "ササゲール２（ディスペクターを召喚する時、コストを２少なくしてもよい。そうしたら、このクリーチャーを破壊する。そのディスペクターのコストは０以下にはならない）\nこのクリーチャーの「ササゲール」能力を使った時、そのコストを少なくしたディスペクターに、このターン「スピードアタッカー」と「マッハファイター」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない。「マッハファイター」を持つクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-054",
+      "limit": 4,
+      "sasage": 2,
+      "g2321SasageGrant": {
+        "speedAttacker": true,
+        "machFighter": true
+      },
+      "supportBatch": "phase-2321",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2320,
-    "checkedAt": "2026-12-01T15:22:34.196Z",
-    "baseCount": 11107,
-    "newEffectCards": 3,
+    "phase": 2321,
+    "checkedAt": "2026-12-01T15:37:57.729Z",
+    "baseCount": 11110,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11110,
+    "totalCount": 11114,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43356/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35704/"
+      "https://dm.takaratomy.co.jp/rule/qa/40239/",
+      "https://dm.takaratomy.co.jp/rule/qa/40239/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -406311,6 +406482,22 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2320,
+        "checkedAt": "2026-12-01T15:22:34.196Z",
+        "baseCount": 11107,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11110,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43356/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35704/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

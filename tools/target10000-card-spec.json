@@ -134209,5 +134209,188 @@
       },
       "g2320CrossSpellSaver": true
     }
+  },
+  "dmsd19-003": {
+    "phase": 2321,
+    "faces": [
+      {
+        "name": "仙祖電融 テラスネスク",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nブロッカー ブロッカー\nジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、コスト４以下のカードを１枚、自分の手札からコストを支払わずに使ってもよい。",
+        "race": "ディスペクター/アーマード・ドラゴン/オリジン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "blocker": true,
+      "justDiver": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "max": 4,
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dm25ex2-054": {
+    "phase": 2321,
+    "faces": [
+      {
+        "name": "イキナリ・スナイパー",
+        "typeText": "呪文",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このカードが自分の手札にあり、相手のクリーチャーが３体以上あれば、この呪文に「S・バック：水または闇」を与える。（水または闇のカードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうしたら、コストを支払わずにこのカードを実行する）\n次のうちいずれか１つを選ぶ。\n▶このターン、相手のクリーチャーすべてのパワーを－3000する。\n▶相手のエレメントを１つ選び、持ち主の超次元ゾーンに置く。\n▶相手の手札を２枚見ないで選び、捨てさせる。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "strikeBack": true,
+      "strikeBackColors": [
+        "水",
+        "闇"
+      ],
+      "g2321StrikeBackEnemyCount": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "相手のクリーチャーすべてを-3000",
+              "defs": [
+                {
+                  "op": "GroupPower",
+                  "owner": "opponent",
+                  "power": -3000,
+                  "filter": {
+                    "creature": true
+                  },
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "相手のエレメント1つを超次元へ",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "filter": {
+                    "faceUp": true
+                  },
+                  "to": "extra",
+                  "toOwnerExtra": true,
+                  "spell": true
+                }
+              ]
+            },
+            {
+              "label": "相手の手札2枚を見ないで捨てさせる",
+              "defs": [
+                {
+                  "op": "Discard",
+                  "n": 2,
+                  "random": true,
+                  "spell": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23sd2-002": {
+    "phase": 2321,
+    "faces": [
+      {
+        "name": "聖沌大忍者 ハラギャティ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "シンパシー：クリーチャー（自分のクリーチャー１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは０以下にはならない）\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、メカ・メクレイド５する。（メカ・メクレイド５：自分の山札の上から３枚を見る。その中から、コスト５以下のメカを１枚、コストを支払わずに使ってもよい。残りを好きな順序で山札の下に置く）\n自分のクリーチャーが破壊される時、かわりに自分の他のシノビを１つ破壊してもよい。",
+        "race": "メカ・デル・ソル/シノビ",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "amount": 1,
+        "filter": {
+          "creature": true
+        }
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Raid767",
+          "race": "メカ",
+          "max": 5
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Raid767",
+          "race": "メカ",
+          "max": 5
+        }
+      ],
+      "g2321ShinobiDestroySaver": true
+    }
+  },
+  "dmrp19-054": {
+    "phase": 2321,
+    "faces": [
+      {
+        "name": "機勇 スタバ-２",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ササゲール２（ディスペクターを召喚する時、コストを２少なくしてもよい。そうしたら、このクリーチャーを破壊する。そのディスペクターのコストは０以下にはならない）\nこのクリーチャーの「ササゲール」能力を使った時、そのコストを少なくしたディスペクターに、このターン「スピードアタッカー」と「マッハファイター」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない。「マッハファイター」を持つクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）",
+        "race": "ヒューマノイド/ビーストフォーク/ディスタス",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "sasage": 2,
+      "g2321SasageGrant": {
+        "speedAttacker": true,
+        "machFighter": true
+      }
+    }
   }
 }

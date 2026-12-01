@@ -3,7 +3,8 @@ export function strikeBackVariants2097(s,p,x,api){
  const original=api.card(x),granted=!!original.spellFace&&api.creatures(s,p).some(y=>
   !y.sealed&&!y.faceDown&&api.effective(y,s).g2097TwinStrikeBack);
  return api.faces(original).flatMap((c,face)=>{
-  const rules=[...(c.strikeBack?[{cost:c.strikeBackCost,race:c.strikeBackRace,races:c.strikeBackRaces,multi:!!c.strikeBackMulti,
+  const printed=c.strikeBack&&(!c.g2321StrikeBackEnemyCount||s.players[p].hand.some(y=>y.uid===x.uid)&&api.creatures(s,1-p).filter(y=>!y.sealed&&!y.faceDown).length>=c.g2321StrikeBackEnemyCount);
+  const rules=[...(printed?[{cost:c.strikeBackCost,race:c.strikeBackRace,races:c.strikeBackRaces,multi:!!c.strikeBackMulti,
    colors:c.strikeBackColors||[c.strikeBackColor||'闇']}]:[]),...(granted?[{twin:true}]:[]),...(c.type==='spell'&&api.creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&api.effective(y,s).g2212SameColorSB)?[{colors:api.colors(c)}]:[])];
   return rules.length&&api.canCast(s,p,c)?[{c,face,rules}]:[];
  });
