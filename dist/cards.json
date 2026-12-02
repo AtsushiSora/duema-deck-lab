@@ -380534,18 +380534,119 @@
       ],
       "supportBatch": "phase-2400",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "ポセイディア・ドラゴン",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の手札の枚数を数えてからすべて捨てる。その後、自分のシールドをすべて手札に加える。(ただし、その「S・トリガー」能力は使えない)その後、こうして捨てた手札１枚につき、自分の山札の上から１枚ずつ、裏向きのままシールドに加える。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm30-s02",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "ChangeWorld2401"
+        }
+      ],
+      "supportBatch": "phase-2401",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp02-m01",
+      "name": "オヴ・シディア",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 13500,
+      "race": "メタリカ",
+      "text": "T・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、バトルゾーンにある相手のクリーチャーの数と同じ枚数、自分の山札の上からカードを表向きにしてもよい。その中から、コスト６以下のメタリカをすべてタップ状態でバトルゾーンに出し、残りを好きな順序で山札の一番下に置く。\nマスター・ラビリンス：このクリーチャーが攻撃する時、自分のシールドまたはクリーチャーの数が相手より多ければ、自分の手札をすべて、裏向きのまま、それぞれ新しいシールドとして自分のシールドゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp02-m01",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "OvReveal2401"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "OvLabyrinth2401"
+        }
+      ],
+      "supportBatch": "phase-2401",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp01-s02",
+      "name": "大迷宮亀 ワンダー・タートル",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 13000,
+      "race": "メタリカ/スペシャルズ",
+      "text": "T・ブレイカー\nラビリンス：このクリーチャーがバトルゾーンに出た時、自分のシールドの数が相手より多ければ、次の自分のターンまで、自分のクリーチャーはバトルゾーンを離れない。\nこのクリーチャーがバトルに勝った時、自分の山札の上から４枚を見る。その中から光のコスト６以下の進化ではないクリーチャーを１体、バトルゾーンに出してもよい。残りを好きな順序で山札の一番下に置く。\n相手のターンの終わりに、そのターン、クリーチャーが１体も攻撃していなければ、相手のクリーチャーをすべてタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp01-s02",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "TurtleStay2401"
+        }
+      ],
+      "g189BattleWin": [
+        {
+          "op": "LookDeploy530",
+          "n": 4,
+          "limit": 1,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "color": "光",
+            "max": 6
+          },
+          "rest": "bottom"
+        }
+      ],
+      "g565OpponentEnd": [
+        {
+          "op": "TurtleEnd2401"
+        }
+      ],
+      "supportBatch": "phase-2401",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2400,
-    "checkedAt": "2026-12-02T04:01:26.665Z",
-    "baseCount": 11327,
+    "phase": 2401,
+    "checkedAt": "2026-12-02T04:07:31.363Z",
+    "baseCount": 11330,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11330,
+    "totalCount": 11333,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43333/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35725/",
+      "https://dm.takaratomy.co.jp/rule/qa/31558/",
+      "https://dm.takaratomy.co.jp/rule/qa/31538/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -419437,6 +419538,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/42641/",
           "https://dm.takaratomy.co.jp/rule/qa/47064/",
           "https://dm.takaratomy.co.jp/rule/qa/40373/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2400,
+        "checkedAt": "2026-12-02T04:01:26.665Z",
+        "baseCount": 11327,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11330,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43333/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

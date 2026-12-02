@@ -3621,6 +3621,13 @@ export function createSixPhotoRules(api){
   const n=t.refs.length;
   if(n)start(s,t,t.g2394Zabi?Array.from({length:n},()=>({op:'ExtraElement1990',max:6,filter:{creature:true,g1085Psychic:true},optional:true})):t.g2398Googol?Array.from({length:n},()=>({op:'Select',zones:['hand','grave'],n:1,deploy:true,optional:true,filter:{creature:true,max:8,any:[{color:'水'},{color:'闇'}]}})):[{op:'Select',origin:'battle',owner:'opponent',n,to:'grave',filter:{creature:true}}]);break;
  }
+ case'g34_ChangeWorld2401':if(own.hand.length)api.discardSelected(s,t.p,own.hand.map(x=>x.uid),t.source,t.p,null,null,{...t,op:'g34_ChangeShield2401',g1528AllowZero:true});else put(s,{...t,op:'g34_ChangeShield2401',n:0});break;
+ case'g34_ChangeShield2401':{const follow={...t,op:'g34_Sequence',defs:[{op:'ShieldTop',n:t.n,g779Simultaneous:true}]};api.moveShields(s,t.p,own.shields.map(x=>x.uid),'hand',{noST:true});if(!api.deferShieldMove1352(s,follow))put(s,follow);break;}
+ case'g34_OvReveal2401':{const n=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown).length;if(n)start(s,t,[{op:'Offer',defs:[{op:'LookDeploy530',n,filter:{race:'メタリカ',max:6},g749Required:true,tapped:true,public:true,g1660PublicReveal:true,rest:'bottom'}]}]);break;}
+ case'g34_OvLabyrinth2401':if(own.shields.length>opp.shields.length||creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown).length>creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown).length)start(s,t,[{op:'Offer',defs:[{op:'HandShieldsAll2401'}]}]);break;
+ case'g34_HandShieldsAll2401':if(api.canAddShield(s,t.p)&&api.canMoveZone(s,t.p,'hand')){const xs=own.hand.splice(0);for(const x of xs)clear(x,'shields');api.addZone(s,t.p,'shields',...xs);for(const x of xs)api.notifyShieldAdded(s,t.p,x);}break;
+ case'g34_TurtleStay2401':if(own.shields.length>opp.shields.length)start(s,t,[{op:'GroupStay627',owner:'self',filter:{creature:true}}]);break;
+ case'g34_TurtleEnd2401':if(!(s.g481Attackers?.turn===s.turn&&s.g481Attackers.events.length))start(s,t,[{op:'TapAll'}]);break;
  case'g34_GigaJadow2400':put(s,{...t,op:'g34_Zexy2015',selected:own.shields.filter(x=>!api.shieldCards(x).some(y=>y.g37ShieldHeld)).map(x=>x.uid),done:true,g2400Giga:true});break;
  case'g34_GigaDestroy2400':start(s,t,[{op:'OpponentSelect',n:t.n,to:'grave',g2400GigaSelect:true,g2400Caster:t.p,g2400Host:{uid:t.uid,incarnation:t.incarnation||0},after:[{op:'GigaEmpty2400',n:t.n,g2400Caster:t.p,g2400Host:{uid:t.uid,incarnation:t.incarnation||0}}]}]);break;
  case'g34_GigaEmpty2400':put(s,task('g34_GigaBreak2400',t.g2400Caster,t.source,{...t.g2400Host,n:t.n}));break;
