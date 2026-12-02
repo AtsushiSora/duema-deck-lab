@@ -375770,17 +375770,187 @@
       },
       "supportBatch": "phase-2376",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr02-v01",
+      "name": "ヴォルグ・サンダー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "デーモン・コマンド/ハンター",
+      "text": "このクリーチャーをバトルゾーンに出した時、プレイヤーを一人選ぶ。そのプレイヤーは、自身の山札の上から、クリーチャーが２体出るまでカードを墓地に置く。\nW・ブレイカー(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nこのクリーチャーが攻撃する時、相手の手札を見ないで１枚選び、捨てさせる。その後、その捨てたカードよりコストが小さいクリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(ヴォルグ・サンダー/サンダー・ティーガー)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-v01",
+      "limit": 0,
+      "effect": "sixPhoto",
+      "psychic": true,
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "VolgPlayer2377"
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "雷獣ヴォルグ・ティーガー",
+        "type": "creature",
+        "cost": 12,
+        "power": 11000,
+        "race": "デーモン・コマンド/ハンター",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "breaker": 2,
+        "g174Start": [],
+        "g34Tasks": [],
+        "g1929UnpaidEntry": null,
+        "g2377UnpaidSpell": false,
+        "g1355Unlink": true,
+        "g34Attack": [
+          {
+            "op": "DiscardCost1961",
+            "mode": "wolf",
+            "g2377AnyCreature": true
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex17-090b.jpg"
+      },
+      "supportBatch": "phase-2377",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr02-024",
+      "name": "サンダー・ティーガー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "デーモン・コマンド/ハンター",
+      "text": "このクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-2000される。(パワー０以下のクリーチャーは破壊される)\n覚醒 (サイキック)リンク - 自分のターンのはじめに、バトルゾーンに自分の《ヴォルグ・サンダー》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。\n【覚醒リンク面】\nこのクリーチャーが攻撃する時、相手の手札を見ないで１枚選び、捨てさせる。その後、その捨てたカードよりコストが小さいクリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(ヴォルグ・サンダー/サンダー・ティーガー)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-024",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "psychic": true,
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "filter": {
+            "creature": true
+          },
+          "power": -2000,
+          "g242PowerMinus": true
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partner": {
+            "nameIncludes": "ヴォルグ・サンダー"
+          }
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "雷獣ヴォルグ・ティーガー",
+        "type": "creature",
+        "cost": 12,
+        "power": 11000,
+        "race": "デーモン・コマンド/ハンター",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "breaker": 2,
+        "g174Start": [],
+        "g34Tasks": [],
+        "g1929UnpaidEntry": null,
+        "g2377UnpaidSpell": false,
+        "g1355Unlink": true,
+        "g34Attack": [
+          {
+            "op": "DiscardCost1961",
+            "mode": "wolf",
+            "g2377AnyCreature": true
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex17-090b.jpg"
+      },
+      "supportBatch": "phase-2377",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex17-001",
+      "name": "勝利のヴォルグ・サンダー",
+      "civ": "水/闇/火",
+      "civilizations": [
+        "水",
+        "闇",
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "デーモン・コマンド/ハンター",
+      "text": "W・ブレイカー\n相手がコストを支払わずに呪文を唱えた時、またはコストを支払わずにクリーチャーを出した時、相手の手札を１枚見ないで選び、捨てさせる。\n【覚醒リンク面】\n",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-001",
+      "limit": 4,
+      "psychic": true,
+      "breaker": 2,
+      "g1929UnpaidEntry": [
+        {
+          "op": "BlindDiscard773",
+          "n": 1
+        }
+      ],
+      "g2377UnpaidSpell": true,
+      "g1355LinkedFace": {
+        "name": "雷獣ヴォルグ・ティーガー",
+        "type": "creature",
+        "cost": 12,
+        "power": 11000,
+        "race": "デーモン・コマンド/ハンター",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "breaker": 2,
+        "g174Start": [],
+        "g34Tasks": [],
+        "g1929UnpaidEntry": null,
+        "g2377UnpaidSpell": false,
+        "g1355Unlink": true,
+        "g34Attack": [
+          {
+            "op": "DiscardCost1961",
+            "mode": "wolf",
+            "g2377AnyCreature": true
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex17-090b.jpg"
+      },
+      "supportBatch": "phase-2377",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2376,
-    "checkedAt": "2026-12-02T00:13:17.495Z",
-    "baseCount": 11250,
-    "newEffectCards": 5,
+    "phase": 2377,
+    "checkedAt": "2026-12-02T00:18:33.127Z",
+    "baseCount": 11255,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11255,
+    "totalCount": 11258,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36361/",
+      "https://dm.takaratomy.co.jp/rule/qa/40386/"
     ],
     "next": [
       "手動で11,355種類へ。push・公開・Netlify更新なし。"
@@ -414290,6 +414460,20 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2376,
+        "checkedAt": "2026-12-02T00:13:17.495Z",
+        "baseCount": 11250,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 11255,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

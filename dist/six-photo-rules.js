@@ -1,3 +1,4 @@
+import {createVolg2377} from './volg2377-rules.js';
 import {createJet2375} from './jet2375-rules.js';
 import {createSaint2374} from './saint2374-rules.js';
 import {createPsychic2373} from './psychic2373-rules.js';
@@ -32,6 +33,7 @@ export function createSixPhotoRules(api){
  const judgeEntry2301=createJudgeEntryReplacements2301(api);
  const graveShuffle2304=createGraveShuffleCosts2304(api);
  const zoneCosts2305=createZoneAlternativeCosts2305(api);
+ const volg2377=createVolg2377(api);
  const jet2375=createJet2375(api);
  const saint2374=createSaint2374(api,{untapped:(...a)=>combined.untapped(...a)});
  const psychic2373=createPsychic2373(api,{look:(...a)=>look(...a),release:(...a)=>release(...a)});
@@ -3067,7 +3069,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ function run(s,t){if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
    if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length) )return [];
@@ -5850,7 +5852,7 @@ export function createSixPhotoRules(api){
   if(t.mode==='barom2226')start(s,t,[{op:'Target',to:'grave',optional:false,filter:{creature:true,...(n==='∞'?{}:{max:n})}}]);
   else if(t.g1989ZeroMinute)start(s,t,[{op:'Select',owner:'opponent',origin:'battle',to:'hand',n:'all',optional:true,g173Targets:true,g193Select:true,filter:{creature:true},g1989CostBudget:n,title:'捨てたカードのコスト以下になるよう相手を選ぶ'}]);
   else if(t.mode==='touch')start(s,t,[{op:'Select',origin:'grave',to:'hand',n:1,filter:{g228Face:{type:'creature',...(n==='∞'?{}:{max:n})}}}]);
-  else if(t.mode==='wolf')start(s,t,[{op:'Select',origin:'grave',deploy:true,n:1,optional:true,filter:{creature:true,color:'闇',belowCost:n}}]);
+  else if(t.mode==='wolf')start(s,t,[{op:'Select',origin:'grave',deploy:true,n:1,optional:true,filter:{creature:true,...(t.g2377AnyCreature?{}:{color:'闇'}),belowCost:n}}]);
   else if(t.stage1961==='lock'){
    for(const y of creatures(s,1-t.p))if(!y.sealed)freeze(s,{...t,spell:true,g190Freeze:'end',g1058FollowUnit:true,g1961MinCost:n},1-t.p,y);
   }else{
@@ -10799,7 +10801,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_PegasaBorrow2303':{
   const y=creatures(s,t.p).find(y=>!y.sealed&&!y.faceDown&&y.uid===v);if(!y)break;
   const c=api.zoneCard(s,t.p,y,'battle');
@@ -14836,6 +14838,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    task:task('g34_Target',1-p,source.cardId,{owner:'self',to:'grave',controller:p,
     title:'ザビ・リゲル：破壊する自分のクリーチャーを1体選ぶ'})});
  },
+ unpaidSpell2377(s,p){for(const x of creatures(s,1-p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2377UnpaidSpell)queue(s,1-p,x,[{op:'BlindDiscard773',n:1}]);},
  unpaidExecution1358(s,p){
   for(const x of creatures(s,1-p)){
    if(card(x).g1358Hydra&&effective(x,s).g1358Hydra)
