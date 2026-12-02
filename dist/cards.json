@@ -380929,19 +380929,181 @@
       ],
       "supportBatch": "phase-2404",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-020",
+      "name": "夢幻戦士 ダンダリバン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ジョーカーズ/ワンダフォース",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーが攻撃する時、Jトルネードを２回までする。そのJトルネードされたクリーチャーのコストの合計以下のコストを持つ呪文を１枚、自分の手札または墓地からコストを支払わずに唱えてもよい。それを唱えた後、墓地のかわりに山札の下に置く。（Jトルネード：自分の他のジョーカーズ・クリーチャーを１体、手札に戻す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-020",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "gStrike": true,
+      "g34Attack": [
+        {
+          "op": "Tornado2116",
+          "limit": 2,
+          "g2405Dandari": true,
+          "total": 0
+        }
+      ],
+      "supportBatch": "phase-2405",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-007",
+      "name": "百威と族絆の決断",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "相手のマナゾーンにあるカードの枚数よりコストが大きい相手のクリーチャーがバトルゾーンにあれば、シールドゾーンにあるこの呪文に「S・トリガー」を与える。\n次の中から２回選ぶ。（同じものを選んでもよい）\n▶相手の、パワーが一番小さいクリーチャーをすべて、持ち主のマナゾーンに置く。\n▶自分の山札の上から２枚を見る。そのうちの１枚をシールド化し、もう１枚をマナゾーンに置く。\n▶コスト５以下のエレメントを１つ、自分の手札から出す。次の自分のターンのはじめまで、それに「ブロッカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-007",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g876ShieldTriggerCondition": {
+        "g2405EnemyOverMana": true
+      },
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g1045Preselect": 2,
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "最小パワーをすべてマナへ",
+              "defs": [
+                {
+                  "op": "HundredSweep2405"
+                }
+              ]
+            },
+            {
+              "label": "山札上2枚をシールドとマナへ",
+              "defs": [
+                {
+                  "op": "Look",
+                  "n": 2,
+                  "g255Distribute": true,
+                  "stages": [
+                    {
+                      "to": "shields",
+                      "n": 1
+                    },
+                    {
+                      "to": "mana",
+                      "n": 1,
+                      "tapMulticolor": true
+                    }
+                  ],
+                  "rest": "bottom"
+                }
+              ]
+            },
+            {
+              "label": "手札のエレメントを出しブロッカーに",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "n": 1,
+                  "deploy": true,
+                  "filter": {
+                    "element": true,
+                    "max": 5
+                  },
+                  "g2147GrantUntilStart": {
+                    "blocker": true
+                  },
+                  "g2405ElementBlocker": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2405",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-DM4",
+      "name": "双龍覇王 バーサス=ザ=デッドマン",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+      "text": "マッハファイター\nW・ブレイカー\nバトル中、このクリーチャーのパワーを+5000する。\n相手のクリーチャーが離れた時、コスト５以下の、クリーチャーではないエレメントを１つ、自分の超次元ゾーンから出してもよい。それがウエポンであれば、このクリーチャーに装備する。\n自分のターンの終わりに、自分の、クリーチャーではないエレメントを好きな数破壊してもよい。その後、こうして破壊したエレメントのコストの合計以下のコストを持つクリーチャーを１体、自分の手札からコストを支払わずに召喚してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-DM4",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "dream": true,
+      "machFighter": true,
+      "breaker": 2,
+      "g38BattleBonus": 5000,
+      "g1009OpponentCreatureLeaves": [
+        {
+          "op": "ExtraElement1990",
+          "max": 5,
+          "filter": {
+            "g2388NonCreature": true
+          },
+          "optional": true,
+          "g2354Host": true,
+          "g2364FollowHost": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "n": "all",
+          "optional": true,
+          "filter": {
+            "element": true,
+            "nonCreatureElement": true
+          },
+          "g2405Versus": true,
+          "after": [
+            {
+              "op": "VersusFree2405",
+              "max": 0
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2405",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2404,
-    "checkedAt": "2026-12-02T04:28:06.513Z",
-    "baseCount": 11338,
-    "newEffectCards": 2,
+    "phase": 2405,
+    "checkedAt": "2026-12-02T04:41:22.407Z",
+    "baseCount": 11340,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11340,
+    "totalCount": 11343,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47935/",
-      "https://dm.takaratomy.co.jp/rule/qa/47934/"
+      "https://dm.takaratomy.co.jp/rule/qa/47496/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -419897,6 +420059,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47934/",
           "https://dm.takaratomy.co.jp/rule/qa/45600/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2404,
+        "checkedAt": "2026-12-02T04:28:06.513Z",
+        "baseCount": 11338,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11340,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47935/",
+          "https://dm.takaratomy.co.jp/rule/qa/47934/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

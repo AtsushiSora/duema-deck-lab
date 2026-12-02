@@ -921,6 +921,7 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g2405EnemyOverMana){const q=1-p,n=Array.isArray(s.players[q].mana)?s.players[q].mana.length:Number(s.players[q].mana)||0;return creatures(s,q).some(x=>!x.sealed&&!x.faceDown&&cost(effective(x,s))>n);}
   if(f.g2327RaceSum){
    const r=f.g2327RaceSum,hasRace=c=>r.races.some(name=>race(c,name));
    const mana=s.players[p].mana.filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,'mana')).some(hasRace)).length;
@@ -2174,6 +2175,8 @@ export function createSixPhotoRules(api){
   });
  }
  function finishSelect(s,{g585Peek,...t}){
+  if(t.g2405Versus){const rows=(t.rows||[]).flatMap(r=>{const x=s.players[r.p].battle.find(x=>x.uid===r.uid);return x&&!x.sealed&&!x.faceDown&&!api.isCreature(s,x)?[{...r,x}]:[];}),n=rows.reduce((n,r)=>n+cost(effective(r.x,s)),0);put(s,{...t,op:'g34_VersusFree2405',max:n===Infinity?'∞':n});move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.p})));return;}
+
   if(t.g2344Marjoram){
    const rows=(t.rows||[]).filter(r=>s.players[r.p].battle.some(x=>x.uid===r.uid)),groups=rows.map(r=>{
     const x=s.players[r.p].battle.find(x=>x.uid===r.uid);
@@ -2951,7 +2954,7 @@ export function createSixPhotoRules(api){
  }else if(t.execution)cast(s,t.p,x.uid,!t.payment,base,t.face||0,t.g2009DoubleEntry?{...t.payment,g2009DoubleEntry:true}:t.g1675ExtraSummon&&t.g1104Back?{...t.payment,g1321PsychicBack:true}:t.payment||null,t.origin,t.reason||'カードの能力',false,t.g1087Grant?'g1087Sign:'+t.source:null);else{if(t.g1294FaceUpShield){if(!api.removeShieldCard(s,t.p,x.uid))return;}else remove(t.g1651Held?own.g34Holding:own[t.origin],x.uid);if(card(x).gCastle){clear(x,'shields');x.faceUp=true;if(api.replaceShieldCards1781(s,t.p,[x]).length)s.players[t.p].shields.push(x);api.notifyShieldAdded(s,t.p,x,{fortified1746:true});(s.noManaUse??=[false,false])[t.p]=true;return;}const originState1693={serial:x.zoneSerial,tapped:x.tapped};clear(x,'battle');if(t.g1990Equip&&card(selected).type==='weapon'){x.weaponTo={uid:t.uid,incarnation:t.incarnation||0};own.hasWeapons1361=true;}if(t.g2386Cross&&card(selected).type==='gear')x.crossedTo={uid:t.uid,incarnation:t.incarnation||0};if(t.g1104Back)x.g1085Awakened=true;if(t.g1984DragheartBack)x.dragheartFlipped=true;if(t.g2387Field)x.g2387Field=true;enter(s,t.p,x,base,{origin:t.origin,originState1693,execution:false,tapped:!!t.tapped,...(t.g2402Doron?{g2402Doron:true}:{}),...(t.g1684IgnoreEntry?{ignoreEntry:true}:{}),...(t.g745Magibomber?{g745Magibomber:true}:{}),...(t.g781HyperEntry?{g781HyperEntry:t.source}:{}),...(t.g785Group===undefined?{}:{g785Group:t.g785Group}),...(t.g1082Dragon?{g1082Dragon:t.source}:{}),...(t.g1084SealedEntry?{g1084SealedEntry:true}:{}),...(t.g771DeploySpeed||t.g774Banky?{g771SpeedSpell:t.source,g774Banky:t.g774Banky,g1317SpeedFromCreature:t.g1317SpeedFromCreature}:{}),...(t.g791Grant?{g791Grant:t.g791Grant,g791Spell:t.source,g793FightOnEntry:t.g793FightOnEntry}:{})});
   if(t.g2174Passion)afterEntry(s,t.p,x,task('g34_PassionLure2174',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0}),put);
   if(t.g2170Katsudon)afterEntry(s,t.p,x,task('g34_Sequence',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,controller:t.controller??t.p,spell:true,defs:[{op:'FightEnemy240',fighter:{uid:x.uid,incarnation:x.incarnation||0},fighterOwner:t.p},{op:'SelfDestroy'}]}),put);
-  if(t.g2147GrantUntilStart)afterEntry(s,t.p,x,task('g34_SelfGrant754',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,grant:t.g2147GrantUntilStart,g521UntilStart:true,g565External:true,g770LiveCreature:true,spell:true}),put);
+  if(t.g2147GrantUntilStart)afterEntry(s,t.p,x,task('g34_SelfGrant754',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,grant:t.g2147GrantUntilStart,g521UntilStart:true,g565External:true,g770LiveCreature:!t.g2405ElementBlocker,spell:true}),put);
   if(t.g2017Max)afterEntry(s,t.p,x,task('g34_MaxGrant2017',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0}),put);
   if(t.g1225ChristoDeploy)afterEntry(s,t.p,x,task('g34_ChristoGrant1225',t.p,t.source,{
    uid:x.uid,incarnation:x.incarnation||0,controller:t.controller??t.p
@@ -3626,6 +3629,9 @@ export function createSixPhotoRules(api){
  case'g34_DodoDiscard2404':if(own.hand.length)choice(s,t,'捨てる自分の手札を1枚選ぶ',own.hand.map(x=>opt(card(x).name,x.uid,-cost(card(x)),x.cardId)));else put(s,{...t,op:'g34_DodoBudget2404',costs:[0]});break;
  case'g34_DodoBudget2404':{const n=Math.max(0,...t.costs.map(n=>n==='∞'?Infinity:n));start(s,t,[{op:'Select',origin:'battle',owner:'opponent',n:2,optional:true,to:'grave',g173Targets:true,g193Select:true,...(n===Infinity?{}:{g513CostBudget:n}),filter:{creature:true}}]);break;}
  case'g34_DodoBurn2404':if(!api.spellIgnored(s,{type:'spell',cost:cost(card(t.source)),spellSource:t.source})){const rows=s.players.flatMap((own,p)=>own.shields.filter(x=>!api.shieldCards(x).some(x=>x.g37ShieldHeld)).map(x=>({p,uid:x.uid})));if(rows.length)choice(s,t,'墓地に置くシールドを1つまで選ぶ（どちらのプレイヤーでも可）',[...rows.map(r=>opt((r.p===t.p?'自分':'相手')+'のシールド '+(s.players[r.p].shields.findIndex(x=>x.uid===r.uid)+1),r,r.p===t.p?-10:10)),skip()]);}break;
+ case'g34_DandariCast2405':start(s,t,[{op:'Execute',zones:['hand','grave'],spellOnly:true,...(t.total==='∞'?{}:{max:t.total||0}),optional:true,g2325SpellBottom:true}]);break;
+ case'g34_HundredSweep2405':{const rows=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown),min=Math.min(...rows.map(x=>currentPower506(s,x)));if(rows.length)start(s,t,[{op:'Sweep',to:'mana',toOwnerMana:true,filter:{creature:true,any:rows.filter(x=>currentPower506(s,x)===min).map(x=>({exactUid:x.uid}))}}]);break;}
+ case'g34_VersusFree2405':start(s,t,[{op:'Execute',origin:'hand',creatureOnly:true,...(t.max==='∞'?{}:{max:t.max}),optional:true}]);break;
  case'g34_TsurugiLoot2403':if(own.hand.length)start(s,t,[{op:'Discard',owner:'self',n:2,optional:true,afterDiscardCount:{op:'g34_TsurugiDraw2403',g1528AllowZero:true,uid:t.uid,incarnation:t.incarnation||0}}]);else put(s,{...t,op:'g34_TsurugiDraw2403',n:0});break;
  case'g34_TsurugiDraw2403':start(s,t,[{op:'Draw',n:t.n+1},{op:'TsurugiAttach2403'}]);break;
  case'g34_TsurugiAttach2403':{const src=live(s,t);if(!src||effective(src,s).type!=='seed')break;const rows=creatures(s,t.p).filter(x=>x.uid!==src.uid&&!x.sealed&&!x.faceDown&&(api.isEvolution(x)||!!effective(x,s).neoEvolution));const opts=targetOptions(s,t.p,rows);if(opts.length)choice(s,t,'このタマシードを自分のNEOまたは進化クリーチャーの下に置く？',[...opts,skip()]);break;}
@@ -9439,6 +9445,7 @@ export function createSixPhotoRules(api){
    (master?cost(effective(x,s))>=4:!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))));
   if(rows.length)choice(s,t,master?'マスター必殺トルネードで戻すコスト4以上のジョーカーズを選ぶ':'Jトルネードで戻すジョーカーズを選ぶ（'+((t.done||0)+1)+'/2）',[
    ...rows.map(x=>opt(card(x).name,x.uid,cost(effective(x,s)),x.cardId)),...(!master||!t.declared?[skip()]:[])]);
+  else if(t.g2405Dandari)put(s,{...t,op:'g34_DandariCast2405'});
   else if(!master&&t.done)put(s,{...t,op:'g34_SmanSpells2116',chosen:[]});
   break;
  }
@@ -9446,6 +9453,7 @@ export function createSixPhotoRules(api){
   // The returned GR card goes back to GR by rule before this continuation.
   const paid=s.players[t.returned.owner].hand.some(x=>x.uid===t.returned.uid)||s.players[t.returned.owner].gr.some(x=>x.uid===t.returned.uid);
   if(t.master){if(paid)put(s,{...t,op:'g34_SmanCast2116',ref:{uid:t.uid,serial:t.serial,face:0}});break;}
+  if(t.g2405Dandari){const n=(t.total==='∞'?Infinity:t.total||0)+(paid?(t.g2405Cost==='∞'?Infinity:t.g2405Cost):0),total=n===Infinity?'∞':n,attempts=(t.attempts||0)+1;put(s,{...t,op:attempts<t.limit?'g34_Tornado2116':'g34_DandariCast2405',total,attempts,done:(t.done||0)+(paid?1:0)});break;}
   const done=(t.done||0)+(paid?1:0),attempts=(t.attempts||0)+1;
   if(attempts<t.limit)put(s,{...t,op:'g34_Tornado2116',done,attempts});
   else if(done)put(s,{...t,op:'g34_SmanSpells2116',done,chosen:[]});
@@ -13729,11 +13737,11 @@ export function createSixPhotoRules(api){
   if(v===true)api.enqueue(s,t.p,{uid:t.uid,source:t.source,effect:'extended',task:{...t,op:card(t.source).g2116MasterTornado?'g34_Tornado2116':'g34_HandEndResolve2118',master:!!card(t.source).g2116MasterTornado,declared:true}});
   break;
  case'g34_Tornado2116':{
-  if(v===null){if(!t.master&&t.done)put(s,{...t,op:'g34_SmanSpells2116',chosen:[]});break;}
+  if(v===null){if(t.g2405Dandari)put(s,{...t,op:'g34_DandariCast2405'});else if(!t.master&&t.done)put(s,{...t,op:'g34_SmanSpells2116',chosen:[]});break;}
   const x=creatures(s,t.p).find(x=>x.uid===v&&!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ')&&
    (t.master?cost(effective(x,s))>=4:!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))));
   if(!x)break;
-  api.move(s,[{player:t.p,uid:x.uid,to:'hand',toOwnerHand:true,controller:t.p}],{kind:'g1975Tornado',task:{...t,op:'g34_TornadoPaid2116',returned:{owner:x.cardOwner??t.p,uid:x.uid}}});
+  api.move(s,[{player:t.p,uid:x.uid,to:'hand',toOwnerHand:true,controller:t.p}],{kind:'g1975Tornado',task:{...t,op:'g34_TornadoPaid2116',...(t.g2405Dandari?{g2405Cost:cost(effective(x,s))===Infinity?'∞':cost(effective(x,s))}:{}),returned:{owner:x.cardOwner??t.p,uid:x.uid}}});
   break;
  }
  case'g34_SmanSpells2116':
