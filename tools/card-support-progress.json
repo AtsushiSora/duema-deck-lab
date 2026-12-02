@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11850,
-  "supportedNames": 11401,
-  "pendingNames": 449,
-  "phase": 2437,
+  "supportedNames": 11402,
+  "pendingNames": 448,
+  "phase": 2438,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 218,
+    "クリーチャー": 217,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 34,
     "呪文": 48,
@@ -177,7 +177,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 302,
+    "未対応の能力文": 301,
     "複数面・特殊カードタイプまたは情報不足": 121,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -741783,16 +741783,212 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2438,
+      "checkedAt": "2026-12-02T14:33:32.556Z",
+      "baseline": "3dd5606500b96d33d015509244b3f12fccc37092",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11401,
+      "currentNames": 11402,
+      "remainingNames": 447,
+      "added": [
+        {
+          "id": "dm02-044",
+          "name": "ギガスタンド"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2438,
+        "baseline": "3dd5606500b96d33d015509244b3f12fccc37092",
+        "originalDefinitionsUnchanged": 11401,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11402,
+        "uniqueIds": 11402,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "existingImageUrlsUnchanged": 11401,
+        "existingImageReferenceRowsUnchanged": 15282,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2438": {
+          "name": "official-2438",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2438.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.369,
+          "log": "tmp/duema-target-10000/official-2438.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2438-all": {
+          "name": "focused-2438-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2438-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.469,
+          "log": "tmp/duema-target-10000/focused-2438-all.log",
+          "passed": 45,
+          "logSha256": "ca27f2cf42e40f4de786c0146a285fb53ed14e3c85db6432f01c855f790097dc"
+        },
+        "related-2438": {
+          "name": "related-2438",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random|No12",
+            "tests/standard1156-effects.test.mjs",
+            "tests/standard1608-effects.test.mjs",
+            "tests/standard2432-effects.test.mjs",
+            "tests/standard2436-effects.test.mjs",
+            "tests/standard2102-effects.test.mjs",
+            "tests/standard955-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.668,
+          "log": "tmp/duema-target-10000/related-2438.log",
+          "passed": 220,
+          "logSha256": "187156fbe5a1c605dd1d6c681c08e6e3a7660df9c207845a303dfe35856e531c"
+        },
+        "check-2438": {
+          "name": "check-2438",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.747,
+          "log": "tmp/duema-target-10000/check-2438.log",
+          "passed": 0,
+          "logSha256": "db0b50c979e9da59b06b2fc8e69fd3808d78a6dd286679f94ed91ec36bb32068"
+        },
+        "audit-2438": {
+          "name": "audit-2438",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.476,
+          "log": "tmp/duema-target-10000/audit-2438.log",
+          "passed": 0,
+          "logSha256": "83391614df42cec717ca745877951952f6b0150277f46f4693966d921d16f3bc"
+        },
+        "invariants-2438": {
+          "name": "invariants-2438",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2438"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.425,
+          "log": "tmp/duema-target-10000/invariants-2438.log",
+          "passed": 0,
+          "logSha256": "fbf16bedb9b7c10dab29680bd72bab486325a648dee71cfa68f4327a69e4088b"
+        },
+        "focused-2438-extra": {
+          "name": "focused-2438-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Gigastand extra",
+            "tests/standard2438-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.21,
+          "log": "tmp/duema-target-10000/focused-2438-extra.log",
+          "passed": 6,
+          "logSha256": "66399bed88630ec6d069bdc758b934ad65f586bd37e43acf1bf8e2bd86e7bd1a"
+        }
+      },
+      "totalTestsPassed": 271,
+      "manifest": "tools/support-phase-2438.json",
+      "supported": 11402,
+      "pending": 448,
+      "engineVersion": "0.602.963",
+      "held": [
+        {
+          "id": "dmx15-002",
+          "reason": "Full planar360 name-aware God graph required; literal ADAM QA32475 still pending."
+        },
+        {
+          "id": "dmex08-169",
+          "reason": "Needs ignoring entire creature presence, not existing ability mute."
+        }
+      ],
+      "nextCandidates": [
+        "dmrp15-019",
+        "dmex13-km1",
+        "dm22rp1-024"
+      ],
+      "verificationScope": "Both official prints and images reviewed. Latest2019 reprint destruction replacement: optional own hand1 goes to grave first, then physical creature returns to owner hand; no self-payment from future returned card. Both players, no-hand decline, same-owner replacement order including literal QA35021 Aqua Soldier plus Silphy, repeat/multiple sources, ignored/sealed/other destination/no-chain costs, original LKI, native discard watchers, saved and account choices. Preserve old return-then-discard ability for SP035.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2438-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2438-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.273,
+          "log": "tmp/duema-target-10000/focused-2438-all-previous-1796221831613008000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2438-all.log",
+          "reason": "Initial45-test run identified Aqua Soldier native death:hand path was not recognized as a peer hand return, and Gigastand borrowed-host return needed explicit owner destination. Added both cases; all45 passed. Fresh6 extra tests prove native discard watcher, both-player active priority and actual Leozawald replacement-cost no chaining. Related220 passed; old SP035 return-then-discard path preserved."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2437,
-    "nextPhase": 2438,
+    "lastVerifiedPhase": 2438,
+    "nextPhase": 2439,
     "workInProgress": null,
     "nextCandidates": [
-      "dm02-044",
-      "dmrp15-019",
-      "dmex13-km1"
+      "dmrp16-024",
+      "dmr21-069",
+      "dmr09-093"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -742703,12 +742899,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2437,
-      "baseline": "077611751bc2ae63c87db9d495d09f327f5a54c3",
-      "supportedNames": 11401,
-      "artifact": "tools/target10000-registration-checkpoint-2437.json",
-      "checkedAt": "2026-12-02T14:22:11.364Z",
-      "commit": "a1fb472686e4d62ae1b1e2ea19a935ad8169beb4"
+      "phase": 2438,
+      "baseline": "3dd5606500b96d33d015509244b3f12fccc37092",
+      "supportedNames": 11402,
+      "artifact": "tools/target10000-registration-checkpoint-2438.json",
+      "checkedAt": "2026-12-02T14:33:32.556Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -745828,8 +746023,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11401,
-      "remaining": 448,
+      "currentNames": 11402,
+      "remaining": 447,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -745838,19 +746033,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2437,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2437.json",
+      "lastPhase": 2438,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2438.json",
       "nextCandidates": [
-        "dm02-044",
-        "dmrp15-019",
-        "dmex13-km1"
+        "dmrp16-024",
+        "dmr21-069",
+        "dmr09-093"
       ],
-      "resumeProcedure": "Next complete Gigastand dm02-044 discard-before-grave-return replacement with actual QA35021 AquaSoldier simultaneous sequencing, or another complete candidate. Preserve old21 verification pending and ADAM literal QA32475. No whole npm test, unchanged long AI groups, push, publication or Netlify.",
-      "lastVerifiedCodeCommit": "a1fb472686e4d62ae1b1e2ea19a935ad8169beb4",
-      "lastVerifiedCommit": "a1fb472686e4d62ae1b1e2ea19a935ad8169beb4",
-      "originalListRemaining": 449,
+      "resumeProcedure": "Implement next grouped grave-recovery batch from prepared official research-dmrp16-024.json. All4 print images reviewed, complete texts and reprint IDs matched. Preserve existing IDs/formats and pending records. No whole npm test, unchanged long groups, push/publication/Netlify.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 448,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "46 supported names added:45 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed alias. Verified11401, numeric target11849 remaining448, original catalogue pending449. No partial or duplicate counted. Literal ADAM QA32475 unsupported Nameless360 partner remains recorded separately."
+      "countExplanation": "47 supported names added:46 from original494 list plus Foot Bouzu Uru Star recovered from malformed alias. Current11402; numeric remaining447; original catalogue pending448. No partial or duplicate counted. Old21 and literal ADAM QA32475 verification remain recorded."
     },
     "resolvedRegistrationValidations": [
       {
@@ -778233,7 +778428,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2437,
+      "phase": 2438,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -778871,8 +779066,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11401,
-      "remaining": 448,
+      "currentNames": 11402,
+      "remaining": 447,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -778881,19 +779076,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2437,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2437.json",
+      "lastPhase": 2438,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2438.json",
       "nextCandidates": [
-        "dm02-044",
-        "dmrp15-019",
-        "dmex13-km1"
+        "dmrp16-024",
+        "dmr21-069",
+        "dmr09-093"
       ],
-      "resumeProcedure": "Next complete Gigastand dm02-044 discard-before-grave-return replacement with actual QA35021 AquaSoldier simultaneous sequencing, or another complete candidate. Preserve old21 verification pending and ADAM literal QA32475. No whole npm test, unchanged long AI groups, push, publication or Netlify.",
-      "lastVerifiedCodeCommit": "a1fb472686e4d62ae1b1e2ea19a935ad8169beb4",
-      "lastVerifiedCommit": "a1fb472686e4d62ae1b1e2ea19a935ad8169beb4",
-      "originalListRemaining": 449,
+      "resumeProcedure": "Implement next grouped grave-recovery batch from prepared official research-dmrp16-024.json. All4 print images reviewed, complete texts and reprint IDs matched. Preserve existing IDs/formats and pending records. No whole npm test, unchanged long groups, push/publication/Netlify.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 448,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "46 supported names added:45 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed alias. Verified11401, numeric target11849 remaining448, original catalogue pending449. No partial or duplicate counted. Literal ADAM QA32475 unsupported Nameless360 partner remains recorded separately."
+      "countExplanation": "47 supported names added:46 from original494 list plus Foot Bouzu Uru Star recovered from malformed alias. Current11402; numeric remaining447; original catalogue pending448. No partial or duplicate counted. Old21 and literal ADAM QA32475 verification remain recorded."
     },
     "researchContinuation": {
       "nextPhase": 2424,
@@ -830894,10 +831089,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2437,
+    "phase": 2438,
     "threshold": 11849,
-    "supportedNames": 11401,
-    "pendingNames": 449,
+    "supportedNames": 11402,
+    "pendingNames": 448,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -830906,7 +831101,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2437.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2438.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
