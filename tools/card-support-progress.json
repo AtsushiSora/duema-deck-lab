@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11850,
-  "supportedNames": 11398,
-  "pendingNames": 452,
-  "phase": 2435,
-  "added": 1,
+  "supportedNames": 11400,
+  "pendingNames": 450,
+  "phase": 2436,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -133,7 +133,7 @@
   "pendingByType": {
     "クリーチャー": 218,
     "S-MAX進化クリーチャー": 3,
-    "進化クリーチャー": 36,
+    "進化クリーチャー": 34,
     "呪文": 48,
     "ルール・プラス": 1,
     "NEOクリーチャー": 10,
@@ -177,7 +177,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 304,
+    "未対応の能力文": 302,
     "複数面・特殊カードタイプまたは情報不足": 122,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -741359,16 +741359,241 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2436,
+      "checkedAt": "2026-12-02T13:58:16.356Z",
+      "baseline": "9f75992f8f6dde7c415b6daa624e74b3d56ef44c",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11398,
+      "currentNames": 11400,
+      "remainingNames": 449,
+      "added": [
+        {
+          "id": "dm34-007",
+          "name": "創聖神 EVE"
+        },
+        {
+          "id": "dm34-009",
+          "name": "蒼世神 ADAM"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2436,
+        "baseline": "9f75992f8f6dde7c415b6daa624e74b3d56ef44c",
+        "originalDefinitionsUnchanged": 11398,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11400,
+        "uniqueIds": 11400,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "existingImageUrlsUnchanged": 11398,
+        "existingImageReferenceRowsUnchanged": 15276,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2436": {
+          "name": "official-2436",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2436.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.539,
+          "log": "tmp/duema-target-10000/official-2436.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2436-all": {
+          "name": "focused-2436-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2436-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 30.188,
+          "log": "tmp/duema-target-10000/focused-2436-all.log",
+          "passed": 51,
+          "logSha256": "3680ffe3d43aa2656f5d8e602e0e7344540f58f4197c7ea0e258b4a163a93ce5"
+        },
+        "related-2436": {
+          "name": "related-2436",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1741-effects.test.mjs",
+            "tests/standard2285-effects.test.mjs",
+            "tests/standard2275-effects.test.mjs",
+            "tests/standard1796-effects.test.mjs",
+            "tests/standard1922-effects.test.mjs",
+            "tests/standard2420-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 45.797,
+          "log": "tmp/duema-target-10000/related-2436.log",
+          "passed": 308,
+          "logSha256": "c5ea698c81d61160bdd47e35cb19c353db8351cb6434fdfa31ee30aa6a4018b9"
+        },
+        "check-2436": {
+          "name": "check-2436",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.513,
+          "log": "tmp/duema-target-10000/check-2436.log",
+          "passed": 0,
+          "logSha256": "450fb296784f0656bf2eae47fa6ef94b48b78313d250282115c27eab4a667130"
+        },
+        "audit-2436": {
+          "name": "audit-2436",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.841,
+          "log": "tmp/duema-target-10000/audit-2436.log",
+          "passed": 0,
+          "logSha256": "de2a0fe03cf95999199b14a8a598a8300c29772046880b7d221ad41beae4c9ce"
+        },
+        "invariants-2436": {
+          "name": "invariants-2436",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2436"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.575,
+          "log": "tmp/duema-target-10000/invariants-2436.log",
+          "passed": 0,
+          "logSha256": "ed58eabd515a18898b8918d3b7220ef6ad77a8058aee47f34d8f19726879cde4"
+        }
+      },
+      "totalTestsPassed": 359,
+      "manifest": "tools/support-phase-2436.json",
+      "supported": 11400,
+      "pending": 450,
+      "engineVersion": "0.602.961",
+      "held": [
+        {
+          "id": "dmx15-002",
+          "reason": "Official known full text requires central G-link360 dynamic creature name plus arbitrary compatible links. Not registered. Literal QA32475 ADAM+Nameless360 interaction awaits complete name-aware graph; mixed-evolution status verified by supported central God analogue."
+        },
+        {
+          "id": "dm19-s03",
+          "reason": "Latest reprint execution replacement differs from OraMach effect blanking; native beforeExecution and both-player Meteor payment required."
+        }
+      ],
+      "nextCandidates": [
+        "dmx15-002",
+        "dm02-044",
+        "dmrp15-019"
+      ],
+      "verificationScope": "All4 official print images, faces, basic information and current restrictions. Origin evolution, EVE blocker/any-leave one-under stay including top-only removal and zero-power recheck, ADAM mandatory owner-controlled enemy bottom, named G-link and linked T3. Linked ADAM attack optionally sends exactly5 physical cards from either component under-stacks to grave and all opposing mana face-down to separate shields. Preserve printed Gods and their under-stacks, owner/incarnation identities, saved/account choices. QA35901 direct; QA32475 linked mixed-evolution principle checked with actual supported central evolution God; literal Nameless God360 case separately pending. Mixed-evolution central-God representative classification corrected without changing cards or saved schema. Named-God literal QA32475 explicitly unverified until complete Nameless360 dependency. Under pools include every component under-stack and exclude linked God components themselves. Meteor uses native simultaneous physical source movement and shield notifications; native Leozawald replacement destruction verifies no chaining.",
+      "registeredCardVerificationPending": [
+        {
+          "id": "dm34-009",
+          "name": "蒼世神 ADAM",
+          "target": "Literal QA32475 Nameless God360 named EVE + ADAM",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/32475/",
+          "reason": "Native mixed-evolution linked rule passed with fully supported central RRR+M. Nameless God dm x15-002 central G-link360 name-aware graph not implemented, so exact named-partner reproduction remains unverified; ADAM complete own abilities and native EVE link are tested.",
+          "dependency": "dmx15-002",
+          "tests": "tests/standard2436-effects.test.mjs"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2436-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2436-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 20.061,
+          "log": "tmp/duema-target-10000/focused-2436-all-previous-1796219774808446000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2436-all.log",
+          "reason": "Initial45:43 passed,2 zero-power fixtures passed string owner directly to low-level g34_Target; corrected owner to actual numeric victim. Extra8:6 passed,2 artificial ExactMove replacement flags did not enter a native replacement; first replacement fixture used Noir which correctly excludes evolution EVE, then replaced with actual Leozawald defeat replacement that may destroy EVE. Final native Leozawald nonchain2 passed; no production assertion failure ignored."
+        },
+        {
+          "name": "focused-2436-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "zeroPower|QA32475|cannot chain|physical owner",
+            "tests/standard2436-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.684,
+          "log": "tmp/duema-target-10000/focused-2436-extra.log",
+          "reason": "Initial45:43 passed,2 zero-power fixtures passed string owner directly to low-level g34_Target; corrected owner to actual numeric victim. Extra8:6 passed,2 artificial ExactMove replacement flags did not enter a native replacement; first replacement fixture used Noir which correctly excludes evolution EVE, then replaced with actual Leozawald defeat replacement that may destroy EVE. Final native Leozawald nonchain2 passed; no production assertion failure ignored."
+        },
+        {
+          "name": "focused-2436-nonchain",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "cannot chain",
+            "tests/standard2436-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.959,
+          "log": "tmp/duema-target-10000/focused-2436-nonchain-previous-1796219738737160000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2436-nonchain.log",
+          "reason": "Initial45:43 passed,2 zero-power fixtures passed string owner directly to low-level g34_Target; corrected owner to actual numeric victim. Extra8:6 passed,2 artificial ExactMove replacement flags did not enter a native replacement; first replacement fixture used Noir which correctly excludes evolution EVE, then replaced with actual Leozawald defeat replacement that may destroy EVE. Final native Leozawald nonchain2 passed; no production assertion failure ignored."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2435,
-    "nextPhase": 2436,
+    "lastVerifiedPhase": 2436,
+    "nextPhase": 2437,
     "workInProgress": null,
     "nextCandidates": [
+      "dmx15-002",
       "dm02-044",
-      "dmrp15-019",
-      "dm19-s03"
+      "dmrp15-019"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -742279,11 +742504,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2435,
-      "baseline": "718082534c561891e3a14507f8b8fe4dbb40f880",
-      "supportedNames": 11398,
-      "artifact": "tools/target10000-registration-checkpoint-2435.json",
-      "checkedAt": "2026-12-02T13:45:12.788Z"
+      "phase": 2436,
+      "baseline": "9f75992f8f6dde7c415b6daa624e74b3d56ef44c",
+      "supportedNames": 11400,
+      "artifact": "tools/target10000-registration-checkpoint-2436.json",
+      "checkedAt": "2026-12-02T13:58:16.356Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -745403,8 +745628,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11398,
-      "remaining": 451,
+      "currentNames": 11400,
+      "remaining": 449,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -745413,16 +745638,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2435,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2435.json",
+      "lastPhase": 2436,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2436.json",
       "nextCandidates": [
+        "dmx15-002",
         "dm02-044",
-        "dmrp15-019",
-        "dm19-s03"
+        "dmrp15-019"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "7a57c9f3b3deb799bd2677e5286bfb9ce0dcb21c",
-      "lastVerifiedCommit": "7a57c9f3b3deb799bd2677e5286bfb9ce0dcb21c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 452,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "43 supported names added:42 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed name alias. Verified11398, target11849, remaining451; catalogue pending452. No partial or duplicate counted."
@@ -777808,8 +778033,18 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2435,
-      "registeredCardVerificationPending": [],
+      "phase": 2436,
+      "registeredCardVerificationPending": [
+        {
+          "id": "dm34-009",
+          "name": "蒼世神 ADAM",
+          "target": "Literal QA32475 Nameless God360 named EVE + ADAM",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/32475/",
+          "reason": "Native mixed-evolution linked rule passed with fully supported central RRR+M. Nameless God dm x15-002 central G-link360 name-aware graph not implemented, so exact named-partner reproduction remains unverified; ADAM complete own abilities and native EVE link are tested.",
+          "dependency": "dmx15-002",
+          "tests": "tests/standard2436-effects.test.mjs"
+        }
+      ],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -778446,8 +778681,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11398,
-      "remaining": 451,
+      "currentNames": 11400,
+      "remaining": 449,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -778456,16 +778691,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2435,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2435.json",
+      "lastPhase": 2436,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2436.json",
       "nextCandidates": [
+        "dmx15-002",
         "dm02-044",
-        "dmrp15-019",
-        "dm19-s03"
+        "dmrp15-019"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "7a57c9f3b3deb799bd2677e5286bfb9ce0dcb21c",
-      "lastVerifiedCommit": "7a57c9f3b3deb799bd2677e5286bfb9ce0dcb21c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 452,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "43 supported names added:42 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed name alias. Verified11398, target11849, remaining451; catalogue pending452. No partial or duplicate counted."
@@ -778542,7 +778777,19 @@
         }
       ],
       "note": "Candidates are not registered or counted; review all 11 print images and literal official rulings before preparation. Preserve old pending verification arrays and avoid old long/full npm test groups."
-    }
+    },
+    "registeredCardVerificationPending494": [
+      {
+        "phase": 2436,
+        "id": "dm34-009",
+        "name": "蒼世神 ADAM",
+        "target": "Literal QA32475 Nameless God360 named EVE + ADAM",
+        "source": "https://dm.takaratomy.co.jp/rule/qa/32475/",
+        "reason": "Native mixed-evolution linked rule passed with fully supported central RRR+M. Nameless God dm x15-002 central G-link360 name-aware graph not implemented, so exact named-partner reproduction remains unverified; ADAM complete own abilities and native EVE link are tested.",
+        "dependency": "dmx15-002",
+        "tests": "tests/standard2436-effects.test.mjs"
+      }
+    ]
   },
   "registeredCardVerification": {
     "checkedAt": "2026-11-20",
@@ -830415,10 +830662,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2435,
+    "phase": 2436,
     "threshold": 11849,
-    "supportedNames": 11398,
-    "pendingNames": 452,
+    "supportedNames": 11400,
+    "pendingNames": 450,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -830427,7 +830674,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2435.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2436.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

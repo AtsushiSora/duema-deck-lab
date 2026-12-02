@@ -383041,18 +383041,129 @@
       ],
       "supportBatch": "phase-2435",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm34-007",
+      "name": "創聖神 EVE",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ゴッド/オリジン",
+      "text": "ブロッカー\n進化 - 自分のオリジン１体の上に置く。\nメテオバーン - このクリーチャーがバトルゾーンを離れる時、かわりに、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、このクリーチャーはバトルゾーンにとどまる。\nG・リンク《蒼世神 ADAM》の左横。\nこのクリーチャーは、リンクしている時「T・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-007",
+      "limit": 4,
+      "blocker": true,
+      "evolution": {
+        "race": "オリジン"
+      },
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          0,
+          0
+        ],
+        "links": [
+          {
+            "name": "蒼世神 ADAM",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g1922LinkedBreaker": 3,
+      "g1741MeteorStay": true,
+      "g2436GodUnder": true,
+      "supportBatch": "phase-2436",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-009",
+      "name": "蒼世神 ADAM",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "ゴッド/オリジン",
+      "text": "進化 - 自分のオリジン１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを１体選ぶ。相手はそのクリーチャーを自身の山札の一番下に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nG・リンク《創聖神 EVE》の右横。\nメテオバーン - このクリーチャーがリンクしていて攻撃する時、このクリーチャーの下にあるカードを５枚墓地に置いてもよい。そうした場合、相手のマナゾーンにあるカードをすべて裏向きにして、新しいシールドとして、持ち主のシールドゾーンに加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-009",
+      "limit": 4,
+      "evolution": {
+        "race": "オリジン"
+      },
+      "breaker": 2,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          0
+        ],
+        "links": [
+          {
+            "name": "創聖神 EVE",
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "deck",
+          "toOwnerDeck": true,
+          "moveByTargetController": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g1878GodAttack": [
+        {
+          "op": "IfSource541",
+          "g1878Linked": true,
+          "defs": [
+            {
+              "op": "MeteorSources1796",
+              "n": 5,
+              "to": "grave",
+              "g2436GodUnder": true,
+              "defs": [
+                {
+                  "op": "ManaShields2436"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2436",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2435,
-    "checkedAt": "2026-12-02T13:35:46.799Z",
-    "baseCount": 11397,
-    "newEffectCards": 1,
+    "phase": 2436,
+    "checkedAt": "2026-12-02T13:50:17.845Z",
+    "baseCount": 11398,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11398,
+    "totalCount": 11400,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47354/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35901/",
+      "https://dm.takaratomy.co.jp/rule/qa/32475/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -422488,6 +422599,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/49553/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2435,
+        "checkedAt": "2026-12-02T13:35:46.799Z",
+        "baseCount": 11397,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11398,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47354/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

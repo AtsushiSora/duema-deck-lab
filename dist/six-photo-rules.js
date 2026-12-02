@@ -7000,9 +7000,10 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_BattleManaReturn1802':api.returnBattleAndMana1802(s,t.p);break;
+ case'g34_ManaShields2436':for(const x of[...opp.mana])zoneMove(s,1-t.p,'mana',x.uid,'shields',{...t,g904ShieldOwner:x.cardOwner??1-t.p});break;
  case'g34_MeteorSources1796':{
   const host=sourceHost474(s,t),picked=t.picked||[];
-  const under=host&&!host.x.sealed&&api.isCreature(s,host.x)?(host.x.under||[]).flatMap(api.allLayers):[];
+  const under=host&&!host.x.sealed&&api.isCreature(s,host.x)?(t.g2436GodUnder?[host.x,...(host.x.godLinks||[])].flatMap(part=>(part.under||[]).flatMap(api.allLayers)):(host.x.under||[]).flatMap(api.allLayers)):[];
   const n=t.g2326Variable?Math.min(t.n==='all'?under.length:t.n,under.length):t.n??1;
   if(t.g2326Variable&&t.g2326Confirmed){if(picked.length&&host)put(s,{...t,op:'g34_MeteorReplace1796',host:{uid:host.x.uid,incarnation:host.x.incarnation||0},plans:[]});break;}
   if(!host||(!t.g2224Death&&under.length<n)||picked.some(uid=>!under.some(x=>x.uid===uid))||t.to==='shields'&&!api.canAddShield(s,t.p))break;
@@ -7016,7 +7017,7 @@ export function createSixPhotoRules(api){
   const plans=t.plans||[],uid=t.picked[plans.length];
   if(uid===undefined){
    const refs=t.g2224Death||t.g2326Variable?plans.flatMap(r=>{const host=sourceHost474(s,t)?.x,x=host&&(host.under||[]).flatMap(api.allLayers).find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];}):[];
-   if(api.moveMeteorSources1796(s,t.p,t.host,plans,t.p)){
+   if(api.moveMeteorSources1796(s,t.p,{...t.host,...(t.g2436GodUnder?{g2436GodUnder:true}:{})},plans,t.p)){
     start(s,t,t.g2326Variable?[{op:'MeteorCount2326',refs,mode:t.g2326Mode}]:t.g2224Death?[{op:'DeathPower2224',refs}]:t.g1804ShieldPlus?[{op:'ShieldPlusCost1804',paidUid:t.picked[0]}]:t.defs||[]);
     // A constant forbidden-zone loss must precede the queued victory (QA41756).
     api.powerCleanup(s);
