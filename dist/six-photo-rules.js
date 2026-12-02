@@ -2779,7 +2779,16 @@ export function createSixPhotoRules(api){
   if(missing<=t.max)options.push(opt(missing+'（該当なし）',missing,0));
   return options;
  }
+ function readyGranted2417(s,x){return(s.extLimits||[]).some(l=>l.kind==='g2417NonEvolutionAttack'&&l.turn===s.turn&&api.allLayers(x).some(y=>key(y)===key(l.ref)));}
+ function readyVictims2417(s,p,x){return targetOptions(s,p,creatures(s,p).filter(y=>!y.sealed&&y.uid!==x.uid)).map(o=>s.players[p].battle.find(y=>y.uid===o.value)).filter(Boolean);}
+ function readyValue2417(s,p,x){
+  if(!x||x.sealed||readyGranted2417(s,x))return -100;
+  const c=effective(x,s),targets=creatures(s,1-p).filter(y=>!y.sealed&&!y.tapped&&!api.isEvolution(y)&&!effective(y,s).cannotBeAttacked&&!(c.g2417UntappedRaces||[]).some(r=>race(effective(y,s),r))&&api.power(x,true,s)>=api.power(y,false,s));
+  return targets.length?Math.max(...targets.map(y=>20+Math.min(20,cost(effective(y,s))*3))):-100;
+ }
+ function readyScore2417(s,p,x){const benefit=readyValue2417(s,p,x),victims=readyVictims2417(s,p,x);return benefit<=0||!victims.length?-100:benefit-Math.min(...victims.map(y=>api.canLeave(s,p,y)&&!hooks.destroySafe409(s,y)?6+Math.min(20,cost(effective(y,s))*2)+api.power(y,false,s)/2000:0))-2;}
  function modeScore(s,t,defs){const own=s.players[t.p],opp=s.players[1-t.p],deckCount=own.deck?.length??own.deckCount??0;let score=0,drainCount=0;for(const d of defs){
+  if(d.op==='SelfNonEvolutionAttack2417'){score+=readyValue2417(s,t.p,sourceHost474(s,t)?.x);continue;}
   if(d.op==='AttackPaid2129'){score+=80;continue;}
   if(d.op==='BattleColors1630'){score+=modeScore(s,t,battleColorDefs1630(s,{...t,...d}));continue;}
   if(d.op==='HatchHunter841'){
@@ -5477,6 +5486,9 @@ export function createSixPhotoRules(api){
   });
   break;
  case'g34_ZeroResume1686':api.resumeZero1686(s,t.defender,t.uids,t.context);break;
+ case'g34_SelfNonEvolutionAttack2417':{
+  const host=sourceHost474(s,t);if(host&&!host.x.sealed&&api.isCreature(s,host.x))(s.extLimits??=[]).push({kind:'g2417NonEvolutionAttack',player:host.p,ref:{uid:host.x.uid,incarnation:host.x.incarnation||0},turn:s.turn,expires:'end',who:s.active});break;
+ }
  case'g34_ShieldAlternative2416':{
   const normal={...t.c,g2416Handled:true},alternative={...normal,cost:t.c.g2416ShieldAlternative,printedCost:t.c.cost},options=[];
   if(api.canPay(s,t.p,normal))options.push(opt('通常のコストで唱える（'+api.summonCost(s,t.p,normal)+'マナ）','normal',0));
@@ -14670,7 +14682,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   return s.players[1-p].battle.filter(x=>!x.sealed&&api.isCreature(s,x)&&limits.some(l=>
    !refs.includes(l.except)&&api.allLayers(x).some(y=>l.refs.includes(key(y))))).map(x=>x.uid).concat(special);
  },
- attackableUntapped:(s,x,attacker)=>attacker.g926AttackCrossed&&crossedCount728(s,x)>0||
+ readyVictims2417,readyScore2417,
+ attackableUntapped:(s,x,attacker,unit)=>!!attacker.g2417UntappedRaces?.some(r=>race(effective(x,s),r))||unit&&readyGranted2417(s,unit)&&!api.isEvolution(x)||attacker.g926AttackCrossed&&crossedCount728(s,x)>0||
   s.players.some(owner=>owner.battle.some(y=>!y.sealed&&card(y).g925MulticolorAttackable&&
   effective(y,s).g925MulticolorAttackable))&&colors(effective(x,s)).length>1||
   (s.extLimits||[]).some(l=>l.kind==='g924AttackableUntapped'&&l.turn===s.turn&&
