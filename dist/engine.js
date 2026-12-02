@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.982';
+export const ENGINE_VERSION='0.602.983';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -47,9 +47,19 @@ function withoutCivilizations1363(c){
   ...(c.g393JWDFaces?{g393JWDFaces:c.g393JWDFaces.map(withoutCivilizations1363)}:{})};
 }
 export function card(id){
- const printed=printedCard1363(id),c=overdriveEntry1439(printed,typeof id==='string'?0:id?.g1439PaidMask||0);
- return civilizationContext1363?.g1363JoePlayed&&joeOrder1363(civilizationContext1363)!==null?
-  withoutCivilizations1363(c):c;
+ const printed=printedCard1363(id),raw=overdriveEntry1439(printed,typeof id==='string'?0:id?.g1439PaidMask||0),s=civilizationContext1363;
+ const c=s?.g1363JoePlayed&&joeOrder1363(s)!==null?withoutCivilizations1363(raw):raw;
+ // Zone consumers must see the physical grave card's current spell colors, while
+ // definition-by-ID reads and cards outside this game retain their printed data.
+ if(s&&typeof id!=='string'&&id?.uid){const p=s.players.findIndex(own=>own.grave.includes(id));if(p>=0)return graveSpellColors2458(s,p,id,c);}
+ return c;
+}
+function graveSpellColors2458(s,p,inst,c){
+ if(!c||inst.faceDown||inst.sealed||!playFaces(c).some(f=>f.type==='spell'))return c;
+ const joe=joeOrder1363(s);
+ if(!s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&printedCard1363(x).g2458Goldonov&&colorEffectAfter1363(joe,x)&&!abilitiesIgnored(s,x)))return c;
+ const dark=f=>f?.type==='spell'?{...f,civilizations:[...new Set([...civilizations(f),'闇'])],civ:[...new Set([...civilizations(f),'闇'])].join('/'),manaValue:manaValue(f)}:f;
+ return {...dark(c),...(c.spellFace?{spellFace:dark(c.spellFace)}:{})};
 }
 function printedCard1363(id){
  if(typeof id!=='string'&&id?.g50KingFace){const c=printedCard1363(id.g50KingDefinition||id.cardId);return {...c.g50KingFace,id:id.cardId,limit:c.limit};}
@@ -208,7 +218,7 @@ function joeOrder1363(s){
  }finally{checkingJoe1363.delete(s);}
 }
 function grantsCivilizations1363(c){
- return c.g1822CrystalManaColors!==undefined||c.g1363JoeStar||c.casablanca||c.g51Courtney||c.g972TwinManaColors||c.g1114ManaRace||c.g1274AllBattleColors||c.g2170AllBattleColors;
+ return c.g1822CrystalManaColors!==undefined||c.g1363JoeStar||c.casablanca||c.g51Courtney||c.g972TwinManaColors||c.g1114ManaRace||c.g1274AllBattleColors||c.g2170AllBattleColors||c.g2458Goldonov;
 }
 function nextColorOrder1363(s){return s.g1363ColorOrder=(s.g1363ColorOrder||0)+1;}
 // Both battle entries and temporary civilization grants use the same order.
@@ -454,6 +464,7 @@ export function zoneCard(s,p,inst,zone=null,definition=card(inst)){
   if(cs.join('/')!==civilizations(c).join('/')&&(joe!==null||cs.length>manaCivilizations(c).length))
    c={...c,civilizations:cs,civ:cs.join('/')||'ゼロ'};
  }
+ if(zone==='grave'||!zone&&own.grave.includes(inst))c=graveSpellColors2458(s,p,inst,c);
  if(c.type==='creature'&&own.battle.some(x=>!x.faceDown&&!x.sealed&&card(x).g2272WorldDragon&&!abilitiesIgnored(s,x)))
   c={...c,race:[...new Set([...String(c.race||'').split('/').filter(Boolean),'ワールド・ドラゴン'])].join('/')};
  const eternalZone=zone??(own.battle.includes(inst)?'battle':own.mana.includes(inst)?'mana':own.grave.includes(inst)?'grave':null);
@@ -798,7 +809,7 @@ export function canCastSpell(s,p,c,origin=null,originOwner=p,pendingBreak=null){
  if(c.type==='spell'&&s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g2201NoSpells))return false;
  if(c.g1627NoExtraTurnCast&&s.g31ExtraTurn)return false;
  if(duplicateDuelist1367(s,p,c)||c.g1367Duelmate&&origin!==null&&origin!=='extra')return false;
- if(joeOrder1363(s)!==null)c=withoutCivilizations1363(c);
+ if(joeOrder1363(s)!==null){c=withoutCivilizations1363(c);if(origin==='grave')c=graveSpellColors2458(s,originOwner,{},c);}
  if(c.forbiddenCore||c.ritual||c.startCard)return false;
  if(['creature','spell'].includes(c.type)&&s.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g2018SmallCastLock&&costValue(c)<=s.players[1-p].hand.length))return false;
  if(c.type==='spell'&&!canMoveZone(s,originOwner,origin)||origin&&!extra.originAllowed(s,p,origin))return false;
@@ -5572,7 +5583,7 @@ function advanceEffects(s){if(s.lossEvent)return;
 function playCard(s,p,uid,free=false,baseUid=null,face=0,alternativeCost=null,origin='hand',freeReason='S・トリガー',ownGraveCast=false,permit=null,snowReducers=null,gioReveals=null,magicReducers=null,g7Payment=null,g18Reducers=null,g26Reducers=null,g42Reduction=null,g456Reduction=null,g463Reduction=null,g464Reducers=null,discardPaid1240=null){
  const source=s.players[p][origin].find(x=>x.uid===uid),ruleOrigin=source?.g5Origin||origin;
  const definition=source&&card(alternativeCost?.g2387Field?{...source,g2387Field:true}:alternativeCost?.g2295DragheartBack?{...source,dragheartFlipped:true}:alternativeCost?.g1321PsychicBack?{...source,g1085Awakened:true}:source.cardId);
- const c=source&&{...playFaces(zoneCard(s,p,source,ruleOrigin,definition))[face],summonOrigin:ruleOrigin,executionUid:uid,g27BaseUid:baseUid,...(freeReason==='D・D・D'?{g28DDD:true}:{}),...(g464Reducers!==null?{g464Reducers}:{}),...(g463Reduction!==null?{g463Reduction}:{}),...(g456Reduction!==null?{g456Reduction}:{}),...(g42Reduction!==null?{g42Reduction}:{}),...(g26Reducers!==null?{g26Reducers}:{}),...(g18Reducers!==null?{g18Reducers}:{}),...(g7Payment?{g7Payment}:{}),...(magicReducers?{magicReducers}:{}),...(snowReducers?{snowReducers}:{}),...(gioReveals?{gioRevealCount:gioReveals.length}:{})};const originBlocked402=!!(c?.type==='creature'&&((c.fushigibirth&&freeReason==='フシギバース'||freeReason==='ムゲンクライム')&&ruleOrigin==='grave'||c.kirifudaDash&&freeReason==='キリフダッシュ'&&ruleOrigin==='mana')&&!canMoveZone(s,p,ruleOrigin));if(!c||!canCastSpell(s,p,c,ruleOrigin,source?.cardOwner??p)||(c.type!=='spell'&&!canEnterCreature(s,p,c,{origin:ruleOrigin,execution:true,ignoreMovement:originBlocked402})))throw Error('このカードは使えません');
+ const c=source&&{...playFaces(zoneCard(s,ruleOrigin==='grave'?(source.cardOwner??p):p,source,ruleOrigin,definition))[face],summonOrigin:ruleOrigin,executionUid:uid,g27BaseUid:baseUid,...(freeReason==='D・D・D'?{g28DDD:true}:{}),...(g464Reducers!==null?{g464Reducers}:{}),...(g463Reduction!==null?{g463Reduction}:{}),...(g456Reduction!==null?{g456Reduction}:{}),...(g42Reduction!==null?{g42Reduction}:{}),...(g26Reducers!==null?{g26Reducers}:{}),...(g18Reducers!==null?{g18Reducers}:{}),...(g7Payment?{g7Payment}:{}),...(magicReducers?{magicReducers}:{}),...(snowReducers?{snowReducers}:{}),...(gioReveals?{gioRevealCount:gioReveals.length}:{})};const originBlocked402=!!(c?.type==='creature'&&((c.fushigibirth&&freeReason==='フシギバース'||freeReason==='ムゲンクライム')&&ruleOrigin==='grave'||c.kirifudaDash&&freeReason==='キリフダッシュ'&&ruleOrigin==='mana')&&!canMoveZone(s,p,ruleOrigin));if(!c||!canCastSpell(s,p,c,ruleOrigin,source?.cardOwner??p)||(c.type!=='spell'&&!canEnterCreature(s,p,c,{origin:ruleOrigin,execution:true,ignoreMovement:originBlocked402})))throw Error('このカードは使えません');
  if(ruleOrigin==='extra'&&typeof permit==='string'&&permit.startsWith('g2295:')&&!extra.extra2295.source(s,p,c,permit))throw Error('超次元ゾーンから実行する許可がありません');
  if(!free&&(freeSpell(s,p,c)||freeExecution2386(s,p,c))&&!alternativeCost?.g40PayNormally){free=true;freeReason=freeExecution2386(s,p,c)?'龍素王 Q.E.D.':freeSpellReason(s,p,c);}
  if(free&&(freeReason==='跳次元召喚'?needsZoneMana1359(s,p,c):!canExecuteUnpaid(s,p,c)))return;
