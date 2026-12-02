@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11847,
-  "supportedNames": 11419,
-  "pendingNames": 428,
-  "phase": 2452,
-  "added": 1,
+  "supportedNames": 11421,
+  "pendingNames": 426,
+  "phase": 2453,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -131,10 +131,10 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 208,
+    "クリーチャー": 207,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 29,
-    "呪文": 46,
+    "呪文": 45,
     "ルール・プラス": 1,
     "NEOクリーチャー": 10,
     "D2フィールド": 7,
@@ -175,7 +175,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 286,
+    "未対応の能力文": 284,
     "複数面・特殊カードタイプまたは情報不足": 118,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 7,
@@ -744816,22 +744816,209 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2453,
+      "checkedAt": "2026-12-02T17:53:38.200Z",
+      "baseline": "ad65862d874fb7c6c87d35eed9e295b19c6846bb",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11419,
+      "currentNames": 11421,
+      "remainingNames": 428,
+      "added": [
+        {
+          "id": "dm25ex2-039",
+          "name": "星宿の巫女 アセビ=アンドロメダ=クシナダ"
+        },
+        {
+          "id": "dmrp21-003",
+          "name": "ブレイン・コンチェルト"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2453,
+        "baseline": "ad65862d874fb7c6c87d35eed9e295b19c6846bb",
+        "originalDefinitionsUnchanged": 11419,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11421,
+        "uniqueIds": 11421,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11419,
+        "existingImageReferenceRowsUnchanged": 15322,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2453": {
+          "name": "official-2453",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2453.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.277,
+          "log": "tmp/duema-target-10000/official-2453.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2453-all": {
+          "name": "focused-2453-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2453-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.69,
+          "log": "tmp/duema-target-10000/focused-2453-all.log",
+          "passed": 55,
+          "logSha256": "498cb5c9d27b2602aaa3070e443ad167c0caf3155e96905b786a7bb7f8efe733"
+        },
+        "related-2453": {
+          "name": "related-2453",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random|all registered|allregistered",
+            "tests/standard327-effects.test.mjs",
+            "tests/requested393-joker.test.mjs",
+            "tests/standard1658-effects.test.mjs",
+            "tests/standard2445-effects.test.mjs",
+            "tests/standard2408-effects.test.mjs",
+            "tests/standard2198-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 19.342,
+          "log": "tmp/duema-target-10000/related-2453.log",
+          "passed": 299,
+          "logSha256": "b9ca21feab1fd69d59dc28facdc6314ea4c79af0e0e5899049fa60180e7db22a"
+        },
+        "check-2453": {
+          "name": "check-2453",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.689,
+          "log": "tmp/duema-target-10000/check-2453.log",
+          "passed": 0,
+          "logSha256": "5fe710086cd0f9801ec6353683fe231240d8e36e2b0dda80482d8eb299bda7a0"
+        },
+        "audit-2453": {
+          "name": "audit-2453",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.338,
+          "log": "tmp/duema-target-10000/audit-2453.log",
+          "passed": 0,
+          "logSha256": "c80df6d587d73374199c4853fcc7e9f7fec2eff96387257d5dcb295992ee5601"
+        },
+        "invariants-2453": {
+          "name": "invariants-2453",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2453"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.552,
+          "log": "tmp/duema-target-10000/invariants-2453.log",
+          "passed": 0,
+          "logSha256": "64c954381e789e64812d5968dcfb019c8e0aef10cada35116348bae1c0450e96"
+        }
+      },
+      "totalTestsPassed": 354,
+      "manifest": "tools/support-phase-2453.json",
+      "supported": 11421,
+      "pending": 426,
+      "engineVersion": "0.602.978",
+      "held": [
+        {
+          "id": "promoy7-014",
+          "name": "邪眼死龍ゴルドノフV世",
+          "reason": "Official all text/stats/image/limit and40777 verified. Prototype zoneCard grants Dark and Romanov literal scenario passed, but shared Six Execute still excluded Water Open Brain under enemy Queen because it reads raw spell faces. Zadan, recovery and grave civilization counters need consistent actual-zone characteristics; prototype removed, not registered/count0.",
+          "evidence": "tools/target10000-registration-research-2453.json"
+        }
+      ],
+      "nextCandidates": [
+        "promoy7-014",
+        "dmr18-s02",
+        "dm24-008",
+        "dmx15-002"
+      ],
+      "verificationScope": "All original texts/stats/images/mana/limits and exact-print search. Asebi QA47473 WD face names, mandatory extra and ordered bottom, optional nonexecution field deployment from hand/mana incl either face. Concerto actual creature/seed taps, preselected repeat modes, freeze until next own start, one grave only QA41174 and casting spell excluded QA41175, owner bottom order. Save/AES and physical identity conservation. Goldonov not registered: native alternative grave-cast/recovery/color-count consumers still need shared zone characteristics integration; exact counterexample archived in research artifact.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2453-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2453-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.534,
+          "log": "tmp/duema-target-10000/focused-2453-all-previous-1796233728644314000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2453-all.log",
+          "reason": "Initial six fixture failures: one grouped public reveal log was mistakenly expected to produce five individual logs, and raw pre-existing Mach Fighter sources were asked to attack untapped enemies after the entry turn. Corrected fixtures to assert grouped full public5 text and tapped legal enemies; no production suppression. Prototype Goldonov was removed after real alternate grave execution counterexample; no partial card counted."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2452,
-    "nextPhase": 2453,
+    "lastVerifiedPhase": 2453,
+    "nextPhase": 2454,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr18-s02",
-      "dm24-008",
-      "dmx15-002"
+      "dm24-006",
+      "dm28-022",
+      "dmx25-l01",
+      "promoy7-014"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
       "Count dist/cards.json unique card names with dist/catalogue.js nameKey.",
-      "Continue verified manual batches toward11849; current11419 (+64), remaining430. Latest checkpoint2452.",
-      "Continue2453 toward11849 with verified new types. Research dm25ex2-039/dmrp21-003/promoy7-014 in tmp/duema-target-10000/research-dm25ex2-039.json; review all images and full literal QA before implementation. Preserve old21, ADAM32475 and fullSuite unverified; no push/Pages/Netlify; automation PAUSED.",
+      "Continue verified manual batches toward11849; current11421 (+66), remaining428. Latest checkpoint2453.",
+      "Continue phase2454 after grouped official research dm24-006/dm28-022/dmx25-l01; review all print images and literal rulings, then full implementation/focused+related/check/audit/invariants/local commits. Goldonov held counterexample retained in research2453: all actual grave characteristic consumers need integration, not Romanov-only. Preserve original IDs, old21/ADAM32475/fullSuite pending; no push/Pages/Netlify; automation PAUSED.",
       "Do not start npm test or previous long CPU groups. Keep prior registered21 unverified arrays and fullSuiteStatus intact. Use bounded570s harness, relevant focused/regression/check/audit/invariants, explicit verified staging/local commits only. No push/Pages/Netlify; timed automation remains PAUSED."
     ],
     "knownIssues": [
@@ -745736,12 +745923,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2452,
-      "baseline": "d9f42715bbc08c88ef1ab91daf49c98292d0181f",
-      "supportedNames": 11419,
-      "artifact": "tools/target10000-registration-checkpoint-2452.json",
-      "checkedAt": "2026-12-02T17:41:17.399Z",
-      "codeCommit": "df9c081d2c10650243312030aaf8960fb2d0f534"
+      "phase": 2453,
+      "baseline": "ad65862d874fb7c6c87d35eed9e295b19c6846bb",
+      "supportedNames": 11421,
+      "artifact": "tools/target10000-registration-checkpoint-2453.json",
+      "checkedAt": "2026-12-02T17:53:38.200Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -748861,8 +749047,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11419,
-      "remaining": 430,
+      "currentNames": 11421,
+      "remaining": 428,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -748871,19 +749057,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2452,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2452.json",
+      "lastPhase": 2453,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2453.json",
       "nextCandidates": [
-        "dmr18-s02",
-        "dm24-008",
-        "dmx15-002"
+        "dm24-006",
+        "dm28-022",
+        "dmx25-l01",
+        "promoy7-014"
       ],
-      "resumeProcedure": "Continue2453 toward11849 with verified new types. Research dm25ex2-039/dmrp21-003/promoy7-014 in tmp/duema-target-10000/research-dm25ex2-039.json; review all images and full literal QA before implementation. Preserve old21, ADAM32475 and fullSuite unverified; no push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "df9c081d2c10650243312030aaf8960fb2d0f534",
-      "lastVerifiedCommit": "df9c081d2c10650243312030aaf8960fb2d0f534",
-      "originalListRemaining": 428,
+      "resumeProcedure": "Continue phase2454 after grouped official research dm24-006/dm28-022/dmx25-l01; review all print images and literal rulings, then full implementation/focused+related/check/audit/invariants/local commits. Goldonov held counterexample retained in research2453: all actual grave characteristic consumers need integration, not Romanov-only. Preserve original IDs, old21/ADAM32475/fullSuite pending; no push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 426,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "64 genuine supported names added since11355, current11419; literal494 target11849 gap430. Corrected known catalogue11847 and pending428 leave two extra genuinely distinct official discoveries required. Latest verified Gokuakujou counts1; its2 reprints count0.",
+      "countExplanation": "66 genuine supported types added since11355, current11421; literal494 target11849 gap428. Known catalogue11847 and pending426 leave two extra genuinely distinct official discoveries required. Phase2453 adds Asebi and Brain Concerto; Goldonov prototype removed and held, count0.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -781244,7 +781431,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2452,
+      "phase": 2453,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -781882,8 +782069,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11419,
-      "remaining": 430,
+      "currentNames": 11421,
+      "remaining": 428,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -781892,19 +782079,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2452,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2452.json",
+      "lastPhase": 2453,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2453.json",
       "nextCandidates": [
-        "dmr18-s02",
-        "dm24-008",
-        "dmx15-002"
+        "dm24-006",
+        "dm28-022",
+        "dmx25-l01",
+        "promoy7-014"
       ],
-      "resumeProcedure": "Continue2453 toward11849 with verified new types. Research dm25ex2-039/dmrp21-003/promoy7-014 in tmp/duema-target-10000/research-dm25ex2-039.json; review all images and full literal QA before implementation. Preserve old21, ADAM32475 and fullSuite unverified; no push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "df9c081d2c10650243312030aaf8960fb2d0f534",
-      "lastVerifiedCommit": "df9c081d2c10650243312030aaf8960fb2d0f534",
-      "originalListRemaining": 428,
+      "resumeProcedure": "Continue phase2454 after grouped official research dm24-006/dm28-022/dmx25-l01; review all print images and literal rulings, then full implementation/focused+related/check/audit/invariants/local commits. Goldonov held counterexample retained in research2453: all actual grave characteristic consumers need integration, not Romanov-only. Preserve original IDs, old21/ADAM32475/fullSuite pending; no push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 426,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "64 genuine supported names added since11355, current11419; literal494 target11849 gap430. Corrected known catalogue11847 and pending428 leave two extra genuinely distinct official discoveries required. Latest verified Gokuakujou counts1; its2 reprints count0.",
+      "countExplanation": "66 genuine supported types added since11355, current11421; literal494 target11849 gap428. Known catalogue11847 and pending426 leave two extra genuinely distinct official discoveries required. Phase2453 adds Asebi and Brain Concerto; Goldonov prototype removed and held, count0.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -782105,7 +782293,17 @@
         "tests": "tests/standard2448-effects.test.mjs",
         "result": "Original declared top5 simultaneous with Forever at0/2/4, native hand replacement and QA39964 actual locks, 9 print IDs/combined limits and AES verified."
       }
-    ]
+    ],
+    "nextGroupedResearch2454": {
+      "status": "research-in-progress-not-counted",
+      "cards": [
+        "dm24-006",
+        "dm28-022",
+        "dmx25-l01"
+      ],
+      "artifact": "tmp/duema-target-10000/research-dm24-006.json",
+      "newSupportedNames": 0
+    }
   },
   "registeredCardVerification": {
     "checkedAt": "2026-11-20",
@@ -833978,10 +834176,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2452,
+    "phase": 2453,
     "threshold": 11849,
-    "supportedNames": 11419,
-    "pendingNames": 428,
+    "supportedNames": 11421,
+    "pendingNames": 426,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -833990,7 +834188,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2452.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2453.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

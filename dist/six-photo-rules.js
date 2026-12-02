@@ -3160,6 +3160,33 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_NullifyOraSpell2434':api.blankOraSpell2434(s,t.caster,t.frameUid);break;
+ case'g34_AsebiField2453':{
+  const rows=['hand','mana'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(x=>x.faceDown?[]:faces(api.zoneCard(s,t.p,x,origin)).flatMap((c,face)=>c.type==='field'&&cost(c)<=9&&api.canEnter(s,t.p,c,{origin,execution:false})?[opt((origin==='mana'?'マナ：':'手札：')+c.name,{uid:x.uid,serial:x.zoneSerial||0,origin,face},10+cost(c),x.cardId)]:[])):[]);
+  choice(s,t,'コスト9以下のフィールドを1つ出す？',[...rows,skip()]);break;
+ }
+ case'g34_ConcertoTap2453':{
+  const selected=t.selected||[],rows=own.battle.filter(x=>!x.sealed&&!x.faceDown&&!x.tapped&&!selected.some(r=>r.uid===x.uid)&&(api.isCreature(s,x)||card(x).type==='seed'||card(x).seedCreature||card(x).natureAce4));
+  if(t.confirmed||!rows.length){
+   let n=0;for(const r of selected){const x=own.battle.find(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation);if(x&&!x.sealed&&!x.faceDown&&!x.tapped){api.tap(s,t.p,x);if(x.tapped)n++;}}
+   if(n)start(s,t,[{op:'Choose',g1045Preselect:n,g184Modes:true,modes:[{label:'カードを1枚引く',defs:[{op:'Draw',n:1}]},{label:'相手1体の攻撃とブロックを禁止',defs:[{op:'Select',origin:'battle',owner:'opponent',n:1,g173Targets:true,g193Select:true,g190Freeze:'start',spell:true,filter:{creature:true}}]},{label:'いずれか1人の墓地の2枚を山札の下へ',defs:[{op:'ConcertoGrave2453'}]}]}]);
+   break;
+  }
+  choice(s,t,'タップする自分のクリーチャーかタマシードを好きな数選ぶ（'+selected.length+'枚）',[...rows.map(x=>opt(card(x).name,{uid:x.uid,incarnation:x.incarnation||0},10,x.cardId)),opt('ここまでで確定',null,0)]);break;
+ }
+ case'g34_ConcertoGrave2453':{
+  if(t.graveOwner===undefined){const rows=[t.p,1-t.p].filter(p=>s.players[p].grave.length).map(p=>opt((p===t.p?'自分':'相手')+'の墓地',p,5));if(rows.length)choice(s,t,'どちらか1人の墓地を選ぶ',rows);break;}
+  const p=t.graveOwner,selected=t.selected||[],rows=s.players[p].grave.filter(x=>!selected.some(r=>r.uid===x.uid));
+  if(selected.length>=2||!rows.length){
+   const groups=new Map();for(const r of selected){const x=s.players[p].grave.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);if(!x)continue;const owner=x.cardOwner??p;if(!groups.has(owner))groups.set(owner,[]);groups.get(owner).push(r);}
+   put(s,...[...groups].map(([owner,refs])=>({...t,op:'g34_ConcertoOrder2453',owner,refs,ordered:[]})));break;
+  }
+  choice(s,t,'同じ墓地から山札の下に戻すカードを2枚選ぶ',rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},5,x.cardId)));break;
+ }
+ case'g34_ConcertoOrder2453':{
+  const grave=s.players[t.graveOwner].grave,refs=api.canMoveZone(s,t.graveOwner,'grave')?t.refs.filter(r=>grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)):[],ordered=(t.ordered||[]).filter(uid=>refs.some(r=>r.uid===uid)),left=refs.filter(r=>!ordered.includes(r.uid));
+  if(left.length>1){choice(s,{...t,refs,ordered},'自分の山札の下に置く順序を選ぶ（上から）',left.map(r=>{const x=grave.find(x=>x.uid===r.uid);return opt(card(x).name,r.uid,0,x.cardId);}),t.owner);break;}
+  const xs=[...ordered,...left.map(r=>r.uid)].map(uid=>remove(grave,uid)).filter(Boolean);for(const x of xs)clear(x,'deck');if(xs.length)api.addZone(s,t.owner,'deck',...xs);break;
+ }
  case'g34_GokuakuEnd2452':{
   const rows=s.players.flatMap((own,owner)=>own.shields.map((x,i)=>opt((owner===s.active?'自分':'相手')+'のシールド'+(i+1),{owner,uid:x.uid},10)));
   if(rows.length)choice(s,t,'ターン終了：ブレイクするシールドを1つ選ぶ',rows,s.active);
@@ -9072,6 +9099,7 @@ export function createSixPhotoRules(api){
    (!underHost||underHost.x.sealed||!api.isCreature(s,underHost.x)||!api.canMoveZone(s,t.p,'deck'));
   const selected=blocked?[]:t.chosen||[];
   let rows=blocked?[]:xs.filter(y=>!selected.includes(y.uid)&&matches(s,t.p,y,stage.filter));
+  if(stage.g2453DistinctFields)rows=rows.filter(y=>faces(api.zoneCard(s,t.p,y,'deck')).some(c=>c.type==='field'&&!(t.g2453FieldNames||[]).includes(exactName(c.name))));
   if(stage.g2213Categories)rows=rows.filter(y=>categorySlots2213([...xs.filter(x=>selected.includes(x.uid)),y]));
   if(stage.g1830DistinctRaces)rows=rows.filter(y=>distinctRaces1830([...xs.filter(x=>selected.includes(x.uid)),y]));
   if(stage.g1658DistinctNames&&selected.length){
@@ -9132,6 +9160,11 @@ export function createSixPhotoRules(api){
     if(multiBounce2194)after=[...(after||[]),{op:'Target',anyOwner:true,to:'hand',optional:true}];
    }
    put(s,...(handTransfers2194?tasks(t.p,t.source,[{op:'OpponentSelect',n:handTransfers2194,to:'grave'}],{uid:t.uid,incarnation:t.incarnation}):[]),{...t,ids:t.ids.filter(uid=>!moved.includes(uid)),stage:t.stage+1,chosen:[],...(after!==t.after?{after}:{}),moved:(t.moved||0)+moved.length});break;
+  }
+  if(stage.g2453DistinctFields){
+   choice(s,t,'名前が異なるフィールドを好きな数手札へ（選択済み'+selected.length+'枚）',[
+    ...rows.flatMap(y=>faces(api.zoneCard(s,t.p,y,'deck')).filter(c=>c.type==='field'&&!(t.g2453FieldNames||[]).includes(exactName(c.name))).map(c=>opt(c.name,{uid:y.uid,fieldName:exactName(c.name)},10+cost(c),y.cardId))),skip()
+   ]);break;
   }
   choice(s,t,stage.title||(stage.g467Destinations?'移動するカードを1枚選ぶ':null)||('山札から'+(stage.n==='all'?'条件に合うカード':stage.n+'枚')+'を'+({hand:'手札',mana:'マナ',grave:'墓地',shields:'シールド'}[stage.to]||stage.to)+'へ'),[...rows.map(y=>opt(t.g467Blind?'山札の上から'+(t.ids.indexOf(y.uid)+1)+'枚目（裏向き）':card(y).name,y.uid,t.g467Blind?0:stage.g1660OpponentChooses?-10-cost(card(y)):t.g323Scry?scryScore323(s,t,y):t.g255Search&&stage.optional&&selected.length+1>=own.deck.length?-1000:t.g200Search&&stage.to==='hand'&&selected.length+1>=own.deck.length?-1000:t.g185Search&&stage.to==='hand'&&own.deck.length===1?-1000:stage.to==='grave'||t.g200Search&&stage.to==='deck'?-cost(card(y)):10+cost(card(y)),t.g467Blind?undefined:y.cardId)),...(stage.optional?[skip()]:[])],stage.g1660OpponentChooses?1-t.p:t.p);break;}
  case'g34_Order':{const ids=t.ids.filter(uid=>own.deck.some(x=>x.uid===uid));if(t.rest==='randomBottom1520'){const rest=ids.map(uid=>{release(s,t.p,uid);return remove(own.deck,uid);}).filter(Boolean);for(const y of rest)delete y.g11Sideways;if(rest.length)own.deck.push(...api.shuffled(rest,Math.floor(api.random(s)*4294967296)));if(t.after)start(s,t,t.after);api.deckCheck(s,t.p);break;}if(t.rest==='shuffle'){for(const uid of ids)release(s,t.p,uid);api.shuffleLibrary(s,t.p);if(t.after)start(s,t,t.after);api.deckCheck(s,t.p);break;}if(t.rest==='top'){if(t.g259OrderTop&&ids.length>1){choice(s,{...t,ids},'山札の上から置く順序を選ぶ',ids.map(uid=>opt(card(own.deck.find(x=>x.uid===uid)).name,uid,0,own.deck.find(x=>x.uid===uid).cardId)));break;}const xs=(t.g259OrderTop?[...(t.ordered||[]),...ids]:ids).map(uid=>remove(own.deck,uid)).filter(Boolean);for(const uid of t.g259OrderTop?[...(t.ordered||[]),...ids]:ids)release(s,t.p,uid);own.deck.unshift(...xs);if(t.after)start(s,t,t.after);api.deckCheck(s,t.p);break;}if(t.rest==='grave'||t.rest==='mana'||t.rest==='hand'){for(const uid of ids)zoneMove(s,t.p,'deck',uid,t.rest,{...t,tapped:!!t.restTapped||t.rest==='mana'&&!!t.restTapMulticolor&&api.manaColors(card(own.deck.find(y=>y.uid===uid))).length>1});if(t.after)start(s,t,t.after);api.deckCheck(s,t.p);break;}if(ids.length>1)choice(s,{...t,ids},'残りを山札の下に置く順序を選ぶ',ids.map(uid=>{const y=own.deck.find(x=>x.uid===uid);return opt(card(y).name,uid,0,y.cardId);}));else{for(const uid of [...(t.ordered||[]),...ids]){const y=remove(own.deck,uid);release(s,t.p,uid);if(y)own.deck.push(y);}if(t.after)start(s,t,t.after);api.deckCheck(s,t.p);}break;}
@@ -12168,6 +12201,16 @@ export function createSixPhotoRules(api){
   put(s,{...t,op:'g34_FightPairSecond586',p:t.opponentPicks?1-t.p:t.p,first:v,owners});
  }break;
  case'g34_BatraioDX2451':if(v){const y=batraioDXHand2451(s,t);if(y){remove(own.hand,y.uid);clear(y,'battle');enter(s,t.p,y,null,{origin:'hand',execution:false});}}break;
+ case'g34_AsebiField2453':{
+  if(!v||!api.canMoveZone(s,t.p,v.origin))break;
+  const x=own[v.origin].find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=x&&faces(api.zoneCard(s,t.p,x,v.origin))[v.face];
+  if(!c||c.type!=='field'||cost(c)>9||!api.canEnter(s,t.p,c,{origin:v.origin,execution:false}))break;
+  remove(own[v.origin],x.uid);clear(x,'battle');if(card(x.cardId).g393JWDFaces)x.g393JWDBack=v.face===1;
+  enter(s,t.p,x,null,{origin:v.origin,execution:false});break;
+ }
+ case'g34_ConcertoTap2453':put(s,{...t,selected:v?[...(t.selected||[]),v]:t.selected,confirmed:v===null});break;
+ case'g34_ConcertoGrave2453':if(t.graveOwner===undefined)put(s,{...t,graveOwner:v,selected:[]});else put(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'g34_ConcertoOrder2453':put(s,{...t,ordered:[...(t.ordered||[]),v]});break;
  case'g34_GokuakuEnd2452':if(v&&s.players[v.owner]?.shields.some(x=>x.uid===v.uid))start(s,t,[{op:'Break497',owner:v.owner===t.p?'self':'opponent',n:1,selected:[v.uid],g1342AlreadyCounted:true}]);break;
  case'g34_FightPairSecond586':if(v)finishFightPair586(s,t,v);break;
  case'g34_ZDriveNext2449':if(v&&t.fighters?.some(r=>r.uid===v.uid&&r.incarnation===v.incarnation))start(s,t,[
@@ -13396,7 +13439,7 @@ export function createSixPhotoRules(api){
   start(s,t,v===0?[{op:'Offer',title:'カードを2枚引く？',defs:[{op:'Draw',n:2}]}]:[
    {op:'SelfBoost313',g536Source:true,power:10000},{op:'SelfExtraBreak444',amount:2,g969FollowControl:true}]);
   break;
- case'g34_LookPick':if(v)put(s,{...t,chosen:[...(t.chosen||[]),v]});else put(s,{...t,stages:t.stages.map((q,i)=>i===t.stage?{...q,n:(t.chosen||[]).length}:q)});break;
+ case'g34_LookPick':if(v)put(s,{...t,chosen:[...(t.chosen||[]),t.stages?.[t.stage]?.g2453DistinctFields?v.uid:v],...(t.stages?.[t.stage]?.g2453DistinctFields?{g2453FieldNames:[...(t.g2453FieldNames||[]),v.fieldName]}:{})});else put(s,{...t,stages:t.stages.map((q,i)=>i===t.stage?{...q,n:(t.chosen||[]).length}:q)});break;
  case'g34_GuardOrder834':
  case'g34_Order':put(s,{...t,ids:t.ids.filter(uid=>uid!==v),ordered:[...(t.ordered||[]),v]});break;
  case'g34_Ramp':ramp(s,t,v);break;
