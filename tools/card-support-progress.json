@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11847,
-  "supportedNames": 11431,
-  "pendingNames": 416,
-  "phase": 2461,
+  "supportedNames": 11432,
+  "pendingNames": 415,
+  "phase": 2462,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 200,
+    "クリーチャー": 199,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 28,
     "呪文": 44,
@@ -174,7 +174,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 275,
+    "未対応の能力文": 274,
     "複数面・特殊カードタイプまたは情報不足": 117,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 7,
@@ -746768,17 +746768,226 @@
       },
       "next": "Continue toward11849 with complete official verification. Current11431 (+76 genuine names), literal remaining418, known pending416 plus2 additional distinct discoveries. Phase2461 SleepingMay all4 prints and complete untap replacement verified; focused83+related198=281 passed; official/check/audit/invariants PASS. Native prioritized replacement tasks preserve multi-owner order, optional evolution/NEO/mana/evolutionV/ultimateMAX, own deck and original continuations; real CIP effects remain ordinary. QA39413 and38663 reproduced. Tiger dm22rp1-024 held with official QA42145 because full mana-replacement priority across legacy paths required. Next Sabel dmx12a-014 full tap-ability borrowing, Destruzione dmx19-s22 draw replacement, DoroDouble dmr14-002 last draw; NamelessGod360 dmx15-002 still needed for literal ADAM32475. Preserve older21/full-suite unconfirmed; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
       "verifiedCodeCommit": "6a7c6afc26c8af96670f8a7fd2e065079d49ca60"
+    },
+    {
+      "phase": 2462,
+      "checkedAt": "2026-12-02T20:39:06.019Z",
+      "baseline": "a3ee6ac7c810da04ca72c393ca1ccf58ea284db9",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11431,
+      "currentNames": 11432,
+      "remainingNames": 417,
+      "added": [
+        {
+          "id": "dmr14-002",
+          "name": "龍素記号Tb ドロダブルBros."
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2462,
+        "baseline": "a3ee6ac7c810da04ca72c393ca1ccf58ea284db9",
+        "originalDefinitionsUnchanged": 11431,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11432,
+        "uniqueIds": 11432,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11431,
+        "existingImageReferenceRowsUnchanged": 15343,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2462": {
+          "name": "official-2462",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2462.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.364,
+          "log": "tmp/duema-target-10000/official-2462.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2462-all": {
+          "name": "focused-2462-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2462-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.966,
+          "log": "tmp/duema-target-10000/focused-2462-all.log",
+          "passed": 77,
+          "logSha256": "a9fc70143dd648cb2a3b027036183791fbf79603649c418dc33e5df71aebe5b4"
+        },
+        "related-2462": {
+          "name": "related-2462",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1826-effects.test.mjs",
+            "tests/standard1929-effects.test.mjs",
+            "tests/standard1090-effects.test.mjs",
+            "tests/standard1273-effects.test.mjs",
+            "tests/standard2450-effects.test.mjs",
+            "tests/standard2014-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 28.16,
+          "log": "tmp/duema-target-10000/related-2462.log",
+          "passed": 309,
+          "logSha256": "0be495bedefcc23d20fa81d24d0430a4485d0facef58a5e5de6ab3567ad99c3d"
+        },
+        "check-2462": {
+          "name": "check-2462",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.701,
+          "log": "tmp/duema-target-10000/check-2462.log",
+          "passed": 0,
+          "logSha256": "fa5de71d6790ba932ed472df9c8e86d353ceacdcbae57bbe21fac86fa102815a"
+        },
+        "audit-2462": {
+          "name": "audit-2462",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.667,
+          "log": "tmp/duema-target-10000/audit-2462.log",
+          "passed": 0,
+          "logSha256": "558ca4db33b6e9de1c2a92753e5292b200303763f9bb829b2852070bcc7e31ad"
+        },
+        "invariants-2462": {
+          "name": "invariants-2462",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2462"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.513,
+          "log": "tmp/duema-target-10000/invariants-2462.log",
+          "passed": 0,
+          "logSha256": "eac9ace4ad4a09c5958056db58ee05fd6c96c23cac9d4eb924909db60fc21ad2"
+        },
+        "ai-2462": {
+          "name": "ai-2462",
+          "command": [
+            "node",
+            "--test",
+            "tests/ai-endgame.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.269,
+          "log": "tmp/duema-target-10000/ai-2462.log",
+          "passed": 15,
+          "logSha256": "731b57177737a2ac8ef64d1661644134b6c9e954afe5481ae051e675bd7b682e"
+        }
+      },
+      "totalTestsPassed": 401,
+      "manifest": "tools/support-phase-2462.json",
+      "supported": 11432,
+      "pending": 415,
+      "engineVersion": "0.602.987",
+      "held": [
+        {
+          "id": "dmx12a-014",
+          "reason": "Official DMX12 image adds other-creature exclusion versus old promos. Need full formal tap-ability donor classification and copied/granted ability/additional-cost semantics; accepting every g439Tap including attack-instead helper would be partial."
+        },
+        {
+          "id": "dmx19-s22",
+          "reason": "Latest2022 text is after-draw triggered ability (older prints say when drawing). General603.2e/f requires hidden-zone use declaration;603.4 condition at resolution, not event snapshot. Must implement private declaration without hand leak and correct multi-draw/discard timing before registering; no CIP-only partial."
+        }
+      ],
+      "nextCandidates": [
+        "dmr09-025",
+        "dmx15-002",
+        "dmx19-s22",
+        "dmx12a-014"
+      ],
+      "verificationScope": "Official QA37135/37136/37137. Every opponent actual draw separately triggers native optional Draw2, both seats/sources/chains. Reuse native replayable draw transaction for mandatory last draw: choose replacement source, any number of physical grave spells/twinpacts in exact top-first order, then one unreplaceable actual draw. Zero/grave locked loses normally; competing draw replacements and Shako win choice; no chain from replacement draw. Same stored decision type, IDs and save schema; card images/print IDs unchanged.",
+      "registeredCardVerificationPending": [
+        {
+          "phase": 2436,
+          "id": "dm34-009",
+          "name": "蒼世神 ADAM",
+          "target": "Literal QA32475 Nameless God360 named EVE + ADAM",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/32475/",
+          "reason": "Native mixed-evolution linked rule passed with fully supported central RRR+M. Nameless God dm x15-002 central G-link360 name-aware graph not implemented, so exact named-partner reproduction remains unverified; ADAM complete own abilities and native EVE link are tested.",
+          "dependency": "dmx15-002",
+          "tests": "tests/standard2436-effects.test.mjs"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2462-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2462-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 15.374,
+          "log": "tmp/duema-target-10000/focused-2462-all-previous-1796243873000175000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2462-all.log",
+          "reason": "Initial expanded focused run failed two CPU immediate-Shako-win cases (both seats). Native chooseAI now selects the available immediate victory instead of Doro; final 77 focused cases and15 existing AI endgame regressions pass. Exact QA37135 one opposing draw/two Doro and multi-draw both tested. Mandatory decline guard placed only in babyloniaDraw, leaving Piroron unchanged."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue toward11849 with complete official verification. Current11432 (+77 genuine names), literal remaining417, known pending415 plus2 additional distinct discoveries. Phase2462 DoroDouble dmr14-002 fullabilities, exact QA37135/37136/37137, ordered last-draw replacement, native competition, inactive sources, physical twinpacts, saved/account replay and immediate Shako AI choice verified. 77 focused+309 related+15 AIendgame=401 passed; official/check/audit/invariants PASS. Sabel held for complete formal tap-ability donor classification; Destruzione held for hidden draw declaration and603.4 resolution-time condition. Next dmr09-025; NamelessGod360 dmx15-002 still needed for literal ADAM32475. Preserve older21/full-suite unconfirmed, no whole npm test. No push/Pages/Netlify; automation PAUSED.",
+      "research": "tools/target10000-registration-research-2462.json"
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2461,
-    "nextPhase": 2462,
+    "lastVerifiedPhase": 2462,
+    "nextPhase": 2463,
     "workInProgress": null,
     "nextCandidates": [
-      "dmx12a-014",
+      "dmr09-025",
+      "dmx15-002",
       "dmx19-s22",
-      "dmr14-002",
-      "dmr09-025"
+      "dmx12a-014"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -747687,13 +747896,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2461,
-      "baseline": "925401f974bd22ad26a32364961b9034de3b576a",
-      "supportedNames": 11431,
-      "artifact": "tools/target10000-registration-checkpoint-2461.json",
-      "checkedAt": "2026-12-02T20:23:10.721Z",
-      "next": "Continue toward11849 with complete official verification. Current11431 (+76 genuine names), literal remaining418, known pending416 plus2 additional distinct discoveries. Phase2461 SleepingMay all4 prints and complete untap replacement verified; focused83+related198=281 passed; official/check/audit/invariants PASS. Native prioritized replacement tasks preserve multi-owner order, optional evolution/NEO/mana/evolutionV/ultimateMAX, own deck and original continuations; real CIP effects remain ordinary. QA39413 and38663 reproduced. Tiger dm22rp1-024 held with official QA42145 because full mana-replacement priority across legacy paths required. Next Sabel dmx12a-014 full tap-ability borrowing, Destruzione dmx19-s22 draw replacement, DoroDouble dmr14-002 last draw; NamelessGod360 dmx15-002 still needed for literal ADAM32475. Preserve older21/full-suite unconfirmed; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
-      "verifiedCodeCommit": "6a7c6afc26c8af96670f8a7fd2e065079d49ca60"
+      "phase": 2462,
+      "baseline": "a3ee6ac7c810da04ca72c393ca1ccf58ea284db9",
+      "supportedNames": 11432,
+      "artifact": "tools/target10000-registration-checkpoint-2462.json",
+      "checkedAt": "2026-12-02T20:39:06.019Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -750813,8 +751020,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11431,
-      "remaining": 418,
+      "currentNames": 11432,
+      "remaining": 417,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -750823,20 +751030,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2461,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2461.json",
+      "lastPhase": 2462,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2462.json",
       "nextCandidates": [
-        "dmx12a-014",
+        "dmr09-025",
+        "dmx15-002",
         "dmx19-s22",
-        "dmr14-002",
-        "dmr09-025"
+        "dmx12a-014"
       ],
-      "resumeProcedure": "Continue toward11849 with complete official verification. Current11431 (+76 genuine names), literal remaining418, known pending416 plus2 additional distinct discoveries. Phase2461 SleepingMay all4 prints and complete untap replacement verified; focused83+related198=281 passed; official/check/audit/invariants PASS. Native prioritized replacement tasks preserve multi-owner order, optional evolution/NEO/mana/evolutionV/ultimateMAX, own deck and original continuations; real CIP effects remain ordinary. QA39413 and38663 reproduced. Tiger dm22rp1-024 held with official QA42145 because full mana-replacement priority across legacy paths required. Next Sabel dmx12a-014 full tap-ability borrowing, Destruzione dmx19-s22 draw replacement, DoroDouble dmr14-002 last draw; NamelessGod360 dmx15-002 still needed for literal ADAM32475. Preserve older21/full-suite unconfirmed; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "6a7c6afc26c8af96670f8a7fd2e065079d49ca60",
-      "lastVerifiedCommit": "6a7c6afc26c8af96670f8a7fd2e065079d49ca60",
-      "originalListRemaining": 416,
+      "resumeProcedure": "Continue toward11849 with complete official verification. Current11432 (+77 genuine names), literal remaining417, known pending415 plus2 additional distinct discoveries. Phase2462 DoroDouble dmr14-002 fullabilities, exact QA37135/37136/37137, ordered last-draw replacement, native competition, inactive sources, physical twinpacts, saved/account replay and immediate Shako AI choice verified. 77 focused+309 related+15 AIendgame=401 passed; official/check/audit/invariants PASS. Sabel held for complete formal tap-ability donor classification; Destruzione held for hidden draw declaration and603.4 resolution-time condition. Next dmr09-025; NamelessGod360 dmx15-002 still needed for literal ADAM32475. Preserve older21/full-suite unconfirmed, no whole npm test. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 415,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "76 genuine names added since11355. Actual11431; target11849 gap418. Known catalogue11847 pending416 plus2 distinct discoveries required. SleepingMay reprints counted once; no partial counted.",
+      "countExplanation": "77 genuine names added since11355. Actual11432; target11849 gap417. Known catalogue11847 pending415 plus2 distinct discoveries required. DoroDouble singleprint counted once; twoheld candidates not counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -750846,8 +751053,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 76,
-      "knownPendingNames": 416,
+      "addedNames": 77,
+      "knownPendingNames": 415,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -783200,7 +783407,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2461,
+      "phase": 2462,
       "registeredCardVerificationPending": [
         {
           "phase": 2436,
@@ -783214,8 +783421,7 @@
         }
       ],
       "fullSuiteStatus": "中断・合否未確認",
-      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun.",
-      "testsPassed": 281
+      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
     "newlyObservedRegression2144": {
       "tests": [
@@ -783750,8 +783956,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11431,
-      "remaining": 418,
+      "currentNames": 11432,
+      "remaining": 417,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -783760,20 +783966,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2461,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2461.json",
+      "lastPhase": 2462,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2462.json",
       "nextCandidates": [
-        "dmx12a-014",
+        "dmr09-025",
+        "dmx15-002",
         "dmx19-s22",
-        "dmr14-002",
-        "dmr09-025"
+        "dmx12a-014"
       ],
-      "resumeProcedure": "Continue toward11849 with complete official verification. Current11431 (+76 genuine names), literal remaining418, known pending416 plus2 additional distinct discoveries. Phase2461 SleepingMay all4 prints and complete untap replacement verified; focused83+related198=281 passed; official/check/audit/invariants PASS. Native prioritized replacement tasks preserve multi-owner order, optional evolution/NEO/mana/evolutionV/ultimateMAX, own deck and original continuations; real CIP effects remain ordinary. QA39413 and38663 reproduced. Tiger dm22rp1-024 held with official QA42145 because full mana-replacement priority across legacy paths required. Next Sabel dmx12a-014 full tap-ability borrowing, Destruzione dmx19-s22 draw replacement, DoroDouble dmr14-002 last draw; NamelessGod360 dmx15-002 still needed for literal ADAM32475. Preserve older21/full-suite unconfirmed; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "6a7c6afc26c8af96670f8a7fd2e065079d49ca60",
-      "lastVerifiedCommit": "6a7c6afc26c8af96670f8a7fd2e065079d49ca60",
-      "originalListRemaining": 416,
+      "resumeProcedure": "Continue toward11849 with complete official verification. Current11432 (+77 genuine names), literal remaining417, known pending415 plus2 additional distinct discoveries. Phase2462 DoroDouble dmr14-002 fullabilities, exact QA37135/37136/37137, ordered last-draw replacement, native competition, inactive sources, physical twinpacts, saved/account replay and immediate Shako AI choice verified. 77 focused+309 related+15 AIendgame=401 passed; official/check/audit/invariants PASS. Sabel held for complete formal tap-ability donor classification; Destruzione held for hidden draw declaration and603.4 resolution-time condition. Next dmr09-025; NamelessGod360 dmx15-002 still needed for literal ADAM32475. Preserve older21/full-suite unconfirmed, no whole npm test. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 415,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "76 genuine names added since11355. Actual11431; target11849 gap418. Known catalogue11847 pending416 plus2 distinct discoveries required. SleepingMay reprints counted once; no partial counted.",
+      "countExplanation": "77 genuine names added since11355. Actual11432; target11849 gap417. Known catalogue11847 pending415 plus2 distinct discoveries required. DoroDouble singleprint counted once; twoheld candidates not counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -783783,8 +783989,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 76,
-      "knownPendingNames": 416,
+      "addedNames": 77,
+      "knownPendingNames": 415,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -835917,10 +836123,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2461,
+    "phase": 2462,
     "threshold": 11849,
-    "supportedNames": 11431,
-    "pendingNames": 416,
+    "supportedNames": 11432,
+    "pendingNames": 415,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -835929,8 +836135,8 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2461.json",
-    "resume": "Continue toward11849 with complete official verification. Current11431 (+76 genuine names), literal remaining418, known pending416 plus2 additional distinct discoveries. Phase2461 SleepingMay all4 prints and complete untap replacement verified; focused83+related198=281 passed; official/check/audit/invariants PASS. Native prioritized replacement tasks preserve multi-owner order, optional evolution/NEO/mana/evolutionV/ultimateMAX, own deck and original continuations; real CIP effects remain ordinary. QA39413 and38663 reproduced. Tiger dm22rp1-024 held with official QA42145 because full mana-replacement priority across legacy paths required. Next Sabel dmx12a-014 full tap-ability borrowing, Destruzione dmx19-s22 draw replacement, DoroDouble dmr14-002 last draw; NamelessGod360 dmx15-002 still needed for literal ADAM32475. Preserve older21/full-suite unconfirmed; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
+    "checkpoint": "tools/target10000-registration-checkpoint-2462.json",
+    "resume": "Continue toward11849 with complete official verification. Current11432 (+77 genuine names), literal remaining417, known pending415 plus2 additional distinct discoveries. Phase2462 DoroDouble dmr14-002 fullabilities, exact QA37135/37136/37137, ordered last-draw replacement, native competition, inactive sources, physical twinpacts, saved/account replay and immediate Shako AI choice verified. 77 focused+309 related+15 AIendgame=401 passed; official/check/audit/invariants PASS. Sabel held for complete formal tap-ability donor classification; Destruzione held for hidden draw declaration and603.4 resolution-time condition. Next dmr09-025; NamelessGod360 dmx15-002 still needed for literal ADAM32475. Preserve older21/full-suite unconfirmed, no whole npm test. No push/Pages/Netlify; automation PAUSED.",
     "previousStop": {
       "phase": 1917,
       "threshold": 10000,
