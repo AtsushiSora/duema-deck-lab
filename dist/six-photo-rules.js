@@ -735,16 +735,16 @@ export function createSixPhotoRules(api){
     const definition=t.min!==undefined||t.max!==undefined?effective(top,s):null;
     for(const [index,x] of api.layers(top).entries()){
      if((t.g917EvolutionTop&&x!==top)||(t.other&&x.uid===t.uid)||x.uid===t.excludeUid)continue;
-     const physical=api.physicalBattleFace1355(top,x);
+     const physical=api.physicalBattleFace1355(top,x),kingCell=api.kingComponent2473(top,x);
      const cell=physical.type==='cell'&&(physical.psychic||physical.g1367Duelmate);
      if(t.filter&&!matches(s,p,cell?{...x,psychicLinks:null,psychicCell:true}:x,t.filter))continue;
      if(t.g813NonEvolution&&!x.faceDown&&api.isEvolution(x))continue;
      const sealIndex=own.seals?.indexOf(x)??-1;
      const below=index>0&&!top.godLinks?.includes(x)&&!top.psychicLinks?.includes(x);
      if(!t.g2034NoChoice&&linked&&!below&&!api.targetable(s,t.p,p,top))continue;
-     if(t.nonCreature&&!cell&&!x.faceDown&&(below?faces(card(x)).some(c=>c.type==='creature'):api.isCreature(s,top)))continue;
+     if(t.nonCreature&&(kingCell||!cell&&!x.faceDown&&(below?faces(card(x)).some(c=>c.type==='creature'):api.isCreature(s,top))))continue;
      if(definition){
-      const costs=x.faceDown||cell?[0]:below?faces(card(x)).map(cost):[cost(linked?card(x.cardId):definition)];
+      const costs=x.faceDown||cell||kingCell?[0]:below?faces(card(x)).map(cost):[cost(linked?card(x.cardId):definition)];
       if(!costs.some(n=>n>=(t.min??0)&&n<=(t.max??Infinity)))continue;
      }
      const name=x.faceDown?'裏向きのカード '+index:cell?card(x.cardId).name+(physical.g1367Duelmate?'（デュエルメイト・セル）':'（サイキック・セル）'):card(linked&&!below?x.cardId:x).name;

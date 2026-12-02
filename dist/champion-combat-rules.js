@@ -39,9 +39,10 @@ export function createCombatChampionRules(api){
   for(const r of rows)clear(r.x,'battle');
   inst.g50KingFace=true;
   inst.g50KingDefinition=t.source;
+  inst.g2473KingComponents=rows.map(r=>r.x.uid);
   if(origins)inst.g1743KingOrigins=origins;
   inst.under=rows.filter(r=>r!==top).map(r=>r.x);
-  api.completeExecution(s,p,inst,c,{ruleOrigin:top.origin,origin:top.origin,free:false,
+  api.completeExecution(s,p,inst,c,{ruleOrigin:top.origin,origin:top.origin,entryOrigin:rows.some(r=>r.origin==='mana')?'mana':'hand',free:false,
    freeReason:'キング・セル合体',alternativeCost:null,paidMana,cost:amount,
    ownGraveCast:false,grantedSuper:false,baseUid:null,face:0});
  }
@@ -108,6 +109,7 @@ export function createCombatChampionRules(api){
  case'g50_OrderPut':chooseDeploy(s,{...t,zones:['mana','grave'],orderGrant:true},dragon,'マナ・墓地から出すドラゴンを選ぶ（好きな数）');break;
  case'g50_KingFinish':{const frame=s.extSpells?.find(f=>f.inst.uid===t.uid),y=frame?.inst;if(y&&!y.g1743KingOrigins){const parts=(y.under||[]).flatMap(api.layers);delete y.under;for(const z of parts){clear(z,'grave');api.addZone(s,t.p,'grave',z);}}break;}
  case'g50_Guard':ramp(s,t);put(s,task('g34_Target',t.p,t.source,{tap:true,optional:true,title:'Volzeos-Balamord：タップする相手を1体まで選ぶ'}));break;
+ case'g50_PromoGuard2473':put(s,task('g34_Offer',t.p,t.source,{defs:[{op:'Ramp',n:1}],title:'新世界王：山札の上から1枚をマナに置く？'}));break;
  case'g50_Poleco':if(x)move(s,[{player:t.p,uid:x.uid,to:'hand',destroy:false}]);break;
  default:throw Error('未実装の歴代進化効果：'+t.op);
  }return true;}
@@ -175,9 +177,9 @@ export function createCombatChampionRules(api){
  snapshot(s,rows){return rows.flatMap(r=>{const x=s.players[r.player].battle.find(x=>x.uid===r.uid);if(!x||api.ignored(s,x))return[];return[{p:r.player,uid:x.uid,snow:!!card(x).g50Snow,canbero:!!card(x).g50Canbero,ids:api.layers(x).slice(1).map(y=>y.uid)}];});},
  leaving(s,p,x,snapshot,to,destroy){const row=snapshot?.find(r=>r.uid===x.uid&&r.p===p);if(row?.snow&&to==='grave'&&destroy)api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Ramp',p,x.cardId,{n:1})});if(row?.canbero)on(s,p,x,'CanberoUntap',{ids:row.ids});},
  selected(s,p,a,d){const v=a.kind==='extended'?d?.choices?.[a.choice]?.value:null,ids=new Set([...(a.targets||[]).map(x=>x.uid),...(['effect','fight','dragonTap'].includes(a.kind)?[a.target||a.uid]:[]),...(typeof v==='string'?[v]:v?.uid?[v.uid]:[])]);for(const x of s.players[1-p].battle)if(ids.has(x.uid)&&effective(x,s).g50Apollo)on(s,1-p,x,'ApolloMana',{selected:[]});},
- guardStrike(s,p){for(const x of creatures(s,p))if(effective(x,s).g50Volzeos)on(s,p,x,'Guard');},
+ guardStrike(s,p){for(const x of creatures(s,p)){const c=effective(x,s);if(c.g50Volzeos)on(s,p,x,'Guard');if(c.g2473PromoVolzeos)on(s,p,x,'PromoGuard2473');}},
  mainActions(s,p){const out=[],own=s.players[p];if(creatures(s,p).filter(x=>fire(effective(x,s))&&dragon(effective(x,s))).length>=4)for(const x of own.hand)if(card(x).g50Varga&&api.canCast(s,p,card(x),'hand')&&api.canEnter(s,p,card(x),{origin:'hand',execution:true}))out.push({kind:'play',uid:x.uid,cardId:x.cardId,cost:0,alternative:'combatZero',label:card(x).name+'をG・ゼロで召喚'});
-  const seen=new Set();for(const row of kingRows(s,p)){const c=card(row.x);if(!c.g50KingParts||c.g50KingFace.type==='spell'&&row.origin==='mana'||seen.has(c.g50KingFace.name))continue;seen.add(c.g50KingFace.name);
+  const seen=new Set();for(const row of kingRows(s,p,true)){const c=card(row.x);if(!c.g50KingParts||seen.has(c.g50KingFace.name))continue;seen.add(c.g50KingFace.name);
    for(const rows of kingSets(s,p,c)){const king={...c.g50KingFace,id:c.id,summonOrigin:rows.some(r=>r.origin==='hand')?'hand':'mana'};
     if(!api.canCast(s,p,king)||king.type==='creature'&&!api.canEnter(s,p,king,{origin:row.origin,execution:true})||!api.canPay(s,p,king))continue;
     out.push({kind:'play',uid:rows[0].x.uid,cardId:c.id,cost:api.summonCost(s,p,king),alternative:'combatKing',parts:rows.map(r=>({uid:r.x.uid,origin:r.origin})),kingSource:c.id,label:king.name+'をキング・セルから合体して'+(king.type==='spell'?'唱える':'召喚')});
