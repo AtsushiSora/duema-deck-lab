@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11849,
-  "supportedNames": 11355,
-  "pendingNames": 494,
-  "phase": 2409,
-  "added": 4,
+  "supportedNames": 11356,
+  "pendingNames": 493,
+  "phase": 2410,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -135,7 +135,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 240,
+    "クリーチャー": 239,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 38,
     "呪文": 51,
@@ -182,7 +182,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 333,
+    "未対応の能力文": 332,
     "複数面・特殊カードタイプまたは情報不足": 130,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -735407,13 +735407,198 @@
       "next": "500種類追加（10,855→11,355）を完了して通常登録を停止。自動実行はPAUSEDのまま。過去の保留・未完了検証を維持。追加・push・公開・Netlify更新は次の明示指示を待つ。",
       "verifiedCodeCommit": "643a3c54f78d2f139ca67b7a938fa12414b747b1",
       "completionReceipt": "tools/target11355-completion-2409.json"
+    },
+    {
+      "phase": 2410,
+      "checkedAt": "2026-12-02T06:07:25.929Z",
+      "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11355,
+      "currentNames": 11356,
+      "remainingNames": 493,
+      "added": [
+        {
+          "id": "dm26-018",
+          "name": "勇王の化身ダイカイザン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2410,
+        "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
+        "originalDefinitionsUnchanged": 11355,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11356,
+        "uniqueIds": 11356,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11355,
+        "existingImageReferenceRowsUnchanged": 15195,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2410": {
+          "name": "official-2410",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2410.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.487,
+          "log": "tmp/duema-target-10000/official-2410.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2410-all": {
+          "name": "focused-2410-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2410-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.327,
+          "log": "tmp/duema-target-10000/focused-2410-all.log",
+          "passed": 32,
+          "logSha256": "cbb52e0428cf2edb3df9b6b44ba19165cacb038e21075bcf0d7afb0fbd9b1662"
+        },
+        "related-2410": {
+          "name": "related-2410",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|forty|game|match|random|worker|compiler|AI|No.?[0-9]",
+            "tests/standard2062-effects.test.mjs",
+            "tests/standard2191-effects.test.mjs",
+            "tests/standard800-effects.test.mjs",
+            "tests/standard801-effects.test.mjs",
+            "tests/standard562-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.726,
+          "log": "tmp/duema-target-10000/related-2410.log",
+          "passed": 223,
+          "logSha256": "04c673a314b454ec8a7eb7d595c8cb4318d1e7afb78bbd5cb87a97e86c1e52d6"
+        },
+        "check-2410": {
+          "name": "check-2410",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.659,
+          "log": "tmp/duema-target-10000/check-2410.log",
+          "passed": 0,
+          "logSha256": "4c19035cea2a1e30bad13914a289613e83916426613fc63ecd2a782a48e074a4"
+        },
+        "audit-2410": {
+          "name": "audit-2410",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.659,
+          "log": "tmp/duema-target-10000/audit-2410.log",
+          "passed": 0,
+          "logSha256": "bc88423355d0a03c9c61304a3238becbf77fd16d82575482fbcc1b977ef04674"
+        },
+        "invariants-2410": {
+          "name": "invariants-2410",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2410"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.461,
+          "log": "tmp/duema-target-10000/invariants-2410.log",
+          "passed": 0,
+          "logSha256": "2bb36b932bdd3e5099b71c57c5889889c6d9079d0a819d9aa5a3d3b9c530e1ea"
+        }
+      },
+      "totalTestsPassed": 255,
+      "manifest": "tools/support-phase-2410.json",
+      "supported": 11356,
+      "pending": 493,
+      "engineVersion": "0.602.935",
+      "held": [
+        {
+          "id": "dm25-012",
+          "name": "戦神アロロ",
+          "reason": "Original full text/image obtained; literal G-link verification requires unimplemented dm25-020 回神パロロ. Research separately, do not count partial link support."
+        },
+        {
+          "id": "dm33-002",
+          "name": "蒼神龍スペル・サモニオン",
+          "reason": "Full original image/text and QA42904 reviewed. Need full both-player top reveal/type/cost/power comparison including twinpact choices and current entry restrictions; hold before partial implementation."
+        }
+      ],
+      "nextCandidates": [
+        "dm25-012",
+        "dm25-020",
+        "dm33-002"
+      ],
+      "verificationScope": "Original full image, mana1 and exact-name search reviewed. QA35597 literal all-Light/Nature multicolored three cards grants both benefits; selection atomic, optional, distinct untapped cards only; native own-start and end-of-turn delayed untap, source incarnation and end expiration maintained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2410-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2410-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.213,
+          "log": "tmp/duema-target-10000/focused-2410-all-previous-1796191586180159000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2410-all.log",
+          "reason": "Initial focused test attempted an injected task while the own-start phase was still charge. Corrected the fixture to main before toAttack. All32 focused and223 related tests pass; no engine workaround or re-run of long/full suite."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2409,
-    "nextPhase": 2410,
+    "lastVerifiedPhase": 2410,
+    "nextPhase": 2411,
     "workInProgress": null,
-    "nextCandidates": [],
+    "nextCandidates": [
+      "dm25-012",
+      "dm25-020",
+      "dm33-002"
+    ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
       "最強CPUの密な革命チェンジへの対策候補と、軽減役が8枚以上いる相手への登場時除去候補を認識するよう修正。回帰失敗を修正し、個別再検証を集約した102件とcheckが通過。初戦28対戦の比較では総合勝率は変わらず、別条件では勝てる先攻後攻が入れ替わる。元の初戦2敗は残るが、既存の敗北学習で再構築した次の対戦は2条件とも勝利。詳細はtools/ai-revolution-verification.json。9,500種類・ID・保存形式と過去の未検証を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -735501,7 +735686,7 @@
       "通常登録・10分ごとの自動実行はPAUSEDを維持。次の個別追加や公開は新しいユーザー指示に従う。",
       "過去のカード・再録・長時間検証の保留は既存記録を維持し、一括npm testや中断した長時間群を再実行しない。"
     ],
-    "registrationStatus": "manual-add500-complete",
+    "registrationStatus": "manual-grouped-registration-active",
     "verificationMode": "ガイアール・ホールの合計8は実カードで確認済み。今回の5種類は既存の超次元展開でも条件を満たす面を選べる。従来のサイキックの他の展開元については、選択肢の順序と旧対戦の再現を展開元ごとに検証する。破壊されない対象の選択、QA 38717とQA 36348の指定カードは依存カードの対応後に確認する。ツインパクト混成100戦はシード1〜100を分割して検証済み。 QA 38714は実カードで確認済み。QA 40363はアシッド・テクノで確認済み。希望のジョー星を必要とする2件は依存カードへの対応後に確認する。 QA 44192はタンクリオ-L8・パトファール-P4・シェケダン・ドメチアーレで確認済み。QA 44196は偽りの嘘 ネメシスの対応後に実カードで確認する。 快速のハッチャキのシールド・ゴー単独の置換は確認済み。ザハ・エルハの対応後に競合を実カードで確認する。",
     "nextRequestedCards": [],
     "printVerificationPending": [
@@ -736325,13 +736510,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2409,
-      "baseline": "463d30f10adafac9b9e6f3c7e3d88eb8f47a35be",
-      "supportedNames": 11355,
-      "artifact": "tools/target10000-registration-checkpoint-2409.json",
-      "checkedAt": "2026-12-02T05:23:04.269Z",
-      "verifiedCodeCommit": "643a3c54f78d2f139ca67b7a938fa12414b747b1",
-      "completionReceipt": "tools/target11355-completion-2409.json"
+      "phase": 2410,
+      "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
+      "supportedNames": 11356,
+      "artifact": "tools/target10000-registration-checkpoint-2410.json",
+      "checkedAt": "2026-12-02T06:07:25.929Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -739446,28 +739629,31 @@
       "automaticNetlifyUpdates": false
     },
     "activeUserRegistrationGoal": {
-      "status": "complete",
-      "startNames": 10855,
-      "additionalNamesRequested": 500,
-      "target": 11355,
-      "currentNames": 11355,
-      "remaining": 0,
-      "startedAt": "2026-11-30T20:37:47.824Z",
-      "userInstruction": "500種類追加して",
-      "method": "Grouped official research and shared preparation, verified 3–5-type local batches; preserve original IDs, saved formats and historical pending verification.",
+      "status": "active",
+      "startNames": 11355,
+      "initialPendingNames": 494,
+      "additionalNamesRequested": 494,
+      "target": 11849,
+      "currentNames": 11356,
+      "remaining": 493,
+      "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
+      "startedAt": "2026-12-02T06:04:36.497Z",
+      "userInstruction": "目標494種類を追加して",
+      "method": "Grouped official research; complete abilities and focused/regression/check/audit per verified batch. Do not count aliases or partial implementations.",
       "automaticRegistrationPaused": true,
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2409,
-      "lastVerifiedCodeCommit": "643a3c54f78d2f139ca67b7a938fa12414b747b1",
-      "lastVerifiedCommit": "643a3c54f78d2f139ca67b7a938fa12414b747b1",
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2409.json",
-      "nextCandidates": [],
-      "resumeProcedure": "500種類追加（10,855→11,355）を完了して通常登録を停止。自動実行はPAUSEDのまま。過去の保留・未完了検証を維持。追加・push・公開・Netlify更新は次の明示指示を待つ。",
-      "lastVerificationFollowup": "tools/ben-galaxy-shield-verification.json",
-      "completedAt": "2026-12-02T05:24:04.353Z",
-      "completionReceipt": "tools/target11355-completion-2409.json"
+      "lastPhase": 2410,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2410.json",
+      "nextCandidates": [
+        "dm25-012",
+        "dm25-020",
+        "dm33-002"
+      ],
+      "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null
     },
     "resolvedRegistrationValidations": [
       {
@@ -771850,148 +772036,8 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2409,
-      "registeredCardVerificationPending": [
-        {
-          "cards": [
-            "dm27-027",
-            "dm27-009",
-            "dm27-003"
-          ],
-          "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
-          "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
-        },
-        {
-          "cards": [
-            "dmrp04s-050"
-          ],
-          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
-          "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
-        },
-        {
-          "cards": [
-            "dmex18-049",
-            "dmex08-163"
-          ],
-          "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
-          "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
-        },
-        {
-          "cards": [
-            "dm23ex1-049"
-          ],
-          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
-          "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
-        },
-        {
-          "cards": [
-            "dm23ex1-031"
-          ],
-          "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
-          "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
-        },
-        {
-          "cards": [
-            "dm26ex2-053"
-          ],
-          "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
-          "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
-        },
-        {
-          "cards": [
-            "dm26ex2-081"
-          ],
-          "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
-          "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
-        },
-        {
-          "cards": [
-            "dm26ex2-077"
-          ],
-          "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
-          "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
-        },
-        {
-          "phase": 2278,
-          "id": "dm29-s03",
-          "name": "邪眼皇アレクサンドルIII世",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
-          "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
-          "tests": "tests/standard2278-effects.test.mjs"
-        },
-        {
-          "id": "dmbd14-007",
-          "name": "最終龍覇 グレンモルト",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/40231/",
-          "reason": "Literal evolved Code1500/AdamuStar remains unregistered, normal Code1500 is a different card and cannot substitute."
-        },
-        {
-          "id": "dmbd14-007",
-          "name": "最終龍覇 グレンモルト",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/46513/",
-          "reason": "Literal EyeEmperor/originalMolto exact-name end trigger combination not yet replayed; do not mark original ruling passed."
-        },
-        {
-          "id": "dmbd14-007",
-          "name": "最終龍覇 グレンモルト",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/44359/",
-          "reason": "Literal AcashickZet unregistered; own-source automatic equipment restrictions verified but no fabricated Zet substitution."
-        },
-        {
-          "id": "dmr15-004",
-          "name": "二刀龍覇 グレンモルト 「王」",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/40232/",
-          "reason": "Exact evolved Code1500/AdamuStar remains unregistered (normal Code1500 different). Equipment and all full printed abilities tested; exact named-card prohibition reference not falsely counted."
-        },
-        {
-          "id": "dm24ex2-008",
-          "name": "夢双龍覇 モルトDREAM",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/47468/",
-          "reason": "Exact RushGigaheart/GaiaOuburn/MoltWORLD combined evolution remains unregistered. Complete printed DREAM mechanics verified; do not fabricate combined release or count this exact reference as reproduced."
-        },
-        {
-          "id": "dm24ex2-008",
-          "name": "夢双龍覇 モルトDREAM",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/47469/",
-          "reason": "Exact RushGigaheart/GaiaOuburn/MoltWORLD combined evolution remains unregistered. Complete printed DREAM mechanics verified; do not fabricate combined release or count this exact reference as reproduced."
-        },
-        {
-          "id": "dm26ex4-023",
-          "name": "大偽我罪 ド・ラグオンザーク",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
-          "reason": "Exact RisingNEX/Endless links remain unregistered as already recorded for other registered reference cards; no claim of exact named combined evolution. Aura is not an evolution base; full printed Giga/Sin4/power/attack-end behavior separately verified."
-        },
-        {
-          "id": "dmx22b-061",
-          "name": "邪帝斧 ボアロアックス（再録）",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-061",
-          "reason": "Official middle-face image is a sideways creature image, not BoaroPagos; full printed text verified; alias art registration held, original and other prints verified."
-        },
-        {
-          "id": "dm23rp4x-SP3",
-          "name": "最終龍覇 ボロフ（再録）",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-SP3",
-          "reason": "Official image is only a tiny frame-corner placeholder; all text verified and existing canonical Borof unchanged; this printing image registration held."
-        },
-        {
-          "id": "dmx18-001",
-          "name": "爆熱剣 バトライ刃",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
-          "reason": "All three native printed stages and one physical UID fully tested. Literal RisingNEX minimum2 physical-card evolution fixture not yet supported; preserve exact named cross-card verification pending, do not treat three printed panels as three cards."
-        },
-        {
-          "id": "dm24rp3-002",
-          "name": "爆藍月 スケルハンター",
-          "ruling": "https://dm.takaratomy.co.jp/rule/qa/47904/",
-          "reason": "Full printed entry/attack/untap abilities tested. Native self-only attack prohibition ignore versus external restriction inspected; literal KoalaRainbowMedal under-card fixture requires unregistered dm25rp4-026, retained for later reproduction instead of claiming it passed."
-        },
-        {
-          "id": "dm25ex3-rp3009",
-          "name": "凶怖覇王 ブラックXENARCH（再録）",
-          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp3009",
-          "reason": "Official image is only 650x16 fragment; full original image and text verified. Reprint image/alias registration held until official full image is available."
-        }
-      ],
+      "phase": 2410,
+      "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -772521,7 +772567,34 @@
         }
       }
     ],
-    "registrationStopped": true
+    "registrationStopped": false,
+    "goal11849": {
+      "status": "active",
+      "startNames": 11355,
+      "initialPendingNames": 494,
+      "additionalNamesRequested": 494,
+      "target": 11849,
+      "currentNames": 11356,
+      "remaining": 493,
+      "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
+      "startedAt": "2026-12-02T06:04:36.497Z",
+      "userInstruction": "目標494種類を追加して",
+      "method": "Grouped official research; complete abilities and focused/regression/check/audit per verified batch. Do not count aliases or partial implementations.",
+      "automaticRegistrationPaused": true,
+      "push": false,
+      "pages": false,
+      "netlify": false,
+      "lastPhase": 2410,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2410.json",
+      "nextCandidates": [
+        "dm25-012",
+        "dm25-020",
+        "dm33-002"
+      ],
+      "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null
+    }
   },
   "registeredCardVerification": {
     "checkedAt": "2026-11-20",
@@ -824394,20 +824467,20 @@
     }
   },
   "registrationStop": {
-    "phase": 2409,
-    "threshold": 11355,
-    "supportedNames": 11355,
-    "pendingNames": 494,
+    "phase": 2410,
+    "threshold": 11849,
+    "supportedNames": 11356,
+    "pendingNames": 493,
     "checkedAt": "2026-11-28T07:41:21.150Z",
-    "registrationStopped": true,
-    "status": "target-reached",
+    "registrationStopped": false,
+    "status": "manual-current-session",
     "automationId": "duema-deck-lab",
     "automationStatus": "PAUSED",
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2409.json",
-    "resume": "500種類追加（10,855→11,355）を完了して通常登録を停止。自動実行はPAUSEDのまま。過去の保留・未完了検証を維持。追加・push・公開・Netlify更新は次の明示指示を待つ。",
+    "checkpoint": "tools/target10000-registration-checkpoint-2410.json",
+    "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
       "threshold": 10000,

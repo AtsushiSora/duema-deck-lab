@@ -12190,7 +12190,15 @@ export function createSixPhotoRules(api){
   const paid=selected.map(uid=>own.mana.find(x=>x.uid===uid&&!x.tapped));
   if(paid.every(Boolean)){
    for(const x of paid)x.tapped=true;
-   start(s,t,t.defs??[{op:'OwnShieldGraves697',to:'mana'}]);
+   if(t.g2410Daikaizan){
+    // Check every printed civilization after all three distinct mana cards were tapped (QA35597).
+    const all=color=>paid.every(y=>api.manaColors(api.zoneCard(s,t.p,y,'mana'),s,t.p).includes(color));
+    const defs=[];
+    if(all('光'))defs.push({op:'EndUntap562',ownEnd:true,creatureSource:true,defs:[{op:'Untap',g191First:true}]});
+    if(all('火'))defs.push({op:'SelfGrant754',grant:{attackUntapped:true}});
+    if(all('自然'))defs.push({op:'SelfBoost313',power:4000,g536Source:true});
+    start(s,t,defs);
+   }else start(s,t,t.defs??[{op:'OwnShieldGraves697',to:'mana'}]);
   }else if(t.elseDefs)start(s,t,t.elseDefs);
  }else if(t.elseDefs)start(s,t,t.elseDefs);
  break;
