@@ -5477,6 +5477,14 @@ export function createSixPhotoRules(api){
   });
   break;
  case'g34_ZeroResume1686':api.resumeZero1686(s,t.defender,t.uids,t.context);break;
+ case'g34_BlackExplode2415':{
+  const once='black2415:'+t.castleUid+'@'+t.castleSerial;
+  if(s.once?.[once]===s.turn||!own.shields.some(x=>api.shieldGroup(x)!==t.excludeGroup))break;
+  start(s,{...t,uid:t.entrant.uid,incarnation:t.entrant.incarnation,source:t.entrant.cardId},[{op:'Break497',n:1,owner:'self',optional:true,g747CreatureBreak:true,g913DepartedBreaker:true,g2415Once:once,g2415ExcludeGroup:t.excludeGroup,g2415LastKnown:t.lastKnown,g909AfterBreak:[{op:'BlackExplodeSpeed2415',castleUid:t.castleUid,castleSource:t.castleSource}]}]);
+  break;
+ }
+ case'g34_BlackExplodeSpeed2415':
+  start(s,{...t,uid:t.castleUid,source:t.castleSource},[{op:'Target',owner:'self',filter:{creature:true},grant:{speedAttacker:true}}]);break;
  case'g34_SilverGrave2414':{
   const root=api.findShield(own,t.group),cards=(t.refs||[]).flatMap(r=>own.grave.filter(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial));
   if(root&&(root.uid!==t.rootUid||(root.zoneSerial||0)===t.rootSerial)&&cards.length&&api.canMoveZone(s,t.p,'grave')&&api.canAddShield(s,t.p))start(s,t,[{op:'Offer',title:'破壊されたクリーチャーをこのシールドの下に置く？',defs:[{...t,op:'SilverGraveMove2414'}]}]);
@@ -7259,13 +7267,13 @@ export function createSixPhotoRules(api){
  }
  case'g34_Break497':{
   if(t.g1869OwnShieldKeep)t={...t,...(own.shields.length?{keep:own.shields.length}:{}),g1869OwnShieldKeep:false};
-  const self=t.owner==='self',owner=self?t.p:1-t.p,shields=s.players[owner].shields;
+  const self=t.owner==='self',owner=self?t.p:1-t.p,shields=s.players[owner].shields.filter(x=>!t.g2415ExcludeGroup||api.shieldGroup(x)!==t.g2415ExcludeGroup);
   let chooser=t.ownerChooses?owner:t.p;
   const candidate=t.g747CreatureBreak?sourceHost474(s,t)?.x:null;
   const host=candidate&&!candidate.sealed&&api.isCreature(s,candidate)?candidate:null;
   const triggeredBreaker=t.g830BlockBreaker??t.g828BattleBreaker??(t.g913DepartedBreaker?t.source:undefined);
   if(t.g747CreatureBreak&&!host&&!triggeredBreaker)break;
-  const c=host&&effective(host,s);
+  const c=host?effective(host,s):t.g2415LastKnown;
   if(c?.g977CannotBreak)break;
   const keeping=t.keep!==undefined;
   if(!keeping&&(host||triggeredBreaker)&&hooks.defenderShieldChoice1659(s,owner,{player:t.p,burn:c?.shieldBurn,reverse:c?.reverseBurn,qqBreak:c?.qqLock,g1577BottomBurn:c?.g1577BottomBurn}))chooser=owner;
@@ -7287,7 +7295,7 @@ export function createSixPhotoRules(api){
     ...(triggeredBreaker||t.g909AfterBreak?{incarnation:host?.incarnation??t.incarnation??0}:{}),
     ...(triggeredBreaker&&!host?{g913DepartedBreaker:true}:{}),
     ...(t.g909AfterBreak?{g909RequireBreak:true}:{}),
-    ...(host?{incarnation:host.incarnation||0,...(c.g122NoST?{noST:true}:{}),reverse:!!c.reverseBurn,burn:!!c.shieldBurn,...(c.g1577BottomBurn?{g1577BottomBurn:true}:{}),...(c.qqLock?{qqBreak:true}:{})}:{}),...(t.g2282Replacement?{replacementBreak:true,g2282JogiReplacement:true}:{})});
+    ...(host||t.g2415LastKnown?{incarnation:host?.incarnation??t.incarnation??0,...(c.g122NoST?{noST:true}:{}),reverse:!!c.reverseBurn,burn:!!c.shieldBurn,...(c.g1577BottomBurn?{g1577BottomBurn:true}:{}),...(c.qqLock?{qqBreak:true}:{})}:{}),...(t.g2282Replacement?{replacementBreak:true,g2282JogiReplacement:true}:{})});
   break;
  }
  case'g34_ShieldCardManaDeploy1317':{
@@ -12746,7 +12754,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_GigaMove1691':start(s,t,[{op:'Select',origin:'deck',...(v?{deploy:true}:{to:'hand'}),n:1,optional:false,g530Ids:[t.target]}]);break;
  case'g34_FinaleBreak1690':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});else if(t.selected?.length)start(s,t,[{op:'Break497',owner:'self',n:t.selected.length,selected:t.selected,g747CreatureBreak:true,g913DepartedBreaker:true}]);break;
- case'g34_Break497':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});else if(t.g1781UpTo)put(s,{...t,n:(t.selected||[]).length,optional:false,g1342AlreadyCounted:true});break;
+ case'g34_Break497':if(v){if(t.g2415Once)(s.once??={})[t.g2415Once]=s.turn;put(s,{...t,selected:[...(t.selected||[]),v]});}else if(t.g1781UpTo)put(s,{...t,n:(t.selected||[]).length,optional:false,g1342AlreadyCounted:true});break;
  case'g34_ShieldCardManaDeploy1317':
   // An attempted move still satisfies the continuation under a replacement (QA 42955).
   if(api.moveShield(s,t.p,v,'mana',{cardOnly:true}).length)
