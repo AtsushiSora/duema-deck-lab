@@ -1172,6 +1172,7 @@ export function createSixPhotoRules(api){
    for(const watch of watches){
     if(watch.g814CreatureTarget&&!s.players[owner].battle.some(y=>y.uid===s.attack?.target&&api.isCreature(s,y)))continue;
     if(watch.g814ShieldBroken&&!s.players[owner].brokenThisTurn)continue;
+    if(watch.g2384NotFirst&&first)continue;
     if(watch.g2380SecondFire&&(!colors(effective(attacker,s,true)).includes('火')||(s.g481Attackers?.turn===s.turn?s.g481Attackers.events.filter(e=>e.p===p&&e.g1699Colors?.includes('火')).length:0)!==1))continue;
     if((watch.who==='both'||(watch.who==='self'?owner===p:owner!==p))&&!(x.uid===attacker.uid&&(watch.other||api.selfStopped(s,p)))&&(!watch.first||first||number===2&&String(card(x).text||'').includes('アバレチェーン')&&creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2196AbareTwo))&&(!watch.g2109FirstOverall||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.length)&&(!watch.g768AttackNumber||watch.g768AttackNumber===number)&&(!watch.g764FirstCostSix||firstCostSix)&&(!watch.g1222FirstDragon||firstDragon)&&(!watch.g1236FirstAbyss||firstAbyss)&&(!watch.entryTurn||attacker.entered===s.turn)&&(!watch.playerAttack||s.attack?.target==='player')&&(!watch.g799FirstPlayer||firstPlayer)&&(!watch.defs.some(d=>d.g747Once)||!parottaUsed747(s,x))&&!used792(s,x,watch.defs[0])&&matches(s,p,attacker,watch.filter)){
      if(watch.defs.some(d=>d.g1197Attacker)&&s.attack)s.attack.g1197Watched=true;
@@ -1278,7 +1279,7 @@ export function createSixPhotoRules(api){
   if(moved.length)api.log(s,t.p,to==='mana'?'shieldMana':'shieldGrave',card(t.source).name+'：'+(owner===t.p?'自分':'相手')+'のシールドからカード'+moved.length+'枚を'+zone+'に置いた',{cardId:t.source});
   if(t.afterAttempt)start(s,t,t.afterAttempt);
  }
- function winWatches252(s,p,w){const winner=s.players[p].battle.find(x=>x.uid===w?.uid);if(!winner)return[];return watchSources252(s,p).flatMap(x=>{const watch=effective(x,s).g252WinWatch;return watch&&(!watch.g1993SelfOnly||x.uid===winner.uid)&&(!watch.ownTurn||s.active===p)&&(!watch.attacking||w.g1642AttackBattleWin)&&(!watch.first||w.g587First)&&(!watch.g1946FirstAttack||s.g23Attacks?.[p]?.turn===s.turn&&s.g23Attacks[p].count===1)&&(!watch.other||x.uid!==winner.uid)&&matches(s,p,winner,watch.filter)?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:watch.defs,...(watch.winner?{g399Attacker:{uid:winner.uid,incarnation:winner.incarnation||0,...(watch.g1669WinnerBreak?{source:winner.cardId}:{})}}:{})})}]:[];});}
+ function winWatches252(s,p,w){const winner=s.players[p].battle.find(x=>x.uid===w?.uid);if(!winner)return[];return watchSources252(s,p).flatMap(x=>{const watch=effective(x,s).g252WinWatch;return watch&&(!watch.g1993SelfOnly||x.uid===winner.uid)&&(!watch.ownTurn||s.active===p)&&(!watch.attacking||w.g1642AttackBattleWin)&&(!watch.first||w.g587First)&&(!watch.g2384WinNumber||w.g2384WinNumber===watch.g2384WinNumber)&&(!watch.g1946FirstAttack||s.g23Attacks?.[p]?.turn===s.turn&&s.g23Attacks[p].count===1)&&(!watch.other||x.uid!==winner.uid)&&matches(s,p,winner,watch.filter)?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:watch.defs,...(watch.winner?{g399Attacker:{uid:winner.uid,incarnation:winner.incarnation||0,...(watch.g1669WinnerBreak?{source:winner.cardId}:{})}}:{})})}]:[];});}
  // Use events come from actual summons and spell casts, not arbitrary battlefield entries.
  function useBlockers524(s,caster){for(const x of creatures(s,1-caster))if(!x.sealed&&effective(x,s).g524OpponentUseBlocker)queue(s,1-caster,x,[{op:'UseBlocker524'}]);}
  const useColorsMatch=(watch,c)=>(watch.g1891MinCost===undefined||cost(c)>=watch.g1891MinCost)&&(!watch.color||colors(c).includes(watch.color))&&
@@ -6358,7 +6359,7 @@ export function createSixPhotoRules(api){
   const host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
   const groups=psychicLinkChoices1358(s,t.p,host,t);
   if(t.g2381World&&!groups.length&&host)delete host.g2381QueuedInc;
-  if(groups.length===1)api.linkPsychic1355(s,t.p,host,...groups[0]);
+  if(groups.length===1){api.linkPsychic1355(s,t.p,host,...groups[0]);if(t.g2381World)delete host.g2381QueuedInc;}
   else if(groups.length>1)choice(s,t,'覚醒リンクするサイキック・クリーチャーを選ぶ',
    groups.map(group=>opt(group.map(x=>card(x).name).join('と'),
     t.partners?group.map(x=>x.uid):group[0].uid,group.reduce((n,x)=>n+(x.tapped?-5:5),0),group[0].cardId)));
@@ -6790,6 +6791,11 @@ export function createSixPhotoRules(api){
   });
   if(allies.length)choice(s,t,t.g1233ReleaseHyper?'自分のクリーチャーを1体選ぶ':'バトルする自分のクリーチャーを1体選ぶ',
    [...allies,...(t.optional?[skip()]:[])]);
+  break;
+ }
+ case'g34_FightWatched2384':{
+  const ref=t.g399Attacker,enemy=ref&&opp.battle.find(y=>key(y)===key(ref));
+  if(x&&api.isCreature(s,x)&&enemy)put(s,{...t,op:'g34_FightEnemy240',fighter:{uid:x.uid,incarnation:x.incarnation||0},enemyFilter:{creature:true,exactUid:enemy.uid},optional:true});
   break;
  }
  case'g34_WeaponHostFight2380':{
@@ -13062,7 +13068,7 @@ export function createSixPhotoRules(api){
   const uids=t.partners?v:[v];
   const group=psychicLinkChoices1358(s,t.p,host,t).find(xs=>xs.every((x,i)=>x.uid===uids[i]));
   if(group)api.linkPsychic1355(s,t.p,host,...group);
-  else if(t.g2381World&&host)delete host.g2381QueuedInc;
+  if(t.g2381World&&host)delete host.g2381QueuedInc;
   break;
  }
  case'g34_MysteryCastle1978':if(v){
@@ -14540,7 +14546,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(s.winner!==null||s.lossEvent)return;
   for(const p of[s.active,1-s.active])for(const x of s.players[p].battle){
    const partners=effective(x,s).g2381WorldPartners;
-   if(!partners||x.sealed||x.faceDown||x.psychicLinks?.length||x.g2381QueuedInc===(x.incarnation||0))continue;
+   if(!partners||api.dragonReleaseBlocked2384(s,p)||x.sealed||x.faceDown||x.psychicLinks?.length||x.g2381QueuedInc===(x.incarnation||0))continue;
    const defs={op:'PsychicLink1355',partners,g2381World:true};
    if(psychicLinkChoices1358(s,p,x,defs).length){x.g2381QueuedInc=x.incarnation||0;queue(s,p,x,[defs]);}
   }

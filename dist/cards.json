@@ -377279,19 +377279,215 @@
       },
       "supportBatch": "phase-2383",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd20-006",
+      "name": "覇闘将龍剣 ガイオウバーン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "このドラグハートをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを１体選んでもよい。そのクリーチャーとこれを装備したクリーチャーをバトルさせる。\nバトル中、これを装備したクリーチャーのパワーは+3000される。\n龍解：自分のクリーチャーがバトルに勝った時、それがそのターン中、自分のクリーチャーがバトルに勝った２度目であれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n【龍解面】\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\n各ターン、はじめて自分が攻撃された時、このクリーチャーとその攻撃クリーチャーをバトルさせてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd20-006",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "WeaponHostFight2380"
+        }
+      ],
+      "g1475WeaponGrants": {
+        "g38BattleBonus": 3000
+      },
+      "g252WinWatch": {
+        "g2384WinNumber": 2,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "FortressRelease1480"
+          }
+        ]
+      },
+      "dragheartBack": {
+        "name": "勝利の覇闘 ガイラオウ",
+        "type": "creature",
+        "cost": 9,
+        "power": 11000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g1475WeaponGrants": null,
+        "g34Tasks": [],
+        "g252WinWatch": null,
+        "g252AttackWatch": {
+          "who": "opponent",
+          "playerAttack": true,
+          "g799FirstPlayer": true,
+          "g399Attacker": true,
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "FightWatched2384"
+            }
+          ]
+        },
+        "g2384LegendHorn": false,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmd20-006b.jpg",
+        "speedAttacker": true,
+        "breaker": 2
+      },
+      "supportBatch": "phase-2384",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25bd3-008",
+      "name": "熱血剣 レジェンドホーン",
+      "civ": "水/火/自然",
+      "civilizations": [
+        "水",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーが水なら「ブロッカー」を、火なら「スピードアタッカー」を、自然なら「マッハファイター」を与える。\nこのドラグハートが出た時、自分の山札の上から１枚を見る。そのカードを手札に加えるか、タップしてマナゾーンに置く。\n龍解：自分のクリーチャーが攻撃する時、それがそのターン最初のクリーチャーによる攻撃でなければ、その攻撃の後、このドラグハートをクリーチャー側に裏返す。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーが離れたら、そこに戻す）\n【龍解面】\nブロッカー ブロッカー\nスピードアタッカー\nW・ブレイカー\nバトル中、このクリーチャーのパワーを+3000する。\nこのクリーチャーが攻撃する時、自分の山札の上から１枚をマナゾーンに置いてもよい。その後、カードを１枚、自分のマナゾーンから手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25bd3-008",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g2384LegendHorn": true,
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 1,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true
+            }
+          ],
+          "rest": "mana",
+          "restTapped": true
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "g2384NotFirst": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "AfterAttack542",
+            "defs": [
+              {
+                "op": "FortressRelease1480"
+              }
+            ]
+          }
+        ]
+      },
+      "dragheartBack": {
+        "name": "熱血龍 トリプルレジェンド",
+        "type": "creature",
+        "cost": 7,
+        "power": 9000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "水/火/自然",
+        "civilizations": [
+          "水",
+          "火",
+          "自然"
+        ],
+        "g1475WeaponGrants": null,
+        "g34Tasks": [],
+        "g252WinWatch": null,
+        "g252AttackWatch": null,
+        "g2384LegendHorn": false,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25bd3-008b.jpg",
+        "blocker": true,
+        "speedAttacker": true,
+        "breaker": 2,
+        "g38BattleBonus": 3000,
+        "g34Attack": [
+          {
+            "op": "Ramp",
+            "n": 1,
+            "optional": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "to": "hand",
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2384",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr16g-s02",
+      "name": "界王類邪龍目 ザ＝デッドブラッキオ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "ジュラシック・コマンド・ドラゴン",
+      "text": "多色マナ武装 ５：このカードが自分の手札にあり、自分のマナゾーンにカードが５枚以上あって５文明がそろっていれば、このクリーチャーは「スーパーS・バック」を得る。（カードを自分のシールドゾーンから手札に加える時、そのカードを捨ててもよい。そうした場合、このクリーチャーをコストを支払わずに召喚する）\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。\n相手のドラグハートは龍解できない。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr16g-s02",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g2384SuperSB": true,
+      "g2384ReleaseLock": true,
+      "supportBatch": "phase-2384",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2383,
-    "checkedAt": "2026-12-02T01:05:01.945Z",
-    "baseCount": 11275,
+    "phase": 2384,
+    "checkedAt": "2026-12-02T01:13:06.362Z",
+    "baseCount": 11278,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11278,
+    "totalCount": 11281,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42401/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37229/"
+      "https://dm.takaratomy.co.jp/rule/qa/46809/",
+      "https://dm.takaratomy.co.jp/rule/qa/47680/",
+      "https://dm.takaratomy.co.jp/rule/qa/46809/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -415905,6 +416101,22 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2383,
+        "checkedAt": "2026-12-02T01:05:01.945Z",
+        "baseCount": 11275,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11278,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42401/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37229/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
