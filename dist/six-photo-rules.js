@@ -7156,6 +7156,15 @@ export function createSixPhotoRules(api){
   else put(s,{...t,plans:[...plans,{uid,to:t.to}]});
   break;
  }
+ case'g34_UnderSweep2470':{
+  const rows=t.rows??s.players.flatMap((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&api.isEvolution(x)).flatMap(x=>[x,...(x.godLinks||[])].flatMap(part=>(part.under||[]).flatMap(api.allLayers)).map(y=>({player:p,host:x.uid,incarnation:x.incarnation||0,uid:y.uid,destinationOwner:y.cardOwner??p,to:'grave'}))));
+  const plans=t.plans||[],row=rows[plans.length];
+  if(!row){if(plans.length)move(s,[],{kind:'physicalCardSweep',buried:plans,g1805NotDestroyed:true,controller:t.p});break;}
+  const host=s.players[row.player].battle.find(x=>x.uid===row.host&&(x.incarnation||0)===row.incarnation),cardUnder=host&&(host.under||[]).flatMap(api.allLayers).find(x=>x.uid===row.uid);
+  if(cardUnder&&api.stratoReplacements(s,row.player).length)choice(s,{...t,rows,plans},'進化元を墓地に置くかわりにマナへ置く？',[opt('マナへ置く',true,10,cardUnder.faceDown?undefined:cardUnder.cardId),skip()],1-row.player);
+  else put(s,{...t,rows,plans:[...plans,row]});
+  break;
+ }
  case'g34_MeteorPaid2469':{
   // A replacement to mana is not a creature placed in a graveyard. Keep exact
   // physical visits, including owner changes, when examining the paid cards.
@@ -12255,6 +12264,7 @@ export function createSixPhotoRules(api){
   }
  }break;
  case'g34_MeteorSources1796':if(v)put(s,{...t,picked:[...(t.picked||[]),v]});else if(t.g2326Variable&&t.picked?.length)put(s,{...t,g2326Confirmed:true});else if(t.g2224Death&&t.picked?.length){const host=sourceHost474(s,t);if(host)put(s,{...t,op:'g34_MeteorReplace1796',host:{uid:host.x.uid,incarnation:host.x.incarnation||0},plans:[]});}break;
+ case'g34_UnderSweep2470':{const rows=t.rows;put(s,{...t,plans:[...t.plans,{...rows[t.plans.length],to:v?'mana':'grave'}]});break;}
  case'g34_MeteorReplace1796':put(s,{...t,plans:[...t.plans,{uid:t.picked[t.plans.length],to:v?'mana':t.to}]});break;
  case'g34_MeteorReload871':{
   release(s,t.p,t.target);
@@ -16579,7 +16589,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return related.filter(y=>!y.sealed&&card(y).g838AnyGrave&&!api.ignored(s,y)).map(key);
  }),g1672CreatureRefs:s.players.flatMap((own,p)=>own.battle
   .filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x))
-  .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,...(c.g303DeathWatch?.defs.some(d=>d.g1064Tapped)?{g1064LastTapped:!!x.tapped}:{}),creature:api.isCreature(s,x),race:c.race,name:c.name,colors:colors(c),...(!x.sealed&&!x.faceDown&&c.g2454DestroyedBy?{g2454DestroyedBy:c.g2454DestroyedBy}:{}),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
+  .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,...(c.g303DeathWatch?.defs.some(d=>d.g1064Tapped)?{g1064LastTapped:!!x.tapped}:{}),creature:api.isCreature(s,x),g2470Evolution:api.isEvolution(x),race:c.race,name:c.name,colors:colors(c),...(!x.sealed&&!x.faceDown&&c.g2454DestroyedBy?{g2454DestroyedBy:c.g2454DestroyedBy}:{}),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
    ...(race(c,'ドリームメイト')||s.players.some(own=>own.battle.some(y=>card(y).g1880DeathNames&&!y.sealed&&!api.ignored(s,y)))?{deathNames960:battleNames676(s,x)}:{}),...(hasSoul(card(x),'E')?{g860EvilSoul:true}:{}),...(c.g303DeathWatch?.g862OtherSoul&&leaving.some(row=>row.player===p&&row.uid===x.uid)?{g862OnlySelf:true}:{}),...(c.g891OwnCreatureLeaves&&!x.sealed&&!api.ignored(s,x)?{leaveDraw891:c.g891OwnCreatureLeaves,...(c.g1676BounceLeaves?{g1676BounceLeaves:true,...(c.g2303Purple?{g2303OwnHandBounce:true}:{})}:{})}:{}),
    ...(c.g965OtherOwnLeave?{g965OtherOwnLeave:true}:{}),...(c.g2412LeaveRace?{g2412LeaveRace:c.g2412LeaveRace}:{}),...(c.g2183LeaveColors?{g2183LeaveColors:c.g2183LeaveColors}:{}),
    ...(g1256HandEvolutionWatch[p].length&&api.isEvolution(x)?{g1256Evolution:true}:{}),
@@ -16714,6 +16724,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    // Rule 603.5d: a source that leaves in this batch can see only itself.
    if(watcher.g891OnlySelf&&!self&&!watcher.watch.g2183AllSimultaneous)continue;
    if(watcher.watch.defs.some(d=>d.g1192VictimPower)&&(victim.g1192Power===undefined||victim.g1192Power==='-∞'))continue;
+   if(watcher.watch.g2470Evolution&&!victim.g2470Evolution)continue;
    const otherSoul=watcher.watch.g862OtherSoul;
    if(otherSoul&&!self&&(watcher.g862OnlySelf||!hasSoul(card(victim.cardId),otherSoul)))continue;
    const {race:requiredRace,raceAny}=watcher.watch;
