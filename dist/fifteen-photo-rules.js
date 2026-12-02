@@ -237,6 +237,7 @@ export function createFifteenPhotoRules(api){
  case'untapMana':{const selected=t.selected||[],ys=own.mana.filter(y=>!selected.includes(y.uid)&&api.canUntapMana(s,y));if(selected.length>=t.n||!ys.length)break;choice(s,{...t,selected},'アンタップするマナを選ぶ（'+selected.length+'/'+t.n+'）',ys.map(y=>opt(card(y).name,y.uid,y.tapped?10:0,y.cardId)));break;}
  case'scorpionAttack':give(s,t,[E('Ramp',{n:1}),S('mana',null,1,{max:own.mana.length+1,creatureOrSeed:true},{deploy:true,optional:true})]);break;
  case'stackEach1805':stackEach1805(s,t);break;
+ case'fumi2389':{const owner=1-t.p,rows=creatures(s,owner).filter(y=>!y.sealed&&!y.faceDown);if(rows.length<2)break;const options=targetOptions(s,t.p,rows.filter(y=>y.uid!==t.host));if(options.length)choice(s,{...t,owner},t.host?'下に置く相手のクリーチャーを選ぶ':'重ねる先の相手のクリーチャーを選ぶ',options);break;}
  case'sixfall':{const rows=creatures(s,t.owner);if(rows.length<2)break;target(s,{...t,p:t.owner,controller:t.p,stage:t.stage||0},t.stage?'その下に置くクリーチャーを選ぶ':'下にカードを重ねるクリーチャーを選ぶ',rows.filter(y=>y.uid!==t.host),true);break;}
  case'alternative':alternative(s,t);break;
  case'fujiEnd':alternative(s,{...t,role:'fuji',selected:[]});break;
@@ -349,6 +350,7 @@ export function createFifteenPhotoRules(api){
   }
   break;
  }
+ case'fumi2389':if(v){if(!t.host)pending(s,t,'fumi2389',{host:v,stage:1});else{const board=s.players[t.owner].battle;stackSixfall1352(s,t,board.find(y=>y.uid===t.host),board.find(y=>y.uid===v));}}break;
  case'sixfall':if(v){if(!t.host)pending(s,t,'sixfall',{host:v,stage:1});else{const board=s.players[t.owner].battle;stackSixfall1352(s,t,board.find(y=>y.uid===t.host),board.find(y=>y.uid===v));}}break;
  case'sixfallOrder1352':{
   const board=s.players[t.owner].battle;

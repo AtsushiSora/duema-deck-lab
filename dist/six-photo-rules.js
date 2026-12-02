@@ -1048,6 +1048,7 @@ export function createSixPhotoRules(api){
   if(f.g2200AttacksPlayer)return s.attack?.target==='player';
   if(f.g2313TwoAttacks)return s.g481Attackers?.turn===s.turn&&s.g481Attackers.events.length>=2;
   if(f.g2312PsychicOrMate)return creatures(s,p).some(x=>{const c=effective(x,s);return !x.sealed&&!x.faceDown&&(c.psychic||c.g1367Duelmate||c.g1367Super);});
+  if(f.g2389CreatureCost!==undefined)return creatures(s,p).filter(y=>!y.sealed&&!y.faceDown).reduce((n,y)=>n+cost(effective(y,s)),0)>=f.g2389CreatureCost;
   if(f.g2388EnemyDestroyed)return s.g1225Destroyed?.turn===s.turn&&!!s.g1225Destroyed.cards[1-p].length;
   if(f.g2388EnemyGrave!==undefined)return s.players[1-p].grave.length>=f.g2388EnemyGrave;
   if(f.g2388DragheartCost!==undefined)return s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&card(y).dragheart).reduce((n,y)=>n+cost(effective(y,s)),0)>=f.g2388DragheartCost;
@@ -3584,12 +3585,22 @@ export function createSixPhotoRules(api){
  case'g34_ProtoRelease2300':{const host=x?.weaponTo&&own.battle.find(y=>y.uid===x.weaponTo.uid&&(y.incarnation||0)===x.weaponTo.incarnation);if(host&&host.g9AttackTurn===s.turn&&host.g9AttackCount>=2)api.dragonRelease1361(s,t.p,x,{fortress:true});break;}
  case'g34_HellRelease2383':{if(x&&card(x).type==='weapon'){api.dragonRelease1361(s,t.p,x,{fortress:true});if(x.dragheartFlipped)start(s,t,[{op:'Select',origin:'battle',owner:'self',to:'grave',n:4,filter:{creature:true}}]);}break;}
  case'g34_BattleWin2388':api.resolveBattleWin2388(s,t.entry);break;
+ case'g34_FumiHand2389':{
+  const owner=1-t.p,refs=api.shuffled(s.players[owner].hand.map(y=>({uid:y.uid,serial:y.zoneSerial||0})),Math.floor(api.random(s)*4294967296)).slice(0,2),rows=creatures(s,owner).filter(y=>!y.sealed&&!y.faceDown);
+  if(rows.length)choice(s,{...t,refs},'選んだ手札を下に置く相手のクリーチャーを選ぶ',targetOptions(s,t.p,rows));break;
+ }
+ case'g34_FumiHandOrder2389':{
+  const owner=1-t.p,h=s.players[owner].battle.find(y=>key(y)===key(t.host)&&!y.sealed&&api.isCreature(s,y)),rows=(t.refs||[]).map(r=>s.players[owner].hand.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial)).filter(Boolean);
+  if(!h||!api.canMoveZone(s,owner,'hand'))break;
+  if(rows.length>1)choice(s,t,'選ばれた手札を下に置く順番を選ぶ（上から）',rows.map(y=>opt(card(y).name,y.uid,0,y.cardId)),owner);
+  else if(rows.length){const y=remove(s.players[owner].hand,rows[0].uid);clear(y,'under');y.faceUp=true;(h.under??=[]).push(y);}break;
+ }
  case'g34_FanPaiMill2388':{const owner=1-t.p,y=(api.mill(s,owner,1,{together:true})||[])[0];if(y&&s.winner===null&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:card(t.source).name}]);break;}
  case'g34_Helsekai2388':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown).length,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true}]);break;
  case'g34_HelsekaiAfter2388':{const deaths=s.g1225Destroyed?.turn===s.turn?s.g1225Destroyed.cards[t.p]:[],n=t.refs.filter(r=>deaths.some(d=>d.uid===r.uid&&d.serial===r.serial)).length;if(n)start(s,t,[{op:'Select',origin:'battle',owner:'opponent',n,to:'grave',filter:{creature:true}}]);break;}
  case'g34_AllDragheartCreature2388':for(const y of [...own.battle])if(!y.sealed&&!y.faceDown&&card(y).dragheart&&card(y).type!=='creature'&&card(y.cardId).dragheartBack?.type==='creature')api.dragonRelease1361(s,t.p,y,{fortress:true,noUntap2358:true});break;
  case'g34_StagedHostEnd2387':{const host=x?.weaponTo&&own.battle.find(h=>key(h)===key(x.weaponTo));if(x&&card(x).type==='weapon'&&host?.tapped&&!host.sealed&&api.isCreature(s,host))start(s,t,[{op:'Offer',defs:[{op:'StageStep2387',to:'field'}]}]);break;}
- case'g34_StageStep2387':if(x&&((t.to==='field'&&card(x).type==='weapon')||(t.to==='creature'&&card(x).type==='field')))api.dragonRelease1361(s,t.p,x,{fortress:true,...(t.to==='field'?{g2387ToField:true,noUntap2358:true}:{})});break;
+ case'g34_StageStep2387':if(x&&((t.to==='field'&&(card(x).type==='weapon'||t.g2389Captured&&card(x).type==='creature'))||(t.to==='creature'&&card(x).type==='field')))api.dragonRelease1361(s,t.p,x,{fortress:true,...(t.to==='field'?{g2387ToField:true,noUntap2358:true,g2389Captured:!!t.g2389Captured}:{})});break;
  case'g34_FortressRelease1480':if(x)api.dragonRelease1361(s,t.p,x,{fortress:true});break;
  // Evo Charger continues after the physical spell has completed its move to mana.
  case'g34_EvoCharge566':{const hosts=creatures(s,t.p).filter(y=>!y.sealed&&api.isEvolution(y)),rows=own.mana.filter(y=>!y.faceDown&&faces(card(y)).some(c=>c.type==='creature'));if(!api.canMoveZone(s,t.p,'mana')||!hosts.length||!rows.length)break;if(!t.host)choice(s,t,'進化元を追加する自分の進化クリーチャーを選ぶ（任意）',[...hosts.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},8,y.cardId)),skip()]);else if(hosts.some(y=>key(y)===key(t.host)))choice(s,t,'進化元に追加するマナのクリーチャーを選ぶ（任意）',[...rows.map(y=>opt(card(y).name,{uid:y.uid,serial:y.zoneSerial||0},6-cost(card(y)),y.cardId)),skip()]);break;}
@@ -11354,6 +11365,8 @@ export function createSixPhotoRules(api){
   const costs=[...new Set(faces(api.zoneCard(s,t.p,y,'hand')).map(c=>{const n=cost(c);return n===Infinity?'∞':n;}))];
   api.discardSelected(s,t.p,[y.uid],t.source,t.p,null,{...t,op:'g34_MeteorDraw2274',costs});break;
  }
+ case'g34_FumiHand2389':{const y=creatures(s,1-t.p).find(y=>y.uid===v&&!y.sealed&&!y.faceDown);if(y)put(s,{...t,op:'g34_FumiHandOrder2389',host:{uid:y.uid,incarnation:y.incarnation||0}});break;}
+ case'g34_FumiHandOrder2389':{const owner=1-t.p,h=s.players[owner].battle.find(y=>key(y)===key(t.host)&&!y.sealed&&api.isCreature(s,y)),r=t.refs.find(r=>r.uid===v),y=r&&s.players[owner].hand.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);if(h&&y&&api.canMoveZone(s,owner,'hand')){remove(s.players[owner].hand,y.uid);clear(y,'under');y.faceUp=true;(h.under??=[]).push(y);put(s,{...t,refs:t.refs.filter(r=>r.uid!==v)});}break;}
  case'g34_GraveSpell594':{
   if(t.g1353DLSys)put(s,{...t,op:'g34_AuraReattach1353'});
   if(!v||!graveSpellOptions594(s,t).some(({value:r})=>r.owner===v.owner&&r.uid===v.uid&&r.face===v.face&&r.serial===v.serial))break;
@@ -14735,8 +14748,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   firstSummonOrSpell1247(s,0);
   useBlockers524(s,p);
   for(const controller of[p,1-p])for(const source of s.players[controller].battle){
-   const watch=card(source).g808SummonWatch&&!source.sealed&&api.isCreature(s,source)&&effective(source,s).g808SummonWatch;
-   if(!watch||controller!==(watch.who==='opponent'?1-p:p)||watch.g1891OwnTurn&&s.active!==controller||!useColorsMatch(watch,c))continue;
+   const watch=card(source).g808SummonWatch&&!source.sealed&&(api.isCreature(s,source)||card(source).type==='field'&&card(source).g2389FieldSummon)&&effective(source,s).g808SummonWatch;
+   if(!watch||watch.origin&&c.summonOrigin!==watch.origin||controller!==(watch.who==='opponent'?1-p:p)||watch.g1891OwnTurn&&s.active!==controller||!useColorsMatch(watch,c))continue;
    // The summon is observed before entry and before incrementing the shared turn counter.
    if(watch.g895FirstSummon&&s.g463Summons?.[p]?.turn===s.turn&&s.g463Summons[p].n>0)continue;
    if(watch.g1268FirstEight&&(cost(c)<8||s.g463Summons?.[p]?.turn===s.turn&&s.g463Summons[p].costEightOrMore))continue;

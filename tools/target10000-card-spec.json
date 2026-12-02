@@ -160596,5 +160596,678 @@
         "machFighter": true
       }
     }
+  },
+  "dmx18-016": {
+    "phase": 2389,
+    "faces": [
+      {
+        "name": "邪帝斧 ボアロアックス",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このウエポンをバトルゾーンに出した時またはこれを装備したクリーチャーが攻撃する時、自然のコスト５以下のクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\n龍解：自分のターンの終わりに、バトルゾーンにある自分のクリーチャーのコストの合計が20以上であれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "邪帝遺跡 ボアロパゴス",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "クリーチャーを自分の手札から召喚した時、自然のコスト５以下のクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\n龍解：自分のターンのはじめに、バトルゾーンにある自分のクリーチャーのコストの合計が30以上であれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "我臥牙 ヴェロキボアロス",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "自分の手札からクリーチャーを召喚した時またはこのクリーチャーが攻撃する時、自然のクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "自然",
+            "max": 5
+          }
+        }
+      ],
+      "g2302WeaponAttack": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "自然",
+            "max": 5
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2389CreatureCost": 20
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "field",
+                  "g2389Captured": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2387Fortress": {
+        "name": "邪帝遺跡 ボアロパゴス",
+        "type": "field",
+        "cost": 7,
+        "power": 0,
+        "race": "",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-016b.jpg",
+        "g34Tasks": [],
+        "g174Start": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2389CreatureCost": 30
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "g2389FieldSummon": true,
+        "g808SummonWatch": {
+          "origin": "hand",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "自然",
+                "max": 5
+              }
+            }
+          ]
+        }
+      },
+      "dragheartBack": {
+        "name": "我臥牙 ヴェロキボアロス",
+        "type": "creature",
+        "cost": 10,
+        "power": 15000,
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-016c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "breaker": 3,
+        "g808SummonWatch": {
+          "origin": "hand",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "自然"
+              }
+            }
+          ]
+        },
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "自然"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmart15-002": {
+    "phase": 2389,
+    "faces": [
+      {
+        "name": "邪帝斧 ボアロアックス",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このドラグハートが出た時またはこれを装備したクリーチャーが攻撃する時、自然のコスト５以下のクリーチャーを１体、自分のマナゾーンから出してもよい。\n龍解：自分のターンの終わりに、自分のクリーチャーのコストの合計が20以上であれば、このドラグハートをフォートレス側に裏返してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "邪帝遺跡 ボアロパゴス",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "クリーチャーが自分の手札から召喚によって出た時、自然のコスト５以下のクリーチャーを１体、自分のマナゾーンから出してもよい。\n龍解：自分のターンのはじめに、自分のクリーチャーのコストの合計が30以上なら、このドラグハートをクリーチャー側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーが離れたら、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "我臥牙 ヴェロキボアロス",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "T・ブレイカー\nクリーチャーが自分の手札から召喚によって出た時、またはこのクリーチャーが攻撃する時、自然のクリーチャーを１体、自分のマナゾーンから出してもよい。",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "自然",
+            "max": 5
+          }
+        }
+      ],
+      "g2302WeaponAttack": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "自然",
+            "max": 5
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2389CreatureCost": 20
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "field",
+                  "g2389Captured": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2387Fortress": {
+        "name": "邪帝遺跡 ボアロパゴス",
+        "type": "field",
+        "cost": 7,
+        "power": 0,
+        "race": "",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-016b.jpg",
+        "g34Tasks": [],
+        "g174Start": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2389CreatureCost": 30
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "g2389FieldSummon": true,
+        "g808SummonWatch": {
+          "origin": "hand",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "自然",
+                "max": 5
+              }
+            }
+          ]
+        }
+      },
+      "dragheartBack": {
+        "name": "我臥牙 ヴェロキボアロス",
+        "type": "creature",
+        "cost": 10,
+        "power": 15000,
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-016c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "breaker": 3,
+        "g808SummonWatch": {
+          "origin": "hand",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "自然"
+              }
+            }
+          ]
+        },
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "自然"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm24rp2-008": {
+    "phase": 2389,
+    "faces": [
+      {
+        "name": "超楽識 フミビロム",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体選び、そのうち１体をもう１体の下に置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "デーモン・コマンド/超化獣",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "超楽識 フミビロム",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体選び、そのうち１体をもう１体の下に置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nこのクリーチャーが攻撃する時、相手の手札を２枚見ないで選び、相手のクリーチャー１体を選ぶ。相手は選ばれた手札を好きな順序で、選ばれたクリーチャーの下に表向きで置く。",
+        "race": "デーモン・コマンド/超化獣",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "justDiver": true,
+      "breaker": 2,
+      "hyperTap": true,
+      "g34Tasks": [
+        {
+          "op": "g35_Custom",
+          "name": "fumi2389"
+        }
+      ],
+      "hyper": {
+        "power": 10000,
+        "g34Attack": [
+          {
+            "op": "FumiHand2389"
+          }
+        ]
+      }
+    }
+  },
+  "dm24ex3-rp2Sec09": {
+    "phase": 2389,
+    "faces": [
+      {
+        "name": "超楽識 フミビロム",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体選び、そのうち１体をもう１体の下に置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "デーモン・コマンド/超化獣",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "超楽識 フミビロム",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体選び、そのうち１体をもう１体の下に置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nこのクリーチャーが攻撃する時、相手の手札を２枚見ないで選び、相手のクリーチャー１体を選ぶ。相手は選ばれた手札を好きな順序で、選ばれたクリーチャーの下に表向きで置く。",
+        "race": "デーモン・コマンド/超化獣",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "justDiver": true,
+      "breaker": 2,
+      "hyperTap": true,
+      "g34Tasks": [
+        {
+          "op": "g35_Custom",
+          "name": "fumi2389"
+        }
+      ],
+      "hyper": {
+        "power": 10000,
+        "g34Attack": [
+          {
+            "op": "FumiHand2389"
+          }
+        ]
+      }
+    }
+  },
+  "dm24rp2-Sec09": {
+    "phase": 2389,
+    "faces": [
+      {
+        "name": "超楽識 フミビロム",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体選び、そのうち１体をもう１体の下に置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "デーモン・コマンド/超化獣",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "超楽識 フミビロム",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体選び、そのうち１体をもう１体の下に置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nこのクリーチャーが攻撃する時、相手の手札を２枚見ないで選び、相手のクリーチャー１体を選ぶ。相手は選ばれた手札を好きな順序で、選ばれたクリーチャーの下に表向きで置く。",
+        "race": "デーモン・コマンド/超化獣",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "justDiver": true,
+      "breaker": 2,
+      "hyperTap": true,
+      "g34Tasks": [
+        {
+          "op": "g35_Custom",
+          "name": "fumi2389"
+        }
+      ],
+      "hyper": {
+        "power": 10000,
+        "g34Attack": [
+          {
+            "op": "FumiHand2389"
+          }
+        ]
+      }
+    }
+  },
+  "dm24ex3-rp2008": {
+    "phase": 2389,
+    "faces": [
+      {
+        "name": "超楽識 フミビロム",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体選び、そのうち１体をもう１体の下に置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "デーモン・コマンド/超化獣",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "超楽識 フミビロム",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体選び、そのうち１体をもう１体の下に置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nこのクリーチャーが攻撃する時、相手の手札を２枚見ないで選び、相手のクリーチャー１体を選ぶ。相手は選ばれた手札を好きな順序で、選ばれたクリーチャーの下に表向きで置く。",
+        "race": "デーモン・コマンド/超化獣",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "justDiver": true,
+      "breaker": 2,
+      "hyperTap": true,
+      "g34Tasks": [
+        {
+          "op": "g35_Custom",
+          "name": "fumi2389"
+        }
+      ],
+      "hyper": {
+        "power": 10000,
+        "g34Attack": [
+          {
+            "op": "FumiHand2389"
+          }
+        ]
+      }
+    }
+  },
+  "dm22ex2-012": {
+    "phase": 2389,
+    "faces": [
+      {
+        "name": "原始龍覇 ジュラ=デッドマン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇/自然",
+        "civilizations": [
+          "光",
+          "闇",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\n相手のターンのはじめに、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーは可能なら自分を攻撃する。\n自分の光のクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。\n自分の闇のクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。\n自分の自然のクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。",
+        "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g179OpponentStart": [
+        {
+          "op": "Target",
+          "filter": {
+            "creature": true
+          },
+          "g546Force": "turn",
+          "g1834PlayerOnly": true
+        }
+      ],
+      "g349SummonAuras": [
+        {
+          "color": "光",
+          "amount": 1
+        },
+        {
+          "color": "闇",
+          "amount": 1
+        },
+        {
+          "color": "自然",
+          "amount": 1
+        }
+      ]
+    }
   }
 }

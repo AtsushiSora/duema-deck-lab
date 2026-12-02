@@ -378626,20 +378626,273 @@
       },
       "supportBatch": "phase-2388",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx18-016",
+      "name": "邪帝斧 ボアロアックス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "このウエポンをバトルゾーンに出した時またはこれを装備したクリーチャーが攻撃する時、自然のコスト５以下のクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\n龍解：自分のターンの終わりに、バトルゾーンにある自分のクリーチャーのコストの合計が20以上であれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nクリーチャーを自分の手札から召喚した時、自然のコスト５以下のクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\n龍解：自分のターンのはじめに、バトルゾーンにある自分のクリーチャーのコストの合計が30以上であれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。\n【龍解面】\n自分の手札からクリーチャーを召喚した時またはこのクリーチャーが攻撃する時、自然のクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx18-016",
+      "limit": 1,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "自然",
+            "max": 5
+          }
+        }
+      ],
+      "g2302WeaponAttack": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "自然",
+            "max": 5
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2389CreatureCost": 20
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "field",
+                  "g2389Captured": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2387Fortress": {
+        "name": "邪帝遺跡 ボアロパゴス",
+        "type": "field",
+        "cost": 7,
+        "power": 0,
+        "race": "",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-016b.jpg",
+        "g34Tasks": [],
+        "g174Start": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2389CreatureCost": 30
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "g2389FieldSummon": true,
+        "g808SummonWatch": {
+          "origin": "hand",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "自然",
+                "max": 5
+              }
+            }
+          ]
+        }
+      },
+      "dragheartBack": {
+        "name": "我臥牙 ヴェロキボアロス",
+        "type": "creature",
+        "cost": 10,
+        "power": 15000,
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-016c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "breaker": 3,
+        "g808SummonWatch": {
+          "origin": "hand",
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "color": "自然"
+              }
+            }
+          ]
+        },
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "自然"
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2389",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp2-008",
+      "name": "超楽識 フミビロム",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "デーモン・コマンド/超化獣",
+      "text": "ジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体選び、そのうち１体をもう１体の下に置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nジャストダイバー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを２体選び、そのうち１体をもう１体の下に置く。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nこのクリーチャーが攻撃する時、相手の手札を２枚見ないで選び、相手のクリーチャー１体を選ぶ。相手は選ばれた手札を好きな順序で、選ばれたクリーチャーの下に表向きで置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp2-008",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "justDiver": true,
+      "breaker": 2,
+      "hyperTap": true,
+      "g34Tasks": [
+        {
+          "op": "g35_Custom",
+          "name": "fumi2389"
+        }
+      ],
+      "hyper": {
+        "power": 10000,
+        "g34Attack": [
+          {
+            "op": "FumiHand2389"
+          }
+        ]
+      },
+      "supportBatch": "phase-2389",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-012",
+      "name": "原始龍覇 ジュラ=デッドマン",
+      "civ": "光/闇/自然",
+      "civilizations": [
+        "光",
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\n相手のターンのはじめに、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーは可能なら自分を攻撃する。\n自分の光のクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。\n自分の闇のクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。\n自分の自然のクリーチャーの召喚コストを１少なくする。ただし、コストは０以下にはならない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-012",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g179OpponentStart": [
+        {
+          "op": "Target",
+          "filter": {
+            "creature": true
+          },
+          "g546Force": "turn",
+          "g1834PlayerOnly": true
+        }
+      ],
+      "g349SummonAuras": [
+        {
+          "color": "光",
+          "amount": 1
+        },
+        {
+          "color": "闇",
+          "amount": 1
+        },
+        {
+          "color": "自然",
+          "amount": 1
+        }
+      ],
+      "supportBatch": "phase-2389",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2388,
-    "checkedAt": "2026-12-02T01:57:49.122Z",
-    "baseCount": 11291,
+    "phase": 2389,
+    "checkedAt": "2026-12-02T02:12:10.216Z",
+    "baseCount": 11294,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11294,
+    "totalCount": 11297,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/38724/",
-      "https://dm.takaratomy.co.jp/rule/qa/48114/",
-      "https://dm.takaratomy.co.jp/rule/qa/48113/"
+      "https://dm.takaratomy.co.jp/rule/qa/48117/",
+      "https://dm.takaratomy.co.jp/rule/qa/48113/",
+      "https://dm.takaratomy.co.jp/rule/qa/42640/"
     ],
     "next": [
       "手動で11,355種類へ。push・公開・Netlify更新なし。"
@@ -417330,6 +417583,23 @@
         "totalCount": 11291,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2388,
+        "checkedAt": "2026-12-02T01:57:49.122Z",
+        "baseCount": 11291,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11294,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/38724/",
+          "https://dm.takaratomy.co.jp/rule/qa/48114/",
+          "https://dm.takaratomy.co.jp/rule/qa/48113/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
