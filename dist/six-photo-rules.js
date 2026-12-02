@@ -3622,6 +3622,14 @@ export function createSixPhotoRules(api){
   const number=t.number==='∞'?Infinity:t.number,ids=opp.hand.filter(x=>faces(api.zoneCard(s,1-t.p,x,'hand')).some(c=>t.matching?cost(c)===number:cost(c)!==number)).map(x=>x.uid);
   api.discardSelected(s,1-t.p,ids,t.source,t.p);break;
  }
+ case'g34_GlenTurret2396':{
+  const ids=look(s,{...t,n:3,public:true,g1660PublicReveal:true}),rows=ids.map(uid=>own.deck.find(y=>y.uid===uid)).filter(Boolean);
+  const inspection={g1660PublicPeek:rows.map(y=>({id:y.cardId,label:'公開した山札'}))};
+  if(rows.length===3&&rows.every(y=>matches(s,t.p,y,{anyFaceRace:'ドラグナー'})))
+   start(s,{...t,...inspection},[{op:'Select',origin:'deck',g530Ids:ids,n:1,deploy:true,filter:{creature:true},after:[{op:'LookRest530',ids,rest:'hand'}]}]);
+  else put(s,{...t,...inspection,op:'g34_LookPick',ids,stage:0,chosen:[],stages:[{n:'all',allMatches:true,to:'hand',filter:{anyFaceRace:'ドラグナー'}}],rest:'bottom'});
+  break;
+ }
  case'g34_Eyeballs2395':{
   const r={kind:'g2395Eyeballs',player:t.p,source:t.source,id:(s.g2395EyeSerial=(s.g2395EyeSerial||0)+1),expires:'start',who:t.p};
   (s.extLimits??=[]).push(r);armEyeballs2395(s,r);break;
@@ -13390,7 +13398,7 @@ export function createSixPhotoRules(api){
   if(t.g2049LifeGate){
    const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;
    const limit=cost(effective(y,s));move(s,[{player:v.p,uid:y.uid,to:'mana',toOwnerMana:true,destroy:false,controller:t.p}]);
-   const follow=t.g2056ManaFollow;start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:follow?!!follow.optional:true,filter:{creature:true,...(!follow?.allowEvolution?{nonEvolution:true}:{}),...(follow?.filter||{}),[follow?.g2169Inclusive?'max':'belowCost']:limit===Infinity?'∞':limit}}]);break;
+   const follow=t.g2056ManaFollow;start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:follow?!!follow.optional:true,filter:{...(follow?.seed?{seed:true}:{creature:true}),...(!follow?.allowEvolution?{nonEvolution:true}:{}),...(follow?.filter||{}),[follow?.g2169Inclusive?'max':'belowCost']:limit===Infinity?'∞':limit}}]);break;
   }
   if(t.g2386Meteor){const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;const max=cost(effective(y,s));put(s,{...t,op:'g34_ExtraElement1990',max,filter:{creature:true,color:'水'},optional:true});move(s,[{player:v.p,uid:y.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p}]);break;}
   if(t.g882DeployBelowCost){

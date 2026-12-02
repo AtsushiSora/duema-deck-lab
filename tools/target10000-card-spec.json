@@ -164264,5 +164264,189 @@
         }
       ]
     }
+  },
+  "dmx23-001": {
+    "phase": 2396,
+    "faces": [
+      {
+        "name": "荒ぶる大佐 ダイリュウガン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：火または自然のコスト５以上のドラゴン（自分の火または自然のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、火と自然を両方持つドラゴンを１体、自分の手札から捨ててもよい。そうしたら、このクリーチャーをアンタップする。",
+        "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "speedAttacker": true,
+      "breaker": 2,
+      "rev": {
+        "colors": [
+          "火",
+          "自然"
+        ],
+        "min": 5,
+        "race": "ドラゴン"
+      },
+      "g474AttackEnd": [
+        {
+          "op": "DiscardFor248",
+          "g488DiscardFilter": {
+            "creature": true,
+            "race": "ドラゴン",
+            "colorsAll": [
+              "火",
+              "自然"
+            ]
+          },
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex01-073": {
+    "phase": 2396,
+    "faces": [
+      {
+        "name": "荒ぶる大佐 ダイリュウガン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：火または自然のコスト５以上のドラゴン（自分の火または自然のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、火と自然を両方持つドラゴンを１体、自分の手札から捨ててもよい。そうしたら、このクリーチャーをアンタップする。",
+        "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "speedAttacker": true,
+      "breaker": 2,
+      "rev": {
+        "colors": [
+          "火",
+          "自然"
+        ],
+        "min": 5,
+        "race": "ドラゴン"
+      },
+      "g474AttackEnd": [
+        {
+          "op": "DiscardFor248",
+          "g488DiscardFilter": {
+            "creature": true,
+            "race": "ドラゴン",
+            "colorsAll": [
+              "火",
+              "自然"
+            ]
+          },
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp21-022": {
+    "phase": 2396,
+    "faces": [
+      {
+        "name": "ドングリ変怪 ＜サソリス.鬼＞",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "スター進化：レクスターズまたは自然のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、バトルゾーンにある自分のタマシードを１枚、マナゾーンに置いてもよい。その後、そのタマシードよりコストが小さいタマシードを１枚、自分のマナゾーンから出してもよい。",
+        "race": "ジュラシック・コマンド・ドラゴン/ビーストフォーク號/鬼レクスターズ",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "starEvolution": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "element": true,
+          "optional": true,
+          "filter": {
+            "seed": true
+          },
+          "g2049LifeGate": true,
+          "g2056ManaFollow": {
+            "optional": true,
+            "allowEvolution": true,
+            "seed": true
+          }
+        }
+      ]
+    }
+  },
+  "dm24ex2-044": {
+    "phase": 2396,
+    "faces": [
+      {
+        "name": "新世代龍覇 グレンタレット",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "相手の呪文またはクリーチャーの能力によって、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりに出してもよい。\nブロッカーブロッカー\nこのクリーチャーが出た時、自分の山札の上から３枚を表向きにする。それがすべてドラグナーなら、その中からクリーチャーを１体出し、残りをすべて自分の手札に加える。そうでなければ、その中からドラグナーをすべて自分の手札に加え、残りを好きな順序で山札の下に置く。",
+        "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "blocker": true,
+      "g591Discard": "opponentEffect",
+      "g34Tasks": [
+        {
+          "op": "GlenTurret2396"
+        }
+      ]
+    }
   }
 }

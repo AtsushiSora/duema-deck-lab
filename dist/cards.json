@@ -379932,21 +379932,141 @@
       ],
       "supportBatch": "phase-2395",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx23-001",
+      "name": "荒ぶる大佐 ダイリュウガン",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 11000,
+      "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：火または自然のコスト５以上のドラゴン（自分の火または自然のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、火と自然を両方持つドラゴンを１体、自分の手札から捨ててもよい。そうしたら、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx23-001",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "speedAttacker": true,
+      "breaker": 2,
+      "rev": {
+        "colors": [
+          "火",
+          "自然"
+        ],
+        "min": 5,
+        "race": "ドラゴン"
+      },
+      "g474AttackEnd": [
+        {
+          "op": "DiscardFor248",
+          "g488DiscardFilter": {
+            "creature": true,
+            "race": "ドラゴン",
+            "colorsAll": [
+              "火",
+              "自然"
+            ]
+          },
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2396",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-022",
+      "name": "ドングリ変怪 ＜サソリス.鬼＞",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9000,
+      "race": "ジュラシック・コマンド・ドラゴン/ビーストフォーク號/鬼レクスターズ",
+      "text": "スター進化：レクスターズまたは自然のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが攻撃する時、バトルゾーンにある自分のタマシードを１枚、マナゾーンに置いてもよい。その後、そのタマシードよりコストが小さいタマシードを１枚、自分のマナゾーンから出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-022",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "starEvolution": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "element": true,
+          "optional": true,
+          "filter": {
+            "seed": true
+          },
+          "g2049LifeGate": true,
+          "g2056ManaFollow": {
+            "optional": true,
+            "allowEvolution": true,
+            "seed": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2396",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-044",
+      "name": "新世代龍覇 グレンタレット",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 5500,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+      "text": "相手の呪文またはクリーチャーの能力によって、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりに出してもよい。\nブロッカーブロッカー\nこのクリーチャーが出た時、自分の山札の上から３枚を表向きにする。それがすべてドラグナーなら、その中からクリーチャーを１体出し、残りをすべて自分の手札に加える。そうでなければ、その中からドラグナーをすべて自分の手札に加え、残りを好きな順序で山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-044",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "blocker": true,
+      "g591Discard": "opponentEffect",
+      "g34Tasks": [
+        {
+          "op": "GlenTurret2396"
+        }
+      ],
+      "supportBatch": "phase-2396",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2395,
-    "checkedAt": "2026-12-02T03:23:31.683Z",
-    "baseCount": 11312,
+    "phase": 2396,
+    "checkedAt": "2026-12-02T03:29:11.328Z",
+    "baseCount": 11315,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11315,
+    "totalCount": 11318,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41164/",
-      "https://dm.takaratomy.co.jp/rule/qa/31724/",
-      "https://dm.takaratomy.co.jp/rule/qa/41316/",
-      "https://dm.takaratomy.co.jp/rule/qa/31684/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37857/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -418754,6 +418874,24 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45569/",
           "https://dm.takaratomy.co.jp/rule/qa/46494/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2395,
+        "checkedAt": "2026-12-02T03:23:31.683Z",
+        "baseCount": 11312,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11315,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41164/",
+          "https://dm.takaratomy.co.jp/rule/qa/31724/",
+          "https://dm.takaratomy.co.jp/rule/qa/41316/",
+          "https://dm.takaratomy.co.jp/rule/qa/31684/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
