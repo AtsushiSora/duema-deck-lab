@@ -1,0 +1,124 @@
+{
+  "phase": 2450,
+  "baseline": "98923a5ed34efffbd74b799970e08ccc37af5895",
+  "checkedAt": "2026-12-02T17:15:31.015Z",
+  "baseCount": 11416,
+  "target": 11849,
+  "description": "Complete Piroron shield force and batch draw replacement according to literal QA_old35639.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35639/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35640/"
+  ],
+  "cards": [
+    {
+      "id": "dm28-049",
+      "name": "ピロロン",
+      "canonicalId": "dm28-049",
+      "printId": "dm28-049",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-049",
+      "faces": [
+        {
+          "name": "ピロロン",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "シールド・フォース(このクリーチャーをバトルゾーンに出す時、自分のシールドを１枚選んでもよい。そのシールドがシールドゾーンにある間、このクリーチャーは次の能力を得る)\n自分がカードを引く時、かわりにその２倍の枚数のカードを引いてもよい。そうした場合、引いたカード２枚につき自分の手札を１枚、好きな順序で山札の一番下に置く。",
+          "race": "サイバーロード",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1486ShieldForce": {
+          "g2450Piroron": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm28-049.jpg",
+      "imageSha256": "3f353a7c7d5e5adaab23d604380d1f4dcacd546336d9cba427303cb14317d42d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm28-049-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "34289393489c5b31077fc5cdc97b68c7ea646daf17232d2f1cebd792a162152b",
+        "allSearchIds": [
+          "dm28-049"
+        ],
+        "allExactPrints": [
+          "dm28-049"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T17:15:31.015Z",
+        "sha256": "1527aeba168634c03b47de05ebced7d44ed9eeee675537e42b0319022e5c8d19",
+        "facesMatched": true,
+        "imageSha256": "3f353a7c7d5e5adaab23d604380d1f4dcacd546336d9cba427303cb14317d42d"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35639/",
+      "checkedAt": "2026-12-02T17:19:06.342Z",
+      "sha256": "f12e2e4d407d6c4d8734f53b5e195b55758760e4d4e7240e7df98ccc9f272b4d",
+      "body": "よくある質問 Q《ピロロン》の能力はどういう意味ですか？ A例えば呪文の効果でカードを３枚引けることになったとしましょう。このカードの能力は、それをまず２倍の６枚引けるようにし、その後手札を3枚山札の一番下に置く、ということです。山札の一番下に置く３枚は、今手札に加えたばかりのカードからだけでなく、手札全体から選ぶことができます。 ",
+      "reproduced": true,
+      "tests": "tests/standard2450-effects.test.mjs",
+      "literalScenario": "Original3 draw becomes all6 then choose3 from whole hand in chosen order"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35640/",
+      "checkedAt": "2026-12-02T17:19:07.049Z",
+      "sha256": "c976fd00e4d83c53dd58b6da2c5fc84d09b0ed41f6c25bb6a00b13316b5538b9",
+      "body": "よくある質問 Qターンのはじめに引くカードも、《ピロロン》の能力の対象になりますか？ Aはい。対象にすることができます。 ",
+      "reproduced": true,
+      "tests": "tests/standard2450-effects.test.mjs",
+      "literalScenario": "Native own turn-start draw can be doubled"
+    }
+  ],
+  "held": [
+    {
+      "id": "dm12-005",
+      "reason": "Official QA_old35224 requires separate surviving bases with old evolution-base assignment semantics, distinct from native Star single-base reconstruction; no partial Star mapping."
+    },
+    {
+      "id": "dmrp14-040",
+      "reason": "Global opponent-only deck-stay replacement must preserve card-effect actor and nonchaining including literal Adamski QA33624, Zaruba/H.D.2/judge; native deck shuffle hook currently bypasses hand/draw destinations."
+    },
+    {
+      "id": "dm23rp4-S04",
+      "reason": "Optional once-per-turn Gaia entry replacement must offer before Revolution Change preview and roll back usage on failed swap per QA45220; current native entryWouldReplace is unconditional boolean, so no partial gaiaEntry flag."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm24-008",
+      "dmex08-222",
+      "dmr18-s02"
+    ],
+    "rulingScope": "Paid3 Shield Force chosen or declined, reference shield loss/group identity, native2000/no sickness bypass. Literal QA35639 draw3 becomes draw6 then choose3 from entire hand in chosen deck-bottom order, no interleaved returns; optional decline, one replacement only across multiple Pirorons/other draw replacements, drawn count/late deck exhaustion and no-loss guards, ignored/sealed sources, own/opponent turn, private account projection and encrypted continuation/physical inventory.",
+    "additionalRuns": [
+      "official-2450-rulings"
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T17:15:31.015Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm28-049": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

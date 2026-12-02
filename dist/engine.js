@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.974';
+export const ENGINE_VERSION='0.602.975';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1230,6 +1230,26 @@ function bayFirstDraw2061(s,p,firstDraw){
   log(s,p,'manaUntap',card(x).name+'：マナ'+n+'枚をタップし、アンタップする',{cardId:x.cardId});
  }
 }
+function piroronDraw2450(s,p,n,options){
+ if(!n||!manaTransaction||options.unreplaceable||options.replacementEvent)return null;
+ const own=s.players[p];
+ // On the opponent's turn their mandatory draw replacement takes priority.
+ if(p!==s.active&&(own.drawsThisTurn||0)>0&&s.players[1-p].battle.some(x=>!abilitiesIgnored(s,x)&&isCreature(s,x)&&effectiveCard(x,s).g1090DrawToMana))return null;
+ const sources=own.battle.filter(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&!abilitiesIgnored(s,x)&&effectiveCard(x,s).g2450Piroron);
+ if(!sources.length)return null;
+ const tx=manaTransaction,index=tx.drawIndex++,selected=tx.drawChoices[index];
+ if(selected===undefined)throw new DrawSelectionRequired({player:p,source:sources[0].cardId,drawIndex:index,stage:'piroronReplace2450',sources:sources.map(x=>({uid:x.uid,cardId:x.cardId})),drawCount:n});
+ if(!selected.replace)return null;
+ const source=sources.find(x=>x.uid===selected.sourceUid);if(!source)throw Error('ピロロンのドロー置換元を確認できません');
+ // QA35639: finish the entire doubled draw before selecting any hand cards.
+ const actual=draw(s,p,n==='∞'?n:2*n,{...options,unreplaceable:true,replacementEvent:true,g2230Resolved:true,g1178Resolved:true});
+ if(s.winner!==null||s.lossEvent||!canMoveZone(s,p,'hand'))return actual;
+ const count=Math.min(Math.floor(actual/2),own.hand.length),ids=selected.bottomUids||[];
+ if(ids.length>count||new Set(ids).size!==ids.length||ids.some(uid=>!own.hand.some(x=>x.uid===uid)))throw Error('山札の下に置く手札を確認できません');
+ if(ids.length<count)throw new DrawSelectionRequired({player:p,source:source.cardId,drawIndex:index,stage:'piroronBottom2450',count,selected:[...ids],cards:own.hand.filter(x=>!ids.includes(x.uid)).map(x=>({uid:x.uid,cardId:x.cardId}))});
+ const cards=ids.map(uid=>remove(own.hand,uid));for(const x of cards)clearBattleState(x,'deck');addZone(s,p,'deck',...cards);
+ log(s,p,'drawReplace','ピロロン：'+actual+'枚引き、手札'+cards.length+'枚を選んだ順に山札の下へ置いた（内容は非公開）',{cardId:source.cardId});return actual;
+}
 function draw(s,p,n,{unreplaceable=false,drawn,turnDraw=false,g1178Resolved=false,g2230Resolved=false,replacementEvent=false,activated1829=false}={}){
  if(n&&manaTransaction&&!g2230Resolved&&!replacementEvent&&!activated1829&&s.active===p&&!(s.players[p].drawsThisTurn||0)){
   const sources=s.players[p].battle.filter(x=>!x.sealed&&!abilitiesIgnored(s,x)&&isCreature(s,x)&&effectiveCard(x,s).g2230Poseidon&&x.godLinks?.length);
@@ -1254,6 +1274,7 @@ function draw(s,p,n,{unreplaceable=false,drawn,turnDraw=false,g1178Resolved=fals
    return 0;
   }
  }
+ const piroron=piroronDraw2450(s,p,n,{unreplaceable,drawn,turnDraw,g1178Resolved,g2230Resolved,replacementEvent,activated1829});if(piroron!==null)return piroron;
  unreplaceable||=replacementEvent;
  const own=s.players[p],infinite=n==='∞';let actual=0,replacementDraws=0;
  for(let i=0;(infinite||i<n)&&s.winner===null;i++){
@@ -7327,6 +7348,8 @@ function legalActionsCore1363(s){
    option('vividReveal',card(d.source).name+'を表向きにする',{reveal:true,cardId:d.source,score:5}),
    option('vividReveal','表向きにしない',{reveal:false,score:0})
   ].map((a,id)=>({...a,id,player:p}));
+  if(d.type==='drawReplacement'&&d.stage==='piroronReplace2450')return [...d.sources.map(x=>option('piroronDraw2450','ピロロンで'+(d.drawCount==='∞'?'無限':2*d.drawCount)+'枚引いてから手札を山札の下へ置く',{replace:true,sourceUid:x.uid,cardId:x.cardId,score:10})),option('piroronDraw2450','ピロロンの置換を使わない',{replace:false,score:0})].map((a,id)=>({...a,id,player:p}));
+  if(d.type==='drawReplacement'&&d.stage==='piroronBottom2450')return d.cards.map((x,id)=>({...option('piroronBottom2450',card(x.cardId).name+'を山札の下へ（'+(d.selected.length+1)+'/'+d.count+'）',{uid:x.uid,cardId:x.cardId,score:-costValue(card(x.cardId))}),id,player:p}));
   if(d.type==='drawReplacement'&&d.stage==='searchDraw2014')return d.cards.map((x,id)=>({...option('searchDraw2014',card(x.cardId).name+'を手札に加える',{uid:x.uid,cardId:x.cardId,score:costValue(card(x.cardId))}),id,player:p}));
   if(d.type==='drawReplacement'&&d.stage==='graveReturn1826')return d.cards.map((x,id)=>({...option('returnDraw1826',card(x.cardId).name+'を墓地から手札に戻す',{uid:x.uid,cardId:x.cardId,score:costValue(card(x.cardId))}),id,player:p}));
   if(d.type==='drawReplacement')return (d.stage==='replace'?[...(d.replacementSources?.length>1||d.replacementSources?.some(x=>x.kind==='searchDraw2014'||x.kind==='graveReturn1826'||x.kind==='doubleDraw1929')?d.replacementSources.map(x=>option('replaceDraw',card(x.cardId).name+(x.kind==='searchDraw2014'?'で山札からカード1枚を手札に加える':x.kind==='graveReturn1826'?'で墓地のカード1枚を手札に戻す':x.kind==='doubleDraw1929'?'で2枚引く':'で2枚引いて1枚捨てる'),{replace:true,sourceUid:x.uid,cardId:x.cardId,score:10})):[option('replaceDraw','2枚引いて1枚捨てる',{replace:true,score:10})]),option('replaceDraw','通常どおり1枚引く',{replace:false,score:0})]:d.cards.flatMap(x=>[
@@ -7759,7 +7782,7 @@ function stepWithEffect1363(s,action,manualMana){return withEffect(s,s.decision?
  if(s.decision?.type==='drawReplacement'){
   const d=s.decision,a=(typeof action==='number'?getLegalActions(s)[action]:getLegalActions(s).find(x=>JSON.stringify(x)===JSON.stringify(action)));if(!a)throw Error('選択できない行動です');
   if(a.kind==='bayMana2061'){d.selected=d.selected.includes(a.uid)?d.selected.filter(uid=>uid!==a.uid):[...d.selected,a.uid];return;}
-  const choices=structuredClone(d.drawChoices);choices[d.drawIndex]=a.kind==='poseidonDraw2230'?{poseidonExtra2230:a.extraDraws}:a.kind==='bayFinish2061'?{bayFinish2061:true}:a.kind==='baySource2061'?{baySourceUid:a.uid}:a.kind==='baySkip2061'?{baySourceUid:d.sourceUid,baySkip2061:true}:a.kind==='bayConfirm2061'?{baySourceUid:d.sourceUid,bayMana2061:[...d.selected]}:a.kind==='vividReveal'?{reveal:a.reveal}:a.kind==='replaceDraw'?{replace:a.replace,...(a.sourceUid?{sourceUid:a.sourceUid}:{})}:a.kind==='searchDraw2014'?{...choices[d.drawIndex],searchUid:a.uid}:a.kind==='returnDraw1826'?{...choices[d.drawIndex],returnUid:a.uid}:{...choices[d.drawIndex],discard:a.uid,...(a.lastor2423?{lastor2423:a.lastor2423}:{}),...(a.toMana?{discardMana:true}:{}),...(a.cardReplacement1944!==undefined?{cardReplacement1944:a.cardReplacement1944}:{})};
+  const choices=structuredClone(d.drawChoices);choices[d.drawIndex]=a.kind==='poseidonDraw2230'?{poseidonExtra2230:a.extraDraws}:a.kind==='bayFinish2061'?{bayFinish2061:true}:a.kind==='baySource2061'?{baySourceUid:a.uid}:a.kind==='baySkip2061'?{baySourceUid:d.sourceUid,baySkip2061:true}:a.kind==='bayConfirm2061'?{baySourceUid:d.sourceUid,bayMana2061:[...d.selected]}:a.kind==='vividReveal'?{reveal:a.reveal}:a.kind==='piroronDraw2450'?{replace:a.replace,sourceUid:a.sourceUid}:a.kind==='piroronBottom2450'?{...choices[d.drawIndex],bottomUids:[...(choices[d.drawIndex]?.bottomUids||[]),a.uid]}:a.kind==='replaceDraw'?{replace:a.replace,...(a.sourceUid?{sourceUid:a.sourceUid}:{})}:a.kind==='searchDraw2014'?{...choices[d.drawIndex],searchUid:a.uid}:a.kind==='returnDraw1826'?{...choices[d.drawIndex],returnUid:a.uid}:{...choices[d.drawIndex],discard:a.uid,...(a.lastor2423?{lastor2423:a.lastor2423}:{}),...(a.toMana?{discardMana:true}:{}),...(a.cardReplacement1944!==undefined?{cardReplacement1944:a.cardReplacement1944}:{})};
   return executeManaMove(s,d.action,d.baseDecision,d.payments,d.randomTape,choices,d.manualMana,d.deckChoices||[]);
  }
  if(s.decision?.type==='manaPayment'){
@@ -7770,7 +7793,7 @@ function stepWithEffect1363(s,action,manualMana){return withEffect(s,s.decision?
   if(a.kind==='confirmMana')return executeManaMove(s,d.action,d.baseDecision,[...d.payments,d.pool.some(x=>x.paymentOptional2020)?{ids:[...d.selected],values2020:d.pool.filter(x=>x.paymentOptional2020).map(x=>[x.uid,x.paymentValue])}:[...d.selected]],d.randomTape,d.drawChoices||[],d.manualMana??true,d.deckChoices||[]);
  }
  if(!manualMana&&(s.players.some(own=>own.battle.some(x=>!x.sealed&&!x.faceDown&&effectiveCard(x,s).g2144ManaStay))||s.g1365DeckRules||deckShuffleSources1365(s).length||s.players.some(own=>[...own.battle,...own.hand,...own.grave].some(x=>card(x).g1365DeckShuffle||card(x).g2430DeckBottom))||s.players.some(p=>p.deck.some(x=>card(x).g1335VividDraw))||
-  physicalCards(s).some(x=>card(x)?.g2144ManaStay||x.g1357Copies?.length&&(effectiveCard(x,s).g2014FirstDrawSearch||effectiveCard(x,s).g2230Poseidon)||card(x)?.g2230Poseidon||card(x)?.g2014FirstDrawSearch||card(x)?.g2061FirstDrawUntap||card(x)?.g45Babylonia||card(x)?.g1273FirstDrawReplacement||card(x)?.g1826LastDrawReturn||card(x)?.hyper?.g1929DoubleDraw)))
+  physicalCards(s).some(x=>card(x)?.g2144ManaStay||x.g1357Copies?.length&&(effectiveCard(x,s).g2014FirstDrawSearch||effectiveCard(x,s).g2230Poseidon)||card(x)?.g2230Poseidon||card(x)?.g2014FirstDrawSearch||card(x)?.g2061FirstDrawUntap||card(x)?.g45Babylonia||card(x)?.g1273FirstDrawReplacement||card(x)?.g1826LastDrawReturn||card(x)?.g1486ShieldForce?.g2450Piroron||card(x)?.hyper?.g1929DoubleDraw)))
   return executeManaMove(s,typeof action==='number'?getLegalActions(s)[action]:action,s.decision,[],[],[],false);
  if(manualMana)return executeManaMove(s,typeof action==='number'?getLegalActions(s)[action]:action);
  return stepCore(s,action);

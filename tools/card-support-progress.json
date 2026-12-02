@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11847,
-  "supportedNames": 11416,
-  "pendingNames": 431,
-  "phase": 2449,
+  "supportedNames": 11417,
+  "pendingNames": 430,
+  "phase": 2450,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 210,
+    "クリーチャー": 209,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 29,
     "呪文": 46,
@@ -175,7 +175,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 288,
+    "未対応の能力文": 287,
     "複数面・特殊カードタイプまたは情報不足": 118,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -744259,16 +744259,205 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2450,
+      "checkedAt": "2026-12-02T17:22:48.348Z",
+      "baseline": "98923a5ed34efffbd74b799970e08ccc37af5895",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11416,
+      "currentNames": 11417,
+      "remainingNames": 432,
+      "added": [
+        {
+          "id": "dm28-049",
+          "name": "ピロロン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2450,
+        "baseline": "98923a5ed34efffbd74b799970e08ccc37af5895",
+        "originalDefinitionsUnchanged": 11416,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11417,
+        "uniqueIds": 11417,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11416,
+        "existingImageReferenceRowsUnchanged": 15316,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2450": {
+          "name": "official-2450",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2450.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.235,
+          "log": "tmp/duema-target-10000/official-2450.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2450-all": {
+          "name": "focused-2450-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2450-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.917,
+          "log": "tmp/duema-target-10000/focused-2450-all.log",
+          "passed": 41,
+          "logSha256": "5259af649c9cd786ab7bea1e37027fc107fe1836517b84238ba6787ced32cb01"
+        },
+        "related-2450": {
+          "name": "related-2450",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random|all registered|allregistered",
+            "tests/standard1273-effects.test.mjs",
+            "tests/standard1929-effects.test.mjs",
+            "tests/standard1304-effects.test.mjs",
+            "tests/standard1486-effects.test.mjs",
+            "tests/standard2061-effects.test.mjs",
+            "tests/standard1611-effects.test.mjs",
+            "tests/standard2014-effects.test.mjs",
+            "tests/standard1826-effects.test.mjs",
+            "tests/standard2230-effects.test.mjs",
+            "tests/standard1944-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 224.743,
+          "log": "tmp/duema-target-10000/related-2450.log",
+          "passed": 461,
+          "logSha256": "00a4fd62e104edc04e4eeb95361397da08dc769bcb851046d8a8d9ff7df0020a"
+        },
+        "check-2450": {
+          "name": "check-2450",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 31.237,
+          "log": "tmp/duema-target-10000/check-2450.log",
+          "passed": 0,
+          "logSha256": "e48f0d104782303c3d0bb0bf500572933ae857300d8632b97dbe125772e25606"
+        },
+        "audit-2450": {
+          "name": "audit-2450",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.698,
+          "log": "tmp/duema-target-10000/audit-2450.log",
+          "passed": 0,
+          "logSha256": "c7542d510fe2b0a8d5a48da564a21aed66e82873a1fa6f51e2dba1cc03eaa8ef"
+        },
+        "invariants-2450": {
+          "name": "invariants-2450",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2450"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.534,
+          "log": "tmp/duema-target-10000/invariants-2450.log",
+          "passed": 0,
+          "logSha256": "6be7e70ec674b778855bca065a90d09fc62157e5c6d1084720cf3818213c4787"
+        },
+        "official-2450-rulings": {
+          "name": "official-2450-rulings",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/official-rulings2450.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.852,
+          "log": "tmp/duema-target-10000/official-2450-rulings.log",
+          "passed": 0,
+          "logSha256": "d38c1050ab9b14186829ff96242d2799f08567fbb25b6f080f623e10cc009b99"
+        }
+      },
+      "totalTestsPassed": 502,
+      "manifest": "tools/support-phase-2450.json",
+      "supported": 11417,
+      "pending": 430,
+      "engineVersion": "0.602.975",
+      "held": [
+        {
+          "id": "dm12-005",
+          "reason": "Official QA_old35224 requires separate surviving bases with old evolution-base assignment semantics, distinct from native Star single-base reconstruction; no partial Star mapping."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Global opponent-only deck-stay replacement must preserve card-effect actor and nonchaining including literal Adamski QA33624, Zaruba/H.D.2/judge; native deck shuffle hook currently bypasses hand/draw destinations."
+        },
+        {
+          "id": "dm23rp4-S04",
+          "reason": "Optional once-per-turn Gaia entry replacement must offer before Revolution Change preview and roll back usage on failed swap per QA45220; current native entryWouldReplace is unconditional boolean, so no partial gaiaEntry flag."
+        }
+      ],
+      "nextCandidates": [
+        "dm24-008",
+        "dmex08-222",
+        "dmr18-s02"
+      ],
+      "verificationScope": "Paid3 Shield Force chosen or declined, reference shield loss/group identity, native2000/no sickness bypass. Literal QA35639 draw3 becomes draw6 then choose3 from entire hand in chosen deck-bottom order, no interleaved returns; optional decline, one replacement only across multiple Pirorons/other draw replacements, drawn count/late deck exhaustion and no-loss guards, ignored/sealed sources, own/opponent turn, private account projection and encrypted continuation/physical inventory.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2449,
-    "nextPhase": 2450,
+    "lastVerifiedPhase": 2450,
+    "nextPhase": 2451,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp14-040",
-      "dm23rp4-S04",
-      "dmx15-002"
+      "dm24-008",
+      "dmex08-222",
+      "dmr18-s02"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -745179,12 +745368,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2449,
-      "baseline": "e8a89d8b35db33f7245284b1dda1461aef2c633e",
-      "supportedNames": 11416,
-      "artifact": "tools/target10000-registration-checkpoint-2449.json",
-      "checkedAt": "2026-12-02T17:10:12.547Z",
-      "codeCommit": "0f6357967b145c1016d7c0db7b61e6dfc6c16084"
+      "phase": 2450,
+      "baseline": "98923a5ed34efffbd74b799970e08ccc37af5895",
+      "supportedNames": 11417,
+      "artifact": "tools/target10000-registration-checkpoint-2450.json",
+      "checkedAt": "2026-12-02T17:22:48.348Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -748304,8 +748492,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11416,
-      "remaining": 433,
+      "currentNames": 11417,
+      "remaining": 432,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -748314,19 +748502,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2449,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2449.json",
+      "lastPhase": 2450,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2450.json",
       "nextCandidates": [
-        "dmrp14-040",
-        "dm23rp4-S04",
-        "dmx15-002"
+        "dm24-008",
+        "dmex08-222",
+        "dmr18-s02"
       ],
-      "resumeProcedure": "Nextphase2450 continue genuine registrations; research dmrp14-040 Draghenge deck-stay controller provenance, dm23rp4-S04 Aniomakua entry replacement, dm12-005 Soul Phoenix split-evolution leave, dmex08-222 Blackbeard (printed one-copy limit). Do not use partial external condition approximations. Kenguren dmex18-067 broad official search reveals dm32-101/dmc64-042/HC with same name except wave-dash; review all images before alias reconciliation. ADAM QA32475 and older21/fullsuite pending preserved. Each verified batch focused+related+check+audit+invariants, explicit localcommit; no push/publication/Netlify/whole npm test.",
-      "lastVerifiedCodeCommit": "0f6357967b145c1016d7c0db7b61e6dfc6c16084",
-      "lastVerifiedCommit": "0f6357967b145c1016d7c0db7b61e6dfc6c16084",
-      "originalListRemaining": 431,
+      "resumeProcedure": "Nextphase2451 research promoy13-029 BatraiouDX, dmr18-s02 MasterG, dmrp16-028 Gokuakujou from tmp/duema-target-10000/research-promoy13-029.json. Native g588FireBattleReplace already implements exact optional other Fire battle substitution; new hand-entry attack watcher and battle5000 needs full verification. MasterG odd/even leave replacement and field end-attack shield replacement require complete behavior. Keep ADAM literalQA32475 and all older21/fullsuite pending. Currentphase2450 passed41 focused and full related draw/shield/native regression group; this224.743s group must not repeat without changes/failures. Continue official grouped research and local verified commits only; no push/publication/Netlify/whole npm test.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 430,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "61 genuine supported names since11355; actual11416; literal494 target11849 gap433. Known catalogue11847 and pending431; two additional distinct official discoveries required. GGG Drive1 newname. Kenguren apparent pending is an existing registered card with dash punctuation variant; not counted pending further official image identity verification.",
+      "countExplanation": "62 genuine supported names since11355; current11417. Literal494 target11849 gap432. Known catalogue11847/pending430 after prior verified duplicate folds; two extra distinct official discoveries still required. Phase2450 Piroron is one genuine new supported type; candidates requiring unsupported global semantics are explicitly held, not partially counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -748646,40 +748834,9 @@
       }
     },
     "nextBatchResearch": {
-      "phase": 1686,
-      "baseline": "b8de67b1",
-      "status": "completed-verified",
-      "directory": "tmp/duema-phase-1686",
-      "exactPrints": 7,
-      "candidates": [
-        {
-          "id": "dmx01-023",
-          "name": "サイチェン・ピッピー"
-        },
-        {
-          "id": "dmx02-003",
-          "name": "スーパー・サイチェン・ピッピー"
-        },
-        {
-          "id": "dmd18-007",
-          "name": "ガイアール・ゼロ"
-        }
-      ],
-      "remaining": [
-        "公式画像7枚の目視照合と原本/再録の全文比較。",
-        "セイバー:ビクトリーはQA39642によりVIC/WVCをVマークなしでも扱う。原本ガイアールのみを特例にせず、対象となる登録済みカードの公式レアリティを照合する。",
-        "相手ターン中の破棄は相手効果に限定しない。1枚破棄につき元ガイアール1体まで（旧QA36308）。",
-        "ガイアールゼロは既存IDを優先し、Wブレイクの全シールドへの効果と置換済みブレイクを再現する（旧QA37298/36309）。",
-        "全文実装後に固有/関連テスト、check/audit/nameKey再集計と検証済みローカルコミット。"
-      ],
-      "rules": [
-        "https://dm.takaratomy.co.jp/rule/qa/39642/",
-        "https://dm.takaratomy.co.jp/rule/qa_old/36308/",
-        "https://dm.takaratomy.co.jp/rule/qa_old/37298/"
-      ],
-      "supportedNamesUnchanged": 9294,
-      "manifest": "tools/support-phase-1686.json",
-      "checkpoint": "tools/target9500-registration-checkpoint-1686.json"
+      "phase": 2451,
+      "file": "tmp/duema-target-10000/research-promoy13-029.json",
+      "status": "official-pages-images-downloaded-not-yet-reviewed"
     },
     "validationPolicy": {
       "approvedOn": "2026-11-23",
@@ -780718,7 +780875,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2449,
+      "phase": 2450,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -781356,8 +781513,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11416,
-      "remaining": 433,
+      "currentNames": 11417,
+      "remaining": 432,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -781366,19 +781523,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2449,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2449.json",
+      "lastPhase": 2450,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2450.json",
       "nextCandidates": [
-        "dmrp14-040",
-        "dm23rp4-S04",
-        "dmx15-002"
+        "dm24-008",
+        "dmex08-222",
+        "dmr18-s02"
       ],
-      "resumeProcedure": "Nextphase2450 continue genuine registrations; research dmrp14-040 Draghenge deck-stay controller provenance, dm23rp4-S04 Aniomakua entry replacement, dm12-005 Soul Phoenix split-evolution leave, dmex08-222 Blackbeard (printed one-copy limit). Do not use partial external condition approximations. Kenguren dmex18-067 broad official search reveals dm32-101/dmc64-042/HC with same name except wave-dash; review all images before alias reconciliation. ADAM QA32475 and older21/fullsuite pending preserved. Each verified batch focused+related+check+audit+invariants, explicit localcommit; no push/publication/Netlify/whole npm test.",
-      "lastVerifiedCodeCommit": "0f6357967b145c1016d7c0db7b61e6dfc6c16084",
-      "lastVerifiedCommit": "0f6357967b145c1016d7c0db7b61e6dfc6c16084",
-      "originalListRemaining": 431,
+      "resumeProcedure": "Nextphase2451 research promoy13-029 BatraiouDX, dmr18-s02 MasterG, dmrp16-028 Gokuakujou from tmp/duema-target-10000/research-promoy13-029.json. Native g588FireBattleReplace already implements exact optional other Fire battle substitution; new hand-entry attack watcher and battle5000 needs full verification. MasterG odd/even leave replacement and field end-attack shield replacement require complete behavior. Keep ADAM literalQA32475 and all older21/fullsuite pending. Currentphase2450 passed41 focused and full related draw/shield/native regression group; this224.743s group must not repeat without changes/failures. Continue official grouped research and local verified commits only; no push/publication/Netlify/whole npm test.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 430,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "61 genuine supported names since11355; actual11416; literal494 target11849 gap433. Known catalogue11847 and pending431; two additional distinct official discoveries required. GGG Drive1 newname. Kenguren apparent pending is an existing registered card with dash punctuation variant; not counted pending further official image identity verification.",
+      "countExplanation": "62 genuine supported names since11355; current11417. Literal494 target11849 gap432. Known catalogue11847/pending430 after prior verified duplicate folds; two extra distinct official discoveries still required. Phase2450 Piroron is one genuine new supported type; candidates requiring unsupported global semantics are explicitly held, not partially counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -833452,10 +833609,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2449,
+    "phase": 2450,
     "threshold": 11849,
-    "supportedNames": 11416,
-    "pendingNames": 431,
+    "supportedNames": 11417,
+    "pendingNames": 430,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -833464,7 +833621,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2449.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2450.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
