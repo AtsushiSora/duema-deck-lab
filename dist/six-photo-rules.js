@@ -10504,6 +10504,7 @@ export function createSixPhotoRules(api){
   start(s,t,Array.from({length:n},()=>({op:'AuraGr1353'})));break;
  }
  case'g34_GraveSpell594':{
+  if(used792(s,t,t))break;
   const rows=graveSpellOptions594(s,t);
   if(!t.g1353DLSys)choice(s,t,t.g2248EnemyGrave?'相手の墓地から呪文を1枚唱える？':t.g2388AnyCost?'いずれかの墓地から呪文を1枚唱える？':'コスト'+t.max+'以下の呪文をどちらかの墓地から唱える',[...rows,...(t.optional?[skip()]:[])]);
   else if(rows.length)choice(s,t,'DL-Sys：相手の墓地の呪文を唱える？',[...rows,skip()]);
@@ -11566,7 +11567,8 @@ export function createSixPhotoRules(api){
  case'g34_FumiHandOrder2389':{const owner=1-t.p,h=s.players[owner].battle.find(y=>key(y)===key(t.host)&&!y.sealed&&api.isCreature(s,y)),r=t.refs.find(r=>r.uid===v),y=r&&s.players[owner].hand.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);if(h&&y&&api.canMoveZone(s,owner,'hand')){remove(s.players[owner].hand,y.uid);clear(y,'under');y.faceUp=true;(h.under??=[]).push(y);put(s,{...t,refs:t.refs.filter(r=>r.uid!==v)});}break;}
  case'g34_GraveSpell594':{
   if(t.g1353DLSys)put(s,{...t,op:'g34_AuraReattach1353'});
-  if(!v||!graveSpellOptions594(s,t).some(({value:r})=>r.owner===v.owner&&r.uid===v.uid&&r.face===v.face&&r.serial===v.serial))break;
+  if(used792(s,t,t)||!v||!graveSpellOptions594(s,t).some(({value:r})=>r.owner===v.owner&&r.uid===v.uid&&r.face===v.face&&r.serial===v.serial))break;
+  if(t.g792Once)(s.once??={})[onceKey792(t,t)]=s.turn;
   const foreign=v.owner!==t.p,origin=foreign?'g34Holding':'grave',grave=s.players[v.owner].grave;
   const x=foreign?remove(grave,v.uid):grave.find(x=>x.uid===v.uid);
   if(foreign){x.cardOwner=v.owner;x.g5Origin='grave';(own.g34Holding??=[]).push(x);}
@@ -16088,9 +16090,14 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(s.g20LeavingUids&&s.leaving)s.leaving.g838GraveCount=(s.leaving.g838GraveCount||0)+all.length;
   else flushGrave838(s,all.length);
   for(const x of s.players[1-p].battle){
-   if(x.sealed||x.faceDown||s.g20LeavingUids?.includes(x.uid)||!card(x).g1276OpponentGrave||!api.isCreature(s,x))continue;
-   const defs=effective(x,s).g1276OpponentGrave;
+   if(x.sealed||x.faceDown||s.g20LeavingUids?.includes(x.uid)||!(card(x).g1276OpponentGrave||card(x).g2418Cycle||x.g393JCopies?.length||x.g1357Copies?.length)||!api.isCreature(s,x))continue;
+   const c=effective(x,s),defs=c.g1276OpponentGrave;
    if(defs)for(const y of all)queue(s,1-p,x,defs);
+   if(c.g2418Cycle)for(const y of all){
+    const arrived=faces(api.zoneCard(s,p,y,'grave'));
+    if(arrived.some(c=>c.type==='spell'))queue(s,1-p,x,[{op:'GraveSpell594',optional:true,g2248EnemyGrave:true,g2317Ref:{owner:p,uid:y.uid,serial:y.zoneSerial||0},g792Once:'cycleSpell2418',castLabel:c.name}]);
+    if(arrived.some(c=>c.type==='creature'))queue(s,1-p,x,[{op:'Draw',n:1,optional:true,g792Once:'cycleCreature2418'}]);
+   }
   }
   const copies=y=>api.doubledGraveArrival1345(p,y)?2:1;
   for(const y of all)if(card(y).g590SelfGraveBottom)

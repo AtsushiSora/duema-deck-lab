@@ -1,0 +1,229 @@
+{
+  "phase": 2418,
+  "checkedAt": "2026-12-02T07:55:17.603Z",
+  "baseline": "34735c87b4e30146bd97526ab29495ffa52d622d",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11369,
+  "currentNames": 11370,
+  "remainingNames": 479,
+  "added": [
+    {
+      "id": "dm24ex2-035",
+      "name": "復活の竜炎 ボルメテウス・サイクル"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2418,
+    "baseline": "34735c87b4e30146bd97526ab29495ffa52d622d",
+    "originalDefinitionsUnchanged": 11369,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11370,
+    "uniqueIds": 11370,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 11369,
+    "existingImageReferenceRowsUnchanged": 15224,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2418": {
+      "name": "official-2418",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2418.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.347,
+      "log": "tmp/duema-target-10000/official-2418.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2418-all": {
+      "name": "focused-2418-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2418-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.354,
+      "log": "tmp/duema-target-10000/focused-2418-all.log",
+      "passed": 31,
+      "logSha256": "48ec0983ba8327b13954c12797fc36d638f988ff672e9f78963695ac1c72f9cb"
+    },
+    "related-2418": {
+      "name": "related-2418",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2248-effects.test.mjs",
+        "tests/standard2317-effects.test.mjs",
+        "tests/standard2388-effects.test.mjs",
+        "tests/standard1276-effects.test.mjs",
+        "tests/standard792-effects.test.mjs",
+        "tests/standard1534-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 16.586,
+      "log": "tmp/duema-target-10000/related-2418.log",
+      "passed": 277,
+      "logSha256": "569037228c1c8177234c6fe82700c60508da550383f43fe30f98698d3cabf6df"
+    },
+    "check-2418": {
+      "name": "check-2418",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.403,
+      "log": "tmp/duema-target-10000/check-2418.log",
+      "passed": 0,
+      "logSha256": "dff66b3bfbc5d5f1cd1bb2054ac3c650fe2c582f1eaffbec02bcbb323a2e1669"
+    },
+    "audit-2418": {
+      "name": "audit-2418",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.594,
+      "log": "tmp/duema-target-10000/audit-2418.log",
+      "passed": 0,
+      "logSha256": "4f6e438a60c36a416f5ac29311ba012cb88abeba0f307330035510272a1e7a7b"
+    },
+    "invariants-2418": {
+      "name": "invariants-2418",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2418"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.472,
+      "log": "tmp/duema-target-10000/invariants-2418.log",
+      "passed": 0,
+      "logSha256": "502f9866998c23c9c2f5adca409584d65174a4934a09d22964ae96fd6805f038"
+    },
+    "online-2418": {
+      "name": "online-2418",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining and refreshing|public online gears|Advance projects an equipped Dragheart|selected printings survive)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.664,
+      "log": "tmp/duema-target-10000/online-2418.log",
+      "passed": 5,
+      "logSha256": "0f5dcfb2a69b2cabcb69bacdf316c040134f6413bbefbd20723c6ac162680e15"
+    }
+  },
+  "totalTestsPassed": 313,
+  "manifest": "tools/support-phase-2418.json",
+  "supported": 11370,
+  "pending": 479,
+  "engineVersion": "0.602.943",
+  "held": [
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official QA_old35021 allows simultaneous Aqua Soldier return to provide the discard cost before Giga Stand grave-to-hand replacement. Current leave planning resolves all replacement choices before movement; return-then-discard would also wrongly allow discarding Giga itself. Hold until full ordering supports the literal ruling."
+    },
+    {
+      "id": "dm16-006",
+      "name": "円舞の使徒ラストル",
+      "reason": "Official QA_old35342 protects an entire opponent-turn discard batch with one destruction replacement. Requires full batch replacement and actual destruction-cost ordering; no partial single-card implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official QA42145: battle-to-mana replacement must leave Tiger in place with no departure or new entry, while all other non-hand origins enter battle. A late addZone hook would incorrectly replay entry/leave."
+    }
+  ],
+  "nextCandidates": [
+    "dmx25-l01",
+    "dm23ex1-020",
+    "dm26rp1-027"
+  ],
+  "verificationScope": "Complete official image/text/stats/exact print search and regulation; each-player entry mill2; separate per-physical-source spell/creature once-per-turn triggers from all zones, twinpact both faces and native ordering, decline preserves use, exact grave incarnation and foreign ownership/finish replacement, real Sylix QA45914 and twinpact QA45589, ignored/sealed/source departure, encrypted save/communication and casting restrictions.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2418-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2418-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.731,
+      "log": "tmp/duema-target-10000/focused-2418-all-previous-1796198012859281000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2418-all.log",
+      "reason": "Only new suppression fixture failed: g35Ignored is a turn marker (not boolean) and sealing is stored in own.seals with sealOf (not on the body). Corrected fixture to actual engine representations. All31 tests pass; same-zone foreign cast does not create false grave arrival."
+    },
+    {
+      "name": "focused-2418-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2418-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.189,
+      "log": "tmp/duema-target-10000/focused-2418-all-previous-1796198056431874000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2418-all.log",
+      "reason": "Only new suppression fixture failed: g35Ignored is a turn marker (not boolean) and sealing is stored in own.seals with sealOf (not on the body). Corrected fixture to actual engine representations. All31 tests pass; same-zone foreign cast does not create false grave arrival."
+    },
+    {
+      "name": "focused-2418-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2418-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.108,
+      "log": "tmp/duema-target-10000/focused-2418-all-previous-1796198085385647000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2418-all.log",
+      "reason": "Only new suppression fixture failed: g35Ignored is a turn marker (not boolean) and sealing is stored in own.seals with sealOf (not on the body). Corrected fixture to actual engine representations. All31 tests pass; same-zone foreign cast does not create false grave arrival."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}
