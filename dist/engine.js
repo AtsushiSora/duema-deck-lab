@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.984';
+export const ENGINE_VERSION='0.602.985';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1481,20 +1481,37 @@ if(!cards.length)return;if(zone==='deckShuffle1365'||zone==='graveReplacement136
   if(invalid.length)addZone(s,p,'grave',...invalid);
   cards=cards.filter(x=>!invalid.includes(x));if(!cards.length)return;
  }
- // Tels Luth's later official text is a replacement, so the card never arrives in the grave.
- if(zone==='grave'&&effectActor(s)===1-p&&s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g2144ManaStay)){
+ // Mana burial replacements are chosen before the original grave arrival (609.8).
+ // Keep mana provenance/state in the existing transient action transaction, never in saves.
+ if(zone==='grave'){
   const origins=manaOrigins1653(s,cards);
-  cards=cards.filter((x,i)=>{const previous=origins[i],saved=manaState2144(s,x);
-   if(previous?.zone!=='mana'||previous.p!==p||!saved||saved.p!==p||committedDeckMoves1365.has(x)||skipCarolReturn.has(x)||skipGraveShuffle1346.has(x)||deckTaskContexts1365.get(s)?.replacement)return true;
-   const c=card(x),competing=(c.carolReturns&&(carolMarkedInMana.has(x)||carolReturns(s,p,x)))||c.g1346GraveShuffle;
-   if(competing){const tx=manaTransaction;if(!tx)throw Error('マナ移動の置換を選ぶ処理がありません');const index=tx.deckIndex++,selected=tx.deckChoices[index];
-    const choices=[{source:s.players[p].battle.find(y=>!y.sealed&&!y.faceDown&&effectiveCard(y,s).g2144ManaStay).cardId,label:'テルス・ルースでマナゾーンにとどめる'},{source:x.cardId,label:c.carolReturns?c.name+'で手札に戻す':c.name+'で山札をシャッフルする'}];
-    if(selected===undefined)throw new DeckSelectionRequired1365({player:p,deckIndex:index,title:'マナ移動の置換を選ぶ',choices});
-    if(![0,1].includes(selected))throw Error('マナ移動の置換を確認できません');if(selected===1)return true;
+  cards=cards.filter((x,i)=>{
+   const previous=origins[i],owner=previous?.p,saved=manaState2144(s,x);
+   if(previous?.zone!=='mana'||!saved||saved.p!==owner||committedDeckMoves1365.has(x)||skipCarolReturn.has(x)||skipGraveShuffle1346.has(x)||deckTaskContexts1365.get(s)?.replacement)return true;
+   const sources=s.players[owner].battle.filter(y=>!y.sealed&&!y.faceDown&&isCreature(s,y));
+   const parolo=sources.find(y=>effectiveCard(y,s).g2460Parolo);
+   const tels=owner===p&&effectActor(s)===1-p&&sources.find(y=>effectiveCard(y,s).g2144ManaStay);
+   if(!parolo&&!tels)return true;
+   const c=card(x),carol=c.carolReturns&&(carolMarkedInMana.has(x)||carolReturns(s,p,x)),shuffle=c.g1346GraveShuffle;
+   const choices=[...(parolo?[{source:parolo.cardId,label:'パロロで墓地のかわりに手札に加える',mode2460:'hand',g2460Parolo:true,score:30}]:[]),
+    ...(tels?[{source:tels.cardId,label:'テルス・ルースでマナゾーンにとどめる',mode2460:'stay',g2460Parolo:!!parolo,score:20}]:[]),
+    ...(carol||shuffle?[{source:x.cardId,label:carol?c.name+'で手札に戻す':c.name+'で山札をシャッフルする',mode2460:'native',g2460Parolo:!!parolo,score:10}]:[]),
+    ...(!tels&&!carol&&!shuffle?[{source:parolo.cardId,label:'置換せず墓地に置く',mode2460:'grave',g2460Parolo:true,score:0}]:[])];
+   let selected=0;
+   if(choices.length>1){const tx=manaTransaction;if(!tx)throw Error('マナ移動の置換を選ぶ処理がありません');const index=tx.deckIndex++;selected=tx.deckChoices[index];
+    if(selected===undefined)throw new DeckSelectionRequired1365({player:owner,deckIndex:index,title:'マナ移動の置換を選ぶ',choices});
+    if(!Number.isInteger(selected)||!choices[selected])throw Error('マナ移動の置換を確認できません');
+   }
+   const chosen=choices[selected];
+   if(chosen.mode2460==='native'||chosen.mode2460==='grave')return true;
+   if(chosen.mode2460==='hand'){
+    battleGraveSources1122.delete(x);battleGraveWatchers1126.delete(x);evolutionGraveSources.delete(x);
+    addZone(s,x.cardOwner??owner,'hand',x);
+    log(s,owner,'graveReplace',card(x).name+'をパロロで墓地のかわりに手札に加える',{cardId:x.cardId,source:parolo.cardId});return false;
    }
    for(const k of Object.keys(x))delete x[k];Object.assign(x,structuredClone(saved.state));
-   if(!s.players[p].mana.some(y=>y.uid===x.uid))s.players[p].mana.splice(Math.max(0,saved.index),0,x);
-   noteZone1653(s,p,'mana',x);log(s,p,'manaProtect',card(x).name+'はテルス・ルースの効果でマナゾーンにとどまる',{cardId:x.cardId});return false;
+   if(!s.players[owner].mana.some(y=>y.uid===x.uid))s.players[owner].mana.splice(Math.max(0,saved.index),0,x);
+   noteZone1653(s,owner,'mana',x);log(s,owner,'manaProtect',card(x).name+'はテルス・ルースの効果でマナゾーンにとどまる',{cardId:x.cardId});return false;
   });if(!cards.length)return;
  }
  if(zone==='shields'){cards=replaceShieldCards1781(s,p,cards);if(!cards.length)return;}
@@ -7466,7 +7483,7 @@ function legalActionsCore1363(s){
   if(d.type==='battleChoiceZone1369')out=[...d.zones.map(zone=>option('battleChoiceZone1369',(({battle:'バトルゾーン',grave:'墓地',mana:'マナゾーン',hand:'手札',deck:'山札',extra:'超次元ゾーン'})[zone]||zone)+'から先に選ぶ',{zone})),...(d.cancel>=0?[option('battleChoiceZone1369','召喚をやめる',{zone:'cancel'})]:[])];
   if(d.type==='battleChoiceKind1369')out=[option('battleChoiceKind1369','クリーチャーから選ぶ',{creature:true}),option('battleChoiceKind1369','クリーチャー以外から選ぶ',{creature:false})];
   if(d.type==='battleChoiceCount1369')out=d.counts.map(n=>option('battleChoiceCount1369',n+'枚選ぶ',{n}));
-  if(d.type==='deckMove1365')return d.choices.map((x,id)=>option('deckMove1365',x.label,{id,choice:id,player:p,cardId:x.source,...(x.g2430Position!==undefined?{score:x.score}:{})}));
+  if(d.type==='deckMove1365')return d.choices.map((x,id)=>option('deckMove1365',x.label,{id,choice:id,player:p,cardId:x.source,...(x.g2430Position!==undefined||x.g2460Parolo?{score:x.score}:{})}));
   if(d.type==='shieldStay1352')return [
    option('chooseShieldStay1352',card(d.source).name+'でシールドに残す',{choice:'stay',cardId:d.source}),
    option('chooseShieldStay1352','シールド・ゴーの置換で墓地に置く',{choice:'grave'})
@@ -7944,7 +7961,7 @@ function stepWithEffect1363(s,action,manualMana){return withEffect(s,s.decision?
   if(a.kind==='confirmMana')return executeManaMove(s,d.action,d.baseDecision,[...d.payments,d.pool.some(x=>x.paymentOptional2020)?{ids:[...d.selected],values2020:d.pool.filter(x=>x.paymentOptional2020).map(x=>[x.uid,x.paymentValue])}:[...d.selected]],d.randomTape,d.drawChoices||[],d.manualMana??true,d.deckChoices||[]);
  }
  if(!manualMana&&(s.players.some(own=>own.battle.some(x=>!x.sealed&&!x.faceDown&&effectiveCard(x,s).g2144ManaStay))||s.g1365DeckRules||deckShuffleSources1365(s).length||s.players.some(own=>[...own.battle,...own.hand,...own.grave].some(x=>card(x).g1365DeckShuffle||card(x).g2430DeckBottom))||s.players.some(p=>p.deck.some(x=>card(x).g1335VividDraw))||
-  physicalCards(s).some(x=>card(x)?.g2144ManaStay||card(x)?.g2459Bell||x.g1357Copies?.length&&(effectiveCard(x,s).g2014FirstDrawSearch||effectiveCard(x,s).g2230Poseidon)||card(x)?.g2230Poseidon||card(x)?.g2014FirstDrawSearch||card(x)?.g2061FirstDrawUntap||card(x)?.g45Babylonia||card(x)?.g1273FirstDrawReplacement||card(x)?.g1826LastDrawReturn||card(x)?.g1486ShieldForce?.g2450Piroron||card(x)?.hyper?.g1929DoubleDraw)))
+  physicalCards(s).some(x=>card(x)?.g2144ManaStay||card(x)?.g2460Parolo||card(x)?.g2459Bell||x.g1357Copies?.length&&(effectiveCard(x,s).g2014FirstDrawSearch||effectiveCard(x,s).g2230Poseidon||effectiveCard(x,s).g2460Parolo)||card(x)?.g2230Poseidon||card(x)?.g2014FirstDrawSearch||card(x)?.g2061FirstDrawUntap||card(x)?.g45Babylonia||card(x)?.g1273FirstDrawReplacement||card(x)?.g1826LastDrawReturn||card(x)?.g1486ShieldForce?.g2450Piroron||card(x)?.hyper?.g1929DoubleDraw)))
   return executeManaMove(s,typeof action==='number'?getLegalActions(s)[action]:action,s.decision,[],[],[],false);
  if(manualMana)return executeManaMove(s,typeof action==='number'?getLegalActions(s)[action]:action);
  return stepCore(s,action);

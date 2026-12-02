@@ -384282,15 +384282,81 @@
       "g2459Bell": true,
       "supportBatch": "phase-2459",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25-020",
+      "name": "回神パロロ",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ゴッド/グランド・デビル/ビーストフォーク",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nカードが自分のマナゾーンから墓地に置かれる時、墓地に置くかわりに手札に加えてもよい。\nG・リンク《戦神アロロ》の右横。\nこのクリーチャーがリンクしていてバトルに勝った時、自分の山札の上から１枚目をマナゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-020",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g31God": "right",
+      "g1079GodPartner": "dm25-012",
+      "g2460Parolo": true,
+      "g2248GodBattleWinAbilities": [
+        {
+          "linked": true,
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2460",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25-012",
+      "name": "戦神アロロ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 8000,
+      "race": "ティラノ・ドレイク/ゴッド",
+      "text": "自分のターンのはじめに、カードを１枚、自分のマナゾーンから墓地に置く。\nW・ブレイカー\nG・リンク《回神パロロ》の左横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「T・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-012",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g31God": "left",
+      "g1079GodPartner": "dm25-020",
+      "breaker": 2,
+      "g1922LinkedBreaker": 3,
+      "supportBatch": "phase-2460",
+      "supportKind": "effect",
+      "g2460GodStart": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "grave",
+          "n": 1
+        }
+      ]
     }
   ],
   "supportExpansion": {
-    "phase": 2459,
-    "checkedAt": "2026-12-02T19:28:08.333Z",
-    "baseCount": 11427,
-    "newEffectCards": 1,
+    "phase": 2460,
+    "checkedAt": "2026-12-02T19:54:17.618Z",
+    "baseCount": 11428,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11428,
+    "totalCount": 11430,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -424097,6 +424163,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40777/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2459,
+        "checkedAt": "2026-12-02T19:28:08.333Z",
+        "baseCount": 11427,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11428,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

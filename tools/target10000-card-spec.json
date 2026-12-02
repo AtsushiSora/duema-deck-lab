@@ -174114,5 +174114,77 @@
       },
       "g2459Bell": true
     }
+  },
+  "dm25-020": {
+    "phase": 2460,
+    "faces": [
+      {
+        "name": "回神パロロ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nカードが自分のマナゾーンから墓地に置かれる時、墓地に置くかわりに手札に加えてもよい。\nG・リンク《戦神アロロ》の右横。\nこのクリーチャーがリンクしていてバトルに勝った時、自分の山札の上から１枚目をマナゾーンに置いてもよい。",
+        "race": "ゴッド/グランド・デビル/ビーストフォーク",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g31God": "right",
+      "g1079GodPartner": "dm25-012",
+      "g2460Parolo": true,
+      "g2248GodBattleWinAbilities": [
+        {
+          "linked": true,
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25-012": {
+    "phase": 2460,
+    "faces": [
+      {
+        "name": "戦神アロロ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分のターンのはじめに、カードを１枚、自分のマナゾーンから墓地に置く。\nW・ブレイカー\nG・リンク《回神パロロ》の左横(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、どちらか１枚を選ぶ)\nこのクリーチャーは、リンクしている時「T・ブレイカー」を得る。",
+        "race": "ティラノ・ドレイク/ゴッド",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g31God": "left",
+      "g1079GodPartner": "dm25-020",
+      "breaker": 2,
+      "g1922LinkedBreaker": 3,
+      "g2460GodStart": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "to": "grave",
+          "n": 1
+        }
+      ]
+    }
   }
 }
