@@ -152824,5 +152824,584 @@
         "g2378PsychicBounceStay": "any"
       }
     }
+  },
+  "dmd19-002": {
+    "phase": 2379,
+    "faces": [
+      {
+        "name": "獄龍刃 ディアボロス",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このドラグハートをバトルゾーンに出した時、クリーチャーを１体、自分の墓地から手札に戻す。\n龍解：自分のターンのはじめに、クリーチャーを２体、自分の手札から捨ててもよい。そうした場合、このドラグハートをクリーチャー側に裏返し、アンタップする。 （ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "破滅の悪魔龍 ディアジゴク",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーが攻撃する時、バトルゾーンにある相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーは、自分の墓地にある闇のカード１枚につき?1000される。（パワー０以下のクリーチャーは破壊される）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "DiabolosDiscard2379"
+        }
+      ],
+      "dragheartBack": {
+        "name": "破滅の悪魔龍 ディアジゴク",
+        "type": "creature",
+        "cost": 7,
+        "power": 8000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmd19-002b.jpg",
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "CountPowerMinus1123",
+            "zone": "grave",
+            "filter": {
+              "anyFaceColor": "闇"
+            },
+            "base": 0,
+            "per": 1000
+          }
+        ]
+      }
+    }
+  },
+  "dmrp21-TR1": {
+    "phase": 2379,
+    "faces": [
+      {
+        "name": "獄龍刃 ディアボロス",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このドラグハートが出た時、クリーチャーを１体、自分の墓地から手札に戻す。\n龍解：自分のターンのはじめに、クリーチャーを２体、自分の手札から捨ててもよい。そうしたら、このドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーが離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "破滅の悪魔龍 ディアジゴク",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "このクリーチャーが攻撃する時、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーは、自分の墓地にある闇のカード１枚につき−1000される。（パワー０以下のクリーチャーは破壊される）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "DiabolosDiscard2379"
+        }
+      ],
+      "dragheartBack": {
+        "name": "破滅の悪魔龍 ディアジゴク",
+        "type": "creature",
+        "cost": 7,
+        "power": 8000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmd19-002b.jpg",
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "CountPowerMinus1123",
+            "zone": "grave",
+            "filter": {
+              "anyFaceColor": "闇"
+            },
+            "base": 0,
+            "per": 1000
+          }
+        ]
+      }
+    }
+  },
+  "dmex03-036": {
+    "phase": 2379,
+    "faces": [
+      {
+        "name": "聖剣ナ・ベイベー",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "これを装備したクリーチャーが攻撃する時、自分の山札の上から６枚を墓地に置いてもよい。\n龍解：自分のターンの終わりに、自分の墓地にカードが９枚以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "六剣ロール",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スレイヤー\nW・ブレイカー\n返霊６（このクリーチャーが攻撃する時、自分の墓地からカードを６枚、好きな順序で山札の一番下に置いてもよい。そうした場合、このクリーチャーの d能力を使う）\nd相手のクリーチャーを１体破壊する。",
+        "race": "アウトレイジ/サムライ/エイリアン/スペシャルズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "g2302WeaponAttack": [
+        {
+          "op": "Mill",
+          "n": 6,
+          "optional": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "grave",
+              "min": 9
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "六剣ロール",
+        "type": "creature",
+        "cost": 5,
+        "power": 6000,
+        "race": "アウトレイジ/サムライ/エイリアン/スペシャルズ",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex03-036b.jpg",
+        "slayer": true,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "deck",
+            "n": 6,
+            "optional": true,
+            "g837Reikon": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true
+                }
+              }
+            ],
+            "title": "返霊6：山札の下に置く順に6枚選ぶ"
+          }
+        ]
+      }
+    }
+  },
+  "dmr15-015": {
+    "phase": 2379,
+    "faces": [
+      {
+        "name": "斬鉄剣 ガイアール・ホーン",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "これを装備したクリーチャーは、「パワーアタッカー+2000」を得、種族にガイアール・コマンド・ドラゴンを追加する。\n龍解：自分のターンの終わりに、これを装備したクリーチャーがタップされていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "熱血龍 ザンテツビッグ・ホーン",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "バトルゾーンにある自分の他のクリーチャーはすべて、種族にガイアール・コマンド・ドラゴンを追加する。\nパワーアタッカー+2000（攻撃中、このクリーチャーのパワーは+2000される）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "g1475WeaponGrants": {
+        "attackBonus": 2000,
+        "raceAdd": [
+          "ガイアール・コマンド・ドラゴン"
+        ]
+      },
+      "g1475TappedRelease": true,
+      "dragheartBack": {
+        "name": "熱血龍 ザンテツビッグ・ホーン",
+        "type": "creature",
+        "cost": 5,
+        "power": 4000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-015b.jpg",
+        "attackBonus": 2000,
+        "breaker": 2,
+        "g1475TappedRelease": false,
+        "g208Auras": [
+          {
+            "other": true,
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "raceAdd": [
+                "ガイアール・コマンド・ドラゴン"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "promoy13-083": {
+    "phase": 2379,
+    "faces": [
+      {
+        "name": "斬鉄剣 ガイアール・ホーン",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "これを装備したクリーチャーは、「パワーアタッカー+2000」を得、種族にガイアール・コマンド・ドラゴンを追加する。\n龍解：自分のターンの終わりに、これを装備したクリーチャーがタップされていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "熱血龍 ザンテツビッグ・ホーン",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "バトルゾーンにある自分の他のクリーチャーはすべて、種族にガイアール・コマンド・ドラゴンを追加する。\nパワーアタッカー+2000（攻撃中、このクリーチャーのパワーは+2000される）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "g1475WeaponGrants": {
+        "attackBonus": 2000,
+        "raceAdd": [
+          "ガイアール・コマンド・ドラゴン"
+        ]
+      },
+      "g1475TappedRelease": true,
+      "dragheartBack": {
+        "name": "熱血龍 ザンテツビッグ・ホーン",
+        "type": "creature",
+        "cost": 5,
+        "power": 4000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-015b.jpg",
+        "attackBonus": 2000,
+        "breaker": 2,
+        "g1475TappedRelease": false,
+        "g208Auras": [
+          {
+            "other": true,
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "raceAdd": [
+                "ガイアール・コマンド・ドラゴン"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmr15-015D": {
+    "phase": 2379,
+    "faces": [
+      {
+        "name": "斬鉄剣 ガイアール・ホーン",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "これを装備したクリーチャーは、「パワーアタッカー+2000」を得、種族にガイアール・コマンド・ドラゴンを追加する。\n龍解：自分のターンの終わりに、これを装備したクリーチャーがタップされていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "熱血龍 ザンテツビッグ・ホーン",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "バトルゾーンにある自分の他のクリーチャーはすべて、種族にガイアール・コマンド・ドラゴンを追加する。\nパワーアタッカー+2000（攻撃中、このクリーチャーのパワーは+2000される）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "4000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "g1475WeaponGrants": {
+        "attackBonus": 2000,
+        "raceAdd": [
+          "ガイアール・コマンド・ドラゴン"
+        ]
+      },
+      "g1475TappedRelease": true,
+      "dragheartBack": {
+        "name": "熱血龍 ザンテツビッグ・ホーン",
+        "type": "creature",
+        "cost": 5,
+        "power": 4000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-015b.jpg",
+        "attackBonus": 2000,
+        "breaker": 2,
+        "g1475TappedRelease": false,
+        "g208Auras": [
+          {
+            "other": true,
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "raceAdd": [
+                "ガイアール・コマンド・ドラゴン"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmex17-064": {
+    "phase": 2379,
+    "faces": [
+      {
+        "name": "斬鉄剣 ガイアール・ホーン",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "これを装備したクリーチャーに、「パワーアタッカー+2000」を与え、種族にガイアール・コマンド・ドラゴンを追加する。（攻撃中、「パワーアタッカー +2000」を持つクリーチャーのパワーを+2000する）\n龍解：自分のターンの終わりに、これを装備したクリーチャーがタップされていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れ場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "熱血龍 ザンテツビッグ・ホーン",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "パワーアタッカー+2000（攻撃中、このクリーチャーのパワーを+2000する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nバトルゾーンにある自分の他のクリーチャーはすべて、種族にガイアール・コマンド・ドラゴンを追加する。",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "g1475WeaponGrants": {
+        "attackBonus": 2000,
+        "raceAdd": [
+          "ガイアール・コマンド・ドラゴン"
+        ]
+      },
+      "g1475TappedRelease": true,
+      "dragheartBack": {
+        "name": "熱血龍 ザンテツビッグ・ホーン",
+        "type": "creature",
+        "cost": 5,
+        "power": 4000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-015b.jpg",
+        "attackBonus": 2000,
+        "breaker": 2,
+        "g1475TappedRelease": false,
+        "g208Auras": [
+          {
+            "other": true,
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "raceAdd": [
+                "ガイアール・コマンド・ドラゴン"
+              ]
+            }
+          }
+        ]
+      }
+    }
   }
 }

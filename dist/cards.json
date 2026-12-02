@@ -376076,21 +376076,224 @@
       },
       "supportBatch": "phase-2378",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd19-002",
+      "name": "獄龍刃 ディアボロス",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "このドラグハートをバトルゾーンに出した時、クリーチャーを１体、自分の墓地から手札に戻す。\n龍解：自分のターンのはじめに、クリーチャーを２体、自分の手札から捨ててもよい。そうした場合、このドラグハートをクリーチャー側に裏返し、アンタップする。 （ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nこのクリーチャーが攻撃する時、バトルゾーンにある相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーは、自分の墓地にある闇のカード１枚につき?1000される。（パワー０以下のクリーチャーは破壊される）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd19-002",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "DiabolosDiscard2379"
+        }
+      ],
+      "dragheartBack": {
+        "name": "破滅の悪魔龍 ディアジゴク",
+        "type": "creature",
+        "cost": 7,
+        "power": 8000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmd19-002b.jpg",
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "CountPowerMinus1123",
+            "zone": "grave",
+            "filter": {
+              "anyFaceColor": "闇"
+            },
+            "base": 0,
+            "per": 1000
+          }
+        ]
+      },
+      "supportBatch": "phase-2379",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex03-036",
+      "name": "聖剣ナ・ベイベー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーが攻撃する時、自分の山札の上から６枚を墓地に置いてもよい。\n龍解：自分のターンの終わりに、自分の墓地にカードが９枚以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nスレイヤー\nW・ブレイカー\n返霊６（このクリーチャーが攻撃する時、自分の墓地からカードを６枚、好きな順序で山札の一番下に置いてもよい。そうした場合、このクリーチャーの d能力を使う）\nd相手のクリーチャーを１体破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-036",
+      "limit": 4,
+      "dragheart": true,
+      "g2302WeaponAttack": [
+        {
+          "op": "Mill",
+          "n": 6,
+          "optional": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "grave",
+              "min": 9
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "六剣ロール",
+        "type": "creature",
+        "cost": 5,
+        "power": 6000,
+        "race": "アウトレイジ/サムライ/エイリアン/スペシャルズ",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex03-036b.jpg",
+        "slayer": true,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "deck",
+            "n": 6,
+            "optional": true,
+            "g837Reikon": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true
+                }
+              }
+            ],
+            "title": "返霊6：山札の下に置く順に6枚選ぶ"
+          }
+        ]
+      },
+      "supportBatch": "phase-2379",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr15-015",
+      "name": "斬鉄剣 ガイアール・ホーン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーは、「パワーアタッカー+2000」を得、種族にガイアール・コマンド・ドラゴンを追加する。\n龍解：自分のターンの終わりに、これを装備したクリーチャーがタップされていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nバトルゾーンにある自分の他のクリーチャーはすべて、種族にガイアール・コマンド・ドラゴンを追加する。\nパワーアタッカー+2000（攻撃中、このクリーチャーのパワーは+2000される）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-015",
+      "limit": 4,
+      "dragheart": true,
+      "g1475WeaponGrants": {
+        "attackBonus": 2000,
+        "raceAdd": [
+          "ガイアール・コマンド・ドラゴン"
+        ]
+      },
+      "g1475TappedRelease": true,
+      "dragheartBack": {
+        "name": "熱血龍 ザンテツビッグ・ホーン",
+        "type": "creature",
+        "cost": 5,
+        "power": 4000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-015b.jpg",
+        "attackBonus": 2000,
+        "breaker": 2,
+        "g1475TappedRelease": false,
+        "g208Auras": [
+          {
+            "other": true,
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "raceAdd": [
+                "ガイアール・コマンド・ドラゴン"
+              ]
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2379",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2378,
-    "checkedAt": "2026-12-02T00:26:01.429Z",
-    "baseCount": 11258,
+    "phase": 2379,
+    "checkedAt": "2026-12-02T00:34:04.919Z",
+    "baseCount": 11261,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11261,
+    "totalCount": 11264,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45084/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -414627,6 +414830,21 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2378,
+        "checkedAt": "2026-12-02T00:26:01.429Z",
+        "baseCount": 11258,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11261,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45084/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
