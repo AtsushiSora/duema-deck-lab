@@ -131,7 +131,7 @@ export function createShieldPhotoRules(api){
   if(p<0)return 0;
   const allyPower=activeUp(s,p).reduce((power,shield)=>{
    const c=card(shield);
-   return power+(c.g1030ShieldAllyPower&&activeCrest(s,c)?c.g1030ShieldAllyPower:0)+(c.g2220Salix&&card(x).g1490Exile?3000:0);
+   return power+(c.g1030ShieldAllyPower&&activeCrest(s,c)?c.g1030ShieldAllyPower:0)+(c.g2220Salix&&card(x).g1490Exile?3000:0)+(c.g2414Silver&&s.active!==p?2000:0);
   },0);
   return allyPower+namedCastle1971(s,p,c).reduce((n,r)=>n+(r.power||0),0)+activeUp(s,1-p).reduce((power,shield)=>power+(card(shield).g668ShieldEnemyPower||0),0);
  },
@@ -203,12 +203,18 @@ export function createShieldPhotoRules(api){
   if(api.selfStopped(s,p))return;const c=effective(x,s);if(c.g33Hikari)on(s,p,x,'Hikari');if(c.g33Golgini)on(s,p,x,'Draw2');},
  snapshot(s){return[0,1].flatMap(p=>[
   ...creatures(s,p).filter(x=>effective(x,s).g33Deka).map(x=>({p,uid:x.uid,source:x.cardId})),
+  ...activeUp(s,p).filter(x=>card(x).g2414Silver).map(x=>{const root=s.players[p].shields.find(r=>api.shieldCards(r).some(y=>y.uid===x.uid));return{p,uid:x.uid,serial:x.zoneSerial||0,source:x.cardId,kind:'silver2414',group:api.shieldGroup(root),rootUid:root.uid,rootSerial:root.zoneSerial||0,victims:creatures(s,p).filter(y=>!y.sealed&&!y.faceDown).map(y=>({uid:y.uid,incarnation:y.incarnation||0,parts:(y.godLinks||[]).map(z=>({uid:z.uid,incarnation:z.incarnation||0})),refs:api.allLayers(y).map(z=>({uid:z.uid,serial:(z.zoneSerial||0)+1}))}))};}),
   ...activeUp(s,p).filter(x=>card(x).g2412Pandora).map(x=>({p,uid:x.uid,source:x.cardId,kind:'pandora2412',
    aliens:creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&String(effective(y,s).race).includes('エイリアン')).map(y=>({uid:y.uid,incarnation:y.incarnation||0,parts:(y.godLinks||[]).map(z=>({uid:z.uid,incarnation:z.incarnation||0})),cost:cost(effective(y,s))===Infinity?'∞':cost(effective(y,s))}))}))
  ]);},
  leaving(s,p,x,snapshot,to,destroy){
   if(destroy&&to==='grave'&&snapshot?.some(y=>!y.kind&&y.uid===x.uid&&y.p===p))on(s,p,x,'UntapDragons');
   for(const row of snapshot||[]){
+   if(row.kind==='silver2414'&&row.p===p&&to==='grave'&&destroy){
+    const victim=row.victims.find(r=>r.uid===x.uid&&r.incarnation===(x.incarnation||0)||r.parts.some(z=>z.uid===x.uid&&z.incarnation===(x.incarnation||0)));
+    const source=activeUp(s,p).find(y=>y.uid===row.uid&&(y.zoneSerial||0)===row.serial&&card(y).g2414Silver);
+    if(victim&&source)api.enqueue(s,p,shieldEffect(p,source,[{op:'SilverGrave2414',group:row.group,rootUid:row.rootUid,rootSerial:row.rootSerial,refs:victim.refs}]));
+   }
    if(row.kind!=='pandora2412'||row.p!==p)continue;
    const victim=row.aliens.find(r=>r.uid===x.uid&&r.incarnation===(x.incarnation||0)||r.parts?.some(z=>z.uid===x.uid&&z.incarnation===(x.incarnation||0)));
    const source=activeUp(s,p).find(y=>y.uid===row.uid&&card(y).g2412Pandora);

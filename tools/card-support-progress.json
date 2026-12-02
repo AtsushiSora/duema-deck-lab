@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11849,
-  "supportedNames": 11365,
-  "pendingNames": 484,
-  "phase": 2413,
-  "added": 3,
+  "supportedNames": 11366,
+  "pendingNames": 483,
+  "phase": 2414,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -152,7 +152,6 @@
     "禁断クリーチャー": 1,
     "進化クリーチャー（超無限進化）": 2,
     "キング・セル": 2,
-    "G城": 3,
     "G-NEOクリーチャー": 6,
     "進化クリーチャー(デッキ進化)": 1,
     "禁断の鼓動": 2,
@@ -177,6 +176,7 @@
     "進化サイキック・クリーチャー(超無限進化)": 1,
     "進化クリーチャー(進化GV)": 3,
     "ドラグハート・ウエポン": 4,
+    "G城": 2,
     "進化クリーチャー(超無限進化)": 1,
     "進化エグザイル・クリーチャー": 1
   },
@@ -188,10 +188,10 @@
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 2,
     "既存名の別表記": 2,
-    "未対応のG城能力": 3,
     "未対応のG・ゼロ条件": 1,
     "未対応のスリリング・スリー効果": 1,
-    "未対応の進化V能力": 5
+    "未対応の進化V能力": 5,
+    "未対応のG城能力": 2
   },
   "reasonExamples": {
     "未対応の能力文": [
@@ -280,20 +280,6 @@
         "name": "青銅の鎧(ブロンズ・アーム・トライブ)"
       }
     ],
-    "未対応のG城能力": [
-      {
-        "id": "dm26rp1-031",
-        "name": "我竜塔第六層 シルヴァー・グローリー"
-      },
-      {
-        "id": "dm26rp1-027",
-        "name": "燃え尽きぬ館 レッド・プロミネンス"
-      },
-      {
-        "id": "dm26rp1-026",
-        "name": "覇王の前線基地 ブラック・エクスプロード"
-      }
-    ],
     "未対応のG・ゼロ条件": [
       {
         "id": "dmr12-s05",
@@ -318,6 +304,16 @@
       {
         "id": "dm31-s04",
         "name": "超聖竜シデン・ギャラクシー"
+      }
+    ],
+    "未対応のG城能力": [
+      {
+        "id": "dm26rp1-027",
+        "name": "燃え尽きぬ館 レッド・プロミネンス"
+      },
+      {
+        "id": "dm26rp1-026",
+        "name": "覇王の前線基地 ブラック・エクスプロード"
       }
     ]
   },
@@ -736296,16 +736292,260 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2414,
+      "checkedAt": "2026-12-02T07:02:55.722Z",
+      "baseline": "af29b43f3de18a4176230b03c9ec11b70686d042",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11365,
+      "currentNames": 11366,
+      "remainingNames": 483,
+      "added": [
+        {
+          "id": "dm26rp1-031",
+          "name": "我竜塔第六層 シルヴァー・グローリー"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2414,
+        "baseline": "af29b43f3de18a4176230b03c9ec11b70686d042",
+        "originalDefinitionsUnchanged": 11365,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11366,
+        "uniqueIds": 11366,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11365,
+        "existingImageReferenceRowsUnchanged": 15213,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2414": {
+          "name": "official-2414",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2414.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.517,
+          "log": "tmp/duema-target-10000/official-2414.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2414-all": {
+          "name": "focused-2414-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2414-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.103,
+          "log": "tmp/duema-target-10000/focused-2414-all.log",
+          "passed": 23,
+          "logSha256": "e493f3bf9fcdfac6424f8ab7ed5360052b925f209205f900bfc4bfab6b455756"
+        },
+        "related-2414": {
+          "name": "related-2414",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2412-effects.test.mjs",
+            "tests/standard2413-effects.test.mjs",
+            "tests/standard658-effects.test.mjs",
+            "tests/standard659-effects.test.mjs",
+            "tests/standard660-effects.test.mjs",
+            "tests/standard1971-effects.test.mjs",
+            "tests/standard1972-effects.test.mjs",
+            "tests/standard1674-effects.test.mjs",
+            "tests/standard1345-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 48.23,
+          "log": "tmp/duema-target-10000/related-2414.log",
+          "passed": 292,
+          "logSha256": "4ade4a93d6ffe7069cb79e105696a51c6674568bd0459d839a5fdfd3b15c2aff"
+        },
+        "check-2414": {
+          "name": "check-2414",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 27.807,
+          "log": "tmp/duema-target-10000/check-2414.log",
+          "passed": 0,
+          "logSha256": "c9f5f2adf052b0910a04a73b0e3e40dbfda2216e239caa601d0fc0a9871f595f"
+        },
+        "audit-2414": {
+          "name": "audit-2414",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.653,
+          "log": "tmp/duema-target-10000/audit-2414.log",
+          "passed": 0,
+          "logSha256": "c0e949f2ee629f5082581024997af17e771ffbcfa7cc748af0c1f90c485f0092"
+        },
+        "invariants-2414": {
+          "name": "invariants-2414",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2414"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.462,
+          "log": "tmp/duema-target-10000/invariants-2414.log",
+          "passed": 0,
+          "logSha256": "354d1c051c3a1bcf2e06c55e44fc3d27ceee3fd80e9ee0a2fd1e21243b843b78"
+        },
+        "online-2414": {
+          "name": "online-2414",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining and refreshing|public online gears|Advance projects an equipped Dragheart|selected printings survive)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.029,
+          "log": "tmp/duema-target-10000/online-2414.log",
+          "passed": 5,
+          "logSha256": "ffab759cb9279554eefde5e8e0b926e5ee9a9ea3042d34b6b7938109c799fe0e"
+        },
+        "related-2414-burst": {
+          "name": "related-2414-burst",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(MegaLastBurst|Doki spell)",
+            "tests/kiyonaga-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.787,
+          "log": "tmp/duema-target-10000/related-2414-burst.log",
+          "passed": 4,
+          "logSha256": "c964413e2e6d35e5fbc461e1c69f8ce8c4de5d4894279c11442d7eca54f4f760"
+        }
+      },
+      "totalTestsPassed": 324,
+      "manifest": "tools/support-phase-2414.json",
+      "supported": 11366,
+      "pending": 483,
+      "engineVersion": "0.602.939",
+      "held": [
+        {
+          "id": "dmrp15-019",
+          "name": "鬼槍の一撃",
+          "reason": "Full official original and QA34212 reviewed: must suppress all creature leave-prevention including optional Escape, not just mandatory protection. Needs global replacement integration before registration."
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Full official original reviewed; requires actual opponent deck-TOP-to-own-mana provenance, not every deck search or mana arrival. Existing mana watcher lacks top-card provenance; hold until full tracking is implemented."
+        }
+      ],
+      "nextCandidates": [
+        "dm26rp1-026",
+        "dm26rp1-027",
+        "dm25-012",
+        "dm25-020"
+      ],
+      "verificationScope": "Full official face/image, exact no-reprint search, current restriction and QA48502. Native G-castle face-up entry/leave replacement, live opposing-turn power+2000 per source; own actual destruction only, optional same grave cards placed face-down under the original shield group, native save/encrypted actions and Last Burst from grave. Preserve all prior IDs/formats. One full candidate rather than partial implementations of held replacement-heavy cards.",
+      "registeredCardVerificationPending": [
+        {
+          "target": "Historical phase22 No21 AI replay/random legal choices/production-worker groups in tests/kiyonaga-effects.test.mjs",
+          "status": "中断・合否未確認",
+          "reason": "Broad phase2414 regression stopped at 103.184 seconds; unrelated to the new Silver G-castle. Required Last Burst/choice/zone regressions split and passed. Do not rerun broad group unchanged.",
+          "evidence": {
+            "name": "related-2414",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2412-effects.test.mjs",
+              "tests/standard2413-effects.test.mjs",
+              "tests/standard658-effects.test.mjs",
+              "tests/standard659-effects.test.mjs",
+              "tests/standard660-effects.test.mjs",
+              "tests/standard1971-effects.test.mjs",
+              "tests/standard1972-effects.test.mjs",
+              "tests/kiyonaga-effects.test.mjs",
+              "tests/standard1674-effects.test.mjs",
+              "tests/standard1345-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 103.184,
+            "log": "tmp/duema-target-10000/related-2414-previous-1796194868026808000.log",
+            "originalLog": "tmp/duema-target-10000/related-2414.log"
+          }
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2414-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2414-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.94,
+          "log": "tmp/duema-target-10000/focused-2414-all-previous-1796194697670607000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2414-all.log",
+          "reason": "Initial short focused failures corrected: native shield attachment defaults face-up, now explicit faceUp:false; noncreature test uses native Select rather than creature Target, Mega Last Burst is an extended task. No old definition changed or long/full suite rerun."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2413,
-    "nextPhase": 2414,
+    "lastVerifiedPhase": 2414,
+    "nextPhase": 2415,
     "workInProgress": null,
     "nextCandidates": [
-      "dm26rp1-031",
       "dm26rp1-026",
-      "dm26rp1-027"
+      "dm26rp1-027",
+      "dm25-012",
+      "dm25-020"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -737218,11 +737458,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2413,
-      "baseline": "50bbb2c7f839dc82345b151663f1d155db21ab94",
-      "supportedNames": 11365,
-      "artifact": "tools/target10000-registration-checkpoint-2413.json",
-      "checkedAt": "2026-12-02T06:52:41.435Z"
+      "phase": 2414,
+      "baseline": "af29b43f3de18a4176230b03c9ec11b70686d042",
+      "supportedNames": 11366,
+      "artifact": "tools/target10000-registration-checkpoint-2414.json",
+      "checkedAt": "2026-12-02T07:02:55.722Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -740342,8 +740582,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11365,
-      "remaining": 484,
+      "currentNames": 11366,
+      "remaining": 483,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -740352,12 +740592,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2413,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2413.json",
+      "lastPhase": 2414,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2414.json",
       "nextCandidates": [
-        "dm26rp1-031",
         "dm26rp1-026",
-        "dm26rp1-027"
+        "dm26rp1-027",
+        "dm25-012",
+        "dm25-020"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": null,
@@ -772744,8 +772985,36 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2413,
-      "registeredCardVerificationPending": [],
+      "phase": 2414,
+      "registeredCardVerificationPending": [
+        {
+          "target": "Historical phase22 No21 AI replay/random legal choices/production-worker groups in tests/kiyonaga-effects.test.mjs",
+          "status": "中断・合否未確認",
+          "reason": "Broad phase2414 regression stopped at 103.184 seconds; unrelated to the new Silver G-castle. Required Last Burst/choice/zone regressions split and passed. Do not rerun broad group unchanged.",
+          "evidence": {
+            "name": "related-2414",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2412-effects.test.mjs",
+              "tests/standard2413-effects.test.mjs",
+              "tests/standard658-effects.test.mjs",
+              "tests/standard659-effects.test.mjs",
+              "tests/standard660-effects.test.mjs",
+              "tests/standard1971-effects.test.mjs",
+              "tests/standard1972-effects.test.mjs",
+              "tests/kiyonaga-effects.test.mjs",
+              "tests/standard1674-effects.test.mjs",
+              "tests/standard1345-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 103.184,
+            "log": "tmp/duema-target-10000/related-2414-previous-1796194868026808000.log",
+            "originalLog": "tmp/duema-target-10000/related-2414.log"
+          }
+        }
+      ],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -773282,8 +773551,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11365,
-      "remaining": 484,
+      "currentNames": 11366,
+      "remaining": 483,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -773292,12 +773561,13 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2413,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2413.json",
+      "lastPhase": 2414,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2414.json",
       "nextCandidates": [
-        "dm26rp1-031",
         "dm26rp1-026",
-        "dm26rp1-027"
+        "dm26rp1-027",
+        "dm25-012",
+        "dm25-020"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": null,
@@ -825175,10 +825445,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2413,
+    "phase": 2414,
     "threshold": 11849,
-    "supportedNames": 11365,
-    "pendingNames": 484,
+    "supportedNames": 11366,
+    "pendingNames": 483,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -825187,7 +825457,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2413.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2414.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

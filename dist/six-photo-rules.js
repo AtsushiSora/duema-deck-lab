@@ -5477,6 +5477,16 @@ export function createSixPhotoRules(api){
   });
   break;
  case'g34_ZeroResume1686':api.resumeZero1686(s,t.defender,t.uids,t.context);break;
+ case'g34_SilverGrave2414':{
+  const root=api.findShield(own,t.group),cards=(t.refs||[]).flatMap(r=>own.grave.filter(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial));
+  if(root&&(root.uid!==t.rootUid||(root.zoneSerial||0)===t.rootSerial)&&cards.length&&api.canMoveZone(s,t.p,'grave')&&api.canAddShield(s,t.p))start(s,t,[{op:'Offer',title:'破壊されたクリーチャーをこのシールドの下に置く？',defs:[{...t,op:'SilverGraveMove2414'}]}]);
+  break;
+ }
+ case'g34_SilverGraveMove2414':{
+  const root=api.findShield(own,t.group);if(!root||root.uid===t.rootUid&&(root.zoneSerial||0)!==t.rootSerial||!api.canMoveZone(s,t.p,'grave')||!api.canAddShield(s,t.p))break;
+  for(const r of t.refs||[]){const x=own.grave.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);if(!x)continue;remove(own.grave,x.uid);clear(x,'shields');api.addShieldCard(s,t.p,t.group,x,{faceUp:false});}
+  break;
+ }
  case'g34_LamoonStack2413':{
   const root=api.findShield(own,t.group);
   if(root&&(root.uid!==t.rootUid||(root.zoneSerial||0)===t.rootSerial))api.shieldTop(s,t.p,card(t.source),null,{count:2,intoGroup:t.group});
