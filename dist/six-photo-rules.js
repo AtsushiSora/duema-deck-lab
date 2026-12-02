@@ -3584,6 +3584,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_ProtoRelease2300':{const host=x?.weaponTo&&own.battle.find(y=>y.uid===x.weaponTo.uid&&(y.incarnation||0)===x.weaponTo.incarnation);if(host&&host.g9AttackTurn===s.turn&&host.g9AttackCount>=2)api.dragonRelease1361(s,t.p,x,{fortress:true});break;}
  case'g34_HellRelease2383':{if(x&&card(x).type==='weapon'){api.dragonRelease1361(s,t.p,x,{fortress:true});if(x.dragheartFlipped)start(s,t,[{op:'Select',origin:'battle',owner:'self',to:'grave',n:4,filter:{creature:true}}]);}break;}
+ case'g34_WelcomeEnd2390':if(x&&!api.dragonReleaseBlocked2384(s,t.p))start(s,t,[{op:'SacrificeAlly413',n:4,defs:[{op:'FortressRelease1480'}]}]);break;
  case'g34_BattleWin2388':api.resolveBattleWin2388(s,t.entry);break;
  case'g34_FumiHand2389':{
   const owner=1-t.p,refs=api.shuffled(s.players[owner].hand.map(y=>({uid:y.uid,serial:y.zoneSerial||0})),Math.floor(api.random(s)*4294967296)).slice(0,2),rows=creatures(s,owner).filter(y=>!y.sealed&&!y.faceDown);

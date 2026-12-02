@@ -161269,5 +161269,975 @@
         }
       ]
     }
+  },
+  "dmr16g-v01": {
+    "phase": 2390,
+    "faces": [
+      {
+        "name": "極魔王殿 ウェルカム・ヘル",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このドラグハートをバトルゾーンに出した時、または自分のドラグナーが攻撃する時、闇のコスト５以下のクリーチャーを１体、自分の墓地からバトルゾーンに置いてもよい。\n龍解：自分のターンの終わりに、自分のクリーチャーを４体破壊してもよい。そうした場合、このドラグハートをクリーチャー側に裏返し、アンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "極・魔壊王 デスゴロス",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "このクリーチャーが龍解した時、相手のクリーチャーを２体まで破壊する。\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。その後、進化ではないクリーチャーを１体、自分の墓地からバトルゾーンに出す。\nT・ブレイカー\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、フォートレス側に裏返す。",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "闇",
+            "max": 5
+          }
+        }
+      ],
+      "g174Start": [],
+      "g174End": [
+        {
+          "op": "WelcomeEnd2390"
+        }
+      ],
+      "dragheartBack": {
+        "name": "極・魔壊王 デスゴロス",
+        "type": "creature",
+        "cost": 10,
+        "power": 13000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16g-v01b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": null,
+        "breaker": 3,
+        "g2385Evasion": true,
+        "g2383ReleaseDefs": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "opponent",
+            "n": 2,
+            "to": "grave",
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Mill",
+            "n": 1,
+            "optional": true
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラグナー"
+        },
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "闇",
+              "max": 5
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmx26-v05": {
+    "phase": 2390,
+    "faces": [
+      {
+        "name": "極魔王殿 ウェルカム・ヘル",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このドラグハートをバトルゾーンに出した時、または自分のドラグナーが攻撃する時、闇のコスト５以下のクリーチャーを１体、自分の墓地からバトルゾーンに置いてもよい。\n龍解：自分のターンの終わりに、自分のクリーチャーを４体破壊してもよい。そうしたら、このドラグハートをクリーチャー側に裏返し、アンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "極・魔壊王 デスゴロス",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "T・ブレイカー\nこのクリーチャーが龍解した時、相手のクリーチャーを２体まで破壊する。\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。その後、進化ではないクリーチャーを１体、自分の墓地からバトルゾーンに出す。\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、フォートレス側に裏返す。",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "闇",
+            "max": 5
+          }
+        }
+      ],
+      "g174Start": [],
+      "g174End": [
+        {
+          "op": "WelcomeEnd2390"
+        }
+      ],
+      "dragheartBack": {
+        "name": "極・魔壊王 デスゴロス",
+        "type": "creature",
+        "cost": 10,
+        "power": 13000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16g-v01b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": null,
+        "breaker": 3,
+        "g2385Evasion": true,
+        "g2383ReleaseDefs": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "opponent",
+            "n": 2,
+            "to": "grave",
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Mill",
+            "n": 1,
+            "optional": true
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラグナー"
+        },
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "闇",
+              "max": 5
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmr16g-v01SEC": {
+    "phase": 2390,
+    "faces": [
+      {
+        "name": "極魔王殿 ウェルカム・ヘル",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このドラグハートをバトルゾーンに出した時、または自分のドラグナーが攻撃する時、闇のコスト５以下のクリーチャーを１体、自分の墓地からバトルゾーンに置いてもよい。\n龍解：自分のターンの終わりに、自分のクリーチャーを４体破壊してもよい。そうした場合、このドラグハートをクリーチャー側に裏返し、アンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "極・魔壊王 デスゴロス",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "このクリーチャーが龍解した時、相手のクリーチャーを２体まで破壊する。\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。その後、進化ではないクリーチャーを１体、自分の墓地からバトルゾーンに出す。\nT・ブレイカー\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、フォートレス側に裏返す。",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "闇",
+            "max": 5
+          }
+        }
+      ],
+      "g174Start": [],
+      "g174End": [
+        {
+          "op": "WelcomeEnd2390"
+        }
+      ],
+      "dragheartBack": {
+        "name": "極・魔壊王 デスゴロス",
+        "type": "creature",
+        "cost": 10,
+        "power": 13000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16g-v01b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": null,
+        "breaker": 3,
+        "g2385Evasion": true,
+        "g2383ReleaseDefs": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "opponent",
+            "n": 2,
+            "to": "grave",
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Mill",
+            "n": 1,
+            "optional": true
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラグナー"
+        },
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "闇",
+              "max": 5
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm23rp1-TR1": {
+    "phase": 2390,
+    "faces": [
+      {
+        "name": "極魔王殿 ウェルカム・ヘル",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このドラグハートが出た時、または自分のドラグナーが攻撃する時、闇のコスト５以下のクリーチャーを１体、自分の墓地から出してもよい。\n龍解：自分のターンの終わりに、自分のクリーチャーを４体選んで破壊してもよい。そうしたら、このドラグハートをクリーチャー側に裏返す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "極・魔壊王 デスゴロス",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "T・ブレイカー\nこのクリーチャーが龍解した時、相手のクリーチャーを２体まで選んで破壊する。\nこのクリーチャーが攻撃する時、自分の山札の上から１枚目を墓地に置いてもよい。その後、進化ではないクリーチャーを１体、自分の墓地から出す。\n龍回避：このクリーチャーが離れる時、離れるかわりに、フォートレス側に裏返す。",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "闇",
+            "max": 5
+          }
+        }
+      ],
+      "g174Start": [],
+      "g174End": [
+        {
+          "op": "WelcomeEnd2390"
+        }
+      ],
+      "dragheartBack": {
+        "name": "極・魔壊王 デスゴロス",
+        "type": "creature",
+        "cost": 10,
+        "power": 13000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16g-v01b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": null,
+        "breaker": 3,
+        "g2385Evasion": true,
+        "g2383ReleaseDefs": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "opponent",
+            "n": 2,
+            "to": "grave",
+            "optional": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Mill",
+            "n": 1,
+            "optional": true
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラグナー"
+        },
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "闇",
+              "max": 5
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dmex08-yu70": {
+    "phase": 2390,
+    "faces": [
+      {
+        "name": "超魔界楼 ヘル・オア・ヘル",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このドラグハートをバトルゾーンに出した時、または自分のクリーチャーが攻撃する時、自分の山札の上から２枚を墓地に置いてもよい。\n龍解：自分のターンの終わりに、自分の墓地にカードが20枚以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "超・魔壊王 デスシラズ∞",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 20,
+        "costText": "20",
+        "abilityText": "ワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nこのクリーチャーが龍解した時、相手のクリーチャーをすべて破壊する。\nこのクリーチャーが攻撃する時、闇の進化ではないクリーチャーをすべて、自分の墓地からバトルゾーンに出してもよい。\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、フォートレス側に裏返す。",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "24000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 2,
+          "optional": true
+        }
+      ],
+      "g174Start": [],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "grave",
+              "min": 20
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "超・魔壊王 デスシラズ∞",
+        "type": "creature",
+        "cost": 20,
+        "power": 24000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-yu70b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": null,
+        "worldBreaker": true,
+        "g2385Evasion": true,
+        "g2383ReleaseDefs": [
+          {
+            "op": "Sweep",
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "n": "all",
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "color": "闇",
+                  "nonEvolution": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Mill",
+            "n": 2,
+            "optional": true
+          }
+        ]
+      }
+    }
+  },
+  "dmex08-na70": {
+    "phase": 2390,
+    "faces": [
+      {
+        "name": "超魔界楼 ヘル・オア・ヘル",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このドラグハートをバトルゾーンに出した時、または自分のクリーチャーが攻撃する時、自分の山札の上から２枚を墓地に置いてもよい。\n龍解：自分のターンの終わりに、自分の墓地にカードが20枚以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "超・魔壊王 デスシラズ∞",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 20,
+        "costText": "20",
+        "abilityText": "ワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nこのクリーチャーが龍解した時、相手のクリーチャーをすべて破壊する。\nこのクリーチャーが攻撃する時、闇の進化ではないクリーチャーをすべて、自分の墓地からバトルゾーンに出してもよい。\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、フォートレス側に裏返す。",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "24000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 2,
+          "optional": true
+        }
+      ],
+      "g174Start": [],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "grave",
+              "min": 20
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "超・魔壊王 デスシラズ∞",
+        "type": "creature",
+        "cost": 20,
+        "power": 24000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-yu70b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": null,
+        "worldBreaker": true,
+        "g2385Evasion": true,
+        "g2383ReleaseDefs": [
+          {
+            "op": "Sweep",
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "n": "all",
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "color": "闇",
+                  "nonEvolution": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Mill",
+            "n": 2,
+            "optional": true
+          }
+        ]
+      }
+    }
+  },
+  "promoy13-043": {
+    "phase": 2390,
+    "faces": [
+      {
+        "name": "大いなる銀河 巨星城",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の火のクリーチャーがバトルに勝った時、カードを１枚引いてもよい。\n龍解：自分のターンのはじめに、バトルゾーンに自分の火のクリーチャーが２体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "星城龍解 ダイギンガ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のクリーチャーがバトルに勝った時、カードを１枚引いてもよい。\nバトル中、このクリーチャーのパワーは+4000される。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 2,
+              "filter": {
+                "creature": true,
+                "color": "火"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "FortressRelease1480"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g174End": [],
+      "dragheartBack": {
+        "name": "星城龍解 ダイギンガ",
+        "type": "creature",
+        "cost": 7,
+        "power": 9000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy13-043b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": null,
+        "breaker": 2,
+        "g38BattleBonus": 4000,
+        "g252WinWatch": {
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        }
+      },
+      "g252WinWatch": {
+        "filter": {
+          "creature": true,
+          "color": "火"
+        },
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      }
+    }
+  },
+  "promoy13-067": {
+    "phase": 2390,
+    "faces": [
+      {
+        "name": "大いなる銀河 巨星城",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の火のクリーチャーがバトルに勝った時、カードを１枚引いてもよい。\n龍解：自分のターンのはじめに、バトルゾーンに自分の火のクリーチャーが２体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "星城龍解 ダイギンガ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のクリーチャーがバトルに勝った時、カードを１枚引いてもよい。\nバトル中、このクリーチャーのパワーは+4000される。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 2,
+              "filter": {
+                "creature": true,
+                "color": "火"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "FortressRelease1480"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g174End": [],
+      "dragheartBack": {
+        "name": "星城龍解 ダイギンガ",
+        "type": "creature",
+        "cost": 7,
+        "power": 9000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy13-043b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": null,
+        "breaker": 2,
+        "g38BattleBonus": 4000,
+        "g252WinWatch": {
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        }
+      },
+      "g252WinWatch": {
+        "filter": {
+          "creature": true,
+          "color": "火"
+        },
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      }
+    }
   }
 }
