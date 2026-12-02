@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11847,
-  "supportedNames": 11425,
-  "pendingNames": 422,
-  "phase": 2456,
+  "supportedNames": 11426,
+  "pendingNames": 421,
+  "phase": 2457,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 205,
+    "クリーチャー": 204,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 28,
     "呪文": 44,
@@ -175,7 +175,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 280,
+    "未対応の能力文": 279,
     "複数面・特殊カードタイプまたは情報不足": 118,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 7,
@@ -745651,14 +745651,197 @@
           "evidence": "Both seats literal actual MasterG and InfinityDragon no reveal or mill; later full9000 Master bounce also has no replacement prompt."
         }
       ]
+    },
+    {
+      "phase": 2457,
+      "checkedAt": "2026-12-02T19:11:25.156Z",
+      "baseline": "110e62bfb0f48397c041e1bf842bd077b27c08c6",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11425,
+      "currentNames": 11426,
+      "remainingNames": 423,
+      "added": [
+        {
+          "id": "dm24-006",
+          "name": "海王龍聖ラスト・アヴァタール"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2457,
+        "baseline": "110e62bfb0f48397c041e1bf842bd077b27c08c6",
+        "originalDefinitionsUnchanged": 11425,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11426,
+        "uniqueIds": 11426,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11425,
+        "existingImageReferenceRowsUnchanged": 15334,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2457": {
+          "name": "official-2457",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2457.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.546,
+          "log": "tmp/duema-target-10000/official-2457.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2457-all": {
+          "name": "focused-2457-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2457-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.382,
+          "log": "tmp/duema-target-10000/focused-2457-all.log",
+          "passed": 96,
+          "logSha256": "449dc3fd2f1daf55ee3704847b67c779909e52244164d93e8bc53e9dd46ab099"
+        },
+        "related-2457": {
+          "name": "related-2457",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random|all registered|allregistered",
+            "tests/standard2422-effects.test.mjs",
+            "tests/standard1685-effects.test.mjs",
+            "tests/standard1698-effects.test.mjs",
+            "tests/standard2282-effects.test.mjs",
+            "tests/standard2065-effects.test.mjs",
+            "tests/standard2411-effects.test.mjs",
+            "tests/standard2452-effects.test.mjs",
+            "tests/standard1944-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 113.394,
+          "log": "tmp/duema-target-10000/related-2457.log",
+          "passed": 476,
+          "logSha256": "84584148ac65aaae08a73b195996232171bcffa85954489a107fdbb9680c2db4"
+        },
+        "check-2457": {
+          "name": "check-2457",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.989,
+          "log": "tmp/duema-target-10000/check-2457.log",
+          "passed": 0,
+          "logSha256": "0db2e07254febe04dbd2d5a56499312f74a8a15d382079e2298101b54a320757"
+        },
+        "audit-2457": {
+          "name": "audit-2457",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.482,
+          "log": "tmp/duema-target-10000/audit-2457.log",
+          "passed": 0,
+          "logSha256": "c360505fbc3c8858069dfb054534d0f805b17c06b821c73afdfe4512fe4028b4"
+        },
+        "invariants-2457": {
+          "name": "invariants-2457",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2457"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.543,
+          "log": "tmp/duema-target-10000/invariants-2457.log",
+          "passed": 0,
+          "logSha256": "3637951847fd875bd9277caddfd578ec9880017ede115f343a8011f1516f46c2"
+        }
+      },
+      "totalTestsPassed": 572,
+      "manifest": "tools/support-phase-2457.json",
+      "supported": 11426,
+      "pending": 421,
+      "engineVersion": "0.602.982",
+      "held": [
+        {
+          "id": "dm28-022",
+          "reason": "All-path optional untap must precede untap and its destruction trigger."
+        },
+        {
+          "id": "promoy7-014",
+          "reason": "All native grave consumers must honor on-grave characteristics."
+        }
+      ],
+      "nextCandidates": [
+        "dm28-022",
+        "promoy7-014"
+      ],
+      "verificationScope": "Single original official printing, full stats/text/image/restrictions, Light/Water7/7000W2 and tapped multimana. Every physical shield addition to either player triggers mandatory shield GROUP grave by that shield owner; no peek/ST, stacks/castles, multiple watchers, queued triggers and ignored/sealed. True last-shield break replacement changes source to Avatar; mandatory draw1 before break and turn-long player attack stop, simultaneous all-shield W-break once, multiple avatars no chain, own and opposing turns/source, native optional saver/castle/Neme/Gaia and active-player source-replacement precedence. Child break fixed selected original groups, not doubled/reduced again, no inherited original burn/noST, S-trigger declarations/owner choices and saved/account inventory. Ordinary attacker replacements, incoming shield/no-break prohibitions, copied carrier and departed source. Existing Adamski self-break destination corrected to opponent deck and no replacement chains.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2457-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2457-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.142,
+          "log": "tmp/duema-target-10000/focused-2457-all-previous-1796237979844338000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2457-all.log",
+          "reason": "Initial fixture failures fixed without production workaround: actual Sapphire dmc27-004 rather than Clauze, native selected-uids break, g779Simultaneous shield addition, native ShieldHand task. Final96 focused tests pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2456,
-    "nextPhase": 2457,
+    "lastVerifiedPhase": 2457,
+    "nextPhase": 2458,
     "workInProgress": null,
     "nextCandidates": [
-      "dm24-006",
       "dm28-022",
       "promoy7-014"
     ],
@@ -745743,9 +745926,7 @@
       "不明な不透明 メモッタと究極の虚 ジャシン＝ヴリドガルドが対戦未対応のため、QA 48925の組み合わせは実行できない。通常の進化元から誘発することと墓地の制限は固有テストで確認済み。"
     ],
     "restartSteps": [
-      "最新コミット、作業ツリー・ステージ済み差分、AGENTS.md、進捗、既存の作業・テストプロセスを確認する。",
-      "通常登録・10分ごとの自動実行はPAUSEDを維持。次の個別追加や公開は新しいユーザー指示に従う。",
-      "過去のカード・再録・長時間検証の保留は既存記録を維持し、一括npm testや中断した長時間群を再実行しない。"
+      "Continue manually toward11849. Current11426 (+71 genuine names), literal remaining423, known pending421 plus2 additional distinct discoveries. Phase2457 LastAvatar full abilities and literal35536 verified with96 focused+476 relevant tests; check/official/audit/invariants PASS. Next Bellphegius all-path optional untap and Goldonov grave characteristics. Keep ADAM32475 and old21/full-suite unconfirmed records. No push/Pages/Netlify; automation PAUSED."
     ],
     "registrationStatus": "manual-grouped-registration-active",
     "verificationMode": "ガイアール・ホールの合計8は実カードで確認済み。今回の5種類は既存の超次元展開でも条件を満たす面を選べる。従来のサイキックの他の展開元については、選択肢の順序と旧対戦の再現を展開元ごとに検証する。破壊されない対象の選択、QA 38717とQA 36348の指定カードは依存カードの対応後に確認する。ツインパクト混成100戦はシード1〜100を分割して検証済み。 QA 38714は実カードで確認済み。QA 40363はアシッド・テクノで確認済み。希望のジョー星を必要とする2件は依存カードへの対応後に確認する。 QA 44192はタンクリオ-L8・パトファール-P4・シェケダン・ドメチアーレで確認済み。QA 44196は偽りの嘘 ネメシスの対応後に実カードで確認する。 快速のハッチャキのシールド・ゴー単独の置換は確認済み。ザハ・エルハの対応後に競合を実カードで確認する。",
@@ -746571,13 +746752,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2456,
-      "baseline": "b6d9e560c5584e3bb2ead1baa9b208ade4bb7504",
-      "supportedNames": 11425,
-      "artifact": "tools/target10000-registration-checkpoint-2456.json",
-      "checkedAt": "2026-12-02T18:47:43.763Z",
-      "commit": "836b7af2765656549a2312a0bb227ca888587b37",
-      "codeCommit": "836b7af2765656549a2312a0bb227ca888587b37"
+      "phase": 2457,
+      "baseline": "110e62bfb0f48397c041e1bf842bd077b27c08c6",
+      "supportedNames": 11426,
+      "artifact": "tools/target10000-registration-checkpoint-2457.json",
+      "checkedAt": "2026-12-02T19:11:25.156Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -749697,8 +749876,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11425,
-      "remaining": 424,
+      "currentNames": 11426,
+      "remaining": 423,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -749707,19 +749886,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2456,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2456.json",
+      "lastPhase": 2457,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2457.json",
       "nextCandidates": [
-        "dm24-006",
         "dm28-022",
         "promoy7-014"
       ],
-      "resumeProcedure": "Continue manually toward11849 with full remaining cards. Current11425 (+70), literal remaining424, known pending422 plus2 additional distinct discoveries. Phase2456 Oniyary complete and MasterG34214 resolved; ADAM32475 NamelessGod360 remains pending. LastAvatar true break-replacement windows, Bellphegius all-path optional untap, Goldonov grave-characteristic consumers remain held. Existing IDs/saves and old21/full-suite states unchanged. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "836b7af2765656549a2312a0bb227ca888587b37",
-      "lastVerifiedCommit": "836b7af2765656549a2312a0bb227ca888587b37",
-      "originalListRemaining": 422,
+      "resumeProcedure": "Continue manually toward11849. Current11426 (+71 genuine names), literal remaining423, known pending421 plus2 additional distinct discoveries. Phase2457 LastAvatar full abilities and literal35536 verified with96 focused+476 relevant tests; check/official/audit/invariants PASS. Next Bellphegius all-path optional untap and Goldonov grave characteristics. Keep ADAM32475 and old21/full-suite unconfirmed records. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 421,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "70 genuine supported names added since11355, current11425; literal494 target11849 gap424. Known catalogue11847 and pending422 leave2 additional distinct discoveries required. Phase2456 adds Oniyary and resolves MasterG literal34214 with actual source; all5 Oniyary FAQs reproduced.",
+      "countExplanation": "71 genuine names added since11355, current11426; target11849 gap423. Known catalogue11847 and pending421 require2 additional distinct discoveries. LastAvatar dm24-006 complete, not a reprint or partial implementation.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -749729,8 +749907,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 70,
-      "knownPendingNames": 422,
+      "addedNames": 71,
+      "knownPendingNames": 421,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -751206,7 +751384,7 @@
       "resumedOn": "2026-11-23"
     },
     "restartInstructions10000": "Start from latest local commit; check AGENTS, staged/unstaged diffs, progress, previous test results and existing processes; recount actual dist/cards.json names using dist/catalogue.js nameKey. Continue toward 10000 in fully verified 3–5-name batches using grouped official research and native tasks. Use tmp/duema-target-10000 scripts and tools/expand-standard-batch.mjs after successful official verification; apply.mjs then write-online-compatibility.mjs. Run own tests, relevant regressions and check; run audit before invariants sequentially. Preserve older pending/deferrals and full-suite interrupted status. No push/publication/Netlify or timed automation restart.",
-    "restartInstructions": "Start from latest verified local commit; inspect AGENTS/tree/index/progress/running jobs and count actual cards.json with catalogue.nameKey (9612 after1796). Continue to10000 without timed automation/push/Pages/Netlify/full npm test. Common MeteorSources1796 supports exact optional n physical cards beneath the source, all reserved before movement, opponent Strato destinations planned before a single physicalCardSweep batch, then follow-up after constant-zone state checks. Source layout stays recursively nested; native multi-base selection auto-confirms the last eligible base. Tests35+related170+online5/check/audit/invariants passed. Fatal Spiral extends native BouncePerSourceCard1060 with below-only count, optional both-owner selection, existing last-known count. Classic castle-dependent Bolzard held, not partially counted. Preserve old pending/full-suite interrupted.",
+    "restartInstructions": "Continue manually toward11849. Current11426 (+71 genuine names), literal remaining423, known pending421 plus2 additional distinct discoveries. Phase2457 LastAvatar full abilities and literal35536 verified with96 focused+476 relevant tests; check/official/audit/invariants PASS. Next Bellphegius all-path optional untap and Goldonov grave characteristics. Keep ADAM32475 and old21/full-suite unconfirmed records. No push/Pages/Netlify; automation PAUSED.",
     "additionalInterruptedVerification": [
       {
         "phase": 1785,
@@ -782083,7 +782261,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2456,
+      "phase": 2457,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -782721,8 +782899,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11425,
-      "remaining": 424,
+      "currentNames": 11426,
+      "remaining": 423,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -782731,19 +782909,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2456,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2456.json",
+      "lastPhase": 2457,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2457.json",
       "nextCandidates": [
-        "dm24-006",
         "dm28-022",
         "promoy7-014"
       ],
-      "resumeProcedure": "Continue manually toward11849 with full remaining cards. Current11425 (+70), literal remaining424, known pending422 plus2 additional distinct discoveries. Phase2456 Oniyary complete and MasterG34214 resolved; ADAM32475 NamelessGod360 remains pending. LastAvatar true break-replacement windows, Bellphegius all-path optional untap, Goldonov grave-characteristic consumers remain held. Existing IDs/saves and old21/full-suite states unchanged. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "836b7af2765656549a2312a0bb227ca888587b37",
-      "lastVerifiedCommit": "836b7af2765656549a2312a0bb227ca888587b37",
-      "originalListRemaining": 422,
+      "resumeProcedure": "Continue manually toward11849. Current11426 (+71 genuine names), literal remaining423, known pending421 plus2 additional distinct discoveries. Phase2457 LastAvatar full abilities and literal35536 verified with96 focused+476 relevant tests; check/official/audit/invariants PASS. Next Bellphegius all-path optional untap and Goldonov grave characteristics. Keep ADAM32475 and old21/full-suite unconfirmed records. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 421,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "70 genuine supported names added since11355, current11425; literal494 target11849 gap424. Known catalogue11847 and pending422 leave2 additional distinct discoveries required. Phase2456 adds Oniyary and resolves MasterG literal34214 with actual source; all5 Oniyary FAQs reproduced.",
+      "countExplanation": "71 genuine names added since11355, current11426; target11849 gap423. Known catalogue11847 and pending421 require2 additional distinct discoveries. LastAvatar dm24-006 complete, not a reprint or partial implementation.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -782753,8 +782930,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 70,
-      "knownPendingNames": 422,
+      "addedNames": 71,
+      "knownPendingNames": 421,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -834875,10 +835052,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2456,
+    "phase": 2457,
     "threshold": 11849,
-    "supportedNames": 11425,
-    "pendingNames": 422,
+    "supportedNames": 11426,
+    "pendingNames": 421,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -834887,8 +835064,8 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2456.json",
-    "resume": "Continue manually toward11849 with full remaining cards. Current11425 (+70), literal remaining424, known pending422 plus2 additional distinct discoveries. Phase2456 Oniyary complete and MasterG34214 resolved; ADAM32475 NamelessGod360 remains pending. LastAvatar true break-replacement windows, Bellphegius all-path optional untap, Goldonov grave-characteristic consumers remain held. Existing IDs/saves and old21/full-suite states unchanged. No push/Pages/Netlify; automation PAUSED.",
+    "checkpoint": "tools/target10000-registration-checkpoint-2457.json",
+    "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
       "threshold": 10000,

@@ -5347,6 +5347,13 @@ export function createSixPhotoRules(api){
    api.log(s,t.p,'ignoreNonleave',card(t.source).name+'：このターン、クリーチャーがバトルゾーンを離れない効果を無視する',{cardId:t.source});
   }
   break;
+ case'g34_AvatarAdded2457':{
+  const options=ownShieldGraveOptions(s,t.shieldOwner);
+  if(options.length)choice(s,t,'シールドにカードが加わったため、自分のシールドを1つ墓地へ置く',options,t.shieldOwner);
+  break;
+ }
+ case'g34_AvatarStop2457':(s.extLimits??=[]).push({kind:'g567PlayerStop',player:1-t.p,controller:t.p,expires:'end',who:s.active});break;
+ case'g34_AvatarBreak2457':api.breakLastAvatar2457(s,t);break;
  case'g34_OniClock1303':(s.g1303OniClock??=[null,null])[t.p]=s.turn;break;
  case'g34_NightScream1865':
   if(!creatures(s,1-t.p).some(x=>!x.sealed&&(race(effective(x,s),'ゴッド')||race(effective(x,s),'フェニックス'))))
@@ -12541,6 +12548,7 @@ export function createSixPhotoRules(api){
    start(s,t,t.then);
   }
   break;
+ case'g34_AvatarAdded2457':if(v)api.moveShield(s,t.shieldOwner,v,'grave');break;
  case'g34_ShieldGrave':if(v){
   const moved=api.moveShield(s,t.p,v,'grave',{cardOnly:!!t.cardOnly});
   finishOrDeferShield1352(s,t,'ownGrave',t.p,moved);
@@ -14179,6 +14187,10 @@ export function createSixPhotoRules(api){
  }
  function triggerShieldAdded918(s,p,count){
   if(!count)return;
+  for(const owner of[s.active,1-s.active])for(const x of s.players[owner].battle){
+   if(x.sealed||x.faceDown||!api.isCreature(s,x)||!effective(x,s).g2457Avatar)continue;
+   for(let i=0;i<count;i++)queue(s,owner,x,[{op:'AvatarAdded2457',shieldOwner:p}]);
+  }
   for(const x of s.players[p].hand){
    if(card(x).g1031ShieldHandEntry&&!api.handAbilityIgnored(s,x))
     for(let i=0;i<count;i++)send(s,p,x,'ShieldHandEntry1031',{serial:x.zoneSerial||0});
