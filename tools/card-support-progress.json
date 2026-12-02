@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
-  "catalogueNames": 11848,
+  "catalogueNames": 11847,
   "supportedNames": 11415,
-  "pendingNames": 433,
-  "phase": 2447,
-  "added": 1,
+  "pendingNames": 432,
+  "phase": 2448,
+  "added": 0,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 211,
+    "クリーチャー": 210,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 29,
     "呪文": 47,
@@ -175,7 +175,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 290,
+    "未対応の能力文": 289,
     "複数面・特殊カードタイプまたは情報不足": 118,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -743871,16 +743871,223 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2448,
+      "checkedAt": "2026-12-02T17:03:28.339Z",
+      "baseline": "37be6ce53288eb3b0fd8b624102c096375b0b6a4",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11415,
+      "currentNames": 11415,
+      "remainingNames": 434,
+      "added": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2448,
+        "baseline": "37be6ce53288eb3b0fd8b624102c096375b0b6a4",
+        "originalDefinitionsUnchanged": 11414,
+        "existingDefinitionsCorrected": 1,
+        "uniqueNames": 11415,
+        "uniqueIds": 11415,
+        "added": 0,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 1,
+        "canonicalNameCountDelta": -1,
+        "existingImageUrlsUnchanged": 11415,
+        "existingImageReferenceRowsUnchanged": 15307,
+        "officialPrintsReviewed": 9,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2448": {
+          "name": "official-2448",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2448.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.548,
+          "log": "tmp/duema-target-10000/official-2448.log",
+          "passed": 0,
+          "logSha256": "2adf640a74028d788134296807f432536b3516581669312ce410a0d31ca81425"
+        },
+        "focused-2448-all": {
+          "name": "focused-2448-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2448-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.09,
+          "log": "tmp/duema-target-10000/focused-2448-all.log",
+          "passed": 60,
+          "logSha256": "f6fe66b45fb8ecca2c2e0dafc63015eed1454a44e6432ed6f5fb185737016d78"
+        },
+        "related-2448": {
+          "name": "related-2448",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random|all registered|allregistered",
+            "tests/standard2284-effects.test.mjs",
+            "tests/standard1365-effects.test.mjs",
+            "tests/standard1202-effects.test.mjs",
+            "tests/standard955-effects.test.mjs",
+            "tests/standard957-effects.test.mjs",
+            "tests/card-printings.test.mjs",
+            "tests/card-name-aliases.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.286,
+          "log": "tmp/duema-target-10000/related-2448.log",
+          "passed": 115,
+          "logSha256": "1e630e9e1c5e62773b97609ca8272e060acb2a96133877624281a71fd53592d5"
+        },
+        "check-2448": {
+          "name": "check-2448",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.173,
+          "log": "tmp/duema-target-10000/check-2448.log",
+          "passed": 0,
+          "logSha256": "8756c4cf2ea7f55e8850263bde7f2bf84a103d0b58c7ed6b6d1a9bf8aba70b9c"
+        },
+        "audit-2448": {
+          "name": "audit-2448",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.6,
+          "log": "tmp/duema-target-10000/audit-2448.log",
+          "passed": 0,
+          "logSha256": "4e58565bad897a65817337e55cdde4ac837eeceb11019ee413ccfe380c95aaad"
+        },
+        "invariants-2448": {
+          "name": "invariants-2448",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2448"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.759,
+          "log": "tmp/duema-target-10000/invariants-2448.log",
+          "passed": 0,
+          "logSha256": "9f8f31049e6658241a771ca444b2885cddfc27b58da92d4c80ce792428931b51"
+        }
+      },
+      "totalTestsPassed": 175,
+      "manifest": "tools/support-phase-2448.json",
+      "supported": 11415,
+      "pending": 432,
+      "engineVersion": "0.602.973",
+      "held": [
+        {
+          "id": "dmx15-002",
+          "reason": "ADAM literal QA32475 requires central G-link360 dynamic name graph; previous pending retained."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Enemy-only card-effect attack permission needs controller provenance, not unrestricted attack bypass; research2447."
+        }
+      ],
+      "nextCandidates": [
+        "dm22rp1-024",
+        "dmx15-002",
+        "dmrp13-006"
+      ],
+      "verificationScope": "Full existing Black Lucifer abilities, nine print identities, combined copy limit, mandatory simultaneous top5 including Forever first/middle/last, grave count power, W breaker, eligible evolution Demon hand cost and actual Genku/Apul QA39964, repeated/simultaneous replacement, ignored entry and physically sealed creature ignored as zero-power/nonattacker, encrypted account/save inventory. Preserve all original fields with one explicit simultaneous metadata flag. No new name.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2448-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2448-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.042,
+          "log": "tmp/duema-target-10000/focused-2448-all-previous-1796230897844278000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2448-all.log",
+          "reason": "Supplemental sealed fixture initially attempted to summon an already sealed hand card (illegal), then incorrectly expected a sealed ignored card to retain printed6000 power, and forced ExactMove bypassed normal creature targeting. Corrected to actual seal in battle + zero power/no attack; ignored paid-entry tested separately. No production behavior was changed for these fixture corrections. Final60 focused tests pass."
+        },
+        {
+          "name": "focused-2448-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2448-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.817,
+          "log": "tmp/duema-target-10000/focused-2448-all-previous-1796230930227071000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2448-all.log",
+          "reason": "Supplemental sealed fixture initially attempted to summon an already sealed hand card (illegal), then incorrectly expected a sealed ignored card to retain printed6000 power, and forced ExactMove bypassed normal creature targeting. Corrected to actual seal in battle + zero power/no attack; ignored paid-entry tested separately. No production behavior was changed for these fixture corrections. Final60 focused tests pass."
+        },
+        {
+          "name": "focused-2448-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2448-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.171,
+          "log": "tmp/duema-target-10000/focused-2448-all-previous-1796230975634187000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2448-all.log",
+          "reason": "Supplemental sealed fixture initially attempted to summon an already sealed hand card (illegal), then incorrectly expected a sealed ignored card to retain printed6000 power, and forced ExactMove bypassed normal creature targeting. Corrected to actual seal in battle + zero power/no attack; ignored paid-entry tested separately. No production behavior was changed for these fixture corrections. Final60 focused tests pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2447,
-    "nextPhase": 2448,
+    "lastVerifiedPhase": 2448,
+    "nextPhase": 2449,
     "workInProgress": null,
     "nextCandidates": [
       "dm22rp1-024",
-      "dm23rp4-S04",
-      "dmx15-002"
+      "dmx15-002",
+      "dmrp13-006"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -744791,13 +744998,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2447,
-      "baseline": "3bc2f9707a5927f02c34b8fbe6039394b1281d5e",
+      "phase": 2448,
+      "baseline": "37be6ce53288eb3b0fd8b624102c096375b0b6a4",
       "supportedNames": 11415,
-      "artifact": "tools/target10000-registration-checkpoint-2447.json",
-      "checkedAt": "2026-12-02T16:54:15.312Z",
-      "commit": "c977dc9cc881b4396da252c9520e53b85f2143ec",
-      "codeCommit": "c977dc9cc881b4396da252c9520e53b85f2143ec"
+      "artifact": "tools/target10000-registration-checkpoint-2448.json",
+      "checkedAt": "2026-12-02T17:03:28.339Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -747927,25 +748132,26 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2447,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2447.json",
+      "lastPhase": 2448,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2448.json",
       "nextCandidates": [
         "dm22rp1-024",
-        "dm23rp4-S04",
-        "dmx15-002"
+        "dmx15-002",
+        "dmrp13-006"
       ],
-      "resumeProcedure": "Nextphase2448 prioritize registered dmc55-002 Black Lucifer no-dot alias correction (9 images in tools/target10000-registration-research-2447.json) and exact original simultaneousMill5 correction. Measured existing sequential implementation gives2 fresh grave cards versus4 expected with Forever; tools/target10000-black-lucifer-mill-evidence-2447.json. Keep original DMC55 ID/definition and raw rows, do not create new dm29 definition. Reuse native g2284GraveHandStay rather than add duplicate recovery mechanism. Then continue genuine new card additions, dm22rp1-024 or dm23rp4-S04, and ADAM literal QA32475 dependency dmx15-002. Current actual11415, original known pending433, target gap434. Old21/full-suite unconfirmed retained; no unchanged long groups/whole npm test/push/publication/Netlify.",
-      "lastVerifiedCodeCommit": "c977dc9cc881b4396da252c9520e53b85f2143ec",
-      "lastVerifiedCommit": "c977dc9cc881b4396da252c9520e53b85f2143ec",
-      "originalListRemaining": 433,
+      "resumeProcedure": "Nextphase2449 research dmrp08-047 GGG Drive, dmex18-067 Kenguren, dmex12-s05 Karma Zorostar. Research archived tmp/duema-target-10000/research-dmrp08-047.json; review all images and complete provenance/mechanic requirements before implementation. Old ADAM QA32475 and21/fullsuite pending preserved; no publication/whole npm test.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 432,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "60 genuine supported names added since11355; current11415; literal494 target11849 gap434. Actual nameKey known pending433 (catalogue11848). Phase2447 Uuni is the only new supported name. Black Lucifer new candidate removed before validation because DMC55 already has identical physical no-dot name. Its pending alias correction will reduce known pending by1 and require an additional distinct official discovery; do not count a duplicate.",
+      "countExplanation": "60 genuine supported names since11355; actual11415. Known catalogue11847 and known pending432 after another verified HTML-only name duplicate fold. Literal494 target11849 unchanged, gap434; two additional distinct official discoveries required. Black Lucifer correction/reprints add zero.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11848,
-      "additionalDistinctDiscoveryNeeded": 1,
+      "knownCatalogueNames": 11847,
+      "additionalDistinctDiscoveryNeeded": 2,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
-        "dm18-138 -> dm01-108"
+        "dm18-138 -> dm01-108",
+        "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2
     },
@@ -780330,19 +780536,8 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2447,
-      "registeredCardVerificationPending": [
-        {
-          "phase": 2284,
-          "id": "dmc55-002",
-          "name": "暗黒導師ブラック・ルシファー",
-          "target": "Original five-card mill must move declared top5 simultaneously with Forever; merge no-dot original/reprint names only after preserving existing ID.",
-          "reason": "Existing original definition uses Mill n5 without together flag. Measured initial selected5 included Forever and old grave1: expected4 fresh grave cards, observed2. All9 image titles are no-dot; raw DMC55 HTML inserts middle dot. Do not register another type.",
-          "evidence": "tools/target10000-black-lucifer-mill-evidence-2447.json",
-          "officialEvidence": "tools/target10000-registration-research-2447.json",
-          "dependency": "Verified name alias to dmc55-002 and explicit simultaneous-mill correction + regression required."
-        }
-      ],
+      "phase": 2448,
+      "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -780989,25 +781184,26 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2447,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2447.json",
+      "lastPhase": 2448,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2448.json",
       "nextCandidates": [
         "dm22rp1-024",
-        "dm23rp4-S04",
-        "dmx15-002"
+        "dmx15-002",
+        "dmrp13-006"
       ],
-      "resumeProcedure": "Nextphase2448 prioritize registered dmc55-002 Black Lucifer no-dot alias correction (9 images in tools/target10000-registration-research-2447.json) and exact original simultaneousMill5 correction. Measured existing sequential implementation gives2 fresh grave cards versus4 expected with Forever; tools/target10000-black-lucifer-mill-evidence-2447.json. Keep original DMC55 ID/definition and raw rows, do not create new dm29 definition. Reuse native g2284GraveHandStay rather than add duplicate recovery mechanism. Then continue genuine new card additions, dm22rp1-024 or dm23rp4-S04, and ADAM literal QA32475 dependency dmx15-002. Current actual11415, original known pending433, target gap434. Old21/full-suite unconfirmed retained; no unchanged long groups/whole npm test/push/publication/Netlify.",
-      "lastVerifiedCodeCommit": "c977dc9cc881b4396da252c9520e53b85f2143ec",
-      "lastVerifiedCommit": "c977dc9cc881b4396da252c9520e53b85f2143ec",
-      "originalListRemaining": 433,
+      "resumeProcedure": "Nextphase2449 research dmrp08-047 GGG Drive, dmex18-067 Kenguren, dmex12-s05 Karma Zorostar. Research archived tmp/duema-target-10000/research-dmrp08-047.json; review all images and complete provenance/mechanic requirements before implementation. Old ADAM QA32475 and21/fullsuite pending preserved; no publication/whole npm test.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 432,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "60 genuine supported names added since11355; current11415; literal494 target11849 gap434. Actual nameKey known pending433 (catalogue11848). Phase2447 Uuni is the only new supported name. Black Lucifer new candidate removed before validation because DMC55 already has identical physical no-dot name. Its pending alias correction will reduce known pending by1 and require an additional distinct official discovery; do not count a duplicate.",
+      "countExplanation": "60 genuine supported names since11355; actual11415. Known catalogue11847 and known pending432 after another verified HTML-only name duplicate fold. Literal494 target11849 unchanged, gap434; two additional distinct official discoveries required. Black Lucifer correction/reprints add zero.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11848,
-      "additionalDistinctDiscoveryNeeded": 1,
+      "knownCatalogueNames": 11847,
+      "additionalDistinctDiscoveryNeeded": 2,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
-        "dm18-138 -> dm01-108"
+        "dm18-138 -> dm01-108",
+        "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2
     },
@@ -781094,16 +781290,6 @@
         "reason": "Native mixed-evolution linked rule passed with fully supported central RRR+M. Nameless God dm x15-002 central G-link360 name-aware graph not implemented, so exact named-partner reproduction remains unverified; ADAM complete own abilities and native EVE link are tested.",
         "dependency": "dmx15-002",
         "tests": "tests/standard2436-effects.test.mjs"
-      },
-      {
-        "phase": 2284,
-        "id": "dmc55-002",
-        "name": "暗黒導師ブラック・ルシファー",
-        "target": "Original five-card mill must move declared top5 simultaneously with Forever; merge no-dot original/reprint names only after preserving existing ID.",
-        "reason": "Existing original definition uses Mill n5 without together flag. Measured initial selected5 included Forever and old grave1: expected4 fresh grave cards, observed2. All9 image titles are no-dot; raw DMC55 HTML inserts middle dot. Do not register another type.",
-        "evidence": "tools/target10000-black-lucifer-mill-evidence-2447.json",
-        "officialEvidence": "tools/target10000-registration-research-2447.json",
-        "dependency": "Verified name alias to dmc55-002 and explicit simultaneous-mill correction + regression required."
       }
     ],
     "nextResearch": {
@@ -781194,7 +781380,24 @@
       "currentAdditionalDiscoveryNeeded": 1,
       "afterCorrectionAdditionalDiscoveryNeeded": 2,
       "evidence": "tools/target10000-registration-research-2447.json"
-    }
+    },
+    "registeredCardVerificationResolved494": [
+      {
+        "phase": 2284,
+        "id": "dmc55-002",
+        "name": "暗黒導師ブラック・ルシファー",
+        "target": "Original five-card mill must move declared top5 simultaneously with Forever; merge no-dot original/reprint names only after preserving existing ID.",
+        "reason": "Existing original definition uses Mill n5 without together flag. Measured initial selected5 included Forever and old grave1: expected4 fresh grave cards, observed2. All9 image titles are no-dot; raw DMC55 HTML inserts middle dot. Do not register another type.",
+        "evidence": "tools/target10000-black-lucifer-mill-evidence-2447.json",
+        "officialEvidence": "tools/target10000-registration-research-2447.json",
+        "dependency": "Verified name alias to dmc55-002 and explicit simultaneous-mill correction + regression required.",
+        "resolvedPhase": 2448,
+        "status": "verified",
+        "manifest": "tools/support-phase-2448.json",
+        "tests": "tests/standard2448-effects.test.mjs",
+        "result": "Original declared top5 simultaneous with Forever at0/2/4, native hand replacement and QA39964 actual locks, 9 print IDs/combined limits and AES verified."
+      }
+    ]
   },
   "registeredCardVerification": {
     "checkedAt": "2026-11-20",
@@ -833067,10 +833270,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2447,
+    "phase": 2448,
     "threshold": 11849,
     "supportedNames": 11415,
-    "pendingNames": 433,
+    "pendingNames": 432,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -833079,7 +833282,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2447.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2448.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

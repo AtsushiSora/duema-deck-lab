@@ -37,4 +37,12 @@ export function target10000OfficialFaces(row,phase){
  assert.deepEqual(p.spec.spellFace.civilizations,faces[1].civilizations);
  return faces;
 }
-export function target10000CardSpec(row,phase){const p=pins[row?.id];if(!p||phase<p.phase)return null;target10000OfficialFaces(row,phase);return structuredClone(p.spec);}
+export function target10000CardSpec(row,phase){
+ const p=pins[row?.id];if(!p||phase<p.phase)return null;target10000OfficialFaces(row,phase);
+ let spec=p.spec,last=p.phase;
+ for(const revision of p.verifiedSpecRevisions||[]){
+  assert.ok(Number.isInteger(revision.phase)&&revision.phase>last&&revision.reason&&revision.manifest);last=revision.phase;
+  if(phase>=revision.phase)spec=revision.spec;
+ }
+ return structuredClone(spec);
+}

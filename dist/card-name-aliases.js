@@ -13,5 +13,7 @@ export function canonicalCardName(value){const name=String(value).normalize('NFK
 aliases.set('新時代の幕開け','新時代の幕明け');
 // Official DM18-138 and all3 original-name prints have the identical printed name and ruby.
 aliases.set('炎のたてがみ(バーニング・ヘアー)','炎のたてがみ');
+// All nine physical official print titles omit the HTML-only DMC55 middle dot.
+aliases.set('暗黒導師ブラック・ルシファー','暗黒導師ブラックルシファー');
 const verifiedTargets=new Set(aliases.values());
 export const hasVerifiedCardNameAlias=value=>verifiedTargets.has(canonicalCardName(value));

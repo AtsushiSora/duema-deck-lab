@@ -17278,7 +17278,7 @@ externalProtection565,
    (c.g451PlusAfter?[...(c.g34Tasks||[]),...c.g34Plus]:[...c.g34Plus,...(c.g34Tasks||[])]):c.g34Tasks;
   const body=entry?.g1118KnightBodyOnly?defs?.filter(d=>d.op!=='KnightMagic1118'&&d.op!=='KingKnightMagic1115'):defs;
   start(s,{p,source:c.id,uid,incarnation,lastKnownCount:entry?.lastKnownCount,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival,g2287GodSource:entry?.g2287GodSource,g2444TyrannoBase:entry?.g2444TyrannoBase},body?.map(def=>def.op==='BouncePerSourceCard1060'?
-   {...def,lastKnownCount:entry?.lastKnownCount}:def));
+   {...def,lastKnownCount:entry?.lastKnownCount}:def.op==='Mill'&&c.g2448MillTogether?{...def,g1042Together:true}:def));
   return true;
  },
  };
