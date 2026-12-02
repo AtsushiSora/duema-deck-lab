@@ -2983,7 +2983,7 @@ export function createSixPhotoRules(api){
  function doPut(s,t,base=null){if(t.origin==='shields'&&!api.canMoveZone(s,t.owner??t.p,'shields'))return;if(t.g2014PrivateShield){const shield=s.players[t.p].shields.flatMap(api.shieldCards).find(x=>x.uid===t.target);if(!shield)return;if(api.shieldLeavesToGrave(s,t.p,shield)||api.shieldStaySource1352(s,t.p)){api.moveShield(s,t.p,t.target,'grave',{cardOnly:true});return;}}const owner=t.owner??t.p,own=s.players[owner],x=putSource1294(s,t);if(!x||t.g1651Held&&!api.canMoveZone(s,t.p,'grave')||!matchesDeathDeployment960(t,x)||t.g550CostBudget!==undefined&&(x.zoneSerial||0)!==(t.serial550||0))return;if(t.g1321Teleport?api.needsZoneMana1359(s,t.p,faces(card(x))[t.face||0]):t.execution&&!t.payment&&
  !api.canExecuteUnpaid(s,t.p,faces(card(x))[t.face||0])){release(s,owner,x.uid);return;}if(t.execution&&faces(card(x))[t.face||0]?.type==='spell'){release(s,owner,x.uid);if(!api.canCast(s,t.p,faces(card(x))[t.face||0],t.origin))return;cast(s,t.p,x.uid,!t.payment,base,t.face||0,t.payment||null,t.origin);return;}const selected=t.g2387Field?{...x,g2387Field:true}:t.g1984DragheartBack?{...x,dragheartFlipped:true}:t.g1104Back?psychicBack1104(x):x;if(!canPut(s,t.p,selected,t.origin,!!t.execution,!!t.g1990Equip)||card(x).gCastle&&!api.canAddShield(s,t.p))return;own.g34ManaHeld=(own.g34ManaHeld||[]).filter(uid=>uid!==x.uid);if(t.origin==='deck')release(s,owner,x.uid);if(t.g1321Teleport){
   cast(s,t.p,x.uid,true,base,t.face||0,{g1321PsychicBack:!!t.g1104Back},t.origin,'跳次元召喚');
- }else if(t.execution)cast(s,t.p,x.uid,!t.payment,base,t.face||0,t.g2009DoubleEntry?{...t.payment,g2009DoubleEntry:true}:t.g1675ExtraSummon&&t.g1104Back?{...t.payment,g1321PsychicBack:true}:t.payment||null,t.origin,t.reason||'カードの能力',false,t.g1087Grant?'g1087Sign:'+t.source:null);else{if(t.g1294FaceUpShield){if(!api.removeShieldCard(s,t.p,x.uid))return;}else remove(t.g1651Held?own.g34Holding:own[t.origin],x.uid);if(card(x).gCastle){clear(x,'shields');x.faceUp=true;if(api.replaceShieldCards1781(s,t.p,[x]).length)s.players[t.p].shields.push(x);api.notifyShieldAdded(s,t.p,x,{fortified1746:true});(s.noManaUse??=[false,false])[t.p]=true;return;}const originState1693={serial:x.zoneSerial,tapped:x.tapped};clear(x,'battle');if(t.g1990Equip&&card(selected).type==='weapon'){x.weaponTo={uid:t.uid,incarnation:t.incarnation||0};own.hasWeapons1361=true;}if(t.g2386Cross&&card(selected).type==='gear')x.crossedTo={uid:t.uid,incarnation:t.incarnation||0};if(t.g1104Back)x.g1085Awakened=true;if(t.g1984DragheartBack)x.dragheartFlipped=true;if(t.g2387Field)x.g2387Field=true;enter(s,t.p,x,base,{origin:t.origin,originState1693,execution:false,tapped:!!t.tapped,...(t.g2402Doron?{g2402Doron:true}:{}),...(t.g1684IgnoreEntry?{ignoreEntry:true}:{}),...(t.g745Magibomber?{g745Magibomber:true}:{}),...(t.g781HyperEntry?{g781HyperEntry:t.source}:{}),...(t.g785Group===undefined?{}:{g785Group:t.g785Group}),...(t.g1082Dragon?{g1082Dragon:t.source}:{}),...(t.g1084SealedEntry?{g1084SealedEntry:true}:{}),...(t.g771DeploySpeed||t.g774Banky?{g771SpeedSpell:t.source,g774Banky:t.g774Banky,g1317SpeedFromCreature:t.g1317SpeedFromCreature}:{}),...(t.g791Grant?{g791Grant:t.g791Grant,g791Spell:t.source,g793FightOnEntry:t.g793FightOnEntry}:{})});
+ }else if(t.execution)cast(s,t.p,x.uid,!t.payment,base,t.face||0,t.g2009DoubleEntry?{...t.payment,g2009DoubleEntry:true}:t.g1675ExtraSummon&&t.g1104Back?{...t.payment,g1321PsychicBack:true}:t.payment||null,t.origin,t.reason||'カードの能力',false,t.g1087Grant?'g1087Sign:'+t.source:null);else{if(t.g1294FaceUpShield){if(!api.removeShieldCard(s,t.p,x.uid))return;}else remove(t.g1651Held?own.g34Holding:own[t.origin],x.uid);if(card(x).gCastle){clear(x,'shields');x.faceUp=true;if(api.replaceShieldCards1781(s,t.p,[x]).length)s.players[t.p].shields.push(x);api.notifyShieldAdded(s,t.p,x,{fortified1746:true});(s.noManaUse??=[false,false])[t.p]=true;return;}const originState1693={serial:x.zoneSerial,tapped:x.tapped};clear(x,'battle');if(t.g1990Equip&&card(selected).type==='weapon'){x.weaponTo={uid:t.uid,incarnation:t.incarnation||0};own.hasWeapons1361=true;}if(t.g2386Cross&&card(selected).type==='gear')x.crossedTo={uid:t.uid,incarnation:t.incarnation||0};if(t.g1104Back)x.g1085Awakened=true;if(t.g1984DragheartBack)x.dragheartFlipped=true;if(t.g2387Field)x.g2387Field=true;enter(s,t.p,x,base,{origin:t.origin,originState1693,execution:false,tapped:!!t.tapped,...(t.g2461Replacement?{replacement:true}:{}),...(t.g2402Doron?{g2402Doron:true}:{}),...(t.g1684IgnoreEntry?{ignoreEntry:true}:{}),...(t.g745Magibomber?{g745Magibomber:true}:{}),...(t.g781HyperEntry?{g781HyperEntry:t.source}:{}),...(t.g785Group===undefined?{}:{g785Group:t.g785Group}),...(t.g1082Dragon?{g1082Dragon:t.source}:{}),...(t.g1084SealedEntry?{g1084SealedEntry:true}:{}),...(t.g771DeploySpeed||t.g774Banky?{g771SpeedSpell:t.source,g774Banky:t.g774Banky,g1317SpeedFromCreature:t.g1317SpeedFromCreature}:{}),...(t.g791Grant?{g791Grant:t.g791Grant,g791Spell:t.source,g793FightOnEntry:t.g793FightOnEntry}:{})});
   if(t.g2174Passion)afterEntry(s,t.p,x,task('g34_PassionLure2174',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0}),put);
   if(t.g2170Katsudon)afterEntry(s,t.p,x,task('g34_Sequence',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,controller:t.controller??t.p,spell:true,defs:[{op:'FightEnemy240',fighter:{uid:x.uid,incarnation:x.incarnation||0},fighterOwner:t.p},{op:'SelfDestroy'}]}),put);
   if(t.g2147GrantUntilStart)afterEntry(s,t.p,x,task('g34_SelfGrant754',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,grant:t.g2147GrantUntilStart,g521UntilStart:true,g565External:true,g770LiveCreature:!t.g2405ElementBlocker,spell:true}),put);
@@ -6740,6 +6740,23 @@ export function createSixPhotoRules(api){
  case'g34_BorrowAttack1370':{
   const choices=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown).flatMap(x=>api.attackAbilities(s,t.p,x,t).map((entry,index)=>opt(card(x).name+'：'+entry.label,{uid:x.uid,incarnation:x.incarnation||0,index},20,x.cardId)));
   choice(s,t,'使う攻撃時能力を１つ選ぶ',choices);break;
+ }
+ case'g34_MayUntapOrder2461':{
+  if(!t.entries.length)break;
+  if(t.entries.length===1){const row=t.entries[0];put(s,task('g34_MayReveal2461',row.p,row.source,{g2461May:true,replacement:true,controller:row.p,uid:row.uid,incarnation:row.incarnation}));break;}
+  const p=t.entries.some(r=>r.p===s.active)?s.active:1-s.active;
+  choice(s,t,'アンタップの置換を先に解決するメイ様を選ぶ',t.entries.flatMap((r,i)=>r.p===p?[opt(card(r.source).name+'（'+(i+1)+'体目）',i,10,r.source)]:[]),p);break;
+ }
+ case'g34_MayReveal2461':{
+  const top=api.topCard2461(s,t.p);if(!top){api.deckCheck(s,t.p);break;}
+  if(!api.deckLocked(s,t.p))api.log(s,t.p,'reveal',card(t.source).name+'：山札の上を公開：'+card(top).name,{cardId:top.cardId});
+  if(race(card(top),'ドリームメイト')){
+   if(canPut(s,t.p,top,'deck'))start(s,t,[{op:'Offer',title:'表向きにしたドリームメイトを出す？',defs:[{op:'Put',origin:'deck',target:top.uid,g2461Replacement:true}]}]);
+  }else{
+   const x=api.takeTop(s,t.p);clear(x,'mana');x.tapped=api.manaColors(card(x),s,t.p).length>1;
+   api.addAfterDeckReplacement1365(s,t.p,'mana',x);api.deckCheck(s,t.p);
+  }
+  break;
  }
  case'g34_Sequence':start(s,t,t.defs);break;
  case'g34_PsychicBaseOrder1355':{
@@ -13015,6 +13032,10 @@ export function createSixPhotoRules(api){
   if(v&&own.deck.length)zoneMove(s,t.p,'deck',own.deck.at(-1).uid,'hand',t);
   api.deckCheck(s,t.p);
   break;
+ case'g34_MayUntapOrder2461':{
+  const row=t.entries[v];if(!row)break;
+  put(s,task('g34_MayReveal2461',row.p,row.source,{g2461May:true,replacement:true,controller:row.p,uid:row.uid,incarnation:row.incarnation}),{...t,entries:t.entries.filter((_,i)=>i!==v)});break;
+ }
  case'g34_Offer':if(v){
   if(t.g792Once){
    if(used792(s,t,t))break;
