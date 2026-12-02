@@ -1320,6 +1320,7 @@ export function createSixPhotoRules(api){
   const fits=f=>(!f.g1503NonGR||!c.gr)&&(!f.g1490Exile||!!c.g1490Exile)&&(!f.speedAttacker||!!c.speedAttacker)&&(!f.g1428Gr||!!c.gr)&&(!f.g856Souls||f.g856Souls.some(soul=>hasSoul(card(x),soul)))&&
    (!f.g2172Chain||['Chain','Hogan'].includes(c.g84Effect))&&(!f.creature||c.type==='creature')&&(!f.g1451Dragheart||c.dragheart)&&(f.g1085Psychic===undefined||!!c.psychic===f.g1085Psychic)&&
    (!f.color||colors(c).includes(f.color))&&(!f.race||race(c,f.race))&&
+   (!f.g819CreatureNameIncludes||[...battleNames676(s,x),...(c.additionalNames||[]).map(exactName)].some(name=>name.includes(exactName(f.g819CreatureNameIncludes))))&&
    (!f.raceAny||f.raceAny.some(q=>race(c,q)))&&
    (!f.g220NameAny||f.g220NameAny.some(q=>String(c.name).normalize('NFKC').includes(q.normalize('NFKC'))))&&
    (!f.any||f.any.some(fits))&&(!f.evolution||api.isEvolution(x))&&(f.min===undefined||cost(c)>=f.min)&&
@@ -3755,7 +3756,7 @@ export function createSixPhotoRules(api){
  case'g34_GigaEmpty2400':put(s,task('g34_GigaBreak2400',t.g2400Caster,t.source,{...t.g2400Host,n:t.n}));break;
  case'g34_GigaBreak2400':if(t.n)start(s,t,[{op:'Break497',n:t.n,g747CreatureBreak:true,g913DepartedBreaker:true}]);break;
  case'g34_GensetEnd2400':if(own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)&&ownCondition(s,t.p,{g267Mana:{n:5,filter:{color:'闇'}}}))start(s,t,[{op:'Select',origin:'battle',n:1,optional:true,filter:{creature:true},to:'grave',g2400GensetCost:true,g2400Serial:t.serial}]);break;
- case'g34_BeholderUnder2400':{const host=sourceHost474(s,t);if(!host||host.x.sealed||!api.isCreature(s,host.x))break;for(let i=0;i<3;i++){const x=api.takeTop(s,t.p);if(!x)break;if(api.deckRedirect(s,t.p)){clear(x,'grave');api.addZone(s,t.p,'grave',x);}else{clear(x,'under');x.faceDown=true;(host.x.under??=[]).push(x);}}api.deckCheck(s,t.p);break;}
+ case'g34_BeholderUnder2400':{const host=sourceHost474(s,t);if(!host||host.x.sealed||!api.isCreature(s,host.x))break;for(let i=0;i<3;i++){const x=api.takeTop(s,t.p);if(!x)break;api.attachDeckUnder2430(s,t.p,host.x,x,{faceDown:true});}api.deckCheck(s,t.p);break;}
  case'g34_BeholderTap2400':{const h=sourceHost474(s,t)?.x,rows=h&&!h.sealed?(h.under||[]).flatMap(api.allLayers):[];if(rows.length)choice(s,t,'下のカードを見ずに1枚選び、墓地に置く？',[...rows.map((x,i)=>opt('下のカード '+(i+1),{uid:x.uid,serial:(x.zoneSerial||0)+1},10)),skip()]);break;}
  case'g34_BeholderCast2400':{const x=own.grave.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);if(x&&faces(card(x)).some(c=>c.type==='spell'))start(s,t,[{op:'GraveSpell594',g2388AnyCost:true,g2317Ref:{owner:t.p,uid:x.uid,serial:x.zoneSerial||0},optional:true}]);break;}
  case'g34_Turbo2399':if(!own.hand.length)start(s,t,[{op:'Draw',n:1}]);else start(s,t,[{op:'Discard',owner:'self',g1233AnyDiscard:true,optional:true,afterDiscardCount:{op:'g34_TurboDraw2399',g1528AllowZero:true}}]);break;
@@ -9067,13 +9068,9 @@ export function createSixPhotoRules(api){
     if((stage.reveal||t.g443PublicIds?.includes(uid))&&y)api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(y).name,{cardId:y.cardId});
     let transferred;
     if(stage.g1801Under){
-     const destination=api.deckDestination1365(s,t.p,'under');
      const selectedCard=remove(own.deck,uid);
      release(s,t.p,uid);
-     if(selectedCard){
-      if(destination!=='under')api.addAfterDeckReplacement1365(s,t.p,destination,selectedCard);
-      else{clear(selectedCard,'under');(underHost.x.under??=[]).push(selectedCard);transferred=true;}
-     }
+     if(selectedCard)transferred=api.attachDeckUnder2430(s,t.p,underHost.x,selectedCard);
     }else transferred=zoneMove(s,t.p,'deck',uid,stage.to,{...t,tapped:stage.tapped||stage.tapMulticolor&&api.manaColors(card(y)).length>1,g657FaceUp:stage.g657FaceUp??t.g657FaceUp});
     if(powerMatches&&transferred&&own[stage.to].some(x=>x.uid===uid))after=[...(after||[]),...follow.defs];
     if(stage.g2215AfterSpell&&y)after=[...(after||[]),{op:'Target',to:'hand',optional:true}];

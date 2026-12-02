@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11850,
-  "supportedNames": 11391,
-  "pendingNames": 459,
-  "phase": 2429,
-  "added": 1,
+  "supportedNames": 11393,
+  "pendingNames": 457,
+  "phase": 2430,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -45,7 +45,7 @@
     },
     {
       "ability": "革命チェンジ",
-      "pendingNames": 13,
+      "pendingNames": 12,
       "examples": [
         {
           "id": "dm23ex3-OR2",
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 224,
+    "クリーチャー": 222,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 36,
     "呪文": 48,
@@ -177,7 +177,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 311,
+    "未対応の能力文": 309,
     "複数面・特殊カードタイプまたは情報不足": 122,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -740007,16 +740007,336 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2430,
+      "checkedAt": "2026-12-02T12:30:23.238Z",
+      "baseline": "4c439825cecf6916acf0e9cb0dc590d266b90ae5",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11391,
+      "currentNames": 11393,
+      "remainingNames": 456,
+      "added": [
+        {
+          "id": "dm26rp2-024",
+          "name": "絶超熱血 ロビンフッド"
+        },
+        {
+          "id": "promoy16-054",
+          "name": "DG ～裁キノ刻～"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2430,
+        "baseline": "4c439825cecf6916acf0e9cb0dc590d266b90ae5",
+        "originalDefinitionsUnchanged": 11391,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11393,
+        "uniqueIds": 11393,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "existingImageUrlsUnchanged": 11391,
+        "existingImageReferenceRowsUnchanged": 15262,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2430": {
+          "name": "official-2430",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2430.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.755,
+          "log": "tmp/duema-target-10000/official-2430.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2430-all": {
+          "name": "focused-2430-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2430-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 12.799,
+          "log": "tmp/duema-target-10000/focused-2430-all.log",
+          "passed": 169,
+          "logSha256": "617ca16f70c361ae167bc46c6cbaa6ee1e9ff57643de5ef88ec3844b5341917e"
+        },
+        "related-2430": {
+          "name": "related-2430",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1365-effects.test.mjs",
+            "tests/standard2421-effects.test.mjs",
+            "tests/standard1332-effects.test.mjs",
+            "tests/standard2428-effects.test.mjs",
+            "tests/standard2429-effects.test.mjs",
+            "tests/champion-saga-effects.test.mjs",
+            "tests/champion-combat-effects.test.mjs",
+            "tests/standard1801-effects.test.mjs",
+            "tests/standard2400-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 11.352,
+          "log": "tmp/duema-target-10000/related-2430.log",
+          "passed": 312,
+          "logSha256": "d7b6ee2b23242e2d8c6f471480826e292d48a8af30ea2c9ea7be153c70ba507a"
+        },
+        "check-2430": {
+          "name": "check-2430",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.829,
+          "log": "tmp/duema-target-10000/check-2430.log",
+          "passed": 0,
+          "logSha256": "1bdf3ded34c78b0765c2ac25dcd457d7b7cbe1db56989d81bfbdc7e0e41c2747"
+        },
+        "audit-2430": {
+          "name": "audit-2430",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.555,
+          "log": "tmp/duema-target-10000/audit-2430.log",
+          "passed": 0,
+          "logSha256": "fba64066e29911c52bd942b6806c4220f0080602fef25bd09c5b7b02bda3f03d"
+        },
+        "invariants-2430": {
+          "name": "invariants-2430",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2430"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.459,
+          "log": "tmp/duema-target-10000/invariants-2430.log",
+          "passed": 0,
+          "logSha256": "ff413d614b6ed30ca6840317f86b2f617740d8db5a5997de12aa3a52b96ed4a3"
+        },
+        "related-2430-shield-aura": {
+          "name": "related-2430-shield-aura",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Sito|Petroba|Mass Lupia",
+            "tests/standard585-effects.test.mjs",
+            "tests/standard2420-effects.test.mjs",
+            "tests/standard331-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.983,
+          "log": "tmp/duema-target-10000/related-2430-shield-aura.log",
+          "passed": 24,
+          "logSha256": "ddb7b38cfe39b07ea45ec839b12328e5652442badb10ea485d867ca2f2b4b6aa"
+        },
+        "related-2430-golgy": {
+          "name": "related-2430-golgy",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Kan raid|Kohaku|Inserting|Kan destruction|Q.Q.QX blocks",
+            "tests/golgy-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.291,
+          "log": "tmp/duema-target-10000/related-2430-golgy.log",
+          "passed": 9,
+          "logSha256": "c93cebc9dcbc896068a4d6be9c3fdb458be3035fbfc0a91a9a62b922249e99c2"
+        }
+      },
+      "totalTestsPassed": 514,
+      "manifest": "tools/support-phase-2430.json",
+      "supported": 11393,
+      "pending": 457,
+      "engineVersion": "0.602.955",
+      "held": [
+        {
+          "id": "dm23rp4-S01",
+          "name": "四番鯨 リビングハザード ParSum.",
+          "reason": "Full official7prints/QA44207 fetched; image review and Giant-only top revolution change full stack ordering pending."
+        },
+        {
+          "id": "dm25rp3-029",
+          "name": "試算の妖精",
+          "reason": "Full official2prints/QA47360/47358 fetched; image review and all-nonhand library prohibition with shuffled spell hidden-position choice pending."
+        }
+      ],
+      "nextCandidates": [
+        "dmex08-286",
+        "dm02-044",
+        "dm22rp1-024"
+      ],
+      "verificationScope": "Five official images/basic information/limits/reprints; Robin current Water/Dark power>=4000 revolution change, blind entry discard, W breaker, enemy-library all nonhand bottom replacement; DG no attack, other own DG-name5000 aura, both libraries mana/battle-only bottom replacement. Native APNAP/competing replacements/no chaining, no shuffle/reveal/arrival, paid top summon and evolution bases, library spells/seals/extra/shields/grave, actual Redmad no cost reference, actual Leaf/Crim change, both seat AES/account manual state. Pre-entry hand single/M/GV evolution bases are distinguished from independent post-entry attachments (QA47056/47078). Full literal QA43342 reproduces selected-material preservation and Saga sacrifice. Rule401.4 private arbitrary bottom ordering, no negative-zero legal-action drift after encrypted restore. Existing QA40210 fixture now actually plays Gyou to enable source entry replacement. Final library-source scan cheaply checks printed/copied flags before decorating unrelated battlefield cards.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2430-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2430-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.386,
+          "log": "tmp/duema-target-10000/focused-2430-all-previous-1796212654485191000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2430-all.log",
+          "reason": "Initial fixtures corrected: DG ignored recipient still receives other source aura; Aqua Vehicle printed1000; ShieldTop native op; Vision only spells/seeds so actual Kiriko used for top evolution. Fixed live scoped deck replacement detection before transaction, scope-exempt seal and shield/stack paths, native Redmad hidden cost reference, DG under=actual battle destination and exact/added name aura matching. Actual M Romanov dmc58-003 replaced mistaken single-deck Mach fixture. Reproduced and fixed lost M material with preserved physical under stack; card-level replacement disposes unused M material separately and Saga After records attempted entry. Original QA40210/Beholder fixture had added Gyou without enabling entry-rule flag; corrected to paid entry and reran literal ownership cases. Corrected Leaf base to actual Cyber Virus Marine Flower dm04-043. Private ordering initially created score -0 that JSON normalized to0; use positive deterministic positional scores; AES/account tests now pass. Final copied-source check found that physical source card IDs need not carry copied printed flags; classify the new card-entry replacement by its deckBottom2430 destination token. Four native copy-state/AES tests passed. After this final refinement, all169 focused cases were run together and passed; the final check/audit/invariants also passed. No unfinished verification for these2 cards remains."
+        },
+        {
+          "name": "focused-2430-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2430-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.991,
+          "log": "tmp/duema-target-10000/focused-2430-all-previous-1796212824442716000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2430-all.log",
+          "reason": "Initial fixtures corrected: DG ignored recipient still receives other source aura; Aqua Vehicle printed1000; ShieldTop native op; Vision only spells/seeds so actual Kiriko used for top evolution. Fixed live scoped deck replacement detection before transaction, scope-exempt seal and shield/stack paths, native Redmad hidden cost reference, DG under=actual battle destination and exact/added name aura matching. Actual M Romanov dmc58-003 replaced mistaken single-deck Mach fixture. Reproduced and fixed lost M material with preserved physical under stack; card-level replacement disposes unused M material separately and Saga After records attempted entry. Original QA40210/Beholder fixture had added Gyou without enabling entry-rule flag; corrected to paid entry and reran literal ownership cases. Corrected Leaf base to actual Cyber Virus Marine Flower dm04-043. Private ordering initially created score -0 that JSON normalized to0; use positive deterministic positional scores; AES/account tests now pass. Final copied-source check found that physical source card IDs need not carry copied printed flags; classify the new card-entry replacement by its deckBottom2430 destination token. Four native copy-state/AES tests passed. After this final refinement, all169 focused cases were run together and passed; the final check/audit/invariants also passed. No unfinished verification for these2 cards remains."
+        },
+        {
+          "name": "focused-2430-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2430-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 8.352,
+          "log": "tmp/duema-target-10000/focused-2430-all-previous-1796212893608834000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2430-all.log",
+          "reason": "Initial fixtures corrected: DG ignored recipient still receives other source aura; Aqua Vehicle printed1000; ShieldTop native op; Vision only spells/seeds so actual Kiriko used for top evolution. Fixed live scoped deck replacement detection before transaction, scope-exempt seal and shield/stack paths, native Redmad hidden cost reference, DG under=actual battle destination and exact/added name aura matching. Actual M Romanov dmc58-003 replaced mistaken single-deck Mach fixture. Reproduced and fixed lost M material with preserved physical under stack; card-level replacement disposes unused M material separately and Saga After records attempted entry. Original QA40210/Beholder fixture had added Gyou without enabling entry-rule flag; corrected to paid entry and reran literal ownership cases. Corrected Leaf base to actual Cyber Virus Marine Flower dm04-043. Private ordering initially created score -0 that JSON normalized to0; use positive deterministic positional scores; AES/account tests now pass. Final copied-source check found that physical source card IDs need not carry copied printed flags; classify the new card-entry replacement by its deckBottom2430 destination token. Four native copy-state/AES tests passed. After this final refinement, all169 focused cases were run together and passed; the final check/audit/invariants also passed. No unfinished verification for these2 cards remains."
+        },
+        {
+          "name": "focused-2430-material",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=pre-entry evolution materials|every selected material",
+            "tests/standard2430-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.816,
+          "log": "tmp/duema-target-10000/focused-2430-material-previous-1796213662890064000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2430-material.log",
+          "reason": "Initial fixtures corrected: DG ignored recipient still receives other source aura; Aqua Vehicle printed1000; ShieldTop native op; Vision only spells/seeds so actual Kiriko used for top evolution. Fixed live scoped deck replacement detection before transaction, scope-exempt seal and shield/stack paths, native Redmad hidden cost reference, DG under=actual battle destination and exact/added name aura matching. Actual M Romanov dmc58-003 replaced mistaken single-deck Mach fixture. Reproduced and fixed lost M material with preserved physical under stack; card-level replacement disposes unused M material separately and Saga After records attempted entry. Original QA40210/Beholder fixture had added Gyou without enabling entry-rule flag; corrected to paid entry and reran literal ownership cases. Corrected Leaf base to actual Cyber Virus Marine Flower dm04-043. Private ordering initially created score -0 that JSON normalized to0; use positive deterministic positional scores; AES/account tests now pass. Final copied-source check found that physical source card IDs need not carry copied printed flags; classify the new card-entry replacement by its deckBottom2430 destination token. Four native copy-state/AES tests passed. After this final refinement, all169 focused cases were run together and passed; the final check/audit/invariants also passed. No unfinished verification for these2 cards remains."
+        },
+        {
+          "name": "focused-2430-material",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=every selected material",
+            "tests/standard2430-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.027,
+          "log": "tmp/duema-target-10000/focused-2430-material-previous-1796213716386063000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2430-material.log",
+          "reason": "Initial fixtures corrected: DG ignored recipient still receives other source aura; Aqua Vehicle printed1000; ShieldTop native op; Vision only spells/seeds so actual Kiriko used for top evolution. Fixed live scoped deck replacement detection before transaction, scope-exempt seal and shield/stack paths, native Redmad hidden cost reference, DG under=actual battle destination and exact/added name aura matching. Actual M Romanov dmc58-003 replaced mistaken single-deck Mach fixture. Reproduced and fixed lost M material with preserved physical under stack; card-level replacement disposes unused M material separately and Saga After records attempted entry. Original QA40210/Beholder fixture had added Gyou without enabling entry-rule flag; corrected to paid entry and reran literal ownership cases. Corrected Leaf base to actual Cyber Virus Marine Flower dm04-043. Private ordering initially created score -0 that JSON normalized to0; use positive deterministic positional scores; AES/account tests now pass. Final copied-source check found that physical source card IDs need not carry copied printed flags; classify the new card-entry replacement by its deckBottom2430 destination token. Four native copy-state/AES tests passed. After this final refinement, all169 focused cases were run together and passed; the final check/audit/invariants also passed. No unfinished verification for these2 cards remains."
+        },
+        {
+          "name": "focused-2430-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2430-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 10.991,
+          "log": "tmp/duema-target-10000/focused-2430-all-previous-1796213958162913000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2430-all.log",
+          "reason": "Initial fixtures corrected: DG ignored recipient still receives other source aura; Aqua Vehicle printed1000; ShieldTop native op; Vision only spells/seeds so actual Kiriko used for top evolution. Fixed live scoped deck replacement detection before transaction, scope-exempt seal and shield/stack paths, native Redmad hidden cost reference, DG under=actual battle destination and exact/added name aura matching. Actual M Romanov dmc58-003 replaced mistaken single-deck Mach fixture. Reproduced and fixed lost M material with preserved physical under stack; card-level replacement disposes unused M material separately and Saga After records attempted entry. Original QA40210/Beholder fixture had added Gyou without enabling entry-rule flag; corrected to paid entry and reran literal ownership cases. Corrected Leaf base to actual Cyber Virus Marine Flower dm04-043. Private ordering initially created score -0 that JSON normalized to0; use positive deterministic positional scores; AES/account tests now pass. Final copied-source check found that physical source card IDs need not carry copied printed flags; classify the new card-entry replacement by its deckBottom2430 destination token. Four native copy-state/AES tests passed. After this final refinement, all169 focused cases were run together and passed; the final check/audit/invariants also passed. No unfinished verification for these2 cards remains."
+        },
+        {
+          "name": "focused-2430-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2430-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 11.35,
+          "log": "tmp/duema-target-10000/focused-2430-final.log",
+          "reason": "Initial fixtures corrected: DG ignored recipient still receives other source aura; Aqua Vehicle printed1000; ShieldTop native op; Vision only spells/seeds so actual Kiriko used for top evolution. Fixed live scoped deck replacement detection before transaction, scope-exempt seal and shield/stack paths, native Redmad hidden cost reference, DG under=actual battle destination and exact/added name aura matching. Actual M Romanov dmc58-003 replaced mistaken single-deck Mach fixture. Reproduced and fixed lost M material with preserved physical under stack; card-level replacement disposes unused M material separately and Saga After records attempted entry. Original QA40210/Beholder fixture had added Gyou without enabling entry-rule flag; corrected to paid entry and reran literal ownership cases. Corrected Leaf base to actual Cyber Virus Marine Flower dm04-043. Private ordering initially created score -0 that JSON normalized to0; use positive deterministic positional scores; AES/account tests now pass. Final copied-source check found that physical source card IDs need not carry copied printed flags; classify the new card-entry replacement by its deckBottom2430 destination token. Four native copy-state/AES tests passed. After this final refinement, all169 focused cases were run together and passed; the final check/audit/invariants also passed. No unfinished verification for these2 cards remains."
+        },
+        {
+          "name": "focused-2430-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2430-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 12.323,
+          "log": "tmp/duema-target-10000/focused-2430-all-previous-1796214118865081000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2430-all.log",
+          "reason": "Initial fixtures corrected: DG ignored recipient still receives other source aura; Aqua Vehicle printed1000; ShieldTop native op; Vision only spells/seeds so actual Kiriko used for top evolution. Fixed live scoped deck replacement detection before transaction, scope-exempt seal and shield/stack paths, native Redmad hidden cost reference, DG under=actual battle destination and exact/added name aura matching. Actual M Romanov dmc58-003 replaced mistaken single-deck Mach fixture. Reproduced and fixed lost M material with preserved physical under stack; card-level replacement disposes unused M material separately and Saga After records attempted entry. Original QA40210/Beholder fixture had added Gyou without enabling entry-rule flag; corrected to paid entry and reran literal ownership cases. Corrected Leaf base to actual Cyber Virus Marine Flower dm04-043. Private ordering initially created score -0 that JSON normalized to0; use positive deterministic positional scores; AES/account tests now pass. Final copied-source check found that physical source card IDs need not carry copied printed flags; classify the new card-entry replacement by its deckBottom2430 destination token. Four native copy-state/AES tests passed. After this final refinement, all169 focused cases were run together and passed; the final check/audit/invariants also passed. No unfinished verification for these2 cards remains."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2429,
-    "nextPhase": 2430,
+    "lastVerifiedPhase": 2430,
+    "nextPhase": 2431,
     "workInProgress": null,
     "nextCandidates": [
-      "dm26rp2-024",
-      "dm25rp3-029",
-      "dm23rp4-S01"
+      "dmex08-286",
+      "dm02-044",
+      "dm22rp1-024"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -740927,11 +741247,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2429,
-      "baseline": "cb49bf920fe5395b50d3672a8a8bac29b1bc9536",
-      "supportedNames": 11391,
-      "artifact": "tools/target10000-registration-checkpoint-2429.json",
-      "checkedAt": "2026-12-02T11:50:26.590Z"
+      "phase": 2430,
+      "baseline": "4c439825cecf6916acf0e9cb0dc590d266b90ae5",
+      "supportedNames": 11393,
+      "artifact": "tools/target10000-registration-checkpoint-2430.json",
+      "checkedAt": "2026-12-02T12:30:23.238Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -744051,8 +744371,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11391,
-      "remaining": 458,
+      "currentNames": 11393,
+      "remaining": 456,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -744061,16 +744381,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2429,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2429.json",
+      "lastPhase": 2430,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2430.json",
       "nextCandidates": [
-        "dm26rp2-024",
-        "dm25rp3-029",
-        "dm23rp4-S01"
+        "dmex08-286",
+        "dm02-044",
+        "dm22rp1-024"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "540efa9d41cc5c2e223bd8e2aec0535ce376b8fb",
-      "lastVerifiedCommit": "540efa9d41cc5c2e223bd8e2aec0535ce376b8fb",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 459,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "36 supported names added:35 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed name alias. Verified11391, target11849, remaining458; catalogue pending459. No partial or duplicate counted."
@@ -776456,7 +776776,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2429,
+      "phase": 2430,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -777058,8 +777378,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11391,
-      "remaining": 458,
+      "currentNames": 11393,
+      "remaining": 456,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -777068,16 +777388,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2429,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2429.json",
+      "lastPhase": 2430,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2430.json",
       "nextCandidates": [
-        "dm26rp2-024",
-        "dm25rp3-029",
-        "dm23rp4-S01"
+        "dmex08-286",
+        "dm02-044",
+        "dm22rp1-024"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "540efa9d41cc5c2e223bd8e2aec0535ce376b8fb",
-      "lastVerifiedCommit": "540efa9d41cc5c2e223bd8e2aec0535ce376b8fb",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 459,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "36 supported names added:35 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed name alias. Verified11391, target11849, remaining458; catalogue pending459. No partial or duplicate counted."
@@ -829027,10 +829347,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2429,
+    "phase": 2430,
     "threshold": 11849,
-    "supportedNames": 11391,
-    "pendingNames": 459,
+    "supportedNames": 11393,
+    "pendingNames": 457,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -829039,7 +829359,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2429.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2430.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
