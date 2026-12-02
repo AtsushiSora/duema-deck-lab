@@ -376280,20 +376280,254 @@
       },
       "supportBatch": "phase-2379",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd18-002",
+      "name": "将龍剣 ガイアール",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "このドラグハートをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを１体、選んでもよい。そのクリーチャーとこのドラグハートを装備したクリーチャーをバトルさせる。\n龍解：自分のガイアール・コマンド・ドラゴンまたは名前にガイアールを持つクリーチャーが攻撃する時、このドラグハートをクリーチャー側に裏返し、アンタップする。 （ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nこのクリーチャーが攻撃する時、このクリーチャーよりパワーが小さい相手のクリーチャーを１体破壊する。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd18-002",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "WeaponHostFight2380"
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "any": [
+            {
+              "race": "ガイアール・コマンド・ドラゴン"
+            },
+            {
+              "g819CreatureNameIncludes": "ガイアール"
+            }
+          ]
+        },
+        "defs": [
+          {
+            "op": "FortressRelease1480"
+          }
+        ]
+      },
+      "dragheartBack": {
+        "name": "猛烈将龍 ガイバーン",
+        "type": "creature",
+        "cost": 7,
+        "power": 9000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g34Tasks": [],
+        "g174Start": [],
+        "g179OpponentStart": [],
+        "g252AttackWatch": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmd18-002b.jpg",
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "TargetBelowSource692",
+            "to": "grave",
+            "g199Power": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2380",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr14-014",
+      "name": "魂喰いの魔狼月下城",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "バトルゾーンにある自分の闇のクリーチャーはすべて「スレイヤー」を得る。（「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\n龍解：自分のターンのはじめに、バトルゾーンに自分の闇のクリーチャーが２体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nバトルゾーンにある自分のクリーチャーはすべて「スレイヤー」を得る。（「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\n相手のターンのはじめに、相手はバトルゾーンにある自身の、攻撃できるクリーチャーを１体選ぶ。そのターン、そのクリーチャーは可能であれば攻撃する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr14-014",
+      "limit": 4,
+      "dragheart": true,
+      "g1458FieldAura": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 2,
+              "filter": {
+                "creature": true,
+                "color": "闇"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "魔狼の悪魔龍 ミナゴロッセオ",
+        "type": "creature",
+        "cost": 6,
+        "power": 5000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "g34Tasks": [],
+        "g174Start": [],
+        "g179OpponentStart": [
+          {
+            "op": "OpponentChooseAttacker916"
+          }
+        ],
+        "g252AttackWatch": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr14-014b.jpg",
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "slayer": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2380",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmd20-005",
+      "name": "最前戦 XX幕府",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "自分の火のドラゴンが攻撃する時、相手の「ブロッカー」を持つクリーチャーを１体破壊する。\n龍解-自分の火のクリーチャーが攻撃する時、それがそのターン２度目の火のクリーチャーによる攻撃であれば、このドラグハートをクリーチャー側に裏返し、アンタップする。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）\n【龍解面】\n自分のクリーチャーが攻撃する時、相手の「ブロッカー」を持つクリーチャーを１体破壊する。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd20-005",
+      "limit": 4,
+      "dragheart": true,
+      "g253AttackWatches": [
+        {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "color": "火",
+            "race": "ドラゴン"
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "blocker": true
+              }
+            }
+          ]
+        },
+        {
+          "who": "self",
+          "g2380SecondFire": true,
+          "filter": {
+            "creature": true,
+            "color": "火"
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "熱血龍 GENJI「天」",
+        "type": "creature",
+        "cost": 6,
+        "power": 7000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g34Tasks": [],
+        "g174Start": [],
+        "g179OpponentStart": [],
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "blocker": true
+              }
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmd20-005b.jpg",
+        "breaker": 2,
+        "g253AttackWatches": []
+      },
+      "supportBatch": "phase-2380",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2379,
-    "checkedAt": "2026-12-02T00:34:04.919Z",
-    "baseCount": 11261,
+    "phase": 2380,
+    "checkedAt": "2026-12-02T00:45:22.738Z",
+    "baseCount": 11264,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11264,
+    "totalCount": 11267,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/47675/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -414845,6 +415079,20 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2379,
+        "checkedAt": "2026-12-02T00:34:04.919Z",
+        "baseCount": 11261,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11264,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

@@ -1171,6 +1171,7 @@ export function createSixPhotoRules(api){
    for(const watch of watches){
     if(watch.g814CreatureTarget&&!s.players[owner].battle.some(y=>y.uid===s.attack?.target&&api.isCreature(s,y)))continue;
     if(watch.g814ShieldBroken&&!s.players[owner].brokenThisTurn)continue;
+    if(watch.g2380SecondFire&&(!colors(effective(attacker,s,true)).includes('火')||(s.g481Attackers?.turn===s.turn?s.g481Attackers.events.filter(e=>e.p===p&&e.g1699Colors?.includes('火')).length:0)!==1))continue;
     if((watch.who==='both'||(watch.who==='self'?owner===p:owner!==p))&&!(x.uid===attacker.uid&&(watch.other||api.selfStopped(s,p)))&&(!watch.first||first||number===2&&String(card(x).text||'').includes('アバレチェーン')&&creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2196AbareTwo))&&(!watch.g2109FirstOverall||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.length)&&(!watch.g768AttackNumber||watch.g768AttackNumber===number)&&(!watch.g764FirstCostSix||firstCostSix)&&(!watch.g1222FirstDragon||firstDragon)&&(!watch.g1236FirstAbyss||firstAbyss)&&(!watch.entryTurn||attacker.entered===s.turn)&&(!watch.playerAttack||s.attack?.target==='player')&&(!watch.g799FirstPlayer||firstPlayer)&&(!watch.defs.some(d=>d.g747Once)||!parottaUsed747(s,x))&&!used792(s,x,watch.defs[0])&&matches(s,p,attacker,watch.filter)){
      if(watch.defs.some(d=>d.g1197Attacker)&&s.attack)s.attack.g1197Watched=true;
      if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652'||d.op==='BalsMill2310')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
@@ -6785,6 +6786,11 @@ export function createSixPhotoRules(api){
   });
   if(allies.length)choice(s,t,t.g1233ReleaseHyper?'自分のクリーチャーを1体選ぶ':'バトルする自分のクリーチャーを1体選ぶ',
    [...allies,...(t.optional?[skip()]:[])]);
+  break;
+ }
+ case'g34_WeaponHostFight2380':{
+  const host=x?.weaponTo&&own.battle.find(y=>y.uid===x.weaponTo.uid&&(y.incarnation||0)===x.weaponTo.incarnation);
+  if(host&&!host.sealed&&api.isCreature(s,host))put(s,{...t,op:'g34_FightEnemy240',fighter:{uid:host.uid,incarnation:host.incarnation||0},optional:true});
   break;
  }
  case'g34_FightEnemy240':{
