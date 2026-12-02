@@ -1,3 +1,5 @@
+import {createNamedGod3602466} from './named-god3602466.js';
+import {GOD_CREATURE_NAMES2466} from './god-creature-names2466.js';
 // A link is an edge between physical cards, never another copy of those cards.
 // Existing saves without edges are read from their original grid/chain layouts.
 export const godParts2285=x=>[x,...(x.godLinks||[])];
@@ -19,9 +21,10 @@ export function godComponents2285(parts,edges){
 }
 export function createCentralGodLinks2285(api){
  const {card,creatures,put,task,choice,opt,skip,remove,enter}=api;
+ const named=createNamedGod3602466(api);
  const parts=godParts2285,edges=x=>godEdges2285(x,card),components=godComponents2285;
  const isGod=x=>/ゴッド/.test(String(card(x).race))&&card(x).type!=='spell';
- const role=x=>card(x.cardId).g31God;
+ const role=x=>card({...x,godLinks:[]}).g31God;
  const nova=x=>['left','right','central'].includes(role(x))&&!card(x.cardId).g1079GodPartner&&!card(x.cardId).g1334God;
  const units=(s,p)=>creatures(s,p).filter(x=>!x.sealed&&isGod(x));
  const fieldParts=(s,p)=>units(s,p).flatMap(parts);
@@ -41,10 +44,12 @@ export function createCentralGodLinks2285(api){
   const rs=role(a),groups=projected(s,t),ownGroup=groupOf(groups,a.uid);
   const port=(x,y)=>['central','center'].includes(role(x))?role(y):role(x)==='left'?'right':'left';
   const free=(x,y)=>!t.edges.some(e=>e.includes(x.uid)&&port(x,all.find(z=>z.uid===e.find(uid=>uid!==x.uid)))===port(x,y));
+  if(named.is360(a))return all.filter(b=>b!==a&&!t.edges.some(e=>e.includes(a.uid)&&e.includes(b.uid))&&named.vector(a,b)&&
+   (b.uid===t.uid||!stopped(s,t,b.uid))&&named.fits(all,t.edges,a,b)).map(b=>({a:a.uid,b:b.uid}));
   return all.filter(b=>b!==a&&!ownGroup.includes(b)&&free(a,b)&&
    (nova(b)?(rs==='central'?['left','right'].includes(role(b)):role(b)==='central'||role(b)!==rs)&&free(b,a):
     (card(a.cardId).g2287NamedPartner===card(b.cardId).id&&groupOf(groups,b.uid)?.length===1||card(a.cardId).g2288GaldPartners?.includes(card(b.cardId).id)&&free(b,a)))&&
-   (b.uid===t.uid||!stopped(s,t,b.uid))).map(b=>({a:a.uid,b:b.uid}));
+   (b.uid===t.uid||!stopped(s,t,b.uid))&&(![...ownGroup,...groupOf(groups,b.uid)].some(named.is360)||named.fits(all,t.edges,a,b))).map(b=>({a:a.uid,b:b.uid}));
  }
  function virtual(s,t){
   const pool=vertices(s,t),groups=projected(s,t).filter(g=>!g.some(x=>x.uid===t.uid));
@@ -80,6 +85,19 @@ export function createCentralGodLinks2285(api){
   if(t.op==='g31_CentralUnlink2285'){
    if(!held(s,t))return true;
    if(t.sourceIndex>=t.sources.length){put(s,{...t,op:'g31_CentralLink2285'});return true;}
+   const source=vertices(s,t).find(x=>x.uid===t.sources[t.sourceIndex]);
+   if(named.is360(source)&&!t.named360?.includes(source.uid)){
+    const useful=new Map(),blocked=new Set(s.players[1-t.p].battle.filter(x=>!x.sealed&&!api.ignored(s,x)).map(x=>x.g34ChosenName).filter(Boolean));
+    for(const x of vertices(s,t).filter(x=>x!==source)){const c=card(x.cardId),names=c.g1859GodGrid?.links.map(l=>l.name)||[];if(c.g1079GodPartner)names.push(card(c.g1079GodPartner).name);for(const name of names)useful.set(name,(useful.get(name)||0)+20);}
+    choice(s,{...t,op:'g31_CentralName2466'},'中央G・リンク360：クリーチャーの名前を選ぶ',GOD_CREATURE_NAMES2466.map(name=>opt(name,name,blocked.has(name)?-100:(useful.get(name)||0)+(source.g2466ChosenName===name?1:0))));return true;
+   }
+   if(named.is360(source)){
+    if(stopped(s,t,source.uid)){put(s,{...t,sourceIndex:t.sourceIndex+1,groupIndex:0,groups:null});return true;}
+    const all=vertices(s,t),available=all.filter(x=>t.edges.some(e=>e.includes(x.uid)));
+    if(!available.length){put(s,{...t,sourceIndex:t.sourceIndex+1,groupIndex:0,groups:null});return true;}
+    choice(s,{...t,op:'g31_CentralUnlink3602466'},'中央G・リンク360：ゴッド1体から外すカードを1枚選ぶ',available.map(x=>opt(card(x.cardId).name,x.uid,0,x.cardId)));return true;
+   }
+
    const groups=t.groups||projected(s,t).filter(g=>g.length>1).map(g=>g.map(x=>x.uid));
    if(t.groupIndex>=groups.length){put(s,{...t,sourceIndex:t.sourceIndex+1,groupIndex:0,groups:null});return true;}
    const group=groups[t.groupIndex],available=vertices(s,t).filter(x=>group.includes(x.uid)&&t.edges.some(e=>e.includes(x.uid)));
@@ -96,7 +114,7 @@ export function createCentralGodLinks2285(api){
     if(!requiredMet(s,t)){choice(s,{...t,op:'g31_CentralRestart2285'},'指定のゴッドとリンクする必要があります。リンクの選択をやり直す', [opt('リンク解除から選び直す',true,100)]);return true;}
     const x=remove(s.players[t.p].g31Holding,t.uid);enter(s,t.p,x,t.base,{...t.options,g31Linked:true,g2285Handled:true,g2285Plan:{edges:t.edges,originalEdges:t.originalEdges,addedEdges:t.addedEdges,orders:t.orders}});return true;
    }
-   const source=t.initiators[t.linkIndex],options=pairs(s,t,source);
+   const source=t.initiators[t.linkIndex],sourceCard=vertices(s,t).find(x=>x.uid===source),options=named.is360(sourceCard)&&stopped(s,t,source)?[]:pairs(s,t,source);
    if(!options.length){put(s,{...t,linkIndex:t.linkIndex+1});return true;}
    choice(s,t,'G・リンク先を選ぶ（すべての選択後に同時リンク）',[
     ...options.map(v=>{const b=vertices(s,t).find(x=>x.uid===v.b);return opt(card(b.cardId).name+'とリンク',v,t.required?.includes(b.uid)?80:40,b.cardId);}),skip()]);
@@ -105,6 +123,19 @@ export function createCentralGodLinks2285(api){
   return false;
  }
  function chosen(s,t,v){
+  if(t.op==='g31_CentralName2466'){
+   if(!GOD_CREATURE_NAMES2466.includes(v))throw Error('クリーチャーの名前を選んでください');
+   const source=vertices(s,t).find(x=>x.uid===t.sources[t.sourceIndex]);if(!source)return true;
+   source.g2466ChosenName=v;
+   const all=vertices(s,t),graph=t.edges.filter(e=>!e.includes(source.uid)||named.vector(all.find(x=>x.uid===e[0]),all.find(x=>x.uid===e[1])));
+   api.log(s,t.p,'godName2466',card(source.cardId).name+'は'+v+'の名前を得た',{cardId:source.cardId});
+   put(s,{...t,op:'g31_CentralUnlink2285',edges:graph,named360:[...(t.named360||[]),source.uid]});return true;
+  }
+  if(t.op==='g31_CentralUnlink3602466'){
+   if(!t.edges.some(e=>e.includes(v)))throw Error('外せるリンクがありません');
+   put(s,{...t,op:'g31_CentralUnlink2285',edges:t.edges.filter(e=>!e.includes(v)),sourceIndex:t.sourceIndex+1,groupIndex:0,groups:null});return true;
+  }
+
   if(t.op==='g31_CentralRestart2285'){put(s,{...t,op:'g31_CentralUnlink2285',sourceIndex:0,groupIndex:0,groups:null,edges:t.originalEdges,addedEdges:[],linkIndex:0,legacyDone:false});return true;}
   if(t.op==='g31_CentralLegacy2285'){
    if(v===null){put(s,{...t,op:'g31_CentralLink2285',legacyDone:true});return true;}
@@ -164,7 +195,9 @@ export function createCentralGodLinks2285(api){
   return roots.find(x=>parts(x).includes(entrant))||entrant;
  }
  function options(s,p,c){
-  if(!['left','right','central'].includes(c.g31God)||c.g1334God||c.g1079GodPartner)return [];
+  if(!c.g31God)return [];
+  const namedCenters=units(s,p).filter(x=>!api.ignored(s,x)&&parts(x).some(named.is360));
+  if(!['left','right','central'].includes(c.g31God)||c.g1334God||c.g1079GodPartner)return namedCenters.map(x=>opt(card(x).name+'と中央G・リンク360を組み直す',{roots:[x.uid],g2285:true},50,x.cardId));
   return units(s,p).filter(x=>!api.ignored(s,x)&&(c.g31God==='central'?parts(x).some(y=>nova(y)&&['left','right'].includes(role(y))):parts(x).some(y=>role(y)==='central'))).map(x=>opt(card(x).name+'と中央G・リンクを組み直す',{roots:[x.uid],g2285:true},50,x.cardId));
  }
  return {begin,run,chosen,apply,options};

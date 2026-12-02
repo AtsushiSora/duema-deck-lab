@@ -113,7 +113,7 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
     const actionTurn=s.game.turn,actionRound=displayTurn(s.game),logStart=s.game.log.length,actionsBefore=s.game.actions;
     step(s.game,chosen,{manualMana:true});
     for(const entry of s.game.log.slice(logStart)){
-     if(['g2465DrawDeclare','g1333PublicHandReturn','vividDraw','g1686ZeroReveal','g2123FieldReveal'].includes(entry.type)||entry.type==='reveal'&&entry.g2464Public===true)
+     if(['godName2466','g2465DrawDeclare','g1333PublicHandReturn','vividDraw','g1686ZeroReveal','g2123FieldReveal'].includes(entry.type)||entry.type==='reveal'&&entry.g2464Public===true)
       s.events.push({player:entry.player,turn:entry.turn,round:entry.round,text:entry.text});
     }
     // Pending payments and their selections are private. Record the operation only after it commits.

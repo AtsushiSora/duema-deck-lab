@@ -37,6 +37,7 @@ export function creatureStatusModel(s,player,uid,{viewer=0,actions=null}={}){
   const shields=exLifeShields(s,player,x),positions=shields.map(y=>own.shields.indexOf(y)+1);
   if(c.exLife||shields.length)rows.push(['EXライフ',shields.length?shields.length+'つ有効（シールド'+positions.join('・')+'）':'対応するシールドなし']);
  }
+ for(const part of [x,...(x.godLinks||[])])if(part.g2466ChosenName)effects.push({name:'追加の名前：'+part.g2466ChosenName,until:'中央G・リンク360で名前を選び直すまで'});
  if(abilitiesIgnored(s,x))effects.push({name:'能力が無効になっている',until:'無効にする効果が有効な間'});
  const physical=layers(x),matches=l=>l.player===player&&(!l.uid||physical.some(y=>y.uid===l.uid&&(y.incarnation||0)===(l.incarnation||0)))&&(l.cost===undefined||playFaces(card(x)).some(f=>Number(f.cost)===(l.cost==='∞'?Infinity:Number(l.cost))))&&(l.spellCost===undefined||!spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}));
  for(const l of s.extLimits||[])if(matches(l)&&((l.kind==='attack'&&locked)||l.kind==='block'))effects.push({name:l.kind==='attack'?(l.reason==='gStrike'?'G・ストライク：攻撃不可':'攻撃不可'):'ブロック不可',until:effectExpiry(s,l,{viewer})});
