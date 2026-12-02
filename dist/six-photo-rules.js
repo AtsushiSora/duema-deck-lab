@@ -3195,6 +3195,29 @@ export function createSixPhotoRules(api){
  }
  case'g34_JoeCost2133':
   if(t.budget!==undefined)start(s,t,[{op:'Select',owner:1-t.p,origin:'battle',n:'all',optional:true,to:'deck',g173Targets:true,g193Select:true,g2133PhysicalBattle:true,budget:t.budget}]);break;
+ case'g34_AlcFinish2422':api.finishAlcadia2422(s);break;
+ case'g34_DanlimosBegin2422':
+  if(t.competing)choice(s,t,'ブレイクに適用する置換効果を選ぶ',[opt('ダンリモスでカード名を宣言する',true,10),opt('他の置換効果を使う',false,10)]);
+  else put(s,{...t,op:'g34_DanlimosPlan2422',plans:[]});break;
+ case'g34_DanlimosPlan2422':{
+  const plans=t.plans||[],rows=s.players[t.defender].shields.filter(x=>!api.alcReserved2422(s,t.defender,api.shieldGroup(x))&&!plans.some(r=>r.group===api.shieldGroup(x)));
+  if(plans.length>=t.n||!rows.length){
+   const seen=plans.flatMap(r=>{const root=api.findShield(s.players[t.defender],r.group);return root?[{...r,refs:api.shieldCards(root).map(x=>({uid:x.uid,serial:x.zoneSerial||0})),matched:api.shieldCards(root).some(x=>faces(card(x)).some(c=>exactName(creatureFaceName(c))===exactName(r.name)))}]:[];});
+   const peek=seen.flatMap((r,i)=>api.shieldCards(api.findShield(s.players[t.defender],r.group)).map(x=>({id:x.cardId,label:'ダンリモスで確認したシールド '+(i+1)})));
+   if(seen.length)choice(s,{...t,op:'g34_DanlimosCommit2422',plans:seen,g585Peek:peek},'宣言とシールドの選択を終えた束を確認',[opt('確認して処理する',true,0)]);
+  }else put(s,{...t,op:'g34_Nocturne732',plans,g2422Danlimos:true});break;
+ }
+ case'g34_DanlimosShield2422':{
+  const rows=s.players[t.defender].shields.filter(x=>!api.alcReserved2422(s,t.defender,api.shieldGroup(x))&&!t.plans.some(r=>r.group===api.shieldGroup(x)));
+  choice(s,t,'宣言した「'+t.declaredName+'」を確認する相手のシールドを選ぶ',rows.map(x=>opt('相手のシールド '+(s.players[t.defender].shields.indexOf(x)+1),api.shieldGroup(x),0)));break;
+ }
+ case'g34_DanlimosCommit2422':{
+  const plans=t.plans.filter(r=>{const root=api.findShield(s.players[t.defender],r.group);return root&&r.refs.every(v=>api.shieldCards(root).some(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial));});
+  const grave=plans.filter(r=>r.matched).map(r=>r.group),hand=plans.filter(r=>!r.matched).map(r=>r.group);
+  if(grave.length)api.moveShields(s,t.defender,grave,'grave',{replacement:true,handEffects:false,toOwnerGrave:true,g2422NoChain:true});
+  if(hand.length)api.moveShields(s,t.defender,hand,'hand',{replacement:true,handEffects:true,allowPrintedST:true});
+  api.log(s,t.p,'danlimos','ダンリモスで宣言した名前を確認し、該当する束を墓地、残りを手札へ置く',{cardId:t.source});break;
+ }
  case'g34_PetrobaShields2420':{
   if(!api.canAddShield(s,t.p)||!own.shields.length)break;
   const selected=t.selected||[],groups=t.groups||own.shields.map(root=>({group:api.shieldGroup(root),rootUid:root.uid,rootSerial:root.zoneSerial||0})),left=groups.filter(r=>!selected.some(y=>y.group===r.group)&&api.findShield(own,r.group));
@@ -11613,6 +11636,10 @@ export function createSixPhotoRules(api){
  }
  case'g34_FumiHand2389':{const y=creatures(s,1-t.p).find(y=>y.uid===v&&!y.sealed&&!y.faceDown);if(y)put(s,{...t,op:'g34_FumiHandOrder2389',host:{uid:y.uid,incarnation:y.incarnation||0}});break;}
  case'g34_FumiHandOrder2389':{const owner=1-t.p,h=s.players[owner].battle.find(y=>key(y)===key(t.host)&&!y.sealed&&api.isCreature(s,y)),r=t.refs.find(r=>r.uid===v),y=r&&s.players[owner].hand.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);if(h&&y&&api.canMoveZone(s,owner,'hand')){remove(s.players[owner].hand,y.uid);clear(y,'under');y.faceUp=true;(h.under??=[]).push(y);put(s,{...t,refs:t.refs.filter(r=>r.uid!==v)});}break;}
+ case'g34_DanlimosBegin2422':
+  if(v)put(s,{...t,op:'g34_DanlimosPlan2422',plans:[]});else api.resumeDanlimos2422(s,t.defender,t.uids,t.context);break;
+ case'g34_DanlimosShield2422':put(s,{...t,op:'g34_DanlimosPlan2422',plans:[...t.plans,{group:v,name:t.declaredName}]});break;
+ case'g34_DanlimosCommit2422':put(s,t);break;
  case'g34_PetrobaShields2420':{
   if(v===null)put(s,{...t,op:'g34_PetrobaReveal2420',selected:t.selected||[]});
   else{const r=t.groups.find(r=>r.group===v);if(r&&!t.selected.some(x=>x.group===v))put(s,{...t,selected:[...t.selected,r]});}break;
@@ -12435,6 +12462,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_Nocturne732':
   api.log(s,t.p,'declare',v+'を宣言',{cardId:t.source});
+  if(t.g2422Danlimos){put(s,{...t,op:'g34_DanlimosShield2422',declaredName:v});break;}
   if(t.g1794Miracle)start(s,t,[{op:'Look',g201Search:true,public:true,g1660PublicReveal:true,g1794UntilName:exactName(v),rest:'keep',stages:[{n:'all',to:'hand',allMatches:true}]}]);
   else start(s,t,[{op:'InspectHand',discard:true,g223Inspect:true,g732Name:exactName(v)}]);
   break;

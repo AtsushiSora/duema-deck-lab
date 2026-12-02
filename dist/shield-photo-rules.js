@@ -122,6 +122,7 @@ export function createShieldPhotoRules(api){
  untappedGod1973(s,p,x,target){return dragon(effective(x,s,true))&&String(effective(target,s,true).race).includes('ゴッド')&&activeUp(s,p).some(x=>card(x).g1973NexCastle);},
  battleTasks1973(s,p,x,enemy,opponent){const rose=opponent?activeUp(s,p).filter(y=>card(y).g2214Rose).map(y=>({controller:p,source:y.cardId,player:enemy,ref:{uid:opponent.uid,incarnation:opponent.incarnation||0},amount:-4000})):[];return [...rose,...(dragon(effective(x,s,true))?activeUp(s,p).filter(y=>card(y).g1973NexCastle).map(y=>({controller:p,source:y.cardId,player:p,ref:{uid:x.uid,incarnation:x.incarnation||0},amount:5000,untilEnd:true})):[])];},
 
+ wargenGroups2422(s,p){const ids=new Set(activeUp(s,p).filter(x=>card(x).g2422Wargen).map(x=>x.uid));return s.players[p].shields.filter(root=>api.shieldCards(root).some(x=>ids.has(x.uid))&&!this.cannotBreak1973(s,p,root)).map(api.shieldGroup);},
  forcesCreatureAttack:(s,p)=>activeUp(s,1-p).some(shield=>card(shield).g669ShieldForceCreatureAttack),
  execution(s,p){
   for(const shield of activeUp(s,p))if(card(shield).g668ShieldExecutionDraw)api.enqueue(s,p,shieldEffect(p,shield,[{op:'Draw',n:1,optional:true}]));

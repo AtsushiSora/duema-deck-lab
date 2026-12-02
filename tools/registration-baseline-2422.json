@@ -1,0 +1,35 @@
+{
+  "file": "tests/shield-photo.test.mjs",
+  "test": "published module and image caches use the same release as the app and worker",
+  "status": "pre-existing obsolete numeric-only app-version regex",
+  "baseline": "b73d516c5636e759e06b5f4f2505d9bea4a1d73a",
+  "numericAppVersionMatch": null,
+  "reason": "Baseline index.html uses an existing dated asset version; numeric-only /src=\"app.js\\?v=([\\d.]+)\"/ has no match before this batch. Product and cache files are byte-identical to baseline. Excluded only this historical static assertion from scoped card regression.",
+  "files": [
+    {
+      "file": "dist/index.html",
+      "baselineSha256": "e36839a549e1818995c4f914e0077af19c0051c8caed94a40790c2131b33ab60",
+      "workingSha256": "e36839a549e1818995c4f914e0077af19c0051c8caed94a40790c2131b33ab60"
+    },
+    {
+      "file": "dist/app.js",
+      "baselineSha256": "8539e608a53b81fc2dbe966e59f86de1a04c60a7490a4cdd21b5e9ddb8dc34b8",
+      "workingSha256": "8539e608a53b81fc2dbe966e59f86de1a04c60a7490a4cdd21b5e9ddb8dc34b8"
+    },
+    {
+      "file": "dist/app-updates.js",
+      "baselineSha256": "326526a636ad374a602fccfc34d4853d4ecdfcd76edf0e270189541ab35b31f1",
+      "workingSha256": "326526a636ad374a602fccfc34d4853d4ecdfcd76edf0e270189541ab35b31f1"
+    },
+    {
+      "file": "dist/worker.js",
+      "baselineSha256": "fe99b5e01b1fe5fc50c1edb0a197d5969f0e509b0931f779a1eb29f18af114a9",
+      "workingSha256": "fe99b5e01b1fe5fc50c1edb0a197d5969f0e509b0931f779a1eb29f18af114a9"
+    },
+    {
+      "file": "dist/card-art.js",
+      "baselineSha256": "5c47753fbc3d012093edc2ff2869352cc05ce6a1460b61b1a3ac423810b1fb74",
+      "workingSha256": "5c47753fbc3d012093edc2ff2869352cc05ce6a1460b61b1a3ac423810b1fb74"
+    }
+  ]
+}
