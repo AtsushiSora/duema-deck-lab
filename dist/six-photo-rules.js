@@ -3148,6 +3148,14 @@ export function createSixPhotoRules(api){
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_OraSpell2434':{
+  const n=cost({cost:t.spellCost}),rows=api.oraSpellCards2434(s,t.p,n);
+  if(rows.length)choice(s,t,'\u540c\u3058\u30b3\u30b9\u30c8\u306e\u30b8\u30e7\u30fc\u30ab\u30fc\u30ba\u3092\u6368\u3066\u3001\u76f8\u624b\u306e\u546a\u6587\u306e\u52b9\u679c\u3092\u5931\u308f\u305b\u307e\u3059\u304b\uff1f',[
+   ...rows.map(x=>opt(card(x).name,x.uid,30-Math.min(30,cost(card(x))),x.cardId)),skip()]);
+  break;
+ }
+ case'g34_NullifyOraSpell2434':api.blankOraSpell2434(s,t.caster,t.frameUid);break;
+ case'g34_ContinueOraSpell2434':api.continueOraSpell2434(s,t.p,t.frameUid,t.kind);break;
  case'g34_Raimar2433':{
   const p=1-t.p,own=s.players[p],stage=t.stage??0;
   if(stage===0){
@@ -11145,6 +11153,11 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_OraSpell2434':{
+  const x=api.oraSpellCards2434(s,t.p,cost({cost:t.spellCost})).find(x=>x.uid===v);
+  if(x)api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_NullifyOraSpell2434'});
+  break;
+ }
  case'g34_Raimar2433':put(s,{...t,stage:(t.stage??0)+1,...((t.stage??0)===0?{hand:v}:{creature:v})});break;
  case'g34_PegasaBorrow2303':{
   const y=creatures(s,t.p).find(y=>!y.sealed&&!y.faceDown&&y.uid===v);if(!y)break;
@@ -15862,7 +15875,9 @@ const grave=s.players[p].grave.flatMap(x=>{
   const aegis=c?.g2119Aegis&&victory?.races.length&&victory.refs.some(r=>history?.some(h=>h.uid===r.uid&&h.serial===r.serial));
   const aegisEffects=aegis?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:[{op:'Sweep',both:true,to:'grave',filter:{creature:true,raceAny:victory.races}}]})}]:[];
   const defs=c&&(!c.g588FirstSelfWin||w.g588FirstForUnit)&&c.g189BattleWin?.filter(d=>!d.g752FirstOnly||w.g588FirstForUnit).map(d=>d.g1932LoserCost?{...d,n:w.g1932LoserCost??0}:d);
-  return [...(defs?.length?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',
+  const masterMach2434=c?.g2434MasterMach&&x.entered===s.turn?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',
+   task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:[{op:'Untap',g191First:true},{op:'Break497',n:1,g747CreatureBreak:true,g828BattleBreaker:x.cardId,g2415LastKnown:{shieldBurn:!!c.shieldBurn,reverseBurn:!!c.reverseBurn,g977CannotBreak:!!c.g977CannotBreak,extraBreak:c.extraBreak||0}}]})}]:[];
+  return [...masterMach2434,...(defs?.length?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',
    task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}]:[]),
    ...(c?.g404Inherited||[]).flatMap(r=>{const defs=r.grants.g189BattleWin?.filter(d=>!d.g752FirstOnly||w.g588FirstForUnit);return defs?.length?[{player:p,uid:x.uid,source:r.source,effect:'extended',task:task('g34_Sequence',p,r.source,{uid:x.uid,incarnation:x.incarnation||0,creatureOrigin:p,g1772CarrierCost:cost(c),defs})}]:[];}),
    ...(x&&!api.ignored(s,x)?[x,...(x.godLinks||[])].flatMap(part=>{
