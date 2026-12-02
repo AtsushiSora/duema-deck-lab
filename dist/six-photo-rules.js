@@ -3239,7 +3239,7 @@ export function createSixPhotoRules(api){
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
    if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length) )return [];
    const normal=api.canPay(s,t.p,{...c,summonOrigin:origin})?[opt(c.name+'を'+(origin==='grave'?'墓地':'手札')+'から'+(c.type==='creature'?'召喚':'唱える'),{uid:y.uid,face,origin,serial:y.zoneSerial||0},10+cost(c),y.cardId)]:[];
-   const vivid=origin==='hand'&&c.g1335VividDraw&&api.vividRevealed1335(s,t.p,y)&&api.canPay(s,t.p,{...c,cost:c.g1335VividDraw,printedCost:c.cost,summonOrigin:origin})?[opt(c.name+'をビビッドローで使う',{uid:y.uid,face,origin,serial:y.zoneSerial||0,vivid:true},12+cost(c),y.cardId)]:[];
+   const vivid=origin==='hand'&&c.g1335VividDraw&&api.vividRevealed1335(s,t.p,y)&&api.canPay(s,t.p,api.vividPayment2463(s,t.p,c))?[opt(c.name+'をビビッドローで使う',{uid:y.uid,face,origin,serial:y.zoneSerial||0,vivid:true},12+cost(c),y.cardId)]:[];
    return [...normal,...vivid];
   })):[]);
   if(rows.length)choice(s,t,'コストを支払って使うカードを1枚まで選ぶ',[...rows,skip()]);break;
