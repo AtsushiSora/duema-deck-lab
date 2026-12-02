@@ -3148,6 +3148,23 @@ export function createSixPhotoRules(api){
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_Raimar2433':{
+  const p=1-t.p,own=s.players[p],stage=t.stage??0;
+  if(stage===0){
+   const rows=api.canMoveZone(s,p,'hand')&&api.canHandMana(s,p)?own.hand:[];
+   if(rows.length)choice(s,t,'マナに置く自分の手札を1枚選ぶ',rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},15-Math.min(30,cost(card(x))),x.cardId)),p);
+   else put(s,{...t,stage:1});
+  }else if(stage===1){
+   const rows=creatures(s,p).filter(x=>!x.sealed&&!x.faceDown);
+   if(rows.length)choice(s,t,'同時にマナに置く自分のクリーチャーを1体選ぶ',targetOptions(s,p,rows).map(o=>{const x=rows.find(x=>x.uid===o.value);return {...o,value:{uid:x.uid,incarnation:x.incarnation||0},score:30-Math.min(30,cost(effective(x,s)))};}),p);
+   else put(s,{...t,stage:2});
+  }else{
+   const x=t.creature&&own.battle.find(x=>x.uid===t.creature.uid&&(x.incarnation||0)===t.creature.incarnation&&!x.sealed&&api.isCreature(s,x));
+   const handMana2433=t.hand?[{player:p,...t.hand}]:[];
+   move(s,x?[{player:p,uid:x.uid,to:'mana',toOwnerMana:true,destroy:false,controller:t.controller??t.p}]:[],{kind:'g2433Raimar',handMana2433});
+  }
+  break;
+ }
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
    if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length) )return [];
@@ -11128,6 +11145,7 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_Raimar2433':put(s,{...t,stage:(t.stage??0)+1,...((t.stage??0)===0?{hand:v}:{creature:v})});break;
  case'g34_PegasaBorrow2303':{
   const y=creatures(s,t.p).find(y=>!y.sealed&&!y.faceDown&&y.uid===v);if(!y)break;
   const c=api.zoneCard(s,t.p,y,'battle');

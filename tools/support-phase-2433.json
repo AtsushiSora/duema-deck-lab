@@ -1,0 +1,139 @@
+{
+  "phase": 2433,
+  "baseline": "f36c686ce045901aa8bc96abc520f157aba0ead2",
+  "checkedAt": "2026-12-02T12:55:40.433Z",
+  "baseCount": 11395,
+  "target": 11849,
+  "description": "Full Raimar Sabera simultaneous chosen hand/creature mana entry and native multicolor Fushigibirth12 minimum2.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/33628/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp14-055",
+      "name": "ライマー・サーベラ",
+      "canonicalId": "dmrp14-055",
+      "printId": "dmrp14-055",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-055",
+      "faces": [
+        {
+          "name": "ライマー・サーベラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "S・トリガー S・トリガー（このクリーチャーをシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい）\nこのクリーチャーがバトルゾーンに出た時、相手は自身の手札を１枚と、バトルゾーンにある自身のクリーチャーを１体選び、マナゾーンに置く。\nフシギバース [dn12]（自分のクリーチャーを１体タップしてマナゾーンに置き、[dn12]からそのクリーチャーのコストを引いた数のコストを支払って、このクリーチャーを自分の墓地から召喚してもよい。ただし、コストは[dn02]より少なくならない）",
+          "race": "グランセクト/不死樹王国",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "fushigibirth": 12,
+        "fushiMin": 2,
+        "g402FushiColors": [
+          "闇",
+          "自然"
+        ],
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Raimar2433"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp14-055.jpg",
+      "imageSha256": "49ea5370ddda734eace0757103276d3836e7eba062a671b823cedea11516fce8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp14-055-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "28204ec8d0933c1f112d32cf4543368c3233bc41d7b8c3358fce23d8c4ca1ed1",
+        "allSearchIds": [
+          "dmrp14-055"
+        ],
+        "allExactPrints": [
+          "dmrp14-055"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T12:55:40.433Z",
+        "sha256": "1563d0dad8af46942dc8af7ce89e7187e6d6f4bf935fdf83eee121c390b049bd",
+        "facesMatched": true,
+        "imageSha256": "49ea5370ddda734eace0757103276d3836e7eba062a671b823cedea11516fce8"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33628/",
+      "sha256": "b6f0d636dea7af730d44818668555ab7f09f1cae1960617fd1c5c39a21d3c86e",
+      "checkedAt": "2026-12-02T12:55:40.433Z",
+      "reproduced": true,
+      "tests": "tests/standard2433-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のクリーチャーが《純潔の翼 メダロス》のみの状況です。 相手の《ライマー・サーベラ》の「バトルゾーンに出た時」の能力で自分の手札とクリーチャーをマナゾーンに置く際、手札から光のカードを置くことでマナゾーンの光のカードが5枚になった場合、《純潔の翼 メダロス》は「マナ武装５」によってバトルゾーンを離れなくなりますか？ Aいいえ、バトルゾーンを離れます。 手札をマナに置くタイミングと、クリーチャーをマナに置くタイミングは同時です。能力を解決する時点で、マナゾーンの光のカードの枚数は4枚なので、「マナ武装５」は使えません。 ",
+      "scope": "Literal QA33628 paid Raimar with four versus five preexisting face-up Light mana, selected Light hand card still in hand until creature choice, actual Medaros native stay replacement, both seats with encrypted restored selection."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmrp08-m01",
+      "name": "オラマッハ・ザ・ジョニー",
+      "reason": "Both official first/reprint full images reviewed; printed Master Mach Fighter entry-turn win untap+break and matching Joker spell-effect replacement remain to implement. QA49553 requires nullifying DREAM effect without treating it as cast prohibition. Existing beforeSpell hook covers only normal frames, while Charger and virtual/shield spell paths also need a complete shared interception; no partial definition/count.",
+      "imageEvidenceFiles": [
+        "tmp/duema-target-10000/research/dmrp08-m01-0.jpg",
+        "tmp/duema-target-10000/research/dmex19-m37-0.jpg"
+      ]
+    },
+    {
+      "id": "dmrp15-019",
+      "name": "鬼槍の一撃",
+      "reason": "Official full text/QA34212 fetched; image review and ignore all cannot-leave effects including Escape/EXLife replacement payments for whole turn require dedicated handling. Not registered/count."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmrp08-m01",
+      "dmrp15-019",
+      "dm22rp1-024"
+    ],
+    "rulingScope": "Official complete image/basic information/sole print/restrictions. Victim privately chooses hand1 and own creature1 before any card moves. Native single movement batch evaluates all prohibitions/replacements before hand mana arrives (literal QA33628 Medaros4/5). Preserve whole evolution and native linked-God departure choices, replacement choices and no discard. Paid seven, shield trigger free summon and grave Fushigibirth12 DN/min2/manual mana, both seats saved/account gameplay.",
+    "additionalRuns": [
+      "related-2433-evolution"
+    ],
+    "resolvedAttempts": "Initial chosen dispatcher was inserted into run switch instead of chosen switch; fixed placement before subsequent full rerun. Test fixture corrections: projectRoom user object {uid}, ordinary EXLife single mandatory replacement auto-resolves, GG requires a real legal Nature evolution base. Actual infinity-cost Genmu hand/battle selections exposed nonfinite AI scores across AES; capped Raimar scores with finite nonnegative battle values, then full focused43 rerun. Manual mana fixture reads fallback printed civ for older card definitions without civilizations field. All failed attempts remain logged.",
+    "relatedRegisteredReferenceManifests": [
+      "tools/support-phase-577.json",
+      "tools/support-phase-402.json"
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T12:55:40.433Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp14-055": 4
+    }
+  },
+  "existingBehaviorCorrections": [
+    {
+      "file": "tests/standard2432-effects.test.mjs",
+      "change": "Replace non-evolution Shauna carrying synthetic under card in old full-evolution test with actual Bajura dm08-s04. Both seats actual evolution-stack tests passed under related-2433-evolution. Production Gashigashi semantics unchanged.",
+      "reason": "Strengthen evidence: the previous fixture covered physical layers but its title overclaimed actual evolution."
+    }
+  ],
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
