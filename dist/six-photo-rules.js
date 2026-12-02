@@ -808,6 +808,7 @@ export function createSixPhotoRules(api){
   if(!rule||rule.opponentTurn&&s.active===p)return false;
   if(rule.onlyCreature)return ownCondition(s,p,{g479OnlyCreature:true},x.uid,x.incarnation||0);
   if(rule.untapped)return !x.tapped;
+  if(rule.tapped)return !!x.tapped;
   if(rule.anyPower)return true;
   const attacking=x.uid===s.attack?.attacker||x.uid===s.attackLifecycle?.uid&&(x.incarnation||0)===(s.attackLifecycle.incarnation||0);
   if((battlePower??api.power(x,attacking,s))<=0)return false;
@@ -6262,6 +6263,7 @@ export function createSixPhotoRules(api){
   api.log(s,t.p,'triggerDeclare',card(y).name+'のサバキZを宣言',{cardId:y.cardId});
   break;
  }
+ case'g34_WorldReset2381':api.allDelete1347(s,t.p,t.source,{}, {uid:t.uid,incarnation:t.incarnation||0});break;
  case'g34_AllDelete1347':api.allDelete1347(s,t.p,t.source);break;
  case'g34_Rainbarrel2128':{
   const ids=look(s,{...t,n:2,public:true});
@@ -6354,6 +6356,7 @@ export function createSixPhotoRules(api){
  case'g34_PsychicLink1355':{
   const host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
   const groups=psychicLinkChoices1358(s,t.p,host,t);
+  if(t.g2381World&&!groups.length&&host)delete host.g2381QueuedInc;
   if(groups.length===1)api.linkPsychic1355(s,t.p,host,...groups[0]);
   else if(groups.length>1)choice(s,t,'覚醒リンクするサイキック・クリーチャーを選ぶ',
    groups.map(group=>opt(group.map(x=>card(x).name).join('と'),
@@ -13058,6 +13061,7 @@ export function createSixPhotoRules(api){
   const uids=t.partners?v:[v];
   const group=psychicLinkChoices1358(s,t.p,host,t).find(xs=>xs.every((x,i)=>x.uid===uids[i]));
   if(group)api.linkPsychic1355(s,t.p,host,...group);
+  else if(t.g2381World&&host)delete host.g2381QueuedInc;
   break;
  }
  case'g34_MysteryCastle1978':if(v){
@@ -14532,6 +14536,12 @@ const grave=s.players[p].grave.flatMap(x=>{
  shieldCount1918(s,p){return s.players[p].shields.filter(root=>api.shieldCards(root).some(x=>!x.g37ShieldHeld)).length;},
  stateCheck1918(s){
   if(s.winner!==null||s.lossEvent)return;
+  for(const p of[s.active,1-s.active])for(const x of s.players[p].battle){
+   const partners=effective(x,s).g2381WorldPartners;
+   if(!partners||x.sealed||x.faceDown||x.psychicLinks?.length||x.g2381QueuedInc===(x.incarnation||0))continue;
+   const defs={op:'PsychicLink1355',partners,g2381World:true};
+   if(psychicLinkChoices1358(s,p,x,defs).length){x.g2381QueuedInc=x.incarnation||0;queue(s,p,x,[defs]);}
+  }
   for(const p of[s.active,1-s.active]){
    if(hooks.shieldCount1918(s,p)<10)continue;
    const source=creatures(s,p).find(x=>!x.sealed&&!x.faceDown&&effective(x,s).g1918ShieldWin);
