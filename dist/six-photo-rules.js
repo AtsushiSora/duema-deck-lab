@@ -5121,14 +5121,14 @@ export function createSixPhotoRules(api){
   if(!t.done&&rows.length>selected.length){choice(s,t,'墓地に置く自分のシールドを好きな数選ぶ（'+selected.length+'つ選択済み）',[
    ...rows.filter(x=>!selected.includes(x.uid)).map(x=>opt('シールド '+(own.shields.indexOf(x)+1),x.uid,10)),opt('この枚数で確定',null,0)]);break;}
   if(!selected.length)break;
-  const id=s.g2015ShieldEventSerial=(s.g2015ShieldEventSerial||0)+1,groups=rows.filter(x=>selected.includes(x.uid)).map(x=>({done:false,refs:api.shieldCards(x).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}))}));
+  const id=s.g2015ShieldEventSerial=(s.g2015ShieldEventSerial||0)+1,groups=rows.filter(x=>selected.includes(x.uid)).map(x=>({done:false,...(t.g2392Noir?{arrived2392:[]}:{}),refs:api.shieldCards(x).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}))}));
   (s.g2015ShieldGraveEvents??=[]).push({id,groups});
   const follow={...t,op:'g34_ZexyCount2015',event:id};api.moveShields(s,t.p,selected,'grave',{toOwnerGrave:true});if(!api.deferShieldMove1352(s,follow))put(s,follow);break;
  }
  case'g34_ZexyCount2015':{
-  const event=s.g2015ShieldGraveEvents?.find(x=>x.id===t.event),n=event?.groups.filter(x=>x.done).length||0;
+  const event=s.g2015ShieldGraveEvents?.find(x=>x.id===t.event),n=t.g2392Noir?event?.groups.reduce((n,g)=>n+(g.arrived2392?.length||0),0)||0:event?.groups.filter(x=>x.done).length||0;
   s.g2015ShieldGraveEvents=(s.g2015ShieldGraveEvents||[]).filter(x=>x.id!==t.event);if(!s.g2015ShieldGraveEvents.length)delete s.g2015ShieldGraveEvents;
-  if(n)start(s,t,[{op:'OpponentSelect',n,to:'grave'}]);break;
+  if(n)start(s,t,t.g2392Noir?[{op:'Select',origin:'grave',n,optional:true,to:'hand',filter:{creature:true,color:'闇'}}]:[{op:'OpponentSelect',n,to:'grave'}]);break;
  }
  case'g34_Pyramid2014':{
   const selected=t.selected||[],rows=own.shields.filter(x=>!x.g37ShieldHeld);
@@ -15889,7 +15889,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   const watchers=s.leaving?.snapshot?.six?.scarlet?.[p]||active(s,p,'scarlet').map(x=>({uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0}));for(const x of watchers)if(!used(s,'g34Scarlet',x))for(const y of all)if(card(y).type==='creature'&&cost(card(y))<=5)queue(s,p,x,[C('scarletRevive',{target:y.uid,targetSerial:y.zoneSerial||0})]);},
  flushGrave838,
  recordShieldGrave1980(s,p,cards,origins){
-  for(const event of s.g2015ShieldGraveEvents||[])for(const group of event.groups)if(!group.done&&cards.some(x=>group.refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0))))group.done=true;
+  for(const event of s.g2015ShieldGraveEvents||[])for(const group of event.groups){if(group.arrived2392)for(const x of cards)if(group.refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0))&&!group.arrived2392.includes(x.uid))group.arrived2392.push(x.uid);if(!group.done&&cards.some(x=>group.refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0))))group.done=true;}
   for(const r of origins||[]){
    const x=cards.find(x=>x.uid===r.uid),record=shieldGrave2004.get(s)?.get(r.uid);
    if(r.zone!=='shields'||!x||!record||record.serial!==(x.zoneSerial||0)||record.event.done)continue;
