@@ -379717,22 +379717,127 @@
       ],
       "supportBatch": "phase-2393",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm32-024",
+      "name": "神滅恐皇グールギヌス",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "ダークロード/ドラゴン・ゾンビ",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の他のクリーチャーを１体破壊してもよい。そうした場合、相手は自分自身のシールドを１枚選ぶ。このクリーチャーはそのシールドをブレイクする。\nこのクリーチャーをバトルゾーンに出した時、自分のシールドを１枚手札に加えてもよい。そうした場合、相手のクリーチャーを１体破壊する。ただし、そのシールドの「S・トリガー」は使えない。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm32-024",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "SacrificeAlly413",
+          "other": true,
+          "defs": [
+            {
+              "op": "Break497",
+              "ownerChooses": true,
+              "n": 1,
+              "g747CreatureBreak": true,
+              "g913DepartedBreaker": true
+            }
+          ]
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "シールドを手札に加えて相手を破壊",
+          "defs": [
+            {
+              "op": "ShieldHandFollow1017",
+              "optional": true,
+              "noST": true,
+              "g2394Cost": true,
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "grave",
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2394",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr01-s04",
+      "name": "復活の祈祷師ザビ・ミラ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "デーモン・コマンド/エイリアン",
+      "text": "このクリーチャーをバトルゾーンに出した時、自分の他のクリーチャーを好きな数破壊してもよい。こうして破壊したクリーチャー１体につき、コスト６以下のサイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出してもよい。 (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-s04",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Zabi2394"
+        }
+      ],
+      "supportBatch": "phase-2394",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp1-072",
+      "name": "魔誕邪脚ブレイズ・イヤリング",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "ブレインジャッカー/フュージョナー",
+      "text": "超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nパワーアタッカー+4000（攻撃中、このクリーチャーのパワーを+4000する）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nパワーアタッカー+4000（攻撃中、このクリーチャーのパワーを+4000する）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp1-072",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "attackBonus": 4000,
+      "poweredBreaker": true,
+      "g1116PoweredChoice": true,
+      "g404Soul": {
+        "attackBonus": 4000,
+        "poweredBreaker": true
+      },
+      "supportBatch": "phase-2394",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2393,
-    "checkedAt": "2026-12-02T02:57:36.004Z",
-    "baseCount": 11306,
+    "phase": 2394,
+    "checkedAt": "2026-12-02T03:09:40.948Z",
+    "baseCount": 11309,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11309,
+    "totalCount": 11312,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44319/",
-      "https://dm.takaratomy.co.jp/rule/qa/44608/",
-      "https://dm.takaratomy.co.jp/rule/qa/44609/",
-      "https://dm.takaratomy.co.jp/rule/qa/44610/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36461/"
+      "https://dm.takaratomy.co.jp/rule/qa/45569/",
+      "https://dm.takaratomy.co.jp/rule/qa/46494/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -418505,6 +418610,25 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35712/",
           "https://dm.takaratomy.co.jp/rule/qa/40629/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2393,
+        "checkedAt": "2026-12-02T02:57:36.004Z",
+        "baseCount": 11306,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11309,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44319/",
+          "https://dm.takaratomy.co.jp/rule/qa/44608/",
+          "https://dm.takaratomy.co.jp/rule/qa/44609/",
+          "https://dm.takaratomy.co.jp/rule/qa/44610/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36461/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

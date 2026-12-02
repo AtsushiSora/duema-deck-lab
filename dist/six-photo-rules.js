@@ -2409,7 +2409,7 @@ export function createSixPhotoRules(api){
    return;
   }
   if(t.g2388Sacrifice){
-   const refs=(t.rows||[]).map(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?{uid:y.uid,serial:(y.zoneSerial||0)+1}:null;}).filter(Boolean);
+   const refs=(t.rows||[]).map(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?{uid:y.uid,serial:(y.zoneSerial||0)+1,...(t.g2394Zabi?{godRefs:[y,...(y.godLinks||[])].map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}))}:{})}:null;}).filter(Boolean);
    put(s,{...t,op:'g34_HelsekaiAfter2388',refs});
    move(s,refs.map(r=>({player:t.p,uid:r.uid,to:'grave',destroy:true,controller:t.p})));return;
   }
@@ -3601,7 +3601,8 @@ export function createSixPhotoRules(api){
  }
  case'g34_FanPaiMill2388':{const owner=1-t.p,y=(api.mill(s,owner,1,{together:true})||[])[0];if(y&&s.winner===null&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:card(t.source).name}]);break;}
  case'g34_Helsekai2388':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown).length,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true}]);break;
- case'g34_HelsekaiAfter2388':{const deaths=s.g1225Destroyed?.turn===s.turn?s.g1225Destroyed.cards[t.p]:[],n=t.refs.filter(r=>deaths.some(d=>d.uid===r.uid&&d.serial===r.serial)).length;if(n)start(s,t,[{op:'Select',origin:'battle',owner:'opponent',n,to:'grave',filter:{creature:true}}]);break;}
+ case'g34_Zabi2394':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&y.uid!==t.uid).length,excludeUid:t.uid,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true,g2394Zabi:true}]);break;
+ case'g34_HelsekaiAfter2388':{const deaths=s.g1225Destroyed?.turn===s.turn?s.g1225Destroyed.cards[t.p]:[],n=t.refs.filter(r=>(r.godRefs||[r]).some(ref=>deaths.some(d=>d.uid===ref.uid&&d.serial===ref.serial))).length;if(n)start(s,t,t.g2394Zabi?Array.from({length:n},()=>({op:'ExtraElement1990',max:6,filter:{creature:true,g1085Psychic:true},optional:true})):[{op:'Select',origin:'battle',owner:'opponent',n,to:'grave',filter:{creature:true}}]);break;}
  case'g34_AllDragheartCreature2388':for(const y of [...own.battle])if(!y.sealed&&!y.faceDown&&card(y).dragheart&&card(y).type!=='creature'&&card(y.cardId).dragheartBack?.type==='creature')api.dragonRelease1361(s,t.p,y,{fortress:true,noUntap2358:true});break;
  case'g34_Shug2393':{
   const peek=opp.hand.map(y=>({id:y.cardId,label:'相手が公開した手札'}));api.log(s,1-t.p,'reveal',card(t.source).name+'：手札を公開 '+opp.hand.map(y=>card(y).name).join('・'),{cardId:t.source});
@@ -7986,7 +7987,7 @@ export function createSixPhotoRules(api){
   const title=t.cardOnly?'手札に加える自分のシールドゾーンのカードを1枚選ぶ（任意）':'手札に加える自分のシールドを選ぶ';
   if(options.length)choice(s,t,title+(t.noST?'（S・トリガーは使えません）':''),
    untap||t.optional?[...options,skip()]:options);
-  else if(t.optional)start(s,t,t.defs);
+  else if(t.optional&&!t.g2394Cost)start(s,t,t.defs);
   break;
  }
  case'g34_JesterShields1125':{
@@ -11179,7 +11180,7 @@ export function createSixPhotoRules(api){
   if(own.shields.some(root=>root.uid===v&&api.shieldCards(root).every(y=>!y.faceUp)))api.moveShield(s,t.p,v,'hand',{noST:true});
   break;
  case'g34_ShieldHandFollow1017':{
-  if(!v){if(t.optional)start(s,t,t.defs);break;}
+  if(!v){if(t.optional&&!t.g2394Cost)start(s,t,t.defs);break;}
   const follow={...t,op:'g34_Sequence'};
   const moved=api.interruptBreak(s,t.p,[v],follow,{g842Hand:true,controller:t.p,source:t.source,noST:t.noST,cardOnly:t.cardOnly});
   if(t.requireHand&&!moved)follow.defs=[];

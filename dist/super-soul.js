@@ -7,7 +7,8 @@ export function inheritSoul404(c,inst,card,layers){
  let slayers=c.g208SlayerCount||Number(!!c.slayer);
  for(const {grants:g}of out.g404Inherited){
   if(g.power&&out.power!=='∞')out.power=Number(out.power||0)+g.power;
-  if(g.poweredBreaker)out.poweredBreaker=true;
+  if(g.poweredBreaker){out.poweredBreaker=true;out.g1116PoweredChoice=true;}
+  if(g.attackBonus)out.attackBonus=(out.attackBonus||0)+g.attackBonus;
   for(const k of['blocker','unblockable','spellUntargetable','attackNoGS','cannotBeAttacked','g1772SelfTapStay','g1772SelfTappedMana','g1772CostChoiceProtection','g1773AllUnderGrave','g1949EvoShieldTrigger'])if(g[k])out[k]=true;
   if(g.slayer){out.slayer=true;slayers++;}
   for(const k of['g38BattleBonus','g38EnemyTurnBonus','g607StackPower'])if(g[k])out[k]=(out[k]||0)+g[k];
