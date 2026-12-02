@@ -381317,22 +381317,120 @@
       ],
       "supportBatch": "phase-2407",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmbd11-a01",
+      "name": "無限合体 ダンダルダBB",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ジョーカーズ/ワンダフォース",
+      "text": "このクリーチャーが攻撃する時、Jトルネードを最大２回する。そのようにして手札に戻したジョーカーズのコストの合計以下のコストを持つ呪文を１枚、自分の手札または墓地から選び、コストを支払わずに唱えてもよい。その呪文を唱えた後、墓地に置くかわりに山札の一番下に置く。（Jトルネード：自分の他のジョーカーズを１体、手札に戻す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd11-a01",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "gr": true,
+      "g34Attack": [
+        {
+          "op": "Tornado2116",
+          "limit": 2,
+          "g2405Dandari": true,
+          "total": 0
+        }
+      ],
+      "supportBatch": "phase-2408",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-012",
+      "name": "仙足竜 ACE-Murked / 冥昏の櫛",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 12000,
+      "race": "キング・コマンド・ドラゴン/オリジン",
+      "text": "ジャストダイバー\nT・ブレイカー\nこのクリーチャーが出た時または攻撃する時、相手のクリーチャーを１体選び、持ち主の超次元ゾーンに置く。\nカードが相手の超次元ゾーンに置かれた時、相手は自身の山札の上から２枚を墓地に置く。\n【呪文面】\nカードを３枚まで相手の墓地から選び、持ち主の超次元ゾーンに置く。\n自分の山札の上から１枚をマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-012",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "justDiver": true,
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "extra",
+          "toOwnerExtra": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "extra",
+          "toOwnerExtra": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g2408Ace": true,
+      "spellFrontName": "仙足竜 ACE-Murked",
+      "spellFace": {
+        "name": "冥昏の櫛",
+        "type": "spell",
+        "cost": 3,
+        "civ": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "owner": "opponent",
+            "n": 3,
+            "optional": true,
+            "to": "extra",
+            "g2408OwnerExtra": true
+          },
+          {
+            "op": "Ramp",
+            "n": 1
+          }
+        ]
+      },
+      "supportBatch": "phase-2408",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2407,
-    "checkedAt": "2026-12-02T04:56:04.595Z",
-    "baseCount": 11346,
-    "newEffectCards": 3,
+    "phase": 2408,
+    "checkedAt": "2026-12-02T05:01:42.828Z",
+    "baseCount": 11349,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11349,
+    "totalCount": 11351,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39675/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35192/"
+      "https://dm.takaratomy.co.jp/rule/qa/32904/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -420330,6 +420428,22 @@
         "totalCount": 11346,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2407,
+        "checkedAt": "2026-12-02T04:56:04.595Z",
+        "baseCount": 11346,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11349,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39675/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35192/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

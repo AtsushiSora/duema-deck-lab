@@ -167471,5 +167471,158 @@
         }
       ]
     }
+  },
+  "dmbd11-a01": {
+    "phase": 2408,
+    "faces": [
+      {
+        "name": "無限合体 ダンダルダBB",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーが攻撃する時、Jトルネードを最大２回する。そのようにして手札に戻したジョーカーズのコストの合計以下のコストを持つ呪文を１枚、自分の手札または墓地から選び、コストを支払わずに唱えてもよい。その呪文を唱えた後、墓地に置くかわりに山札の一番下に置く。（Jトルネード：自分の他のジョーカーズを１体、手札に戻す）",
+        "race": "ジョーカーズ/ワンダフォース",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "gr": true,
+      "g34Attack": [
+        {
+          "op": "Tornado2116",
+          "limit": 2,
+          "g2405Dandari": true,
+          "total": 0
+        }
+      ],
+      "manaValue": 0
+    }
+  },
+  "dmsp04-005": {
+    "phase": 2408,
+    "faces": [
+      {
+        "name": "無限合体 ダンダルダBB",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーが攻撃する時、Jトルネードを最大２回する。そのJトルネードされたクリーチャーのコストの合計以下のコストを持つ呪文を１枚、自分の手札または墓地から選び、コストを支払わずに唱えてもよい。その呪文を唱えた後、墓地に置くかわりに山札の下に置く。（Jトルネード：自分の他のジョーカーズを１体、手札に戻す）",
+        "race": "ジョーカーズ/ワンダフォース",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "gr": true,
+      "g34Attack": [
+        {
+          "op": "Tornado2116",
+          "limit": 2,
+          "g2405Dandari": true,
+          "total": 0
+        }
+      ],
+      "manaValue": 0
+    }
+  },
+  "dm25ex2-012": {
+    "phase": 2408,
+    "faces": [
+      {
+        "name": "仙足竜 ACE-Murked",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "ジャストダイバー\nT・ブレイカー\nこのクリーチャーが出た時または攻撃する時、相手のクリーチャーを１体選び、持ち主の超次元ゾーンに置く。\nカードが相手の超次元ゾーンに置かれた時、相手は自身の山札の上から２枚を墓地に置く。",
+        "race": "キング・コマンド・ドラゴン/オリジン",
+        "powerText": "12000",
+        "missingFields": []
+      },
+      {
+        "name": "冥昏の櫛",
+        "typeText": "呪文",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "カードを３枚まで相手の墓地から選び、持ち主の超次元ゾーンに置く。\n自分の山札の上から１枚をマナゾーンに置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "justDiver": true,
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "extra",
+          "toOwnerExtra": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "extra",
+          "toOwnerExtra": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g2408Ace": true,
+      "spellFrontName": "仙足竜 ACE-Murked",
+      "spellFace": {
+        "name": "冥昏の櫛",
+        "type": "spell",
+        "cost": 3,
+        "civ": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "race": "",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "owner": "opponent",
+            "n": 3,
+            "optional": true,
+            "to": "extra",
+            "g2408OwnerExtra": true
+          },
+          {
+            "op": "Ramp",
+            "n": 1
+          }
+        ]
+      }
+    }
   }
 }

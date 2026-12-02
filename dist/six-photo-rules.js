@@ -2175,6 +2175,8 @@ export function createSixPhotoRules(api){
   });
  }
  function finishSelect(s,{g585Peek,...t}){
+  if(t.g2408OwnerExtra){const owners=new Map();for(const r of t.rows||[]){if(!api.canMoveZone(s,r.p,r.origin))continue;const x=remove(s.players[r.p][r.origin],r.uid);if(x){clear(x,'extra');const p=x.cardOwner??r.p;if(!owners.has(p))owners.set(p,[]);owners.get(p).push(x);}}for(const [p,xs]of owners)api.addZone(s,p,'extra',...xs);return;}
+
   if(t.g2406Xenarch){const rows=t.rows||[];if(rows.length)move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.controller??t.g2406Caster})));else put(s,task('g34_Break497',t.g2406Caster,t.source,{...t.g2406Host,n:1}));return;}
 
   if(t.g2405Versus){const rows=(t.rows||[]).flatMap(r=>{const x=s.players[r.p].battle.find(x=>x.uid===r.uid);return x&&!x.sealed&&!x.faceDown&&!api.isCreature(s,x)?[{...r,x}]:[];}),n=rows.reduce((n,r)=>n+cost(effective(r.x,s)),0);put(s,{...t,op:'g34_VersusFree2405',max:n===Infinity?'∞':n});move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.p})));return;}
@@ -3639,6 +3641,7 @@ export function createSixPhotoRules(api){
  case'g34_BlackJohnny2406':{const ids=look(s,{...t,n:3,public:true}),n=ids.filter(uid=>{const x=own.deck.find(x=>x.uid===uid),c=x&&api.zoneCard(s,t.p,x,'deck');return c?.type==='creature'&&colors(c).length===0;}).length;put(s,...tasks(t.p,t.source,[{op:'SelfBoost313',power:n*5000,g536Source:true},{op:'SelfGrant754',grant:{g1702ExtraBreak:n}}],{uid:t.uid,incarnation:t.incarnation||0}),{...t,op:'g34_LookPick',ids,stage:0,chosen:[],stages:[],rest:'topAndBottom'});break;}
  case'g34_LunaMana2407':{const p=s.active,own=s.players[p],selected=t.selected||[],rows=own.mana.filter(x=>!x.tapped&&!selected.includes(x.uid));if(rows.length)choice(s,{...t,p},'タップするマナを2枚単位で選ぶ（'+selected.length+'枚）',[...rows.map(x=>opt(x.faceDown?'裏向きのマナ':card(x).name,x.uid,-1,x.faceDown?undefined:x.cardId)),...(selected.length%2?[]:[skip()])]);else put(s,{...t,p,op:'g34_LunaUntap2407'});break;}
  case'g34_LunaUntap2407':{let n=0;for(const uid of t.selected||[]){const x=own.mana.find(x=>x.uid===uid);if(x&&!x.tapped){x.tapped=true;n++;}}if(n)start(s,t,[{op:'Select',origin:'battle',n:Math.floor(n/2),filter:{creature:true,tapped:true},g510Untap:true}]);break;}
+ case'g34_AceMill2408':api.mill(s,1-t.p,2,{together:true});break;
  case'g34_TsurugiLoot2403':if(own.hand.length)start(s,t,[{op:'Discard',owner:'self',n:2,optional:true,afterDiscardCount:{op:'g34_TsurugiDraw2403',g1528AllowZero:true,uid:t.uid,incarnation:t.incarnation||0}}]);else put(s,{...t,op:'g34_TsurugiDraw2403',n:0});break;
  case'g34_TsurugiDraw2403':start(s,t,[{op:'Draw',n:t.n+1},{op:'TsurugiAttach2403'}]);break;
  case'g34_TsurugiAttach2403':{const src=live(s,t);if(!src||effective(src,s).type!=='seed')break;const rows=creatures(s,t.p).filter(x=>x.uid!==src.uid&&!x.sealed&&!x.faceDown&&(api.isEvolution(x)||!!effective(x,s).neoEvolution));const opts=targetOptions(s,t.p,rows);if(opts.length)choice(s,t,'このタマシードを自分のNEOまたは進化クリーチャーの下に置く？',[...opts,skip()]);break;}
@@ -15719,6 +15722,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(first&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&matches(s,p,x,{g819CreatureNameIncludes:'白騎士'}))for(const watcher of creatures(s,p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2328WhiteKnightUntap)
    queue(s,p,watcher,[{op:'Untap',g904Refs:api.allLayers(x).map(key)}]);
   if(first&&!x.sealed&&!x.faceDown&&api.isCreature(s,x))for(const weapon of s.players[p].battle)if(!weapon.sealed&&!weapon.faceDown&&weapon.weaponTo?.uid===x.uid&&weapon.weaponTo.incarnation===(x.incarnation||0)&&effective(weapon,s).g2300Protoheart)queue(s,p,weapon,[{op:'Untap',g904Refs:api.allLayers(x).map(key)}]);if(c.g2228FirstTwoTap&&tapNumber<=2)queue(s,p,x,[E('Untap',{g191First:true})]);if(first&&c.g219FirstTap)queue(s,p,x,c.g219FirstTap);if(first&&c.g191FirstTapUntap)queue(s,p,x,[E('Untap',{g191First:true})]);if(c.g188Tapped)queue(s,p,x,c.g188Tapped);if(c.g34Role==='fourJustice')queue(s,p,x,[C('justiceBreak')]);if(ninja(effective(x,s)))for(const y of active(s,p,'mukade'))if(!used(s,'g34FirstTap',y)){mark(s,'g34FirstTap',y);queue(s,p,y,[E('Draw',{n:1,optional:true})]);}},
+ extraPlaced2408(s,p,n){if(!n)return;for(const x of creatures(s,1-p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2408Ace)for(let i=0;i<n;i++)queue(s,1-p,x,[{op:'AceMill2408'}]);},
  beforeBreak1136(s,defender,uids){
   const context=s.breakContext;
   if(!context||context.g1136Prepared)return false;
