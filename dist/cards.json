@@ -375060,17 +375060,173 @@
       },
       "supportBatch": "phase-2373",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx04-v01",
+      "name": "光器セイント・アヴェ・マリア",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 6,
+      "power": 5500,
+      "race": "メカ・デル・ソル/ハンター",
+      "text": "ブロッカー\nブロック中、このクリーチャーのパワーは+2000される。\n自分のターンの終わりに、バトルゾーンにある自分のハンター・クリーチャーをすべてアンタップする。(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nブロッカー\nQ・ブレイカー(このクリーチャーはシールドを４枚ブレイクする)\n自分のターンの終わりに、バトルゾーンにある自分のハンターをすべてアンタップする。このようにしてアンタップした光のハンター１体につき自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに加えてもよい。\nこのクリーチャーがバトルゾーンを離れる時、かわりに自分の手札を１枚捨ててもよい。\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(光器セイント・アヴェ・マリア/光器シャンデリア/アルプスの使徒メリーアン)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx04-v01",
+      "limit": 4,
+      "psychic": true,
+      "blocker": true,
+      "g209PoweredBlocker": 2000,
+      "g174End": [
+        {
+          "op": "GroupUntap",
+          "filter": {
+            "creature": true,
+            "race": "ハンター"
+          }
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "豪遊！セイント・シャン・メリー",
+        "type": "creature",
+        "cost": 39,
+        "power": 19500,
+        "race": "シャイニング・コマンド・ドラゴン/ハンター",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "blocker": true,
+        "breaker": 4,
+        "g1355Unlink": true,
+        "g897LeaveDiscard": true,
+        "g209PoweredBlocker": 0,
+        "noPlayerAttack": false,
+        "g174Start": [],
+        "g174End": [
+          {
+            "op": "SaintEnd2374"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx04-009b.jpg"
+      },
+      "supportBatch": "phase-2374",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx04-004",
+      "name": "光器シャンデリア",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "メカ・デル・ソル/ハンター",
+      "text": "このクリーチャーがバトルゾーンを離れる時、かわりに光のクリーチャーを１体、自分の手札から捨ててもよい。\n覚醒(サイキック)リンク - 自分のターンのはじめに、バトルゾーンに自分の 《光器セイント・アヴェ・マリア》 と《アルプスの使徒メリーアン》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nブロッカー\nQ・ブレイカー(このクリーチャーはシールドを４枚ブレイクする)\n自分のターンの終わりに、バトルゾーンにある自分のハンターをすべてアンタップする。このようにしてアンタップした光のハンター１体につき自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに加えてもよい。\nこのクリーチャーがバトルゾーンを離れる時、かわりに自分の手札を１枚捨ててもよい。\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(光器セイント・アヴェ・マリア/光器シャンデリア/アルプスの使徒メリーアン)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx04-004",
+      "limit": 4,
+      "psychic": true,
+      "g897LeaveDiscard": {
+        "creature": true,
+        "color": "光"
+      },
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partners": [
+            "dmx04-v01",
+            "dmx04-009"
+          ]
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "豪遊！セイント・シャン・メリー",
+        "type": "creature",
+        "cost": 39,
+        "power": 19500,
+        "race": "シャイニング・コマンド・ドラゴン/ハンター",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "blocker": true,
+        "breaker": 4,
+        "g1355Unlink": true,
+        "g897LeaveDiscard": true,
+        "g209PoweredBlocker": 0,
+        "noPlayerAttack": false,
+        "g174Start": [],
+        "g174End": [
+          {
+            "op": "SaintEnd2374"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx04-009b.jpg"
+      },
+      "supportBatch": "phase-2374",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx04-009",
+      "name": "アルプスの使徒メリーアン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "イニシエート/ハンター",
+      "text": "ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nブロッカー\nQ・ブレイカー(このクリーチャーはシールドを４枚ブレイクする)\n自分のターンの終わりに、バトルゾーンにある自分のハンターをすべてアンタップする。このようにしてアンタップした光のハンター１体につき自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに加えてもよい。\nこのクリーチャーがバトルゾーンを離れる時、かわりに自分の手札を１枚捨ててもよい。\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(光器セイント・アヴェ・マリア/光器シャンデリア/アルプスの使徒メリーアン)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx04-009",
+      "limit": 4,
+      "psychic": true,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g1355LinkedFace": {
+        "name": "豪遊！セイント・シャン・メリー",
+        "type": "creature",
+        "cost": 39,
+        "power": 19500,
+        "race": "シャイニング・コマンド・ドラゴン/ハンター",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "blocker": true,
+        "breaker": 4,
+        "g1355Unlink": true,
+        "g897LeaveDiscard": true,
+        "g209PoweredBlocker": 0,
+        "noPlayerAttack": false,
+        "g174Start": [],
+        "g174End": [
+          {
+            "op": "SaintEnd2374"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx04-009b.jpg"
+      },
+      "supportBatch": "phase-2374",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2373,
-    "checkedAt": "2026-12-01T23:47:01.535Z",
-    "baseCount": 11241,
+    "phase": 2374,
+    "checkedAt": "2026-12-01T23:54:21.297Z",
+    "baseCount": 11244,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11244,
+    "totalCount": 11247,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36402/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -413537,6 +413693,20 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2373,
+        "checkedAt": "2026-12-01T23:47:01.535Z",
+        "baseCount": 11241,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11244,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
