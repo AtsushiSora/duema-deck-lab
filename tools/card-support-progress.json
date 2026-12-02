@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
-  "catalogueNames": 11849,
+  "catalogueNames": 11848,
   "supportedNames": 11414,
-  "pendingNames": 435,
-  "phase": 2445,
-  "added": 3,
+  "pendingNames": 434,
+  "phase": 2446,
+  "added": 0,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 213,
+    "クリーチャー": 212,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 29,
     "呪文": 47,
@@ -181,9 +181,9 @@
     "未対応のD2フィールド能力": 8,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 2,
-    "既存名の別表記": 2,
     "未対応のG・ゼロ条件": 1,
     "未対応のスリリング・スリー効果": 1,
+    "既存名の別表記": 1,
     "未対応の進化V能力": 5,
     "未対応のG城能力": 1
   },
@@ -264,16 +264,6 @@
         "name": "飛翔の守護者ディス・アル・マーズ"
       }
     ],
-    "既存名の別表記": [
-      {
-        "id": "dm18-138",
-        "name": "炎のたてがみ(バーニング・ヘアー)"
-      },
-      {
-        "id": "dm18-136",
-        "name": "青銅の鎧(ブロンズ・アーム・トライブ)"
-      }
-    ],
     "未対応のG・ゼロ条件": [
       {
         "id": "dmr12-s05",
@@ -284,6 +274,12 @@
       {
         "id": "dm21-016",
         "name": "楯神の賢者レオルド"
+      }
+    ],
+    "既存名の別表記": [
+      {
+        "id": "dm18-136",
+        "name": "青銅の鎧(ブロンズ・アーム・トライブ)"
       }
     ],
     "未対応の進化V能力": [
@@ -743463,16 +743459,189 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2446,
+      "checkedAt": "2026-12-02T16:34:54.434Z",
+      "baseline": "62925b87185fd3f31c1e0ec0ed9df62754073906",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11414,
+      "currentNames": 11414,
+      "remainingNames": 435,
+      "added": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2446,
+        "baseline": "62925b87185fd3f31c1e0ec0ed9df62754073906",
+        "originalDefinitionsUnchanged": 11414,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11414,
+        "uniqueIds": 11414,
+        "added": 0,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 1,
+        "canonicalNameCountDelta": -1,
+        "existingImageUrlsUnchanged": 11414,
+        "existingImageReferenceRowsUnchanged": 15303,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2446": {
+          "name": "official-2446",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2446.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.069,
+          "log": "tmp/duema-target-10000/official-2446.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2446-all": {
+          "name": "focused-2446-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2446-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.998,
+          "log": "tmp/duema-target-10000/focused-2446-all.log",
+          "passed": 20,
+          "logSha256": "2009f511a533cfb71e1d65ee93295488c1c9e1a43797c71d41139bded9db0921"
+        },
+        "related-2446": {
+          "name": "related-2446",
+          "command": [
+            "node",
+            "--test",
+            "tests/card-printings.test.mjs",
+            "tests/card-name-aliases.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.678,
+          "log": "tmp/duema-target-10000/related-2446.log",
+          "passed": 8,
+          "logSha256": "e1a0e2f723c4b19183286e249fac3e407222acd41c99c510ab198d3a77d39bb4"
+        },
+        "check-2446": {
+          "name": "check-2446",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.901,
+          "log": "tmp/duema-target-10000/check-2446.log",
+          "passed": 0,
+          "logSha256": "087f90138d0518c1fb21a727e98d2a979c33b3241d4e7127a611169a24286c35"
+        },
+        "audit-2446": {
+          "name": "audit-2446",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.542,
+          "log": "tmp/duema-target-10000/audit-2446.log",
+          "passed": 0,
+          "logSha256": "d6a7a3eb3811c0cd9bcafc043531d5245677e70b4450247cfd55eb4df20e9e5f"
+        },
+        "invariants-2446": {
+          "name": "invariants-2446",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2446"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.683,
+          "log": "tmp/duema-target-10000/invariants-2446.log",
+          "passed": 0,
+          "logSha256": "df6d55565997afd61f1c0b11f48fb80c84104f74f1d442794e0b6de22f9b5828"
+        }
+      },
+      "totalTestsPassed": 28,
+      "manifest": "tools/support-phase-2446.json",
+      "supported": 11414,
+      "pending": 434,
+      "engineVersion": "0.602.971",
+      "held": [
+        {
+          "id": "dm24-s03",
+          "reason": "Foreign spell finish boundary remains held; research2444."
+        },
+        {
+          "id": "dmx15-002",
+          "reason": "Central G-link360 graph required for ADAM literalQA32475; preserve previous pending."
+        }
+      ],
+      "nextCandidates": [
+        "dmrp05-017",
+        "dmrp13-006",
+        "dm22rp1-024"
+      ],
+      "verificationScope": "No new supported type. Four official prints and both full exact searches reviewed; explicit reading-name alias only. Preserve original dm01-108 definition and raw DM18 ID/name row. Verify historical deck ID/name loading, combined4-copy validation, art inventory, paid vanilla summon/normal combat and encrypted account serialization. Actual list shrinks by a verified duplicate; literal494-addition target11849 stays unchanged and requires one additional genuinely distinct official card beyond the corrected initial list.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2446-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2446-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.004,
+          "log": "tmp/duema-target-10000/focused-2446-all-previous-1796229219063994000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2446-all.log",
+          "reason": "Initial2.004s focused run exposed fixture assumptions inappropriate for legacy original definitions: civilization/mana fields are defaulted by engine rather than explicitly stored; git-show needed64MB buffer; canonical standard art is cardPrintings standard row rather than a variant returned by cardPrinting. Replaced generic modern-definition fixture with full explicit parser/stat/image/restriction proof using native defaults, without modifying any original definition. Corrected20 focused tests passed1.998s. Restored compact catalogue formatting and regenerated fingerprints before final npm check."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2445,
-    "nextPhase": 2446,
+    "lastVerifiedPhase": 2446,
+    "nextPhase": 2447,
     "workInProgress": null,
     "nextCandidates": [
-      "dm22rp1-024",
-      "dm23rp4-S01",
-      "dmx15-002"
+      "dmrp05-017",
+      "dmrp13-006",
+      "dm22rp1-024"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -744383,13 +744552,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2445,
-      "baseline": "91dca8fb9598b10ce1ca9c3bedcf51f0e7bb60e4",
+      "phase": 2446,
+      "baseline": "62925b87185fd3f31c1e0ec0ed9df62754073906",
       "supportedNames": 11414,
-      "artifact": "tools/target10000-registration-checkpoint-2445.json",
-      "checkedAt": "2026-12-02T16:28:03.324Z",
-      "commit": "5ac7b2a61d42c08a573c9d2d15539759e9c071ef",
-      "codeCommit": "5ac7b2a61d42c08a573c9d2d15539759e9c071ef"
+      "artifact": "tools/target10000-registration-checkpoint-2446.json",
+      "checkedAt": "2026-12-02T16:34:54.434Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -747519,20 +747686,26 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2445,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2445.json",
+      "lastPhase": 2446,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2446.json",
       "nextCandidates": [
-        "dm22rp1-024",
-        "dm23rp4-S01",
-        "dmx15-002"
+        "dmrp05-017",
+        "dmrp13-006",
+        "dm22rp1-024"
       ],
-      "resumeProcedure": "Resume actual nameKey-subtracted pending435 from verified phase2445. Both phase2444/2445 all focused, related, check, audit, invariants passed. Next inspect likely existing Burning Hair alias dm18-138 with original dm01-108 (research cached ignored, not counted or implemented), then complete candidates dm22rp1-024, dm23rp4-S01, dmx15-002 or native compatible alternatives. Preserve older21/full-suite unconfirmed and literal ADAM QA32475 pending. No whole npm test, unchanged long groups, push/publication/Netlify.",
-      "lastVerifiedCodeCommit": "5ac7b2a61d42c08a573c9d2d15539759e9c071ef",
-      "lastVerifiedCommit": "5ac7b2a61d42c08a573c9d2d15539759e9c071ef",
-      "originalListRemaining": 435,
+      "resumeProcedure": "Resume phase2447 from verified phase2446 alias-only checkpoint. Actual11414; original known pending434; literal494 target gap435 (one additional genuine official discovery needed). Next prioritize complete new cards dmrp05-017 Uuni, dmrp13-006 Crossnorm or dm22rp1-024 Tiger, with official full research/3-5-type verified local commits. No candidate-only completion. Preserve all older21/full-suite unconfirmed and literalADAMQA32475 pending; no unchanged long test group/whole npm test/push/publication/Netlify.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 434,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "59 genuine supported names added since11355, current11414. Canonical catalogue11849 and actual nameKey-subtracted pending435. Phase2445 Iggy, Hakutsuru and Ganvee each counted once; complete official texts and all3 rulings reproduced. No partial or same-name print counted.",
-      "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images"
+      "countExplanation": "59 genuine supported names added since11355; current11414. Literal494-addition target11849 remains unchanged, gap435. Verified DM18 Burning Hair parenthetical ruby alias reduces existing known catalogue11849 to11848 and known actual pending435 to434. Add no duplicate; one genuinely distinct additional official discovery is needed to fulfill literal494 additions beyond corrected known list.",
+      "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
+      "knownCatalogueNames": 11848,
+      "additionalDistinctDiscoveryNeeded": 1,
+      "correctedOriginalCatalogueDuplicates": [
+        "promoy15-072 -> dmx26-004",
+        "dm18-138 -> dm01-108"
+      ]
     },
     "resolvedRegistrationValidations": [
       {
@@ -779915,7 +780088,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2445,
+      "phase": 2446,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -780563,20 +780736,26 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2445,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2445.json",
+      "lastPhase": 2446,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2446.json",
       "nextCandidates": [
-        "dm22rp1-024",
-        "dm23rp4-S01",
-        "dmx15-002"
+        "dmrp05-017",
+        "dmrp13-006",
+        "dm22rp1-024"
       ],
-      "resumeProcedure": "Resume actual nameKey-subtracted pending435 from verified phase2445. Both phase2444/2445 all focused, related, check, audit, invariants passed. Next inspect likely existing Burning Hair alias dm18-138 with original dm01-108 (research cached ignored, not counted or implemented), then complete candidates dm22rp1-024, dm23rp4-S01, dmx15-002 or native compatible alternatives. Preserve older21/full-suite unconfirmed and literal ADAM QA32475 pending. No whole npm test, unchanged long groups, push/publication/Netlify.",
-      "lastVerifiedCodeCommit": "5ac7b2a61d42c08a573c9d2d15539759e9c071ef",
-      "lastVerifiedCommit": "5ac7b2a61d42c08a573c9d2d15539759e9c071ef",
-      "originalListRemaining": 435,
+      "resumeProcedure": "Resume phase2447 from verified phase2446 alias-only checkpoint. Actual11414; original known pending434; literal494 target gap435 (one additional genuine official discovery needed). Next prioritize complete new cards dmrp05-017 Uuni, dmrp13-006 Crossnorm or dm22rp1-024 Tiger, with official full research/3-5-type verified local commits. No candidate-only completion. Preserve all older21/full-suite unconfirmed and literalADAMQA32475 pending; no unchanged long test group/whole npm test/push/publication/Netlify.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 434,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "59 genuine supported names added since11355, current11414. Canonical catalogue11849 and actual nameKey-subtracted pending435. Phase2445 Iggy, Hakutsuru and Ganvee each counted once; complete official texts and all3 rulings reproduced. No partial or same-name print counted.",
-      "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images"
+      "countExplanation": "59 genuine supported names added since11355; current11414. Literal494-addition target11849 remains unchanged, gap435. Verified DM18 Burning Hair parenthetical ruby alias reduces existing known catalogue11849 to11848 and known actual pending435 to434. Add no duplicate; one genuinely distinct additional official discovery is needed to fulfill literal494 additions beyond corrected known list.",
+      "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
+      "knownCatalogueNames": 11848,
+      "additionalDistinctDiscoveryNeeded": 1,
+      "correctedOriginalCatalogueDuplicates": [
+        "promoy15-072 -> dmx26-004",
+        "dm18-138 -> dm01-108"
+      ]
     },
     "researchContinuation": {
       "nextPhase": 2424,
@@ -780730,6 +780909,18 @@
       "status": "held-not-registered",
       "evidence": "tools/target10000-registration-research-2442.json",
       "reason": "Full stay-prevention override must distinguish actual destination replacements and all payment/bypass paths before implementation."
+    },
+    "registrationNameAudit2446": {
+      "phase": 2446,
+      "id": "dm18-138",
+      "canonicalId": "dm01-108",
+      "reason": "Printed name and ruby match across4 full official images; HTML parenthetical reading only. All original definitions and ID/name rows retained.",
+      "supportedNameDelta": 0,
+      "knownPendingDelta": -1,
+      "knownPending": 434,
+      "targetGap": 435,
+      "additionalDistinctDiscoveryNeeded": 1,
+      "evidence": "tools/target10000-registration-research-2446.json"
     }
   },
   "registeredCardVerification": {
@@ -832603,10 +832794,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2445,
+    "phase": 2446,
     "threshold": 11849,
     "supportedNames": 11414,
-    "pendingNames": 435,
+    "pendingNames": 434,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -832615,7 +832806,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2445.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2446.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
