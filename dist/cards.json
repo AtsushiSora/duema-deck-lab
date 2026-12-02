@@ -382530,23 +382530,112 @@
       "g2423Lastor": true,
       "supportBatch": "phase-2423",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex02-036",
+      "name": "ドンドド・ドラ息子",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 2000,
+      "race": "ジョーカーズ",
+      "text": "自分の手札にある火のジョーカーズ・クリーチャーすべてに「Ｊ・Ｏ・Ｅ ２」を与える。 (「Ｊ・Ｏ・Ｅ ２」を持つクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、それを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から４枚を表向きにする。その中からジョーカーズを１枚、自分の手札に加えてもよい。その後、残りを好きな順序で山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex02-036",
+      "limit": 4,
+      "g2424JoeGrant": {
+        "fireOnly": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "public": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "filter": {
+                "anyFaceRace": "ジョーカーズ"
+              },
+              "optional": true
+            }
+          ],
+          "g1660PublicReveal": true
+        }
+      ],
+      "supportBatch": "phase-2424",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp3-003",
+      "name": "ドラマチック息子",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "ジョーカーズ",
+      "text": "自分のターン中、自分の山札の上から１枚をいつでも見てもよい。\n自分のターン中、ジョーカーズ・クリーチャーを自分の山札の上から召喚してもよい。（コストは支払う）\n自分の手札または山札の上にあるジョーカーズ・クリーチャーすべてに「Ｊ・Ｏ・Ｅ ２」を与える。 (「Ｊ・Ｏ・Ｅ ２」を持つクリーチャーを、コストを２少なくして召喚してもよい。こうして出したら、このターンの終わりに、それを自分の山札の下に置く。そうしたら、カードを１枚引く)\n自分のジョーカーズすべてに「スピードアタッカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp3-003",
+      "limit": 4,
+      "g1332Vision": true,
+      "g2424JokerVision": true,
+      "g2424JoeGrant": {
+        "deck": true
+      },
+      "g2424JokerSpeed": true,
+      "supportBatch": "phase-2424",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp3-012",
+      "name": "激アツポンの助",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 1,
+      "power": 3000,
+      "race": "ジョーカーズ",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーは攻撃できない。\n自分のジョーカーズ・カードを実行する時、自分のマナゾーンにあるカードをすべての文明を持つかのようにタップしてもよい。\nカードが相手のシールドゾーンに置かれた時、自分はカードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp3-012",
+      "limit": 4,
+      "gStrike": true,
+      "cannotAttack": true,
+      "g1737OpponentShieldAdded": [
+        {
+          "op": "DrawUpTo",
+          "n": 1
+        }
+      ],
+      "g2424JokerPaymentColors": true,
+      "supportBatch": "phase-2424",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2423,
-    "checkedAt": "2026-12-02T09:52:53.413Z",
-    "baseCount": 11382,
-    "newEffectCards": 1,
+    "phase": 2424,
+    "checkedAt": "2026-12-02T10:14:32.068Z",
+    "baseCount": 11383,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11383,
+    "totalCount": 11386,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35342/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/34833/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35343/"
+      "https://dm.takaratomy.co.jp/rule/qa/33326/",
+      "https://dm.takaratomy.co.jp/rule/qa/49543/",
+      "https://dm.takaratomy.co.jp/rule/qa/49424/"
     ],
     "next": [
-      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -421799,6 +421888,23 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2423,
+        "checkedAt": "2026-12-02T09:52:53.413Z",
+        "baseCount": 11382,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11383,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35342/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/34833/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35343/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
