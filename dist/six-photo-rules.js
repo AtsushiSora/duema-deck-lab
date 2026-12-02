@@ -2396,6 +2396,13 @@ export function createSixPhotoRules(api){
    if(t.rows?.length)put(s,{...t,op:'g34_GraveDeckEnd837'});
    return;
   }
+  if(t.g2385DragonPayment){
+   const rows=t.rows||[];if(rows.length!==5)return;
+   const refs=rows.map(r=>({uid:r.uid,serial:s.players[r.p][r.origin].find(x=>x.uid===r.uid)?.zoneSerial||0}));
+   moveZoneSelection583(s,t,rows);
+   if(refs.every(r=>s.players[t.p].hand.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial+1)))start(s,t,[{op:'FortressRelease1480'}]);
+   return;
+  }
   if(t.g837Reikon){
    const rows=t.rows||[];
    if(rows.length===t.n&&rows.every(row=>s.players[row.p].grave.some(x=>x.uid===row.uid))){
@@ -14471,9 +14478,10 @@ const grave=s.players[p].grave.flatMap(x=>{
  // This replacement belongs to its source, so an ignored recipient is still protected.
  deathMana575(s,p,target){
   const moves={untapped:api.isCreature(s,target)&&(s.extLimits||[]).some(l=>l.kind==='g1631LifeCharger'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))&&!api.manaMoveForbidden(s,p),tapped:false,optional:false};
-  for(const source of creatures(s,p)){
-   if(source.sealed)continue;
+  for(const source of s.players[p].battle){
+   if(source.sealed||source.faceDown)continue;
    const rule=effective(source,s).g575ManaAura;
+   if(!api.isCreature(s,source)&&!(rule?.fieldSource&&card(source).type==='field'))continue;
    if(!rule||rule.other&&source.uid===target.uid)continue;
    if(!(rule.self&&source.uid===target.uid)&&!matches(s,p,target,rule.filter))continue;
    if(api.manaMoveForbidden(s,p))return moves;
@@ -15702,6 +15710,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(s.g1285StartUntap?.turn!==s.turn)s.g1285StartUntap={turn:s.turn,player:p,count:0};
    s.g1285StartUntap.count++;
   }
+  if(!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&race(effective(x,s),'ドラゴン'))for(const source of s.players[p].battle)if(!source.sealed&&!source.faceDown&&effective(source,s).g2385DragonUntap)queue(s,p,source,[{op:'FortressRelease1480'}]);
   const defs=effective(x,s).g299Untapped;
   if(!x.sealed&&defs)queue(s,p,x,defs);
   if(turnStart&&effective(x,s).g34Role==='kusabi')queue(s,p,x,[E('Ramp',{n:2,optional:true}),C('kusabi12')]);
@@ -15747,6 +15756,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  drawn676(s,p,n,before,turnDraw){
   if(!n)return;
+  if(before<5&&before+n>=5)for(const source of s.players[p].battle)if(!source.sealed&&!source.faceDown&&effective(source,s).g2385FifthDraw)queue(s,p,source,[{op:'Offer',defs:[{op:'FortressRelease1480'}]}]);
   if(s.active===p&&!api.shieldAbilitiesMuted(s,p))for(const source of s.players[p].shields.flatMap(api.shieldCards))
    if(source.faceUp&&card(source).g2188BlueTsunami)for(let i=0;i<n;i++)queue(s,p,source,[{op:'Discard',n:1}]);
 
