@@ -381982,18 +381982,87 @@
       "g2415BlackExplode": true,
       "supportBatch": "phase-2415",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp3-S11",
+      "name": "鬼火と魍魎の決断",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "この呪文を、{df04}を支払い、自分のシールドを１つ墓地に置いて唱えてもよい。\n次の中から２回選ぶ。（同じものを選んでもよい）\n▶相手のコスト３以下のエレメントを１つ選び、破壊する。\n▶コスト３以下のクリーチャーを１体、自分の墓地から出す。このターン、そのクリーチャーに「スピードアタッカー」を与える。\n▶相手は自身の手札を１枚選び、捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-S11",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g2416ShieldAlternative": 4,
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "g1045Preselect": 2,
+          "modes": [
+            {
+              "label": "相手のコスト3以下のエレメントを1つ破壊する",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "spell": true,
+                  "filter": {
+                    "max": 3
+                  },
+                  "to": "grave"
+                }
+              ]
+            },
+            {
+              "label": "墓地からコスト3以下を出してスピードアタッカーを与える",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "g771DeploySpeed": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 3
+                  }
+                }
+              ]
+            },
+            {
+              "label": "相手が手札を1枚選んで捨てる",
+              "defs": [
+                {
+                  "op": "Discard",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2416",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2415,
-    "checkedAt": "2026-12-02T07:06:00.936Z",
-    "baseCount": 11366,
+    "phase": 2416,
+    "checkedAt": "2026-12-02T07:15:19.720Z",
+    "baseCount": 11367,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11367,
+    "totalCount": 11368,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48499/"
+      "https://dm.takaratomy.co.jp/rule/qa/45901/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -421117,6 +421186,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48502/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2415,
+        "checkedAt": "2026-12-02T07:06:00.936Z",
+        "baseCount": 11366,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11367,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48499/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

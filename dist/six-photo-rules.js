@@ -5477,6 +5477,12 @@ export function createSixPhotoRules(api){
   });
   break;
  case'g34_ZeroResume1686':api.resumeZero1686(s,t.defender,t.uids,t.context);break;
+ case'g34_ShieldAlternative2416':{
+  const normal={...t.c,g2416Handled:true},alternative={...normal,cost:t.c.g2416ShieldAlternative,printedCost:t.c.cost},options=[];
+  if(api.canPay(s,t.p,normal))options.push(opt('通常のコストで唱える（'+api.summonCost(s,t.p,normal)+'マナ）','normal',0));
+  if(own.shields.length&&api.canMoveZone(s,t.p,'shields')&&api.canPay(s,t.p,alternative))options.push(opt('シールドを1つ墓地に置いて唱える（'+api.summonCost(s,t.p,alternative)+'マナ）','shield',own.shields.length>2?3:-2));
+  choice(s,t,'呪文の支払い方法を選ぶ',options);break;
+ }
  case'g34_BlackExplode2415':{
   const once='black2415:'+t.castleUid+'@'+t.castleSerial;
   if(s.once?.[once]===s.turn||!own.shields.some(x=>api.shieldGroup(x)!==t.excludeGroup))break;
@@ -12659,6 +12665,9 @@ export function createSixPhotoRules(api){
   distribute255(s,{...t,ids:[],g255Plans:t.ids.map(uid=>({uid,to:(uid===t.shown)===v?'hand':'grave'})),rest:'grave'});
   break;
  case'g34_BlankyShield1946':put(s,{...t,op:'g34_BlankyOffer1946',selected:v});break;
+ case'g34_ShieldAlternative2416':{
+  const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g2416Handled:true,...(v==='shield'?{cost:t.c.g2416ShieldAlternative,g2416ShieldCost:true}:{})};api.cast(s,t.p,...args);break;
+ }
  case'g34_BlankyOffer1946':if(v)start(s,t,[{op:'Break497',n:1,selected:hooks.defenderShieldChoice1659(s,1-t.p,{player:t.p})?[]:[t.selected],g747CreatureBreak:true,g913DepartedBreaker:true}]);else start(s,t,[{op:'Draw',n:2}]);break;
  case'g34_KareilTop1959':put(s,{...t,owner:v});break;
  case'g34_KareilFinish1959':{
@@ -14525,6 +14534,10 @@ const grave=s.players[p].grave.flatMap(x=>{
  beginOverdrive1439(s,p,c,args){if(args[1]||args[4]?.g1439Handled||!c.g1439ODrive||c.g1977Kicker&&api.freeSpell1977(s,p,c))return false;put(s,task('g34_ODrive1439',p,c.id,{c,args}));return true;},
  nineLightStay2174(s,p,x){return !x.sealed&&!x.faceDown&&api.isCreature(s,x)&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2174NineLightStay);},
  frogDiscount2173,
+ beginShieldAlternative2416(s,p,c,args){
+  if(!c.g2416ShieldAlternative||args[1]||args[4]!==null&&args[4]!==undefined)return false;
+  put(s,task('g34_ShieldAlternative2416',p,c.id,{c,args}));return true;
+ },
  beginFrog2173(s,p,c,args){
   if(args[1]||args[4]?.fixedPayment||args[4]?.g2173TapHandled||c.type!=='spell'||!frogSource2173(s,p)||!frogPool2173(s,p).length||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;
   put(s,task('g34_FrogPay2173',p,c.id,{c,args,selected:[]}));return true;

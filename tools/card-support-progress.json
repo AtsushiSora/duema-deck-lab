@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11849,
-  "supportedNames": 11367,
-  "pendingNames": 482,
-  "phase": 2415,
+  "supportedNames": 11368,
+  "pendingNames": 481,
+  "phase": 2416,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -138,7 +138,7 @@
     "クリーチャー": 238,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 38,
-    "呪文": 51,
+    "呪文": 50,
     "ルール・プラス": 1,
     "NEOクリーチャー": 11,
     "D2フィールド": 8,
@@ -181,7 +181,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 331,
+    "未対応の能力文": 330,
     "複数面・特殊カードタイプまたは情報不足": 125,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -736756,15 +736756,202 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2416,
+      "checkedAt": "2026-12-02T07:24:04.714Z",
+      "baseline": "1b9217137b9f21ff1f73f979907866d4710c74e3",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11367,
+      "currentNames": 11368,
+      "remainingNames": 481,
+      "added": [
+        {
+          "id": "dm24rp3-S11",
+          "name": "鬼火と魍魎の決断"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2416,
+        "baseline": "1b9217137b9f21ff1f73f979907866d4710c74e3",
+        "originalDefinitionsUnchanged": 11367,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11368,
+        "uniqueIds": 11368,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11367,
+        "existingImageReferenceRowsUnchanged": 15216,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2416": {
+          "name": "official-2416",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2416.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.526,
+          "log": "tmp/duema-target-10000/official-2416.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2416-all": {
+          "name": "focused-2416-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2416-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.054,
+          "log": "tmp/duema-target-10000/focused-2416-all.log",
+          "passed": 29,
+          "logSha256": "55dc5f1fdf86a22c9791d6c303245388cb16bed21c2aabaec8f480ab3ab127f5"
+        },
+        "related-2416": {
+          "name": "related-2416",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(?:A\\ mana\\-zone\\ permission\\ also\\ allows\\ the\\ optional\\ discard\\ on\\ a\\ normal\\ mana\\-zone\\ summon|A\\ nested\\ victory\\ resumes\\ other\\ pending\\ wins\\ from\\ the\\ first\\ battle|A\\ replaced\\ discard\\ still\\ reduces\\ the\\ summon\\ cost,\\ including\\ during\\ manual\\ payment|Ace\\ can\\ declare\\ multiple\\ copies,\\ hides\\ the\\ unused\\ cards,\\ and\\ resumes\\ after\\ saving|Ace\\ drawn\\ from\\ a\\ public\\ victory\\ ability\\ cannot\\ declare\\ for\\ that\\ same\\ victory|An\\ ignored\\ Fish\\ cannot\\ borrow\\ the\\ destruction\\ replacement\\ of\\ another\\ Fish|Aqua\\ Attack\\ looks\\ after\\ a\\ Hunter\\ victory\\ and\\ privately\\ puts\\ one\\ card\\ on\\ the\\ bottom|BADS\\ EMPTYhand\\ stillREDUCES\\ noOTHERcardMAYbeDISCARDED\\ |BADS\\ FREEcast\\ hasNOdiscountCHOICE\\ noSUPPLEMENTARYdiscard\\ |BADS\\ FULLprintedCOST\\ orEXACTtwoREDUCTION\\ discardBEFOREeffect\\ |BADS\\ discardCOMPLETESbeforeactualHIKARISMAexecutionCOUNTER\\ schemaRESTORE\\ |BADS\\ supplementaryDISCARD\\ survivesactualGENMUspellBODYignored\\ |BANTERIA\\ noENEMYstillENDdestroy\\ handORIGINexemptFROMtokoshie\\ deadFIGHTERnotRETURN\\ |BANTERIA\\ nonJOCKEY\\ cannotENTER\\ whileNEOJOCKEY\\ legalBASE\\ preserved\\ |BANTERIA\\ optionalWHOLEability\\ thenMANDATORYenemyBATTLE\\ andENDdestruction\\ |Barrispark\\ Shield\\ Trigger\\ Plus\\ after\\ |Barrispark\\ paid\\ cast\\ taps\\ the\\ opponent\\ and\\ does\\ not\\ run\\ the\\ Plus\\ effect|Batraio\\ can\\ enter\\ when\\ a\\ fire\\ Dragon\\ wins\\ and\\ then\\ replace\\ a\\ fire\\ ally\\ in\\ a\\ battle|Batraio\\ cannot\\ replace\\ a\\ non\\-fire\\ creature\\ or\\ a\\ battle\\ between\\ allies|CPU\\ and\\ automatic\\ simulations\\ keep\\ automatic\\ payment\\ with\\ identical\\ resulting\\ states|Coppi\\ discards\\ before\\ paying\\ three\\ fire\\ mana\\ and\\ must\\ destroy\\ an\\ enemy\\ based\\ on\\ current\\ power|Decision\\ grants\\ its\\ shield\\ trigger\\ only\\ after\\ an\\ allied\\ creature\\ entered\\ |Decision\\ may\\ choose\\ the\\ same\\ private\\ shield\\ and\\ grave\\ mode\\ twice|Decision\\ preselects\\ both\\ modes\\ and\\ resolves\\ destruction\\ before\\ deploying\\ a\\ blocker|Demon\\ Hand\\ pays\\ eight\\ but\\ cannot\\ select\\ Tune\\ because\\ its\\ printed\\ cost\\ remains\\ six|Discard\\ is\\ independent\\ of\\ cancellation,\\ the\\ colored\\ mana\\ requirement\\ and\\ suppression\\ of\\ reduction|Dol\\ destroys\\ itself\\ before\\ milling\\ two\\ cards\\ after\\ a\\ win|ENCRYPTEDSERVICE\\ paidBADS\\ fullDISCARDthenBODY\\ preservesUIDs\\ SCHEMA1\\ |FINALBONPA\\ battleONLYplus10000\\ repeatedWINSmandatoryUNTAP\\ endsCURRENTturn\\ |Fairy\\ Gift\\ reduces\\ the\\ combined\\ base\\ and\\ additional\\ cost\\ rather\\ than\\ just\\ the\\ base|Fish\\ blocker\\ can\\ block\\ after\\ a\\ paid\\ summon\\ and\\ its\\ optional\\ ability\\ is\\ declined|Fish\\ can\\ declare\\ before\\ an\\ end\\ step\\ effect\\ supplies\\ the\\ third\\ tapped\\ creature|Fish\\ enters\\ normally,\\ cannot\\ be\\ attacked\\ or\\ chosen\\ during\\ the\\ protection\\ window,\\ and\\ blocks|Fish\\ needs\\ three\\ own\\ tapped\\ creatures\\ and\\ can\\ decline\\ the\\ end\\ declaration|GWD\\ draws\\ after\\ its\\ entry\\ battle\\ and\\ after\\ another\\ ally\\ wins|Genmu\\ ignores\\ the\\ cast\\ Charger\\ but\\ not\\ the\\ external\\ bottom\\ replacement\\ of\\ a\\ seven\\-cost\\ source|Genmu\\ ignores\\ the\\ printed\\ four\\-cost\\ Umakin\\ even\\ when\\ six\\ mana\\ was\\ paid|Grand\\ Maison\\ casts\\ as\\ a\\ free\\ S\\ Trigger\\ and\\ can\\ choose\\ its\\ mana\\ mode\\ independently|Grand\\ Maison\\ may\\ use\\ both\\ modes\\ in\\ printed\\ order,\\ counting\\ the\\ mana\\ added\\ before\\ destruction|Grand\\ Maison\\ offers\\ one\\ mode\\ without\\ an\\ allied\\ Dreammate\\ and\\ taps\\ even\\ a\\ protected\\ opponent|Hatchin\\ grants\\ the\\ selected\\ ally\\ speed\\ and\\ W\\-Breaker\\ when\\ a\\ Dream\\ Mate\\ wins|Jack\\ and\\ Mutaking\\ each\\ require\\ the\\ named\\ allied\\ winner|Literal\\ QA31615\\ soleBEATJOCKEY\\ discardedFIRST\\ cannotTHENdeploy\\ sameCARD\\ |Literal\\ QA34397\\ CLASHvsSHINGAIGINGA\\ extraTURNordering\\ APthenNAP\\ |Literal\\ QA41428\\ actualDIAMONSTAR\\ prohibitsREDUCTION\\ andDISCARD\\ |Mela\\ can\\ decline\\ deployment\\ and\\ still\\ moves\\ the\\ spell\\ to\\ mana|Mela\\ does\\ not\\ grant\\ speed\\ when\\ the\\ entry\\ is\\ replaced\\ by\\ a\\ move\\ to\\ mana|Mela\\ grants\\ speed\\ after\\ optional\\ NEO\\ evolution\\ and\\ respects\\ an\\ enters\\-tapped\\ effect|Mela\\ grants\\ speed\\ only\\ to\\ the\\ selected\\ creature\\ for\\ the\\ turn\\ and\\ still\\ charges|Mela\\ marks\\ the\\ speed\\ grant\\ as\\ a\\ spell\\ effect\\ so\\ spell\\ suppression\\ applies|Metappy\\ untaps\\ on\\ only\\ its\\ first\\ win\\ each\\ turn\\ and\\ tracks\\ a\\ saved\\ game|Orugate\\ copies\\ the\\ full\\ paid\\ repeat\\ count\\ from\\ the\\ entry\\ ability|Returning\\ a\\ Fish\\ after\\ destruction\\ does\\ not\\ reset\\ the\\ same\\-turn\\ entry\\ record|Rock\\ selects\\ each\\ zone\\ independently\\ and\\ commits\\ together\\ |Rock\\ still\\ moves\\ the\\ hand\\ card\\ under\\ |Rule500\\.5a\\ MIXEDcurrentturns\\ APfirst\\ NEWESTfirst\\ olderQUEUElegacypreserved\\ |Sigi\\ can\\ choose\\ either\\ two\\ mana\\ after\\ discarding\\ or\\ five\\ mana\\ without\\ discarding|Sister\\ can\\ decline\\ the\\ ramp,\\ or\\ accept\\ and\\ then\\ return\\ that\\ card\\ to\\ hand|Tank\\ gains\\ its\\ buff\\ once,\\ and\\ Be\\ only\\ reacts\\ to\\ a\\ different\\ allied\\ winner|The\\ three\\ cards\\ and\\ two\\ alternate\\ prints\\ preserve\\ the\\ canonical\\ IDs,\\ official\\ images\\ and\\ limits|Three\\ distinct\\ official\\ names\\ and\\ two\\ reprints\\ preserve\\ canonical\\ IDs\\ and\\ official\\ images|Totenton\\ can\\ keep\\ a\\ looked\\-at\\ card\\ on\\ top\\ or\\ move\\ it\\ to\\ mana|Tune\\ also\\ protects\\ against\\ a\\ |Tune\\ enters\\ for\\ eight\\ mana,\\ is\\ a\\ 12000\\ blocker\\ and\\ a\\ triple\\ breaker|Tune\\ freeze\\ also\\ prevents\\ blocking,\\ but\\ does\\ not\\ select\\ or\\ tap\\ creatures|Tune\\ freezes\\ current\\ enemy\\ creatures\\ of\\ printed\\ cost\\ seven\\ or\\ less\\ through\\ the\\ next\\ own\\ start|Tune\\ payment\\ replacement\\ does\\ not\\ impose\\ payment\\ on\\ an\\ explicitly\\ free\\ spell|Tune\\ permits\\ its\\ controller\\ to\\ choose\\ it\\ and\\ permits\\ nonselecting\\ effects|Tune\\ protection\\ disappears\\ when\\ its\\ abilities\\ are\\ ignored|Tune\\ protection\\ reads\\ the\\ printed\\ cost\\ of\\ an\\ opposing\\ |Tune\\ protection\\ still\\ applies\\ after\\ the\\ |Tune\\ replacement\\ applies\\ to\\ noncreature\\ elements\\ and\\ adds\\ buzz\\ cost\\ after\\ replacing\\ the\\ base|Tune\\ replacement\\ ignores\\ reductions\\ and\\ taxes,\\ retains\\ printed\\ cost\\ and\\ does\\ not\\ tax\\ creatures/own\\ cards|Two\\ Fish\\ may\\ declare\\ together,\\ but\\ only\\ one\\ enters\\ without\\ a\\ summon\\ or\\ mana\\ payment|Umakin\\ pays\\ 4\\ \\+\\ 2\\ per\\ addition\\ and\\ completes\\ each\\ look/hand/tapped\\-mana\\ pair:\\ |Umakin\\ power\\ and\\ powered\\ breaker\\ follow\\ the\\ current\\ mana\\ count:\\ |Umakin\\ resolves\\ the\\ remaining\\ pairs\\ if\\ it\\ is\\ no\\ longer\\ in\\ battle\\ during\\ resolution|Wing\\ draws\\ on\\ declaring\\ its\\ attack\\ and\\ breaks\\ two\\ shields|Wing\\ ignores\\ a\\ departing\\ noncreature\\ and\\ does\\ not\\ watch\\ another\\ creature\\ leave\\ simultaneously\\ with\\ it|Wing\\ may\\ untap\\ when\\ another\\ friendly\\ creature\\ leaves\\ for\\ hand\\ or\\ mana|Wing\\ offers\\ one\\ draw\\ per\\ actual\\ friendly\\ creature\\ tap,\\ including\\ itself\\ on\\ the\\ opponent\\ turn|Wing\\ reduces\\ its\\ summon\\ cost\\ by\\ three\\ only\\ with\\ more\\ creatures|a\\ buzz\\ payment\\ may\\ not\\ be\\ forged\\ above\\ the\\ legal\\ available\\ amount|a\\ frozen\\ unit\\ that\\ actually\\ evolves\\ above\\ cost\\ seven\\ can\\ attack;\\ ignoring\\ Tune\\ leaves\\ its\\ resolved\\ freeze|a\\ nested\\ cast\\ keeps\\ independent\\ resolving\\ frames\\ and\\ each\\ final\\ destination\\ through\\ JSON\\ continuation|a\\ nonpayment\\ draw/random\\ discard\\ action\\ consumes\\ the\\ secure\\ random\\ source\\ once\\ and\\ commits\\ its\\ preview\\ outcome|a\\ pending\\ free\\-cast\\ choice\\ rechecks\\ zone\\ movement\\ and\\ card\\ identity\\ |a\\ spell\\ ignored\\ by\\ Genmu\\ still\\ follows\\ gold\\ Ramar\\ external\\ mana\\ destination\\ while\\ its\\ own\\ Charger\\ disappears|buzz\\ choices\\ stop\\ at\\ available\\ mana,\\ retain\\ both\\ civilization\\ requirements\\ and\\ show\\ the\\ repeat\\ count|cost\\ reduction\\ is\\ reflected\\ in\\ the\\ required\\ payment\\ before\\ entry|five\\-color\\ mana\\ supplies\\ one\\ civilization\\ and\\ zero\\ points,\\ including\\ legal\\ civilization\\ overpayment|free\\ and\\ non\\-summon\\ entry\\ use\\ the\\ one\\ default\\ buzz\\ ability\\ without\\ additional\\ payment|gold\\ Ramar\\ can\\ still\\ cast\\ from\\ hand\\ when\\ Apul\\ locks\\ the\\ grave|gold\\ Ramar\\ chooses\\ either\\ origin\\ and\\ moves\\ the\\ cast\\ spell\\ to\\ mana\\ |gold\\ Ramar\\ moves\\ a\\ multicolor\\ spell\\ to\\ mana\\ tapped\\ |gold\\ external\\ mana\\ replacement\\ does\\ not\\ chain\\ into\\ Ningyo\\ after\\ the\\ resolved\\ spell\\ ramp\\ is\\ redirected|ignored\\ native\\ draw\\ is\\ safe\\ for\\ the\\ free\\-cast\\ AI\\ even\\ with\\ a\\ short\\ library|mana\\ amount\\ alone\\ cannot\\ pay\\ an\\ absent\\ civilization|mana\\ creatures\\ used\\ as\\ payment\\ can\\ be\\ selected\\ and\\ are\\ tapped\\ in\\ battle|mana\\ inspection\\ has\\ actual\\ art,\\ explicit\\ state\\ and\\ horizontal\\ cards;\\ opposing\\ facedown\\ identities\\ remain\\ hidden|manual\\ mana\\ payment\\ preserves\\ buzz\\ addition\\ through\\ cancel,\\ JSON\\ replay\\ and\\ actual\\ payment|off\\-battle\\ G\\ Strike\\ can\\ select\\ Tune\\ even\\ when\\ another\\ copy\\ of\\ the\\ source\\ card\\ is\\ in\\ battle|one\\ multicolor\\ card\\ does\\ not\\ simultaneously\\ pay\\ two\\ civilization\\ requirements|only\\ the\\ explicitly\\ selected\\ physical\\ mana\\ are\\ tapped;\\ choosing\\ a\\ duplicate\\ picture\\ keeps\\ the\\ other\\ copy\\ unused|optional\\ cast\\ AI\\ chooses\\ a\\ safe\\ ramp\\ instead\\ of\\ a\\ lethal\\ native\\ draw|paid\\ summon\\ waits\\ without\\ tapping,\\ moving\\ cards,\\ logging\\ or\\ advancing\\ RNG;\\ toggles\\ are\\ reversible\\ and\\ cancellable|payment\\ choice\\ survives\\ JSON\\ save/reload\\ and\\ resumes\\ exactly\\ one\\ play|phone\\ payment\\ UI\\ shows\\ live\\ amount,\\ civilization\\ status,\\ every\\ physical\\ card\\ and\\ disabled\\ confirmation|requested\\ names,\\ complete\\ official\\ abilities,\\ images,\\ limits,\\ metadata\\ and\\ saved\\ decks\\ agree|spell\\ side\\ uses\\ its\\ actual\\ face\\ civilizations\\ and\\ reduced\\ cost,\\ not\\ the\\ creature\\ face|summoning\\ Umakin\\ without\\ paying\\ does\\ not\\ offer\\ additional\\ buzz\\ payments|the\\ hand\\ buttons\\ show\\ the\\ number\\ of\\ additional\\ buzz\\ payments\\ and\\ the\\ actual\\ mana\\ cost|three\\ complete\\ definitions\\ and\\ alternate\\ prints\\ preserve\\ the\\ canonical\\ saved\\ deck\\ IDs|two\\ legal\\ supported\\ forties\\ honor\\ premium\\ and\\ restricted\\ cards\\ and\\ cover\\ every\\ legal\\ addition|used\\ mana\\ cannot\\ be\\ selected\\ and\\ forged\\ selections/confirmations\\ fail\\ without\\ changing\\ state|zero\\-payment\\ free\\ summons\\ bypass\\ the\\ picker;\\ phase\\ progression\\ has\\ no\\ new\\ decision)",
+            "tests/mana-payment.test.mjs",
+            "tests/standard1045-effects.test.mjs",
+            "tests/standard771-effects.test.mjs",
+            "tests/standard555-effects.test.mjs",
+            "tests/standard588-effects.test.mjs",
+            "tests/standard1411-effects.test.mjs",
+            "tests/standard2016-effects.test.mjs",
+            "tests/standard1240-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.771,
+          "log": "tmp/duema-target-10000/related-2416.log",
+          "passed": 182,
+          "logSha256": "a220a2f51659662786a0d73195bef1a8d7ecd95a7260007e244309c1179e7b9e"
+        },
+        "check-2416": {
+          "name": "check-2416",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.322,
+          "log": "tmp/duema-target-10000/check-2416.log",
+          "passed": 0,
+          "logSha256": "4c7888d00ab20392b6bc9b7fa050a75ca8cad0067d99d0b9084e13363ebbaa3a"
+        },
+        "audit-2416": {
+          "name": "audit-2416",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.706,
+          "log": "tmp/duema-target-10000/audit-2416.log",
+          "passed": 0,
+          "logSha256": "82f27944a3d2b3964d285b0d0f3caf2d32bfb2791083b36b9610f990256cea1e"
+        },
+        "invariants-2416": {
+          "name": "invariants-2416",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2416"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.541,
+          "log": "tmp/duema-target-10000/invariants-2416.log",
+          "passed": 0,
+          "logSha256": "10e858eee6dca0abeba64c3dc80fb3a378e2496f2370deece9eb2c8c79bc627d"
+        },
+        "online-2416": {
+          "name": "online-2416",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining and refreshing|public online gears|Advance projects an equipped Dragheart|selected printings survive)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.307,
+          "log": "tmp/duema-target-10000/online-2416.log",
+          "passed": 5,
+          "logSha256": "cfdf7e363f80cdccc8bde86deab82570ad4d0e083dee58decb0779b76693ee8a"
+        }
+      },
+      "totalTestsPassed": 216,
+      "manifest": "tools/support-phase-2416.json",
+      "supported": 11368,
+      "pending": 481,
+      "engineVersion": "0.602.941",
+      "held": [],
+      "nextCandidates": [
+        "dm26rp1-027",
+        "dm25-s02",
+        "dmd11-007"
+      ],
+      "verificationScope": "Five official full print images/text, original ID, reprints, current restrictions and QA45901. Preserve printed cost5, optional alternative4 with actual whole shield additional cost, normal casting and free spells, native taxes/reductions/manual mana payment and reserved physical spell while shield cost resolves; no ST for shield cost. Three full modes preselected twice with repetitions: cost3 enemy element destroy, mandatory cost3 grave creature deployment plus speed this turn, opponent chooses discard1. Native entry restrictions/evolution/leave replacements, encrypted resume and identity conservation.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2416-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2416-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.471,
+          "log": "tmp/duema-target-10000/focused-2416-all-previous-1796195814687760000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2416-all.log",
+          "reason": "Initial short failures were test harness expectations: native discard is an extended choice; account duel correctly opens manual manaPayment after payment-method selection. Tests now manually select specific dark/fire/water/nature mana and confirm before selecting shield; no production workaround or automatic payment override."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2415,
-    "nextPhase": 2416,
+    "lastVerifiedPhase": 2416,
+    "nextPhase": 2417,
     "workInProgress": null,
     "nextCandidates": [
       "dm26rp1-027",
-      "dm24rp3-S11",
       "dm25-s02",
       "dmd11-007"
     ],
@@ -737679,11 +737866,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2415,
-      "baseline": "fe586eca27bfd634aabee757698d79f878f41a7b",
-      "supportedNames": 11367,
-      "artifact": "tools/target10000-registration-checkpoint-2415.json",
-      "checkedAt": "2026-12-02T07:12:16.723Z"
+      "phase": 2416,
+      "baseline": "1b9217137b9f21ff1f73f979907866d4710c74e3",
+      "supportedNames": 11368,
+      "artifact": "tools/target10000-registration-checkpoint-2416.json",
+      "checkedAt": "2026-12-02T07:24:04.714Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -740803,8 +740990,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11367,
-      "remaining": 482,
+      "currentNames": 11368,
+      "remaining": 481,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -740813,11 +741000,10 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2415,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2415.json",
+      "lastPhase": 2416,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2416.json",
       "nextCandidates": [
         "dm26rp1-027",
-        "dm24rp3-S11",
         "dm25-s02",
         "dmd11-007"
       ],
@@ -773206,7 +773392,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2415,
+      "phase": 2416,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -773744,8 +773930,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11367,
-      "remaining": 482,
+      "currentNames": 11368,
+      "remaining": 481,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -773754,11 +773940,10 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2415,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2415.json",
+      "lastPhase": 2416,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2416.json",
       "nextCandidates": [
         "dm26rp1-027",
-        "dm24rp3-S11",
         "dm25-s02",
         "dmd11-007"
       ],
@@ -825638,10 +825823,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2415,
+    "phase": 2416,
     "threshold": 11849,
-    "supportedNames": 11367,
-    "pendingNames": 482,
+    "supportedNames": 11368,
+    "pendingNames": 481,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -825650,7 +825835,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2415.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2416.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
