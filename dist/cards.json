@@ -384952,18 +384952,76 @@
       "g2470GreatGate": true,
       "supportBatch": "phase-2470",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22-s04",
+      "name": "超神星アポロヌス・ドラゲリオン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 15000,
+      "race": "フェニックス/ティラノ・ドレイク",
+      "text": "進化GV-自分のドラゴン３体を重ねた上に置く。\nメテオバーン：このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを１枚墓地に置いてもよい。そうした場合、このクリーチャーは「パワーアタッカー+15000」と「ワールドブレイカー」を得る。(「パワーアタッカー+15000」と「ワールドブレイカー」を得たクリーチャーのパワーは攻撃中+15000され、シールドをすべてブレイクする)\n相手は、このクリーチャーを選ぶ時、自分自身のマナゾーンにあるカードをすべて墓地に置く。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22-s04",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "race": "ドラゴン"
+          },
+          {
+            "race": "ドラゴン"
+          },
+          {
+            "race": "ドラゴン"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g2471ChooseMana": true,
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": 1,
+          "to": "grave",
+          "defs": [
+            {
+              "op": "SelfGrant754",
+              "g770LiveCreature": true,
+              "g1146UntilLeave": true,
+              "g1058FollowUnit": true,
+              "g2471StackingAttackBonus": true,
+              "grant": {
+                "attackBonus": 15000,
+                "g1021WorldBreaker": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2471",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2470,
-    "checkedAt": "2026-12-02T22:49:37.247Z",
-    "baseCount": 11442,
-    "newEffectCards": 2,
+    "phase": 2471,
+    "checkedAt": "2026-12-02T23:04:24.754Z",
+    "baseCount": 11444,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11444,
+    "totalCount": 11445,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35520/"
+      "https://dm.takaratomy.co.jp/rule/qa/39789/",
+      "https://dm.takaratomy.co.jp/rule/qa/39790/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -424935,6 +424993,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39314/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35923/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2470,
+        "checkedAt": "2026-12-02T22:49:37.247Z",
+        "baseCount": 11442,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11444,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35520/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

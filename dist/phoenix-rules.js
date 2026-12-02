@@ -26,6 +26,7 @@ export function createPhoenixRules(api){
   const rows=cardCountPool(s,p,c,options).filter(r=>selected.includes(r.x.uid));
   return rows.length===selected.length&&baseCardCount(rows)>=definition(c).minCards&&colorUnion2176(s,c,rows);
  }
+ // Shinkalize permits a matching seed as an evolution base, including V/GV (QA41075).
  function candidates(s,p,c,options={}){
   const d=definition(c),zones=d.zones??(d.zone==='mana'?['mana']:d.zone==='grave'?['grave']:d.zone==='deck'?[]:
    options.execution!==false&&phoenix(c)&&poppo(s,p)?['battle','grave']:['battle']);
@@ -33,7 +34,7 @@ export function createPhoenixRules(api){
    !(zone==='mana'&&((s.players[p].g34ManaHeld||[]).includes(x.uid)||(s.players[p].g20Holding||[]).includes(x)))&&
    !(zone==='battle'&&effective(x,s).g2275NoAbove)&&
    (zone==='battle'?(d.minCards?!x.sealed&&(api.isCreature(s,x)||effective(x,s).shinkalize):
-    (!d.zones||!x.sealed&&!x.faceDown)&&(api.isCreature(s,x)||d.allowShinkalize&&!x.sealed&&!x.faceDown&&effective(x,s).shinkalize)):
+    (!d.zones||!x.sealed&&!x.faceDown)&&(api.isCreature(s,x)||!x.sealed&&!x.faceDown&&effective(x,s).shinkalize)):
     (zone==='grave'&&!d.zones||!x.faceDown)&&(d.g2211SpellBases?faces(card(x)).some(f=>f.type==='spell'):card(x).type==='creature'))).map(x=>({x,zone})));
  }
  const matches=(s,x,condition,c)=>condition.g2211Spell?faces(card(x)).some(f=>f.type==='spell'):condition.creature||api.matchesEvolution(x,condition,s,c);
