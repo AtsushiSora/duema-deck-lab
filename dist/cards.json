@@ -375428,20 +375428,362 @@
       },
       "supportBatch": "phase-2375",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx06-009",
+      "name": "ガチンコ・ピッピー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "ファイアー・バード/ハンター",
+      "text": "覚醒(サイキック)リンク - 自分のターンのはじめに、バトルゾーンに自分の《ゼロ・カイザー》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。\nこのクリーチャーがタップされている間、相手の攻撃クリーチャーは可能であればこのクリーチャーを攻撃する。 (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\n自分のハンターがバトルに勝った時、相手は自身のシールドをひとつ選び、手札に加える。\nこのクリーチャーがタップされている間、相手の攻撃クリーチャーは可能であればこのクリーチャーを攻撃する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(ガチンコ・ピッピー/ゼロ・カイザー)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-009",
+      "limit": 4,
+      "psychic": true,
+      "g477AttackMeTapped": true,
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partner": "dmx06-004"
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "零戦ガイアール・ゲキドラゴン",
+        "type": "creature",
+        "cost": 14,
+        "power": 9000,
+        "race": "レッド・コマンド・ドラゴン/ハンター",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "breaker": 2,
+        "g477AttackMeTapped": true,
+        "g303DeathWatch": null,
+        "g174Start": [],
+        "g1355Unlink": true,
+        "g252WinWatch": {
+          "filter": {
+            "creature": true,
+            "race": "ハンター"
+          },
+          "defs": [
+            {
+              "op": "Break497",
+              "n": 1,
+              "ownerChooses": true,
+              "g747CreatureBreak": true,
+              "g913DepartedBreaker": true
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-T26b.jpg"
+      },
+      "supportBatch": "phase-2376",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx06-004",
+      "name": "ゼロ・カイザー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "レッド・コマンド・ドラゴン/ハンター",
+      "text": "W・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\n自分のファイアー・バードが破壊された時、相手は自身のシールドをひとつ選び、手札に加える。 (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\n自分のハンターがバトルに勝った時、相手は自身のシールドをひとつ選び、手札に加える。\nこのクリーチャーがタップされている間、相手の攻撃クリーチャーは可能であればこのクリーチャーを攻撃する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(ガチンコ・ピッピー/ゼロ・カイザー)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-004",
+      "limit": 4,
+      "psychic": true,
+      "breaker": 2,
+      "g303DeathWatch": {
+        "race": "ファイアー・バード",
+        "self": false,
+        "defs": [
+          {
+            "op": "Break497",
+            "n": 1,
+            "ownerChooses": true,
+            "g747CreatureBreak": true,
+            "g913DepartedBreaker": true
+          }
+        ]
+      },
+      "g1355LinkedFace": {
+        "name": "零戦ガイアール・ゲキドラゴン",
+        "type": "creature",
+        "cost": 14,
+        "power": 9000,
+        "race": "レッド・コマンド・ドラゴン/ハンター",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "breaker": 2,
+        "g477AttackMeTapped": true,
+        "g303DeathWatch": null,
+        "g174Start": [],
+        "g1355Unlink": true,
+        "g252WinWatch": {
+          "filter": {
+            "creature": true,
+            "race": "ハンター"
+          },
+          "defs": [
+            {
+              "op": "Break497",
+              "n": 1,
+              "ownerChooses": true,
+              "g747CreatureBreak": true,
+              "g913DepartedBreaker": true
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-T26b.jpg"
+      },
+      "supportBatch": "phase-2376",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr02-002",
+      "name": "横綱 義留の富士",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 8,
+      "power": 7000,
+      "race": "フレイム・コマンド/エイリアン",
+      "text": "このクリーチャーがバトルに勝った時、このクリーチャーをアンタップしてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\n【覚醒リンク面】\n相手のクリーチャーは、可能であればブロックする。\nこのクリーチャーがバトルに勝った時、このクリーチャーをアンタップする。\nバトルゾーンにある自分の他のエイリアンすべてのパワーは+5000される。\nQ・ブレイカー(このクリーチャーはシールドを４枚ブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(横綱 義留の富士/小結 座美の花/大関 地男の里)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-002",
+      "limit": 4,
+      "psychic": true,
+      "breaker": 2,
+      "g189BattleWin": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "雲龍 ディス・イズ・大横綱",
+        "type": "creature",
+        "cost": 20,
+        "power": 20000,
+        "race": "リキシ・コマンド・ドラゴン/エイリアン",
+        "civ": "闇/火/自然",
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ],
+        "breaker": 4,
+        "g174Start": [],
+        "g189BattleWin": [
+          {
+            "op": "Untap"
+          }
+        ],
+        "g205Aura": {
+          "filter": {
+            "creature": true,
+            "race": "エイリアン"
+          },
+          "other": true,
+          "power": 5000
+        },
+        "g208Auras": [
+          {
+            "opponentsOnly": true,
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "mustBlock": true
+            }
+          }
+        ],
+        "g1355Unlink": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr02-025b.jpg"
+      },
+      "supportBatch": "phase-2376",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr02-025",
+      "name": "小結 座美の花",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "リビング・デッド/エイリアン",
+      "text": "相手のクリーチャーは、可能であればブロックする。(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\n相手のクリーチャーは、可能であればブロックする。\nこのクリーチャーがバトルに勝った時、このクリーチャーをアンタップする。\nバトルゾーンにある自分の他のエイリアンすべてのパワーは+5000される。\nQ・ブレイカー(このクリーチャーはシールドを４枚ブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(横綱 義留の富士/小結 座美の花/大関 地男の里)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-025",
+      "limit": 4,
+      "psychic": true,
+      "g208Auras": [
+        {
+          "opponentsOnly": true,
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "mustBlock": true
+          }
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "雲龍 ディス・イズ・大横綱",
+        "type": "creature",
+        "cost": 20,
+        "power": 20000,
+        "race": "リキシ・コマンド・ドラゴン/エイリアン",
+        "civ": "闇/火/自然",
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ],
+        "breaker": 4,
+        "g174Start": [],
+        "g189BattleWin": [
+          {
+            "op": "Untap"
+          }
+        ],
+        "g205Aura": {
+          "filter": {
+            "creature": true,
+            "race": "エイリアン"
+          },
+          "other": true,
+          "power": 5000
+        },
+        "g208Auras": [
+          {
+            "opponentsOnly": true,
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "mustBlock": true
+            }
+          }
+        ],
+        "g1355Unlink": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr02-025b.jpg"
+      },
+      "supportBatch": "phase-2376",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr02-028",
+      "name": "大関 地男の里",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ワイルド・ベジーズ/エイリアン",
+      "text": "バトルゾーンにある自分の他のエイリアンすべてのパワーは+2000される。\n覚醒 (サイキック)リンク - 自分のターンのはじめに、バトルゾーンに自分の《横綱 義留の富士》と《小結 座美の花》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。(ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\n相手のクリーチャーは、可能であればブロックする。\nこのクリーチャーがバトルに勝った時、このクリーチャーをアンタップする。\nバトルゾーンにある自分の他のエイリアンすべてのパワーは+5000される。\nQ・ブレイカー(このクリーチャーはシールドを４枚ブレイクする)\nリンク解除(このクリーチャーがバトルゾーンを離れる時、そのサイキック・セルのいずれか１枚を選んで超次元ゾーンに戻し、残りのカードを裏返す)\n※覚醒リンクするために必要なカード(横綱 義留の富士/小結 座美の花/大関 地男の里)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-028",
+      "limit": 4,
+      "psychic": true,
+      "g205Aura": {
+        "filter": {
+          "creature": true,
+          "race": "エイリアン"
+        },
+        "other": true,
+        "power": 2000
+      },
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partners": [
+            "dmr02-002",
+            "dmr02-025"
+          ]
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "雲龍 ディス・イズ・大横綱",
+        "type": "creature",
+        "cost": 20,
+        "power": 20000,
+        "race": "リキシ・コマンド・ドラゴン/エイリアン",
+        "civ": "闇/火/自然",
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ],
+        "breaker": 4,
+        "g174Start": [],
+        "g189BattleWin": [
+          {
+            "op": "Untap"
+          }
+        ],
+        "g205Aura": {
+          "filter": {
+            "creature": true,
+            "race": "エイリアン"
+          },
+          "other": true,
+          "power": 5000
+        },
+        "g208Auras": [
+          {
+            "opponentsOnly": true,
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "mustBlock": true
+            }
+          }
+        ],
+        "g1355Unlink": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr02-025b.jpg"
+      },
+      "supportBatch": "phase-2376",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2375,
-    "checkedAt": "2026-12-02T00:02:12.035Z",
-    "baseCount": 11247,
-    "newEffectCards": 3,
+    "phase": 2376,
+    "checkedAt": "2026-12-02T00:13:17.495Z",
+    "baseCount": 11250,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 11250,
+    "totalCount": 11255,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -413931,6 +414273,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36402/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2375,
+        "checkedAt": "2026-12-02T00:02:12.035Z",
+        "baseCount": 11247,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11250,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
