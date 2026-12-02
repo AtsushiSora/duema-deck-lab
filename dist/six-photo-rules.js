@@ -5274,6 +5274,7 @@ export function createSixPhotoRules(api){
   api.log(s,t.p,'handshake','相手プレイヤーに握手を求めた',{cardId:t.source});
   put(s,...[s.active,1-s.active].map(p=>task('g34_Offer',p,t.source,{controller:t.controller??t.p,title:'カードを3枚引く？',defs:[{op:'Draw',n:3}]})));
   break;
+ case'g34_MomoDash2441':(s.extLimits??=[]).push({kind:'g2441DashBoost',player:t.p,turn:s.turn,source:t.source,expires:'end',who:s.active});break;
  case'g34_NextCreatureGrant1218':
   (s.extLimits??=[]).push({kind:'g1218NextCreatureGrant',player:t.p,source:t.source,
    turn:s.turn,who:s.active,expires:'end',grant:t.grant,...(t.power?{power:t.power}:{}),...(t.g2099SummonOnly?{g2099SummonOnly:true}:{})});

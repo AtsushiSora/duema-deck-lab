@@ -24,13 +24,19 @@ export function createTravelRules(api){
  function markJoe2424(s,p,x,discount){
   (x.g14Joe??=[]).push({turn:s.turn,key:String(s.g14Serial=(s.g14Serial||0)+1),source:x.cardId,discount});
  }
- function dashPayment402(c,discount=0){return{cost:Math.max(0,c.kirifudaDash-discount),...(c.g402DashColors?{civilizations:c.g402DashColors}:{})};}
+ function dashPayment402(c,discount=0,momo=0){return{cost:Math.max(0,c.kirifudaDash-discount),g2441DashUse:true,...(momo?{g2441DashReduction:momo}:{}),...(c.g402DashColors?{civilizations:c.g402DashColors}:{})};}
  const dashManaPermits402=(s,p,x)=>card(x).manaSummon?[null]:api.manaPermits(s,p,x);
  function dashReady402(s,t){
   const x=s.players[t.p][t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);if(!x)return null;
   const c=card(x),permits=t.origin==='mana'?dashManaPermits402(s,t.p,x):[null];
   if(c.kirifudaDash===undefined||!permits.length||!api.canCast(s,t.p,c,t.origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin:t.origin,execution:true,ignoreMovement:t.origin==='mana'})||c.evolution&&!api.evolutionBases(s,t.p,c).length))return null;
-  const discounts=[0,...(c.kirifudaDash>0?joeDiscounts2424(s,t.p,x,t.origin):[])],payments=discounts.map(discount=>({discount,payment:{...c,...dashPayment402(c,discount),printedCost:c.cost,summonOrigin:t.origin}})).filter(r=>c.kirifudaDash===0||api.canPay(s,t.p,r.payment));
+  const discounts=[0,...(c.kirifudaDash>0?joeDiscounts2424(s,t.p,x,t.origin):[])],boosts=(s.extLimits||[]).filter(r=>r.kind==='g2441DashBoost'&&r.player===t.p&&r.turn===s.turn),
+   max=c.kirifudaDash>0&&!creatures(s,1-t.p).some(y=>effective(y,s).noCostReduction)?2*boosts.length:0,
+   payments=discounts.flatMap(discount=>{
+    const base={...c,...dashPayment402(c,discount),printedCost:c.cost,summonOrigin:t.origin},baseCost=api.summonCost(s,t.p,base);
+    return Array.from({length:max+1},(_,momo)=>({discount,momo,payment:{...base,...dashPayment402(c,discount,momo)}}))
+     .filter(r=>(!r.momo||api.summonCost(s,t.p,r.payment)<baseCost)&&(c.kirifudaDash===0||api.canPay(s,t.p,r.payment)));
+   });
   return payments.length?{x,c,permits,payments}:null;
  }
  function run(s,t){if(!t.op.startsWith('g14_'))return false;const own=s.players[t.p],opp=s.players[1-t.p];switch(t.op){
@@ -60,7 +66,7 @@ export function createTravelRules(api){
  // Official QA31592: attempting the delayed bottom move is enough to draw.
  case'g14_AfterJoe':draw(s,t.p,1);break;
  case'g14_DashDeclare':declareDash(s,t);break;
- case'g14_DashResolve':{const ready=dashReady402(s,t);if(ready){const {x,c,permits,payments}=ready,verb=c.type==='spell'?'唱える':'召喚する',blocked=c.type==='creature'&&!api.canMoveZone(s,t.p,t.origin);choice(s,t,'キリフダッシュのコストを支払って'+verb+'？',[...payments.flatMap(({discount,payment})=>permits.map(permit=>opt((discount?'J・O・E '+discount+'を併用し、':'')+(c.kirifudaDash===0?'コストを支払わずに':api.summonCost(s,t.p,payment)+'マナで')+verb+(blocked?'（マナに残ります）':''),{permit,...(discount?{joeDiscount2424:discount}:{})},blocked?-1000:25,x.cardId))),skip()]);}break;}
+ case'g14_DashResolve':{const ready=dashReady402(s,t);if(ready){const {x,c,permits,payments}=ready,verb=c.type==='spell'?'唱える':'召喚する',blocked=c.type==='creature'&&!api.canMoveZone(s,t.p,t.origin);choice(s,t,'キリフダッシュのコストを支払って'+verb+'？',[...payments.flatMap(({discount,momo,payment})=>permits.map(permit=>opt((discount?'J・O・E '+discount+'を併用し、':'')+(momo?'モモキングで'+momo+'軽減し、':'')+(c.kirifudaDash===0?'コストを支払わずに':api.summonCost(s,t.p,payment)+'マナで')+verb+(blocked?'（マナに残ります）':''),{permit,...(discount?{joeDiscount2424:discount}:{}),...(momo?{momoReduction2441:momo}:{})},blocked?-1000:25+momo*2,x.cardId))),skip()]);}break;}
  default:throw Error('未実装の旅路効果：'+t.op);
  }return true;}
  function chooseHand(s,t,max,jokerOnly,seed){choice(s,t,'手札から'+(jokerOnly?'ジョーカーズの':'')+'コスト'+max+'以下を出す？',[...s.players[t.p].hand.filter(x=>(card(x).type==='creature'||seed&&card(x).type==='seed')&&cost(card(x))<=max&&(!jokerOnly||joker(card(x)))&&canPut(s,t.p,x,'hand')).map(x=>opt(card(x).name,x.uid,20+cost(card(x)),x.cardId)),skip()]);}
@@ -81,11 +87,12 @@ export function createTravelRules(api){
  case'g14_Chicken':move(s,[{player:1-t.p,uid:v,to:'grave'}]);break;
  case'g14_MomoShield':if(v){api.shieldTo(s,t.p,v,'hand',{noST:true});}break;
  case'g14_DashDeclare':{const [d,...remaining]=t.remaining;put(s,{...t,remaining,declared:v?[...t.declared,d]:t.declared});break;}
- case'g14_DashResolve':if(v){const ready=dashReady402(s,t),discount=v.joeDiscount2424||0;if(ready&&ready.permits.some(p=>p===v.permit)&&ready.payments.some(r=>r.discount===discount)){if(discount)markJoe2424(s,t.p,ready.x,discount);cast(s,t.p,t.uid,ready.c.kirifudaDash===0,null,0,ready.c.kirifudaDash===0?null:dashPayment402(ready.c,discount),t.origin,'キリフダッシュ',false,v.permit);}}break;
+ case'g14_DashResolve':if(v){const ready=dashReady402(s,t),discount=v.joeDiscount2424||0,momo=v.momoReduction2441||0;if(ready&&ready.permits.some(p=>p===v.permit)&&ready.payments.some(r=>r.discount===discount&&r.momo===momo)){if(discount)markJoe2424(s,t.p,ready.x,discount);cast(s,t.p,t.uid,ready.c.kirifudaDash===0,null,0,dashPayment402(ready.c,discount,momo),t.origin,'キリフダッシュ',false,v.permit);}}break;
  case'g14_Breaker':s.attack.g14Breaker=v;api.resolveAttack(s,null);break;
  default:throw Error('未実装の旅路選択：'+t.op);
  }return true;}
  return {run,chosen,
+ committedDash2441(s,p){if(s.extLimits?.some(r=>r.kind==='g2441DashBoost'&&r.player===p&&r.turn===s.turn))s.extLimits=s.extLimits.filter(r=>!(r.kind==='g2441DashBoost'&&r.player===p&&r.turn===s.turn));},
  effect(s,p,c,uid){const op={travelJourney:'Journey',travelAfro:'Afro',travelKatsura:'Katsura',travelPrison:'Prison',travelRevZero:'RevZero',travelG3:'G3',travelZero:'Zero',travelHelt:'Helt',travelOra:'Ora',travelChicken:'Chicken'}[c.effect];if(!op)return false;put(s,task('g14_'+op,p,c.id,{uid}));return true;},
  discarded(s,t,x,actual){if(t.travelKey&&actual)s.g14Discards[t.travelKey].push(x.cardId);},
  entry(s,p,x,options){if(effective(x,s).prisonZero&&!s.players[p].shields.length&&!options.selfMuted&&!api.selfStopped(s,p))on(s,p,x,'g14_RevZero');},

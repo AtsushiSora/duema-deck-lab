@@ -1269,6 +1269,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    }
    notifyDiscard848(s,p,watchers,actual);queueFirstSmallSpell2066(s,p,group.firstSmallSpell2066);
   },
+  dashCommitted2441:(s,p)=>travel.committedDash2441(s,p),
   shieldPhoto,phoenix,bolshack,redzone,manaTap:(s,p)=>utilityExpansion.manaTap(s,p)||redzone.manaTap(s,p),extraAdded:(s,p,x)=>redzone.extraAdded(s,p,x),command:(s,p,x)=>redzone.command(s,p,x),pandora:(s,p,a)=>redzone.pandora(s,p,a),gsAllowed,
   mado,spellPermission:(s,p,c)=>c.type==='spell'&&c.g1977IgnoreCastProhibitions||mado.spellPermission(s,p,c)||c.type==='spell'&&colors(c).includes('光')&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g1947LightSpellFreedom),beforeSpell:(s,p,c,x)=>mado.beforeSpell(s,p,c,x),beforeEnd(s){six.lacrimaActive1224(s);mado.beforeEnd(s);six.revengeEnd795(s);},beforeUntap(s,p,preventMana){const limit=junior.takeUntapLimit(s,p);return !preventMana&&mado.beforeUntap(s,p,limit);},graveAdded(s,p,all,snapshot){photo160.graveAdded(s,p,all,snapshot);photo159.graveAdded(s,p,all,snapshot);saga.graveAdded(s,p,all);cyber.graveAdded(s,p,all);mado.graveAdded(s,p,all,snapshot);six.graveAdded(s,p,all);},block(s,p,x){samurai.block(s,p,x);utilityBlock.block(s,p,x);mado.block(s,p,x);six.block(s,p,x);phoenix.quadUntap1860(s,p,x);six.fifteen.block(s,p,x);},
   requested394,evolutionBase(s,p,x,existingHost){

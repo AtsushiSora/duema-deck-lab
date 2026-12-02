@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11849,
-  "supportedNames": 11403,
-  "pendingNames": 446,
-  "phase": 2440,
-  "added": 0,
+  "supportedNames": 11404,
+  "pendingNames": 445,
+  "phase": 2441,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 217,
+    "クリーチャー": 216,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 34,
     "呪文": 47,
@@ -177,7 +177,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 300,
+    "未対応の能力文": 299,
     "複数面・特殊カードタイプまたは情報不足": 120,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -742357,16 +742357,261 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2441,
+      "checkedAt": "2026-12-02T15:14:57.494Z",
+      "baseline": "658cde9a43dce9d211fb688ba6014d447a2fe245",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11403,
+      "currentNames": 11404,
+      "remainingNames": 445,
+      "added": [
+        {
+          "id": "dmex13-km1",
+          "name": "勝熱龍主 モモキング"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2441,
+        "baseline": "658cde9a43dce9d211fb688ba6014d447a2fe245",
+        "originalDefinitionsUnchanged": 11403,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11404,
+        "uniqueIds": 11404,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11403,
+        "existingImageReferenceRowsUnchanged": 15287,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2441": {
+          "name": "official-2441",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2441.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.499,
+          "log": "tmp/duema-target-10000/official-2441.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2441-all": {
+          "name": "focused-2441-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2441-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.007,
+          "log": "tmp/duema-target-10000/focused-2441-all.log",
+          "passed": 43,
+          "logSha256": "504801e5ad6ec780b686f8f8b645c57ebf754d07a3d2fc3fd0347406bbf0ae03"
+        },
+        "related-2441": {
+          "name": "related-2441",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random|No12",
+            "tests/standard2424-effects.test.mjs",
+            "tests/standard2289-effects.test.mjs",
+            "tests/standard456-effects.test.mjs",
+            "tests/standard464-effects.test.mjs",
+            "tests/standard499-effects.test.mjs",
+            "tests/standard2437-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 33.877,
+          "log": "tmp/duema-target-10000/related-2441.log",
+          "passed": 351,
+          "logSha256": "ad34d2ffd2dd286f83ae184deac0946252158a4adbb4911058d9791d9cc058de"
+        },
+        "check-2441": {
+          "name": "check-2441",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.034,
+          "log": "tmp/duema-target-10000/check-2441.log",
+          "passed": 0,
+          "logSha256": "99ef38fb9bb4c385b790e72f086d4de4e778d9f0c46e613507a3f6708db9825f"
+        },
+        "audit-2441": {
+          "name": "audit-2441",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.484,
+          "log": "tmp/duema-target-10000/audit-2441.log",
+          "passed": 0,
+          "logSha256": "ce86197f50701981370f430517ca0f5bb7a0d307054749f7e34ee69bf38dac47"
+        },
+        "invariants-2441": {
+          "name": "invariants-2441",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2441"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.401,
+          "log": "tmp/duema-target-10000/invariants-2441.log",
+          "passed": 0,
+          "logSha256": "eb363e943b3e6030f30283ef8b0d301ce192aec0c6c5f77227986665d08b28e0"
+        },
+        "focused-2441-extra": {
+          "name": "focused-2441-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Momoking extra",
+            "tests/standard2441-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.158,
+          "log": "tmp/duema-target-10000/focused-2441-extra.log",
+          "passed": 10,
+          "logSha256": "1485e1e06e2e8203747caca5e7f2e1c385835cb5dbc9e0cfcdd4f42e084956b7"
+        },
+        "related-2441-native-dash": {
+          "name": "related-2441-native-dash",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random",
+            "tests/standard402-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.869,
+          "log": "tmp/duema-target-10000/related-2441-native-dash.log",
+          "passed": 155,
+          "logSha256": "d7a1e9f05c1ea3b52ca32d9d8ef15dce673df44e29f14ba70436fe7d7a61ee51"
+        },
+        "focused-2441-printing": {
+          "name": "focused-2441-printing",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Momoking printing|official printing inventory",
+            "tests/standard2441-effects.test.mjs",
+            "tests/card-printings.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.769,
+          "log": "tmp/duema-target-10000/focused-2441-printing.log",
+          "passed": 2,
+          "logSha256": "587a7f87b3776af1bb18df6728d5bc800c3ce620fa248f67efa1837b5d414c8a"
+        },
+        "focused-2441-blocked": {
+          "name": "focused-2441-blocked",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Momoking blocked",
+            "tests/standard2441-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.794,
+          "log": "tmp/duema-target-10000/focused-2441-blocked.log",
+          "passed": 2,
+          "logSha256": "ff7bfd76ee577ed8ff792723dee6d28c7fd6d0071ed83ed3ebf52ae971e97817"
+        }
+      },
+      "totalTestsPassed": 563,
+      "manifest": "tools/support-phase-2441.json",
+      "supported": 11404,
+      "pending": 445,
+      "engineVersion": "0.602.966",
+      "held": [
+        {
+          "id": "dmx15-002",
+          "reason": "Full planar/name-aware360 God graph still required; literal ADAM QA32475 pending."
+        },
+        {
+          "id": "dmrp15-019",
+          "reason": "OniTime ignores all leave-prevention effects, including replacement payments; needs full native override, not partial static protection bypass."
+        }
+      ],
+      "nextCandidates": [
+        "dmrp15-019",
+        "dm22rp1-024",
+        "dmx22b-136"
+      ],
+      "verificationScope": "Both official print images, texts and basic info reviewed. Fire/Nature4/5000 Speed Attacker. Private top4, optional any Joker CARD revealed to hand1, independent ordered rest-bottom. Self creature break gives turn-scoped next-Dash reduction0..2, stacks across breaks, minimum2 if applied; creature/spell and mana permissions retain native colors/payment. Declaring or declining payment does not consume before actual use; normal summons do not consume; actual committed/free/replaced/blocked movement Dash consumes next-use effects, end turn expires. Shared JOE/native cost, save/account/manual mana and literal QA39406 actual Gray Cute Rainbowbonus verified. No partial or duplicate counts.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2441-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Momoking extra",
+            "tests/standard2441-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.329,
+          "log": "tmp/duema-target-10000/focused-2441-extra-previous-1796224178249783000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2441-extra.log",
+          "reason": "First extra test tried selecting all3 rest cards although the last remaining card is placed automatically after the first2 ordered choices. Corrected fixture to choose2, asserted exact full final order; fresh extra10 passed. Initial43 and shared regressions351+155 passed without production fixes. Printing inventory regenerated for verified DMEX19-M12; selected new printing and global inventory2 tests passed. npm check rerun after printing dependency update passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2440,
-    "nextPhase": 2441,
+    "lastVerifiedPhase": 2441,
+    "nextPhase": 2442,
     "workInProgress": null,
     "nextCandidates": [
-      "dmex13-km1",
       "dmrp15-019",
-      "dm22rp1-024"
+      "dm22rp1-024",
+      "dmx22b-136"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -743277,12 +743522,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2440,
-      "baseline": "628b92866537e5203943c8bf35bc57bc8dcf3e9e",
-      "supportedNames": 11403,
-      "artifact": "tools/target10000-registration-checkpoint-2440.json",
-      "checkedAt": "2026-12-02T14:55:44.425Z",
-      "commit": "912a65f3d66a1e993dcb486852963871145bd93e"
+      "phase": 2441,
+      "baseline": "658cde9a43dce9d211fb688ba6014d447a2fe245",
+      "supportedNames": 11404,
+      "artifact": "tools/target10000-registration-checkpoint-2441.json",
+      "checkedAt": "2026-12-02T15:14:57.494Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -746402,8 +746646,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11403,
-      "remaining": 446,
+      "currentNames": 11404,
+      "remaining": 445,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -746412,19 +746656,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2440,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2440.json",
+      "lastPhase": 2441,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2441.json",
       "nextCandidates": [
-        "dmex13-km1",
         "dmrp15-019",
-        "dm22rp1-024"
+        "dm22rp1-024",
+        "dmx22b-136"
       ],
-      "resumeProcedure": "Alias-only phase2440 complete, all3 official prints/QA37930 checked, historical IDs and raw source names preserved. Native printing inventory rebuilt, all44 added selectable prints linked to prior fully verified manifests, stale Foot Uru association removed. Next implement complete Momo dmex13-km1 with native Kirifuda Dash cost reduction minimum2, real payment commitment consumption, and full Joker-card look4/reveal/rest-bottom CIP. Both images personally reviewed; research-dm19-s03.json contains both prints and QA39406. Preserve old21 and ADAM literal QA32475 pending; no publication/Netlify/whole npm test or unchanged long groups.",
-      "lastVerifiedCodeCommit": "912a65f3d66a1e993dcb486852963871145bd93e",
-      "lastVerifiedCommit": "912a65f3d66a1e993dcb486852963871145bd93e",
-      "originalListRemaining": 446,
+      "resumeProcedure": "Continue actual nameKey-subtracted pending list445. Next full OniSpear dmrp15-019 override (all leave-prevention effects, costs included), Tiger dm22rp1-024 any nonhand-to-mana replacement including already-battle cases, or complete alternate candidate. Momo2441 full verified incl native committed/min2 costs, JOE/colors/manual/AES/account, real Gray Cute QA39406, Apul blocked Nya, actual Spiral Gate source removal. Fresh printing inventory includes its verified reprint. Preserve old21/full-suite unconfirmed and literal ADAM QA32475 pending. No publication/Netlify/whole npm test or unchanged long groups.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 445,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "48 actual supported names added since11355, current11403 and target11849 remaining446. Catalogue canonical names11849, pending446 after correcting one false new-era promo name split. Foot Bouzu Uru Star is a distinct recovered card; new-era promo is only an existing-card reprint and added0. No duplicate/partial count.",
+      "countExplanation": "49 genuine supported names added since11355; current11404; canonical catalogue11849, remaining445. Foot Bouzu Uru Star recovered as distinct type; new-era promo name split already corrected as reprint-only with added0. No partial or duplicate counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images"
     },
     "resolvedRegistrationValidations": [
@@ -778808,7 +779052,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2440,
+      "phase": 2441,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -779446,8 +779690,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11403,
-      "remaining": 446,
+      "currentNames": 11404,
+      "remaining": 445,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -779456,19 +779700,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2440,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2440.json",
+      "lastPhase": 2441,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2441.json",
       "nextCandidates": [
-        "dmex13-km1",
         "dmrp15-019",
-        "dm22rp1-024"
+        "dm22rp1-024",
+        "dmx22b-136"
       ],
-      "resumeProcedure": "Alias-only phase2440 complete, all3 official prints/QA37930 checked, historical IDs and raw source names preserved. Native printing inventory rebuilt, all44 added selectable prints linked to prior fully verified manifests, stale Foot Uru association removed. Next implement complete Momo dmex13-km1 with native Kirifuda Dash cost reduction minimum2, real payment commitment consumption, and full Joker-card look4/reveal/rest-bottom CIP. Both images personally reviewed; research-dm19-s03.json contains both prints and QA39406. Preserve old21 and ADAM literal QA32475 pending; no publication/Netlify/whole npm test or unchanged long groups.",
-      "lastVerifiedCodeCommit": "912a65f3d66a1e993dcb486852963871145bd93e",
-      "lastVerifiedCommit": "912a65f3d66a1e993dcb486852963871145bd93e",
-      "originalListRemaining": 446,
+      "resumeProcedure": "Continue actual nameKey-subtracted pending list445. Next full OniSpear dmrp15-019 override (all leave-prevention effects, costs included), Tiger dm22rp1-024 any nonhand-to-mana replacement including already-battle cases, or complete alternate candidate. Momo2441 full verified incl native committed/min2 costs, JOE/colors/manual/AES/account, real Gray Cute QA39406, Apul blocked Nya, actual Spiral Gate source removal. Fresh printing inventory includes its verified reprint. Preserve old21/full-suite unconfirmed and literal ADAM QA32475 pending. No publication/Netlify/whole npm test or unchanged long groups.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 445,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "48 actual supported names added since11355, current11403 and target11849 remaining446. Catalogue canonical names11849, pending446 after correcting one false new-era promo name split. Foot Bouzu Uru Star is a distinct recovered card; new-era promo is only an existing-card reprint and added0. No duplicate/partial count.",
+      "countExplanation": "49 genuine supported names added since11355; current11404; canonical catalogue11849, remaining445. Foot Bouzu Uru Star recovered as distinct type; new-era promo name split already corrected as reprint-only with added0. No partial or duplicate counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images"
     },
     "researchContinuation": {
@@ -831490,10 +831734,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2440,
+    "phase": 2441,
     "threshold": 11849,
-    "supportedNames": 11403,
-    "pendingNames": 446,
+    "supportedNames": 11404,
+    "pendingNames": 445,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -831502,7 +831746,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2440.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2441.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

@@ -171821,5 +171821,99 @@
         }
       ]
     }
+  },
+  "dmex13-km1": {
+    "phase": 2441,
+    "faces": [
+      {
+        "name": "勝熱龍主 モモキング",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "スピードアタッカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から４枚を見る。その中からジョーカーズを１枚相手に見せ、手札に加えてもよい。残りを好きな順序で山札の下に置く。\nこのクリーチャーがシールドをブレイクした時、このターン中、自分が次に使う「キリフダッシュ」能力のコストを最大２少なくしてもよい。ただし、コストは１以下にはならない。",
+        "race": "ヒーロー・ドラゴン/ジョーカーズ/チーム切札",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "filter": {
+                "race": "ジョーカーズ"
+              },
+              "optional": true,
+              "reveal": true
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "g2435AfterSelfBreak": [
+        {
+          "op": "MomoDash2441"
+        }
+      ]
+    }
+  },
+  "dmex19-m12": {
+    "phase": 2441,
+    "faces": [
+      {
+        "name": "勝熱龍主 モモキング",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが出た時、自分の山札の上から４枚を見る。その中からジョーカーズを１枚相手に見せ、手札に加えてもよい。残りを好きな順序で山札の下に置く。\nこのクリーチャーがシールドをブレイクした時、このターン中、自分が次に使う「キリフダッシュ」能力のコストを最大２少なくしてもよい。ただし、コストは１以下にはならない。",
+        "race": "ヒーロー・ドラゴン/ジョーカーズ/チーム切札",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "filter": {
+                "race": "ジョーカーズ"
+              },
+              "optional": true,
+              "reveal": true
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "g2435AfterSelfBreak": [
+        {
+          "op": "MomoDash2441"
+        }
+      ]
+    }
   }
 }
