@@ -173486,5 +173486,471 @@
         }
       ]
     }
+  },
+  "dmx25-l01": {
+    "phase": 2454,
+    "faces": [
+      {
+        "name": "勝利のレジェンド ガイアール",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "スピードアタッカー\nT・ブレイカー\nこのクリーチャーが攻撃する時、パワー9000以下のクリーチャーをすべて破壊する。\n相手のクリーチャーがこのクリーチャーに破壊された時、自分の山札の上から１枚目を表向きにする。それが進化ではないドラゴンなら、バトルゾーンに出す。それ以外なら、自分の山札の一番下に置く。",
+        "race": "レッド・コマンド・ドラゴン/ハンター",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Attack": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 9000,
+            "g199Power": true
+          }
+        }
+      ],
+      "g2454DestroyedBy": [
+        {
+          "op": "LookDeploy530",
+          "n": 1,
+          "limit": 1,
+          "public": true,
+          "g1660PublicReveal": true,
+          "g1826PublicReveal": true,
+          "g749Required": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "race": "ドラゴン"
+          },
+          "rest": "bottom"
+        }
+      ]
+    }
+  },
+  "dmr23-l02": {
+    "phase": 2454,
+    "faces": [
+      {
+        "name": "龍の極限 ドギラゴールデン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：火または自然のコスト５以上のドラゴン\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、相手の禁断クリーチャーを１体破壊する。\n極限ファイナル革命：このクリーチャーがバトルゾーンに出た時、このゲーム中に他の「ファイナル革命」をまだ使っていなければ、次のターン、相手のパワー1000000以下のクリーチャーは、自分を攻撃できない。",
+        "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "min": 5,
+        "colors": [
+          "火",
+          "自然"
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2454Forbidden": true
+          }
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "極限ファイナル革命",
+          "defs": [
+            {
+              "op": "GoldenFinal2454"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr23-L2SEC1": {
+    "phase": 2454,
+    "faces": [
+      {
+        "name": "龍の極限 ドギラゴールデン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：火または自然のコスト５以上のドラゴン\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、相手の禁断クリーチャーを１体破壊する。\n極限ファイナル革命：このクリーチャーがバトルゾーンに出た時、このゲーム中に他の「ファイナル革命」をまだ使っていなければ、次のターン、相手のパワー1000000以下のクリーチャーは、自分を攻撃できない。",
+        "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "min": 5,
+        "colors": [
+          "火",
+          "自然"
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2454Forbidden": true
+          }
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "極限ファイナル革命",
+          "defs": [
+            {
+              "op": "GoldenFinal2454"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr23-L2SEC2": {
+    "phase": 2454,
+    "faces": [
+      {
+        "name": "龍の極限 ドギラゴールデン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：火または自然のコスト５以上のドラゴン\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、相手の禁断クリーチャーを１体破壊する。\n極限ファイナル革命：このクリーチャーがバトルゾーンに出た時、このゲーム中に他の「ファイナル革命」をまだ使っていなければ、次のターン、相手のパワー1000000以下のクリーチャーは、自分を攻撃できない。",
+        "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "min": 5,
+        "colors": [
+          "火",
+          "自然"
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2454Forbidden": true
+          }
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "極限ファイナル革命",
+          "defs": [
+            {
+              "op": "GoldenFinal2454"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmr23-L2SEC3": {
+    "phase": 2454,
+    "faces": [
+      {
+        "name": "龍の極限 ドギラゴールデン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：火または自然のコスト５以上のドラゴン\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、相手の禁断クリーチャーを１体破壊する。\n極限ファイナル革命：このクリーチャーがバトルゾーンに出た時、このゲーム中に他の「ファイナル革命」をまだ使っていなければ、次のターン、相手のパワー1000000以下のクリーチャーは、自分を攻撃できない。",
+        "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "min": 5,
+        "colors": [
+          "火",
+          "自然"
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2454Forbidden": true
+          }
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "極限ファイナル革命",
+          "defs": [
+            {
+              "op": "GoldenFinal2454"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmrp12-g02": {
+    "phase": 2454,
+    "faces": [
+      {
+        "name": "龍の極限 ドギラゴールデン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "革命チェンジ：火または自然のコスト５以上のドラゴン\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、相手の禁断クリーチャーを１体破壊する。\n極限ファイナル革命：このクリーチャーがバトルゾーンに出た時、このゲーム中に他の「ファイナル革命」をまだ使っていなければ、次のターン、相手のパワー1000000以下のクリーチャーは、自分を攻撃できない。",
+        "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "min": 5,
+        "colors": [
+          "火",
+          "自然"
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2454Forbidden": true
+          }
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "極限ファイナル革命",
+          "defs": [
+            {
+              "op": "GoldenFinal2454"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24bd1-005": {
+    "phase": 2454,
+    "faces": [
+      {
+        "name": "龍の極限 ドギラゴールデン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "革命チェンジ：火または自然の、コスト５以上のドラゴン\nT・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、相手の禁断クリーチャーを１体選び、破壊する。\n極限ファイナル革命：このクリーチャーが出た時、このゲーム中に自分が他の「ファイナル革命」をまだ使っていなければ、次のターン、相手のパワー1000000以下のクリーチャーは、自分を攻撃できない。",
+        "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "min": 5,
+        "colors": [
+          "火",
+          "自然"
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2454Forbidden": true
+          }
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "極限ファイナル革命",
+          "defs": [
+            {
+              "op": "GoldenFinal2454"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex08-151": {
+    "phase": 2454,
+    "faces": [
+      {
+        "name": "龍の極限 ドギラゴールデン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "革命チェンジ：火または自然のコスト５以上のドラゴン\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、相手の禁断クリーチャーを１体破壊する。\n極限ファイナル革命：このクリーチャーがバトルゾーンに出た時、このゲーム中に他の「ファイナル革命」をまだ使っていなければ、次のターン、相手のパワー1000000以下のクリーチャーは、自分を攻撃できない。",
+        "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "min": 5,
+        "colors": [
+          "火",
+          "自然"
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2454Forbidden": true
+          }
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "極限ファイナル革命",
+          "defs": [
+            {
+              "op": "GoldenFinal2454"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

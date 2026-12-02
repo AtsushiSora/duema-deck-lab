@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11847,
-  "supportedNames": 11421,
-  "pendingNames": 426,
-  "phase": 2453,
+  "supportedNames": 11423,
+  "pendingNames": 424,
+  "phase": 2454,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -45,7 +45,7 @@
     },
     {
       "ability": "革命チェンジ",
-      "pendingNames": 12,
+      "pendingNames": 11,
       "examples": [
         {
           "id": "dm23ex3-OR2",
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 207,
+    "クリーチャー": 205,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 29,
     "呪文": 45,
@@ -175,7 +175,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 284,
+    "未対応の能力文": 282,
     "複数面・特殊カードタイプまたは情報不足": 118,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 7,
@@ -745002,23 +745002,231 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2454,
+      "checkedAt": "2026-12-02T18:16:23.862Z",
+      "baseline": "cb2635cfdf77e7346277ff5727d43dc56562f920",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11421,
+      "currentNames": 11423,
+      "remainingNames": 426,
+      "added": [
+        {
+          "id": "dmx25-l01",
+          "name": "勝利のレジェンド ガイアール"
+        },
+        {
+          "id": "dmr23-l02",
+          "name": "龍の極限 ドギラゴールデン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2454,
+        "baseline": "cb2635cfdf77e7346277ff5727d43dc56562f920",
+        "originalDefinitionsUnchanged": 11421,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11423,
+        "uniqueIds": 11423,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11421,
+        "existingImageReferenceRowsUnchanged": 15324,
+        "officialPrintsReviewed": 8,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2454": {
+          "name": "official-2454",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2454.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.419,
+          "log": "tmp/duema-target-10000/official-2454.log",
+          "passed": 0,
+          "logSha256": "2551af2faaa6bb8e9e169c87344d9e3ec3ebdbddf5e6dfa844f986807f0b746a"
+        },
+        "focused-2454-all": {
+          "name": "focused-2454-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2454-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 11.915,
+          "log": "tmp/duema-target-10000/focused-2454-all.log",
+          "passed": 81,
+          "logSha256": "7124f7412f82a6580946dd8ea695b177fb159c04f7427c1604a3d6f62d3c0772"
+        },
+        "related-2454": {
+          "name": "related-2454",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random|all registered|allregistered",
+            "tests/standard2432-effects.test.mjs",
+            "tests/standard2388-effects.test.mjs",
+            "tests/standard1357-effects.test.mjs",
+            "tests/standard2199-effects.test.mjs",
+            "tests/standard1744-effects.test.mjs",
+            "tests/standard1937-effects.test.mjs",
+            "tests/standard2396-effects.test.mjs",
+            "tests/standard2403-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 16.352,
+          "log": "tmp/duema-target-10000/related-2454.log",
+          "passed": 332,
+          "logSha256": "b7c865a8ba907c9011b65c33592936ac0fefc609c226fc7995d2753d4199ec87"
+        },
+        "check-2454": {
+          "name": "check-2454",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 26.117,
+          "log": "tmp/duema-target-10000/check-2454.log",
+          "passed": 0,
+          "logSha256": "ef2308464041a0a00e808936b466a1cabd49b2d53083670fdf74c94bf1e4201b"
+        },
+        "audit-2454": {
+          "name": "audit-2454",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.506,
+          "log": "tmp/duema-target-10000/audit-2454.log",
+          "passed": 0,
+          "logSha256": "3ea011cb185b83e75f209bccef9f38620fc38e975cb16a34c5b2bc54d2c0e284"
+        },
+        "invariants-2454": {
+          "name": "invariants-2454",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2454"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.531,
+          "log": "tmp/duema-target-10000/invariants-2454.log",
+          "passed": 0,
+          "logSha256": "6c35e77d609dd4157f22dfb1a53de401a10476d98d86433ab648e718b02bab1f"
+        }
+      },
+      "totalTestsPassed": 413,
+      "manifest": "tools/support-phase-2454.json",
+      "supported": 11423,
+      "pending": 424,
+      "engineVersion": "0.602.979",
+      "held": [
+        {
+          "id": "dm24-006",
+          "name": "海王龍聖ラスト・アヴァタール",
+          "reason": "Official QA_old35536 requires true shield-break replacement with changed breaker identity, not only a before-break draw; integrate competing break replacements and added physical shield card sacrifice, not partial trigger.",
+          "evidence": "tools/target10000-registration-research-2454.json"
+        },
+        {
+          "id": "dm28-022",
+          "name": "死皇帝ベルフェギウス",
+          "reason": "Optional owner-declined untap must cover normal turn-start batches and all native effect untaps before other-creature destruction. Full pipeline implementation remains next candidate.",
+          "evidence": "tools/target10000-registration-research-2454.json"
+        }
+      ],
+      "nextCandidates": [
+        "dm24-006",
+        "dm28-022",
+        "promoy7-014",
+        "dmr18-s02"
+      ],
+      "verificationScope": "Single original physical printing official all text/stats/image/limit. Paid10 Fire/13000/T3/Speed. Attack destroys ALL own/opponent <=9000 without choice; every enemy actually destroyed by this same still-present creature triggers mandatory top reveal and nonEvolution Dragon entry else bottom, including spell-side Twinpacts correctly. QA41268 actual Dogiragolden RevChange before/after sweep, no trigger when source left, no trigger for other source/same-name different physical card/own death/replaced or protected destruction. Native simultaneous movement LKI, battle/tie/slayer, copying/granted tasks, save/online decisions and inventory conservation. Dogiragolden all7 print images/texts, paid8/multimana, Fire/Nature Dragon cost5 RevChange, mandatory mana then Forbidden creature destroy including race or cardtype, once/game final shared with other Final Revolutions, current unsealed <=1000000 creature snapshot restricted only next physical turn. Literal37912-15,48901 and41268.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2454-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2454-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 8.076,
+          "log": "tmp/duema-target-10000/focused-2454-all-previous-1796234862821684000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2454-all.log",
+          "reason": "Initial6 fixture assertions were corrected: creature-target attacks still have native noBlock window, EX-life property is exLifeShieldUid, and Mestapo substitutes its own destruction so another enemy is needed to exercise reveal under a live lock. Next18 fixture mismatches corrected Target choices as {p,uid} rather than strings, kept one enemy for Final-history assertions, used supported ExactMove instead of nonexistent SelfReturn, and matched private room action value.uid. No production workaround or unresolved test failure."
+        },
+        {
+          "name": "focused-2454-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2454-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 10.556,
+          "log": "tmp/duema-target-10000/focused-2454-all-previous-1796235181043909000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2454-all.log",
+          "reason": "Initial6 fixture assertions were corrected: creature-target attacks still have native noBlock window, EX-life property is exLifeShieldUid, and Mestapo substitutes its own destruction so another enemy is needed to exercise reveal under a live lock. Next18 fixture mismatches corrected Target choices as {p,uid} rather than strings, kept one enemy for Final-history assertions, used supported ExactMove instead of nonexistent SelfReturn, and matched private room action value.uid. No production workaround or unresolved test failure."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2453,
-    "nextPhase": 2454,
+    "lastVerifiedPhase": 2454,
+    "nextPhase": 2455,
     "workInProgress": null,
     "nextCandidates": [
       "dm24-006",
       "dm28-022",
-      "dmx25-l01",
-      "promoy7-014"
+      "promoy7-014",
+      "dmr18-s02"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
       "Count dist/cards.json unique card names with dist/catalogue.js nameKey.",
-      "Continue verified manual batches toward11849; current11421 (+66), remaining428. Latest checkpoint2453.",
-      "Continue phase2454 after grouped official research dm24-006/dm28-022/dmx25-l01; review all print images and literal rulings, then full implementation/focused+related/check/audit/invariants/local commits. Goldonov held counterexample retained in research2453: all actual grave characteristic consumers need integration, not Romanov-only. Preserve original IDs, old21/ADAM32475/fullSuite pending; no push/Pages/Netlify; automation PAUSED.",
+      "Continue verified manual batches toward11849; current11423 (+68), remaining426. Latest checkpoint2454; focused81+related332=413 passed.",
+      "Continue phase2455 toward11849 with full remaining cards. LastAvatar QA_old35536 requires real break replacement changing breaker identity, optional competition and physical shield-card-added sacrifice; Bellphegius requires owner optional all-path untap then other creature destruction, not start-only. Goldonov held counterexample in research2453 remains: unify grave characteristics for Execute/Zadan/recovery/counters and color-order sources. Original IDs/save formats/old21/ADAM32475/fullSuite pending preserved; no push/Pages/Netlify, automation PAUSED.",
       "Do not start npm test or previous long CPU groups. Keep prior registered21 unverified arrays and fullSuiteStatus intact. Use bounded570s harness, relevant focused/regression/check/audit/invariants, explicit verified staging/local commits only. No push/Pages/Netlify; timed automation remains PAUSED."
     ],
     "knownIssues": [
@@ -745923,12 +746131,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2453,
-      "baseline": "ad65862d874fb7c6c87d35eed9e295b19c6846bb",
-      "supportedNames": 11421,
-      "artifact": "tools/target10000-registration-checkpoint-2453.json",
-      "checkedAt": "2026-12-02T17:53:38.200Z",
-      "codeCommit": "cbcdb86105663ca98d1a32cc620c727028f7059a"
+      "phase": 2454,
+      "baseline": "cb2635cfdf77e7346277ff5727d43dc56562f920",
+      "supportedNames": 11423,
+      "artifact": "tools/target10000-registration-checkpoint-2454.json",
+      "checkedAt": "2026-12-02T18:16:23.862Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -749048,8 +749255,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11421,
-      "remaining": 428,
+      "currentNames": 11423,
+      "remaining": 426,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -749058,20 +749265,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2453,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2453.json",
+      "lastPhase": 2454,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2454.json",
       "nextCandidates": [
         "dm24-006",
         "dm28-022",
-        "dmx25-l01",
-        "promoy7-014"
+        "promoy7-014",
+        "dmr18-s02"
       ],
-      "resumeProcedure": "Continue phase2454 after grouped official research dm24-006/dm28-022/dmx25-l01; review all print images and literal rulings, then full implementation/focused+related/check/audit/invariants/local commits. Goldonov held counterexample retained in research2453: all actual grave characteristic consumers need integration, not Romanov-only. Preserve original IDs, old21/ADAM32475/fullSuite pending; no push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "cbcdb86105663ca98d1a32cc620c727028f7059a",
-      "lastVerifiedCommit": "cbcdb86105663ca98d1a32cc620c727028f7059a",
-      "originalListRemaining": 426,
+      "resumeProcedure": "Continue phase2455 toward11849 with full remaining cards. LastAvatar QA_old35536 requires real break replacement changing breaker identity, optional competition and physical shield-card-added sacrifice; Bellphegius requires owner optional all-path untap then other creature destruction, not start-only. Goldonov held counterexample in research2453 remains: unify grave characteristics for Execute/Zadan/recovery/counters and color-order sources. Original IDs/save formats/old21/ADAM32475/fullSuite pending preserved; no push/Pages/Netlify, automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 424,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "66 genuine supported types added since11355, current11421; literal494 target11849 gap428. Known catalogue11847 and pending426 leave two extra genuinely distinct official discoveries required. Phase2453 adds Asebi and Brain Concerto; Goldonov prototype removed and held, count0.",
+      "countExplanation": "68 genuine supported names added since11355, current11423; literal494 target11849 gap426. Known catalogue11847 and known pending424 leave2 additional distinct official discoveries required. Phase2454 adds Legend Gaial and actual QA41268 dependency Dogiragolden; its6 reprints count0. All6 current/literal relevant rulings tested, no new registered verification pending.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -781432,7 +781639,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2453,
+      "phase": 2454,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -782070,8 +782277,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11421,
-      "remaining": 428,
+      "currentNames": 11423,
+      "remaining": 426,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -782080,20 +782287,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2453,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2453.json",
+      "lastPhase": 2454,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2454.json",
       "nextCandidates": [
         "dm24-006",
         "dm28-022",
-        "dmx25-l01",
-        "promoy7-014"
+        "promoy7-014",
+        "dmr18-s02"
       ],
-      "resumeProcedure": "Continue phase2454 after grouped official research dm24-006/dm28-022/dmx25-l01; review all print images and literal rulings, then full implementation/focused+related/check/audit/invariants/local commits. Goldonov held counterexample retained in research2453: all actual grave characteristic consumers need integration, not Romanov-only. Preserve original IDs, old21/ADAM32475/fullSuite pending; no push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "cbcdb86105663ca98d1a32cc620c727028f7059a",
-      "lastVerifiedCommit": "cbcdb86105663ca98d1a32cc620c727028f7059a",
-      "originalListRemaining": 426,
+      "resumeProcedure": "Continue phase2455 toward11849 with full remaining cards. LastAvatar QA_old35536 requires real break replacement changing breaker identity, optional competition and physical shield-card-added sacrifice; Bellphegius requires owner optional all-path untap then other creature destruction, not start-only. Goldonov held counterexample in research2453 remains: unify grave characteristics for Execute/Zadan/recovery/counters and color-order sources. Original IDs/save formats/old21/ADAM32475/fullSuite pending preserved; no push/Pages/Netlify, automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 424,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "66 genuine supported types added since11355, current11421; literal494 target11849 gap428. Known catalogue11847 and pending426 leave two extra genuinely distinct official discoveries required. Phase2453 adds Asebi and Brain Concerto; Goldonov prototype removed and held, count0.",
+      "countExplanation": "68 genuine supported names added since11355, current11423; literal494 target11849 gap426. Known catalogue11847 and known pending424 leave2 additional distinct official discoveries required. Phase2454 adds Legend Gaial and actual QA41268 dependency Dogiragolden; its6 reprints count0. All6 current/literal relevant rulings tested, no new registered verification pending.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -782296,7 +782503,7 @@
       }
     ],
     "nextGroupedResearch2454": {
-      "status": "official-text-images-reviewed-full-implementation-pending",
+      "status": "verified-registered-Legend-and-Golden-two-held",
       "cards": [
         {
           "id": "dm24-006",
@@ -782315,7 +782522,12 @@
         }
       ],
       "artifact": "tools/target10000-registration-research-2454.json",
-      "newSupportedNames": 0
+      "newSupportedNames": 2,
+      "resolved": [
+        "dmx25-l01",
+        "dmr23-l02"
+      ],
+      "nextPhase": 2455
     }
   },
   "registeredCardVerification": {
@@ -834189,10 +834401,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2453,
+    "phase": 2454,
     "threshold": 11849,
-    "supportedNames": 11421,
-    "pendingNames": 426,
+    "supportedNames": 11423,
+    "pendingNames": 424,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -834201,7 +834413,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2453.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2454.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

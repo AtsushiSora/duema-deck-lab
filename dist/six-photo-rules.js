@@ -613,6 +613,9 @@ export function createSixPhotoRules(api){
   if(f.g939ShieldForce&&(api.ignored(s,x)||!effective(x,s).g1304ShieldForce&&!effective(x,s).g1486ShieldForce&&!hasCopiedRole393(card(x),'g35Role','galaxy')))return false;
   if(f.g951ManaCivilizationCost&&cost(effective(x,s))>manaCivilizationCount(s,p))return false;
   const c=api.zoneCard(s,p,x),d=s.players[p].battle.includes(x)?effective(x,s):c;
+  // Legacy type-only Forbidden creatures have no race string. Full-card copies
+  // retain their copied ID; ability-only copies retain their own card type.
+  if(f.g2454Forbidden&&!race(d,'禁断')&&![x,...(x.godLinks||[])].some(y=>['dmr22-l01','dmx23-043'].includes(card(y).id)))return false;
   if(f.g2150ExceptRaces?.some(name=>race(d,name)))return false;
   if(f.g2068MiddleDot&&!battleNames676(s,x).some(name=>name.includes('・')))return false;
   if(f.g2043CreatureNames&&(c.type!=='creature'||!decoNames2041(c).some(n=>f.g2043CreatureNames.includes(n))))return false;
@@ -3160,6 +3163,13 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_NullifyOraSpell2434':api.blankOraSpell2434(s,t.caster,t.frameUid);break;
+ case'g34_GoldenFinal2454':{
+  if(s.finalUsed?.[t.p])break;
+  (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
+  for(const x of creatures(s,1-t.p))if(!x.sealed&&!x.faceDown&&currentPower506(s,x)<=1000000)
+   (s.extLimits??=[]).push({kind:'g567PlayerStop',player:1-t.p,controller:t.p,ref:{uid:x.uid,incarnation:x.incarnation||0},g2454GoldenTurn:s.turn+1});
+  api.log(s,t.p,'finalRevolution',card(t.source).name+'の極限ファイナル革命：今いるパワー1000000以下の相手クリーチャーは次のターン自分を攻撃できない',{cardId:t.source});break;
+ }
  case'g34_AsebiField2453':{
   const rows=['hand','mana'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(x=>x.faceDown?[]:faces(api.zoneCard(s,t.p,x,origin)).flatMap((c,face)=>c.type==='field'&&cost(c)<=9&&api.canEnter(s,t.p,c,{origin,execution:false})?[opt((origin==='mana'?'マナ：':'手札：')+c.name,{uid:x.uid,serial:x.zoneSerial||0,origin,face},10+cost(c),x.cardId)]:[])):[]);
   choice(s,t,'コスト9以下のフィールドを1つ出す？',[...rows,skip()]);break;
@@ -16450,7 +16460,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return related.filter(y=>!y.sealed&&card(y).g838AnyGrave&&!api.ignored(s,y)).map(key);
  }),g1672CreatureRefs:s.players.flatMap((own,p)=>own.battle
   .filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x))
-  .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,...(c.g303DeathWatch?.defs.some(d=>d.g1064Tapped)?{g1064LastTapped:!!x.tapped}:{}),creature:api.isCreature(s,x),race:c.race,name:c.name,colors:colors(c),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
+  .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,...(c.g303DeathWatch?.defs.some(d=>d.g1064Tapped)?{g1064LastTapped:!!x.tapped}:{}),creature:api.isCreature(s,x),race:c.race,name:c.name,colors:colors(c),...(!x.sealed&&!x.faceDown&&c.g2454DestroyedBy?{g2454DestroyedBy:c.g2454DestroyedBy}:{}),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
    ...(race(c,'ドリームメイト')||s.players.some(own=>own.battle.some(y=>card(y).g1880DeathNames&&!y.sealed&&!api.ignored(s,y)))?{deathNames960:battleNames676(s,x)}:{}),...(hasSoul(card(x),'E')?{g860EvilSoul:true}:{}),...(c.g303DeathWatch?.g862OtherSoul&&leaving.some(row=>row.player===p&&row.uid===x.uid)?{g862OnlySelf:true}:{}),...(c.g891OwnCreatureLeaves&&!x.sealed&&!api.ignored(s,x)?{leaveDraw891:c.g891OwnCreatureLeaves,...(c.g1676BounceLeaves?{g1676BounceLeaves:true,...(c.g2303Purple?{g2303OwnHandBounce:true}:{})}:{})}:{}),
    ...(c.g965OtherOwnLeave?{g965OtherOwnLeave:true}:{}),...(c.g2412LeaveRace?{g2412LeaveRace:c.g2412LeaveRace}:{}),...(c.g2183LeaveColors?{g2183LeaveColors:c.g2183LeaveColors}:{}),
    ...(g1256HandEvolutionWatch[p].length&&api.isEvolution(x)?{g1256Evolution:true}:{}),
@@ -16506,6 +16516,12 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   const before=snapshot?.death303;
   const candidate=deathVictim1674(before,p,x),victim=candidate?.element?candidate:null;
+  if(to==='grave'&&destroy&&victim?.creature){
+   const row=s.leaving?.rows.find(r=>r.player===p&&(r.uid===x.uid||r.godPart===x.uid)),cause=row?.g2454Cause;
+   const source=cause&&cause.player===1-p&&before.find(r=>r.p===cause.player&&key(r)===key(cause)&&r.element&&r.creature&&r.g2454DestroyedBy);
+   if(source)queueBattle(s,source.p,source,source.g2454DestroyedBy);
+  }
+
   if(to==='grave'&&destroy&&snapshot?.g1672CreatureRefs?.some(ref=>ref.p===p&&key(ref)===key(x))){
    if(s.g1672Destroyed?.turn!==s.turn)s.g1672Destroyed={turn:s.turn,cards:[[],[]]};
    s.g1672Destroyed.cards[p].push({uid:x.uid,serial:(x.zoneSerial||0)+1});
@@ -16823,7 +16839,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   for(const {source,grants}of endCard.g404Inherited||[])
    if(grants.g474AttackEnd&&(!grants.g1020FirstOwnAttack||a.g543First))queue(s,a.player,x,grants.g474AttackEnd,source);
   if(endCard.g34Role==='revvo'&&x.entered===s.turn&&s.players[a.player].shields.length<=2)queue(s,a.player,x,[E('Lock',{limit:{kind:'g34NoLose',player:a.player,expires:'start',who:a.player}})]);if(!colors(effective(x,s)).includes('闇')&&(active(s,0,'baromreizu').length||active(s,1,'baromreizu').length)){for(const p of[0,1])for(const watcher of active(s,p,'baromreizu'))queue(s,p,watcher,[E('ExactMove',{owner:a.player,to:'grave',target:x.uid,targetIncarnation:x.incarnation||0})]);}},
- expire(s,when,p){if(when==='end')for(const own of s.players)for(const x of own.deck)if(x.g2428FaceUpTurn===s.turn){delete x.faceUp;delete x.g2428FaceUpTurn;}if(when==='start')for(const own of s.players)for(const x of own.battle)if(x.g1357Copies){x.g1357Copies=x.g1357Copies.filter(c=>c.expiresStart!==p);if(!x.g1357Copies.length)delete x.g1357Copies;}if(when==='start')for(const own of s.players)for(const x of [...own.mana,...own.battle])if(x.tapLocks)x.tapLocks=x.tapLocks.filter(l=>typeof l!=='object'||l.who!==p||s.players[p].turns<l.afterTurns);if(when==='end'){for(const own of s.players)for(const x of own.battle)if(x.g2293HolyUntil?.p===p&&s.players[p].turns>=x.g2293HolyUntil.turns)delete x.g2293HolyUntil;s.g34Discounts=(s.g34Discounts||[]).filter(x=>x.turn!==s.turn);s.g484BreakEnds=(s.g484BreakEnds||[]).filter(x=>x.turn!==s.turn);}},
+ expire(s,when,p){if(when==='end'&&s.extLimits)s.extLimits=s.extLimits.filter(l=>!l.g2454GoldenTurn||l.g2454GoldenTurn>s.turn);if(when==='end')for(const own of s.players)for(const x of own.deck)if(x.g2428FaceUpTurn===s.turn){delete x.faceUp;delete x.g2428FaceUpTurn;}if(when==='start')for(const own of s.players)for(const x of own.battle)if(x.g1357Copies){x.g1357Copies=x.g1357Copies.filter(c=>c.expiresStart!==p);if(!x.g1357Copies.length)delete x.g1357Copies;}if(when==='start')for(const own of s.players)for(const x of [...own.mana,...own.battle])if(x.tapLocks)x.tapLocks=x.tapLocks.filter(l=>typeof l!=='object'||l.who!==p||s.players[p].turns<l.afterTurns);if(when==='end'){for(const own of s.players)for(const x of own.battle)if(x.g2293HolyUntil?.p===p&&s.players[p].turns>=x.g2293HolyUntil.turns)delete x.g2293HolyUntil;s.g34Discounts=(s.g34Discounts||[]).filter(x=>x.turn!==s.turn);s.g484BreakEnds=(s.g484BreakEnds||[]).filter(x=>x.turn!==s.turn);}},
  inherit(s,base,x,phaseOnly=false){const taps=s.g2228TapCounts?.[key(base)];if(taps?.turn===s.turn){const current=s.g2228TapCounts[key(x)];s.g2228TapCounts[key(x)]={turn:s.turn,n:Math.max(taps.n,current?.turn===s.turn?current.n:0)};}if(used(s,'g191Tapped',base))mark(s,'g191Tapped',x);if(phaseOnly)return;if(base.g34Grants)(x.g34Grants??=[]).push(...structuredClone(base.g34Grants));if(base.g34Delayed)x.g34Delayed=structuredClone(base.g34Delayed);},
  selected447(s,p,a,d){
   if(a.kind==='attack')return;
@@ -17258,7 +17274,7 @@ playerStop567(s,p,x){
  if(playerStopReading567.has(s))return false;
  playerStopReading567.add(s);
  try{
-  const locks=(s.extLimits||[]).filter(l=>l.kind==='g567PlayerStop'&&(l.ref?api.allLayers(x).some(y=>key(y)===key(l.ref)):l.player===p)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})));
+  const locks=(s.extLimits||[]).filter(l=>l.kind==='g567PlayerStop'&&(!l.g2454GoldenTurn||l.g2454GoldenTurn===s.turn)&&(l.ref?api.allLayers(x).some(y=>key(y)===key(l.ref)):l.player===p)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})));
   // The restriction is continuous and covers creatures entering on either turn.
   if((x.originalEntryTurn??x.entered)===s.turn)for(const owner of[0,1])
    for(const source of creatures(s,owner))if(!source.sealed&&!source.faceDown&&effective(source,s).g2096FreshPlayerStop)

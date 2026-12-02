@@ -384029,20 +384029,129 @@
       ],
       "supportBatch": "phase-2453",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx25-l01",
+      "name": "勝利のレジェンド ガイアール",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 13000,
+      "race": "レッド・コマンド・ドラゴン/ハンター",
+      "text": "スピードアタッカー\nT・ブレイカー\nこのクリーチャーが攻撃する時、パワー9000以下のクリーチャーをすべて破壊する。\n相手のクリーチャーがこのクリーチャーに破壊された時、自分の山札の上から１枚目を表向きにする。それが進化ではないドラゴンなら、バトルゾーンに出す。それ以外なら、自分の山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx25-l01",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Attack": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 9000,
+            "g199Power": true
+          }
+        }
+      ],
+      "g2454DestroyedBy": [
+        {
+          "op": "LookDeploy530",
+          "n": 1,
+          "limit": 1,
+          "public": true,
+          "g1660PublicReveal": true,
+          "g1826PublicReveal": true,
+          "g749Required": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "race": "ドラゴン"
+          },
+          "rest": "bottom"
+        }
+      ],
+      "supportBatch": "phase-2454",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr23-l02",
+      "name": "龍の極限 ドギラゴールデン",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 14000,
+      "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：火または自然のコスト５以上のドラゴン\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、相手の禁断クリーチャーを１体破壊する。\n極限ファイナル革命：このクリーチャーがバトルゾーンに出た時、このゲーム中に他の「ファイナル革命」をまだ使っていなければ、次のターン、相手のパワー1000000以下のクリーチャーは、自分を攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-l02",
+      "limit": 4,
+      "rev": {
+        "min": 5,
+        "colors": [
+          "火",
+          "自然"
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g2454Forbidden": true
+          }
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "極限ファイナル革命",
+          "defs": [
+            {
+              "op": "GoldenFinal2454"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2454",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2453,
-    "checkedAt": "2026-12-02T17:50:20.497Z",
-    "baseCount": 11419,
+    "phase": 2454,
+    "checkedAt": "2026-12-02T17:59:52.671Z",
+    "baseCount": 11421,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11421,
+    "totalCount": 11423,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47473/",
-      "https://dm.takaratomy.co.jp/rule/qa/41174/",
-      "https://dm.takaratomy.co.jp/rule/qa/41175/"
+      "https://dm.takaratomy.co.jp/rule/qa/41268/",
+      "https://dm.takaratomy.co.jp/rule/qa/48901/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37912/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37913/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37914/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37915/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -423750,6 +423859,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39098/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2453,
+        "checkedAt": "2026-12-02T17:50:20.497Z",
+        "baseCount": 11419,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11421,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47473/",
+          "https://dm.takaratomy.co.jp/rule/qa/41174/",
+          "https://dm.takaratomy.co.jp/rule/qa/41175/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
