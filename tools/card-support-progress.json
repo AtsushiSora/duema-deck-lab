@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11850,
-  "supportedNames": 11382,
-  "pendingNames": 468,
-  "phase": 2422,
-  "added": 3,
+  "supportedNames": 11383,
+  "pendingNames": 467,
+  "phase": 2423,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 229,
+    "クリーチャー": 228,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 37,
     "呪文": 49,
@@ -177,7 +177,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 318,
+    "未対応の能力文": 317,
     "複数面・特殊カードタイプまたは情報不足": 124,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -738494,16 +738494,206 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2423,
+      "checkedAt": "2026-12-02T10:08:04.000Z",
+      "baseline": "047d98244d0a9f7ad60958ce94a17d1d42998bd6",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11382,
+      "currentNames": 11383,
+      "remainingNames": 466,
+      "added": [
+        {
+          "id": "dm16-006",
+          "name": "円舞の使徒ラストル"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2423,
+        "baseline": "047d98244d0a9f7ad60958ce94a17d1d42998bd6",
+        "originalDefinitionsUnchanged": 11382,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11383,
+        "uniqueIds": 11383,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "existingImageUrlsUnchanged": 11382,
+        "existingImageReferenceRowsUnchanged": 15242,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2423": {
+          "name": "official-2423",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2423.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.313,
+          "log": "tmp/duema-target-10000/official-2423.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2423-all": {
+          "name": "focused-2423-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2423-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.881,
+          "log": "tmp/duema-target-10000/focused-2423-all.log",
+          "passed": 59,
+          "logSha256": "0b88c44cb060280f54794ad567427d474882c3e7c58a8deda5c2461fb0f37fd9"
+        },
+        "related-2423": {
+          "name": "related-2423",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^防鎧\\ prevents\\ both\\ full\\-hand\\ spell\\ discard\\ and\\ creature\\ discard|^防鎧\\ protects\\ the\\ hand\\ even\\ when\\ ジャオウガ\\ removes\\ it\\ in\\ the\\ same\\ effect|^防鎧\\ permits\\ self\\-discard\\ and\\ can\\ return\\ an\\ oversized\\ free\\ summon\\ after\\ entry|^mandatory\\ replacements\\ deploy\\ through\\ an\\ all\\-discard\\ spell\\ without\\ an\\ optional\\ choice|^optional\\ replacements\\ distinguish\\ accepting\\ and\\ declining\\ and\\ preserve\\ saved\\ choices|^an\\ opponent\\-turn\\ replacement\\ is\\ not\\ replaced\\ again\\ by\\ セガーレ|^ハンゾウ\\ weakens,\\ ドクゲーター\\ moves\\ to\\ mana,\\ and\\ ハチ公\\ searches\\ by\\ exact\\ name|^self\\-discard\\ replaces\\ only\\ the\\ opponent\\-turn\\ condition\\ during\\ a\\ shield\\ trigger|^S・バック\\ treats\\ the\\ shield\\ used\\ as\\ payment\\ as\\ a\\ discard\\ from\\ hand|^discard\\ after\\ a\\ replaced\\ draw\\ can\\ still\\ deploy\\ ビンゴレ\\ on\\ the\\ opponent’s\\ turn|^GO\\-YAMA\\-58\\ prevents\\ an\\ opposing\\ grave\\ deployment\\ and\\ allows\\ the\\ opponent\\ to\\ play\\ cards\\ from\\ hand|^the\\ GO\\-YAMA\\-58\\ Super\\ Soul\\ grants\\ stack\\ power\\ and\\ a\\ breaker\\ without\\ inheriting\\ the\\ entry\\ lock|^a\\ GO\\-YAMA\\-58\\ on\\ the\\ opposing\\ board\\ allows\\ a\\ creature’s\\ shield\\ trigger\\ from\\ hand|^a\\ host\\ inherits\\ the\\ Melteo\\ battle\\ bonus\\ without\\ the\\ entry\\ effect|^邪閃光\\ returns\\ an\\ element\\ to\\ the\\ deck\\ and\\ gains\\ its\\ second\\ mode\\ from\\ an\\ Abyss|^リュウセイ・シャドウ\\ enters\\ without\\ an\\ optional\\ prompt\\ when\\ an\\ enemy\\ spell\\ or\\ seed\\ discards\\ it|^リュウセイ・シャドウ\\ can\\ place\\ a\\ large\\ creature\\ in\\ mana\\ when\\ played\\ normally|^リュウセイ・シャドウ\\ stays\\ a\\ normal\\ discard\\ when\\ discarded\\ by\\ its\\ own\\ player’s\\ spell|^Phase\\ 843\\ verifies\\ the\\ official\\ faces\\ and\\ preserves\\ each\\ unique\\ original\\ ID|^Father\\ grants\\ haste\\ and\\ Slayer\\ only\\ to\\ its\\ other\\ Aliens\\ while\\ it\\ remains\\ in\\ battle|^Father\\ enters\\ mana\\ tapped\\ when\\ charged|^Father\\ may\\ replace\\ an\\ opponent\\ spell\\ discard\\ chosen\\ by\\ its\\ owner\\ |^Father\\ may\\ replace\\ discards\\ caused\\ by\\ a\\ creature\\ and\\ a\\ full\\-hand\\ spell|^Father\\ may\\ replace\\ a\\ discard\\ planned\\ by\\ Jao\\ before\\ the\\ simultaneous\\ removals|^Father\\ cannot\\ replace\\ a\\ discard\\ caused\\ by\\ an\\ opponent\\ Tamaseed|^Father\\ cannot\\ replace\\ its\\ owners\\ own\\ discard|^Mamoru\\ shields\\ a\\ non\\-evolution\\ creature\\ and\\ offers\\ draw\\ for\\ dark\\ or\\ fire\\ |^Mamoru\\ still\\ resolves\\ as\\ a\\ Shield\\ Trigger\\ during\\ an\\ opposing\\ attack|^Mamoru\\ offers\\ no\\ draw\\ if\\ the\\ shield\\ placement\\ is\\ prohibited|^Rose\\ Worm\\ counts\\ itself\\ and\\ allied\\ tapped\\ creatures,\\ and\\ zero\\ power\\ destroys\\ the\\ target|^Rose\\ Worm\\ changes\\ only\\ the\\ chosen\\ creature\\ until\\ the\\ turn\\ ends|^Rose\\ Worm\\ does\\ not\\ lower\\ power\\ when\\ its\\ attack\\ ability\\ is\\ ignored|^Phase\\ 977\\ pins\\ three\\ canonical\\ names,\\ four\\ reprints\\ and\\ the\\ Zafivo\\ correction|^Hiyoku\\ becomes\\ a\\ base\\ of\\ an\\ allied\\ NEO\\ creature\\ of\\ another\\ civilization|^Hiyoku\\ can\\ be\\ discarded\\ normally,\\ and\\ ignores\\ opposing\\ and\\ sealed\\ NEO\\ creatures|^Hiyoku\\ can\\ choose\\ its\\ NEO\\ host\\ when\\ the\\ opposing\\ Jao\\ discards\\ it|^Hazure\\ can\\ attack\\ a\\ player\\ without\\ breaking\\ shields\\ even\\ when\\ granted\\ a\\ breaker|^Hazure\\ can\\ still\\ battle\\ a\\ creature\\ and\\ win\\ a\\ direct\\ attack|^Hazure\\ suppresses\\ its\\ controller’s\\ shield\\ trigger\\ |^Hazure\\ leaves\\ the\\ opponent’s\\ shield\\ triggers\\ available\\ and\\ loses\\ its\\ restrictions\\ under\\ Genmu|^Zafivo\\ draws\\ first\\ and\\ offers\\ only\\ eligible\\ water\\ noncreatures\\ from\\ hand|^Zafivo\\ can\\ deploy\\ New\\ World\\ and\\ is\\ then\\ placed\\ under\\ the\\ new\\ field\\ per\\ QA40424|^Melnias\\ Medal\\ discards\\ nothing\\ when\\ Amodegoras\\ replaces\\ all\\ five\\ draws\\ \\(QA47907\\)|^Amodegoras\\ allows\\ one\\ draw\\ within\\ a\\ single\\ effect\\ and\\ does\\ not\\ put\\ a\\ sideways\\ card\\ into\\ hand\\ \\(QA40214\\)|^Shako\\ does\\ not\\ win\\ when\\ Amodegoras\\ sends\\ the\\ last\\ card\\ to\\ mana\\ \\(QA44089\\)|^Amodegoras\\ has\\ EX\\ Life,\\ Blocker\\ and\\ W\\ Breaker\\ and\\ can\\ redirect\\ or\\ decline\\ its\\ own\\ discard|^Babylonia\\ can\\ put\\ its\\ discarded\\ card\\ into\\ mana\\ via\\ Amodegoras\\ \\(QA40217\\)|^On\\ the\\ drawing\\ player’s\\ turn\\ Babylonia\\ can\\ replace\\ a\\ later\\ draw\\ before\\ the\\ opposing\\ Amodegoras|^On\\ the\\ other\\ player’s\\ turn\\ Amodegoras\\ takes\\ priority\\ over\\ the\\ drawing\\ player’s\\ Babylonia|^Dis\\ Pylon\\ checks\\ its\\ Mana\\ Armament\\ after\\ Amodegoras\\ puts\\ the\\ fourth\\ multicolor\\ card\\ into\\ mana\\ \\(QA40636\\)|^Amodegoras\\ can\\ replace\\ a\\ hand\\ discard\\ simultaneous\\ with\\ its\\ own\\ removal|^Amodegoras\\ does\\ not\\ replace\\ Reverse\\ Dragon’s\\ shield\\ replacement\\ draws\\ \\(QA48470\\)|^Amodegoras\\ does\\ not\\ replace\\ the\\ draw\\ from\\ storing\\ a\\ spell\\ under\\ New\\ World\\ \\(QA42954\\)|^Blues\\ spell\\ revives\\ SC,\\ which\\ puts\\ the\\ resolving\\ twinpact\\ into\\ battle\\ \\(QA43075\\)|^Blues\\ spell\\ cast\\ from\\ hand\\ via\\ S\\-Trigger\\ can\\ also\\ be\\ placed\\ into\\ battle\\ by\\ SC|^Blues\\ may\\ mill\\ at\\ its\\ own\\ turn\\ end\\ and\\ attacks\\ with\\ T\\ Breaker\\ at\\ thirteen\\ grave\\ cards|^All\\ four\\ verified\\ Blues\\ reprints\\ use\\ its\\ existing\\ ID\\ and\\ share\\ the\\ four\\-copy\\ limit|^Three\\ distinct\\ official\\ names\\ and\\ two\\ reprints\\ preserve\\ canonical\\ IDs\\ and\\ official\\ images|^Coppi\\ discards\\ before\\ paying\\ three\\ fire\\ mana\\ and\\ must\\ destroy\\ an\\ enemy\\ based\\ on\\ current\\ power|^Sigi\\ can\\ choose\\ either\\ two\\ mana\\ after\\ discarding\\ or\\ five\\ mana\\ without\\ discarding|^Discard\\ is\\ independent\\ of\\ cancellation,\\ the\\ colored\\ mana\\ requirement\\ and\\ suppression\\ of\\ reduction|^Two\\ Fish\\ may\\ declare\\ together,\\ but\\ only\\ one\\ enters\\ without\\ a\\ summon\\ or\\ mana\\ payment|^Fish\\ needs\\ three\\ own\\ tapped\\ creatures\\ and\\ can\\ decline\\ the\\ end\\ declaration|^Fish\\ enters\\ normally,\\ cannot\\ be\\ attacked\\ or\\ chosen\\ during\\ the\\ protection\\ window,\\ and\\ blocks|^Returning\\ a\\ Fish\\ after\\ destruction\\ does\\ not\\ reset\\ the\\ same\\-turn\\ entry\\ record|^A\\ replaced\\ discard\\ still\\ reduces\\ the\\ summon\\ cost,\\ including\\ during\\ manual\\ payment|^A\\ mana\\-zone\\ permission\\ also\\ allows\\ the\\ optional\\ discard\\ on\\ a\\ normal\\ mana\\-zone\\ summon|^Fish\\ can\\ declare\\ before\\ an\\ end\\ step\\ effect\\ supplies\\ the\\ third\\ tapped\\ creature|^An\\ ignored\\ Fish\\ cannot\\ borrow\\ the\\ destruction\\ replacement\\ of\\ another\\ Fish|^four\\ official\\ prints\\ resolve\\ to\\ three\\ battle\\ IDs|^Elegance\\ offers\\ one\\ mana\\ card\\ per\\ opposing\\ actual\\ draw|^Elegance\\ lets\\ Unknown\\ creatures\\ repeatedly\\ summon\\ from\\ mana\\ and\\ pay\\ with\\ themselves\\ \\(QA36581\\)|^Elegance\\ loses\\ its\\ mana\\ permission\\ when\\ its\\ ability\\ is\\ ignored\\ or\\ its\\ source\\ leaves|^Veil\\ can\\ choose\\ its\\ first\\ draw\\ only,\\ even\\ in\\ a\\ multi\\-draw\\ effect\\ |^Veil\\ can\\ replace\\ the\\ first\\ draw\\ on\\ the\\ opposing\\ turn,\\ then\\ the\\ next\\ turn\\ resets\\ the\\ count|^Veil\\ makes\\ the\\ opponent\\ choose\\ one\\ discard\\ for\\ each\\ actual\\ draw\\ after\\ the\\ first|^Veil’s\\ replacement\\ can\\ win\\ when\\ the\\ second\\ card\\ is\\ the\\ last\\ card\\ \\(QA44088\\)|^Painty\\ can\\ enter\\ with\\ or\\ without\\ NEO\\ evolution\\ and\\ weakens\\ all\\ other\\ creatures\\ on\\ both\\ sides|^Painty\\ gives\\ one\\ independently\\ optional\\ blind\\ discard\\ per\\ shield\\ broken|^Painty\\ cannot\\ use\\ Break\\ Bonus\\ after\\ leaving\\ to\\ a\\ Shield\\ Trigger\\ \\(QA31809\\)|^QA39440:\\ キャロルが手札にとどまるとV・チューブのバウンスは誘発しない|^QA40666:\\ キャロルの置換後、次に捨てた実カードをアクターシャが選べる|^QA42487:\\ デバイスはキャロルが手札に残っても相手を選び、パワーを変更しない|^キャロルは破壊を手札戻しに置換し、条件を満たさなければ墓地に置かれる|^QA44196:\\ ネメシスの選択耐性があってもアルデの召喚のためタップできる|^ネメシスは無色マナで軽減と登場ターンの対プレイヤー攻撃を得る|^QA39622:\\ ケドケドがいると陰陽の舞のマナ爆誕0を宣言できない|^ケドケドはバトルゾーンからマナへの移動を止める|^ネメシスはコスト4の呪文では選べず、コスト6の呪文では選べる|^QA34346とQA34347:\\ 進化元または能力を無視されたキャロルは墓地に置かれる|^QA44193:\\ ドゥポイズの選ぶ必要のない破壊はネメシスにも適用される|^QA39089:\\ ケドケドの常在能力がフシギバースの宣言を止める|^ケドケドがいるとフシギダケのマナへの置換ができず破壊される|^QA39099:\\ ケドケド自身もサッヴァークでシールドに置けない|^QA39087:\\ ケドケドがいても手札で解決するS・トリガーで召喚できる|^公式画像で確認した金箔再録とキャロルの再録は既存の対戦IDに解決する|^墓地に置かれる直前のマナにキャロル自身の水と火がある場合は手札に戻る|^Maetel\\ replaces\\ each\\ draw\\ separately,\\ discards\\ ANY\\ hand\\ card,\\ and\\ resumes\\ in\\ JSON\\ |^Maetel\\ enters\\ mana\\ tapped\\ and\\ never\\ replaces\\ the\\ opponent\\ draw|^Maetel\\ replacement\\ can\\ be\\ declined\\ when\\ multiple\\ sources\\ are\\ present\\ without\\ recursive\\ draw|^Maetel\\ applies\\ no\\ second\\ replacement\\ to\\ the\\ discard\\ of\\ its\\ replacement\\ \\(QA40218\\)|^Decopin\\ destruction\\ offers\\ its\\ spell\\ free\\ once;\\ ordinary\\ cast\\ targets\\ ONLY\\ an\\ enemy\\ blocker\\ |^Decopin\\ spell\\ face\\ pays\\ exactly\\ two\\ mana\\ and\\ rejects\\ non\\-blockers|^Decopin\\ redirects\\ only\\ an\\ attack\\ against\\ an\\ ally,\\ then\\ uses\\ Last\\ Burst\\ after\\ losing\\ the\\ battle|^A\\ bounce\\ does\\ not\\ activate\\ Decopin\\ Last\\ Burst|^The\\ controller\\ chooses\\ the\\ replacement\\ source\\ when\\ Maetel\\ and\\ Babylonia\\ coexist\\ |^Maetel\\ replacement\\ still\\ permits\\ Shako\\ last\\-card\\ loss\\ replacement\\ \\(QA44088\\)\\ |^Berseva\\ realDarklordEVOLUTION\\ excludeswrongBASE\\ noSELFentrytrigger\\ W2\\ |^Berseva\\ OTHEReitherplayerCREATURE\\ entry\\ itsOWNERchoosesOWNmana\\ obligatoryfaceDOWNallowed\\ sourcecontrollerpreserved\\ |^Berseva\\ ignoresELEMENTnonCREATURE\\ andsourceABILITYignore;\\ manaEMPTYstillallowsCREATUREentry\\ |^Camel\\ firstdrawRAINBOWonlyownMULTICOLORCREATURE\\ noenemyorSeed;\\ normaldrawifineligible\\ |^Camel\\ onlyFIRSTdraw\\ evenDECLINEconsumesfirst;\\ exactTWOdrawthenONEdiscard\\ secondDrawordinary\\ encrypted\\ |^Literal39438\\ opponentTURN\\ CamelRainbowdiscard\\ actualBAIKEN\\ replacesdiscardtoBATTLE\\ optionalBOUNCE\\ |^Volx\\ actualSHIELDbreak\\ faceUPonly\\ triggersmandatoryenemycurrentPOWER<=6000\\ not6001\\ sourceHasteW2\\ |^Volx\\ faceUPGROUPS\\ countonce\\ twoCARDstackONLYone\\ whileTWObrokengroupsgiveTWOabilities\\ |^Volx\\ faceUPshieldHANDmovement\\ withoutBREAK\\ doesNOTtrigger;\\ ignoredsource\\ suppresses\\ |^Camel\\ encryptedSERVICE\\ actual39438\\ optionalBAIKEN\\ cardREPLACEMENT\\ retainedprivate\\ legalCHOICE\\ andphysicalUIDs\\ |^Volx\\ faceUPactualBOLMETEUSburn\\ REPLACESbreak\\ soNOretaliation\\ QA40927\\ |^Camel\\ actualOWNturnSTART\\ eachplayerMANDATORYoneDRAW\\ plusnormalstartDRAW\\ andRAINBOWonlyFIRST\\ |^Choppaya\\ pays5,\\ attacks\\ immediately,\\ returns\\ at\\ own\\ end,\\ then\\ opponent\\ chooses\\ a\\ hidden\\ hand\\ card\\ including\\ the\\ returned\\ Dragon\\ |^Choppaya\\ has\\ no\\ return\\ or\\ blind\\ discard\\ at\\ the\\ opponent\\ turn\\ end|^Asaraam\\ pays7\\ and\\ adds\\ exactly\\ as\\ many\\ new\\ face\\-down\\ shield\\ groups\\ as\\ currently\\ present\\ |^Asaraam\\ only\\ locks\\ its\\ owner\\ nonLight\\ ST,\\ permits\\ multicolor\\ light\\ and\\ respects\\ ability\\ ignoring\\ |^Asaraam\\ never\\ suppresses\\ the\\ opponent\\ nonLight\\ ST|^King\\ Surprise\\ offers\\ only\\ Knight\\ Magic\\ spells\\ from\\ hand\\ and\\ pays\\ no\\ extra\\ mana;\\ its\\ own\\ Knight\\ enables\\ a\\ repeat\\ |^Hyackme\\ pays5,\\ discards\\ every\\ actual\\ hand\\ card,\\ destroys\\ itself\\ exactly\\ when\\ no\\ discard\\ occurred\\ |^Hyackme\\ can\\ enter\\ via\\ an\\ actual\\ free\\ ST\\ and\\ then\\ perform\\ its\\ mandatory\\ empty\\-hand\\ self\\ destruction|^HomeHome\\ normal\\ seven\\ or\\ JOE\\ five,\\ haste,\\ double\\ breaker\\ and\\ optional\\ own\\-end\\ bottom\\ draw\\ |^HomeHome\\ spell\\ draws\\ three,\\ then\\ only\\ the\\ OPPONENT\\ chooses\\ exactly\\ two\\ hidden\\ hand\\ slots,\\ preserving\\ private\\ data\\ and\\ JSON\\ |^HomeHome\\ Smash\\ Burst\\ casts\\ its\\ spell\\ while\\ keeping\\ its\\ creature\\ in\\ battle,\\ with\\ no\\ additional\\ mana\\ payment\\ |^Murumuru\\ field\\ grants\\ blockers\\ to\\ all\\ friendly\\ creatures\\ and\\ replaces\\ an\\ existing\\ D2\\ field\\ |^Murumuru\\ S\\-trigger\\ deploys\\ its\\ FIELD\\ free\\ from\\ a\\ broken\\ shield\\ and\\ newly\\ grants\\ a\\ blocker\\ for\\ the\\ next\\ attack|^Replacing\\ Murumuru\\ removes\\ its\\ blocker\\ aura\\ immediately|^battle\\ or\\ decline\\ after\\ entry:\\ |^chosen\\ actual\\ opponent\\ hand\\ card\\ is\\ discarded:\\ |^new\\ native\\ entry\\ grammar\\ refuses\\ a\\ second\\ entry\\ effect,\\ unknown\\ clauses\\ and\\ attack\\-time\\ battle\\ substitutions|^entry\\ battle\\ remains\\ optional\\ without\\ legal\\ enemy\\ creatures\\ and\\ cannot\\ choose\\ own\\ units,\\ seeds\\ or\\ protected\\ enemies|^mandatory\\ target\\ overrides\\ other\\ eligible\\ battle\\ targets,\\ while\\ a\\ Just\\ Diver\\ target\\ is\\ excluded|^a\\ returned\\ physical\\ card\\ with\\ a\\ new\\ incarnation\\ cannot\\ fight\\ using\\ its\\ old\\ entry\\ trigger|^Genmu\\ suppresses\\ low\\-cost\\ entry\\ and\\ spell\\ effects,\\ while\\ larger\\ battle\\ creatures\\ still\\ work|^S\\-trigger\\ battle\\ creatures\\ and\\ inspection\\ spell\\ execute\\ without\\ mana\\ after\\ a\\ shield\\ break|^inspection\\ resolves\\ safely\\ with\\ an\\ empty\\ hand,\\ while\\ source\\-less\\ battle\\ effects\\ do\\ nothing|^Yomi\\ uses\\ Hyper\\ Energy\\ before\\ inspecting\\ and\\ discarding\\ the\\ chosen\\ opponent\\ hand\\ card|^Maple\\ resolves\\ hand\\ inspection\\ and\\ remains\\ usable\\ as\\ a\\ Sasage\\ donor|^chosen\\ discard\\ still\\ offers\\ the\\ defending\\ Baiken\\ its\\ actual\\ discard\\ replacement|^every\\ new\\ printed\\ shield\\ trigger\\ executes\\ for\\ the\\ defender\\ without\\ paid\\ mana",
+            "tests/standard591-effects.test.mjs",
+            "tests/standard607-effects.test.mjs",
+            "tests/standard843-effects.test.mjs",
+            "tests/standard977-effects.test.mjs",
+            "tests/standard1090-effects.test.mjs",
+            "tests/standard1240-effects.test.mjs",
+            "tests/standard1273-effects.test.mjs",
+            "tests/standard1329-effects.test.mjs",
+            "tests/standard1611-effects.test.mjs",
+            "tests/standard1944-effects.test.mjs",
+            "tests/standard1568-effects.test.mjs",
+            "tests/standard1610-effects.test.mjs",
+            "tests/standard169-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 14.166,
+          "log": "tmp/duema-target-10000/related-2423.log",
+          "passed": 222,
+          "logSha256": "92cc430d2210c57508615f02a1a1741eb3cd1d81f6525558c65e7ebf471defd0"
+        },
+        "check-2423": {
+          "name": "check-2423",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.541,
+          "log": "tmp/duema-target-10000/check-2423.log",
+          "passed": 0,
+          "logSha256": "7230cf47d086a67123788563e0e31b2dc235fade671853265b630c7687be4a15"
+        },
+        "audit-2423": {
+          "name": "audit-2423",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.651,
+          "log": "tmp/duema-target-10000/audit-2423.log",
+          "passed": 0,
+          "logSha256": "2c52da56be759548cc55bc35d487ff1a32bef7cceae16cd0b56850567fa84a91"
+        },
+        "invariants-2423": {
+          "name": "invariants-2423",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2423"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.389,
+          "log": "tmp/duema-target-10000/invariants-2423.log",
+          "passed": 0,
+          "logSha256": "946405f7ff79fc130da8e64a675ce819201d3febf6c0bcdfabe2b20808f1be7a"
+        },
+        "online-2423": {
+          "name": "online-2423",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining and refreshing|public online gears|Advance projects an equipped Dragheart|selected printings survive)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.681,
+          "log": "tmp/duema-target-10000/online-2423.log",
+          "passed": 5,
+          "logSha256": "d895644d4113d78fe8108744872de1c665996f657d5b9885f931ff20a97e22e2"
+        }
+      },
+      "totalTestsPassed": 286,
+      "manifest": "tools/support-phase-2423.json",
+      "supported": 11383,
+      "pending": 467,
+      "engineVersion": "0.602.948",
+      "held": [
+        {
+          "id": "dm02-044",
+          "name": "ギガスタンド",
+          "reason": "Verified both original and current DMEX08 printed texts/images. Cannot reuse return-first-discard1156 because the current wording pays hand-to-grave before returning the creature. QA35021 requires actual simultaneous AquaSoldier/Sylphy ordering; implement only with complete pre-return payment and native batch support."
+        },
+        {
+          "id": "dm13-034",
+          "name": "剛勇傀儡ガシガシ",
+          "reason": "Official QA35273/35274/35275 verified. Requires an actual battle-loss replacement moving both creatures to owner mana, including tied battle and Slayer after a won battle; plain on-death or after-battle targeting would be partial."
+        }
+      ],
+      "nextCandidates": [
+        "dm02-044",
+        "dm13-034",
+        "dmr09-025"
+      ],
+      "verificationScope": "Official full text/basic/image/reprints/current restriction. QAold35342 actual LostSoul five-card event, QAold34833 actual GhostTouch empty hand sacrifice and QAold35343 actual GigaBarza replacement before random selection. Own/enemy turn, self/enemy discard, declines/multiple sources, replacement nonchaining, ignored/sealed/protected sources, effect counts/followups, private views and AES/account service. Native discard and hand-selection pipelines must retain original instruction continuation without declaring partial support.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2422,
-    "nextPhase": 2423,
+    "lastVerifiedPhase": 2423,
+    "nextPhase": 2424,
     "workInProgress": null,
     "nextCandidates": [
-      "dm16-006",
       "dm02-044",
-      "dm13-034"
+      "dm13-034",
+      "dmr09-025"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -739416,11 +739606,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2422,
-      "baseline": "b73d516c5636e759e06b5f4f2505d9bea4a1d73a",
-      "supportedNames": 11382,
-      "artifact": "tools/target10000-registration-checkpoint-2422.json",
-      "checkedAt": "2026-12-02T09:43:48.671Z"
+      "phase": 2423,
+      "baseline": "047d98244d0a9f7ad60958ce94a17d1d42998bd6",
+      "supportedNames": 11383,
+      "artifact": "tools/target10000-registration-checkpoint-2423.json",
+      "checkedAt": "2026-12-02T10:08:04.000Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -742540,8 +742730,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11382,
-      "remaining": 467,
+      "currentNames": 11383,
+      "remaining": 466,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -742550,16 +742740,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2422,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2422.json",
+      "lastPhase": 2423,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2423.json",
       "nextCandidates": [
-        "dm25-001",
-        "dmrp14-040",
-        "dm24-006"
+        "dm02-044",
+        "dm13-034",
+        "dmr09-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "60252b2526ce20dad1fe2708a3ee43b5fbfa9553",
-      "lastVerifiedCommit": "60252b2526ce20dad1fe2708a3ee43b5fbfa9553",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 468,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "27 supported names added:26 from the original494 list plus the distinct Foot Bouzu Uru Star recovered from malformed official-name alias. Verified11382, goal11849, remaining467; catalogue pending468. No duplicate or partial implementation counted."
@@ -774945,7 +775135,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2422,
+      "phase": 2423,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -775520,8 +775710,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11382,
-      "remaining": 467,
+      "currentNames": 11383,
+      "remaining": 466,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -775530,16 +775720,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2422,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2422.json",
+      "lastPhase": 2423,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2423.json",
       "nextCandidates": [
-        "dm25-001",
-        "dmrp14-040",
-        "dm24-006"
+        "dm02-044",
+        "dm13-034",
+        "dmr09-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "60252b2526ce20dad1fe2708a3ee43b5fbfa9553",
-      "lastVerifiedCommit": "60252b2526ce20dad1fe2708a3ee43b5fbfa9553",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 468,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "27 supported names added:26 from the original494 list plus the distinct Foot Bouzu Uru Star recovered from malformed official-name alias. Verified11382, goal11849, remaining467; catalogue pending468. No duplicate or partial implementation counted."
@@ -827429,10 +827619,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2422,
+    "phase": 2423,
     "threshold": 11849,
-    "supportedNames": 11382,
-    "pendingNames": 468,
+    "supportedNames": 11383,
+    "pendingNames": 467,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -827441,7 +827631,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2422.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2423.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

@@ -123,7 +123,8 @@ export function createExtendedRules(api){
     t.elementOrigin1411??api.inheritedElementOrigin1411(s,t.source)??api.battlefieldElementOrigin1411(s,t.source,t.uid):undefined;
    const carrier=t.uid&&s.players.flatMap(p=>p.battle).find(x=>api.layers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)));
    const carrierCost=t.g1772CarrierCost??(carrier&&card(t.source)?.type!=='spell'?cost(effective(carrier,s)):undefined);
-   return {...t,controller:t.controller??api.effectActor(s)??t.causedBy??t.p,
+   const discardContext=discardContexts2423.get(s),passed=discardContext?.source===t.source&&['discard','discardChosen','g34_DesignatedDiscard822'].includes(t.op)?discardContext.g2423LastorPassed:undefined;
+   return {...t,...(passed===undefined||t.g2423LastorPassed!==undefined?{}:{g2423LastorPassed:passed}),controller:t.controller??api.effectActor(s)??t.causedBy??t.p,
     ...(carrierCost===undefined?{}:{g1772CarrierCost:carrierCost===Infinity?'∞':carrierCost}),
     ...(origin===0||origin===1?{creatureOrigin:origin}:{}),
     ...(elementOrigin1411===undefined?{}:{elementOrigin1411})};
@@ -132,7 +133,7 @@ export function createExtendedRules(api){
  const task=(op,p,source,more={})=>({op,p,source,...more});
  // These tasks choose a player; grave/card choices and numeric amount choices are separate.
  const playerChoices2231=new Set(['recyclePlayer','g22Shuffle','g36Olive','g36Love','g32_RecyclePlayer','g393D_NextReset','g4_Blood','s6Charon','g34_AstiWheel1996','g34_KareilTop1959','g34_PrayerPlayer1609','g34_Patrol1683','g34_Lagoon2028','g47_Party','g15_Song','g40_PlayerRamp','g34_GraveShuffle545','g34_GraveBottom589']);
- const choice=(s,t,title,options,chooser=t.p)=>{options=options.filter(x=>api.deckChoiceValid1365(s,x.value));
+ const choice=(s,t,title,options,chooser=t.p)=>{if(t.op==='g34_RevealDiscard839'&&t.shown&&offerLastor2423(s,t,1-t.p))return;options=options.filter(x=>api.deckChoiceValid1365(s,x.value));
   if(playerChoices2231.has(t.op)&&six.playerSelector2231(s))options=options.filter(o=>![0,1].includes(o.value)||!six.memoryProtected2231(s,o.value));if(!api.implicitChoice1369(t)&&options.some(o=>{const uid=typeof o.value==='string'?o.value:o.value?.uid,x=uid&&s.players.flatMap(own=>own.battle.flatMap(api.layers)).find(x=>x.uid===uid);return x&&api.battleChooser1369(s,chooser,x)!==chooser;}))options=options.filter(o=>{const uid=typeof o.value==='string'?o.value:o.value?.uid,owner=uid?s.players.findIndex(own=>own.battle.some(top=>api.layers(top).some(x=>x.uid===uid))):-1;if(owner<0)return true;const x=s.players[owner].battle.flatMap(api.layers).find(x=>x.uid===uid);return targetable(s,chooser,owner,x);});if(options.length)s.decision=api.replaceExtendedChoice1369(s,{type:'extended',player:chooser,source:t.source,title,task:t,choices:options});};
  const opt=(label,value,score=0,cardId=null)=>({label,value,score:Number.isFinite(score)?Math.max(-1000,Math.min(1000,score)):score>0?1000:-1000,...(cardId?{cardId}:{})});
  const skip=()=>opt('使わない',null,0);
@@ -300,6 +301,50 @@ export function createExtendedRules(api){
   if(x&&canCast(s,t.p,card(x),'grave'))return x;
  };
  const handProtected=(s,t)=>enemyDiscardEffect(s,t)&&creatures(s,t.p).some(x=>effective(x,s).g591HandShield);
+
+ // A Lastor choice precedes random/opponent hand selection, even for an empty hand (QA34833/35343).
+ const discardContexts2423=new WeakMap();
+ function withDiscardContext2423(s,t,fn){const prior=discardContexts2423.get(s);discardContexts2423.set(s,t);try{return fn();}finally{if(prior)discardContexts2423.set(s,prior);else discardContexts2423.delete(s);}}
+ function lastorSources2423(s,p){return p!==s.active?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2423Lastor&&api.canLeave(s,p,x,{to:'grave',destroy:true,replacement:true})&&!six.zeroSafe(s,x)&&!six.destroySafe409(s,x)):[];}
+ function offerLastor2423(s,t,p,original=t,selected=null){
+  if(t.replacement||t.g2423LastorPassed===p||handProtected(s,{...t,p}))return false;
+  const sources=lastorSources2423(s,p);if(!sources.length)return false;
+  const next={...original,g2423LastorPassed:p};
+  choice(s,task('lastor2423',p,t.source,{original:next,...(selected?{selected2423:[...selected]}:{})}),
+   '捨てるカードを選ぶ前に、ラストル1体を破壊して手札全体を守る？',
+   [...sources.map(x=>opt(card(x).name+'を破壊して置き換える',{uid:x.uid,incarnation:x.incarnation||0},20,x.cardId)),opt('置き換えずに進める',null,0)],p);
+  return true;
+ }
+
+ function destroyLastor2423(s,p,ref){
+  const x=lastorSources2423(s,p).find(x=>x.uid===ref.uid&&(x.incarnation||0)===(ref.incarnation||0));if(!x)throw Error('ラストルの破壊元を確認できません');
+  api.withEffect(s,p,()=>api.withAbilitySource(s,x.cardId,()=>move(s,[{player:p,uid:x.uid,to:'grave',destroy:true,replacement:true,controller:p}]),p,p,{uid:x.uid,incarnation:x.incarnation||0}));
+  log(s,p,'lastor',card(x).name+'を破壊し、この手札破棄全体を置き換えた',{cardId:x.cardId});
+ }
+ function lastorIntent2423(s,t){
+  if(t.op==='discard'&&(t.all||t.n>0)||t.op==='discardSelect')return t.p;
+  if(t.op==='s6Inspect')return 1-t.p;
+  if(t.op==='g34_InspectHand'&&t.discard&&!t.g822OpponentDiscardChoice)return 1-t.p;
+  if(['g34_BlindDiscard773','g34_PrisonDiscard1652','g37DarkMasters'].includes(t.op))return 1-t.p;
+  if(t.op==='g34_BlindReveal803'&&t.g1568Discard)return t.owner==='opponent'?1-t.p:t.p;
+  if(t.op==='g34_DiscardCost1961')return t.mode==='evil'?t.p:1-t.p;
+  if(t.op==='g34_Custom'&&t.name==='violetDiscard'||t.op==='g35_Custom'&&t.name==='graveName')return 1-t.p;
+  if(t.op==='g34_Select'&&t.origin==='hand'&&t.to==='grave'&&!t.g1779PhysicalOwnCards)return t.owner==='self'?t.p:t.owner==='opponent'?1-t.p:t.owner??t.p;
+  if(t.op==='g34_DiscardAll244'&&(!t.optional||t.accepted))return t.p;
+  if(t.op==='g34_Discard'&&!(t.g1308DiscardElse&&s.players[t.owner==='self'?t.p:t.owner??1-t.p].hand.length<(t.g1895Minimum??1)))return t.owner==='self'?t.p:t.owner??1-t.p;
+  return null;
+ }
+ function finishLastorDiscard2423(s,t){
+  if(t.afterDiscard321)put(s,{...t.afterDiscard321,discarded:false,...(t.afterDiscard321.g1223PowerPerDiscard?{actualDiscards:0}:{})});
+  if(t.afterDiscardCount?.g1528AllowZero)put(s,{...t.afterDiscardCount,p:t.afterDiscardCount.p??t.p,source:t.afterDiscardCount.source??t.source,n:0});
+  if(t.op==='g34_DiscardAll244'&&t.draw)put(s,task('draw',t.p,t.source,{n:t.draw}));
+  if(t.op==='g34_InspectHand')put(s,{...t,discard:false,chooseOne:false,g2423NoDiscard:true});
+  if(t.op==='s6Inspect')put(s,{...t,op:'g34_InspectHand',discard:false,chooseOne:false,g1891FullInspect:true,g2423NoDiscard:true});
+  if(t.op==='g34_Select')put(s,{...t,g2423NoDiscard:true});
+  if(t.op==='g37DarkMasters'||t.op==='g34_DiscardCost1961'&&t.mode==='touch')put(s,{...t,op:'g34_InspectHand',discard:false,chooseOne:false,g1891FullInspect:true,g2423NoDiscard:true});
+  if(t.op==='g34_DiscardCost1961'&&t.g2350Flare)put(s,{...t,op:'g34_FlareReveal2350',costs:[]});
+  if(t.op==='g34_RevealDiscard839'){const cards=s.players[1-t.p].hand.filter(x=>t.shown.includes(x.uid));if(cards.length)choice(s,task('lastorShown2423',t.p,t.source,{g585Peek:cards.map(x=>({id:x.cardId,label:'公開された手札'}))}),'公開された手札を確認（破棄はラストルで置換）',[opt('確認を終える',true,0)]);}
+ }
  function neoDiscardHosts977(s,p){
   return creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&api.zoneCard(s,p,y,'battle').neoEvolution);
  }
@@ -414,9 +459,10 @@ export function createExtendedRules(api){
    default:return false;
   }return true;
  };
- function run(s,t){return api.withDeckTask1365(s,t,()=>runDeck1365(s,t));}
+ function run(s,t){return withDiscardContext2423(s,t,()=>api.withDeckTask1365(s,t,()=>{const p=lastorIntent2423(s,t);if(p!==null&&offerLastor2423(s,t,p))return;return runDeck1365(s,t);}));}
  function runDeck1365(s,t){if(t.op==='g1366_DG'||t.op==='g34_DGBreak1366'){const rows=t.selected||[],player=rows.length?1-t.p:t.p;if(rows.length===2){api.beginDGBreak1366(s,t,rows);return;}const choices=s.players[player].shields.map((x,i)=>opt('シールド'+(i+1),{player,uid:x.uid},0));if(choices.length)choice(s,t,'DG：ブレイクする'+(player===t.p?'自分':'相手')+'のシールドを選ぶ',choices);else put(s,{...t,selected:[...rows,{player,uid:null}]});return;}if(requested394.run(s,t))return;if(requested393SG.run(s,t))return;if(requested393C.run(s,t)||requested393D.run(s,t)||requested393J.run(s,t)||requested393P.run(s,t))return;if(six.run(s,t))return;if(t.op.startsWith('g33_')){shieldPhoto.run(s,t);return;}if(t.op.startsWith('g32_')){photo.run(s,t);return;}if(blockedLibraryTask(s,t,{...api,put,task}))return;if(photo167.run(s,t)||utility161.run(s,t)||photo160.run(s,t)||photo159.run(s,t)||utilityHandSupport.run(s,t)||utilityDispectorSeeds.run(s,t)||utilityNatureDeployment.run(s,t)||utilityLightControl.run(s,t)||utilityTwinSupport.run(s,t)||utilityRaid.run(s,t)||utilityGraveKnights.run(s,t)||utilityRomano.run(s,t)||utilityWaterChain.run(s,t)||utilityNatureSupport.run(s,t)||utilityManaSearch.run(s,t)||utilityGuard.run(s,t)||utilityDragon.run(s,t)||utilityEvolution.run(s,t)||utilityDarkControl.run(s,t)||utilityGrowth.run(s,t)||utilityTide.run(s,t)||utilityFire.run(s,t)||utilityLight.run(s,t)||utilityLibrary.run(s,t)||utilityBlock.run(s,t)||utilityShield.run(s,t)||utilityKnight.run(s,t)||utilityModal.run(s,t)||utilitySacrifice.run(s,t)||utilityRecovery.run(s,t)||utilityExchange.run(s,t)||utilityBattle.run(s,t)||utilityClassic.run(s,t)||utilityTop.run(s,t)||utilitySpell.run(s,t)||utilityResource.run(s,t)||utilityRevival.run(s,t)||utilityMana.run(s,t)||utilityDefense.run(s,t)||utilityTactics.run(s,t)||utilityControl.run(s,t)||utilityExpansion.run(s,t)||utilityWater.run(s,t)||utilityNature.run(s,t)||utilityDark.run(s,t)||saga.run(s,t)||control.run(s,t)||seed.run(s,t)||cyber.run(s,t)||firebird.run(s,t)||combat.run(s,t)||junior.run(s,t)||history.run(s,t)||revisions.run(s,t)||continuation.run(s,t)||original.run(s,t)||champion.run(s,t)||environment.run(s,t)||recommended.run(s,t))return;const own=s.players[t.p],opp=s.players[1-t.p],c=card(t.source);
   switch(t.op){
+   case 'lastorPrevented2423':finishLastorDiscard2423(s,t.original);break;
    case 'castleLeave':put(s,task('discard',t.p,t.source,{causedBy:t.p,n:1}),task('draw',t.p,t.source,{n:2}));break;
    case 'tapAll':for(const x of creatures(s,1-t.p))api.tap(s,1-t.p,x);break;
    case 'gsTarget':combat.guardStrike(s,t.p);if(api.spellIgnored(s,c)||!gsAllowed(s,t.p))break;if(!t.g545Declared)six.gsRevealed545(s,t.p,t.source,t.uid);choice(s,t,'G・ストライク：攻撃できなくする相手を選ぶ',[...targetOptions(s,t.p,creatures(s,1-t.p)).map(o=>{const x=nowCreature(s,1-t.p,o.value),n=s.players[1-t.p].battle.indexOf(x)+1;return {...o,label:'場'+n+' '+o.label+'（'+(x.tapped?'タップ中':'アンタップ')+'）'};}),skip()]);break;
@@ -879,6 +925,8 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   for(const ref of watchers)six.send(s,p,ref,'GraveDiscardReturn1284',{serial:ref.serial});
  }
  function beginDiscardBatch(s,t,uids){
+  const current=discardContexts2423.get(s);if(current?.source===t.source&&current.g2423LastorPassed===t.p)t={...t,g2423LastorPassed:t.p};
+  if(offerLastor2423(s,t,t.p,t,uids))return;
   if(handProtected(s,t))uids=[];
   const batchId=String(s.extDiscardSerial=(s.extDiscardSerial||0)+1);
   const batch={p:t.p,source:t.source,uids:[...uids],actual:0,randomDiscardAfter:t.randomDiscardAfter};
@@ -1037,7 +1085,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   const rows=creatures(s,p).filter(y=>y.uid!==uid&&!y.tapped&&!selected.includes(y.uid));if(rows.length<n-paid.length)return;
   choice(s,task('hyperCost',p,x.cardId,{uid,n,selected}),n===2?'OVERハイパー化：他の2体を選ぶ':'ハイパー化のため他の1体をタップする',[...targetOptions(s,p,rows),...(n===2?[opt('ハイパー化をやめる',null,-100)]:[])]);
  }
- function chosen(s,t,value){return api.withDeckTask1365(s,t,()=>chosenDeck1365(s,t,value));}
+ function chosen(s,t,value){return withDiscardContext2423(s,t,()=>api.withDeckTask1365(s,t,()=>chosenDeck1365(s,t,value)));}
  function chosenDeck1365(s,t,value){if(t.op==='g1367SpellHost'){put(s,{...t,op:'finishSpell',g1367Host:value});return;}if(t.op==='g1366_DG'||t.op==='g34_DGBreak1366'){put(s,{...t,selected:[...(t.selected||[]),value]});return;}if(['g1366_GS','g1366_SB'].includes(t.op)){api.chooseDGBreak1366(s,t,value);return;}if(requested394.chosen(s,t,value))return;if(requested393SG.chosen(s,t,value))return;if(requested393C.chosen(s,t,value)||requested393D.chosen(s,t,value)||requested393J.chosen(s,t,value)||requested393P.chosen(s,t,value))return;if(t.op==='g12Loss'&&value?.kind==='defense2069'){api.replaceDefense2069(s,t.p,value.uid);return;}if(t.op==='g12Loss'&&value?.kind==='badFlare2175'){six.replaceBadFlare2175(s,t.p,value.token);return;}if(t.op==='g12Loss'&&value?.kind==='lemon1983'){six.replaceLemon1983(s,t.p,value.uid);return;}if(t.op==='g12Loss'&&value?.kind==='g35Baku'){api.replaceLossBaku(s,t.p,value.uid);return;}if(t.op==='g12Loss'&&value?.kind==='g34Mino'){six.beginLoss(s,t.p,value.uid);return;}if(photo167.chosen(s,t,value)||utility161.chosen(s,t,value)||photo160.chosen(s,t,value)||photo159.chosen(s,t,value)||utilityHandSupport.chosen(s,t,value)||utilityDispectorSeeds.chosen(s,t,value)||utilityNatureDeployment.chosen(s,t,value)||utilityLightControl.chosen(s,t,value)||utilityTwinSupport.chosen(s,t,value)||utilityRaid.chosen(s,t,value)||utilityGraveKnights.chosen(s,t,value)||utilityRomano.chosen(s,t,value)||utilityWaterChain.chosen(s,t,value)||utilityNatureSupport.chosen(s,t,value)||utilityManaSearch.chosen(s,t,value)||utilityGuard.chosen(s,t,value)||utilityDragon.chosen(s,t,value)||utilityEvolution.chosen(s,t,value)||utilityDarkControl.chosen(s,t,value)||utilityGrowth.chosen(s,t,value)||utilityTide.chosen(s,t,value)||utilityFire.chosen(s,t,value)||utilityLight.chosen(s,t,value)||utilityLibrary.chosen(s,t,value)||utilityBlock.chosen(s,t,value)||utilityShield.chosen(s,t,value)||utilityKnight.chosen(s,t,value)||utilityModal.chosen(s,t,value)||utilitySacrifice.chosen(s,t,value)||utilityRecovery.chosen(s,t,value)||utilityExchange.chosen(s,t,value)||utilityBattle.chosen(s,t,value)||utilityClassic.chosen(s,t,value)||utilityTop.chosen(s,t,value)||utilitySpell.chosen(s,t,value)||utilityResource.chosen(s,t,value)||utilityRevival.chosen(s,t,value)||utilityMana.chosen(s,t,value)||utilityDefense.chosen(s,t,value)||utilityTactics.chosen(s,t,value)||utilityControl.chosen(s,t,value)||utilityExpansion.chosen(s,t,value)||utilityWater.chosen(s,t,value)||utilityNature.chosen(s,t,value)||utilityDark.chosen(s,t,value)||saga.chosen(s,t,value)||control.chosen(s,t,value)||seed.chosen(s,t,value)||cyber.chosen(s,t,value)||firebird.chosen(s,t,value)||combat.chosen(s,t,value)||junior.chosen(s,t,value)||history.chosen(s,t,value)||revisions.chosen(s,t,value)||continuation.chosen(s,t,value)||original.chosen(s,t,value)||champion.chosen(s,t,value)||environment.chosen(s,t,value)||recommended.chosen(s,t,value))return;if(six.chosen(s,t,value))return;if(shieldPhoto.chosen(s,t,value))return;if(photo.chosen(s,t,value))return;const own=s.players[t.p];switch(t.op){
   case 'gsDeclare':{
    const window=s.triggers;
@@ -1061,6 +1109,14 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   }
   case 'optionalDrawOne':if(value)draw(s,t.p,1);break;
   case 'optionalLoot':if(value)put(s,task('draw',t.p,t.source,{n:t.n}),task('discard',t.p,t.source,{causedBy:t.p,n:1}));break;
+  case 'lastorShown2423':break;
+  case 'lastor2423':{
+   const original=t.original;
+   if(value===null){if(t.selected2423)beginDiscardBatch(s,original,t.selected2423);else put(s,original);break;}
+   const x=lastorSources2423(s,t.p).find(x=>x.uid===value.uid&&(x.incarnation||0)===value.incarnation);if(!x)throw Error('ラストルの破壊元を確認できません');
+   put(s,task('lastorPrevented2423',t.p,x.cardId,{original}));
+   destroyLastor2423(s,t.p,value);break;
+  }
   case 'discardSelect':if(value)put(s,{...t,selected:[...t.selected,value]});else beginDiscardBatch(s,t,t.selected);break;
   case 'discard':if(value)put(s,{...t,op:'discardChosen',uid:value});else if(t.randomDiscardAfter&&t.discarded)put(s,task('discard',1-t.p,t.source,{causedBy:t.p,n:t.discarded,random:true}));break;
   case 'discardChosen':{const x=own.hand.find(x=>x.uid===t.uid);if(!x)break;if(value)replaceDiscard(s,t,x,value);else discardCard(s,t,x);break;}
@@ -1198,6 +1254,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    notifyDiscard848(s,p,watchers,count);queueFirstSmallSpell2066(s,p,group.firstSmallSpell2066);
   },
   notifyHandDiscard848(s,p,x){if(x&&s.players[p].grave.includes(x))noteSmallSpellDiscard2066(s,p,x);notifyGraveDiscard1284(s,p,graveDiscardWatch1284(s,p).filter(r=>r.uid!==x?.uid));recordFirstDiscard1037(s,p);notifyDiscard848(s,p,discardWatchers848(s,p),1);if(x){discardCarol1700(s,p,x);discardByType1241(s,p,x);}},
+  lastorSources2423,destroyLastor2423,
   drawDiscardOptions1944(s,p,source,x){const t={p,source,causedBy:p};return cardDiscardMode(s,t,x)==='optional'&&canUseCardDiscardReplacement(s,t,x)?cardDiscardReplacementOptions(s,t,x).options.map(({label,value,cardId})=>({label,value,cardId})):[];},
   abyss,abyssDiscount:abyss.discount,abyssPlayer:abyss.playerPermission,hasSB:(s,p,a)=>abyss.hasSB(s,p,a),beginSB:(s,p,a,w,escape)=>abyss.beginSB(s,p,a,w,escape),discardManaSource,forcedDiscard(s,p,uids,source,{allowTurnReplacement=false,replaceToMana=false,cardReplacement1944=undefined}={}){
    const group={},event={p,source,n:1,causedBy:p,g848Grouped:true,g2066DiscardGroup:group},watchers=discardWatchers848(s,p);

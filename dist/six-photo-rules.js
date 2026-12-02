@@ -3123,6 +3123,7 @@ export function createSixPhotoRules(api){
  function targetDestination467(s,t){const r=t.target,y=s.players[r.p].battle.find(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation&&!x.sealed);if(!y){if(t.after)start(s,t,t.after);return;}const controller=t.g472OwnerDestination?{...t,p:r.p,g472EffectPlayer:t.p}:t;choice(s,controller,'選んだクリーチャーをどこに置く？',t.g467Destinations.map(to=>opt(destinationName467[to],to,to==='grave'?(hooks.destroySafe409(s,y)?-5:30+cost(card(y))):to==='hand'?15:to==='deckTop'?20:10,y.cardId)));}
  function revealDiscard839(s,t){
   const owner=1-t.p,hand=s.players[owner].hand,selected=t.selected||[];
+  if(t.shown){const rows=hand.filter(x=>t.shown.includes(x.uid));if(rows.length)choice(s,t,'公開された手札から捨てさせるカードを選ぶ',rows.map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)));return;}
   const remaining=hand.filter(x=>!selected.includes(x.uid));
   const needed=2-selected.length;
   if(remaining.length>needed&&needed){
@@ -7979,6 +7980,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Select':{
+  if(t.g2423NoDiscard){finishSelect(s,{...t,selected:[],rows:[],n:0});break;}
   if(t.g2166OwnHandCount)t={...t,n:own.hand.length};
   if(t.g1770OwnElementCount){
    const n=own.battle.filter(x=>!x.sealed&&!x.faceDown&&matches(s,t.p,x,t.g1770OwnElementCount)).length;
