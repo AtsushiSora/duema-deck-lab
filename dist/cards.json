@@ -381214,17 +381214,122 @@
       "justDiver": true,
       "supportBatch": "phase-2406",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24-007",
+      "name": "霊流星バルファート",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "フェニックス/アーク・セラフィム",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化V-自分の光のクリーチャー１体と自然のクリーチャー１体を重ねた上に置く。\nこのクリーチャーが破壊される時、このクリーチャーの下に重ねたカードをすべて自分のマナゾーンに置き、このクリーチャーを墓地に置くかわりに裏向きにしてシールドに加える。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-007",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g842DestroyShield": true,
+      "g2407Balfort": true,
+      "supportBatch": "phase-2407",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm38-027",
+      "name": "火之鳥カイザー・アイニー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "ファイアー・バード",
+      "text": "墓地進化V-ファイアー・バードを２体自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nメテオバーン-このクリーチャーまたは自分のドラゴンが破壊される時、かわりにこのクリーチャーの下にあるカードを２枚選び、墓地に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm38-027",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "race": "ファイアー・バード"
+          },
+          {
+            "race": "ファイアー・バード"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g2407Kaiser": true,
+      "supportBatch": "phase-2407",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm11-009",
+      "name": "ルナ・フォートレス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "サイバー・ムーン",
+      "text": "バトルゾーンにあるクリーチャーは、ターンのはじめにアンタップされない。\n各プレイヤーは、自分のターンのはじめにカードをアンタップした時、自分自身のマナゾーンのカードを好きな枚数タップしてもよい。このようにしてタップしたカード２枚につき、バトルゾーンにある自分自身のクリーチャー１体をアンタップする。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm11-009",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 2,
+      "g2407Luna": true,
+      "g174Start": [
+        {
+          "op": "LunaMana2407",
+          "selected": []
+        }
+      ],
+      "g179OpponentStart": [
+        {
+          "op": "LunaMana2407",
+          "selected": []
+        }
+      ],
+      "supportBatch": "phase-2407",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2406,
-    "checkedAt": "2026-12-02T04:48:35.547Z",
-    "baseCount": 11343,
+    "phase": 2407,
+    "checkedAt": "2026-12-02T04:56:04.595Z",
+    "baseCount": 11346,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11346,
+    "totalCount": 11349,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/39675/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35192/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -420211,6 +420316,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47496/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2406,
+        "checkedAt": "2026-12-02T04:48:35.547Z",
+        "baseCount": 11343,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11346,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
