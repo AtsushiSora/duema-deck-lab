@@ -3138,6 +3138,11 @@ export function createSixPhotoRules(api){
   if(shown.length===2)choice(s,{...t,shown:shown.map(x=>x.uid)},'公開された手札から捨てさせるカードを選ぶ',
    shown.map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)));
  }
+ function batraioDXAbsent2451(s,p){return !creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&battleNames676(s,y).includes(exactName('熱血逆転 バトライオウDX')));}
+ function batraioDXHand2451(s,t){
+  const y=s.players[t.p].hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  return y&&!y.faceDown&&!api.handAbilityIgnored(s,y)&&api.canMoveZone(s,t.p,'hand')&&batraioDXAbsent2451(s,t.p)&&api.canEnter(s,t.p,card(y),{origin:'hand',execution:false})?y:null;
+ }
  const ownGraveSource839=(own,t)=>own.grave.find(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)&&(y.zoneSerial||0)===t.serial);
  function chanceCard417(s,t){
   const origin=t.origin??'hand';
@@ -3155,6 +3160,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_NullifyOraSpell2434':api.blankOraSpell2434(s,t.caster,t.frameUid);break;
+ case'g34_BatraioDX2451':if(batraioDXHand2451(s,t))choice(s,t,'火のドラゴンへの攻撃：熱血逆転 バトライオウDXを手札から出す？',[opt('コストを支払わずに出す',true,25,t.source),skip()]);break;
  case'g34_ZDrive2449':{
   if(own.hand.length>1){start(s,t,[{op:'FightBuff241',power:2000,spell:true}]);break;}
   const allies=creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown);
@@ -12156,6 +12162,7 @@ export function createSixPhotoRules(api){
   const owners=t.g2425OwnEnemy?[1-t.p]:t.who==='both'?[t.p,1-t.p]:[t.opponentPicks||t.who==='opponent'?1-t.p:t.p];
   put(s,{...t,op:'g34_FightPairSecond586',p:t.opponentPicks?1-t.p:t.p,first:v,owners});
  }break;
+ case'g34_BatraioDX2451':if(v){const y=batraioDXHand2451(s,t);if(y){remove(own.hand,y.uid);clear(y,'battle');enter(s,t.p,y,null,{origin:'hand',execution:false});}}break;
  case'g34_FightPairSecond586':if(v)finishFightPair586(s,t,v);break;
  case'g34_ZDriveNext2449':if(v&&t.fighters?.some(r=>r.uid===v.uid&&r.incarnation===v.incarnation))start(s,t,[
   {op:'FightEnemy240',fighter:v,g745FollowFighter:true,spell:true},
@@ -15855,6 +15862,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(s.g2013Attacked?.turn!==s.turn)s.g2013Attacked={turn:s.turn,refs:[]};
   s.g2013Attacked.refs=[...new Set([...s.g2013Attacked.refs,...api.allLayers(defender).map(key)])];
   watchProtegere2114(s,1-p,defender);
+  if(!defender.sealed&&!defender.faceDown&&api.isCreature(s,defender)&&colors(effective(defender,s)).includes('火')&&race(effective(defender,s),'ドラゴン')&&batraioDXAbsent2451(s,1-p))
+   for(const y of s.players[1-p].hand)if(card(y).g2451BatraioDX&&!api.handAbilityIgnored(s,y))send(s,1-p,y,'BatraioDX2451',{serial:y.zoneSerial||0});
   const defs=effective(defender,s).g447Attacked;
   if(defs)queue(s,1-p,defender,defs);
   const ref={uid:defender.uid,incarnation:defender.incarnation||0};
