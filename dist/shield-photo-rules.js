@@ -140,7 +140,7 @@ export function createShieldPhotoRules(api){
   if(c.type!=='creature'||c.crossing)return 0;
   const n=up(s,p).length;if(!n)return 0;
   const sources=(c.summonOrigin||'hand')==='hand'?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&effective(x,s).g1759HandShieldSympathy).length:0;
-  return (c.g33FaceDiscount||0)+sources*n*2+namedCastle1971(s,p,c).reduce((n,r)=>n+(r.reduction||0),0);
+  return (c.g33FaceDiscount||0)+sources*n*2+namedCastle1971(s,p,c).reduce((n,r)=>n+(r.reduction||0),0)+(c.blocker?activeUp(s,p).filter(x=>card(x).g2413BlockerDiscount).length:0);
  },
  decorate(s,p,x,c){
   if(c.type!=='creature')return c;
@@ -179,10 +179,18 @@ export function createShieldPhotoRules(api){
     g173Targets:true,g193Select:true,title:'手札に戻す相手のクリーチャーを2体まで選ぶ'
    })
   });
+  if(active&&card(x).g2413Lamoon){
+   const root=s.players[p].shields.find(r=>api.shieldCards(r).some(y=>y.uid===x.uid));
+   if(root)api.enqueue(s,p,shieldEffect(p,x,[{op:'LamoonStack2413',group:api.shieldGroup(root),rootUid:root.uid,rootSerial:root.zoneSerial||0}]));
+  }
   const defs=card(x).g658ShieldOrStart||card(x).g660ShieldEntry;
   if(active&&defs)api.enqueue(s,p,shieldEffect(p,x,defs));
   for(const y of s.players[p].hand)if(card(y).g33Parfe&&s.players[p].mana.length>=2)on(s,p,y,'Offer',{serial:y.zoneSerial||0});},
- shieldLeft(s,p,x){if(x.faceUp&&!shieldAbilitiesMuted(s,p)&&card(x).g33Mai)on(s,p,x,'FaceTop');},
+ shieldLeft(s,p,x){
+  if(!x.faceUp||shieldAbilitiesMuted(s,p))return;
+  if(card(x).g33Mai)on(s,p,x,'FaceTop');
+  if(card(x).g2413ShieldLeave)api.enqueue(s,p,shieldEffect(p,x,card(x).g2413ShieldLeave));
+ },
  entry(s,p,x,options){if(!api.isCreature(s,x))return;const c=effective(x,s);for(const source of activeUp(s,p)){const r=card(source).g1972CastleEntry;if(r&&String(c.race).includes(r.race))api.enqueue(s,p,shieldEffect(p,source,r.defs));}if(!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,x)){if(c.g33Hikari&&options.revolution)on(s,p,x,'Hikari');if(c.g33Dogi&&options.revolution)on(s,p,x,'Final');}if(ad(c))for(const y of creatures(s,p))if(effective(y,s).g33Golgini&&(y.uid!==x.uid||!options.selfMuted&&!api.selfStopped(s,p)))on(s,p,y,'TapLock');for(const castle of castles(s,1-p,'g33Shachi'))if(cost(c)>s.players[p].mana.length)on(s,1-p,castle,'Shachi',{p,target:x.uid,targetInc:x.incarnation||0,controller:1-p});},
  attack(s,p,x){
   for(const shield of activeUp(s,1-p)){const defs=card(shield).g1972EnemyAttack;if(defs)api.enqueue(s,1-p,shieldEffect(1-p,shield,defs));}

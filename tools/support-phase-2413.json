@@ -1,0 +1,302 @@
+{
+  "phase": 2413,
+  "baseline": "50bbb2c7f839dc82345b151663f1d155db21ab94",
+  "checkedAt": "2026-12-02T06:43:23.205Z",
+  "baseCount": 11362,
+  "target": 11849,
+  "description": "T2, Gi Original and The Lamoon: native G-castle entries/leaves, first-own-creature attack effects, shielding and chooser replacement.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/48486/"
+  ],
+  "cards": [
+    {
+      "id": "dm26rp1-035",
+      "name": "究極我竜塔 ティーツー",
+      "canonicalId": "dm26rp1-035",
+      "printId": "dm26rp1-035",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-035",
+      "faces": [
+        {
+          "name": "究極我竜塔 ティーツー",
+          "typeText": "G城",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "（G城は実行したら、表向きでシールド化される。このカードが表向きで自分のシールドゾーンを離れる時、かわりに墓地に置く）\nこのG城が表向きで自分のシールドゾーンに置かれた時、または各ターンはじめて自分のクリーチャーが攻撃する時、相手のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもできない。\n自分の「ブロッカー」を持つクリーチャーの召喚コストを１少なくする。ただしコストは０以下にならない。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "castle",
+        "gCastle": true,
+        "g660ShieldEntry": [
+          {
+            "op": "Target",
+            "filter": {
+              "creature": true
+            },
+            "g1257NoAttackUntilStart": true,
+            "g1356NoBlock": true
+          }
+        ],
+        "g2413FirstOwnAttack": [
+          {
+            "op": "Target",
+            "filter": {
+              "creature": true
+            },
+            "g1257NoAttackUntilStart": true,
+            "g1356NoBlock": true
+          }
+        ],
+        "g2413BlockerDiscount": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp1-035.jpg",
+      "imageSha256": "013dfca4906d744655a99db7c8817ec68c6e4117e11f227bca893139853b18d3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp1-035-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1611d9de282db6b9149f972f9cabee8ece6729baec07d786467ef019f10ded7b",
+        "allSearchIds": [
+          "dm31-011",
+          "dm26rp1-035"
+        ],
+        "allExactPrints": [
+          "dm26rp1-035"
+        ],
+        "excluded": [
+          {
+            "id": "dm31-011",
+            "name": "海魔城ティーツー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T06:43:23.205Z",
+        "sha256": "a17d942a0cfd15a6877394709ec4d25b0ca9a6ebea2b5b241f5592f459e65061",
+        "facesMatched": true,
+        "imageSha256": "013dfca4906d744655a99db7c8817ec68c6e4117e11f227bca893139853b18d3"
+      }
+    },
+    {
+      "id": "dm26rp1-002",
+      "name": "神帝の黒月 ジ・オリジナル",
+      "canonicalId": "dm26rp1-002",
+      "printId": "dm26rp1-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-002",
+      "faces": [
+        {
+          "name": "神帝の黒月 ジ・オリジナル",
+          "typeText": "G城",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "（G城は実行したら、表向きでシールド化される。このカードが表向きで自分のシールドゾーンを離れる時、かわりに墓地に置く）\nこのG城が表向きで、自分のシールドゾーンに置かれた時または離れた時、相手のタップしているクリーチャーを好きな数選び、持ち主の手札に戻してもよい。\n自分のターンの終わりに、カードを１枚引いてもよい。\n相手がクリーチャーを選ぶ時、かわりに自分が選ぶ。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "castle",
+        "gCastle": true,
+        "g660ShieldEntry": [
+          {
+            "op": "Select",
+            "owner": "opponent",
+            "origin": "battle",
+            "n": "all",
+            "optional": true,
+            "to": "hand",
+            "toOwnerHand": true,
+            "filter": {
+              "creature": true,
+              "tapped": true
+            },
+            "g173Targets": true,
+            "g193Select": true
+          }
+        ],
+        "g2413ShieldLeave": [
+          {
+            "op": "Select",
+            "owner": "opponent",
+            "origin": "battle",
+            "n": "all",
+            "optional": true,
+            "to": "hand",
+            "toOwnerHand": true,
+            "filter": {
+              "creature": true,
+              "tapped": true
+            },
+            "g173Targets": true,
+            "g193Select": true
+          }
+        ],
+        "g1971CastleEnd": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ],
+        "g2413ChooseCreature": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp1-002.jpg",
+      "imageSha256": "9389d7a63a90be78cacdd6d49986c98a731f09887ffd563b5e8bd55dcb706e79",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp1-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "cae18d19da3852b2487e036647b27734125d03e574e30497fafa62ed43b99ccc",
+        "allSearchIds": [
+          "dm26rp1-002"
+        ],
+        "allExactPrints": [
+          "dm26rp1-002"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T06:43:23.205Z",
+        "sha256": "7bf0abf9e7c9ce7d13cc12b72d160a91b2090c979a10d23dc9ad7cd8c830bf3f",
+        "facesMatched": true,
+        "imageSha256": "9389d7a63a90be78cacdd6d49986c98a731f09887ffd563b5e8bd55dcb706e79"
+      }
+    },
+    {
+      "id": "dm26rp1-001",
+      "name": "神羅の銀月 ザ・ラムーン",
+      "canonicalId": "dm26rp1-001",
+      "printId": "dm26rp1-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-001",
+      "faces": [
+        {
+          "name": "神羅の銀月 ザ・ラムーン",
+          "typeText": "G城",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "（G城は実行したら、表向きでシールド化される。このカードが表向きで自分のシールドゾーンを離れる時、かわりに墓地に置く）\nこのG城が表向きで自分のシールドゾーンに置かれた時、自分の山札の上から２枚を裏向きでこのシールドの下に置く。\n各ターン、はじめて自分のクリーチャーが攻撃する時、次の自分のターンのはじめまで、そのクリーチャーは離れない。その後、カードを１枚引く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "castle",
+        "gCastle": true,
+        "g2413Lamoon": true,
+        "g2413FirstOwnAttack": [
+          {
+            "op": "LamoonAttack2413"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp1-001.jpg",
+      "imageSha256": "79fe097ad574203b76ea6e622fd276166db0bc53397e49fa992fae143b8e6c7c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp1-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "852f1b7f29fec57dafd30768dbdca4d7b739681caf9ada3884f441bf777362ba",
+        "allSearchIds": [
+          "dm26rp1-001"
+        ],
+        "allExactPrints": [
+          "dm26rp1-001"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T06:43:23.205Z",
+        "sha256": "05bec110fca72f9a7a4e32eb7910f35285572a541fcb257a230d2a944d12ef0b",
+        "facesMatched": true,
+        "imageSha256": "79fe097ad574203b76ea6e622fd276166db0bc53397e49fa992fae143b8e6c7c"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48486/",
+      "sha256": "432d42be4ffc30755535493f3a8b63bb44df22fba905edd5bb18060cbeeba6c1",
+      "checkedAt": "2026-12-02T06:43:23.205Z",
+      "reproduced": false,
+      "tests": "tests/standard2413-effects.test.mjs",
+      "ruling": "よくある質問 QG城とはなんですか？ 参照：《神羅の銀月 ザ・ラムーン》 AG城は、通常の城とは異なる挙動をする特別な城です。カードタイプを参照する際、城としても扱います。 G城は実行したら、表向きの新しいシールドとしてシールド化されます。G城が表向きのまま自分のシールドゾーンを離れる時、置換効果でかわりに墓地に置きます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm25-012",
+      "name": "戦神アロロ",
+      "reason": "Original full text/image obtained; literal G-link verification requires unimplemented dm25-020 回神パロロ. Research separately, do not count partial link support."
+    },
+    {
+      "id": "dm33-002",
+      "name": "蒼神龍スペル・サモニオン",
+      "reason": "Full original image/text and QA42904 reviewed. Need full both-player top reveal/type/cost/power comparison including twinpact choices and current entry restrictions; hold before partial implementation."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm26rp1-031",
+      "dm26rp1-026",
+      "dm26rp1-027"
+    ],
+    "rulingScope": "All3 complete official images and exact no-reprint searches reviewed. G-castles mana1 create a new face-up shield and native face-up leave-to-grave replacement. T2 mandatory own-shield-entry and first own creature attack locks one enemy attack+block until own next start without tapping it, live blocker summon reduction1 each/min1. Gi Original optional any tapped enemy creature bounce on face-up entry/leave, optional own-end draw1, native opponent creature-choice replacement independent of shield count. Lamoon entry blind top2 underneath its captured stable shield group, no new shield, native deck/zone replacements and missing-group safety; first own creature attack grants native leave-prevention until own next start then mandatory draw1.",
+    "additionalOfficialRulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/48758/",
+        "file": "tmp/duema-target-10000/research/qa-48758.html",
+        "sha256": "624bd0030f75c8832b37597fb7006e67c0786cec44c55a0d3523f40091928709",
+        "body": "よくある質問 Q自分の《神帝の黒月 ジ・オリジナル》がシールドゾーンにあり、自分の《天災 デドダム》、《大集合！アカネ&アサギ&コハク》、《DG-パルテノン ～龍の創り出される地～》がバトルゾーンにある状況で、相手は《冥土人形ヴァミリア・バレル》を出しました。 「出た時」の能力で相手がエレメントを選ぶ際、《神帝の黒月 ジ・オリジナル》の「相手がクリーチャーを選ぶ時」の効果はどうなりますか？ Aまず、相手がどのエレメントを選びたいか決めます。 選びたいエレメントがクリーチャーだった場合、《神帝の黒月 ジ・オリジナル》の置換効果で自分がかわりにクリーチャーを選びます。この際、選べるのは《天災 デドダム》か《大集合！アカネ&アサギ&コハク》のみで、《DG-パルテノン ～龍の創り出される地～》は選べません。 選びたいエレメントが《DG-パルテノン ～龍の創り出される地～》だった場合、《神帝の黒月 ジ・オリジナル》の置換効果は適用されません。 "
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/34256/",
+        "file": "tmp/duema-target-10000/research/qa-34256.html",
+        "sha256": "ba8b52546237918ebd6ba9ff214018ac5d3488a4d0660b3d3099998e4ef3977d",
+        "body": "よくある質問 Qバトルゾーンに自分の《「迅雷」の鬼 ライジン天》が1体いて「鬼タイム」が発動中です。相手が《父なる大地》を唱えた際、バトルゾーンからマナゾーンに置くクリーチャーと、マナゾーンからバトルゾーンに出すクリーチャーを選ぶのは、どちらのプレイヤーですか？ A《「迅雷」の鬼 ライジン天》を出しているプレイヤーが、バトルゾーンから自分のマナゾーンに置くクリーチャーを1体選べます。この効果はバトルゾーンでのみ影響を与えますので、マナゾーンから出すクリーチャーを1体選ぶのは《父なる大地》を唱えたプレイヤーです。 "
+      }
+    ],
+    "additionalRuns": [
+      "online-2413"
+    ],
+    "resolvedAttempts": "Initial 10 short focused failures resolved: Target uses native implicit opponent owner (not Select syntax); blocker fixture corrected from a spell; optional draw0 and destruction assertions made literal. No long/full suite rerun."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T06:43:23.205Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm26rp1-035": 4,
+      "dm26rp1-002": 4,
+      "dm26rp1-001": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

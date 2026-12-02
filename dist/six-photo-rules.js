@@ -5477,6 +5477,16 @@ export function createSixPhotoRules(api){
   });
   break;
  case'g34_ZeroResume1686':api.resumeZero1686(s,t.defender,t.uids,t.context);break;
+ case'g34_LamoonStack2413':{
+  const root=api.findShield(own,t.group);
+  if(root&&(root.uid!==t.rootUid||(root.zoneSerial||0)===t.rootSerial))api.shieldTop(s,t.p,card(t.source),null,{count:2,intoGroup:t.group});
+  break;
+ }
+ case'g34_LamoonAttack2413':{
+  const host=sourceHost474(s,{...t,uid:t.attacker.uid,incarnation:t.attacker.incarnation});
+  if(host)stayUntilStart627(s,t,host.x);
+  start(s,t,[{op:'Draw',n:1}]);break;
+ }
  case'g34_ResumeFortifiedGuards2411':api.resumeFortifiedGuards2411(s,t.guards);break;
  case'g34_GaiaResume1685':api.resumeBreak1685(s,t.p,t.uids,t.context);break;
  case'g34_GaiaSpawn1685':{
@@ -15537,8 +15547,11 @@ const grave=s.players[p].grave.flatMap(x=>{
    const defs=effective(w,s).g2302WeaponAttack;if(defs)queue(s,p,w,defs);
   }
   if(!api.shieldAbilitiesMuted(s,p)&&(s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.some(e=>e.p===p)))
-   for(const source of s.players[p].shields.flatMap(api.shieldCards))if(source.faceUp&&card(source).g2188BlueTsunami)
-    queue(s,p,source,[{op:'Draw',n:1,optional:true}]);
+   for(const source of s.players[p].shields.flatMap(api.shieldCards))if(source.faceUp){
+    const c=card(source);
+    if(c.g2188BlueTsunami)queue(s,p,source,[{op:'Draw',n:1,optional:true}]);
+    if(c.g2413FirstOwnAttack)queue(s,p,source,c.g2413FirstOwnAttack.map(d=>d.op==='LamoonAttack2413'?{...d,attacker:{uid:x.uid,incarnation:x.incarnation||0}}:d));
+   }
 
   if(!api.selfStopped(s,p)&&!api.ignored(s,x)&&abyssCondition2034(s,p,x)){const c=effective(x,s),count=Number(!!c.g2034Abyssbel)+(c.g404Inherited||[]).filter(r=>r.grants.g2034Abyssbel).length;for(let i=0;i<count;i++)send(s,p,{...x,cardId:'dm25rp4-018',g1357Copies:undefined},'AbyssSend2034',{g2034Name:exactName(creatureFaceName(c)),g1772CarrierCost:cost(c)});}
   if(s.attackLifecycle&&x.g34Grants?.some(g=>g.turn===s.turn&&g.g1225DestroyAfterAttack))

@@ -381789,18 +381789,144 @@
       ],
       "supportBatch": "phase-2412",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-035",
+      "name": "究極我竜塔 ティーツー",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "（G城は実行したら、表向きでシールド化される。このカードが表向きで自分のシールドゾーンを離れる時、かわりに墓地に置く）\nこのG城が表向きで自分のシールドゾーンに置かれた時、または各ターンはじめて自分のクリーチャーが攻撃する時、相手のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもできない。\n自分の「ブロッカー」を持つクリーチャーの召喚コストを１少なくする。ただしコストは０以下にならない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-035",
+      "limit": 4,
+      "gCastle": true,
+      "g660ShieldEntry": [
+        {
+          "op": "Target",
+          "filter": {
+            "creature": true
+          },
+          "g1257NoAttackUntilStart": true,
+          "g1356NoBlock": true
+        }
+      ],
+      "g2413FirstOwnAttack": [
+        {
+          "op": "Target",
+          "filter": {
+            "creature": true
+          },
+          "g1257NoAttackUntilStart": true,
+          "g1356NoBlock": true
+        }
+      ],
+      "g2413BlockerDiscount": true,
+      "supportBatch": "phase-2413",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-002",
+      "name": "神帝の黒月 ジ・オリジナル",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "（G城は実行したら、表向きでシールド化される。このカードが表向きで自分のシールドゾーンを離れる時、かわりに墓地に置く）\nこのG城が表向きで、自分のシールドゾーンに置かれた時または離れた時、相手のタップしているクリーチャーを好きな数選び、持ち主の手札に戻してもよい。\n自分のターンの終わりに、カードを１枚引いてもよい。\n相手がクリーチャーを選ぶ時、かわりに自分が選ぶ。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-002",
+      "limit": 4,
+      "gCastle": true,
+      "g660ShieldEntry": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": "all",
+          "optional": true,
+          "to": "hand",
+          "toOwnerHand": true,
+          "filter": {
+            "creature": true,
+            "tapped": true
+          },
+          "g173Targets": true,
+          "g193Select": true
+        }
+      ],
+      "g2413ShieldLeave": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": "all",
+          "optional": true,
+          "to": "hand",
+          "toOwnerHand": true,
+          "filter": {
+            "creature": true,
+            "tapped": true
+          },
+          "g173Targets": true,
+          "g193Select": true
+        }
+      ],
+      "g1971CastleEnd": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g2413ChooseCreature": true,
+      "supportBatch": "phase-2413",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-001",
+      "name": "神羅の銀月 ザ・ラムーン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "（G城は実行したら、表向きでシールド化される。このカードが表向きで自分のシールドゾーンを離れる時、かわりに墓地に置く）\nこのG城が表向きで自分のシールドゾーンに置かれた時、自分の山札の上から２枚を裏向きでこのシールドの下に置く。\n各ターン、はじめて自分のクリーチャーが攻撃する時、次の自分のターンのはじめまで、そのクリーチャーは離れない。その後、カードを１枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-001",
+      "limit": 4,
+      "gCastle": true,
+      "g2413Lamoon": true,
+      "g2413FirstOwnAttack": [
+        {
+          "op": "LamoonAttack2413"
+        }
+      ],
+      "supportBatch": "phase-2413",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2412,
-    "checkedAt": "2026-12-02T06:23:54.140Z",
-    "baseCount": 11359,
+    "phase": 2413,
+    "checkedAt": "2026-12-02T06:43:23.205Z",
+    "baseCount": 11362,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11362,
+    "totalCount": 11365,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36151/"
+      "https://dm.takaratomy.co.jp/rule/qa/48486/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -420879,6 +421005,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/40368/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35709/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35966/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2412,
+        "checkedAt": "2026-12-02T06:23:54.140Z",
+        "baseCount": 11359,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11362,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36151/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
