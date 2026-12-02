@@ -6895,6 +6895,15 @@ export function createSixPhotoRules(api){
   ]));
   break;
  }
+ case'g34_RaidonUnder2427':{
+  const host=sourceHost474(s,t),x=own.battle.find(x=>x.uid===t.target&&(x.incarnation||0)===t.targetIncarnation);
+  if(!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x)||!x||x===host.x||x.sealed||x.tapped||!api.isCreature(s,x))break;
+  const ordered=t.ordered||[],remaining=api.allLayers(x).filter(x=>!ordered.includes(x.uid));
+  if(remaining.length>1){choice(s,t,'下に重ねるカードの順番を選ぶ（上から）',remaining.map(x=>opt(x.faceDown?'裏向きのカード':card(x).name,x.uid,1,x.faceDown?undefined:x.cardId)));break;}
+  if(api.attachBattleUnder2427(s,t.p,x,host.x,[...ordered,...remaining.map(x=>x.uid)]))
+   start(s,t,[{op:'ShinkaDelay543',when:'firstAttackEnd'}]);
+  break;
+ }
  case'g34_HandUnder1131':{
   const host=sourceHost474(s,t),origin=t.origin??'hand';
   const rows=api.canMoveZone(s,t.p,origin)?own[origin].filter(y=>matches(s,t.p,y,t.filter)):[];
@@ -11986,6 +11995,7 @@ export function createSixPhotoRules(api){
   if(!x||v&&!api.evolutionBases(s,t.p,card(x)).some(x=>x.uid===v))break;
   remove(own.g34Holding,x.uid);enter(s,t.p,x,v||null,t.entryOptions);break;
  }
+ case'g34_RaidonUnder2427':if(v)put(s,{...t,ordered:[...(t.ordered||[]),v]});break;
  case'g34_HandUnder1131':if(v){
   const host=sourceHost474(s,t),origin=t.origin??'hand';
   if(!host||host.x.sealed||!api.isCreature(s,host.x)||!api.canMoveZone(s,t.p,origin))break;
@@ -13608,6 +13618,11 @@ export function createSixPhotoRules(api){
   if(t.g906AttackDraw){
    const y=v&&own.battle.find(x=>x.uid===v.uid);
    if(y)start(s,t,[{op:'TurnAttackDraw613',refs:api.allLayers(y).map(key),n:t.g906AttackDraw}]);
+   break;
+  }
+  if(t.g2427UnderFirstAttack){
+   const y=v&&own.battle.find(x=>x.uid===v.uid);
+   if(y)put(s,{...t,op:'g34_RaidonUnder2427',target:y.uid,targetIncarnation:y.incarnation||0,ordered:[]});
    break;
   }
   if(t.g1307NextAttackUntap){

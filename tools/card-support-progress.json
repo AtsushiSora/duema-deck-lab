@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11850,
-  "supportedNames": 11388,
-  "pendingNames": 462,
-  "phase": 2426,
+  "supportedNames": 11389,
+  "pendingNames": 461,
+  "phase": 2427,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -133,7 +133,7 @@
   "pendingByType": {
     "クリーチャー": 225,
     "S-MAX進化クリーチャー": 3,
-    "進化クリーチャー": 37,
+    "進化クリーチャー": 36,
     "呪文": 48,
     "ルール・プラス": 1,
     "NEOクリーチャー": 11,
@@ -177,7 +177,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 313,
+    "未対応の能力文": 312,
     "複数面・特殊カードタイプまたは情報不足": 123,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -739393,16 +739393,214 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2427,
+      "checkedAt": "2026-12-02T11:18:54.986Z",
+      "baseline": "1b3632a0df9db1b8e4855533010383df7b6f74f1",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11388,
+      "currentNames": 11389,
+      "remainingNames": 460,
+      "added": [
+        {
+          "id": "dmr20-036",
+          "name": "音速 ライドン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2427,
+        "baseline": "1b3632a0df9db1b8e4855533010383df7b6f74f1",
+        "originalDefinitionsUnchanged": 11388,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11389,
+        "uniqueIds": 11389,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "existingImageUrlsUnchanged": 11388,
+        "existingImageReferenceRowsUnchanged": 15257,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2427": {
+          "name": "official-2427",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2427.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.379,
+          "log": "tmp/duema-target-10000/official-2427.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2427-all": {
+          "name": "focused-2427-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2427-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 15.439,
+          "log": "tmp/duema-target-10000/focused-2427-all.log",
+          "passed": 45,
+          "logSha256": "89f9012721412e3e0e03608a815323412416984e00f6e4d42f373f047d26fe4f"
+        },
+        "related-2427": {
+          "name": "related-2427",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1020-effects.test.mjs",
+            "tests/standard1129-effects.test.mjs",
+            "tests/standard1131-effects.test.mjs",
+            "tests/mana-payment.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.786,
+          "log": "tmp/duema-target-10000/related-2427.log",
+          "passed": 81,
+          "logSha256": "78a50ea8452e36cf6e4fe84e3679cd10a2064b491680674eb552540f382826d0"
+        },
+        "check-2427": {
+          "name": "check-2427",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.305,
+          "log": "tmp/duema-target-10000/check-2427.log",
+          "passed": 0,
+          "logSha256": "178057a85f345f922b72d33d9dd8183e6455b5bb2a55ad52b2d950c0dd441b74"
+        },
+        "audit-2427": {
+          "name": "audit-2427",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.521,
+          "log": "tmp/duema-target-10000/audit-2427.log",
+          "passed": 0,
+          "logSha256": "666c4bc8da60677e382a175fbcd09576c6eebfa3df1be6c98e67ed27bad0a673"
+        },
+        "invariants-2427": {
+          "name": "invariants-2427",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2427"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.419,
+          "log": "tmp/duema-target-10000/invariants-2427.log",
+          "passed": 0,
+          "logSha256": "22f0fb0e073db1ac1e7e356aa310a951d2c983604961dffefe87814e323091d0"
+        },
+        "delayed-2427": {
+          "name": "delayed-2427",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Luvois Shinka gained|delayed untap does not affect|a pending untap is independent|a waiting Shinka resolves",
+            "tests/standard543-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.038,
+          "log": "tmp/duema-target-10000/delayed-2427.log",
+          "passed": 10,
+          "logSha256": "1e3da0e10fa46df81178dc4abfb99d6bb3405578ebd3256dc3b62e433573defd"
+        }
+      },
+      "totalTestsPassed": 136,
+      "manifest": "tools/support-phase-2427.json",
+      "supported": 11389,
+      "pending": 461,
+      "engineVersion": "0.602.952",
+      "held": [],
+      "nextCandidates": [
+        "dmrp22-005",
+        "dm29+1d-001",
+        "dmr09-025"
+      ],
+      "verificationScope": "Official full one-print face/basic/image/current limits/reprint search; paid evolution and literal invasion entry, cost threshold and colors, optional untapped own creature excludes self/enemy/tapped/seed/sealed, physical evolution and God stacks ordered without leave or destruction, actual Tateroll becoming-base trigger, delayed first-attack-only untap across AES and encrypted service, no continuing-turn grant after decline or departure.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2427-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2427-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.29,
+          "log": "tmp/duema-target-10000/focused-2427-all-previous-1796210079477291000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2427-all.log",
+          "reason": "Initial invalid-target fixture lacked an actual seal, so native seal refresh correctly unsealed it; corrected fixture. Borrowed physical under-card test then reproduced existing native bounce ownership bug. Corrected targeted and simultaneous blocker bounce destinations, added actual SpiralGate/Surfer/Slider/Paladin owner regressions, and reran complete changed focused group and related checks."
+        },
+        {
+          "name": "focused-2427-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2427-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 14.432,
+          "log": "tmp/duema-target-10000/focused-2427-all-previous-1796210195035680000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2427-all.log",
+          "reason": "Initial invalid-target fixture lacked an actual seal, so native seal refresh correctly unsealed it; corrected fixture. Borrowed physical under-card test then reproduced existing native bounce ownership bug. Corrected targeted and simultaneous blocker bounce destinations, added actual SpiralGate/Surfer/Slider/Paladin owner regressions, and reran complete changed focused group and related checks."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2426,
-    "nextPhase": 2427,
+    "lastVerifiedPhase": 2427,
+    "nextPhase": 2428,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr20-036",
       "dmrp22-005",
-      "dm29+1d-001"
+      "dm29+1d-001",
+      "dmr09-025"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -740313,11 +740511,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2426,
-      "baseline": "6ebd40c562af4df9c11427e36aa51e2137502a15",
-      "supportedNames": 11388,
-      "artifact": "tools/target10000-registration-checkpoint-2426.json",
-      "checkedAt": "2026-12-02T11:09:33.080Z"
+      "phase": 2427,
+      "baseline": "1b3632a0df9db1b8e4855533010383df7b6f74f1",
+      "supportedNames": 11389,
+      "artifact": "tools/target10000-registration-checkpoint-2427.json",
+      "checkedAt": "2026-12-02T11:18:54.986Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -743437,8 +743635,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11388,
-      "remaining": 461,
+      "currentNames": 11389,
+      "remaining": 460,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -743447,16 +743645,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2426,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2426.json",
+      "lastPhase": 2427,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2427.json",
       "nextCandidates": [
-        "dmr20-036",
         "dmrp22-005",
-        "dm29+1d-001"
+        "dm29+1d-001",
+        "dmr09-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "9b87b65a7116e504d1693ba440671578915559fc",
-      "lastVerifiedCommit": "9b87b65a7116e504d1693ba440671578915559fc",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 462,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "33 supported names added:32 from the original494 list plus the distinct Foot Bouzu Uru Star recovered from malformed official-name alias. Verified11388, goal11849, remaining461; catalogue pending462. No duplicate or partial implementation counted."
@@ -775842,7 +776040,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2426,
+      "phase": 2427,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -776417,8 +776615,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11388,
-      "remaining": 461,
+      "currentNames": 11389,
+      "remaining": 460,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -776427,16 +776625,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2426,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2426.json",
+      "lastPhase": 2427,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2427.json",
       "nextCandidates": [
-        "dmr20-036",
         "dmrp22-005",
-        "dm29+1d-001"
+        "dm29+1d-001",
+        "dmr09-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "9b87b65a7116e504d1693ba440671578915559fc",
-      "lastVerifiedCommit": "9b87b65a7116e504d1693ba440671578915559fc",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 462,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "33 supported names added:32 from the original494 list plus the distinct Foot Bouzu Uru Star recovered from malformed official-name alias. Verified11388, goal11849, remaining461; catalogue pending462. No duplicate or partial implementation counted."
@@ -828333,10 +828531,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2426,
+    "phase": 2427,
     "threshold": 11849,
-    "supportedNames": 11388,
-    "pendingNames": 462,
+    "supportedNames": 11389,
+    "pendingNames": 461,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -828345,7 +828543,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2426.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2427.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

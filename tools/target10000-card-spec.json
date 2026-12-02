@@ -170469,5 +170469,55 @@
         }
       ]
     }
+  },
+  "dmr20-036": {
+    "phase": 2427,
+    "faces": [
+      {
+        "name": "音速 ライドン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "進化―自分の火のクリーチャー１体の上に置く。\n侵略―火のコスト３以上のクリーチャー\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分のアンタップしているクリーチャーを１体、このクリーチャーの下に重ねてもよい。そうしたら、このターンにこのクリーチャーがする最初の攻撃の終わりに、このクリーチャーをアンタップする。",
+        "race": "ソニック・コマンド/侵略者",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "civilization": "火"
+      },
+      "invasion": {
+        "colors": [
+          "火"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "anyCreature": true,
+        "min": 3
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "filter": {
+            "creature": true,
+            "untapped": true
+          },
+          "g179Other": true,
+          "optional": true,
+          "g2427UnderFirstAttack": true,
+          "title": "アンタップしている自分の他のクリーチャーを下に重ねる（任意）"
+        }
+      ]
+    }
   }
 }
