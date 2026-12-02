@@ -165173,5 +165173,151 @@
         ]
       }
     }
+  },
+  "dm34-012": {
+    "phase": 2400,
+    "faces": [
+      {
+        "name": "ギガジャドウ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ブロッカー\nこのクリーチャーをバトルゾーンに出した時、自分のシールドをすべて墓地に置く。このようにして墓地に置いたシールド１枚につき、相手は自身のクリーチャーを１体選んで破壊し、それができない場合、このクリーチャーは相手のシールドを１枚ブレイクする。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+        "race": "キマイラ",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "blocker": true,
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "GigaJadow2400"
+        }
+      ]
+    }
+  },
+  "dm34-012HC": {
+    "phase": 2400,
+    "faces": [
+      {
+        "name": "ギガジャドウ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ブロッカーブロッカー\nこのクリーチャーをバトルゾーンに出した時、自分のシールドをすべて墓地に置く。このようにして墓地に置いたシールド１枚につき、相手は自身のクリーチャーを１体選んで破壊し、それができない場合、このクリーチャーは相手のシールドを１枚ブレイクする。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+        "race": "キマイラ",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "blocker": true,
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "GigaJadow2400"
+        }
+      ]
+    }
+  },
+  "dmr15-003": {
+    "phase": 2400,
+    "faces": [
+      {
+        "name": "葬英雄 ゲンセトライセ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナ武装 ５：自分のターンの終わりに、このクリーチャーが自分の墓地にあり、自分のマナゾーンに闇のカードが５枚以上あれば、自分のクリーチャーを１体破壊してもよい。そうした場合、このクリーチャーをバトルゾーンに出す。\nマナ武装 ７：このクリーチャーが攻撃する時、自分のマナゾーンに闇のカードが７枚以上あれば、自分の墓地から好きな枚数のファンキー・ナイトメアをコストの合計が５以下になるように選び、バトルゾーンに出す。\nW・ブレイカー",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g2400GensetGraveEnd": true,
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 7,
+              "filter": {
+                "color": "闇"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "g550CostBudget": 5,
+              "filter": {
+                "creature": true,
+                "race": "ファンキー・ナイトメア"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex08-017": {
+    "phase": 2400,
+    "faces": [
+      {
+        "name": "秩序の邪将 ビホルダー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ブロッカーブロッカー\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札をシャッフルする。その後、自分の山札の上から３枚を、このクリーチャーの下に置く。（裏向きのまま、見ないで置く）\nこのクリーチャーがタップした時、下に重ねたカードを１枚見ないで選び、自分の墓地に置いてもよい。それが呪文なら、墓地からコストを支払わずに唱えてもよい。\n呪文の効果によって相手がクリーチャーを選ぶ時、このクリーチャーは選ばれない。",
+        "race": "デーモン・コマンド/モンスター",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "blocker": true,
+      "breaker": 3,
+      "spellUntargetable": true,
+      "g34Tasks": [
+        {
+          "op": "Shuffle405"
+        },
+        {
+          "op": "BeholderUnder2400"
+        }
+      ],
+      "g188Tapped": [
+        {
+          "op": "BeholderTap2400"
+        }
+      ]
+    }
   }
 }

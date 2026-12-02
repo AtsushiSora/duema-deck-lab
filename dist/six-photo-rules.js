@@ -2417,6 +2417,8 @@ export function createSixPhotoRules(api){
    if(t.rows?.length)put(s,{...t,op:'g34_GraveDeckEnd837'});
    return;
   }
+  if(t.g2400GensetCost){const r=t.rows?.[0];if(r&&s.players[r.p].battle.some(x=>x.uid===r.uid)){put(s,{...t,op:'g34_SelfGraveRevive644',serial:t.g2400Serial});move(s,[{player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.p}]);}return;}
+  if(t.g2400GigaSelect){const rows=t.rows||[],missing=Math.max(0,t.n-rows.length);put(s,task('g34_GigaBreak2400',t.g2400Caster,t.source,{...t.g2400Host,n:missing}));move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.controller??t.g2400Caster})));return;}
   if(t.g2399Twilight){const refs=(t.rows||[]).flatMap(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?[{uid:y.uid,creature:api.isCreature(s,y),cards:api.allLayers(y).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}))}]:[];});put(s,{...t,op:'g34_TwilightAfter2399',refs});move(s,refs.map(r=>({player:t.p,uid:r.uid,to:'hand',destroy:false,controller:t.p})));return;}
   if(t.g2398Frequency){put(s,{...t,op:'g34_FrequencyDest2398',rows:(t.rows||[]).flatMap(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?[{p:r.p,uid:y.uid,incarnation:y.incarnation||0}]:[];}),plans:[]});return;}
   if(t.g2388Sacrifice){
@@ -3619,6 +3621,14 @@ export function createSixPhotoRules(api){
   const n=t.refs.length;
   if(n)start(s,t,t.g2394Zabi?Array.from({length:n},()=>({op:'ExtraElement1990',max:6,filter:{creature:true,g1085Psychic:true},optional:true})):t.g2398Googol?Array.from({length:n},()=>({op:'Select',zones:['hand','grave'],n:1,deploy:true,optional:true,filter:{creature:true,max:8,any:[{color:'水'},{color:'闇'}]}})):[{op:'Select',origin:'battle',owner:'opponent',n,to:'grave',filter:{creature:true}}]);break;
  }
+ case'g34_GigaJadow2400':put(s,{...t,op:'g34_Zexy2015',selected:own.shields.filter(x=>!api.shieldCards(x).some(y=>y.g37ShieldHeld)).map(x=>x.uid),done:true,g2400Giga:true});break;
+ case'g34_GigaDestroy2400':start(s,t,[{op:'OpponentSelect',n:t.n,to:'grave',g2400GigaSelect:true,g2400Caster:t.p,g2400Host:{uid:t.uid,incarnation:t.incarnation||0},after:[{op:'GigaEmpty2400',n:t.n,g2400Caster:t.p,g2400Host:{uid:t.uid,incarnation:t.incarnation||0}}]}]);break;
+ case'g34_GigaEmpty2400':put(s,task('g34_GigaBreak2400',t.g2400Caster,t.source,{...t.g2400Host,n:t.n}));break;
+ case'g34_GigaBreak2400':if(t.n)start(s,t,[{op:'Break497',n:t.n,g747CreatureBreak:true,g913DepartedBreaker:true}]);break;
+ case'g34_GensetEnd2400':if(own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)&&ownCondition(s,t.p,{g267Mana:{n:5,filter:{color:'闇'}}}))start(s,t,[{op:'Select',origin:'battle',n:1,optional:true,filter:{creature:true},to:'grave',g2400GensetCost:true,g2400Serial:t.serial}]);break;
+ case'g34_BeholderUnder2400':{const host=sourceHost474(s,t);if(!host||host.x.sealed||!api.isCreature(s,host.x))break;for(let i=0;i<3;i++){const x=api.takeTop(s,t.p);if(!x)break;if(api.deckRedirect(s)){clear(x,'grave');api.addZone(s,t.p,'grave',x);}else{clear(x,'under');x.faceDown=true;(host.x.under??=[]).push(x);}}api.deckCheck(s,t.p);break;}
+ case'g34_BeholderTap2400':{const h=sourceHost474(s,t)?.x,rows=h&&!h.sealed?(h.under||[]).flatMap(api.allLayers):[];if(rows.length)choice(s,t,'下のカードを見ずに1枚選び、墓地に置く？',[...rows.map((x,i)=>opt('下のカード '+(i+1),{uid:x.uid,serial:(x.zoneSerial||0)+1},10)),skip()]);break;}
+ case'g34_BeholderCast2400':{const x=own.grave.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);if(x&&faces(card(x)).some(c=>c.type==='spell'))start(s,t,[{op:'GraveSpell594',g2388AnyCost:true,g2317Ref:{owner:t.p,uid:x.uid,serial:x.zoneSerial||0},optional:true}]);break;}
  case'g34_Turbo2399':if(!own.hand.length)start(s,t,[{op:'Draw',n:1}]);else start(s,t,[{op:'Discard',owner:'self',g1233AnyDiscard:true,optional:true,afterDiscardCount:{op:'g34_TurboDraw2399',g1528AllowZero:true}}]);break;
  case'g34_TurboDraw2399':start(s,t,[{op:'Draw',n:t.n+1}]);break;
  case'g34_Twilight2399':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:own.battle.length,optional:true,filter:{element:true,nonEvolution:true,race:'サイバー'},g2399Twilight:true}]);break;
@@ -5196,7 +5206,7 @@ export function createSixPhotoRules(api){
  case'g34_ZexyCount2015':{
   const event=s.g2015ShieldGraveEvents?.find(x=>x.id===t.event),n=t.g2392Noir?event?.groups.reduce((n,g)=>n+(g.arrived2392?.length||0),0)||0:event?.groups.filter(x=>x.done).length||0;
   s.g2015ShieldGraveEvents=(s.g2015ShieldGraveEvents||[]).filter(x=>x.id!==t.event);if(!s.g2015ShieldGraveEvents.length)delete s.g2015ShieldGraveEvents;
-  if(n)start(s,t,t.g2392Noir?[{op:'Select',origin:'grave',n,optional:true,to:'hand',filter:{creature:true,color:'闇'}}]:[{op:'OpponentSelect',n,to:'grave'}]);break;
+  if(n)start(s,t,t.g2400Giga?[{op:'GigaDestroy2400',n}]:t.g2392Noir?[{op:'Select',origin:'grave',n,optional:true,to:'hand',filter:{creature:true,color:'闇'}}]:[{op:'OpponentSelect',n,to:'grave'}]);break;
  }
  case'g34_Pyramid2014':{
   const selected=t.selected||[],rows=own.shields.filter(x=>!x.g37ShieldHeld);
@@ -11121,6 +11131,7 @@ export function createSixPhotoRules(api){
   if(y){(y.powerModifiers??=[]).push({amount:3000,expires:'end',who:s.active});if(enemy)api.battle(s,t.p,y,1-t.p,enemy);}break;
  }
  case'g34_FrequencyDest2398':if(v==='deckTop'||v==='deck'){const r=t.rows[t.plans?.length||0];if(r)put(s,{...t,plans:[...(t.plans||[]),{...r,to:v}]});}break;
+ case'g34_BeholderTap2400':if(v)put(s,{...t,op:'g34_MeteorSources1796',n:1,to:'grave',picked:[v.uid],defs:[{op:'BeholderCast2400',target:v.uid,serial:v.serial}]});break;
  case'g34_Miroku2386':{const h=own.battle.find(y=>y.uid===v&&!y.sealed&&api.isCreature(s,y));if(h)put(s,{...t,op:'g34_ExtraElement1990',uid:h.uid,incarnation:h.incarnation||0,max:cost(effective(h,s)),filter:{g2386Equipment:true,belowCost:cost(effective(h,s))},g2364FollowHost:true,g2386Cross:true});break;}
  case'g34_DeployDragheart1361':{
   const selected=dragheartOptions1361(s,t).find(y=>y.uid===(v?.uid??v)&&!!y.dragheartFlipped===!!v?.back&&!!y.g2387Field===!!v?.field);
@@ -16270,6 +16281,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(!x.faceDown&&card(x).g1980GraveEnd)out.push({player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:[{op:'Offer',defs:[{op:'SelfGraveRevive644',serial:x.zoneSerial||0}]}]})});
   }
   for(const x of s.players[s.active].grave){
+   if(!x.faceDown&&card(x).g2400GensetGraveEnd&&ownCondition(s,s.active,{g267Mana:{n:5,filter:{color:'闇'}}}))out.push({player:s.active,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_GensetEnd2400',s.active,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0})});
    const {g971GraveEnd,g971GraveDeployEnd}=card(x);
    const condition=!x.faceDown&&(g971GraveDeployEnd||g971GraveEnd);
    if(condition)out.push({player:s.active,uid:x.uid,source:x.cardId,effect:'extended',
