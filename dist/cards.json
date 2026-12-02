@@ -379600,19 +379600,139 @@
       ],
       "supportBatch": "phase-2392",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp18-057",
+      "name": "腐頼 ルマウス-２",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ゴースト/ビーストフォーク/ディスタス",
+      "text": "スレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nこのクリーチャーが破壊された時、自分の山札の上からカードを２枚表向きにする。そのうちの１枚をマナゾーンに置く。もう１枚がクリーチャーなら手札に加え、それ以外なら墓地に置く。\nササゲール２（ディスペクターを召喚する時、コストを２少なくしてもよい。そうしたら、このクリーチャーを破壊する。そのディスペクターのコストは０以下にはならない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp18-057",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "slayer": true,
+      "sasage": 2,
+      "g172Death": [
+        {
+          "op": "Look",
+          "n": 2,
+          "public": true,
+          "g1660PublicReveal": true,
+          "stages": [
+            {
+              "to": "mana",
+              "n": 1
+            },
+            {
+              "to": "hand",
+              "n": 1,
+              "filter": {
+                "creature": true
+              }
+            }
+          ],
+          "rest": "grave"
+        }
+      ],
+      "supportBatch": "phase-2393",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex3-001",
+      "name": "麒麟のコード シューゲイザー",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7777,
+      "race": "アンノウン・セレス",
+      "text": "W・ブレイカー\nこのクリーチャーが攻撃する時、相手は自身の手札を表向きにし、その後、自分は数字を１つ選ぶ。その後、相手は次の中から１つ選び、自分がそれを使う。\n▶相手は、選ばれた数のコストを持つ手札をすべて捨てる。その後、選ばれた数のコストを持つ相手のクリーチャーをすべて破壊する。\n▶相手は、選ばれた数ではないコストを持つ手札をすべて捨てる。その後、選ばれた数以外のコストを持つ相手のクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex3-001",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Shug2393"
+        }
+      ],
+      "supportBatch": "phase-2393",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr03-016",
+      "name": "鎧亜戦隊ディス・ミュージック",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3500,
+      "race": "ロスト・クルセイダー/エイリアン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。 ブロッカー ブロッカー\nスペース・チャージ：光/火（自分のマナゾーンに光、火のいずれかまたは両方を持つカードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq 光：ターンの終わりに、バトルゾーンにあるクリーチャーを１体アンタップする。\nq 火：このターン、自分のクリーチャーをバトルゾーンに出した時、そのクリーチャーは「スピードアタッカー」と「パワーアタッカー+2000」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr03-016",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "blocker": true,
+      "g454Space": [
+        {
+          "color": "光",
+          "defs": [
+            {
+              "op": "Schedule537",
+              "when": "turnEnd",
+              "defs": [
+                {
+                  "op": "Target",
+                  "anyOwner": true,
+                  "untap": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "color": "火",
+          "defs": [
+            {
+              "op": "MusicFire2393"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2393",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2392,
-    "checkedAt": "2026-12-02T02:46:22.166Z",
-    "baseCount": 11303,
+    "phase": 2393,
+    "checkedAt": "2026-12-02T02:57:36.004Z",
+    "baseCount": 11306,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11306,
+    "totalCount": 11309,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35712/",
-      "https://dm.takaratomy.co.jp/rule/qa/40629/"
+      "https://dm.takaratomy.co.jp/rule/qa/44319/",
+      "https://dm.takaratomy.co.jp/rule/qa/44608/",
+      "https://dm.takaratomy.co.jp/rule/qa/44609/",
+      "https://dm.takaratomy.co.jp/rule/qa/44610/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36461/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -418369,6 +418489,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/34399/",
           "https://dm.takaratomy.co.jp/rule/qa/40158/",
           "https://dm.takaratomy.co.jp/rule/qa/49602/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2392,
+        "checkedAt": "2026-12-02T02:46:22.166Z",
+        "baseCount": 11303,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11306,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35712/",
+          "https://dm.takaratomy.co.jp/rule/qa/40629/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
