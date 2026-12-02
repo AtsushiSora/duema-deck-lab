@@ -20,6 +20,17 @@ export function createShieldPhotoRules(api){
  const activeCrest=(s,c)=>!api.spellIgnored(s,c);
  const momoKey=x=>x.uid+'@'+(x.incarnation||0),momos=(s,p)=>s.players[p].battle.filter(x=>card(x).g41Momo&&!api.ignored(s,x)&&api.isCreature(s,x)&&s.g41MomoUsed?.[momoKey(x)]!==s.turn);
  const replaceable=(s,pending,to)=>!pending.options.virtualArgs||api.canReplaceExecution(s,pending.p,pending.options.virtualArgs[0],to);
+ // Execution replacement happens before recordUse/cast triggers. Rule101.5b gives
+ // the active player's optional replacement the first opportunity, even on own spells.
+ const mercuryUnder=x=>[x,...(x.godLinks||[])].flatMap(y=>(y.under||[]).flatMap(api.layers));
+ const mercuries=(s,p)=>creatures(s,p).filter(x=>!api.ignored(s,x)&&effective(x,s).g2437Mercury&&mercuryUnder(x).length);
+ function executionChoices(s,p,pending){
+  const opts=[];
+  if(p===1-pending.p&&replaceable(s,pending,'grave')&&creatures(s,p).some(x=>!api.ignored(s,x)&&effective(x,s).g33Hikari))opts.push(...up(s,p).map(x=>opt(card(x).name+'を裏返し、実行するカードを墓地へ',x.uid,30,x.cardId)));
+  if(p===1-pending.p&&replaceable(s,pending,'mana'))opts.push(...momos(s,p).map(x=>opt(card(x).name+'で実行するカードをマナへ',{momo:momoKey(x)},30,x.cardId)));
+  if(pending.c.type==='spell'&&replaceable(s,pending,'grave'))for(const x of mercuries(s,p))for(const y of mercuryUnder(x))opts.push(opt(card(x).name+'：'+card(y).name+'を墓地に置き、呪文の実行を置き換える',{mercury:momoKey(x),under:y.uid},30,y.cardId));
+  return opts;
+ }
  const pool=(s,t)=>(t.ids||[]).map(uid=>s.players[t.p].deck.find(x=>x.uid===uid)).filter(Boolean);
  function look(s,t,n){if(api.deckLocked(s,t.p))return[];const own=s.players[t.p],protectedIds=new Set(Object.entries(own).filter(([k,v])=>Array.isArray(v)&&/Protected$|Reveals$/.test(k)).flatMap(([,v])=>v)),xs=policyLook(s,t.p,n,own.deck.filter(x=>!protectedIds.has(x.uid)),api);own.g33Protected=[...(own.g33Protected||[]),...xs.map(x=>x.uid)];api.log(s,t.p,'look',card(t.source).name+'：山札の上'+xs.length+'枚を確認',{cardId:t.source});return xs.map(x=>x.uid);}
  function release(s,p,uid){s.players[p].g33Protected=(s.players[p].g33Protected||[]).filter(x=>x!==uid);}
@@ -79,10 +90,31 @@ export function createShieldPhotoRules(api){
  case'g33_UntapDragons':for(const x of creatures(s,t.p))if(dragon(effective(x,s)))api.untap(s,t.p,x);break;
  case'g33_UntapArmored':for(const x of creatures(s,t.p))if(armored(effective(x,s)))api.untap(s,t.p,x);break;
  case'g33_Shachi':{const x=own.battle.find(x=>x.uid===t.target&&(x.incarnation||0)===t.targetInc);if(x&&api.isCreature(s,x))move(s,[{player:t.p,uid:x.uid,to:'grave',by:1-t.p}]);break;}
- case'g33_Counter':{const pending=s.g33Executions?.find(x=>x.inst.uid===t.target),xs=up(s,t.p);if(!pending)break;const opts=[];if(replaceable(s,pending,'grave')&&creatures(s,t.p).some(x=>effective(x,s).g33Hikari))opts.push(...xs.map(x=>opt(card(x).name+'を裏返し、実行するカードを墓地へ',x.uid,30,x.cardId)));if(replaceable(s,pending,'mana'))opts.push(...momos(s,t.p).map(x=>opt(card(x).name+'で実行するカードをマナへ',{momo:momoKey(x)},30,x.cardId)));if(opts.length)choice(s,t,'「'+pending.c.name+'」の実行を置き換える？',[...opts,skip()]);else finishExecution(s,t.target,null);break;}
+ case'g33_Counter':{const pending=s.g33Executions?.find(x=>x.inst.uid===t.target);if(!pending)break;const opts=executionChoices(s,t.p,pending);if(opts.length)choice(s,t,'「'+pending.c.name+'」の実行を置き換える？',[...opts,skip()]);else finishExecution(s,t.target,null,t.p);break;}
  default:throw Error('未実装の表向きシールド効果：'+t.op);
  }return true;}
- function finishExecution(s,uid,selection){const i=s.g33Executions?.findIndex(x=>x.inst.uid===uid);if(i===undefined||i<0)return;const pending=s.g33Executions.splice(i,1)[0];if(selection){const momo=selection.momo&&momos(s,1-pending.p).find(x=>momoKey(x)===selection.momo),shield=!selection.momo&&up(s,1-pending.p).find(x=>x.uid===selection),to=momo?'mana':'grave';if((momo||shield)&&replaceable(s,pending,to)&&(!pending.options.virtualArgs||api.replaceExecutionCard(s,pending.p,pending.options.virtualArgs[0],to))){if(momo)(s.g41MomoUsed??={})[momoKey(momo)]=s.turn;else shield.faceUp=false;if(!pending.options.virtualArgs){clear(pending.inst,to);api.addZone(s,pending.inst.cardOwner??pending.p,to,pending.inst);}api.log(s,1-pending.p,'executeReplaced',pending.c.name+'の実行を置き換え、'+(momo?'マナ':'墓地')+'に置いた',{cardId:pending.inst.cardId});return;}}if(pending.options.virtualArgs)api.castBattleSpell(s,pending.p,...pending.options.virtualArgs,true);else api.completeExecution(s,pending.p,pending.inst,pending.c,pending.options);}
+ function finishExecution(s,uid,selection,controller){
+  const i=s.g33Executions?.findIndex(x=>x.inst.uid===uid);if(i===undefined||i<0)return;
+  const pending=s.g33Executions[i],p=controller??1-pending.p;
+  if(selection){
+   const mercury=selection.mercury&&mercuries(s,p).find(x=>momoKey(x)===selection.mercury),under=mercury&&mercuryUnder(mercury).find(x=>x.uid===selection.under),
+    momo=p===1-pending.p&&selection.momo&&momos(s,p).find(x=>momoKey(x)===selection.momo),shield=p===1-pending.p&&!selection.momo&&!selection.mercury&&up(s,p).find(x=>x.uid===selection),to=momo?'mana':'grave';
+   if((under||momo||shield)&&replaceable(s,pending,to)){
+    // The Meteor card and the executed card move as the replacement itself;
+    // neither move starts another replacement for this event (rule101.5a).
+    s.g33Executions.splice(i,1);
+    if(under)api.moveMeteorSources1796(s,p,{uid:mercury.uid,incarnation:mercury.incarnation||0,g2436GodUnder:true,g2437Replacement:true},[{uid:under.uid,to:'grave'}],p);
+    if(pending.options.virtualArgs)api.replaceExecutionCard(s,pending.p,pending.options.virtualArgs[0],to);
+    else api.placeExecutionReplacement2437(s,pending.p,pending.inst,to);
+    if(momo)(s.g41MomoUsed??={})[momoKey(momo)]=s.turn;else if(shield)shield.faceUp=false;
+    api.log(s,p,'executeReplaced',pending.c.name+'の実行を置き換え、'+(momo?'マナ':'墓地')+'に置いた',{cardId:pending.inst.cardId});return;
+   }
+  }
+  const next=pending.g2437Players?.[pending.g2437Players.indexOf(p)+1];
+  if(next!==undefined){put(s,task('g33_Counter',next,pending.c.id,{target:uid}));return;}
+  s.g33Executions.splice(i,1);
+  if(pending.options.virtualArgs)api.castBattleSpell(s,pending.p,...pending.options.virtualArgs,true);else api.completeExecution(s,pending.p,pending.inst,pending.c,pending.options);
+ }
  function chosen(s,t,v){if(!t.op.startsWith('g33_'))return false;const own=s.players[t.p];switch(t.op){
  case'g33_FacePick':{take(s,t,v,'shields');const ids=t.ids.filter(uid=>uid!==v);if(t.resolve&&ids.length)put(s,{...t,ids,op:'g33_GravePick'});else{for(const uid of ids)take(s,t,uid,'hand');api.deckCheck(s,t.p);}break;}
  case'g33_GravePick':{const x=take(s,t,v,'grave');for(const uid of t.ids.filter(uid=>uid!==v))take(s,t,uid,'hand');put(s,{...t,op:'g33_Destroy',max:x?Math.max(...faces(card(x)).map(cost)):0});api.deckCheck(s,t.p);break;}
@@ -101,7 +133,7 @@ export function createShieldPhotoRules(api){
  case'g33_Order':put(s,{...t,ids:t.ids.filter(uid=>uid!==v.uid),[v.to]:[...(t[v.to]||[]),v.uid]});break;
  case'g33_Charge':if(v){const x=own.mana.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial),y=own.hand.find(x=>x.uid===v);if(x&&y){api.log(s,t.p,'reveal',card(y).name+'を公開',{cardId:y.cardId});if(api.canUntapMana(s,x))x.tapped=false;}}break;
  case'g33_FinalPick':if(v){const c=faces(card(own[v.origin].find(x=>x.uid===v.uid)))[v.face];if(c.evolution)put(s,task('putCreature',t.p,t.source,{uid:v.uid,origin:v.origin,execution:true,face:v.face}));else cast(s,t.p,v.uid,true,null,v.face,null,v.origin,'ファイナル革命');}break;
- case'g33_Counter':finishExecution(s,t.target,v);break;
+ case'g33_Counter':finishExecution(s,t.target,v,t.p);break;
  default:throw Error('未実装の表向きシールド選択：'+t.op);
  }return true;}
  return{run,chosen,up,activeUp,shieldAbilitiesMuted,shieldGoCount,
@@ -165,7 +197,7 @@ export function createShieldPhotoRules(api){
   if(!c.blocker&&String(c.race).includes('アウトレイジ')&&faceUpShields.some(y=>card(y).shieldGo)&&s.players[p].battle.some(y=>card(y).g668OutrageBlockers&&!api.ignored(s,y)))c={...c,blocker:true};
   return c;
  },
- beforeExecution(s,p,c,inst,options){if(c.type==='creature'||c.ignoreSpellLocks||c.type==='spell'&&api.castingProhibitionIgnored2425(s,p,c))return false;const pending={p,c,inst,options},hikari=up(s,1-p).length&&creatures(s,1-p).some(x=>card(x).g33Hikari&&!api.ignored(s,x))&&replaceable(s,pending,'grave'),momo=momos(s,1-p).length&&replaceable(s,pending,'mana');if(!hikari&&!momo)return false;(s.g33Executions??=[]).push(pending);put(s,task('g33_Counter',1-p,c.id,{target:inst.uid}));return true;},
+ beforeExecution(s,p,c,inst,options){if(c.type==='creature'||c.ignoreSpellLocks||c.type==='spell'&&api.castingProhibitionIgnored2425(s,p,c))return false;const pending={p,c,inst,options},players=[s.active,1-s.active].filter(q=>executionChoices(s,q,pending).length);if(!players.length)return false;pending.g2437Players=players;(s.g33Executions??=[]).push(pending);put(s,task('g33_Counter',players[0],c.id,{target:inst.uid}));return true;},
  minimumCost1759(s,p,c,n){return n>0&&c.type==='creature'&&!c.crossing&&(c.summonOrigin||'hand')==='hand'&&up(s,p).length&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&effective(x,s).g1759HandShieldSympathy)?Math.max(1,colors(c).length,n):n;},
  guard(s,p,x){return ad(effective(x,s))&&creatures(s,p).some(y=>effective(y,s).g33Kaku);},
  shieldAdded(s,p,x,options={}){

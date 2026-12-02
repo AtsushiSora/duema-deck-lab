@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11850,
-  "supportedNames": 11400,
-  "pendingNames": 450,
-  "phase": 2436,
-  "added": 2,
+  "supportedNames": 11401,
+  "pendingNames": 449,
+  "phase": 2437,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -170,7 +170,7 @@
     "クロスギア": 1,
     "進化クリーチャー(進化V)": 5,
     "進化サイキック・クリーチャー(超無限進化)": 1,
-    "進化クリーチャー(進化GV)": 3,
+    "進化クリーチャー(進化GV)": 2,
     "ドラグハート・ウエポン": 4,
     "G城": 1,
     "進化クリーチャー(超無限進化)": 1,
@@ -178,7 +178,7 @@
   },
   "reasons": {
     "未対応の能力文": 302,
-    "複数面・特殊カードタイプまたは情報不足": 122,
+    "複数面・特殊カードタイプまたは情報不足": 121,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
     "コスト・文明の個別処理が必要": 2,
@@ -741584,23 +741584,215 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2437,
+      "checkedAt": "2026-12-02T14:22:11.364Z",
+      "baseline": "077611751bc2ae63c87db9d495d09f327f5a54c3",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11400,
+      "currentNames": 11401,
+      "remainingNames": 448,
+      "added": [
+        {
+          "id": "dm19-s03",
+          "name": "超神星マーキュリー・ギガブリザード"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2437,
+        "baseline": "077611751bc2ae63c87db9d495d09f327f5a54c3",
+        "originalDefinitionsUnchanged": 11400,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11401,
+        "uniqueIds": 11401,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "existingImageUrlsUnchanged": 11400,
+        "existingImageReferenceRowsUnchanged": 15280,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2437": {
+          "name": "official-2437",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2437.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.312,
+          "log": "tmp/duema-target-10000/official-2437.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2437-all": {
+          "name": "focused-2437-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2437-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.11,
+          "log": "tmp/duema-target-10000/focused-2437-all.log",
+          "passed": 63,
+          "logSha256": "1ca3add109b54e1c07bee0d8da2b5fadc68af6226e9fc1062ab3e221fde722a4"
+        },
+        "related-2437": {
+          "name": "related-2437",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Hikarisma|HIKARISMA|Momo|MOMO|Minomaru|DREAM|Ora|Fatal|Meteor|Smash|Lucky|BADS|Mercury",
+            "--test-skip-pattern=CPU|simulation|worker|random|published module",
+            "tests/shield-photo.test.mjs",
+            "tests/champion-effects.test.mjs",
+            "tests/environment-effects.test.mjs",
+            "tests/standard2016-effects.test.mjs",
+            "tests/standard2434-effects.test.mjs",
+            "tests/standard2425-effects.test.mjs",
+            "tests/standard1796-effects.test.mjs",
+            "tests/standard1741-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.596,
+          "log": "tmp/duema-target-10000/related-2437.log",
+          "passed": 127,
+          "logSha256": "52d5e6a2876d9f64731669cede0fb5636d476ea786cf91f5c31124076e3106c6"
+        },
+        "check-2437": {
+          "name": "check-2437",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.843,
+          "log": "tmp/duema-target-10000/check-2437.log",
+          "passed": 0,
+          "logSha256": "affbbd93d5e5d8d7fc6e6fed6f70c959fb0e654c9811e4dff3a3c25f081f80a4"
+        },
+        "audit-2437": {
+          "name": "audit-2437",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.432,
+          "log": "tmp/duema-target-10000/audit-2437.log",
+          "passed": 0,
+          "logSha256": "179165a6a890c2116252e153d06c0960704b876062bd290a4ced20ba9003b081"
+        },
+        "invariants-2437": {
+          "name": "invariants-2437",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2437"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.41,
+          "log": "tmp/duema-target-10000/invariants-2437.log",
+          "passed": 0,
+          "logSha256": "806764dee2e2b9d0f62435f8d773090262dc3a757ea663f7187f70644f1efe9e"
+        },
+        "focused-2437-extra": {
+          "name": "focused-2437-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Mercury extra",
+            "tests/standard2437-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.028,
+          "log": "tmp/duema-target-10000/focused-2437-extra.log",
+          "passed": 4,
+          "logSha256": "8dcd847dcaccfcc7412137591b3d1933d952d2b504df2a0aa22f4f40b3d55c8b"
+        }
+      },
+      "totalTestsPassed": 194,
+      "manifest": "tools/support-phase-2437.json",
+      "supported": 11401,
+      "pending": 449,
+      "engineVersion": "0.602.962",
+      "held": [
+        {
+          "id": "dmx15-002",
+          "reason": "Complete360 planar/name-aware God graph still required; QA32475 literal reproduction remains pending."
+        },
+        {
+          "id": "dmex08-169",
+          "reason": "Whole creature-presence ignore differs from existing ability mute; not partially registered."
+        }
+      ],
+      "nextCandidates": [
+        "dm02-044",
+        "dmrp15-019",
+        "dmex13-km1"
+      ],
+      "verificationScope": "Both official print images, full texts and current restrictions. Latest DM26EX5 wording controls execution replacement before cast registration, not old effect blanking. GV3 from any allowed race combination, T3, optional per-spell one physical under card, own or opponent spells, active-player replacement precedence101.5b, no replacement chain101.5a, physical/virtual sources, owner moves, saved and account choices. Old QA35431 checked for both players and Charger/Cyclone grave finish; obsolete cast wording superseded by latest reprint.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2437-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2437-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 8.28,
+          "log": "tmp/duema-target-10000/focused-2437-all-previous-1796221206354821000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2437-all.log",
+          "reason": "First focused run failed only because test loop iterated the same mutable under-array being shortened by Meteor. Changed fixture loop to a snapshot; all63 then passed. Added4 fresh tests for nonactive S-trigger priority and old g33 saved decisions; no unchanged broad test repeated."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2436,
-    "nextPhase": 2437,
-    "workInProgress": {
-      "phase": 2437,
-      "status": "official-research-only-not-registered",
-      "baseline": "aee26fdcbd55ac1568ea349e6478cad985a756fd",
-      "artifact": "tools/target10000-registration-research-2437.json",
-      "cards": [],
-      "note": "No card definition or count added. Full semantic requirements and official evidence persisted; next action implement complete Nameless360 or select a different complete candidate, never partial."
-    },
+    "lastVerifiedPhase": 2437,
+    "nextPhase": 2438,
+    "workInProgress": null,
     "nextCandidates": [
-      "dm19-s03",
       "dm02-044",
-      "dmx15-002"
+      "dmrp15-019",
+      "dmex13-km1"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -742511,11 +742703,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2436,
-      "baseline": "9f75992f8f6dde7c415b6daa624e74b3d56ef44c",
-      "supportedNames": 11400,
-      "artifact": "tools/target10000-registration-checkpoint-2436.json",
-      "checkedAt": "2026-12-02T13:58:16.356Z"
+      "phase": 2437,
+      "baseline": "077611751bc2ae63c87db9d495d09f327f5a54c3",
+      "supportedNames": 11401,
+      "artifact": "tools/target10000-registration-checkpoint-2437.json",
+      "checkedAt": "2026-12-02T14:22:11.364Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -745635,8 +745827,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11400,
-      "remaining": 449,
+      "currentNames": 11401,
+      "remaining": 448,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -745645,19 +745837,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2436,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2436.json",
+      "lastPhase": 2437,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2437.json",
       "nextCandidates": [
-        "dm19-s03",
         "dm02-044",
-        "dmx15-002"
+        "dmrp15-019",
+        "dmex13-km1"
       ],
-      "resumeProcedure": "Research checkpoint tools/target10000-registration-research-2437.json records full Nameless360 planar/rerename/Atari requirements and holds literal ADAM QA32475. Next implement complete Mercury dm19-s03 latest reprint via native beforeExecution, with actual both-player Meteor/virtual casts, then full focused/regression/check/audit/invariants and local commit. Do not use Ora effect-blanking semantics or count partial support. ExistingIDs/formats, old21 pending and new ADAM literal pending remain intact. No publication/Netlify or whole npm test.",
-      "lastVerifiedCodeCommit": "d88904145bf8322066c6c8fb067767e743d444ce",
-      "lastVerifiedCommit": "d88904145bf8322066c6c8fb067767e743d444ce",
-      "originalListRemaining": 450,
+      "resumeProcedure": "Next complete Gigastand dm02-044 discard-before-grave-return replacement with actual QA35021 AquaSoldier simultaneous sequencing, or another complete candidate. Preserve old21 verification pending and ADAM literal QA32475. No whole npm test, unchanged long AI groups, push, publication or Netlify.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 449,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "45 supported names added:44 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed name alias. Verified11400, target11849, remaining449; catalogue pending450. No partial or duplicate counted. ADAM own ability implementation is verified; exact QA32475 Nameless360 partner reproduction remains separately recorded, with actual supported mixed-evolution God analogue passed."
+      "countExplanation": "46 supported names added:45 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed alias. Verified11401, numeric target11849 remaining448, original catalogue pending449. No partial or duplicate counted. Literal ADAM QA32475 unsupported Nameless360 partner remains recorded separately."
     },
     "resolvedRegistrationValidations": [
       {
@@ -778040,18 +778232,8 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2436,
-      "registeredCardVerificationPending": [
-        {
-          "id": "dm34-009",
-          "name": "蒼世神 ADAM",
-          "target": "Literal QA32475 Nameless God360 named EVE + ADAM",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/32475/",
-          "reason": "Native mixed-evolution linked rule passed with fully supported central RRR+M. Nameless God dm x15-002 central G-link360 name-aware graph not implemented, so exact named-partner reproduction remains unverified; ADAM complete own abilities and native EVE link are tested.",
-          "dependency": "dmx15-002",
-          "tests": "tests/standard2436-effects.test.mjs"
-        }
-      ],
+      "phase": 2437,
+      "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -778688,8 +778870,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11400,
-      "remaining": 449,
+      "currentNames": 11401,
+      "remaining": 448,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -778698,19 +778880,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2436,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2436.json",
+      "lastPhase": 2437,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2437.json",
       "nextCandidates": [
-        "dm19-s03",
         "dm02-044",
-        "dmx15-002"
+        "dmrp15-019",
+        "dmex13-km1"
       ],
-      "resumeProcedure": "Research checkpoint tools/target10000-registration-research-2437.json records full Nameless360 planar/rerename/Atari requirements and holds literal ADAM QA32475. Next implement complete Mercury dm19-s03 latest reprint via native beforeExecution, with actual both-player Meteor/virtual casts, then full focused/regression/check/audit/invariants and local commit. Do not use Ora effect-blanking semantics or count partial support. ExistingIDs/formats, old21 pending and new ADAM literal pending remain intact. No publication/Netlify or whole npm test.",
-      "lastVerifiedCodeCommit": "d88904145bf8322066c6c8fb067767e743d444ce",
-      "lastVerifiedCommit": "d88904145bf8322066c6c8fb067767e743d444ce",
-      "originalListRemaining": 450,
+      "resumeProcedure": "Next complete Gigastand dm02-044 discard-before-grave-return replacement with actual QA35021 AquaSoldier simultaneous sequencing, or another complete candidate. Preserve old21 verification pending and ADAM literal QA32475. No whole npm test, unchanged long AI groups, push, publication or Netlify.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 449,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "45 supported names added:44 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed name alias. Verified11400, target11849, remaining449; catalogue pending450. No partial or duplicate counted. ADAM own ability implementation is verified; exact QA32475 Nameless360 partner reproduction remains separately recorded, with actual supported mixed-evolution God analogue passed."
+      "countExplanation": "46 supported names added:45 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed alias. Verified11401, numeric target11849 remaining448, original catalogue pending449. No partial or duplicate counted. Literal ADAM QA32475 unsupported Nameless360 partner remains recorded separately."
     },
     "researchContinuation": {
       "nextPhase": 2424,
@@ -830711,10 +830893,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2436,
+    "phase": 2437,
     "threshold": 11849,
-    "supportedNames": 11400,
-    "pendingNames": 450,
+    "supportedNames": 11401,
+    "pendingNames": 449,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -830723,7 +830905,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2436.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2437.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
