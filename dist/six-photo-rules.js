@@ -7141,9 +7141,9 @@ export function createSixPhotoRules(api){
  case'g34_MeteorReplace1796':{
   const plans=t.plans||[],uid=t.picked[plans.length];
   if(uid===undefined){
-   const refs=t.g2224Death||t.g2326Variable?plans.flatMap(r=>{const host=sourceHost474(s,t)?.x,x=host&&(host.under||[]).flatMap(api.allLayers).find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];}):[];
+   const refs=t.g2224Death||t.g2326Variable||t.g2469Mode?plans.flatMap(r=>{const host=sourceHost474(s,t)?.x,x=host&&(host.under||[]).flatMap(api.allLayers).find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];}):[];
    if(api.moveMeteorSources1796(s,t.p,{...t.host,...(t.g2436GodUnder?{g2436GodUnder:true}:{})},plans,t.p)){
-    start(s,t,t.g2326Variable?[{op:'MeteorCount2326',refs,mode:t.g2326Mode}]:t.g2224Death?[{op:'DeathPower2224',refs}]:t.g1804ShieldPlus?[{op:'ShieldPlusCost1804',paidUid:t.picked[0]}]:t.defs||[]);
+    start(s,t,t.g2469Mode?[{op:'MeteorPaid2469',refs,mode:t.g2469Mode}]:t.g2326Variable?[{op:'MeteorCount2326',refs,mode:t.g2326Mode}]:t.g2224Death?[{op:'DeathPower2224',refs}]:t.g1804ShieldPlus?[{op:'ShieldPlusCost1804',paidUid:t.picked[0]}]:t.defs||[]);
     // A constant forbidden-zone loss must precede the queued victory (QA41756).
     api.powerCleanup(s);
    }
@@ -7154,6 +7154,20 @@ export function createSixPhotoRules(api){
    ...replacements.map(r=>opt(card(r.cardId).name+'を使う',true,10,r.cardId)),skip()
   ],1-t.p);
   else put(s,{...t,plans:[...plans,{uid,to:t.to}]});
+  break;
+ }
+ case'g34_MeteorPaid2469':{
+  // A replacement to mana is not a creature placed in a graveyard. Keep exact
+  // physical visits, including owner changes, when examining the paid cards.
+  const paid=s.players.flatMap((row,p)=>row.grave.filter(x=>t.refs.some(r=>r.uid===x.uid&&(x.zoneSerial||0)===r.serial)).map(x=>({p,c:api.zoneCard(s,p,x,'grave')})));
+  if(t.mode==='kirin'){
+   const names=paid.flatMap(({c})=>faces(c).filter(f=>f.type==='creature').flatMap(decoNames2041));
+   // The paid attempt still looks and shuffles when it yields no creature name.
+   start(s,t,[{op:'LookDeploy530',g201Search:true,g841DeckPeek:true,limit:1,n:own.deck.length,rest:'shuffle',filter:{creature:true,g2043CreatureNames:names}}]);
+  }else if(t.mode==='gShiden'){
+   const untap=paid.some(({p,c})=>p===t.p&&faces(c).some(f=>race(f,'ドラゴン')&&decoNames2041(f).some(n=>n.includes('紫電'))));
+   start(s,t,[{op:'Select',owner:'opponent',origin:'battle',n:'all',optional:true,to:'grave',filter:{creature:true},g173Targets:true,g193Select:true,g506PowerBudget:9000,after:untap?[{op:'Untap',g191First:true}]:[]}]);
+  }
   break;
  }
  case'g34_MeteorCount2326':{
@@ -7177,7 +7191,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_MeteorReload871':{
   const host=sourceHost474(s,t);
-  if(host&&!host.x.sealed&&api.isCreature(s,host.x)){
+  if(!t.g2469KeepSources&&host&&!host.x.sealed&&api.isCreature(s,host.x)){
    const under=(host.x.under||[]).flatMap(api.allLayers);
    for(const y of under)api.moveBattleCard(s,host.p,y.uid,'hand',{controller:t.p});
   }

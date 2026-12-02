@@ -384720,18 +384720,108 @@
       ],
       "supportBatch": "phase-2468",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26-s05",
+      "name": "双流星キリン・レガシー",
+      "civ": "水/火/自然",
+      "civilizations": [
+        "水",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 12000,
+      "race": "フェニックス",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化V-自分の多色クリーチャー２体の上に置く。\nメテオバーン-自分の進化ではない多色クリーチャーを召喚した時、このクリーチャーの下にあるカードを１枚墓地に置いてもよい。\nそうした場合、自分の山札を見る。その中から、墓地に置いたクリーチャーと同じ名前のクリーチャーを１体選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26-s05",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "multicolor": true
+          },
+          {
+            "multicolor": true
+          }
+        ]
+      },
+      "breaker": 2,
+      "g808SummonWatch": {
+        "multicolor": true,
+        "g2185NonEvolution": true,
+        "defs": [
+          {
+            "op": "MeteorSources1796",
+            "n": 1,
+            "to": "grave",
+            "g2469Mode": "kirin"
+          }
+        ]
+      },
+      "supportBatch": "phase-2469",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-004",
+      "name": "超竜G・紫電・ドラゴン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "アーマード・ドラゴン/サムライ",
+      "text": "進化 - 自分のファイアー・バード１体の上に置く。\n自分のドラゴンが攻撃する時、自分の山札の上から１枚目を表向きにする。そのカードがクリーチャーであれば、このクリーチャーの下に置いてもよい。\nメテオバーン - このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを３枚選び墓地に置いてもよい。そうした場合、相手のクリーチャーをパワーの合計が9000以下になるように好きな数選び、破壊する。このようにして、名前に《紫電》とあるドラゴンを自分の墓地に置いた場合、このクリーチャーをアンタップする。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-004",
+      "limit": 4,
+      "evolution": {
+        "race": "ファイアー・バード"
+      },
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "race": "ドラゴン"
+        },
+        "defs": [
+          {
+            "op": "MeteorReload871",
+            "g2469KeepSources": true
+          }
+        ]
+      },
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": 3,
+          "to": "grave",
+          "g2469Mode": "gShiden"
+        }
+      ],
+      "supportBatch": "phase-2469",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2468,
-    "checkedAt": "2026-12-02T22:20:49.404Z",
-    "baseCount": 11438,
+    "phase": 2469,
+    "checkedAt": "2026-12-02T22:37:15.817Z",
+    "baseCount": 11440,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11440,
+    "totalCount": 11442,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35769/"
+      "https://dm.takaratomy.co.jp/rule/qa/39314/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35923/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -424672,6 +424762,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35742/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35743/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2468,
+        "checkedAt": "2026-12-02T22:20:49.404Z",
+        "baseCount": 11438,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11440,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35769/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
