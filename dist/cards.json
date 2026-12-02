@@ -380718,22 +380718,153 @@
       },
       "supportBatch": "phase-2402",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-006",
+      "name": "暗雲タル漆黒ノ魔剣",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 3,
+      "power": 0,
+      "race": "デーモン・コマンド/マスターズ・レガシー/フュージョナー",
+      "text": "{GS} G・ストライク\nシンカライズ\nこのタマシードが出た時、自分の手札を２枚まで捨て、その枚数より１枚多くカードを引く。その後、このタマシードを自分のNEOクリーチャーまたは進化クリーチャー１体の下に置いてもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n【剣・ソウル】\nこのクリーチャーが攻撃する時、このクリーチャーの名前が《究極の虚 ジャシン＝ヴリドガルド》で、これが３つの異なるソウルを持っていれば、各相手のクリーチャーをすべて破壊し、このクリーチャーはシールドを好きな数ブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-006",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "gStrike": true,
+      "shinkalize": true,
+      "g34Tasks": [
+        {
+          "op": "TsurugiLoot2403"
+        }
+      ],
+      "g404Soul": {
+        "g558Souls": [
+          "剣"
+        ],
+        "g34Attack": [
+          {
+            "op": "TsurugiAttack2403"
+          }
+        ]
+      },
+      "supportBatch": "phase-2403",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-030",
+      "name": "真紅の魔光大帝ネロ・グリフィス・マイヤー",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12000,
+      "race": "エンジェル・コマンド/ダークロード/ナイト",
+      "text": "ブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーが出た時、自分の墓地にある呪文１枚につき、相手のクリーチャーを１体選び、タップする。次の相手のターンのはじめに、それらのクリーチャーはアンタップしない。\n自分が呪文を唱えた時、その呪文のコスト以下のナイトを１枚、自分の墓地から出してもよい。\n自分の他のナイト・クリーチャーに「ウルトラ・セイバー：ナイト」を与える。（自分のナイトが離れる時、「ウルトラ・セイバー：ナイト」を持つクリーチャーをかわりに破壊してもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-030",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "blocker": true,
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "NeroTap2403"
+        }
+      ],
+      "g204SpellWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "CastCostDeploy595",
+            "g2403Nero": true
+          }
+        ]
+      },
+      "g1665SaverAura": {
+        "other": true,
+        "filter": {
+          "creature": true,
+          "race": "ナイト"
+        },
+        "saver": {
+          "filter": {
+            "race": "ナイト"
+          },
+          "ultra": true
+        }
+      },
+      "supportBatch": "phase-2403",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-013",
+      "name": "蒼き夢双 ドギラゴン天",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 13000,
+      "race": "メガ・コマンド・ドラゴン/革命軍/ハムカツ団",
+      "text": "革命チェンジ：水または火の、コスト５以上のドラゴン\nスピードアタッカー\nジャストダイバー\nT・ブレイカー\n自分の多色クリーチャーが出た時、カードを１枚引いてもよい。\nファイナル革命：このクリーチャーが「革命チェンジ」によって出た時、そのターン中に他の「ファイナル革命」をまだ使っていなければ、相手のクリーチャーを１体選び、持ち主の手札に戻す。その後、コストの合計がその選んだクリーチャーのコスト以下になるよう、進化ではない多色クリーチャーを２体まで、自分の手札から出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-013",
+      "limit": 4,
+      "rev": {
+        "colors": [
+          "水",
+          "火"
+        ],
+        "min": 5,
+        "race": "ドラゴン"
+      },
+      "speedAttacker": true,
+      "justDiver": true,
+      "breaker": 3,
+      "g314OtherEntry": {
+        "who": "self",
+        "g1324IncludeSelf": true,
+        "filter": {
+          "creature": true,
+          "multi": true
+        },
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "finalRev": "dogiten2403",
+      "supportBatch": "phase-2403",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2402,
-    "checkedAt": "2026-12-02T04:13:17.630Z",
-    "baseCount": 11333,
-    "newEffectCards": 2,
+    "phase": 2403,
+    "checkedAt": "2026-12-02T04:19:54.783Z",
+    "baseCount": 11335,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11335,
+    "totalCount": 11338,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36972/",
-      "https://dm.takaratomy.co.jp/rule/qa/47934/"
+      "https://dm.takaratomy.co.jp/rule/qa/47934/",
+      "https://dm.takaratomy.co.jp/rule/qa/45600/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -419657,6 +419788,22 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2402,
+        "checkedAt": "2026-12-02T04:13:17.630Z",
+        "baseCount": 11333,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11335,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36972/",
+          "https://dm.takaratomy.co.jp/rule/qa/47934/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

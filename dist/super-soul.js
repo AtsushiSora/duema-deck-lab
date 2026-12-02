@@ -6,6 +6,7 @@ export function inheritSoul404(c,inst,card,layers){
  const out={...c,g404Inherited:sources.map(x=>({uid:x.uid,source:x.cardId,grants:card(x).g404Soul}))};
  let slayers=c.g208SlayerCount||Number(!!c.slayer);
  for(const {grants:g}of out.g404Inherited){
+  if(g.g558Souls)out.g558Souls=[...new Set([...(out.g558Souls||[]),...g.g558Souls])];
   if(g.power&&out.power!=='∞')out.power=Number(out.power||0)+g.power;
   if(g.poweredBreaker){out.poweredBreaker=true;out.g1116PoweredChoice=true;}
   if(g.attackBonus)out.attackBonus=(out.attackBonus||0)+g.attackBonus;
