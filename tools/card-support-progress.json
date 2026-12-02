@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11849,
-  "supportedNames": 11408,
-  "pendingNames": 441,
-  "phase": 2443,
-  "added": 1,
+  "supportedNames": 11411,
+  "pendingNames": 438,
+  "phase": 2444,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -133,7 +133,7 @@
   "pendingByType": {
     "クリーチャー": 214,
     "S-MAX進化クリーチャー": 3,
-    "進化クリーチャー": 32,
+    "進化クリーチャー": 30,
     "呪文": 47,
     "ルール・プラス": 1,
     "NEOクリーチャー": 10,
@@ -173,12 +173,11 @@
     "進化クリーチャー(進化GV)": 2,
     "ドラグハート・ウエポン": 4,
     "G城": 1,
-    "進化クリーチャー(超無限進化)": 1,
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 295,
-    "複数面・特殊カードタイプまたは情報不足": 120,
+    "未対応の能力文": 293,
+    "複数面・特殊カードタイプまたは情報不足": 119,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
     "コスト・文明の個別処理が必要": 2,
@@ -743060,16 +743059,229 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2444,
+      "checkedAt": "2026-12-02T16:15:11.351Z",
+      "baseline": "6a5d500fa909d1f29c276ddd39e0b11b289e305a",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11408,
+      "currentNames": 11411,
+      "remainingNames": 438,
+      "added": [
+        {
+          "id": "dm09-018",
+          "name": "大勇者「猛虎の怒り」"
+        },
+        {
+          "id": "dm23-003",
+          "name": "九龍騎神ドラン・ギレオス"
+        },
+        {
+          "id": "dm34-030",
+          "name": "無限超竜ボルザード"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2444,
+        "baseline": "6a5d500fa909d1f29c276ddd39e0b11b289e305a",
+        "originalDefinitionsUnchanged": 11408,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11411,
+        "uniqueIds": 11411,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11408,
+        "existingImageReferenceRowsUnchanged": 15296,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2444": {
+          "name": "official-2444",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2444.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.418,
+          "log": "tmp/duema-target-10000/official-2444.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2444-all": {
+          "name": "focused-2444-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2444-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.558,
+          "log": "tmp/duema-target-10000/focused-2444-all.log",
+          "passed": 64,
+          "logSha256": "d231ce5b028e4e00e1e51b7d8f372133a773d40fde75e112ada931ac2b256b7a"
+        },
+        "related-2444": {
+          "name": "related-2444",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(?!.*(?:CPU|worker|simulation|random|all registered)).*$",
+            "tests/standard2027-effects.test.mjs",
+            "tests/standard1978-effects.test.mjs",
+            "tests/standard1796-effects.test.mjs",
+            "tests/standard559-effects.test.mjs",
+            "tests/standard478-effects.test.mjs",
+            "tests/standard201-effects.test.mjs",
+            "tests/standard721-effects.test.mjs",
+            "tests/standard849-effects.test.mjs",
+            "tests/card-printings.test.mjs",
+            "tests/mana-payment.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 107.897,
+          "log": "tmp/duema-target-10000/related-2444.log",
+          "passed": 416,
+          "logSha256": "3edb3c0b6222813e3f4d131a653cfee45cc634870c86adf0754d6c6fc6fc4568"
+        },
+        "check-2444": {
+          "name": "check-2444",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.49,
+          "log": "tmp/duema-target-10000/check-2444.log",
+          "passed": 0,
+          "logSha256": "aaf8e3fddb73c2877ed76cae78970c910b7a9384aa9c39b4414e2fc1b68bc801"
+        },
+        "audit-2444": {
+          "name": "audit-2444",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.549,
+          "log": "tmp/duema-target-10000/audit-2444.log",
+          "passed": 0,
+          "logSha256": "aaf5e3e057194a8f4086a22cb7c727b3c4074bfe7ea6b44745fce6106c7bed9b"
+        },
+        "invariants-2444": {
+          "name": "invariants-2444",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2444"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.474,
+          "log": "tmp/duema-target-10000/invariants-2444.log",
+          "passed": 0,
+          "logSha256": "c138030dfc88b4d8061d26e7aaa655211dc26031ff107bc248cd9b04a840f02b"
+        },
+        "focused-2444-edges": {
+          "name": "focused-2444-edges",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2444-edges.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.729,
+          "log": "tmp/duema-target-10000/focused-2444-edges.log",
+          "passed": 12,
+          "logSha256": "ac4d8d5408424d1bcef4cd76be14dc66f3a3dbb2d44705608a09421d8609641d"
+        }
+      },
+      "totalTestsPassed": 492,
+      "manifest": "tools/support-phase-2444.json",
+      "supported": 11411,
+      "pending": 438,
+      "engineVersion": "0.602.969",
+      "held": [
+        {
+          "id": "dm24-s03",
+          "reason": "Official QA_old35529 mandates enemy-top spell even harmful and says owner grave overriding replacement wording. Current QA31935/QA_old38040 instead applies owner Charger mana to foreign spells. Full original forced finish versus modern special provenance scope still needs primary-boundary confirmation; no partial registration."
+        },
+        {
+          "id": "dm05-007",
+          "reason": "Predeparture restoration timing/controller QA_old35072 remains held; not approximated by Tels replacement."
+        },
+        {
+          "id": "dmrp15-019",
+          "reason": "Global leave replacement ignore versus destination replacement classification remains held; complete primary evidence in research2442."
+        }
+      ],
+      "nextCandidates": [
+        "dm22rp1-024",
+        "dm23rp4-S01",
+        "dmx15-002"
+      ],
+      "verificationScope": "All4 exact official print images/full texts/basic info reviewed. Tiger chosen blocker is turn-scoped, intersects repeated selections, no other blockers, mandatory where legal; blocked +3000 stacks. Doran snapshots immediate evolution base effective Tyranno race at actual entry and only then private mandatory InspectHand, literal QA_old35515 Byakko; optional reveal all current physical under cards, Dragon enables mandatory untapped destruction, native W2. Bolzard native 1+ variable creature evolution, optional physical Meteor1, mandatory opponent-choice mana loss or caster-choice enemy gear/fortifying castle owner grave, W2. Native encrypted/account and ID/printing invariants.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2444-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2444-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.074,
+          "log": "tmp/duema-target-10000/focused-2444-all-previous-1796227896072789000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2444-all.log",
+          "reason": "First 7.074s focused run found new Tiger references were serialized with the existing string-key helper instead of UID/incarnation objects; corrected the actual rule. Fixture fixes: verified vanilla Dragon Zombie dm15-s03 (not guessed IDs), actual entry-silence versus Genmu cost scope, castle assertion before normal shield breaks, normalized opponent selection value. Second64 focused cases passed in9.558s. Extra edges use native crossedTo object,12 passed in2.729s. No timed-out or partial verification in phase2444."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2443,
-    "nextPhase": 2444,
+    "lastVerifiedPhase": 2444,
+    "nextPhase": 2445,
     "workInProgress": null,
     "nextCandidates": [
-      "dm24-s03",
-      "dm05-007",
-      "dm22rp1-024"
+      "dm22rp1-024",
+      "dm23rp4-S01",
+      "dmx15-002"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -743980,12 +744192,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2443,
-      "baseline": "f8fa269af5b315a13d17e294de1547815c1d313a",
-      "supportedNames": 11408,
-      "artifact": "tools/target10000-registration-checkpoint-2443.json",
-      "checkedAt": "2026-12-02T15:53:28.897Z",
-      "commit": "3adb2a6ccf0804ca5b1806ef4895d56c0b6fc4f2"
+      "phase": 2444,
+      "baseline": "6a5d500fa909d1f29c276ddd39e0b11b289e305a",
+      "supportedNames": 11411,
+      "artifact": "tools/target10000-registration-checkpoint-2444.json",
+      "checkedAt": "2026-12-02T16:15:11.351Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -747105,8 +747316,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11408,
-      "remaining": 441,
+      "currentNames": 11411,
+      "remaining": 438,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -747115,19 +747326,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2443,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2443.json",
+      "lastPhase": 2444,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2444.json",
       "nextCandidates": [
-        "dm24-s03",
-        "dm05-007",
-        "dm22rp1-024"
+        "dm22rp1-024",
+        "dm23rp4-S01",
+        "dmx15-002"
       ],
-      "resumeProcedure": "Continue actual nameKey-subtracted pending441. Phase2443 Koala Colonel fully verified:448 tests/check/audit/invariants;4 official prints and both rulings reproduced; native independently paid OD Light/Fire, all attack prohibitions including sickness and granted optional W/T breaker. Next Vacuum dm24-s03 mandatory foreign top-deck spell and forced owner-grave finish across all intrinsic finishes (QA_old35529), Shunokula dm05-007 exact pre-departure restoration/controller distinction from Tels (QA_old35072), Tiger dm22rp1-024, or complete alternate candidate. Research full images/texts/QA for next2 in tools/target10000-registration-research-2443.json. Preserve older21/full-suite unconfirmed and literal ADAM QA32475 pending. No publication/Netlify/whole npm test or unchanged long groups.",
-      "lastVerifiedCodeCommit": "3adb2a6ccf0804ca5b1806ef4895d56c0b6fc4f2",
-      "lastVerifiedCommit": "3adb2a6ccf0804ca5b1806ef4895d56c0b6fc4f2",
-      "originalListRemaining": 441,
+      "resumeProcedure": "Continue actual nameKey-subtracted pending438 from phase2444 verified code.492 tests (64focused+12edges+416related), check22.490s, audit2.549s, invariants passed. Tiger turn-long compulsory block refs and stacked blocked power; Doran actual direct-base race snapshot +QA_old35515; Bolzard all3 native Meteor modes. Vacuum held pending exact old35529/current31935 provenance finish boundary; primary evidence in tools/target10000-registration-research-2444.json. Next complete Tiger dm22rp1-024, LivingHazard dm23rp4-S01, or NamelessGod dmx15-002 needed for ADAM literalQA32475. Preserve all older21 and ADAMliteral pending; no whole suite/unchanged long groups/publication/Netlify.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 438,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "53 genuine supported names added since11355; current11408; canonical catalogue11849, remaining441. Koala Colonel4 official printings counted once. Foot Bouzu Uru Star distinct type and new-era promo reprint spelling correction retained; no partial or duplicate counted.",
+      "countExplanation": "56 genuine names added since11355; current11411; canonical catalogue11849, pending438. Phase2444 three complete evolutions and one same-nameHC alias. No partial implementation or duplicate counted. Existing Foot Bouzu Uru Star and promo spelling correction retained.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images"
     },
     "resolvedRegistrationValidations": [
@@ -779511,12 +779722,10 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2443,
+      "phase": 2444,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
-      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun.",
-      "testsPassed": 448,
-      "researchEvidence": "tools/target10000-registration-research-2443.json"
+      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
     "newlyObservedRegression2144": {
       "tests": [
@@ -780151,8 +780360,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11408,
-      "remaining": 441,
+      "currentNames": 11411,
+      "remaining": 438,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -780161,19 +780370,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2443,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2443.json",
+      "lastPhase": 2444,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2444.json",
       "nextCandidates": [
-        "dm24-s03",
-        "dm05-007",
-        "dm22rp1-024"
+        "dm22rp1-024",
+        "dm23rp4-S01",
+        "dmx15-002"
       ],
-      "resumeProcedure": "Continue actual nameKey-subtracted pending441. Phase2443 Koala Colonel fully verified:448 tests/check/audit/invariants;4 official prints and both rulings reproduced; native independently paid OD Light/Fire, all attack prohibitions including sickness and granted optional W/T breaker. Next Vacuum dm24-s03 mandatory foreign top-deck spell and forced owner-grave finish across all intrinsic finishes (QA_old35529), Shunokula dm05-007 exact pre-departure restoration/controller distinction from Tels (QA_old35072), Tiger dm22rp1-024, or complete alternate candidate. Research full images/texts/QA for next2 in tools/target10000-registration-research-2443.json. Preserve older21/full-suite unconfirmed and literal ADAM QA32475 pending. No publication/Netlify/whole npm test or unchanged long groups.",
-      "lastVerifiedCodeCommit": "3adb2a6ccf0804ca5b1806ef4895d56c0b6fc4f2",
-      "lastVerifiedCommit": "3adb2a6ccf0804ca5b1806ef4895d56c0b6fc4f2",
-      "originalListRemaining": 441,
+      "resumeProcedure": "Continue actual nameKey-subtracted pending438 from phase2444 verified code.492 tests (64focused+12edges+416related), check22.490s, audit2.549s, invariants passed. Tiger turn-long compulsory block refs and stacked blocked power; Doran actual direct-base race snapshot +QA_old35515; Bolzard all3 native Meteor modes. Vacuum held pending exact old35529/current31935 provenance finish boundary; primary evidence in tools/target10000-registration-research-2444.json. Next complete Tiger dm22rp1-024, LivingHazard dm23rp4-S01, or NamelessGod dmx15-002 needed for ADAM literalQA32475. Preserve all older21 and ADAMliteral pending; no whole suite/unchanged long groups/publication/Netlify.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 438,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "53 genuine supported names added since11355; current11408; canonical catalogue11849, remaining441. Koala Colonel4 official printings counted once. Foot Bouzu Uru Star distinct type and new-era promo reprint spelling correction retained; no partial or duplicate counted.",
+      "countExplanation": "56 genuine names added since11355; current11411; canonical catalogue11849, pending438. Phase2444 three complete evolutions and one same-nameHC alias. No partial implementation or duplicate counted. Existing Foot Bouzu Uru Star and promo spelling correction retained.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images"
     },
     "researchContinuation": {
@@ -832201,10 +832410,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2443,
+    "phase": 2444,
     "threshold": 11849,
-    "supportedNames": 11408,
-    "pendingNames": 441,
+    "supportedNames": 11411,
+    "pendingNames": 438,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -832213,7 +832422,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2443.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2444.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

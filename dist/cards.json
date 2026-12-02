@@ -383505,19 +383505,182 @@
       },
       "supportBatch": "phase-2443",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm09-018",
+      "name": "大勇者「猛虎の怒り」",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "ビーストフォーク",
+      "text": "進化-自分のビーストフォーク１体の上に置く。\nこのクリーチャーが攻撃するとき、相手の「ブロッカー」を持つクリーチャーを１体選んでもよい。このターン、そのクリーチャーは、可能であればこのクリーチャーの攻撃をブロックし、このクリーチャーは他のクリーチャーにブロックされない。\nこのクリーチャーがブロックされたとき、このターンの終わりまで、このクリーチャーのパワーは+3000される。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm09-018",
+      "limit": 4,
+      "evolution": {
+        "race": "ビーストフォーク"
+      },
+      "g34Attack": [
+        {
+          "op": "Target",
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "blocker": true
+          },
+          "g2444TigerBlock": true,
+          "title": "このターン、攻撃をブロックする相手のブロッカーを選ぶ"
+        }
+      ],
+      "g559Blocked": [
+        {
+          "op": "SelfBoost313",
+          "power": 3000,
+          "g536Source": true
+        }
+      ],
+      "supportBatch": "phase-2444",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23-003",
+      "name": "九龍騎神ドラン・ギレオス",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "ドラゴン・ゾンビ/ティラノ・ドレイク",
+      "text": "進化-自分のドラゴン・ゾンビまたはティラノ・ドレイク１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、ティラノ・ドレイクの上に置いた場合、相手の手札を見てその中から１枚選び、捨てさせる。\nこのクリーチャーが攻撃する時、このクリーチャーの下にあるカードをすべて見せてもよい。その中にドラゴンがあれば、相手のアンタップされているクリーチャーを１体破壊する。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23-003",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "evolution": {
+        "any": [
+          {
+            "race": "ドラゴン・ゾンビ"
+          },
+          {
+            "race": "ティラノ・ドレイク"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g2444Doran": true,
+      "g34Tasks": [
+        {
+          "op": "DoranEntry2444"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "title": "進化元をすべて見せる？",
+          "defs": [
+            {
+              "op": "DoranReveal2444"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2444",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-030",
+      "name": "無限超竜ボルザード",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "アーマード・ドラゴン",
+      "text": "超無限進化 - 自分のクリーチャー１体以上の上に置く。\nメテオバーン - このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、次のうちいずれかひとつを選ぶ。\n相手はカードを１枚、自身のマナゾーンから選び、墓地に置く。\nバトルゾーンにある相手のクロスギアを１枚選び、持ち主の墓地に置く。\n相手のシールドを要塞化している城を１枚選び、持ち主の墓地に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-030",
+      "limit": 4,
+      "evolution": {
+        "creature": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "creature": true
+          }
+        ],
+        "variable": true
+      },
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": 1,
+          "to": "grave",
+          "defs": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "相手が自分のマナを1枚墓地に置く",
+                  "defs": [
+                    {
+                      "op": "OpponentManaLoss478"
+                    }
+                  ]
+                },
+                {
+                  "label": "相手のクロスギアを1枚墓地に置く",
+                  "defs": [
+                    {
+                      "op": "Target",
+                      "element": true,
+                      "filter": {
+                        "g201Gear": true
+                      },
+                      "to": "grave",
+                      "toOwnerGrave": true
+                    }
+                  ]
+                },
+                {
+                  "label": "相手のシールドを要塞化している城を1枚墓地に置く",
+                  "defs": [
+                    {
+                      "op": "MysteryCastle1978",
+                      "to": "grave",
+                      "opponentOnly": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2444",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2443,
-    "checkedAt": "2026-12-02T15:44:43.539Z",
-    "baseCount": 11407,
-    "newEffectCards": 1,
+    "phase": 2444,
+    "checkedAt": "2026-12-02T16:07:38.240Z",
+    "baseCount": 11408,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11408,
+    "totalCount": 11411,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49404/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35555/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35515/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -423074,6 +423237,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37249/",
           "https://dm.takaratomy.co.jp/rule/qa/43785/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2443,
+        "checkedAt": "2026-12-02T15:44:43.539Z",
+        "baseCount": 11407,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11408,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49404/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35555/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
