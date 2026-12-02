@@ -159833,5 +159833,768 @@
         "breaker": 2
       }
     }
+  },
+  "dmx18-011": {
+    "phase": 2388,
+    "faces": [
+      {
+        "name": "煉獄刃 ヘルフエズ",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "これを装備したクリーチャーが攻撃する時、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-6000される。（パワー０以下のクリーチャーは破壊される）\n龍解：自分のターンの終わりに、そのターン、相手のクリーチャーが破壊されていれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "煉獄宮殿 ヘルクライム",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分の闇のクリーチャーが攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうした場合、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-6000される。\n龍解：相手のクリーチャーが破壊された時、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "大殺壊 ヘルセカイ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "このクリーチャーが攻撃する時、自分のクリーチャーを好きな数、破壊してもよい。こうして破壊したクリーチャー１体につき、相手のクリーチャーを１体、破壊する。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンに自分の他のクリーチャーが１体もなければ、かわりにこのドラグハートをフォートレス側に裏返す。",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2388EnemyDestroyed": true
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "field"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2387Fortress": {
+        "name": "煉獄宮殿 ヘルクライム",
+        "type": "field",
+        "cost": 7,
+        "power": 0,
+        "race": "",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "defs": [
+            {
+              "op": "SacrificeAlly413",
+              "other": true,
+              "defs": [
+                {
+                  "op": "Target",
+                  "power": -6000,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "g303DeathWatch": {
+          "opponent": true,
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "creature"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "dragheartBack": {
+        "name": "大殺壊 ヘルセカイ",
+        "type": "creature",
+        "cost": 10,
+        "power": 12000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Helsekai2388"
+          }
+        ],
+        "g2385Evasion": true,
+        "g2388NoOtherEvasion": true
+      },
+      "g2302WeaponAttack": [
+        {
+          "op": "Target",
+          "power": -6000,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dmbd14-003": {
+    "phase": 2388,
+    "faces": [
+      {
+        "name": "煉獄刃 ヘルフエズ",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "これを装備したクリーチャーが攻撃する時、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを－6000する。（パワー０以下のクリーチャーは破壊される）\n龍解：自分のターンの終わりに、そのターン中に、相手のクリーチャーが破壊されていれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "煉獄宮殿 ヘルクライム",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分の闇のクリーチャーが攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを －6000する。\n龍解：相手のクリーチャーが破壊された時、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "大殺壊 ヘルセカイ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "T・ブレイカー\nこのクリーチャーが攻撃する時、自分のクリーチャーを好きな数、破壊してもよい。こうして破壊したクリーチャー１体につき、相手のクリーチャーを１体破壊する。\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンに自分の他のクリーチャーが１体もなければ、かわりにこのドラグハートをフォートレス側に裏返す。",
+        "race": "デーモン・コマンド・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2388EnemyDestroyed": true
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "field"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2387Fortress": {
+        "name": "煉獄宮殿 ヘルクライム",
+        "type": "field",
+        "cost": 7,
+        "power": 0,
+        "race": "",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "defs": [
+            {
+              "op": "SacrificeAlly413",
+              "other": true,
+              "defs": [
+                {
+                  "op": "Target",
+                  "power": -6000,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "g303DeathWatch": {
+          "opponent": true,
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "creature"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "dragheartBack": {
+        "name": "大殺壊 ヘルセカイ",
+        "type": "creature",
+        "cost": 10,
+        "power": 12000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Helsekai2388"
+          }
+        ],
+        "g2385Evasion": true,
+        "g2388NoOtherEvasion": true
+      },
+      "g2302WeaponAttack": [
+        {
+          "op": "Target",
+          "power": -6000,
+          "filter": {
+            "creature": true
+          }
+        }
+      ]
+    }
+  },
+  "dmx18-026": {
+    "phase": 2388,
+    "faces": [
+      {
+        "name": "龍芭扇 ファンパイ",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "これを装備したクリーチャーが攻撃する時、相手は自身の山札の上から１枚目を墓地に置く。それが呪文であれば、自分がコストを支払わずに唱えてもよい。そうした場合、その後、その呪文を相手の墓地に戻す。\n龍解：自分のターンの終わりに、相手の墓地にカードが５枚以上あれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "龍脈空船 トンナンシャーペ",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分の水のクリーチャーが攻撃する時、相手は自身の山札の上から１枚目を墓地に置く。それが呪文であれば、自分がコストを支払わずに唱えてもよい。そうした場合、その後、その呪文を相手の墓地に置く。\n龍解：自分のターンのはじめに、相手の墓地にカードが10枚以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "亜空艦 ダイスーシドラ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "このクリーチャーが攻撃する時、いずれかのプレイヤーの墓地から呪文を１枚、コストを支払わずに唱えてもよい。そうした場合、その後、その呪文を持ち主に墓地に置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "クリスタル・コマンド・ドラゴン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2388EnemyGrave": 5
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "field"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2387Fortress": {
+        "name": "龍脈空船 トンナンシャーペ",
+        "type": "field",
+        "cost": 5,
+        "power": 0,
+        "race": "",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-026b.jpg",
+        "g34Tasks": [],
+        "g174Start": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2388EnemyGrave": 10
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "defs": [
+            {
+              "op": "FanPaiMill2388"
+            }
+          ]
+        }
+      },
+      "dragheartBack": {
+        "name": "亜空艦 ダイスーシドラ",
+        "type": "creature",
+        "cost": 8,
+        "power": 11000,
+        "race": "クリスタル・コマンド・ドラゴン",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-026c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "GraveSpell594",
+            "max": 999,
+            "g2388AnyCost": true,
+            "g2388ReturnGrave": true,
+            "optional": true
+          }
+        ]
+      },
+      "g2302WeaponAttack": [
+        {
+          "op": "FanPaiMill2388"
+        }
+      ]
+    }
+  },
+  "dm23ex2-014": {
+    "phase": 2388,
+    "faces": [
+      {
+        "name": "邪帝斧 デッドアックス",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "これを装備したクリーチャーに「マッハファイター」を与え、パワーを２倍にする。\nこれを装備したクリーチャーがバトルに勝った時、負けたクリーチャーと同じ文明を持つクリーチャーではないカードを１枚、自分の超次元ゾーンから出してもよい。\n龍解：自分のターンの終わりに、自分のすべてのドラグハートのコストの合計が20以上であれば、このドラグハートをクリーチャー側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーが離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "真なる邪悪 ザ=デッドマン",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "T・ブレイカー\nこのクリーチャーが龍解した時、自分のドラグハートをすべてクリーチャー側に裏返す。\n自分のドラグハート・クリーチャーが攻撃する時、相手のクリーチャーを１体選び、マナゾーンに置く。",
+        "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2388DragheartCost": 20
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "FortressRelease1480"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "真なる邪悪 ザ=デッドマン",
+        "type": "creature",
+        "cost": 10,
+        "power": 15000,
+        "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-014b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "g1451Dragheart": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        },
+        "breaker": 3,
+        "g2383ReleaseDefs": [
+          {
+            "op": "AllDragheartCreature2388"
+          }
+        ]
+      },
+      "g2388Axe": true,
+      "g1475WeaponGrants": {
+        "machFighter": true
+      }
+    }
+  },
+  "dm25ex2-ChoG08": {
+    "phase": 2388,
+    "faces": [
+      {
+        "name": "邪帝斧 デッドアックス",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "これを装備したクリーチャーに「マッハファイター」を与え、パワーを２倍にする。\nこれを装備したクリーチャーがバトルに勝った時、負けたクリーチャーと同じ文明を持つ、クリーチャーではないエレメントを１つ、自分の超次元ゾーンから出してもよい。こうしてウエポンを出したら、これを装備したクリーチャーに装備する。\n龍解：自分のターンの終わりに、自分のすべてのドラグハートのコストの合計が20以上であれば、このドラグハートをクリーチャー側に裏返してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "真なる邪悪 ザ=デッドマン",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "T・ブレイカー\nこのクリーチャーが龍解した時、自分のドラグハートをすべてクリーチャー側に裏返す。\n自分のドラグハートが攻撃する時、相手のクリーチャーを１体選び、マナゾーンに置く。",
+        "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2388DragheartCost": 20
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "FortressRelease1480"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "真なる邪悪 ザ=デッドマン",
+        "type": "creature",
+        "cost": 10,
+        "power": 15000,
+        "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-014b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "g1451Dragheart": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        },
+        "breaker": 3,
+        "g2383ReleaseDefs": [
+          {
+            "op": "AllDragheartCreature2388"
+          }
+        ]
+      },
+      "g2388Axe": true,
+      "g1475WeaponGrants": {
+        "machFighter": true
+      }
+    }
+  },
+  "dm25ex4-SP5": {
+    "phase": 2388,
+    "faces": [
+      {
+        "name": "邪帝斧 デッドアックス",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "これを装備したクリーチャーに「マッハファイター」を与え、パワーを２倍にする。\nこれを装備したクリーチャーがバトルに勝った時、負けたクリーチャーと同じ文明を持つ、クリーチャーではないエレメントを１つ、自分の超次元ゾーンから出してもよい。こうしてウエポンを出したら、これを装備したクリーチャーに装備する。\n龍解：自分のターンの終わりに、自分のドラグハートのコストの合計が20以上なら、このドラグハートをクリーチャー側に裏返してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "真なる邪悪 ザ=デッドマン",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "T・ブレイカー\nこのクリーチャーが龍解した時、自分のドラグハートをすべてクリーチャー側に裏返す。\n自分のドラグハートが攻撃する時、相手のクリーチャーを１体選び、マナゾーンに置く。",
+        "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2388DragheartCost": 20
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "FortressRelease1480"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "真なる邪悪 ザ=デッドマン",
+        "type": "creature",
+        "cost": 10,
+        "power": 15000,
+        "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-014b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "g1451Dragheart": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        },
+        "breaker": 3,
+        "g2383ReleaseDefs": [
+          {
+            "op": "AllDragheartCreature2388"
+          }
+        ]
+      },
+      "g2388Axe": true,
+      "g1475WeaponGrants": {
+        "machFighter": true
+      }
+    }
   }
 }

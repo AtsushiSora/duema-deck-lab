@@ -378304,20 +378304,345 @@
       },
       "supportBatch": "phase-2387",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx18-011",
+      "name": "煉獄刃 ヘルフエズ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーが攻撃する時、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-6000される。（パワー０以下のクリーチャーは破壊される）\n龍解：自分のターンの終わりに、そのターン、相手のクリーチャーが破壊されていれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\n自分の闇のクリーチャーが攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうした場合、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-6000される。\n龍解：相手のクリーチャーが破壊された時、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。\n【龍解面】\nこのクリーチャーが攻撃する時、自分のクリーチャーを好きな数、破壊してもよい。こうして破壊したクリーチャー１体につき、相手のクリーチャーを１体、破壊する。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンに自分の他のクリーチャーが１体もなければ、かわりにこのドラグハートをフォートレス側に裏返す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx18-011",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2388EnemyDestroyed": true
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "field"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2387Fortress": {
+        "name": "煉獄宮殿 ヘルクライム",
+        "type": "field",
+        "cost": 7,
+        "power": 0,
+        "race": "",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "color": "闇"
+          },
+          "defs": [
+            {
+              "op": "SacrificeAlly413",
+              "other": true,
+              "defs": [
+                {
+                  "op": "Target",
+                  "power": -6000,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "g303DeathWatch": {
+          "opponent": true,
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "creature"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "dragheartBack": {
+        "name": "大殺壊 ヘルセカイ",
+        "type": "creature",
+        "cost": 10,
+        "power": 12000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Helsekai2388"
+          }
+        ],
+        "g2385Evasion": true,
+        "g2388NoOtherEvasion": true
+      },
+      "g2302WeaponAttack": [
+        {
+          "op": "Target",
+          "power": -6000,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2388",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx18-026",
+      "name": "龍芭扇 ファンパイ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーが攻撃する時、相手は自身の山札の上から１枚目を墓地に置く。それが呪文であれば、自分がコストを支払わずに唱えてもよい。そうした場合、その後、その呪文を相手の墓地に戻す。\n龍解：自分のターンの終わりに、相手の墓地にカードが５枚以上あれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\n自分の水のクリーチャーが攻撃する時、相手は自身の山札の上から１枚目を墓地に置く。それが呪文であれば、自分がコストを支払わずに唱えてもよい。そうした場合、その後、その呪文を相手の墓地に置く。\n龍解：自分のターンのはじめに、相手の墓地にカードが10枚以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。\n【龍解面】\nこのクリーチャーが攻撃する時、いずれかのプレイヤーの墓地から呪文を１枚、コストを支払わずに唱えてもよい。そうした場合、その後、その呪文を持ち主に墓地に置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx18-026",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2388EnemyGrave": 5
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "field"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2387Fortress": {
+        "name": "龍脈空船 トンナンシャーペ",
+        "type": "field",
+        "cost": 5,
+        "power": 0,
+        "race": "",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-026b.jpg",
+        "g34Tasks": [],
+        "g174Start": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2388EnemyGrave": 10
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "defs": [
+            {
+              "op": "FanPaiMill2388"
+            }
+          ]
+        }
+      },
+      "dragheartBack": {
+        "name": "亜空艦 ダイスーシドラ",
+        "type": "creature",
+        "cost": 8,
+        "power": 11000,
+        "race": "クリスタル・コマンド・ドラゴン",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-026c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "GraveSpell594",
+            "max": 999,
+            "g2388AnyCost": true,
+            "g2388ReturnGrave": true,
+            "optional": true
+          }
+        ]
+      },
+      "g2302WeaponAttack": [
+        {
+          "op": "FanPaiMill2388"
+        }
+      ],
+      "supportBatch": "phase-2388",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-014",
+      "name": "邪帝斧 デッドアックス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーに「マッハファイター」を与え、パワーを２倍にする。\nこれを装備したクリーチャーがバトルに勝った時、負けたクリーチャーと同じ文明を持つクリーチャーではないカードを１枚、自分の超次元ゾーンから出してもよい。\n龍解：自分のターンの終わりに、自分のすべてのドラグハートのコストの合計が20以上であれば、このドラグハートをクリーチャー側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーが離れた場合、そこに戻す）\n【龍解面】\nT・ブレイカー\nこのクリーチャーが龍解した時、自分のドラグハートをすべてクリーチャー側に裏返す。\n自分のドラグハート・クリーチャーが攻撃する時、相手のクリーチャーを１体選び、マナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-014",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2388DragheartCost": 20
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "FortressRelease1480"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "真なる邪悪 ザ=デッドマン",
+        "type": "creature",
+        "cost": 10,
+        "power": 15000,
+        "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-014b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "g1451Dragheart": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        },
+        "breaker": 3,
+        "g2383ReleaseDefs": [
+          {
+            "op": "AllDragheartCreature2388"
+          }
+        ]
+      },
+      "g2388Axe": true,
+      "g1475WeaponGrants": {
+        "machFighter": true
+      },
+      "supportBatch": "phase-2388",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2387,
-    "checkedAt": "2026-12-02T01:45:20.600Z",
-    "baseCount": 11287,
-    "newEffectCards": 4,
+    "phase": 2388,
+    "checkedAt": "2026-12-02T01:57:49.122Z",
+    "baseCount": 11291,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11291,
+    "totalCount": 11294,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/38724/",
+      "https://dm.takaratomy.co.jp/rule/qa/48114/",
+      "https://dm.takaratomy.co.jp/rule/qa/48113/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -416991,6 +417316,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/48155/",
           "https://dm.takaratomy.co.jp/rule/qa/48289/",
           "https://dm.takaratomy.co.jp/rule/qa/43949/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2387,
+        "checkedAt": "2026-12-02T01:45:20.600Z",
+        "baseCount": 11287,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11291,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
