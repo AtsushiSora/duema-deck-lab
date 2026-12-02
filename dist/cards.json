@@ -376782,18 +376782,252 @@
       },
       "supportBatch": "phase-2381",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr13-v01",
+      "name": "不滅槍 パーフェクト",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーがバトルゾーンから墓地以外のどこかに離れる時、離れるかわりにバトルゾーンにとどまる。\n龍解：自分のターンの終わりに、バトルゾーンに自分のクリーチャーが５体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。 （ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nブロッカー ブロッカー\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\n自分の光のドラゴンがバトルゾーンから墓地以外のどこかに離れる時、離れるかわりにバトルゾーンにとどまる。\n自分の「ブロッカー」を持つクリーチャーの、攻撃できない能力を無効にする。ただし、そのクリーチャーの召喚酔いは無効にならない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr13-v01",
+      "limit": 4,
+      "dragheart": true,
+      "g1475WeaponGrants": {
+        "g1954NonGraveStay": true
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 5,
+              "filter": {
+                "creature": true
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "天命王 エバーラスト",
+        "type": "creature",
+        "cost": 7,
+        "power": 13500,
+        "race": "エンジェル・コマンド・ドラゴン",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2382FieldTax": false,
+        "g222SpellTax": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr13-v01b.jpg",
+        "blocker": true,
+        "breaker": 3,
+        "g1675BlockerAttacks": true,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "color": "光",
+              "race": "ドラゴン"
+            },
+            "grants": {
+              "g1954NonGraveStay": true
+            }
+          }
+        ],
+        "g2382RetainSickness": true
+      },
+      "supportBatch": "phase-2382",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr14-004",
+      "name": "天守閣 龍王武陣 -闘魂モード-",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "自分の火のクリーチャーがバトルする時、そのターン、そのクリーチャーのパワーは+2000される。\n龍解：自分のターンのはじめに、バトルゾーンに自分の火のクリーチャーが２体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）\n【龍解面】\n自分のクリーチャーがバトルする時、そのターン、そのクリーチャーのパワーは+2000される。\n自分のクリーチャーがそのターンはじめてブロックされた時、そのクリーチャーをアンタップする。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr14-004",
+      "limit": 4,
+      "dragheart": true,
+      "g1600BattlePowerAura": {
+        "filter": {
+          "creature": true,
+          "color": "火"
+        },
+        "power": 2000,
+        "fieldSource": true
+      },
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 2,
+              "filter": {
+                "creature": true,
+                "color": "火"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "熱血龍 ガイシュカク",
+        "type": "creature",
+        "cost": 6,
+        "power": 7000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2382FieldTax": false,
+        "g222SpellTax": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr14-004b.jpg",
+        "breaker": 2,
+        "g1600BattlePowerAura": {
+          "filter": {
+            "creature": true
+          },
+          "power": 2000,
+          "includeSelf": true
+        },
+        "g2382FirstBlocked": true
+      },
+      "supportBatch": "phase-2382",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr15-v01",
+      "name": "天獄の正義 ヘブンズ・ヘブン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "自分のターンの終わりに、「ブロッカー」を持つ光のクリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n光以外の呪文を唱えるコストは１多くなる。\n龍解：自分のターンのはじめに、バトルゾーンに自分の「ブロッカー」を持つクリーチャーが３体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n【龍解面】\nブロッカー ブロッカー\n自分の光のクリーチャーは、すべてのバトルに勝つ。\n誰も光以外のコスト５以下の呪文を唱えることはできない。\nT・ブレイカー\nエスケープ（このクリーチャーが破壊される時、墓地に置くかわりに自分のシールドをひとつ手札に加えてもよい。ただし、その「S・トリガー」は使えない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-v01",
+      "limit": 4,
+      "dragheart": true,
+      "g2382FieldTax": true,
+      "g222SpellTax": {
+        "amount": 1,
+        "exceptColor": "光"
+      },
+      "g174End": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "color": "光",
+            "blocker": true
+          }
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 3,
+              "filter": {
+                "creature": true,
+                "blocker": true
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "天命讃華 ネバーラスト",
+        "type": "creature",
+        "cost": 9,
+        "power": 14500,
+        "race": "エンジェル・コマンド・ドラゴン",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "g1475WeaponGrants": null,
+        "g174Start": [],
+        "g174End": [],
+        "g2382FieldTax": false,
+        "g222SpellTax": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-v01b.jpg",
+        "blocker": true,
+        "breaker": 3,
+        "escape": true,
+        "g2382NonLightLock5": true,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "color": "光"
+            },
+            "grants": {
+              "g34AlwaysWin": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2382",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2381,
-    "checkedAt": "2026-12-02T00:51:30.595Z",
-    "baseCount": 11267,
-    "newEffectCards": 5,
+    "phase": 2382,
+    "checkedAt": "2026-12-02T00:59:03.751Z",
+    "baseCount": 11272,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11272,
+    "totalCount": 11275,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37224/"
+      "https://dm.takaratomy.co.jp/rule/qa/43362/"
     ],
     "next": [
       "手動で11,355種類へ。push・公開・Netlify更新なし。"
@@ -415377,6 +415611,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2381,
+        "checkedAt": "2026-12-02T00:51:30.595Z",
+        "baseCount": 11267,
+        "newEffectCards": 5,
+        "newVanillaCards": 0,
+        "totalCount": 11272,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37224/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

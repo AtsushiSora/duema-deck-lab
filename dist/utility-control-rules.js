@@ -46,7 +46,7 @@ export function createUtilityControlRules(api){
   spellTax(s,p,c){
    if(c.crossing)return 0;
    const colors=api.colors(c);
-   return s.players.reduce((n,_,owner)=>n+api.creatures(s,owner).filter(x=>!x.sealed).reduce((n,x)=>{
+   return s.players.reduce((n,_,owner)=>n+s.players[owner].battle.filter(x=>!x.sealed&&(api.isCreature(s,x)||card(x).type==='field'&&card(x).g2382FieldTax)).reduce((n,x)=>{
     const source=api.effective(x,s),both=source.g505ExecutionTax,tax=source.g222SpellTax,execution=source.g619Tax;
     const shared=both&&['creature','spell'].includes(c.type)&&(both.colorless?colors.length===0:colors.includes(both.color))?both.amount:0;
     const applies=execution&&owner!==p&&(!execution.types||execution.types.includes(c.type))&&(

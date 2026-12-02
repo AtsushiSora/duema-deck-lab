@@ -11271,5 +11271,8 @@ export const CARD_IMAGES={
   "dmr16s-012": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16s-012a.jpg",
   "dmr16g-006": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16g-006a.jpg",
   "dmr16g-014": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16g-014a.jpg",
-  "dmr16s-009": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16s-009a.jpg"
+  "dmr16s-009": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16s-009a.jpg",
+  "dmr13-v01": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr13-v01a.jpg",
+  "dmr14-004": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr14-004a.jpg",
+  "dmr15-v01": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-v01a.jpg"
 };
