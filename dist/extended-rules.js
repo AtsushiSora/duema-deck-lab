@@ -218,6 +218,7 @@ export function createExtendedRules(api){
  const junior=createJuniorChampionRules({...api,creatures,put,task,choice,opt,skip,targetOptions});
  const history=createChampion2025Rules({...api,creatures,put,task,choice,opt,skip,targetOptions});
  const canLeave=(s,p,x,context={})=>{
+  if(api.nonleaveIgnored2456(s,x))return true;
   const c=card(x);
   // Phase1715: mandatory bounce replacement; never apply after another replacement.
   if(context.to==='hand'&&!context.replacement&&s.active!==p&&!x.sealed&&api.isCreature(s,x)&&six.hasSoul(card(x),'H')&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1715HHandStay))return false;

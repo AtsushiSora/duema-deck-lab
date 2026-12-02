@@ -1482,7 +1482,7 @@ export function createSixPhotoRules(api){
    s.players[ref.p].battle.some(y=>card(y).g1201ProtectBlockers&&!y.faceDown&&!y.sealed&&
     api.isCreature(s,y)&&!api.ignored(s,y));
  }
- function battleSafe466(s,x,y,opponentPower){const c=effective(x,s);return !!c.g34BattleSafe||!!(c.g1697FireBattleSafe&&y&&colors(effective(y,s)).includes('火'))||!!(c.g1879BattleSafeColor&&y&&colors(effective(y,s)).includes(c.g1879BattleSafeColor))||hooks.destroySafe409(s,x)||!!(c.g466BattleSafe&&y&&opponentPower<=c.g466BattleSafe.maxOpponentPower)||!!(y&&effective(y,s).g466ProtectOpponent)||battleAuras466(s,x).some(r=>r.protect);}
+ function battleSafe466(s,x,y,opponentPower){if(api.nonleaveIgnored2456(s,x))return false;const c=effective(x,s);return !!c.g34BattleSafe||!!(c.g1697FireBattleSafe&&y&&colors(effective(y,s)).includes('火'))||!!(c.g1879BattleSafeColor&&y&&colors(effective(y,s)).includes(c.g1879BattleSafeColor))||hooks.destroySafe409(s,x)||!!(c.g466BattleSafe&&y&&opponentPower<=c.g466BattleSafe.maxOpponentPower)||!!(y&&effective(y,s).g466ProtectOpponent)||battleAuras466(s,x).some(r=>r.protect);}
  function protegereSubject2114(s,p,ref){
   return creatures(s,p).find(y=>!y.sealed&&!y.faceDown&&api.allLayers(y).some(z=>key(z)===key(ref)));
  }
@@ -5340,6 +5340,12 @@ export function createSixPhotoRules(api){
  case'g34_NextCreatureGrant1218':
   (s.extLimits??=[]).push({kind:'g1218NextCreatureGrant',player:t.p,source:t.source,
    turn:s.turn,who:s.active,expires:'end',grant:t.grant,...(t.power?{power:t.power}:{}),...(t.g2099SummonOnly?{g2099SummonOnly:true}:{})});
+  break;
+ case'g34_IgnoreNonleave2456':
+  if(api.oniTime1303(s,t.p)){
+   (s.extLimits??=[]).push({kind:'g2456IgnoreNonleave',turn:s.turn,player:t.p,who:s.active,expires:'end',source:t.source,spellCost:cost(faces(card(t.source)).find(c=>c.type==='spell')||card(t.source))});
+   api.log(s,t.p,'ignoreNonleave',card(t.source).name+'：このターン、クリーチャーがバトルゾーンを離れない効果を無視する',{cardId:t.source});
+  }
   break;
  case'g34_OniClock1303':(s.g1303OniClock??=[null,null])[t.p]=s.turn;break;
  case'g34_NightScream1865':
@@ -14953,7 +14959,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return context.skip577Stay||!(c.g577Stay&&stay577(s,p,x,context.battlePower)||allyStay1246(s,p,x,context.battlePower));
  },
  stay577,allyStay1246,
- zeroSafe:(s,x)=>!!effective(x,s).g34AlwaysWinAtZero&&api.power(x,false,s)<=0,
+ zeroSafe:(s,x)=>!api.nonleaveIgnored2456(s,x)&&!!effective(x,s).g34AlwaysWinAtZero&&api.power(x,false,s)<=0,
  // The permission comes from the allied Dragon, even if the attacker is ignored (QA39131).
  dragonAttackUntapped967:(s,p,x,c)=>race(c,'ドラゴン')&&s.players[p].battle.some(source=>
   source.uid!==x.uid&&card(source).g967DragonAttackUntapped&&!api.ignored(s,source)&&api.isCreature(s,source)),
@@ -14977,7 +14983,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   api.allLayers(x).some(y=>l.refs.includes(key(y)))&&(l.spell===false||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))),
  // Resolved continuous effects are independent of the recipient's ignored abilities (QA34228).
  attackEffect409:(s,x,kind)=>(s.extLimits||[]).some(l=>l.kind==='g409AttackEffect'&&l.effect===kind&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))&&s.players[l.player].battle.includes(x)&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation)),
- destroySafe409:(s,x)=>!x.sealed&&!!effective(x,s).g1691OniOwnDestroySafe&&s.players[s.active].battle.includes(x)&&api.oniTime1303(s,s.active)||bouncerProtects1294(s,x)||blockProtected1201(s,x)||!!effective(x,s).g465DestroySafe||api.isCreature(s,x)&&!!externalProtection565(s,x).g465DestroySafe||hooks.attackEffect409(s,x,'destroySafe'),
+ destroySafe409:(s,x)=>!api.nonleaveIgnored2456(s,x)&&(!x.sealed&&!!effective(x,s).g1691OniOwnDestroySafe&&s.players[s.active].battle.includes(x)&&api.oniTime1303(s,s.active)||bouncerProtects1294(s,x)||blockProtected1201(s,x)||!!effective(x,s).g465DestroySafe||api.isCreature(s,x)&&!!externalProtection565(s,x).g465DestroySafe||hooks.attackEffect409(s,x,'destroySafe')),
  extraBreak557:(s,p,x,c)=>[...s.players[p].battle,...s.players[1-p].battle.filter(y=>card(y).g557BreakAura?.both)].reduce((n,y)=>{
   const r=card(y).g557BreakAura;
   if(!r||y.sealed||r.other&&x.uid===y.uid||r.min!==undefined&&cost(c)<r.min||!api.isCreature(s,y)||api.ignored(s,y))return n;
@@ -14995,7 +15001,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   const c=effective(x,s),p=s.players.findIndex(own=>own.battle.includes(x));
   const victory=p>=0&&api.isCreature(s,x)&&(creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2242Victory)||!api.shieldAbilitiesMuted(s,p)&&s.players[p].shields.flatMap(api.shieldCards).some(y=>y.faceUp&&card(y).g2242Victory));
   return victory||!!c.g34AlwaysWin||!!c.g587AttackWins&&attacking587(s,x)||!!c.g587UntappedWins&&!x.tapped||
-   hooks.attackEffect409(s,x,'win')||hooks.zeroSafe(s,x)||battleAuras466(s,x).some(r=>r.win);
+   hooks.attackEffect409(s,x,'win')||!!c.g34AlwaysWinAtZero&&api.power(x,false,s)<=0||battleAuras466(s,x).some(r=>r.win);
  },
  battlePower446:(s,x)=>(s?.extLimits||[]).filter(l=>l.kind==='g446BattlePower'&&
   (l.player===undefined||s.players[l.player].battle.includes(x))&&

@@ -173988,5 +173988,42 @@
       "effect": "sixPhoto",
       "g2455Master": true
     }
+  },
+  "dmrp15-019": {
+    "phase": 2456,
+    "faces": [
+      {
+        "name": "鬼槍の一撃",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、このターン、クリーチャーがバトルゾーンを離れない効果を無視する。\nパワー4000以下のクリーチャーをすべて破壊する。",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IgnoreNonleave2456"
+        },
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 4000,
+            "g199Power": true
+          }
+        }
+      ]
+    }
   }
 }

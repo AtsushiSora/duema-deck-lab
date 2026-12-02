@@ -384168,18 +384168,52 @@
       "g2455Master": true,
       "supportBatch": "phase-2455",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp15-019",
+      "name": "鬼槍の一撃",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "鬼札王国",
+      "text": "鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、このターン、クリーチャーがバトルゾーンを離れない効果を無視する。\nパワー4000以下のクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-019",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IgnoreNonleave2456"
+        },
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 4000,
+            "g199Power": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2456",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2455,
-    "checkedAt": "2026-12-02T18:23:15.396Z",
-    "baseCount": 11423,
+    "phase": 2456,
+    "checkedAt": "2026-12-02T18:36:01.568Z",
+    "baseCount": 11424,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11424,
+    "totalCount": 11425,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37267/"
+      "https://dm.takaratomy.co.jp/rule/qa/34212/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -423924,6 +423958,21 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/37913/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37914/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37915/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2455,
+        "checkedAt": "2026-12-02T18:23:15.396Z",
+        "baseCount": 11423,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11424,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37267/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

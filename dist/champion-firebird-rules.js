@@ -77,7 +77,7 @@ export function createChampionFirebirdRules(api){
  shieldLeft(s,p,x,group){if(group===null)return;for(const y of active(s,1-p,'g49Red'))send(s,1-p,y,'Draw');},
  discount(s,p,c){return armored(c)?active(s,p,'g49Incoppi').length:0;},
  decorate(s,p,x,c){if(c.g49Hatter&&x.hyperActive)c={...c,speedAttacker:true};if(c.type==='creature'&&darkFire(c)&&api.oniTime1303(s,p)&&active(s,p,'g49Jaou').length)return {...c,speedAttacker:true,slayer:true};return c;},
- battleSafe(s,x){return !!(card(x).g49Balpia&&!api.ignored(s,x));},
+ battleSafe(s,x){return !api.nonleaveIgnored2456(s,x)&&!!(card(x).g49Balpia&&!api.ignored(s,x));},
  triggerAllowed(s,p,c){return !c||!colors(c).includes('光')||![0,1].some(p=>active(s,p,'g49Giga').length);},
  beforeEnter(s,p,inst,baseUid,options={}){
   if(options.replacement||card(inst).type!=='creature'||s.active===p)return false;
