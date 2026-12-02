@@ -5475,6 +5475,7 @@ export function createSixPhotoRules(api){
   });
   break;
  case'g34_ZeroResume1686':api.resumeZero1686(s,t.defender,t.uids,t.context);break;
+ case'g34_ResumeFortifiedGuards2411':api.resumeFortifiedGuards2411(s,t.guards);break;
  case'g34_GaiaResume1685':api.resumeBreak1685(s,t.p,t.uids,t.context);break;
  case'g34_GaiaSpawn1685':{
   const rows=own.extra.filter(x=>card(x).psychic&&race(card(x),'ハンター')&&t.costs.includes(cost(card(x))===Infinity?'∞':cost(card(x)))&&canPut(s,t.p,x,'extra'));

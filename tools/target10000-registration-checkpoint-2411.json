@@ -1,0 +1,264 @@
+{
+  "phase": 2411,
+  "checkedAt": "2026-12-02T06:17:46.116Z",
+  "baseline": "4e1c117fc4fcabd4f0752ecb77f0495bd420cc00",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11356,
+  "currentNames": 11359,
+  "remainingNames": 490,
+  "added": [
+    {
+      "id": "dm30-020",
+      "name": "ハッスル・キャッスル"
+    },
+    {
+      "id": "dm30-001",
+      "name": "無敵城 シルヴァー・グローリー"
+    },
+    {
+      "id": "dm35-029",
+      "name": "黒月の古城 オリジナル・ハート"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2411,
+    "baseline": "4e1c117fc4fcabd4f0752ecb77f0495bd420cc00",
+    "originalDefinitionsUnchanged": 11356,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11359,
+    "uniqueIds": 11359,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 11356,
+    "existingImageReferenceRowsUnchanged": 15196,
+    "officialPrintsReviewed": 10,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2411": {
+      "name": "official-2411",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2411.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.162,
+      "log": "tmp/duema-target-10000/official-2411.log",
+      "passed": 0,
+      "logSha256": "78c74120aa54a3701784cd0350fa6e1759599cb29c51254f0268ed91c96ecc09"
+    },
+    "focused-2411-all": {
+      "name": "focused-2411-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2411-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.711,
+      "log": "tmp/duema-target-10000/focused-2411-all.log",
+      "passed": 42,
+      "logSha256": "978eabc43ff954004c3d61ee7040e55db981ddb8568fdfd164e5b2b7f51937dd"
+    },
+    "related-2411": {
+      "name": "related-2411",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=CPU|forty|game|match|random|worker|compiler|AI|No.?[0-9]",
+        "tests/standard1968-effects.test.mjs",
+        "tests/standard1970-effects.test.mjs",
+        "tests/standard1971-effects.test.mjs",
+        "tests/standard1972-effects.test.mjs",
+        "tests/standard1973-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 13.443,
+      "log": "tmp/duema-target-10000/related-2411.log",
+      "passed": 279,
+      "logSha256": "d807dcfc53b76fc4f7fa072177f56dd02b6cbfd659dc40f37499642dd3025f2f"
+    },
+    "check-2411": {
+      "name": "check-2411",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.631,
+      "log": "tmp/duema-target-10000/check-2411.log",
+      "passed": 0,
+      "logSha256": "cc5feefa8803aac09046c29ad7f247557595473368b387721771267477ae375c"
+    },
+    "audit-2411": {
+      "name": "audit-2411",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.655,
+      "log": "tmp/duema-target-10000/audit-2411.log",
+      "passed": 0,
+      "logSha256": "c5db43ea3dfe02bb03623554428289342ead20c64c763a9067f650c9bd301d5a"
+    },
+    "invariants-2411": {
+      "name": "invariants-2411",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2411"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.459,
+      "log": "tmp/duema-target-10000/invariants-2411.log",
+      "passed": 0,
+      "logSha256": "d2aa029e18c09edc91065488f29d73bd36f222052f7209dce5e106df724743cc"
+    },
+    "related-2411-breaks": {
+      "name": "related-2411-breaks",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=CPU|forty|game|match|random|worker|compiler|AI|No.?[0-9]",
+        "tests/standard2065-effects.test.mjs",
+        "tests/standard2066-effects.test.mjs",
+        "tests/standard2282-effects.test.mjs",
+        "tests/standard2338-effects.test.mjs",
+        "tests/standard2410-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 16.025,
+      "log": "tmp/duema-target-10000/related-2411-breaks.log",
+      "passed": 311,
+      "logSha256": "b304c6c34fa0684ee08dc809e492fab3fea2e78d9ed34c28879312191525b73b"
+    },
+    "online-2411": {
+      "name": "online-2411",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining and refreshing|public online gears|Advance projects an equipped Dragheart|selected printings survive)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.764,
+      "log": "tmp/duema-target-10000/online-2411.log",
+      "passed": 5,
+      "logSha256": "3b4ca6c8d471e8779d1a492d7c916bba5ac01989d5b622c89a8437fceebe61e0"
+    }
+  },
+  "totalTestsPassed": 637,
+  "manifest": "tools/support-phase-2411.json",
+  "supported": 11359,
+  "pending": 490,
+  "engineVersion": "0.602.936",
+  "held": [
+    {
+      "id": "dm25-012",
+      "name": "戦神アロロ",
+      "reason": "Original full text/image obtained; literal G-link verification requires unimplemented dm25-020 回神パロロ. Research separately, do not count partial link support."
+    },
+    {
+      "id": "dm33-002",
+      "name": "蒼神龍スペル・サモニオン",
+      "reason": "Full original image/text and QA42904 reviewed. Need full both-player top reveal/type/cost/power comparison including twinpact choices and current entry restrictions; hold before partial implementation."
+    }
+  ],
+  "nextCandidates": [
+    "dm30-s04",
+    "dmr02-009"
+  ],
+  "verificationScope": "Ten complete images reviewed; all original/reprint IDs and exact names preserved. Native shield group protection plans reserve distinct hand-payment shields before moves, no printed ST on replacement shield return, native hand-arrival/EXLife/castle fall and saved continuation. Hustle draws optionally for every own creature including summoned/evolved. Silver grants all battle wins but never PerfectCastle break prohibition. OriginalHeart reveals attack top, nonGod bottom, optional God deployment leaves declined God top (35966). DragonBreaker setup precedes replacement (40368).",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2411-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2411-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.302,
+      "log": "tmp/duema-target-10000/focused-2411-all-previous-1796191969270892000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2411-all.log",
+      "reason": "Early tests captured physical inventory before adding the attacker and used the wrong silence/ST fixture IDs. Corrected fixture IDs and native breakChoice/optional Draw declarations. ST creature summoning completes before castle falls; its captured Hustle watcher resolves afterward. No engine shortcuts; intermediate38 focused cases pass. Added explicit native evolve action for the evolution fixture. Final42 focused cases pass. Unknown or absent break-source card is safely ineligible for castle protection."
+    },
+    {
+      "name": "focused-2411-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2411-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.758,
+      "log": "tmp/duema-target-10000/focused-2411-all-previous-1796192052664753000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2411-all.log",
+      "reason": "Early tests captured physical inventory before adding the attacker and used the wrong silence/ST fixture IDs. Corrected fixture IDs and native breakChoice/optional Draw declarations. ST creature summoning completes before castle falls; its captured Hustle watcher resolves afterward. No engine shortcuts; intermediate38 focused cases pass. Added explicit native evolve action for the evolution fixture. Final42 focused cases pass. Unknown or absent break-source card is safely ineligible for castle protection."
+    },
+    {
+      "name": "focused-2411-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2411-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.824,
+      "log": "tmp/duema-target-10000/focused-2411-all-previous-1796192096597487000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2411-all.log",
+      "reason": "Early tests captured physical inventory before adding the attacker and used the wrong silence/ST fixture IDs. Corrected fixture IDs and native breakChoice/optional Draw declarations. ST creature summoning completes before castle falls; its captured Hustle watcher resolves afterward. No engine shortcuts; intermediate38 focused cases pass. Added explicit native evolve action for the evolution fixture. Final42 focused cases pass. Unknown or absent break-source card is safely ineligible for castle protection."
+    },
+    {
+      "name": "focused-2411-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2411-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.703,
+      "log": "tmp/duema-target-10000/focused-2411-all-previous-1796192207126940000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2411-all.log",
+      "reason": "Early tests captured physical inventory before adding the attacker and used the wrong silence/ST fixture IDs. Corrected fixture IDs and native breakChoice/optional Draw declarations. ST creature summoning completes before castle falls; its captured Hustle watcher resolves afterward. No engine shortcuts; intermediate38 focused cases pass. Added explicit native evolve action for the evolution fixture. Final42 focused cases pass. Unknown or absent break-source card is safely ineligible for castle protection."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

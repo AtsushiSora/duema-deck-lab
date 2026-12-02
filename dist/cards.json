@@ -381613,18 +381613,102 @@
       ],
       "supportBatch": "phase-2410",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm30-020",
+      "name": "ハッスル・キャッスル",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "城-自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\n自分のクリーチャーがバトルゾーンに出た時、カードを１枚引いてもよい。\nこの城を付けて要塞化したシールドが他の城によって要塞化されていなければ、そのシールドが相手のクリーチャーにブレイクされる時、かわりに自分のシールドを１枚手札に加えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm30-020",
+      "limit": 4,
+      "g1968TraditionalCastle": true,
+      "g2411FortifiedGuard": true,
+      "g1972CastleEntry": {
+        "race": "",
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2411",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm30-001",
+      "name": "無敵城 シルヴァー・グローリー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "城-自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\n自分のクリーチャーはすべてのバトルに勝つ。\nこの城を付けて要塞化したシールドが他の城によって要塞化されていなければ、そのシールドが相手のクリーチャーにブレイクされる時、かわりに自分のシールドを１枚手札に加えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm30-001",
+      "limit": 4,
+      "g1968TraditionalCastle": true,
+      "g2411FortifiedGuard": true,
+      "g2411SilverWin": true,
+      "supportBatch": "phase-2411",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm35-029",
+      "name": "黒月の古城 オリジナル・ハート",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "城-自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\n自分のクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにする。そのカードがゴッドでなければ、山札の一番下に置く。そのカードがゴッドであれば、バトルゾーンに出してもよい。\nこの城を付けて要塞化したシールドが他の城によって要塞化されていなければ、そのシールドが相手のクリーチャーにブレイクされる時、かわりに自分のシールドを１枚手札に加えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm35-029",
+      "limit": 4,
+      "g1968TraditionalCastle": true,
+      "g2411FortifiedGuard": true,
+      "g662ShieldAttack": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "race": "ゴッド"
+          },
+          "to": "battle",
+          "elseTo": "deck",
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2411",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2410,
-    "checkedAt": "2026-12-02T06:05:07.151Z",
-    "baseCount": 11355,
-    "newEffectCards": 1,
+    "phase": 2411,
+    "checkedAt": "2026-12-02T06:10:57.520Z",
+    "baseCount": 11356,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11356,
+    "totalCount": 11359,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35597/"
+      "https://dm.takaratomy.co.jp/rule/qa/40368/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35709/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35966/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -420674,6 +420758,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2410,
+        "checkedAt": "2026-12-02T06:05:07.151Z",
+        "baseCount": 11355,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11356,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35597/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
