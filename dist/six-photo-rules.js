@@ -3155,6 +3155,20 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_NullifyOraSpell2434':api.blankOraSpell2434(s,t.caster,t.frameUid);break;
+ case'g34_ZDrive2449':{
+  if(own.hand.length>1){start(s,t,[{op:'FightBuff241',power:2000,spell:true}]);break;}
+  const allies=creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown);
+  // The GGG branch affects all current creatures without choosing them.
+  // Keep physical creature identities so later entries do not gain another battle.
+  for(const y of allies)(y.powerModifiers??=[]).push({amount:4000,expires:'end',who:s.active,spellSource:t.source,spellCost:cost(faces(card(t.source)).at(-1))});
+  start(s,t,[{op:'ZDriveNext2449',fighters:allies.map(y=>({uid:y.uid,incarnation:y.incarnation||0}))}]);
+  break;
+ }
+ case'g34_ZDriveNext2449':{
+  const rows=(t.fighters||[]).flatMap(ref=>{const y=fightUnit240(s,t.p,ref,true);return y&&!y.faceDown?[{ref,y}]:[];});
+  if(rows.length&&fightRows240(s,t.p,1-t.p).length)choice(s,t,'次にバトルする自分のクリーチャーを選ぶ',rows.map(({ref,y})=>opt(card(y).name,ref,20,y.cardId)));
+  break;
+ }
  case'g34_ContinueOraSpell2434':api.continueOraSpell2434(s,t.p,t.frameUid,t.kind);break;
  case'g34_Raimar2433':{
   const p=1-t.p,own=s.players[p],stage=t.stage??0;
@@ -12143,6 +12157,10 @@ export function createSixPhotoRules(api){
   put(s,{...t,op:'g34_FightPairSecond586',p:t.opponentPicks?1-t.p:t.p,first:v,owners});
  }break;
  case'g34_FightPairSecond586':if(v)finishFightPair586(s,t,v);break;
+ case'g34_ZDriveNext2449':if(v&&t.fighters?.some(r=>r.uid===v.uid&&r.incarnation===v.incarnation))start(s,t,[
+  {op:'FightEnemy240',fighter:v,g745FollowFighter:true,spell:true},
+  {op:'ZDriveNext2449',fighters:t.fighters.filter(r=>r.uid!==v.uid||r.incarnation!==v.incarnation)}
+ ]);break;
  case'g34_FightBuff241':if(v){const a=fightUnit240(s,t.p,v);if(a){if(t.grant)applyGrant(s,t,a);if(t.g1993BattleBreak)applyGrant(s,{...t,grant:{g252WinWatch:{g1993SelfOnly:true,winner:true,g1669WinnerBreak:true,defs:[{op:'WinnerBreak1669',g1928Mandatory:true}]}}},a);(a.powerModifiers??=[]).push({amount:t.power,...(t.powerMultiplier?{multiplier:t.powerMultiplier}:{}),expires:'end',who:s.active,spellSource:t.spell?t.source:undefined,spellCost:fightSpellCost241(t)});put(s,{...t,op:'g34_FightEnemy240',fighter:v,optional:t.enemyOptional});}}break;
  case'g34_Fight240':if(v){
   if(t.g1891Grant){const ally=fightUnit240(s,t.p,v);if(ally)applyGrant(s,{...t,grant:t.g1891Grant},ally);}
