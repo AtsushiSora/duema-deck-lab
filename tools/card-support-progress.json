@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11849,
-  "supportedNames": 11359,
-  "pendingNames": 490,
-  "phase": 2411,
+  "supportedNames": 11362,
+  "pendingNames": 487,
+  "phase": 2412,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -135,7 +135,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 239,
+    "クリーチャー": 238,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 38,
     "呪文": 51,
@@ -150,7 +150,6 @@
     "タマシード": 5,
     "ドラグハート・フォートレス": 6,
     "禁断クリーチャー": 1,
-    "城": 2,
     "進化クリーチャー（超無限進化）": 2,
     "キング・セル": 2,
     "G城": 6,
@@ -182,8 +181,8 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 332,
-    "複数面・特殊カードタイプまたは情報不足": 127,
+    "未対応の能力文": 331,
+    "複数面・特殊カードタイプまたは情報不足": 125,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
     "コスト・文明の個別処理が必要": 2,
@@ -735852,15 +735851,253 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2412,
+      "checkedAt": "2026-12-02T06:36:46.826Z",
+      "baseline": "0eddd9a7d6c79376a2abce3f32e0459d613ba4af",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11359,
+      "currentNames": 11362,
+      "remainingNames": 487,
+      "added": [
+        {
+          "id": "dm30-s04",
+          "name": "紫電城 バルザーク"
+        },
+        {
+          "id": "dmr02-009",
+          "name": "パンドラ城 デス・ファントム"
+        },
+        {
+          "id": "dm37-020",
+          "name": "爆双ブルカノ・フドウ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2412,
+        "baseline": "0eddd9a7d6c79376a2abce3f32e0459d613ba4af",
+        "originalDefinitionsUnchanged": 11359,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11362,
+        "uniqueIds": 11362,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11853,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11359,
+        "existingImageReferenceRowsUnchanged": 15206,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2412": {
+          "name": "official-2412",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2412.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.304,
+          "log": "tmp/duema-target-10000/official-2412.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2412-all": {
+          "name": "focused-2412-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2412-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.311,
+          "log": "tmp/duema-target-10000/focused-2412-all.log",
+          "passed": 42,
+          "logSha256": "5f4f5d0f7841b0b7d474972cfa1b7e64aa2271740cc67dad56b76779e9b66015"
+        },
+        "related-2412": {
+          "name": "related-2412",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|forty|game|match|random|worker|compiler|AI|No.?[0-9]",
+            "tests/standard2411-effects.test.mjs",
+            "tests/standard1334-effects.test.mjs",
+            "tests/standard1342-effects.test.mjs",
+            "tests/standard814-effects.test.mjs",
+            "tests/standard1963-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 16.39,
+          "log": "tmp/duema-target-10000/related-2412.log",
+          "passed": 174,
+          "logSha256": "7c43a2d89a05de3b30862a3d736046768a36cac35b81af7bcda584ad46ad678f"
+        },
+        "check-2412": {
+          "name": "check-2412",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.522,
+          "log": "tmp/duema-target-10000/check-2412.log",
+          "passed": 0,
+          "logSha256": "c82b462ba8d66f6d6938e2a805612052097f0cd276fc3db03dac49d4dd57fb7a"
+        },
+        "audit-2412": {
+          "name": "audit-2412",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.637,
+          "log": "tmp/duema-target-10000/audit-2412.log",
+          "passed": 0,
+          "logSha256": "35f3e7906ca5c2e0a8617688928af61a5d9c17d6d25e3275a8eaf953c01cce00"
+        },
+        "invariants-2412": {
+          "name": "invariants-2412",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2412"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.406,
+          "log": "tmp/duema-target-10000/invariants-2412.log",
+          "passed": 0,
+          "logSha256": "b3b838a7ba12090e87a1aa3f6eba29c7a305d71ea92f0baf2afd52181e2c288e"
+        },
+        "related-2412-watches": {
+          "name": "related-2412-watches",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|forty|game|match|random|worker|compiler|AI|No.?[0-9]",
+            "tests/standard1124-effects.test.mjs",
+            "tests/standard1139-effects.test.mjs",
+            "tests/standard1990-effects.test.mjs",
+            "tests/standard1634-effects.test.mjs",
+            "tests/standard2282-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 13.973,
+          "log": "tmp/duema-target-10000/related-2412-watches.log",
+          "passed": 190,
+          "logSha256": "c8f301598aff7b48e36a0e208e70e6082943b5ed90bb5505f0ffbc114c82b214"
+        },
+        "online-2412": {
+          "name": "online-2412",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining and refreshing|public online gears|Advance projects an equipped Dragheart|selected printings survive)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.629,
+          "log": "tmp/duema-target-10000/online-2412.log",
+          "passed": 5,
+          "logSha256": "825754ab4e2759b6024a1e61b03c49af47e1fbfe8049fe2370770a57def0850e"
+        }
+      },
+      "totalTestsPassed": 411,
+      "manifest": "tools/support-phase-2412.json",
+      "supported": 11362,
+      "pending": 487,
+      "engineVersion": "0.602.937",
+      "held": [
+        {
+          "id": "dm25-012",
+          "name": "戦神アロロ",
+          "reason": "Original full text/image obtained; literal G-link verification requires unimplemented dm25-020 回神パロロ. Research separately, do not count partial link support."
+        },
+        {
+          "id": "dm33-002",
+          "name": "蒼神龍スペル・サモニオン",
+          "reason": "Full original image/text and QA42904 reviewed. Need full both-player top reveal/type/cost/power comparison including twinpact choices and current entry restrictions; hold before partial implementation."
+        }
+      ],
+      "nextCandidates": [
+        "dm25-012",
+        "dm25-020",
+        "dm33-002"
+      ],
+      "verificationScope": "All4 exact official images reviewed. Balsark final numerical creature-break count doubles after printed breakers and extra/reduced shields, before hard1 cap, duplicates multiply, G/World all-shield modes unchanged. Pandora snapshots own Alien creature departure current costs and offers strictly lower Alien psychic from Extra through native both-side/entry restrictions. Fudou native Jingi on OTHER creature battle/mana departure offers one own target powerAttacker+5000 and +1break until end; mandatory own Firebird battle leave offers untapped-attack permission until end, including independent Jingi trigger, race captured before move. Newly found OriginalHeart35967 literal HDM attack-link regression included.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2412-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2412-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.109,
+          "log": "tmp/duema-target-10000/focused-2412-all-previous-1796192739267004000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2412-all.log",
+          "reason": "Fixtures corrected: Lal Abzorber dm29-001, actual Firebird Noppi Lupia dm36-063, native single-break immediate resolution and restored object references. A genuine interaction was found and fixed: InfinityBreaker doubling could ask for more shields than exist or exceed the hard1 cap; final Infinity selection now clamps to available groups and native cap. Added six literal Infinity tests. Historical long/full tests not repeated. Pandora now maps either chosen physical God to the former Alien creature unit and its captured combined cost, mirroring the native generic departure mapping. Added four actual linked-God tests; final42 focused pass."
+        },
+        {
+          "name": "focused-2412-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2412-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.16,
+          "log": "tmp/duema-target-10000/focused-2412-all-previous-1796192783260699000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2412-all.log",
+          "reason": "Fixtures corrected: Lal Abzorber dm29-001, actual Firebird Noppi Lupia dm36-063, native single-break immediate resolution and restored object references. A genuine interaction was found and fixed: InfinityBreaker doubling could ask for more shields than exist or exceed the hard1 cap; final Infinity selection now clamps to available groups and native cap. Added six literal Infinity tests. Historical long/full tests not repeated. Pandora now maps either chosen physical God to the former Alien creature unit and its captured combined cost, mirroring the native generic departure mapping. Added four actual linked-God tests; final42 focused pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2411,
-    "nextPhase": 2412,
+    "lastVerifiedPhase": 2412,
+    "nextPhase": 2413,
     "workInProgress": null,
     "nextCandidates": [
-      "dm30-s04",
-      "dmr02-009"
+      "dm25-012",
+      "dm25-020",
+      "dm33-002"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -736773,11 +737010,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2411,
-      "baseline": "4e1c117fc4fcabd4f0752ecb77f0495bd420cc00",
-      "supportedNames": 11359,
-      "artifact": "tools/target10000-registration-checkpoint-2411.json",
-      "checkedAt": "2026-12-02T06:17:46.116Z"
+      "phase": 2412,
+      "baseline": "0eddd9a7d6c79376a2abce3f32e0459d613ba4af",
+      "supportedNames": 11362,
+      "artifact": "tools/target10000-registration-checkpoint-2412.json",
+      "checkedAt": "2026-12-02T06:36:46.826Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -739897,8 +740134,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11359,
-      "remaining": 490,
+      "currentNames": 11362,
+      "remaining": 487,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -739907,11 +740144,12 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2411,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2411.json",
+      "lastPhase": 2412,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2412.json",
       "nextCandidates": [
-        "dm30-s04",
-        "dmr02-009"
+        "dm25-012",
+        "dm25-020",
+        "dm33-002"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": null,
@@ -772298,7 +772536,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2411,
+      "phase": 2412,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -772836,8 +773074,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11359,
-      "remaining": 490,
+      "currentNames": 11362,
+      "remaining": 487,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -772846,11 +773084,12 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2411,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2411.json",
+      "lastPhase": 2412,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2412.json",
       "nextCandidates": [
-        "dm30-s04",
-        "dmr02-009"
+        "dm25-012",
+        "dm25-020",
+        "dm33-002"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": null,
@@ -824728,10 +824967,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2411,
+    "phase": 2412,
     "threshold": 11849,
-    "supportedNames": 11359,
-    "pendingNames": 490,
+    "supportedNames": 11362,
+    "pendingNames": 487,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -824740,7 +824979,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2411.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2412.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

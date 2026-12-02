@@ -381695,20 +381695,112 @@
       ],
       "supportBatch": "phase-2411",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm30-s04",
+      "name": "紫電城 バルザーク",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "城-自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\nバトルゾーンにある自分のクリーチャーがブレイクするシールドの数を２倍にする。\nこの城を付けて要塞化したシールドが他の城によって要塞化されていなければ、そのシールドが相手のクリーチャーにブレイクされる時、かわりに自分のシールドを１枚手札に加えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm30-s04",
+      "limit": 4,
+      "g1968TraditionalCastle": true,
+      "g2411FortifiedGuard": true,
+      "g2412Balsark": true,
+      "supportBatch": "phase-2412",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr02-009",
+      "name": "パンドラ城 デス・ファントム",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "castle",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "城?自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\n自分のエイリアンがバトルゾーンを離れた時、それよりコストが小さいエイリアン・サイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出してもよい。\nこの城を付けて要塞化したシールドが相手のクリーチャーにブレイクされる時、そのシールドが他の城によって要塞化されていなければ、かわりに自分のシールドを１枚手札に加えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-009",
+      "limit": 4,
+      "g1968TraditionalCastle": true,
+      "g2411FortifiedGuard": true,
+      "g2412Pandora": true,
+      "supportBatch": "phase-2412",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm37-020",
+      "name": "爆双ブルカノ・フドウ",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "アース・ドラゴン/フレイム・コマンド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nW・ブレイカー\n仁義(自分の他のクリーチャーがバトルゾーンまたはマナゾーンを離れた時、このクリーチャーの能力を使ってもよい) このターン、バトルゾーンにある自分のクリーチャー１体は「パワーアタッカー+5000」を得、シールドをさらに１枚ブレイクする。\n自分のファイアー・バードがバトルゾーンを離れた時、そのターン、バトルゾーンにある自分のクリーチャー１体はタップされていないクリーチャーを攻撃できる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm37-020",
+      "limit": 4,
+      "breaker": 2,
+      "g1124Jingi": [
+        {
+          "op": "Offer",
+          "title": "仁義を使う？",
+          "defs": [
+            {
+              "op": "Target",
+              "owner": "self",
+              "filter": {
+                "creature": true
+              },
+              "grant": {
+                "attackBonus": 5000
+              },
+              "g455ExtraBreak": 1
+            }
+          ]
+        }
+      ],
+      "g2412LeaveRace": "ファイアー・バード",
+      "g891OwnCreatureLeaves": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "attackUntapped": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2412",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2411,
-    "checkedAt": "2026-12-02T06:10:57.520Z",
-    "baseCount": 11356,
+    "phase": 2412,
+    "checkedAt": "2026-12-02T06:23:54.140Z",
+    "baseCount": 11359,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11359,
+    "totalCount": 11362,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40368/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35709/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35966/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36151/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -420770,6 +420862,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35597/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2411,
+        "checkedAt": "2026-12-02T06:10:57.520Z",
+        "baseCount": 11356,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11359,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40368/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35709/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35966/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

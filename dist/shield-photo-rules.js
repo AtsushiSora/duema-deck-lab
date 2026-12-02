@@ -193,8 +193,20 @@ export function createShieldPhotoRules(api){
    if(crest.g1030ShieldAttack&&activeCrest(s,crest))api.enqueue(s,p,crestEffect(p,shield,crest.g1030ShieldAttack));
   }
   if(api.selfStopped(s,p))return;const c=effective(x,s);if(c.g33Hikari)on(s,p,x,'Hikari');if(c.g33Golgini)on(s,p,x,'Draw2');},
- snapshot(s){return[0,1].flatMap(p=>creatures(s,p).filter(x=>effective(x,s).g33Deka).map(x=>({p,uid:x.uid,source:x.cardId})));},
- leaving(s,p,x,snapshot,to,destroy){if(destroy&&to==='grave'&&snapshot?.some(y=>y.uid===x.uid&&y.p===p))on(s,p,x,'UntapDragons');},
+ snapshot(s){return[0,1].flatMap(p=>[
+  ...creatures(s,p).filter(x=>effective(x,s).g33Deka).map(x=>({p,uid:x.uid,source:x.cardId})),
+  ...activeUp(s,p).filter(x=>card(x).g2412Pandora).map(x=>({p,uid:x.uid,source:x.cardId,kind:'pandora2412',
+   aliens:creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&String(effective(y,s).race).includes('エイリアン')).map(y=>({uid:y.uid,incarnation:y.incarnation||0,parts:(y.godLinks||[]).map(z=>({uid:z.uid,incarnation:z.incarnation||0})),cost:cost(effective(y,s))===Infinity?'∞':cost(effective(y,s))}))}))
+ ]);},
+ leaving(s,p,x,snapshot,to,destroy){
+  if(destroy&&to==='grave'&&snapshot?.some(y=>!y.kind&&y.uid===x.uid&&y.p===p))on(s,p,x,'UntapDragons');
+  for(const row of snapshot||[]){
+   if(row.kind!=='pandora2412'||row.p!==p)continue;
+   const victim=row.aliens.find(r=>r.uid===x.uid&&r.incarnation===(x.incarnation||0)||r.parts?.some(z=>z.uid===x.uid&&z.incarnation===(x.incarnation||0)));
+   const source=activeUp(s,p).find(y=>y.uid===row.uid&&card(y).g2412Pandora);
+   if(victim&&source)api.enqueue(s,p,shieldEffect(p,source,[{op:'ExtraElement1990',g2388AnyCost:true,filter:{creature:true,g1085Psychic:true,race:'エイリアン',belowCost:victim.cost},optional:true}]));
+  }
+ },
  firstDestruction(s){
   for(const p of [s.active,1-s.active])for(const x of castles(s,p,'g658FirstDestruction'))api.enqueue(s,p,shieldEffect(p,x,[{op:'Draw',n:1,optional:true}]));
  },

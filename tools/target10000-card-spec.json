@@ -168322,5 +168322,135 @@
         }
       ]
     }
+  },
+  "dm30-s04": {
+    "phase": 2412,
+    "faces": [
+      {
+        "name": "紫電城 バルザーク",
+        "typeText": "城",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "城-自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\nバトルゾーンにある自分のクリーチャーがブレイクするシールドの数を２倍にする。\nこの城を付けて要塞化したシールドが他の城によって要塞化されていなければ、そのシールドが相手のクリーチャーにブレイクされる時、かわりに自分のシールドを１枚手札に加えてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "castle",
+      "g1968TraditionalCastle": true,
+      "g2411FortifiedGuard": true,
+      "g2412Balsark": true
+    }
+  },
+  "dmx14-004": {
+    "phase": 2412,
+    "faces": [
+      {
+        "name": "紫電城 バルザーク",
+        "typeText": "城",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "城-自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。（「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う）\nバトルゾーンにある自分のクリーチャーがブレイクするシールドの数を２倍にする。\nこの城を付けて要塞化したシールドが他の城によって要塞化されていなければ、そのシールドが相手のクリーチャーにブレイクされる時、かわりに自分のシールドを１枚手札に加えてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "castle",
+      "g1968TraditionalCastle": true,
+      "g2411FortifiedGuard": true,
+      "g2412Balsark": true
+    }
+  },
+  "dmr02-009": {
+    "phase": 2412,
+    "faces": [
+      {
+        "name": "パンドラ城 デス・ファントム",
+        "typeText": "城",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "城?自分のシールドをひとつ選び、このカードを付けて要塞化する。その要塞化されたシールドがシールドゾーンから離れた時、このカードを自分の墓地に置く。(「S・トリガー」能力を使う場合は、このカードを墓地に置く前に使う)\n自分のエイリアンがバトルゾーンを離れた時、それよりコストが小さいエイリアン・サイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出してもよい。\nこの城を付けて要塞化したシールドが相手のクリーチャーにブレイクされる時、そのシールドが他の城によって要塞化されていなければ、かわりに自分のシールドを１枚手札に加えてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "castle",
+      "g1968TraditionalCastle": true,
+      "g2411FortifiedGuard": true,
+      "g2412Pandora": true
+    }
+  },
+  "dm37-020": {
+    "phase": 2412,
+    "faces": [
+      {
+        "name": "爆双ブルカノ・フドウ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nW・ブレイカー\n仁義(自分の他のクリーチャーがバトルゾーンまたはマナゾーンを離れた時、このクリーチャーの能力を使ってもよい) このターン、バトルゾーンにある自分のクリーチャー１体は「パワーアタッカー+5000」を得、シールドをさらに１枚ブレイクする。\n自分のファイアー・バードがバトルゾーンを離れた時、そのターン、バトルゾーンにある自分のクリーチャー１体はタップされていないクリーチャーを攻撃できる。",
+        "race": "アース・ドラゴン/フレイム・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1124Jingi": [
+        {
+          "op": "Offer",
+          "title": "仁義を使う？",
+          "defs": [
+            {
+              "op": "Target",
+              "owner": "self",
+              "filter": {
+                "creature": true
+              },
+              "grant": {
+                "attackBonus": 5000
+              },
+              "g455ExtraBreak": 1
+            }
+          ]
+        }
+      ],
+      "g2412LeaveRace": "ファイアー・バード",
+      "g891OwnCreatureLeaves": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "attackUntapped": true
+          }
+        }
+      ]
+    }
   }
 }

@@ -130,7 +130,9 @@ export function createSixPhotoRules(api){
    if(y.sealed||y.faceDown||!api.isCreature(s,y)||api.ignored(s,y))return count;
    return count+(x.tapped&&card(y).g1342Kabord?1:0)+(effective(y,s).g1599BreakReduction||0);
   },0);
-  return Math.max(0,n-reductions);
+  // Printed breakers and all additional/reduced shields precede doubling (QA35733).
+  const doubles=api.shieldAbilitiesMuted(s,p)?0:mysteryCastles1978(s).filter(r=>r.p===p&&card(r.x).g2412Balsark).length;
+  return Math.max(0,n-reductions)*2**doubles;
  }
  function giigaPermits2219(s,p){return s.active===p?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&card(x).g2219Giiga&&!api.ignored(s,x)&&!(x.g2219SpellUsed?.turn===s.turn&&x.g2219SpellUsed.incarnation===(x.incarnation||0))):[];}
  function zaessaDiscount2220(s,p,c){
@@ -16101,7 +16103,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   .filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x))
   .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,...(c.g303DeathWatch?.defs.some(d=>d.g1064Tapped)?{g1064LastTapped:!!x.tapped}:{}),creature:api.isCreature(s,x),race:c.race,name:c.name,colors:colors(c),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
    ...(race(c,'ドリームメイト')||s.players.some(own=>own.battle.some(y=>card(y).g1880DeathNames&&!y.sealed&&!api.ignored(s,y)))?{deathNames960:battleNames676(s,x)}:{}),...(hasSoul(card(x),'E')?{g860EvilSoul:true}:{}),...(c.g303DeathWatch?.g862OtherSoul&&leaving.some(row=>row.player===p&&row.uid===x.uid)?{g862OnlySelf:true}:{}),...(c.g891OwnCreatureLeaves&&!x.sealed&&!api.ignored(s,x)?{leaveDraw891:c.g891OwnCreatureLeaves,...(c.g1676BounceLeaves?{g1676BounceLeaves:true,...(c.g2303Purple?{g2303OwnHandBounce:true}:{})}:{})}:{}),
-   ...(c.g965OtherOwnLeave?{g965OtherOwnLeave:true}:{}),...(c.g2183LeaveColors?{g2183LeaveColors:c.g2183LeaveColors}:{}),
+   ...(c.g965OtherOwnLeave?{g965OtherOwnLeave:true}:{}),...(c.g2412LeaveRace?{g2412LeaveRace:c.g2412LeaveRace}:{}),...(c.g2183LeaveColors?{g2183LeaveColors:c.g2183LeaveColors}:{}),
    ...(g1256HandEvolutionWatch[p].length&&api.isEvolution(x)?{g1256Evolution:true}:{}),
    ...(c.g1248DragonLeaves?{g1248DragonLeaves:true}:{}),
    ...(dragonElement1248(c)?{g1248DragonElement:true}:{}),
@@ -16203,7 +16205,7 @@ const grave=s.players[p].grave.flatMap(x=>{
      queueBattle(s,p,watcher,watcher.jingi);
    // A source leaving in the same batch sees its own departure only (QA33591).
    if(victim.creature||victim.g1248DragonElement)for(const watcher of before)
-    if(watcher.p===p&&watcher.leaveDraw891&&(!watcher.g2183LeaveColors||watcher.g2183LeaveColors.some(c=>victim.colors.includes(c)))&&(!watcher.g1676BounceLeaves||to==='hand')&&(!watcher.g2303OwnHandBounce||(x.cardOwner??p)===watcher.p)&&(watcher.g1248DragonLeaves?victim.g1248DragonElement:victim.creature)&&!watchUsed792(s,watcher,{defs:watcher.leaveDraw891})&&
+    if(watcher.p===p&&watcher.leaveDraw891&&(!watcher.g2412LeaveRace||String(victim.race).includes(watcher.g2412LeaveRace))&&(!watcher.g2183LeaveColors||watcher.g2183LeaveColors.some(c=>victim.colors.includes(c)))&&(!watcher.g1676BounceLeaves||to==='hand')&&(!watcher.g2303OwnHandBounce||(x.cardOwner??p)===watcher.p)&&(watcher.g1248DragonLeaves?victim.g1248DragonElement:victim.creature)&&!watchUsed792(s,watcher,{defs:watcher.leaveDraw891})&&
      (!(watcher.g891OnlySelf||watcher.leaveDraw891[0]?.g792Once&&s.g20LeavingUids?.includes(watcher.uid))||key(watcher)===key(victim))&&
      (!watcher.g965OtherOwnLeave||s.active===p&&key(watcher)!==key(victim)))
      {const defs=watcher.leaveDraw891;
