@@ -1,0 +1,130 @@
+{
+  "phase": 2464,
+  "checkedAt": "2026-12-02T21:10:23.067305+00:00",
+  "kind": "full-official-research",
+  "status": "full-abilities-native-actual-draw-reference-verified",
+  "cards": [
+    {
+      "id": "dm24-008",
+      "name": "魔流星アモン・ベルス",
+      "searchSha256": "6c7af81817d34970f2ca62839a3e720a0da7e04bcf338a6782e2c97497faeb10",
+      "searchIds": [
+        "dm24-008"
+      ],
+      "excluded": [],
+      "prints": [
+        {
+          "id": "dm24-008",
+          "name": "魔流星アモン・ベルス",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-008",
+          "faces": [
+            {
+              "name": "魔流星アモン・ベルス",
+              "typeText": "進化クリーチャー",
+              "civilizationText": "水/闇",
+              "civilizations": [
+                "水",
+                "闇"
+              ],
+              "cost": 9,
+              "costText": "9",
+              "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n進化V-自分の水のクリーチャー１体と闇のクリーチャー１体を重ねた上に置く。\n相手は、カードを引いた時、そのカードを見せる。その後、自分の手札を２枚捨ててもよい。そうした場合、相手はそのカードを捨てる。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+              "race": "フェニックス/グランド・デビル",
+              "powerText": "9000",
+              "missingFields": []
+            }
+          ],
+          "status": "complete",
+          "parserVersion": 2,
+          "canonicalId": "dm24-008",
+          "printedManaValue": 1,
+          "htmlSha256": "780a8957ef2fcc2d568941b2917648ca0d961a5e87b3bd8c474eefc9efb2c738",
+          "images": [
+            {
+              "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24-008.jpg",
+              "file": "tmp/duema-target-10000/research/dm24-008-0.jpg",
+              "sha256": "e0ab86919f8930cee9aad99437ed898a5effcbb75d914427cf78f4ef30adbba6"
+            }
+          ],
+          "qa": [],
+          "imageReviewed": true,
+          "allAbilitiesAndBasicInformationMatched": true
+        }
+      ],
+      "qa": [],
+      "registrationResult": "full-abilities-verified",
+      "imageReviewReusedFrom": "tools/target10000-registration-research-2463.json"
+    }
+  ],
+  "held": [
+    {
+      "id": "dmx19-s22",
+      "reason": "Preserve complete latest2022 hidden-zone declaration and603.4 resolution-time condition requirement. New actual draw hook can carry event identity but private declaration still must be implemented; no CIP-only count."
+    },
+    {
+      "id": "dmr09-025",
+      "reason": "Official complete evidence in next-batch2463 research; exact own-library-top-to-own-mana provenance across selected/revealed subsets still needed, not any deck-to-mana move."
+    }
+  ],
+  "generalRuleReview": {
+    "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+    "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+    "sections": [
+      "400.5",
+      "400.8",
+      "603.2d",
+      "603.3"
+    ],
+    "inferences": [
+      "Observe each actual deck-to-hand draw at occurrence and snapshot physical card visit; no event for replacement-to-mana or search. Queue native triggered effect before later source departure.",
+      "Resolve mandatory reveal of the same still-current hand visit, optional exactly2 native own discards, then exact drawn-card native discard. An old card leaving and returning is not the old target.",
+      "Public inspection includes only drawn card; explicit public reveal log flag is broadcast to both authenticated clients even when insufficient own hand skips payment choice. Other private reveals/cost selections remain private."
+    ]
+  },
+  "verification": {
+    "focused": 61,
+    "related": 268,
+    "scopedServer": 11,
+    "total": 340,
+    "check": "PASS",
+    "fullSuite": "中断・合否未確認 / not rerun"
+  },
+  "interruptedBroaderVerification": [
+    {
+      "name": "server-2464",
+      "command": [
+        "node",
+        "--test",
+        "tests/online-server.test.mjs"
+      ],
+      "code": -9,
+      "timedout": false,
+      "seconds": 82.552,
+      "log": "tmp/duema-target-10000/server-2464.log",
+      "status": "中断・合否未確認",
+      "reason": "This turn broad server file started too broadly; intentionally stopped own exact child process group after82.552s. No existing prior process touched. Relevant public/private projection, authenticated persistence and HTTP guards pass11 scoped cases plus61 full Amon cases. Do not restart this full-file long group unchanged.",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementValidation": [
+        "server-scope-2464",
+        "focused-2464-all"
+      ]
+    }
+  ],
+  "registeredCardVerificationPending": [
+    {
+      "phase": 2436,
+      "id": "dm34-009",
+      "name": "蒼世神 ADAM",
+      "target": "Literal QA32475 Nameless God360 named EVE + ADAM",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/32475/",
+      "reason": "Native mixed-evolution linked rule passed with fully supported central RRR+M. Nameless God dm x15-002 central G-link360 name-aware graph not implemented, so exact named-partner reproduction remains unverified; ADAM complete own abilities and native EVE link are tested.",
+      "dependency": "dmx15-002",
+      "tests": "tests/standard2436-effects.test.mjs"
+    }
+  ],
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlify": false
+  }
+}

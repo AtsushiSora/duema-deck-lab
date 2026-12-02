@@ -4162,6 +4162,17 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_HandReveal462':handReveal462(s,t);break;
+ case'g34_AmonReveal2464':{
+  const y=s.players[t.drawPlayer].hand.find(x=>x.uid===t.drawRef.uid&&(x.zoneSerial||0)===t.drawRef.serial);
+  if(y)api.log(s,t.drawPlayer,'reveal',card(t.source).name+'で引いたカードを公開：'+card(y).name,{cardId:y.cardId,source:t.source,g2464Public:true});
+  start(s,t,[{op:'DiscardFor248',n:2,g770DiscardAttempt:true,title:'自分の手札を2枚捨てて、相手が引いたカードを捨てさせる？',...(y?{g1660PublicPeek:[{id:y.cardId,label:'アモン・ベルスで公開した相手の手札'}]}:{}),defs:[{op:'AmonDiscard2464',drawPlayer:t.drawPlayer,drawRef:t.drawRef}]}]);
+  break;
+ }
+ case'g34_AmonDiscard2464':{
+  const y=s.players[t.drawPlayer].hand.find(x=>x.uid===t.drawRef.uid&&(x.zoneSerial||0)===t.drawRef.serial);
+  if(y)api.discardSelected(s,t.drawPlayer,[y.uid],t.source,t.p);
+  break;
+ }
  case'g34_DrawReveal911':{
   const drawn=t.drawn||[];
   if(t.n>0){
@@ -16361,6 +16372,10 @@ const grave=s.players[p].grave.flatMap(x=>{
    const defs=c&&(c.g1703OwnShieldBreak||(x.tapped&&c.g1012OwnShieldBreakTapped));
    if(defs&&(!c.g2183OpponentBreakOnly||s.active!==p))for(let i=0;i<count;i++)queue(s,p,x,defs);
   }
+ },
+ drawnCard2464(s,p,x){
+  for(const source of creatures(s,1-p))if(!source.sealed&&!source.faceDown&&!api.ignored(s,source)&&effective(source,s).g2464Amon)
+   queue(s,1-p,source,[{op:'AmonReveal2464',drawPlayer:p,drawRef:{uid:x.uid,serial:x.zoneSerial||0}}]);
  },
  drawn676(s,p,n,before,turnDraw){
   if(!n)return;
