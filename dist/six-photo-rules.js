@@ -2175,6 +2175,9 @@ export function createSixPhotoRules(api){
   });
  }
  function finishSelect(s,{g585Peek,...t}){
+  if(t.g2409Ryman){const rows=(t.rows||[]).flatMap(r=>{const x=s.players[r.p].battle.find(x=>x.uid===r.uid);if(!x)return [];const c=effective(x,s),text=String(c.text||'').split('【呪文面】')[0].replace(/とき/g,'時'),n=[...text.matchAll(/このクリーチャー(?:が(?:バトルゾーンに)?出た時|をバトルゾーンに出した時)/g)].length,entries=n&&!c.summonedEntryOnly?api.entryAbilities(s,t.p,c.id,{source:c.id,uid:x.uid,incarnation:x.incarnation||0,literal:n,g2409Ryman:true,lastKnownPower:api.power(x,false,s)}).filter(e=>e.label!=='召喚による登場時の能力').map(e=>{const lki={lastKnownPower:api.power(x,false,s),g692LastPower:api.power(x,false,s),lastKnownCost:cost(c),lastKnownCount:api.allLayers(x).length,g1184LastRaces:c.race,g1059LastEvolution:api.isEvolution(x)};return {...e,...lki,...(e.task?{task:{...e.task,...lki}}:{})};}):[];if(c.samuraiGenerate)entries.push({player:t.p,uid:x.uid,incarnation:x.incarnation||0,source:c.id,effect:'extended',label:'侍流ジェネレート',task:task('g18_Generate',t.p,c.id,{uid:x.uid,incarnation:x.incarnation||0})});return [{...r,entries}];});if(rows.length)move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'mana',toOwnerMana:true,destroy:false,controller:t.p})),{kind:'g1975Tornado',task:{...t,op:'g34_RymanUse2409',entries:rows.flatMap(r=>r.entries)}});return;}
+  if(t.g2409CobraCost){const r=t.rows?.[0];if(r){put(s,{...t,op:'g34_SelfGraveRevive644',serial:t.g2409Serial});move(s,[{player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.p}]);}return;}
+
   if(t.g2408OwnerExtra){const owners=new Map();for(const r of t.rows||[]){if(!api.canMoveZone(s,r.p,r.origin))continue;const x=remove(s.players[r.p][r.origin],r.uid);if(x){clear(x,'extra');const p=x.cardOwner??r.p;if(!owners.has(p))owners.set(p,[]);owners.get(p).push(x);}}for(const [p,xs]of owners)api.addZone(s,p,'extra',...xs);return;}
 
   if(t.g2406Xenarch){const rows=t.rows||[];if(rows.length)move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.controller??t.g2406Caster})));else put(s,task('g34_Break497',t.g2406Caster,t.source,{...t.g2406Host,n:1}));return;}
@@ -3642,6 +3645,12 @@ export function createSixPhotoRules(api){
  case'g34_LunaMana2407':{const p=s.active,own=s.players[p],selected=t.selected||[],rows=own.mana.filter(x=>!x.tapped&&!selected.includes(x.uid));if(rows.length)choice(s,{...t,p},'タップするマナを2枚単位で選ぶ（'+selected.length+'枚）',[...rows.map(x=>opt(x.faceDown?'裏向きのマナ':card(x).name,x.uid,-1,x.faceDown?undefined:x.cardId)),...(selected.length%2?[]:[skip()])]);else put(s,{...t,p,op:'g34_LunaUntap2407'});break;}
  case'g34_LunaUntap2407':{let n=0;for(const uid of t.selected||[]){const x=own.mana.find(x=>x.uid===uid);if(x&&!x.tapped){x.tapped=true;n++;}}if(n)start(s,t,[{op:'Select',origin:'battle',n:Math.floor(n/2),filter:{creature:true,tapped:true},g510Untap:true}]);break;}
  case'g34_AceMill2408':api.mill(s,1-t.p,2,{together:true});break;
+ case'g34_RymanUse2409':if(t.entries.length)choice(s,t,'借りた登場時能力を使う（残り'+t.entries.length+'個）',[...t.entries.map((e,i)=>opt(card(e.source).name+'：'+e.label,i,20,e.original||e.source)),skip()]);break;
+ case'g34_JoragonBoost2409':{const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown);if(rows.length)choice(s,t,'このターン、パワーを2倍にする自分のクリーチャーを選ぶ',targetOptions(s,t.p,rows));break;}
+ case'g34_JoragonFight2409':{const rows=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown);if(rows.length)choice(s,t,'バトルする相手のクリーチャーを1体まで選ぶ',[...targetOptions(s,t.p,rows),skip()]);break;}
+ case'g34_JoragonSweep2409':start(s,t,[{op:'Sweep',to:'deck',toOwnerDeck:true,filter:{creature:true,exactCost:t.cost2409}}]);break;
+ case'g34_CobraStart2409':if(own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)&&api.canMoveZone(s,t.p,'grave')&&own.grave.filter(x=>x.uid!==t.uid&&card(x).type==='creature').length>=3&&creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown))start(s,t,[{op:'Offer',title:'墓地の他のクリーチャー3体を山札の下に置き、自分のクリーチャーを破壊してコブラを戻す？',defs:[{op:'Select',origin:'grave',n:3,to:'deck',excludeUid:t.uid,filter:{creature:true},after:[{op:'CobraDestroy2409',serial:t.serial}]}]}]);break;
+ case'g34_CobraDestroy2409':start(s,t,[{op:'Select',origin:'battle',n:1,filter:{creature:true},g2409CobraCost:true,g2409Serial:t.serial}]);break;
  case'g34_TsurugiLoot2403':if(own.hand.length)start(s,t,[{op:'Discard',owner:'self',n:2,optional:true,afterDiscardCount:{op:'g34_TsurugiDraw2403',g1528AllowZero:true,uid:t.uid,incarnation:t.incarnation||0}}]);else put(s,{...t,op:'g34_TsurugiDraw2403',n:0});break;
  case'g34_TsurugiDraw2403':start(s,t,[{op:'Draw',n:t.n+1},{op:'TsurugiAttach2403'}]);break;
  case'g34_TsurugiAttach2403':{const src=live(s,t);if(!src||effective(src,s).type!=='seed')break;const rows=creatures(s,t.p).filter(x=>x.uid!==src.uid&&!x.sealed&&!x.faceDown&&(api.isEvolution(x)||!!effective(x,s).neoEvolution));const opts=targetOptions(s,t.p,rows);if(opts.length)choice(s,t,'このタマシードを自分のNEOまたは進化クリーチャーの下に置く？',[...opts,skip()]);break;}
@@ -11178,6 +11187,9 @@ export function createSixPhotoRules(api){
  case'g34_DodoDiscard2404':{const x=own.hand.find(x=>x.uid===v);if(x){const costs=[...new Set(faces(api.zoneCard(s,t.p,x,'hand')).map(c=>cost(c)===Infinity?'∞':cost(c)))];api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_DodoBudget2404',costs});}break;}
  case'g34_DodoBurn2404':if(v&&s.players[v.p].shields.some(x=>x.uid===v.uid))api.moveShields(s,v.p,[v.uid],'grave',{toOwnerGrave:true});break;
  case'g34_LunaMana2407':if(v===null)put(s,{...t,op:'g34_LunaUntap2407'});else if(own.mana.some(x=>x.uid===v&&!x.tapped)&&!t.selected.includes(v))put(s,{...t,selected:[...t.selected,v]});break;
+ case'g34_RymanUse2409':if(v!==null&&t.entries[v]){put(s,{...t,entries:t.entries.filter((e,i)=>i!==v)});api.resolveEntry(s,t.entries[v]);}break;
+ case'g34_JoragonBoost2409':{const x=own.battle.find(x=>x.uid===v&&!x.sealed&&api.isCreature(s,x));if(x){(x.powerModifiers??=[]).push({amount:0,multiplier:2,expires:'end',who:s.active});put(s,{...t,op:'g34_JoragonFight2409',fighter:{uid:x.uid,incarnation:x.incarnation||0}});}break;}
+ case'g34_JoragonFight2409':{const a=own.battle.find(x=>x.uid===t.fighter.uid&&(x.incarnation||0)===t.fighter.incarnation&&!x.sealed&&api.isCreature(s,x)),b=s.players[1-t.p].battle.find(x=>x.uid===v&&!x.sealed&&api.isCreature(s,x));if(a&&b)api.battle(s,t.p,a,1-t.p,b,null,false,undefined,false,null,{p:t.p,source:t.source});break;}
  case'g34_Miroku2386':{const h=own.battle.find(y=>y.uid===v&&!y.sealed&&api.isCreature(s,y));if(h)put(s,{...t,op:'g34_ExtraElement1990',uid:h.uid,incarnation:h.incarnation||0,max:cost(effective(h,s)),filter:{g2386Equipment:true,belowCost:cost(effective(h,s))},g2364FollowHost:true,g2386Cross:true});break;}
  case'g34_DeployDragheart1361':{
   const selected=dragheartOptions1361(s,t).find(y=>y.uid===(v?.uid??v)&&!!y.dragheartFlipped===!!v?.back&&!!y.g2387Field===!!v?.field);
@@ -14261,6 +14273,7 @@ export function createSixPhotoRules(api){
 const grave=s.players[p].grave.flatMap(x=>{
   const c=card(x),colors=c.g754GraveStartColors;
   if(x.faceDown)return [];
+  if(c.g2409CobraGraveStart)return [{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_CobraStart2409',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0})}];
   if(c.g1899GraveStart&&ownCondition(s,p,c.g1899GraveStart.condition,x.uid,x.incarnation||0))return [{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_GraveStart1899',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0})}];
   if(c.g1628GraveStartShield){
    return [{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',

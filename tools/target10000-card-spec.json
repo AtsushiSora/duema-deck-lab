@@ -167624,5 +167624,375 @@
         ]
       }
     }
+  },
+  "dmrp08-010": {
+    "phase": 2409,
+    "faces": [
+      {
+        "name": "パック・リーマン",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "T・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを２体選び、持ち主のマナゾーンに置く。それらの「このクリーチャーがバトルゾーンに出た時」で始まる能力をすべて、自分のクリーチャーであるかのように使ってもよい。",
+        "race": "スペシャルズ/ジョーカーズ",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 2,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g2409Ryman": true
+        }
+      ]
+    }
+  },
+  "promoy17-081": {
+    "phase": 2409,
+    "faces": [
+      {
+        "name": "ジョラゴン・ビッグ100",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "マッハファイター\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、そのターン、自分のクリーチャー１体のパワーを２倍する。その後、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。相手のクリーチャーがそのバトルに負けたら、それと同じコストを持つ相手のクリーチャーをすべて、持ち主の山札の一番下に置く。",
+        "race": "ジョーカーズ",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "machFighter": true,
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "JoragonBoost2409"
+        }
+      ]
+    }
+  },
+  "dmex15-a032": {
+    "phase": 2409,
+    "faces": [
+      {
+        "name": "ジョラゴン・ビッグ100",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "マッハファイター\nT・ブレイカー\nこのクリーチャーが出た時、このターン、自分のクリーチャー１体のパワーを２倍する。その後、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。相手のクリーチャーがそのバトルに負けたら、それと同じコストを持つ相手のクリーチャーをすべて、持ち主の山札の下に置く。",
+        "race": "ジョーカーズ",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "machFighter": true,
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "JoragonBoost2409"
+        }
+      ]
+    }
+  },
+  "dmex02-029": {
+    "phase": 2409,
+    "faces": [
+      {
+        "name": "蛇修羅コブラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "ブロッカーブロッカー\nこのクリーチャーがバトルゾーンに出た時、相手は自身のクリーチャーを１体選び、破壊する。\nW・ブレイカー\n自分のターンのはじめに、このクリーチャーが墓地にあれば、自分の他のクリーチャーを３体、墓地から山札の一番下に置き、自分のクリーチャーを１体破壊してもよい。そうしたら、このクリーチャーをバトルゾーンに出す。",
+        "race": "マフィ・ギャング",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "blocker": true,
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "OpponentSelect",
+          "n": 1,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g2409CobraGraveStart": true
+    }
+  },
+  "dmrp09-m02": {
+    "phase": 2409,
+    "faces": [
+      {
+        "name": "煌銀河 サヴァクティス",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "バトルゾーンに自分のメタリカが５体以上あれば、自分の他のメタリカすべてに「ウルトラ・セイバー：マスター・ドラゴン」を与える。（自分のマスター・ドラゴンがバトルゾーンを離れる時、かわりに自分の「ウルトラ・セイバー：マスター・ドラゴン」を持つクリーチャーを１体破壊してもよい）\n超天フィーバー：バトルゾーンに自分のメタリカが７体以上あれば、このクリーチャーのパワーを+4000し、「ブロッカー」と「W・ブレイカー」を与え、自分のターンの終わりにアンタップする。",
+        "race": "マスター・ドラゴン/メタリカ/ワンダフォース",
+        "powerText": "3500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gr": true,
+      "manaValue": 0,
+      "g1665SaverAura": {
+        "other": true,
+        "condition": {
+          "g370BattleCount": {
+            "min": 5,
+            "filter": {
+              "creature": true,
+              "race": "メタリカ"
+            }
+          }
+        },
+        "filter": {
+          "creature": true,
+          "race": "メタリカ"
+        },
+        "saver": {
+          "filter": {
+            "race": "マスター・ドラゴン"
+          },
+          "ultra": true
+        }
+      },
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "min": 7,
+            "filter": {
+              "creature": true,
+              "race": "メタリカ"
+            }
+          }
+        },
+        "grants": {
+          "power": 4000,
+          "blocker": true,
+          "breaker": 2
+        }
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 7,
+              "filter": {
+                "creature": true,
+                "race": "メタリカ"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex19-m25": {
+    "phase": 2409,
+    "faces": [
+      {
+        "name": "煌銀河 サヴァクティス",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分のメタリカが５体以上あれば、自分の他のメタリカすべてに「ウルトラ・セイバー：マスター・ドラゴン」を与える。（自分のマスター・ドラゴンが離れる時、かわりに自分の「ウルトラ・セイバー：マスター・ドラゴン」を持つクリーチャーを１体破壊してもよい）\n超天フィーバー：自分のメタリカが７体以上あれば、このクリーチャーのパワーを+4000し、「ブロッカー」と「W・ブレイカー」を与え、自分のターンの終わりにアンタップする。",
+        "race": "マスター・ドラゴン/メタリカ/ワンダフォース",
+        "powerText": "3500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gr": true,
+      "manaValue": 0,
+      "g1665SaverAura": {
+        "other": true,
+        "condition": {
+          "g370BattleCount": {
+            "min": 5,
+            "filter": {
+              "creature": true,
+              "race": "メタリカ"
+            }
+          }
+        },
+        "filter": {
+          "creature": true,
+          "race": "メタリカ"
+        },
+        "saver": {
+          "filter": {
+            "race": "マスター・ドラゴン"
+          },
+          "ultra": true
+        }
+      },
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "min": 7,
+            "filter": {
+              "creature": true,
+              "race": "メタリカ"
+            }
+          }
+        },
+        "grants": {
+          "power": 4000,
+          "blocker": true,
+          "breaker": 2
+        }
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 7,
+              "filter": {
+                "creature": true,
+                "race": "メタリカ"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex05-m02": {
+    "phase": 2409,
+    "faces": [
+      {
+        "name": "煌銀河 サヴァクティス",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "バトルゾーンに自分のメタリカが５体以上あれば、自分の他のメタリカすべてに「ウルトラ・セイバー：マスター・ドラゴン」を与える。（自分のマスター・ドラゴンがバトルゾーンを離れる時、かわりに自分の「ウルトラ・セイバー：マスター・ドラゴン」を持つクリーチャーを１体破壊してもよい）\n超天フィーバー：バトルゾーンに自分のメタリカが７体以上あれば、このクリーチャーのパワーを+4000し、「ブロッカー」と「W・ブレイカー」を与え、自分のターンの終わりにアンタップする。",
+        "race": "マスター・ドラゴン/メタリカ/ワンダフォース",
+        "powerText": "3500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gr": true,
+      "manaValue": 0,
+      "g1665SaverAura": {
+        "other": true,
+        "condition": {
+          "g370BattleCount": {
+            "min": 5,
+            "filter": {
+              "creature": true,
+              "race": "メタリカ"
+            }
+          }
+        },
+        "filter": {
+          "creature": true,
+          "race": "メタリカ"
+        },
+        "saver": {
+          "filter": {
+            "race": "マスター・ドラゴン"
+          },
+          "ultra": true
+        }
+      },
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "min": 7,
+            "filter": {
+              "creature": true,
+              "race": "メタリカ"
+            }
+          }
+        },
+        "grants": {
+          "power": 4000,
+          "blocker": true,
+          "breaker": 2
+        }
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 7,
+              "filter": {
+                "creature": true,
+                "race": "メタリカ"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

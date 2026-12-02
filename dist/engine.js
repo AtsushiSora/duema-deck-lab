@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.602.933';
+export const ENGINE_VERSION='0.602.934';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -2704,7 +2704,7 @@ function sharedSaverRules1664(s,row,source,c){
  if(!source.sealed&&!source.faceDown&&s.players[row.player].battle.some(host=>card(host).g1665SaverAura)&&!abilitiesIgnored(s,source))for(const host of s.players[row.player].battle){
   if(host.sealed||host.faceDown||!card(host).g1665SaverAura)continue;
   const rule=effectiveCard(host,s).g1665SaverAura;
-  if(rule&&(!rule.other||host.uid!==source.uid)&&extra.six.matches(s,row.player,source,rule.filter))shared.push(rule.saver);
+  if(rule&&(!rule.condition||extra.six.ownCondition(s,row.player,rule.condition))&&(!rule.other||host.uid!==source.uid)&&extra.six.matches(s,row.player,source,rule.filter))shared.push(rule.saver);
  }
  return shared;
 }
@@ -5862,7 +5862,7 @@ function battlePowerEffects1237(s,pa,a,pd,b){
     host:{uid:source.uid,incarnation:source.incarnation||0}}]:[])];
  });
 }
-function beginBattlePower1237(s,pa,a,pd,b,attackingUid,blockUntap,attackBattle){
+function beginBattlePower1237(s,pa,a,pd,b,attackingUid,blockUntap,attackBattle,follow2409=null){
  const pairs=[[pa,a,pd,b],[pd,b,pa,a]].sort(([p],[q])=>Number(q===s.active)-Number(p===s.active));
  const donors=[s.active,1-s.active].flatMap(p=>dynamoDonors2135(s,p));
  const effects=donors.length?[{controller:s.active,source:donors[0].cardId,defs:[{op:'DynamoWindow2135'}]}]:battlePowerEffects1237(s,pa,a,pd,b);
@@ -5874,7 +5874,7 @@ function beginBattlePower1237(s,pa,a,pd,b,attackingUid,blockUntap,attackBattle){
  })));
  if(s.battleResolution)(s.battleStack??=[]).push(s.battleResolution);
  s.battleResolution={wins:[],late,g1155PriorEffect:s.effectSerial||0,gateWait:true,resumeTasks:s.extTasks?.splice(0),
-  g1237Compare:{pa,a:battleRefs1155(a)[0],pd,b:battleRefs1155(b)[0],attackingUid:attackingUid??null,blockUntap,attackBattle,token,effects,...(donors.length?{g2135Dynamo:true}:{}),
+  g1237Compare:{pa,a:battleRefs1155(a)[0],pd,b:battleRefs1155(b)[0],attackingUid:attackingUid??null,blockUntap,attackBattle,token,effects,...(follow2409?{follow2409}:{}),...(donors.length?{g2135Dynamo:true}:{}),
    ...(poweredBlockerActive(s,b)?{blocker:battleRefs1155(b)[0]}:{})}};
  applyBattlePower1237(s,s.battleResolution.g1237Compare);
  return true;
@@ -5904,7 +5904,7 @@ function clearBattlePower1237(s,token){
   if(x.powerModifiers?.some(m=>m.g1237BattleToken===token))
    x.powerModifiers=x.powerModifiers.filter(m=>m.g1237BattleToken!==token);
 }
-function battle(s,pa,a,pd,b,attackingUid=null,replaced=false,blockUntap,attackBattle=false,powerFrame=null){
+function battle(s,pa,a,pd,b,attackingUid=null,replaced=false,blockUntap,attackBattle=false,powerFrame=null,follow2409=null){
  // Prevent the battle before any replacement or battle-start ability (QA46131).
  if(!powerFrame)for(const [owner,unit]of [[pa,a],[pd,b]]){
   if(unit.tapped||!isCreature(s,unit))continue;
@@ -5913,7 +5913,7 @@ function battle(s,pa,a,pd,b,attackingUid=null,replaced=false,blockUntap,attackBa
  }
  if(!replaced&&extra.replaceBattle(s,pa,a,pd,b,attackingUid,blockUntap,attackBattle))return;
  if(!powerFrame&&attackBattle&&a.uid===attackingUid&&extra.six.declareBioT952(s,pa,a,pd,b,blockUntap))return;
- if(!powerFrame&&beginBattlePower1237(s,pa,a,pd,b,attackingUid,blockUntap,attackBattle))return;
+ if(!powerFrame&&beginBattlePower1237(s,pa,a,pd,b,attackingUid,blockUntap,attackBattle,follow2409))return;
  if(s.battleResolution){(s.battleStack??=[]).push(s.battleResolution);s.battleResolution=null;}
  const bonus=(x,p)=>effectiveCard(x,s).revZero&&!s.players[p].shields.length?10000:0;
  const ap=matchupPower(a,b,a.uid===attackingUid,s,b.uid===attackingUid,false,!!powerFrame)+bonus(a,pa),bp=matchupPower(b,a,b.uid===attackingUid,s,a.uid===attackingUid,!!powerFrame?.g1237Compare.blocker,!!powerFrame)+bonus(b,pd),late=[],forced=extra.beforeBattle(s,pa,a,pd,b);
@@ -6001,8 +6001,10 @@ function battle(s,pa,a,pd,b,attackingUid=null,replaced=false,blockUntap,attackBa
  if(winA)losses.push(...extra.six.opponentBattleWins986(s,pa,a));
  if(winB)losses.push(...extra.six.opponentBattleWins986(s,pd,b));
  // Resolve triggers from the battle loss before Slayer (QA45585).
- const waitForResultEffects=hasSlayer||late.some(x=>x.g1155Bounce||x.g1683BlackSlayer);
- const resumeTasks=powerFrame?.resumeTasks??(waitForResultEffects?s.extTasks?.splice(0):null);
+ const followTask2409=follow2409&&lossB?extra.task('g34_JoragonSweep2409',follow2409.p,follow2409.source,{cost2409:costValue(effectiveCard(b,s))===Infinity?'∞':costValue(effectiveCard(b,s))}):null;
+ const waitForResultEffects=!!followTask2409||hasSlayer||late.some(x=>x.g1155Bounce||x.g1683BlackSlayer);
+ const resumeTasks=powerFrame?.resumeTasks??(waitForResultEffects?s.extTasks?.splice(0)||[]:null);
+ if(followTask2409)resumeTasks.push(followTask2409);
  moveCreatures(s,moves,{
   kind:'battleResult',winner,
   both:winA&&winB?[{player:pa,...result(pa,a,ap,bp)},{player:pd,...result(pd,b,bp,ap)}]:null,
@@ -6090,7 +6092,7 @@ function advanceBattle(s){
    if(a&&b&&s.players[pa].battle.includes(a)&&s.players[pd].battle.includes(b)&&
     !a.sealed&&!b.sealed&&isCreature(s,a)&&isCreature(s,b)){
     s.battleResolution=s.battleStack?.pop()||null;
-    battle(s,pa,a,pd,b,attackingUid,true,blockUntap,attackBattle,r);
+    battle(s,pa,a,pd,b,attackingUid,true,blockUntap,attackBattle,r,r.g1237Compare.follow2409);
     continue;
    }
    delete r.g1237Compare;

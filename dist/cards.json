@@ -381416,21 +381416,189 @@
       },
       "supportBatch": "phase-2408",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp08-010",
+      "name": "パック・リーマン",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 13000,
+      "race": "スペシャルズ/ジョーカーズ",
+      "text": "T・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを２体選び、持ち主のマナゾーンに置く。それらの「このクリーチャーがバトルゾーンに出た時」で始まる能力をすべて、自分のクリーチャーであるかのように使ってもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-010",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 2,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g2409Ryman": true
+        }
+      ],
+      "supportBatch": "phase-2409",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy17-081",
+      "name": "ジョラゴン・ビッグ100",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 15000,
+      "race": "ジョーカーズ",
+      "text": "マッハファイター\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、そのターン、自分のクリーチャー１体のパワーを２倍する。その後、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。相手のクリーチャーがそのバトルに負けたら、それと同じコストを持つ相手のクリーチャーをすべて、持ち主の山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy17-081",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "machFighter": true,
+      "breaker": 3,
+      "g34Tasks": [
+        {
+          "op": "JoragonBoost2409"
+        }
+      ],
+      "supportBatch": "phase-2409",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex02-029",
+      "name": "蛇修羅コブラ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "マフィ・ギャング",
+      "text": "ブロッカーブロッカー\nこのクリーチャーがバトルゾーンに出た時、相手は自身のクリーチャーを１体選び、破壊する。\nW・ブレイカー\n自分のターンのはじめに、このクリーチャーが墓地にあれば、自分の他のクリーチャーを３体、墓地から山札の一番下に置き、自分のクリーチャーを１体破壊してもよい。そうしたら、このクリーチャーをバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex02-029",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "blocker": true,
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "OpponentSelect",
+          "n": 1,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g2409CobraGraveStart": true,
+      "supportBatch": "phase-2409",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp09-m02",
+      "name": "煌銀河 サヴァクティス",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 5,
+      "power": 3500,
+      "race": "マスター・ドラゴン/メタリカ/ワンダフォース",
+      "text": "バトルゾーンに自分のメタリカが５体以上あれば、自分の他のメタリカすべてに「ウルトラ・セイバー：マスター・ドラゴン」を与える。（自分のマスター・ドラゴンがバトルゾーンを離れる時、かわりに自分の「ウルトラ・セイバー：マスター・ドラゴン」を持つクリーチャーを１体破壊してもよい）\n超天フィーバー：バトルゾーンに自分のメタリカが７体以上あれば、このクリーチャーのパワーを+4000し、「ブロッカー」と「W・ブレイカー」を与え、自分のターンの終わりにアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp09-m02",
+      "limit": 4,
+      "gr": true,
+      "g1665SaverAura": {
+        "other": true,
+        "condition": {
+          "g370BattleCount": {
+            "min": 5,
+            "filter": {
+              "creature": true,
+              "race": "メタリカ"
+            }
+          }
+        },
+        "filter": {
+          "creature": true,
+          "race": "メタリカ"
+        },
+        "saver": {
+          "filter": {
+            "race": "マスター・ドラゴン"
+          },
+          "ultra": true
+        }
+      },
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "min": 7,
+            "filter": {
+              "creature": true,
+              "race": "メタリカ"
+            }
+          }
+        },
+        "grants": {
+          "power": 4000,
+          "blocker": true,
+          "breaker": 2
+        }
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 7,
+              "filter": {
+                "creature": true,
+                "race": "メタリカ"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Untap"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2409",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2408,
-    "checkedAt": "2026-12-02T05:01:42.828Z",
-    "baseCount": 11349,
-    "newEffectCards": 2,
+    "phase": 2409,
+    "checkedAt": "2026-12-02T05:11:58.231Z",
+    "baseCount": 11351,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11351,
+    "totalCount": 11355,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/32904/"
+      "https://dm.takaratomy.co.jp/rule/qa/38561/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -420447,6 +420615,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2408,
+        "checkedAt": "2026-12-02T05:01:42.828Z",
+        "baseCount": 11349,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11351,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/32904/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]
