@@ -1,0 +1,105 @@
+{
+  "phase": 2459,
+  "baseline": "a42fbe296a69b766b43ae389dac6b1c477067097",
+  "checkedAt": "2026-12-02T19:28:08.333Z",
+  "baseCount": 11427,
+  "target": 11849,
+  "description": "Bellphegius all-path creature-owner optional untap and other-creature untap destruction.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dm28-022",
+      "name": "死皇帝ベルフェギウス",
+      "canonicalId": "dm28-022",
+      "printId": "dm28-022",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-022",
+      "faces": [
+        {
+          "name": "死皇帝ベルフェギウス",
+          "typeText": "進化クリーチャー(マナ進化)",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "マナ進化-闇のクリーチャーを１体自分のマナゾーンから選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nクリーチャーがアンタップする時、そのクリーチャーの持ち主は、アンタップさせなくてもよい。\nバトルゾーンにある他のクリーチャーがアンタップする時、そのクリーチャーを破壊する。",
+          "race": "ダークロード",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "manaEvolution": true,
+        "evolution": {
+          "civilization": "闇"
+        },
+        "g2459Bell": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm28-022.jpg",
+      "imageSha256": "a58d872b386923232c8d01ccb6f8ba0eaf1c9004d9c4b1117e6b5a69d3946736",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm28-022-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e9b6f24b2e5d81ce760d3799506fe85f1b4d4e0b8b1053238d0ce9ad65e457af",
+        "allSearchIds": [
+          "dm28-022"
+        ],
+        "allExactPrints": [
+          "dm28-022"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T19:28:08.333Z",
+        "sha256": "d529eccbc19987695151cd1bab064578f8b57f984247ad49f8030c2ad2721661",
+        "facesMatched": true,
+        "imageSha256": "a58d872b386923232c8d01ccb6f8ba0eaf1c9004d9c4b1117e6b5a69d3946736"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dmx15-002",
+      "reason": "CentralGlink360 named graph needed for ADAM literal32475."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmx15-002",
+      "dmr09-025",
+      "dmr12-004"
+    ],
+    "rulingScope": "Dark6/3000 DarkLord mana evolution from Dark creature. Optional decline before actual creature untap at turn start, attack/battle/trigger/end and native mass paths; all creature owners, even own Bell, choose. Only actual tapped-to-untapped events trigger other Bell destruction; both sides, multiple sources, mandatory triggers, ignored/sealed sources, leave replacements and already-triggered effects. Reuse bounded synchronous action transaction/random tape and existing decision serialization without new save fields. Mana untaps and noncreature/entry/state-reconstruction resets are distinct. Fixed bulk count consumers use only actual changed units. Saved/online choices and physical inventory retained.",
+    "additionalRuns": [
+      "extra-related-2459"
+    ],
+    "resolvedAttempts": "Only fixtures failed: mana evolution has native play-then-evolve choice, and the first Dark mana can itself be used for payment before becoming a base; use a different Dark base to observe6 tapped remaining. Transient derived untap-lock flags are refreshed, so use actual Skelhunter or persistent tapLocks. The noncreature integration uses an actual Tamaseed rather than Jumazoll. Native self-return opcode is SelfHand299. A sole mandatory EXlife replacement applies automatically, so no optional replaceEx is expected. Final78 focused tests pass; no unresolved failure.",
+    "transactionCompatibility": "Optional untap uses the existing drawReplacement decision envelope and drawChoices/randomTape action transaction with new stage untap2459. Existing saves, arrays and actions preserved; no new persistent save fields/schema. Original action commits once after all owner choices, including opponent ownership, partial bulk decline and prior random discard. Target creature name shown in title. Pure canUntap remains read-only.",
+    "nativeUntapAudit": {
+      "converted": "All actual battlefield untap writes now use api.untap/untapCard: original source/target/selected/group, native start/attack/end, Bay, MillMatch, Ikazuchi, HyperBolshack and Saint. Bulk consumers count actual changes. Notifications keep original simultaneous snapshot behavior.",
+      "remainingRawFalseWrites": "Mana untaps, card entry/aura placement/zone clears, noncreature Dragheart/WorldCell state transformations, and read-only AI projections are intentionally separate from actual creature untaps. Full grep of tapped=false and alternative/delete assignments reviewed.",
+      "destruction": "Mandatory other-creature event targets physical uid/incarnation, follows a continuing evolved unit/control, skips a new incarnation, retains source controller after source departure and uses ordinary destruction replacements."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T19:28:08.333Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm28-022": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

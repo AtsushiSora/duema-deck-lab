@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11847,
-  "supportedNames": 11427,
-  "pendingNames": 420,
-  "phase": 2458,
+  "supportedNames": 11428,
+  "pendingNames": 419,
+  "phase": 2459,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -153,7 +153,6 @@
     "GRクリーチャー": 3,
     "幸せのフィールド": 1,
     "エグザイル・クリーチャー": 8,
-    "進化クリーチャー(マナ進化)": 1,
     "進化サイキック・クリーチャー": 1,
     "オレガ・オーラ": 2,
     "サイキック・クロスギア": 4,
@@ -176,7 +175,7 @@
   },
   "reasons": {
     "未対応の能力文": 278,
-    "複数面・特殊カードタイプまたは情報不足": 118,
+    "複数面・特殊カードタイプまたは情報不足": 117,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 7,
     "コスト・文明の個別処理が必要": 2,
@@ -746079,15 +746078,259 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2459,
+      "checkedAt": "2026-12-02T19:44:13.834Z",
+      "baseline": "a42fbe296a69b766b43ae389dac6b1c477067097",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11427,
+      "currentNames": 11428,
+      "remainingNames": 421,
+      "added": [
+        {
+          "id": "dm28-022",
+          "name": "死皇帝ベルフェギウス"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2459,
+        "baseline": "a42fbe296a69b766b43ae389dac6b1c477067097",
+        "originalDefinitionsUnchanged": 11427,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11428,
+        "uniqueIds": 11428,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11427,
+        "existingImageReferenceRowsUnchanged": 15336,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2459": {
+          "name": "official-2459",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2459.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.358,
+          "log": "tmp/duema-target-10000/official-2459.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2459-all": {
+          "name": "focused-2459-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2459-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.698,
+          "log": "tmp/duema-target-10000/focused-2459-all.log",
+          "passed": 78,
+          "logSha256": "53376453f9d3c789972a188e89749aaff464e8d0a816ebb0d3089f5827634b60"
+        },
+        "related-2459": {
+          "name": "related-2459",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random|all registered|allregistered|legal forty|real forty",
+            "tests/standard766-effects.test.mjs",
+            "tests/standard562-effects.test.mjs",
+            "tests/standard2397-effects.test.mjs",
+            "tests/standard2374-effects.test.mjs",
+            "tests/standard2061-effects.test.mjs",
+            "tests/standard496-effects.test.mjs",
+            "tests/standard472-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 28.265,
+          "log": "tmp/duema-target-10000/related-2459.log",
+          "passed": 456,
+          "logSha256": "1f763816465c9ffe088b6af4ba9da24518b6c5e00dc8a64a098e2e8bab1edf07"
+        },
+        "check-2459": {
+          "name": "check-2459",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.349,
+          "log": "tmp/duema-target-10000/check-2459.log",
+          "passed": 0,
+          "logSha256": "9b30fc3e1bdf1bfe40ffb4913d4264f0bf26c81945b0326709a51b318ae6cdbe"
+        },
+        "audit-2459": {
+          "name": "audit-2459",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.308,
+          "log": "tmp/duema-target-10000/audit-2459.log",
+          "passed": 0,
+          "logSha256": "12e008e95059a6c8e3763c3c4100b37c68ab707a3b7b88261bd7c8326e079042"
+        },
+        "invariants-2459": {
+          "name": "invariants-2459",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2459"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.537,
+          "log": "tmp/duema-target-10000/invariants-2459.log",
+          "passed": 0,
+          "logSha256": "65ebae02ba1724fa13ecb22ab858472a5cbb1f744572e84b2c9b1814e2da3db8"
+        },
+        "extra-related-2459": {
+          "name": "extra-related-2459",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random|all registered|allregistered|legal forty|real forty",
+            "tests/standard299-effects.test.mjs",
+            "tests/standard510-effects.test.mjs",
+            "tests/standard520-effects.test.mjs",
+            "tests/standard2176-effects.test.mjs",
+            "tests/standard2385-effects.test.mjs",
+            "tests/standard2381-effects.test.mjs",
+            "tests/standard1821-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.166,
+          "log": "tmp/duema-target-10000/extra-related-2459.log",
+          "passed": 583,
+          "logSha256": "1694eddc8cca4da823e1e722a26167601b5b53870bd108544991ac6872bf44c8"
+        }
+      },
+      "totalTestsPassed": 1117,
+      "manifest": "tools/support-phase-2459.json",
+      "supported": 11428,
+      "pending": 419,
+      "engineVersion": "0.602.984",
+      "held": [
+        {
+          "id": "dmx15-002",
+          "reason": "CentralGlink360 named graph needed for ADAM literal32475."
+        }
+      ],
+      "nextCandidates": [
+        "dmx15-002",
+        "dmr09-025",
+        "dmr12-004"
+      ],
+      "verificationScope": "Dark6/3000 DarkLord mana evolution from Dark creature. Optional decline before actual creature untap at turn start, attack/battle/trigger/end and native mass paths; all creature owners, even own Bell, choose. Only actual tapped-to-untapped events trigger other Bell destruction; both sides, multiple sources, mandatory triggers, ignored/sealed sources, leave replacements and already-triggered effects. Reuse bounded synchronous action transaction/random tape and existing decision serialization without new save fields. Mana untaps and noncreature/entry/state-reconstruction resets are distinct. Fixed bulk count consumers use only actual changed units. Saved/online choices and physical inventory retained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2459-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2459-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.919,
+          "log": "tmp/duema-target-10000/focused-2459-all-previous-1796239971168713000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2459-all.log",
+          "reason": "Only fixtures failed: mana evolution has native play-then-evolve choice, and the first Dark mana can itself be used for payment before becoming a base; use a different Dark base to observe6 tapped remaining. Transient derived untap-lock flags are refreshed, so use actual Skelhunter or persistent tapLocks. The noncreature integration uses an actual Tamaseed rather than Jumazoll. Native self-return opcode is SelfHand299. A sole mandatory EXlife replacement applies automatically, so no optional replaceEx is expected. Final78 focused tests pass; no unresolved failure."
+        },
+        {
+          "name": "focused-2459-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2459-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 12.821,
+          "log": "tmp/duema-target-10000/focused-2459-all-previous-1796240115003001000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2459-all.log",
+          "reason": "Only fixtures failed: mana evolution has native play-then-evolve choice, and the first Dark mana can itself be used for payment before becoming a base; use a different Dark base to observe6 tapped remaining. Transient derived untap-lock flags are refreshed, so use actual Skelhunter or persistent tapLocks. The noncreature integration uses an actual Tamaseed rather than Jumazoll. Native self-return opcode is SelfHand299. A sole mandatory EXlife replacement applies automatically, so no optional replaceEx is expected. Final78 focused tests pass; no unresolved failure."
+        },
+        {
+          "name": "focused-2459-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2459-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 17.734,
+          "log": "tmp/duema-target-10000/focused-2459-all-previous-1796240266623468000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2459-all.log",
+          "reason": "Only fixtures failed: mana evolution has native play-then-evolve choice, and the first Dark mana can itself be used for payment before becoming a base; use a different Dark base to observe6 tapped remaining. Transient derived untap-lock flags are refreshed, so use actual Skelhunter or persistent tapLocks. The noncreature integration uses an actual Tamaseed rather than Jumazoll. Native self-return opcode is SelfHand299. A sole mandatory EXlife replacement applies automatically, so no optional replaceEx is expected. Final78 focused tests pass; no unresolved failure."
+        },
+        {
+          "name": "focused-2459-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2459-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 19.962,
+          "log": "tmp/duema-target-10000/focused-2459-all-previous-1796240354806105000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2459-all.log",
+          "reason": "Only fixtures failed: mana evolution has native play-then-evolve choice, and the first Dark mana can itself be used for payment before becoming a base; use a different Dark base to observe6 tapped remaining. Transient derived untap-lock flags are refreshed, so use actual Skelhunter or persistent tapLocks. The noncreature integration uses an actual Tamaseed rather than Jumazoll. Native self-return opcode is SelfHand299. A sole mandatory EXlife replacement applies automatically, so no optional replaceEx is expected. Final78 focused tests pass; no unresolved failure."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2458,
-    "nextPhase": 2459,
+    "lastVerifiedPhase": 2459,
+    "nextPhase": 2460,
     "workInProgress": null,
     "nextCandidates": [
-      "dm28-022",
-      "dmx15-002"
+      "dmx15-002",
+      "dmr09-025",
+      "dmr12-004"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -746170,7 +746413,7 @@
       "不明な不透明 メモッタと究極の虚 ジャシン＝ヴリドガルドが対戦未対応のため、QA 48925の組み合わせは実行できない。通常の進化元から誘発することと墓地の制限は固有テストで確認済み。"
     ],
     "restartSteps": [
-      "Continue toward11849 with full official research and complete abilities. Current11427 (+72 genuine names), literal remaining422, known pending420 plus2 additional distinct discoveries. Phase2458 Goldonov complete with literal40777, native Romano/Zadan/Execute/foreign grave casting, Queen/Maxwell, twins, copy, Momo and Joe ordering. Focused47+related599=646 passed; official/check/audit/invariants PASS. Next Bellphegius all-path optional untap and NamelessGod360 dmx15-002 for ADAM32475. Keep old21/full-suite unconfirmed records; no whole npm test. No push/Pages/Netlify; automation PAUSED."
+      "Continue toward11849 with full official research and complete abilities. Current11428 (+73 genuine names), literal remaining421, known pending419 plus2 additional distinct discoveries. Phase2459 Bellphegius all-path optional owner untap, other-creature destruction and native bulk counters complete. Focused78+related1039=1117 passed; official/check/audit/invariants PASS. Next NamelessGod360 dmx15-002 for ADAM32475, Screwmaster dmr09-025 exact deck-top mana arrival and Dionysus dmr12-004 global other-creature grave replacement. Keep old21/full-suite unconfirmed records; no whole npm test. No push/Pages/Netlify; automation PAUSED."
     ],
     "registrationStatus": "manual-grouped-registration-active",
     "verificationMode": "ガイアール・ホールの合計8は実カードで確認済み。今回の5種類は既存の超次元展開でも条件を満たす面を選べる。従来のサイキックの他の展開元については、選択肢の順序と旧対戦の再現を展開元ごとに検証する。破壊されない対象の選択、QA 38717とQA 36348の指定カードは依存カードの対応後に確認する。ツインパクト混成100戦はシード1〜100を分割して検証済み。 QA 38714は実カードで確認済み。QA 40363はアシッド・テクノで確認済み。希望のジョー星を必要とする2件は依存カードへの対応後に確認する。 QA 44192はタンクリオ-L8・パトファール-P4・シェケダン・ドメチアーレで確認済み。QA 44196は偽りの嘘 ネメシスの対応後に実カードで確認する。 快速のハッチャキのシールド・ゴー単独の置換は確認済み。ザハ・エルハの対応後に競合を実カードで確認する。",
@@ -746996,11 +747239,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2458,
-      "baseline": "b1aae604a673aa24479fde2652efdf7f40b1e903",
-      "supportedNames": 11427,
-      "artifact": "tools/target10000-registration-checkpoint-2458.json",
-      "checkedAt": "2026-12-02T19:22:51.254Z"
+      "phase": 2459,
+      "baseline": "a42fbe296a69b766b43ae389dac6b1c477067097",
+      "supportedNames": 11428,
+      "artifact": "tools/target10000-registration-checkpoint-2459.json",
+      "checkedAt": "2026-12-02T19:44:13.834Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -750120,8 +750363,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11427,
-      "remaining": 422,
+      "currentNames": 11428,
+      "remaining": 421,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -750130,18 +750373,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2458,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2458.json",
+      "lastPhase": 2459,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2459.json",
       "nextCandidates": [
-        "dm28-022",
-        "dmx15-002"
+        "dmx15-002",
+        "dmr09-025",
+        "dmr12-004"
       ],
-      "resumeProcedure": "Continue toward11849 with full official research and complete abilities. Current11427 (+72 genuine names), literal remaining422, known pending420 plus2 additional distinct discoveries. Phase2458 Goldonov complete with literal40777, native Romano/Zadan/Execute/foreign grave casting, Queen/Maxwell, twins, copy, Momo and Joe ordering. Focused47+related599=646 passed; official/check/audit/invariants PASS. Next Bellphegius all-path optional untap and NamelessGod360 dmx15-002 for ADAM32475. Keep old21/full-suite unconfirmed records; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "1bb80b043cd91a54fbf23126f3f421202437a1c9",
-      "lastVerifiedCommit": "1bb80b043cd91a54fbf23126f3f421202437a1c9",
-      "originalListRemaining": 420,
+      "resumeProcedure": "Continue toward11849 with full official research and complete abilities. Current11428 (+73 genuine names), literal remaining421, known pending419 plus2 additional distinct discoveries. Phase2459 Bellphegius all-path optional owner untap, other-creature destruction and native bulk counters complete. Focused78+related1039=1117 passed; official/check/audit/invariants PASS. Next NamelessGod360 dmx15-002 for ADAM32475, Screwmaster dmr09-025 exact deck-top mana arrival and Dionysus dmr12-004 global other-creature grave replacement. Keep old21/full-suite unconfirmed records; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 419,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "72 genuine names added since11355, current11427; literal target11849 gap422. Known catalogue11847 and pending420 require2 additional distinct discoveries. LastAvatar and Goldonov are complete own-ability additions, not aliases or partial implementations.",
+      "countExplanation": "73 genuine names added since11355, current11428; literal target11849 gap421. Known catalogue11847 and pending419 require2 additional distinct discoveries. Bellphegius full abilities verified; no alias or partial counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -750151,8 +750395,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 72,
-      "knownPendingNames": 420,
+      "addedNames": 73,
+      "knownPendingNames": 419,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -751628,7 +751872,7 @@
       "resumedOn": "2026-11-23"
     },
     "restartInstructions10000": "Start from latest local commit; check AGENTS, staged/unstaged diffs, progress, previous test results and existing processes; recount actual dist/cards.json names using dist/catalogue.js nameKey. Continue toward 10000 in fully verified 3–5-name batches using grouped official research and native tasks. Use tmp/duema-target-10000 scripts and tools/expand-standard-batch.mjs after successful official verification; apply.mjs then write-online-compatibility.mjs. Run own tests, relevant regressions and check; run audit before invariants sequentially. Preserve older pending/deferrals and full-suite interrupted status. No push/publication/Netlify or timed automation restart.",
-    "restartInstructions": "Continue toward11849 with full official research and complete abilities. Current11427 (+72 genuine names), literal remaining422, known pending420 plus2 additional distinct discoveries. Phase2458 Goldonov complete with literal40777, native Romano/Zadan/Execute/foreign grave casting, Queen/Maxwell, twins, copy, Momo and Joe ordering. Focused47+related599=646 passed; official/check/audit/invariants PASS. Next Bellphegius all-path optional untap and NamelessGod360 dmx15-002 for ADAM32475. Keep old21/full-suite unconfirmed records; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
+    "restartInstructions": "Continue toward11849 with full official research and complete abilities. Current11428 (+73 genuine names), literal remaining421, known pending419 plus2 additional distinct discoveries. Phase2459 Bellphegius all-path optional owner untap, other-creature destruction and native bulk counters complete. Focused78+related1039=1117 passed; official/check/audit/invariants PASS. Next NamelessGod360 dmx15-002 for ADAM32475, Screwmaster dmr09-025 exact deck-top mana arrival and Dionysus dmr12-004 global other-creature grave replacement. Keep old21/full-suite unconfirmed records; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
     "additionalInterruptedVerification": [
       {
         "phase": 1785,
@@ -782505,7 +782749,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2458,
+      "phase": 2459,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -782902,14 +783146,14 @@
       }
     ],
     "latestRegisteredCardResolution": {
-      "phase": 2458,
-      "id": "promoy7-014",
-      "name": "邪眼死龍ゴルドノフV世",
-      "source": "https://dm.takaratomy.co.jp/rule/qa/40777/",
+      "phase": 2459,
+      "id": "dm28-022",
+      "name": "死皇帝ベルフェギウス",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-022",
       "status": "verified-full",
-      "previouslyHeldReason": "Grave color consumers did not share current spell characteristics.",
-      "resolution": "Central physical grave reads + explicit zoneCard + original-owner execution + Joe timestamp permission. Actual native named participants and twin, copied source, ignored source and foreign grave tests passed.",
-      "tests": "tests/standard2458-effects.test.mjs"
+      "previouslyHeldReason": "Optional creature untap lacked a common all-path owner choice before native mutation/continuation.",
+      "resolution": "Existing action transaction and random tape carry owner prevention choices. Actual battle untaps converge on one API, destroy triggers retain source and physical identity, native bulk counters count actual changes. Focused78 + related1039 passed.",
+      "tests": "tests/standard2459-effects.test.mjs"
     },
     "preexistingRegressionFailures": [
       {
@@ -783043,8 +783287,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11427,
-      "remaining": 422,
+      "currentNames": 11428,
+      "remaining": 421,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -783053,18 +783297,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2458,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2458.json",
+      "lastPhase": 2459,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2459.json",
       "nextCandidates": [
-        "dm28-022",
-        "dmx15-002"
+        "dmx15-002",
+        "dmr09-025",
+        "dmr12-004"
       ],
-      "resumeProcedure": "Continue toward11849 with full official research and complete abilities. Current11427 (+72 genuine names), literal remaining422, known pending420 plus2 additional distinct discoveries. Phase2458 Goldonov complete with literal40777, native Romano/Zadan/Execute/foreign grave casting, Queen/Maxwell, twins, copy, Momo and Joe ordering. Focused47+related599=646 passed; official/check/audit/invariants PASS. Next Bellphegius all-path optional untap and NamelessGod360 dmx15-002 for ADAM32475. Keep old21/full-suite unconfirmed records; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "1bb80b043cd91a54fbf23126f3f421202437a1c9",
-      "lastVerifiedCommit": "1bb80b043cd91a54fbf23126f3f421202437a1c9",
-      "originalListRemaining": 420,
+      "resumeProcedure": "Continue toward11849 with full official research and complete abilities. Current11428 (+73 genuine names), literal remaining421, known pending419 plus2 additional distinct discoveries. Phase2459 Bellphegius all-path optional owner untap, other-creature destruction and native bulk counters complete. Focused78+related1039=1117 passed; official/check/audit/invariants PASS. Next NamelessGod360 dmx15-002 for ADAM32475, Screwmaster dmr09-025 exact deck-top mana arrival and Dionysus dmr12-004 global other-creature grave replacement. Keep old21/full-suite unconfirmed records; no whole npm test. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 419,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "72 genuine names added since11355, current11427; literal target11849 gap422. Known catalogue11847 and pending420 require2 additional distinct discoveries. LastAvatar and Goldonov are complete own-ability additions, not aliases or partial implementations.",
+      "countExplanation": "73 genuine names added since11355, current11428; literal target11849 gap421. Known catalogue11847 and pending419 require2 additional distinct discoveries. Bellphegius full abilities verified; no alias or partial counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -783074,8 +783319,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 72,
-      "knownPendingNames": 420,
+      "addedNames": 73,
+      "knownPendingNames": 419,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -835196,10 +835441,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2458,
+    "phase": 2459,
     "threshold": 11849,
-    "supportedNames": 11427,
-    "pendingNames": 420,
+    "supportedNames": 11428,
+    "pendingNames": 419,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -835208,7 +835453,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2458.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2459.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
