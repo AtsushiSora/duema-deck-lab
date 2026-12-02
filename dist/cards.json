@@ -377016,21 +377016,285 @@
       },
       "supportBatch": "phase-2382",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22bd1-006",
+      "name": "爆炎大剣 ガイサーガ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーが火のドラグナーなら、そのクリーチャーに「スピードアタッカー」を与える。\nこれを装備したクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにしてもよい。それが進化ではないドラゴンまたは進化ではないドラグナーなら、手札に加える。それ以外なら、山札の下に置く。\n龍解：自分のターンの終わりに、これを装備したクリーチャーがタップしていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーが離れた場合、そこに戻す）\n【龍解面】\n相手がコストを支払わずにクリーチャーを出した時、そのクリーチャーとこのクリーチャーをバトルさせてもよい。\n多色クリーチャーとのバトル中、このクリーチャーのパワーを３倍にする。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーが離れた場合、そこに戻す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22bd1-006",
+      "limit": 4,
+      "dragheart": true,
+      "g2383Gaisaga": true,
+      "g2302WeaponAttack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "RevealTop514",
+              "filter": {
+                "nonEvolution": true,
+                "any": [
+                  {
+                    "race": "ドラゴン"
+                  },
+                  {
+                    "race": "ドラグナー"
+                  }
+                ]
+              },
+              "to": "hand",
+              "elseTo": "deck"
+            }
+          ]
+        }
+      ],
+      "g1475TappedRelease": true,
+      "dragheartBack": {
+        "name": "爆炎覇龍 ガイフレア",
+        "type": "creature",
+        "cost": 6,
+        "power": 5000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g1475WeaponGrants": null,
+        "g2383Gaisaga": false,
+        "g1475TappedRelease": false,
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g303DeathWatch": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22bd1-006b.jpg",
+        "g2383VsMulticolorTriple": true,
+        "g1929UnpaidEntry": [
+          {
+            "op": "ShinkaHost544",
+            "mode": "fight",
+            "g2383Entrant": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2383",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr13-v03",
+      "name": "滅殺刃 ゴー・トゥ・ヘル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "このドラグハートをバトルゾーンに出した時、または、これを装備したクリーチャーが攻撃する時、コスト５以下のファンキー・ナイトメアを１体、自分の墓地からバトルゾーンに出してもよい。\n龍解：自分のターンの終わりに、このドラグハートをクリーチャー側に裏返し、アンタップして置いてもよい。そうした場合、自分のクリーチャーを４体破壊する。 （ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\nこのクリーチャーが龍解した時、相手のクリーチャーを１体破壊する。\nこのクリーチャーが攻撃する時、進化ではない闇のクリーチャーを１体、自分の墓地からバトルゾーンに出してもよい。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr13-v03",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ファンキー・ナイトメア",
+            "max": 5
+          }
+        }
+      ],
+      "g2302WeaponAttack": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "race": "ファンキー・ナイトメア",
+            "max": 5
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "HellRelease2383"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "魔壊王 デスシラズ",
+        "type": "creature",
+        "cost": 7,
+        "power": 12000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "g1475WeaponGrants": null,
+        "g2383Gaisaga": false,
+        "g1475TappedRelease": false,
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g303DeathWatch": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr13-v03b.jpg",
+        "breaker": 3,
+        "g2383ReleaseDefs": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "闇",
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2383",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr16s-v01",
+      "name": "真聖教会 エンドレス・ヘブン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "自分のクリーチャーが破壊された時、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに加えてもよい。\n龍解：自分のターンの終わりに、自分のシールドの数が相手のより多ければ、このドラグハートをクリーチャー側に裏返し、アンタップする。\n【龍解面】\n自分のドラゴンが攻撃する時、バトルゾーンにある相手のクリーチャーを１体選びタップしてもよい。そのクリーチャーは次の相手のターンのはじめにアンタップされない。\nT・ブレイカー\n真・エスケープ（このクリーチャーがバトルゾーンを離れる時、かわりに自分のシールドをふたつ手札に加えてもよい。ただし、その「S・トリガー」は使えない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr16s-v01",
+      "limit": 4,
+      "dragheart": true,
+      "g303DeathWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ShieldTop",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "moreThanOpponent": true
+            }
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "真・天命王 ネバーエンド",
+        "type": "creature",
+        "cost": 10,
+        "power": 14500,
+        "race": "エンジェル・コマンド・ドラゴン",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "g1475WeaponGrants": null,
+        "g2383Gaisaga": false,
+        "g1475TappedRelease": false,
+        "g2302WeaponAttack": null,
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g303DeathWatch": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16s-v01b.jpg",
+        "breaker": 3,
+        "trueEscape": true,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "race": "ドラゴン"
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "tap": true,
+              "lock": true,
+              "optional": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      },
+      "supportBatch": "phase-2383",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2382,
-    "checkedAt": "2026-12-02T00:59:03.751Z",
-    "baseCount": 11272,
+    "phase": 2383,
+    "checkedAt": "2026-12-02T01:05:01.945Z",
+    "baseCount": 11275,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11275,
+    "totalCount": 11278,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43362/"
+      "https://dm.takaratomy.co.jp/rule/qa/42401/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37229/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -415623,6 +415887,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37224/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2382,
+        "checkedAt": "2026-12-02T00:59:03.751Z",
+        "baseCount": 11272,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11275,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43362/"
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"

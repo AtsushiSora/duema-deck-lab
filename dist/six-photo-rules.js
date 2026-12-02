@@ -3560,6 +3560,7 @@ export function createSixPhotoRules(api){
   choice(s,t,'とどまる効果を与える自分のクリーチャーを選ぶ',targetOptions(s,t.p,creatures(s,t.p)));break;
  }
  case'g34_ProtoRelease2300':{const host=x?.weaponTo&&own.battle.find(y=>y.uid===x.weaponTo.uid&&(y.incarnation||0)===x.weaponTo.incarnation);if(host&&host.g9AttackTurn===s.turn&&host.g9AttackCount>=2)api.dragonRelease1361(s,t.p,x,{fortress:true});break;}
+ case'g34_HellRelease2383':{if(x&&card(x).type==='weapon'){api.dragonRelease1361(s,t.p,x,{fortress:true});if(x.dragheartFlipped)start(s,t,[{op:'Select',origin:'battle',owner:'self',to:'grave',n:4,filter:{creature:true}}]);}break;}
  case'g34_FortressRelease1480':if(x)api.dragonRelease1361(s,t.p,x,{fortress:true});break;
  // Evo Charger continues after the physical spell has completed its move to mana.
  case'g34_EvoCharge566':{const hosts=creatures(s,t.p).filter(y=>!y.sealed&&api.isEvolution(y)),rows=own.mana.filter(y=>!y.faceDown&&faces(card(y)).some(c=>c.type==='creature'));if(!api.canMoveZone(s,t.p,'mana')||!hosts.length||!rows.length)break;if(!t.host)choice(s,t,'進化元を追加する自分の進化クリーチャーを選ぶ（任意）',[...hosts.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},8,y.cardId)),skip()]);else if(hosts.some(y=>key(y)===key(t.host)))choice(s,t,'進化元に追加するマナのクリーチャーを選ぶ（任意）',[...rows.map(y=>opt(card(y).name,{uid:y.uid,serial:y.zoneSerial||0},6-cost(card(y)),y.cardId)),skip()]);break;}
@@ -4326,7 +4327,7 @@ export function createSixPhotoRules(api){
  }
  // Shinka creates delayed triggers tied to the physical base, rather than abilities of the current top.
  // Resolve Shinka against the evolved unit currently containing the physical base.
- case'g34_ShinkaHost544':{const host=sourceHost474(s,t);if(t.mode==='belowCost'){const n=host?cost(effective(host.x,s)):t.g399Attacker?.cost;if(n!==null&&n!==undefined)start(s,t,[{op:'Target',to:'grave',filter:{belowCost:n===Infinity?'∞':n}}]);}else if(t.mode==='fight'&&host&&!host.x.sealed&&api.isCreature(s,host.x))put(s,{...t,op:'g34_FightEnemy240',fighter:{uid:host.x.uid,incarnation:host.x.incarnation||0},fighterOwner:host.p,optional:true});break;}
+ case'g34_ShinkaHost544':{if(t.g2383Entrant&&!opp.battle.some(y=>key(y)===key(t.g2383Entrant)))break;const host=sourceHost474(s,t);if(t.mode==='belowCost'){const n=host?cost(effective(host.x,s)):t.g399Attacker?.cost;if(n!==null&&n!==undefined)start(s,t,[{op:'Target',to:'grave',filter:{belowCost:n===Infinity?'∞':n}}]);}else if(t.mode==='fight'&&host&&!host.x.sealed&&api.isCreature(s,host.x))put(s,{...t,op:'g34_FightEnemy240',fighter:{uid:host.x.uid,incarnation:host.x.incarnation||0},fighterOwner:host.p,optional:true});break;}
  case'g34_ForceGroup546':
   if(t.snapshot)for(const {p,y} of groupPowerRows(s,t))force546(s,t,p,y);
   else force546(s,t,1-t.p);
@@ -15233,7 +15234,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(creature)for(const watcher of creatures(s,1-p)){
    if(watcher.sealed)continue;
    const {g403Bloom,g600OverManaEntry,g601UnpaidDestroy,g601OffHandMana,g621NonSummon,g624EntryResponse,g1112UnpaidBounce,g1161OffHandDestroy}=effective(watcher,s);
-   if(!y.sealed&&!options.costPaid&&!options.paidMana&&effective(watcher,s).g1929UnpaidEntry)queue(s,1-p,watcher,effective(watcher,s).g1929UnpaidEntry);
+   if(!y.sealed&&!options.costPaid&&!options.paidMana&&effective(watcher,s).g1929UnpaidEntry)queue(s,1-p,watcher,effective(watcher,s).g1929UnpaidEntry.map(d=>d.g2383Entrant?{...d,g2383Entrant:{uid:y.uid,incarnation:y.incarnation||0},enemyFilter:{creature:true,exactUid:y.uid}}:d));
    const bloomDestroys=options.execution===false&&g403Bloom&&(s.active===p||g403Bloom==='eitherTurn');
    const unpaidDestroys=g601UnpaidDestroy&&(g601UnpaidDestroy!=='opponentTurn'||s.active===p)&&
     !options.costPaid&&!options.paidMana;
