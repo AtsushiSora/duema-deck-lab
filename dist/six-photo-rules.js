@@ -6895,6 +6895,13 @@ export function createSixPhotoRules(api){
   ]));
   break;
  }
+ case'g34_KirikoTop2428':{
+  const y=api.inspectTop2428(s,t.p);
+  if(y)choice(s,{...t,target:y.uid,serial:y.zoneSerial||0,g585Peek:[{id:y.cardId,label:'山札の一番上'}]},'確認したカードをこのターンの終わりまで表向きにする？',[
+   opt('表向きにする',true,card(y).evolution?10:0),opt('裏向きのままにする',null,0)
+  ]);
+  break;
+ }
  case'g34_RaidonUnder2427':{
   const host=sourceHost474(s,t),x=own.battle.find(x=>x.uid===t.target&&(x.incarnation||0)===t.targetIncarnation);
   if(!host||host.p!==t.p||host.x.sealed||!api.isCreature(s,host.x)||!x||x===host.x||x.sealed||x.tapped||!api.isCreature(s,x))break;
@@ -11995,6 +12002,13 @@ export function createSixPhotoRules(api){
   if(!x||v&&!api.evolutionBases(s,t.p,card(x)).some(x=>x.uid===v))break;
   remove(own.g34Holding,x.uid);enter(s,t.p,x,v||null,t.entryOptions);break;
  }
+ case'g34_KirikoTop2428':if(v){
+  const y=api.inspectTop2428(s,t.p);
+  if(y&&y.uid===t.target&&(y.zoneSerial||0)===t.serial){
+   if(!y.faceUp){y.faceUp=true;y.g2428FaceUpTurn=s.turn;}
+   api.log(s,t.p,'reveal',card(t.source).name+'：'+card(y).name+'をターンの終わりまで表向きにした',{cardId:y.cardId});
+  }
+ }break;
  case'g34_RaidonUnder2427':if(v)put(s,{...t,ordered:[...(t.ordered||[]),v]});break;
  case'g34_HandUnder1131':if(v){
   const host=sourceHost474(s,t),origin=t.origin??'hand';
@@ -16121,6 +16135,9 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  drawn676(s,p,n,before,turnDraw){
   if(!n)return;
+  if(s.active===p)for(const source of s.players[p].battle)
+   if(!source.sealed&&!source.faceDown&&effective(source,s).g2428Kiriko)
+    for(let i=0;i<n;i++)queue(s,p,source,[{op:'KirikoTop2428'}]);
   if(before<5&&before+n>=5)for(const source of s.players[p].battle)if(!source.sealed&&!source.faceDown&&effective(source,s).g2385FifthDraw)queue(s,p,source,[{op:'Offer',defs:[{op:'FortressRelease1480'}]}]);
   if(s.active===p&&!api.shieldAbilitiesMuted(s,p))for(const source of s.players[p].shields.flatMap(api.shieldCards))
    if(source.faceUp&&card(source).g2188BlueTsunami)for(let i=0;i<n;i++)queue(s,p,source,[{op:'Discard',n:1}]);
@@ -16639,7 +16656,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   for(const {source,grants}of endCard.g404Inherited||[])
    if(grants.g474AttackEnd&&(!grants.g1020FirstOwnAttack||a.g543First))queue(s,a.player,x,grants.g474AttackEnd,source);
   if(endCard.g34Role==='revvo'&&x.entered===s.turn&&s.players[a.player].shields.length<=2)queue(s,a.player,x,[E('Lock',{limit:{kind:'g34NoLose',player:a.player,expires:'start',who:a.player}})]);if(!colors(effective(x,s)).includes('闇')&&(active(s,0,'baromreizu').length||active(s,1,'baromreizu').length)){for(const p of[0,1])for(const watcher of active(s,p,'baromreizu'))queue(s,p,watcher,[E('ExactMove',{owner:a.player,to:'grave',target:x.uid,targetIncarnation:x.incarnation||0})]);}},
- expire(s,when,p){if(when==='start')for(const own of s.players)for(const x of own.battle)if(x.g1357Copies){x.g1357Copies=x.g1357Copies.filter(c=>c.expiresStart!==p);if(!x.g1357Copies.length)delete x.g1357Copies;}if(when==='start')for(const own of s.players)for(const x of [...own.mana,...own.battle])if(x.tapLocks)x.tapLocks=x.tapLocks.filter(l=>typeof l!=='object'||l.who!==p||s.players[p].turns<l.afterTurns);if(when==='end'){for(const own of s.players)for(const x of own.battle)if(x.g2293HolyUntil?.p===p&&s.players[p].turns>=x.g2293HolyUntil.turns)delete x.g2293HolyUntil;s.g34Discounts=(s.g34Discounts||[]).filter(x=>x.turn!==s.turn);s.g484BreakEnds=(s.g484BreakEnds||[]).filter(x=>x.turn!==s.turn);}},
+ expire(s,when,p){if(when==='end')for(const own of s.players)for(const x of own.deck)if(x.g2428FaceUpTurn===s.turn){delete x.faceUp;delete x.g2428FaceUpTurn;}if(when==='start')for(const own of s.players)for(const x of own.battle)if(x.g1357Copies){x.g1357Copies=x.g1357Copies.filter(c=>c.expiresStart!==p);if(!x.g1357Copies.length)delete x.g1357Copies;}if(when==='start')for(const own of s.players)for(const x of [...own.mana,...own.battle])if(x.tapLocks)x.tapLocks=x.tapLocks.filter(l=>typeof l!=='object'||l.who!==p||s.players[p].turns<l.afterTurns);if(when==='end'){for(const own of s.players)for(const x of own.battle)if(x.g2293HolyUntil?.p===p&&s.players[p].turns>=x.g2293HolyUntil.turns)delete x.g2293HolyUntil;s.g34Discounts=(s.g34Discounts||[]).filter(x=>x.turn!==s.turn);s.g484BreakEnds=(s.g484BreakEnds||[]).filter(x=>x.turn!==s.turn);}},
  inherit(s,base,x,phaseOnly=false){const taps=s.g2228TapCounts?.[key(base)];if(taps?.turn===s.turn){const current=s.g2228TapCounts[key(x)];s.g2228TapCounts[key(x)]={turn:s.turn,n:Math.max(taps.n,current?.turn===s.turn?current.n:0)};}if(used(s,'g191Tapped',base))mark(s,'g191Tapped',x);if(phaseOnly)return;if(base.g34Grants)(x.g34Grants??=[]).push(...structuredClone(base.g34Grants));if(base.g34Delayed)x.g34Delayed=structuredClone(base.g34Delayed);},
  selected447(s,p,a,d){
   if(a.kind==='attack')return;

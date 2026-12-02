@@ -1,0 +1,204 @@
+{
+  "phase": 2428,
+  "checkedAt": "2026-12-02T11:34:57.034Z",
+  "baseline": "ac161d04ffca1f246f2026ae908b5dc05ddf7262",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11389,
+  "currentNames": 11390,
+  "remainingNames": 459,
+  "added": [
+    {
+      "id": "dmrp22-005",
+      "name": "キリコ皇鬼の封"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2428,
+    "baseline": "ac161d04ffca1f246f2026ae908b5dc05ddf7262",
+    "originalDefinitionsUnchanged": 11389,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11390,
+    "uniqueIds": 11390,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11854,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "existingImageUrlsUnchanged": 11389,
+    "existingImageReferenceRowsUnchanged": 15258,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2428": {
+      "name": "official-2428",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2428.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.533,
+      "log": "tmp/duema-target-10000/official-2428.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2428-all": {
+      "name": "focused-2428-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2428-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.615,
+      "log": "tmp/duema-target-10000/focused-2428-all.log",
+      "passed": 79,
+      "logSha256": "ac89491f67c0c7b3ae71b7bdb351896f71d52e2b57107acad87be5b2ced7a63b"
+    },
+    "related-2428": {
+      "name": "related-2428",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1332-effects.test.mjs",
+        "tests/standard2424-effects.test.mjs",
+        "tests/standard2427-effects.test.mjs",
+        "tests/standard2028-effects.test.mjs",
+        "tests/mana-payment.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 31.781,
+      "log": "tmp/duema-target-10000/related-2428.log",
+      "passed": 195,
+      "logSha256": "33fcb057bdf11b60a77b3b086efa1593f1abcfe18395e8584981b8c32c2f2ce3"
+    },
+    "check-2428": {
+      "name": "check-2428",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.636,
+      "log": "tmp/duema-target-10000/check-2428.log",
+      "passed": 0,
+      "logSha256": "325463dcf83dd985054e0a32f89c1d24b4098953d876bc31708b930a015d94d8"
+    },
+    "audit-2428": {
+      "name": "audit-2428",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.513,
+      "log": "tmp/duema-target-10000/audit-2428.log",
+      "passed": 0,
+      "logSha256": "b2264b60ed5e052b71bf9ce34b318a2bdf6a5c712a2425c164755686a3447cf9"
+    },
+    "invariants-2428": {
+      "name": "invariants-2428",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2428"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.413,
+      "log": "tmp/duema-target-10000/invariants-2428.log",
+      "passed": 0,
+      "logSha256": "b0e8974926ec0e93898666d4227e327d205f12cbaf44d87f4bf2ec18ef14c119"
+    }
+  },
+  "totalTestsPassed": 274,
+  "manifest": "tools/support-phase-2428.json",
+  "supported": 11390,
+  "pending": 460,
+  "engineVersion": "0.602.953",
+  "held": [
+    {
+      "id": "dm23rp4-S01",
+      "name": "四番鯨 リビングハザード ParSum.",
+      "reason": "Next related top-deck candidate needs full paid Giant creature top summon AND top-deck RevolutionChange exchanging attacker onto deck top, with own-turn peek. Not included as a partial generic top permission."
+    }
+  ],
+  "nextCandidates": [
+    "dm23rp4-S01",
+    "dm29+1d-001",
+    "dm25rp3-029"
+  ],
+  "verificationScope": "Official full face/basic/image/current restriction and one-print search. Both seats; own-turn actual draw/CIP/shuffle/turn cleanup/peek denial, per-card actual drawing not prevented attempts, private-vs-public projection through AES/encrypted service, no always-on private vision, printed Evolution versus NEO, normal/Star/hand/mana/S-MAX evolution and exact payment, source ignore/seal/absence and lost/replaced public top. Also correct previous Raidon physical ownership placement restriction based on official QA40210, with literal existing Gyou/Momokingdom reproduction and preserved original IDs. Temporary face-up orientation persists when the actual Orecin GR ability places the card at library bottom, then expires at end; actual shuffle/draw/execution clear it. Native no-look/QX and Amodegorasu non-draw replacement, Lagoon public top, multiple seed watches and both seat privacy checked.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2428-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2428-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.808,
+      "log": "tmp/duema-target-10000/focused-2428-all-previous-1796210991117022000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2428-all.log",
+      "reason": "Initial fixture errors corrected: actual shuffle card is Cyclone Panic rather than Rebellion Kuwakiri, actual opponent draw uses Crystal Prayer/Cyclone instead of Hyackme (discard), manual payment filters already-tapped pool cards, LookPick task name. Expanded regression exposed temporary face-up expiry marker persisting on battle entry and orientation lost during same-library Orecin GR reordering; fixed scoped cleanup/preservation and verified across actual draw, paid entry, shuffle and end. No incomplete verification or partial ability counted."
+    },
+    {
+      "name": "focused-2428-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2428-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.871,
+      "log": "tmp/duema-target-10000/focused-2428-all-previous-1796211219624595000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2428-all.log",
+      "reason": "Initial fixture errors corrected: actual shuffle card is Cyclone Panic rather than Rebellion Kuwakiri, actual opponent draw uses Crystal Prayer/Cyclone instead of Hyackme (discard), manual payment filters already-tapped pool cards, LookPick task name. Expanded regression exposed temporary face-up expiry marker persisting on battle entry and orientation lost during same-library Orecin GR reordering; fixed scoped cleanup/preservation and verified across actual draw, paid entry, shuffle and end. No incomplete verification or partial ability counted."
+    },
+    {
+      "name": "focused-2428-within-deck",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Kiriko face-up duration survives actual Orecin",
+        "tests/standard2428-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.788,
+      "log": "tmp/duema-target-10000/focused-2428-within-deck.log",
+      "reason": "Initial fixture errors corrected: actual shuffle card is Cyclone Panic rather than Rebellion Kuwakiri, actual opponent draw uses Crystal Prayer/Cyclone instead of Hyackme (discard), manual payment filters already-tapped pool cards, LookPick task name. Expanded regression exposed temporary face-up expiry marker persisting on battle entry and orientation lost during same-library Orecin GR reordering; fixed scoped cleanup/preservation and verified across actual draw, paid entry, shuffle and end. No incomplete verification or partial ability counted."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}
