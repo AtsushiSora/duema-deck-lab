@@ -169223,5 +169223,209 @@
       ],
       "g2418Cycle": true
     }
+  },
+  "promoy17-011": {
+    "phase": 2419,
+    "faces": [
+      {
+        "name": "フット坊主",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、「ブロッカー」を持つクリーチャーをすべて破壊する。",
+        "race": "ジョーカーズ",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "creature",
+      "joeDiscount": 2,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "filter": {
+            "creature": true,
+            "blocker": true
+          }
+        }
+      ]
+    }
+  },
+  "dm35-016": {
+    "phase": 2419,
+    "faces": [
+      {
+        "name": "ピーコック・ブレス",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このターン、バトルゾーンにある自分のクリーチャーはすべて「パワーアタッカー+3000」を得る。バトルゾーンに自分の進化クリーチャーまたはリンクしているゴッドがあれば、バトルゾーンにある自分のクリーチャーはすべて、「パワーアタッカー+3000」のかわりに「パワーアタッカー+6000」を得る。\nこのターン、自分のクリーチャーが攻撃する時、そのパワーが6000以上であれば「W・ブレイカー」を得る。\nこのターン、自分のクリーチャーが攻撃する時、そのパワーが12000以上であれば「T・ブレイカー」を得る。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "spell",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "PeacockBreath2419",
+          "spell": true
+        }
+      ]
+    }
+  },
+  "dmsd17-001": {
+    "phase": 2419,
+    "faces": [
+      {
+        "name": "ボルシャック・大和・モモキング",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーが攻撃する時、自分の山札の上から２枚を墓地に置く。その２枚のコストの合計よりコストが小さい相手のクリーチャーを１体破壊する。\n攻撃中、このクリーチャーのパワーを、自分の墓地にある火のカード１枚につき+2000する。",
+        "race": "ジョーカーズ/アーマード・ドラゴン/レクスターズ",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "creature",
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "poweredBreaker": true,
+      "g207CountPower": {
+        "zone": "grave",
+        "amount": 2000,
+        "attackOnly": true,
+        "g1011CountColor": "火"
+      },
+      "g34Attack": [
+        {
+          "op": "SofaMill2003",
+          "g2419OneMandatory": true
+        }
+      ]
+    }
+  },
+  "promoy20-022": {
+    "phase": 2419,
+    "faces": [
+      {
+        "name": "ボルシャック・大和・モモキング",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーが攻撃する時、自分の山札の上から２枚を墓地に置く。その２枚のコストの合計よりコストが小さい相手のクリーチャーを１体破壊する。\n攻撃中、このクリーチャーのパワーを、自分の墓地にある火のカード１枚につき+2000する。",
+        "race": "ジョーカーズ/アーマード・ドラゴン/レクスターズ",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "creature",
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "poweredBreaker": true,
+      "g207CountPower": {
+        "zone": "grave",
+        "amount": 2000,
+        "attackOnly": true,
+        "g1011CountColor": "火"
+      },
+      "g34Attack": [
+        {
+          "op": "SofaMill2003",
+          "g2419OneMandatory": true
+        }
+      ]
+    }
+  },
+  "promoy21-002": {
+    "phase": 2419,
+    "faces": [
+      {
+        "name": "フット坊主 <ウル.Star>",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "スター進化：レクスターズまたは光のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのターンの終わりに、このクリーチャーをアンタップする。",
+        "race": "ジョーカーズ/レクスターズ",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "creature",
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "blocker": true,
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "Untap",
+          "g404Carrier": true
+        }
+      ],
+      "g565OpponentEnd": [
+        {
+          "op": "Untap",
+          "g404Carrier": true
+        }
+      ]
+    }
   }
 }

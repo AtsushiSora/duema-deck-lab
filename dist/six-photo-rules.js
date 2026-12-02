@@ -1128,6 +1128,9 @@ export function createSixPhotoRules(api){
   (l.refs?x&&api.allLayers(x).some(y=>l.refs.includes(key(y))):l.player===p)&&
   (l.spell===false||!api.spellIgnored(s,{type:'spell',spellSource:l.source,cost:cost(card(l.source))})));
  function attackWatches252(s,p,attacker){
+  const attackPower2419=api.power(attacker,true,s);
+  for(const l of s.extLimits||[])if(l.kind==='g2419Peacock'&&l.player===p&&l.turn===s.turn&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))
+   for(const [threshold,breaker]of [[6000,2],[12000,3]])if(attackPower2419>=threshold)api.enqueue(s,p,{source:l.source,effect:'extended',task:task('g34_Sequence',p,l.source,{uid:attacker.uid,incarnation:attacker.incarnation||0,controller:p,g2027DelayedSpell:true,defs:[{op:'SelfGrant754',spell:true,grant:{g313Breaker:breaker}}]})});
   for(const l of s.extLimits||[])if(l.kind==='g2027MindWatch'&&l.player===p&&l.turn===s.turn&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))
    api.enqueue(s,p,{source:l.source,effect:'extended',task:task('g34_MindChoose2027',p,l.source)});
 
@@ -3185,6 +3188,11 @@ export function createSixPhotoRules(api){
  }
  case'g34_JoeCost2133':
   if(t.budget!==undefined)start(s,t,[{op:'Select',owner:1-t.p,origin:'battle',n:'all',optional:true,to:'deck',g173Targets:true,g193Select:true,g2133PhysicalBattle:true,budget:t.budget}]);break;
+ case'g34_PeacockBreath2419':{
+  const large=creatures(s,t.p).some(y=>!y.sealed&&!y.faceDown&&(api.isEvolution(y)||String(effective(y,s).race).includes('ゴッド')&&y.godLinks?.length));
+  (s.extLimits??=[]).push({kind:'g2419Peacock',player:t.p,source:t.source,spellCost:cost(card(t.source)),turn:s.turn,expires:'end',who:s.active});
+  start(s,t,[{op:'GroupGrant364',owner:'self',filter:{creature:true},spell:true,grant:{attackBonus:large?6000:3000}}]);break;
+ }
  case'g34_SofaMill2003':{
   const moved=api.mill(s,t.p,2,{together:true})||[];
   if(s.winner!==null||!moved.length)break;
@@ -3194,7 +3202,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_SofaCost2003':
-  if(t.budget!==undefined)start(s,t,[{op:'Select',owner:'opponent',origin:'battle',n:2,optional:true,to:'grave',g173Targets:true,g193Select:true,filter:{creature:true},g409Budget:t.budget}]);
+  if(t.budget!==undefined)start(s,t,[{op:'Select',owner:'opponent',origin:'battle',n:t.g2419OneMandatory?1:2,optional:!t.g2419OneMandatory,to:'grave',g173Targets:true,g193Select:true,filter:{creature:true},g409Budget:t.budget}]);
   break;
  case'g34_Yukadan2003':
   start(s,t,[{op:'Target',to:'grave',filter:{creature:true,max:opp.grave.length}},{op:'YukadanShuffle2003'}]);break;

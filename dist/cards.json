@@ -382115,19 +382115,160 @@
       "g2418Cycle": true,
       "supportBatch": "phase-2418",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy17-011",
+      "name": "フット坊主",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 11000,
+      "race": "ジョーカーズ",
+      "text": "Ｊ・Ｏ・Ｅ ２ (このクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、これを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、「ブロッカー」を持つクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy17-011",
+      "limit": 4,
+      "joeDiscount": 2,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Sweep",
+          "both": true,
+          "filter": {
+            "creature": true,
+            "blocker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2419",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm35-016",
+      "name": "ピーコック・ブレス",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "このターン、バトルゾーンにある自分のクリーチャーはすべて「パワーアタッカー+3000」を得る。バトルゾーンに自分の進化クリーチャーまたはリンクしているゴッドがあれば、バトルゾーンにある自分のクリーチャーはすべて、「パワーアタッカー+3000」のかわりに「パワーアタッカー+6000」を得る。\nこのターン、自分のクリーチャーが攻撃する時、そのパワーが6000以上であれば「W・ブレイカー」を得る。\nこのターン、自分のクリーチャーが攻撃する時、そのパワーが12000以上であれば「T・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm35-016",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "PeacockBreath2419",
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2419",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmsd17-001",
+      "name": "ボルシャック・大和・モモキング",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "ジョーカーズ/アーマード・ドラゴン/レクスターズ",
+      "text": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nパワード・ブレイカー（このクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこのクリーチャーが攻撃する時、自分の山札の上から２枚を墓地に置く。その２枚のコストの合計よりコストが小さい相手のクリーチャーを１体破壊する。\n攻撃中、このクリーチャーのパワーを、自分の墓地にある火のカード１枚につき+2000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsd17-001",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "poweredBreaker": true,
+      "g207CountPower": {
+        "zone": "grave",
+        "amount": 2000,
+        "attackOnly": true,
+        "g1011CountColor": "火"
+      },
+      "g34Attack": [
+        {
+          "op": "SofaMill2003",
+          "g2419OneMandatory": true
+        }
+      ],
+      "supportBatch": "phase-2419",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy21-002",
+      "name": "フット坊主 <ウル.Star>",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "ジョーカーズ/レクスターズ",
+      "text": "スター進化：レクスターズまたは光のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのターンの終わりに、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy21-002",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "光"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "blocker": true,
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "Untap",
+          "g404Carrier": true
+        }
+      ],
+      "g565OpponentEnd": [
+        {
+          "op": "Untap",
+          "g404Carrier": true
+        }
+      ],
+      "supportBatch": "phase-2419",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2418,
-    "checkedAt": "2026-12-02T07:51:25.072Z",
-    "baseCount": 11369,
-    "newEffectCards": 1,
+    "phase": 2419,
+    "checkedAt": "2026-12-02T08:01:15.148Z",
+    "baseCount": 11370,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11370,
+    "totalCount": 11374,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45914/",
-      "https://dm.takaratomy.co.jp/rule/qa/45589/"
+      "https://dm.takaratomy.co.jp/rule/qa/40501/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -421295,6 +421436,22 @@
         "totalCount": 11369,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2418,
+        "checkedAt": "2026-12-02T07:51:25.072Z",
+        "baseCount": 11369,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11370,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45914/",
+          "https://dm.takaratomy.co.jp/rule/qa/45589/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
