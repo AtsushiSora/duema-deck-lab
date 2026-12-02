@@ -9571,6 +9571,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_DrawAfterDiscard1689':api.draw(s,t.p,t.n+1);break;
  case'g34_SealAll1689':api.resolveForbiddenSeal(s,t.p);break;
+ case'g34_UuniSpells2447':put(s,{...t,op:'g45_Woz',ownOnly:true,max:4,g2447Uuni:true});break;
  case'g34_IggyModes2445':{
   const host=sourceHost474(s,t)?.x;
   const n=host&&!host.sealed?(host.under||[]).flatMap(api.allLayers).length:Math.max(0,(t.lastKnownCount??1)-1);
@@ -17273,7 +17274,7 @@ externalProtection565,
   if(c.g28DDD&&c.g2008DDDTasks)c={...c,g34Tasks:c.g2008DDDTasks};
   const incarnation=entry?.incarnation??(s.players[p].battle.find(x=>x.uid===uid)?.incarnation||0);
   if(c.g1411BuzzRenda&&!c.g34Tasks?.some(d=>d.op==='Overload1968'))c=buzzEntry1411(c,0);
-  const defs=c.g437Super?(c.g2251SuperFirst?[...(entry?.super?c.g437Super:[]),...(c.g34Tasks||[])]:[...(c.g34Tasks||[]),...(entry?.super?c.g437Super:[])]):entry?.plus&&c.g34Plus?
+  const defs=c.g437Super&&!c.g2447SeparateSuper?(c.g2251SuperFirst?[...(entry?.super?c.g437Super:[]),...(c.g34Tasks||[])]:[...(c.g34Tasks||[]),...(entry?.super?c.g437Super:[])]):entry?.plus&&c.g34Plus?
    (c.g451PlusAfter?[...(c.g34Tasks||[]),...c.g34Plus]:[...c.g34Plus,...(c.g34Tasks||[])]):c.g34Tasks;
   const body=entry?.g1118KnightBodyOnly?defs?.filter(d=>d.op!=='KnightMagic1118'&&d.op!=='KingKnightMagic1115'):defs;
   start(s,{p,source:c.id,uid,incarnation,lastKnownCount:entry?.lastKnownCount,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival,g2287GodSource:entry?.g2287GodSource,g2444TyrannoBase:entry?.g2444TyrannoBase},body?.map(def=>def.op==='BouncePerSourceCard1060'?

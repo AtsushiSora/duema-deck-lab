@@ -172731,5 +172731,52 @@
       }
     ],
     "spec": {}
+  },
+  "dmrp05-017": {
+    "phase": 2447,
+    "faces": [
+      {
+        "name": "貝獣 ウーニ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "スーパー・S・トリガー スーパー・S・トリガー（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。その時自分のシールドが１つもなければ、このクリーチャーにxB能力を与える）\nこのクリーチャーがバトルゾーンに出た時、カードを２枚引いてもよい。そうしたら、自分の手札を２枚捨てる。\nxBこのクリーチャーがバトルゾーンに出た時、自分の墓地からコストが４以下の呪文を２枚まで選び、コストを支払わずに唱える。",
+        "race": "ムートピア",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "superTrigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "title": "2枚引き、手札を2枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "g437Super": [
+        {
+          "op": "UuniSpells2447"
+        }
+      ],
+      "g2447SeparateSuper": true
+    }
   }
 }
