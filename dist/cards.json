@@ -380297,24 +380297,152 @@
       "shinkalize": true,
       "supportBatch": "phase-2398",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-025",
+      "name": "超音速 ターボ+1",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "ソニック・コマンド/侵略者",
+      "text": "進化：自分の闇または火のクリーチャー１体の上に置く。\n侵略：闇または火のコマンド（自分の闇または火のコマンドが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nスレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札を好きな枚数捨てる。その後、その枚数より１枚多くカードを引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-025",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "evolution": {
+        "any": [
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "invasion": {
+        "colors": [
+          "闇",
+          "火"
+        ],
+        "categories": [
+          "コマンド"
+        ],
+        "origins": [
+          "hand"
+        ]
+      },
+      "slayer": true,
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Turbo2399"
+        }
+      ],
+      "supportBatch": "phase-2399",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm34-s02",
+      "name": "超電磁トワイライトΣ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "サイバー・コマンド",
+      "text": "進化 - 自分の「サイバー」と種族にあるクリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、自分の「サイバー」と種族にある進化ではないクリーチャーを好きな数、バトルゾーンから手札に戻してもよい。その後、このようにして戻したクリーチャー１体につき、自分の「サイバー」と種族にある進化ではないクリーチャーを１体、手札からバトルゾーンに出してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34-s02",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "evolution": {
+        "race": "サイバー"
+      },
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Twilight2399"
+        }
+      ],
+      "supportBatch": "phase-2399",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr03-005",
+      "name": "天下統一シャチホコ・カイザー",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "レインボー・コマンド・ドラゴン/エイリアン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化-自分の多色クリーチャー１体の上に置く。\nW・ブレイカー\n自分の、サイキックではないクリーチャーが破壊された時、コスト７以下の光、闇、火いずれかのエイリアン・サイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出してもよい。（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr03-005",
+      "limit": 4,
+      "evolution": {
+        "multicolor": true
+      },
+      "breaker": 2,
+      "g303DeathWatch": {
+        "self": true,
+        "selfFilter": true,
+        "g2399NonPsychic": true,
+        "defs": [
+          {
+            "op": "ExtraElement1990",
+            "max": 7,
+            "filter": {
+              "creature": true,
+              "g1085Psychic": true,
+              "race": "エイリアン",
+              "any": [
+                {
+                  "color": "光"
+                },
+                {
+                  "color": "闇"
+                },
+                {
+                  "color": "火"
+                }
+              ]
+            },
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2399",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2398,
-    "checkedAt": "2026-12-02T03:42:49.192Z",
-    "baseCount": 11321,
+    "phase": 2399,
+    "checkedAt": "2026-12-02T03:55:51.208Z",
+    "baseCount": 11324,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11324,
+    "totalCount": 11327,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39391/",
-      "https://dm.takaratomy.co.jp/rule/qa/45123/",
-      "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
-      "https://dm.takaratomy.co.jp/rule/qa/39115/"
+      "https://dm.takaratomy.co.jp/rule/qa/42641/",
+      "https://dm.takaratomy.co.jp/rule/qa/47064/",
+      "https://dm.takaratomy.co.jp/rule/qa/40373/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -419168,6 +419296,24 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47904/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36381/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2398,
+        "checkedAt": "2026-12-02T03:42:49.192Z",
+        "baseCount": 11321,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11324,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39391/",
+          "https://dm.takaratomy.co.jp/rule/qa/45123/",
+          "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
+          "https://dm.takaratomy.co.jp/rule/qa/39115/"
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"

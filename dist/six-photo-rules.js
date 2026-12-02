@@ -2417,6 +2417,7 @@ export function createSixPhotoRules(api){
    if(t.rows?.length)put(s,{...t,op:'g34_GraveDeckEnd837'});
    return;
   }
+  if(t.g2399Twilight){const refs=(t.rows||[]).flatMap(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?[{uid:y.uid,creature:api.isCreature(s,y),cards:api.allLayers(y).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}))}]:[];});put(s,{...t,op:'g34_TwilightAfter2399',refs});move(s,refs.map(r=>({player:t.p,uid:r.uid,to:'hand',destroy:false,controller:t.p})));return;}
   if(t.g2398Frequency){put(s,{...t,op:'g34_FrequencyDest2398',rows:(t.rows||[]).flatMap(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?[{p:r.p,uid:y.uid,incarnation:y.incarnation||0}]:[];}),plans:[]});return;}
   if(t.g2388Sacrifice){
    const refs=(t.rows||[]).map(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?{uid:y.uid,serial:(y.zoneSerial||0)+1,...(t.g2394Zabi?{godRefs:[y,...(y.godLinks||[])].map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}))}:{})}:null;}).filter(Boolean);
@@ -3618,6 +3619,10 @@ export function createSixPhotoRules(api){
   const n=t.refs.length;
   if(n)start(s,t,t.g2394Zabi?Array.from({length:n},()=>({op:'ExtraElement1990',max:6,filter:{creature:true,g1085Psychic:true},optional:true})):t.g2398Googol?Array.from({length:n},()=>({op:'Select',zones:['hand','grave'],n:1,deploy:true,optional:true,filter:{creature:true,max:8,any:[{color:'水'},{color:'闇'}]}})):[{op:'Select',origin:'battle',owner:'opponent',n,to:'grave',filter:{creature:true}}]);break;
  }
+ case'g34_Turbo2399':if(!own.hand.length)start(s,t,[{op:'Draw',n:1}]);else start(s,t,[{op:'Discard',owner:'self',g1233AnyDiscard:true,optional:true,afterDiscardCount:{op:'g34_TurboDraw2399',g1528AllowZero:true}}]);break;
+ case'g34_TurboDraw2399':start(s,t,[{op:'Draw',n:t.n+1}]);break;
+ case'g34_Twilight2399':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:own.battle.length,optional:true,filter:{element:true,nonEvolution:true,race:'サイバー'},g2399Twilight:true}]);break;
+ case'g34_TwilightAfter2399':{const n=t.refs.filter(r=>r.creature&&r.cards.some(a=>own.hand.some(x=>x.uid===a.uid&&(x.zoneSerial||0)===a.serial))).length;if(n)start(s,t,Array.from({length:n},()=>({op:'Select',origin:'hand',n:1,deploy:true,optional:true,filter:{creature:true,nonEvolution:true,race:'サイバー'}})));break;}
  case'g34_Starman2398':{const max=own.battle.filter(x=>!x.sealed&&!x.faceDown&&(card(x).type==='seed'||card(x).seedCreature)).length;start(s,t,[{op:'LookDeploy530',n:own.deck.length,limit:1,filter:{creature:true,evolution:true,max,any:[{color:'光'},{color:'水'}]},rest:'shuffle'}]);break;}
  case'g34_Frequency2398':if(t.n)start(s,t,[{op:'Select',origin:'battle',owner:'opponent',n:t.n,filter:{creature:true},g173Targets:true,g193Select:true,g2398Frequency:true}]);break;
  case'g34_FrequencyDest2398':{
@@ -16147,7 +16152,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const {race:requiredRace,raceAny}=watcher.watch;
    const victimRace=String(victim.race||'');
    const raceMatches=(!requiredRace||victimRace.includes(requiredRace))&&(!raceAny||victimRace.split('/').some(r=>raceAny.includes(r)));
-   if((watcher.watch.g1859MaxCost===undefined||victim.g1145Cost<=watcher.watch.g1859MaxCost)&&(!watcher.watch.g1518NonGR||self||!card(victim.cardId).gr)&&(!watcher.watch.g1469Blocker||victim.g1469Blocker)&&(!watcher.watch.g2172SelfOnly||self)&&(!self||watcher.watch.self)&&((self&&!watcher.watch.selfFilter)||raceMatches)&&(!watcher.watch.name||String(victim.name||'').includes(watcher.watch.name))&&(!watcher.watch.colorsAny||self&&watcher.watch.g2112SelfAlways||watcher.watch.colorsAny.some(c=>(victim.colors||[]).includes(c)))&&(!watcher.watch.g860EvilSoul||victim.g860EvilSoul)&&(!watcher.watch.ownTurn||s.active===watcher.p)&&(!watcher.watch.opponentTurn||s.active!==watcher.p)){
+   if((!watcher.watch.g2399NonPsychic||!card(victim.cardId).psychic)&&(watcher.watch.g1859MaxCost===undefined||victim.g1145Cost<=watcher.watch.g1859MaxCost)&&(!watcher.watch.g1518NonGR||self||!card(victim.cardId).gr)&&(!watcher.watch.g1469Blocker||victim.g1469Blocker)&&(!watcher.watch.g2172SelfOnly||self)&&(!self||watcher.watch.self)&&((self&&!watcher.watch.selfFilter)||raceMatches)&&(!watcher.watch.name||String(victim.name||'').includes(watcher.watch.name))&&(!watcher.watch.colorsAny||self&&watcher.watch.g2112SelfAlways||watcher.watch.colorsAny.some(c=>(victim.colors||[]).includes(c)))&&(!watcher.watch.g860EvilSoul||victim.g860EvilSoul)&&(!watcher.watch.ownTurn||s.active===watcher.p)&&(!watcher.watch.opponentTurn||s.active!==watcher.p)){
     if(watcher.watch.defs.some(d=>d.g1654VictimCostPlusOne)&&!Number.isFinite(victim.g1145Cost))continue;
    if(watcher.watch.g1980Katana){
     if(!snapshot?.g1980FirstOwnDeath[p])continue;
