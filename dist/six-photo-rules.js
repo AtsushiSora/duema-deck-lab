@@ -4162,6 +4162,21 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_HandReveal462':handReveal462(s,t);break;
+ case'g34_HiddenDrawResolve2465':{
+  // The hand condition is checked at resolution (603.4), never at declaration.
+  const y=own.hand.find(x=>x.uid===t.drawRef.uid&&(x.zoneSerial||0)===t.drawRef.serial);
+  if(!y||own.hand.length!==1)break;
+  start(s,t,[{op:'Offer',title:'このカードを表向きにして相手クリーチャーを1体破壊する？',
+   g1660PublicPeek:[{id:y.cardId,label:'使用宣言した手札'}],defs:[{op:'HiddenDrawDestroy2465',drawRef:t.drawRef}]}]);
+  break;
+ }
+ case'g34_HiddenDrawDestroy2465':{
+  const y=own.hand.find(x=>x.uid===t.drawRef.uid&&(x.zoneSerial||0)===t.drawRef.serial);
+  if(!y||own.hand.length!==1)break;
+  api.log(s,t.p,'reveal',card(y).name+'を表向きにした',{cardId:y.cardId,source:t.source});
+  start(s,t,[{op:'Target',to:'grave',filter:{creature:true},g1660PublicPeek:[{id:y.cardId,label:'表向きにした手札'}]}]);
+  break;
+ }
  case'g34_AmonReveal2464':{
   const y=s.players[t.drawPlayer].hand.find(x=>x.uid===t.drawRef.uid&&(x.zoneSerial||0)===t.drawRef.serial);
   if(y)api.log(s,t.drawPlayer,'reveal',card(t.source).name+'で引いたカードを公開：'+card(y).name,{cardId:y.cardId,source:t.source,g2464Public:true});
@@ -16372,6 +16387,9 @@ const grave=s.players[p].grave.flatMap(x=>{
    const defs=c&&(c.g1703OwnShieldBreak||(x.tapped&&c.g1012OwnShieldBreakTapped));
    if(defs&&(!c.g2183OpponentBreakOnly||s.active!==p))for(let i=0;i<count;i++)queue(s,p,x,defs);
   }
+ },
+ declaredDraw2465(s,p,x){
+  queue(s,p,x,[{op:'HiddenDrawResolve2465',drawRef:{uid:x.uid,serial:x.zoneSerial||0}}]);
  },
  drawnCard2464(s,p,x){
   for(const source of creatures(s,1-p))if(!source.sealed&&!source.faceDown&&!api.ignored(s,source)&&effective(source,s).g2464Amon)
