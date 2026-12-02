@@ -159225,5 +159225,613 @@
         }
       ]
     }
+  },
+  "dmx18-021": {
+    "phase": 2387,
+    "faces": [
+      {
+        "name": "太陽槍 ラヴェリテ",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "これを装備したクリーチャーが攻撃する時、コスト３以下のクリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n龍解：自分のターンの終わりに、これを装備したクリーチャーがタップされていれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "白夜教会 ブランノワール",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の光のクリーチャーが攻撃する時、コスト３以下のクリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n龍解：自分のターンのはじめに、バトルゾーンに自分の光のクリーチャーが４体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "日蝕の精霊龍 ソレイルノワール",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のクリーチャーが攻撃する時、コスト３以下のクリーチャーを１体、自分の手札または墓地からバトルゾーンに出してもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "エンジェル・コマンド・ドラゴン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g2302WeaponAttack": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 3
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "StagedHostEnd2387"
+        }
+      ],
+      "g2387Fortress": {
+        "name": "白夜教会 ブランノワール",
+        "type": "field",
+        "cost": 4,
+        "power": 0,
+        "race": "",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174Start": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g370BattleCount": {
+                "min": 4,
+                "filter": {
+                  "creature": true,
+                  "color": "光"
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g174End": [],
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "color": "光"
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "hand",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "max": 3
+              }
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-021b.jpg"
+      },
+      "dragheartBack": {
+        "name": "日蝕の精霊龍 ソレイルノワール",
+        "type": "creature",
+        "cost": 7,
+        "power": 7000,
+        "race": "エンジェル・コマンド・ドラゴン",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "zones": [
+                "hand",
+                "grave"
+              ],
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "max": 3
+              }
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-021c.jpg",
+        "breaker": 2
+      }
+    }
+  },
+  "dmx18-031": {
+    "phase": 2387,
+    "faces": [
+      {
+        "name": "立体兵器 龍素ランチャー",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "これを装備したクリーチャーが攻撃する時、カードを１枚引いてもよい。\n龍解：自分のターンの終わりに、これを装備したクリーチャーがタップされていれば、このドラグハートをフォートレス側に裏返してもよい。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "龍素戦闘機 エウクレイデス",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の水のクリーチャーが攻撃する時、カードを１枚引いてもよい。\n龍解：自分のターンのはじめに、自分の手札が５枚以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "龍素記号Ad ユークリッド",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のクリーチャーが攻撃する時、カードを１枚引いてもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "クリスタル・コマンド・ドラゴン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g2302WeaponAttack": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "StagedHostEnd2387"
+        }
+      ],
+      "g2387Fortress": {
+        "name": "龍素戦闘機 エウクレイデス",
+        "type": "field",
+        "cost": 4,
+        "power": 0,
+        "race": "",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174Start": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "hand",
+                "min": 5
+              }
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g174End": [],
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "color": "水"
+          },
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-031b.jpg"
+      },
+      "dragheartBack": {
+        "name": "龍素記号Ad ユークリッド",
+        "type": "creature",
+        "cost": 7,
+        "power": 7000,
+        "race": "クリスタル・コマンド・ドラゴン",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-031c.jpg",
+        "breaker": 2
+      }
+    }
+  },
+  "dmx18-046": {
+    "phase": 2387,
+    "faces": [
+      {
+        "name": "卵殻塊 ジュラピル",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "これを装備したクリーチャーが攻撃する時、自分の山札の上から１枚目をマナゾーンに置いてもよい。\n龍解：自分のターンの終わりに、このクリーチャーがタップされていれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "生誕神秘 ル=ピラッジュ",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の自然のクリーチャーが攻撃する時、自分の山札の上から１枚目をマナゾーンに置いてもよい。\n龍解：自分のターンのはじめに、自分のマナゾーンにカードが12枚以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "成長類石塊目 ジュランクルーガ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のターンに、クリーチャーを１体自分のマナゾーンから召喚してもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g2302WeaponAttack": [
+        {
+          "op": "Ramp",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "StagedHostEnd2387"
+        }
+      ],
+      "g2387Fortress": {
+        "name": "生誕神秘 ル=ピラッジュ",
+        "type": "field",
+        "cost": 4,
+        "power": 0,
+        "race": "",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174Start": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "mana",
+                "min": 12
+              }
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g174End": [],
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "color": "自然"
+          },
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-046b.jpg"
+      },
+      "dragheartBack": {
+        "name": "成長類石塊目 ジュランクルーガ",
+        "type": "creature",
+        "cost": 7,
+        "power": 9000,
+        "race": "ジュラシック・コマンド・ドラゴン",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-046c.jpg",
+        "breaker": 2,
+        "g450ZoneSummon": {
+          "origin": "mana",
+          "filter": {
+            "creature": true
+          }
+        }
+      }
+    }
+  },
+  "dmx18-041": {
+    "phase": 2387,
+    "faces": [
+      {
+        "name": "熱龍爪 メリケン・バルク",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "これを装備したクリーチャーが攻撃する時、相手のパワー2000以下のクリーチャーを１体破壊する。\n龍解：自分のターンの終わりに、これを装備したクリーチャーがタップされていれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "熱決闘場 バルク・アリーナ",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "自分の火のクリーチャーが攻撃する時、相手のパワー3000以下のクリーチャーを１体破壊する。\n龍解：自分のターンのはじめに、バトルゾーンにある自分のクリーチャーの数が相手のより多ければ、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "熱血龍 バリキレ・メガマッチョ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のクリーチャーが攻撃する時、相手のパワー4000以下のクリーチャーを１体、破壊する。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g2302WeaponAttack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 2000
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "StagedHostEnd2387"
+        }
+      ],
+      "g2387Fortress": {
+        "name": "熱決闘場 バルク・アリーナ",
+        "type": "field",
+        "cost": 4,
+        "power": 0,
+        "race": "",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174Start": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2387MoreCreatures": true
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g174End": [],
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true,
+            "color": "火"
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 3000
+              }
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-041b.jpg"
+      },
+      "dragheartBack": {
+        "name": "熱血龍 バリキレ・メガマッチョ",
+        "type": "creature",
+        "cost": 7,
+        "power": 7000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174Start": [],
+        "g174End": [],
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "creature": true,
+                "maxPower": 4000
+              }
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-041c.jpg",
+        "breaker": 2
+      }
+    }
   }
 }
