@@ -380055,21 +380055,149 @@
       ],
       "supportBatch": "phase-2396",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp3-002",
+      "name": "爆藍月 スケルハンター",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "グレートメカオー",
+      "text": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nW・ブレイカー\nこのクリーチャーが出た時、カードを２枚引いてもよい。\n相手のクリーチャーは、出たターン、攻撃できない。\n相手のクリーチャーは、ターンのはじめ以外、アンタップしない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-002",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "hyperEnergy": true,
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "title": "カードを2枚引く？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "stopEntryAttack": true,
+      "g2397NoEnemyEffectUntap": true,
+      "supportBatch": "phase-2397",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx21-059",
+      "name": "超神星グランドクロス・アブソリュートキュア",
+      "civ": "光/火/自然",
+      "civilizations": [
+        "光",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "フェニックス",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nマナ進化GV-クリーチャーを３体自分のマナゾーンから選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nW・ブレイカー\nメテオバーン-このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを好きな数選び墓地に置いてもよい。このようにして墓地に置いたカード１枚につき、自分の山札の上から１枚目を裏向きのまま、新しいシールドとして自分のシールドゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx21-059",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 2,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "mana",
+        "conditions": [
+          {
+            "creature": true
+          },
+          {
+            "creature": true
+          },
+          {
+            "creature": true
+          }
+        ]
+      },
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": "all",
+          "to": "grave",
+          "g2326Variable": true,
+          "g2326Mode": "shield2397"
+        }
+      ],
+      "supportBatch": "phase-2397",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr02-020",
+      "name": "超次元ごっつぁん・ホール",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nコスト８以下の、闇、火、自然いずれかのサイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出す。 相手のクリーチャーが攻撃する時、バトルゾーンに自分の《横綱 義留の富士》があれば、このカードを自分の手札から捨ててもよい。そうした場合、攻撃を中止し、そのターン《横綱 義留の富士》のパワーは+3000され、攻撃していたクリーチャーとバトルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-020",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g2397HallDefense": true,
+      "g34Tasks": [
+        {
+          "op": "ExtraElement1990",
+          "max": 8,
+          "filter": {
+            "creature": true,
+            "g1085Psychic": true,
+            "anyFaceColor": null,
+            "any": [
+              {
+                "color": "闇"
+              },
+              {
+                "color": "火"
+              },
+              {
+                "color": "自然"
+              }
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2397",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2396,
-    "checkedAt": "2026-12-02T03:29:11.328Z",
-    "baseCount": 11315,
+    "phase": 2397,
+    "checkedAt": "2026-12-02T03:34:26.331Z",
+    "baseCount": 11318,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11318,
+    "totalCount": 11321,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37857/"
+      "https://dm.takaratomy.co.jp/rule/qa/47904/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36381/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -418892,6 +419020,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/31724/",
           "https://dm.takaratomy.co.jp/rule/qa/41316/",
           "https://dm.takaratomy.co.jp/rule/qa/31684/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2396,
+        "checkedAt": "2026-12-02T03:29:11.328Z",
+        "baseCount": 11315,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11318,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37857/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

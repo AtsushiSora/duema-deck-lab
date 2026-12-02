@@ -3622,6 +3622,18 @@ export function createSixPhotoRules(api){
   const number=t.number==='∞'?Infinity:t.number,ids=opp.hand.filter(x=>faces(api.zoneCard(s,1-t.p,x,'hand')).some(c=>t.matching?cost(c)===number:cost(c)!==number)).map(x=>x.uid);
   api.discardSelected(s,1-t.p,ids,t.source,t.p);break;
  }
+ case'g34_HallDefense2397':{
+  const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(y)
+   start(s,t,[{op:'DiscardFor248',g488DiscardFilter:{exactUid:y.uid},g770DiscardAttempt:true,defs:[{op:'HallFight2397',attacker:t.attacker}]}]);
+  break;
+ }
+ case'g34_HallFight2397':{
+  const enemy=t.attacker&&opp.battle.find(y=>key(y)===key(t.attacker)),rows=own.battle.filter(y=>!y.sealed&&api.isCreature(s,y)&&battleNames676(s,y).includes(exactName('横綱 義留の富士')));
+  // The attack stops even if its original creature or Yokozuna has since left.
+  s.attack=null;
+  if(rows.length)choice(s,{...t,op:'g34_HallChoose2397'},'パワーを+3000し、バトルする横綱を選ぶ',rows.map(y=>opt(card(y).name,y.uid,20,y.cardId)));break;
+ }
  case'g34_GlenTurret2396':{
   const ids=look(s,{...t,n:3,public:true,g1660PublicReveal:true}),rows=ids.map(uid=>own.deck.find(y=>y.uid===uid)).filter(Boolean);
   const inspection={g1660PublicPeek:rows.map(y=>({id:y.cardId,label:'公開した山札'}))};
@@ -6780,7 +6792,8 @@ export function createSixPhotoRules(api){
  case'g34_MeteorCount2326':{
   const n=t.refs.filter(r=>s.players.some(own=>own.grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial))).length;
   if(!n)break;
-  if(t.mode==='hand')put(s,{...t,op:'g34_BlindHandBottom1154',p:1-t.p,n,g2326Reveal:true});
+  if(t.mode==='shield2397')start(s,t,[{op:'ShieldTop',n,g779Simultaneous:true}]);
+  else if(t.mode==='hand')put(s,{...t,op:'g34_BlindHandBottom1154',p:1-t.p,n,g2326Reveal:true});
   else start(s,t,Array.from({length:n},()=>({op:'Execute',origin:'grave',spellOnly:true,max:6,spellColorsAny:['闇','火'],g555FinishTo:'deck',g1164MustDeclineWhenUnavailable:true,optional:false})));
   break;
  }
@@ -11080,6 +11093,11 @@ export function createSixPhotoRules(api){
  }
  case'g34_SagaPick2358':if(v)put(s,{...t,selected:[...t.selected,v]});else put(s,{...t,op:'g34_SagaOrder2358',remaining:t.selected});break;
  case'g34_SagaOrder2358':sagaPut2358(s,t,v);break;
+ case'g34_HallChoose2397':{
+  const y=own.battle.find(y=>y.uid===v&&!y.sealed&&api.isCreature(s,y)&&battleNames676(s,y).includes(exactName('横綱 義留の富士'))),
+   enemy=t.attacker&&s.players[1-t.p].battle.find(y=>key(y)===key(t.attacker)&&!y.sealed&&api.isCreature(s,y));
+  if(y){(y.powerModifiers??=[]).push({amount:3000,expires:'end',who:s.active});if(enemy)api.battle(s,t.p,y,1-t.p,enemy);}break;
+ }
  case'g34_Miroku2386':{const h=own.battle.find(y=>y.uid===v&&!y.sealed&&api.isCreature(s,y));if(h)put(s,{...t,op:'g34_ExtraElement1990',uid:h.uid,incarnation:h.incarnation||0,max:cost(effective(h,s)),filter:{g2386Equipment:true,belowCost:cost(effective(h,s))},g2364FollowHost:true,g2386Cross:true});break;}
  case'g34_DeployDragheart1361':{
   const selected=dragheartOptions1361(s,t).find(y=>y.uid===(v?.uid??v)&&!!y.dragheartFlipped===!!v?.back&&!!y.g2387Field===!!v?.field);
@@ -14261,6 +14279,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     n,n==='g'?shields-1:Math.min(n==='∞'||n==='world'?Infinity:n,shields))));
   return true;
  },
+ noEffectUntap2397(s,x){const p=s.players.findIndex(own=>own.battle.includes(x));return p>=0&&api.isCreature(s,x)&&s.players[1-p].battle.some(y=>!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&effective(y,s).g2397NoEnemyEffectUntap);},
  noUntap(s,x){
   const p=s.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid));
   if(p<0||!api.isCreature(s,x))return false;
@@ -15499,6 +15518,8 @@ const grave=s.players[p].grave.flatMap(x=>{
      send(s,1-p,defender,'DefendMana947');
    }
   }
+  for(const y of s.players[1-p].hand)if(card(y).g2397HallDefense&&!api.handAbilityIgnored(s,y)&&!api.spellIgnored(s,card(y))&&s.players[1-p].battle.some(z=>!z.sealed&&api.isCreature(s,z)&&battleNames676(s,z).includes(exactName('横綱 義留の富士'))))
+   send(s,1-p,y,'HallDefense2397',{serial:y.zoneSerial||0,attacker:{uid:x.uid,incarnation:x.incarnation||0}});
   for(const y of s.players[1-p].hand)if(card(y).g1201SeedDefense&&!api.handAbilityIgnored(s,y))
    send(s,1-p,y,'SeedDefense1201',{serial:y.zoneSerial||0,selected:[]});
   if(hyperMode418(s,x))for(const y of s.players[p].grave)
