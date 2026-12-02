@@ -379825,19 +379825,128 @@
       },
       "supportBatch": "phase-2394",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp3-026",
+      "name": "爆翠月 モスキート",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "ジャイアント・インセクト",
+      "text": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nマッハファイター\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の他のクリーチャーを１体マナゾーンに置いてもよい。そうしたら、そのクリーチャーよりコストが小さいクリーチャーを１体、自分のマナゾーンから出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-026",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "hyperEnergy": true,
+      "machFighter": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "g179Other": true,
+          "optional": true,
+          "filter": {
+            "creature": true
+          },
+          "g2049LifeGate": true,
+          "g2056ManaFollow": {
+            "optional": false,
+            "allowEvolution": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2395",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp05-024",
+      "name": "キンチョーラー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 4000,
+      "race": "ジョーカーズ",
+      "text": "スーパー・S・トリガー スーパー・S・トリガー（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。その時自分のシールドが１つもなければ、このクリーチャーにxB能力を与える）\nこのクリーチャーがバトルゾーンに出た時、自分と相手のクリーチャーを１体ずつ選んでもよい。その２体をバトルさせる。\nxBこのクリーチャーがバトルゾーンに出た時、次の自分のターンのはじめまで、自分のジョーカーズすべてのパワーをバトル中+10000する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp05-024",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "superTrigger": true,
+      "g34Tasks": [
+        {
+          "op": "Fight240",
+          "optional": true
+        }
+      ],
+      "g493SuperEntry": [
+        {
+          "op": "GroupPower",
+          "owner": "self",
+          "filter": {
+            "creature": true,
+            "race": "ジョーカーズ"
+          },
+          "power": 10000,
+          "g446BattleOnly": true,
+          "g521UntilStart": true
+        }
+      ],
+      "supportBatch": "phase-2395",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp04m-017",
+      "name": "目玉坊ちゃんズ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 3000,
+      "race": "ジョーカーズ",
+      "text": "スーパー・S・トリガー スーパー・S・トリガー（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。その時自分のシールドが１つもなければ、このクリーチャーにxB能力を与える）\nこのクリーチャーがバトルゾーンに出た時、次の自分のターンのはじめまで、自分を攻撃するクリーチャーをすべて、攻撃の後、破壊する。\nxBこのクリーチャーがバトルゾーンに出た時、そのターン、クリーチャーはプレイヤーを攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04m-017",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "superTrigger": true,
+      "g34Tasks": [
+        {
+          "op": "Eyeballs2395"
+        }
+      ],
+      "g493SuperEntry": [
+        {
+          "op": "EyeballsSuper2395"
+        }
+      ],
+      "supportBatch": "phase-2395",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2394,
-    "checkedAt": "2026-12-02T03:09:40.948Z",
-    "baseCount": 11309,
+    "phase": 2395,
+    "checkedAt": "2026-12-02T03:23:31.683Z",
+    "baseCount": 11312,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11312,
+    "totalCount": 11315,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45569/",
-      "https://dm.takaratomy.co.jp/rule/qa/46494/"
+      "https://dm.takaratomy.co.jp/rule/qa/41164/",
+      "https://dm.takaratomy.co.jp/rule/qa/31724/",
+      "https://dm.takaratomy.co.jp/rule/qa/41316/",
+      "https://dm.takaratomy.co.jp/rule/qa/31684/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -418629,6 +418738,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/44609/",
           "https://dm.takaratomy.co.jp/rule/qa/44610/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36461/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2394,
+        "checkedAt": "2026-12-02T03:09:40.948Z",
+        "baseCount": 11309,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11312,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45569/",
+          "https://dm.takaratomy.co.jp/rule/qa/46494/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

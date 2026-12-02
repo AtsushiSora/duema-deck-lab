@@ -1431,6 +1431,15 @@ export function createSixPhotoRules(api){
   return out;
  }
  function beginReady2365(s,p,x){const r=s.players[p].g2365DragheartEntries;return r?.turn===s.turn&&r.refs.some(ref=>ref!==key(x));}
+ // The player effect also sees an attack already in progress when its shield trigger resolves (QA41316).
+ function armEyeballs2395(s,r){
+  const a=s.attackLifecycle;if(!a||!a.g2395PlayerTarget||a.player===r.player)return;
+  const x=s.players[a.player].battle.find(y=>y.uid===a.uid);if(!x)return;
+  const stamp=r.id+':'+key(x);if((a.g2395Eyeballs||[]).includes(stamp))return;
+  (a.g2395Eyeballs??=[]).push(stamp);
+  (a.g542After??=[]).push({p:r.player,source:r.source,defs:[{op:'ExactMove',owner:a.player,
+   g403Refs:api.allLayers(x).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),followEvolution:true,filter:{creature:true},to:'grave'}]});
+ }
  function battlePower209(s,x,y,c){
   const external=c.g2365WeaponBattlePower||0,t=c.g209BattlePower;if(!t||!s)return external;const p=s.players.findIndex(p=>p.battle.some(z=>z.uid===x.uid));if(p<0)return external;
   if(t.ownTurn&&s.active!==p)return external;
@@ -3613,6 +3622,11 @@ export function createSixPhotoRules(api){
   const number=t.number==='∞'?Infinity:t.number,ids=opp.hand.filter(x=>faces(api.zoneCard(s,1-t.p,x,'hand')).some(c=>t.matching?cost(c)===number:cost(c)!==number)).map(x=>x.uid);
   api.discardSelected(s,1-t.p,ids,t.source,t.p);break;
  }
+ case'g34_Eyeballs2395':{
+  const r={kind:'g2395Eyeballs',player:t.p,source:t.source,id:(s.g2395EyeSerial=(s.g2395EyeSerial||0)+1),expires:'start',who:t.p};
+  (s.extLimits??=[]).push(r);armEyeballs2395(s,r);break;
+ }
+ case'g34_EyeballsSuper2395':for(const player of[0,1])(s.extLimits??=[]).push({kind:'g567PlayerStop',player,controller:t.p,expires:'end',who:s.active});break;
  case'g34_MusicFire2393':(s.extLimits??=[]).push({kind:'g2393MusicFire',player:t.p,source:t.source,expires:'end',who:s.active});break;
  case'g34_StagedHostEnd2387':{const host=x?.weaponTo&&own.battle.find(h=>key(h)===key(x.weaponTo));if(x&&card(x).type==='weapon'&&host?.tapped&&!host.sealed&&api.isCreature(s,host))start(s,t,[{op:'Offer',defs:[{op:'StageStep2387',to:'field'}]}]);break;}
  case'g34_StageStep2387':if(x&&((t.to==='field'&&(card(x).type==='weapon'||t.g2389Captured&&card(x).type==='creature'))||(t.to==='creature'&&card(x).type==='field')))api.dragonRelease1361(s,t.p,x,{fortress:true,...(t.to==='field'?{g2387ToField:true,noUntap2358:true,g2389Captured:!!t.g2389Captured}:{})});break;
@@ -15385,6 +15399,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   if(creature&&!y.sealed)for(const x of creatures(s,p)){const watch=effective(x,s).g468EntryWatch;if(!x.sealed&&watch&&(!watch.g565Other||x.uid!==y.uid)&&(!(x.uid===y.uid)||!options.selfMuted&&!api.selfStopped(s,p))&&matches(s,p,y,watch.filter))send(s,p,x,'Entry468',{mode:watch.mode,subject:{uid:y.uid,incarnation:y.incarnation||0}});}if(!y.sealed)for(const x of s.players[p].battle)if(api.isCreature(s,x)||card(x).g251EntryDraw?.g1202Field)queueEntryWatch251(s,p,x,y,options);if(!y.sealed)for(const x of creatures(s,p)){const watch=effective(x,s).g250EntryDraw,self=x.uid===y.uid;if(!x.sealed&&watch&&(self?watch.self&&!options.selfMuted&&!api.selfStopped(s,p):matches(s,p,y,watch.filter)))queue(s,p,x,watch.defs);}if(s.active===p&&!y.sealed)for(const x of creatures(s,p)){const watch=effective(x,s).g249OtherEntry;if(!x.sealed&&x.uid!==y.uid&&watch&&matches(s,p,y,watch.filter))queue(s,p,x,watch.defs);}if(creature){const stopped=options.selfMuted||api.selfStopped(s,p);for(const x of active(s,p,'cabbage'))if(!(stopped&&x.uid===y.uid))queue(s,p,x,[select('mana',null,1,{creature:true,color:'自然',minPower:12000,exactCost:cost(c)-1},{deploy:true,optional:true})]);if(ninja(effective(y,s)))for(const x of active(s,p,'mukujimmed'))if(!(stopped&&x.uid===y.uid))queue(s,p,x,[E('Draw',{n:1,optional:true})]);if(angel(effective(y,s)))for(const x of active(s,p,'everries'))if(!(stopped&&x.uid===y.uid))queue(s,p,x,[E('Draw',{n:1,optional:true})]);for(const x of active(s,1-p,'nameko'))if(!options.paidMana)queue(s,1-p,x,[C('nameko',{target:y.uid,targetIncarnation:y.incarnation||0})]);if(options.execution===false)for(const x of active(s,1-p,'oogumo'))queue(s,1-p,x,[E('ExactMove',{to:'grave',target:y.uid,targetIncarnation:y.incarnation||0})]);}if(options.origin!=='hand')for(const x of s.players[1-p].battle.filter(x=>!api.ignored(s,x)))for(const layer of api.layers(x))if(card(layer).g34SoulDock)queue(s,1-p,x,[E('ExactMove',{to:'grave',target:y.uid,targetIncarnation:y.incarnation||0})]);},
  attack(s,p,x){
+  if(s.attackLifecycle)s.attackLifecycle.g2395PlayerTarget=s.attack?.target==='player';
+  for(const r of s.extLimits||[])if(r.kind==='g2395Eyeballs')armEyeballs2395(s,r);
   // The attack belongs to the equipped creature; this trigger belongs to its separate weapon.
   for(const w of s.players[p].battle)if(!w.sealed&&!w.faceDown&&w.weaponTo?.uid===x.uid&&w.weaponTo.incarnation===(x.incarnation||0)){
    const defs=effective(w,s).g2302WeaponAttack;if(defs)queue(s,p,w,defs);
