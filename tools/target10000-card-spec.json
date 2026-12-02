@@ -164745,5 +164745,233 @@
         }
       ]
     }
+  },
+  "dmex14-s05": {
+    "phase": 2398,
+    "faces": [
+      {
+        "name": "無量大龍 グーゴルプレックス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 12,
+        "costText": "12",
+        "abilityText": "ムゲンクライム ５（自分のクリーチャーを５体タップし、 [wd05]支払って、このクリーチャーを自分の手札または墓地から召喚してもよい）\nT・ブレイカー\nこのクリーチャーが召喚によってバトルゾーンに出た時、自分の他のクリーチャーを好きな数破壊する。このようにして破壊したクリーチャー１体につき、水または闇のコスト８以下のクリーチャーを１体、自分の手札または墓地からバトルゾーンに出してもよい。",
+        "race": "ゼロ・ドラゴン/チーム零",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "breaker": 3,
+      "mugenCrime": 5,
+      "g1087SummonEntry": [
+        {
+          "op": "Googol2398"
+        }
+      ]
+    }
+  },
+  "dmrp16-s02": {
+    "phase": 2398,
+    "faces": [
+      {
+        "name": "頻波羅 ビリヤ棒ド",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ムゲンクライム ３（自分のクリーチャーを３体タップし、 [ww03]支払って、このクリーチャーを自分の手札または墓地から召喚してもよい）\nW・ブレイカー\nこのクリーチャーはブロックされない。\nこのクリーチャーがバトルゾーンに出た時、カードを２枚まで引く。\nこのクリーチャーが攻撃する時、自分の手札を２枚まで捨てる。このようにして捨てた手札１枚につき、相手のクリーチャーを１体選び、相手はそれを自身の山札の上または下に置く。",
+        "race": "サイバー・コマンド/チーム零",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "breaker": 2,
+      "mugenCrime": 3,
+      "unblockable": true,
+      "g34Tasks": [
+        {
+          "op": "DrawUpTo",
+          "n": 2
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 2,
+          "optional": true,
+          "afterDiscardCount": {
+            "op": "g34_Frequency2398"
+          }
+        }
+      ]
+    }
+  },
+  "dmrp22-026": {
+    "phase": 2398,
+    "faces": [
+      {
+        "name": "スターマンの天海珠",
+        "typeText": "タマシード",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、自分の山札を見て、その中から、自分のタマシードの枚数以下のコストの、光または水の進化クリーチャーを１体、出してもよい。そうしたら、山札をシャッフルする。\n自分の進化クリーチャーが攻撃する時、カードを１枚引き、自分の山札の上から１枚目をシールド化してもよい。この能力は、各ターン１度しか使えない。",
+        "race": "スターノイド/レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Starman2398"
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "evolution": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "g792Once": "starman2398",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "ShieldTop",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "shinkalize": true
+    }
+  },
+  "promoy21-019": {
+    "phase": 2398,
+    "faces": [
+      {
+        "name": "スターマンの天海珠",
+        "typeText": "タマシード",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、自分の山札を見て、その中から、自分のタマシードの枚数以下のコストの、光または水の進化クリーチャーを１体、出してもよい。そうしたら、山札をシャッフルする。\n自分の進化クリーチャーが攻撃する時、カードを１枚引き、自分の山札の上から１枚目をシールド化してもよい。この能力は、各ターン１度しか使えない。",
+        "race": "スターノイド/レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Starman2398"
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "evolution": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "g792Once": "starman2398",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "ShieldTop",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "shinkalize": true
+    }
+  },
+  "promoy21-024": {
+    "phase": 2398,
+    "faces": [
+      {
+        "name": "スターマンの天海珠",
+        "typeText": "タマシード",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、自分の山札を見て、その中から、自分のタマシードの枚数以下のコストの、光または水の進化クリーチャーを１体、出してもよい。そうしたら、山札をシャッフルする。\n自分の進化クリーチャーが攻撃する時、カードを１枚引き、自分の山札の上から１枚目をシールド化してもよい。この能力は、各ターン１度しか使えない。",
+        "race": "スターノイド/レクスターズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Starman2398"
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "evolution": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "g792Once": "starman2398",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "ShieldTop",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "shinkalize": true
+    }
   }
 }

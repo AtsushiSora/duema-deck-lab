@@ -380182,19 +380182,136 @@
       ],
       "supportBatch": "phase-2397",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex14-s05",
+      "name": "無量大龍 グーゴルプレックス",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 17000,
+      "race": "ゼロ・ドラゴン/チーム零",
+      "text": "ムゲンクライム ５（自分のクリーチャーを５体タップし、 [wd05]支払って、このクリーチャーを自分の手札または墓地から召喚してもよい）\nT・ブレイカー\nこのクリーチャーが召喚によってバトルゾーンに出た時、自分の他のクリーチャーを好きな数破壊する。このようにして破壊したクリーチャー１体につき、水または闇のコスト８以下のクリーチャーを１体、自分の手札または墓地からバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-s05",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 3,
+      "mugenCrime": 5,
+      "g1087SummonEntry": [
+        {
+          "op": "Googol2398"
+        }
+      ],
+      "supportBatch": "phase-2398",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-s02",
+      "name": "頻波羅 ビリヤ棒ド",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "サイバー・コマンド/チーム零",
+      "text": "ムゲンクライム ３（自分のクリーチャーを３体タップし、 [ww03]支払って、このクリーチャーを自分の手札または墓地から召喚してもよい）\nW・ブレイカー\nこのクリーチャーはブロックされない。\nこのクリーチャーがバトルゾーンに出た時、カードを２枚まで引く。\nこのクリーチャーが攻撃する時、自分の手札を２枚まで捨てる。このようにして捨てた手札１枚につき、相手のクリーチャーを１体選び、相手はそれを自身の山札の上または下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-s02",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "breaker": 2,
+      "mugenCrime": 3,
+      "unblockable": true,
+      "g34Tasks": [
+        {
+          "op": "DrawUpTo",
+          "n": 2
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 2,
+          "optional": true,
+          "afterDiscardCount": {
+            "op": "g34_Frequency2398"
+          }
+        }
+      ],
+      "supportBatch": "phase-2398",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp22-026",
+      "name": "スターマンの天海珠",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 5,
+      "power": 0,
+      "race": "スターノイド/レクスターズ",
+      "text": "シンカライズ：このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい。\nこのタマシードが出た時、自分の山札を見て、その中から、自分のタマシードの枚数以下のコストの、光または水の進化クリーチャーを１体、出してもよい。そうしたら、山札をシャッフルする。\n自分の進化クリーチャーが攻撃する時、カードを１枚引き、自分の山札の上から１枚目をシールド化してもよい。この能力は、各ターン１度しか使えない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-026",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Starman2398"
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "evolution": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "g792Once": "starman2398",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              },
+              {
+                "op": "ShieldTop",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "shinkalize": true,
+      "supportBatch": "phase-2398",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2397,
-    "checkedAt": "2026-12-02T03:34:26.331Z",
-    "baseCount": 11318,
+    "phase": 2398,
+    "checkedAt": "2026-12-02T03:42:49.192Z",
+    "baseCount": 11321,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11321,
+    "totalCount": 11324,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47904/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36381/"
+      "https://dm.takaratomy.co.jp/rule/qa/39391/",
+      "https://dm.takaratomy.co.jp/rule/qa/45123/",
+      "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
+      "https://dm.takaratomy.co.jp/rule/qa/39115/"
     ],
     "next": [
       "手動で11,355種類へ。push・公開・Netlify更新なし。"
@@ -419038,6 +419155,22 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2397,
+        "checkedAt": "2026-12-02T03:34:26.331Z",
+        "baseCount": 11318,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11321,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47904/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36381/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

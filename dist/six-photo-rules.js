@@ -2417,6 +2417,7 @@ export function createSixPhotoRules(api){
    if(t.rows?.length)put(s,{...t,op:'g34_GraveDeckEnd837'});
    return;
   }
+  if(t.g2398Frequency){put(s,{...t,op:'g34_FrequencyDest2398',rows:(t.rows||[]).flatMap(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?[{p:r.p,uid:y.uid,incarnation:y.incarnation||0}]:[];}),plans:[]});return;}
   if(t.g2388Sacrifice){
    const refs=(t.rows||[]).map(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?{uid:y.uid,serial:(y.zoneSerial||0)+1,...(t.g2394Zabi?{godRefs:[y,...(y.godLinks||[])].map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}))}:{})}:null;}).filter(Boolean);
    put(s,{...t,op:'g34_HelsekaiAfter2388',refs});
@@ -3611,7 +3612,23 @@ export function createSixPhotoRules(api){
  case'g34_FanPaiMill2388':{const owner=1-t.p,y=(api.mill(s,owner,1,{together:true})||[])[0];if(y&&s.winner===null&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:card(t.source).name}]);break;}
  case'g34_Helsekai2388':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown).length,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true}]);break;
  case'g34_Zabi2394':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&y.uid!==t.uid).length,excludeUid:t.uid,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true,g2394Zabi:true}]);break;
- case'g34_HelsekaiAfter2388':{const deaths=s.g1225Destroyed?.turn===s.turn?s.g1225Destroyed.cards[t.p]:[],n=t.refs.filter(r=>(r.godRefs||[r]).some(ref=>deaths.some(d=>d.uid===ref.uid&&d.serial===ref.serial))).length;if(n)start(s,t,t.g2394Zabi?Array.from({length:n},()=>({op:'ExtraElement1990',max:6,filter:{creature:true,g1085Psychic:true},optional:true})):[{op:'Select',origin:'battle',owner:'opponent',n,to:'grave',filter:{creature:true}}]);break;}
+ case'g34_Googol2398':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&y.uid!==t.uid).length,excludeUid:t.uid,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true,g2398Googol:true}]);break;
+ case'g34_HelsekaiAfter2388':{
+  // Official39391/45123 and rulechange31661: count attempted destruction, never its replacement's victim.
+  const n=t.refs.length;
+  if(n)start(s,t,t.g2394Zabi?Array.from({length:n},()=>({op:'ExtraElement1990',max:6,filter:{creature:true,g1085Psychic:true},optional:true})):t.g2398Googol?Array.from({length:n},()=>({op:'Select',zones:['hand','grave'],n:1,deploy:true,optional:true,filter:{creature:true,max:8,any:[{color:'水'},{color:'闇'}]}})):[{op:'Select',origin:'battle',owner:'opponent',n,to:'grave',filter:{creature:true}}]);break;
+ }
+ case'g34_Starman2398':{const max=own.battle.filter(x=>!x.sealed&&!x.faceDown&&(card(x).type==='seed'||card(x).seedCreature)).length;start(s,t,[{op:'LookDeploy530',n:own.deck.length,limit:1,filter:{creature:true,evolution:true,max,any:[{color:'光'},{color:'水'}]},rest:'shuffle'}]);break;}
+ case'g34_Frequency2398':if(t.n)start(s,t,[{op:'Select',origin:'battle',owner:'opponent',n:t.n,filter:{creature:true},g173Targets:true,g193Select:true,g2398Frequency:true}]);break;
+ case'g34_FrequencyDest2398':{
+  const rows=t.rows||[],index=t.plans?.length||0;
+  if(index>=rows.length){move(s,(t.plans||[]).flatMap(r=>{const y=s.players[r.p].battle.find(x=>key(x)===key(r));return y?[{player:r.p,uid:y.uid,to:r.to,toOwnerDeck:true,destroy:false,controller:t.p}]:[]}));break;}
+  const r=rows[index],y=s.players[r.p].battle.find(x=>key(x)===key(r));
+  if(!y){put(s,{...t,plans:[...(t.plans||[]),{...r,to:'deck'}]});break;}
+  choice(s,t,'選ばれたクリーチャーを自分の山札の上か下へ置く',[
+   opt('山札の上','deckTop',10,y.cardId),opt('山札の下','deck',0,y.cardId)],r.p);break;
+ }
+
  case'g34_AllDragheartCreature2388':for(const y of [...own.battle])if(!y.sealed&&!y.faceDown&&card(y).dragheart&&card(y).type!=='creature'&&card(y.cardId).dragheartBack?.type==='creature')api.dragonRelease1361(s,t.p,y,{fortress:true,noUntap2358:true});break;
  case'g34_Shug2393':{
   const peek=opp.hand.map(y=>({id:y.cardId,label:'相手が公開した手札'}));api.log(s,1-t.p,'reveal',card(t.source).name+'：手札を公開 '+opp.hand.map(y=>card(y).name).join('・'),{cardId:t.source});
@@ -11098,6 +11115,7 @@ export function createSixPhotoRules(api){
    enemy=t.attacker&&s.players[1-t.p].battle.find(y=>key(y)===key(t.attacker)&&!y.sealed&&api.isCreature(s,y));
   if(y){(y.powerModifiers??=[]).push({amount:3000,expires:'end',who:s.active});if(enemy)api.battle(s,t.p,y,1-t.p,enemy);}break;
  }
+ case'g34_FrequencyDest2398':if(v==='deckTop'||v==='deck'){const r=t.rows[t.plans?.length||0];if(r)put(s,{...t,plans:[...(t.plans||[]),{...r,to:v}]});}break;
  case'g34_Miroku2386':{const h=own.battle.find(y=>y.uid===v&&!y.sealed&&api.isCreature(s,y));if(h)put(s,{...t,op:'g34_ExtraElement1990',uid:h.uid,incarnation:h.incarnation||0,max:cost(effective(h,s)),filter:{g2386Equipment:true,belowCost:cost(effective(h,s))},g2364FollowHost:true,g2386Cross:true});break;}
  case'g34_DeployDragheart1361':{
   const selected=dragheartOptions1361(s,t).find(y=>y.uid===(v?.uid??v)&&!!y.dragheartFlipped===!!v?.back&&!!y.g2387Field===!!v?.field);
