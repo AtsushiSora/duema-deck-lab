@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11847,
-  "supportedNames": 11438,
-  "pendingNames": 409,
-  "phase": 2467,
+  "supportedNames": 11440,
+  "pendingNames": 407,
+  "phase": 2468,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -166,7 +166,7 @@
     "進化ドリーム・クリーチャー": 1,
     "進化クリーチャー(究極進化)": 1,
     "クロスギア": 1,
-    "進化クリーチャー(進化V)": 5,
+    "進化クリーチャー(進化V)": 3,
     "進化サイキック・クリーチャー(超無限進化)": 1,
     "進化クリーチャー(進化GV)": 2,
     "ドラグハート・ウエポン": 4,
@@ -183,7 +183,7 @@
     "未対応のG・ゼロ条件": 1,
     "未対応のスリリング・スリー効果": 1,
     "既存名の別表記": 1,
-    "未対応の進化V能力": 5,
+    "未対応の進化V能力": 3,
     "未対応のG城能力": 1
   },
   "reasonExamples": {
@@ -291,8 +291,8 @@
         "name": "太陽王ソウル・フェニックス"
       },
       {
-        "id": "dm31-s04",
-        "name": "超聖竜シデン・ギャラクシー"
+        "id": "dm27-002",
+        "name": "龍炎凰インフィニティ・フェニックス"
       }
     ],
     "未対応のG城能力": [
@@ -748123,16 +748123,224 @@
       "next": "Current11438 (+83 since11355), literal11849 gap411; known catalogue pending409 plus2 further genuine discoveries needed. Phase2467 complete: Oracion/Bolgaurjack,6 prints,56 focused+242 related=298 PASS, check/audit/invariantsPASS. Next phase2468: group Star-evolution candidates dmsd20-002,dmrp20-s03,dmrp22-5A; official full text/prints/images/rulings first, reuse existing star/replacement/cost/attack tasks only when all abilities reproduced. Gacha physical checkcard outcomes, Monjiro ruby-inclusive names, Villjaberin simultaneous3-zone movement, Wasp exact-CIP suppression remain researched-only holds, never count partial support. dmex18-067 potential wave-dash reprint of dm32-101 needs print-image comparison, not new count. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED.",
       "codeCommit": "6bc0492341b9742f1036bd789b85bc09c457bfda",
       "localCommit": "6bc0492341b9742f1036bd789b85bc09c457bfda"
+    },
+    {
+      "phase": 2468,
+      "checkedAt": "2026-12-02T22:31:27.691Z",
+      "baseline": "bab23d33e16bbc1a44fbced4e2b7367f9b1c78f0",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11438,
+      "currentNames": 11440,
+      "remainingNames": 409,
+      "added": [
+        {
+          "id": "dm31-s04",
+          "name": "超聖竜シデン・ギャラクシー"
+        },
+        {
+          "id": "dm27-s02",
+          "name": "超聖竜ボルフェウス・ヘヴン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2468,
+        "baseline": "bab23d33e16bbc1a44fbced4e2b7367f9b1c78f0",
+        "originalDefinitionsUnchanged": 11438,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11440,
+        "uniqueIds": 11440,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11438,
+        "existingImageReferenceRowsUnchanged": 15357,
+        "officialPrintsReviewed": 11,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2468": {
+          "name": "official-2468",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2468.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.044,
+          "log": "tmp/duema-target-10000/official-2468.log",
+          "passed": 0,
+          "logSha256": "1121ac83dd1dc5449e6ecaaecd5daf8651fa3ce142749e0ad07b294e3db88612"
+        },
+        "focused-2468-final": {
+          "name": "focused-2468-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2468-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 18.977,
+          "log": "tmp/duema-target-10000/focused-2468-final.log",
+          "passed": 81,
+          "logSha256": "89b362145d071fc04093c32ae0dfe864a6935075d993da2af46da98b2301a72e"
+        },
+        "related-2468": {
+          "name": "related-2468",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1796-effects.test.mjs",
+            "tests/standard2326-effects.test.mjs",
+            "tests/standard1954-effects.test.mjs",
+            "tests/standard540-effects.test.mjs",
+            "tests/standard1106-effects.test.mjs",
+            "tests/standard1058-effects.test.mjs",
+            "tests/standard506-effects.test.mjs",
+            "tests/rival-evolution.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 155.451,
+          "log": "tmp/duema-target-10000/related-2468.log",
+          "passed": 420,
+          "logSha256": "7c1a3674820b477dd1b915d65cdaebcf9145363a0c6118e3ea5ed384831e29de"
+        },
+        "check-2468": {
+          "name": "check-2468",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 29.247,
+          "log": "tmp/duema-target-10000/check-2468.log",
+          "passed": 0,
+          "logSha256": "e4ee773db6f16f8b04bfda90d091503a76a86e4c83870dee6c35ad3bb7c2aa11"
+        },
+        "audit-2468": {
+          "name": "audit-2468",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.462,
+          "log": "tmp/duema-target-10000/audit-2468.log",
+          "passed": 0,
+          "logSha256": "74c011b8da9336ef88680e095868fb55d9e8ef21f0ac395f1c095494c629cb49"
+        },
+        "invariants-2468": {
+          "name": "invariants-2468",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2468"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.504,
+          "log": "tmp/duema-target-10000/invariants-2468.log",
+          "passed": 0,
+          "logSha256": "5168b67f5c444e15ba832e370c5d4d51e039e015f9c51afd347e86428384e0e4"
+        }
+      },
+      "totalTestsPassed": 501,
+      "manifest": "tools/support-phase-2468.json",
+      "supported": 11440,
+      "pending": 407,
+      "engineVersion": "0.602.993",
+      "held": [
+        {
+          "id": "dm12-005",
+          "reason": "Official QA35224 requires split reconstruction of two original creatures with legal evolution rebuilding and no summoning sickness; ordinary Star reconstruction merges sources and cannot substitute."
+        },
+        {
+          "id": "dmsd20-002",
+          "reason": "Two battlefield seed payment leave replacement including ordering, competing Star, and buried-seed exclusion per QA41084 needs additional work."
+        },
+        {
+          "id": "dmrp20-s03",
+          "reason": "Shared native optional reduction/end attachment ready; owner-selected mixed hand/creature simultaneous grave event remains missing."
+        },
+        {
+          "id": "dmrp22-5A",
+          "reason": "Four-category sacrifice/payment provenance and complete five-print image review still required. No partial registration."
+        }
+      ],
+      "nextCandidates": [
+        "dm23-s03",
+        "dm26-s05",
+        "dm34-004"
+      ],
+      "verificationScope": "Two new names;11 official prints including latest2026 Shiden reviewed with originals. Reuse native evolutionV distinct bases, first attack history, up-to2 Meteor payment, actual-grave refs, untap, external turn effect, optional free hand spell and shield payment/power-budget destruction. Shiden protection is a destruction replacement, not cannot-be-destroyed; ignores non-destruction, competes with replacements, expires at end, survives later ability suppression. Soul/Star candidates remain unimplemented and uncounted.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2468-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2468-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 12.083,
+          "log": "tmp/duema-target-10000/focused-2468-all.log",
+          "reason": "Initial tests assumed optional Meteor/source and budget confirmations remain after reaching all legal choices; adapted to native automatic completion. Corrected spell-lock fixtures and complete authenticated room metadata. Production review extended actual-grave race lookup to either owner grave for controlled foreign sources. Final81 focused checks include foreign owner, Star competition, suppression, expiry, real battle,0power, replacement-no-chain,twinpact and account service."
+        },
+        {
+          "name": "focused-2468-native",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2468-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 13,
+          "log": "tmp/duema-target-10000/focused-2468-native.log",
+          "reason": "Initial tests assumed optional Meteor/source and budget confirmations remain after reaching all legal choices; adapted to native automatic completion. Corrected spell-lock fixtures and complete authenticated room metadata. Production review extended actual-grave race lookup to either owner grave for controlled foreign sources. Final81 focused checks include foreign owner, Star competition, suppression, expiry, real battle,0power, replacement-no-chain,twinpact and account service."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Current11440 (+85 since11355), literal11849 gap409; known catalogue pending407 plus2 further genuine discoveries required. Phase2468 ShidenGalaxy/BolpheusHeaven complete,11 officialprints,81 focused+420 related=501 PASS, check/audit/invariantsPASS. Related ran155.451s with all8 files passed; no termination/restart occurred. Next phase2469 group evolutionV/GV and Meteor-family dm23-s03,dm26-s05,dm34-004; verify official full texts/prints/images/rulings first, reuse native evolution, all-source removal, G-L-gate and Meteor actual-grave provenance where complete. SoulPhoenix QA35224 split-reconstruction remains held. Star candidate research dmsd20-002/dmrp20-s03/dmrp22-5A stored but unimplemented, not counted. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long groups. No push/Pages/Netlify; automation PAUSED."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2467,
-    "nextPhase": 2468,
+    "lastVerifiedPhase": 2468,
+    "nextPhase": 2469,
     "workInProgress": null,
     "nextCandidates": [
-      "dmsd20-002",
-      "dmrp20-s03",
-      "dmrp22-5A"
+      "dm23-s03",
+      "dm26-s05",
+      "dm34-004"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -749041,13 +749249,12 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2467,
-      "baseline": "6b11ca2be610547593b4a6c57c0d0ed75771a1cd",
-      "supportedNames": 11438,
-      "artifact": "tools/target10000-registration-checkpoint-2467.json",
-      "checkedAt": "2026-12-02T22:12:12.006Z",
-      "resumeProcedure": "Current11438 (+83 since11355), literal11849 gap411; known catalogue pending409 plus2 further genuine discoveries needed. Phase2467 complete: Oracion/Bolgaurjack,6 prints,56 focused+242 related=298 PASS, check/audit/invariantsPASS. Next phase2468: group Star-evolution candidates dmsd20-002,dmrp20-s03,dmrp22-5A; official full text/prints/images/rulings first, reuse existing star/replacement/cost/attack tasks only when all abilities reproduced. Gacha physical checkcard outcomes, Monjiro ruby-inclusive names, Villjaberin simultaneous3-zone movement, Wasp exact-CIP suppression remain researched-only holds, never count partial support. dmex18-067 potential wave-dash reprint of dm32-101 needs print-image comparison, not new count. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED.",
-      "codeCommit": "6bc0492341b9742f1036bd789b85bc09c457bfda"
+      "phase": 2468,
+      "baseline": "bab23d33e16bbc1a44fbced4e2b7367f9b1c78f0",
+      "supportedNames": 11440,
+      "artifact": "tools/target10000-registration-checkpoint-2468.json",
+      "checkedAt": "2026-12-02T22:31:27.691Z",
+      "resumeProcedure": "Current11440 (+85 since11355), literal11849 gap409; known catalogue pending407 plus2 further genuine discoveries required. Phase2468 ShidenGalaxy/BolpheusHeaven complete,11 officialprints,81 focused+420 related=501 PASS, check/audit/invariantsPASS. Related ran155.451s with all8 files passed; no termination/restart occurred. Next phase2469 group evolutionV/GV and Meteor-family dm23-s03,dm26-s05,dm34-004; verify official full texts/prints/images/rulings first, reuse native evolution, all-source removal, G-L-gate and Meteor actual-grave provenance where complete. SoulPhoenix QA35224 split-reconstruction remains held. Star candidate research dmsd20-002/dmrp20-s03/dmrp22-5A stored but unimplemented, not counted. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long groups. No push/Pages/Netlify; automation PAUSED."
     },
     "registrationSession": {
       "phase": 1614,
@@ -752167,8 +752374,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11438,
-      "remaining": 411,
+      "currentNames": 11440,
+      "remaining": 409,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -752177,19 +752384,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2467,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2467.json",
+      "lastPhase": 2468,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2468.json",
       "nextCandidates": [
-        "dmsd20-002",
-        "dmrp20-s03",
-        "dmrp22-5A"
+        "dm23-s03",
+        "dm26-s05",
+        "dm34-004"
       ],
-      "resumeProcedure": "Current11438 (+83 since11355), literal11849 gap411; known catalogue pending409 plus2 further genuine discoveries needed. Phase2467 complete: Oracion/Bolgaurjack,6 prints,56 focused+242 related=298 PASS, check/audit/invariantsPASS. Next phase2468: group Star-evolution candidates dmsd20-002,dmrp20-s03,dmrp22-5A; official full text/prints/images/rulings first, reuse existing star/replacement/cost/attack tasks only when all abilities reproduced. Gacha physical checkcard outcomes, Monjiro ruby-inclusive names, Villjaberin simultaneous3-zone movement, Wasp exact-CIP suppression remain researched-only holds, never count partial support. dmex18-067 potential wave-dash reprint of dm32-101 needs print-image comparison, not new count. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "6bc0492341b9742f1036bd789b85bc09c457bfda",
-      "lastVerifiedCommit": "6bc0492341b9742f1036bd789b85bc09c457bfda",
-      "originalListRemaining": 409,
+      "resumeProcedure": "Current11440 (+85 since11355), literal11849 gap409; known catalogue pending407 plus2 further genuine discoveries required. Phase2468 ShidenGalaxy/BolpheusHeaven complete,11 officialprints,81 focused+420 related=501 PASS, check/audit/invariantsPASS. Related ran155.451s with all8 files passed; no termination/restart occurred. Next phase2469 group evolutionV/GV and Meteor-family dm23-s03,dm26-s05,dm34-004; verify official full texts/prints/images/rulings first, reuse native evolution, all-source removal, G-L-gate and Meteor actual-grave provenance where complete. SoulPhoenix QA35224 split-reconstruction remains held. Star candidate research dmsd20-002/dmrp20-s03/dmrp22-5A stored but unimplemented, not counted. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long groups. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 407,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "83 genuine new supported names since11355; current11438; literal11849 gap411. Known catalogue pending409 includes candidates still requiring official alias screening. Need at least2 extra distinct official discoveries; partial or alias cards never count.",
+      "countExplanation": "85 genuine names since11355; actual11440; literal11849 gap409. Known catalogue pending407 still needs alias screening; at least2 further genuine discoveries required.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -752199,8 +752406,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 83,
-      "knownPendingNames": 409,
+      "addedNames": 85,
+      "knownPendingNames": 407,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -752512,11 +752719,10 @@
       }
     },
     "nextBatchResearch": {
-      "phase": 2468,
+      "phase": 2469,
       "artifact": "tools/target10000-next-batch-research-2468.json",
-      "status": "researched-not-implemented-not-counted",
-      "registeredPending": 0,
-      "notes": "Official search/fulltext/linked QA for3 Star candidates saved; images still require review and shared replacement/payment issues must resolve before registering. Current11438 names unchanged."
+      "status": "Star-research-held-unimplemented-not-counted",
+      "notes": "Prepared during2467, investigated2468; requires seed-leave costs, mixed hand/creature movement and four-category payment before complete registration. Current batch instead completed2 evolutionV cards."
     },
     "validationPolicy": {
       "approvedOn": "2026-11-23",
@@ -784555,7 +784761,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2467,
+      "phase": 2468,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -785093,8 +785299,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11438,
-      "remaining": 411,
+      "currentNames": 11440,
+      "remaining": 409,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -785103,19 +785309,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2467,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2467.json",
+      "lastPhase": 2468,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2468.json",
       "nextCandidates": [
-        "dmsd20-002",
-        "dmrp20-s03",
-        "dmrp22-5A"
+        "dm23-s03",
+        "dm26-s05",
+        "dm34-004"
       ],
-      "resumeProcedure": "Current11438 (+83 since11355), literal11849 gap411; known catalogue pending409 plus2 further genuine discoveries needed. Phase2467 complete: Oracion/Bolgaurjack,6 prints,56 focused+242 related=298 PASS, check/audit/invariantsPASS. Next phase2468: group Star-evolution candidates dmsd20-002,dmrp20-s03,dmrp22-5A; official full text/prints/images/rulings first, reuse existing star/replacement/cost/attack tasks only when all abilities reproduced. Gacha physical checkcard outcomes, Monjiro ruby-inclusive names, Villjaberin simultaneous3-zone movement, Wasp exact-CIP suppression remain researched-only holds, never count partial support. dmex18-067 potential wave-dash reprint of dm32-101 needs print-image comparison, not new count. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "6bc0492341b9742f1036bd789b85bc09c457bfda",
-      "lastVerifiedCommit": "6bc0492341b9742f1036bd789b85bc09c457bfda",
-      "originalListRemaining": 409,
+      "resumeProcedure": "Current11440 (+85 since11355), literal11849 gap409; known catalogue pending407 plus2 further genuine discoveries required. Phase2468 ShidenGalaxy/BolpheusHeaven complete,11 officialprints,81 focused+420 related=501 PASS, check/audit/invariantsPASS. Related ran155.451s with all8 files passed; no termination/restart occurred. Next phase2469 group evolutionV/GV and Meteor-family dm23-s03,dm26-s05,dm34-004; verify official full texts/prints/images/rulings first, reuse native evolution, all-source removal, G-L-gate and Meteor actual-grave provenance where complete. SoulPhoenix QA35224 split-reconstruction remains held. Star candidate research dmsd20-002/dmrp20-s03/dmrp22-5A stored but unimplemented, not counted. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long groups. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 407,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "83 genuine new supported names since11355; current11438; literal11849 gap411. Known catalogue pending409 includes candidates still requiring official alias screening. Need at least2 extra distinct official discoveries; partial or alias cards never count.",
+      "countExplanation": "85 genuine names since11355; actual11440; literal11849 gap409. Known catalogue pending407 still needs alias screening; at least2 further genuine discoveries required.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -785125,8 +785331,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 83,
-      "knownPendingNames": 409,
+      "addedNames": 85,
+      "knownPendingNames": 407,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -785428,9 +785634,9 @@
         "dmd35-003"
       ],
       "duplicateReview": "tools/target10000-already-supported-review-2467.json",
-      "lastAppliedPhase": 2467,
-      "lastResult": "Shared official research and dry-run across411 candidates; false-ready potential alias excluded; reuse native Tyranno base snapshot/Doran source reveal/castle/S-trigger. Registered2 complete names and6 officialprints; 298 tests PASS, no unneeded full-suite repetitions.",
-      "next": "Current11438 (+83 since11355), literal11849 gap411; known catalogue pending409 plus2 further genuine discoveries needed. Phase2467 complete: Oracion/Bolgaurjack,6 prints,56 focused+242 related=298 PASS, check/audit/invariantsPASS. Next phase2468: group Star-evolution candidates dmsd20-002,dmrp20-s03,dmrp22-5A; official full text/prints/images/rulings first, reuse existing star/replacement/cost/attack tasks only when all abilities reproduced. Gacha physical checkcard outcomes, Monjiro ruby-inclusive names, Villjaberin simultaneous3-zone movement, Wasp exact-CIP suppression remain researched-only holds, never count partial support. dmex18-067 potential wave-dash reprint of dm32-101 needs print-image comparison, not new count. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED."
+      "lastAppliedPhase": 2468,
+      "lastResult": "Grouped all11 prints for2 evolutionV cards, reused native Meteor/first attack/grave visit refs/optional spell/6000power budget. One new Shiden dispatch branch and one external-effect visibility guard; 501 tests PASS with shared regressions combined once.",
+      "next": "Current11440 (+85 since11355), literal11849 gap409; known catalogue pending407 plus2 further genuine discoveries required. Phase2468 ShidenGalaxy/BolpheusHeaven complete,11 officialprints,81 focused+420 related=501 PASS, check/audit/invariantsPASS. Related ran155.451s with all8 files passed; no termination/restart occurred. Next phase2469 group evolutionV/GV and Meteor-family dm23-s03,dm26-s05,dm34-004; verify official full texts/prints/images/rulings first, reuse native evolution, all-source removal, G-L-gate and Meteor actual-grave provenance where complete. SoulPhoenix QA35224 split-reconstruction remains held. Star candidate research dmsd20-002/dmrp20-s03/dmrp22-5A stored but unimplemented, not counted. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long groups. No push/Pages/Netlify; automation PAUSED."
     },
     "candidateScreeningCorrection": {
       "phase": 2467,
@@ -837310,10 +837516,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2467,
+    "phase": 2468,
     "threshold": 11849,
-    "supportedNames": 11438,
-    "pendingNames": 409,
+    "supportedNames": 11440,
+    "pendingNames": 407,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -837322,7 +837528,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2467.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2468.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

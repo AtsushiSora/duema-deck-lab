@@ -384578,19 +384578,160 @@
       ],
       "supportBatch": "phase-2467",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm31-s04",
+      "name": "超聖竜シデン・ギャラクシー",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 15000,
+      "race": "エンジェル・コマンド/アーマード・ドラゴン/サムライ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化V-自分のドラゴンまたはエンジェル・コマンドのいずれか２体を重ねた上に置く。\nメテオバーン - このクリーチャーがこのターンはじめて攻撃する時、このクリーチャーの下にあるカードを２枚まで選び墓地に置いてもよい。このようにしてドラゴンを墓地に置いた場合、このクリーチャーをアンタップする。このようにしてエンジェル・コマンドを墓地に置いた場合は、このクリーチャーがこのターン中破壊される時、バトルゾーンにとどまる。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm31-s04",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "any": [
+              {
+                "race": "ドラゴン"
+              },
+              {
+                "race": "エンジェル・コマンド"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "race": "ドラゴン"
+              },
+              {
+                "race": "エンジェル・コマンド"
+              }
+            ]
+          }
+        ]
+      },
+      "breaker": 3,
+      "g540FirstAttack": [
+        {
+          "op": "MeteorSources1796",
+          "n": 2,
+          "to": "grave",
+          "g2326Variable": true,
+          "g2326Mode": "shiden2468"
+        }
+      ],
+      "supportBatch": "phase-2468",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm27-s02",
+      "name": "超聖竜ボルフェウス・ヘヴン",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 13000,
+      "race": "エンジェル・コマンド/アーマード・ドラゴン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化V-自分のエンジェル・コマンドまたはアーマード・ドラゴンのいずれか２体を重ねた上に置く。\nこのクリーチャーをバトルゾーンに出した時、自分の手札にある光または火の呪文を１枚、コストを支払わずに唱えてもよい。\nこのクリーチャーが攻撃する時、自分のシールドを１枚、墓地に置いてもよい。そうした場合、相手のクリーチャーをパワーが6000以下になるように好きな数選び、破壊する。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27-s02",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "any": [
+              {
+                "race": "エンジェル・コマンド"
+              },
+              {
+                "race": "アーマード・ドラゴン"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "race": "エンジェル・コマンド"
+              },
+              {
+                "race": "アーマード・ドラゴン"
+              }
+            ]
+          }
+        ]
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "spellOnly": true,
+          "spellColorsAny": [
+            "光",
+            "火"
+          ],
+          "optional": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "ShieldGrave588",
+          "owner": "self",
+          "n": 1,
+          "afterAttempt": [
+            {
+              "op": "Select",
+              "owner": "opponent",
+              "origin": "battle",
+              "n": "all",
+              "optional": true,
+              "to": "grave",
+              "filter": {
+                "creature": true
+              },
+              "g173Targets": true,
+              "g193Select": true,
+              "g506PowerBudget": 6000,
+              "title": "合計パワー6000以下になるよう好きな数選ぶ"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2468",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2467,
-    "checkedAt": "2026-12-02T22:04:48.027Z",
-    "baseCount": 11436,
+    "phase": 2468,
+    "checkedAt": "2026-12-02T22:20:49.404Z",
+    "baseCount": 11438,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11438,
+    "totalCount": 11440,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35742/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35743/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35769/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -424515,6 +424656,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36955/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2467,
+        "checkedAt": "2026-12-02T22:04:48.027Z",
+        "baseCount": 11436,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11438,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35742/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35743/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

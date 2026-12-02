@@ -7159,7 +7159,13 @@ export function createSixPhotoRules(api){
  case'g34_MeteorCount2326':{
   const n=t.refs.filter(r=>s.players.some(own=>own.grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial))).length;
   if(!n)break;
-  if(t.mode==='shield2397')start(s,t,[{op:'ShieldTop',n,g779Simultaneous:true}]);
+  if(t.mode==='shiden2468'){
+   const paid=s.players.flatMap((row,p)=>row.grave.filter(x=>t.refs.some(r=>r.uid===x.uid&&(x.zoneSerial||0)===r.serial)).map(x=>({p,x})));
+   const hasRace=name=>paid.some(({p,x})=>faces(api.zoneCard(s,p,x,'grave')).some(c=>race(c,name)));
+   start(s,t,[...(hasRace('ドラゴン')?[{op:'Untap',g191First:true}]:[]),
+    ...(hasRace('エンジェル・コマンド')?[{op:'SelfGrant754',g770LiveCreature:true,g1106ExternalUntilEnd:true,g565External:true,g1058FollowUnit:true,grant:{g1954DestroyStay:true}}]:[])]);
+  }
+  else if(t.mode==='shield2397')start(s,t,[{op:'ShieldTop',n,g779Simultaneous:true}]);
   else if(t.mode==='hand')put(s,{...t,op:'g34_BlindHandBottom1154',p:1-t.p,n,g2326Reveal:true});
   else start(s,t,Array.from({length:n},()=>({op:'Execute',origin:'grave',spellOnly:true,max:6,spellColorsAny:['闇','火'],g555FinishTo:'deck',g1164MustDeclineWhenUnavailable:true,optional:false})));
   break;
