@@ -173286,5 +173286,119 @@
       },
       "g2451BatraioDX": true
     }
+  },
+  "dmrp16-028": {
+    "phase": 2452,
+    "faces": [
+      {
+        "name": "極悪！獄鬼夜城",
+        "typeText": "D2フィールド",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "各ターンの終わりに、そのターン、クリーチャーが攻撃していれば、そのプレイヤーはシールドを１つ選ぶ。そのシールドの持ち主は、それを自身の手札に加える。（その「S・トリガー」を使ってもよい）\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、誰もシールドゾーンにカードを置けない。\n（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "d2Field": true,
+      "g2452NoShields": true,
+      "g474AnyEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g603AttackThisTurn": true
+          },
+          "defs": [
+            {
+              "op": "GokuakuEnd2452"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24ex3-TF16": {
+    "phase": 2452,
+    "faces": [
+      {
+        "name": "極悪！獄鬼夜城",
+        "typeText": "D2フィールド",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "各プレイヤーのターンの終わりに、そのターン、クリーチャーが攻撃していれば、そのプレイヤーはシールドを１つ選ぶ。そのシールドをブレイクする。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、誰もシールドゾーンにカードを置けない。\n（他のD２フィールドが出た時、このD２フィールドを破壊する）",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "d2Field": true,
+      "g2452NoShields": true,
+      "g474AnyEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g603AttackThisTurn": true
+          },
+          "defs": [
+            {
+              "op": "GokuakuEnd2452"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24rp4-T05": {
+    "phase": 2452,
+    "faces": [
+      {
+        "name": "極悪！獄鬼夜城",
+        "typeText": "D2フィールド",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "各ターンの終わりに、そのターン、クリーチャーが攻撃していれば、そのプレイヤーはシールドを１つ選ぶ。そのシールドをブレイクする。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、誰もシールドゾーンにカードを置けない。\n（他のD２フィールドが出た時、このD２フィールドを破壊する）",
+        "race": "鬼札王国",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "d2Field": true,
+      "g2452NoShields": true,
+      "g474AnyEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g603AttackThisTurn": true
+          },
+          "defs": [
+            {
+              "op": "GokuakuEnd2452"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

@@ -8,7 +8,8 @@ export function createUtilityShieldSpells(api){
  function run(s,t){if(!t.op.startsWith('g71_'))return false;const own=s.players[t.p];switch(t.op){
  case'g71_Critical':choice(s,t,'破壊する相手のブロッカーを1体選ぶ',targetOptions(s,t.p,living(s,1-t.p).filter(x=>effective(x,s).blocker)));break;
  case'g71_Plus':{
-  if(!api.canAddShield(s,t.p)||!own.deck.length||!own.shields.length)break;
+  if(!api.canAddShield(s,t.p)){if(t.faceUp&&!t.optional&&own.shields.length)api.revealBlockedShieldTop2452(s,t.p,t.source,t.n??1);break;}
+  if(!own.deck.length||!own.shields.length)break;
   const max=Math.min(t.n??1,own.deck.length);
   if(max<=0)break;
   const amounts=t.g1804ExactPlus?[max]:Array.from({length:max},(_,j)=>j+1);

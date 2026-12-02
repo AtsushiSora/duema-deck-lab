@@ -383915,17 +383915,52 @@
       "g2451BatraioDX": true,
       "supportBatch": "phase-2451",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp16-028",
+      "name": "極悪！獄鬼夜城",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 2,
+      "power": 0,
+      "race": "鬼札王国",
+      "text": "各プレイヤーのターンの終わりに、そのターン、クリーチャーが攻撃していれば、そのプレイヤーはシールドを１つ選ぶ。そのシールドをブレイクする。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、誰もシールドゾーンにカードを置けない。\n（他のD２フィールドが出た時、このD２フィールドを破壊する）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-028",
+      "limit": 4,
+      "d2Field": true,
+      "g2452NoShields": true,
+      "g474AnyEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g603AttackThisTurn": true
+          },
+          "defs": [
+            {
+              "op": "GokuakuEnd2452"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2452",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2451,
-    "checkedAt": "2026-12-02T17:24:28.094Z",
-    "baseCount": 11417,
+    "phase": 2452,
+    "checkedAt": "2026-12-02T17:32:46.043Z",
+    "baseCount": 11418,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11418,
+    "totalCount": 11419,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/39098/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -423604,6 +423639,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35639/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2451,
+        "checkedAt": "2026-12-02T17:24:28.094Z",
+        "baseCount": 11417,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11418,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

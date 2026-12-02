@@ -3160,6 +3160,11 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_NullifyOraSpell2434':api.blankOraSpell2434(s,t.caster,t.frameUid);break;
+ case'g34_GokuakuEnd2452':{
+  const rows=s.players.flatMap((own,owner)=>own.shields.map((x,i)=>opt((owner===s.active?'自分':'相手')+'のシールド'+(i+1),{owner,uid:x.uid},10)));
+  if(rows.length)choice(s,t,'ターン終了：ブレイクするシールドを1つ選ぶ',rows,s.active);
+  break;
+ }
  case'g34_BatraioDX2451':if(batraioDXHand2451(s,t))choice(s,t,'火のドラゴンへの攻撃：熱血逆転 バトライオウDXを手札から出す？',[opt('コストを支払わずに出す',true,25,t.source),skip()]);break;
  case'g34_ZDrive2449':{
   if(own.hand.length>1){start(s,t,[{op:'FightBuff241',power:2000,spell:true}]);break;}
@@ -12163,6 +12168,7 @@ export function createSixPhotoRules(api){
   put(s,{...t,op:'g34_FightPairSecond586',p:t.opponentPicks?1-t.p:t.p,first:v,owners});
  }break;
  case'g34_BatraioDX2451':if(v){const y=batraioDXHand2451(s,t);if(y){remove(own.hand,y.uid);clear(y,'battle');enter(s,t.p,y,null,{origin:'hand',execution:false});}}break;
+ case'g34_GokuakuEnd2452':if(v&&s.players[v.owner]?.shields.some(x=>x.uid===v.uid))start(s,t,[{op:'Break497',owner:v.owner===t.p?'self':'opponent',n:1,selected:[v.uid],g1342AlreadyCounted:true}]);break;
  case'g34_FightPairSecond586':if(v)finishFightPair586(s,t,v);break;
  case'g34_ZDriveNext2449':if(v&&t.fighters?.some(r=>r.uid===v.uid&&r.incarnation===v.incarnation))start(s,t,[
   {op:'FightEnemy240',fighter:v,g745FollowFighter:true,spell:true},
