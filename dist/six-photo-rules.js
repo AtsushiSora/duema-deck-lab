@@ -809,6 +809,7 @@ export function createSixPhotoRules(api){
  function stay577(s,p,x,battlePower){
   const rule=effective(x,s).g577Stay;
   if(!rule||rule.opponentTurn&&s.active===p)return false;
+  if(rule.zeroShields2391)return s.players[p].shields.length===0;
   if(rule.onlyCreature)return ownCondition(s,p,{g479OnlyCreature:true},x.uid,x.incarnation||0);
   if(rule.untapped)return !x.tapped;
   if(rule.tapped)return !!x.tapped;
@@ -1048,6 +1049,7 @@ export function createSixPhotoRules(api){
   if(f.g2200AttacksPlayer)return s.attack?.target==='player';
   if(f.g2313TwoAttacks)return s.g481Attackers?.turn===s.turn&&s.g481Attackers.events.length>=2;
   if(f.g2312PsychicOrMate)return creatures(s,p).some(x=>{const c=effective(x,s);return !x.sealed&&!x.faceDown&&(c.psychic||c.g1367Duelmate||c.g1367Super);});
+  if(f.g2391DragonEntered)return s.players[p].g2355DragonEntries?.turn===s.turn&&s.players[p].g2355DragonEntries.n>0;
   if(f.g2389CreatureCost!==undefined)return creatures(s,p).filter(y=>!y.sealed&&!y.faceDown).reduce((n,y)=>n+cost(effective(y,s)),0)>=f.g2389CreatureCost;
   if(f.g2388EnemyDestroyed)return s.g1225Destroyed?.turn===s.turn&&!!s.g1225Destroyed.cards[1-p].length;
   if(f.g2388EnemyGrave!==undefined)return s.players[1-p].grave.length>=f.g2388EnemyGrave;
@@ -8489,7 +8491,7 @@ export function createSixPhotoRules(api){
   const rest=t.g798DifferentCost!==undefined?{op:'Distribute255',ids,rest:'grave'}:{op:'LookRest530',ids,rest:t.rest||'top',...(t.restTapped?{restTapped:true}:{})};
   const inspection=t.g1660PublicReveal?{g1660PublicPeek:own.deck.filter(x=>ids.includes(x.uid)).map(x=>({id:x.cardId,label:'公開した山札'}))}:t.g841DeckPeek?deckPeek841(own,ids):{};
   put(s,{...t,...inspection,op:'g34_Select',origin:'deck',g530Ids:eligible,deploy:true,n:t.limit??'all',optional:!t.g749Required,
-   title:t.title||'確認したカードから出すクリーチャーを選ぶ',after:[rest]});
+   title:t.title||'確認したカードから出すクリーチャーを選ぶ',after:[...(t.g2391Batorai&&ids.length===3&&ids.every(uid=>{const y=own.deck.find(x=>x.uid===uid);return y&&matches(s,t.p,y,{race:'ドラゴン'});})?[{op:'GroupGrant364',owner:'self',filter:{creature:true},grant:{speedAttacker:true}}]:[]),rest]});
   break;
  }
  case'g34_LookRest530':

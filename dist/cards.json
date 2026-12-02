@@ -379179,18 +379179,369 @@
       },
       "supportBatch": "phase-2390",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx18-036",
+      "name": "悪夢卍 ミガワリ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "龍解：これを装備したクリーチャーが破壊される時、墓地に置くかわりにこのドラグハートをフォートレス側に裏返す。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\n自分のターンのはじめに、自分の山札の上から２枚を墓地に置いてもよい。\n龍解：自分の闇のクリーチャーが破壊された時、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。\n【龍解面】\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\nこのクリーチャーが破壊される時、かわりにカードを４枚、自分の墓地から山札の一番下に好きな順序で置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx18-036",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g174Start": [],
+      "g174End": [],
+      "g2302WeaponAttack": null,
+      "g2387Fortress": {
+        "name": "忍者屋敷 カラクリガエシ",
+        "type": "field",
+        "cost": 4,
+        "power": 0,
+        "race": "",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-036b.jpg",
+        "g34Tasks": [],
+        "g174Start": [
+          {
+            "op": "Mill",
+            "n": 2,
+            "optional": true
+          }
+        ],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "g2391MigaStay": false,
+        "g303DeathWatch": {
+          "colorsAny": [
+            "闇"
+          ],
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "creature"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "dragheartBack": {
+        "name": "絡繰の悪魔龍 ウツセミヘンゲ",
+        "type": "creature",
+        "cost": 7,
+        "power": 7000,
+        "race": "デーモン・コマンド・ドラゴン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-036c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "g2391MigaStay": false,
+        "breaker": 2,
+        "g1202GraveBottomStay": 4,
+        "g1223DestroyOnlyStay": true
+      },
+      "g2391MigaStay": true,
+      "supportBatch": "phase-2391",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx18-006",
+      "name": "百獣槍 ジャベレオン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーが破壊される時、かわりに自分のシールドをひとつ、手札に加えてもよい。ただし、その「S・トリガー」は使えない。\n龍解：自分のターンの終わりに、自分のシールドが３つ以下であれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\n自分の光のクリーチャーがバトルゾーンを離れる時、かわりに自分のシールドをひとつ、自分の手札に加えてもよい。ただし、その「S・トリガー」は使えない。\n龍解：自分のターンのはじめに、自分のシールドがひとつ以下であれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。\n【龍解面】\nブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーがバトルゾーンを離れる時、自分のシールドがひとつもなければ、離れるかわりにとどまる。\n自分がゲームに負ける時または相手がゲームに勝つ時、かわりに自分の、ドラグハートではないクリーチャーを１体破壊してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx18-006",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g174Start": [],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "max": 3
+            }
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "field"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2302WeaponAttack": null,
+      "g2387Fortress": {
+        "name": "百獣聖堂 レオサイユ",
+        "type": "field",
+        "cost": 7,
+        "power": 0,
+        "race": "",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-006b.jpg",
+        "g34Tasks": [],
+        "g174Start": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "shields",
+                "max": 1
+              }
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "g2391JaveStay": false,
+        "g2391LeoStay": true
+      },
+      "dragheartBack": {
+        "name": "頂天聖 レオザワルド",
+        "type": "creature",
+        "cost": 10,
+        "power": 13500,
+        "race": "エンジェル・コマンド・ドラゴン",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-006c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "g2391JaveStay": false,
+        "g2391LeoStay": false,
+        "blocker": true,
+        "breaker": 3,
+        "g577Stay": {
+          "zeroShields2391": true
+        },
+        "g2391LeoLoss": true
+      },
+      "g2391JaveStay": true,
+      "supportBatch": "phase-2391",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx18-001",
+      "name": "爆熱剣 バトライ刃",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "これを装備したクリーチャーが攻撃する時、自分の山札の上から１枚目をすべてのプレイヤーに見せてもよい。それが進化ではないドラゴンか進化ではないヒューマノイドであれば、バトルゾーンに出す。それ以外なら、山札の一番下に置く。\nこれを装備したクリーチャーは攻撃されない。\n龍解：自分のターンの終わりに、そのターン、ドラゴンをバトルゾーンに出していれば、このドラグハートをフォートレス側に裏返してもよい。\n【龍解面】\n自分の火のドラゴンまたは火のヒューマノイドが攻撃する時、自分の山札の上から１枚目をすべてのプレイヤーに見せてもよい。それが進化ではないドラゴンか進化ではないヒューマノイドであれば、バトルゾーンに出す。それ以外なら、山札の一番下に置く。\n龍解：自分のターン中、ドラゴンをバトルゾーンに出した時、それがそのターンに出す最初のドラゴンでなければ、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。\n【龍解面】\nこのクリーチャーが攻撃する時、自分の山札の上から３枚をすべてのプレイヤーに見せる。その中の進化ではないドラゴンと進化ではないヒューマノイドをすべてバトルゾーンに出す。こうして見せたカードが３枚ともドラゴンであれば、そのターン、バトルゾーンにある自分のクリーチャーはすべて「スピードアタッカー」を得る。その後、残りのカードを好きな順序で自分の山札の一番下に戻す。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\n龍回避-このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、フォートレス側に裏返す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx18-001",
+      "limit": 1,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g174Start": [],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2391DragonEntered": true
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "StageStep2387",
+                  "to": "field"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2302WeaponAttack": [
+        {
+          "op": "Offer",
+          "title": "山札の上を公開する？",
+          "defs": [
+            {
+              "op": "RevealTop514",
+              "filter": {
+                "nonEvolution": true,
+                "raceAny": [
+                  "ドラゴン",
+                  "ヒューマノイド"
+                ]
+              },
+              "to": "battle",
+              "elseTo": "deck"
+            }
+          ]
+        }
+      ],
+      "g2387Fortress": {
+        "name": "爆熱天守 バトライ閣",
+        "type": "field",
+        "cost": 5,
+        "power": 0,
+        "race": "",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-001b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "color": "火",
+            "raceAny": [
+              "ドラゴン",
+              "ヒューマノイド"
+            ]
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "山札の上を公開する？",
+              "defs": [
+                {
+                  "op": "RevealTop514",
+                  "filter": {
+                    "nonEvolution": true,
+                    "raceAny": [
+                      "ドラゴン",
+                      "ヒューマノイド"
+                    ]
+                  },
+                  "to": "battle",
+                  "elseTo": "deck"
+                }
+              ]
+            }
+          ]
+        },
+        "g1475WeaponGrants": null,
+        "g2355Batogai": true
+      },
+      "dragheartBack": {
+        "name": "爆熱DX バトライ武神",
+        "type": "creature",
+        "cost": 8,
+        "power": 12000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-001c.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "g1475WeaponGrants": null,
+        "g2355Batogai": false,
+        "breaker": 3,
+        "g2385Evasion": true,
+        "g34Attack": [
+          {
+            "op": "LookDeploy530",
+            "n": 3,
+            "limit": "all",
+            "public": true,
+            "g1660PublicReveal": true,
+            "g749Required": true,
+            "g2391Batorai": true,
+            "filter": {
+              "nonEvolution": true,
+              "raceAny": [
+                "ドラゴン",
+                "ヒューマノイド"
+              ]
+            },
+            "rest": "bottom"
+          }
+        ]
+      },
+      "g1475WeaponGrants": {
+        "cannotBeAttacked": true
+      },
+      "supportBatch": "phase-2391",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2390,
-    "checkedAt": "2026-12-02T02:25:50.933Z",
-    "baseCount": 11297,
+    "phase": 2391,
+    "checkedAt": "2026-12-02T02:37:06.021Z",
+    "baseCount": 11300,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11300,
+    "totalCount": 11303,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46810/"
+      "https://dm.takaratomy.co.jp/rule/qa/34399/",
+      "https://dm.takaratomy.co.jp/rule/qa/40158/",
+      "https://dm.takaratomy.co.jp/rule/qa/49602/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -417918,6 +418269,21 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2390,
+        "checkedAt": "2026-12-02T02:25:50.933Z",
+        "baseCount": 11297,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11300,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46810/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
