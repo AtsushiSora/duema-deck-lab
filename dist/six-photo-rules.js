@@ -14799,6 +14799,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   const c=effective(x,s);
   if(context.to==='shields'&&!x.sealed&&api.isCreature(s,x)&&s.players.some((own,owner)=>creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2354NoCreatureShield)))return false;
   if(context.to==='extra'&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&!c.psychic&&hooks.protected2351(s,p))return false;
+  // QA_old37249: no departure means no destruction replacement payment.
+  if(c.g2442Buddhi&&(x.under||[]).flatMap(api.allLayers).length>=3)return false;
   if(c.g2336TripleGodStay&&x.godLinks?.length===2)return false;
   if(c.g2214EnemyCreatureStay&&!context.battleLoss&&!context.stateBased&&!context.replacement&&api.inheritedAbilityOrigin1362(s,s.g35ChoosingSource)===1-p)return false;
   if(c.g2080SummonedStay&&x.summonedTurn===s.turn)return false;

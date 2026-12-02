@@ -383317,18 +383317,143 @@
       ],
       "supportBatch": "phase-2441",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr20-039",
+      "name": "獣軍隊 パインJr.",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "ゲリラ・コマンド/侵略者",
+      "text": "進化―自分の自然のクリーチャー１体の上に置く。\n侵略―自然のコスト３以上のクリーチャー（自分の自然のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分のマナゾーンにあるクリーチャーを１体、このクリーチャーの下に重ねてもよい。そうしたら、そのターンこのクリーチャーのパワーは+5000され、シールドをさらにひとつブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-039",
+      "limit": 4,
+      "evolution": {
+        "civilization": "自然"
+      },
+      "invasion": {
+        "colors": [
+          "自然"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "min": 3,
+        "anyCreature": true
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandUnder1131",
+          "origin": "mana",
+          "filter": {
+            "creature": true
+          },
+          "afterUnder1131": [
+            {
+              "op": "SelfBoost313",
+              "power": 5000
+            },
+            {
+              "op": "SelfExtraBreak444",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2442",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr17-001",
+      "name": "三界 ブッディ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 9500,
+      "race": "エンジェル・コマンド/侵略者",
+      "text": "進化―自分の光のクリーチャー１体の上に置く。\n侵略―光のコマンド（自分の光のコマンドが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーが破壊される時、墓地に置くかわりに、自分の手札にあるクリーチャーを１体、このクリーチャーの下に置いてもよい。\nこのクリーチャーの下に３枚以上カードがあれば、このクリーチャーはバトルゾーンを離れない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr17-001",
+      "limit": 4,
+      "evolution": {
+        "civilization": "光"
+      },
+      "invasion": {
+        "colors": [
+          "光"
+        ],
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 2,
+      "g2442Buddhi": true,
+      "supportBatch": "phase-2442",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp3-019",
+      "name": "蜂紙の聖沌 h4ch1",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "メカ・デル・ステラ/シノビ",
+      "text": "{STP} S・トリガー・プラス（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このクリーチャーに{x+}能力を与える）\n{x+}このクリーチャーが出た時、自分のクリーチャーを好きな数破壊してもよい。こうして破壊したクリーチャー１体につき、カードを２枚引く。\nブロッカーブロッカー\n自分のクリーチャーが破壊された時、相手のアンタップしているクリーチャーを１体選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp3-019",
+      "limit": 4,
+      "trigger": true,
+      "triggerPlus": true,
+      "blocker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g34Plus": [
+        {
+          "op": "Jakon1694"
+        }
+      ],
+      "g303DeathWatch": {
+        "self": true,
+        "defs": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true,
+              "untapped": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2442",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2441,
-    "checkedAt": "2026-12-02T15:01:18.808Z",
-    "baseCount": 11403,
-    "newEffectCards": 1,
+    "phase": 2442,
+    "checkedAt": "2026-12-02T15:29:45.461Z",
+    "baseCount": 11404,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11404,
+    "totalCount": 11407,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39406/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37249/",
+      "https://dm.takaratomy.co.jp/rule/qa/43785/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -422854,6 +422979,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37930/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2441,
+        "checkedAt": "2026-12-02T15:01:18.808Z",
+        "baseCount": 11403,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11404,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39406/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
