@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11850,
-  "supportedNames": 11386,
-  "pendingNames": 464,
-  "phase": 2424,
-  "added": 3,
+  "supportedNames": 11387,
+  "pendingNames": 463,
+  "phase": 2425,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -134,7 +134,7 @@
     "クリーチャー": 225,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 37,
-    "呪文": 49,
+    "呪文": 48,
     "ルール・プラス": 1,
     "NEOクリーチャー": 11,
     "D2フィールド": 8,
@@ -177,7 +177,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 314,
+    "未対応の能力文": 313,
     "複数面・特殊カードタイプまたは情報不足": 124,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -738973,16 +738973,213 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2425,
+      "checkedAt": "2026-12-02T10:56:13.347Z",
+      "baseline": "7019400e60218e75112055ee23dde5a4a0c88884",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11386,
+      "currentNames": 11387,
+      "remainingNames": 462,
+      "added": [
+        {
+          "id": "dm26ex4-015",
+          "name": "DREAMの逆転撃"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2425,
+        "baseline": "7019400e60218e75112055ee23dde5a4a0c88884",
+        "originalDefinitionsUnchanged": 11386,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11387,
+        "uniqueIds": 11387,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "existingImageUrlsUnchanged": 11386,
+        "existingImageReferenceRowsUnchanged": 15248,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2425": {
+          "name": "official-2425",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2425.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.543,
+          "log": "tmp/duema-target-10000/official-2425.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2425-all": {
+          "name": "focused-2425-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2425-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.295,
+          "log": "tmp/duema-target-10000/focused-2425-all.log",
+          "passed": 45,
+          "logSha256": "0e718e09bc94c934aaa1d7ef85182582089dd19119983b87334cddf5042b33f2"
+        },
+        "related-2425": {
+          "name": "related-2425",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(?:phase2147|Freedom |Legend |Justice |Valhalla |all variants|correct civilization|QA45458|Pandora |QA48121|URZA |QA43954|SPARK |SCRAPPER |Literal40879|FUTURE |ActualGENMU|ENCRYPTEDSERVICE|phase1977|both |Momo |Hikari|Golgini|Resolve|shield dragon|paid summon waits|only the explicitly|cost reduction|one multicolor)",
+            "tests/standard2147-effects.test.mjs",
+            "tests/standard2167-effects.test.mjs",
+            "tests/standard1977-effects.test.mjs",
+            "tests/shield-photo.test.mjs",
+            "tests/mana-payment.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.103,
+          "log": "tmp/duema-target-10000/related-2425.log",
+          "passed": 113,
+          "logSha256": "c4559f8ae284d9cfe8eea55f63e9fc191f474f25841ddc701bbb683b026eb755"
+        },
+        "check-2425": {
+          "name": "check-2425",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.5,
+          "log": "tmp/duema-target-10000/check-2425.log",
+          "passed": 0,
+          "logSha256": "61497085118e166db00aeba5b5d164187da8fe917572facfc577d517a73617c1"
+        },
+        "audit-2425": {
+          "name": "audit-2425",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.082,
+          "log": "tmp/duema-target-10000/audit-2425.log",
+          "passed": 0,
+          "logSha256": "1a60f67ee51a934d91729b08d78e8cfe05dcecdfc1966bcab7dc6ed7753a6f23"
+        },
+        "invariants-2425": {
+          "name": "invariants-2425",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2425"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.531,
+          "log": "tmp/duema-target-10000/invariants-2425.log",
+          "passed": 0,
+          "logSha256": "7caf237b5c3945adc810aad66598548767a88036cbdf105e18f052f6f332690a"
+        },
+        "online-2425": {
+          "name": "online-2425",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(?:room storage|creating, joining|the server validates|a repeated move request|concurrent actions)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.761,
+          "log": "tmp/duema-target-10000/online-2425.log",
+          "passed": 5,
+          "logSha256": "7f69e37c336f39656be961bd7a6d6280d64e18c4b5c7a253ff41ac0a1c7ea7b7"
+        }
+      },
+      "totalTestsPassed": 163,
+      "manifest": "tools/support-phase-2425.json",
+      "supported": 11387,
+      "pending": 463,
+      "engineVersion": "0.602.950",
+      "held": [
+        {
+          "id": "dm23bd4-002",
+          "name": "ガルチェンソ・ドラゴン",
+          "reason": "Official full text/search/QA44361 fetched. Literal ruling requires currently unsupported Akashic Z to copy BOTH source self-entry and once-per-turn Dragon-entry abilities, with APNAP ordering. Existing g998DragonEntryFight excludes self and has no once-per-turn gate; do not count partial reuse. Research retained in research-dm26ex4-015.json; image not yet reviewed."
+        },
+        {
+          "id": "dmex08-169",
+          "name": "緊急プレミアム殿堂",
+          "reason": "Full official face/search and image reviewed. Needs all-declared-name creature entry ban, spell-face casting ban and ignored creatures for BOTH players until next own start, including copied/additional/twin names and active spell-effect suppression. Existing per-player named creature lock alone omits spell ban/ignore; do not count partial support."
+        }
+      ],
+      "nextCandidates": [
+        "dm13-034",
+        "dm22rp1-024",
+        "dmr09-025"
+      ],
+      "verificationScope": "Full official face/basic/image/current restriction/reprint search and literal QA49552 actual Hikarishima spell-execution replacement cannot replace DREAM; native cast-prohibition permission, printed7 four-color normal payment, enemy-player-attack-only reversal with common once-per-attack limit, paid next-own-start four-color5 debt and exact encrypted/manual payment, all extra eligible element faces <=7, weapon host protection, optional own/enemy pair battle and entry-trigger ordering.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2425-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2425-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.724,
+          "log": "tmp/duema-target-10000/focused-2425-all-previous-1796208810685226000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2425-all.log",
+          "reason": "Corrected shieldPhoto native execution replacement to honor the existing spell-casting-freedom permission, reproducing actual Hikarishima QA49552 for DREAM and same-wording Urza control; ordinary SpiralGate still countered. Restored extra-face choice now selected by exact uid/face after AES rather than stale object identity. Actual Alcadias ID corrected to dm04-001 (dm04-s01 is Rimuel). Existing g2167 host choice and all extra face/type/prohibition/state-action paths reused; new effect battle flag prevents choosing two same-owner creatures. Four-color reverse debt has an explicit owner action so server manual mana selection occurs under correct player."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2424,
-    "nextPhase": 2425,
+    "lastVerifiedPhase": 2425,
+    "nextPhase": 2426,
     "workInProgress": null,
     "nextCandidates": [
-      "dm26ex4-015",
-      "dm23bd4-002",
-      "dmex08-169"
+      "dm13-034",
+      "dm22rp1-024",
+      "dmr09-025"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -739895,11 +740092,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2424,
-      "baseline": "3f4d11c393eb4e98faa716f02ddc96bbdd942921",
-      "supportedNames": 11386,
-      "artifact": "tools/target10000-registration-checkpoint-2424.json",
-      "checkedAt": "2026-12-02T10:38:51.813Z"
+      "phase": 2425,
+      "baseline": "7019400e60218e75112055ee23dde5a4a0c88884",
+      "supportedNames": 11387,
+      "artifact": "tools/target10000-registration-checkpoint-2425.json",
+      "checkedAt": "2026-12-02T10:56:13.347Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -743019,8 +743216,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11386,
-      "remaining": 463,
+      "currentNames": 11387,
+      "remaining": 462,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -743029,16 +743226,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2424,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2424.json",
+      "lastPhase": 2425,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2425.json",
       "nextCandidates": [
-        "dmr09-025",
         "dm13-034",
-        "dm02-044"
+        "dm22rp1-024",
+        "dmr09-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "ce41524b8fb6f5f6f4ebacbae807af476c52c0c5",
-      "lastVerifiedCommit": "ce41524b8fb6f5f6f4ebacbae807af476c52c0c5",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 464,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "31 supported names added:30 from the original494 list plus the distinct Foot Bouzu Uru Star recovered from malformed official-name alias. Verified11386, goal11849, remaining463; catalogue pending464. No duplicate or partial implementation counted."
@@ -775424,7 +775621,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2424,
+      "phase": 2425,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -775999,8 +776196,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11386,
-      "remaining": 463,
+      "currentNames": 11387,
+      "remaining": 462,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -776009,16 +776206,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2424,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2424.json",
+      "lastPhase": 2425,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2425.json",
       "nextCandidates": [
-        "dmr09-025",
         "dm13-034",
-        "dm02-044"
+        "dm22rp1-024",
+        "dmr09-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "ce41524b8fb6f5f6f4ebacbae807af476c52c0c5",
-      "lastVerifiedCommit": "ce41524b8fb6f5f6f4ebacbae807af476c52c0c5",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 464,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "31 supported names added:30 from the original494 list plus the distinct Foot Bouzu Uru Star recovered from malformed official-name alias. Verified11386, goal11849, remaining463; catalogue pending464. No duplicate or partial implementation counted."
@@ -827915,10 +828112,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2424,
+    "phase": 2425,
     "threshold": 11849,
-    "supportedNames": 11386,
-    "pendingNames": 464,
+    "supportedNames": 11387,
+    "pendingNames": 463,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -827927,7 +828124,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2424.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2425.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

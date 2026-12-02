@@ -42,10 +42,12 @@ export function createJaouRules(api){
   if(t.summon&&!api.canEnter(s,t.p,c,{origin:'hand',execution:true}))break;
   const verb=t.summon?'召喚する':'唱える';
   choice(s,t,'宣言した'+c.name+'を'+(t.summon?'召喚しますか？':'唱えますか？')+(t.reverse?'（次の自分のターンに'+reversePayment2147(c).civilization+reversePayment2147(c).cost+'マナ）':''),[opt(verb,true,35,x.cardId),skip()]);break;}
- case'g3_Debt':if(!api.spellIgnored(s,card(t.source))){const r=reversePayment2147(card(t.source)),label=r.civilization+r.cost+'マナ';if(!api.payDeferred(s,t.p,r.cost,r.civilization))api.finish(s,1-t.p,'逆転撃の'+label+'を支払えなかった','loss');else api.log(s,t.p,'payment','逆転撃の'+label+'を支払った',{cardId:t.source});}break;
+ case'g3_Debt':if(!api.spellIgnored(s,card(t.source))){const r=reversePayment2147(card(t.source)),label=(Array.isArray(r.civilization)?r.civilization.join('・'):r.civilization)+r.cost+'マナ';if(Array.isArray(r.civilization))choice(s,t,'逆転撃：'+label+'を支払う',[opt('支払いへ（支払えなければ敗北）',true,10,t.source)]);else payDebt2425(s,t,r,label);}break;
  default:throw Error('未実装の邪王門効果：'+t.op);
  }return true;}
+ function payDebt2425(s,t,r,label){if(!api.payDeferred(s,t.p,r.cost,r.civilization))api.finish(s,1-t.p,'逆転撃の'+label+'を支払えなかった','loss');else api.log(s,t.p,'payment','逆転撃の'+label+'を支払った',{cardId:t.source});}
  function chosen(s,t,value){if(!t.op.startsWith('g3_'))return false;const own=s.players[t.p];switch(t.op){
+ case'g3_Debt':{const r=reversePayment2147(card(t.source));if(value&&!api.spellIgnored(s,card(t.source)))payDebt2425(s,t,r,(Array.isArray(r.civilization)?r.civilization.join('・'):r.civilization)+r.cost+'マナ');break;}
  case'g3_BabaDeploy':if(value)put(s,task('putCreature',t.p,t.source,{origin:'grave',uid:t.uid}));break;
  case'g3_CycleRepeat':if(value&&own.grave.some(x=>x.uid===t.spell&&(x.zoneSerial||0)===t.serial+1)&&s.g3CycleUsed?.[t.key]!==s.turn){(s.g3CycleUsed??={})[t.key]=s.turn;cast(s,t.p,t.spell,true,null,t.face,null,'grave','サイクルペディア');}break;
  case'g3_Jaouga':if(value)api.moveShields(s,t.p,own.shields.map(x=>x.uid),'hand',{noST:true});break;

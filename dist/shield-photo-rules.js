@@ -165,7 +165,7 @@ export function createShieldPhotoRules(api){
   if(!c.blocker&&String(c.race).includes('アウトレイジ')&&faceUpShields.some(y=>card(y).shieldGo)&&s.players[p].battle.some(y=>card(y).g668OutrageBlockers&&!api.ignored(s,y)))c={...c,blocker:true};
   return c;
  },
- beforeExecution(s,p,c,inst,options){if(c.type==='creature'||c.ignoreSpellLocks)return false;const pending={p,c,inst,options},hikari=up(s,1-p).length&&creatures(s,1-p).some(x=>card(x).g33Hikari&&!api.ignored(s,x))&&replaceable(s,pending,'grave'),momo=momos(s,1-p).length&&replaceable(s,pending,'mana');if(!hikari&&!momo)return false;(s.g33Executions??=[]).push(pending);put(s,task('g33_Counter',1-p,c.id,{target:inst.uid}));return true;},
+ beforeExecution(s,p,c,inst,options){if(c.type==='creature'||c.ignoreSpellLocks||c.type==='spell'&&api.castingProhibitionIgnored2425(s,p,c))return false;const pending={p,c,inst,options},hikari=up(s,1-p).length&&creatures(s,1-p).some(x=>card(x).g33Hikari&&!api.ignored(s,x))&&replaceable(s,pending,'grave'),momo=momos(s,1-p).length&&replaceable(s,pending,'mana');if(!hikari&&!momo)return false;(s.g33Executions??=[]).push(pending);put(s,task('g33_Counter',1-p,c.id,{target:inst.uid}));return true;},
  minimumCost1759(s,p,c,n){return n>0&&c.type==='creature'&&!c.crossing&&(c.summonOrigin||'hand')==='hand'&&up(s,p).length&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&effective(x,s).g1759HandShieldSympathy)?Math.max(1,colors(c).length,n):n;},
  guard(s,p,x){return ad(effective(x,s))&&creatures(s,p).some(y=>effective(y,s).g33Kaku);},
  shieldAdded(s,p,x,options={}){

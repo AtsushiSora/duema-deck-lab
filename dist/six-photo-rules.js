@@ -7042,10 +7042,10 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_FightPair586':{
-  const owners=t.who==='both'?[t.p,1-t.p]:[t.who==='opponent'?1-t.p:t.p],rows=fightPairRows586(s,t,owners);
+  const owners=t.g2425OwnEnemy?[t.p]:t.who==='both'?[t.p,1-t.p]:[t.who==='opponent'?1-t.p:t.p],rows=fightPairRows586(s,t,owners);
   const options=rows.flatMap(o=>{
    const ref=o.value,a=fightUnit240(s,ref.player,ref);
-   const seconds=fightPairRows586(s,{...t,first:ref,p:t.opponentPicks?1-t.p:t.p},t.opponentPicks?[1-t.p]:owners);
+   const seconds=fightPairRows586(s,{...t,first:ref,p:t.opponentPicks?1-t.p:t.p},t.opponentPicks||t.g2425OwnEnemy?[1-t.p]:owners);
    const scores=seconds.map(r=>fightPairScore586(s,t,a,fightUnit240(s,r.value.player,r.value),ref.player,r.value.player));
    if(t.optional&&!scores.length)return [];
    return [{...o,score:scores.length?(t.opponentPicks?Math.min(...scores):Math.max(...scores)):0}];
@@ -12057,7 +12057,7 @@ export function createSixPhotoRules(api){
  case'g34_ShieldMove685':
  case'g34_ShieldGrave588':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});else finishShieldMove588(s,t);break;
  case'g34_FightPair586':if(v){
-  const owners=t.who==='both'?[t.p,1-t.p]:[t.opponentPicks||t.who==='opponent'?1-t.p:t.p];
+  const owners=t.g2425OwnEnemy?[1-t.p]:t.who==='both'?[t.p,1-t.p]:[t.opponentPicks||t.who==='opponent'?1-t.p:t.p];
   put(s,{...t,op:'g34_FightPairSecond586',p:t.opponentPicks?1-t.p:t.p,first:v,owners});
  }break;
  case'g34_FightPairSecond586':if(v)finishFightPair586(s,t,v);break;
