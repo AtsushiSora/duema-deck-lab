@@ -377698,21 +377698,154 @@
       },
       "supportBatch": "phase-2385",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr13-v02",
+      "name": "真理銃 エビデンス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "weapon",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "このドラグハートをバトルゾーンに出した時、または、これを装備したクリーチャーが攻撃する時、カードを１枚引いてもよい。\n龍解：自分のターンの終わりに、そのターン、自分の水のクリーチャーまたは水の呪文を合計３枚以上、召喚または唱えていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。 （ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\n呪文の効果で相手がバトルゾーンにあるクリーチャーを選ぶ時、このクリーチャーを選ぶことはできない。\n各ターン、自分の水のクリーチャー１体目を、コストを支払わずに召喚してもよい。\n各ターン、自分の水の呪文１枚目を、コストを支払わずに唱えてもよい。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr13-v02",
+      "limit": 4,
+      "dragheart": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g2302WeaponAttack": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2386WaterExecutions": 3
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "龍素王 Q.E.D.",
+        "type": "creature",
+        "cost": 7,
+        "power": 11000,
+        "race": "クリスタル・コマンド・ドラゴン",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr13-v02b.jpg",
+        "breaker": 2,
+        "spellUntargetable": true,
+        "g2386QED": true,
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174End": []
+      },
+      "supportBatch": "phase-2386",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-S02",
+      "name": "流星の逆転撃",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "逆転撃 [ww04]：クリーチャーが自分を攻撃する時、その攻撃中にまだ「逆転撃」を使っていなければ、この呪文を自分の手札からコストを支払わずに唱えてもよい。そうしたら、次の自分のターンのはじめに[ww04]を支払う。支払えなければ、自分はゲームに負ける。\n相手のクリーチャーを１体選び、持ち主の手札に戻す。そのクリーチャー以下のコストの水のクリーチャーを１体、自分の超次元ゾーンから出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S02",
+      "limit": 4,
+      "reverseCast": {
+        "cost": 4,
+        "civilization": "水"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "filter": {
+            "creature": true
+          },
+          "g2386Meteor": true
+        }
+      ],
+      "supportBatch": "phase-2386",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex1-017",
+      "name": "仙界一の天才 ミロク",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "スターノイド/マシン・イーター",
+      "text": "このクリーチャーが出た時、または自分のターンのはじめに、自分のクリーチャーを１体選ぶ。その後、その選んだクリーチャーよりコストが小さいウエポンまたはクロスギアを１枚、自分の超次元ゾーンから、その選んだクリーチャーに装備またはクロスして出す。\n自分の他のクリーチャーに、クロスギアがクロスされているかウエポンが装備されていれば、このクリーチャーは相手の呪文によって選ばれない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-017",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g2386Miroku": true,
+      "g34Tasks": [
+        {
+          "op": "Miroku2386"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "Miroku2386"
+        }
+      ],
+      "supportBatch": "phase-2386",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2385,
-    "checkedAt": "2026-12-02T01:24:17.543Z",
-    "baseCount": 11281,
+    "phase": 2386,
+    "checkedAt": "2026-12-02T01:31:47.533Z",
+    "baseCount": 11284,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11284,
+    "totalCount": 11287,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46968/"
+      "https://dm.takaratomy.co.jp/rule/qa/48289/",
+      "https://dm.takaratomy.co.jp/rule/qa/48155/",
+      "https://dm.takaratomy.co.jp/rule/qa/48289/",
+      "https://dm.takaratomy.co.jp/rule/qa/43949/"
     ],
     "next": [
-      "手動で11,355種類へ。push・公開・Netlify更新なし。"
+      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -416356,6 +416489,21 @@
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2385,
+        "checkedAt": "2026-12-02T01:24:17.543Z",
+        "baseCount": 11281,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11284,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46968/"
+        ],
+        "next": [
+          "手動で11,355種類へ。push・公開・Netlify更新なし。"
         ]
       }
     ]

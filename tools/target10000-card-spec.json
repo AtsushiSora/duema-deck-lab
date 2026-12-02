@@ -158952,5 +158952,278 @@
         }
       }
     }
+  },
+  "dmr13-v02": {
+    "phase": 2386,
+    "faces": [
+      {
+        "name": "真理銃 エビデンス",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このドラグハートをバトルゾーンに出した時、または、これを装備したクリーチャーが攻撃する時、カードを１枚引いてもよい。\n龍解：自分のターンの終わりに、そのターン、自分の水のクリーチャーまたは水の呪文を合計３枚以上、召喚または唱えていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。 （ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "龍素王 Q.E.D.",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "呪文の効果で相手がバトルゾーンにあるクリーチャーを選ぶ時、このクリーチャーを選ぶことはできない。\n各ターン、自分の水のクリーチャー１体目を、コストを支払わずに召喚してもよい。\n各ターン、自分の水の呪文１枚目を、コストを支払わずに唱えてもよい。\nW・ブレイカー",
+        "race": "クリスタル・コマンド・ドラゴン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g2302WeaponAttack": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2386WaterExecutions": 3
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "龍素王 Q.E.D.",
+        "type": "creature",
+        "cost": 7,
+        "power": 11000,
+        "race": "クリスタル・コマンド・ドラゴン",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr13-v02b.jpg",
+        "breaker": 2,
+        "spellUntargetable": true,
+        "g2386QED": true,
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174End": []
+      }
+    }
+  },
+  "dm25ex4-SP2": {
+    "phase": 2386,
+    "faces": [
+      {
+        "name": "真理銃 エビデンス",
+        "typeText": "ドラグハート・ウエポン",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このドラグハートが出た時、またはこれを装備したクリーチャーが攻撃する時、カードを１枚引いてもよい。\n龍解：自分のターンの終わりに、そのターン、自分の水の、クリーチャーまたは呪文を合計３枚以上実行していれば、このドラグハートをクリーチャー側に裏返す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "龍素王 Q.E.D.",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "W・ブレイカー\nこのクリーチャーは、呪文によって相手に選ばれない。\n各ターン、自分の水の、１体目のクリーチャーと１枚目の呪文を、それぞれコストを支払わずに実行してもよい。",
+        "race": "クリスタル・コマンド・ドラゴン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "weapon",
+      "dragheart": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g2302WeaponAttack": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2386WaterExecutions": 3
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "龍素王 Q.E.D.",
+        "type": "creature",
+        "cost": 7,
+        "power": 11000,
+        "race": "クリスタル・コマンド・ドラゴン",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr13-v02b.jpg",
+        "breaker": 2,
+        "spellUntargetable": true,
+        "g2386QED": true,
+        "g34Tasks": [],
+        "g2302WeaponAttack": null,
+        "g174End": []
+      }
+    }
+  },
+  "dm25ex4-S02": {
+    "phase": 2386,
+    "faces": [
+      {
+        "name": "流星の逆転撃",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "逆転撃 [ww04]：クリーチャーが自分を攻撃する時、その攻撃中にまだ「逆転撃」を使っていなければ、この呪文を自分の手札からコストを支払わずに唱えてもよい。そうしたら、次の自分のターンのはじめに[ww04]を支払う。支払えなければ、自分はゲームに負ける。\n相手のクリーチャーを１体選び、持ち主の手札に戻す。そのクリーチャー以下のコストの水のクリーチャーを１体、自分の超次元ゾーンから出してもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "reverseCast": {
+        "cost": 4,
+        "civilization": "水"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "filter": {
+            "creature": true
+          },
+          "g2386Meteor": true
+        }
+      ]
+    }
+  },
+  "dm22ex1-017": {
+    "phase": 2386,
+    "faces": [
+      {
+        "name": "仙界一の天才 ミロク",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが出た時、または自分のターンのはじめに、自分のクリーチャーを１体選ぶ。その後、その選んだクリーチャーよりコストが小さいウエポンまたはクロスギアを１枚、自分の超次元ゾーンから、その選んだクリーチャーに装備またはクロスして出す。\n自分の他のクリーチャーに、クロスギアがクロスされているかウエポンが装備されていれば、このクリーチャーは相手の呪文によって選ばれない。",
+        "race": "スターノイド/マシン・イーター",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g2386Miroku": true,
+      "g34Tasks": [
+        {
+          "op": "Miroku2386"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "Miroku2386"
+        }
+      ]
+    }
+  },
+  "dm23ex2-Cho006": {
+    "phase": 2386,
+    "faces": [
+      {
+        "name": "仙界一の天才 ミロク",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーが出た時、または自分のターンのはじめに、自分のクリーチャーを１体選ぶ。その後、その選んだクリーチャーよりコストが小さいウエポンまたはクロスギアを１枚、自分の超次元ゾーンから、その選んだクリーチャーに装備またはクロスして出す。\n自分の他のクリーチャーに、クロスギアがクロスされているかウエポンが装備されていれば、相手はこのクリーチャーを呪文で選べない。",
+        "race": "スターノイド/マシン・イーター",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g2386Miroku": true,
+      "g34Tasks": [
+        {
+          "op": "Miroku2386"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "Miroku2386"
+        }
+      ]
+    }
   }
 }
