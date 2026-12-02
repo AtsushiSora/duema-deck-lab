@@ -709,6 +709,7 @@ export function createSixPhotoRules(api){
   ...own.shields.flatMap(api.shieldCards),
   ...(s.g1968CastleFalls||[]).filter(r=>r.p===p).flatMap(r=>(own.g34Holding||[]).filter(x=>x.uid===r.uid))
  ].filter(x=>x.faceUp&&x.g1968Fortified&&card(x).type==='castle').map(x=>({p,x})));}
+ const oracionCastles2467=(s,p)=>[...mysteryCastles1978(s).filter(r=>r.p===p),...s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).gCastle).map(x=>({p,x}))];
  function abyssCondition2034(s,p,x){return s.players[p].grave.length>=13&&exactName(creatureFaceName(effective(x,s)))===exactName('アビスラブ=ジャシン帝');}
  function physicalRows2033(s,t){return [...cardMoveRows579(s,{...t,owner:t.owner==='self'?t.p:t.owner,zones:['battle']}).values()].filter(r=>!(t.rows||[]).some(v=>v.uid===r.x.uid)&&api.targetable(s,t.p,r.p,r.x)).filter(r=>{if(!t.nonCreature)return true;const top=s.players[r.p].battle.find(x=>api.allLayers(x).some(y=>y.uid===r.x.uid));return !(top&&api.isCreature(s,top)&&card(r.x.cardId).forbiddenCore&&!r.x.forbiddenCoreSpent);});}
  function finishPhysical2033(s,t){const rows=t.rows||[];if(t.g2033Phoenix)put(s,{...t,op:'g34_PhoenixRevive2033'});if(rows.length)api.moveBattleCardSweep(s,rows.map(r=>({player:r.p,uid:r.uid})),t.controller??t.p,{g2033PhysicalMove:true,g2033To:t.to,g2033Tapped:!!t.tapped,g1805NotDestroyed:t.to!=='grave'});}
@@ -9718,6 +9719,15 @@ export function createSixPhotoRules(api){
    {op:'OpponentSelect',n,to:'grave'}]);
   break;
  }
+ case'g34_Oracion2467':{
+  // QA35742 excludes ordinary castle cards that are merely part of a shield.
+  // Rule 822.1 / QA48486 also treats a face-up G-castle as a castle.
+  const n=oracionCastles2467(s,t.p).length;
+  start(s,t,Array.from({length:n},()=>[{op:'ShieldTop',n:1},{op:'Target',tap:true,optional:true}]).flat());
+  break;
+ }
+ case'g34_BolgauEntry2467':
+  if(t.g2444TyrannoBase)start(s,t,[{op:'Target',to:'grave',filter:{creature:true,maxPower:4000,g199Power:true}}]);break;
  case'g34_DoranEntry2444':
   if(t.g2444TyrannoBase)start(s,t,[{op:'InspectHand',discard:true,chooseOne:true}]);break;
  case'g34_DoranReveal2444':{
@@ -9725,7 +9735,10 @@ export function createSixPhotoRules(api){
   if(!host||host.x.sealed||!api.isCreature(s,host.x))break;
   const under=(host.x.under||[]).flatMap(api.allLayers);
   api.log(s,t.p,'reveal',card(t.source).name+'の進化元をすべて公開：'+under.map(x=>card(x).name).join('・'),{cardId:t.source});
-  if(under.some(x=>faces(card(x)).some(c=>String(c.race||'').includes('ドラゴン'))))start(s,t,[{op:'Target',filter:{creature:true,untapped:true},to:'grave'}]);
+  if(under.some(x=>faces(card(x)).some(c=>String(c.race||'').includes('ドラゴン')))){
+   const n=t.g2467Bolgau?currentPower506(s,host.x):null;
+   start(s,t,[{op:'Target',filter:t.g2467Bolgau?{creature:true,belowPower:n===Infinity?'∞':n,g199Power:true,g2150ExceptRaces:['アーマード・ドラゴン','ティラノ・ドレイク']}:{creature:true,untapped:true},to:'grave'}]);
+  }
   break;
  }
  case'g34_MysteryCastle1978':
@@ -15212,6 +15225,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  destroyStay1193:(s,p)=>(s.extLimits||[]).some(l=>l.kind==='g1193DestroyStay'&&l.player===p&&
   !api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})),
  shieldTrigger(s,p,x,c){
+  if(c.g2467CastleTrigger&&oracionCastles2467(s,p).length)return true;
   if((s.extLimits||[]).some(l=>l.kind==='g2008AllShieldTriggers'&&l.player===p&&(l.max===undefined||cost(c)<=l.max)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))))return true;
   if(c.type==='creature'&&(c.evolution||c.neoEvolution)&&s.players[p].battle.some(y=>
    !y.sealed&&!y.faceDown&&!s.g20LeavingUids?.includes(y.uid)&&api.isCreature(s,y)&&effective(y,s).g1949EvoShieldTrigger))return true;

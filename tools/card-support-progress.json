@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11847,
-  "supportedNames": 11436,
-  "pendingNames": 411,
-  "phase": 2466,
-  "added": 1,
+  "supportedNames": 11438,
+  "pendingNames": 409,
+  "phase": 2467,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -133,7 +133,7 @@
   "pendingByType": {
     "クリーチャー": 196,
     "S-MAX進化クリーチャー": 3,
-    "進化クリーチャー": 27,
+    "進化クリーチャー": 25,
     "呪文": 44,
     "ルール・プラス": 1,
     "NEOクリーチャー": 10,
@@ -174,7 +174,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 270,
+    "未対応の能力文": 268,
     "複数面・特殊カードタイプまたは情報不足": 117,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 7,
@@ -747894,18 +747894,243 @@
       ],
       "codeCommit": "aa64918bb9c48f682fe1f452ec558c06cc994609",
       "localCommit": "aa64918bb9c48f682fe1f452ec558c06cc994609"
+    },
+    {
+      "phase": 2467,
+      "checkedAt": "2026-12-02T22:12:12.006Z",
+      "baseline": "6b11ca2be610547593b4a6c57c0d0ed75771a1cd",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11436,
+      "currentNames": 11438,
+      "remainingNames": 411,
+      "added": [
+        {
+          "id": "dm31-036",
+          "name": "幽玄武士オラシオン"
+        },
+        {
+          "id": "dm22-004",
+          "name": "超竜騎神ボルガウルジャック"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2467,
+        "baseline": "6b11ca2be610547593b4a6c57c0d0ed75771a1cd",
+        "originalDefinitionsUnchanged": 11436,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11438,
+        "uniqueIds": 11438,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11436,
+        "existingImageReferenceRowsUnchanged": 15351,
+        "officialPrintsReviewed": 6,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2467": {
+          "name": "official-2467",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2467.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.363,
+          "log": "tmp/duema-target-10000/official-2467.log",
+          "passed": 0,
+          "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+        },
+        "focused-2467-complete": {
+          "name": "focused-2467-complete",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2467-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.757,
+          "log": "tmp/duema-target-10000/focused-2467-complete.log",
+          "passed": 56,
+          "logSha256": "3fc35ad249b4f46222e5284548da27553c329450bfb4e8a15f77c183482e9c34"
+        },
+        "related-2467": {
+          "name": "related-2467",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2444-effects.test.mjs",
+            "tests/standard2444-edges.test.mjs",
+            "tests/standard1978-effects.test.mjs",
+            "tests/standard692-effects.test.mjs",
+            "tests/standard1557-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 15.322,
+          "log": "tmp/duema-target-10000/related-2467.log",
+          "passed": 242,
+          "logSha256": "72969b64912db69416899b771982e6983cc3869ef42ffb12fe4cdcd978fd7b3c"
+        },
+        "check-2467": {
+          "name": "check-2467",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.171,
+          "log": "tmp/duema-target-10000/check-2467.log",
+          "passed": 0,
+          "logSha256": "568b9a7fea27f24a69c56570302df708023fd1a48db6db782a1d5faa6b3e235c"
+        },
+        "audit-2467": {
+          "name": "audit-2467",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.525,
+          "log": "tmp/duema-target-10000/audit-2467.log",
+          "passed": 0,
+          "logSha256": "8566995349afef3c26a391b29c389711d4aaa377ce7439938fb821a4bbc10fd3"
+        },
+        "invariants-2467": {
+          "name": "invariants-2467",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2467"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.594,
+          "log": "tmp/duema-target-10000/invariants-2467.log",
+          "passed": 0,
+          "logSha256": "b67ee8aecf7e8df562fdfbd74cbb9d58240b82cde25accdaab73501983fe0e03"
+        }
+      },
+      "totalTestsPassed": 298,
+      "manifest": "tools/support-phase-2467.json",
+      "supported": 11438,
+      "pending": 409,
+      "engineVersion": "0.602.992",
+      "held": [
+        {
+          "ids": [
+            "dmd34-004",
+            "dmd35-005",
+            "dmd35-002",
+            "dmd34-008",
+            "dmd35-003",
+            "dmd34-001",
+            "dmd34-003",
+            "dmd35-006"
+          ],
+          "reason": "Official physical Gacha outcomes still need primary device/checkcard evidence. Digital Play outcomes demonstrably differ and are not substituted. Official QA37887-37893 timing cached."
+        },
+        {
+          "id": "dm22rp2-007",
+          "reason": "QA42472/42474 require directional substring and ruby-inclusive names (Tron in DonJungleS7); broader printed-reading data still incomplete. No implementation/count."
+        },
+        {
+          "id": "dmrp17-s10",
+          "reason": "QA42930 requires simultaneous battle/mana/hand placement including replacement payments selecting same hand card. Existing sequential moves cannot substitute. No implementation/count."
+        },
+        {
+          "id": "dm23ex3-008",
+          "reason": "QA45055 requires suppressing only literal self-CIP abilities, not generic per-turn entry watchers. Existing broader silence cannot substitute. No implementation/count."
+        }
+      ],
+      "nextCandidates": [
+        "dmsd20-002",
+        "dmrp20-s03",
+        "dmrp22-5A"
+      ],
+      "verificationScope": "Two genuinely new names; six official print images/full abilities/basic information/reprints checked. Reuse existing evolution, base-race snapshot, optional source reveal, native targeting, castle locations, shield creation, S-trigger, saves and account service. Small batch while other screened candidates need additional provenance; no partial candidates count.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2467-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2467-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.406,
+          "log": "tmp/duema-target-10000/focused-2467-all.log",
+          "reason": "Early fixtures used wrong Dragon/Samurai IDs and assumed N power1000 instead of2000, and online predicates shadowed target UID. Corrected fixtures and native triggerEvolve actions. New Bolgau filter initially used unsupported all/notRace composition; fixed with existing g2150ExceptRaces. Later Gcastle QA48486/822.1 and ordinary unfortified faceup castle checks added."
+        },
+        {
+          "name": "focused-2467-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2467-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.681,
+          "log": "tmp/duema-target-10000/focused-2467-fixtures.log",
+          "reason": "Early fixtures used wrong Dragon/Samurai IDs and assumed N power1000 instead of2000, and online predicates shadowed target UID. Corrected fixtures and native triggerEvolve actions. New Bolgau filter initially used unsupported all/notRace composition; fixed with existing g2150ExceptRaces. Later Gcastle QA48486/822.1 and ordinary unfortified faceup castle checks added."
+        },
+        {
+          "name": "focused-2467-verified",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2467-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.957,
+          "log": "tmp/duema-target-10000/focused-2467-verified.log",
+          "reason": "Early fixtures used wrong Dragon/Samurai IDs and assumed N power1000 instead of2000, and online predicates shadowed target UID. Corrected fixtures and native triggerEvolve actions. New Bolgau filter initially used unsupported all/notRace composition; fixed with existing g2150ExceptRaces. Later Gcastle QA48486/822.1 and ordinary unfortified faceup castle checks added."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Current11438 (+83 since11355), literal11849 gap411; known catalogue pending409 plus2 further genuine discoveries needed. Phase2467 complete: Oracion/Bolgaurjack,6 prints,56 focused+242 related=298 PASS, check/audit/invariantsPASS. Next phase2468: group Star-evolution candidates dmsd20-002,dmrp20-s03,dmrp22-5A; official full text/prints/images/rulings first, reuse existing star/replacement/cost/attack tasks only when all abilities reproduced. Gacha physical checkcard outcomes, Monjiro ruby-inclusive names, Villjaberin simultaneous3-zone movement, Wasp exact-CIP suppression remain researched-only holds, never count partial support. dmex18-067 potential wave-dash reprint of dm32-101 needs print-image comparison, not new count. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2466,
-    "nextPhase": 2467,
+    "lastVerifiedPhase": 2467,
+    "nextPhase": 2468,
     "workInProgress": null,
     "nextCandidates": [
-      "dmd34-004",
-      "dmd35-005",
-      "dmd35-002",
-      "dmd34-008",
-      "dmd35-003"
+      "dmsd20-002",
+      "dmrp20-s03",
+      "dmrp22-5A"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -748814,14 +749039,12 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2466,
-      "baseline": "d8a42703850c68532ce77ce475ce536dd3ef2282",
-      "supportedNames": 11436,
-      "artifact": "tools/target10000-registration-checkpoint-2466.json",
-      "checkedAt": "2026-12-02T21:48:35.251Z",
-      "resumeProcedure": "Current11436 (+81), remaining413; registered pending494 resolved0. Resume phase2467 after nameKey-screened grouping in tools/target10000-grouped-candidates-2467.json. Prioritize shared-family batches; first research complete official Gacha outcome rules for dmd34-004,dmd35-005,dmd35-002,dmd34-008,dmd35-003. dm28-086 and dm28-110 are already fully supported names under dmpcd02-a11/a13; never add them as new types. Their rejected unregistered manifest/pins were removed; no count changed. Spike full official singleton/image ready but SR battle filter remains. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED.",
-      "codeCommit": "aa64918bb9c48f682fe1f452ec558c06cc994609",
-      "localCommit": "aa64918bb9c48f682fe1f452ec558c06cc994609"
+      "phase": 2467,
+      "baseline": "6b11ca2be610547593b4a6c57c0d0ed75771a1cd",
+      "supportedNames": 11438,
+      "artifact": "tools/target10000-registration-checkpoint-2467.json",
+      "checkedAt": "2026-12-02T22:12:12.006Z",
+      "resumeProcedure": "Current11438 (+83 since11355), literal11849 gap411; known catalogue pending409 plus2 further genuine discoveries needed. Phase2467 complete: Oracion/Bolgaurjack,6 prints,56 focused+242 related=298 PASS, check/audit/invariantsPASS. Next phase2468: group Star-evolution candidates dmsd20-002,dmrp20-s03,dmrp22-5A; official full text/prints/images/rulings first, reuse existing star/replacement/cost/attack tasks only when all abilities reproduced. Gacha physical checkcard outcomes, Monjiro ruby-inclusive names, Villjaberin simultaneous3-zone movement, Wasp exact-CIP suppression remain researched-only holds, never count partial support. dmex18-067 potential wave-dash reprint of dm32-101 needs print-image comparison, not new count. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED."
     },
     "registrationSession": {
       "phase": 1614,
@@ -751941,8 +752164,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11436,
-      "remaining": 413,
+      "currentNames": 11438,
+      "remaining": 411,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -751951,21 +752174,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2466,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2466.json",
+      "lastPhase": 2467,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2467.json",
       "nextCandidates": [
-        "dmd34-004",
-        "dmd35-005",
-        "dmd35-002",
-        "dmd34-008",
-        "dmd35-003"
+        "dmsd20-002",
+        "dmrp20-s03",
+        "dmrp22-5A"
       ],
-      "resumeProcedure": "Current11436 (+81), remaining413; registered pending494 resolved0. Resume phase2467 after nameKey-screened grouping in tools/target10000-grouped-candidates-2467.json. Prioritize shared-family batches; first research complete official Gacha outcome rules for dmd34-004,dmd35-005,dmd35-002,dmd34-008,dmd35-003. dm28-086 and dm28-110 are already fully supported names under dmpcd02-a11/a13; never add them as new types. Their rejected unregistered manifest/pins were removed; no count changed. Spike full official singleton/image ready but SR battle filter remains. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "aa64918bb9c48f682fe1f452ec558c06cc994609",
-      "lastVerifiedCommit": "aa64918bb9c48f682fe1f452ec558c06cc994609",
-      "originalListRemaining": 411,
+      "resumeProcedure": "Current11438 (+83 since11355), literal11849 gap411; known catalogue pending409 plus2 further genuine discoveries needed. Phase2467 complete: Oracion/Bolgaurjack,6 prints,56 focused+242 related=298 PASS, check/audit/invariantsPASS. Next phase2468: group Star-evolution candidates dmsd20-002,dmrp20-s03,dmrp22-5A; official full text/prints/images/rulings first, reuse existing star/replacement/cost/attack tasks only when all abilities reproduced. Gacha physical checkcard outcomes, Monjiro ruby-inclusive names, Villjaberin simultaneous3-zone movement, Wasp exact-CIP suppression remain researched-only holds, never count partial support. dmex18-067 potential wave-dash reprint of dm32-101 needs print-image comparison, not new count. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 409,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "81 genuine names since11355; actual11436; literal11849 gap413. Known catalogue pending411 plus2 distinct discoveries required. Nameless singleton counted once; names-only choices never count unsupported cards.",
+      "countExplanation": "83 genuine new supported names since11355; current11438; literal11849 gap411. Known catalogue pending409 includes candidates still requiring official alias screening. Need at least2 extra distinct official discoveries; partial or alias cards never count.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -751975,8 +752196,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 81,
-      "knownPendingNames": 411,
+      "addedNames": 83,
+      "knownPendingNames": 409,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -784336,7 +784557,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2466,
+      "phase": 2467,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -784874,8 +785095,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11436,
-      "remaining": 413,
+      "currentNames": 11438,
+      "remaining": 411,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -784884,21 +785105,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2466,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2466.json",
+      "lastPhase": 2467,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2467.json",
       "nextCandidates": [
-        "dmd34-004",
-        "dmd35-005",
-        "dmd35-002",
-        "dmd34-008",
-        "dmd35-003"
+        "dmsd20-002",
+        "dmrp20-s03",
+        "dmrp22-5A"
       ],
-      "resumeProcedure": "Current11436 (+81), remaining413; registered pending494 resolved0. Resume phase2467 after nameKey-screened grouping in tools/target10000-grouped-candidates-2467.json. Prioritize shared-family batches; first research complete official Gacha outcome rules for dmd34-004,dmd35-005,dmd35-002,dmd34-008,dmd35-003. dm28-086 and dm28-110 are already fully supported names under dmpcd02-a11/a13; never add them as new types. Their rejected unregistered manifest/pins were removed; no count changed. Spike full official singleton/image ready but SR battle filter remains. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "aa64918bb9c48f682fe1f452ec558c06cc994609",
-      "lastVerifiedCommit": "aa64918bb9c48f682fe1f452ec558c06cc994609",
-      "originalListRemaining": 411,
+      "resumeProcedure": "Current11438 (+83 since11355), literal11849 gap411; known catalogue pending409 plus2 further genuine discoveries needed. Phase2467 complete: Oracion/Bolgaurjack,6 prints,56 focused+242 related=298 PASS, check/audit/invariantsPASS. Next phase2468: group Star-evolution candidates dmsd20-002,dmrp20-s03,dmrp22-5A; official full text/prints/images/rulings first, reuse existing star/replacement/cost/attack tasks only when all abilities reproduced. Gacha physical checkcard outcomes, Monjiro ruby-inclusive names, Villjaberin simultaneous3-zone movement, Wasp exact-CIP suppression remain researched-only holds, never count partial support. dmex18-067 potential wave-dash reprint of dm32-101 needs print-image comparison, not new count. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 409,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "81 genuine names since11355; actual11436; literal11849 gap413. Known catalogue pending411 plus2 distinct discoveries required. Nameless singleton counted once; names-only choices never count unsupported cards.",
+      "countExplanation": "83 genuine new supported names since11355; current11438; literal11849 gap411. Known catalogue pending409 includes candidates still requiring official alias screening. Need at least2 extra distinct official discoveries; partial or alias cards never count.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -784908,8 +785127,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 81,
-      "knownPendingNames": 411,
+      "addedNames": 83,
+      "knownPendingNames": 409,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -785210,7 +785429,10 @@
         "dmd34-008",
         "dmd35-003"
       ],
-      "duplicateReview": "tools/target10000-already-supported-review-2467.json"
+      "duplicateReview": "tools/target10000-already-supported-review-2467.json",
+      "lastAppliedPhase": 2467,
+      "lastResult": "Shared official research and dry-run across411 candidates; false-ready potential alias excluded; reuse native Tyranno base snapshot/Doran source reveal/castle/S-trigger. Registered2 complete names and6 officialprints; 298 tests PASS, no unneeded full-suite repetitions.",
+      "next": "Current11438 (+83 since11355), literal11849 gap411; known catalogue pending409 plus2 further genuine discoveries needed. Phase2467 complete: Oracion/Bolgaurjack,6 prints,56 focused+242 related=298 PASS, check/audit/invariantsPASS. Next phase2468: group Star-evolution candidates dmsd20-002,dmrp20-s03,dmrp22-5A; official full text/prints/images/rulings first, reuse existing star/replacement/cost/attack tasks only when all abilities reproduced. Gacha physical checkcard outcomes, Monjiro ruby-inclusive names, Villjaberin simultaneous3-zone movement, Wasp exact-CIP suppression remain researched-only holds, never count partial support. dmex18-067 potential wave-dash reprint of dm32-101 needs print-image comparison, not new count. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long repeats. No push/Pages/Netlify; automation PAUSED."
     },
     "candidateScreeningCorrection": {
       "phase": 2467,
@@ -837090,10 +837312,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2466,
+    "phase": 2467,
     "threshold": 11849,
-    "supportedNames": 11436,
-    "pendingNames": 411,
+    "supportedNames": 11438,
+    "pendingNames": 409,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -837102,7 +837324,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2466.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2467.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
