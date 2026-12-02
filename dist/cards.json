@@ -383441,19 +383441,83 @@
       },
       "supportBatch": "phase-2442",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25-053",
+      "name": "森の指揮官コアラ大佐",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ドリームメイト",
+      "text": "O・ドライブ 光x１・火x１(このクリーチャーを召喚する時、自分のマナゾーンでさらに光１枚または火１枚またはその両方をタップしてもよい。そうした場合、次の能力を得る)\n光：このターン、バトルゾーンにある自分のクリーチャー１体の、攻撃することができない効果はすべて無効になる。\n火：このクリーチャーをバトルゾーンに出した時、このターン、バトルゾーンにある自分のクリーチャー１体は「W・ブレイカー」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-053",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g2312SeparateODrive": true,
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "光"
+            ],
+            "defs": [
+              {
+                "op": "Target",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "grant": {
+                  "g2443DiamondAll": true
+                },
+                "g1106ExternalUntilEnd": true,
+                "g565External": true,
+                "entryLabel": "光のO・ドライブ（攻撃制限を無効にする）"
+              }
+            ]
+          },
+          {
+            "colors": [
+              "火"
+            ],
+            "defs": [
+              {
+                "op": "Target",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "grant": {
+                  "g818DoubleBreaker": true
+                },
+                "g1106ExternalUntilEnd": true,
+                "entryLabel": "火のO・ドライブ（W・ブレイカーを与える）"
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2443",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2442,
-    "checkedAt": "2026-12-02T15:29:45.461Z",
-    "baseCount": 11404,
-    "newEffectCards": 3,
+    "phase": 2443,
+    "checkedAt": "2026-12-02T15:44:43.539Z",
+    "baseCount": 11407,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11407,
+    "totalCount": 11408,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37249/",
-      "https://dm.takaratomy.co.jp/rule/qa/43785/"
+      "https://dm.takaratomy.co.jp/rule/qa/49404/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35555/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -422994,6 +423058,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39406/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2442,
+        "checkedAt": "2026-12-02T15:29:45.461Z",
+        "baseCount": 11404,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11407,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37249/",
+          "https://dm.takaratomy.co.jp/rule/qa/43785/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

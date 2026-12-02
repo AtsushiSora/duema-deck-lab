@@ -1,0 +1,219 @@
+{
+  "phase": 2443,
+  "checkedAt": "2026-12-02T15:53:28.897Z",
+  "baseline": "f8fa269af5b315a13d17e294de1547815c1d313a",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11407,
+  "currentNames": 11408,
+  "remainingNames": 441,
+  "added": [
+    {
+      "id": "dm25-053",
+      "name": "森の指揮官コアラ大佐"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2443,
+    "baseline": "f8fa269af5b315a13d17e294de1547815c1d313a",
+    "originalDefinitionsUnchanged": 11407,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11408,
+    "uniqueIds": 11408,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11854,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11407,
+    "existingImageReferenceRowsUnchanged": 15292,
+    "officialPrintsReviewed": 4,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2443": {
+      "name": "official-2443",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2443.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.615,
+      "log": "tmp/duema-target-10000/official-2443.log",
+      "passed": 0,
+      "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+    },
+    "focused-2443-all": {
+      "name": "focused-2443-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2443-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 29.992,
+      "log": "tmp/duema-target-10000/focused-2443-all.log",
+      "passed": 64,
+      "logSha256": "09b1e9db5ef6c7721df20aece237a131e9b50542a12a4a272e30718f94e7585d"
+    },
+    "related-2443": {
+      "name": "related-2443",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=CPU|worker|simulation|random",
+        "tests/standard1439-effects.test.mjs",
+        "tests/standard2312-effects.test.mjs",
+        "tests/standard1739-effects.test.mjs",
+        "tests/standard1331-effects.test.mjs",
+        "tests/standard1902-effects.test.mjs",
+        "tests/standard1907-effects.test.mjs",
+        "tests/standard2129-effects.test.mjs",
+        "tests/standard2099-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 30.958,
+      "log": "tmp/duema-target-10000/related-2443.log",
+      "passed": 351,
+      "logSha256": "6959fe029db6a439f05dc8b0692f4986c8cda953ea52658570aaeb93926bc9f5"
+    },
+    "check-2443": {
+      "name": "check-2443",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.287,
+      "log": "tmp/duema-target-10000/check-2443.log",
+      "passed": 0,
+      "logSha256": "32e560a61e6a221b81f3759eb9bb680c3168f873a1e43adfe1ad9ded7e41ef7f"
+    },
+    "audit-2443": {
+      "name": "audit-2443",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.552,
+      "log": "tmp/duema-target-10000/audit-2443.log",
+      "passed": 0,
+      "logSha256": "48751bc3d8d9d88c7caefc994882f4c54ece4157a784403193be52fb64020b92"
+    },
+    "invariants-2443": {
+      "name": "invariants-2443",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2443"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.515,
+      "log": "tmp/duema-target-10000/invariants-2443.log",
+      "passed": 0,
+      "logSha256": "91008ecf303b008ceff75743f695270feea8c86cfede08d40983305aab139af7"
+    },
+    "breaker-inventory-2443": {
+      "name": "breaker-inventory-2443",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard633-effects.test.mjs",
+        "tests/card-printings.test.mjs",
+        "tests/mana-payment.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.174,
+      "log": "tmp/duema-target-10000/breaker-inventory-2443.log",
+      "passed": 33,
+      "logSha256": "93483e4e27cf66534d85e45157e38b40cd4afa1417b3cae779a7fc52688e7e5a"
+    }
+  },
+  "totalTestsPassed": 448,
+  "manifest": "tools/support-phase-2443.json",
+  "supported": 11408,
+  "pending": 441,
+  "engineVersion": "0.602.968",
+  "held": [
+    {
+      "id": "dm24-s03",
+      "reason": "Official QA_old35529 mandates casting even disadvantageous enemy top spell and owner-grave finish overriding Charger/Cyclone; native foreign deck holding and all finish branches must be implemented together, not optional/grave-first approximation."
+    },
+    {
+      "id": "dm05-007",
+      "reason": "Official QA_old35072 follows opposing effect controller; historical trigger restoration must not be conflated with Tels Luth replacement. Exact original mana state and no false arrival triggers/competing replacement interactions require primary-ruling review."
+    },
+    {
+      "id": "dmrp15-019",
+      "reason": "Full native global ignore-stay replacement classification remains held; see tools/target10000-registration-research-2442.json."
+    }
+  ],
+  "nextCandidates": [
+    "dm24-s03",
+    "dm05-007",
+    "dm22rp1-024"
+  ],
+  "verificationScope": "All4 exact official print images/full texts/basic info checked. Native Nature3/2000 Dreammate. Optional Light1 and/or Fire1 colored additional payments. Independent paid entry effects choose own current creatures separately, self permitted, mandatory if available; Light invalidates all self attack prohibitions including sickness against players and creatures but does not untap, permit attacks on untapped foes, or cancel opponent untargetability; Fire gives Double Breaker, not an additive break. Target-scoped turn effect follows native incarnation/evolution rules, persists if source leaves, expires end turn. Literal QA_old35555 and QA49404 paid Overdrive acquired before Gyia entry replacement. Related native Overdrive, Diamond/attack freedom, entry replacement, manual payment, encrypted/account compatibility verified.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2443-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2443-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 31.206,
+      "log": "tmp/duema-target-10000/focused-2443-all-previous-1796226517568950000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2443-all.log",
+      "reason": "Initial fixture assertions used 暗黒の騎士ザガーン dm01-s06 (W-breaker) instead of actual vanilla Triple Breaker 12月 dmx22b-012 and 一王二命三眼槍 dmrp16-s10 instead of actual Gyia dmrp16-s05; missing attack phase transitions and cancelling native manual payment restored the Overdrive choice, requiring explicit cancel there. Corrected physical fixtures and transitions. Fire grant changed from overriding breaker:2 to native g818DoubleBreaker so an existing Triple Breaker retains both choices; test explicitly chooses3 instead of assuming AI prefers3. Final64 focused and native633 breaker regressions pass; related native ODrive/attack permissions unaffected."
+    },
+    {
+      "name": "focused-2443-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2443-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 37.949,
+      "log": "tmp/duema-target-10000/focused-2443-all-previous-1796226643318036000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2443-all.log",
+      "reason": "Initial fixture assertions used 暗黒の騎士ザガーン dm01-s06 (W-breaker) instead of actual vanilla Triple Breaker 12月 dmx22b-012 and 一王二命三眼槍 dmrp16-s10 instead of actual Gyia dmrp16-s05; missing attack phase transitions and cancelling native manual payment restored the Overdrive choice, requiring explicit cancel there. Corrected physical fixtures and transitions. Fire grant changed from overriding breaker:2 to native g818DoubleBreaker so an existing Triple Breaker retains both choices; test explicitly chooses3 instead of assuming AI prefers3. Final64 focused and native633 breaker regressions pass; related native ODrive/attack permissions unaffected."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}
