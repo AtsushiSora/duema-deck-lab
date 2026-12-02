@@ -56,6 +56,10 @@ export function createFifteenPhotoRules(api){
    return host&&y&&!host.sealed&&!y.sealed&&api.isCreature(s,host)&&api.isCreature(s,y)&&api.canLeave(s,r.owner,y)?[{...r,i,host,y,group:[y,...api.attachedAuras1352(s,r.owner,y)]}]:[];
   });
   for(const r of plans){
+   const parts=[r.host,...(r.host.godLinks||[])],selected=t.g2420HostParts?.[r.i];
+   if(parts.length>1&&!selected){
+    choice(s,{...t,stackStage:'godHost',pairIndex:r.i},'束を下に置くゴッドの構成カードを選ぶ',parts.map(x=>opt(card(x).name,{uid:x.uid,incarnation:x.incarnation||0},0,x.cardId)),r.owner);return;
+   }
    const ordered=orders[r.i]||[];
    if(ordered.length<r.group.length-1){
     choice(s,{...t,stackStage:'order',pairIndex:r.i},'下に置く順番を選ぶ（上から）',r.group.filter(x=>!ordered.includes(x.uid)).map(x=>opt(card(x).name,x.uid,0,x.cardId)),r.y.cardOwner??r.owner);
@@ -63,7 +67,7 @@ export function createFifteenPhotoRules(api){
    }
   }
   // Reserve every pair and Aura ordering before the first same-zone mutation.
-  for(const r of plans)commitStack1352(s,r.owner,r.host,r.y,r.group,orders[r.i]||[]);
+  for(const r of plans){const selected=t.g2420HostParts?.[r.i],host=selected?[r.host,...(r.host.godLinks||[])].find(x=>x.uid===selected.uid&&(x.incarnation||0)===selected.incarnation):r.host;if(host)commitStack1352(s,r.owner,host,r.y,r.group,orders[r.i]||[]);}
  }
  const offer=(s,t,title,more={})=>choice(s,{...t,...more},title,[opt('使う',true,more.score??10),skip()]);
  const target=(s,t,title,list,optional=false)=>choice(s,t,title,[...targetOptions(s,t.p,list),...(optional?[skip()]:[])]);
@@ -339,7 +343,8 @@ export function createFifteenPhotoRules(api){
  case'worldAttack':move(s,opp.battle.filter(y=>colors(effective(y,s)).includes(v)).map(y=>({player:1-t.p,uid:y.uid,to:'grave'})));break;
  case'untapMana':{const y=own.mana.find(y=>y.uid===v);if(y&&api.canUntapMana(s,y))y.tapped=false;pending(s,t,'untapMana',{selected:[...t.selected,v]});break;}
  case'stackEach1805':{
-  if(t.stackStage==='order'){
+  if(t.stackStage==='godHost'){pending(s,t,'stackEach1805',{g2420HostParts:{...t.g2420HostParts,[t.pairIndex]:v}});}
+  else if(t.stackStage==='order'){
    const orders=[...(t.orders||[])];orders[t.pairIndex]=[...(orders[t.pairIndex]||[]),v];pending(s,t,'stackEach1805',{orders});
   }else if(!v)pending(s,t,'stackEach1805',{ownerIndex:(t.ownerIndex??0)+1,host:null});
   else{

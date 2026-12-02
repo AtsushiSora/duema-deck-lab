@@ -1,0 +1,592 @@
+{
+  "phase": 2420,
+  "baseline": "9e2c99e89734220a4ed820572af253ad1cf18d90",
+  "checkedAt": "2026-12-02T08:29:17.487Z",
+  "baseCount": 11374,
+  "target": 11849,
+  "description": "Petroba shield assignment, Death Phoenix inherited spell casting, RRR grave evolution and Endless exact unit stacking with linked God ownership.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/47917/",
+    "https://dm.takaratomy.co.jp/rule/qa/49096/",
+    "https://dm.takaratomy.co.jp/rule/qa/49094/",
+    "https://dm.takaratomy.co.jp/rule/qa/49602/"
+  ],
+  "cards": [
+    {
+      "id": "dm25rp4-001",
+      "name": "ペトローバの天宝",
+      "canonicalId": "dm25rp4-001",
+      "printId": "dm25rp4-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-001",
+      "faces": [
+        {
+          "name": "ペトローバの天宝",
+          "typeText": "タマシード",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、自分のシールド１つにつき、自分の山札の上から１枚をそのシールドの上に表向きで置いてもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、自分のシールドゾーンにあるカードの枚数よりコストが小さいエレメントを１つ、自分の手札から出してもよい。",
+          "race": "メカ・デル・ソル/フュージョナー",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "seed",
+        "shinkalize": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PetrobaShields2420"
+          }
+        ],
+        "g404Soul": {
+          "g34Attack": [
+            {
+              "op": "PetrobaDeploy2420"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-001.jpg",
+      "imageSha256": "d5e0f67befdae0d2883c7f1ef89c481c93e8e4c540c2fa3458d31c7826c54f95",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp4-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4d18ddcd8bd9f149954902f3d37038efb25e4e2d4e30f0a549a9a35beb0d673d",
+        "allSearchIds": [
+          "dm25ex3-rp4001",
+          "dm25rp4-001"
+        ],
+        "allExactPrints": [
+          "dm25rp4-001",
+          "dm25ex3-rp4001"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T08:29:17.487Z",
+        "sha256": "bd4692264cda0489ed3e97ed50a60a62669c3b1bcf958d1f140419948ae5984a",
+        "facesMatched": true,
+        "imageSha256": "d5e0f67befdae0d2883c7f1ef89c481c93e8e4c540c2fa3458d31c7826c54f95"
+      }
+    },
+    {
+      "id": "dm26ex2-SPR003",
+      "name": "邪眼魔凰デス・フェニックス",
+      "canonicalId": "dm26ex2-SPR003",
+      "printId": "dm26ex2-SPR003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-SPR003",
+      "faces": [
+        {
+          "name": "邪眼魔凰デス・フェニックス",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇/火",
+          "civilizations": [
+            "水",
+            "闇",
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選び、破壊する。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、このクリーチャーよりコストが小さい呪文を１枚、自分の手札または墓地からコストを支払わずに唱えてもよい。そうしたら、それを唱えた後、墓地のかわりに山札の下に置く。",
+          "race": "ゴッド・ガルド/フェニックス/ドラゴン・ゾンビ/フュージョナー",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "grave"
+          }
+        ],
+        "g404Soul": {
+          "g34Attack": [
+            {
+              "op": "PhoenixCast2420"
+            }
+          ]
+        },
+        "g34Attack": [
+          {
+            "op": "PhoenixCast2420"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-SPR003.jpg",
+      "imageSha256": "9be48219e5a49030daf92b7a4bf5c4913a74031d3135c385b4983d7e2e116329",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex2-SPR003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "42b966c79a8391a73bd56b1307a8f94566dc2a800e0e684e204dfb8ba9aa8efc",
+        "allSearchIds": [
+          "dm26ex2-SPRSEC003",
+          "dm26ex2-SPRSEC003CHO",
+          "dm26ex2-SPR003"
+        ],
+        "allExactPrints": [
+          "dm26ex2-SPR003",
+          "dm26ex2-SPRSEC003",
+          "dm26ex2-SPRSEC003CHO"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T08:29:17.487Z",
+        "sha256": "c07bd3842fbfd8e9643cc43e02345ba3751932d1ea161a65c7e1c9636142ae07",
+        "facesMatched": true,
+        "imageSha256": "9be48219e5a49030daf92b7a4bf5c4913a74031d3135c385b4983d7e2e116329"
+      }
+    },
+    {
+      "id": "dm26ex2-006",
+      "name": "邪眼破壊神R・R・R",
+      "canonicalId": "dm26ex2-006",
+      "printId": "dm26ex2-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-006",
+      "faces": [
+        {
+          "name": "邪眼破壊神R・R・R",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "墓地進化：自分の墓地にある闇のクリーチャー１体の上に重ねつつ出す。\nパワード・ブレイカー\nこのクリーチャーが攻撃する時、このクリーチャーに含まれるカード１枚につき、相手の手札を１枚見ないで選び、捨てさせる。\n中央G・リンク（これまたは自分の他のゴッドが出る時、自分の各ゴッドからリンクしているカードを１枚まで外す。その後、これを「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい。リンクしたゴッドは、パワーや能力など各ゴッドの特性を持つ１体のクリーチャーとなる。離れる場合、その中の選んだ１枚が離れる）",
+          "race": "ゴッド・ガルド/ダークロード/ナイト",
+          "powerText": "8000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "grave",
+          "conditions": [
+            {
+              "civilization": "闇"
+            }
+          ]
+        },
+        "poweredBreaker": true,
+        "g31God": "central",
+        "g1878GodAttack": [
+          {
+            "op": "RrrDiscard2420",
+            "g1967PhysicalCount": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-006.jpg",
+      "imageSha256": "5feb7442ef37f0d066cdc14454c78e3cd369ca097cbcb3d275f49fb975104aed",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex2-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a9200bda49f237ca888381d48a82db8a347fd9925f9952bf1d33ea9b4a96afba",
+        "allSearchIds": [
+          "dm26ex2-006"
+        ],
+        "allExactPrints": [
+          "dm26ex2-006"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T08:29:17.487Z",
+        "sha256": "13bbbb0dc35176d0e5ad24a2c5025f31de2666c586d004c65be3f05ebd754d6f",
+        "facesMatched": true,
+        "imageSha256": "5feb7442ef37f0d066cdc14454c78e3cd369ca097cbcb3d275f49fb975104aed"
+      }
+    },
+    {
+      "id": "dm26ex2-018",
+      "name": "邪眼左神エンドレス",
+      "canonicalId": "dm26ex2-018",
+      "printId": "dm26ex2-018",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-018",
+      "faces": [
+        {
+          "name": "邪眼左神エンドレス",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー S・トリガー\nこのクリーチャーが出た時、各プレイヤー１人につき、そのプレイヤーのクリーチャーを２体選び、そのうち１体をもう１体の下に置いてもよい。\n左G・リンク（このクリーチャーが出る時、「中央G・リンク」または「右G・リンク」を持つゴッドの左側にリンクしてもよい。リンクしたゴッドは、パワーや能力など各ゴッドの特性を持つ１体のクリーチャーとなる。離れる場合、その中の選んだ１枚が離れる）",
+          "race": "ゴッド・ガルド/サイバー・コマンド",
+          "powerText": "3000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "trigger": true,
+        "g31God": "left",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "g35_Custom",
+            "name": "stackEach1805"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-018.jpg",
+      "imageSha256": "48b1496eb2568f8c869e075fa7a47ad736cb44e529ab25cf723ead3eab063360",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex2-018-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "72140d28e07249768b88c814b42daf4d22e323bbe081417e123d484c33f54aac",
+        "allSearchIds": [
+          "dm26ex2-018"
+        ],
+        "allExactPrints": [
+          "dm26ex2-018"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T08:29:17.487Z",
+        "sha256": "9861978b01b887f03dd37065e786a2f9d5ecde3306a9cff26e02adda34855cb0",
+        "facesMatched": true,
+        "imageSha256": "48b1496eb2568f8c869e075fa7a47ad736cb44e529ab25cf723ead3eab063360"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm25ex3-rp4001",
+      "name": "ペトローバの天宝",
+      "canonicalId": "dm25rp4-001",
+      "printId": "dm25ex3-rp4001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp4001",
+      "faces": [
+        {
+          "name": "ペトローバの天宝",
+          "typeText": "タマシード",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、自分のシールド１つにつき、自分の山札の上から１枚をそのシールドの上に表向きで置いてもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、自分のシールドゾーンにあるカードの枚数よりコストが小さいエレメントを１つ、自分の手札から出してもよい。",
+          "race": "メカ・デル・ソル/フュージョナー",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "seed",
+        "shinkalize": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PetrobaShields2420"
+          }
+        ],
+        "g404Soul": {
+          "g34Attack": [
+            {
+              "op": "PetrobaDeploy2420"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-rp4001.jpg",
+      "imageSha256": "d268a70274fdddb8cc98b7917e2c2b7ae798a3b87272f0fad0b2b0b70d69bf1b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex3-rp4001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4d18ddcd8bd9f149954902f3d37038efb25e4e2d4e30f0a549a9a35beb0d673d",
+        "allSearchIds": [
+          "dm25ex3-rp4001",
+          "dm25rp4-001"
+        ],
+        "allExactPrints": [
+          "dm25rp4-001",
+          "dm25ex3-rp4001"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T08:29:17.487Z",
+        "sha256": "1ad8cf21eb23578e2224376d852ee95b735e57e58c7848cb6ef9b83bb8cb32df",
+        "facesMatched": true,
+        "imageSha256": "d268a70274fdddb8cc98b7917e2c2b7ae798a3b87272f0fad0b2b0b70d69bf1b"
+      }
+    },
+    {
+      "id": "dm26ex2-SPRSEC003",
+      "name": "邪眼魔凰デス・フェニックス",
+      "canonicalId": "dm26ex2-SPR003",
+      "printId": "dm26ex2-SPRSEC003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-SPRSEC003",
+      "faces": [
+        {
+          "name": "邪眼魔凰デス・フェニックス",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇/火",
+          "civilizations": [
+            "水",
+            "闇",
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選び、破壊する。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、このクリーチャーよりコストが小さい呪文を１枚、自分の手札または墓地からコストを支払わずに唱えてもよい。そうしたら、それを唱えた後、墓地のかわりに山札の下に置く。",
+          "race": "ゴッド・ガルド/フェニックス/ドラゴン・ゾンビ/フュージョナー",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "grave"
+          }
+        ],
+        "g404Soul": {
+          "g34Attack": [
+            {
+              "op": "PhoenixCast2420"
+            }
+          ]
+        },
+        "g34Attack": [
+          {
+            "op": "PhoenixCast2420"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-SPRSEC003.jpg",
+      "imageSha256": "c68e287e2ec223a97a1c6d58b73df83400fbe08014ca3812137f398a080d0fba",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex2-SPRSEC003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "42b966c79a8391a73bd56b1307a8f94566dc2a800e0e684e204dfb8ba9aa8efc",
+        "allSearchIds": [
+          "dm26ex2-SPRSEC003",
+          "dm26ex2-SPRSEC003CHO",
+          "dm26ex2-SPR003"
+        ],
+        "allExactPrints": [
+          "dm26ex2-SPR003",
+          "dm26ex2-SPRSEC003",
+          "dm26ex2-SPRSEC003CHO"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T08:29:17.487Z",
+        "sha256": "87d73f347547d7f5259d735a04ee8b45bcdafcf6c41f9756fa7230d50ca95076",
+        "facesMatched": true,
+        "imageSha256": "c68e287e2ec223a97a1c6d58b73df83400fbe08014ca3812137f398a080d0fba"
+      }
+    },
+    {
+      "id": "dm26ex2-SPRSEC003CHO",
+      "name": "邪眼魔凰デス・フェニックス",
+      "canonicalId": "dm26ex2-SPR003",
+      "printId": "dm26ex2-SPRSEC003CHO",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-SPRSEC003CHO",
+      "faces": [
+        {
+          "name": "邪眼魔凰デス・フェニックス",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇/火",
+          "civilizations": [
+            "水",
+            "闇",
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選び、破壊する。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、このクリーチャーよりコストが小さい呪文を１枚、自分の手札または墓地からコストを支払わずに唱えてもよい。そうしたら、それを唱えた後、墓地のかわりに山札の下に置く。",
+          "race": "ゴッド・ガルド/フェニックス/ドラゴン・ゾンビ/フュージョナー",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "grave"
+          }
+        ],
+        "g404Soul": {
+          "g34Attack": [
+            {
+              "op": "PhoenixCast2420"
+            }
+          ]
+        },
+        "g34Attack": [
+          {
+            "op": "PhoenixCast2420"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-SPRSEC003CHO.jpg",
+      "imageSha256": "6e2105896b4596c252367959885e95a67957f8ee74e4e65d520ce2c680c50236",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex2-SPRSEC003CHO-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "42b966c79a8391a73bd56b1307a8f94566dc2a800e0e684e204dfb8ba9aa8efc",
+        "allSearchIds": [
+          "dm26ex2-SPRSEC003",
+          "dm26ex2-SPRSEC003CHO",
+          "dm26ex2-SPR003"
+        ],
+        "allExactPrints": [
+          "dm26ex2-SPR003",
+          "dm26ex2-SPRSEC003",
+          "dm26ex2-SPRSEC003CHO"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T08:29:17.487Z",
+        "sha256": "4c7a7569293675fe04797f14ad4324983db40cc078c3c2401c8472aa29107515",
+        "facesMatched": true,
+        "imageSha256": "6e2105896b4596c252367959885e95a67957f8ee74e4e65d520ce2c680c50236"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47917/",
+      "sha256": "9d8413c2f80ac15fb9642a615012bce4cfb5a864478d1e5787d8008159e90d4b",
+      "checkedAt": "2026-12-02T08:29:17.487Z",
+      "reproduced": true,
+      "tests": "tests/standard2420-effects.test.mjs",
+      "ruling": "よくある質問 Q《ペトローバの天宝》の「出た時」の能力は、どう処理しますか？ Aどのシールドの上にカードを表向きで置くかを決め、その枚数のカードを山札の上から表向きにした後、それらをシールドの上に置いていきます。 例えば、自分のシールドが５つあるうち、山札側から３つのシールドの上に表向きでカードを置くと決めた場合、山札から３枚を表向きにします。 その後、表向きにした３枚を山札側から３つのシールドの上に１枚ずつ好きなように置けます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49096/",
+      "sha256": "52e237ee7dc63d8b9c9d5aa68a18db0d343b98b8231bfa23f0249954f5e17f3d",
+      "checkedAt": "2026-12-02T08:29:17.487Z",
+      "reproduced": true,
+      "tests": "tests/standard2420-effects.test.mjs",
+      "ruling": "よくある質問 Q２体でリンクしている自分の《邪眼左神M・ロマノフ》《邪眼破壊神R・R・R》がバトルゾーンにいる状況です。 《邪眼破壊神R・R・R》の下には進化元として《邪眼魔凰デス・フェニックス》が置かれています。 自分が《オールデリート》を唱えた際、処理はどうなりますか？ A《邪眼左神M・ロマノフ》か《邪眼破壊神R・R・R》、いずれか片方のみを選び、他のゾーンのカードと一緒に山札に加えてシャッフルします。選ばなかった方のゴッドはバトルゾーンに残ります。 《邪眼破壊神R・R・R》を山札に加える場合、その進化元である《邪眼魔凰デス・フェニックス》も一緒に山札に加えます。 リンクしているゴッドが離れる際、状況起因処理によってそのうちの１枚のみが離れます。(離れるゴッドの下に進化元などが置かれていたら、それも一緒に離れます) 《オールデリート》などの効果で、ゴッドの構成カード全体が離れる効果を受けている場合も同様です。 （総合ルール 804.7.） "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "sha256": "71016ba22911cb4d685e5b15633a59f5509797db694c169a547d99cc4ab209e2",
+      "checkedAt": "2026-12-02T08:29:17.487Z",
+      "reproduced": true,
+      "tests": "tests/standard2420-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のリンクしている《邪眼左神M・ロマノフ》《邪眼破壊神R・R・R》と《極限龍神ヘヴィ》《極限龍神メタル》がバトルゾーンにいる状況です。 相手の《邪眼左神エンドレス》の「出た時」の能力で、《邪眼左神M・ロマノフ》《邪眼破壊神R・R・R》を《極限龍神ヘヴィ》《極限龍神メタル》の下に置く場合、処理はどうなりますか？ A自分が《邪眼左神M・ロマノフ》《邪眼破壊神R・R・R》を１つの束にして、《極限龍神ヘヴィ》か《極限龍神メタル》のどちらかの下にその束を置きます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "sha256": "b31e5790629579627c01c4b6283467d9f20b2d05bfade3e8fb24960b89985596",
+      "checkedAt": "2026-12-02T08:29:17.487Z",
+      "reproduced": true,
+      "tests": "tests/standard2420-effects.test.mjs",
+      "ruling": "よくある質問 Q《無限龍王ボルシャック・ライジングNEX》は、どのようなクリーチャーの上に置けますか？ 類似例：《暗黒神羅凰ゼロ・フェニックス》 参照：《アストラルの海幻》 参照：《新世界王の闘気》 参照：《頂上龍素 サイクリタ》 参照：《爆熱剣 バトライ刃》 参照：《大偽我罪 ド・ラグオンザーク》 参照：《聖竜鎧 シデンズ・ソウル》 Aクリーチャー１体以上、かつ、それらに含まれるカードの合計が２枚以上ならその上に置けます。 例えば以下のようなカードの上に進化できます。 ・クリーチャーや「シンカライズ」を持つタマシード、合計２つ ・進化クリーチャーや《DARK MATERIAL COMPLEX》など、下にカードが１枚以上置かれたクリーチャー(下のカードはクリーチャーでなくても構いません) ・《邪眼左神エンドレス》《邪眼右神デリート》など、２枚でリンクしているゴッド ・«Volzeos-Balamord»や«勝利の頂上 ヴォルグ・イソレイト6th»のような、２枚以上のカードでリンクしている１体のクリーチャー «爆熱DX バトライ武神»はカード３枚分の大きさですが、１枚のカードですので、それ１枚の上には進化できません。 また、オーラの付いたクリーチャーやクロスギアがクロスされているクリーチャーも、オーラやクロスギアは進化元のカードではないため、それ単体の上には進化できません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm25rp4-026",
+      "name": "コアラ大佐の虹勲章",
+      "reason": "QA47904 ignores only own self-prohibiting attack abilities. Existing broad Diamond freedom incorrectly bypasses enemy BonKigoma/Skelhunter locks; needs a distinct self-prohibition filter plus inherited static aura support."
+    },
+    {
+      "id": "dm25rp4-025",
+      "name": "デル・フィンの虹勲章",
+      "reason": "Tapped once-per-turn replacement covers execution of every non-creature type across paid/unpaid and alternative routes; spell-only interception would be partial."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25rp4-026",
+      "dm25rp4-025",
+      "dmx25-l01"
+    ],
+    "rulingScope": "All7 official images, full text/basic info, exact reprints and restrictions. Petroba QA47917 choose all destinations before revealing N, freely assign revealed cards before simultaneous face-up placements; strict shield physical-card count element deployment. DeathPhoenix actual body/current inherited carrier cost, hand/grave free spell and bottom replacement; QA49096 actual linked M/RRR AllDelete both selected departure parts with underlying Phoenix. RRR literal QA49094 whole linked source bundle under owner-selected part of linked Extreme Heavy/Metal. Endless QA49602 actual RisingNEX counts linked God physical bases; body ST, both-player optional exact pairs and replacement/target restrictions. Save/encrypted choices and unchanged old definitions.",
+    "additionalRuns": [
+      "shield-soul-2420",
+      "online-soul-2420"
+    ],
+    "resolvedAttempts": "Initial fixtures incorrectly included a newly inserted fixture card in physical-count expectations, skipped the wrong owner pair and used the wrong AllDelete ID; corrected real IDs/choice ownership. Fixed actual missing intrinsic DeathPhoenix attack prefix, super-soul inheritance from nonrepresentative linked God parts and AllDelete whole-God removal. Final focused45 and related199 pass. No failed attempt is counted as verified.",
+    "commonFixes": [
+      "AllDelete now observes official QA49096/804.7: exactly one physical linked God leaves, along with that part evolution sources.",
+      "stackEach1805 reserves the upper God physical-part choice for its owner before committing either player pair, preserving whole lower bundle per QA49094.",
+      "SuperSoul reads undercards of all linked God parts; pending Phoenix carrier refs follow the surviving/attacking unit after unlink per804.4.",
+      "Petroba selects all shield destinations before revealing, freely assigns revealed cards, removes the full batch before native shield/replacement events."
+    ],
+    "officialComprehensiveRules": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+    "comprehensiveRulesVerified": [
+      "804.4",
+      "804.4a",
+      "804.7"
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T08:29:17.487Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm25rp4-001": 4,
+      "dm26ex2-SPR003": 4,
+      "dm26ex2-006": 4,
+      "dm26ex2-018": 4,
+      "dm25ex3-rp4001": 4,
+      "dm26ex2-SPRSEC003": 4,
+      "dm26ex2-SPRSEC003CHO": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

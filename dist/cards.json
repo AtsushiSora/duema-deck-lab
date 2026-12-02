@@ -382257,21 +382257,161 @@
       ],
       "supportBatch": "phase-2419",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-001",
+      "name": "ペトローバの天宝",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 6,
+      "power": 0,
+      "race": "メカ・デル・ソル/フュージョナー",
+      "text": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、自分のシールド１つにつき、自分の山札の上から１枚をそのシールドの上に表向きで置いてもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、自分のシールドゾーンにあるカードの枚数よりコストが小さいエレメントを１つ、自分の手札から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-001",
+      "limit": 4,
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "PetrobaShields2420"
+        }
+      ],
+      "g404Soul": {
+        "g34Attack": [
+          {
+            "op": "PetrobaDeploy2420"
+          }
+        ]
+      },
+      "supportBatch": "phase-2420",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex2-SPR003",
+      "name": "邪眼魔凰デス・フェニックス",
+      "civ": "水/闇/火",
+      "civilizations": [
+        "水",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "ゴッド・ガルド/フェニックス/ドラゴン・ゾンビ/フュージョナー",
+      "text": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選び、破壊する。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\nこのクリーチャーが攻撃する時、このクリーチャーよりコストが小さい呪文を１枚、自分の手札または墓地からコストを支払わずに唱えてもよい。そうしたら、それを唱えた後、墓地のかわりに山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-SPR003",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave"
+        }
+      ],
+      "g404Soul": {
+        "g34Attack": [
+          {
+            "op": "PhoenixCast2420"
+          }
+        ]
+      },
+      "g34Attack": [
+        {
+          "op": "PhoenixCast2420"
+        }
+      ],
+      "supportBatch": "phase-2420",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex2-006",
+      "name": "邪眼破壊神R・R・R",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 8000,
+      "race": "ゴッド・ガルド/ダークロード/ナイト",
+      "text": "墓地進化：自分の墓地にある闇のクリーチャー１体の上に重ねつつ出す。\nパワード・ブレイカー\nこのクリーチャーが攻撃する時、このクリーチャーに含まれるカード１枚につき、相手の手札を１枚見ないで選び、捨てさせる。\n中央G・リンク（これまたは自分の他のゴッドが出る時、自分の各ゴッドからリンクしているカードを１枚まで外す。その後、これを「右G・リンク」または「左G・リンク」を持つゴッドにリンクしてもよい。リンクしたゴッドは、パワーや能力など各ゴッドの特性を持つ１体のクリーチャーとなる。離れる場合、その中の選んだ１枚が離れる）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-006",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "poweredBreaker": true,
+      "g31God": "central",
+      "g1878GodAttack": [
+        {
+          "op": "RrrDiscard2420",
+          "g1967PhysicalCount": true
+        }
+      ],
+      "supportBatch": "phase-2420",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex2-018",
+      "name": "邪眼左神エンドレス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ゴッド・ガルド/サイバー・コマンド",
+      "text": "S・トリガー S・トリガー\nこのクリーチャーが出た時、各プレイヤー１人につき、そのプレイヤーのクリーチャーを２体選び、そのうち１体をもう１体の下に置いてもよい。\n左G・リンク（このクリーチャーが出る時、「中央G・リンク」または「右G・リンク」を持つゴッドの左側にリンクしてもよい。リンクしたゴッドは、パワーや能力など各ゴッドの特性を持つ１体のクリーチャーとなる。離れる場合、その中の選んだ１枚が離れる）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-018",
+      "limit": 4,
+      "trigger": true,
+      "g31God": "left",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "g35_Custom",
+          "name": "stackEach1805"
+        }
+      ],
+      "supportBatch": "phase-2420",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2419,
-    "checkedAt": "2026-12-02T08:01:15.148Z",
-    "baseCount": 11370,
+    "phase": 2420,
+    "checkedAt": "2026-12-02T08:29:17.487Z",
+    "baseCount": 11374,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11374,
+    "totalCount": 11378,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40501/"
+      "https://dm.takaratomy.co.jp/rule/qa/47917/",
+      "https://dm.takaratomy.co.jp/rule/qa/49096/",
+      "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "https://dm.takaratomy.co.jp/rule/qa/49602/"
     ],
     "next": [
-      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -421452,6 +421592,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45914/",
           "https://dm.takaratomy.co.jp/rule/qa/45589/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2419,
+        "checkedAt": "2026-12-02T08:01:15.148Z",
+        "baseCount": 11370,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11374,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40501/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

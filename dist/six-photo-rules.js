@@ -2782,6 +2782,12 @@ export function createSixPhotoRules(api){
   if(missing<=t.max)options.push(opt(missing+'（該当なし）',missing,0));
   return options;
  }
+ function carrier2420(s,t){
+  const refs=t.g2420CarrierRefs;if(!refs?.length)return sourceHost474(s,t)?.x;
+  const roots=s.players.flatMap(p=>p.battle).filter(x=>api.allLayers(x).some(y=>refs.some(r=>key(y)===key(r))));
+  return roots.find(x=>x.uid===s.attack?.attacker)||roots.find(x=>api.allLayers(x).some(y=>key(y)===key(t)))||roots[0];
+ }
+ const carrierRefs2420=x=>[x,...(x.godLinks||[])].map(y=>({uid:y.uid,incarnation:y.incarnation||0}));
  function readyGranted2417(s,x){return(s.extLimits||[]).some(l=>l.kind==='g2417NonEvolutionAttack'&&l.turn===s.turn&&api.allLayers(x).some(y=>key(y)===key(l.ref)));}
  function readyVictims2417(s,p,x){return targetOptions(s,p,creatures(s,p).filter(y=>!y.sealed&&y.uid!==x.uid)).map(o=>s.players[p].battle.find(y=>y.uid===o.value)).filter(Boolean);}
  function readyValue2417(s,p,x){
@@ -3188,6 +3194,39 @@ export function createSixPhotoRules(api){
  }
  case'g34_JoeCost2133':
   if(t.budget!==undefined)start(s,t,[{op:'Select',owner:1-t.p,origin:'battle',n:'all',optional:true,to:'deck',g173Targets:true,g193Select:true,g2133PhysicalBattle:true,budget:t.budget}]);break;
+ case'g34_PetrobaShields2420':{
+  if(!api.canAddShield(s,t.p)||!own.shields.length)break;
+  const selected=t.selected||[],groups=t.groups||own.shields.map(root=>({group:api.shieldGroup(root),rootUid:root.uid,rootSerial:root.zoneSerial||0})),left=groups.filter(r=>!selected.some(y=>y.group===r.group)&&api.findShield(own,r.group));
+  if(left.length)choice(s,{...t,selected,groups},'先にカードを重ねるシールドをすべて選ぶ（選択済み'+selected.length+'）',[...left.map(r=>opt('自分のシールド '+(own.shields.findIndex(root=>api.shieldGroup(root)===r.group)+1),r.group,own.deck.length>selected.length+1?5:-100)),opt('選択を終える',null,0)]);
+  else put(s,{...t,op:'g34_PetrobaReveal2420',selected});
+  break;
+ }
+ case'g34_PetrobaReveal2420':{
+  if(!t.selected.length||!api.canAddShield(s,t.p))break;
+  const ids=look(s,{...t,n:t.selected.length,public:true,g1826PublicReveal:true,g1660PublicReveal:true});
+  put(s,{...t,op:'g34_PetrobaAssign2420',ids,refs:ids.map(uid=>({uid,serial:own.deck.find(x=>x.uid===uid)?.zoneSerial||0})),assignments:[]});break;
+ }
+ case'g34_PetrobaAssign2420':{
+  const assignments=t.assignments||[],rows=t.refs.filter(r=>!assignments.some(a=>a.uid===r.uid)&&own.deck.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial));
+  if(assignments.length>=t.selected.length||!rows.length){
+   for(const uid of t.ids)release(s,t.p,uid);
+   api.stackShieldAssignments2420(s,t.p,card(t.source),assignments);break;
+  }
+  const r=t.selected[assignments.length];
+  choice(s,t,'選んだシールド'+(assignments.length+1)+'に重ねる公開カードを選ぶ',rows.map(r=>{const y=own.deck.find(x=>x.uid===r.uid);return opt(card(y).name,r.uid,0,y.cardId);}));break;
+ }
+ case'g34_PetrobaDeploy2420':{
+  const n=own.shields.flatMap(api.shieldCards).length;
+  start(s,t,[{op:'Select',origin:'hand',n:1,deploy:true,optional:true,filter:{element:true,belowCost:n}}]);break;
+ }
+ case'g34_PhoenixCast2420':{
+  const host=carrier2420(s,t),n=host?cost(effective(host,s)):t.lastKnownCost2420??cost(card(t.source));
+  start(s,t,[{op:'Execute',zones:['hand','grave'],spellOnly:true,optional:true,g1962BelowCost:n===Infinity?'∞':n,g2325SpellBottom:true}]);break;
+ }
+ case'g34_RrrDiscard2420':{
+  const host=carrier2420(s,t),n=host&&!host.sealed?api.allLayers(host).length:t.lastKnownCount??1;
+  if(n)start(s,t,[{op:'BlindDiscard773',n}]);break;
+ }
  case'g34_PeacockBreath2419':{
   const large=creatures(s,t.p).some(y=>!y.sealed&&!y.faceDown&&(api.isEvolution(y)||String(effective(y,s).race).includes('ゴッド')&&y.godLinks?.length));
   (s.extLimits??=[]).push({kind:'g2419Peacock',player:t.p,source:t.source,spellCost:cost(card(t.source)),turn:s.turn,expires:'end',who:s.active});
@@ -11573,6 +11612,14 @@ export function createSixPhotoRules(api){
  }
  case'g34_FumiHand2389':{const y=creatures(s,1-t.p).find(y=>y.uid===v&&!y.sealed&&!y.faceDown);if(y)put(s,{...t,op:'g34_FumiHandOrder2389',host:{uid:y.uid,incarnation:y.incarnation||0}});break;}
  case'g34_FumiHandOrder2389':{const owner=1-t.p,h=s.players[owner].battle.find(y=>key(y)===key(t.host)&&!y.sealed&&api.isCreature(s,y)),r=t.refs.find(r=>r.uid===v),y=r&&s.players[owner].hand.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);if(h&&y&&api.canMoveZone(s,owner,'hand')){remove(s.players[owner].hand,y.uid);clear(y,'under');y.faceUp=true;(h.under??=[]).push(y);put(s,{...t,refs:t.refs.filter(r=>r.uid!==v)});}break;}
+ case'g34_PetrobaShields2420':{
+  if(v===null)put(s,{...t,op:'g34_PetrobaReveal2420',selected:t.selected||[]});
+  else{const r=t.groups.find(r=>r.group===v);if(r&&!t.selected.some(x=>x.group===v))put(s,{...t,selected:[...t.selected,r]});}break;
+ }
+ case'g34_PetrobaAssign2420':{
+  const r=t.refs.find(r=>r.uid===v),group=t.selected[t.assignments.length];
+  if(r&&group&&!t.assignments.some(x=>x.uid===v))put(s,{...t,assignments:[...t.assignments,{...group,...r}]});break;
+ }
  case'g34_GraveSpell594':{
   if(t.g1353DLSys)put(s,{...t,op:'g34_AuraReattach1353'});
   if(used792(s,t,t)||!v||!graveSpellOptions594(s,t).some(({value:r})=>r.owner===v.owner&&r.uid===v.uid&&r.face===v.face&&r.serial===v.serial))break;
@@ -15667,7 +15714,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  if(!api.selfStopped(s,p))for(const defs of c.g1547ExtraAttacks||[])queue(s,p,x,defs);
  if(!api.ignored(s,x)&&!api.selfStopped(s,p))for(const part of[x,...(x.godLinks||[])]){
   const def=card({...part,godLinks:[]});
-  if(def.g1878GodAttack)queue(s,p,part,def.g1878GodAttack.map(d=>d.op==='MachineYomi2287'?{...d,g2287GodSource:{primary:{uid:part.uid,incarnation:part.incarnation||0},root:{uid:x.uid,incarnation:x.incarnation||0},refs:api.allLayers(x).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),lastCost:cost(c)===Infinity?'∞':cost(c)}}:d.g2229LinkedCount?{...d,lastKnownCount:x.godLinks?.length||0}:d.g1967PhysicalCount?{...d,lastKnownCount:api.allLayers(x).length}:d.g1878Linked?{...d,g1878LastLinked:!!x.godLinks?.length}:d),def.id);
+  if(def.g1878GodAttack)queue(s,p,part,def.g1878GodAttack.map(d=>d.op==='MachineYomi2287'?{...d,g2287GodSource:{primary:{uid:part.uid,incarnation:part.incarnation||0},root:{uid:x.uid,incarnation:x.incarnation||0},refs:api.allLayers(x).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),lastCost:cost(c)===Infinity?'∞':cost(c)}}:d.g2229LinkedCount?{...d,lastKnownCount:x.godLinks?.length||0}:d.g1967PhysicalCount?{...d,lastKnownCount:api.allLayers(x).length,...(d.op==='RrrDiscard2420'?{g2420CarrierRefs:carrierRefs2420(x)}:{})}:d.g1878Linked?{...d,g1878LastLinked:!!x.godLinks?.length}:d),def.id);
  }
  if(c.g34Attack&&!api.selfStopped(s,p)){
   // Attack trigger conditions are checked before any attack effects resolve (QA 42519).
@@ -15676,10 +15723,10 @@ const grave=s.players[p].grave.flatMap(x=>{
    (!d.g764PlayerAttack||s.attack?.target==='player')&&
    !hasExemptingAlly1266(s,p,d)&&
    (!d.g1286TriggerCondition||ownCondition(s,p,d.g1286TriggerCondition,x.uid)));
-  if(defs.length)queue(s,p,x,defs);
+  if(defs.length)queue(s,p,x,defs.map(d=>d.op==='PhoenixCast2420'?{...d,g2420CarrierRefs:carrierRefs2420(x),lastKnownCost2420:cost(c)===Infinity?'∞':cost(c)}:d));
  }
  if(c.g756TurboRush==='peek1958'&&!api.selfStopped(s,p)&&turboReady756(s,p,x))queue(s,p,x,[{op:'Peek585',who:'opponent',n:2,g1078Exact:true}]);
- if(c.g756TurboRush==='discard'&&!api.selfStopped(s,p)&&turboReady756(s,p,x))queue(s,p,x,[{op:'Discard',g756All:true}]);if(defender&&c.g691AttackCreature&&!api.selfStopped(s,p)&&(c.g714AttackMinPower===undefined||currentPower506(s,defender)>=c.g714AttackMinPower)&&(!c.g801DefenderFilter||matches(s,1-p,defender,c.g801DefenderFilter)))queue(s,p,x,c.g691AttackCreature.map(d=>d.op==='DestroyDefender1650'?{...d,defender1650:{p:1-p,uid:defender.uid,incarnation:defender.incarnation||0}}:d));if(!api.selfStopped(s,p))for(const {source,grants:g}of c.g404Inherited||[])if(g.g34Attack)queue(s,p,x,g.g34Attack.map(d=>d.op==='TsurugiAttack2403'?{...d,g2403Ready:battleNames676(s,x).includes(exactName('究極の虚 ジャシン＝ヴリドガルド'))&&new Set([...(c.g558Souls||[]),...Array.from(String(c.text||'').matchAll(/【([^】]+)・ソウル】/g),m=>m[1])]).size>=3}:d),source);if(!api.selfStopped(s,p))for(const {source,grants:g}of c.g406Inherited||[])if(g.g34Attack)queue(s,p,x,g.g34Attack,source);if(c.g34Role==='emrakul')queue(s,p,x,[C('emrakulSix')]);if(c.g34Role==='minogami')queue(s,p,x,[E('Offer',{defs:[E('Look',{n:3,public:true,stages:[{to:'mana',n:'all',filter:{twin:true}}],after:[C('minogamiBuff')]})]})]);if(card(x).neoEvolution)for(const y of active(s,p,'grasper'))queue(s,p,y,[select('mana',null,1,{creature:true,belowPower:api.power(x,false,s)},{deploy:true,optional:true})]);if(!api.ignored(s,x))for(const layer of api.layers(x))if(card(layer).g34SoulDiscard)queue(s,p,x,[E('Discard',{n:1,random:true})]);if(ninja(c))for(const y of active(s,p,'happou')){if(s.attack?.target==='player')queue(s,p,y,[E('Discard',{n:1,random:true})]);else(x.g34Grants??=[]).push({turn:s.turn,slayer:true,g34BattleSafe:true});}if(api.isEvolution(x)&&cost(c)>=2)for(const y of own.hand.filter(y=>card(y).g34Role==='baromreizu'))queue(s,p,y,[C('reizuCast')]);},
+ if(c.g756TurboRush==='discard'&&!api.selfStopped(s,p)&&turboReady756(s,p,x))queue(s,p,x,[{op:'Discard',g756All:true}]);if(defender&&c.g691AttackCreature&&!api.selfStopped(s,p)&&(c.g714AttackMinPower===undefined||currentPower506(s,defender)>=c.g714AttackMinPower)&&(!c.g801DefenderFilter||matches(s,1-p,defender,c.g801DefenderFilter)))queue(s,p,x,c.g691AttackCreature.map(d=>d.op==='DestroyDefender1650'?{...d,defender1650:{p:1-p,uid:defender.uid,incarnation:defender.incarnation||0}}:d));if(!api.selfStopped(s,p))for(const {source,grants:g}of c.g404Inherited||[])if(g.g34Attack)queue(s,p,x,g.g34Attack.map(d=>d.op==='PhoenixCast2420'?{...d,g2420CarrierRefs:carrierRefs2420(x),lastKnownCost2420:cost(c)===Infinity?'∞':cost(c)}:d.op==='TsurugiAttack2403'?{...d,g2403Ready:battleNames676(s,x).includes(exactName('究極の虚 ジャシン＝ヴリドガルド'))&&new Set([...(c.g558Souls||[]),...Array.from(String(c.text||'').matchAll(/【([^】]+)・ソウル】/g),m=>m[1])]).size>=3}:d),source);if(!api.selfStopped(s,p))for(const {source,grants:g}of c.g406Inherited||[])if(g.g34Attack)queue(s,p,x,g.g34Attack,source);if(c.g34Role==='emrakul')queue(s,p,x,[C('emrakulSix')]);if(c.g34Role==='minogami')queue(s,p,x,[E('Offer',{defs:[E('Look',{n:3,public:true,stages:[{to:'mana',n:'all',filter:{twin:true}}],after:[C('minogamiBuff')]})]})]);if(card(x).neoEvolution)for(const y of active(s,p,'grasper'))queue(s,p,y,[select('mana',null,1,{creature:true,belowPower:api.power(x,false,s)},{deploy:true,optional:true})]);if(!api.ignored(s,x))for(const layer of api.layers(x))if(card(layer).g34SoulDiscard)queue(s,p,x,[E('Discard',{n:1,random:true})]);if(ninja(c))for(const y of active(s,p,'happou')){if(s.attack?.target==='player')queue(s,p,y,[E('Discard',{n:1,random:true})]);else(x.g34Grants??=[]).push({turn:s.turn,slayer:true,g34BattleSafe:true});}if(api.isEvolution(x)&&cost(c)>=2)for(const y of own.hand.filter(y=>card(y).g34Role==='baromreizu'))queue(s,p,y,[C('reizuCast')]);},
  attackStart(s,p,x){
   if(s.attack?.target==='player'){
    if((s.extLimits||[]).some(r=>r.kind==='g712BlockBreak'&&r.player===p&&r.turn===s.turn))s.attack.g712PlayerTarget=true;
