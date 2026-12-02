@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11850,
-  "supportedNames": 11397,
-  "pendingNames": 453,
-  "phase": 2434,
+  "supportedNames": 11398,
+  "pendingNames": 452,
+  "phase": 2435,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -136,7 +136,7 @@
     "進化クリーチャー": 36,
     "呪文": 48,
     "ルール・プラス": 1,
-    "NEOクリーチャー": 11,
+    "NEOクリーチャー": 10,
     "D2フィールド": 8,
     "禁断フィールド": 1,
     "タマシード/クリーチャー": 1,
@@ -177,7 +177,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 305,
+    "未対応の能力文": 304,
     "複数面・特殊カードタイプまたは情報不足": 122,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
@@ -741144,16 +741144,231 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2435,
+      "checkedAt": "2026-12-02T13:45:12.788Z",
+      "baseline": "718082534c561891e3a14507f8b8fe4dbb40f880",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11397,
+      "currentNames": 11398,
+      "remainingNames": 451,
+      "added": [
+        {
+          "id": "dm25rp3-S10",
+          "name": "邪闘 デンジャラシス"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2435,
+        "baseline": "718082534c561891e3a14507f8b8fe4dbb40f880",
+        "originalDefinitionsUnchanged": 11397,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11398,
+        "uniqueIds": 11398,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "existingImageUrlsUnchanged": 11397,
+        "existingImageReferenceRowsUnchanged": 15272,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2435": {
+          "name": "official-2435",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2435.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.337,
+          "log": "tmp/duema-target-10000/official-2435.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2435-all": {
+          "name": "focused-2435-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2435-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.335,
+          "log": "tmp/duema-target-10000/focused-2435-all.log",
+          "passed": 45,
+          "logSha256": "187e76539558e416f66db35f66dc520257a6f6304efad7f9d4bed2b517aa2385"
+        },
+        "related-2435": {
+          "name": "related-2435",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern",
+            "production worker|No12 completes84|No12 random legal",
+            "tests/standard2392-effects.test.mjs",
+            "tests/standard1137-effects.test.mjs",
+            "tests/standard1565-effects.test.mjs",
+            "tests/standard913-effects.test.mjs",
+            "tests/standard915-effects.test.mjs",
+            "tests/standard1236-effects.test.mjs",
+            "tests/standard1271-effects.test.mjs",
+            "tests/hunter-effects.test.mjs",
+            "tests/standard1906-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 12.953,
+          "log": "tmp/duema-target-10000/related-2435.log",
+          "passed": 245,
+          "logSha256": "f59bd28d49bc7eecca65f1dabcb37c27e4a9df174f0b74b69172137e192b5d79"
+        },
+        "check-2435": {
+          "name": "check-2435",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.314,
+          "log": "tmp/duema-target-10000/check-2435.log",
+          "passed": 0,
+          "logSha256": "4eb897cf080a549d1f600395b4554e6b36925e0cff88120faff594fa475e8dee"
+        },
+        "audit-2435": {
+          "name": "audit-2435",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.512,
+          "log": "tmp/duema-target-10000/audit-2435.log",
+          "passed": 0,
+          "logSha256": "19014fd80d69aacba970293c472f61a091db75b557dd5417c69c37b6b22ea603"
+        },
+        "invariants-2435": {
+          "name": "invariants-2435",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2435"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.505,
+          "log": "tmp/duema-target-10000/invariants-2435.log",
+          "passed": 0,
+          "logSha256": "5bbd2b3bcc06a4a80f6786f30940b170f5cf8625746d2a1477ca9964b8b92c4a"
+        }
+      },
+      "totalTestsPassed": 290,
+      "manifest": "tools/support-phase-2435.json",
+      "supported": 11398,
+      "pending": 452,
+      "engineVersion": "0.602.960",
+      "held": [
+        {
+          "id": "dm19-s03",
+          "reason": "Both official images reviewed. Latest dm26ex5-G004 replaces spell execution and expressly says it was not executed, unlike old QA35431 cast-based wording. Need native beforeExecution support including both players/under-card payment/competing replacements; no OraMach shortcut or definition/count."
+        },
+        {
+          "id": "dmex13-km1",
+          "reason": "Two official prints/full text/QA39406 fetched. Image review and next Kirifuda Dash ability discount timing, minimum2 and stacking/payment checks pending; no definition/count."
+        }
+      ],
+      "nextCandidates": [
+        "dm02-044",
+        "dmrp15-019",
+        "dm19-s03"
+      ],
+      "verificationScope": "Four official prints/images/full abilities/basic information/restrictions. DDD5 in Water/Dark/Fire, optional NEO W/D/F, Just Diver/T3/13000. Native actual creature break targets enemy power -infinity until turn end. Optional defeat replacement requires five movable grave cards, selected and returned in chosen bottom order. Both-seat save/account and literal QA47354 Voguem13 mill from10 must stop at first exhaustion. QA47354 reproduced with actual Voguem dm22ex2-016 and deck10: mill stops before restoring5, no extra3. Native simultaneous T3 event queues one power reduction (same general interpretation as QA35082). Actual end-step scheduled break, optional decline competing with mandatory Noir, Apul grave lock, repeated defeat and Infinity-cost selection/AES covered. Secret dm25rp3-Sec11 image is byte-identical to reviewed dm25ex3-rp3Sec11; all4 official image SHA hashes checked.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2435-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2435-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.388,
+          "log": "tmp/duema-target-10000/focused-2435-all-previous-1796218736869061000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2435-all.log",
+          "reason": "Initial module setup rejected shorthand DDD5; corrected to native explicit Water/Dark/Fire DDD5 and imported policyRemove. First33 cases:27 passed;2 missing optional decline cases fixed in shared loss-option classification only for graveLoss2435;4 fixtures had not selected native breakChoice. Extra8 cases:6 passed,2 end-break fixtures had not selected g34_Break497 shield; corrected to real scheduled turn-end break and actual shield choice. Latest focused-all45 passes; no failed assertion ignored."
+        },
+        {
+          "name": "focused-2435-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2435-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.737,
+          "log": "tmp/duema-target-10000/focused-2435-all-previous-1796218942701699000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2435-all.log",
+          "reason": "Initial module setup rejected shorthand DDD5; corrected to native explicit Water/Dark/Fire DDD5 and imported policyRemove. First33 cases:27 passed;2 missing optional decline cases fixed in shared loss-option classification only for graveLoss2435;4 fixtures had not selected native breakChoice. Extra8 cases:6 passed,2 end-break fixtures had not selected g34_Break497 shield; corrected to real scheduled turn-end break and actual shield choice. Latest focused-all45 passes; no failed assertion ignored."
+        },
+        {
+          "name": "focused-2435-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "finite encrypted|outside a direct|mandatory Noir|during end step",
+            "tests/standard2435-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.1,
+          "log": "tmp/duema-target-10000/focused-2435-extra-previous-1796218881825166000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2435-extra.log",
+          "reason": "Initial module setup rejected shorthand DDD5; corrected to native explicit Water/Dark/Fire DDD5 and imported policyRemove. First33 cases:27 passed;2 missing optional decline cases fixed in shared loss-option classification only for graveLoss2435;4 fixtures had not selected native breakChoice. Extra8 cases:6 passed,2 end-break fixtures had not selected g34_Break497 shield; corrected to real scheduled turn-end break and actual shield choice. Latest focused-all45 passes; no failed assertion ignored."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2434,
-    "nextPhase": 2435,
+    "lastVerifiedPhase": 2435,
+    "nextPhase": 2436,
     "workInProgress": null,
     "nextCandidates": [
+      "dm02-044",
       "dmrp15-019",
-      "dm22rp1-024",
-      "dm02-044"
+      "dm19-s03"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -742064,11 +742279,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2434,
-      "baseline": "45f0b8baa3c69111ee71c7c897082a7b0c5aa319",
-      "supportedNames": 11397,
-      "artifact": "tools/target10000-registration-checkpoint-2434.json",
-      "checkedAt": "2026-12-02T13:29:29.205Z"
+      "phase": 2435,
+      "baseline": "718082534c561891e3a14507f8b8fe4dbb40f880",
+      "supportedNames": 11398,
+      "artifact": "tools/target10000-registration-checkpoint-2435.json",
+      "checkedAt": "2026-12-02T13:45:12.788Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -745188,8 +745403,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11397,
-      "remaining": 452,
+      "currentNames": 11398,
+      "remaining": 451,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -745198,16 +745413,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2434,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2434.json",
+      "lastPhase": 2435,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2435.json",
       "nextCandidates": [
+        "dm02-044",
         "dmrp15-019",
-        "dm22rp1-024",
-        "dm02-044"
+        "dm19-s03"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "6c08e4dd75a1b09bdec8515cd32973c22d2225c4",
-      "lastVerifiedCommit": "6c08e4dd75a1b09bdec8515cd32973c22d2225c4",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 453,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "42 supported names added:41 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed name alias. Verified11397, target11849, remaining452; catalogue pending453. No partial or duplicate counted."
@@ -777593,7 +777808,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2434,
+      "phase": 2435,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -777951,6 +778166,42 @@
           "reason": "New broad all-HyperTap activation loop spent91.707s with no output and active worker CPU. Only current own process group terminated; no previous processes touched. No assertion observed."
         },
         "resume": "Do not rerun unchanged all-HyperTap group. Crim uses Z Rush, not HyperTap. Its actual source activation, optional battle, paid summon and hyper attack fully passed35 focused cases. Two native Yabadan/expiry cases and final-card Z Rush were partitioned and passed separately."
+      },
+      {
+        "phase": 2435,
+        "target": "tests/hunter-effects.test.mjs No12 completes84 seeded AI games / random legal45 group",
+        "status": "中断・合否未確認",
+        "run": {
+          "name": "related-2435",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern",
+            "production worker",
+            "tests/standard2392-effects.test.mjs",
+            "tests/standard1137-effects.test.mjs",
+            "tests/standard1565-effects.test.mjs",
+            "tests/standard913-effects.test.mjs",
+            "tests/standard915-effects.test.mjs",
+            "tests/standard1236-effects.test.mjs",
+            "tests/standard1271-effects.test.mjs",
+            "tests/hunter-effects.test.mjs",
+            "tests/standard1906-effects.test.mjs"
+          ],
+          "code": -9,
+          "timedout": false,
+          "seconds": 45.431,
+          "log": "tmp/duema-target-10000/related-2435-previous-1796219004802393000.log",
+          "originalLog": "tmp/duema-target-10000/related-2435.log"
+        },
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "termination": {
+          "signal": "SIGKILL",
+          "processGroup": 88958,
+          "seconds": 45.431,
+          "reason": "This run accidentally included unchanged No12 simulation/random groups; killed only the verified own run group, not previous processes. No assertion output observed."
+        },
+        "resume": "Do not rerun unchanged simulation/random group. Partitioned individual Hunter effects, saved loss replacements, native DDD and break regressions run excluding production worker, No12 completes84 and No12 random legal."
       }
     ],
     "latestRegisteredCardResolution": {
@@ -778195,8 +778446,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11397,
-      "remaining": 452,
+      "currentNames": 11398,
+      "remaining": 451,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -778205,16 +778456,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2434,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2434.json",
+      "lastPhase": 2435,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2435.json",
       "nextCandidates": [
+        "dm02-044",
         "dmrp15-019",
-        "dm22rp1-024",
-        "dm02-044"
+        "dm19-s03"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "6c08e4dd75a1b09bdec8515cd32973c22d2225c4",
-      "lastVerifiedCommit": "6c08e4dd75a1b09bdec8515cd32973c22d2225c4",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 453,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "42 supported names added:41 from original494 list plus distinct Foot Bouzu Uru Star recovered from malformed name alias. Verified11397, target11849, remaining452; catalogue pending453. No partial or duplicate counted."
@@ -830164,10 +830415,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2434,
+    "phase": 2435,
     "threshold": 11849,
-    "supportedNames": 11397,
-    "pendingNames": 453,
+    "supportedNames": 11398,
+    "pendingNames": 452,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -830176,7 +830427,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2434.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2435.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

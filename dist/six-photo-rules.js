@@ -22,7 +22,7 @@ import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.33-tabletop-20261130';
 import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.33-tabletop-20261130';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.33-tabletop-20261130';
-import {policyLook,policyTake} from './champion-zone-policy.js';
+import {policyLook,policyTake,policyRemove} from './champion-zone-policy.js';
 import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.119.0';
 import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.33-tabletop-20261130';
 import {afterEntry} from './entry-followup.js?v=0.722.3';
@@ -14325,6 +14325,7 @@ export function createSixPhotoRules(api){
  case'reizuCast':{const y=own.hand.find(y=>y.uid===t.uid);if(y&&api.canPay(s,t.p,{cost:1,civilizations:['火'],fixedPayment:true})&&canPut(s,t.p,y,'hand',true))choice(s,t,'1マナを支払い、バロムレイズを召喚する？',[opt('召喚する',true,40,y.cardId),skip()]);break;}
  case'alternative':alternativePick(s,t);break;
  case'minoLoss':minoLoss(s,t);break;
+ case'graveLoss2435':graveLoss2435(s,t);break;
  default:throw Error('6デッキ効果に対応する処理がありません：'+t.name);
  }}
  function karenDone(s,t){const own=s.players[t.p],n=(t.selected||[]).filter(uid=>own.hand.some(y=>y.uid===uid)).length+own.battle.filter(y=>ninja(effective(y,s))).length;api.log(s,t.p,'reveal','シノビを公開：'+(t.selected||[]).map(uid=>card(own.hand.find(y=>y.uid===uid)).name).join('・'),{cardId:t.source});for(const y of creatures(s,1-t.p))buff(s,y,-1000*n);}
@@ -14350,8 +14351,20 @@ export function createSixPhotoRules(api){
  case'reizuCast':if(v)start(s,t,[E('Put',{origin:'hand',target:t.uid,execution:true,payment:{cost:1,civilizations:['火'],fixedPayment:true}})]);break;
  case'alternative':alternativeChosen(s,t,v);break;
  case'minoLoss':minoLoss(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'graveLoss2435':graveLoss2435(s,{...t,selected:[...(t.selected||[]),v]});break;
  default:throw Error('6デッキの選択に対応する処理がありません：'+t.name);
  }}
+ function graveLoss2435(s,t){
+  const own=s.players[t.p],selected=t.selected||[],host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
+  if(!s.lossEvent||s.lossEvent.loser!==t.p||!host||host.sealed||host.faceDown||!effective(host,s).g2435GraveLoss||!api.canMoveZone(s,t.p,'grave'))return;
+  if(new Set(selected).size!==selected.length||!selected.every(uid=>own.grave.some(x=>x.uid===uid)))throw Error('Grave replacement cards changed');
+  if(selected.length===5){
+   const rows=selected.map(uid=>policyRemove(s,t.p,'grave',uid,api));
+   for(const x of rows)clear(x,'deck');api.addZone(s,t.p,'deck',...rows);
+   api.completeLossReplacement(s,card(t.source).name+'\u3067\u5893\u5730\u306e5\u679a\u3092\u597d\u304d\u306a\u9806\u5e8f\u3067\u5c71\u672d\u306e\u4e0b\u306b\u7f6e\u304d\u3001\u6557\u5317\u3092\u7f6e\u63db');return;
+  }
+  choice(s,{...t,op:'g34_Custom',name:'graveLoss2435'},'\u6557\u5317\u306e\u304b\u308f\u308a\u306b\u5c71\u672d\u306e\u4e0b\u3078\u7f6e\u304f\u5893\u5730\u306e\u30ab\u30fc\u30c9\u3092\u9806\u306b\u9078\u3076 ('+selected.length+'/5)',own.grave.filter(x=>!selected.includes(x.uid)).map(x=>opt(card(x).name,x.uid,30-Math.min(30,cost(card(x))),x.cardId)));
+ }
  function minoLoss(s,t){const own=s.players[t.p],selected=t.selected||[];if(selected.length===8){const rows=selected.map(uid=>remove(own.mana,uid)).filter(Boolean);for(const y of rows)clear(y,'deck');own.deck.push(...api.shuffled(rows,Math.floor(api.random(s)*4294967296)));api.completeLossReplacement(s,'始虹帝ミノガミ：マナ8枚をシャッフルして山札の下へ置き敗北を置換');return;}choice(s,t,'敗北のかわりに山札の下へ置くマナを選ぶ（'+selected.length+'/8）',own.mana.filter(y=>!selected.includes(y.uid)).map(y=>opt(card(y).name,y.uid,-cost(card(y)),y.cardId)));}
  function alternativePick(s,t){const own=s.players[t.p],selected=t.selected||[],role=t.role;let rows,title,n;if(role==='sirius'){rows=creatures(s,t.p).filter(y=>angel(effective(y,s))&&!y.tapped);title='タップするエンジェル・コマンド5体';n=5;}else if(role==='zero'&&t.stage!=='destroy'){rows=own.hand.filter(y=>y.uid!==t.uid&&colors(card(y)).includes('闇'));title='捨てる闇の手札3枚';n=3;}else{rows=own.battle.filter(y=>(role==='reiai'||api.isCreature(s,y)&&colors(effective(y,s)).includes('闇'))&&api.canLeave(s,t.p,y));title='破壊する'+(role==='zero'?'闇のクリーチャー3体':'エレメント2つ');n=role==='zero'?3:2;}rows=rows.filter(y=>!selected.includes(y.uid));if(selected.length>=n){if(role==='zero'&&t.stage!=='destroy'){put(s,{...t,stage:'destroy',hand:selected,selected:[]});return;}const spell=own.hand.find(y=>y.uid===t.uid);if(!spell)return;if(role==='sirius')for(const uid of selected){const y=own.battle.find(y=>y.uid===uid);if(y)api.tap(s,t.p,y);}else{if(role==='zero'&&!t.discardPaid){put(s,{...t,discardPaid:true});api.discardSelected(s,t.p,t.hand,t.source,t.p);return;}api.destroyReplacementCards(s,t.p,selected,api.snapshot(s,selected.map(uid=>({player:t.p,uid}))));}const payment=role==='reiai'?{cost:5,civilizations:['光','闇','自然'],fixedPayment:true}:{cost:0,civilizations:[],fixedPayment:true};cast(s,t.p,t.uid,false,null,0,payment,'hand',role==='sirius'?'代替召喚':'代替コスト');return;}if(rows.length<n-selected.length)return;choice(s,t,title+'を選ぶ（'+selected.length+'/'+n+'）',rows.map(y=>opt(card(y).name,y.uid,-cost(card(y)),y.cardId)));}
  function alternativeChosen(s,t,v){put(s,{...t,selected:[...(t.selected||[]),v]});}
@@ -14974,6 +14987,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   });
  },
  lossOptions(s,p,context=s.lossEvent){const out=s.players[p].mana.length>=8?active(s,p,'minogami').map(x=>opt(card(x).name+'：マナ8枚を山札の下に置く',{kind:'g34Mino',uid:x.uid},60,x.cardId)):[];
+  if(s.players[p].grave.length>=5&&api.canMoveZone(s,p,'grave'))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2435GraveLoss)out.push(opt(card(x).name+'\uff1a\u5893\u57305\u679a\u3092\u9806\u306b\u5c71\u672d\u306e\u4e0b\u3078\u7f6e\u304d\u6557\u5317\u3092\u7f6e\u63db',{kind:'graveLoss2435',uid:x.uid},70,x.cardId));
   if(!context?.g2069AbilityWin)for(const l of s.extLimits||[])if(l.kind==='g2175OneLoss'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))out.push(opt(card(l.source).name+'：1回だけ敗北を置換',{kind:'badFlare2175',token:l.token},80,l.source));
   if(context?.g2069AbilityWin)for(const x of s.players[p].hand){const c=card(x);if(c.g2069Defense&&!api.handAbilityIgnored(s,x)&&!api.spellIgnored(s,c)&&api.canMoveZone(s,p,'hand'))out.push(opt(c.name+'を捨て、攻撃以外の勝利を置換',{kind:'defense2069',uid:x.uid},70,x.cardId));}
   if((context?.attackWin||context?.condition==='directAttack')&&s.players[p].deck.length>=10)
@@ -14988,6 +15002,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(!s.lossEvent||s.lossEvent.loser!==p||!hooks.lossOptions(s,p).some(o=>o.value?.kind==='lemon1983'&&o.value.uid===uid))return;
   api.completeLossReplacement(s,'フルメタル・レモン：この攻撃による勝利を置換');api.mill(s,p,10);
  },
+ beginGraveLoss2435(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)graveLoss2435(s,{op:'g34_Custom',name:'graveLoss2435',p,source:x.cardId,uid,incarnation:x.incarnation||0,selected:[]});},
  beginLoss(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)minoLoss(s,{op:'g34_Custom',name:'minoLoss',p,source:x.cardId,uid,selected:[]});},
  muku(s,p,x){return ninja(effective(x,s))?active(s,p,'mukujimmed').filter(y=>!used(s,'g34Muku',y)).map(y=>({uid:y.uid,key:key(y),cardId:y.cardId})):[];},
  useMuku(s,p,k){(s.g34Muku??={})[k]=s.turn;},
@@ -16037,6 +16052,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   const c=effective(x,s);
   if(c.g484BreakEndReturn)queue(s,p,x,[E('BreakDelay484')]);
   if(c.g915AfterSelfBreak&&context.g756Breaker?.length&&!s.endStep)queue(s,p,x,c.g915AfterSelfBreak);
+  if(c.g2435AfterSelfBreak&&context.g756Breaker?.length&&!api.ignored(s,x)&&!api.selfStopped(s,p))queue(s,p,x,c.g2435AfterSelfBreak);
   if(context.g756Breaker?.length&&!api.ignored(s,x)&&!api.selfStopped(s,p))for(const g of x.g34Grants||[])
    if(g.g2276Coin&&g.turn===s.turn&&!api.spellIgnored(s,{type:'spell',cost:g.spellCost,spellSource:g.spellSource}))
     queue(s,p,{uid:x.uid,incarnation:x.incarnation||0,cardId:g.spellSource},[{op:'CoinShield2276'}]);
