@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11850,
-  "supportedNames": 11378,
-  "pendingNames": 472,
-  "phase": 2420,
-  "added": 4,
+  "supportedNames": 11379,
+  "pendingNames": 471,
+  "phase": 2421,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 233,
+    "クリーチャー": 232,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 37,
     "呪文": 49,
@@ -178,7 +178,7 @@
   },
   "reasons": {
     "未対応の能力文": 321,
-    "複数面・特殊カードタイプまたは情報不足": 125,
+    "複数面・特殊カードタイプまたは情報不足": 124,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
     "コスト・文明の個別処理が必要": 2,
@@ -737991,16 +737991,269 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2421,
+      "checkedAt": "2026-12-02T09:10:13.881Z",
+      "baseline": "142623bee04a9a9360f209bba1b9771b0e8add94",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11378,
+      "currentNames": 11379,
+      "remainingNames": 470,
+      "added": [
+        {
+          "id": "promoy17-047",
+          "name": "S.Q.QX/5.S.U."
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2421,
+        "baseline": "142623bee04a9a9360f209bba1b9771b0e8add94",
+        "originalDefinitionsUnchanged": 11378,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11379,
+        "uniqueIds": 11379,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "existingImageUrlsUnchanged": 11378,
+        "existingImageReferenceRowsUnchanged": 15237,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2421": {
+          "name": "official-2421",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2421.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.281,
+          "log": "tmp/duema-target-10000/official-2421.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2421-all": {
+          "name": "focused-2421-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2421-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.19,
+          "log": "tmp/duema-target-10000/focused-2421-all.log",
+          "passed": 43,
+          "logSha256": "07a9209a9424ed397b563b13199e85a7791758d3b5dd8c655e1b7abd5923bd1f"
+        },
+        "related-2421": {
+          "name": "related-2421",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1365-effects.test.mjs",
+            "tests/standard2088-effects.test.mjs",
+            "tests/standard2144-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.572,
+          "log": "tmp/duema-target-10000/related-2421.log",
+          "passed": 109,
+          "logSha256": "92bfeef63d901cbc05cdc3786df7680005f2191c9de14dd555151f3543ce69c8"
+        },
+        "check-2421": {
+          "name": "check-2421",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.141,
+          "log": "tmp/duema-target-10000/check-2421.log",
+          "passed": 0,
+          "logSha256": "ab5ff0737b368dab1c47f8e9f607404f15740e57c59756a58738d2d3dfc2fed6"
+        },
+        "audit-2421": {
+          "name": "audit-2421",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.586,
+          "log": "tmp/duema-target-10000/audit-2421.log",
+          "passed": 0,
+          "logSha256": "1eb99fbc1bb54fcefd14f90557436f4251112143e07fecfc95c885570f7a0c79"
+        },
+        "invariants-2421": {
+          "name": "invariants-2421",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2421"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.477,
+          "log": "tmp/duema-target-10000/invariants-2421.log",
+          "passed": 0,
+          "logSha256": "282e89f25b5dfb4f266edb560b94c25ae655ed04fa21396004cdd3ed8a3b7a76"
+        },
+        "online-2421": {
+          "name": "online-2421",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(room storage|creating, joining and refreshing|public online gears|Advance projects an equipped Dragheart|selected printings survive)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.731,
+          "log": "tmp/duema-target-10000/online-2421.log",
+          "passed": 5,
+          "logSha256": "3588351a41f118b5014d275064ace75e5954615ca96eba8c40573a6d40b3bbde"
+        },
+        "library-native-2421": {
+          "name": "library-native-2421",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^Big looks|^Q.Q.QX blocks|^Golgy ramp count|^PERFE follows|^Petroba native entire|^Death Phoenix borrowed Charger",
+            "tests/golgy-effects.test.mjs",
+            "tests/standard1132-effects.test.mjs",
+            "tests/standard2420-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.427,
+          "log": "tmp/duema-target-10000/library-native-2421.log",
+          "passed": 14,
+          "logSha256": "9c58829d32db65a3718a0b741c36b9d1f022143bcf51ff3e1893aa7da4b1ae7c"
+        }
+      },
+      "totalTestsPassed": 171,
+      "manifest": "tools/support-phase-2421.json",
+      "supported": 11379,
+      "pending": 471,
+      "engineVersion": "0.602.946",
+      "held": [
+        {
+          "id": "dmrp14-040",
+          "name": "ドラグ変怪",
+          "reason": "Official full text/image/QA33624 reviewed. Deck protection applies to every destination caused by opposing spell/creature effects, but not replacement-on-replacement such as actual Adamski; native draw/entry/zone helpers need consistent source-type and replacement-chain scope before registration."
+        },
+        {
+          "id": "dm21-003",
+          "name": "魔聖デス・アルカディア",
+          "reason": "Both official print images/full text and QAold35473 reviewed. Break-to-grave replacement must follow active-player priority versus actual Danrimos, requiring full implementation of that currently unsupported prerequisite; generic shield destruction followed by attacker destruction would be partial."
+        }
+      ],
+      "nextCandidates": [
+        "dmrp14-040",
+        "dm21-003",
+        "dm19-020"
+      ],
+      "verificationScope": "Official original promo image reviewed, complete both faces (spell Nature verified from printed green frame despite blank official HTML civilization), exact-name search no reprints, current restrictions and QA40387 actual Slash Charger. Prevent prohibited deck-to-grave moves rather than replacing them; preserve physical order/state and do not permit competing replacements for a forbidden move. Native private top5 optional Nature creature<=5 reveal-to-hand and full ordered-bottom remainder, both controller seats, save and encrypted service. Comprehensive rule609.4 additionally verified against current official Ver1.54: an impossible grave replacement cannot apply; allowed original mana/shield/under placement proceeds, other legal competing replacements retain priority.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2421-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2421-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.302,
+          "log": "tmp/duema-target-10000/focused-2421-all-previous-1796201945440310000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2421-all.log",
+          "reason": "Corrected fixture discard ownership, actual Hogan library shuffle and native effect action target shape. Reproduced and fixed the real library-spell finish ordering bug across encrypted restore by preserving original neighbor identities in optional resolving frames. An initial Black Statue test expectation was corrected after checking official comprehensive rule609.4: an unperformable replacement is excluded, rather than canceling the allowed original event. Final focused includes exact source order with both adjacent cards moved during resolution; current final focused/regression/check logs are authoritative."
+        },
+        {
+          "name": "focused-2421-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2421-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.279,
+          "log": "tmp/duema-target-10000/focused-2421-all-previous-1796201998549368000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2421-all.log",
+          "reason": "Corrected fixture discard ownership, actual Hogan library shuffle and native effect action target shape. Reproduced and fixed the real library-spell finish ordering bug across encrypted restore by preserving original neighbor identities in optional resolving frames. An initial Black Statue test expectation was corrected after checking official comprehensive rule609.4: an unperformable replacement is excluded, rather than canceling the allowed original event. Final focused includes exact source order with both adjacent cards moved during resolution; current final focused/regression/check logs are authoritative."
+        },
+        {
+          "name": "focused-2421-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2421-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.346,
+          "log": "tmp/duema-target-10000/focused-2421-all-previous-1796202047258781000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2421-all.log",
+          "reason": "Corrected fixture discard ownership, actual Hogan library shuffle and native effect action target shape. Reproduced and fixed the real library-spell finish ordering bug across encrypted restore by preserving original neighbor identities in optional resolving frames. An initial Black Statue test expectation was corrected after checking official comprehensive rule609.4: an unperformable replacement is excluded, rather than canceling the allowed original event. Final focused includes exact source order with both adjacent cards moved during resolution; current final focused/regression/check logs are authoritative."
+        },
+        {
+          "name": "focused-2421-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2421-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.806,
+          "log": "tmp/duema-target-10000/focused-2421-all-previous-1796202240061408000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2421-all.log",
+          "reason": "Corrected fixture discard ownership, actual Hogan library shuffle and native effect action target shape. Reproduced and fixed the real library-spell finish ordering bug across encrypted restore by preserving original neighbor identities in optional resolving frames. An initial Black Statue test expectation was corrected after checking official comprehensive rule609.4: an unperformable replacement is excluded, rather than canceling the allowed original event. Final focused includes exact source order with both adjacent cards moved during resolution; current final focused/regression/check logs are authoritative."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2420,
-    "nextPhase": 2421,
+    "lastVerifiedPhase": 2421,
+    "nextPhase": 2422,
     "workInProgress": null,
     "nextCandidates": [
-      "dm25rp4-026",
-      "dm25rp4-025",
-      "dmx25-l01"
+      "dmrp14-040",
+      "dm21-003",
+      "dm19-020"
     ],
     "steps": [
       "最強CPUの初戦構築で、軽減役と主力の組み合わせを維持するよう改善。敗北学習後は初期構成に固定しない。対象109件とcheck通過。6系統・3シード・先攻後攻の比較で29/36勝→31/36勝、改善2条件・悪化0条件。並列比較の60秒制限に達した1件は同じ入力を単独検証して解消。敗戦条件5件は残る。詳細はtools/ai-opening-verification.json。9,500種類・ID・保存形式と過去の未検証事項を保持。ローカルのみ、登録・push・公開・Netlify更新なし。",
@@ -738913,11 +739166,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2420,
-      "baseline": "9e2c99e89734220a4ed820572af253ad1cf18d90",
-      "supportedNames": 11378,
-      "artifact": "tools/target10000-registration-checkpoint-2420.json",
-      "checkedAt": "2026-12-02T08:49:50.510Z"
+      "phase": 2421,
+      "baseline": "142623bee04a9a9360f209bba1b9771b0e8add94",
+      "supportedNames": 11379,
+      "artifact": "tools/target10000-registration-checkpoint-2421.json",
+      "checkedAt": "2026-12-02T09:10:13.881Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -742037,8 +742290,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11378,
-      "remaining": 471,
+      "currentNames": 11379,
+      "remaining": 470,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -742047,19 +742300,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2420,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2420.json",
+      "lastPhase": 2421,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2421.json",
       "nextCandidates": [
-        "dm25rp4-026",
-        "dm25rp4-025",
-        "dmx25-l01"
+        "dmrp14-040",
+        "dm21-003",
+        "dm19-020"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "originalListRemaining": 472,
+      "originalListRemaining": 471,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "23 supported names added:22 from the original494 list plus the distinct Foot Bouzu Uru Star recovered from a malformed official-name alias. Actual goal count11378, target11849, remaining471; current catalogue pending472. No duplicate or partial implementation counted."
+      "countExplanation": "24 supported names added:23 from the original494 list plus the distinct Foot Bouzu Uru Star recovered from a malformed official-name alias. Actual goal count11379, target11849, remaining470; current catalogue pending471. No duplicate or partial implementation counted."
     },
     "resolvedRegistrationValidations": [
       {
@@ -774442,7 +774695,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2420,
+      "phase": 2421,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -774980,8 +775233,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11378,
-      "remaining": 471,
+      "currentNames": 11379,
+      "remaining": 470,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -774990,195 +775243,39 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2420,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2420.json",
+      "lastPhase": 2421,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2421.json",
       "nextCandidates": [
-        "dm25rp4-026",
-        "dm25rp4-025",
-        "dmx25-l01"
+        "dmrp14-040",
+        "dm21-003",
+        "dm19-020"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": null,
       "lastVerifiedCommit": null,
-      "originalListRemaining": 472,
+      "originalListRemaining": 471,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "23 supported names added:22 from the original494 list plus the distinct Foot Bouzu Uru Star recovered from a malformed official-name alias. Actual goal count11378, target11849, remaining471; current catalogue pending472. No duplicate or partial implementation counted."
+      "countExplanation": "24 supported names added:23 from the original494 list plus the distinct Foot Bouzu Uru Star recovered from a malformed official-name alias. Actual goal count11379, target11849, remaining470; current catalogue pending471. No duplicate or partial implementation counted."
     },
     "researchContinuation": {
-      "checkedAt": "2026-12-02T08:16:12.200Z",
-      "lastVerifiedCodeCommit": "866b989b59aa758f92cf4ecb079d0d098231f05f",
-      "phase": 2420,
+      "phase": 2422,
       "status": "research-only-not-registered",
-      "file": "tmp/duema-target-10000/research-dm25rp4-026.json",
+      "file": "tmp/duema-target-10000/research-promoy17-047.json",
       "candidates": [
         {
-          "id": "dm25rp4-026",
-          "name": "コアラ大佐の虹勲章",
-          "officialPrints": [
-            {
-              "id": "dm25rp4-026",
-              "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-026",
-              "htmlSha256": "1574aee141b65ca61c0fe32d23cd7e8808b6d7487a9f0222120360870f570800",
-              "images": [
-                {
-                  "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-026.jpg",
-                  "file": "tmp/duema-target-10000/research/dm25rp4-026-0.jpg",
-                  "sha256": "4500100348923981b92f93c186c5bbdc352a612e9c44932b0a5d37d358f80ac5"
-                }
-              ]
-            },
-            {
-              "id": "dm25ex3-032",
-              "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-032",
-              "htmlSha256": "aa4d27dbf3ac5229b366d43b3bd7472b91ca22ec3abc9a2d9369480a422de082",
-              "images": [
-                {
-                  "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-032.jpg",
-                  "file": "tmp/duema-target-10000/research/dm25ex3-032-0.jpg",
-                  "sha256": "164158d948bbcf7e034d44b6f3ca9cea848e74c067becd55a461f241665829ba"
-                }
-              ]
-            }
-          ],
-          "rulings": [
-            {
-              "source": "https://dm.takaratomy.co.jp/rule/qa/47904/",
-              "sha256": "26d1084246884467e51cd63a4c3d5d917f4090dbcd1b39231ebdfde1376fb106",
-              "body": "よくある質問 Q《コアラ大佐の虹勲章》の「超魂X」能力には「自分のクリーチャーが持つ、攻撃できない能力を無視する」とありますが、この能力で自分の《ボン・キゴマイム / ♪やせ蛙 ラッキーナンバー ここにあり》の「相手のクリーチャーが出た時」の能力や、自分の《爆藍月 スケルハンター》の「相手のクリーチャーは、出たターン、攻撃できない」も無視されてしまいますか？ 類似例：《喜びの夜 エルボロム・ハッピー》 Aいいえ、無視されません。 この能力で無視されるのは、自分のクリーチャーが持つ、そのクリーチャー自身が攻撃できなくなる能力のみです。 例えば《とこしえの超人》の「このクリーチャーは、相手プレイヤーを攻撃できない」や、《クイーン&かぼちゃうちゃう》の「このクリーチャーは攻撃できない」が当てはまります。 "
-            }
-          ],
-          "imagesReviewed": false,
+          "id": "dmrp14-040",
+          "imagesReviewed": true,
           "implementationVerified": false,
-          "reason": "QA47904 limits ignoring attack prohibitions to the recipient own self-prohibiting abilities; do not reuse broader Diamond freedom bypassing opponent BonKigoma/Skelhunter effects."
+          "reason": "QA33624 actual Adamski replacement mill bypasses chained stay replacement. Need source-type scoped opposing spell/creature protection for every library destination, with native draw and entry paths included."
         },
         {
-          "id": "dm25rp4-025",
-          "name": "デル・フィンの虹勲章",
-          "officialPrints": [
-            {
-              "id": "dm25rp4-025",
-              "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-025",
-              "htmlSha256": "0e19dd4d13122e419e00c3536ca9433d2817d95f16ed79922395273b249316e1",
-              "images": [
-                {
-                  "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-025.jpg",
-                  "file": "tmp/duema-target-10000/research/dm25rp4-025-0.jpg",
-                  "sha256": "13d6e92ce810d95cc48a0a944b4c23c0a6de446d39508d7f8785147b9b5de063"
-                }
-              ]
-            },
-            {
-              "id": "promoy24-109",
-              "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy24-109",
-              "htmlSha256": "9621b0e84f3b723007ab7ed856d0cb8e7f4137b4cc85617854361c8a852d57c5",
-              "images": [
-                {
-                  "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy24-109.jpg",
-                  "file": "tmp/duema-target-10000/research/promoy24-109-0.jpg",
-                  "sha256": "e77d5ab38a9e0135927f580696435d864d053ae4f57f63dd83b52b223078e5c2"
-                }
-              ]
-            }
-          ],
-          "rulings": [],
-          "imagesReviewed": false,
+          "id": "dm21-003",
+          "imagesReviewed": true,
           "implementationVerified": false,
-          "reason": "Replacement covers execution of every non-creature card type, not only spells, while tapped and once-per-turn; must cover unpaid and alternative execution routes."
-        },
-        {
-          "id": "dm25rp4-001",
-          "name": "ペトローバの天宝",
-          "officialPrints": [
-            {
-              "id": "dm25rp4-001",
-              "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-001",
-              "htmlSha256": "bd4692264cda0489ed3e97ed50a60a62669c3b1bcf958d1f140419948ae5984a",
-              "images": [
-                {
-                  "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-001.jpg",
-                  "file": "tmp/duema-target-10000/research/dm25rp4-001-0.jpg",
-                  "sha256": "d5e0f67befdae0d2883c7f1ef89c481c93e8e4c540c2fa3458d31c7826c54f95"
-                }
-              ]
-            },
-            {
-              "id": "dm25ex3-rp4001",
-              "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp4001",
-              "htmlSha256": "1ad8cf21eb23578e2224376d852ee95b735e57e58c7848cb6ef9b83bb8cb32df",
-              "images": [
-                {
-                  "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-rp4001.jpg",
-                  "file": "tmp/duema-target-10000/research/dm25ex3-rp4001-0.jpg",
-                  "sha256": "d268a70274fdddb8cc98b7917e2c2b7ae798a3b87272f0fad0b2b0b70d69bf1b"
-                }
-              ]
-            }
-          ],
-          "rulings": [
-            {
-              "source": "https://dm.takaratomy.co.jp/rule/qa/47917/",
-              "sha256": "9d8413c2f80ac15fb9642a615012bce4cfb5a864478d1e5787d8008159e90d4b",
-              "body": "よくある質問 Q《ペトローバの天宝》の「出た時」の能力は、どう処理しますか？ Aどのシールドの上にカードを表向きで置くかを決め、その枚数のカードを山札の上から表向きにした後、それらをシールドの上に置いていきます。 例えば、自分のシールドが５つあるうち、山札側から３つのシールドの上に表向きでカードを置くと決めた場合、山札から３枚を表向きにします。 その後、表向きにした３枚を山札側から３つのシールドの上に１枚ずつ好きなように置けます。 "
-            }
-          ],
-          "imagesReviewed": false,
-          "implementationVerified": false,
-          "reason": "QA47917 requires choosing all shield destinations before revealing the corresponding top cards, then assigning the revealed cards freely to those groups; sequential per-shield top placement is incorrect."
-        },
-        {
-          "id": "dm26ex2-SPR003",
-          "name": "邪眼魔凰デス・フェニックス",
-          "officialPrints": [
-            {
-              "id": "dm26ex2-SPR003",
-              "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-SPR003",
-              "htmlSha256": "c07bd3842fbfd8e9643cc43e02345ba3751932d1ea161a65c7e1c9636142ae07",
-              "images": [
-                {
-                  "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-SPR003.jpg",
-                  "file": "tmp/duema-target-10000/research/dm26ex2-SPR003-0.jpg",
-                  "sha256": "9be48219e5a49030daf92b7a4bf5c4913a74031d3135c385b4983d7e2e116329"
-                }
-              ]
-            },
-            {
-              "id": "dm26ex2-SPRSEC003",
-              "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-SPRSEC003",
-              "htmlSha256": "87d73f347547d7f5259d735a04ee8b45bcdafcf6c41f9756fa7230d50ca95076",
-              "images": [
-                {
-                  "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-SPRSEC003.jpg",
-                  "file": "tmp/duema-target-10000/research/dm26ex2-SPRSEC003-0.jpg",
-                  "sha256": "c68e287e2ec223a97a1c6d58b73df83400fbe08014ca3812137f398a080d0fba"
-                }
-              ]
-            },
-            {
-              "id": "dm26ex2-SPRSEC003CHO",
-              "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-SPRSEC003CHO",
-              "htmlSha256": "4c7a7569293675fe04797f14ad4324983db40cc078c3c2401c8472aa29107515",
-              "images": [
-                {
-                  "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-SPRSEC003CHO.jpg",
-                  "file": "tmp/duema-target-10000/research/dm26ex2-SPRSEC003CHO-0.jpg",
-                  "sha256": "6e2105896b4596c252367959885e95a67957f8ee74e4e65d520ce2c680c50236"
-                }
-              ]
-            }
-          ],
-          "rulings": [
-            {
-              "source": "https://dm.takaratomy.co.jp/rule/qa/49096/",
-              "sha256": "52e237ee7dc63d8b9c9d5aa68a18db0d343b98b8231bfa23f0249954f5e17f3d",
-              "body": "よくある質問 Q２体でリンクしている自分の《邪眼左神M・ロマノフ》《邪眼破壊神R・R・R》がバトルゾーンにいる状況です。 《邪眼破壊神R・R・R》の下には進化元として《邪眼魔凰デス・フェニックス》が置かれています。 自分が《オールデリート》を唱えた際、処理はどうなりますか？ A《邪眼左神M・ロマノフ》か《邪眼破壊神R・R・R》、いずれか片方のみを選び、他のゾーンのカードと一緒に山札に加えてシャッフルします。選ばなかった方のゴッドはバトルゾーンに残ります。 《邪眼破壊神R・R・R》を山札に加える場合、その進化元である《邪眼魔凰デス・フェニックス》も一緒に山札に加えます。 リンクしているゴッドが離れる際、状況起因処理によってそのうちの１枚のみが離れます。(離れるゴッドの下に進化元などが置かれていたら、それも一緒に離れます) 《オールデリート》などの効果で、ゴッドの構成カード全体が離れる効果を受けている場合も同様です。 （総合ルール 804.7.） "
-            }
-          ],
-          "imagesReviewed": false,
-          "implementationVerified": false,
-          "reason": "QA49096 literal AllDelete with linked M RomanoF/RRR and DeathPhoenix underneath requires full grave-evolution/GLink reproduction; prerequisite cards currently unsupported."
+          "reason": "Both prints reviewed. QAold35473 requires actual Danrimos break replacement and active-player priority; prerequisite dm19-020 currently unsupported."
         }
       ],
-      "resumeProcedure": "Read HEAD, AGENTS, worktree/staged and active processes first. Count actual dist/cards.json with dist/catalogue.js nameKey. Last verified phase2419; no WIP or tests running. Review all9 fetched images before preparing next batch; implement complete abilities and literal rulings, or record concrete holds and use other candidates. Existing full npm test and interrupted legacy groups remain unconfirmed. Do not rerun long groups; choose positive test-name prefixes before starting. No push/publication/Netlify."
+      "resumeProcedure": "Read HEAD/AGENTS/worktree/staged/processes and exact nameKey count first. Last completed phase2421; no WIP. Continue toward11849 with complete abilities and official literal QA tests. Deck prohibition helpers and optional resolving-frame deck-origin neighbors are now available. Do not confuse prohibition with replacement:609.4 excludes impossible replacements. Do not rerun whole npm test or prior long groups. No push/Pages/Netlify."
     }
   },
   "registeredCardVerification": {
@@ -827052,10 +827149,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2420,
+    "phase": 2421,
     "threshold": 11849,
-    "supportedNames": 11378,
-    "pendingNames": 472,
+    "supportedNames": 11379,
+    "pendingNames": 471,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -827064,7 +827161,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2420.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2421.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

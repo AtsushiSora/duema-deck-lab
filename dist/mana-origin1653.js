@@ -1,10 +1,13 @@
 // Transient zone provenance. Rebuilt for each action, including after JSON restore.
 // Kept out of card objects, saved decks and serialized game state.
-const manaStates2144=new WeakMap();
+const manaStates2144=new WeakMap(),deckStates2421=new WeakMap();
+export const deckState2421=(s,x)=>deckStates2421.get(s)?.get(x.uid);
 export const manaState2144=(s,x)=>manaStates2144.get(s)?.get(x.uid);
 const positions=new WeakMap(),lists=new WeakMap(),graveStates2088=new WeakMap(),graveExit2089=new WeakMap();
 const physical=x=>[x,...['under','godLinks','psychicLinks','shieldStack'].flatMap(k=>(x[k]||[]).flatMap(physical))];
 export function noteZone1653(s,p,zone,...cards){const map=positions.get(s);if(!map)return;for(const x of cards)if(x?.uid)for(const y of physical(x)){
+ const deck=deckStates2421.get(s),index=zone==='deck'?s.players[p].deck.findIndex(x=>x.uid===y.uid):-1;
+ if(deck&&index>=0)deck.set(y.uid,{p,index,order:s.players[p].deck.map(x=>x.uid),state:structuredClone(y)});
  const previous=map.get(y.uid),before=graveStates2088.get(s)?.get(y.uid);
  if(previous?.zone==='battle'&&['grave','mana'].includes(zone)){
   if(s.g2094BattleCards?.turn!==s.turn)s.g2094BattleCards={turn:s.turn,refs:[]};
@@ -24,6 +27,7 @@ export function observeGraveExits2089(s,watched){
 }
 export function trackManaOrigins1653(s,onGraveExit2089){
  graveExit2089.delete(s);manaStates2144.set(s,new Map());
+ deckStates2421.set(s,new Map());
  const map=new Map();positions.set(s,map);graveStates2088.set(s,new Map());
  for(const[p,own]of s.players.entries()){
   for(const zone of['deck','hand','grave','mana','battle','shields','extra','gr','seals','abyss']){
@@ -35,7 +39,7 @@ export function trackManaOrigins1653(s,onGraveExit2089){
   }
  }
  // Rule 409.1c: a resolving spell still belongs to its original zone.
- const seen=new Set();function spell(f){if(!f||seen.has(f))return;seen.add(f);if(f.inst&&!f.virtual&&!f.g1647EarlyMoved){const p=f.owner??f.player??f.caster;noteZone1653(s,p,f.shieldCast?'shields':f.origin||f.spell?.summonOrigin||'hand',f.inst);if(f.inst.g1743KingOrigins)for(const r of f.inst.g1743KingOrigins)map.set(r.uid,{p,zone:r.origin});}spell(f.previous);spell(f.parent);}
+ const seen=new Set();function spell(f){if(!f||seen.has(f))return;seen.add(f);if(f.inst&&!f.virtual&&!f.g1647EarlyMoved){if(f.deckOrigin2421)deckStates2421.get(s).set(f.inst.uid,structuredClone(f.deckOrigin2421));const p=f.owner??f.player??f.caster;noteZone1653(s,p,f.shieldCast?'shields':f.origin||f.spell?.summonOrigin||'hand',f.inst);if(f.inst.g1743KingOrigins)for(const r of f.inst.g1743KingOrigins)map.set(r.uid,{p,zone:r.origin});}spell(f.previous);spell(f.parent);}
  spell(s.resolvingSpell);for(const f of s.extSpells||[])spell(f);
  if(onGraveExit2089)graveExit2089.set(s,onGraveExit2089);
 }

@@ -1536,7 +1536,7 @@ export function createSixPhotoRules(api){
   return(zero?10:synergy?12:0)-lost.length*30+(synergy&&y.tapped?1:0);
  }
  const release=(s,p,uid)=>{for(const k of['g34Protected','g35Protected'])s.players[p][k]=(s.players[p][k]||[]).filter(x=>x!==uid);};
- function zoneMove(s,p,from,uid,to,t={}){if(from==='grave'&&to==='hand'&&api.graveHandBlocked2088(s,p,s.players[p].grave.find(x=>x.uid===uid)))return false;if(!api.canMoveZone(s,p,from)||from==='hand'&&to==='mana'&&!api.canHandMana(s,p))return;const shieldOwner=t.g904ShieldOwner??p;if(to==='shields'&&!api.canAddShield(s,shieldOwner)){if(from==='deck')release(s,p,uid);return;}const own=s.players[p];if(from==='battle'){move(s,[{player:p,uid,to,destroy:to==='grave',controller:t.controller??p}]);return;}if(from==='mana'&&to==='grave')api.markCarolFromMana(s,p,own.mana.find(x=>x.uid===uid));const x=remove(own[from],uid);if(!x)return;if(from==='deck')release(s,p,uid);let dest=to;if(from==='deck'&&['mana','shields'].includes(to)&&api.deckRedirect(s,p))dest='grave';if(to==='mana'&&!(from==='hand'&&t.g182HandMana)&&api.manaRedirect(s,p))dest='grave';if(from==='deck')dest=api.deckDestination1365(s,p,to,dest);clear(x,dest);if(dest==='shields'&&t.g657FaceUp)x.faceUp=true;if(dest==='mana'){if(t.faceDown){x.faceDown=true;x.tapped=!!t.tapped;}else if(t.tapped)x.tapped=true;}if(t.g183Return&&dest==='deckTop')own.deck.unshift(x);else api.addZone(s,dest==='shields'?shieldOwner:dest==='hand'&&t.toOwnerHand?(x.cardOwner??p):p,dest,x);if(from==='hand'&&dest==='mana')api.handMana(s,p,x);if(dest==='shields')api.notifyShieldAdded(s,shieldOwner,x);return dest!=='grave'||own.grave.includes(x);}
+ function zoneMove(s,p,from,uid,to,t={}){if(from==='deck'&&to==='grave'&&api.deckGraveBlocked2421(s,p))return false;if(from==='grave'&&to==='hand'&&api.graveHandBlocked2088(s,p,s.players[p].grave.find(x=>x.uid===uid)))return false;if(!api.canMoveZone(s,p,from)||from==='hand'&&to==='mana'&&!api.canHandMana(s,p))return;const shieldOwner=t.g904ShieldOwner??p;if(to==='shields'&&!api.canAddShield(s,shieldOwner)){if(from==='deck')release(s,p,uid);return;}const own=s.players[p];if(from==='battle'){move(s,[{player:p,uid,to,destroy:to==='grave',controller:t.controller??p}]);return;}if(from==='mana'&&to==='grave')api.markCarolFromMana(s,p,own.mana.find(x=>x.uid===uid));const x=remove(own[from],uid);if(!x)return;if(from==='deck')release(s,p,uid);let dest=to;if(from==='deck'&&['mana','shields'].includes(to)&&api.deckRedirect(s,p))dest='grave';if(to==='mana'&&!(from==='hand'&&t.g182HandMana)&&api.manaRedirect(s,p))dest='grave';if(from==='deck')dest=api.deckDestination1365(s,p,to,dest);clear(x,dest);if(dest==='shields'&&t.g657FaceUp)x.faceUp=true;if(dest==='mana'){if(t.faceDown){x.faceDown=true;x.tapped=!!t.tapped;}else if(t.tapped)x.tapped=true;}if(t.g183Return&&dest==='deckTop')own.deck.unshift(x);else api.addZone(s,dest==='shields'?shieldOwner:dest==='hand'&&t.toOwnerHand?(x.cardOwner??p):p,dest,x);if(from==='hand'&&dest==='mana')api.handMana(s,p,x);if(dest==='shields')api.notifyShieldAdded(s,shieldOwner,x);return dest!=='grave'||own.grave.includes(x);}
  function finishMirackle2027(s,t,hand,top){
   const own=s.players[t.p];if(hand)zoneMove(s,t.p,'deck',hand,'hand',t);
   for(const uid of t.ids)release(s,t.p,uid);
@@ -1809,7 +1809,7 @@ export function createSixPhotoRules(api){
    const x=remove(own.deck,r.uid);
    if(!x)return [];
    const redirect=r.to==='mana'&&(api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p))||
-    ['shields','under'].includes(r.to)&&api.deckRedirect(s);
+    ['shields','under'].includes(r.to)&&api.deckRedirect(s,t.p);
    const to=api.deckDestination1365(s,t.p,r.to,redirect?'grave':r.to);
    clear(x,to);
    if(to==='mana'&&(r.tapped||r.tapMulticolor&&api.manaColors(card(x)).length>1))x.tapped=true;
@@ -1818,7 +1818,7 @@ export function createSixPhotoRules(api){
   for(const r of rows.filter(r=>r.to==='deck'))own.deck.push(r.x);
   for(const {x,reveal} of rows)if(reveal)api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});
   for(const {x,to} of rows)if(to==='under')(host.x.under??=[]).push(x);
-  for(const zone of['hand','mana','grave','shields','deckShuffle1365','graveReplacement1365']){
+  for(const zone of['hand','mana','grave','shields','deckShuffle1365','graveReplacement1365','deckStay2421']){
    const xs=rows.filter(r=>r.to===zone).map(r=>r.x);
    if(xs.length)api.addZone(s,t.p,zone,...xs);
    if(zone==='shields')for(const x of xs)api.notifyShieldAdded(s,t.p,x);
@@ -2075,7 +2075,8 @@ export function createSixPhotoRules(api){
  // Publish the complete movement before its zone triggers or matching draw.
  function moveZoneSelection583(s,t,rows,owner=t.p){
   if(!api.canMoveZone(s,owner,t.origin)||t.origin==='hand'&&t.to==='mana'&&!api.canHandMana(s,owner))return [];
-  const dest=t.to==='mana'&&t.origin!=='hand'&&api.manaRedirect(s,owner)?'grave':t.to;
+  if(t.origin==='deck'&&t.to==='grave'&&api.deckGraveBlocked2421(s,owner))return [];
+  const fallback=t.to==='mana'&&t.origin!=='hand'&&api.manaRedirect(s,owner)?'grave':t.to,dest=t.origin==='deck'?api.deckDestination1365(s,owner,t.to,fallback):fallback;
   if(dest===t.origin||dest==='shields'&&!api.canAddShield(s,owner))return [];
   const origin=s.players[owner][t.origin],moved=rows.map(r=>remove(origin,r.uid)).filter(Boolean);
   for(const x of moved){clear(x,dest);if(dest==='shields'&&t.g657FaceUp)x.faceUp=true;if(dest==='mana'&&t.faceDown){x.faceDown=true;x.tapped=!!t.tapped;}}
@@ -3118,7 +3119,7 @@ export function createSixPhotoRules(api){
   if(n==='∞'||n>0)api.draw(s,t.p,n);
  }
  const destinationName467={shields:'シールド化する',hand:'手札に加える',mana:'マナゾーンに置く',grave:'墓地に置く',deckTop:'山札の上に置く',deck:'山札の下に置く'};
- function lookDestination467(s,t){const stage=t.stages[t.stage],own=s.players[t.p],y=own.deck.find(x=>x.uid===t.chosen[0]);if(!y){put(s,{...t,op:'g34_LookPick',chosen:[]});return;}choice(s,t,'選んだカードをどこに置く？',stage.g467Destinations.map(to=>opt(destinationName467[to],to,to==='hand'?(own.hand.length<3?20:12):to==='mana'?(own.mana.length<6?18:8):3,t.g467Blind?undefined:y.cardId)));}
+ function lookDestination467(s,t){const stage=t.stages[t.stage],own=s.players[t.p],y=own.deck.find(x=>x.uid===t.chosen[0]);if(!y){put(s,{...t,op:'g34_LookPick',chosen:[]});return;}choice(s,t,'選んだカードをどこに置く？',stage.g467Destinations.filter(to=>to!=='grave'||!api.deckGraveBlocked2421(s,t.p)).map(to=>opt(destinationName467[to],to,to==='hand'?(own.hand.length<3?20:12):to==='mana'?(own.mana.length<6?18:8):3,t.g467Blind?undefined:y.cardId)));}
  function targetDestination467(s,t){const r=t.target,y=s.players[r.p].battle.find(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation&&!x.sealed);if(!y){if(t.after)start(s,t,t.after);return;}const controller=t.g472OwnerDestination?{...t,p:r.p,g472EffectPlayer:t.p}:t;choice(s,controller,'選んだクリーチャーをどこに置く？',t.g467Destinations.map(to=>opt(destinationName467[to],to,to==='grave'?(hooks.destroySafe409(s,y)?-5:30+cost(card(y))):to==='hand'?15:to==='deckTop'?20:10,y.cardId)));}
  function revealDiscard839(s,t){
   const owner=1-t.p,hand=s.players[owner].hand,selected=t.selected||[];
@@ -3730,7 +3731,7 @@ export function createSixPhotoRules(api){
  case'g34_GigaEmpty2400':put(s,task('g34_GigaBreak2400',t.g2400Caster,t.source,{...t.g2400Host,n:t.n}));break;
  case'g34_GigaBreak2400':if(t.n)start(s,t,[{op:'Break497',n:t.n,g747CreatureBreak:true,g913DepartedBreaker:true}]);break;
  case'g34_GensetEnd2400':if(own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)&&ownCondition(s,t.p,{g267Mana:{n:5,filter:{color:'闇'}}}))start(s,t,[{op:'Select',origin:'battle',n:1,optional:true,filter:{creature:true},to:'grave',g2400GensetCost:true,g2400Serial:t.serial}]);break;
- case'g34_BeholderUnder2400':{const host=sourceHost474(s,t);if(!host||host.x.sealed||!api.isCreature(s,host.x))break;for(let i=0;i<3;i++){const x=api.takeTop(s,t.p);if(!x)break;if(api.deckRedirect(s)){clear(x,'grave');api.addZone(s,t.p,'grave',x);}else{clear(x,'under');x.faceDown=true;(host.x.under??=[]).push(x);}}api.deckCheck(s,t.p);break;}
+ case'g34_BeholderUnder2400':{const host=sourceHost474(s,t);if(!host||host.x.sealed||!api.isCreature(s,host.x))break;for(let i=0;i<3;i++){const x=api.takeTop(s,t.p);if(!x)break;if(api.deckRedirect(s,t.p)){clear(x,'grave');api.addZone(s,t.p,'grave',x);}else{clear(x,'under');x.faceDown=true;(host.x.under??=[]).push(x);}}api.deckCheck(s,t.p);break;}
  case'g34_BeholderTap2400':{const h=sourceHost474(s,t)?.x,rows=h&&!h.sealed?(h.under||[]).flatMap(api.allLayers):[];if(rows.length)choice(s,t,'下のカードを見ずに1枚選び、墓地に置く？',[...rows.map((x,i)=>opt('下のカード '+(i+1),{uid:x.uid,serial:(x.zoneSerial||0)+1},10)),skip()]);break;}
  case'g34_BeholderCast2400':{const x=own.grave.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);if(x&&faces(card(x)).some(c=>c.type==='spell'))start(s,t,[{op:'GraveSpell594',g2388AnyCost:true,g2317Ref:{owner:t.p,uid:x.uid,serial:x.zoneSerial||0},optional:true}]);break;}
  case'g34_Turbo2399':if(!own.hand.length)start(s,t,[{op:'Draw',n:1}]);else start(s,t,[{op:'Discard',owner:'self',g1233AnyDiscard:true,optional:true,afterDiscardCount:{op:'g34_TurboDraw2399',g1528AllowZero:true}}]);break;
@@ -6783,7 +6784,7 @@ export function createSixPhotoRules(api){
   // Rule 101.3: the known top position still identifies the card if revealing is prohibited.
   if(!api.deckLocked(s,t.p))
    api.log(s,t.p,'reveal',card(t.source).name+'：山札の上を公開：'+card(top).name,{cardId:top.cardId});
-  if(api.deckRedirect(s)){
+  if(api.deckRedirect(s,t.p)){
    clear(top,'grave');
    api.addZone(s,t.p,'grave',top);
   }else{
@@ -7769,7 +7770,7 @@ export function createSixPhotoRules(api){
   if(t.g1067DeckBase){
    const host=sourceHost474(s,t);
    if(!host||host.x.sealed||!api.isCreature(s,host.x)||!own.deck.length)break;
-   choice(s,t,t.title,[opt('下に置く',true,own.deck.length>1&&!api.deckRedirect(s)?10:-1000),skip()]);
+   choice(s,t,t.title,[opt('下に置く',true,own.deck.length>1&&!api.deckRedirect(s,t.p)?10:-1000),skip()]);
    break;
   }
   if(t.g1042LookFirst&&(!own.deck.length||api.deckLocked(s,t.p)))break;
@@ -8973,7 +8974,7 @@ export function createSixPhotoRules(api){
    break;
   }
   const underHost=stage.g1801Under?sourceHost474(s,t):null;
-  const blocked=stage.g657FaceUp&&stage.to==='shields'&&!api.canAddShield(s,t.p)||stage.g1801Under&&
+  const blocked=stage.to==='grave'&&api.deckGraveBlocked2421(s,t.p)||stage.g657FaceUp&&stage.to==='shields'&&!api.canAddShield(s,t.p)||stage.g1801Under&&
    (!underHost||underHost.x.sealed||!api.isCreature(s,underHost.x)||!api.canMoveZone(s,t.p,'deck'));
   const selected=blocked?[]:t.chosen||[];
   let rows=blocked?[]:xs.filter(y=>!selected.includes(y.uid)&&matches(s,t.p,y,stage.filter));

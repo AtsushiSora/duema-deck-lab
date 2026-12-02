@@ -13,7 +13,7 @@ export function createGolgyRules(api){
   log(s,t.p,publicly?'reveal':'look',publicly?card(t.source).name+'で公開：'+list.map(x=>card(x).name).join('・'):card(t.source).name+'：山札の上'+list.length+'枚を確認',{cardId:t.source});return list.map(x=>x.uid);
  }
  const order=(s,t,ids)=>put(s,{...t,op:'g27_Order',ids});
- function take(s,t,uid,to){const own=s.players[t.p],x=api.remove(own.deck,uid);release(s,t.p,[uid]);if(!x)return;const target=to==='mana'&&(api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p))?'grave':to;api.clear(x,target);api.addZone(s,t.p,target,x);}
+ function take(s,t,uid,to){const own=s.players[t.p],x=api.remove(own.deck,uid);release(s,t.p,[uid]);if(!x)return;const target=api.deckDestination1365(s,t.p,to,to==='mana'&&(api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p))?'grave':to);api.clear(x,target);api.addZone(s,t.p,target,x);}
  const baseEligible=(s,x,c)=>!!(card(x).type==='creature'||card(x).shinkalize)&&!!(c.evolution||c.neoEvolution)&&api.matchesEvolution(x,c.evolution||c.neoEvolution,s,c);
  function executeOptions(s,t,x){
   if(!x)return[];return api.faces(card(x)).flatMap((c,face)=>{
