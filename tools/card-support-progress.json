@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-02",
   "catalogueNames": 11850,
-  "supportedNames": 11402,
-  "pendingNames": 448,
-  "phase": 2438,
+  "supportedNames": 11403,
+  "pendingNames": 447,
+  "phase": 2439,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -151,7 +151,7 @@
     "G-NEOクリーチャー": 6,
     "進化クリーチャー(デッキ進化)": 1,
     "禁断の鼓動": 2,
-    "GRクリーチャー": 4,
+    "GRクリーチャー": 3,
     "幸せのフィールド": 1,
     "エグザイル・クリーチャー": 8,
     "進化クリーチャー(マナ進化)": 1,
@@ -178,7 +178,7 @@
   },
   "reasons": {
     "未対応の能力文": 301,
-    "複数面・特殊カードタイプまたは情報不足": 121,
+    "複数面・特殊カードタイプまたは情報不足": 120,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 8,
     "コスト・文明の個別処理が必要": 2,
@@ -741979,16 +741979,206 @@
         "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
       },
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+    },
+    {
+      "phase": 2439,
+      "checkedAt": "2026-12-02T14:41:58.409Z",
+      "baseline": "1c10ccc1ea6b36f9157080d09b35886252a27708",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11402,
+      "currentNames": 11403,
+      "remainingNames": 446,
+      "added": [
+        {
+          "id": "dmex08-141",
+          "name": "煌めく五男 十四松"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2439,
+        "baseline": "1c10ccc1ea6b36f9157080d09b35886252a27708",
+        "originalDefinitionsUnchanged": 11402,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11403,
+        "uniqueIds": 11403,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "existingImageUrlsUnchanged": 11402,
+        "existingImageReferenceRowsUnchanged": 15284,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2439": {
+          "name": "official-2439",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2439.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.466,
+          "log": "tmp/duema-target-10000/official-2439.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2439-all": {
+          "name": "focused-2439-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2439-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.985,
+          "log": "tmp/duema-target-10000/focused-2439-all.log",
+          "passed": 33,
+          "logSha256": "f68ac647e7e2189626b57a485b720541b2bb60283599821ca4f4b92f0721f6d5"
+        },
+        "related-2439": {
+          "name": "related-2439",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|worker|simulation|random",
+            "tests/standard1326-effects.test.mjs",
+            "tests/standard1428-effects.test.mjs",
+            "tests/standard1930-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 13.74,
+          "log": "tmp/duema-target-10000/related-2439.log",
+          "passed": 176,
+          "logSha256": "0ed736d54e7c12c1552beebf2d48f5a9c3bc1f6be871e1aa38730c00b1e79dba"
+        },
+        "check-2439": {
+          "name": "check-2439",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.485,
+          "log": "tmp/duema-target-10000/check-2439.log",
+          "passed": 0,
+          "logSha256": "32f53d4420c4fbe6947bc258f03595ff7bffddbeab43d50c6dc2260fd7b63fae"
+        },
+        "audit-2439": {
+          "name": "audit-2439",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.446,
+          "log": "tmp/duema-target-10000/audit-2439.log",
+          "passed": 0,
+          "logSha256": "32891130ee28e257b694bf715fe47f35ad78a97730be72abfc3140026cfc40f3"
+        },
+        "invariants-2439": {
+          "name": "invariants-2439",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2439"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.368,
+          "log": "tmp/duema-target-10000/invariants-2439.log",
+          "passed": 0,
+          "logSha256": "af1355715006b64a0e04c346db98b141d1848bf8862184284b888353d5d00ea2"
+        }
+      },
+      "totalTestsPassed": 209,
+      "manifest": "tools/support-phase-2439.json",
+      "supported": 11403,
+      "pending": 447,
+      "engineVersion": "0.602.964",
+      "held": [
+        {
+          "id": "promoy15-072",
+          "reason": "Official detail HTML says new era 幕開け, but physical official image prints 幕明け matching already supported dmx26-004. Existing Handshake2237 fully supports ability. Do not add/count duplicate; exact print/name alias correction requires separate evidence record."
+        },
+        {
+          "id": "dmrp16-024",
+          "reason": "Already supported phase165 actual dist/cards definition; rejected without overwrite or count."
+        },
+        {
+          "id": "dmr21-069",
+          "reason": "Already supported phase270 actual dist/cards definition; rejected without overwrite or count."
+        },
+        {
+          "id": "dmr09-093",
+          "reason": "Already supported phase1711 actual dist/cards definition; rejected without overwrite or count."
+        },
+        {
+          "id": "dmx15-002",
+          "reason": "Full planar360/name-aware God graph required; literal ADAM QA32475 still pending."
+        }
+      ],
+      "nextCandidates": [
+        "dmrp15-019",
+        "dmex13-km1",
+        "dm22rp1-024"
+      ],
+      "verificationScope": "Both official print images and identical full ability/basic information reviewed. GR creature Light3/1400/Neet, mana0, real native GR summoning and return-to-bottom rules. On every attack controller optionally declares exact printed phrase through explicit action; if accepted must tap one legal creature from either side, including already-tapped self. Decline has no tap, cannot retarget protected enemies, no entry trigger, native summon restrictions, ignored/sealed ability, repeated attacks, saved and account choices. No audio or environment claim inferred; action records voluntary declaration.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2439-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2439-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.518,
+          "log": "tmp/duema-target-10000/focused-2439-all-previous-1796222417695689000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2439-all.log",
+          "reason": "Initial33-test attempt had fixture-only errors: read non-existent decision.prompt instead of title, and appended to uninitialized GR array. Initialized native GR pool and checked title; full33 then passed. No production correction or unchanged broad rerun."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2438,
-    "nextPhase": 2439,
+    "lastVerifiedPhase": 2439,
+    "nextPhase": 2440,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp16-024",
-      "dmr21-069",
-      "dmr09-093"
+      "dmrp15-019",
+      "dmex13-km1",
+      "dm22rp1-024"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -742899,12 +743089,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2438,
-      "baseline": "3dd5606500b96d33d015509244b3f12fccc37092",
-      "supportedNames": 11402,
-      "artifact": "tools/target10000-registration-checkpoint-2438.json",
-      "checkedAt": "2026-12-02T14:33:32.556Z",
-      "commit": "b7762e260bdbe958105ae48b4c9f5337c99cc116"
+      "phase": 2439,
+      "baseline": "1c10ccc1ea6b36f9157080d09b35886252a27708",
+      "supportedNames": 11403,
+      "artifact": "tools/target10000-registration-checkpoint-2439.json",
+      "checkedAt": "2026-12-02T14:41:58.409Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -746024,8 +746213,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11402,
-      "remaining": 447,
+      "currentNames": 11403,
+      "remaining": 446,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -746034,19 +746223,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2438,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2438.json",
+      "lastPhase": 2439,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2439.json",
       "nextCandidates": [
-        "dmrp16-024",
-        "dmr21-069",
-        "dmr09-093"
+        "dmrp15-019",
+        "dmex13-km1",
+        "dm22rp1-024"
       ],
-      "resumeProcedure": "Implement next grouped grave-recovery batch from prepared official research-dmrp16-024.json. All4 print images reviewed, complete texts and reprint IDs matched. Preserve existing IDs/formats and pending records. No whole npm test, unchanged long groups, push/publication/Netlify.",
-      "lastVerifiedCodeCommit": "b7762e260bdbe958105ae48b4c9f5337c99cc116",
-      "lastVerifiedCommit": "b7762e260bdbe958105ae48b4c9f5337c99cc116",
-      "originalListRemaining": 448,
+      "resumeProcedure": "Next inspect actual remaining-authoritative-2438.json with current dist/cards nameKey subtraction; never undefined catalogue.supported metadata. Continue full OniSpear, Momo, Tiger or another complete candidate. New-era promo duplicate image/name mismatch recorded tools/target10000-registration-research-2439.json needs full canonical print comparison and alias-only correction, never a new type. Preserve old21 and ADAM QA32475 pending. No whole npm test/unchanged long groups/publication/Netlify.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 447,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "47 supported names added:46 from original494 list plus Foot Bouzu Uru Star recovered from malformed alias. Current11402; numeric remaining447; original catalogue pending448. No partial or duplicate counted. Old21 and literal ADAM QA32475 verification remain recorded."
+      "countExplanation": "48 supported names added:47 from original494 list plus Foot Bouzu Uru Star recovered from malformed alias. Current11403; numeric remaining446; original catalogue pending447. Existing Gribokkuri/Rafudejia/Butan rejected without overwrite/count. New-era promo name mismatch remains identity review, not a new type."
     },
     "resolvedRegistrationValidations": [
       {
@@ -778429,7 +778618,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2438,
+      "phase": 2439,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -779067,8 +779256,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11402,
-      "remaining": 447,
+      "currentNames": 11403,
+      "remaining": 446,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -779077,19 +779266,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2438,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2438.json",
+      "lastPhase": 2439,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2439.json",
       "nextCandidates": [
-        "dmrp16-024",
-        "dmr21-069",
-        "dmr09-093"
+        "dmrp15-019",
+        "dmex13-km1",
+        "dm22rp1-024"
       ],
-      "resumeProcedure": "Implement next grouped grave-recovery batch from prepared official research-dmrp16-024.json. All4 print images reviewed, complete texts and reprint IDs matched. Preserve existing IDs/formats and pending records. No whole npm test, unchanged long groups, push/publication/Netlify.",
-      "lastVerifiedCodeCommit": "b7762e260bdbe958105ae48b4c9f5337c99cc116",
-      "lastVerifiedCommit": "b7762e260bdbe958105ae48b4c9f5337c99cc116",
-      "originalListRemaining": 448,
+      "resumeProcedure": "Next inspect actual remaining-authoritative-2438.json with current dist/cards nameKey subtraction; never undefined catalogue.supported metadata. Continue full OniSpear, Momo, Tiger or another complete candidate. New-era promo duplicate image/name mismatch recorded tools/target10000-registration-research-2439.json needs full canonical print comparison and alias-only correction, never a new type. Preserve old21 and ADAM QA32475 pending. No whole npm test/unchanged long groups/publication/Netlify.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 447,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "47 supported names added:46 from original494 list plus Foot Bouzu Uru Star recovered from malformed alias. Current11402; numeric remaining447; original catalogue pending448. No partial or duplicate counted. Old21 and literal ADAM QA32475 verification remain recorded."
+      "countExplanation": "48 supported names added:47 from original494 list plus Foot Bouzu Uru Star recovered from malformed alias. Current11403; numeric remaining446; original catalogue pending447. Existing Gribokkuri/Rafudejia/Butan rejected without overwrite/count. New-era promo name mismatch remains identity review, not a new type."
     },
     "researchContinuation": {
       "nextPhase": 2424,
@@ -779217,6 +779406,18 @@
         ],
         "inference": "Existing central edge/port-only Nova model is insufficient for full360 name-aware planar compatibility. Do not register only EVE/ADAM named-partner support."
       }
+    },
+    "candidateIdentityReview494": {
+      "artifact": "tools/target10000-registration-research-2439.json",
+      "pending": [
+        "promoy15-072"
+      ],
+      "alreadyRegisteredRejected": [
+        "dmrp16-024",
+        "dmr21-069",
+        "dmr09-093"
+      ],
+      "added": 0
     }
   },
   "registeredCardVerification": {
@@ -831090,10 +831291,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2438,
+    "phase": 2439,
     "threshold": 11849,
-    "supportedNames": 11402,
-    "pendingNames": 448,
+    "supportedNames": 11403,
+    "pendingNames": 447,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -831102,7 +831303,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2438.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2439.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
