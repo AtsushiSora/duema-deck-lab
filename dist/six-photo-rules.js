@@ -2175,6 +2175,8 @@ export function createSixPhotoRules(api){
   });
  }
  function finishSelect(s,{g585Peek,...t}){
+  if(t.g2406Xenarch){const rows=t.rows||[];if(rows.length)move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.controller??t.g2406Caster})));else put(s,task('g34_Break497',t.g2406Caster,t.source,{...t.g2406Host,n:1}));return;}
+
   if(t.g2405Versus){const rows=(t.rows||[]).flatMap(r=>{const x=s.players[r.p].battle.find(x=>x.uid===r.uid);return x&&!x.sealed&&!x.faceDown&&!api.isCreature(s,x)?[{...r,x}]:[];}),n=rows.reduce((n,r)=>n+cost(effective(r.x,s)),0);put(s,{...t,op:'g34_VersusFree2405',max:n===Infinity?'∞':n});move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'grave',destroy:true,controller:t.p})));return;}
 
   if(t.g2344Marjoram){
@@ -3632,6 +3634,9 @@ export function createSixPhotoRules(api){
  case'g34_DandariCast2405':start(s,t,[{op:'Execute',zones:['hand','grave'],spellOnly:true,...(t.total==='∞'?{}:{max:t.total||0}),optional:true,g2325SpellBottom:true}]);break;
  case'g34_HundredSweep2405':{const rows=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown),min=Math.min(...rows.map(x=>currentPower506(s,x)));if(rows.length)start(s,t,[{op:'Sweep',to:'mana',toOwnerMana:true,filter:{creature:true,any:rows.filter(x=>currentPower506(s,x)===min).map(x=>({exactUid:x.uid}))}}]);break;}
  case'g34_VersusFree2405':start(s,t,[{op:'Execute',origin:'hand',creatureOnly:true,...(t.max==='∞'?{}:{max:t.max}),optional:true}]);break;
+ case'g34_Xenarch2406':start(s,t,[{op:'Select',origin:'battle',p:1-t.p,owner:1-t.p,n:1,filter:{element:true},g2406Xenarch:true,g2406Caster:t.p,g2406Host:{uid:t.uid,incarnation:t.incarnation||0},after:[{op:'XenarchEmpty2406',g2406Caster:t.p,g2406Host:{uid:t.uid,incarnation:t.incarnation||0}}]}]);break;
+ case'g34_XenarchEmpty2406':put(s,task('g34_Break497',t.g2406Caster,t.source,{...t.g2406Host,n:1}));break;
+ case'g34_BlackJohnny2406':{const ids=look(s,{...t,n:3,public:true}),n=ids.filter(uid=>{const x=own.deck.find(x=>x.uid===uid),c=x&&api.zoneCard(s,t.p,x,'deck');return c?.type==='creature'&&colors(c).length===0;}).length;put(s,...tasks(t.p,t.source,[{op:'SelfBoost313',power:n*5000,g536Source:true},{op:'SelfGrant754',grant:{g1702ExtraBreak:n}}],{uid:t.uid,incarnation:t.incarnation||0}),{...t,op:'g34_LookPick',ids,stage:0,chosen:[],stages:[],rest:'topAndBottom'});break;}
  case'g34_TsurugiLoot2403':if(own.hand.length)start(s,t,[{op:'Discard',owner:'self',n:2,optional:true,afterDiscardCount:{op:'g34_TsurugiDraw2403',g1528AllowZero:true,uid:t.uid,incarnation:t.incarnation||0}}]);else put(s,{...t,op:'g34_TsurugiDraw2403',n:0});break;
  case'g34_TsurugiDraw2403':start(s,t,[{op:'Draw',n:t.n+1},{op:'TsurugiAttach2403'}]);break;
  case'g34_TsurugiAttach2403':{const src=live(s,t);if(!src||effective(src,s).type!=='seed')break;const rows=creatures(s,t.p).filter(x=>x.uid!==src.uid&&!x.sealed&&!x.faceDown&&(api.isEvolution(x)||!!effective(x,s).neoEvolution));const opts=targetOptions(s,t.p,rows);if(opts.length)choice(s,t,'このタマシードを自分のNEOまたは進化クリーチャーの下に置く？',[...opts,skip()]);break;}
