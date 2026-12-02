@@ -9571,6 +9571,23 @@ export function createSixPhotoRules(api){
  }
  case'g34_DrawAfterDiscard1689':api.draw(s,t.p,t.n+1);break;
  case'g34_SealAll1689':api.resolveForbiddenSeal(s,t.p);break;
+ case'g34_IggyModes2445':{
+  const host=sourceHost474(s,t)?.x;
+  const n=host&&!host.sealed?(host.under||[]).flatMap(api.allLayers).length:Math.max(0,(t.lastKnownCount??1)-1);
+  if(n)start(s,t,[{op:'Choose',g1045Preselect:n,modes:[
+   {label:'相手のクリーチャー1体を持ち主のマナに置く',defs:[{op:'Target',filter:{creature:true},to:'mana',toOwnerMana:true}]},
+   {label:'相手の手札1枚を見ないで持ち主のマナに置く',defs:[{op:'BlindHandMana675',g2445OwnerMana:true}]}
+  ]}]);
+  break;
+ }
+ case'g34_GanveeMill2445':{
+  const moved=api.mill(s,t.p,7,{together:true})||[];
+  if(s.winner!==null)break;
+  const n=moved.filter(y=>own.grave.includes(y)&&faces(card(y)).some(c=>c.type==='creature'&&c.fushigibirth)).length;
+  if(n)start(s,t,[{op:'Select',p:1-t.p,controller:t.controller??t.p,origin:'hand',to:'mana',n,title:'マナに置く自分の手札を'+n+'枚選ぶ'},
+   {op:'OpponentSelect',n,to:'grave'}]);
+  break;
+ }
  case'g34_DoranEntry2444':
   if(t.g2444TyrannoBase)start(s,t,[{op:'InspectHand',discard:true,chooseOne:true}]);break;
  case'g34_DoranReveal2444':{
@@ -12521,6 +12538,15 @@ export function createSixPhotoRules(api){
  case'g34_ManaColorsLock1054':put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_BlindHandMana675':{
   const hand=s.players[1-t.p].hand,y=t.slots?hand.find(x=>x.uid===t.slots[v]):hand[v];
+  if(t.g2445OwnerMana){
+   if(y&&api.canMoveZone(s,1-t.p,'hand')&&api.canHandMana(s,1-t.p)){
+    const owner=y.cardOwner??1-t.p;
+    remove(hand,y.uid);clear(y,'mana');api.addZone(s,owner,'mana',y);
+    if(owner===1-t.p)api.handMana(s,owner,y);
+    api.log(s,t.p,'handToMana',card(t.source).name+'：'+card(y).name+'を持ち主のマナゾーンに置いた',{cardId:y.cardId});
+   }
+   break;
+  }
   if(y&&zoneMove(s,1-t.p,'hand',y.uid,'mana',{g182HandMana:true})){
    api.log(s,t.p,'handToMana',card(t.source).name+'：'+card(y).name+'を相手のマナゾーンに置いた',{cardId:y.cardId});
   }

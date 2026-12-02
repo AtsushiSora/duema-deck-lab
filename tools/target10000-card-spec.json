@@ -172569,5 +172569,147 @@
         }
       ]
     }
+  },
+  "dmr08-001": {
+    "phase": 2445,
+    "faces": [
+      {
+        "name": "「終」の極 イギー・スペシャルズ",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 13,
+        "costText": "13",
+        "abilityText": "超無限進化・Ω-無色クリーチャーを１体以上自分の墓地、マナゾーンまたはバトルゾーンから選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nこのクリーチャーが攻撃する時、このクリーチャーの下に重ねたカード１枚につき、次のうちいずれかひとつを選ぶ。\n▼バトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。\n▼相手の手札を見ないで１枚選び、持ち主のマナゾーンに置く。\nQ・ブレイカー(このクリーチャーはシールドを４枚ブレイクする)\nエターナル・Ω(このクリーチャーがバトルゾーンを離れる時、かわりに手札に戻す)",
+        "race": "アンノウン/ゼニス",
+        "powerText": "21000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "colorless": true
+      },
+      "g31Evolution": {
+        "zones": [
+          "battle",
+          "grave",
+          "mana"
+        ],
+        "conditions": [
+          {
+            "colorless": true
+          }
+        ],
+        "variable": true,
+        "g1739VariableZones": true
+      },
+      "breaker": 4,
+      "g34Omega": true,
+      "g34Attack": [
+        {
+          "op": "IggyModes2445"
+        }
+      ]
+    }
+  },
+  "dmc56-003": {
+    "phase": 2445,
+    "faces": [
+      {
+        "name": "騎神凰翔ハクツル・ザーク",
+        "typeText": "進化クリーチャー(デッキ進化)",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "デッキ進化-自分の山札の上から１枚目を表向きにする。そのカードがクリーチャーであれば、このクリーチャーをその上に重ねつつバトルゾーンに出す。そのカードがクリーチャー以外であれば、このクリーチャーを自分の手札に戻す。\nこのクリーチャーをバトルゾーンに出した時、自分の山札を見る。その中から名前に《紫電・ドラゴン》とあるカードを１枚選び、相手に見せてから手札に加えてもよい。その後、山札をシャッフルする。\nバトルゾーンにある自分の、名前に《紫電・ドラゴン》とあるクリーチャーはすべて、「スピードアタッカー」を得る。",
+        "race": "ファイアー・バード/ティラノ・ドレイク/サムライ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g45MDeck": true,
+      "g831SingleDeckEvolution": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "g201Search": true,
+          "g200Search": true,
+          "n": "all",
+          "rest": "shuffle",
+          "stages": [
+            {
+              "n": 1,
+              "to": "hand",
+              "filter": {
+                "g220NameAny": [
+                  "紫電・ドラゴン"
+                ]
+              },
+              "reveal": true,
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "g819CreatureNameIncludes": "紫電・ドラゴン"
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ]
+    }
+  },
+  "dmex14-s09": {
+    "phase": 2445,
+    "faces": [
+      {
+        "name": "ガンヴィー龍樹",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 11,
+        "costText": "11",
+        "abilityText": "T・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から７枚を墓地に置いてもよい。このようにして墓地に置いた、「フシギバース」を持つクリーチャー１体につき、相手は自身の手札を１枚選んでマナゾーンに置き、自身のクリーチャーを１体選んで破壊する。\nフシギバース [dn13]（自分のクリーチャーを１体タップしてマナゾーンに置き、[dn13] からそのクリーチャーのコストを引いた数のコストを支払って、このクリーチャーを自分の墓地から召喚してもよい。ただし、コストは [dn02]より少なくならない）",
+        "race": "ジャイアント・ドラゴン/不死樹王国",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "fushigibirth": 13,
+      "fushiMin": 2,
+      "g402FushiColors": [
+        "闇",
+        "自然"
+      ],
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "title": "山札の上7枚を墓地に置く？",
+          "defs": [
+            {
+              "op": "GanveeMill2445"
+            }
+          ]
+        }
+      ]
+    }
   }
 }
