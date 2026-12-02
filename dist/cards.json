@@ -382775,17 +382775,67 @@
       "g2428Kiriko": true,
       "supportBatch": "phase-2428",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-012",
+      "name": "クリム・美心・ギャラクシー＜アガる！＞",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ガイアール・コマンド・ドラゴン",
+      "text": "スピードアタッカー\nW・ブレイカー\n各ターン、はじめてクリーチャーが自分を攻撃する時、そのクリーチャーとこのクリーチャーをバトルさせてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\nスピードアタッカー\nW・ブレイカー\n各ターン、はじめてクリーチャーが自分を攻撃する時、そのクリーチャーとこのクリーチャーをバトルさせてもよい。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nT・ブレイカー\nこのクリーチャーが攻撃する時、ドラゴン・クリーチャーを１体、自分の手札から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-012",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "opponent",
+        "playerAttack": true,
+        "g799FirstPlayer": true,
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "FightAttacker798"
+          }
+        ]
+      },
+      "zRush": true,
+      "hyper": {
+        "power": 12000,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "deploy": true,
+            "optional": true,
+            "n": 1,
+            "filter": {
+              "creature": true,
+              "race": "ドラゴン"
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2429",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2428,
-    "checkedAt": "2026-12-02T11:24:41.702Z",
-    "baseCount": 11389,
+    "phase": 2429,
+    "checkedAt": "2026-12-02T11:40:35.720Z",
+    "baseCount": 11390,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11390,
+    "totalCount": 11391,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/49402/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -422114,6 +422164,20 @@
         "newEffectCards": 1,
         "newVanillaCards": 0,
         "totalCount": 11389,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2428,
+        "checkedAt": "2026-12-02T11:24:41.702Z",
+        "baseCount": 11389,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11390,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
