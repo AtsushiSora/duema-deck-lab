@@ -380849,19 +380849,99 @@
       "finalRev": "dogiten2403",
       "supportBatch": "phase-2403",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-003",
+      "name": "邪心タル悪魔神ノ禍魂",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 4,
+      "power": 0,
+      "race": "デーモン・コマンド/フュージョナー",
+      "text": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、相手の手札を見て１枚選び、捨てさせる。その後、このタマシードを自分のNEOクリーチャーまたは進化クリーチャー１体の下に置いてもよい。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n【魂・ソウル】\nこのクリーチャーが攻撃する時、カードを１枚、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-003",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "shinkalize": true,
+      "g34Tasks": [
+        {
+          "op": "InspectHand",
+          "discard": true,
+          "chooseOne": true,
+          "g1891FullInspect": true
+        },
+        {
+          "op": "TsurugiAttach2403"
+        }
+      ],
+      "g404Soul": {
+        "g558Souls": [
+          "魂"
+        ],
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "to": "hand",
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2404",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp3-019",
+      "name": "ドドンガ轟キャイエス",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "スーパー・S・トリガー スーパー・S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。その時自分のシールドが１つもなければ、このカードに{xB}能力を与える）\n{xB} このターン、相手のクリーチャーが破壊された時、シールドを１つ選び、持ち主の墓地に置いてもよい。\n自分の手札を１枚捨てる。その後、コストの合計がその捨てたカードのコスト以下になるように、相手のクリーチャーを２体まで選び、破壊する。\nカードを２枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp3-019",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "superTrigger": true,
+      "g2251SuperFirst": true,
+      "g437Super": [
+        {
+          "op": "DodoWatch2404"
+        }
+      ],
+      "g34Tasks": [
+        {
+          "op": "DodoDiscard2404"
+        },
+        {
+          "op": "Draw",
+          "n": 2
+        }
+      ],
+      "supportBatch": "phase-2404",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2403,
-    "checkedAt": "2026-12-02T04:19:54.783Z",
-    "baseCount": 11335,
-    "newEffectCards": 3,
+    "phase": 2404,
+    "checkedAt": "2026-12-02T04:28:06.513Z",
+    "baseCount": 11338,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11338,
+    "totalCount": 11340,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47934/",
-      "https://dm.takaratomy.co.jp/rule/qa/45600/"
+      "https://dm.takaratomy.co.jp/rule/qa/47935/",
+      "https://dm.takaratomy.co.jp/rule/qa/47934/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -419804,6 +419884,22 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2403,
+        "checkedAt": "2026-12-02T04:19:54.783Z",
+        "baseCount": 11335,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11338,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47934/",
+          "https://dm.takaratomy.co.jp/rule/qa/45600/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]

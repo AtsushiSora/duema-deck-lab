@@ -3622,6 +3622,10 @@ export function createSixPhotoRules(api){
   const n=t.refs.length;
   if(n)start(s,t,t.g2394Zabi?Array.from({length:n},()=>({op:'ExtraElement1990',max:6,filter:{creature:true,g1085Psychic:true},optional:true})):t.g2398Googol?Array.from({length:n},()=>({op:'Select',zones:['hand','grave'],n:1,deploy:true,optional:true,filter:{creature:true,max:8,any:[{color:'水'},{color:'闇'}]}})):[{op:'Select',origin:'battle',owner:'opponent',n,to:'grave',filter:{creature:true}}]);break;
  }
+ case'g34_DodoWatch2404':(s.extLimits??=[]).push({kind:'g2404DodoWatch',player:t.p,source:t.source,turn:s.turn,expires:'end',who:s.active});break;
+ case'g34_DodoDiscard2404':if(own.hand.length)choice(s,t,'捨てる自分の手札を1枚選ぶ',own.hand.map(x=>opt(card(x).name,x.uid,-cost(card(x)),x.cardId)));else put(s,{...t,op:'g34_DodoBudget2404',costs:[0]});break;
+ case'g34_DodoBudget2404':{const n=Math.max(0,...t.costs.map(n=>n==='∞'?Infinity:n));start(s,t,[{op:'Select',origin:'battle',owner:'opponent',n:2,optional:true,to:'grave',g173Targets:true,g193Select:true,...(n===Infinity?{}:{g513CostBudget:n}),filter:{creature:true}}]);break;}
+ case'g34_DodoBurn2404':if(!api.spellIgnored(s,{type:'spell',cost:cost(card(t.source)),spellSource:t.source})){const rows=s.players.flatMap((own,p)=>own.shields.filter(x=>!api.shieldCards(x).some(x=>x.g37ShieldHeld)).map(x=>({p,uid:x.uid})));if(rows.length)choice(s,t,'墓地に置くシールドを1つまで選ぶ（どちらのプレイヤーでも可）',[...rows.map(r=>opt((r.p===t.p?'自分':'相手')+'のシールド '+(s.players[r.p].shields.findIndex(x=>x.uid===r.uid)+1),r,r.p===t.p?-10:10)),skip()]);}break;
  case'g34_TsurugiLoot2403':if(own.hand.length)start(s,t,[{op:'Discard',owner:'self',n:2,optional:true,afterDiscardCount:{op:'g34_TsurugiDraw2403',g1528AllowZero:true,uid:t.uid,incarnation:t.incarnation||0}}]);else put(s,{...t,op:'g34_TsurugiDraw2403',n:0});break;
  case'g34_TsurugiDraw2403':start(s,t,[{op:'Draw',n:t.n+1},{op:'TsurugiAttach2403'}]);break;
  case'g34_TsurugiAttach2403':{const src=live(s,t);if(!src||effective(src,s).type!=='seed')break;const rows=creatures(s,t.p).filter(x=>x.uid!==src.uid&&!x.sealed&&!x.faceDown&&(api.isEvolution(x)||!!effective(x,s).neoEvolution));const opts=targetOptions(s,t.p,rows);if(opts.length)choice(s,t,'このタマシードを自分のNEOまたは進化クリーチャーの下に置く？',[...opts,skip()]);break;}
@@ -11153,6 +11157,8 @@ export function createSixPhotoRules(api){
  case'g34_ShiroMana2402':if(v){zoneMove(s,t.p,'deck',v,'mana',{tapped:true});put(s,{...t,op:'g34_ShiroMarshal2402'});}break;
  case'g34_ShiroMarshal2402':put(s,{...t,op:'g34_LookRest530',rest:'bottom'});if(v)doPut(s,{...t,origin:'deck',target:v});break;
  case'g34_TsurugiAttach2403':{const src=live(s,t),h=v&&own.battle.find(x=>x.uid===v&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&(api.isEvolution(x)||!!effective(x,s).neoEvolution));if(src&&effective(src,s).type==='seed'&&h&&src.uid!==h.uid){remove(own.battle,src.uid);clear(src,'under');(h.under??=[]).push(src);api.evolutionBase(s,t.p,src,h);}break;}
+ case'g34_DodoDiscard2404':{const x=own.hand.find(x=>x.uid===v);if(x){const costs=[...new Set(faces(api.zoneCard(s,t.p,x,'hand')).map(c=>cost(c)===Infinity?'∞':cost(c)))];api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_DodoBudget2404',costs});}break;}
+ case'g34_DodoBurn2404':if(v&&s.players[v.p].shields.some(x=>x.uid===v.uid))api.moveShields(s,v.p,[v.uid],'grave',{toOwnerGrave:true});break;
  case'g34_Miroku2386':{const h=own.battle.find(y=>y.uid===v&&!y.sealed&&api.isCreature(s,y));if(h)put(s,{...t,op:'g34_ExtraElement1990',uid:h.uid,incarnation:h.incarnation||0,max:cost(effective(h,s)),filter:{g2386Equipment:true,belowCost:cost(effective(h,s))},g2364FollowHost:true,g2386Cross:true});break;}
  case'g34_DeployDragheart1361':{
   const selected=dragheartOptions1361(s,t).find(y=>y.uid===(v?.uid??v)&&!!y.dragheartFlipped===!!v?.back&&!!y.g2387Field===!!v?.field);
@@ -16122,6 +16128,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const source=s.players[p].grave.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);
    if(source)send(s,p,source,'GraveReturn754',{serial:ref.serial});
   }
+  if(to==='grave'&&destroy&&victim?.creature)for(const l of s.extLimits||[])if(l.kind==='g2404DodoWatch'&&l.turn===s.turn&&l.player===1-p)api.enqueue(s,l.player,{source:l.source,effect:'extended',task:task('g34_DodoBurn2404',l.player,l.source,{controller:l.player,g2027DelayedSpell:true})});
   if(to==='grave'&&destroy&&victim?.creature)for(const l of s.extLimits||[])if(l.kind==='g2038Teeth'&&l.turn===s.turn&&l.player===1-p)api.enqueue(s,l.player,{source:l.source,effect:'extended',task:task('g34_TeethResolve2038',p,l.source,{controller:l.player,g2027DelayedSpell:true})});
   if(victim){
    // Battle-result destruction is finalized before victory effects and Slayer (Q&A 42495–42496).
