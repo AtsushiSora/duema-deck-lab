@@ -380633,23 +380633,107 @@
       ],
       "supportBatch": "phase-2401",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr11-v01",
+      "name": "神聖牙 UK パンク",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 11,
+      "power": 14000,
+      "race": "アウトレイジMAX/オラクリオン",
+      "text": "このクリーチャーを召喚または「ドロン・ゴー」能力を使ってバトルゾーンに出した時、コスト７以下のオラクル、アウトレイジまたはデスパペットをすべて、自分の墓地からバトルゾーンに出す。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\nドロン・ゴー：このクリーチャーが破壊された時、名前に《神》とあるエグザイル・クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n自分の他の、名前に《神》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-v01",
+      "limit": 4,
+      "breaker": 3,
+      "g1490Exile": true,
+      "g1490ExileLimit": "神",
+      "g1087SummonEntry": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": "all",
+          "deploy": true,
+          "g1991FutureEvolution": true,
+          "filter": {
+            "creature": true,
+            "max": 7,
+            "raceAny": [
+              "オラクル",
+              "アウトレイジ",
+              "デスパペット"
+            ]
+          }
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "g1490Exile": true,
+            "g220NameAny": [
+              "神"
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2402",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm37-s05",
+      "name": "大地竜機シロガシラ・ジュカイ",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "アーマード・ドラゴン/ガイア・コマンド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーまたは自分の他のクリーチャーを召喚してバトルゾーンに出した時、自分の山札の上から３枚を見る。その中に「マナ爆誕」能力を持つクリーチャーがあれば１体、タップして自分のマナゾーンに置き、「マーシャル・タッチ」能力を持つクリーチャーがあれば１体、バトルゾーンに出してもよい。その後、残りを好きな順序で山札の一番下に置く。\nW・ブレイカー\nマナ爆誕９(このクリーチャーを自分のマナゾーンから、コスト９を支払って召喚してもよい)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm37-s05",
+      "limit": 4,
+      "breaker": 2,
+      "g296ManaBirth": 9,
+      "g558Souls": [
+        "K",
+        "W"
+      ],
+      "g1244SummonEntry": [
+        {
+          "op": "ShiroLook2402"
+        }
+      ],
+      "g1690SummonEntryFilter": {
+        "creature": true
+      },
+      "supportBatch": "phase-2402",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2401,
-    "checkedAt": "2026-12-02T04:07:31.363Z",
-    "baseCount": 11330,
-    "newEffectCards": 3,
+    "phase": 2402,
+    "checkedAt": "2026-12-02T04:13:17.630Z",
+    "baseCount": 11333,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11333,
+    "totalCount": 11335,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35725/",
-      "https://dm.takaratomy.co.jp/rule/qa/31558/",
-      "https://dm.takaratomy.co.jp/rule/qa/31538/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36972/",
+      "https://dm.takaratomy.co.jp/rule/qa/47934/"
     ],
     "next": [
-      "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -419553,6 +419637,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43333/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2401,
+        "checkedAt": "2026-12-02T04:07:31.363Z",
+        "baseCount": 11330,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11333,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35725/",
+          "https://dm.takaratomy.co.jp/rule/qa/31558/",
+          "https://dm.takaratomy.co.jp/rule/qa/31538/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
