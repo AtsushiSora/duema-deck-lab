@@ -6,7 +6,10 @@
 // Official DM28-086 and DMPCD02-a11 verify the Memory Accelerator spacing variation.
 // Official DMR23-023 image and title identify the upward arrow; keep the base DMR21 Gene distinct.
 // Official DMRP19-S01 and DMRP19-009 images supply suffixes omitted by the old HTML titles.
+// Official PROMOY15-072 image prints 幕明け, matching DMX26-004 and DMEX08-289;
+// only its HTML title says 幕開け. Keep the historical ID/name as a print alias.
 const aliases=new Map([['絶十','絶十 <九極.Star>'],['メテヲシャワァ','メテヲシャワァ <バジュラ.Star>'],['【問3】ジーン&#x2934','【問3】ジーン⤴'],['ゲンムエンペラー','ゲンムエンペラー <ヘヴィ.Star>'],['幻緑の双月 / 母なる星域','幻緑の双月/母なる星域'],['終断δ ドルハカバ','終断Δ ドルハカバ'],["鼓舞の化身(ダンシング・トーテム)","鼓舞の化身"],['神拳の超人(アヴァランチ・ジャイアント)','神拳の超人'],['光封樹(トラップ・ツリー)','光封樹'],['DX ブリキング','DXブリキング'],['月の死神ベル・ヘル・デ・スカル','月の死神 ベル・ヘル・デ・スカル'],['守護炎龍レヴィヤ・ターン','守護炎龍 レヴィヤ・ターン'],["\\\"BC\\\" ヒット","\"BC\" ヒット"],['【問2】ノロン&#x2934','【問2】ノロン⤴'],['覇翼フェアリー・アクセラー','覇翼 フェアリー・ アクセラー'],['助太刀メモリー・アクセラー','助太刀 メモリー・アクセラー']]);
 export function canonicalCardName(value){const name=String(value).normalize('NFKC').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();return aliases.get(name)??name;}
+aliases.set('新時代の幕開け','新時代の幕明け');
 const verifiedTargets=new Set(aliases.values());
 export const hasVerifiedCardNameAlias=value=>verifiedTargets.has(canonicalCardName(value));
