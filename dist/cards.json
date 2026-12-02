@@ -375215,18 +375215,230 @@
       },
       "supportBatch": "phase-2374",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx07-v01",
+      "name": "アクア・アタック＜BAGOOON・パンツァー＞",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "リキッド・ピープル/ハンター",
+      "text": "自分のターンのはじめに、カードを１枚引いてもよい。\n自分の水のハンターは攻撃されない。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする) (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\n自分のハンターは攻撃またはブロックされない。\nこのクリーチャーが攻撃する時、カードを３枚まで引く。その後、自分の手札を好きな枚数相手に見せる。こうして見せた手札１枚につき、その手札それぞれのコスト以下の相手のクリーチャーをバトルゾーンから１体選び、持ち主の手札に戻す。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(アクア・アタック＜BAGOOON・パンツァー>/アクア・ジェット＜BOOON・スカイ＞/アクア・カスケード＜ZABUUUN・クルーザー＞)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx07-v01",
+      "limit": 4,
+      "psychic": true,
+      "breaker": 2,
+      "g174Start": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "ハンター",
+            "color": "水"
+          },
+          "grants": {
+            "cannotBeAttacked": true
+          }
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "弩級合身！ジェット・カスケード・アタック",
+        "type": "creature",
+        "cost": 24,
+        "power": 17000,
+        "race": "リキッド・ピープル/ハンター",
+        "civ": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "breaker": 3,
+        "blocker": false,
+        "noAttack": false,
+        "g166Hunting": false,
+        "g174Start": [],
+        "g1355Unlink": false,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "race": "ハンター"
+            },
+            "grants": {
+              "cannotBeAttacked": true,
+              "unblockable": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Draw",
+            "n": 3,
+            "optional": true
+          },
+          {
+            "op": "JetReveal2375"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-006b.jpg"
+      },
+      "supportBatch": "phase-2375",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx07-009",
+      "name": "アクア・ジェット＜BOOON・スカイ＞",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 2000,
+      "race": "リキッド・ピープル/ハンター",
+      "text": "覚醒 (サイキック)リンク - 自分のターンのはじめに、バトルゾーンに自分の《アクア・アタック》と《アクア・カスケード》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。\nハンティング(バトル中、このクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される) (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\n自分のハンターは攻撃またはブロックされない。\nこのクリーチャーが攻撃する時、カードを３枚まで引く。その後、自分の手札を好きな枚数相手に見せる。こうして見せた手札１枚につき、その手札それぞれのコスト以下の相手のクリーチャーをバトルゾーンから１体選び、持ち主の手札に戻す。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(アクア・アタック＜BAGOOON・パンツァー>/アクア・ジェット＜BOOON・スカイ＞/アクア・カスケード＜ZABUUUN・クルーザー＞)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx07-009",
+      "limit": 4,
+      "psychic": true,
+      "g166Hunting": true,
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partners": [
+            "dmx07-v01",
+            "dmx07-010"
+          ]
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "弩級合身！ジェット・カスケード・アタック",
+        "type": "creature",
+        "cost": 24,
+        "power": 17000,
+        "race": "リキッド・ピープル/ハンター",
+        "civ": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "breaker": 3,
+        "blocker": false,
+        "noAttack": false,
+        "g166Hunting": false,
+        "g174Start": [],
+        "g1355Unlink": false,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "race": "ハンター"
+            },
+            "grants": {
+              "cannotBeAttacked": true,
+              "unblockable": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Draw",
+            "n": 3,
+            "optional": true
+          },
+          {
+            "op": "JetReveal2375"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-006b.jpg"
+      },
+      "supportBatch": "phase-2375",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx07-010",
+      "name": "アクア・カスケード＜ZABUUUN・クルーザー＞",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "リキッド・ピープル/ハンター",
+      "text": "ブロッカー\nこのクリーチャーは攻撃することができない。 (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\n自分のハンターは攻撃またはブロックされない。\nこのクリーチャーが攻撃する時、カードを３枚まで引く。その後、自分の手札を好きな枚数相手に見せる。こうして見せた手札１枚につき、その手札それぞれのコスト以下の相手のクリーチャーをバトルゾーンから１体選び、持ち主の手札に戻す。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(アクア・アタック＜BAGOOON・パンツァー>/アクア・ジェット＜BOOON・スカイ＞/アクア・カスケード＜ZABUUUN・クルーザー＞)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx07-010",
+      "limit": 4,
+      "psychic": true,
+      "blocker": true,
+      "noAttack": true,
+      "g1355LinkedFace": {
+        "name": "弩級合身！ジェット・カスケード・アタック",
+        "type": "creature",
+        "cost": 24,
+        "power": 17000,
+        "race": "リキッド・ピープル/ハンター",
+        "civ": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "breaker": 3,
+        "blocker": false,
+        "noAttack": false,
+        "g166Hunting": false,
+        "g174Start": [],
+        "g1355Unlink": false,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "race": "ハンター"
+            },
+            "grants": {
+              "cannotBeAttacked": true,
+              "unblockable": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Draw",
+            "n": 3,
+            "optional": true
+          },
+          {
+            "op": "JetReveal2375"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-006b.jpg"
+      },
+      "supportBatch": "phase-2375",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2374,
-    "checkedAt": "2026-12-01T23:54:21.297Z",
-    "baseCount": 11244,
+    "phase": 2375,
+    "checkedAt": "2026-12-02T00:02:12.035Z",
+    "baseCount": 11247,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11247,
+    "totalCount": 11250,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36402/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -413704,6 +413916,21 @@
         "totalCount": 11244,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2374,
+        "checkedAt": "2026-12-01T23:54:21.297Z",
+        "baseCount": 11244,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11247,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36402/"
         ],
         "next": [
           "11,355種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
