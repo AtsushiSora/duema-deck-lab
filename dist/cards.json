@@ -386868,34 +386868,209 @@
       },
       "supportBatch": "phase-2496",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-016",
+      "name": "切札連結 ガイアーセイ・カイザー",
+      "civ": "水/闇/火/自然",
+      "civilizations": [
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 8000,
+      "race": "ディスペクター/レインボー・コマンド・ドラゴン/ハンター",
+      "text": "EXライフ(このクリーチャーを出す時、自分の山札の上から1枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く)\nスピードアタッカー\nマッハファイター\nW・ブレイカー\n覚醒：自分のターンの終わりに、このターン、自分のクリーチャーがバトルに勝っていれば、このクリーチャーをコストが大きいほうに裏返す。\n【呪文面】\nEXライフ（このクリーチャーを出す時、自分の山札の上から１枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nT・ブレイカー\n各ターン、このクリーチャーの最初の攻撃の終わりに、このクリーチャーをアンタップする。\n相手のカードはマナゾーンにタップして置かれる。\n自分のクリーチャーは、相手のカードによる攻撃できない効果を無視して攻撃できる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-016",
+      "limit": 4,
+      "psychic": true,
+      "exLife": true,
+      "speedAttacker": true,
+      "machFighter": true,
+      "breaker": 2,
+      "g1037ConditionalAnyEnd": {
+        "filter": {
+          "g2497OwnBattleWin": true
+        },
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2497OwnBattleWin": true
+            },
+            "defs": [
+              {
+                "op": "Awaken1095",
+                "g1102DirectAwaken": true
+              }
+            ]
+          }
+        ]
+      },
+      "g1085Back": {
+        "name": "切札電融 リュウセール・カイザー",
+        "type": "creature",
+        "cost": 15,
+        "power": 15000,
+        "race": "ディスペクター/レインボー・コマンド・ドラゴン/ハンター",
+        "civ": "水/闇/火/自然",
+        "civilizations": [
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex4-016b.jpg",
+        "exLife": true,
+        "speedAttacker": false,
+        "machFighter": false,
+        "breaker": 3,
+        "g1037ConditionalAnyEnd": null,
+        "g474AttackEnd": [
+          {
+            "op": "Untap",
+            "g191First": true
+          }
+        ],
+        "opponentManaTap": true,
+        "ignoreAttackLocks": true,
+        "g1020FirstOwnAttack": true
+      },
+      "supportBatch": "phase-2497",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-S12",
+      "name": "千両力士 多禍の泥粋",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 2000,
+      "race": "デーモン・コマンド/ジャイアント/エイリアン",
+      "text": "このクリーチャーが出た時、相手の手札を１枚見ないで選び、捨てさせる。\n自分のターン中、はじめて相手が自身の手札を捨てた時、自分の山札の上から１枚をマナゾーンに置いてもよい。\n覚醒：コスト６以上のクリーチャーを自分の手札から召喚した時、このクリーチャーをコストが大きいほうに裏返す。\n【呪文面】\nW・ブレイカー\nこのクリーチャーが出た時または覚醒した時、自分の山札の上から３枚をタップしてマナゾーンに置いてもよい。そうしたら、自分のマナゾーンにあるカードを３枚墓地に置く。\n自分のターン中、クリーチャーを１体、自分のマナゾーンまたは墓地から召喚してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S12",
+      "limit": 4,
+      "psychic": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Discard",
+          "n": 1,
+          "random": true
+        }
+      ],
+      "g1037FirstOpponentDiscard": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1629OwnTurn": true
+          },
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "g808SummonWatch": {
+        "origin": "hand",
+        "g1891MinCost": 6,
+        "defs": [
+          {
+            "op": "Awaken1095",
+            "g1102DirectAwaken": true
+          }
+        ]
+      },
+      "g1085Back": {
+        "name": "大感動！ディス・イズ・大横綱",
+        "type": "creature",
+        "cost": 6,
+        "power": 9000,
+        "race": "デーモン・コマンド・ドラゴン/ジャイアント・リキシ/エイリアン",
+        "civ": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S12b.jpg",
+        "breaker": 2,
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Ramp",
+                "n": 3,
+                "tapped": true
+              },
+              {
+                "op": "Select",
+                "origin": "mana",
+                "n": 3,
+                "to": "grave"
+              }
+            ]
+          }
+        ],
+        "g2372AwakenAbilities": [
+          [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Ramp",
+                  "n": 3,
+                  "tapped": true
+                },
+                {
+                  "op": "Select",
+                  "origin": "mana",
+                  "n": 3,
+                  "to": "grave"
+                }
+              ]
+            }
+          ]
+        ],
+        "g1037FirstOpponentDiscard": null,
+        "g808SummonWatch": null,
+        "g450ZoneSummon": {
+          "origins": [
+            "mana",
+            "grave"
+          ],
+          "filter": {
+            "creature": true
+          }
+        }
+      },
+      "supportBatch": "phase-2497",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2496,
-    "checkedAt": "2026-12-03T05:32:46.634Z",
-    "baseCount": 11485,
+    "phase": 2497,
+    "checkedAt": "2026-12-03T05:43:41.926Z",
+    "baseCount": 11487,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11487,
+    "totalCount": 11489,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/rule/qa/49534/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37203/",
-      "https://dm.takaratomy.co.jp/rule/qa/48130/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37195/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37196/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37197/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37198/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37199/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37200/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37201/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37202/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37215/",
-      "https://dm.takaratomy.co.jp/rule/qa/38711/",
-      "https://dm.takaratomy.co.jp/rule/qa/38712/",
-      "https://dm.takaratomy.co.jp/rule/qa/38713/",
-      "https://dm.takaratomy.co.jp/rule/qa/40921/",
-      "https://dm.takaratomy.co.jp/rule/qa/49534/"
+      "https://dm.takaratomy.co.jp/rule/qa/48127/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -427261,6 +427436,37 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44607/",
           "https://dm.takaratomy.co.jp/rule/qa/34242/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2496,
+        "checkedAt": "2026-12-03T05:32:46.634Z",
+        "baseCount": 11485,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11487,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49534/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37203/",
+          "https://dm.takaratomy.co.jp/rule/qa/48130/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37195/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37196/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37197/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37198/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37199/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37200/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37201/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37202/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37215/",
+          "https://dm.takaratomy.co.jp/rule/qa/38711/",
+          "https://dm.takaratomy.co.jp/rule/qa/38712/",
+          "https://dm.takaratomy.co.jp/rule/qa/38713/",
+          "https://dm.takaratomy.co.jp/rule/qa/40921/",
+          "https://dm.takaratomy.co.jp/rule/qa/49534/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
