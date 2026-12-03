@@ -385841,17 +385841,145 @@
       ],
       "supportBatch": "phase-2486",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm36-006",
+      "name": "終末の覇王アザファウスト",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "デーモン・コマンド",
+      "text": "返霊15(このクリーチャーが攻撃する時、自分の墓地からカードを15枚、好きな順序で山札の一番下に置いてもよい。そうした場合、このクリーチャーの能力を使う)\n他のクリーチャーをすべて破壊する。自分のシールドを１枚選び、その後、このクリーチャーは自分の残りのシールドをすべてブレイクする。相手のシールドを１枚選び、その後、このクリーチャーは相手の残りのシールドをすべてブレイクする。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-006",
+      "limit": 4,
+      "breaker": 2,
+      "g558Souls": [
+        "E"
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "deck",
+          "n": 15,
+          "optional": true,
+          "g837Reikon": [
+            {
+              "op": "Sweep",
+              "both": true,
+              "to": "grave",
+              "g179Other": true,
+              "filter": {
+                "creature": true
+              }
+            },
+            {
+              "op": "Break497",
+              "owner": "self",
+              "keep": 1,
+              "g747CreatureBreak": true,
+              "g913DepartedBreaker": true,
+              "g1342AlreadyCounted": true
+            },
+            {
+              "op": "Break497",
+              "keep": 1,
+              "g747CreatureBreak": true,
+              "g913DepartedBreaker": true,
+              "g1342AlreadyCounted": true
+            }
+          ],
+          "title": "返霊15：山札の下に置く順に墓地から15枚を選ぶ"
+        }
+      ],
+      "supportBatch": "phase-2487",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex3-008",
+      "name": "偽りの名 ワスプメリサ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "アース・ドラゴン/アンノウン",
+      "text": "W・ブレイカー\nこのクリーチャーが出た時、または自分のターンのはじめに、自分のマナゾーンにあるカードを１枚、裏向きにしてもよい。\n自分の他のオラクル、アンノウン、ゼニスのパワーを+4000し、「マッハファイター」を与える。\n水晶武装４：自分のマナゾーンに裏向きのカードが４枚以上あれば、相手のクリーチャーの「このクリーチャーが出た時」で始まる能力がトリガーする時、かわりにトリガーしない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex3-008",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ManaDown426"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "ManaDown426"
+        }
+      ],
+      "g2487EntryLinkedStart": true,
+      "g205Aura": {
+        "other": true,
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "オラクル",
+            "アンノウン",
+            "ゼニス"
+          ]
+        },
+        "power": 4000
+      },
+      "g208Auras": [
+        {
+          "other": true,
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "オラクル",
+              "アンノウン",
+              "ゼニス"
+            ]
+          },
+          "grants": {
+            "machFighter": true
+          }
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g286FaceDownMana": 4
+        },
+        "grants": {
+          "g1275Brakkio": true
+        }
+      },
+      "supportBatch": "phase-2487",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2486,
-    "checkedAt": "2026-12-03T03:37:22.331Z",
-    "baseCount": 11467,
+    "phase": 2487,
+    "checkedAt": "2026-12-03T03:55:37.712Z",
+    "baseCount": 11469,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11469,
+    "totalCount": 11471,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36043/",
+      "https://dm.takaratomy.co.jp/rule/qa/45055/",
+      "https://dm.takaratomy.co.jp/rule/qa/44658/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -426063,6 +426191,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37013/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2486,
+        "checkedAt": "2026-12-03T03:37:22.331Z",
+        "baseCount": 11467,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11469,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -178115,5 +178115,136 @@
         }
       ]
     }
+  },
+  "dm36-006": {
+    "phase": 2487,
+    "faces": [
+      {
+        "name": "終末の覇王アザファウスト",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "返霊15(このクリーチャーが攻撃する時、自分の墓地からカードを15枚、好きな順序で山札の一番下に置いてもよい。そうした場合、このクリーチャーの能力を使う)\n他のクリーチャーをすべて破壊する。自分のシールドを１枚選び、その後、このクリーチャーは自分の残りのシールドをすべてブレイクする。相手のシールドを１枚選び、その後、このクリーチャーは相手の残りのシールドをすべてブレイクする。\nW・ブレイカー",
+        "race": "デーモン・コマンド",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g558Souls": [
+        "E"
+      ],
+      "g34Attack": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "deck",
+          "n": 15,
+          "optional": true,
+          "g837Reikon": [
+            {
+              "op": "Sweep",
+              "both": true,
+              "to": "grave",
+              "g179Other": true,
+              "filter": {
+                "creature": true
+              }
+            },
+            {
+              "op": "Break497",
+              "owner": "self",
+              "keep": 1,
+              "g747CreatureBreak": true,
+              "g913DepartedBreaker": true,
+              "g1342AlreadyCounted": true
+            },
+            {
+              "op": "Break497",
+              "keep": 1,
+              "g747CreatureBreak": true,
+              "g913DepartedBreaker": true,
+              "g1342AlreadyCounted": true
+            }
+          ],
+          "title": "返霊15：山札の下に置く順に墓地から15枚を選ぶ"
+        }
+      ]
+    }
+  },
+  "dm23ex3-008": {
+    "phase": 2487,
+    "faces": [
+      {
+        "name": "偽りの名 ワスプメリサ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時、または自分のターンのはじめに、自分のマナゾーンにあるカードを１枚、裏向きにしてもよい。\n自分の他のオラクル、アンノウン、ゼニスのパワーを+4000し、「マッハファイター」を与える。\n水晶武装４：自分のマナゾーンに裏向きのカードが４枚以上あれば、相手のクリーチャーの「このクリーチャーが出た時」で始まる能力がトリガーする時、かわりにトリガーしない。",
+        "race": "アース・ドラゴン/アンノウン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ManaDown426"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "ManaDown426"
+        }
+      ],
+      "g2487EntryLinkedStart": true,
+      "g205Aura": {
+        "other": true,
+        "filter": {
+          "creature": true,
+          "raceAny": [
+            "オラクル",
+            "アンノウン",
+            "ゼニス"
+          ]
+        },
+        "power": 4000
+      },
+      "g208Auras": [
+        {
+          "other": true,
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "オラクル",
+              "アンノウン",
+              "ゼニス"
+            ]
+          },
+          "grants": {
+            "machFighter": true
+          }
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "g286FaceDownMana": 4
+        },
+        "grants": {
+          "g1275Brakkio": true
+        }
+      }
+    }
   }
 }

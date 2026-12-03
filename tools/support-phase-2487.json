@@ -1,0 +1,595 @@
+{
+  "phase": 2487,
+  "baseline": "1c43e317bbb05a8229a9fcba1efbaff1dcb76766",
+  "checkedAt": "2026-12-03T03:55:37.712Z",
+  "baseCount": 11469,
+  "target": 11849,
+  "description": "Azafaust full Reikon15 own/enemy shield breaks and Wasp crystal-armament ETB/start-linked suppression",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36043/",
+    "https://dm.takaratomy.co.jp/rule/qa/45055/",
+    "https://dm.takaratomy.co.jp/rule/qa/44658/"
+  ],
+  "cards": [
+    {
+      "id": "dm36-006",
+      "name": "終末の覇王アザファウスト",
+      "canonicalId": "dm36-006",
+      "printId": "dm36-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-006",
+      "faces": [
+        {
+          "name": "終末の覇王アザファウスト",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "返霊15(このクリーチャーが攻撃する時、自分の墓地からカードを15枚、好きな順序で山札の一番下に置いてもよい。そうした場合、このクリーチャーの能力を使う)\n他のクリーチャーをすべて破壊する。自分のシールドを１枚選び、その後、このクリーチャーは自分の残りのシールドをすべてブレイクする。相手のシールドを１枚選び、その後、このクリーチャーは相手の残りのシールドをすべてブレイクする。\nW・ブレイカー",
+          "race": "デーモン・コマンド",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g558Souls": [
+          "E"
+        ],
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "to": "deck",
+            "n": 15,
+            "optional": true,
+            "g837Reikon": [
+              {
+                "op": "Sweep",
+                "both": true,
+                "to": "grave",
+                "g179Other": true,
+                "filter": {
+                  "creature": true
+                }
+              },
+              {
+                "op": "Break497",
+                "owner": "self",
+                "keep": 1,
+                "g747CreatureBreak": true,
+                "g913DepartedBreaker": true,
+                "g1342AlreadyCounted": true
+              },
+              {
+                "op": "Break497",
+                "keep": 1,
+                "g747CreatureBreak": true,
+                "g913DepartedBreaker": true,
+                "g1342AlreadyCounted": true
+              }
+            ],
+            "title": "返霊15：山札の下に置く順に墓地から15枚を選ぶ"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm36-006.jpg",
+      "imageSha256": "88818a9534270e0511f0fbe3919f2559d2b63a2e00f012893f6aada20cadb593",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm36-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "573f31197ccdad9b451fc9cad06318ea5b55a2c5fe4bba1539ece6dc9cb4bbf4",
+        "allSearchIds": [
+          "dm36-006"
+        ],
+        "allExactPrints": [
+          "dm36-006"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T03:55:37.712Z",
+        "sha256": "012289a070cd23810e152a87d26fb25bffa2f6997f8b2efbe54d24223ddbb96d",
+        "facesMatched": true,
+        "imageSha256": "88818a9534270e0511f0fbe3919f2559d2b63a2e00f012893f6aada20cadb593"
+      }
+    },
+    {
+      "id": "dm23ex3-008",
+      "name": "偽りの名 ワスプメリサ",
+      "canonicalId": "dm23ex3-008",
+      "printId": "dm23ex3-008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex3-008",
+      "faces": [
+        {
+          "name": "偽りの名 ワスプメリサ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "W・ブレイカー\nこのクリーチャーが出た時、または自分のターンのはじめに、自分のマナゾーンにあるカードを１枚、裏向きにしてもよい。\n自分の他のオラクル、アンノウン、ゼニスのパワーを+4000し、「マッハファイター」を与える。\n水晶武装４：自分のマナゾーンに裏向きのカードが４枚以上あれば、相手のクリーチャーの「このクリーチャーが出た時」で始まる能力がトリガーする時、かわりにトリガーしない。",
+          "race": "アース・ドラゴン/アンノウン",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ManaDown426"
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "ManaDown426"
+          }
+        ],
+        "g2487EntryLinkedStart": true,
+        "g205Aura": {
+          "other": true,
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "オラクル",
+              "アンノウン",
+              "ゼニス"
+            ]
+          },
+          "power": 4000
+        },
+        "g208Auras": [
+          {
+            "other": true,
+            "filter": {
+              "creature": true,
+              "raceAny": [
+                "オラクル",
+                "アンノウン",
+                "ゼニス"
+              ]
+            },
+            "grants": {
+              "machFighter": true
+            }
+          }
+        ],
+        "g260Self": {
+          "filter": {
+            "g286FaceDownMana": 4
+          },
+          "grants": {
+            "g1275Brakkio": true
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex3-008.jpg",
+      "imageSha256": "04d7f343a07f7e64c75abc7c4a86765b12a9f8c8726bf1232a40a8dfc2da12e7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex3-008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "65bdec5a1927c5bb2156e94c7600ed7311f553eedcce6b2d2b8633356f11307f",
+        "allSearchIds": [
+          "dmr04-011",
+          "dmx18-048",
+          "dmsp01-026",
+          "dm23bd6-026",
+          "dm22ex1-053",
+          "dmex04-057",
+          "dmex16-082",
+          "dmr06-010",
+          "dmex08-074",
+          "dm22ex1-059",
+          "dmx06-008",
+          "dmx12b-084",
+          "dm23ex3-039",
+          "dm24bd6-049",
+          "dmx07-002",
+          "dm23ex3-036",
+          "dmr06-015",
+          "dmx19-s50",
+          "dmr04-s01",
+          "dmx25-s07",
+          "dm23ex3-007",
+          "dm23ex3-006",
+          "dmx22a-009",
+          "dmr04-004",
+          "dm22ex1-042",
+          "dm25ex4-017",
+          "dmr03-s05",
+          "dmex08-268",
+          "promoy24-069",
+          "dm24bd6-007",
+          "dm23ex3-043",
+          "dm23ex3-031",
+          "dm24bd6-046",
+          "promoy17-026",
+          "dm22ex2-039",
+          "dmx16-023",
+          "dmx10-006",
+          "dm24bd6-020",
+          "dmx17-003",
+          "dmr05-007",
+          "promoy11-015",
+          "dm23ex3-003",
+          "dm24bd6-019",
+          "promoy13-010",
+          "promoy11-078",
+          "dm23bd4-048",
+          "dmx09-004",
+          "dmd07-020",
+          "dmx16-044",
+          "dmx20-016",
+          "dmd07-021",
+          "dmr05-s07",
+          "dm23ex3-TF06",
+          "dmx14-036",
+          "dmx10-001",
+          "dm23ex3-047",
+          "dm24sp2-008",
+          "dmr05-s06",
+          "dm23ex3-005",
+          "dm23ex3-022",
+          "dm24bd6-037",
+          "dm23ex3-008",
+          "dmr05-s04",
+          "dmr05-042",
+          "dmr05-042M",
+          "dmr05-s03",
+          "dmd06-001"
+        ],
+        "allExactPrints": [
+          "dm23ex3-008"
+        ],
+        "excluded": [
+          {
+            "id": "dmr04-011",
+            "name": "偽りの名 13"
+          },
+          {
+            "id": "dmx18-048",
+            "name": "偽りの名 13"
+          },
+          {
+            "id": "dmsp01-026",
+            "name": "偽りの名 13"
+          },
+          {
+            "id": "dm23bd6-026",
+            "name": "偽りの名 13 / 種族選別"
+          },
+          {
+            "id": "dm22ex1-053",
+            "name": "偽りの名 13 / 種族選別"
+          },
+          {
+            "id": "dmex04-057",
+            "name": "偽りの名 13 / 種族選別"
+          },
+          {
+            "id": "dmex16-082",
+            "name": "偽りの名 13 / 種族選別"
+          },
+          {
+            "id": "dmr06-010",
+            "name": "偽りの名 iFormula X"
+          },
+          {
+            "id": "dmex08-074",
+            "name": "偽りの名 iFormula X"
+          },
+          {
+            "id": "dm22ex1-059",
+            "name": "偽りの名 iFormula X / クリスティナ・フォール"
+          },
+          {
+            "id": "dmx06-008",
+            "name": "偽りの名 イーサン"
+          },
+          {
+            "id": "dmx12b-084",
+            "name": "偽りの名 イーサン"
+          },
+          {
+            "id": "dm23ex3-039",
+            "name": "偽りの名 イハッカ"
+          },
+          {
+            "id": "dm24bd6-049",
+            "name": "偽りの名 イハッカ"
+          },
+          {
+            "id": "dmx07-002",
+            "name": "偽りの名 ジェームズ"
+          },
+          {
+            "id": "dm23ex3-036",
+            "name": "偽りの名 システイス"
+          },
+          {
+            "id": "dmr06-015",
+            "name": "偽りの名 シデン・ラゴン"
+          },
+          {
+            "id": "dmx19-s50",
+            "name": "偽りの名 シャーロック"
+          },
+          {
+            "id": "dmr04-s01",
+            "name": "偽りの名 シャーロック"
+          },
+          {
+            "id": "dmx25-s07",
+            "name": "偽りの名 シャーロック"
+          },
+          {
+            "id": "dm23ex3-007",
+            "name": "偽りの名 スカラベオ"
+          },
+          {
+            "id": "dm23ex3-006",
+            "name": "偽りの名 スコーピオ"
+          },
+          {
+            "id": "dmx22a-009",
+            "name": "偽りの名 スネーク"
+          },
+          {
+            "id": "dmr04-004",
+            "name": "偽りの名 スネーク"
+          },
+          {
+            "id": "dm22ex1-042",
+            "name": "偽りの名 スネーク / アンノウン・プログラム"
+          },
+          {
+            "id": "dm25ex4-017",
+            "name": "偽りの名 スネーク・ザ・ガン"
+          },
+          {
+            "id": "dmr03-s05",
+            "name": "偽りの名 ゾルゲ"
+          },
+          {
+            "id": "dmex08-268",
+            "name": "偽りの名 ゾルゲ"
+          },
+          {
+            "id": "promoy24-069",
+            "name": "偽りの名 ダスニゼス / リーダー・水晶チャージャー"
+          },
+          {
+            "id": "dm24bd6-007",
+            "name": "偽りの名 ダスニゼス / リーダー・水晶チャージャー"
+          },
+          {
+            "id": "dm23ex3-043",
+            "name": "偽りの名 トバル"
+          },
+          {
+            "id": "dm23ex3-031",
+            "name": "偽りの名 ドルーシ"
+          },
+          {
+            "id": "dm24bd6-046",
+            "name": "偽りの名 ドルーシ"
+          },
+          {
+            "id": "promoy17-026",
+            "name": "偽りの名 ドレッド・ブラッド"
+          },
+          {
+            "id": "dm22ex2-039",
+            "name": "偽りの名 ドレッド・ブラッド"
+          },
+          {
+            "id": "dmx16-023",
+            "name": "偽りの名 ドレッド・ブラッド"
+          },
+          {
+            "id": "dmx10-006",
+            "name": "偽りの名 ドレッド・ブラッド"
+          },
+          {
+            "id": "dm24bd6-020",
+            "name": "偽りの名 バザガジー・ラゴン"
+          },
+          {
+            "id": "dmx17-003",
+            "name": "偽りの名 バザガジー・ラゴン"
+          },
+          {
+            "id": "dmr05-007",
+            "name": "偽りの名 バザガジー・ラゴン"
+          },
+          {
+            "id": "promoy11-015",
+            "name": "偽りの名 バッファ・ロデオーレ"
+          },
+          {
+            "id": "dm23ex3-003",
+            "name": "偽りの名 パピロニア"
+          },
+          {
+            "id": "dm24bd6-019",
+            "name": "偽りの名 パピロニア"
+          },
+          {
+            "id": "promoy13-010",
+            "name": "偽りの名 バルガ・ラゴン"
+          },
+          {
+            "id": "promoy11-078",
+            "name": "偽りの名 バルガ・ラゴン"
+          },
+          {
+            "id": "dm23bd4-048",
+            "name": "偽りの名 バルガ・ラゴン"
+          },
+          {
+            "id": "dmx09-004",
+            "name": "偽りの名 バルガ・ラゴン"
+          },
+          {
+            "id": "dmd07-020",
+            "name": "偽りの名 バルガ・ラゴン"
+          },
+          {
+            "id": "dmx16-044",
+            "name": "偽りの名 バルキリー・ラゴン"
+          },
+          {
+            "id": "dmx20-016",
+            "name": "偽りの名 バルキリー・ラゴン"
+          },
+          {
+            "id": "dmd07-021",
+            "name": "偽りの名 バルキリー・ラゴン"
+          },
+          {
+            "id": "dmr05-s07",
+            "name": "偽りの名 ハングリー・エレガンス"
+          },
+          {
+            "id": "dm23ex3-TF06",
+            "name": "偽りの名 ハングリー・エレガンス"
+          },
+          {
+            "id": "dmx14-036",
+            "name": "偽りの名 ビルド・レオーネ"
+          },
+          {
+            "id": "dmx10-001",
+            "name": "偽りの名 ビルド・レオーネ"
+          },
+          {
+            "id": "dm23ex3-047",
+            "name": "偽りの名 プラット"
+          },
+          {
+            "id": "dm24sp2-008",
+            "name": "偽りの名 プラット"
+          },
+          {
+            "id": "dmr05-s06",
+            "name": "偽りの名 ヤバスギル・スキル"
+          },
+          {
+            "id": "dm23ex3-005",
+            "name": "偽りの名 リベルラ"
+          },
+          {
+            "id": "dm23ex3-022",
+            "name": "偽りの名 ルカニド"
+          },
+          {
+            "id": "dm24bd6-037",
+            "name": "偽りの名 ルカニド"
+          },
+          {
+            "id": "dmr05-s04",
+            "name": "偽りの名イージス"
+          },
+          {
+            "id": "dmr05-042",
+            "name": "偽りの名オラオラ・レオーネ"
+          },
+          {
+            "id": "dmr05-042M",
+            "name": "偽りの名オラオラ・レオーネ"
+          },
+          {
+            "id": "dmr05-s03",
+            "name": "偽りの名オレオレ・ライオネル"
+          },
+          {
+            "id": "dmd06-001",
+            "name": "偽りの名オレワレオ"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T03:55:37.712Z",
+        "sha256": "b4a719b256e2275f5ec6b1cffeda80b28a074e2f1ffa7ed4e9e7383df534e8dc",
+        "facesMatched": true,
+        "imageSha256": "04d7f343a07f7e64c75abc7c4a86765b12a9f8c8726bf1232a40a8dfc2da12e7"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36043/",
+      "sha256": "c43ed0e0c8a464dd69b07229ab34c65c4116df28702909e3990b93007193fbc8",
+      "checkedAt": "2026-12-03T03:55:37.712Z",
+      "reproduced": true,
+      "tests": "tests/standard2487-effects.test.mjs",
+      "ruling": "よくある質問 Q《終末の覇王アザファウスト》の返霊能力を使った場合、本当に自分のシールドをブレイクしなければならないのですか？ Aはい、自分のシールドをブレイクしなければなりません。そしてブレイクされたシールドは自分の手札に加えられます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45055/",
+      "sha256": "8d185212c0e7d2b85b586ba1c9f43000065f2be5893dd56797629cb69b62f93f",
+      "checkedAt": "2026-12-03T03:55:37.712Z",
+      "reproduced": true,
+      "tests": "tests/standard2487-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のマナゾーンに裏向きのカードが４枚あり、自分の《偽りの名 ワスプメリサ》がバトルゾーンにいる状況です。 この状況で相手の《ボルシャック・ヴォルジャアク》の「各ターンに一度、クリーチャーが出た時」の能力はトリガーしますか？ それとも、《偽りの名 ワスプメリサ》の「水晶武装４」によってトリガーしなくなりますか？ Aトリガーします。《偽りの名 ワスプメリサ》の「水晶武装４」でかわりにトリガーしなくなるのは、「このクリーチャーが（バトルゾーンに）出た時」でテキストが始まる能力だけです。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44658/",
+      "sha256": "d4a5e3e5357445f4b5ae64c4d473281bac7a7299a1987ee500aeac2d3cf0ef43",
+      "checkedAt": "2026-12-03T03:55:37.712Z",
+      "reproduced": true,
+      "tests": "tests/standard2487-effects.test.mjs",
+      "ruling": "よくある質問 Q自分と相手のマナゾーンに裏向きのカードが４枚ずつあり、自分と相手の《偽りの名 ワスプメリサ》がバトルゾーンにいる状況です。 自分のターンのはじめや、相手のターンのはじめに《偽りの名 ワスプメリサ》の能力はトリガーしますか？ Aいいえ、《偽りの名 ワスプメリサ》の「水晶武装４」により、お互いの《偽りの名 ワスプメリサ》の「自分のターンのはじめに」の能力はトリガーしません。 《偽りの名 ワスプメリサ》の「水晶武装４」でかわりにトリガーしなくなるのは、「このクリーチャーが出た時」でテキストが始まる能力すべてです。そのクリーチャーが出たことによってその能力がトリガーしたかどうかは関係ありません。そのため、ターンのはじめにも能力がトリガーしません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr11-v02",
+      "name": "無法伝説 カツマスター",
+      "reason": "All four prints and linked-God cost ruling researched; exact three-card mill replacement and twinpact cost references still require implementation and focused verification. Not registered or counted."
+    },
+    {
+      "id": "dmr11-s05",
+      "name": "灼熱連鎖 テスタ・ロッサ",
+      "reason": "Hand death name watcher and grouped next-own-end return including evolution/control/reentry need full support; not partially registered."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmrp14-040",
+      "dm22ex2-022",
+      "dmrp15-km2",
+      "dmr11-v02"
+    ],
+    "rulingScope": "Native Reikon15 ordered grave bottom, optional decline, total non-targeted other-creature destruction, own then opponent shield keep1 and ST. Conditional g1275Brakkio and beginning-ETB linked turn-start triggers, QA45055 and44658; three-race power/MachFighter dynamic auras, JSON/encrypted room and existing ETB replacement regressions. Legacy21/full/long/No01 pending unchanged.",
+    "resolvedAttempts": "Focused fixture corrections: Demon Hand was mistakenly used for a one-draw ETB, Outrage IDs for Oracle/Zenith, a Distas for EXLife, and a synthetic sealed flag without a physical seal. Corrected to official real definitions/physical seals; all35 focused cases now pass. No corresponding production behavior was relaxed.",
+    "relatedSelectionNote": "First related run included old classifier scans over every registered definition; this owned process group was stopped at about3 minutes, retained in runs.jsonl and archived log. Replaced by an explicit affected-rule name selection, excluding those broad classification workloads. No full npm test and no unchanged long run restart."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T03:55:37.712Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm36-006": 4,
+      "dm23ex3-008": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
