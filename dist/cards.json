@@ -387636,15 +387636,233 @@
       ],
       "supportBatch": "phase-2502",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-010",
+      "name": "時空の忠剣ハチ公",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "フレイム・コマンド/フレイム・モンスター/ハンター",
+      "text": "スピードアタッカー\nこのクリーチャーが出た時、自分の山札の上から１枚を表向きにする。それがコマンド・カードなら手札に加え、それ以外なら墓地に置く。\n覚醒：このクリーチャーが攻撃する時、自分の手札が１枚もなければ、このクリーチャーをコストが大きいほうに裏返す。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【呪文面】\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルする時、カードを１枚引いてもよい。\nこのクリーチャーの各ブレイクの前に、カードを１枚引いてもよい。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-010",
+      "limit": 4,
+      "psychic": true,
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "g228Face": {
+              "raceAll": [
+                "コマンド"
+              ]
+            }
+          },
+          "to": "hand",
+          "elseTo": "grave"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "hand",
+              "max": 0
+            }
+          },
+          "g1286TriggerCondition": {
+            "g334ZoneCount": {
+              "zone": "hand",
+              "max": 0
+            }
+          },
+          "defs": [
+            {
+              "op": "Awaken1095",
+              "g1102DirectAwaken": true
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "義府徒の覚醒者GENJI・XX",
+        "cost": 6,
+        "power": 9000,
+        "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+        "breaker": 2,
+        "speedAttacker": true,
+        "g34Tasks": [],
+        "g34Attack": [],
+        "g1305BattleTasks": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ],
+        "g1136BeforeBreak": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ],
+        "g1085Release": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-010b.jpg"
+      },
+      "supportBatch": "phase-2503",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx07-008",
+      "name": "エイリアン・ファーザー＜1曲いかが？＞",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "エイリアン",
+      "text": "バトルゾーンにあるエイリアンはすべて「スレイヤー」を得る。(「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する)\n覚醒 (サイキック)リンク - 自分のターンのはじめに、バトルゾーンに自分の《マザー・エイリアン＜よろこんで＞》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。 (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nこのクリーチャーが攻撃する時、自分のエイリアンを好きな数破壊してもよい。こうして破壊したエイリアン１体につき、相手のシールドをひとつ選んで持ち主の墓地に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(エイリアン・ファーザー＜１曲いかが？＞/マザー・エイリアン＜よろこんで>)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx07-008",
+      "limit": 4,
+      "psychic": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "race": "エイリアン"
+          },
+          "both": true,
+          "grants": {
+            "slayer": true
+          }
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partner": "dmx07-006"
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "魅惑のダンシング・エイリアン",
+        "type": "creature",
+        "cost": 20,
+        "civ": "光/水/闇/火",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火"
+        ],
+        "race": "エイリアン",
+        "power": 12000,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "self",
+            "n": "all",
+            "to": "grave",
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "race": "エイリアン"
+            },
+            "g2388Sacrifice": true,
+            "g2503Dancing": true
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx07-008b.jpg"
+      },
+      "supportBatch": "phase-2503",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx07-006",
+      "name": "マザー・エイリアン＜よろこんで＞",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "エイリアン",
+      "text": "バトルゾーンにある自分のエイリアンはすべて「セイバー：エイリアン」を得る。(自分のエイリアンが破壊される時、かわりに「セイバー：エイリアン」を持つクリーチャーを破壊してもよい)\nW・ブレイカー (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nこのクリーチャーが攻撃する時、自分のエイリアンを好きな数破壊してもよい。こうして破壊したエイリアン１体につき、相手のシールドをひとつ選んで持ち主の墓地に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(エイリアン・ファーザー＜１曲いかが？＞/マザー・エイリアン＜よろこんで>)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx07-006",
+      "limit": 4,
+      "psychic": true,
+      "breaker": 2,
+      "g1665SaverAura": {
+        "filter": {
+          "creature": true,
+          "race": "エイリアン"
+        },
+        "saver": {
+          "filter": {
+            "race": "エイリアン"
+          }
+        }
+      },
+      "g1355LinkedFace": {
+        "name": "魅惑のダンシング・エイリアン",
+        "type": "creature",
+        "cost": 20,
+        "civ": "光/水/闇/火",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火"
+        ],
+        "race": "エイリアン",
+        "power": 12000,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "self",
+            "n": "all",
+            "to": "grave",
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "race": "エイリアン"
+            },
+            "g2388Sacrifice": true,
+            "g2503Dancing": true
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx07-006b.jpg"
+      },
+      "supportBatch": "phase-2503",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2502,
-    "checkedAt": "2026-12-03T06:53:29.599Z",
-    "baseCount": 11497,
+    "phase": 2503,
+    "checkedAt": "2026-12-03T07:05:21.368Z",
+    "baseCount": 11500,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11500,
+    "totalCount": 11503,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -428123,6 +428341,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36252/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2502,
+        "checkedAt": "2026-12-03T06:53:29.599Z",
+        "baseCount": 11497,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11500,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
