@@ -1,0 +1,225 @@
+{
+  "phase": 2532,
+  "baseline": "c954934a3559ffb9b6dce2f764706e9f4182c67c",
+  "checkedAt": "2026-12-03T14:14:58.513Z",
+  "baseCount": 11561,
+  "target": 11849,
+  "description": "Optional grave/hand to extra prepayment reductions and complete Million Brain / Onishura decision modes.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/33280/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex2-052",
+      "name": "ボルメテウス・ミリオン・ブレイン",
+      "canonicalId": "dm25ex2-052",
+      "printId": "dm25ex2-052",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-052",
+      "faces": [
+        {
+          "name": "ボルメテウス・ミリオン・ブレイン",
+          "typeText": "呪文",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこの呪文を唱える時、自分の墓地にあるカードを好きな枚数、超次元ゾーンに置いてもよい。こうして超次元ゾーンに置いたカード１枚につき、この呪文を唱えるコストを１少なくする。ただし、コストは１以下にならない。\nカードを３枚引く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "g2532ExtraCost": {
+          "zone": "grave",
+          "amount": 1,
+          "minimum": 2
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Draw",
+            "n": 3
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-052.jpg",
+      "imageSha256": "8e7b5f81fb932a4454d26efc672cdabd09248f369fe8b0a4f4694eecac8ec0e0",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex2-052-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0e25acc9c10c37c26bc7d55dd6997aa66be9255328f880d3b545fa40b1b92937",
+        "allSearchIds": [
+          "dm25ex2-052"
+        ],
+        "allExactPrints": [
+          "dm25ex2-052"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T14:14:58.513Z",
+        "sha256": "754903bcd250c79575ce048a99b50b958f85db7e4698e7c0c4e1100ce8a55a26",
+        "facesMatched": true,
+        "imageSha256": "8e7b5f81fb932a4454d26efc672cdabd09248f369fe8b0a4f4694eecac8ec0e0"
+      }
+    },
+    {
+      "id": "dm25ex4-S13",
+      "name": "鬼修羅と跳次元の決断",
+      "canonicalId": "dm25ex4-S13",
+      "printId": "dm25ex4-S13",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S13",
+      "faces": [
+        {
+          "name": "鬼修羅と跳次元の決断",
+          "typeText": "呪文",
+          "civilizationText": "光/水/火",
+          "civilizations": [
+            "光",
+            "水",
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "この呪文を唱える時、自分の手札を１枚、超次元ゾーンに置いてもよい。そうしたら、この呪文を唱えるコストを２少なくする。\n次の中から２回選ぶ。同じものを選んでもよい。\n▶相手のエレメントを１つ選び、持ち主の超次元ゾーンに置く。\n▶跳次元召喚６（コスト６以下で、その文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚してもよい）\n▶このターン、自分のクリーチャー１体に「スピードアタッカー」を与え、そのクリーチャーはブロックされない。このターンの終わりに、そのクリーチャーをアンタップする。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2532ExtraCost": {
+          "zone": "hand",
+          "amount": 2,
+          "maximum": 1
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g1045Preselect": 2,
+            "modes": [
+              {
+                "label": "相手のエレメント1つを持ち主の超次元ゾーンへ",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "element": true,
+                    "to": "extra",
+                    "toOwnerExtra": true
+                  }
+                ]
+              },
+              {
+                "label": "跳次元召喚6",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "extra",
+                    "n": 1,
+                    "deploy": true,
+                    "execution": true,
+                    "optional": true,
+                    "g1104PsychicFaces": true,
+                    "g1321Teleport": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 6,
+                      "g1321ManaCivilizations": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "自分の1体にSA・ブロックされない・終了時アンタップ",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "battle",
+                    "owner": "self",
+                    "n": 1,
+                    "filter": {
+                      "creature": true
+                    },
+                    "g335Grant": {
+                      "speedAttacker": true,
+                      "unblockable": true
+                    },
+                    "g2532EndUntap": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S13.jpg",
+      "imageSha256": "2db263da8124af1d730bab56ca0389da8bffe388d7a90f00bafba79bd7c74d8b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-S13-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8bac3f1cde455944ba891c8821fa294b8ff0a3a069231d9cce8e9900ec364527",
+        "allSearchIds": [
+          "dm25ex4-S13"
+        ],
+        "allExactPrints": [
+          "dm25ex4-S13"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T14:14:58.513Z",
+        "sha256": "56e0ca6cdf881aa915e76ae695148dbfd64fcf09beee5dde5a2a75cf4216ef94",
+        "facesMatched": true,
+        "imageSha256": "2db263da8124af1d730bab56ca0389da8bffe388d7a90f00bafba79bd7c74d8b"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33280/",
+      "sha256": "a149ad77fa3b76cd22130417e03b705a885039ff1d64e3e28bade67a98da4d76",
+      "checkedAt": "2026-12-03T14:18:05.849Z",
+      "reproduced": true,
+      "tests": "tests/standard2532-effects.test.mjs",
+      "ruling": "General optional cost-reduction analogy: free execution cannot use the optional cost-reduction action. Both spells tested with free native execution; own mandatory payment minima survive other discounts."
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex18-051"
+    ],
+    "rulingScope": "All original images/basic/full text, exact prints checked in shared2531 research. Optional prepayment uses exact source and cost-card zone visits; cannot reduce free/fixed executions (general analogy QA33280); minimum2 only when applied; no-discount opponents preserve optional movement; hand movement not discard. All three modes repeat allowed with2 preselected modes in printed order; paid teleport6 / all mana civilizations / psychic faces; grants until end plus independent incarnation-safe delayed untap. Manual mana/encrypted restore, restrictions, GStrike, ownership and physical-card invariants. No full suite/publication; older pending retained.",
+    "additionalRuns": [
+      "edge-2532"
+    ],
+    "resolvedAttempts": "Initial teleport fixture wrongly used cost7 Chakra for maximum6; replaced with real cost3 Martini. Edge fixtures corrected: Light/Water1 quoted cost still needs2 distinct physical mana cards; no eligible extra after first teleport auto-finishes; ACE mills the opponent of ACE (casting player), and GStrike uses native gsDeclare/gsTarget. No unresolved failure."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T14:14:58.513Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm25ex2-052": 4,
+      "dm25ex4-S13": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

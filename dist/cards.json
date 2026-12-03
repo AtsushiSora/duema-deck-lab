@@ -390734,21 +390734,136 @@
       ],
       "supportBatch": "phase-2531",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-052",
+      "name": "ボルメテウス・ミリオン・ブレイン",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこの呪文を唱える時、自分の墓地にあるカードを好きな枚数、超次元ゾーンに置いてもよい。こうして超次元ゾーンに置いたカード１枚につき、この呪文を唱えるコストを１少なくする。ただし、コストは１以下にならない。\nカードを３枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-052",
+      "limit": 4,
+      "gStrike": true,
+      "g2532ExtraCost": {
+        "zone": "grave",
+        "amount": 1,
+        "minimum": 2
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 3
+        }
+      ],
+      "supportBatch": "phase-2532",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-S13",
+      "name": "鬼修羅と跳次元の決断",
+      "civ": "光/水/火",
+      "civilizations": [
+        "光",
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "この呪文を唱える時、自分の手札を１枚、超次元ゾーンに置いてもよい。そうしたら、この呪文を唱えるコストを２少なくする。\n次の中から２回選ぶ。同じものを選んでもよい。\n▶相手のエレメントを１つ選び、持ち主の超次元ゾーンに置く。\n▶跳次元召喚６（コスト６以下で、その文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚してもよい）\n▶このターン、自分のクリーチャー１体に「スピードアタッカー」を与え、そのクリーチャーはブロックされない。このターンの終わりに、そのクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S13",
+      "limit": 4,
+      "g2532ExtraCost": {
+        "zone": "hand",
+        "amount": 2,
+        "maximum": 1
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g1045Preselect": 2,
+          "modes": [
+            {
+              "label": "相手のエレメント1つを持ち主の超次元ゾーンへ",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "extra",
+                  "toOwnerExtra": true
+                }
+              ]
+            },
+            {
+              "label": "跳次元召喚6",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "extra",
+                  "n": 1,
+                  "deploy": true,
+                  "execution": true,
+                  "optional": true,
+                  "g1104PsychicFaces": true,
+                  "g1321Teleport": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 6,
+                    "g1321ManaCivilizations": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "自分の1体にSA・ブロックされない・終了時アンタップ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "battle",
+                  "owner": "self",
+                  "n": 1,
+                  "filter": {
+                    "creature": true
+                  },
+                  "g335Grant": {
+                    "speedAttacker": true,
+                    "unblockable": true
+                  },
+                  "g2532EndUntap": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2532",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2531,
-    "checkedAt": "2026-12-03T14:00:16.543Z",
-    "baseCount": 11559,
+    "phase": 2532,
+    "checkedAt": "2026-12-03T14:14:58.513Z",
+    "baseCount": 11561,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11561,
+    "totalCount": 11563,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39762/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -431660,6 +431775,21 @@
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2531,
+        "checkedAt": "2026-12-03T14:00:16.543Z",
+        "baseCount": 11559,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11561,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39762/"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
         ]
       }
     ]

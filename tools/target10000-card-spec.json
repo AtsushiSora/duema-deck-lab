@@ -188584,5 +188584,127 @@
         }
       ]
     }
+  },
+  "dm25ex2-052": {
+    "phase": 2532,
+    "faces": [
+      {
+        "name": "ボルメテウス・ミリオン・ブレイン",
+        "typeText": "呪文",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこの呪文を唱える時、自分の墓地にあるカードを好きな枚数、超次元ゾーンに置いてもよい。こうして超次元ゾーンに置いたカード１枚につき、この呪文を唱えるコストを１少なくする。ただし、コストは１以下にならない。\nカードを３枚引く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "g2532ExtraCost": {
+        "zone": "grave",
+        "amount": 1,
+        "minimum": 2
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 3
+        }
+      ]
+    }
+  },
+  "dm25ex4-S13": {
+    "phase": 2532,
+    "faces": [
+      {
+        "name": "鬼修羅と跳次元の決断",
+        "typeText": "呪文",
+        "civilizationText": "光/水/火",
+        "civilizations": [
+          "光",
+          "水",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "この呪文を唱える時、自分の手札を１枚、超次元ゾーンに置いてもよい。そうしたら、この呪文を唱えるコストを２少なくする。\n次の中から２回選ぶ。同じものを選んでもよい。\n▶相手のエレメントを１つ選び、持ち主の超次元ゾーンに置く。\n▶跳次元召喚６（コスト６以下で、その文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚してもよい）\n▶このターン、自分のクリーチャー１体に「スピードアタッカー」を与え、そのクリーチャーはブロックされない。このターンの終わりに、そのクリーチャーをアンタップする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2532ExtraCost": {
+        "zone": "hand",
+        "amount": 2,
+        "maximum": 1
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g1045Preselect": 2,
+          "modes": [
+            {
+              "label": "相手のエレメント1つを持ち主の超次元ゾーンへ",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "extra",
+                  "toOwnerExtra": true
+                }
+              ]
+            },
+            {
+              "label": "跳次元召喚6",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "extra",
+                  "n": 1,
+                  "deploy": true,
+                  "execution": true,
+                  "optional": true,
+                  "g1104PsychicFaces": true,
+                  "g1321Teleport": true,
+                  "filter": {
+                    "creature": true,
+                    "max": 6,
+                    "g1321ManaCivilizations": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "自分の1体にSA・ブロックされない・終了時アンタップ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "battle",
+                  "owner": "self",
+                  "n": 1,
+                  "filter": {
+                    "creature": true
+                  },
+                  "g335Grant": {
+                    "speedAttacker": true,
+                    "unblockable": true
+                  },
+                  "g2532EndUntap": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }
