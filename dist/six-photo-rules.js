@@ -6884,9 +6884,41 @@ export function createSixPhotoRules(api){
     t.partners?group.map(x=>x.uid):group[0].uid,group.reduce((n,x)=>n+(x.tapped?-5:5),0),group[0].cardId)));
   break;
  }
+ case'g34_FlipFaces2496':{
+  if(t.psychicOnly){
+   const units=s.players.flatMap(own=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&card(x).psychic&&api.isCreature(s,x))),allowed=new Set(targetOptions(s,t.p,units).map(o=>o.value));
+   const rows=s.players.flatMap((own,owner)=>own.battle.filter(x=>allowed.has(x.uid)).map(x=>opt(card(x).name,{uid:x.uid,incarnation:x.incarnation||0,owner},8,x.cardId)));
+   if(rows.length)choice(s,{...t,op:'g34_FlipPick2496'},'裏返すか決めるサイキック・クリーチャーを1体選ぶ',rows);
+   break;
+  }
+  const selected=t.selected||[],rows=s.players.flatMap((own,owner)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&!selected.some(r=>r.uid===x.uid)).flatMap(x=>{
+   const c=card(x);if(!(c.psychic&&api.isCreature(s,x)||!t.psychicOnly&&c.dragheart)||!api.targetable(s,t.p,owner,x))return [];
+   return api.faceOptions2496(s,x,!!t.psychicOnly).map(r=>opt(c.name+' → '+r.name,{uid:x.uid,incarnation:x.incarnation||0,owner,face:r.face},owner===t.p?6+r.cost:8-cost(c),x.cardId));
+  }));
+  if(rows.length)choice(s,{...t,selected},'裏返すカードと面を選ぶ',[...rows,opt('裏返す選択を終える',null,selected.length?12:0)]);
+  else put(s,{...t,op:'g34_FlipPrepare2496',selected,index:0});
+  break;
+ }
+ case'g34_FlipChosen2496':{
+  const ref=t.reference,x=s.players[ref.owner].battle.find(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation);
+  const rows=x?api.faceOptions2496(s,x,true):[];
+  if(rows.length)choice(s,{...t,op:'g34_FlipFaces2496',implicitSelection:true,selected:[]},'選んだクリーチャーを裏返す？',[...rows.map(r=>opt(r.name,{...ref,face:r.face},8+r.cost,x.cardId)),skip()]);
+  break;
+ }
+ case'g34_FlipPrepare2496':{
+  const selected=t.selected||[],row=selected[t.index||0];
+  if(!row){for(const r of selected)api.flipFace2496(s,r);api.powerCleanup(s);break;}
+  const x=s.players[row.owner].battle.find(y=>y.uid===row.uid&&(y.incarnation||0)===row.incarnation);
+  if(!x?.psychicLinks?.length){put(s,{...t,index:(t.index||0)+1});break;}
+  const parts=[x,...x.psychicLinks],continuing=s.attack?.attacker===x.uid&&!row.continuing;
+  const attachment=api.faceAttachments2496(s,row.owner,x).find(y=>!row.attachments?.[y.uid]);
+  if(continuing||attachment)choice(s,{...t,owner:t.p,p:continuing?s.active:attachment.owner,implicitSelection:true,attachment:attachment?.uid,continuing},continuing?'攻撃を続けるクリーチャーを選ぶ':'付いているカードを引き継ぐクリーチャーを選ぶ',parts.map(y=>opt(card(y.cardId).name,y.uid,8,y.cardId)));
+  else put(s,{...t,index:(t.index||0)+1});
+  break;
+ }
  case'g34_Awaken1095':{
   const x=own.battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===t.incarnation&&!y.sealed);
-  if(!x||x.g1085Awakened&&!t.loop||t.g2494ManaMin!==undefined&&own.mana.length<t.g2494ManaMin)break;
+  if(!x||t.g2496Psychics&&creatures(s,t.p).filter(y=>!y.sealed&&card(y).psychic).length<3||x.g1085Awakened&&!t.loop||t.g2494ManaMin!==undefined&&own.mana.length<t.g2494ManaMin)break;
   // Named loop faces do not toggle again when another queued trigger already reached that face.
   if(t.g1730Face!==undefined&&!!x.g1085Awakened===t.g1730Face)break;
   if(t.loop){api.awakenPsychic(s,t.p,x,true);break;}
@@ -13636,6 +13668,16 @@ export function createSixPhotoRules(api){
   }else{api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);}
   break;
  }
+ case'g34_FlipFaces2496':{
+  const selected=[...(t.selected||[])];if(v)selected.push(v);
+  put(s,{...t,selected,op:v&&!t.psychicOnly?'g34_FlipFaces2496':'g34_FlipPrepare2496',index:0});break;
+ }
+ case'g34_FlipPrepare2496':{
+  const selected=structuredClone(t.selected),row=selected[t.index||0];
+  if(t.continuing)row.continuing=v;else(row.attachments??={})[t.attachment]=v;
+  put(s,{...t,p:t.owner,selected,attachment:undefined,continuing:undefined});break;
+ }
+ case'g34_FlipPick2496':if(v)put(s,{...t,op:'g34_FlipChosen2496',reference:v});break;
  case'g34_Put':doPut(s,t,v);break;
  case'g34_SeraphinaPick2240':{
   if(!v){finishSeraphina2240(s,t);break;}
@@ -16157,6 +16199,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(!watch||!creature&&!watch.g765Element||x.sealed||x.uid===y.uid&&
     (!watch.g1324IncludeSelf||options.selfMuted||api.selfStopped(s,p))||watch.who!=='both'&&owner!==(watch.who==='opponent'?1-p:p))continue;
    if(watch.g2494AnyCreature&&api.selfStopped(s,owner))continue;
+   if(watch.g2496Psychics&&creatures(s,owner).filter(y=>!y.sealed&&card(y).psychic).length<3)continue;
    if(watch.g2023Verbena&&(s.active!==p||options.paidMana))continue;
    if(watch.g1635FirstEvolution){const first=s.g1635EvolutionEntries?.[p];if(first?.turn!==s.turn||first.uid!==y.uid||first.incarnation!==(y.incarnation||0))continue;}
    if(watch.g1175OutsideHand&&(!options.origin||options.origin==='hand'))continue;

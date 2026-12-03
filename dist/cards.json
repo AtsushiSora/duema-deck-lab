@@ -386757,19 +386757,145 @@
       ],
       "supportBatch": "phase-2495",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx19-v03",
+      "name": "覚星龍界 剣聖ジゲン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 14000,
+      "race": "ガイアール・コマンド・ドラゴン",
+      "text": "スピードアタッカー\nこのクリーチャーが攻撃する時、ドラグハートとサイキック・クリーチャーを好きな数、裏返してもよい。\nこのクリーチャーがバトルに勝った時、このクリーチャーをアンタップしてもよい。\nT・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx19-v03",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "FlipFaces2496"
+        }
+      ],
+      "g189BattleWin": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2496",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-004",
+      "name": "時空の吸引ドンドン・クロウラー",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "アースイーター",
+      "text": "このクリーチャーが出た時、呪文を１枚、自分の墓地から手札に戻してもよい。\n覚醒：自分のクリーチャーが出た時、自分のサイキック・クリーチャーが３体以上あれば、このクリーチャーをコストが大きいほうに裏返す。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【呪文面】\nW・ブレイカー\nこのクリーチャーはブロックされない。\nこのクリーチャーが攻撃する時、カードを１枚引く。その後、サイキック・クリーチャーを１体選び、それを次に大きいか小さいコストの面に裏返してもよい。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-004",
+      "limit": 4,
+      "psychic": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "filter": {
+            "type": "spell"
+          },
+          "n": 1,
+          "to": "hand",
+          "optional": true
+        }
+      ],
+      "g314OtherEntry": {
+        "who": "self",
+        "g1324IncludeSelf": true,
+        "g2494AnyCreature": true,
+        "g2496Psychics": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Awaken1095",
+            "g1102DirectAwaken": true,
+            "g2496Psychics": true
+          }
+        ]
+      },
+      "g1085Back": {
+        "name": "新世界の覚醒者サイバー・NX・ワールド",
+        "type": "creature",
+        "cost": 6,
+        "power": 7000,
+        "race": "サイバー・コマンド",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "breaker": 2,
+        "unblockable": true,
+        "g1085Release": true,
+        "g34Tasks": [],
+        "g314OtherEntry": null,
+        "g34Attack": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "FlipFaces2496",
+            "psychicOnly": true
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-004b.jpg"
+      },
+      "supportBatch": "phase-2496",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2495,
-    "checkedAt": "2026-12-03T05:19:13.031Z",
-    "baseCount": 11483,
+    "phase": 2496,
+    "checkedAt": "2026-12-03T05:32:46.634Z",
+    "baseCount": 11485,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11485,
+    "totalCount": 11487,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44607/",
-      "https://dm.takaratomy.co.jp/rule/qa/34242/"
+      "https://dm.takaratomy.co.jp/rule/qa/49534/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37203/",
+      "https://dm.takaratomy.co.jp/rule/qa/48130/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37195/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37196/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37197/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37198/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37199/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37200/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37201/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37202/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37215/",
+      "https://dm.takaratomy.co.jp/rule/qa/38711/",
+      "https://dm.takaratomy.co.jp/rule/qa/38712/",
+      "https://dm.takaratomy.co.jp/rule/qa/38713/",
+      "https://dm.takaratomy.co.jp/rule/qa/40921/",
+      "https://dm.takaratomy.co.jp/rule/qa/49534/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -427119,6 +427245,22 @@
         "totalCount": 11483,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2495,
+        "checkedAt": "2026-12-03T05:19:13.031Z",
+        "baseCount": 11483,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11485,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44607/",
+          "https://dm.takaratomy.co.jp/rule/qa/34242/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -179976,5 +179976,176 @@
         }
       ]
     }
+  },
+  "dmx19-v03": {
+    "phase": 2496,
+    "faces": [
+      {
+        "name": "覚星龍界 剣聖ジゲン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "スピードアタッカー\nこのクリーチャーが攻撃する時、ドラグハートとサイキック・クリーチャーを好きな数、裏返してもよい。\nこのクリーチャーがバトルに勝った時、このクリーチャーをアンタップしてもよい。\nT・ブレイカー",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "FlipFaces2496"
+        }
+      ],
+      "g189BattleWin": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmbd13-008": {
+    "phase": 2496,
+    "faces": [
+      {
+        "name": "覚星龍界 剣聖ジゲン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "スピードアタッカー\nT・ブレイカー\nこのクリーチャーが攻撃する時、ドラグハートとサイキック・クリーチャーを好きな数、裏返してもよい。\nこのクリーチャーがバトルに勝った時、このクリーチャーをアンタップしてもよい。",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "14000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "FlipFaces2496"
+        }
+      ],
+      "g189BattleWin": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm25ex4-004": {
+    "phase": 2496,
+    "faces": [
+      {
+        "name": "時空の吸引ドンドン・クロウラー",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーが出た時、呪文を１枚、自分の墓地から手札に戻してもよい。\n覚醒：自分のクリーチャーが出た時、自分のサイキック・クリーチャーが３体以上あれば、このクリーチャーをコストが大きいほうに裏返す。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+        "race": "アースイーター",
+        "powerText": "3000",
+        "missingFields": []
+      },
+      {
+        "name": "新世界の覚醒者サイバー・NX・ワールド",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "W・ブレイカー\nこのクリーチャーはブロックされない。\nこのクリーチャーが攻撃する時、カードを１枚引く。その後、サイキック・クリーチャーを１体選び、それを次に大きいか小さいコストの面に裏返してもよい。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+        "race": "サイバー・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "filter": {
+            "type": "spell"
+          },
+          "n": 1,
+          "to": "hand",
+          "optional": true
+        }
+      ],
+      "g314OtherEntry": {
+        "who": "self",
+        "g1324IncludeSelf": true,
+        "g2494AnyCreature": true,
+        "g2496Psychics": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Awaken1095",
+            "g1102DirectAwaken": true,
+            "g2496Psychics": true
+          }
+        ]
+      },
+      "g1085Back": {
+        "name": "新世界の覚醒者サイバー・NX・ワールド",
+        "type": "creature",
+        "cost": 6,
+        "power": 7000,
+        "race": "サイバー・コマンド",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "breaker": 2,
+        "unblockable": true,
+        "g1085Release": true,
+        "g34Tasks": [],
+        "g314OtherEntry": null,
+        "g34Attack": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "FlipFaces2496",
+            "psychicOnly": true
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-004b.jpg"
+      }
+    }
   }
 }
