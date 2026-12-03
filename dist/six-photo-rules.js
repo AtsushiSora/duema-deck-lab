@@ -5098,6 +5098,13 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'SelfGrant754',grant:{entryPlayerAttack:true}},...(n?[{op:'SelfExtraBreak444',amount:n,g969FollowControl:true}]:[])]);
   break;
  }
+ case'g34_GlennMill2546':{
+  const moved=api.mill(s,t.p,1)||[];
+  if(s.winner!==null||!moved.some(y=>race(card(y),'ドラゴン')))break;
+  const x=own.battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===t.incarnation&&!y.faceDown&&!y.g1085Awakened);
+  if(x&&card(x.cardId).g2546Glenn)api.flipFace2496(s,{owner:t.p,uid:x.uid,incarnation:x.incarnation||0,face:'back'});
+  break;
+ }
  case'g34_PsychicCross2545':{
   const x=own.battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===t.incarnation&&!y.sealed&&!y.faceDown&&!y.g1085Awakened);
   if(x&&card(x).g2545FlipCross)choice(s,t,'クロスギア側に裏返し、出たクリーチャーに無料でクロスする？',[

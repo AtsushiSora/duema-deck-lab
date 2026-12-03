@@ -391670,18 +391670,151 @@
       },
       "supportBatch": "phase-2545",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-059",
+      "name": "魔導獣イエス・コレヨリ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "エンジェル・コマンド/デーモン・コマンド/サムライ",
+      "text": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが攻撃する時、相手の手札を見ないで１枚選び、捨てさせる。\nこのクリーチャーが離れる時、かわりに、クロスギア側に裏返す。\n【呪文面】\nクロスギア（自分のターン中、このクロスギアのコストを支払って、クリーチャーにクロスしてもよい。そのクリーチャーが離れても、このカードは残る。）\nこれをクロスしたクリーチャーのパワーを+4000し、「ブロッカー」を与える。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）\nこれをクロスしたクリーチャーが攻撃する時、相手の手札を見ないで１枚選び、捨てさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-059",
+      "limit": 4,
+      "psychic": true,
+      "blocker": true,
+      "g34Attack": [
+        {
+          "op": "BlindDiscard773"
+        }
+      ],
+      "g2546LeaveToGear": true,
+      "g1085Back": {
+        "type": "gear",
+        "name": "次元の至宝 オール・イエス",
+        "cost": 2,
+        "power": 0,
+        "race": "サムライ",
+        "civ": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-059b.jpg",
+        "g123CrossPower": 4000,
+        "g945CrossBlocker": true,
+        "g931CrossAttack": [
+          {
+            "op": "BlindDiscard773"
+          }
+        ],
+        "blocker": null,
+        "g34Attack": null,
+        "g2546LeaveToGear": null
+      },
+      "supportBatch": "phase-2546",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex1-040",
+      "name": "爆剣士グレンモルト剣",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 5000,
+      "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆",
+      "text": "自分のドラグハートまたはクロスギアがなければ、このクリーチャーは攻撃できない。\n自分のターンのはじめに、自分の山札の上から１枚目を墓地に置いてもよい。それがドラゴンなら、このクリーチャーを《龍剣 星王紅鬼勝》（ルビ：りゅうけん せいおうこうきしょう）側に裏返す。\n【呪文面】\nクロスギア：このカードをバトルゾーンに置く。クリーチャーにクロスするには、このカードのコストをもう一度支払う。そのクリーチャーが離れても、このカードは残る。\nこれがクロスされている間、自分の多色クリーチャーすべてに「スピードアタッカー」を与え、パワーを+3000する。\nこれをクロスしたクリーチャーが攻撃する時、コスト６以下の多色クリーチャーを１体、自分のマナゾーンから出してもよい。\nこのクロスギアを、コストを支払わずにドラゴンにクロスしてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-040",
+      "limit": 4,
+      "psychic": true,
+      "g2546Glenn": true,
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "max": 0,
+            "g557Elements": true,
+            "filter": {
+              "any": [
+                {
+                  "g1451Dragheart": true
+                },
+                {
+                  "g201Gear": true
+                }
+              ]
+            }
+          }
+        },
+        "grants": {
+          "noAttack": true
+        }
+      },
+      "g174Start": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "GlennMill2546"
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "type": "gear",
+        "name": "龍剣 星王紅鬼勝",
+        "cost": 6,
+        "power": 0,
+        "race": "",
+        "civ": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex1-040b.jpg",
+        "g2546CrossMulticolorAura": true,
+        "g2546FreeCrossDragon": true,
+        "g931CrossAttack": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "deploy": true,
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "multi": true,
+              "max": 6
+            }
+          }
+        ],
+        "g260Self": null,
+        "g174Start": null,
+        "g2546Glenn": null
+      },
+      "supportBatch": "phase-2546",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2545,
-    "checkedAt": "2026-12-03T17:27:09.727Z",
-    "baseCount": 11580,
+    "phase": 2546,
+    "checkedAt": "2026-12-03T18:32:27.560Z",
+    "baseCount": 11582,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11582,
+    "totalCount": 11584,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42362/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -432812,6 +432945,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/42371/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2545,
+        "checkedAt": "2026-12-03T17:27:09.727Z",
+        "baseCount": 11580,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11582,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42362/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

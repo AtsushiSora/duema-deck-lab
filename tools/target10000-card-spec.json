@@ -190714,5 +190714,280 @@
         "g2545FlipCross": null
       }
     }
+  },
+  "dm23ex2-059": {
+    "phase": 2546,
+    "faces": [
+      {
+        "name": "魔導獣イエス・コレヨリ",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが攻撃する時、相手の手札を見ないで１枚選び、捨てさせる。\nこのクリーチャーが離れる時、かわりに、クロスギア側に裏返す。",
+        "race": "エンジェル・コマンド/デーモン・コマンド/サムライ",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "次元の至宝 オール・イエス",
+        "typeText": "サイキック・クロスギア",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "クロスギア（自分のターン中、このクロスギアのコストを支払って、クリーチャーにクロスしてもよい。そのクリーチャーが離れても、このカードは残る。）\nこれをクロスしたクリーチャーのパワーを+4000し、「ブロッカー」を与える。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）\nこれをクロスしたクリーチャーが攻撃する時、相手の手札を見ないで１枚選び、捨てさせる。",
+        "race": "サムライ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "blocker": true,
+      "g34Attack": [
+        {
+          "op": "BlindDiscard773"
+        }
+      ],
+      "g2546LeaveToGear": true,
+      "g1085Back": {
+        "type": "gear",
+        "name": "次元の至宝 オール・イエス",
+        "cost": 2,
+        "power": 0,
+        "race": "サムライ",
+        "civ": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-059b.jpg",
+        "g123CrossPower": 4000,
+        "g945CrossBlocker": true,
+        "g931CrossAttack": [
+          {
+            "op": "BlindDiscard773"
+          }
+        ],
+        "blocker": null,
+        "g34Attack": null,
+        "g2546LeaveToGear": null
+      }
+    }
+  },
+  "dm22ex1-040": {
+    "phase": 2546,
+    "faces": [
+      {
+        "name": "爆剣士グレンモルト剣",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分のドラグハートまたはクロスギアがなければ、このクリーチャーは攻撃できない。\n自分のターンのはじめに、自分の山札の上から１枚目を墓地に置いてもよい。それがドラゴンなら、このクリーチャーを《龍剣 星王紅鬼勝》（ルビ：りゅうけん せいおうこうきしょう）側に裏返す。",
+        "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "龍剣 星王紅鬼勝",
+        "typeText": "サイキック・クロスギア",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "クロスギア：このカードをバトルゾーンに置く。クリーチャーにクロスするには、このカードのコストをもう一度支払う。そのクリーチャーが離れても、このカードは残る。\nこれがクロスされている間、自分の多色クリーチャーすべてに「スピードアタッカー」を与え、パワーを+3000する。\nこれをクロスしたクリーチャーが攻撃する時、コスト６以下の多色クリーチャーを１体、自分のマナゾーンから出してもよい。\nこのクロスギアを、コストを支払わずにドラゴンにクロスしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g2546Glenn": true,
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "max": 0,
+            "g557Elements": true,
+            "filter": {
+              "any": [
+                {
+                  "g1451Dragheart": true
+                },
+                {
+                  "g201Gear": true
+                }
+              ]
+            }
+          }
+        },
+        "grants": {
+          "noAttack": true
+        }
+      },
+      "g174Start": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "GlennMill2546"
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "type": "gear",
+        "name": "龍剣 星王紅鬼勝",
+        "cost": 6,
+        "power": 0,
+        "race": "",
+        "civ": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex1-040b.jpg",
+        "g2546CrossMulticolorAura": true,
+        "g2546FreeCrossDragon": true,
+        "g931CrossAttack": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "deploy": true,
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "multi": true,
+              "max": 6
+            }
+          }
+        ],
+        "g260Self": null,
+        "g174Start": null,
+        "g2546Glenn": null
+      }
+    }
+  },
+  "dm23ex2-033": {
+    "phase": 2546,
+    "faces": [
+      {
+        "name": "爆剣士グレンモルト剣",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分のドラグハートまたはクロスギアがなければ、このクリーチャーは攻撃できない。\n自分のターンのはじめに、自分の山札の上から１枚目を墓地に置いてもよい。それがドラゴンなら、このクリーチャーをクロスギア側に裏返す。",
+        "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆",
+        "powerText": "5000",
+        "missingFields": []
+      },
+      {
+        "name": "龍剣 星王紅鬼勝",
+        "typeText": "サイキック・クロスギア",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "クロスギア\nこれがクロスされている間、自分の多色クリーチャーすべてに「スピードアタッカー」を与え、パワーを+3000する。\nこれをクロスしたクリーチャーが攻撃する時、コスト６以下の多色クリーチャーを１体、自分のマナゾーンから出してもよい。\nこのクロスギアを、コストを支払わずにドラゴンにクロスしてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g2546Glenn": true,
+      "g260Self": {
+        "filter": {
+          "g370BattleCount": {
+            "max": 0,
+            "g557Elements": true,
+            "filter": {
+              "any": [
+                {
+                  "g1451Dragheart": true
+                },
+                {
+                  "g201Gear": true
+                }
+              ]
+            }
+          }
+        },
+        "grants": {
+          "noAttack": true
+        }
+      },
+      "g174Start": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "GlennMill2546"
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "type": "gear",
+        "name": "龍剣 星王紅鬼勝",
+        "cost": 6,
+        "power": 0,
+        "race": "",
+        "civ": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex1-040b.jpg",
+        "g2546CrossMulticolorAura": true,
+        "g2546FreeCrossDragon": true,
+        "g931CrossAttack": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "deploy": true,
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "multi": true,
+              "max": 6
+            }
+          }
+        ],
+        "g260Self": null,
+        "g174Start": null,
+        "g2546Glenn": null
+      }
+    }
   }
 }

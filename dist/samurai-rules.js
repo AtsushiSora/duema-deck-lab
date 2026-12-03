@@ -12,6 +12,8 @@ export function createSamuraiRules(api){
  };
  const attached=(s,p,x)=>gears(s,p).filter(g=>g.crossedTo?.uid===x.uid&&g.crossedTo.incarnation===(x.incarnation||0));
  const active=(s,g)=>!api.ignored(s,g);
+ // A crossed StarKing sword affects every own multicolor creature, including other hosts.
+ const multicolorAura2546=(s,p,c)=>colors(c).length>1?gears(s,p).filter(g=>!g.faceDown&&!g.sealed&&card(g).g2546CrossMulticolorAura&&active(s,g)&&live(s,p,g)).length:0;
  // Phase1715: pairing tests physical attached cards; a muted partner still has its name.
  const paired=(s,p,x,name)=>attached(s,p,x).some(g=>!g.faceDown&&!g.sealed&&live(s,p,g)===x&&[card(g).name,...(card(g).additionalNames||[])].includes(name));
  const optionalReducers=(s,p,c)=>c.type==='creature'?gears(s,p).filter(g=>active(s,g)&&!g.sealed&&!g.faceDown&&!live(s,p,g)&&(card(g).zangeki&&(dragon(c)||samurai(c))||card(g).g1722DragonDiscount&&dragon(c))).length:0;
@@ -37,7 +39,7 @@ export function createSamuraiRules(api){
 
  }
  const crossPayment=(g,reduction=0,alternative=false)=>({...card(g),crossing:true,...(alternative?{cost:card(g).g1720CrossAlternativeCost}:{}),...(reduction?{g933CrossReduction:reduction}:{})});
- function freeCross(g,c,x){return c.type==='creature'&&(g.g1724FreeCross||g.g1723FreeEvolutionGod&&(api.isEvolution(x)||x.godLinks?.length&&String(c.race).includes('ゴッド'))||g.doss&&samurai(c)||g.zangeki&&(c.name===mushaName||c.additionalNames?.includes(mushaName))||g.g1710FreeCrossName&&[c.name,...(c.additionalNames||[])].some(name=>(Array.isArray(g.g1710FreeCrossName)?g.g1710FreeCrossName:[g.g1710FreeCrossName]).some(part=>name.includes(part))));}
+ function freeCross(g,c,x){return c.type==='creature'&&(g.g1724FreeCross||g.g2546FreeCrossDragon&&dragon(c)||g.g1723FreeEvolutionGod&&(api.isEvolution(x)||x.godLinks?.length&&String(c.race).includes('ゴッド'))||g.doss&&samurai(c)||g.zangeki&&(c.name===mushaName||c.additionalNames?.includes(mushaName))||g.g1710FreeCrossName&&[c.name,...(c.additionalNames||[])].some(name=>(Array.isArray(g.g1710FreeCrossName)?g.g1710FreeCrossName:[g.g1710FreeCrossName]).some(part=>name.includes(part))));}
  const protect=(s,p,n)=>{const own=s.players[p];const uids=policyLook(s,p,n,own.deck,api).map(x=>x.uid);(own.g18Protected??=[]).push(...uids);return uids;};
  const release=(own,uids)=>own.g18Protected=(own.g18Protected||[]).filter(uid=>!uids.includes(uid));
  function run(s,t){if(!t.op.startsWith('g18_'))return false;const own=s.players[t.p];switch(t.op){
@@ -289,7 +291,7 @@ export function createSamuraiRules(api){
   if(s.attackLifecycle?.g1724FinalRefs?.some(r=>api.allLayers(x).some(y=>y.uid===r.uid&&(y.incarnation||0)===r.incarnation)))c={...c,gBreaker:true};
 
   for(const g of attached(s,p,x))if(card(g).g1715CrossGrant&&!g.faceDown&&!g.sealed&&live(s,p,g)===x&&active(s,g))c={...c,...card(g).g1715CrossGrant};
-  let speed=false,blocker=false,slayers=0,attackBonus=0;
+  let speed=multicolorAura2546(s,p,c)>0,blocker=false,slayers=0,attackBonus=0;
   for(const owner of [p,1-p])for(const g of s.players[owner].battle){
    const def=card(g);
    if((!def.g932UncrossedSpeed&&!def.g932UncrossedSlayer&&!def.g945CrossBlocker&&!def.g1312CrossSpeed&&!def.g1706CrossSlayer&&!def.g1706CrossTap&&!def.g1707CrossAttackBonus)||g.faceDown||g.sealed||!active(s,g))continue;
@@ -343,7 +345,7 @@ export function createSamuraiRules(api){
   }
   return count;
  },
- power(s,p,x,c){if(p<0||!api.isCreature(s,x))return 0;const crossed=attached(s,p,x).filter(g=>!g.faceDown&&!g.sealed&&live(s,p,g)===x);return crossed.filter(g=>active(s,g)).reduce((n,g)=>n+(card(g).g1713CrossGearPower||0)*crossed.length+(card(g).g1719CrossCostPower?cost(c)*card(g).g1719CrossCostPower:0)+(card(g).g1717CrossTappedPower?card(g).g1717CrossTappedPower*s.players.flatMap(own=>own.battle).filter(y=>y.tapped&&!y.sealed&&!y.faceDown&&api.isCreature(s,y)).length:0)+(card(g).g1715CrossPower?(paired(s,p,x,card(g).g1715CrossPower.name)?card(g).g1715CrossPower.paired:card(g).g1715CrossPower.base):0),0)+(x.sealed?0:crossedRacePower(s,c))+attached(s,p,x).filter(g=>!g.faceDown&&active(s,g)).reduce((n,g)=>n+(card(g).g123CrossPower||0),0)+attached(s,p,x).filter(g=>card(g).takion&&active(s,g)).length*1000+((dragon(card(x))||samurai(card(x)))?gears(s,p).filter(g=>card(g).zangeki&&active(s,g)&&live(s,p,g)&&((c)=>dragon(c)||samurai(c))(card(live(s,p,g)))).length*2000:0);},
+ power(s,p,x,c){if(p<0||!api.isCreature(s,x))return 0;const aura2546=3000*multicolorAura2546(s,p,c);const crossed=attached(s,p,x).filter(g=>!g.faceDown&&!g.sealed&&live(s,p,g)===x);return aura2546+crossed.filter(g=>active(s,g)).reduce((n,g)=>n+(card(g).g1713CrossGearPower||0)*crossed.length+(card(g).g1719CrossCostPower?cost(c)*card(g).g1719CrossCostPower:0)+(card(g).g1717CrossTappedPower?card(g).g1717CrossTappedPower*s.players.flatMap(own=>own.battle).filter(y=>y.tapped&&!y.sealed&&!y.faceDown&&api.isCreature(s,y)).length:0)+(card(g).g1715CrossPower?(paired(s,p,x,card(g).g1715CrossPower.name)?card(g).g1715CrossPower.paired:card(g).g1715CrossPower.base):0),0)+(x.sealed?0:crossedRacePower(s,c))+attached(s,p,x).filter(g=>!g.faceDown&&active(s,g)).reduce((n,g)=>n+(card(g).g123CrossPower||0),0)+attached(s,p,x).filter(g=>card(g).takion&&active(s,g)).length*1000+((dragon(card(x))||samurai(card(x)))?gears(s,p).filter(g=>card(g).zangeki&&active(s,g)&&live(s,p,g)&&((c)=>dragon(c)||samurai(c))(card(live(s,p,g)))).length*2000:0);},
  entry(s,p,x,options){
   const c=card(x);
   if(c.type==='gear'&&c.g1724EntryGearGrave&&!options.selfMuted&&!options.allEntryMuted&&active(s,x))
