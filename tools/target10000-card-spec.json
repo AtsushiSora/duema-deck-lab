@@ -193318,5 +193318,49 @@
         }
       ]
     }
+  },
+  "dm23ex3-005": {
+    "phase": 2564,
+    "faces": [
+      {
+        "name": "偽りの名 リベルラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "ブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーが出た時、または自分のターンのはじめに、自分のマナゾーンにあるカードを１枚、裏向きにしてもよい。\n各ターン、はじめて相手が使ったカードの効果で、相手はこのクリーチャーを選べない。\n水晶武装４：自分のマナゾーンに裏向きのカードが４枚以上あれば、自分の呪文を唱える時、自分のマナゾーンにある無色カードをすべての文明のカードとして扱い、自分の呪文を唱えるコストを４少なくする。ただし、コストは０以下にはならない。",
+        "race": "ポセイディア・ドラゴン/アンノウン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ManaDown426"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "ManaDown426"
+        }
+      ],
+      "g2564LiberaFirst": true,
+      "g260Self": {
+        "filter": {
+          "g286FaceDownMana": 4
+        },
+        "grants": {
+          "g467SpellReduction": 4,
+          "g2564ColorlessSpellMana": true
+        }
+      }
+    }
   }
 }
