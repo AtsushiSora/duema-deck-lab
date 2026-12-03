@@ -1,3 +1,4 @@
+import {createPsychic2530} from './psychic2530-rules.js';
 import {inheritSoul404} from './super-soul.js?v=0.722.33-tabletop-20261130';
 import {physicalRarity2481} from './physical-print-metadata2481.js';
 import {createDragheart2379} from './dragheart2379-rules.js';
@@ -43,6 +44,7 @@ export function createSixPhotoRules(api){
  const jet2375=createJet2375(api);
  const saint2374=createSaint2374(api,{untapped:(...a)=>combined.untapped(...a)});
  const psychic2373=createPsychic2373(api,{look:(...a)=>look(...a),release:(...a)=>release(...a)});
+ const psychic2530=createPsychic2530(api,{start:(...a)=>start(...a),put,cardRows:cardMoveRows579,creatures,targetOptions,move});
  const psychic2372=createPsychic2372(api,{start:(...a)=>start(...a),host:sourceHost474});
  const gneo2371=createGNeo2371(api,{start:(...a)=>start(...a),matches:(...a)=>matches(...a),zoneMove:(...a)=>zoneMove(...a)});
  const gokudragon2369=createGokudragon2369(api,{start:(...a)=>start(...a),host:sourceHost474});
@@ -560,7 +562,7 @@ export function createSixPhotoRules(api){
   const op=/^(?:g31_|g35_|g393[CDJP]_|g9Number$)/.test(d.op)?d.op:'g34_'+d.op;
   return task(op,p,source,{...more,...d,op,p:d.p??p,source});
  });
- const start=(s,t,defs)=>put(s,...tasks(t.p,t.source,defs,{uid:t.uid,incarnation:t.incarnation||0,controller:t.controller??t.p,moved:t.moved||0,...(t.g2484FirstCast!==undefined?{g2484FirstCast:t.g2484FirstCast}:{}),...(t.g2444TyrannoBase!==undefined?{g2444TyrannoBase:t.g2444TyrannoBase}:{}),...(t.g2287GodSource?{g2287GodSource:t.g2287GodSource}:{}),...(t.g2272LastGraveArrival!==undefined?{g2272LastGraveArrival:t.g2272LastGraveArrival}:{}),...(t.g1772CarrierCost!==undefined?{g1772CarrierCost:t.g1772CarrierCost}:{}),...(t.g1771HostCost!==undefined?{g1771HostCost:t.g1771HostCost}:{}),...(t.lastKnownCount!==undefined?{lastKnownCount:t.lastKnownCount}:{}),...(t.g692LastPower!==undefined?{g692LastPower:t.g692LastPower}:{}),...(t.g1184LastRaces!==undefined?{g1184LastRaces:t.g1184LastRaces}:{}),...(t.g1059LastEvolution!==undefined?{g1059LastEvolution:t.g1059LastEvolution}:{}),...(t.g1064LastTapped!==undefined?{g1064LastTapped:t.g1064LastTapped}:{}),...(t.g694Defender?{g694Defender:t.g694Defender}:{}),...(t.g399Attacker?{g399Attacker:t.g399Attacker}:{}),...(t.g2364HadWeapon!==undefined?{g2364HadWeapon:t.g2364HadWeapon}:{})}));
+ const start=(s,t,defs)=>put(s,...tasks(t.p,t.source,defs,{uid:t.uid,incarnation:t.incarnation||0,controller:t.controller??t.p,moved:t.moved||0,...(t.g2484FirstCast!==undefined?{g2484FirstCast:t.g2484FirstCast}:{}),...(t.g2444TyrannoBase!==undefined?{g2444TyrannoBase:t.g2444TyrannoBase}:{}),...(t.g2287GodSource?{g2287GodSource:t.g2287GodSource}:{}),...(t.g2272LastGraveArrival!==undefined?{g2272LastGraveArrival:t.g2272LastGraveArrival}:{}),...(t.g1772CarrierCost!==undefined?{g1772CarrierCost:t.g1772CarrierCost}:{}),...(t.g2530CreatureAbility!==undefined?{g2530CreatureAbility:t.g2530CreatureAbility}:{}),...(t.g1771HostCost!==undefined?{g1771HostCost:t.g1771HostCost}:{}),...(t.lastKnownCount!==undefined?{lastKnownCount:t.lastKnownCount}:{}),...(t.g692LastPower!==undefined?{g692LastPower:t.g692LastPower}:{}),...(t.g1184LastRaces!==undefined?{g1184LastRaces:t.g1184LastRaces}:{}),...(t.g1059LastEvolution!==undefined?{g1059LastEvolution:t.g1059LastEvolution}:{}),...(t.g1064LastTapped!==undefined?{g1064LastTapped:t.g1064LastTapped}:{}),...(t.g694Defender?{g694Defender:t.g694Defender}:{}),...(t.g399Attacker?{g399Attacker:t.g399Attacker}:{}),...(t.g2364HadWeapon!==undefined?{g2364HadWeapon:t.g2364HadWeapon}:{})}));
  function auraHost1808(s,t){
   const ref=t.host;if(!ref)return null;
   return s.players[t.p].battle.find(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&
@@ -3192,7 +3194,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ function run(s,t){if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_OraSpell2434':{
   const n=cost({cost:t.spellCost}),rows=api.oraSpellCards2434(s,t.p,n);
   if(rows.length)choice(s,t,'\u540c\u3058\u30b3\u30b9\u30c8\u306e\u30b8\u30e7\u30fc\u30ab\u30fc\u30ba\u3092\u6368\u3066\u3001\u76f8\u624b\u306e\u546a\u6587\u306e\u52b9\u679c\u3092\u5931\u308f\u305b\u307e\u3059\u304b\uff1f',[
@@ -6005,7 +6007,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_HunterWinDeploy2492':{
-  const host=sourceHost474(s,t.g399Attacker)?.x,ceiling=host?cost(effective(host,s)):t.g399Attacker?.cost;
+  const host=sourceHost474(s,t.g399Attacker)?.x,ceiling=t.g399Attacker?.cost??(host?cost(effective(host,s)):undefined);
   if(ceiling!==undefined)start(s,t,[{op:'Select',zones:['extra','mana'],n:1,deploy:true,optional:true,filter:{creature:true,race:'ハンター',belowCost:ceiling===Infinity?'∞':ceiling}}]);
   break;
  }
@@ -11818,7 +11820,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_OraSpell2434':{
   const x=api.oraSpellCards2434(s,t.p,cost({cost:t.spellCost})).find(x=>x.uid===v);
   if(x)api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_NullifyOraSpell2434'});

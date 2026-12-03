@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11847,
-  "supportedNames": 11556,
-  "pendingNames": 291,
-  "phase": 2529,
+  "supportedNames": 11559,
+  "pendingNames": 288,
+  "phase": 2530,
   "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -83,7 +83,7 @@
     },
     {
       "ability": "覚醒",
-      "pendingNames": 15,
+      "pendingNames": 12,
       "examples": [
         {
           "id": "dmex08-109",
@@ -130,7 +130,7 @@
     "タマシード/クリーチャー": 1,
     "進化クロスギア": 1,
     "スター進化クリーチャー": 9,
-    "サイキック・クリーチャー": 23,
+    "サイキック・クリーチャー": 20,
     "ドラグハート・フォートレス": 4,
     "タマシード": 2,
     "禁断クリーチャー": 1,
@@ -155,7 +155,7 @@
   },
   "reasons": {
     "未対応の能力文": 202,
-    "複数面・特殊カードタイプまたは情報不足": 76,
+    "複数面・特殊カードタイプまたは情報不足": 73,
     "未対応の召喚時能力": 1,
     "未対応のD2フィールド能力": 3,
     "コスト・文明の個別処理が必要": 2,
@@ -761208,16 +761208,254 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "verifiedCodeCommit": "3935318f21b9ec7409cab27501544b49a8f5207c",
       "localCommit": "3935318f21b9ec7409cab27501544b49a8f5207c"
+    },
+    {
+      "phase": 2530,
+      "checkedAt": "2026-12-03T13:55:32.822Z",
+      "baseline": "b071af209c943a2a7de875c0cfb93bcdf370c61c",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11556,
+      "currentNames": 11559,
+      "remainingNames": 290,
+      "added": [
+        {
+          "id": "dmd19-001",
+          "name": "時空の悪魔龍 ディアボロスZZ"
+        },
+        {
+          "id": "dm39-s05",
+          "name": "時空の支配者ディアボロス Z"
+        },
+        {
+          "id": "dmx12b-011",
+          "name": "遊びだよ！切札一家なう！"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2530,
+        "baseline": "b071af209c943a2a7de875c0cfb93bcdf370c61c",
+        "originalDefinitionsUnchanged": 11556,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11559,
+        "uniqueIds": 11559,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11855,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11556,
+        "existingImageReferenceRowsUnchanged": 15585,
+        "officialPrintsReviewed": 8,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2530": {
+          "name": "official-2530",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2530.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.462,
+          "log": "tmp/duema-target-10000/official-2530.log",
+          "passed": 0,
+          "logSha256": "2551af2faaa6bb8e9e169c87344d9e3ec3ebdbddf5e6dfa844f986807f0b746a"
+        },
+        "focused-2530-all": {
+          "name": "focused-2530-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2530-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.747,
+          "log": "tmp/duema-target-10000/focused-2530-all.log",
+          "passed": 63,
+          "logSha256": "34cffb09c4fc95b391c7c22eb4aab8c9809d15aadd15b02f65e8fe77353a34f1"
+        },
+        "related-2530": {
+          "name": "related-2530",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Black|captured winner cost|Slayer resolves after|field provenance|battlefield provenance|Kubrick triggered|opposing creature entry effect|Jura paid10",
+            "tests/standard2529-effects.test.mjs",
+            "tests/standard2529-edges.test.mjs",
+            "tests/standard2529-twin-face.test.mjs",
+            "tests/standard2492-effects.test.mjs",
+            "tests/standard1362-effects.test.mjs",
+            "tests/standard1805-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.053,
+          "log": "tmp/duema-target-10000/related-2530.log",
+          "passed": 47,
+          "logSha256": "b4cf263c89084e887bf8b5c8d93791601f97edc777fb21f04f7a2ed86de19a01"
+        },
+        "check-2530": {
+          "name": "check-2530",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.901,
+          "log": "tmp/duema-target-10000/check-2530.log",
+          "passed": 0,
+          "logSha256": "e0c5bad45768ffc9a5600b1ac333a79653e56e8811eb4eb50b0e74a5eeb3b8cb"
+        },
+        "audit-2530": {
+          "name": "audit-2530",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.09,
+          "log": "tmp/duema-target-10000/audit-2530.log",
+          "passed": 0,
+          "logSha256": "20587a681a89d16bc2c152e55f3b049edf287ad030580578ae6e5aff9ee27e68"
+        },
+        "invariants-2530": {
+          "name": "invariants-2530",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2530"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.581,
+          "log": "tmp/duema-target-10000/invariants-2530.log",
+          "passed": 0,
+          "logSha256": "74aa256d64e7d089bf129a657580d0d00929a7732724428f2f674ec2676612ab"
+        },
+        "edge-2530": {
+          "name": "edge-2530",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2530-edges.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.5,
+          "log": "tmp/duema-target-10000/edge-2530.log",
+          "passed": 16,
+          "logSha256": "43cad8f8883a1322523e0cd32488a1348a8046c25438b307c6164f447e96556f"
+        },
+        "ownership-2530": {
+          "name": "ownership-2530",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2530-ownership.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.025,
+          "log": "tmp/duema-target-10000/ownership-2530.log",
+          "passed": 2,
+          "logSha256": "d267343a133f46da0a3866a452b992f74688258a753c3fbe6bb5566c10b4b977"
+        }
+      },
+      "totalTestsPassed": 128,
+      "manifest": "tools/support-phase-2530.json",
+      "supported": 11559,
+      "pending": 288,
+      "engineVersion": "0.603.55",
+      "held": [],
+      "nextCandidates": [
+        "dm26ex4-018",
+        "dm25ex2-052",
+        "dmex18-051"
+      ],
+      "verificationScope": "All16 original/reprint front/back images reviewed. Both Diabolos choose3 physical cards across own battle/mana before any move; Z shuffle and ZZ grave are non-destruction attempts with replacements, source must still exist to awaken; all five distinct color targets chosen Light Water Dark Fire Nature before simultaneous destroy QA38709/36288. Native blocker/noAttack/release/Q4. Creature ability protection includes battlefield-triggered LKI but excludes grave/hand card triggers QA45084. Curry front optional spoken-choice battle+2000 until end, win awakening; back all cost<=6 creature race grants both sides, live other Curry count, own-start optional untapped Curry attacks for turn. QA37310 printed front cost is5 in all3 images (old FAQ says4); use actual printed pre-awaken cost for Kiryuin. Both seats, encrypted continuations, related regressions/check/nameKey/invariants; old pending unchanged, no publication/full suite.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2530-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2530-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.78,
+          "log": "tmp/duema-target-10000/focused-2530-all-previous-1796305673442083000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2530-all.log",
+          "reason": "Test fixture corrections: restored instances compared by UID; advance native noBlock before battle offer; legacy buff is not a power modifier, use real vanilla5000 victim. Actual fixes: propagate captured battlefield creature-ability flag through nested Sequence after source leaves; only opposing-source/opposing-chooser meets Diabolos protection; HunterWinDeploy2492 uses captured winning cost5 before awakening10 (QA37310). Related Black X and old Hunter/battlefield provenance regressions passed."
+        },
+        {
+          "name": "focused-2530-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2530-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.537,
+          "log": "tmp/duema-target-10000/focused-2530-all-previous-1796305721321866000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2530-all.log",
+          "reason": "Test fixture corrections: restored instances compared by UID; advance native noBlock before battle offer; legacy buff is not a power modifier, use real vanilla5000 victim. Actual fixes: propagate captured battlefield creature-ability flag through nested Sequence after source leaves; only opposing-source/opposing-chooser meets Diabolos protection; HunterWinDeploy2492 uses captured winning cost5 before awakening10 (QA37310). Related Black X and old Hunter/battlefield provenance regressions passed."
+        },
+        {
+          "name": "focused-2530-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2530-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.89,
+          "log": "tmp/duema-target-10000/focused-2530-all-previous-1796305802465634000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2530-all.log",
+          "reason": "Test fixture corrections: restored instances compared by UID; advance native noBlock before battle offer; legacy buff is not a power modifier, use real vanilla5000 victim. Actual fixes: propagate captured battlefield creature-ability flag through nested Sequence after source leaves; only opposing-source/opposing-chooser meets Diabolos protection; HunterWinDeploy2492 uses captured winning cost5 before awakening10 (QA37310). Related Black X and old Hunter/battlefield provenance regressions passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2529,
-    "nextPhase": 2530,
+    "lastVerifiedPhase": 2530,
+    "nextPhase": 2531,
     "workInProgress": null,
     "nextCandidates": [
-      "dmex18-051",
-      "dmx08-010",
-      "dm23rp1-014"
+      "dm26ex4-018",
+      "dm25ex2-052",
+      "dmex18-051"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -762120,12 +762358,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2529,
-      "baseline": "00d9ca598df2460d0ff31d14a2c09a9957f8761d",
-      "supportedNames": 11556,
-      "artifact": "tools/target10000-registration-checkpoint-2529.json",
-      "checkedAt": "2026-12-03T13:38:29.675Z",
-      "localCommit": "3935318f21b9ec7409cab27501544b49a8f5207c"
+      "phase": 2530,
+      "baseline": "b071af209c943a2a7de875c0cfb93bcdf370c61c",
+      "supportedNames": 11559,
+      "artifact": "tools/target10000-registration-checkpoint-2530.json",
+      "checkedAt": "2026-12-03T13:55:32.822Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -765245,8 +765482,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11556,
-      "remaining": 293,
+      "currentNames": 11559,
+      "remaining": 290,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -765255,19 +765492,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2529,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2529.json",
+      "lastPhase": 2530,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2530.json",
       "nextCandidates": [
-        "dmex18-051",
-        "dmx08-010",
-        "dm23rp1-014"
+        "dm26ex4-018",
+        "dm25ex2-052",
+        "dmex18-051"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "3935318f21b9ec7409cab27501544b49a8f5207c",
-      "lastVerifiedCommit": "3935318f21b9ec7409cab27501544b49a8f5207c",
-      "originalListRemaining": 291,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 288,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey audit is authoritative. Known catalogue pending 291 versus target gap 293; additional genuine discoveries remain necessary, no duplicate/reprint inflation.",
+      "countExplanation": "Actual nameKey audit is authoritative. Known catalogue pending 288 versus target gap 290; additional genuine discoveries remain necessary, no duplicate/reprint inflation.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -765278,7 +765515,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 201,
+      "addedNames": 204,
       "knownPendingNames": 294,
       "additionalDistinctDiscoveriesRequired": 2
     },
@@ -797642,7 +797879,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2529,
+      "phase": 2530,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -798180,8 +798417,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11556,
-      "remaining": 293,
+      "currentNames": 11559,
+      "remaining": 290,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -798190,19 +798427,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2529,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2529.json",
+      "lastPhase": 2530,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2530.json",
       "nextCandidates": [
-        "dmex18-051",
-        "dmx08-010",
-        "dm23rp1-014"
+        "dm26ex4-018",
+        "dm25ex2-052",
+        "dmex18-051"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "3935318f21b9ec7409cab27501544b49a8f5207c",
-      "lastVerifiedCommit": "3935318f21b9ec7409cab27501544b49a8f5207c",
-      "originalListRemaining": 291,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 288,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey audit is authoritative. Known catalogue pending 291 versus target gap 293; additional genuine discoveries remain necessary, no duplicate/reprint inflation.",
+      "countExplanation": "Actual nameKey audit is authoritative. Known catalogue pending 288 versus target gap 290; additional genuine discoveries remain necessary, no duplicate/reprint inflation.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -798213,7 +798450,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 201,
+      "addedNames": 204,
       "knownPendingNames": 294,
       "additionalDistinctDiscoveriesRequired": 2
     },
@@ -850847,10 +851084,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2529,
+    "phase": 2530,
     "threshold": 11849,
-    "supportedNames": 11556,
-    "pendingNames": 291,
+    "supportedNames": 11559,
+    "pendingNames": 288,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -850859,7 +851096,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2529.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2530.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
