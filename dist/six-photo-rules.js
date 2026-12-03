@@ -5135,6 +5135,12 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'RevealTop514',filter:{raceAny:['ビートジョッキー','ドラゴン'],...(n===Infinity?{}:{max:n})},to:'battle',elseTo:'deck'}]);
   break;
  }
+ case'g34_CrossSelf2554':{
+  const gear=own.battle.find(y=>key(y)===key(t)&&card(y).type==='gear'&&!y.faceDown);
+  if(gear){const hosts=creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown);
+   if(hosts.length)choice(s,t,'裏返したクロスギアをクロスする自分のクリーチャーを1体選ぶ',hosts.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},cost(effective(y,s)),y.cardId)));
+  }break;
+ }
  case'g34_PsychicCross2545':{
   const x=own.battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===t.incarnation&&!y.sealed&&!y.faceDown&&!y.g1085Awakened);
   if(x&&card(x).g2545FlipCross)choice(s,t,'クロスギア側に裏返し、出たクリーチャーに無料でクロスする？',[
@@ -13603,6 +13609,10 @@ export function createSixPhotoRules(api){
   for(const uid of t.ids)release(s,t.p,uid);
   if(y)start(s,t,[{op:'Target',to:'grave',filter:{...(power===Infinity?{}:{maxPower:power}),g199Power:true}}]);
   break;
+ }
+ case'g34_CrossSelf2554':if(v){
+  const gear=own.battle.find(y=>key(y)===key(t)&&card(y).type==='gear'&&!y.faceDown),host=own.battle.find(y=>key(y)===key(v)&&!y.sealed&&!y.faceDown&&api.isCreature(s,y));
+  if(gear&&host)api.crossGearGroup(s,t.p,host,[gear.uid]);break;
  }
  case'g34_PsychicCross2545':if(v){
   const x=own.battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===t.incarnation&&!y.sealed&&!y.faceDown&&!y.g1085Awakened);

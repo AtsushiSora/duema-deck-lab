@@ -192324,5 +192324,251 @@
         ]
       }
     }
+  },
+  "dm24ex2-034": {
+    "phase": 2554,
+    "faces": [
+      {
+        "name": "次元のバジュラズ・ソウル",
+        "typeText": "サイキック・クロスギア",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "クロスギア（自分のターン中、このクロスギアのコストを支払って、クリーチャーにクロスしてもよい。そのクリーチャーが離れても、このカードは残る）\nこれをクロスしたクリーチャーのパワーを+2000し、シールドをさらにもう１つブレイクする。\nこれをクロスしたクリーチャーが攻撃する時、カードを２枚まで相手のマナゾーンから選び、持ち主の墓地に置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "魔導竜バジュラ",
+        "typeText": "進化サイキック・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "進化：ドラゴン・クリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーを自分の超次元ゾーンから召喚してもよい。\nこのクリーチャーが攻撃する時、カードを２枚まで相手のマナゾーンから選び、持ち主の墓地に置く。\nこのクリーチャーが離れる時、かわりにこのクリーチャーの下にあるカードをすべて墓地に置き、このクリーチャーをクロスギア側に裏返す。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g2295ExtraPermission": {
+        "sourceZone": "extra",
+        "selfOnly": true,
+        "types": [
+          "creature"
+        ]
+      },
+      "g123CrossPower": 2000,
+      "g1230CrossExtraBreak": 1,
+      "g931CrossAttack": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "mana",
+          "to": "grave",
+          "n": 2,
+          "optional": true,
+          "g184ManaLoss": true,
+          "g583Group": true,
+          "toOwnerGrave": true
+        }
+      ],
+      "g1085Back": {
+        "type": "creature",
+        "name": "魔導竜バジュラ",
+        "cost": 9,
+        "power": 12000,
+        "race": "アーマード・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex2-034b.jpg",
+        "evolution": {
+          "category": "ドラゴン"
+        },
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "owner": "opponent",
+            "origin": "mana",
+            "to": "grave",
+            "n": 2,
+            "optional": true,
+            "g184ManaLoss": true,
+            "g583Group": true,
+            "toOwnerGrave": true
+          }
+        ],
+        "g1773AllUnderGrave": true,
+        "g2554UnderToGear": true,
+        "g123CrossPower": null,
+        "g1230CrossExtraBreak": null,
+        "g931CrossAttack": null
+      },
+      "type": "gear"
+    }
+  },
+  "dm25ex4-TR17": {
+    "phase": 2554,
+    "faces": [
+      {
+        "name": "次元のバジュラズ・ソウル",
+        "typeText": "サイキック・クロスギア",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "クロスギア\nこれをクロスしたクリーチャーのパワーを+2000し、シールドをさらに１つブレイクする。\nこれをクロスしたクリーチャーが攻撃する時、相手のマナゾーンにあるカードを２枚まで選び、持ち主の墓地に置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "魔導竜バジュラ",
+        "typeText": "進化サイキック・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "このクリーチャーを自分の超次元ゾーンから召喚してもよい。\n進化：ドラゴン・クリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーが攻撃する時、相手のマナゾーンにあるカードを２枚まで選び、持ち主の墓地に置く。\nこのクリーチャーが離れる時、このカードの下にカードがあれば、かわりに下のカードをすべて墓地に置き、このクリーチャーをクロスギア側に裏返す。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g2295ExtraPermission": {
+        "sourceZone": "extra",
+        "selfOnly": true,
+        "types": [
+          "creature"
+        ]
+      },
+      "g123CrossPower": 2000,
+      "g1230CrossExtraBreak": 1,
+      "g931CrossAttack": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "mana",
+          "to": "grave",
+          "n": 2,
+          "optional": true,
+          "g184ManaLoss": true,
+          "g583Group": true,
+          "toOwnerGrave": true
+        }
+      ],
+      "g1085Back": {
+        "type": "creature",
+        "name": "魔導竜バジュラ",
+        "cost": 9,
+        "power": 12000,
+        "race": "アーマード・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex2-034b.jpg",
+        "evolution": {
+          "category": "ドラゴン"
+        },
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "owner": "opponent",
+            "origin": "mana",
+            "to": "grave",
+            "n": 2,
+            "optional": true,
+            "g184ManaLoss": true,
+            "g583Group": true,
+            "toOwnerGrave": true
+          }
+        ],
+        "g1773AllUnderGrave": true,
+        "g2554UnderToGear": true,
+        "g123CrossPower": null,
+        "g1230CrossExtraBreak": null,
+        "g931CrossAttack": null
+      },
+      "type": "gear"
+    }
+  },
+  "dm22ex1-083": {
+    "phase": 2554,
+    "faces": [
+      {
+        "name": "魔導獣ギガントレット",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "このクリーチャーが破壊される時、かわりに《次元のハングリー・ガントレット》（ルビ：じげん）側に裏返す。その後、自分のクリーチャー１体にクロスする。",
+        "race": "キマイラ",
+        "powerText": "2000",
+        "missingFields": []
+      },
+      {
+        "name": "次元のハングリー・ガントレット",
+        "typeText": "サイキック・クロスギア",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "クロスギア：このカードをバトルゾーンに置く。クリーチャーにクロスするには、このカードのコストをもう一度支払う。そのクリーチャーが離れても、このカードは残る。\nこれをクロスしたクリーチャーで攻撃するかわりに、タップして次の t能力を使ってもよい。\ntこれをクロスしたクリーチャー以下のパワーを持つクリーチャーをすべて破壊する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g2546LeaveToGear": "destroyCross",
+      "g1085Back": {
+        "type": "gear",
+        "name": "次元のハングリー・ガントレット",
+        "cost": 4,
+        "power": 0,
+        "race": "",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex1-083b.jpg",
+        "g1706CrossTap": [
+          {
+            "op": "TargetBelowSource692",
+            "g745Sweep": "both",
+            "g1718SweepInclusive": true
+          }
+        ],
+        "g2546LeaveToGear": null
+      }
+    }
   }
 }

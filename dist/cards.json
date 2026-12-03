@@ -392324,18 +392324,133 @@
       },
       "supportBatch": "phase-2553",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-034",
+      "name": "次元のバジュラズ・ソウル",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "gear",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "クロスギア（自分のターン中、このクロスギアのコストを支払って、クリーチャーにクロスしてもよい。そのクリーチャーが離れても、このカードは残る）\nこれをクロスしたクリーチャーのパワーを+2000し、シールドをさらにもう１つブレイクする。\nこれをクロスしたクリーチャーが攻撃する時、カードを２枚まで相手のマナゾーンから選び、持ち主の墓地に置く。\n【呪文面】\n進化：ドラゴン・クリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーを自分の超次元ゾーンから召喚してもよい。\nこのクリーチャーが攻撃する時、カードを２枚まで相手のマナゾーンから選び、持ち主の墓地に置く。\nこのクリーチャーが離れる時、かわりにこのクリーチャーの下にあるカードをすべて墓地に置き、このクリーチャーをクロスギア側に裏返す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-034",
+      "limit": 4,
+      "psychic": true,
+      "g2295ExtraPermission": {
+        "sourceZone": "extra",
+        "selfOnly": true,
+        "types": [
+          "creature"
+        ]
+      },
+      "g123CrossPower": 2000,
+      "g1230CrossExtraBreak": 1,
+      "g931CrossAttack": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "mana",
+          "to": "grave",
+          "n": 2,
+          "optional": true,
+          "g184ManaLoss": true,
+          "g583Group": true,
+          "toOwnerGrave": true
+        }
+      ],
+      "g1085Back": {
+        "type": "creature",
+        "name": "魔導竜バジュラ",
+        "cost": 9,
+        "power": 12000,
+        "race": "アーマード・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex2-034b.jpg",
+        "evolution": {
+          "category": "ドラゴン"
+        },
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "owner": "opponent",
+            "origin": "mana",
+            "to": "grave",
+            "n": 2,
+            "optional": true,
+            "g184ManaLoss": true,
+            "g583Group": true,
+            "toOwnerGrave": true
+          }
+        ],
+        "g1773AllUnderGrave": true,
+        "g2554UnderToGear": true,
+        "g123CrossPower": null,
+        "g1230CrossExtraBreak": null,
+        "g931CrossAttack": null
+      },
+      "supportBatch": "phase-2554",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex1-083",
+      "name": "魔導獣ギガントレット",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "キマイラ",
+      "text": "このクリーチャーが破壊される時、かわりに《次元のハングリー・ガントレット》（ルビ：じげん）側に裏返す。その後、自分のクリーチャー１体にクロスする。\n【呪文面】\nクロスギア：このカードをバトルゾーンに置く。クリーチャーにクロスするには、このカードのコストをもう一度支払う。そのクリーチャーが離れても、このカードは残る。\nこれをクロスしたクリーチャーで攻撃するかわりに、タップして次の t能力を使ってもよい。\ntこれをクロスしたクリーチャー以下のパワーを持つクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-083",
+      "limit": 4,
+      "psychic": true,
+      "g2546LeaveToGear": "destroyCross",
+      "g1085Back": {
+        "type": "gear",
+        "name": "次元のハングリー・ガントレット",
+        "cost": 4,
+        "power": 0,
+        "race": "",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex1-083b.jpg",
+        "g1706CrossTap": [
+          {
+            "op": "TargetBelowSource692",
+            "g745Sweep": "both",
+            "g1718SweepInclusive": true
+          }
+        ],
+        "g2546LeaveToGear": null
+      },
+      "supportBatch": "phase-2554",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2553,
-    "checkedAt": "2026-12-03T20:26:35.745Z",
-    "baseCount": 11593,
+    "phase": 2554,
+    "checkedAt": "2026-12-03T20:39:55.977Z",
+    "baseCount": 11595,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11595,
+    "totalCount": 11597,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49216/"
+      "https://dm.takaratomy.co.jp/rule/qa/45602/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -433591,6 +433706,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39773/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2553,
+        "checkedAt": "2026-12-03T20:26:35.745Z",
+        "baseCount": 11593,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11595,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49216/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
