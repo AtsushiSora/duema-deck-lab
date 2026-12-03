@@ -189940,5 +189940,53 @@
         }
       ]
     }
+  },
+  "dmrp15-s11": {
+    "phase": 2540,
+    "faces": [
+      {
+        "name": "バークアステカA",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "キリフダッシュ [fn10]（自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを[fn10]支払って召喚してもよい）\nこのターンにブレイクされたシールド１つにつき、このクリーチャーの「キリフダッシュ」コストを最大４少なくする。ただしコストは[fn02]より少なくならない。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、パワーの合計が7000以下になるよう、相手のクリーチャーを好きな数選び、持ち主の墓地またはマナゾーンに置く。",
+        "race": "ジョーカーズ/チーム切札",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "kirifudaDash": 10,
+      "g402DashColors": [
+        "火",
+        "自然"
+      ],
+      "g2540BreakDash": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": "all",
+          "optional": true,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g506PowerBudget": 7000,
+          "g2540Destinations": true,
+          "title": "合計パワー7000以下で墓地かマナに置くクリーチャーを選ぶ"
+        }
+      ]
+    }
   }
 }

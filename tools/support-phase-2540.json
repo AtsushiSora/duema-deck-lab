@@ -1,0 +1,148 @@
+{
+  "phase": 2540,
+  "baseline": "fd33421f547185826aa723e748fe99c3edde3ae0",
+  "checkedAt": "2026-12-03T16:22:04.291Z",
+  "baseCount": 11573,
+  "target": 11849,
+  "description": "Complete Bark Azteca A with optional per-broken-shield Dash reduction and simultaneous mixed grave/mana power-budget removal.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/34257/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp15-s11",
+      "name": "バークアステカA",
+      "canonicalId": "dmrp15-s11",
+      "printId": "dmrp15-s11",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-s11",
+      "faces": [
+        {
+          "name": "バークアステカA",
+          "typeText": "クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "キリフダッシュ [fn10]（自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを[fn10]支払って召喚してもよい）\nこのターンにブレイクされたシールド１つにつき、このクリーチャーの「キリフダッシュ」コストを最大４少なくする。ただしコストは[fn02]より少なくならない。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、パワーの合計が7000以下になるよう、相手のクリーチャーを好きな数選び、持ち主の墓地またはマナゾーンに置く。",
+          "race": "ジョーカーズ/チーム切札",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "kirifudaDash": 10,
+        "g402DashColors": [
+          "火",
+          "自然"
+        ],
+        "g2540BreakDash": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "owner": "opponent",
+            "origin": "battle",
+            "n": "all",
+            "optional": true,
+            "filter": {
+              "creature": true
+            },
+            "g173Targets": true,
+            "g193Select": true,
+            "g506PowerBudget": 7000,
+            "g2540Destinations": true,
+            "title": "合計パワー7000以下で墓地かマナに置くクリーチャーを選ぶ"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp15-s11.jpg",
+      "imageSha256": "1ec0c5b2acf591b088057d17831b50578d5941fd39f6d1b1fba71273a482056a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp15-s11-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "aac66cedb2ab899bc54707106578ed33dc817c3b2998be781d60a4d238367869",
+        "allSearchIds": [
+          "dmrp15-s11"
+        ],
+        "allExactPrints": [
+          "dmrp15-s11"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T16:22:04.291Z",
+        "sha256": "a727d88df4630c090ba899178aceadb9ee633b1af6d799b326ef19adf629b14c",
+        "facesMatched": true,
+        "imageSha256": "1ec0c5b2acf591b088057d17831b50578d5941fd39f6d1b1fba71273a482056a"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/34257/",
+      "sha256": "809de497e1ba9c476c92bca6c8487c32ef50a5356134738ea5c0094ede8415f4",
+      "checkedAt": "2026-12-03T16:22:04.291Z",
+      "reproduced": true,
+      "tests": "tests/standard2540-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《バークアステカA》の「出た時」の能力で、相手のクリーチャーを3体選びました。選んだ相手のクリーチャーのうち2体を破壊して、1体をマナゾーンに置くということはできますか？ Aはい、できます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmx26-007",
+      "name": "ドキンダム・アポカリプス",
+      "reason": "Official full print and image reviewed. QA41266 requires both players lose simultaneously after all seals placed. Existing seal performs per-owner immediate deckCheck and engine has no simultaneous-defeat result representation. Do not count opponent-only or first-loser approximation; defer until native simultaneous defeat handling and loss replacement order can be verified."
+    },
+    {
+      "id": "dmr11-007",
+      "name": "トンギヌスの槍",
+      "reason": "Both official prints/images reviewed. Need choose physical cards in battle (including hidden undercards), mana and stacked shields before simultaneous owner-chosen bottom ordering, plus God-name attack chance and UKPunk presence across linked names. Existing single-card579 sequential move insufficient for 3-zone case; no partial registration."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr11-007",
+      "dm23rp4-S04",
+      "dmex17-103"
+    ],
+    "rulingScope": "Official full single print and QA34257 verified. Paid8/SA/W2; native Dash10 FireNature, optional0..4 reduction per shield broken this turn across both owners, minimum2 only on applied reduction, respects reduction lock and normal summon unaffected. Native budget7000 selects any number current-power enemy creatures then own controller assigns each grave or owner mana and moves all in one non-destruction batch, not sequential destruction. Physical IDs/AES resume preserved.",
+    "focusedRun": "focused-2540-final",
+    "additionalRuns": [
+      "edge-2540-petrova",
+      "edge-2540-joe"
+    ],
+    "resolvedAttempts": "Initial8 focused fixture failures attempted redundant optional confirm after native Select already auto-completed. Corrected affected8 then all27 passed on unchanged implementation. Edge2 fixture failures used wrong cardID dm14-s01 (Marcias) instead of real untargetable Petrova dm09-s01; corrected pair both passed. All runtime tests pass.",
+    "edgeCoverage": {
+      "aggregatePassed": 16,
+      "initialRun": "edge-2540",
+      "initialPassed": 12,
+      "initialFailureReason": "Wrong Petrova fixture ID only, runtime unchanged",
+      "correctedRun": "edge-2540-petrova",
+      "correctedPassed": 2,
+      "additionalRun": "edge-2540-joe",
+      "additionalPassed": 2
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T16:22:04.291Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmrp15-s11": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

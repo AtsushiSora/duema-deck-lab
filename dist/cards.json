@@ -391241,18 +391241,63 @@
       ],
       "supportBatch": "phase-2539",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp15-s11",
+      "name": "バークアステカA",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11000,
+      "race": "ジョーカーズ/チーム切札",
+      "text": "キリフダッシュ [fn10]（自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを[fn10]支払って召喚してもよい）\nこのターンにブレイクされたシールド１つにつき、このクリーチャーの「キリフダッシュ」コストを最大４少なくする。ただしコストは[fn02]より少なくならない。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、パワーの合計が7000以下になるよう、相手のクリーチャーを好きな数選び、持ち主の墓地またはマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-s11",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "kirifudaDash": 10,
+      "g402DashColors": [
+        "火",
+        "自然"
+      ],
+      "g2540BreakDash": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": "all",
+          "optional": true,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g506PowerBudget": 7000,
+          "g2540Destinations": true,
+          "title": "合計パワー7000以下で墓地かマナに置くクリーチャーを選ぶ"
+        }
+      ],
+      "supportBatch": "phase-2540",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2539,
-    "checkedAt": "2026-12-03T16:00:56.583Z",
-    "baseCount": 11572,
+    "phase": 2540,
+    "checkedAt": "2026-12-03T16:22:04.291Z",
+    "baseCount": 11573,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11573,
+    "totalCount": 11574,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45551/"
+      "https://dm.takaratomy.co.jp/rule/qa/34257/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -432292,6 +432337,21 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/37874/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37875/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37876/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2539,
+        "checkedAt": "2026-12-03T16:00:56.583Z",
+        "baseCount": 11572,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11573,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45551/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

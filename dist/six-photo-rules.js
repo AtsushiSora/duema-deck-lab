@@ -2247,6 +2247,7 @@ export function createSixPhotoRules(api){
   });
  }
  function finishSelect(s,{g585Peek,...t}){
+  if(t.g2540Destinations){const remaining=(t.rows||[]).flatMap(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?[{p:r.p,uid:r.uid,incarnation:y.incarnation||0}]:[];});if(remaining.length)put(s,{...t,op:'g34_BarkDest2540',remaining,assigned:[]});return;}
   if(t.g2409Ryman){const rows=(t.rows||[]).flatMap(r=>{const x=s.players[r.p].battle.find(x=>x.uid===r.uid);if(!x)return [];const c=effective(x,s),text=String(c.text||'').split('【呪文面】')[0].replace(/とき/g,'時'),n=[...text.matchAll(/このクリーチャー(?:が(?:バトルゾーンに)?出た時|をバトルゾーンに出した時)/g)].length,entries=n&&!c.summonedEntryOnly?api.entryAbilities(s,t.p,c.id,{source:c.id,uid:x.uid,incarnation:x.incarnation||0,literal:n,g2409Ryman:true,lastKnownPower:api.power(x,false,s)}).filter(e=>e.label!=='召喚による登場時の能力').map(e=>{const lki={lastKnownPower:api.power(x,false,s),g692LastPower:api.power(x,false,s),lastKnownCost:cost(c),lastKnownCount:api.allLayers(x).length,g1184LastRaces:c.race,g1059LastEvolution:api.isEvolution(x)};return {...e,...lki,...(e.task?{task:{...e.task,...lki}}:{})};}):[];if(c.samuraiGenerate)entries.push({player:t.p,uid:x.uid,incarnation:x.incarnation||0,source:c.id,effect:'extended',label:'侍流ジェネレート',task:task('g18_Generate',t.p,c.id,{uid:x.uid,incarnation:x.incarnation||0})});return [{...r,entries}];});if(rows.length)move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'mana',toOwnerMana:true,destroy:false,controller:t.p})),{kind:'g1975Tornado',task:{...t,op:'g34_RymanUse2409',entries:rows.flatMap(r=>r.entries)}});return;}
   if(t.g2537XenCost){
    const rows=t.rows||[],source=s.players[t.p].grave.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
@@ -4030,6 +4031,7 @@ export function createSixPhotoRules(api){
  case'g34_JoragonFight2409':{const rows=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown);if(rows.length)choice(s,t,'バトルする相手のクリーチャーを1体まで選ぶ',[...targetOptions(s,t.p,rows),skip()]);break;}
  case'g34_JoragonSweep2409':start(s,t,[{op:'Sweep',to:'deck',toOwnerDeck:true,filter:{creature:true,exactCost:t.cost2409}}]);break;
  case'g34_CobraStart2409':if(own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)&&api.canMoveZone(s,t.p,'grave')&&own.grave.filter(x=>x.uid!==t.uid&&card(x).type==='creature').length>=3&&creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown))start(s,t,[{op:'Offer',title:'墓地の他のクリーチャー3体を山札の下に置き、自分のクリーチャーを破壊してコブラを戻す？',defs:[{op:'Select',origin:'grave',n:3,to:'deck',excludeUid:t.uid,filter:{creature:true},after:[{op:'CobraDestroy2409',serial:t.serial}]}]}]);break;
+ case'g34_BarkDest2540':{if(t.remaining.length){const r=t.remaining[0],y=s.players[r.p].battle.find(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation);if(y)choice(s,t,card(y).name+'の行き先を選ぶ',[opt('墓地に置く','grave',20),opt('マナゾーンに置く','mana',16)]);else put(s,{...t,remaining:t.remaining.slice(1)});}else{const rows=t.assigned.filter(r=>s.players[r.p].battle.some(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation));if(rows.length)move(s,rows.map(r=>({player:r.p,uid:r.uid,to:r.to,toOwnerGrave:true,toOwnerMana:true,destroy:false,controller:t.controller??t.p})));}break;}
  case'g34_BolbalDiscard2535':api.discardSelected(s,t.p,own.hand.map(x=>x.uid),t.source,t.p,null,null,{...t,op:'g34_BolbalBurn2535',g2535NameIncludes:'ボルシャック',g1528AllowZero:true});break;
  case'g34_BolbalBurn2535':start(s,t,[{op:'Draw',n:3},...(t.n?[{op:'Select',origin:'battle',owner:'opponent',n:t.n,optional:true,to:'grave',toOwnerGrave:true,g173Targets:true,g193Select:true,filter:{creature:true,maxPower:6000,g199Power:true}}]:[])]);break;
  case'g34_DiceReveal2538':diceReveal2538(s,t);break;
@@ -13942,6 +13944,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_JudgeAssign2265':put(s,{...t,assigned:[...t.assigned,v]});break;
+ case'g34_BarkDest2540':if(['grave','mana'].includes(v)&&t.remaining.length)put(s,{...t,remaining:t.remaining.slice(1),assigned:[...t.assigned,{...t.remaining[0],to:v}]});break;
  case'g34_Select':
   if(v){
    if(t.g766SpellUse)mark(s,'g766SpellUse',t);
