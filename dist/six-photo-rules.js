@@ -1619,7 +1619,7 @@ export function createSixPhotoRules(api){
  const psychicBack1104=x=>({...x,g1085Awakened:true});
  function extraFaces1104(x,t,origin){
   const back=origin==='extra'&&card(x.cardId).g1085Back;
-  return back&&(t.g1104PsychicFaces||t.deploy&&(back.gNeo||back.g464OnceSummon?.execution||card(x.cardId).g1349PsychicInvasion))?[x,psychicBack1104(x)]:[x];
+  return back&&(t.g1104PsychicFaces||t.deploy&&(back.type==='gear'||back.gNeo||back.g464OnceSummon?.execution||card(x.cardId).g1349PsychicInvasion))?[x,psychicBack1104(x)]:[x];
  }
  const selectionKey1104=x=>key(x)+(x.g1085Awakened?':back':':front');
  const spent550=t=>(t.rows||[]).reduce((n,r)=>n+(r.cost550||0),0);
