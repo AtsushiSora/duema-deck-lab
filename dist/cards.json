@@ -387303,21 +387303,96 @@
       },
       "supportBatch": "phase-2499",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmc40-007",
+      "name": "ゴッド・ルピア",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "ファイアー・バード",
+      "text": "自分のゴッドを召喚する時、支払うコストは１少なくなる。ただし、コストは１より少なくならない。\nこのクリーチャーで攻撃するかわりに、タップして次の能力を使ってもよい。\n自分の《ゴッド・ルピア》、《ブラッディ・ドラグーン》、《封魔魂具バジル》の３体を破壊する。そうした場合、自分の山札とシールドを見る。自分の山札、マナゾーン、手札、シールドのいずれかから、《破壊神デス》を１体、バトルゾーンに出してもよい。その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc40-007",
+      "limit": 4,
+      "g736AttackInstead": true,
+      "g290SummonAura": {
+        "race": "ゴッド",
+        "amount": 1
+      },
+      "g439Tap": [
+        {
+          "op": "SacrificeAlly413",
+          "n": 3,
+          "mandatory": true,
+          "g2500Names": [
+            "ゴッド・ルピア",
+            "ブラッディ・ドラグーン",
+            "封魔魂具バジル"
+          ],
+          "defs": [
+            {
+              "op": "NamedDeploy2500",
+              "name": "破壊神デス"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2500",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr07-027",
+      "name": "黒神龍ギョウテン・キョウテイ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ドラゴン・ゾンビ/アンノイズ",
+      "text": "このクリーチャーで攻撃するかわりに、タップして次の能力を使ってもよい。\n自分の《ゼッコウチョ》《黒神龍ギョウテン・キョウテイ》《黒神龍サイデスカ・ガンマスター》の３体を破壊してもよい。そうした場合、自分の山札、墓地、手札の好きなゾーンを見る。その中から《真実の名ゼッキョウ・サイキョウ》を１体選び、バトルゾーンに出してもよい。このようにして山札を見ていた場合、その後シャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-027",
+      "limit": 4,
+      "g736AttackInstead": true,
+      "g439Tap": [
+        {
+          "op": "SacrificeAlly413",
+          "n": 3,
+          "g2500Names": [
+            "ゼッコウチョ",
+            "黒神龍ギョウテン・キョウテイ",
+            "黒神龍サイデスカ・ガンマスター"
+          ],
+          "defs": [
+            {
+              "op": "NamedDeploy2500",
+              "name": "真実の名 ゼッキョウ・サイキョウ",
+              "chooseZone": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2500",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2499,
-    "checkedAt": "2026-12-03T06:29:44.295Z",
-    "baseCount": 11491,
+    "phase": 2500,
+    "checkedAt": "2026-12-03T06:40:07.279Z",
+    "baseCount": 11493,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11493,
+    "totalCount": 11495,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36523/",
-      "https://dm.takaratomy.co.jp/rule/qa/40951/",
-      "https://dm.takaratomy.co.jp/rule/qa/40952/",
-      "https://dm.takaratomy.co.jp/rule/qa/40953/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36727/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -427746,6 +427821,24 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48128/",
           "https://dm.takaratomy.co.jp/rule/qa/41755/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2499,
+        "checkedAt": "2026-12-03T06:29:44.295Z",
+        "baseCount": 11491,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11493,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36523/",
+          "https://dm.takaratomy.co.jp/rule/qa/40951/",
+          "https://dm.takaratomy.co.jp/rule/qa/40952/",
+          "https://dm.takaratomy.co.jp/rule/qa/40953/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -6699,9 +6699,9 @@ export function createSixPhotoRules(api){
   const selected=t.selected??[];
   const rows=(t.g1894CreatureOrSeed?own.battle.filter(y=>matches(s,t.p,y,{creatureOrSeed:true})):t.g547Seed?own.battle.filter(y=>matches(s,t.p,y,{g295Tamaseed:true})):creatures(s,t.p))
    .filter(y=>!y.sealed&&(!t.other||!api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0)))&&
-    (!t.filter||matches(s,t.p,y,t.filter))&&!selected.some(z=>z.uid===y.uid));
+    (!t.filter||matches(s,t.p,y,t.filter))&&(!t.g2500Names||battleNames676(s,y).map(exactName).includes(exactName(t.g2500Names[selected.length])))&&!selected.some(z=>z.uid===y.uid));
   const legal=new Set(targetOptions(s,t.p,rows).map(o=>o.value)),remaining=(t.n??1)-selected.length;
-  if(legal.size<remaining){if(t.g1840NoVictimSelf)start(s,t,[{op:'SelfDestroy'}]);break;}
+  if(legal.size<(t.g2500Names?1:remaining)||t.g2500Names&&!t.g2500Names.slice(selected.length).every(name=>creatures(s,t.p).some(y=>!y.sealed&&!selected.some(r=>r.uid===y.uid)&&battleNames676(s,y).map(exactName).includes(exactName(name))))){if(t.g1840NoVictimSelf)start(s,t,[{op:'SelfDestroy'}]);break;}
   const payoff=source&&t.n>1
    ?(api.canMoveZone(s,t.p,'grave')&&canPut(s,t.p,source,'grave')?(10+cost(card(source))*3)/t.n:-1000)
    :sacrificeValue413(s,t,t.defs||[]);
@@ -6888,6 +6888,12 @@ export function createSixPhotoRules(api){
    groups.map(group=>opt(group.map(x=>card(x).name).join('と'),
     t.partners?group.map(x=>x.uid):group[0].uid,group.reduce((n,x)=>n+(x.tapped?-5:5),0),group[0].cardId)));
   break;
+ }
+ case'g34_NamedDeploy2500':{
+  if(t.chooseZone&&!t.zone){choice(s,t,'探すゾーンを1つ選ぶ',['deck','grave','hand'].map(zone=>opt({deck:'山札',grave:'墓地',hand:'手札'}[zone],zone,5)));break;}
+  const zones=t.zone?[t.zone]:['deck','mana','hand','shields'],rows=zones.flatMap(origin=>(origin==='shields'?own.shields.flatMap(api.shieldCards):own[origin]).map(x=>({x,origin}))),seen=rows.filter(r=>['deck','shields'].includes(r.origin)&&!(r.origin==='deck'&&api.deckLocked(s,t.p))),eligible=rows.filter(({x,origin})=>(origin==='shields'||!x.faceDown)&&!(origin==='deck'&&api.deckLocked(s,t.p))&&api.canMoveZone(s,t.p,origin)&&matches(s,t.p,x,{creature:true,g201ExactName:t.name})&&canPut(s,t.p,x,origin));
+  const next={...t,op:'g34_NamedDeployPick2500',g585Peek:seen.map(({x,origin})=>({id:x.cardId,label:origin==='deck'?'確認した自分の山札':'確認した自分のシールド'})),refs:eligible.map(({x,origin})=>({uid:x.uid,serial:x.zoneSerial||0,origin})),shuffle:zones.includes('deck')};
+  choice(s,next,t.name+'を1体まで出す',[...eligible.map(({x,origin})=>opt({deck:'山札',mana:'マナ',hand:'手札',shields:'シールド',grave:'墓地'}[origin]+'：'+card(x).name,{uid:x.uid,serial:x.zoneSerial||0,origin},30,x.cardId)),skip()]);break;
  }
  case'g34_FieldFlip2499':{
   const owner=t.targetOwner??t.p,uid=t.targetUid??t.uid,incarnation=t.targetIncarnation??t.incarnation??0;
@@ -13207,7 +13213,7 @@ export function createSixPhotoRules(api){
    (t.g1894CreatureOrSeed?matches(s,t.p,y,{creatureOrSeed:true}):t.g547Seed?matches(s,t.p,y,{g295Tamaseed:true}):api.isCreature(s,y))&&
    (!t.filter||matches(s,t.p,y,t.filter))&&
    (!t.other||!api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0)))));
-  if(targets.some(y=>!y)||new Set(targets).size!==targets.length)break;
+  if(targets.some((y,i)=>!y||t.g2500Names&&!battleNames676(s,y).map(exactName).includes(exactName(t.g2500Names[i])))||new Set(targets).size!==targets.length)break;
   if(selected.length<(t.n??1)){put(s,{...t,selected});break;}
   // Rule 101.3a checks the attempt, including when a destruction is replaced.
   const chosen=targets[0],victim=t.g1263Babel&&exactRaces(effective(chosen,s)).includes('ディスタス')?
@@ -13712,6 +13718,16 @@ export function createSixPhotoRules(api){
   put(s,{...t,p:t.owner,selected,attachment:undefined,continuing:undefined});break;
  }
  case'g34_FlipPick2496':if(v)put(s,{...t,op:'g34_FlipChosen2496',reference:v});break;
+ case'g34_NamedDeploy2500':if(v)put(s,{...t,zone:v});break;
+ case'g34_NamedDeployPick2500':{
+  const {g585Peek,refs,...next}=t;
+  if(t.shuffle)put(s,{...next,op:'g34_Shuffle405'});
+  if(v&&t.refs.some(r=>r.uid===v.uid&&r.serial===v.serial&&r.origin===v.origin)){
+   const x=(v.origin==='shields'?own.shields.flatMap(api.shieldCards):own[v.origin]).find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
+   if(x&&matches(s,t.p,x,{creature:true,g201ExactName:t.name}))put(s,{...next,op:'g34_Put',origin:v.origin,target:v.uid,...(v.origin==='shields'?{g1294FaceUpShield:true,g1984ShieldGod:true,g2014PrivateShield:true}:{})});
+  }
+  break;
+ }
  case'g34_FieldMana2499':{
   if(v&&api.payDeferred(s,t.p,2,[]))start(s,t,[{op:'Draw',n:1},{op:'FieldFlip2499',targetOwner:t.targetOwner,targetUid:t.uid,targetIncarnation:t.incarnation||0,face:'front'}]);
   break;

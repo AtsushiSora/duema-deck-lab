@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11846,
-  "supportedNames": 11493,
-  "pendingNames": 353,
-  "phase": 2499,
+  "supportedNames": 11495,
+  "pendingNames": 351,
+  "phase": 2500,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -127,7 +127,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 176,
+    "クリーチャー": 174,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 23,
     "ルール・プラス": 1,
@@ -165,7 +165,7 @@
     "G城": 1
   },
   "reasons": {
-    "未対応の能力文": 241,
+    "未対応の能力文": 239,
     "複数面・特殊カードタイプまたは情報不足": 94,
     "未対応の召喚時能力": 1,
     "未対応のD2フィールド能力": 7,
@@ -754853,19 +754853,205 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "localCommit": "9599d15a83c398b529ef4e73144928e2cab323d5",
       "verifiedCodeCommit": "9599d15a83c398b529ef4e73144928e2cab323d5"
+    },
+    {
+      "phase": 2500,
+      "checkedAt": "2026-12-03T06:43:34.162Z",
+      "baseline": "0e13031052ceaec173f83a019e31c4eacd6e430d",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11493,
+      "currentNames": 11495,
+      "remainingNames": 354,
+      "added": [
+        {
+          "id": "dmc40-007",
+          "name": "ゴッド・ルピア"
+        },
+        {
+          "id": "dmr07-027",
+          "name": "黒神龍ギョウテン・キョウテイ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2500,
+        "baseline": "0e13031052ceaec173f83a019e31c4eacd6e430d",
+        "originalDefinitionsUnchanged": 11493,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11495,
+        "uniqueIds": 11495,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11493,
+        "existingImageReferenceRowsUnchanged": 15473,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2500": {
+          "name": "official-2500",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2500.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.366,
+          "log": "tmp/duema-target-10000/official-2500.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2500-all": {
+          "name": "focused-2500-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2500-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 12.214,
+          "log": "tmp/duema-target-10000/focused-2500-all.log",
+          "passed": 43,
+          "logSha256": "84c64a934d6414364c85ae7b72a79638646b5361d8198670171d68c501611685"
+        },
+        "related-2500": {
+          "name": "related-2500",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=printed payment and declining|selected ally|Gijo |PYRAMID ",
+            "tests/standard413-effects.test.mjs",
+            "tests/standard736-effects.test.mjs",
+            "tests/standard2014-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.052,
+          "log": "tmp/duema-target-10000/related-2500.log",
+          "passed": 59,
+          "logSha256": "a907aa309adb014b80eb3f5ce642fd31a2e8d83f8f2f3555cbf449e1445a0919"
+        },
+        "check-2500": {
+          "name": "check-2500",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.509,
+          "log": "tmp/duema-target-10000/check-2500.log",
+          "passed": 0,
+          "logSha256": "2ee6f77029e5f3ca6aaea233429ea31747c383b10f3e52853182541ceaa1c044"
+        },
+        "audit-2500": {
+          "name": "audit-2500",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.07,
+          "log": "tmp/duema-target-10000/audit-2500.log",
+          "passed": 0,
+          "logSha256": "b93d62cc3092778f854f5cd10c2f59a8d98cbb8447cd5964a8609d718d41b134"
+        },
+        "invariants-2500": {
+          "name": "invariants-2500",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2500"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.529,
+          "log": "tmp/duema-target-10000/invariants-2500.log",
+          "passed": 0,
+          "logSha256": "91bb5bc737bc321c10e2e6575870a4b8382a97a3ce278d54a7d70fad8f44bafe"
+        },
+        "edge-2500": {
+          "name": "edge-2500",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2500-integration.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.865,
+          "log": "tmp/duema-target-10000/edge-2500.log",
+          "passed": 12,
+          "logSha256": "3a456b36a01a7af715d15531a49ccdb3197d1cd5b32ec25c377958a2ef3f6762"
+        }
+      },
+      "totalTestsPassed": 114,
+      "manifest": "tools/support-phase-2500.json",
+      "supported": 11495,
+      "pending": 351,
+      "engineVersion": "0.603.25",
+      "held": [
+        {
+          "id": "dmex18-067",
+          "reason": "Already fully supported as dm32-101: wave-dash spelling difference is a reprint, not an additional type. Images reviewed; normalization reconciliation deferred."
+        },
+        {
+          "id": "dmc58-005",
+          "reason": "R Romanov target is unimplemented; verify full target abilities in a separate shared batch before registering."
+        },
+        {
+          "id": "dm22ex1-083",
+          "reason": "Destruction replacement into Cross Gear, cross recipient and inherited tap ability require a separate shared foundation."
+        }
+      ],
+      "nextCandidates": [
+        "dm39-030",
+        "dm39-004",
+        "dmc58-005",
+        "dmc58-004"
+      ],
+      "verificationScope": "Three official print images; QA36727; native attack readiness, summoning sickness, forced attacks, named one-each simultaneous sacrifice including replacements, God summon reduction, mandatory private deck/shield look, chosen-zone search and shuffle, saving and account projections.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2499,
-    "nextPhase": 2500,
+    "lastVerifiedPhase": 2500,
+    "nextPhase": 2501,
     "workInProgress": null,
     "nextCandidates": [
-      "dmex18-067",
-      "dmc40-007",
       "dm39-030",
-      "dmr07-027",
+      "dm39-004",
       "dmc58-005",
-      "dm22ex1-083"
+      "dmc58-004"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -755768,12 +755954,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2499,
-      "baseline": "8502bec56baba33fc2cc623c5b64383274bbaaa3",
-      "supportedNames": 11493,
-      "artifact": "tools/target10000-registration-checkpoint-2499.json",
-      "checkedAt": "2026-12-03T06:35:45.794Z",
-      "localCommit": "9599d15a83c398b529ef4e73144928e2cab323d5"
+      "phase": 2500,
+      "baseline": "0e13031052ceaec173f83a019e31c4eacd6e430d",
+      "supportedNames": 11495,
+      "artifact": "tools/target10000-registration-checkpoint-2500.json",
+      "checkedAt": "2026-12-03T06:43:34.162Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -758893,8 +759078,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11493,
-      "remaining": 356,
+      "currentNames": 11495,
+      "remaining": 354,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -758903,22 +759088,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2499,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2499.json",
+      "lastPhase": 2500,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2500.json",
       "nextCandidates": [
-        "dmex18-067",
-        "dmc40-007",
         "dm39-030",
-        "dmr07-027",
+        "dm39-004",
         "dmc58-005",
-        "dm22ex1-083"
+        "dmc58-004"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "9599d15a83c398b529ef4e73144928e2cab323d5",
-      "lastVerifiedCommit": "9599d15a83c398b529ef4e73144928e2cab323d5",
-      "originalListRemaining": 353,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 351,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "実データ11,493種類。既存一覧未対応353種類と、新規公式調査で補う3種類。目標まで356種類。",
+      "countExplanation": "実データ11,495種類。既存一覧未対応351種類と、新規公式調査で補う3種類。目標まで354種類。",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11846,
       "additionalDistinctDiscoveryNeeded": 3,
@@ -758929,8 +759112,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 138,
-      "knownPendingNames": 353,
+      "addedNames": 140,
+      "knownPendingNames": 351,
       "additionalDistinctDiscoveriesRequired": 3
     },
     "resolvedRegistrationValidations": [
@@ -791293,7 +791476,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2499,
+      "phase": 2500,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -791831,8 +792014,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11493,
-      "remaining": 356,
+      "currentNames": 11495,
+      "remaining": 354,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -791841,22 +792024,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2499,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2499.json",
+      "lastPhase": 2500,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2500.json",
       "nextCandidates": [
-        "dmex18-067",
-        "dmc40-007",
         "dm39-030",
-        "dmr07-027",
+        "dm39-004",
         "dmc58-005",
-        "dm22ex1-083"
+        "dmc58-004"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "9599d15a83c398b529ef4e73144928e2cab323d5",
-      "lastVerifiedCommit": "9599d15a83c398b529ef4e73144928e2cab323d5",
-      "originalListRemaining": 353,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 351,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "実データ11,493種類。既存一覧未対応353種類と、新規公式調査で補う3種類。目標まで356種類。",
+      "countExplanation": "実データ11,495種類。既存一覧未対応351種類と、新規公式調査で補う3種類。目標まで354種類。",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11846,
       "additionalDistinctDiscoveryNeeded": 3,
@@ -791867,8 +792048,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 138,
-      "knownPendingNames": 353,
+      "addedNames": 140,
+      "knownPendingNames": 351,
       "additionalDistinctDiscoveriesRequired": 3
     },
     "researchContinuation": {
@@ -844473,10 +844654,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2499,
+    "phase": 2500,
     "threshold": 11849,
-    "supportedNames": 11493,
-    "pendingNames": 353,
+    "supportedNames": 11495,
+    "pendingNames": 351,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -844485,7 +844666,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2499.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2500.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
