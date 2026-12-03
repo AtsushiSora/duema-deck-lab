@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11847,
-  "supportedNames": 11548,
-  "pendingNames": 299,
-  "phase": 2526,
-  "added": 1,
+  "supportedNames": 11550,
+  "pendingNames": 297,
+  "phase": 2527,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -119,9 +119,9 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 147,
+    "クリーチャー": 146,
     "S-MAX進化クリーチャー": 3,
-    "進化クリーチャー": 19,
+    "進化クリーチャー": 18,
     "ルール・プラス": 1,
     "NEOクリーチャー": 10,
     "呪文": 33,
@@ -154,7 +154,7 @@
     "進化クリーチャー（超無限進化）": 1
   },
   "reasons": {
-    "未対応の能力文": 205,
+    "未対応の能力文": 203,
     "複数面・特殊カードタイプまたは情報不足": 81,
     "未対応の召喚時能力": 1,
     "未対応のD2フィールド能力": 3,
@@ -760431,7 +760431,7 @@
           "seconds": 10.399,
           "log": "tmp/duema-target-10000/focused-2526-all-previous-1796300312189202000.log",
           "originalLog": "tmp/duema-target-10000/focused-2526-all.log",
-          "reason": "First new source test found generic canLeave alone does not reject destroySafe/zeroSafe sacrifice. Added shared Ater cost checks for actual destruction and cannot-leave costs, verified opt-in once cap, legacy unlimited usage, both-seat legacy nonpayable costs and related Duo/Ooparts. Corrected optional-other-replacement fixture to real flat GNeo grant and native replaceGneo action (not a leave fallback). Final focused29, edge6, focused related16 and prior related10 pass; check rerun after shared cost adjustment passes."
+          "reason": "First new source test found generic canLeave alone does not reject destroySafe/zeroSafe sacrifice. Added shared Ater cost checks for actual destruction and cannot-leave costs, verified opt-in once cap, legacy unlimited usage, both-seat legacy nonpayable costs and related Duo/Ooparts. Corrected optional-other-replacement fixture to real flat GNeo grant and native replaceGneo action (not a leave fallback). Final focused29, edge6, focused related20 and prior related10 pass; check rerun after shared cost adjustment passes."
         }
       ],
       "previousProcessResolution": {
@@ -760443,16 +760443,257 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "verifiedCodeCommit": "54c082168d181061b07445bcb0dd7e5776e6c77b",
       "localCommit": "54c082168d181061b07445bcb0dd7e5776e6c77b"
+    },
+    {
+      "phase": 2527,
+      "checkedAt": "2026-12-03T12:56:15.184Z",
+      "baseline": "ad0a2c8ebff8d9171c06acb787381f800d76e4aa",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11548,
+      "currentNames": 11550,
+      "remainingNames": 299,
+      "added": [
+        {
+          "id": "dmc55-003",
+          "name": "神帝スヴァ"
+        },
+        {
+          "id": "dm26ex2-010",
+          "name": "邪眼破壊神デスアポロヌス・ドラゲリオン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2527,
+        "baseline": "ad0a2c8ebff8d9171c06acb787381f800d76e4aa",
+        "originalDefinitionsUnchanged": 11548,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11550,
+        "uniqueIds": 11550,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11855,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11548,
+        "existingImageReferenceRowsUnchanged": 15571,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2527": {
+          "name": "official-2527",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2527.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.142,
+          "log": "tmp/duema-target-10000/official-2527.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2527-all": {
+          "name": "focused-2527-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2527-effects.test.mjs",
+            "tests/standard2527-edge.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 75.668,
+          "log": "tmp/duema-target-10000/focused-2527-all.log",
+          "passed": 59,
+          "logSha256": "6f126dcd5376a54aac3501aa237d3089679ae3df88c74ae44399ba83f1478c12"
+        },
+        "related-2527": {
+          "name": "related-2527",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=QA49094|Endless optional|Encrypted owner|RRR native grave|Four-God block untap|God four-part removal|Orphe linkedBLOCKER|FivefullCARDS namedGodPAIRS",
+            "tests/standard2420-effects.test.mjs",
+            "tests/standard1860-effects.test.mjs",
+            "tests/standard1964-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 38.428,
+          "log": "tmp/duema-target-10000/related-2527.log",
+          "passed": 30,
+          "logSha256": "2677d6a55398098bd371db5ac6d095d4b18fe72280d6b9e25ea8aea48d24221c"
+        },
+        "check-2527": {
+          "name": "check-2527",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.355,
+          "log": "tmp/duema-target-10000/check-2527.log",
+          "passed": 0,
+          "logSha256": "447cacf528502cc8315bcb76e337a7ed799cd86e210ad25e05f4d598fb10be93"
+        },
+        "audit-2527": {
+          "name": "audit-2527",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.075,
+          "log": "tmp/duema-target-10000/audit-2527.log",
+          "passed": 0,
+          "logSha256": "7f5110ee24bd51f4bb6a566afbcb5a8997c7a8f89278f2e42b36a1a679cff21b"
+        },
+        "invariants-2527": {
+          "name": "invariants-2527",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2527"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.968,
+          "log": "tmp/duema-target-10000/invariants-2527.log",
+          "passed": 0,
+          "logSha256": "26fc89fd5e05d53945ad6598600b7b0d30a1d05d7fd1943600b7e858ed07d351"
+        },
+        "focused-2527-breaker": {
+          "name": "focused-2527-breaker",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Death revives up to2 Gods",
+            "tests/standard2527-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 41.82,
+          "log": "tmp/duema-target-10000/focused-2527-breaker.log",
+          "passed": 4,
+          "logSha256": "2f07a534296ae2b2ef800d88e93395890b2cf9eedeeeb480ae5f35e033a72175"
+        }
+      },
+      "totalTestsPassed": 93,
+      "manifest": "tools/support-phase-2527.json",
+      "supported": 11550,
+      "pending": 297,
+      "engineVersion": "0.603.52",
+      "held": [
+        {
+          "id": "dmex17-037",
+          "name": "極限邪神M・ロマノフ",
+          "reason": "Official face/image and QA40419 reviewed. Needs mandatory shuffle then blind top1 deck evolution plus OMG left link to named original R/C AND generic central/right Gods (existing romanov family or generic side alone is partial), plus Meteor exact discarded card spell cast. Hold rather than approximate original M-deck evolution or named-only links."
+        }
+      ],
+      "nextCandidates": [
+        "dmex17-037",
+        "dm24rp3-OR01",
+        "dmr09-025"
+      ],
+      "verificationScope": "All3 registered original/reprint images and heldM image reviewed. Suva same-slot Ana alternative grid, grave God creature physical count excluding spells/seeds, linked Ajou optional attack -8000 gate captured on attack, actual named CARD departure loss with source/part/under ownership, ignored/sealed suppression, native loss prevention/replacement and APNAP. Other God part leave or unlink is not Suva departure. DeathApollonus sympathy counts each grave God CARD once including any twin God face; dark/fire creature grave base, central link native, optional up to2 God elements<=7 before named-family Heavy+Metal linked condition. QA49100 initial original Heavy/Metal cannot link central Death; Extreme and Gald versions can link and satisfy family names (202.3), unlike exact-name declarations. Powered breaker and GStrike. QA49092 real Endless puts linked ExtremeHeavy+evolved Death with base as one owner-ordered stack under Dedom. Encrypted/restore and physical IDs/save formats preserved. No publication or full suite. Focused49 + edge10, both seats; QA49092 fixed native Endless flatten/owner ordering, including save-choice restore, existing2420 regression. Additional four actual powered-breaker attacks verify five shields after valid extreme/Gald triples. Incomplete/full/long prior records retained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2527-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2527-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 73.309,
+          "log": "tmp/duema-target-10000/focused-2527-all-previous-1796301720818267000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2527-all.log",
+          "reason": "Initial exploratory probe corrected the overly strict original-only name condition: actual original arms cannot link central Death, as official QA49100 states. Extreme/Gald family names satisfy the printed HDM conditional; tests use native valid central links. No legacy central-link rules were changed. Focused fixtures corrected: actual physical-card removal needs cost cap>=5; Ajou in grave adds2000, turn cleanup via real endTurn; native GS uses extended choices; actual Kiki God seed and grave base OR condition without creature:true short circuit. Sealed physical body cannot be selected and removing its seal clears the optional flag, not false; no source engine workaround. QA49092 exposed prior nested-God stack not owner-orderable; shared Endless now orders all physical God/evolution cards atomically, with existing2420 assertions updated to flat IDs. All final scoped reruns pass."
+        },
+        {
+          "name": "focused-2527-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2527-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 78.643,
+          "log": "tmp/duema-target-10000/focused-2527-all-previous-1796301871746535000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2527-all.log",
+          "reason": "Initial exploratory probe corrected the overly strict original-only name condition: actual original arms cannot link central Death, as official QA49100 states. Extreme/Gald family names satisfy the printed HDM conditional; tests use native valid central links. No legacy central-link rules were changed. Focused fixtures corrected: actual physical-card removal needs cost cap>=5; Ajou in grave adds2000, turn cleanup via real endTurn; native GS uses extended choices; actual Kiki God seed and grave base OR condition without creature:true short circuit. Sealed physical body cannot be selected and removing its seal clears the optional flag, not false; no source engine workaround. QA49092 exposed prior nested-God stack not owner-orderable; shared Endless now orders all physical God/evolution cards atomically, with existing2420 assertions updated to flat IDs. All final scoped reruns pass."
+        },
+        {
+          "name": "focused-2527-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2527-effects.test.mjs",
+            "tests/standard2527-edge.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 77.824,
+          "log": "tmp/duema-target-10000/focused-2527-all-previous-1796302287083136000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2527-all.log",
+          "reason": "Initial exploratory probe corrected the overly strict original-only name condition: actual original arms cannot link central Death, as official QA49100 states. Extreme/Gald family names satisfy the printed HDM conditional; tests use native valid central links. No legacy central-link rules were changed. Focused fixtures corrected: actual physical-card removal needs cost cap>=5; Ajou in grave adds2000, turn cleanup via real endTurn; native GS uses extended choices; actual Kiki God seed and grave base OR condition without creature:true short circuit. Sealed physical body cannot be selected and removing its seal clears the optional flag, not false; no source engine workaround. QA49092 exposed prior nested-God stack not owner-orderable; shared Endless now orders all physical God/evolution cards atomically, with existing2420 assertions updated to flat IDs. All final scoped reruns pass."
+        },
+        {
+          "name": "focused-2527-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2527-effects.test.mjs",
+            "tests/standard2527-edge.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 76.316,
+          "log": "tmp/duema-target-10000/focused-2527-all-previous-1796302405184228000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2527-all.log",
+          "reason": "Initial exploratory probe corrected the overly strict original-only name condition: actual original arms cannot link central Death, as official QA49100 states. Extreme/Gald family names satisfy the printed HDM conditional; tests use native valid central links. No legacy central-link rules were changed. Focused fixtures corrected: actual physical-card removal needs cost cap>=5; Ajou in grave adds2000, turn cleanup via real endTurn; native GS uses extended choices; actual Kiki God seed and grave base OR condition without creature:true short circuit. Sealed physical body cannot be selected and removing its seal clears the optional flag, not false; no source engine workaround. QA49092 exposed prior nested-God stack not owner-orderable; shared Endless now orders all physical God/evolution cards atomically, with existing2420 assertions updated to flat IDs. All final scoped reruns pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2526,
-    "nextPhase": 2527,
+    "lastVerifiedPhase": 2527,
+    "nextPhase": 2528,
     "workInProgress": null,
     "nextCandidates": [
+      "dmex17-037",
       "dm24rp3-OR01",
-      "dmr09-025",
-      "dm22rp1-024"
+      "dmr09-025"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -761355,12 +761596,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2526,
-      "baseline": "84d3f781b01ae4f70e9b2e2be83df71140a206dd",
-      "supportedNames": 11548,
-      "artifact": "tools/target10000-registration-checkpoint-2526.json",
-      "checkedAt": "2026-12-03T12:24:18.502Z",
-      "localCommit": "54c082168d181061b07445bcb0dd7e5776e6c77b"
+      "phase": 2527,
+      "baseline": "ad0a2c8ebff8d9171c06acb787381f800d76e4aa",
+      "supportedNames": 11550,
+      "artifact": "tools/target10000-registration-checkpoint-2527.json",
+      "checkedAt": "2026-12-03T12:56:15.184Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -764480,8 +764720,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11548,
-      "remaining": 301,
+      "currentNames": 11550,
+      "remaining": 299,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -764490,19 +764730,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2526,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2526.json",
+      "lastPhase": 2527,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2527.json",
       "nextCandidates": [
+        "dmex17-037",
         "dm24rp3-OR01",
-        "dmr09-025",
-        "dm22rp1-024"
+        "dmr09-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "54c082168d181061b07445bcb0dd7e5776e6c77b",
-      "lastVerifiedCommit": "54c082168d181061b07445bcb0dd7e5776e6c77b",
-      "originalListRemaining": 299,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 297,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey 11548; known pending 299; target remaining 301. One outside-catalogue named candidate awaits implementation; at least one further distinct discovery required. Same-name reprints/HTML variants are not new types.",
+      "countExplanation": "Actual nameKey 11550; known pending 297; target remaining 299. One outside-catalogue named candidate awaits implementation; at least one further distinct discovery required. Same-name reprints/HTML variants are not new types.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -764513,8 +764753,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 193,
-      "knownPendingNames": 299,
+      "addedNames": 195,
+      "knownPendingNames": 297,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -796877,7 +797117,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2526,
+      "phase": 2527,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -797415,8 +797655,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11548,
-      "remaining": 301,
+      "currentNames": 11550,
+      "remaining": 299,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -797425,19 +797665,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2526,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2526.json",
+      "lastPhase": 2527,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2527.json",
       "nextCandidates": [
+        "dmex17-037",
         "dm24rp3-OR01",
-        "dmr09-025",
-        "dm22rp1-024"
+        "dmr09-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "54c082168d181061b07445bcb0dd7e5776e6c77b",
-      "lastVerifiedCommit": "54c082168d181061b07445bcb0dd7e5776e6c77b",
-      "originalListRemaining": 299,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 297,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey 11548; known pending 299; target remaining 301. One outside-catalogue named candidate awaits implementation; at least one further distinct discovery required. Same-name reprints/HTML variants are not new types.",
+      "countExplanation": "Actual nameKey 11550; known pending 297; target remaining 299. One outside-catalogue named candidate awaits implementation; at least one further distinct discovery required. Same-name reprints/HTML variants are not new types.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -797448,8 +797688,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 193,
-      "knownPendingNames": 299,
+      "addedNames": 195,
+      "knownPendingNames": 297,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -850082,10 +850322,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2526,
+    "phase": 2527,
     "threshold": 11849,
-    "supportedNames": 11548,
-    "pendingNames": 299,
+    "supportedNames": 11550,
+    "pendingNames": 297,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -850094,7 +850334,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2526.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2527.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

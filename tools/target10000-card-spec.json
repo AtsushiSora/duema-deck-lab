@@ -186678,5 +186678,214 @@
       "aterGuard": true,
       "g2526OnceAter": true
     }
+  },
+  "dmc55-003": {
+    "phase": 2527,
+    "faces": [
+      {
+        "name": "神帝スヴァ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "G・リンク《神帝アージュ》の右横、《神帝マニ》または《神帝ヴィシュ》の上側。\nこのクリーチャーのパワーは、自分の墓地にあるゴッド１体につき+2000される。\nこのクリーチャーが《神帝アージュ》とリンクしていて攻撃する時、バトルゾーンにある相手のクリーチャーを１体選んでもよい。そのターン、そのクリーチャーのパワーは-8000 される。(パワー０以下のクリーチャーは破壊される)\n自分の、名前に《神帝スヴァ》と書かれているカードがバトルゾーンを離れた時、自分はゲームに負ける。",
+        "race": "ゴッド/オリジン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          -1
+        ],
+        "links": [
+          {
+            "name": "神帝アージュ",
+            "position": [
+              0,
+              -1
+            ]
+          },
+          {
+            "name": "神帝マニ",
+            "position": [
+              1,
+              0
+            ]
+          },
+          {
+            "name": "神帝ヴィシュ",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g207CountPower": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "race": "ゴッド"
+        },
+        "amount": 2000
+      },
+      "g1878GodAttack": [
+        {
+          "op": "Target",
+          "power": -8000,
+          "g242PowerMinus": true,
+          "optional": true,
+          "g2527LinkName": "神帝アージュ"
+        }
+      ],
+      "g2527SvaLoss": true
+    }
+  },
+  "dmc63-002": {
+    "phase": 2527,
+    "faces": [
+      {
+        "name": "神帝スヴァ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "G・リンク《神帝アージュ》の右横、《神帝マニ》または《神帝ヴィシュ》の上側。\nこのクリーチャーのパワーは、自分の墓地にあるゴッド１体につき+2000される。\nこのクリーチャーが《神帝アージュ》とリンクしていて攻撃する時、バトルゾーンにある相手のクリーチャーを１体選んでもよい。そのターン、そのクリーチャーのパワーは-8000される。(パワー０以下のクリーチャーは破壊される)\n自分の、名前に《神帝スヴァ》と書かれているカードがバトルゾーンを離れた時、自分はゲームに負ける。",
+        "race": "ゴッド/オリジン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          -1
+        ],
+        "links": [
+          {
+            "name": "神帝アージュ",
+            "position": [
+              0,
+              -1
+            ]
+          },
+          {
+            "name": "神帝マニ",
+            "position": [
+              1,
+              0
+            ]
+          },
+          {
+            "name": "神帝ヴィシュ",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g207CountPower": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "race": "ゴッド"
+        },
+        "amount": 2000
+      },
+      "g1878GodAttack": [
+        {
+          "op": "Target",
+          "power": -8000,
+          "g242PowerMinus": true,
+          "optional": true,
+          "g2527LinkName": "神帝アージュ"
+        }
+      ],
+      "g2527SvaLoss": true
+    }
+  },
+  "dm26ex2-010": {
+    "phase": 2527,
+    "faces": [
+      {
+        "name": "邪眼破壊神デスアポロヌス・ドラゲリオン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 13,
+        "costText": "13",
+        "abilityText": "{GS} G・ストライク\nシンパシー：自分の墓地にあるゴッド・カード\n墓地進化：自分の墓地にある、闇または火のクリーチャー１体の上に重ねつつ出す。\n中央G・リンク\nパワード・ブレイカー\nこのクリーチャーが出た時、コスト７以下のゴッドを２つまで、自分の墓地から出す。その後、このクリーチャーが《龍神ヘヴィ》と《龍神メタル》とリンクしていれば、相手のクリーチャーをすべて破壊する。",
+        "race": "ゴッド・ガルド/ティラノ・ドレイク",
+        "powerText": "13000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "g211Sympathy": {
+        "zone": "grave",
+        "filter": {
+          "g228Face": {
+            "raceAll": [
+              "ゴッド"
+            ]
+          }
+        },
+        "amount": 1
+      },
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "any": [
+              {
+                "civilization": "闇"
+              },
+              {
+                "civilization": "火"
+              }
+            ]
+          }
+        ]
+      },
+      "g31God": "central",
+      "poweredBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 2,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "race": "ゴッド",
+            "max": 7
+          }
+        },
+        {
+          "op": "DeathGodWipe2527"
+        }
+      ]
+    }
   }
 }

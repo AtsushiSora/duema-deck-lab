@@ -389915,17 +389915,152 @@
       "g2526OnceAter": true,
       "supportBatch": "phase-2526",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmc55-003",
+      "name": "神帝スヴァ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "ゴッド/オリジン",
+      "text": "G・リンク《神帝アージュ》の右横、《神帝マニ》または《神帝ヴィシュ》の上側。\nこのクリーチャーのパワーは、自分の墓地にあるゴッド１体につき+2000される。\nこのクリーチャーが《神帝アージュ》とリンクしていて攻撃する時、バトルゾーンにある相手のクリーチャーを１体選んでもよい。そのターン、そのクリーチャーのパワーは-8000 される。(パワー０以下のクリーチャーは破壊される)\n自分の、名前に《神帝スヴァ》と書かれているカードがバトルゾーンを離れた時、自分はゲームに負ける。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc55-003",
+      "limit": 4,
+      "g31God": "grid",
+      "g1859GodGrid": {
+        "position": [
+          1,
+          -1
+        ],
+        "links": [
+          {
+            "name": "神帝アージュ",
+            "position": [
+              0,
+              -1
+            ]
+          },
+          {
+            "name": "神帝マニ",
+            "position": [
+              1,
+              0
+            ]
+          },
+          {
+            "name": "神帝ヴィシュ",
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "g207CountPower": {
+        "zone": "grave",
+        "filter": {
+          "creature": true,
+          "race": "ゴッド"
+        },
+        "amount": 2000
+      },
+      "g1878GodAttack": [
+        {
+          "op": "Target",
+          "power": -8000,
+          "g242PowerMinus": true,
+          "optional": true,
+          "g2527LinkName": "神帝アージュ"
+        }
+      ],
+      "g2527SvaLoss": true,
+      "supportBatch": "phase-2527",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex2-010",
+      "name": "邪眼破壊神デスアポロヌス・ドラゲリオン",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 13,
+      "power": 13000,
+      "race": "ゴッド・ガルド/ティラノ・ドレイク",
+      "text": "{GS} G・ストライク\nシンパシー：自分の墓地にあるゴッド・カード\n墓地進化：自分の墓地にある、闇または火のクリーチャー１体の上に重ねつつ出す。\n中央G・リンク\nパワード・ブレイカー\nこのクリーチャーが出た時、コスト７以下のゴッドを２つまで、自分の墓地から出す。その後、このクリーチャーが《龍神ヘヴィ》と《龍神メタル》とリンクしていれば、相手のクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-010",
+      "limit": 4,
+      "gStrike": true,
+      "g211Sympathy": {
+        "zone": "grave",
+        "filter": {
+          "g228Face": {
+            "raceAll": [
+              "ゴッド"
+            ]
+          }
+        },
+        "amount": 1
+      },
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "any": [
+              {
+                "civilization": "闇"
+              },
+              {
+                "civilization": "火"
+              }
+            ]
+          }
+        ]
+      },
+      "g31God": "central",
+      "poweredBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 2,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "race": "ゴッド",
+            "max": 7
+          }
+        },
+        {
+          "op": "DeathGodWipe2527"
+        }
+      ],
+      "supportBatch": "phase-2527",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2526,
-    "checkedAt": "2026-12-03T12:14:32.772Z",
-    "baseCount": 11547,
-    "newEffectCards": 1,
+    "phase": 2527,
+    "checkedAt": "2026-12-03T12:31:36.102Z",
+    "baseCount": 11548,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11548,
+    "totalCount": 11550,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/49092/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -430763,6 +430898,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36910/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2526,
+        "checkedAt": "2026-12-03T12:14:32.772Z",
+        "baseCount": 11547,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11548,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

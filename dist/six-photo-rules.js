@@ -1364,7 +1364,7 @@ export function createSixPhotoRules(api){
   const x=remove(s.players[t.p].g31Holding||[],t.uid);
   if(x)api.completeExecution(s,t.p,x,t.definition,t.execution);
  }
- function countPower(s,x,c,attacking=false,t=c.g207CountPower){if(!t)return 0;const owner=s.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid));
+ function countPower(s,x,c,attacking=false,t=c.g207CountPower){if(t===undefined&&c.g2527GodCountPowers)return c.g2527GodCountPowers.reduce((n,r)=>n+countPower(s,x,c,attacking,r),0);if(!t)return 0;const owner=s.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid));
   if(!t||owner<0||x.sealed||c.type!=='creature'||t.evolution&&!api.isEvolution(x)||t.attackOnly&&!attacking||t.turn==='own'&&s.active!==owner||t.turn==='opponent'&&s.active===owner)return 0;
   const owners=t.both?[0,1]:[t.opponent?1-owner:owner];
   if(t.g2342FaceDown)return t.amount*owners.reduce((n,p)=>n+s.players[p].mana.filter(y=>y.faceDown).length,0);
@@ -4568,6 +4568,8 @@ export function createSixPhotoRules(api){
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
   start(s,t,[{op:'Offer',title:'カードを1枚引き、光か水のコスト6以下の呪文を唱える？',defs:[{op:'Draw',n:1},{op:'Execute',origin:'hand',spellOnly:true,max:6,optional:true,filter:{g228Face:{type:'spell',max:6},any:[{g228Face:{type:'spell',color:'光',max:6}},{g228Face:{type:'spell',color:'水',max:6}}]}}]}]);break;
  }
+ case'g34_SvaLoss2527':api.finish(s,1-t.p,'神帝スヴァ：その名前を持つ自分のカードがバトルゾーンを離れた','loss','sva');break;
+ case'g34_DeathGodWipe2527':{const host=sourceHost474(s,t)?.x;if(host&&!host.sealed&&host.godLinks?.length&&['龍神ヘヴィ','龍神メタル'].every(name=>[host,...host.godLinks].some(y=>creatureFaceName(card({...y,godLinks:[]})).includes(name))))start(s,t,[{op:'Sweep',filter:{creature:true}}]);break;}
  case'g34_Gospel2525':{
   const stage=t.stage||0,n=t.nonspells||0;if(stage>=2){if(n)start(s,t,[{op:'DrawUpTo',n}]);break;}
   const owner=stage===0?1-t.p:t.p,next={...t,op:'g34_Gospel2525',stage:stage+1,nonspells:n};
@@ -16735,7 +16737,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  if(!api.selfStopped(s,p))for(const defs of c.g1547ExtraAttacks||[])queue(s,p,x,defs);
  if(!api.ignored(s,x)&&!api.selfStopped(s,p))for(const part of[x,...(x.godLinks||[])]){
   const def=card({...part,godLinks:[]});
-  if(def.g1878GodAttack)queue(s,p,part,def.g1878GodAttack.map(d=>d.op==='MachineYomi2287'?{...d,g2287GodSource:{primary:{uid:part.uid,incarnation:part.incarnation||0},root:{uid:x.uid,incarnation:x.incarnation||0},refs:api.allLayers(x).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),lastCost:cost(c)===Infinity?'∞':cost(c)}}:d.g2229LinkedCount?{...d,lastKnownCount:x.godLinks?.length||0}:d.g1967PhysicalCount?{...d,lastKnownCount:api.allLayers(x).length,...(d.op==='RrrDiscard2420'?{g2420CarrierRefs:carrierRefs2420(x)}:{})}:d.g1878Linked?{...d,g1878LastLinked:!!x.godLinks?.length}:d),def.id);
+  if(def.g1878GodAttack)queue(s,p,part,def.g1878GodAttack.filter(d=>!d.g2527LinkName||[x,...(x.godLinks||[])].some(y=>y.uid!==part.uid&&creatureFaceName(card({...y,godLinks:[]}))===d.g2527LinkName)).map(d=>d.op==='MachineYomi2287'?{...d,g2287GodSource:{primary:{uid:part.uid,incarnation:part.incarnation||0},root:{uid:x.uid,incarnation:x.incarnation||0},refs:api.allLayers(x).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),lastCost:cost(c)===Infinity?'∞':cost(c)}}:d.g2229LinkedCount?{...d,lastKnownCount:x.godLinks?.length||0}:d.g1967PhysicalCount?{...d,lastKnownCount:api.allLayers(x).length,...(d.op==='RrrDiscard2420'?{g2420CarrierRefs:carrierRefs2420(x)}:{})}:d.g1878Linked?{...d,g1878LastLinked:!!x.godLinks?.length}:d),def.id);
  }
  if(c.g34Attack&&!api.selfStopped(s,p)){
   // Attack trigger conditions are checked before any attack effects resolve (QA 42519).
@@ -17284,7 +17286,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   .filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x))
   .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,...(c.g303DeathWatch?.defs.some(d=>d.g1064Tapped)?{g1064LastTapped:!!x.tapped}:{}),creature:api.isCreature(s,x),g2470Evolution:api.isEvolution(x),...(g2485HandDeath[p].length&&card(x).g1490Exile?{g2485Exile:true}:{}),race:c.race,name:c.name,colors:colors(c),...(!x.sealed&&!x.faceDown&&c.g2454DestroyedBy?{g2454DestroyedBy:c.g2454DestroyedBy}:{}),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
    ...(race(c,'ドリームメイト')||s.players.some(own=>own.battle.some(y=>card(y).g1880DeathNames&&!y.sealed&&!api.ignored(s,y)))?{deathNames960:battleNames676(s,x)}:{}),...(hasSoul(card(x),'E')?{g860EvilSoul:true}:{}),...(c.g303DeathWatch?.g862OtherSoul&&leaving.some(row=>row.player===p&&row.uid===x.uid)?{g862OnlySelf:true}:{}),...(c.g891OwnCreatureLeaves&&!x.sealed&&!api.ignored(s,x)?{leaveDraw891:c.g891OwnCreatureLeaves,...(c.g1676BounceLeaves?{g1676BounceLeaves:true,...(c.g2303Purple?{g2303OwnHandBounce:true}:{})}:{})}:{}),
-   ...(c.g965OtherOwnLeave?{g965OtherOwnLeave:true}:{}),...(c.g2412LeaveRace?{g2412LeaveRace:c.g2412LeaveRace}:{}),...(c.g2183LeaveColors?{g2183LeaveColors:c.g2183LeaveColors}:{}),
+   ...(c.g2527SvaLoss&&!x.sealed&&!api.ignored(s,x)?{g2527SvaLoss:true}:{}),...(c.g965OtherOwnLeave?{g965OtherOwnLeave:true}:{}),...(c.g2412LeaveRace?{g2412LeaveRace:c.g2412LeaveRace}:{}),...(c.g2183LeaveColors?{g2183LeaveColors:c.g2183LeaveColors}:{}),
    ...(g1256HandEvolutionWatch[p].length&&api.isEvolution(x)?{g1256Evolution:true}:{}),
    ...(c.g1248DragonLeaves?{g1248DragonLeaves:true}:{}),
    ...(dragonElement1248(c)?{g1248DragonElement:true}:{}),
@@ -17337,6 +17339,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    s.g1225Destroyed.cards[p].push({uid:x.uid,serial:(x.zoneSerial||0)+1});
   }
   const before=snapshot?.death303;
+  if(!x.sealed&&api.allLayers(x).some(y=>!y.faceDown&&faces(api.zoneCard(s,p,{...y,godLinks:[]},'battle')).some(c=>exactName(c.name).includes('神帝スヴァ'))))for(const watcher of before||[])if(watcher.p===p&&watcher.g2527SvaLoss)queueBattle(s,p,watcher,[{op:'SvaLoss2527'}]);
   const candidate=deathVictim1674(before,p,x),victim=candidate?.element?candidate:null;
   if(to==='grave'&&destroy&&victim?.creature){
    const row=s.leaving?.rows.find(r=>r.player===p&&(r.uid===x.uid||r.godPart===x.uid)),cause=row?.g2454Cause;

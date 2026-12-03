@@ -36,10 +36,10 @@ export function createFifteenPhotoRules(api){
   }
   commitStack1352(s,t.owner,host,y,group,ordered);
  }
- function commitStack1352(s,owner,host,y,group,ordered){
+ function commitStack1352(s,owner,host,y,group,ordered,flattenGod2527=false){
   const board=s.players[owner].battle;
   api.evolutionBase?.(s,owner,y,host);
-  for(const z of group)if(z!==y)clear(z,'under');
+  for(const z of group)if(flattenGod2527||z!==y)clear(z,'under');
   const orderedGroup=[...ordered.map(uid=>group.find(x=>x.uid===uid)).filter(Boolean),...group.filter(x=>!ordered.includes(x.uid))];
   for(const z of orderedGroup){remove(board,z.uid);(host.under??=[]).push(z);}
  }
@@ -53,7 +53,7 @@ export function createFifteenPhotoRules(api){
   }
   const plans=pairs.flatMap((r,i)=>{
    const board=s.players[r.owner].battle,host=board.find(x=>x.uid===r.host.uid&&(x.incarnation||0)===r.host.incarnation),y=board.find(x=>x.uid===r.victim.uid&&(x.incarnation||0)===r.victim.incarnation);
-   return host&&y&&!host.sealed&&!y.sealed&&api.isCreature(s,host)&&api.isCreature(s,y)&&api.canLeave(s,r.owner,y)?[{...r,i,host,y,group:[y,...api.attachedAuras1352(s,r.owner,y)]}]:[];
+   return host&&y&&!host.sealed&&!y.sealed&&api.isCreature(s,host)&&api.isCreature(s,y)&&api.canLeave(s,r.owner,y)?[{...r,i,host,y,flattenGod2527:!!y.godLinks?.length,group:y.godLinks?.length?[...new Map([y,...api.attachedAuras1352(s,r.owner,y)].flatMap(api.allLayers).map(z=>[z.uid,z])).values()]:[y,...api.attachedAuras1352(s,r.owner,y)]}]:[];
   });
   for(const r of plans){
    const parts=[r.host,...(r.host.godLinks||[])],selected=t.g2420HostParts?.[r.i];
@@ -67,7 +67,7 @@ export function createFifteenPhotoRules(api){
    }
   }
   // Reserve every pair and Aura ordering before the first same-zone mutation.
-  for(const r of plans){const selected=t.g2420HostParts?.[r.i],host=selected?[r.host,...(r.host.godLinks||[])].find(x=>x.uid===selected.uid&&(x.incarnation||0)===selected.incarnation):r.host;if(host)commitStack1352(s,r.owner,host,r.y,r.group,orders[r.i]||[]);}
+  for(const r of plans){const selected=t.g2420HostParts?.[r.i],host=selected?[r.host,...(r.host.godLinks||[])].find(x=>x.uid===selected.uid&&(x.incarnation||0)===selected.incarnation):r.host;if(host)commitStack1352(s,r.owner,host,r.y,r.group,orders[r.i]||[],r.flattenGod2527);}
  }
  const offer=(s,t,title,more={})=>choice(s,{...t,...more},title,[opt('使う',true,more.score??10),skip()]);
  const target=(s,t,title,list,optional=false)=>choice(s,t,title,[...targetOptions(s,t.p,list),...(optional?[skip()]:[])]);
