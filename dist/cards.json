@@ -388677,18 +388677,101 @@
       },
       "supportBatch": "phase-2510",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr23-s05",
+      "name": "時の秘術師 ミラクルスター",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "エンジェル・コマンド・ドラゴン/革命軍/ドレミ団",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：光または水のドラゴン（自分の光または水のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、あるいは、相手の呪文の効果またはクリーチャーの能力によってこのクリーチャーが自分の手札から捨てられた時、異なるコストを持つ呪文を好きな数、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-s05",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": "all",
+          "optional": true,
+          "filter": {
+            "spell": true
+          },
+          "g2511DistinctSpellCosts": true
+        }
+      ],
+      "g1864EnemyDiscardTasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": "all",
+          "optional": true,
+          "filter": {
+            "spell": true
+          },
+          "g2511DistinctSpellCosts": true
+        }
+      ],
+      "g1897DiscardCreatureSpell": true,
+      "rev": {
+        "race": "ドラゴン",
+        "colors": [
+          "光",
+          "水"
+        ],
+        "g486Current": true
+      },
+      "supportBatch": "phase-2511",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm31-s01",
+      "name": "聖霊王エルレヴァイン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 9500,
+      "race": "エンジェル・コマンド",
+      "text": "進化-自分のエンジェル・コマンド１体の上に置く。\nシールド・フォース(このクリーチャーをバトルゾーンに出す時、自分のシールドを１枚選んでもよい。そのシールドがシールドゾーンにある間、このクリーチャーは次の能力を得る)\n光以外のクリーチャーを召喚するコストは４多くなる。\n自分のシールドゾーンにある城１枚につき、自分のクリーチャーの召喚コストを１少なくしてもよい。ただしコストは１より少なくならない。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm31-s01",
+      "limit": 4,
+      "evolution": {
+        "race": "エンジェル・コマンド"
+      },
+      "breaker": 2,
+      "g1486ShieldForce": {
+        "g2511ElveTax": 4
+      },
+      "g2511CastleDiscount": true,
+      "supportBatch": "phase-2511",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2510,
-    "checkedAt": "2026-12-03T08:50:59.950Z",
-    "baseCount": 11519,
-    "newEffectCards": 3,
+    "phase": 2511,
+    "checkedAt": "2026-12-03T09:19:29.146Z",
+    "baseCount": 11522,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11522,
+    "totalCount": 11524,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35529/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35751/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -429289,6 +429372,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47896/",
           "https://dm.takaratomy.co.jp/rule/qa/48904/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2510,
+        "checkedAt": "2026-12-03T08:50:59.950Z",
+        "baseCount": 11519,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11522,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35529/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
