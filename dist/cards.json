@@ -391286,18 +391286,63 @@
       ],
       "supportBatch": "phase-2540",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex17-103",
+      "name": "FORBIDDEN SUNRISE ～禁断の夜明け～",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "このフィールドが出た時、封印を４つ付ける。\n自分の闇のコマンド、火のコマンド、名前に《禁断》とあるクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない。\n禁断爆発：このフィールドから封印がすべて外された時、山札に加えてシャッフルする。その後、カードを１枚、自分の墓地から手札に戻す。\n（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く。コマンドが出た時、その持ち主はそのコマンドと同じ文明を持つ自身のカードから封印を１つ、墓地に置く）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-103",
+      "limit": 4,
+      "g2541ForbiddenSunrise": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SunriseSeal2541"
+        }
+      ],
+      "g290SummonAura": {
+        "amount": 2,
+        "g2541Field": true,
+        "filter": {
+          "any": [
+            {
+              "color": "闇",
+              "race": "コマンド"
+            },
+            {
+              "color": "火",
+              "race": "コマンド"
+            },
+            {
+              "g832NameIncludes": "禁断"
+            }
+          ]
+        }
+      },
+      "supportBatch": "phase-2541",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2540,
-    "checkedAt": "2026-12-03T16:22:04.291Z",
-    "baseCount": 11573,
+    "phase": 2541,
+    "checkedAt": "2026-12-03T16:30:58.406Z",
+    "baseCount": 11574,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11574,
+    "totalCount": 11575,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/34257/"
+      "https://dm.takaratomy.co.jp/rule/qa/43791/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -432352,6 +432397,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45551/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2540,
+        "checkedAt": "2026-12-03T16:22:04.291Z",
+        "baseCount": 11573,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11574,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/34257/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

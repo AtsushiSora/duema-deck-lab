@@ -32,7 +32,7 @@ export function createTravelRules(api){
   if(c.kirifudaDash===undefined||!permits.length||!api.canCast(s,t.p,c,t.origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin:t.origin,execution:true,ignoreMovement:t.origin==='mana'})||c.evolution&&!api.evolutionBases(s,t.p,c).length))return null;
   const discounts=[0,...(c.kirifudaDash>0?joeDiscounts2424(s,t.p,x,t.origin):[])],boosts=(s.extLimits||[]).filter(r=>r.kind==='g2441DashBoost'&&r.player===t.p&&r.turn===s.turn),
    max=c.kirifudaDash>0&&!creatures(s,1-t.p).some(y=>effective(y,s).noCostReduction)?2*boosts.length:0,
-   barkMax=c.g2540BreakDash&&!api.handAbilityIgnored(s,x)&&!creatures(s,1-t.p).some(y=>effective(y,s).noCostReduction)?Math.min(8,4*s.players.reduce((n,own)=>n+(own.brokenThisTurn||0),0)):0,
+   barkMax=c.g2540BreakDash&&!api.handAbilityIgnored(s,x)&&!creatures(s,1-t.p).some(y=>effective(y,s).noCostReduction)?Math.min(Math.max(0,api.summonCost(s,t.p,{...c,...dashPayment402(c),printedCost:c.cost,summonOrigin:t.origin})-2),4*s.players.reduce((n,own)=>n+(own.brokenThisTurn||0),0)):0,
    payments=Array.from({length:barkMax+1},(_,bark)=>bark).flatMap(bark=>discounts.flatMap(discount=>{
     const base={...c,...dashPayment402(c,discount,0,bark),printedCost:c.cost,summonOrigin:t.origin},baseCost=api.summonCost(s,t.p,base);
     return Array.from({length:max+1},(_,momo)=>({discount,momo,bark,payment:{...base,...dashPayment402(c,discount,momo,bark)}}))
