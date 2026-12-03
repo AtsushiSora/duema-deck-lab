@@ -391906,18 +391906,126 @@
       "g2547Raiza": true,
       "supportBatch": "phase-2547",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex12-s19",
+      "name": "燃える侵略 レッドギラゴン",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9000,
+      "race": "メガ・コマンド・ドラゴン/侵略者",
+      "text": "NEO進化：自分のドラゴン１体の上に置いてもよい。\n侵略：コスト５以上のドラゴン（自分のコスト５以上のドラゴンが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、自分の山札の上から１枚目を表向きにして、このクリーチャーの下に重ねてもよい。\nこのクリーチャーが破壊された時、その下に重ねてあった進化ではないドラゴンをすべてバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex12-s19",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "category": "ドラゴン"
+          }
+        ]
+      },
+      "invasion": {
+        "anyColor": true,
+        "categories": [
+          "ドラゴン"
+        ],
+        "min": 5,
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "DeckBase1067"
+            }
+          ]
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "GraveArmy",
+          "n": "all",
+          "g960FormerBases": true,
+          "g1675All": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "race": "ドラゴン"
+          }
+        }
+      ],
+      "supportBatch": "phase-2548",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex12-017",
+      "name": "龍覇龍 デッドマン=ザ=オリジン",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "ドラグナー・ドラゴン",
+      "text": "超無限進化：自分のドラグナー１体以上の上に置く。\n侵略：ドラグナー（自分のドラグナーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、このクリーチャーの下に重ねたカード１枚につき、コスト３以下のドラグハートを１枚、自分の超次元ゾーンからバトルゾーンに出す。（その中のドラグハート・ウエポンはすべて、このクリーチャーに装備する）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex12-017",
+      "limit": 4,
+      "evolution": {
+        "race": "ドラグナー"
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "race": "ドラグナー"
+          }
+        ],
+        "variable": true
+      },
+      "invasion": {
+        "anyColor": true,
+        "categories": [
+          "ドラグナー"
+        ],
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DeadmanExtra2548"
+        }
+      ],
+      "supportBatch": "phase-2548",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2547,
-    "checkedAt": "2026-12-03T18:51:10.230Z",
-    "baseCount": 11584,
+    "phase": 2548,
+    "checkedAt": "2026-12-03T19:05:38.619Z",
+    "baseCount": 11586,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11586,
+    "totalCount": 11588,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40268/"
+      "https://dm.takaratomy.co.jp/rule/qa/38633/"
     ],
     "next": [
       "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
@@ -433080,6 +433188,21 @@
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2547,
+        "checkedAt": "2026-12-03T18:51:10.230Z",
+        "baseCount": 11584,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11586,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40268/"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
         ]
       }
     ]

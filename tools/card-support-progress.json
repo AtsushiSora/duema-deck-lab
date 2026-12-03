@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11847,
-  "supportedNames": 11586,
-  "pendingNames": 261,
-  "phase": 2547,
+  "supportedNames": 11588,
+  "pendingNames": 259,
+  "phase": 2548,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -121,9 +121,9 @@
   "pendingByType": {
     "クリーチャー": 133,
     "S-MAX進化クリーチャー": 3,
-    "進化クリーチャー": 18,
+    "進化クリーチャー": 17,
     "ルール・プラス": 1,
-    "NEOクリーチャー": 10,
+    "NEOクリーチャー": 9,
     "呪文": 27,
     "D2フィールド": 2,
     "タマシード/クリーチャー": 1,
@@ -153,7 +153,7 @@
     "進化クリーチャー（超無限進化）": 1
   },
   "reasons": {
-    "未対応の能力文": 186,
+    "未対応の能力文": 184,
     "複数面・特殊カードタイプまたは情報不足": 63,
     "未対応の召喚時能力": 1,
     "未対応のD2フィールド能力": 2,
@@ -765397,16 +765397,971 @@
       "metadataAuditResolution": "Name-alias invariant helper originally looked only at reprints/existing cards; include new canonical manifest cards as valid printed-name evidence, preserving all image/hash/identity assertions. First audit failure is retained in run index. Final audit passes unchanged original definitions and zero catalogue-name count delta.",
       "verifiedCodeCommit": "51dfd8bab6ca55f930e0886e49584b8665cd04fb",
       "localCommit": "51dfd8bab6ca55f930e0886e49584b8665cd04fb"
+    },
+    {
+      "phase": 2548,
+      "checkedAt": "2026-12-03T19:20:14.595Z",
+      "baseline": "2fe94220fe63f1c26500c2df5791a19d0f23e8aa",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11586,
+      "currentNames": 11588,
+      "remainingNames": 261,
+      "added": [
+        {
+          "id": "dmex12-s19",
+          "name": "燃える侵略 レッドギラゴン"
+        },
+        {
+          "id": "dmex12-017",
+          "name": "龍覇龍 デッドマン=ザ=オリジン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2548,
+        "baseline": "2fe94220fe63f1c26500c2df5791a19d0f23e8aa",
+        "originalDefinitionsUnchanged": 11586,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11588,
+        "uniqueIds": 11588,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11855,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11586,
+        "existingImageReferenceRowsUnchanged": 15647,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2548": {
+          "name": "official-2548",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2548.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.907,
+          "log": "tmp/duema-target-10000/official-2548.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "coverage-2548": {
+          "name": "coverage-2548",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2548.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.085,
+          "log": "tmp/duema-target-10000/coverage-2548.log",
+          "passed": 106,
+          "logSha256": "0a27041847034e60a7afe6b5351230df426dcfdaa78badc1e5d89c27e77aa862"
+        },
+        "focused-2548-destination": {
+          "name": "focused-2548-destination",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "Red native top-under|Red under placement|Engineer can decline",
+            "tests/standard2548-effects.test.mjs",
+            "tests/standard1067-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.25,
+          "log": "tmp/duema-target-10000/focused-2548-destination.log",
+          "passed": 5,
+          "logSha256": "94b91774bbc69d7587e16d352fd09dd56af135d4321f07192d64e973bd61a614"
+        },
+        "check-2548": {
+          "name": "check-2548",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.488,
+          "log": "tmp/duema-target-10000/check-2548.log",
+          "passed": 0,
+          "logSha256": "b9f979a9258cbf69a26a8b316c2a76d867085230290af8188bfb64769715b60b"
+        },
+        "audit-2548": {
+          "name": "audit-2548",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.732,
+          "log": "tmp/duema-target-10000/audit-2548.log",
+          "passed": 0,
+          "logSha256": "e3670faf55f1da72332e4572f50bf175f266b6a1038a6b25f47a1a04ec7d7682"
+        },
+        "invariants-2548": {
+          "name": "invariants-2548",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2548"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.628,
+          "log": "tmp/duema-target-10000/invariants-2548.log",
+          "passed": 0,
+          "logSha256": "2097cb43dbbebdbec39a79132cee3d68db22e67ddb00325e5cbe0f744761d776"
+        }
+      },
+      "totalTestsPassed": 106,
+      "manifest": "tools/support-phase-2548.json",
+      "supported": 11588,
+      "pending": 259,
+      "engineVersion": "0.603.74",
+      "held": [
+        {
+          "id": "dmr05-v03",
+          "name": "黄金世代 鬼丸「爆」",
+          "reason": "Full official HTML and exact single print/QA36571 researched. Original image is only138x192 and cannot fully read printed clauses. Mandatory pre-destruction reveal-stay (not mill) and simultaneous leave order still require verification; not partially counted."
+        },
+        {
+          "id": "dmex17-012",
+          "name": "無双の超越者ファイナル・ストームXX NEX",
+          "reason": "Earlier original image/fulltext/QA40451 reviewed. Keep deferred until full selected meteor cost-sum / Twinpact cost and replacement destination semantics are proven; no partial registration."
+        }
+      ],
+      "nextCandidates": [
+        "dmex17-012",
+        "dmr05-v03",
+        "dm22ex1-083"
+      ],
+      "verificationScope": "RedGiragon original and both exact Deadman prints read in full incl original/reprint text equivalents. Red full Light/Dark/Fire6/9000 NEO Dragon evolution, hand invasion Dragon>=5, W, optional attack-end top reveal/under via DeckBase1067; mandatory destruction revival all former nonEvolutionDragons exact physical grave visits using existing g960/GraveArmy pipeline. Deadman Nature5/7000 variable one+Dragner evolution incl invasion multiple bases (QA38633), W; each current under card resolves one native mandatory extra cost<=3 Dragheart placement, weapons all attach to same exact surviving source. Existing engine entry lastKnownCount/owner/evolution/extra face selection/canEquip reused. Full payment, owners, entry/death replacements, suppression, legal invasion, online/save and native equipment checked. Shared variable beginPut preselects supplied required invasion base, then permits other Dragner bases. DeckBase1067 native deck attachment honors Kikuchi replacement without losing cards; general KAREIKO preserved and Ningyo mana-only replacement excluded. Bounded log-union coverage:44 distinct focused +62 distinct related =106 distinct cases; final destination run repeats four focused and one related case, and is retained separately as final-code regression evidence, not new coverage.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2548-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2548-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.389,
+          "log": "tmp/duema-target-10000/focused-2548-all.log",
+          "reason": "Initial import rejected unsupported NEO schema; schema fixed without changing ID. NEO no-evolution fixture uses legal evolve action with no baseUid. W-break attack fixture waits for native breakChoice before attack-end offer. Actual QA38633 invasion exposed omitted required attacker in generic variable evolution; beginPut now preselects it. Shared DeckBase1067 used native attach helper for Kikuchi conservation; related Engineer KAREIKO failure fixed without applying mana-only Ningyo to under placement. All failed effect cases have later passing executions; no unchanged large group rerun."
+        },
+        {
+          "name": "focused-2548-native",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2548-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.256,
+          "log": "tmp/duema-target-10000/focused-2548-native.log",
+          "reason": "Initial import rejected unsupported NEO schema; schema fixed without changing ID. NEO no-evolution fixture uses legal evolve action with no baseUid. W-break attack fixture waits for native breakChoice before attack-end offer. Actual QA38633 invasion exposed omitted required attacker in generic variable evolution; beginPut now preselects it. Shared DeckBase1067 used native attach helper for Kikuchi conservation; related Engineer KAREIKO failure fixed without applying mana-only Ningyo to under placement. All failed effect cases have later passing executions; no unchanged large group rerun."
+        },
+        {
+          "name": "focused-2548-fixes",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "Red actual NEO|Red attack-end|QA38633",
+            "tests/standard2548-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.162,
+          "log": "tmp/duema-target-10000/focused-2548-fixes.log",
+          "reason": "Initial import rejected unsupported NEO schema; schema fixed without changing ID. NEO no-evolution fixture uses legal evolve action with no baseUid. W-break attack fixture waits for native breakChoice before attack-end offer. Actual QA38633 invasion exposed omitted required attacker in generic variable evolution; beginPut now preselects it. Shared DeckBase1067 used native attach helper for Kikuchi conservation; related Engineer KAREIKO failure fixed without applying mana-only Ningyo to under placement. All failed effect cases have later passing executions; no unchanged large group rerun."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 106,
+      "successfulEffectTestExecutions": 111,
+      "testCountInterpretation": "44 distinct focused +62 distinct related cases. Evidence audit replays no effects. Successful executions include limited failed/new-case reruns; final destination5 cases overlap prior coverage.",
+      "effectCoverageEvidence": {
+        "focused": {
+          "scope": "focused",
+          "distinctPassed": 44,
+          "successfulExecutions": 48,
+          "inputs": [
+            {
+              "name": "focused-2548-native",
+              "command": [
+                "node",
+                "--test",
+                "tests/standard2548-effects.test.mjs"
+              ],
+              "code": 1,
+              "timedout": false,
+              "seconds": 3.256,
+              "log": "tmp/duema-target-10000/focused-2548-native.log",
+              "logSha256": "ac6d62f943408d999b5c9036ea36f936370bbce4f823e73d29f0b0101bdf0a1a",
+              "passedCases": [
+                "phase2548 full official faces, stats, images, restrictions and original/reprint IDs",
+                "both full original definitions and exact Deadman reprint preserve printed full text/stats/mana",
+                "Red native hand invasion accepts cost5+ any-color Dragon and carries W attack for zero payment 0",
+                "Red invasion rejects nonDragon and low-cost Dragon 0",
+                "Red death revives all exact former nonEvolution Dragons only, not unrelated grave or evolution/other race 0",
+                "Red bounce does not revive, ignored source does not trigger, and grave lock prevents actual revival 0",
+                "Red former base reference rejects a new grave visit of same physical UID 0",
+                "Deadman paid variable evolution counts every physical under card, equips weapons and puts fortress independently 0",
+                "Deadman mandatory entry has no decline but fewer legal extra cards resolves possible part 0",
+                "Deadman own nonDragner, opponent Dragner, and zero base cannot be used for ordinary summon 0",
+                "Deadman free entry still requires bases and suppressed entry does not deploy Draghearts 0",
+                "encrypted account Deadman mandatory extra pick preserves physical base/weapon attachments 0",
+                "Red native hand invasion accepts cost5+ any-color Dragon and carries W attack for zero payment 1",
+                "Red invasion rejects nonDragon and low-cost Dragon 1",
+                "Red death revives all exact former nonEvolution Dragons only, not unrelated grave or evolution/other race 1",
+                "Red bounce does not revive, ignored source does not trigger, and grave lock prevents actual revival 1",
+                "Red former base reference rejects a new grave visit of same physical UID 1",
+                "Deadman paid variable evolution counts every physical under card, equips weapons and puts fortress independently 1",
+                "Deadman mandatory entry has no decline but fewer legal extra cards resolves possible part 1",
+                "Deadman own nonDragner, opponent Dragner, and zero base cannot be used for ordinary summon 1",
+                "Deadman free entry still requires bases and suppressed entry does not deploy Draghearts 1",
+                "encrypted account Deadman mandatory extra pick preserves physical base/weapon attachments 1"
+              ],
+              "failedCases": [
+                "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 0,false",
+                "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 0,true",
+                "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 0,false",
+                "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 0,true",
+                "QA38633 actual invasion can add two other Dragners and tapped base keeps invading creature tapped 0",
+                "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 1,false",
+                "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 1,true",
+                "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 1,false",
+                "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 1,true",
+                "QA38633 actual invasion can add two other Dragners and tapped base keeps invading creature tapped 1"
+              ]
+            },
+            {
+              "name": "focused-2548-fixes",
+              "command": [
+                "node",
+                "--test",
+                "--test-name-pattern",
+                "Red actual NEO|Red attack-end|QA38633",
+                "tests/standard2548-effects.test.mjs"
+              ],
+              "code": 1,
+              "timedout": false,
+              "seconds": 1.162,
+              "log": "tmp/duema-target-10000/focused-2548-fixes.log",
+              "logSha256": "6b016007c80d8acd9c0b78f83df6a6e9ababcca53d3172a95a81d1386132e503",
+              "passedCases": [
+                "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 0,true",
+                "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 0,false",
+                "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 0,true",
+                "QA38633 actual invasion can add two other Dragners and tapped base keeps invading creature tapped 0",
+                "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 1,true",
+                "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 1,false",
+                "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 1,true",
+                "QA38633 actual invasion can add two other Dragners and tapped base keeps invading creature tapped 1"
+              ],
+              "failedCases": [
+                "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 0,false",
+                "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 1,false"
+              ]
+            },
+            {
+              "name": "focused-2548-neo-plain",
+              "command": [
+                "node",
+                "--test",
+                "--test-name-pattern",
+                "Red actual NEO.*false",
+                "tests/standard2548-effects.test.mjs"
+              ],
+              "code": 0,
+              "timedout": false,
+              "seconds": 0.858,
+              "log": "tmp/duema-target-10000/focused-2548-neo-plain.log",
+              "logSha256": "6d872b94e92d24439833b26f5a7c53f52629bb63ee1d169595c1c3c49d1c3c9f",
+              "passedCases": [
+                "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 0,false",
+                "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 1,false"
+              ],
+              "failedCases": []
+            },
+            {
+              "name": "focused-2548-edges",
+              "command": [
+                "node",
+                "--test",
+                "--test-name-pattern",
+                "Red native top-under|Red former Psychic|Deadman queued entry|Deadman departed source|encrypted Red mandatory",
+                "tests/standard2548-effects.test.mjs"
+              ],
+              "code": 0,
+              "timedout": false,
+              "seconds": 1.985,
+              "log": "tmp/duema-target-10000/focused-2548-edges.log",
+              "logSha256": "7964c3ed936081b2cf1cff08fb2dc934381abcb07c0d60f7dd3355e322eb2a33",
+              "passedCases": [
+                "Red native top-under placement honors Kikuchi deck replacement without losing any physical cards 0",
+                "Red former Psychic Dragon base returns extra and is not mistakenly revived from its new zone visit 0",
+                "Deadman queued entry follows actual new evolution host when equipping a selected weapon 0",
+                "Deadman departed source uses native entry LKI count and may put fortress but cannot equip a weapon 0",
+                "encrypted Red mandatory death revival keeps exact former-base references across serialized state 0",
+                "Red native top-under placement honors Kikuchi deck replacement without losing any physical cards 1",
+                "Red former Psychic Dragon base returns extra and is not mistakenly revived from its new zone visit 1",
+                "Deadman queued entry follows actual new evolution host when equipping a selected weapon 1",
+                "Deadman departed source uses native entry LKI count and may put fortress but cannot equip a weapon 1",
+                "encrypted Red mandatory death revival keeps exact former-base references across serialized state 1"
+              ],
+              "failedCases": []
+            },
+            {
+              "name": "focused-2548-redirect",
+              "command": [
+                "node",
+                "--test",
+                "--test-name-pattern",
+                "Red native top-under",
+                "tests/standard2548-effects.test.mjs"
+              ],
+              "code": 0,
+              "timedout": false,
+              "seconds": 0.977,
+              "log": "tmp/duema-target-10000/focused-2548-redirect.log",
+              "logSha256": "0921bca383c3fe784c603a1c25caea430db865e8411bb3545e2eecd51fb9c880",
+              "passedCases": [
+                "Red native top-under placement honors Kikuchi deck replacement without losing any physical cards 0",
+                "Red native top-under placement honors Kikuchi deck replacement without losing any physical cards 1"
+              ],
+              "failedCases": []
+            },
+            {
+              "name": "focused-2548-destination",
+              "command": [
+                "node",
+                "--test",
+                "--test-name-pattern",
+                "Red native top-under|Red under placement|Engineer can decline",
+                "tests/standard2548-effects.test.mjs",
+                "tests/standard1067-effects.test.mjs"
+              ],
+              "code": 0,
+              "timedout": false,
+              "seconds": 1.25,
+              "log": "tmp/duema-target-10000/focused-2548-destination.log",
+              "logSha256": "94b91774bbc69d7587e16d352fd09dd56af135d4321f07192d64e973bd61a614",
+              "passedCases": [
+                "Red native top-under placement honors Kikuchi deck replacement without losing any physical cards 0",
+                "Red native top-under placement honors Kikuchi deck replacement without losing any physical cards 1",
+                "Red under placement is not a mana move and ignores Ningyo mana-only replacement 0",
+                "Red under placement is not a mana move and ignores Ningyo mana-only replacement 1"
+              ],
+              "failedCases": []
+            }
+          ],
+          "finalCases": [
+            {
+              "name": "phase2548 full official faces, stats, images, restrictions and original/reprint IDs",
+              "passed": true
+            },
+            {
+              "name": "both full original definitions and exact Deadman reprint preserve printed full text/stats/mana",
+              "passed": true
+            },
+            {
+              "name": "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 0,false",
+              "passed": true
+            },
+            {
+              "name": "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 0,true",
+              "passed": true
+            },
+            {
+              "name": "Red native hand invasion accepts cost5+ any-color Dragon and carries W attack for zero payment 0",
+              "passed": true
+            },
+            {
+              "name": "Red invasion rejects nonDragon and low-cost Dragon 0",
+              "passed": true
+            },
+            {
+              "name": "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 0,false",
+              "passed": true
+            },
+            {
+              "name": "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 0,true",
+              "passed": true
+            },
+            {
+              "name": "Red death revives all exact former nonEvolution Dragons only, not unrelated grave or evolution/other race 0",
+              "passed": true
+            },
+            {
+              "name": "Red bounce does not revive, ignored source does not trigger, and grave lock prevents actual revival 0",
+              "passed": true
+            },
+            {
+              "name": "Red former base reference rejects a new grave visit of same physical UID 0",
+              "passed": true
+            },
+            {
+              "name": "Deadman paid variable evolution counts every physical under card, equips weapons and puts fortress independently 0",
+              "passed": true
+            },
+            {
+              "name": "Deadman mandatory entry has no decline but fewer legal extra cards resolves possible part 0",
+              "passed": true
+            },
+            {
+              "name": "Deadman own nonDragner, opponent Dragner, and zero base cannot be used for ordinary summon 0",
+              "passed": true
+            },
+            {
+              "name": "QA38633 actual invasion can add two other Dragners and tapped base keeps invading creature tapped 0",
+              "passed": true
+            },
+            {
+              "name": "Deadman free entry still requires bases and suppressed entry does not deploy Draghearts 0",
+              "passed": true
+            },
+            {
+              "name": "encrypted account Deadman mandatory extra pick preserves physical base/weapon attachments 0",
+              "passed": true
+            },
+            {
+              "name": "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 1,false",
+              "passed": true
+            },
+            {
+              "name": "Red actual NEO summon with or without own Dragon base costs six and gives correct evolution state 1,true",
+              "passed": true
+            },
+            {
+              "name": "Red native hand invasion accepts cost5+ any-color Dragon and carries W attack for zero payment 1",
+              "passed": true
+            },
+            {
+              "name": "Red invasion rejects nonDragon and low-cost Dragon 1",
+              "passed": true
+            },
+            {
+              "name": "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 1,false",
+              "passed": true
+            },
+            {
+              "name": "Red attack-end optional native top reveal and under placement turns NEO into evolution without entry 1,true",
+              "passed": true
+            },
+            {
+              "name": "Red death revives all exact former nonEvolution Dragons only, not unrelated grave or evolution/other race 1",
+              "passed": true
+            },
+            {
+              "name": "Red bounce does not revive, ignored source does not trigger, and grave lock prevents actual revival 1",
+              "passed": true
+            },
+            {
+              "name": "Red former base reference rejects a new grave visit of same physical UID 1",
+              "passed": true
+            },
+            {
+              "name": "Deadman paid variable evolution counts every physical under card, equips weapons and puts fortress independently 1",
+              "passed": true
+            },
+            {
+              "name": "Deadman mandatory entry has no decline but fewer legal extra cards resolves possible part 1",
+              "passed": true
+            },
+            {
+              "name": "Deadman own nonDragner, opponent Dragner, and zero base cannot be used for ordinary summon 1",
+              "passed": true
+            },
+            {
+              "name": "QA38633 actual invasion can add two other Dragners and tapped base keeps invading creature tapped 1",
+              "passed": true
+            },
+            {
+              "name": "Deadman free entry still requires bases and suppressed entry does not deploy Draghearts 1",
+              "passed": true
+            },
+            {
+              "name": "encrypted account Deadman mandatory extra pick preserves physical base/weapon attachments 1",
+              "passed": true
+            },
+            {
+              "name": "Red native top-under placement honors Kikuchi deck replacement without losing any physical cards 0",
+              "passed": true
+            },
+            {
+              "name": "Red former Psychic Dragon base returns extra and is not mistakenly revived from its new zone visit 0",
+              "passed": true
+            },
+            {
+              "name": "Deadman queued entry follows actual new evolution host when equipping a selected weapon 0",
+              "passed": true
+            },
+            {
+              "name": "Deadman departed source uses native entry LKI count and may put fortress but cannot equip a weapon 0",
+              "passed": true
+            },
+            {
+              "name": "encrypted Red mandatory death revival keeps exact former-base references across serialized state 0",
+              "passed": true
+            },
+            {
+              "name": "Red native top-under placement honors Kikuchi deck replacement without losing any physical cards 1",
+              "passed": true
+            },
+            {
+              "name": "Red former Psychic Dragon base returns extra and is not mistakenly revived from its new zone visit 1",
+              "passed": true
+            },
+            {
+              "name": "Deadman queued entry follows actual new evolution host when equipping a selected weapon 1",
+              "passed": true
+            },
+            {
+              "name": "Deadman departed source uses native entry LKI count and may put fortress but cannot equip a weapon 1",
+              "passed": true
+            },
+            {
+              "name": "encrypted Red mandatory death revival keeps exact former-base references across serialized state 1",
+              "passed": true
+            },
+            {
+              "name": "Red under placement is not a mana move and ignores Ningyo mana-only replacement 0",
+              "passed": true
+            },
+            {
+              "name": "Red under placement is not a mana move and ignores Ningyo mana-only replacement 1",
+              "passed": true
+            }
+          ],
+          "testSourceSha256": "de647a67b905b4726bfa6bdf3b79d1ce852ddc4c9ffb6e93f2f89c4cff2f6253",
+          "method": "Audit existing real bounded execution logs; combine original successful cases and only failed/new cases rerun. No effects are rerun by this evidence audit."
+        },
+        "related": {
+          "scope": "related",
+          "distinctPassed": 62,
+          "successfulExecutions": 63,
+          "inputs": [
+            {
+              "name": "related-2548",
+              "command": [
+                "node",
+                "--test",
+                "--test-name-pattern",
+                "actualinvasion|genuine|optional|death|destroy|bases|base|under|Under|Deck|Worm",
+                "tests/standard1067-effects.test.mjs",
+                "tests/standard1915-effects.test.mjs",
+                "tests/standard2344-effects.test.mjs",
+                "tests/standard1362-effects.test.mjs"
+              ],
+              "code": 1,
+              "timedout": false,
+              "seconds": 9.648,
+              "log": "tmp/duema-target-10000/related-2548.log",
+              "logSha256": "dd721163bcf7f90f656f2dbde4b299d646352f59a0661c03a6fccd01c66d01b6",
+              "passedCases": [
+                "Engineer offers the top card at its own end and returns only its former bases on destruction",
+                "Jokiru destroys itself after winning a battle only if it was non-evolved",
+                "multi-base Soul Shift has a floor of one and can cancel without spending mana",
+                "Kengeki can use only a named Gouken evolution base and pays eight",
+                "Nyamibaun grants its GR host power; its optional bounce does not grant Kengeki a win (QA38763)",
+                "Patriot paid7LightORDarkEVO block/W2 continuousOWNLightDark untargetablefromENEMY only, notunderbase/sourceWater/fire 0,dm01-075",
+                "Patriot paid7LightORDarkEVO block/W2 continuousOWNLightDark untargetablefromENEMY only, notunderbase/sourceWater/fire 0,dm01-090",
+                "Patriot paid7LightORDarkEVO block/W2 continuousOWNLightDark untargetablefromENEMY only, notunderbase/sourceWater/fire 1,dm01-075",
+                "Patriot paid7LightORDarkEVO block/W2 continuousOWNLightDark untargetablefromENEMY only, notunderbase/sourceWater/fire 1,dm01-090",
+                "Valt paid7singleDeckEVO usesANYcreaturetop notspell (selfHAND andTOPunchanged), liveOTHERArmoredDragon+3000/W2 0,dm01-108",
+                "Valt paid7singleDeckEVO usesANYcreaturetop notspell (selfHAND andTOPunchanged), liveOTHERArmoredDragon+3000/W2 0,dm01-078",
+                "Valt paid7singleDeckEVO usesANYcreaturetop notspell (selfHAND andTOPunchanged), liveOTHERArmoredDragon+3000/W2 1,dm01-108",
+                "Valt paid7singleDeckEVO usesANYcreaturetop notspell (selfHAND andTOPunchanged), liveOTHERArmoredDragon+3000/W2 1,dm01-078",
+                "Literal39646 actualMomokingNEX revealsactualFreePaper whichusesNEXTdeckcard forDeckEVO, Valt samehandler 0,dm01-108",
+                "Literal39646 actualMomokingNEX revealsactualFreePaper whichusesNEXTdeckcard forDeckEVO, Valt samehandler 0,dm01-078",
+                "Literal39646 actualMomokingNEX revealsactualFreePaper whichusesNEXTdeckcard forDeckEVO, Valt samehandler 1,dm01-108",
+                "Literal39646 actualMomokingNEX revealsactualFreePaper whichusesNEXTdeckcard forDeckEVO, Valt samehandler 1,dm01-078",
+                "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 0,dm01-097,false",
+                "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 0,dm01-097,true",
+                "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 0,dmsd21-014,false",
+                "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 0,dmsd21-014,true",
+                "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 1,dm01-097,false",
+                "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 1,dm01-097,true",
+                "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 1,dmsd21-014,false",
+                "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 1,dmsd21-014,true",
+                "RedEnd actualinvasionONLYhandFireCOMMAND continuesW2 withoutmana, notnonCommandFire; Genmu5deathignored 0",
+                "RedEnd actualinvasionONLYhandFireCOMMAND continuesW2 withoutmana, notnonCommandFire; Genmu5deathignored 1",
+                "Marjoram selected actualcreature destruction grants optional exactcolorlessGod max7 quota 0,1",
+                "Marjoram selected actualcreature destruction grants optional exactcolorlessGod max7 quota 0,2",
+                "Marjoram attempted indestructible BoostGlenoh no count/search; one actualdeath plus survivedunit allows only1 0",
+                "Marjoram destroys one evolution unit with3under counts1, not4 0",
+                "Duenyan normal paid5 anycreature evolution and QA41996 actual singleJashin seed cannotbase 0",
+                "Duenyan attackend mandatory cost6 nonEvolutionFunky fromgrave underexact currentunit, zerochoice ifabsent 0",
+                "Duenyan death mandatory all original Funkybases only, not othergrave or nonFunky, incarnation saved 0",
+                "Duenyan bounce never revives; actual Apul grave movementlock prevents endunder and death revival 0",
+                "Duenyan genuine raceonly invasion fromhand transforms existingattacker withoutmana payment 0",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,false,dm01-108",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,false,dm01-052",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,false,dm22ex1-048",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,true,dm01-108",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,true,dm01-052",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,true,dm22ex1-048",
+                "Marjoram selected actualcreature destruction grants optional exactcolorlessGod max7 quota 1,1",
+                "Marjoram selected actualcreature destruction grants optional exactcolorlessGod max7 quota 1,2",
+                "Marjoram attempted indestructible BoostGlenoh no count/search; one actualdeath plus survivedunit allows only1 1",
+                "Marjoram destroys one evolution unit with3under counts1, not4 1",
+                "Duenyan normal paid5 anycreature evolution and QA41996 actual singleJashin seed cannotbase 1",
+                "Duenyan attackend mandatory cost6 nonEvolutionFunky fromgrave underexact currentunit, zerochoice ifabsent 1",
+                "Duenyan death mandatory all original Funkybases only, not othergrave or nonFunky, incarnation saved 1",
+                "Duenyan bounce never revives; actual Apul grave movementlock prevents endunder and death revival 1",
+                "Duenyan genuine raceonly invasion fromhand transforms existingattacker withoutmana payment 1",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,false,dm01-108",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,false,dm01-052",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,false,dm22ex1-048",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,true,dm01-108",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,true,dm01-052",
+                "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,true,dm22ex1-048",
+                "Marjoram one linkedGod unit counts1 whichever actual Godpart is destroyed 0",
+                "Encrypted Cobalt actual attack and optional enemygrave spell resolution retain original owner 0",
+                "Marjoram one linkedGod unit counts1 whichever actual Godpart is destroyed 1",
+                "Encrypted Cobalt actual attack and optional enemygrave spell resolution retain original owner 1"
+              ],
+              "failedCases": [
+                "Engineer can decline, places the top card under reveal prohibition, and honors deck replacement"
+              ]
+            },
+            {
+              "name": "related-2548-engineer-fix",
+              "command": [
+                "node",
+                "--test",
+                "--test-name-pattern",
+                "Engineer can decline",
+                "tests/standard1067-effects.test.mjs"
+              ],
+              "code": 0,
+              "timedout": false,
+              "seconds": 0.741,
+              "log": "tmp/duema-target-10000/related-2548-engineer-fix.log",
+              "logSha256": "a4f6a37caaf9062585d75dc716a867108ccae38ae4f3bfe13cfda6dc1f8f7ca0",
+              "passedCases": [
+                "Engineer can decline, places the top card under reveal prohibition, and honors deck replacement"
+              ],
+              "failedCases": []
+            },
+            {
+              "name": "focused-2548-destination",
+              "command": [
+                "node",
+                "--test",
+                "--test-name-pattern",
+                "Red native top-under|Red under placement|Engineer can decline",
+                "tests/standard2548-effects.test.mjs",
+                "tests/standard1067-effects.test.mjs"
+              ],
+              "code": 0,
+              "timedout": false,
+              "seconds": 1.25,
+              "log": "tmp/duema-target-10000/focused-2548-destination.log",
+              "logSha256": "94b91774bbc69d7587e16d352fd09dd56af135d4321f07192d64e973bd61a614",
+              "passedCases": [
+                "Engineer can decline, places the top card under reveal prohibition, and honors deck replacement"
+              ],
+              "failedCases": []
+            }
+          ],
+          "finalCases": [
+            {
+              "name": "Engineer offers the top card at its own end and returns only its former bases on destruction",
+              "passed": true
+            },
+            {
+              "name": "Engineer can decline, places the top card under reveal prohibition, and honors deck replacement",
+              "passed": true
+            },
+            {
+              "name": "Jokiru destroys itself after winning a battle only if it was non-evolved",
+              "passed": true
+            },
+            {
+              "name": "multi-base Soul Shift has a floor of one and can cancel without spending mana",
+              "passed": true
+            },
+            {
+              "name": "Kengeki can use only a named Gouken evolution base and pays eight",
+              "passed": true
+            },
+            {
+              "name": "Nyamibaun grants its GR host power; its optional bounce does not grant Kengeki a win (QA38763)",
+              "passed": true
+            },
+            {
+              "name": "Patriot paid7LightORDarkEVO block/W2 continuousOWNLightDark untargetablefromENEMY only, notunderbase/sourceWater/fire 0,dm01-075",
+              "passed": true
+            },
+            {
+              "name": "Patriot paid7LightORDarkEVO block/W2 continuousOWNLightDark untargetablefromENEMY only, notunderbase/sourceWater/fire 0,dm01-090",
+              "passed": true
+            },
+            {
+              "name": "Patriot paid7LightORDarkEVO block/W2 continuousOWNLightDark untargetablefromENEMY only, notunderbase/sourceWater/fire 1,dm01-075",
+              "passed": true
+            },
+            {
+              "name": "Patriot paid7LightORDarkEVO block/W2 continuousOWNLightDark untargetablefromENEMY only, notunderbase/sourceWater/fire 1,dm01-090",
+              "passed": true
+            },
+            {
+              "name": "Valt paid7singleDeckEVO usesANYcreaturetop notspell (selfHAND andTOPunchanged), liveOTHERArmoredDragon+3000/W2 0,dm01-108",
+              "passed": true
+            },
+            {
+              "name": "Valt paid7singleDeckEVO usesANYcreaturetop notspell (selfHAND andTOPunchanged), liveOTHERArmoredDragon+3000/W2 0,dm01-078",
+              "passed": true
+            },
+            {
+              "name": "Valt paid7singleDeckEVO usesANYcreaturetop notspell (selfHAND andTOPunchanged), liveOTHERArmoredDragon+3000/W2 1,dm01-108",
+              "passed": true
+            },
+            {
+              "name": "Valt paid7singleDeckEVO usesANYcreaturetop notspell (selfHAND andTOPunchanged), liveOTHERArmoredDragon+3000/W2 1,dm01-078",
+              "passed": true
+            },
+            {
+              "name": "Literal39646 actualMomokingNEX revealsactualFreePaper whichusesNEXTdeckcard forDeckEVO, Valt samehandler 0,dm01-108",
+              "passed": true
+            },
+            {
+              "name": "Literal39646 actualMomokingNEX revealsactualFreePaper whichusesNEXTdeckcard forDeckEVO, Valt samehandler 0,dm01-078",
+              "passed": true
+            },
+            {
+              "name": "Literal39646 actualMomokingNEX revealsactualFreePaper whichusesNEXTdeckcard forDeckEVO, Valt samehandler 1,dm01-108",
+              "passed": true
+            },
+            {
+              "name": "Literal39646 actualMomokingNEX revealsactualFreePaper whichusesNEXTdeckcard forDeckEVO, Valt samehandler 1,dm01-078",
+              "passed": true
+            },
+            {
+              "name": "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 0,dm01-097,false",
+              "passed": true
+            },
+            {
+              "name": "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 0,dm01-097,true",
+              "passed": true
+            },
+            {
+              "name": "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 0,dmsd21-014,false",
+              "passed": true
+            },
+            {
+              "name": "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 0,dmsd21-014,true",
+              "passed": true
+            },
+            {
+              "name": "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 1,dm01-097,false",
+              "passed": true
+            },
+            {
+              "name": "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 1,dm01-097,true",
+              "passed": true
+            },
+            {
+              "name": "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 1,dmsd21-014,false",
+              "passed": true
+            },
+            {
+              "name": "RedEnd paid5FireEVO oractualSHINKALIZEfireseed, deathreturnsONLYoneEXACTformerbase fromGRAVE includesTamaseed, notsource/unrelated 1,dmsd21-014,true",
+              "passed": true
+            },
+            {
+              "name": "RedEnd actualinvasionONLYhandFireCOMMAND continuesW2 withoutmana, notnonCommandFire; Genmu5deathignored 0",
+              "passed": true
+            },
+            {
+              "name": "RedEnd actualinvasionONLYhandFireCOMMAND continuesW2 withoutmana, notnonCommandFire; Genmu5deathignored 1",
+              "passed": true
+            },
+            {
+              "name": "Marjoram selected actualcreature destruction grants optional exactcolorlessGod max7 quota 0,1",
+              "passed": true
+            },
+            {
+              "name": "Marjoram selected actualcreature destruction grants optional exactcolorlessGod max7 quota 0,2",
+              "passed": true
+            },
+            {
+              "name": "Marjoram attempted indestructible BoostGlenoh no count/search; one actualdeath plus survivedunit allows only1 0",
+              "passed": true
+            },
+            {
+              "name": "Marjoram destroys one evolution unit with3under counts1, not4 0",
+              "passed": true
+            },
+            {
+              "name": "Duenyan normal paid5 anycreature evolution and QA41996 actual singleJashin seed cannotbase 0",
+              "passed": true
+            },
+            {
+              "name": "Duenyan attackend mandatory cost6 nonEvolutionFunky fromgrave underexact currentunit, zerochoice ifabsent 0",
+              "passed": true
+            },
+            {
+              "name": "Duenyan death mandatory all original Funkybases only, not othergrave or nonFunky, incarnation saved 0",
+              "passed": true
+            },
+            {
+              "name": "Duenyan bounce never revives; actual Apul grave movementlock prevents endunder and death revival 0",
+              "passed": true
+            },
+            {
+              "name": "Duenyan genuine raceonly invasion fromhand transforms existingattacker withoutmana payment 0",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,false,dm01-108",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,false,dm01-052",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,false,dm22ex1-048",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,true,dm01-108",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,true,dm01-052",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 0,true,dm22ex1-048",
+              "passed": true
+            },
+            {
+              "name": "Marjoram selected actualcreature destruction grants optional exactcolorlessGod max7 quota 1,1",
+              "passed": true
+            },
+            {
+              "name": "Marjoram selected actualcreature destruction grants optional exactcolorlessGod max7 quota 1,2",
+              "passed": true
+            },
+            {
+              "name": "Marjoram attempted indestructible BoostGlenoh no count/search; one actualdeath plus survivedunit allows only1 1",
+              "passed": true
+            },
+            {
+              "name": "Marjoram destroys one evolution unit with3under counts1, not4 1",
+              "passed": true
+            },
+            {
+              "name": "Duenyan normal paid5 anycreature evolution and QA41996 actual singleJashin seed cannotbase 1",
+              "passed": true
+            },
+            {
+              "name": "Duenyan attackend mandatory cost6 nonEvolutionFunky fromgrave underexact currentunit, zerochoice ifabsent 1",
+              "passed": true
+            },
+            {
+              "name": "Duenyan death mandatory all original Funkybases only, not othergrave or nonFunky, incarnation saved 1",
+              "passed": true
+            },
+            {
+              "name": "Duenyan bounce never revives; actual Apul grave movementlock prevents endunder and death revival 1",
+              "passed": true
+            },
+            {
+              "name": "Duenyan genuine raceonly invasion fromhand transforms existingattacker withoutmana payment 1",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,false,dm01-108",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,false,dm01-052",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,false,dm22ex1-048",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,true,dm01-108",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,true,dm01-052",
+              "passed": true
+            },
+            {
+              "name": "Cobalt mandatory attack/attacked enemy top1 exact twinpactboth checks, boost and optional spell 1,true,dm22ex1-048",
+              "passed": true
+            },
+            {
+              "name": "Marjoram one linkedGod unit counts1 whichever actual Godpart is destroyed 0",
+              "passed": true
+            },
+            {
+              "name": "Encrypted Cobalt actual attack and optional enemygrave spell resolution retain original owner 0",
+              "passed": true
+            },
+            {
+              "name": "Marjoram one linkedGod unit counts1 whichever actual Godpart is destroyed 1",
+              "passed": true
+            },
+            {
+              "name": "Encrypted Cobalt actual attack and optional enemygrave spell resolution retain original owner 1",
+              "passed": true
+            }
+          ],
+          "testSourceSha256": "de647a67b905b4726bfa6bdf3b79d1ce852ddc4c9ffb6e93f2f89c4cff2f6253",
+          "method": "Audit existing real bounded execution logs; combine original successful cases and only failed/new cases rerun. No effects are rerun by this evidence audit."
+        }
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2547,
-    "nextPhase": 2548,
+    "lastVerifiedPhase": 2548,
+    "nextPhase": 2549,
     "workInProgress": null,
     "nextCandidates": [
       "dmex17-012",
-      "dm22ex1-083",
-      "dm23ex2-082"
+      "dmr05-v03",
+      "dm22ex1-083"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -766309,12 +767264,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2547,
-      "baseline": "2e77866c84ef3558a4c817a535336ad17deb9478",
-      "supportedNames": 11586,
-      "artifact": "tools/target10000-registration-checkpoint-2547.json",
-      "checkedAt": "2026-12-03T18:59:57.133Z",
-      "localCommit": "51dfd8bab6ca55f930e0886e49584b8665cd04fb"
+      "phase": 2548,
+      "baseline": "2fe94220fe63f1c26500c2df5791a19d0f23e8aa",
+      "supportedNames": 11588,
+      "artifact": "tools/target10000-registration-checkpoint-2548.json",
+      "checkedAt": "2026-12-03T19:20:14.595Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -769433,8 +770387,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11586,
-      "remaining": 263,
+      "currentNames": 11588,
+      "remaining": 261,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -769443,16 +770397,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2547,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2547.json",
+      "lastPhase": 2548,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2548.json",
       "nextCandidates": [
         "dmex17-012",
-        "dm22ex1-083",
-        "dm23ex2-082"
+        "dmr05-v03",
+        "dm22ex1-083"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "51dfd8bab6ca55f930e0886e49584b8665cd04fb",
-      "lastVerifiedCommit": "51dfd8bab6ca55f930e0886e49584b8665cd04fb",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "Actual nameKey unique supported names authoritative; known pending265, remaining267 to target11849 includes two genuinely distinct extra discoveries still required. Reprints/partial cards never added to count.",
@@ -769466,7 +770420,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 110,
+      "addedNames": 112,
       "knownPendingNames": 265,
       "additionalDistinctDiscoveriesRequired": 2,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07"
@@ -801831,7 +802785,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2547,
+      "phase": 2548,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -802369,8 +803323,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11586,
-      "remaining": 263,
+      "currentNames": 11588,
+      "remaining": 261,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -802379,16 +803333,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2547,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2547.json",
+      "lastPhase": 2548,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2548.json",
       "nextCandidates": [
         "dmex17-012",
-        "dm22ex1-083",
-        "dm23ex2-082"
+        "dmr05-v03",
+        "dm22ex1-083"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "51dfd8bab6ca55f930e0886e49584b8665cd04fb",
-      "lastVerifiedCommit": "51dfd8bab6ca55f930e0886e49584b8665cd04fb",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "Actual nameKey unique supported names authoritative; known pending265, remaining267 to target11849 includes two genuinely distinct extra discoveries still required. Reprints/partial cards never added to count.",
@@ -855048,10 +856002,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2547,
+    "phase": 2548,
     "threshold": 11849,
-    "supportedNames": 11586,
-    "pendingNames": 261,
+    "supportedNames": 11588,
+    "pendingNames": 259,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -855060,7 +856014,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2547.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2548.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

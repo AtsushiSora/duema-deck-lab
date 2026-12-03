@@ -3890,6 +3890,11 @@ export function createSixPhotoRules(api){
   if(equipped===false||!host&&card(t.source).type==='spell')start(s,t,t.defs);
   break;
  }
+ case'g34_DeadmanExtra2548':{
+  const host=sourceHost474(s,t),n=Math.max(0,host&&!host.x.sealed?(host.x.under||[]).flatMap(api.allLayers).length:(t.lastKnownCount??1)-1);
+  if(n)start(s,t,Array.from({length:n},()=>({op:'ExtraElement1990',max:3,g2354Host:true,g2364FollowHost:true,filter:{g1451Dragheart:true}})));
+  break;
+ }
  case'g34_ExtraElement1990':{
   const rows=extraElements1990(s,t);
   if(rows.length)choice(s,t,t.g2388AnyCost?'超次元から出すエレメントを選ぶ':'超次元から出すコスト'+(t.max??4)+'以下のエレメントを選ぶ',[...rows.map(({x,value})=>opt(card(x).name,value,20+cost(card(x)),x.cardId)),...(t.optional?[skip()]:[])]);
@@ -7412,13 +7417,9 @@ export function createSixPhotoRules(api){
   // Rule 101.3: the known top position still identifies the card if revealing is prohibited.
   if(!api.deckLocked(s,t.p))
    api.log(s,t.p,'reveal',card(t.source).name+'：山札の上を公開：'+card(top).name,{cardId:top.cardId});
-  if(api.deckRedirect(s,t.p)){
-   clear(top,'grave');
-   api.addZone(s,t.p,'grave',top);
-  }else{
-   clear(top,'under');
-   (host.x.under??=[]).push(top);
-  }
+  const graveReplacement=!api.deckGraveBlocked2421(s,t.p)&&s.players.some(own=>own.battle.some(x=>effective(x,s).deckRedirect));
+  if(graveReplacement&&!api.deckShuffleActive1365(s)){clear(top,'grave');api.addZone(s,t.p,'grave',top);}
+  else api.attachDeckUnder2430(s,t.p,host.x,top);
   api.deckCheck(s,t.p);
   break;
  }

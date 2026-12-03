@@ -191232,5 +191232,169 @@
       ],
       "g2547Raiza": true
     }
+  },
+  "dmex12-s19": {
+    "phase": 2548,
+    "faces": [
+      {
+        "name": "燃える侵略 レッドギラゴン",
+        "typeText": "NEOクリーチャー",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "NEO進化：自分のドラゴン１体の上に置いてもよい。\n侵略：コスト５以上のドラゴン（自分のコスト５以上のドラゴンが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、自分の山札の上から１枚目を表向きにして、このクリーチャーの下に重ねてもよい。\nこのクリーチャーが破壊された時、その下に重ねてあった進化ではないドラゴンをすべてバトルゾーンに出す。",
+        "race": "メガ・コマンド・ドラゴン/侵略者",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "neoEvolution": {
+        "any": [
+          {
+            "category": "ドラゴン"
+          }
+        ]
+      },
+      "invasion": {
+        "anyColor": true,
+        "categories": [
+          "ドラゴン"
+        ],
+        "min": 5,
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "DeckBase1067"
+            }
+          ]
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "GraveArmy",
+          "n": "all",
+          "g960FormerBases": true,
+          "g1675All": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "race": "ドラゴン"
+          }
+        }
+      ]
+    }
+  },
+  "dmex12-017": {
+    "phase": 2548,
+    "faces": [
+      {
+        "name": "龍覇龍 デッドマン=ザ=オリジン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "超無限進化：自分のドラグナー１体以上の上に置く。\n侵略：ドラグナー（自分のドラグナーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、このクリーチャーの下に重ねたカード１枚につき、コスト３以下のドラグハートを１枚、自分の超次元ゾーンからバトルゾーンに出す。（その中のドラグハート・ウエポンはすべて、このクリーチャーに装備する）",
+        "race": "ドラグナー・ドラゴン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "ドラグナー"
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "race": "ドラグナー"
+          }
+        ],
+        "variable": true
+      },
+      "invasion": {
+        "anyColor": true,
+        "categories": [
+          "ドラグナー"
+        ],
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DeadmanExtra2548"
+        }
+      ]
+    }
+  },
+  "dm25ex2-030": {
+    "phase": 2548,
+    "faces": [
+      {
+        "name": "龍覇龍 デッドマン=ザ=オリジン",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "超無限進化：ドラグナー・クリーチャー１体以上の上に置く。\n侵略：ドラグナー（自分のドラグナーが攻撃する時、自分の手札にあるこのクリーチャーをその上に置いてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、このクリーチャーの下にあるカード１枚につき、コスト３以下のドラグハートを１つ、自分の超次元ゾーンから出す。その中のウエポンはすべてこのクリーチャーに装備する。",
+        "race": "ドラグナー・ドラゴン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "ドラグナー"
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "race": "ドラグナー"
+          }
+        ],
+        "variable": true
+      },
+      "invasion": {
+        "anyColor": true,
+        "categories": [
+          "ドラグナー"
+        ],
+        "origins": [
+          "hand"
+        ]
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DeadmanExtra2548"
+        }
+      ]
+    }
   }
 }
