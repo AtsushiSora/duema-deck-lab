@@ -13618,7 +13618,7 @@ export function createSixPhotoRules(api){
   const chosen=targets[0],victim=t.g1263Babel&&exactRaces(effective(chosen,s)).includes('ディスタス')?
    {uid:chosen.uid,serial:(chosen.zoneSerial||0)+1}:null;
   const chosenCost=cost(effective(chosen,s));
-  const defs=t.g1839CostPlusOne?t.defs.map(d=>({...d,filter:{...d.filter,exactCost:chosenCost===Infinity?'∞':chosenCost+1}})):t.defs;
+  const defs=t.g2539CostPlusTwo?t.defs.map(d=>({...d,filter:{...d.filter,max:chosenCost===Infinity?'∞':chosenCost+2}})):t.g1839CostPlusOne?t.defs.map(d=>({...d,filter:{...d.filter,exactCost:chosenCost===Infinity?'∞':chosenCost+1}})):t.defs;
   move(s,targets.map(y=>({player:t.p,uid:y.uid,to:'grave',destroy:true,controller:t.controller??t.p})));
   start(s,t,victim?[...defs,{op:'BabelRevive1263',victim}]:defs);
   break;
@@ -15986,6 +15986,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(!s.lossEvent||s.lossEvent.loser!==p||!hooks.lossOptions(s,p).some(o=>o.value?.kind==='lemon1983'&&o.value.uid===uid))return;
   api.completeLossReplacement(s,'フルメタル・レモン：この攻撃による勝利を置換');api.mill(s,p,10);
  },
+ d2SwitchAllowed2539:(s,p)=>!d2Locked1188(s,p),
  beginDiceLoss2538(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(!s.lossEvent||s.lossEvent.loser!==p||!x||!hooks.lossOptions(s,p).some(o=>o.value?.kind==='diceLoss2538'&&o.value.uid===uid))return;diceReveal2538(s,{op:'g34_Custom',name:'diceLoss2538',p,source:x.cardId,uid,incarnation:x.incarnation||0,creatureOrigin:p,g2530CreatureAbility:true,g2538Loss:true,g2538Owner:x.cardOwner??p});},
  beginGraveLoss2435(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)graveLoss2435(s,{op:'g34_Custom',name:'graveLoss2435',p,source:x.cardId,uid,incarnation:x.incarnation||0,selected:[]});},
  beginLoss(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)minoLoss(s,{op:'g34_Custom',name:'minoLoss',p,source:x.cardId,uid,selected:[]});},
