@@ -1,3 +1,4 @@
+import {inheritSoul404} from './super-soul.js?v=0.722.33-tabletop-20261130';
 import {physicalRarity2481} from './physical-print-metadata2481.js';
 import {createDragheart2379} from './dragheart2379-rules.js';
 import {createPsychic2378} from './psychic2378-rules.js';
@@ -1333,7 +1334,7 @@ export function createSixPhotoRules(api){
    (!f.tapped||x.tapped)&&(!f.g436Crossed||ownCondition(s,owner,{g436Crossed:true},x.uid));
   let bonus=4000*ladyAura2030(s,owner);
   for(const sourceOwner of [0,1])for(const source of s.players[sourceOwner].battle){
-   const raw=api.zoneCard(s,sourceOwner,source);
+   const raw=inheritSoul404(api.zoneCard(s,sourceOwner,source),source,card,api.allLayers);
    if(source.sealed||source.faceDown||(!raw.g205Aura&&!raw.g260Self?.grants?.g205Aura&&
     !raw.g268ManaGrants?.some(r=>r.grants?.g205Aura))||
     !api.isCreature(s,source)&&raw.type!=='seed'&&!(raw.type==='field'&&(raw.d2Field||raw.g1458FieldAura)))continue;
@@ -1407,7 +1408,7 @@ export function createSixPhotoRules(api){
   const fits=f=>(!f.g436Crossed||ownCondition(s,owner,{g436Crossed:true},x.uid,x.incarnation||0))&&(f.g1085Psychic===undefined||!!c.psychic===f.g1085Psychic)&&(!f.g1942Twin||!!card(x).spellFace)&&(!f.g1705ExactBattleName||battleNames676(s,x).includes(exactName(f.g1705ExactBattleName)))&&(!f.g1686Victory||physicalVictory1686(x))&&(!f.g1503NonGR||!c.gr)&&(!f.g1490Exile||!!c.g1490Exile)&&(!f.speedAttacker||!!c.speedAttacker)&&(!f.g1428Gr||!!c.gr)&&(!f.g856Souls||f.g856Souls.some(soul=>hasSoul(card(x),soul)))&&(f.g562MaxCost===undefined||cost(c)<=f.g562MaxCost)&&(!f.g717Silent||!!c.g496Silent)&&(!f.multi||colors(c).length>1)&&(!f.tapped||x.tapped)&&(!f.untapped||!x.tapped)&&(!f.g227NameIncludes||String(c.name).normalize('NFKC').includes(f.g227NameIncludes))&&(!f.g819CreatureNameIncludes||battleNames676(s,x).some(name=>name.includes(f.g819CreatureNameIncludes)))&&(!f.color||colors(c).includes(f.color))&&(!f.colorsAny||f.colorsAny.some(q=>colors(c).includes(q)))&&(!f.g724ExactRace||exactRaces(c).includes(f.g724ExactRace))&&(!f.race||race(c,f.race))&&(!f.raceAny||f.raceAny.some(q=>race(c,q)))&&(!f.raceAll||f.raceAll.every(q=>race(c,q)))&&(!f.notRace||!race(c,f.notRace))&&(!f.evolution||api.isEvolution(x))&&(f.min===undefined||cost(c)>=f.min);
   let out=c,slayers=c.g208SlayerCount||Number(!!c.slayer);
   for(const p of [0,1])for(const source of s.players[p].battle){
-   const sourceCard=card(source),auras=source.hyperActive&&sourceCard.hyper?.g208Auras?[...(sourceCard.g208Auras||[]),...sourceCard.hyper.g208Auras]:sourceCard.g208Auras;
+   const sourceCard=inheritSoul404(card(source),source,card,api.allLayers),auras=source.hyperActive&&sourceCard.hyper?.g208Auras?[...(sourceCard.g208Auras||[]),...sourceCard.hyper.g208Auras]:sourceCard.g208Auras;
    if(!auras||source.sealed||source.faceDown||api.ignored(s,source))continue;
    if(!api.isCreature(s,source)&&sourceCard.type!=='seed'&&!(sourceCard.type==='field'&&(sourceCard.d2Field||sourceCard.g1458FieldAura)))continue;
    for(const aura of auras){

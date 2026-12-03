@@ -386437,17 +386437,94 @@
       ],
       "supportBatch": "phase-2492",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-026",
+      "name": "コアラ大佐の虹勲章",
+      "civ": "光/火/自然",
+      "civilizations": [
+        "光",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 5,
+      "power": 0,
+      "race": "ドリームメイト/フュージョナー",
+      "text": "シンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、自分の山札の上から４枚を見る。その中からクリーチャーを、コストの合計が４以下になるように２体まで出してもよい。残りを好きな順序で山札の下に置く。\n超魂X（これがクリーチャーの下にあれば、そのクリーチャーにも以下の能力を与える）\n自分のクリーチャーすべてのパワーを+3000し、「スピードアタッカー」と「パワード・ブレイカー」を与え、自分のクリーチャーが持つ、攻撃できない能力を無視する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-026",
+      "limit": 4,
+      "shinkalize": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 4,
+          "limit": 2,
+          "g550CostBudget": 4,
+          "filter": {
+            "creature": true
+          },
+          "rest": "bottom"
+        }
+      ],
+      "g205Aura": {
+        "filter": {
+          "creature": true
+        },
+        "power": 3000
+      },
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "speedAttacker": true,
+            "poweredBreaker": true,
+            "g1116PoweredChoice": true
+          }
+        }
+      ],
+      "g1863AttackFreedomAura": true,
+      "g404Soul": {
+        "g205Aura": {
+          "filter": {
+            "creature": true
+          },
+          "power": 3000
+        },
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "speedAttacker": true,
+              "poweredBreaker": true,
+              "g1116PoweredChoice": true
+            }
+          }
+        ],
+        "g1863AttackFreedomAura": true
+      },
+      "supportBatch": "phase-2493",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2492,
-    "checkedAt": "2026-12-03T04:51:09.018Z",
-    "baseCount": 11477,
-    "newEffectCards": 3,
+    "phase": 2493,
+    "checkedAt": "2026-12-03T05:02:17.408Z",
+    "baseCount": 11480,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11480,
+    "totalCount": 11481,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/47904/",
+      "https://dm.takaratomy.co.jp/rule/qa/42472/",
+      "https://dm.takaratomy.co.jp/rule/qa/42474/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -426752,6 +426829,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47465/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2492,
+        "checkedAt": "2026-12-03T04:51:09.018Z",
+        "baseCount": 11477,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11480,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
