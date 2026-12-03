@@ -9561,6 +9561,12 @@ export function createSixPhotoRules(api){
   choice(s,{...t,...deckPeek841(own,ids),target:top.uid},'山札の上のカードをコストを支払って使う？',[...options,skip()]);
   break;
  }
+ case'g34_FockRevive2536':{
+  const refs=t.refs||[];
+  if(refs.length>1)choice(s,t,'破壊されたクリーチャーを1体選ぶ（そのコスト未満を墓地から出せます）',refs.map(r=>opt(card(r.cardId).name,r.uid,Number(r.cost)||10,r.cardId)));
+  else if(refs.length)start(s,t,[{op:'Select',origin:'grave',deploy:true,n:1,optional:true,filter:{creature:true,belowCost:refs[0].cost}}]);
+  break;
+ }
  case'g34_Katana1980':{
   const refs=t.refs||[];if(refs.length>1)choice(s,t,'1体目として扱う破壊されたクリーチャーを選ぶ',refs.map(r=>opt(card(r.cardId).name,r.uid,10,r.cardId)));
   else if(refs.length)start(s,t,[{op:'ShieldGrave',optional:true,then:[{op:'SelfGraveRevive644',uid:refs[0].uid,serial:refs[0].serial,g1069AllowEvolution:true}]}]);break;
@@ -14333,6 +14339,7 @@ export function createSixPhotoRules(api){
   const row=mysteryCastles1978(s).find(r=>r.p===v.p&&r.x.uid===v.uid&&(!t.opponentOnly||r.p===1-t.p));
   if(row){const x=api.removeShieldCard(s,row.p,v.uid)||api.remove(s.players[row.p].g34Holding||[],v.uid);if(x){const to=t.to||'hand';clear(x,to);api.addZone(s,x.cardOwner??row.p,to,x);}}
  }break;
+ case'g34_FockRevive2536':{const r=t.refs.find(r=>r.uid===v);if(r)start(s,t,[{op:'Select',origin:'grave',deploy:true,n:1,optional:true,filter:{creature:true,belowCost:r.cost}}]);break;}
  case'g34_Katana1980':if(v){const r=t.refs.find(r=>r.uid===v);if(r)start(s,t,[{op:'ShieldGrave',optional:true,then:[{op:'SelfGraveRevive644',uid:r.uid,serial:r.serial,g1069AllowEvolution:true}]}]);}break;
  case'g34_Virginia1979':if(v){
   const y=own.grave.find(x=>x.uid===v);if(!y||!api.canMoveZone(s,t.p,'grave'))break;
@@ -17478,6 +17485,17 @@ const grave=s.players[p].grave.flatMap(x=>{
     if(!pool){pool={p:watcher.p,key:key(watcher),refs:[]};pools.push(pool);}
     pool.refs.push({uid:x.uid,serial:(x.zoneSerial||0)+1,cardId:x.cardId});
     if(!pool.queued){pool.queued=true;queueBattle(s,watcher.p,watcher,[{op:'Katana1980',refs:pool.refs}]);}
+    continue;
+   }
+   if(watcher.watch.g2536Once){
+    const pools=(snapshot.g2536DeathPools??=[]),k=key(watcher),once='g2536Death:'+k;
+    let pool=pools.find(r=>r.p===watcher.p&&r.key===k);
+    if(!pool){
+     if(s.once?.[once]===s.turn)continue;
+     (s.once??={})[once]=s.turn;pool={p:watcher.p,key:k,refs:[]};pools.push(pool);
+    }
+    if(!pool.refs.some(r=>r.uid===x.uid))pool.refs.push({uid:x.uid,cardId:x.cardId,cost:victim.g1145Cost===Infinity?'∞':victim.g1145Cost});
+    if(!pool.queued){pool.queued=true;queueBattle(s,watcher.p,watcher,[{op:'FockRevive2536',refs:pool.refs}]);}
     continue;
    }
    const defs=watcher.watch.defs.map(d=>{

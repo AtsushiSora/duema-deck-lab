@@ -391089,17 +391089,62 @@
       "g2535ManaGuardName": "ボルシャック",
       "supportBatch": "phase-2535",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp1-010",
+      "name": "三従士 フォック＝ンプス＝アライフ",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 9000,
+      "race": "アビスロイヤル/超化獣",
+      "text": "ガードマン\nW・ブレイカー\n相手のクリーチャーが攻撃する時、可能ならクリーチャーを攻撃する。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n【ハイパーモード】\nガードマン\nW・ブレイカー\n相手のクリーチャーが攻撃する時、可能ならクリーチャーを攻撃する。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\nT・ブレイカー\n各ターンに一度、自分のクリーチャーが破壊された時、それよりもコストが小さいクリーチャーを１体、自分の墓地から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-010",
+      "limit": 4,
+      "guardman": true,
+      "breaker": 2,
+      "g1128CreatureAttackTarget": true,
+      "hyperTap": true,
+      "hyper": {
+        "power": 14000,
+        "breaker": 3,
+        "g303DeathWatch": {
+          "self": true,
+          "g2536Once": true,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "deploy": true,
+              "n": 1,
+              "optional": true,
+              "filter": {
+                "creature": true
+              },
+              "g1634VictimCost": true
+            }
+          ]
+        }
+      },
+      "supportBatch": "phase-2536",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2535,
-    "checkedAt": "2026-12-03T14:59:06.939Z",
-    "baseCount": 11568,
+    "phase": 2536,
+    "checkedAt": "2026-12-03T15:11:32.404Z",
+    "baseCount": 11569,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11569,
+    "totalCount": 11570,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/45091/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -432072,6 +432117,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/38682/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2535,
+        "checkedAt": "2026-12-03T14:59:06.939Z",
+        "baseCount": 11568,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11569,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
