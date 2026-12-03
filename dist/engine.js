@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.603.3';
+export const ENGINE_VERSION='0.603.4';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -798,13 +798,24 @@ function unpaidExecutionBlocked1358(s,p,c){
 function canExecuteUnpaid(s,p,c){return !unpaidExecutionBlocked1358(s,p,c)&&!needsZoneMana1359(s,p,c);}
 
 function d2EntryLocked2184(s,c){return !!c?.d2Field&&s.players.some(own=>own.battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g2184D2Lock)&&own.battle.some(x=>!x.faceDown&&card(x).d2Field));}
+// Reading a spell in a held state is not a zone departure (QA31886,44363).
+// Keep the explicit zone-wide casting ban on Atmosphere Kill distinct from
+// Genka's otherwise identical stay-in-grave ability; old definitions stay intact.
+function spellOriginAllowed2479(s,origin,owner){
+ if(origin==='grave')return !s.players[1-owner].battle.some(x=>{
+  const d=effectiveCard(x,s);
+  return !x.sealed&&!x.faceDown&&isCreature(s,x)&&d.g277GraveLock&&
+   String(d.text||'').split('【呪文面】')[0].includes('呪文は、相手の墓地から唱えられない');
+ });
+ return origin==='mana'||canMoveZone(s,owner,origin);
+}
 export function canCastSpell(s,p,c,origin=null,originOwner=p,pendingBreak=null){
  c=executionCard(c);
  if(d2EntryLocked2184(s,c))return false;
  if(c.g2168ShieldDeficit&&s.players[1-p].shields.length<=s.players[p].shields.length)return false;
  if(c.g1968TraditionalCastle&&(!s.players[p].shields.length||!canAddShield(s,p)))return false;
  // This permission ignores casting-prohibition abilities, while physical zone movement remains required.
- if(extra.spellPermission(s,p,c))return canMoveZone(s,originOwner,origin);
+ if(extra.spellPermission(s,p,c))return ['grave','mana'].includes(origin)||canMoveZone(s,originOwner,origin);
  // Casting from another player's grave/mana still obeys the caster's Apul prohibition (QA44363).
  if(c.type==='spell'&&['grave','mana'].includes(origin)&&s.players[1-p].battle.some(x=>isCreature(s,x)&&effectiveCard(x,s).g44Apul))return false;
  if(c.type==='land')return false;
@@ -814,7 +825,7 @@ export function canCastSpell(s,p,c,origin=null,originOwner=p,pendingBreak=null){
  if(joeOrder1363(s)!==null){c=withoutCivilizations1363(c);if(origin==='grave')c=graveSpellColors2458(s,originOwner,{},c);}
  if(c.forbiddenCore||c.ritual||c.startCard)return false;
  if(['creature','spell'].includes(c.type)&&s.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g2018SmallCastLock&&costValue(c)<=s.players[1-p].hand.length))return false;
- if(c.type==='spell'&&!canMoveZone(s,originOwner,origin)||origin&&!extra.originAllowed(s,p,origin))return false;
+ if(c.type==='spell'&&!spellOriginAllowed2479(s,origin,originOwner)||origin&&!extra.originAllowed(s,p,origin))return false;
  if(c.type==='spell'&&origin!==null&&origin!=='hand'&&opponentHandOnly2218(s,p))return false;
  // Recheck the visible shield when actually casting a declared trigger (QA44311).
  if(crestPermission1348(s,p,c))return true;
@@ -5156,6 +5167,28 @@ function applyEntryReplacement1364(s,queue,e,choice){
  }else (s.once??={})[choice.key]=s.turn;
  queue.splice(index+1,0,{...structuredClone(e),effectId:++s.effectSerial});
 }
+// Entry-trigger copies wait until trigger replacements are settled. Record even
+// entries made before a watcher appears, so later sources cannot reopen a first.
+function flushEntryCopies2479(s,queue){
+ const rows=queue.filter(e=>e.g2479Entry&&!e.g2479CopyDone&&!e.g1364EntryReplacement);
+ if(!rows.length)return;
+ if(s.g2479EntryHistory?.turn!==s.turn)s.g2479EntryHistory={turn:s.turn,first:[null,null]};
+ for(const e of [...rows].sort((a,b)=>a.g2479Entry.id-b.g2479Entry.id||a.effectId-b.effectId)){
+  const ev=e.g2479Entry;e.g2479CopyDone=true;
+  // A replacement that suppresses or takes over triggering did not let the
+  // entering creature's ability trigger under its controller.
+  if(e.g1364Resolver!==undefined)continue;
+  const first=s.g2479EntryHistory.first;
+  if(first[ev.player]===null)first[ev.player]=ev.id;
+  if(first[ev.player]!==ev.id)continue;
+  for(const ref of ev.watchers){
+   const original=structuredClone(e);original.uid??=ev.uid;original.incarnation??=ev.incarnation;delete original.g2479Entry;delete original.g2479CopyDone;
+   enqueueEffect(s,1-ev.player,{uid:ref.uid,incarnation:ref.incarnation,source:ref.cardId,effect:'extended',
+    task:extra.task('g1_Copy',1-ev.player,ref.cardId,{uid:ref.uid,incarnation:ref.incarnation,
+     original,lastKnownPower:ref.power,g2479Zett:true})});
+  }
+ }
+}
 function enqueueEffect(s,p,entry,deferred){
  const ctx=s.g1Entering,self=ctx?.player===p&&(entry.uid?entry.uid===ctx.uid:entry.source===ctx.cardId);
  const doubles=self&&!ctx.g2277Tamaseed&&(ctx.doubleEntry||canDoubleEntry1300(s,p));
@@ -5168,6 +5201,12 @@ function enqueueEffect(s,p,entry,deferred){
  if(self&&!replacements&&!hasPriority&&s.players[1-p].battle.some(x=>effectiveCard(x,s).selfEntrySilence))return;
  const queue=deferred??(s.triggers?s.triggers.entries:(s.pendingEffects??=[]));
  if(replacements&&!hasPriority&&(!doubles||competing))entry={...entry,g1364EntryReplacement:structuredClone(replacements)};
+ if(eligible&&!ctx.g2277Tamaseed){
+  if(!ctx.g2479Event)ctx.g2479Event={turn:s.turn,id:s.g2479EntrySerial=(s.g2479EntrySerial||0)+1,player:p,uid:ctx.uid,incarnation:entry.incarnation||0,
+   watchers:s.players[1-p].battle.filter(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g2479Zett)
+    .map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,power:power(x,false,s)===Infinity?'∞':power(x,false,s)}))};
+  entry={...entry,g2479Entry:structuredClone(ctx.g2479Event)};
+ }
  const creatureOrigin=entry.creatureOrigin??battlefieldAbilityOrigin1362(s,entry.source,entry.uid);
  if(creatureOrigin===0||creatureOrigin===1)entry={...entry,creatureOrigin};
  const elementOrigin1411=entry.elementOrigin1411??(creatureOrigin===undefined?battlefieldElementOrigin1411(s,entry.source,entry.uid):undefined);
@@ -5702,6 +5741,7 @@ function advanceEffects(s){if(s.lossEvent)return;
  while(!s.lossEvent&&s.pendingEffects?.length&&!s.triggers&&!s.extTasks?.length&&!s.decision&&s.winner===null&&(!s.judge||s.judge.stage==='breaks')){
   s.pendingEffects=availableEffects(s,s.pendingEffects);
   if(s.g1364EntryRules&&entryReplacementOption1364(s,s.pendingEffects))return;
+  flushEntryCopies2479(s,s.pendingEffects);
   const ready=pendingBattleEffects1155(s);if(!ready.length)return;
   if(!ready.some(e=>e.player===s.active)&&extra.beforeNonActive(s))return;
   const p=ready.some(e=>e.player===s.active)?s.active:1-s.active,entries=ready.filter(e=>e.player===p);
@@ -5990,6 +6030,7 @@ function moveSpellShuffle1938(s,p,uid){
  let physical=f.inst;
  if(f.shieldCast){physical=s.players[f.owner].shields.flatMap(shieldCards).find(x=>x.uid===f.shieldCast.uid);if(!physical)return;delete physical.g37ShieldHeld;physical=removeShieldCard(s,f.owner,physical.uid);if(!physical)return;}
  const owner=physical.cardOwner??f.owner;
+ if(!f.shieldCast&&f.spell?.summonOrigin!=='deck'&&!canMoveZone(s,f.owner,f.spell?.summonOrigin))return;
  f.g1647EarlyMoved=true;f.to='deck';clearBattleState(physical,'deck');shuffleLibrary(s,owner,[physical],f.spell.id);
  log(s,p,'spellMove',card(physical).name+'を解決中に持ち主の山札へ戻してシャッフルした',{cardId:physical.cardId});
 }
@@ -5999,9 +6040,9 @@ function moveSpellMana1647(s,p,uid){
  const origin=f.shieldCast?'shields':f.spell.summonOrigin??'hand';
  let physical=f.inst;
  if(f.shieldCast){physical=s.players[f.owner].shields.flatMap(shieldCards).find(x=>x.uid===f.shieldCast.uid);if(!physical)return;delete physical.g37ShieldHeld;physical=removeShieldCard(s,f.owner,physical.uid);if(!physical)return;}
- f.g1647EarlyMoved=true;
  const to=origin==='hand'&&!canHandMana1647(s,p)||origin!=='hand'&&origin!=='mana'&&extra.manaRedirect(s,p)?'grave':'mana';
- f.to=to;
+ if(to!==origin&&!f.shieldCast&&!canMoveZone(s,f.owner,origin))return;
+ f.g1647EarlyMoved=true;f.to=to;
  if(to==='mana'&&origin==='mana'&&f.owner===p){s.players[p].mana.push(physical);return;}
  clearBattleState(physical,to);addZone(s,p,to,physical);
  if(origin==='hand'&&to==='mana')extra.handMana(s,p,physical);
@@ -7315,6 +7356,7 @@ function advanceTriggers(s){if(s.lossEvent)return;
   if(s.pendingEffects?.length)t.entries.push(...s.pendingEffects.splice(0));
   t.entries=availableEffects(s,t.entries);
   if(s.g1364EntryRules&&entryReplacementOption1364(s,t.entries))return;
+  flushEntryCopies2479(s,t.entries);
   if(!t.entries.some(x=>x.player===s.active)&&extra.beforeNonActive(s))return;
   const ep=t.entries.some(x=>x.player===s.active)?s.active:1-s.active,entries=t.entries.filter(x=>x.player===ep);
   if(entries.length>1){s.decision={type:'entryOrder',player:ep};return;}

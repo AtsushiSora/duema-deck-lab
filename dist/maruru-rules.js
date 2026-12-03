@@ -17,9 +17,26 @@ export function createMaruruRules(api){
  case'g1_ManaHand':choice(s,t,'マナからカード1枚を手札に戻す？',[...own.mana.map(x=>opt(card(x).name,x.uid,own.mana.length>7?cost(card(x)):cost(card(x))-12,x.cardId)),skip()]);break;
  case'g1_Sky':choice(s,t,'スカイソード：相手1体をマナへ置く？',[...api.targetOptions(s,t.p,creatures(s,1-t.p)),skip()]);break;
  case'g1_SkyDeploy':choice(s,t,'自分のマナ枚数よりコストが小さいクリーチャーを出す？',[...own.mana.filter(x=>canPut(s,t.p,x,'mana')&&cost(card(x))<own.mana.length).map(x=>opt(card(x).name,x.uid,20+cost(card(x)),x.cardId)),skip()]);break;
- case'g1_Copy':choice(s,t,'オルゲイト：'+card(t.original.source).name+'の登場時能力を使う？',[opt('この能力を使う',true,20,t.original.source),skip()]);break;
+ case'g1_Copy':choice(s,t,(t.g2479Zett?card(t.source).name:'オルゲイト')+'：'+card(t.original.source).name+'の登場時能力を使う？',[opt('この能力を使う',true,20,t.original.source),skip()]);break;
  default:throw Error('未実装のマルル効果：'+t.op);
  }return true;}
+ function zettCopy2479(value,t){
+  const original=t.original,source=api.copySource(original.source,t.source);
+  const walk=v=>{
+   if(Array.isArray(v))return v.map(walk);
+   if(!v||typeof v!=='object')return v;
+   const out=Object.fromEntries(Object.entries(v).map(([k,x])=>[k,walk(x)]));
+   if(original.uid!==undefined&&v.uid===original.uid&&(v.incarnation===undefined||(v.incarnation||0)===(original.incarnation||0))){out.uid=t.uid;if(v.incarnation!==undefined)out.incarnation=t.incarnation||0;}
+   for(const k of['p','player','owner','who','controller','causedBy','creatureOrigin','elementOrigin1411','fighterOwner'])if(v[k]===0||v[k]===1)out[k]=1-v[k];
+   if(v.source===original.source)out.source=source;
+   return out;
+  };
+  const e=walk(value);e.player=t.p;e.uid=t.uid;e.incarnation=t.incarnation;e.source=source;e.creatureOrigin=t.p;
+  delete e.g1364EntryReplacement;delete e.g1364Resolver;delete e.g2479Entry;delete e.g2479CopyDone;
+  if(e.task){e.task.p=t.p;e.task.uid=t.uid;e.task.incarnation=t.incarnation;e.task.source=source;e.task.controller=t.p;e.task.creatureOrigin=t.p;if(e.task.op==='g19Yobi')e.task.max=cost(card(t.source));}
+  if(e.g1357Entry){const ref=card(source);for(const k of['id','name','cost','printedCost','civ','civilizations','power','race','type'])e.g1357Entry[k]=ref[k];}
+  e.lastKnownPower=t.lastKnownPower;return e;
+ }
  function chosen(s,t,v){if(!t.op.startsWith('g1_'))return false;const own=s.players[t.p];switch(t.op){
  case'g1_Look':{const x=api.takeTop(s,t.p);if(x){const to=v==='mana'&&api.deckRedirect(s,t.p)?'grave':v;clear(x,to);if(to==='mana')x.tapped=true;api.addZone(s,own,to,x);api.log(s,t.p,'maruruLook','マルルで山札の上1枚を'+(to==='hand'?'手札':to==='mana'?'タップしてマナ':'墓地')+'へ',{cardId:t.source,...(to==='hand'?{privateFor:t.p}:{})});api.deckCheck(s,t.p);}break;}
  case'g1_Orugate':if(v)move(s,[{player:1-t.p,uid:v,to:'hand'}]);break;
@@ -31,7 +48,7 @@ export function createMaruruRules(api){
  case'g1_ManaHand':if(v){const x=policyRemove(s,t.p,'mana',v,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;
  case'g1_Sky':put(s,{...t,op:'g1_SkyDeploy'});if(v)move(s,[{player:1-t.p,uid:v,to:'mana'}]);break;
  case'g1_SkyDeploy':if(v)put(s,task('putCreature',t.p,t.source,{origin:'mana',uid:v}));break;
- case'g1_Copy':if(v){const e=structuredClone(t.original),source=api.copySource(e.source,t.source);e.player=t.p;e.uid=t.uid;e.incarnation=t.incarnation;e.source=source;e.lastKnownPower=t.lastKnownPower;const copyKey='copy:'+t.uid+':'+(s.copySerial=(s.copySerial||0)+1);if(e.key)e.key=copyKey;if(e.task){const old=e.task;e.task={...old,p:old.p===t.original.player?t.p:1-t.p,source,uid:t.uid,incarnation:t.incarnation};for(const field of ['causedBy','controller','player','owner','who'])if(old[field]===0||old[field]===1)e.task[field]=1-old[field];if(old.key)e.task.key=copyKey;if(old.op==='g19Yobi')e.task.max=cost(card(t.source));}api.log(s,t.p,'copyEntry','オルゲイトで'+card(t.original.source).name+'の能力を使う',{cardId:t.source});api.resolveEntry(s,e);}break;
+ case'g1_Copy':if(v&&t.g2479Zett){api.log(s,t.p,'copyEntry',card(t.source).name+'で'+card(t.original.source).name+'の能力を使う',{cardId:t.source});api.resolveEntry(s,zettCopy2479(t.original,t));break;}if(v){const e=structuredClone(t.original),source=api.copySource(e.source,t.source);e.player=t.p;e.uid=t.uid;e.incarnation=t.incarnation;e.source=source;e.lastKnownPower=t.lastKnownPower;const copyKey='copy:'+t.uid+':'+(s.copySerial=(s.copySerial||0)+1);if(e.key)e.key=copyKey;if(e.task){const old=e.task;e.task={...old,p:old.p===t.original.player?t.p:1-t.p,source,uid:t.uid,incarnation:t.incarnation};for(const field of ['causedBy','controller','player','owner','who'])if(old[field]===0||old[field]===1)e.task[field]=1-old[field];if(old.key)e.task.key=copyKey;if(old.op==='g19Yobi')e.task.max=cost(card(t.source));}api.log(s,t.p,'copyEntry','オルゲイトで'+card(t.original.source).name+'の能力を使う',{cardId:t.source});api.resolveEntry(s,e);}break;
  default:throw Error('未実装のマルル選択：'+t.op);
  }return true;}
  return{run,chosen,
