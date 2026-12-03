@@ -8,7 +8,7 @@ export function godEdges2285(x,card){
  if(x.g2285GodEdges)return x.g2285GodEdges.filter(e=>e.every(uid=>ids.has(uid)));
  if(x.g2229GodOrder)return x.g2229GodOrder.slice(1).map((uid,i)=>[x.g2229GodOrder[i],uid]);
  if(parts.every(y=>card(y.cardId).g1859GodGrid))return parts.flatMap((a,i)=>parts.slice(i+1).filter(b=>{const A=card(a.cardId).g1859GodGrid.position,B=card(b.cardId).g1859GodGrid.position;return Math.abs(A[0]-B[0])+Math.abs(A[1]-B[1])===1;}).map(b=>[a.uid,b.uid]));
- const center=parts.find(y=>card(y.cardId).g31God==='central'||card(y.cardId).id==='dmc40-008');
+ const center=parts.find(y=>card(y.cardId).g31God==='central'||card(y.cardId).id==='dmc40-008'||card(y.cardId).g2506TriMiddle);
  return center?parts.filter(y=>y!==center).map(y=>[center.uid,y.uid]):parts.slice(1).map((y,i)=>[parts[i].uid,y.uid]);
 }
 export function godComponents2285(parts,edges){

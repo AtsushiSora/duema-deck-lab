@@ -437,16 +437,16 @@ export function createPhoenixRules(api){
   const pool=creatures(s,p).filter(x=>!api.ignored(s,x)&&!x.sealed);
   const single=x=>!x.godLinks?.length;
   const slot=(x,side)=>godParts(x).some(y=>card(y).g31God===side);
-  const openDeathSlot=side=>pool.filter(x=>hasGod(x,deathId)&&!slot(x,side));
+  const openDeathSlot=side=>pool.filter(x=>(hasGod(x,deathId)||[heavyId,metalId].includes(c.id)&&godParts(x).some(y=>card(y.cardId).g2506TriMiddle))&&!slot(x,side));
   const extreme=c.g2288GaldPartners||['dmex17-033','dmex17-059'].includes(c.id);
   if(!c.g1334God){
    const normal=linkCandidates(s,p,c);
    const linked=extreme?openDeathSlot(c.g31God).filter(x=>!single(x)):[];
    return [...normal,...linked].map(offer);
   }
-  const wings={left:[heavyId,'dmex17-033'],right:[metalId,'dmex17-059']};
+  const wings=c.g2506TriMiddle?{left:[heavyId],right:[metalId]}:{left:[heavyId,'dmex17-033'],right:[metalId,'dmex17-059']};
   const isWing=(x,side)=>single(x)&&wings[side].includes(card(x).id);
-  if(c.id!==deathId){
+  if(c.id!==deathId&&!c.g2506TriMiddle){
    const side=c.g31God,opposite=side==='left'?'right':'left';
    return [...pool.filter(x=>isWing(x,opposite)),...openDeathSlot(side)].map(offer);
   }
@@ -469,6 +469,13 @@ export function createPhoenixRules(api){
   return base;
  }
  return{run,chosen,complex,bases,beginCast,beginPut,attach,godCombat,quadUntap1860,
+  unlinkSelected2506(s,p,uid,source){
+   const roots=creatures(s,p),root=roots.find(x=>x.uid===uid&&!x.sealed&&x.godLinks?.length);
+   if(!root)return false;
+   const selected=new Set(godParts(root).map(x=>x.uid));
+   const edges=roots.flatMap(x=>godEdges2285(x,card)).filter(e=>!e.some(uid=>selected.has(uid)));
+   central.apply(s,p,{cardId:source},{edges,addedEdges:[],orders:roots.filter(x=>x.g2229GodOrder).map(x=>x.g2229GodOrder)});return true;
+  },
   unlinkAll2485(s,p,source){if(creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&x.godLinks?.length))central.apply(s,p,{cardId:source},{edges:[],addedEdges:[],orders:[]});},
   beginSasage(s,p,payment){put(s,task('g31_Bases',p,payment.targetCard,{uid:payment.target,mode:'sasage',payment,selected:[]}));},
   hasChosenBases(s,p,c,ids,options){return Array.isArray(ids)&&completions(s,p,c,ids,options);},
@@ -497,6 +504,7 @@ export function createPhoenixRules(api){
   if(originalLink){
    const names=[base,...others,x].map(y=>card(y).name);
    mergeGods(s,p,base,[...others,x],x);
+   if(godParts(base).some(part=>card(part.cardId).g2506TriMiddle))base.g2285GodEdges=godEdges2285({...base,g2285GodEdges:undefined},card);
    if(chain){for(const part of godParts(base))delete part.g2229GodOrder;base.g2229GodOrder=chain.order.map(uid=>uid??x.uid);}
    api.log(s,p,'godLink',names.join('と')+'をG・リンク',{cardId:x.cardId});
    if(completeHdm(base)&&!api.ignored(s,base))on(s,p,godParts(base).find(y=>card(y).id===deathId),'DeathLink');

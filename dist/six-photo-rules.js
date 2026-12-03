@@ -3679,6 +3679,42 @@ export function createSixPhotoRules(api){
   if(s.winner===null&&y&&own.grave.includes(y)&&matches(s,t.p,y,t.filter))start(s,t,[{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
   break;
  }
+ case'g34_SagaUnlink2506':{
+  const rows=creatures(s,t.p).filter(y=>!y.sealed&&y.godLinks?.length&&race(effective(y,s),'ゴッド')&&
+   ['ゼン','アク'].every(name=>battleNames676(s,y).some(n=>n.includes(name))));
+  if(rows.length)choice(s,t,'ゼンとアクを名に持つ自分のゴッド1体のリンクを外す？',[
+   ...rows.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},10,y.cardId)),skip()]);break;
+ }
+ case'g34_SagaReset2506':{
+  const order=[s.active,1-s.active];
+  start(s,t,[...order.map(p=>({op:'SagaResetPlayer2506',p,controller:t.p})),...order.map(p=>({op:'Shuffle405',p}))]);break;
+ }
+ case'g34_SagaResetPlayer2506':{
+  for(const origin of['hand','mana'])moveZoneSelection583(s,{...t,origin,to:'deck'},own[origin].map(x=>({uid:x.uid})),t.p);
+  break;
+ }
+ case'g34_SagaSearch2506':{
+  const ids=t.ids??look(s,{...t,n:own.deck.length}),names=['バイオレンス・ヘヴン','ゴッド・ブリンガー','ゴッド・サーガ'];
+  const rows=own.deck.filter(y=>ids.includes(y.uid)).flatMap(y=>faces(card(y)).flatMap((c,face)=>c.type==='spell'&&names.includes(exactName(c.name))?[opt(c.name,{uid:y.uid,face,serial:y.zoneSerial||0},10,y.cardId)]:[]));
+  if(rows.length)choice(s,{...t,ids,...deckPeek841(own,ids)},'指定された3つの名前の呪文から1枚選ぶ（任意）',[...rows,skip()]);
+  else put(s,{...t,op:'g34_SagaSearchFinish2506',ids,selected:null});break;
+ }
+ case'g34_SagaSearchFinish2506':{
+  for(const uid of t.ids)release(s,t.p,uid);
+  api.shuffleLibrary(s,t.p,[],t.source);
+  if(!api.deckLocked(s,t.p))api.log(s,t.p,'shuffle',card(t.source).name+'で山札をシャッフルした',{cardId:t.source});
+  const selected=t.selected&&own.deck.find(y=>y.uid===t.selected.uid);
+  if(selected)put(s,{...t,op:'g34_SagaCast2506',selected:{...t.selected,serial:selected.zoneSerial||0}});
+  api.deckCheck(s,t.p);break;
+ }
+ case'g34_SagaCast2506':{
+  const r=t.selected,y=own.deck.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial),c=y&&faces(card(y))[r.face];
+  if(c?.type==='spell'&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck'))choice(s,t,'山札をシャッフルした後、選んだ呪文を唱える？',[opt('唱える',true,15,y.cardId),skip()]);break;
+ }
+ case'g34_DesperadoSweep2506':{
+  const host=sourceHost474(s,t)?.x;
+  if(host&&!host.sealed){const power=currentPower506(s,host);start(s,t,[{op:'Sweep',to:'grave',filter:{creature:true,belowPower:power===Infinity?'∞':power,g199Power:true}}]);}break;
+ }
  case'g34_PublicThree2505':{
   const ids=look(s,{...t,n:3,public:true,g1660PublicReveal:true,g1826PublicReveal:true});
   const refs=own.deck.filter(y=>ids.includes(y.uid)).map(y=>({uid:y.uid,serial:y.zoneSerial||0}));
@@ -11743,6 +11779,18 @@ export function createSixPhotoRules(api){
   const y=own.battle.find(x=>x.uid===v);if(y)(s.extLimits??=[]).push({kind:'g627Stay',ref:{uid:y.uid,incarnation:y.incarnation||0},destroyOnly:!race(effective(y,s),'ゴッド'),expires:'start',who:t.p,source:t.source,spellCost:cost(card(t.source))});break;
  }
  case'g34_DeployWeapons1742':put(s,{...t,...(v?{selected:[...(t.selected||[]),v]}:{done:true})});break;
+ case'g34_SagaUnlink2506':{
+  const root=v&&own.battle.find(y=>y.uid===v.uid&&(y.incarnation||0)===v.incarnation&&!y.sealed&&y.godLinks?.length);
+  if(root&&race(effective(root,s),'ゴッド')&&['ゼン','アク'].every(name=>battleNames676(s,root).some(n=>n.includes(name)))){
+   start(s,t,[{op:t.creation?'SagaSearch2506':'SagaReset2506'}]);
+   api.unlinkGod2506(s,t.p,root.uid,t.source);
+  }break;
+ }
+ case'g34_SagaSearch2506':put(s,{...t,op:'g34_SagaSearchFinish2506',selected:v});break;
+ case'g34_SagaCast2506':{
+  const r=t.selected,y=v&&own.deck.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial),c=y&&faces(card(y))[r.face];
+  if(c?.type==='spell'&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck'))cast(s,t.p,y.uid,true,null,r.face,null,'deck',card(t.source).name+'の能力');break;
+ }
  case'g34_PublicThreeUse2505':{
   if(v===null){if(t.stage==='creature')put(s,{...t,stage:'spell'});else start(s,t,[{op:'LookRest530',ids:t.ids,rest:t.infinity?'mana':'bottom'}]);break;}
   const y=own.deck.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial),c=y&&faces(card(y))[v.face];

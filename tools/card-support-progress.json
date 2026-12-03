@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11846,
-  "supportedNames": 11508,
-  "pendingNames": 338,
-  "phase": 2505,
-  "added": 2,
+  "supportedNames": 11511,
+  "pendingNames": 335,
+  "phase": 2506,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -127,7 +127,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 170,
+    "クリーチャー": 167,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 23,
     "ルール・プラス": 1,
@@ -163,7 +163,7 @@
     "進化クリーチャー（超無限進化）": 1
   },
   "reasons": {
-    "未対応の能力文": 233,
+    "未対応の能力文": 230,
     "複数面・特殊カードタイプまたは情報不足": 87,
     "未対応の召喚時能力": 1,
     "未対応のD2フィールド能力": 7,
@@ -756105,11 +756105,240 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "verifiedCodeCommit": "f61e095141118dc80732735f0a47dffdbd138020",
       "localCommit": "f61e095141118dc80732735f0a47dffdbd138020"
+    },
+    {
+      "phase": 2506,
+      "checkedAt": "2026-12-03T07:54:29.279Z",
+      "baseline": "e8005431137b89e481832b8aa9bf773902460ebd",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11508,
+      "currentNames": 11511,
+      "remainingNames": 338,
+      "added": [
+        {
+          "id": "dm34+1s-003",
+          "name": "破壊神サガ"
+        },
+        {
+          "id": "dmx21-018",
+          "name": "破壊神デスペラード"
+        },
+        {
+          "id": "dmc57-006",
+          "name": "創造神サガ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2506,
+        "baseline": "e8005431137b89e481832b8aa9bf773902460ebd",
+        "originalDefinitionsUnchanged": 11508,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11511,
+        "uniqueIds": 11511,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11508,
+        "existingImageReferenceRowsUnchanged": 15492,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2506": {
+          "name": "official-2506",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2506.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.592,
+          "log": "tmp/duema-target-10000/official-2506.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2506-all": {
+          "name": "focused-2506-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2506-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 46.361,
+          "log": "tmp/duema-target-10000/focused-2506-all.log",
+          "passed": 37,
+          "logSha256": "9a9a3467098a5b1a1dfb113c47ce33346a28ae6e0468f0e47878e731371aad0e"
+        },
+        "related-2506": {
+          "name": "related-2506",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Death joins an existing pair|Death can link between|Metal can |Only a linked Heavy|Extreme Metal can|Two Gald wings|literal QA36957|DASH death unlinks|End first splits",
+            "tests/standard1334-effects.test.mjs",
+            "tests/standard2288-effects.test.mjs",
+            "tests/standard2466-effects.test.mjs",
+            "tests/standard2485-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.93,
+          "log": "tmp/duema-target-10000/related-2506.log",
+          "passed": 16,
+          "logSha256": "7e62f886a875766e97ea99d5beb66b81194796db2e20debf612ff5a475060190"
+        },
+        "check-2506": {
+          "name": "check-2506",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.818,
+          "log": "tmp/duema-target-10000/check-2506.log",
+          "passed": 0,
+          "logSha256": "94167558c6d44a9d5a2a6f8da6772bbd8dda71654db426963d7f4e41deecca88"
+        },
+        "audit-2506": {
+          "name": "audit-2506",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.257,
+          "log": "tmp/duema-target-10000/audit-2506.log",
+          "passed": 0,
+          "logSha256": "e1ff1a9460f029b4c0d88ea0c6a0d86d530aeab7da1f933d4aacd1dac548b076"
+        },
+        "invariants-2506": {
+          "name": "invariants-2506",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2506"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.654,
+          "log": "tmp/duema-target-10000/invariants-2506.log",
+          "passed": 0,
+          "logSha256": "52e15d2e95ead393d1b6037f35179335949453899fb01d980725d41cf36d8b5d"
+        },
+        "edge-2506": {
+          "name": "edge-2506",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2506-integration.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 46.734,
+          "log": "tmp/duema-target-10000/edge-2506.log",
+          "passed": 20,
+          "logSha256": "a04266028ac82b079cf14136e82cf08ad8a3c5e02ad9a1ecd6af15cab6034725"
+        }
+      },
+      "totalTestsPassed": 73,
+      "manifest": "tools/support-phase-2506.json",
+      "supported": 11511,
+      "pending": 335,
+      "engineVersion": "0.603.31",
+      "held": [
+        {
+          "id": "dm34+1s-002",
+          "name": "邪眼銃士ダーク・ルシファー",
+          "reason": "Already fully supported in phase476 under the same existing ID, not a new type; official research confirms ability and image, no duplicate registration."
+        }
+      ],
+      "nextCandidates": [
+        "dm22ex2-022",
+        "dm13-035",
+        "dmr12-004",
+        "dm26-026"
+      ],
+      "verificationScope": "Four official images, three new exact distinct names, one reprint. Existing DarkLucifer same ID supported phase476 not counted. Official37767 middle placement tested in all six arrival orders; current linked strict power sweep, per-other-card extra shield breaks, no Death World/SA/untargetable inherited; explicit native existing edge format splits middle on departure. Native old original HDM/Extreme/OMG/name360/global unlink regressions pass. Saga actual Zen/Aku link union, optional single own group unlink, preserve unrelated group/tap/under/physical IDs; simultaneous God death uses pre-departure stay; ignored source/sealed God/power0 boundaries. Creation full private library exact named spells, mandatory shuffle before separate optional cast and cannot-cast case; Destruction both player hands+mana incl facedown reset and no shield/grave/battle deletion. AES/account UID preservation and legal actions covered.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2506-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2506-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 34.457,
+          "log": "tmp/duema-target-10000/focused-2506-all-previous-1796284076021529000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2506-all.log",
+          "reason": "New Saga condition corrected from raw g334ZoneCount (unfiltered total) to native ownCondition race-God predicate. Creation shuffle now logs actual permitted shuffle, not the QQQX no-shuffle case. Desperado attack fixture matures the actual newly entered linked body before attack. Sealed-God fixture includes its physical seal so the engine does not legitimately remove an orphan sealed marker; zero-power fixture uses real power modifier and existing no-op draw, not a nonexistent operation. New Desperado native graph records center-to-wing edges so departing center splits the remaining wings and does not imply original Death-only relink."
+        },
+        {
+          "name": "focused-2506-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2506-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 39.845,
+          "log": "tmp/duema-target-10000/focused-2506-all-previous-1796284244980994000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2506-all.log",
+          "reason": "New Saga condition corrected from raw g334ZoneCount (unfiltered total) to native ownCondition race-God predicate. Creation shuffle now logs actual permitted shuffle, not the QQQX no-shuffle case. Desperado attack fixture matures the actual newly entered linked body before attack. Sealed-God fixture includes its physical seal so the engine does not legitimately remove an orphan sealed marker; zero-power fixture uses real power modifier and existing no-op draw, not a nonexistent operation. New Desperado native graph records center-to-wing edges so departing center splits the remaining wings and does not imply original Death-only relink."
+        },
+        {
+          "name": "focused-2506-muted",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=ignored Saga",
+            "tests/standard2506-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.506,
+          "log": "tmp/duema-target-10000/focused-2506-muted.log",
+          "reason": "New Saga condition corrected from raw g334ZoneCount (unfiltered total) to native ownCondition race-God predicate. Creation shuffle now logs actual permitted shuffle, not the QQQX no-shuffle case. Desperado attack fixture matures the actual newly entered linked body before attack. Sealed-God fixture includes its physical seal so the engine does not legitimately remove an orphan sealed marker; zero-power fixture uses real power modifier and existing no-op draw, not a nonexistent operation. New Desperado native graph records center-to-wing edges so departing center splits the remaining wings and does not imply original Death-only relink."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2505,
-    "nextPhase": 2506,
+    "lastVerifiedPhase": 2506,
+    "nextPhase": 2507,
     "workInProgress": null,
     "nextCandidates": [
       "dm22ex2-022",
@@ -757018,12 +757247,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2505,
-      "baseline": "f6a7406056845ca1b26015dc1288ce5fc9c061b9",
-      "supportedNames": 11508,
-      "artifact": "tools/target10000-registration-checkpoint-2505.json",
-      "checkedAt": "2026-12-03T07:38:44.071Z",
-      "localCommit": "f61e095141118dc80732735f0a47dffdbd138020"
+      "phase": 2506,
+      "baseline": "e8005431137b89e481832b8aa9bf773902460ebd",
+      "supportedNames": 11511,
+      "artifact": "tools/target10000-registration-checkpoint-2506.json",
+      "checkedAt": "2026-12-03T07:54:29.279Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -760143,8 +760371,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11508,
-      "remaining": 341,
+      "currentNames": 11511,
+      "remaining": 338,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -760153,8 +760381,8 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2505,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2505.json",
+      "lastPhase": 2506,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2506.json",
       "nextCandidates": [
         "dm22ex2-022",
         "dm13-035",
@@ -760162,11 +760390,11 @@
         "dm26-026"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "f61e095141118dc80732735f0a47dffdbd138020",
-      "lastVerifiedCommit": "f61e095141118dc80732735f0a47dffdbd138020",
-      "originalListRemaining": 338,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 335,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "実データnameKey件数11508、既存一覧未対応338種類、目標まで341種類。公式追加3種類の発見が別途必要。",
+      "countExplanation": "実データnameKey件数11511、既存一覧未対応335種類、目標まで338種類。公式追加3種類の発見が別途必要。",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11846,
       "additionalDistinctDiscoveryNeeded": 3,
@@ -760177,8 +760405,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 153,
-      "knownPendingNames": 338,
+      "addedNames": 156,
+      "knownPendingNames": 335,
       "additionalDistinctDiscoveriesRequired": 3
     },
     "resolvedRegistrationValidations": [
@@ -792541,7 +792769,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2505,
+      "phase": 2506,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -793079,8 +793307,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11508,
-      "remaining": 341,
+      "currentNames": 11511,
+      "remaining": 338,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -793089,8 +793317,8 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2505,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2505.json",
+      "lastPhase": 2506,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2506.json",
       "nextCandidates": [
         "dm22ex2-022",
         "dm13-035",
@@ -793098,11 +793326,11 @@
         "dm26-026"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "f61e095141118dc80732735f0a47dffdbd138020",
-      "lastVerifiedCommit": "f61e095141118dc80732735f0a47dffdbd138020",
-      "originalListRemaining": 338,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 335,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "実データnameKey件数11508、既存一覧未対応338種類、目標まで341種類。公式追加3種類の発見が別途必要。",
+      "countExplanation": "実データnameKey件数11511、既存一覧未対応335種類、目標まで338種類。公式追加3種類の発見が別途必要。",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11846,
       "additionalDistinctDiscoveryNeeded": 3,
@@ -793113,8 +793341,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 153,
-      "knownPendingNames": 338,
+      "addedNames": 156,
+      "knownPendingNames": 335,
       "additionalDistinctDiscoveriesRequired": 3
     },
     "researchContinuation": {
@@ -845719,10 +845947,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2505,
+    "phase": 2506,
     "threshold": 11849,
-    "supportedNames": 11508,
-    "pendingNames": 338,
+    "supportedNames": 11511,
+    "pendingNames": 335,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -845731,7 +845959,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2505.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2506.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

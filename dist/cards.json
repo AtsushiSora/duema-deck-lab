@@ -388058,22 +388058,120 @@
       ],
       "supportBatch": "phase-2505",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm34+1s-003",
+      "name": "破壊神サガ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "クリエイター",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の、名前に《ゼン》と《アク》とあるゴッド１体のリンクを外してもよい。そうした場合、各プレイヤーは自身の手札とマナゾーンのカードをすべて山札に加え、シャッフルする。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nこのクリーチャーがバトルゾーンを離れる時、バトルゾーンに自分のゴッドがあれば、このクリーチャーはバトルゾーンにとどまる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm34+1s-003",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SagaUnlink2506"
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "creature": true,
+          "race": "ゴッド"
+        },
+        "grants": {
+          "g577Stay": {}
+        }
+      },
+      "supportBatch": "phase-2506",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx21-018",
+      "name": "破壊神デスペラード",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 5000,
+      "race": "ゴッド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nトライ・G・リンク：《龍神ヘヴィ》の右横または《龍神メタル》の左横。（バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい）\nこのクリーチャーが攻撃する時、このクリーチャーよりパワーが小さい相手のクリーチャーをすべて破壊する。\nこのクリーチャーは、このカードにリンクしているカード１枚につき、シールドをさらにひとつ追加でブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx21-018",
+      "limit": 4,
+      "g31God": "center",
+      "g1334God": "desperado",
+      "g2506TriMiddle": true,
+      "g2229ExtraBreak": true,
+      "g1878GodAttack": [
+        {
+          "op": "DesperadoSweep2506"
+        }
+      ],
+      "supportBatch": "phase-2506",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmc57-006",
+      "name": "創造神サガ",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "クリエイター",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の、名前に《ゼン》と《アク》とあるゴッド１体のリンクを外してもよい。そうした場合、自分の山札を見る。その中から《バイオレンス・ヘヴン》または《ゴッド・ブリンガー》または《ゴッド・サーガ》のいずれか１枚を選んでもよい。山札をシャッフルする。その後、その呪文をコストを支払わずに唱えてもよい。\nW・ブレイカー\nこのクリーチャーがバトルゾーンを離れる時、バトルゾーンに自分のゴッドがあれば、このクリーチャーはバトルゾーンを離れるかわりにとどまる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc57-006",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SagaUnlink2506",
+          "creation": true
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "creature": true,
+          "race": "ゴッド"
+        },
+        "grants": {
+          "g577Stay": {}
+        }
+      },
+      "supportBatch": "phase-2506",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2505,
-    "checkedAt": "2026-12-03T07:29:27.320Z",
-    "baseCount": 11506,
-    "newEffectCards": 2,
+    "phase": 2506,
+    "checkedAt": "2026-12-03T07:43:59.600Z",
+    "baseCount": 11508,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11508,
+    "totalCount": 11511,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40171/",
-      "https://dm.takaratomy.co.jp/rule/qa/41281/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37767/"
     ],
     "next": [
-      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -428594,6 +428692,22 @@
         ],
         "next": [
           "手動で11,355種類へ。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2505,
+        "checkedAt": "2026-12-03T07:29:27.320Z",
+        "baseCount": 11506,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11508,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40171/",
+          "https://dm.takaratomy.co.jp/rule/qa/41281/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
