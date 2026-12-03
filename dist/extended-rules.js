@@ -486,7 +486,7 @@ export function createExtendedRules(api){
      if(b.actual&&t.afterDiscard248)put(s,t.afterDiscard248);
      if(t.afterDiscard321)put(s,{...t.afterDiscard321,discarded:!!b.actual,
       ...(t.afterDiscard321.g1223PowerPerDiscard?{actualDiscards:b.actual}:{})});
-     if(t.afterDiscardCount&&(b.actual||t.afterDiscardCount.g1528AllowZero))put(s,{...t.afterDiscardCount,n:b.actual});
+     if(t.afterDiscardCount&&(b.actual||t.afterDiscardCount.g1528AllowZero))put(s,{...t.afterDiscardCount,n:t.afterDiscardCount.g2535NameIncludes?(b.namedMatches2535||0):b.actual});
      if(b.randomDiscardAfter&&b.actual)put(s,task('discard',1-b.p,b.source,{causedBy:b.p,n:b.actual,random:true}));
      break;
     }
@@ -1060,6 +1060,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   travel.discarded(s,t,x,discarded);zard.discarded(s,t,x,discarded);magic.discarded(s,t,x,discarded);galaxy.discarded(s,t,x,discarded);gospel.discarded(s,t,x,discarded);photo160.discarded(s,t,x,discarded);
   const count=(t.discarded||0)+(discarded?1:0);if(t.batchId&&s.extDiscardBatches?.[t.batchId])s.extDiscardBatches[t.batchId].actual+=discarded?1:0;
   if(discarded){
+   if(t.batchId&&t.afterDiscardCount?.g2535NameIncludes&&faces(card(x)).some(c=>[c.name,c.g1117NameReading,...(c.additionalNames||[])].some(n=>n?.includes(t.afterDiscardCount.g2535NameIncludes))))s.extDiscardBatches[t.batchId].namedMatches2535=(s.extDiscardBatches[t.batchId].namedMatches2535||0)+1;
    noteSmallSpellDiscard2066(s,t.p,x,group);
    const selfDiscardTasks2117=card(x).g2117DiscardTasks;
    if(selfDiscardTasks2117&&!api.handAbilityIgnored(s,x))enqueue(s,t.p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',t.p,x.cardId,{uid:x.uid,defs:selfDiscardTasks2117})});

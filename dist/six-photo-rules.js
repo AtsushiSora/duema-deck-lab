@@ -3996,6 +3996,8 @@ export function createSixPhotoRules(api){
  case'g34_JoragonFight2409':{const rows=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown);if(rows.length)choice(s,t,'バトルする相手のクリーチャーを1体まで選ぶ',[...targetOptions(s,t.p,rows),skip()]);break;}
  case'g34_JoragonSweep2409':start(s,t,[{op:'Sweep',to:'deck',toOwnerDeck:true,filter:{creature:true,exactCost:t.cost2409}}]);break;
  case'g34_CobraStart2409':if(own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)&&api.canMoveZone(s,t.p,'grave')&&own.grave.filter(x=>x.uid!==t.uid&&card(x).type==='creature').length>=3&&creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown))start(s,t,[{op:'Offer',title:'墓地の他のクリーチャー3体を山札の下に置き、自分のクリーチャーを破壊してコブラを戻す？',defs:[{op:'Select',origin:'grave',n:3,to:'deck',excludeUid:t.uid,filter:{creature:true},after:[{op:'CobraDestroy2409',serial:t.serial}]}]}]);break;
+ case'g34_BolbalDiscard2535':api.discardSelected(s,t.p,own.hand.map(x=>x.uid),t.source,t.p,null,null,{...t,op:'g34_BolbalBurn2535',g2535NameIncludes:'ボルシャック',g1528AllowZero:true});break;
+ case'g34_BolbalBurn2535':start(s,t,[{op:'Draw',n:3},...(t.n?[{op:'Select',origin:'battle',owner:'opponent',n:t.n,optional:true,to:'grave',toOwnerGrave:true,g173Targets:true,g193Select:true,filter:{creature:true,maxPower:6000,g199Power:true}}]:[])]);break;
  case'g34_GarzaGrave2534':{
   if(!own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)||!api.canMoveZone(s,t.p,'grave'))break;
   const rows=own.grave.filter(x=>x.uid!==t.uid&&!x.faceDown&&matches(s,t.p,x,{creature:true,race:'ファンキー・ナイトメア'}));
@@ -15901,7 +15903,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  noLose(s,p,kind){
   const phoenix=kind!=='win'&&kind!=='replacementWin'&&(s.extLimits||[]).some(l=>l.kind==='g2269PhoenixGuard'&&l.player===p&&!spellGrantIgnored(s,l))&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'フェニックス'));
-  return phoenix||creatures(s,p).length>creatures(s,1-p).length&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2232MoreCreatureNoLose)||creatures(s,p).some(x=>x.tapped&&!x.sealed&&effective(x,s).g1468TappedNoLose)||hasBouncer1294(s,p)||(s.extLimits||[]).some(l=>l.kind==='g34NoLose'&&l.player===p)||
+  return phoenix||s.active!==p&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2535EnemyTurnNoLose)||creatures(s,p).length>creatures(s,1-p).length&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2232MoreCreatureNoLose)||creatures(s,p).some(x=>x.tapped&&!x.sealed&&effective(x,s).g1468TappedNoLose)||hasBouncer1294(s,p)||(s.extLimits||[]).some(l=>l.kind==='g34NoLose'&&l.player===p)||
    active(s,p,'valhalla').some(()=>s.players[p].mana.filter(x=>api.manaColors(card(x),s,p).includes('光')).length>=9)||
    creatures(s,1-p).some(x=>!x.sealed&&effective(x,s).g995OpponentCannotLose);
  },
