@@ -1,3 +1,4 @@
+import {physicalRarity2481} from './physical-print-metadata2481.js';
 import {createDragheart2379} from './dragheart2379-rules.js';
 import {createPsychic2378} from './psychic2378-rules.js';
 import {createVolg2377} from './volg2377-rules.js';
@@ -3452,9 +3453,17 @@ export function createSixPhotoRules(api){
   const n=host&&!host.sealed?api.allLayers(host).length:t.n;
   start(s,t,[{op:'Select',origin:'battle',owner:'opponent',filter:{creature:true},n,to:'hand'}]);break;
  }
+ case'g34_RarityReturn2481':{
+  const rows=[...cardMoveRows579(s,{...t,anyOwner:true,g2034NoChoice:true,zones:['battle','mana']}).values()]
+   .filter(r=>physicalRarity2481(r.x)!==null);
+  const manaReturns1802=rows.filter(r=>r.origin==='mana').map(r=>({player:r.p,uid:r.x.uid,serial:r.x.zoneSerial||0,owner:r.x.cardOwner??r.p}));
+  api.moveBattleCardSweep(s,rows.filter(r=>r.origin==='battle').map(r=>({player:r.p,uid:r.x.uid})),t.controller??t.p,
+   {g2033PhysicalMove:true,g2033To:'hand',g1805NotDestroyed:true,g2481GlobalCardReturn:true,manaReturns1802});
+  break;
+ }
  case'g34_PhysicalReturn2174':{
   const rows=[...cardMoveRows579(s,{...t,owner:1-t.p,g2034NoChoice:true,zones:['battle']}).values()];
-  if(rows.length)api.moveBattleCardSweep(s,rows.map(r=>({player:r.p,uid:r.x.uid})),t.controller??t.p,{g2033PhysicalMove:true,g2033To:'hand',g1805NotDestroyed:true});break;
+  if(rows.length)api.moveBattleCardSweep(s,rows.map(r=>({player:r.p,uid:r.x.uid})),t.controller??t.p,{g2033PhysicalMove:true,g2033To:'hand',g1805NotDestroyed:true,g2481GlobalCardReturn:true});break;
  }
  case'g34_PassionLure2174':{
   const host=sourceHost474(s,t);if(host?.p===t.p)(s.g42Lures??=[]).push({p:t.p,uid:t.uid,incarnation:t.incarnation||0,source:t.source,cost:cost(card(t.source))});break;

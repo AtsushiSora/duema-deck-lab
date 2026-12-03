@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11847,
-  "supportedNames": 11457,
-  "pendingNames": 390,
-  "phase": 2480,
+  "supportedNames": 11458,
+  "pendingNames": 389,
+  "phase": 2481,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -134,7 +134,7 @@
     "クリーチャー": 188,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 23,
-    "呪文": 44,
+    "呪文": 43,
     "ルール・プラス": 1,
     "NEOクリーチャー": 10,
     "D2フィールド": 7,
@@ -171,7 +171,7 @@
     "G城": 1
   },
   "reasons": {
-    "未対応の能力文": 258,
+    "未対応の能力文": 257,
     "複数面・特殊カードタイプまたは情報不足": 112,
     "未対応の召喚時能力": 2,
     "未対応のD2フィールド能力": 7,
@@ -750971,22 +750971,244 @@
       "next": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
       "localCommit": "aafde143044dafd4ae3f697ab6baf96fb031fd2a",
       "verifiedCodeCommit": "aafde143044dafd4ae3f697ab6baf96fb031fd2a"
+    },
+    {
+      "phase": 2481,
+      "checkedAt": "2026-12-03T02:27:30.207Z",
+      "baseline": "ce84af7eee150d0c9614117fd65bea81d1c17268",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11457,
+      "currentNames": 11458,
+      "remainingNames": 391,
+      "added": [
+        {
+          "id": "dmx22b-136",
+          "name": "レアリティ・レジスタンス"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2481,
+        "baseline": "ce84af7eee150d0c9614117fd65bea81d1c17268",
+        "originalDefinitionsUnchanged": 11457,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11458,
+        "uniqueIds": 11458,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11457,
+        "existingImageReferenceRowsUnchanged": 15393,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2481": {
+          "name": "official-2481",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2481.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.822,
+          "log": "tmp/duema-target-10000/official-2481.log",
+          "passed": 0,
+          "logSha256": "ef488ac54abcff64a20d79814e24d8c67c04b65cab6b219897fb01f56c72c640"
+        },
+        "focused-2481-verified": {
+          "name": "focused-2481-verified",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2481-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 14.499,
+          "log": "tmp/duema-target-10000/focused-2481-verified.log",
+          "passed": 49,
+          "logSha256": "9ea2704b0699d8257c1fc045d260a630536b9c8c80ce0ef204483be18b81d6c7"
+        },
+        "related-2481": {
+          "name": "related-2481",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|forty|ranking|^No01",
+            "tests/card-printings.test.mjs",
+            "tests/standard1802-effects.test.mjs",
+            "tests/standard1805-effects.test.mjs",
+            "tests/standard2033-effects.test.mjs",
+            "tests/standard2174-effects.test.mjs",
+            "tests/standard1357-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 17.571,
+          "log": "tmp/duema-target-10000/related-2481.log",
+          "passed": 231,
+          "logSha256": "403ad8ebeb15f14495fa1875eda6e25a0385e33b68ec3b628b01bda17751fed0"
+        },
+        "check-2481": {
+          "name": "check-2481",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.381,
+          "log": "tmp/duema-target-10000/check-2481.log",
+          "passed": 0,
+          "logSha256": "855050c57b6b693a23b85109929d91672f5a74721fc77ff1d3f6b7489f9be599"
+        },
+        "audit-2481": {
+          "name": "audit-2481",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.37,
+          "log": "tmp/duema-target-10000/audit-2481.log",
+          "passed": 0,
+          "logSha256": "96f8a1e82d89c4b6a633815251f9ea69b0d6d2377ba9fc85269c0f2aeba00fd4"
+        },
+        "invariants-2481": {
+          "name": "invariants-2481",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2481"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.79,
+          "log": "tmp/duema-target-10000/invariants-2481.log",
+          "passed": 0,
+          "logSha256": "893053ea887ec47f28cbeab057113429d723ebd4e6bcf8fb5d544fcd475adc2e"
+        }
+      },
+      "totalTestsPassed": 280,
+      "manifest": "tools/support-phase-2481.json",
+      "supported": 11458,
+      "pending": 389,
+      "engineVersion": "0.603.6",
+      "held": [
+        {
+          "id": "dmex08-308",
+          "name": "スパイク・スピーゲル",
+          "reason": "Official SR physical printing data now acquired. Full registration still requires self-only all-zone shuffle separate from Forever whole-grave shuffle and non-own-hand entry draw/battle-only bonus; not partially counted."
+        },
+        {
+          "id": "dmex03-023",
+          "name": "松本大大大先生",
+          "reason": "Correct dedicated illustrator275 printing data acquired. Full support requires physical execution UID/artId in all paid summon paths and optional stacked reduction with min1; no canonical-name or mandatory generic approximation."
+        }
+      ],
+      "nextCandidates": [
+        "dmex08-308",
+        "dmex03-023",
+        "dm22rp2-007"
+      ],
+      "verificationScope": "Official actual printing SR/VR membership used with validated existing artId or old-save cardId fallback. All both-player physical cards in battle (including evolution sources, linked components, gear/fields) and mana, face-down/sealed exclusions, no targeting selection, actual ownership, snapshot protection/replacements, no destruction, native simultaneous move and triggers, pure mana-only case, restore/communication and unchanged original IDs/schema.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2481-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2481-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.43,
+          "log": "tmp/duema-target-10000/focused-2481-initial.log",
+          "reason": "Initial SR search mapping treated case-sensitive IDs as different and missed an unindexed foil SR. Corrected using full unfiltered24135-print index, normalized lookup only, and four directly reviewed official unlisted editions. Initial fixtures used a nonevolution top while expecting reconstruction and attempted an EXLife action after mandatory replacement had already completed. Corrected to actual Beastfolk evolution and observed native mandatory EXLife completion. No weakened expected rarity. Added linked-God scope checks exposed wrong all-return expectation; official QA40397 requires owner choice of one card. Added narrow global-card-return mode and applied it to actual TechGo, whose unchanged pre-fix branch reproduced4 failures; new tests choose either side at both seats. No change to explicit multi-card selection movement."
+        },
+        {
+          "name": "focused-2481-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2481-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.799,
+          "log": "tmp/duema-target-10000/focused-2481-final.log",
+          "reason": "Initial SR search mapping treated case-sensitive IDs as different and missed an unindexed foil SR. Corrected using full unfiltered24135-print index, normalized lookup only, and four directly reviewed official unlisted editions. Initial fixtures used a nonevolution top while expecting reconstruction and attempted an EXLife action after mandatory replacement had already completed. Corrected to actual Beastfolk evolution and observed native mandatory EXLife completion. No weakened expected rarity. Added linked-God scope checks exposed wrong all-return expectation; official QA40397 requires owner choice of one card. Added narrow global-card-return mode and applied it to actual TechGo, whose unchanged pre-fix branch reproduced4 failures; new tests choose either side at both seats. No change to explicit multi-card selection movement."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Current11458 (+103 since11355), literal11849 gap391; known pending389 plus2 genuine names outside catalogue required. Phase2481 Rarity Resistance dmx22b-136 complete, with official premium-ban limit0 retained. Focused49+related231=280 PASS; official/check/audit/invariants PASS. Shared physical metadata: official SR3443/VR2208 searches, full all-print index24135/483 pages, complete14637 runtime default/art rows,4 unlisted editions visually verified (OR/VIC/VIC/SR); normalized lookup only and new ongoing npm check coverage, saved IDs/artId/schema unchanged. Effective SR metadata3444. Actual physical rarity, both-side battlefield/mana simultaneous returns, old-save canonical fallback, no targeting, hidden/sealed exclusions, evolution sources, linked-God owner choice, field/weapon, copied characteristics, foreign owners, mana lock snapshot and EXLife verified. Exact official QA40397 TechGo/Extreme Aku+Zen failed4 pre-fix cases on unchanged legacy branch; fixed global-card-return flag now verifies both seats and both God choices; explicit multi-card-selection path unchanged. Spike full native self-only all-zone shuffle and non-own-hand draw/battle bonus still needed; Matsumoto needs physical executionUID and optional stacked min1 reduction. New metadata makes these next complete candidates possible, no partial count. Monji ruby mismatch hold and Gacha/Vulcan/other holds remain. Legacy registered21/full/long/No01 items unchanged; no full npm test or unchanged long group rerun. No push/Pages/Netlify; automation PAUSED.",
+      "registeredCardVerificationResolved": [
+        {
+          "id": "dmr23-024",
+          "name": "テック団の波壊Go！",
+          "phase": 2174,
+          "resolvedInPhase": 2481,
+          "source": "https://dm.takaratomy.co.jp/rule/qa/40397/",
+          "status": "verified",
+          "tests": "tests/standard2481-effects.test.mjs",
+          "before": "qa40397-2481-before-fix:4/4 fail, direct current-tree execution of unchanged legacy all-card return branch",
+          "after": "Owner chooses one departing linked God and other remains; both seats/both choices. Original definition/IDs unchanged."
+        }
+      ],
+      "physicalMetadata": {
+        "standardAndSelectedPrintingRows": 14637,
+        "allOfficialIndexPrints": 24135,
+        "allIndexPages": 483,
+        "filteredSR": 3443,
+        "runtimeSRIncludingUnlisted": 3444,
+        "filteredVR": 2208,
+        "unlistedDirectEditions": 4,
+        "caseNormalizedLookupOnly": true,
+        "savedIDsPreserved": true,
+        "coverageCheck": "tools/check-physical-print-metadata2481.mjs"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2480,
-    "nextPhase": 2481,
+    "lastVerifiedPhase": 2481,
+    "nextPhase": 2482,
     "workInProgress": null,
     "nextCandidates": [
       "dmex08-308",
-      "dmx22b-136",
-      "dmex03-023"
+      "dmex03-023",
+      "dm22rp2-007"
     ],
     "steps": [
-      "Confirm HEAD/status/staged/AGENTS/progress/previous live processes; never duplicate running work.",
-      "Count dist/cards.json with catalogue.js nameKey.",
-      "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
-      "Use native focused/affected regression and check/audit/invariants; keep old21/full/long explicit. Verified local commits only; no publication."
+      "Confirm HEAD/status/staged/AGENTS/progress/prior live repository processes; never duplicate running work.",
+      "Count actual dist/cards.json names using catalogue.js nameKey.",
+      "Current11458 (+103 since11355), literal11849 gap391; known pending389 plus2 genuine names outside catalogue required. Phase2481 Rarity Resistance dmx22b-136 complete, with official premium-ban limit0 retained. Focused49+related231=280 PASS; official/check/audit/invariants PASS. Shared physical metadata: official SR3443/VR2208 searches, full all-print index24135/483 pages, complete14637 runtime default/art rows,4 unlisted editions visually verified (OR/VIC/VIC/SR); normalized lookup only and new ongoing npm check coverage, saved IDs/artId/schema unchanged. Effective SR metadata3444. Actual physical rarity, both-side battlefield/mana simultaneous returns, old-save canonical fallback, no targeting, hidden/sealed exclusions, evolution sources, linked-God owner choice, field/weapon, copied characteristics, foreign owners, mana lock snapshot and EXLife verified. Exact official QA40397 TechGo/Extreme Aku+Zen failed4 pre-fix cases on unchanged legacy branch; fixed global-card-return flag now verifies both seats and both God choices; explicit multi-card-selection path unchanged. Spike full native self-only all-zone shuffle and non-own-hand draw/battle bonus still needed; Matsumoto needs physical executionUID and optional stacked min1 reduction. New metadata makes these next complete candidates possible, no partial count. Monji ruby mismatch hold and Gacha/Vulcan/other holds remain. Legacy registered21/full/long/No01 items unchanged; no full npm test or unchanged long group rerun. No push/Pages/Netlify; automation PAUSED.",
+      "Use relevant focused/regression/check/audit/invariants, keep old21/full/long unconfirmed. Verified local commits only; no publication."
     ],
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
@@ -751888,12 +752110,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2480,
-      "baseline": "9edaed7bfac35d6899ce5acbe72ee25d606349e9",
-      "supportedNames": 11457,
-      "artifact": "tools/target10000-registration-checkpoint-2480.json",
-      "checkedAt": "2026-12-03T01:55:49.690Z",
-      "localCommit": "aafde143044dafd4ae3f697ab6baf96fb031fd2a"
+      "phase": 2481,
+      "baseline": "ce84af7eee150d0c9614117fd65bea81d1c17268",
+      "supportedNames": 11458,
+      "artifact": "tools/target10000-registration-checkpoint-2481.json",
+      "checkedAt": "2026-12-03T02:27:30.207Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -755013,8 +755234,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11457,
-      "remaining": 392,
+      "currentNames": 11458,
+      "remaining": 391,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -755023,19 +755244,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2480,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2480.json",
+      "lastPhase": 2481,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2481.json",
       "nextCandidates": [
         "dmex08-308",
-        "dmx22b-136",
-        "dmex03-023"
+        "dmex03-023",
+        "dm22rp2-007"
       ],
-      "resumeProcedure": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "aafde143044dafd4ae3f697ab6baf96fb031fd2a",
-      "lastVerifiedCommit": "aafde143044dafd4ae3f697ab6baf96fb031fd2a",
-      "originalListRemaining": 390,
+      "resumeProcedure": "Current11458 (+103 since11355), literal11849 gap391; known pending389 plus2 genuine names outside catalogue required. Phase2481 Rarity Resistance dmx22b-136 complete, with official premium-ban limit0 retained. Focused49+related231=280 PASS; official/check/audit/invariants PASS. Shared physical metadata: official SR3443/VR2208 searches, full all-print index24135/483 pages, complete14637 runtime default/art rows,4 unlisted editions visually verified (OR/VIC/VIC/SR); normalized lookup only and new ongoing npm check coverage, saved IDs/artId/schema unchanged. Effective SR metadata3444. Actual physical rarity, both-side battlefield/mana simultaneous returns, old-save canonical fallback, no targeting, hidden/sealed exclusions, evolution sources, linked-God owner choice, field/weapon, copied characteristics, foreign owners, mana lock snapshot and EXLife verified. Exact official QA40397 TechGo/Extreme Aku+Zen failed4 pre-fix cases on unchanged legacy branch; fixed global-card-return flag now verifies both seats and both God choices; explicit multi-card-selection path unchanged. Spike full native self-only all-zone shuffle and non-own-hand draw/battle bonus still needed; Matsumoto needs physical executionUID and optional stacked min1 reduction. New metadata makes these next complete candidates possible, no partial count. Monji ruby mismatch hold and Gacha/Vulcan/other holds remain. Legacy registered21/full/long/No01 items unchanged; no full npm test or unchanged long group rerun. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 389,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "102 genuine names added; actual11457; targetremaining392,knownpending390,needs2outsidecatalogue.",
+      "countExplanation": "103 genuine names added; actual11458; targetremaining391,knownpending389,needs2outsidecatalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -755045,8 +755266,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 102,
-      "knownPendingNames": 390,
+      "addedNames": 103,
+      "knownPendingNames": 389,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -756524,8 +756745,8 @@
       "resumeInstruction": "再開して",
       "resumedOn": "2026-11-23"
     },
-    "restartInstructions10000": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
-    "restartInstructions": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
+    "restartInstructions10000": "Current11458 (+103 since11355), literal11849 gap391; known pending389 plus2 genuine names outside catalogue required. Phase2481 Rarity Resistance dmx22b-136 complete, with official premium-ban limit0 retained. Focused49+related231=280 PASS; official/check/audit/invariants PASS. Shared physical metadata: official SR3443/VR2208 searches, full all-print index24135/483 pages, complete14637 runtime default/art rows,4 unlisted editions visually verified (OR/VIC/VIC/SR); normalized lookup only and new ongoing npm check coverage, saved IDs/artId/schema unchanged. Effective SR metadata3444. Actual physical rarity, both-side battlefield/mana simultaneous returns, old-save canonical fallback, no targeting, hidden/sealed exclusions, evolution sources, linked-God owner choice, field/weapon, copied characteristics, foreign owners, mana lock snapshot and EXLife verified. Exact official QA40397 TechGo/Extreme Aku+Zen failed4 pre-fix cases on unchanged legacy branch; fixed global-card-return flag now verifies both seats and both God choices; explicit multi-card-selection path unchanged. Spike full native self-only all-zone shuffle and non-own-hand draw/battle bonus still needed; Matsumoto needs physical executionUID and optional stacked min1 reduction. New metadata makes these next complete candidates possible, no partial count. Monji ruby mismatch hold and Gacha/Vulcan/other holds remain. Legacy registered21/full/long/No01 items unchanged; no full npm test or unchanged long group rerun. No push/Pages/Netlify; automation PAUSED.",
+    "restartInstructions": "Current11458 (+103 since11355), literal11849 gap391; known pending389 plus2 genuine names outside catalogue required. Phase2481 Rarity Resistance dmx22b-136 complete, with official premium-ban limit0 retained. Focused49+related231=280 PASS; official/check/audit/invariants PASS. Shared physical metadata: official SR3443/VR2208 searches, full all-print index24135/483 pages, complete14637 runtime default/art rows,4 unlisted editions visually verified (OR/VIC/VIC/SR); normalized lookup only and new ongoing npm check coverage, saved IDs/artId/schema unchanged. Effective SR metadata3444. Actual physical rarity, both-side battlefield/mana simultaneous returns, old-save canonical fallback, no targeting, hidden/sealed exclusions, evolution sources, linked-God owner choice, field/weapon, copied characteristics, foreign owners, mana lock snapshot and EXLife verified. Exact official QA40397 TechGo/Extreme Aku+Zen failed4 pre-fix cases on unchanged legacy branch; fixed global-card-return flag now verifies both seats and both God choices; explicit multi-card-selection path unchanged. Spike full native self-only all-zone shuffle and non-own-hand draw/battle bonus still needed; Matsumoto needs physical executionUID and optional stacked min1 reduction. New metadata makes these next complete candidates possible, no partial count. Monji ruby mismatch hold and Gacha/Vulcan/other holds remain. Legacy registered21/full/long/No01 items unchanged; no full npm test or unchanged long group rerun. No push/Pages/Netlify; automation PAUSED.",
     "additionalInterruptedVerification": [
       {
         "phase": 1785,
@@ -787402,10 +787623,23 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2480,
+      "phase": 2481,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
-      "previousProcessResult": "No leftover previous repository test process at phase2480 start. Legacy No01/full and older unverified arrays remain unchanged."
+      "previousProcessResult": "No previous repository work/test process at phase2481 start. All selected runs finished within570s. Older full/No01/long unconfirmed unchanged.",
+      "registeredCardVerificationResolved": [
+        {
+          "id": "dmr23-024",
+          "name": "テック団の波壊Go！",
+          "phase": 2174,
+          "resolvedInPhase": 2481,
+          "source": "https://dm.takaratomy.co.jp/rule/qa/40397/",
+          "status": "verified",
+          "tests": "tests/standard2481-effects.test.mjs",
+          "before": "qa40397-2481-before-fix:4/4 fail, direct current-tree execution of unchanged legacy all-card return branch",
+          "after": "Owner chooses one departing linked God and other remains; both seats/both choices. Original definition/IDs unchanged."
+        }
+      ]
     },
     "newlyObservedRegression2144": {
       "tests": [
@@ -787940,8 +788174,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11457,
-      "remaining": 392,
+      "currentNames": 11458,
+      "remaining": 391,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -787950,19 +788184,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2480,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2480.json",
+      "lastPhase": 2481,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2481.json",
       "nextCandidates": [
         "dmex08-308",
-        "dmx22b-136",
-        "dmex03-023"
+        "dmex03-023",
+        "dm22rp2-007"
       ],
-      "resumeProcedure": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "aafde143044dafd4ae3f697ab6baf96fb031fd2a",
-      "lastVerifiedCommit": "aafde143044dafd4ae3f697ab6baf96fb031fd2a",
-      "originalListRemaining": 390,
+      "resumeProcedure": "Current11458 (+103 since11355), literal11849 gap391; known pending389 plus2 genuine names outside catalogue required. Phase2481 Rarity Resistance dmx22b-136 complete, with official premium-ban limit0 retained. Focused49+related231=280 PASS; official/check/audit/invariants PASS. Shared physical metadata: official SR3443/VR2208 searches, full all-print index24135/483 pages, complete14637 runtime default/art rows,4 unlisted editions visually verified (OR/VIC/VIC/SR); normalized lookup only and new ongoing npm check coverage, saved IDs/artId/schema unchanged. Effective SR metadata3444. Actual physical rarity, both-side battlefield/mana simultaneous returns, old-save canonical fallback, no targeting, hidden/sealed exclusions, evolution sources, linked-God owner choice, field/weapon, copied characteristics, foreign owners, mana lock snapshot and EXLife verified. Exact official QA40397 TechGo/Extreme Aku+Zen failed4 pre-fix cases on unchanged legacy branch; fixed global-card-return flag now verifies both seats and both God choices; explicit multi-card-selection path unchanged. Spike full native self-only all-zone shuffle and non-own-hand draw/battle bonus still needed; Matsumoto needs physical executionUID and optional stacked min1 reduction. New metadata makes these next complete candidates possible, no partial count. Monji ruby mismatch hold and Gacha/Vulcan/other holds remain. Legacy registered21/full/long/No01 items unchanged; no full npm test or unchanged long group rerun. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 389,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "102 genuine names added; actual11457; targetremaining392,knownpending390,needs2outsidecatalogue.",
+      "countExplanation": "103 genuine names added; actual11458; targetremaining391,knownpending389,needs2outsidecatalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -787972,8 +788206,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 102,
-      "knownPendingNames": 390,
+      "addedNames": 103,
+      "knownPendingNames": 389,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -788177,6 +788411,17 @@
         "resolvedInPhase": 2479,
         "evidence": "tests/standard2479-effects.test.mjs",
         "scope": "Literal Akashic Zett copies both independent Galcenso self-entry and first-Dragon triggers, choosing targets independently and using Zett power13000."
+      },
+      {
+        "id": "dmr23-024",
+        "name": "テック団の波壊Go！",
+        "phase": 2174,
+        "resolvedInPhase": 2481,
+        "source": "https://dm.takaratomy.co.jp/rule/qa/40397/",
+        "status": "verified",
+        "tests": "tests/standard2481-effects.test.mjs",
+        "before": "qa40397-2481-before-fix:4/4 fail, direct current-tree execution of unchanged legacy all-card return branch",
+        "after": "Owner chooses one departing linked God and other remains; both seats/both choices. Original definition/IDs unchanged."
       }
     ],
     "nextGroupedResearch2454": {
@@ -788285,9 +788530,9 @@
         "dmd35-003"
       ],
       "duplicateReview": "tools/target10000-already-supported-review-2467.json",
-      "lastAppliedPhase": 2480,
-      "lastResult": "Keshikasu native entry replacement/payment reused.51 focused+206 related=257 PASS; two officialprints checked together. Monji/Spike needs shared naming/physical-metadata work before complete support.",
-      "next": "Phase2480 complete11457. Grouped three physical-print-dependent candidates; all officialSR3443/69pages,VR2208/45pages,exactShigenobu275/6pages acquired once and counted0. Next2481 implement shared physical artId metadata with full printed abilities and native movement/cost/battle regression; no guessed rarity, no broad artist search, no partial registration. Preserve old full/long pending; no publication."
+      "lastAppliedPhase": 2481,
+      "lastResult": "Complete native rarity-based physical movement reuses physicalCardSweep/manaReturns and metadata for all14637 allowed standard/art rows.49 focused+231 related=280 PASS. Exact registered TechGo QA40397 corrected alongside new card; full old long groups not rerun.",
+      "next": "Current11458 (+103 since11355), literal11849 gap391; known pending389 plus2 genuine names outside catalogue required. Phase2481 Rarity Resistance dmx22b-136 complete, with official premium-ban limit0 retained. Focused49+related231=280 PASS; official/check/audit/invariants PASS. Shared physical metadata: official SR3443/VR2208 searches, full all-print index24135/483 pages, complete14637 runtime default/art rows,4 unlisted editions visually verified (OR/VIC/VIC/SR); normalized lookup only and new ongoing npm check coverage, saved IDs/artId/schema unchanged. Effective SR metadata3444. Actual physical rarity, both-side battlefield/mana simultaneous returns, old-save canonical fallback, no targeting, hidden/sealed exclusions, evolution sources, linked-God owner choice, field/weapon, copied characteristics, foreign owners, mana lock snapshot and EXLife verified. Exact official QA40397 TechGo/Extreme Aku+Zen failed4 pre-fix cases on unchanged legacy branch; fixed global-card-return flag now verifies both seats and both God choices; explicit multi-card-selection path unchanged. Spike full native self-only all-zone shuffle and non-own-hand draw/battle bonus still needed; Matsumoto needs physical executionUID and optional stacked min1 reduction. New metadata makes these next complete candidates possible, no partial count. Monji ruby mismatch hold and Gacha/Vulcan/other holds remain. Legacy registered21/full/long/No01 items unchanged; no full npm test or unchanged long group rerun. No push/Pages/Netlify; automation PAUSED."
     },
     "candidateScreeningCorrection": {
       "phase": 2467,
@@ -788497,10 +788742,10 @@
     "nextGroupedResearch2481": {
       "checkedAt": "2026-12-03",
       "phase": 2481,
-      "status": "grouped-research-ready-not-registered",
+      "status": "rarity-resistance-verified-remaining-two-candidates-held",
       "addedNames": 0,
-      "currentVerifiedNames": 11457,
-      "remainingTargetNames": 392,
+      "currentVerifiedNames": 11458,
+      "remainingTargetNames": 391,
       "selected": [
         "dmex08-308",
         "dmx22b-136",
@@ -788586,7 +788831,36 @@
         "pages": false,
         "netlifyUpdated": false
       },
-      "olderPendingPreserved": true
+      "olderPendingPreserved": true,
+      "registered": [
+        "dmx22b-136"
+      ],
+      "notYetRegistered": [
+        "dmex08-308",
+        "dmex03-023"
+      ],
+      "runtimePhysicalMetadataEnabled": true,
+      "allIndexCoverage": "24135 indexed printings plus4 directly reviewed unlisted editions cover14637 actual runtime default/art rows; normalized keys only; native saved ID/artId unchanged."
+    },
+    "physicalRarityCoverageIssue2481": {
+      "status": "resolved",
+      "reason": "SR filtered search is not sufficient by itself: official detail dmx19-s05h is SR but absent even case-insensitively from SR search. dm26rp2-Sec005 is present as uppercase SEC005; normalize keys without changing saved IDs. Full official unfiltered print index is being acquired to identify unlisted editions; every runtime unlisted standard/art edition must have direct detail metadata.",
+      "examples": [
+        {
+          "id": "dmx19-s05h",
+          "officialRarity": "SR",
+          "filteredSearchContains": false
+        },
+        {
+          "id": "dm26rp2-Sec005",
+          "officialRarity": "SR",
+          "filteredID": "dm26rp2-SEC005"
+        }
+      ],
+      "currentVerifiedNames": 11457,
+      "wipCardNotCounted": "dmx22b-136",
+      "noPublication": true,
+      "resolution": "All24135 indexed print IDs /483 pages compared case-insensitively against14637 actual runtime printing rows. Exactly4 unlisted art editions directly reviewed on official detail/product images:OR,VIC,VIC,SR. Canonical IDs all indexed. New generated metadata SR3444/VR2208; ongoing npm check covers all rows and compares source evidence."
     }
   },
   "registeredCardVerification": {
@@ -840460,10 +840734,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2480,
+    "phase": 2481,
     "threshold": 11849,
-    "supportedNames": 11457,
-    "pendingNames": 390,
+    "supportedNames": 11458,
+    "pendingNames": 389,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -840472,7 +840746,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2480.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2481.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

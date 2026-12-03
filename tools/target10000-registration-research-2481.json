@@ -1,0 +1,191 @@
+{
+  "phase": 2481,
+  "selected": [
+    {
+      "id": "dmx22b-136",
+      "name": "レアリティ・レジスタンス",
+      "searchSha256": "f849da35133f562ebb1da4808c01b1de5a1a0069f73f1eafadcf16fa3545b1e1",
+      "searchIds": [
+        "dmx22b-136"
+      ],
+      "excluded": [],
+      "prints": [
+        {
+          "id": "dmx22b-136",
+          "name": "レアリティ・レジスタンス",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-136",
+          "faces": [
+            {
+              "name": "レアリティ・レジスタンス",
+              "typeText": "呪文",
+              "civilizationText": "水",
+              "civilizations": [
+                "水"
+              ],
+              "cost": 4,
+              "costText": "4",
+              "abilityText": "バトルゾーンとマナゾーンにあるベリーレアとスーパーレアのカードをすべて、持ち主の手札に戻す。",
+              "race": "",
+              "powerText": "",
+              "missingFields": []
+            }
+          ],
+          "status": "complete",
+          "parserVersion": 2,
+          "canonicalId": "dmx22b-136",
+          "printedManaValue": 1,
+          "htmlSha256": "d660192c0260e42a8534f6de05ddc0766e1bf159d77b612ab505dcfd4ffc3f5b",
+          "images": [
+            {
+              "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-136.jpg",
+              "file": "tmp/duema-target-10000/research/dmx22b-136-0.jpg",
+              "sha256": "6c7c009570193be68cf242e934f9a707794533a23097c691d679b7c0c9cee9f2"
+            }
+          ],
+          "qa": []
+        }
+      ],
+      "qa": []
+    }
+  ],
+  "runtimeSpecs": {
+    "dmx22b-136": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "RarityReturn2481"
+        }
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "rule": "208.1a",
+      "checkedAt": "2026-12-03T02:21:31.788Z",
+      "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "ruling": "Rarity symbols and other printed cosmetic information can be referenced by card effects. The selected physical printing determines its rarity; physical card IDs/artId remain separate from copied battle characteristics.",
+      "reproduced": true,
+      "reproductionKind": "general-rule-and-physical-print-evidence",
+      "tests": "tests/standard2481-effects.test.mjs",
+      "scope": "Actual alternate print membership, physical copy identity, face-down/sealed exclusions, no live network access in battle. Does not claim a global rules-version update."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40397/",
+      "sha256": "3c401f32ea7211e55ac3fa52fe7b47d791ae9d8da703d3c08599df164fb143e6",
+      "checkedAt": "2026-12-03T02:25:48.530Z",
+      "ruling": "よくある質問 Q自分のリンク状態の《極限究極神アク》《極限超絶神ゼン》がバトルゾーンにいる状況で、相手が《テック団の波壊Go！》を唱えて、「バトルゾーンにある相手のコスト５以下のカードをすべて、持ち主の手札に戻す。」を選択し、効果を解決した場合、どうなりますか？ A結果的に、自分は《極限究極神アク》《極限超絶神ゼン》のうち、好きな方を手札に戻します。 リンク状態の《極限究極神アク》《極限超絶神ゼン》はコスト８のクリーチャーですが、カードとして参照される場合にはどちらもコスト４のカードであるため《テック団の波壊Go！》の効果で両方が同時に手札に戻ろうとします。その際、状況起因処理によって自分は《極限究極神アク》《極限超絶神ゼン》のうち1枚を選び、手札に戻します。 （総合ルール 803.7） ",
+      "reproduced": true,
+      "tests": "tests/standard2481-effects.test.mjs",
+      "scope": "Literal TechGo and Extreme Aku/Zen both seats and both owner choices; apply same all-card simultaneous return rule to rarity-based return. Mixed eligible/ineligible printing components keep explicit card filtering."
+    }
+  ],
+  "scope": "Official actual printing SR/VR membership used with validated existing artId or old-save cardId fallback. All both-player physical cards in battle (including evolution sources, linked components, gear/fields) and mana, face-down/sealed exclusions, no targeting selection, actual ownership, snapshot protection/replacements, no destruction, native simultaneous move and triggers, pure mana-only case, restore/communication and unchanged original IDs/schema.",
+  "held": [
+    {
+      "id": "dmex08-308",
+      "name": "スパイク・スピーゲル",
+      "reason": "Official SR physical printing data now acquired. Full registration still requires self-only all-zone shuffle separate from Forever whole-grave shuffle and non-own-hand entry draw/battle-only bonus; not partially counted."
+    },
+    {
+      "id": "dmex03-023",
+      "name": "松本大大大先生",
+      "reason": "Correct dedicated illustrator275 printing data acquired. Full support requires physical execution UID/artId in all paid summon paths and optional stacked reduction with min1; no canonical-name or mandatory generic approximation."
+    }
+  ],
+  "registeredCardVerificationResolved": [
+    {
+      "id": "dmr23-024",
+      "name": "テック団の波壊Go！",
+      "phase": 2174,
+      "resolvedInPhase": 2481,
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40397/",
+      "status": "verified",
+      "tests": "tests/standard2481-effects.test.mjs",
+      "before": "qa40397-2481-before-fix:4/4 fail, direct current-tree execution of unchanged legacy all-card return branch",
+      "after": "Owner chooses one departing linked God and other remains; both seats/both choices. Original definition/IDs unchanged."
+    }
+  ],
+  "physicalMetadata": {
+    "SRfiltered": 3443,
+    "SRwithDirectUnlisted": 3444,
+    "VR": 2208,
+    "allIndex": 24135,
+    "allIndexPages": 483,
+    "runtimeRows": 14637,
+    "directUnlisted": [
+      {
+        "id": "dm22rp2-1S",
+        "source": "https://dm.takaratomy.co.jp/product/dm22rp2/",
+        "name": "轟炎の竜皇 ボルシャック・カイザー",
+        "rarities": [
+          "OR"
+        ],
+        "htmlSha256": "e17d5dbc170a39f911715ae8f5dc1fbc5b5cba593822fdf0c5c09980b9fd542e",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22rp2-1S.jpg",
+        "file": "tmp/duema-target-10000/research/physical-direct-dm22rp2-1S.jpg",
+        "imageSha256": "ffde01971d1b1015fa397f5efae3360bc7c0c6bdd69dfc7841eda2a40d633f13",
+        "imageReviewed": true,
+        "rarityEvidence": "Printed OR symbol visually verified on official product image; no detail-table entry exists."
+      },
+      {
+        "id": "dmr04-v02h",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-v02h",
+        "name": "勝利のリュウセイ・カイザー",
+        "rarities": [
+          "VIC",
+          "VIC"
+        ],
+        "htmlSha256": "ab50bf15c830eb6c49d61df78ae13511814ec5aa1b2552cdb03e625ace905afa",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr04-v02a.jpg",
+        "file": "tmp/duema-target-10000/research/physical-direct-dmr04-v02h.jpg",
+        "imageSha256": "c1f2f837391757f961f8ba672c73088d37986e4a01c81b84d0c3a17f895bbe37",
+        "imageReviewed": true,
+        "rarityEvidence": "Official detail-table rarity and printed symbol visually match."
+      },
+      {
+        "id": "dmr04-v03h",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-v03h",
+        "name": "勝利のガイアール・カイザー",
+        "rarities": [
+          "VIC",
+          "VIC"
+        ],
+        "htmlSha256": "7d585e1979cecede46fbf91e64ceca3d0de0d341fc1d0140274575561355452f",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr04-v03a.jpg",
+        "file": "tmp/duema-target-10000/research/physical-direct-dmr04-v03h.jpg",
+        "imageSha256": "42c734ef1bd253c2e38910b8aaa939780b30606e874ae175ce3190eef58ee171",
+        "imageReviewed": true,
+        "rarityEvidence": "Official detail-table rarity and printed symbol visually match."
+      },
+      {
+        "id": "dmx19-s05h",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx19-s05h",
+        "name": "封印の精霊龍 ヴァルハラ・パラディン",
+        "rarities": [
+          "SR"
+        ],
+        "htmlSha256": "8af71852ad1e70d6c73e443d96af805d7bfd5f3deb8730e9a02c17c4f9da46e8",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx19-s05.jpg",
+        "file": "tmp/duema-target-10000/research/physical-direct-dmx19-s05h.jpg",
+        "imageSha256": "2b3c35447268439e41bdb6017e225ff8a1310d049a0d79e526102aaa0b0ce422",
+        "imageReviewed": true,
+        "rarityEvidence": "Official detail-table rarity and printed symbol visually match."
+      }
+    ],
+    "evidenceFiles": [
+      "tools/target10000-physical-sr-research-2481.json",
+      "tools/target10000-physical-vr-research-2481.json",
+      "tools/target10000-all-print-index-research-2481.json",
+      "tools/target10000-unlisted-physical-printings-2481.json"
+    ],
+    "caseRule": "Normalize lookup only; preserve all actual saved IDs/artId spelling. Unknown or foreign artId falls back to canonical physical cardId.",
+    "futureGate": "npm run check verifies every standard and allowed art row against official index or directly reviewed unlisted image and compares runtime membership to metadata evidence. New unindexed prints must be researched before enabling."
+  },
+  "sharedChanges": [
+    "New generated physical rarity metadata reads existing artId, falls back for old saves, and never infers by canonical name/card number. No saved schema changes.",
+    "Reuse physicalCardSweep and manaReturns1802 for both sides, including only-mana board. All movement restrictions are fixed before departures; original owners receive their exact cards.",
+    "New global-card-return flag preserves native God-owner choice when all linked physical cards qualify (QA40397); original explicit physical multi-selection path is unchanged. Same flag repairs exact existing TechGo low-mode case after four real pre-fix failures.",
+    "All failed discovery/fixture attempts are retained in bounded logs; no full npm test or unchanged long CPU group was run."
+  ]
+}
