@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.603.4';
+export const ENGINE_VERSION='0.603.5';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -5110,6 +5110,17 @@ function withDeparture1345(s,p,x,snapshot,to,resolve,destroy=false){
 }
 // Determine trigger replacements when the creature enters. The queue keeps
 // the original player's ordering rights even if someone else uses the ability.
+function keshAvailable2480(s,p,ref){
+ const x=s.players[p].battle.find(y=>y.uid===ref.uid&&(y.incarnation||0)===(ref.incarnation||0));
+ return x&&!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g2480Kesh&&
+  extra.canLeave(s,p,x,{replacement:true,destroy:true,skip577Stay:true})&&
+  !extra.six.zeroSafe(s,x)&&!extra.six.destroySafe409(s,x)?x:null;
+}
+function removeCopiedTrigger2480(queue,e){
+ if(!e.g2480TriggerKey)return;
+ for(let i=queue.length-1;i>=0;i--)if(queue[i].task?.op==='g1_Copy'&&
+  queue[i].task.original?.g2480TriggerKey===e.g2480TriggerKey)queue.splice(i,1);
+}
 function entryReplacements1364(s,p,inst){
  if(!s.g1364EntryRules)return null;
  const creature=isCreature(s,inst),d=zoneCard(s,p,inst,'battle'),seed=d.type==='seed'||d.seedCreature||d.natureAce4;
@@ -5118,12 +5129,13 @@ function entryReplacements1364(s,p,inst){
    [{uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId}]:[]);
  const gyou=creature?select(1-p,'g1364Gyou')[0]:undefined,sonic=creature?select(p,'g1364Sonic'):[],
   blue=seed&&civilizations(d).includes('水')?select(p,'g2277Blue'):[],
-  nori=creature&&String(d.race||'').includes('ジョーカーズ')?select(p,'g2277Nori').filter(x=>x.uid!==inst.uid):[];
- if(!gyou&&!sonic.length&&!blue.length&&!nori.length)return null;
+  nori=creature&&String(d.race||'').includes('ジョーカーズ')?select(p,'g2277Nori').filter(x=>x.uid!==inst.uid):[],
+  kesh2480=creature?select(1-p,'g2480Kesh'):[];
+ if(!gyou&&!sonic.length&&!blue.length&&!nori.length&&!kesh2480.length)return null;
  const ouka=smallEntrySilence2333(s,p,inst);
  const silence=(creature?['entrySilence','g1275Brakkio','selfEntrySilence'].flatMap(key=>select(1-p,key))[0]:undefined)||
   (ouka?{uid:ouka.uid,incarnation:ouka.incarnation||0,cardId:ouka.cardId}:undefined);
- return {gyou,sonic,blue,nori,silence};
+ return {gyou,sonic,blue,nori,silence,kesh2480};
 }
 function entryReplacementOption1364(s,queue){
  for(let i=0;i<queue.length;i++){
@@ -5138,18 +5150,20 @@ function entryReplacementOption1364(s,queue){
    ...(r.nori||[]).filter(x=>s.players[p].battle.some(y=>y.uid===x.uid&&(y.incarnation||0)===x.incarnation&&!y.tapped&&!y.sealed&&!y.faceDown&&!abilitiesIgnored(s,y))).map(x=>({uid:x.uid,cardId:x.cardId,
     label:card(x.cardId).name+'をタップして2度トリガーする',mode:'nori2277'}))];
   const other=[...(r.gyou?[{cardId:r.gyou.cardId,label:card(r.gyou.cardId).name+'でこの能力を使う',mode:'gyou'}]:[]),
-   ...(r.silence?[{cardId:r.silence.cardId,label:card(r.silence.cardId).name+'でトリガーを止める',mode:'silence'}]:[])];
+   ...(r.silence?[{cardId:r.silence.cardId,label:card(r.silence.cardId).name+'でトリガーを止める',mode:'silence'}]:[]),
+   ...(!r.keshDeclined?(r.kesh2480||[]).filter(x=>keshAvailable2480(s,foreign,x)).map(x=>({...x,mode:'kesh2480',label:'ノーン!!：'+card(x.cardId).name+'を破壊してこの能力のトリガーを止める'})):[])];
   const choices=r.ownDeclined||own.length===0||s.active===foreign&&other.length?other:own;
   if(!choices.length){delete e.g1364EntryReplacement;continue;}
   const player=choices===own?p:foreign;
-  if(player===foreign&&choices.length===1){
+  if(player===foreign&&choices.length===1&&choices[0].mode!=='kesh2480'){
    applyEntryReplacement1364(s,queue,e,choices[0]);
    if(choices[0].mode==='silence')i--;
    continue;
   }
   s.decision={type:'entryReplacement1364',player,source:e.source,effectId:e.effectId,
    entries:queue===s.pendingEffects?'pending':'triggers',options:player===p?
-    [...choices,{label:'この能力には使わない',mode:'decline'}]:choices};
+    [...choices,{label:'この能力には使わない',mode:'decline'}]:
+    choices.every(x=>x.mode==='kesh2480')?[...choices,{label:'この能力には使わない',mode:'keshDecline2480'}]:choices};
   return true;
  }
  return false;
@@ -5157,9 +5171,19 @@ function entryReplacementOption1364(s,queue){
 function applyEntryReplacement1364(s,queue,e,choice){
  const index=queue.indexOf(e);
  if(choice.mode==='decline'){e.g1364EntryReplacement.ownDeclined=true;return;}
+ if(choice.mode==='keshDecline2480'){e.g1364EntryReplacement.keshDeclined=true;return;}
+ if(choice.mode==='kesh2480'){
+  const p=1-e.player,x=keshAvailable2480(s,p,choice);
+  if(!x)return;
+  queue.splice(index,1);removeCopiedTrigger2480(queue,e);
+  const ids=layers(x).map(y=>y.uid),source=x.cardId;
+  withAbilitySource(s,source,()=>destroyReplacementCards(s,p,ids),p,undefined,{uid:x.uid,controller:p});
+  log(s,p,'entrySuppressed',card(source).name+'を破壊し、'+card(e.source).name+'の能力はトリガーしなかった',{cardId:source});
+  return;
+ }
  delete e.g1364EntryReplacement;
- if(choice.mode==='silence'){queue.splice(index,1);return;}
- if(choice.mode==='gyou'){e.g1364Resolver=1-e.player;return;}
+ if(choice.mode==='silence'){queue.splice(index,1);removeCopiedTrigger2480(queue,e);return;}
+ if(choice.mode==='gyou'){removeCopiedTrigger2480(queue,e);e.g1364Resolver=1-e.player;return;}
  if(choice.mode==='nori2277'){
   const source=s.players[e.player].battle.find(y=>y.uid===choice.uid);
   if(!source||source.tapped)return;
@@ -5194,7 +5218,7 @@ function enqueueEffect(s,p,entry,deferred){
  const doubles=self&&!ctx.g2277Tamaseed&&(ctx.doubleEntry||canDoubleEntry1300(s,p));
  const eligible=self&&(entry.source===ctx.cardId||entry.source===ctx.definition);
  const replacements=eligible?ctx.replacements:null;
- const opposing=!!(replacements?.gyou||replacements?.silence);
+ const opposing=!!(replacements?.gyou||replacements?.silence||replacements?.kesh2480?.length);
  const competing=doubles&&s.active!==p&&opposing;
  const hasPriority=doubles&&!competing&&s.active===p;
  if(!replacements&&!hasPriority&&s.g24EntryMute===p&&s.players[p].battle.some(x=>(entry.uid?x.uid===entry.uid:x.cardId===entry.source)&&isCreature(s,x)))return;
@@ -5207,6 +5231,7 @@ function enqueueEffect(s,p,entry,deferred){
     .map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,power:power(x,false,s)===Infinity?'∞':power(x,false,s)}))};
   entry={...entry,g2479Entry:structuredClone(ctx.g2479Event)};
  }
+ if(replacements?.kesh2480?.length)entry={...entry,g2480TriggerKey:s.g2480TriggerSerial=(s.g2480TriggerSerial||0)+1};
  const creatureOrigin=entry.creatureOrigin??battlefieldAbilityOrigin1362(s,entry.source,entry.uid);
  if(creatureOrigin===0||creatureOrigin===1)entry={...entry,creatureOrigin};
  const elementOrigin1411=entry.elementOrigin1411??(creatureOrigin===undefined?battlefieldElementOrigin1411(s,entry.source,entry.uid):undefined);
@@ -5492,7 +5517,7 @@ function enterCreature(s,p,inst,baseUid=null,entryOptions={}){
  observeGraveDepartures1300(s);
  const colorSource=printedCard1363(inst);
  if(colorSource.g1363JoeStar)s.g1363JoePlayed=true;
- if(colorSource.g1364Gyou||colorSource.g1364Sonic||colorSource.g2277Blue||colorSource.g2277Nori)s.g1364EntryRules=true;
+ if(colorSource.g1364Gyou||colorSource.g1364Sonic||colorSource.g2277Blue||colorSource.g2277Nori||colorSource.g2480Kesh)s.g1364EntryRules=true;
  if(grantsCivilizations1363(colorSource))inst.g1363ColorOrder=nextColorOrder1363(s);
  s.players[p].battle.push(inst);noteZone1653(s,p,'battle',inst);
  if(entryOptions.g2347BadPaid)(s.g29Delays??=[]).push({p,uid:inst.uid,incarnation:inst.incarnation||0,turn:s.turn,kind:'destroy',source:c.id});

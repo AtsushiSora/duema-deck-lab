@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11847,
-  "supportedNames": 11456,
-  "pendingNames": 391,
-  "phase": 2479,
+  "supportedNames": 11457,
+  "pendingNames": 390,
+  "phase": 2480,
   "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 189,
+    "クリーチャー": 188,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 23,
     "呪文": 44,
@@ -171,7 +171,7 @@
     "G城": 1
   },
   "reasons": {
-    "未対応の能力文": 259,
+    "未対応の能力文": 258,
     "複数面・特殊カードタイプまたは情報不足": 112,
     "未対応の召喚時能力": 2,
     "未対応のD2フィールド能力": 7,
@@ -750787,22 +750787,204 @@
       "longRegressionScope": "Legacy No01 AI/random/production-worker groups remain interrupted and unconfirmed; not rerun. All selected native short affected tests verified.",
       "localCommit": "d4efd6007593ff81f8b2ce964329ecd44730b74f",
       "verifiedCodeCommit": "d4efd6007593ff81f8b2ce964329ecd44730b74f"
+    },
+    {
+      "phase": 2480,
+      "checkedAt": "2026-12-03T01:55:49.690Z",
+      "baseline": "9edaed7bfac35d6899ce5acbe72ee25d606349e9",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11456,
+      "currentNames": 11457,
+      "remainingNames": 392,
+      "added": [
+        {
+          "id": "promoy16-042",
+          "name": "消王ケシカス"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2480,
+        "baseline": "9edaed7bfac35d6899ce5acbe72ee25d606349e9",
+        "originalDefinitionsUnchanged": 11456,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11457,
+        "uniqueIds": 11457,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11456,
+        "existingImageReferenceRowsUnchanged": 15391,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2480": {
+          "name": "official-2480",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2480.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.611,
+          "log": "tmp/duema-target-10000/official-2480.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2480-expanded": {
+          "name": "focused-2480-expanded",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2480-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 14.657,
+          "log": "tmp/duema-target-10000/focused-2480-expanded.log",
+          "passed": 51,
+          "logSha256": "78196b1489023b6ccf5ccf2f88b459d69cea0ce4a8de2563878f731b9fa2a4c6"
+        },
+        "related-2480": {
+          "name": "related-2480",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|forty|ranking|^No01",
+            "tests/standard1364-effects.test.mjs",
+            "tests/standard2277-effects.test.mjs",
+            "tests/standard2479-effects.test.mjs",
+            "tests/maruru-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.113,
+          "log": "tmp/duema-target-10000/related-2480.log",
+          "passed": 206,
+          "logSha256": "71e34fae08daa1321be1127773e328943f1935d438937c0c0d4269d7e78657c0"
+        },
+        "check-2480": {
+          "name": "check-2480",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.014,
+          "log": "tmp/duema-target-10000/check-2480.log",
+          "passed": 0,
+          "logSha256": "d2049e8b822372070ff5a45f8379d4c346201d0d31ee2f2882b5621f38d8c51f"
+        },
+        "audit-2480": {
+          "name": "audit-2480",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.35,
+          "log": "tmp/duema-target-10000/audit-2480.log",
+          "passed": 0,
+          "logSha256": "2f27b961a8836a364fabae4dc84346fd95e9ef8823208170a6ce1d0687a7df44"
+        },
+        "invariants-2480": {
+          "name": "invariants-2480",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2480"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.527,
+          "log": "tmp/duema-target-10000/invariants-2480.log",
+          "passed": 0,
+          "logSha256": "7f557cb3c670a1293ecf1be0346665d0159af152d63fa6b2ef62345caedc9cd5"
+        }
+      },
+      "totalTestsPassed": 257,
+      "manifest": "tools/support-phase-2480.json",
+      "supported": 11457,
+      "pending": 390,
+      "engineVersion": "0.603.5",
+      "held": [
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "Official42472–42475 require printed substring plus matching ruby: S7 contains readingトロン but 零 and ロマノグリラ0世 do not share the same reading. Native battle names omit these readings; no naive partial substring registration."
+        },
+        {
+          "id": "dmex08-308",
+          "name": "スパイク・スピーゲル",
+          "reason": "Battle bonus depends on actual physical printing rarity, which current cosmetic printing data does not record. Canonical cards can have SR and non-SR reprints; no guessed rarity based on IDs."
+        }
+      ],
+      "nextCandidates": [
+        "dm22rp2-007",
+        "dmex08-308",
+        "dmex08-169"
+      ],
+      "verificationScope": "Optional sacrifice only for opposing entering creature own triggered abilities, one ability per physically destroyed Keshikasu. Native active-player replacement priority, Sonic once, Nori tap, Gyou resolver and silence, no replacement chains on physical payment. Both seats/turns, decline not globally once, cannot-destroy sources excluded, top/bases physical destruction, muted/sealed/inactive sources, no other watcher/attack/leave suppression. Legacy Orugate copies tagged only for Kesh-replaceable triggers and removed when actual trigger is prevented; Zett finalized entry history remains untouched for cancelled effects; encrypted persistence, original IDs/decks/schema retained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2480-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2480-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.239,
+          "log": "tmp/duema-target-10000/focused-2480-initial.log",
+          "reason": "Initial fixtures incorrectly expected Sonic to trigger an entry ability, used wrong Orugate ID, and expected a copy choice before active-player original ability finished. Corrected fixture timing and card identity; no production behavior changed for these fixture failures."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2479,
-    "nextPhase": 2480,
+    "lastVerifiedPhase": 2480,
+    "nextPhase": 2481,
     "workInProgress": null,
     "nextCandidates": [
       "dm22rp2-007",
-      "promoy16-042",
-      "dmex08-308"
+      "dmex08-308",
+      "dmex08-169"
     ],
     "steps": [
-      "Confirm HEAD/status/staged/AGENTS/progress/prior processes; never duplicate prior running work.",
-      "Count actual dist/cards.json with catalogue.js nameKey.",
-      "Current11456 (+101 since11355), literal11849 gap393; known pending391 plus2 genuine names outside catalogue required. Phase2479 Akashic Zett complete in existing two-player engine; focused113 and related428 PASS; official/check/audit/invariants PASS. Native entry trigger copies finalized after replacements, all first-entrant abilities copied with Zett stats/UID; first enemy spell exact used face/UID recast with foreign ownership and bottom finish; first actual creature own-shield break retaliates once. Literal Galcenso QA44361 now verified and resolved. QA31886 pure grave/mana movement prevention allows held spell casting but blocks actual finish/early move; explicit casting bans preserved. Existing IDs/save formats unchanged. Legacy No01 production-worker timed out570.014s and remains unconfirmed; native short tests exclude all No01, no unchanged long/full rerun. Next2480 grouped Monji/Keshikasu/Spike official8 prints acquired, first images reviewed,4 Monji QA saved; implement only fully verified name/ruby, replacement-cost or physical-rarity semantics. Gacha/Vulcan and other complex holds unchanged. No push/Pages/Netlify; automation PAUSED.",
-      "Use native focused/affected regression and check/audit/invariants; keep old21/full/long items explicit. Verified local commits only. No push/publication/Netlify; automation PAUSED."
+      "Confirm HEAD/status/staged/AGENTS/progress/previous live processes; never duplicate running work.",
+      "Count dist/cards.json with catalogue.js nameKey.",
+      "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
+      "Use native focused/affected regression and check/audit/invariants; keep old21/full/long explicit. Verified local commits only; no publication."
     ],
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
@@ -751704,12 +751886,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2479,
-      "baseline": "7e029c9f30f469a38468fae3e57666148a80815b",
-      "supportedNames": 11456,
-      "artifact": "tools/target10000-registration-checkpoint-2479.json",
-      "checkedAt": "2026-12-03T01:43:13.594Z",
-      "localCommit": "d4efd6007593ff81f8b2ce964329ecd44730b74f"
+      "phase": 2480,
+      "baseline": "9edaed7bfac35d6899ce5acbe72ee25d606349e9",
+      "supportedNames": 11457,
+      "artifact": "tools/target10000-registration-checkpoint-2480.json",
+      "checkedAt": "2026-12-03T01:55:49.690Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -754829,8 +755010,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11456,
-      "remaining": 393,
+      "currentNames": 11457,
+      "remaining": 392,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -754839,19 +755020,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2479,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2479.json",
+      "lastPhase": 2480,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2480.json",
       "nextCandidates": [
         "dm22rp2-007",
-        "promoy16-042",
-        "dmex08-308"
+        "dmex08-308",
+        "dmex08-169"
       ],
-      "resumeProcedure": "Current11456 (+101 since11355), literal11849 gap393; known pending391 plus2 genuine names outside catalogue required. Phase2479 Akashic Zett complete in existing two-player engine; focused113 and related428 PASS; official/check/audit/invariants PASS. Native entry trigger copies finalized after replacements, all first-entrant abilities copied with Zett stats/UID; first enemy spell exact used face/UID recast with foreign ownership and bottom finish; first actual creature own-shield break retaliates once. Literal Galcenso QA44361 now verified and resolved. QA31886 pure grave/mana movement prevention allows held spell casting but blocks actual finish/early move; explicit casting bans preserved. Existing IDs/save formats unchanged. Legacy No01 production-worker timed out570.014s and remains unconfirmed; native short tests exclude all No01, no unchanged long/full rerun. Next2480 grouped Monji/Keshikasu/Spike official8 prints acquired, first images reviewed,4 Monji QA saved; implement only fully verified name/ruby, replacement-cost or physical-rarity semantics. Gacha/Vulcan and other complex holds unchanged. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "d4efd6007593ff81f8b2ce964329ecd44730b74f",
-      "lastVerifiedCommit": "d4efd6007593ff81f8b2ce964329ecd44730b74f",
-      "originalListRemaining": 391,
+      "resumeProcedure": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 390,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "101 genuine names added; actual11456; targetremaining393,knownpending391,needs2outsidecatalogue.",
+      "countExplanation": "102 genuine names added; actual11457; targetremaining392,knownpending390,needs2outsidecatalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -754861,8 +755042,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 101,
-      "knownPendingNames": 391,
+      "addedNames": 102,
+      "knownPendingNames": 390,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -756340,8 +756521,8 @@
       "resumeInstruction": "再開して",
       "resumedOn": "2026-11-23"
     },
-    "restartInstructions10000": "Current11456 (+101 since11355), literal11849 gap393; known pending391 plus2 genuine names outside catalogue required. Phase2479 Akashic Zett complete in existing two-player engine; focused113 and related428 PASS; official/check/audit/invariants PASS. Native entry trigger copies finalized after replacements, all first-entrant abilities copied with Zett stats/UID; first enemy spell exact used face/UID recast with foreign ownership and bottom finish; first actual creature own-shield break retaliates once. Literal Galcenso QA44361 now verified and resolved. QA31886 pure grave/mana movement prevention allows held spell casting but blocks actual finish/early move; explicit casting bans preserved. Existing IDs/save formats unchanged. Legacy No01 production-worker timed out570.014s and remains unconfirmed; native short tests exclude all No01, no unchanged long/full rerun. Next2480 grouped Monji/Keshikasu/Spike official8 prints acquired, first images reviewed,4 Monji QA saved; implement only fully verified name/ruby, replacement-cost or physical-rarity semantics. Gacha/Vulcan and other complex holds unchanged. No push/Pages/Netlify; automation PAUSED.",
-    "restartInstructions": "Current11456 (+101 since11355), literal11849 gap393; known pending391 plus2 genuine names outside catalogue required. Phase2479 Akashic Zett complete in existing two-player engine; focused113 and related428 PASS; official/check/audit/invariants PASS. Native entry trigger copies finalized after replacements, all first-entrant abilities copied with Zett stats/UID; first enemy spell exact used face/UID recast with foreign ownership and bottom finish; first actual creature own-shield break retaliates once. Literal Galcenso QA44361 now verified and resolved. QA31886 pure grave/mana movement prevention allows held spell casting but blocks actual finish/early move; explicit casting bans preserved. Existing IDs/save formats unchanged. Legacy No01 production-worker timed out570.014s and remains unconfirmed; native short tests exclude all No01, no unchanged long/full rerun. Next2480 grouped Monji/Keshikasu/Spike official8 prints acquired, first images reviewed,4 Monji QA saved; implement only fully verified name/ruby, replacement-cost or physical-rarity semantics. Gacha/Vulcan and other complex holds unchanged. No push/Pages/Netlify; automation PAUSED.",
+    "restartInstructions10000": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
+    "restartInstructions": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
     "additionalInterruptedVerification": [
       {
         "phase": 1785,
@@ -787218,80 +787399,10 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2479,
+      "phase": 2480,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
-      "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun.",
-      "registeredCardVerificationResolved": [
-        {
-          "phase": 2478,
-          "id": "dm23bd4-002",
-          "name": "ガルチェンソ・ドラゴン",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/44361/",
-          "status": "verified",
-          "resolvedInPhase": 2479,
-          "evidence": "tests/standard2479-effects.test.mjs",
-          "scope": "Literal Akashic Zett copies both independent Galcenso self-entry and first-Dragon triggers, choosing targets independently and using Zett power13000."
-        }
-      ],
-      "legacyLongVerification": {
-        "phase": 2479,
-        "status": "中断・合否未確認",
-        "attempts": [
-          {
-            "name": "related-2479-initial",
-            "command": [
-              "node",
-              "--test",
-              "--test-skip-pattern=CPU|forty|ranking",
-              "tests/maruru-effects.test.mjs",
-              "tests/standard1364-effects.test.mjs",
-              "tests/standard277-effects.test.mjs",
-              "tests/standard592-effects.test.mjs",
-              "tests/standard2371-effects.test.mjs",
-              "tests/standard1647-effects.test.mjs",
-              "tests/standard1938-effects.test.mjs",
-              "tests/standard2317-effects.test.mjs",
-              "tests/standard2478-effects.test.mjs",
-              "tests/standard799-effects.test.mjs"
-            ],
-            "code": -9,
-            "timedout": false,
-            "seconds": 85.302,
-            "log": "tmp/duema-target-10000/related-2479-initial.log"
-          },
-          {
-            "name": "related-2479",
-            "command": [
-              "node",
-              "--test",
-              "--test-skip-pattern=CPU|forty|ranking|No01 AI matches|No01 random choices",
-              "tests/maruru-effects.test.mjs",
-              "tests/standard1364-effects.test.mjs",
-              "tests/standard277-effects.test.mjs",
-              "tests/standard592-effects.test.mjs",
-              "tests/standard2371-effects.test.mjs",
-              "tests/standard1647-effects.test.mjs",
-              "tests/standard1938-effects.test.mjs",
-              "tests/standard2317-effects.test.mjs",
-              "tests/standard2478-effects.test.mjs",
-              "tests/standard799-effects.test.mjs"
-            ],
-            "code": -9,
-            "timedout": true,
-            "seconds": 570.014,
-            "log": "tmp/duema-target-10000/related-2479-previous-1796262109147833000.log",
-            "originalLog": "tmp/duema-target-10000/related-2479.log"
-          }
-        ],
-        "reason": "Legacy No01 production worker complete240 matches was still included after excluding old AI/random groups. First owned attempt terminated85.302s, second bounded run timed out570.014s. No further unchanged long run. Native short maruru and affected regression reselected by excluding all ^No01 cases. Old registered21 and older long/full-suite pending unchanged.",
-        "unverifiedTests": [
-          "No01 production worker completes240 matches across every ready deck",
-          "No01 AI matches against all ready decks preserve80 physical cards and deterministic replay",
-          "No01 random choices preserve80 unique cards and JSON legal actions"
-        ],
-        "next": "Keep full npm test stopped; only revisit legacy workload after splitting or redesigning it, never repeat same long group."
-      }
+      "previousProcessResult": "No leftover previous repository test process at phase2480 start. Legacy No01/full and older unverified arrays remain unchanged."
     },
     "newlyObservedRegression2144": {
       "tests": [
@@ -787826,8 +787937,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11456,
-      "remaining": 393,
+      "currentNames": 11457,
+      "remaining": 392,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -787836,19 +787947,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2479,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2479.json",
+      "lastPhase": 2480,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2480.json",
       "nextCandidates": [
         "dm22rp2-007",
-        "promoy16-042",
-        "dmex08-308"
+        "dmex08-308",
+        "dmex08-169"
       ],
-      "resumeProcedure": "Current11456 (+101 since11355), literal11849 gap393; known pending391 plus2 genuine names outside catalogue required. Phase2479 Akashic Zett complete in existing two-player engine; focused113 and related428 PASS; official/check/audit/invariants PASS. Native entry trigger copies finalized after replacements, all first-entrant abilities copied with Zett stats/UID; first enemy spell exact used face/UID recast with foreign ownership and bottom finish; first actual creature own-shield break retaliates once. Literal Galcenso QA44361 now verified and resolved. QA31886 pure grave/mana movement prevention allows held spell casting but blocks actual finish/early move; explicit casting bans preserved. Existing IDs/save formats unchanged. Legacy No01 production-worker timed out570.014s and remains unconfirmed; native short tests exclude all No01, no unchanged long/full rerun. Next2480 grouped Monji/Keshikasu/Spike official8 prints acquired, first images reviewed,4 Monji QA saved; implement only fully verified name/ruby, replacement-cost or physical-rarity semantics. Gacha/Vulcan and other complex holds unchanged. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "d4efd6007593ff81f8b2ce964329ecd44730b74f",
-      "lastVerifiedCommit": "d4efd6007593ff81f8b2ce964329ecd44730b74f",
-      "originalListRemaining": 391,
+      "resumeProcedure": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 390,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "101 genuine names added; actual11456; targetremaining393,knownpending391,needs2outsidecatalogue.",
+      "countExplanation": "102 genuine names added; actual11457; targetremaining392,knownpending390,needs2outsidecatalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -787858,8 +787969,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 101,
-      "knownPendingNames": 391,
+      "addedNames": 102,
+      "knownPendingNames": 390,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -788171,9 +788282,9 @@
         "dmd35-003"
       ],
       "duplicateReview": "tools/target10000-already-supported-review-2467.json",
-      "lastAppliedPhase": 2479,
-      "lastResult": "Native copied-entry/spell/break handlers reused with source binding and legal held spell finish. Focused113 + affected native regression verified. Eight official prints/three next candidates researched together; no partial count.",
-      "next": "Current11456 (+101 since11355), literal11849 gap393; known pending391 plus2 genuine names outside catalogue required. Phase2479 Akashic Zett complete in existing two-player engine; focused113 and related428 PASS; official/check/audit/invariants PASS. Native entry trigger copies finalized after replacements, all first-entrant abilities copied with Zett stats/UID; first enemy spell exact used face/UID recast with foreign ownership and bottom finish; first actual creature own-shield break retaliates once. Literal Galcenso QA44361 now verified and resolved. QA31886 pure grave/mana movement prevention allows held spell casting but blocks actual finish/early move; explicit casting bans preserved. Existing IDs/save formats unchanged. Legacy No01 production-worker timed out570.014s and remains unconfirmed; native short tests exclude all No01, no unchanged long/full rerun. Next2480 grouped Monji/Keshikasu/Spike official8 prints acquired, first images reviewed,4 Monji QA saved; implement only fully verified name/ruby, replacement-cost or physical-rarity semantics. Gacha/Vulcan and other complex holds unchanged. No push/Pages/Netlify; automation PAUSED."
+      "lastAppliedPhase": 2480,
+      "lastResult": "Keshikasu native entry replacement/payment reused.51 focused+206 related=257 PASS; two officialprints checked together. Monji/Spike needs shared naming/physical-metadata work before complete support.",
+      "next": "Current11457 (+102 since11355), literal11849 gap392; known pending390 plus2 genuine names outside catalogue required. Phase2480 Keshikasu promoy16-042/dmex08-152 complete optional physical self-destruction to prevent one actual opposing entrant trigger. Focused51+related206=257 PASS; official/check/audit/invariants PASS. Native active-player replacement priority reused; no cost when declining, one ability per payment, no repeat replacement on sacrifice, destroy/leave-protected source not offered; original Orugate copies removed only when the associated actual trigger is prevented/taken over, Zett history correctly permits next actual trigger, unrelated Maruru watcher remains. Existing IDs/decks/history/save schema unchanged. Monji full5 officialprints/4QA researched: name substring must also compare ruby (Tron in S7 yes, 零 reading mismatch no), so held until accurate runtime naming metadata. Spike full official print researched: actual physical rarity differs across reprints, current cosmetic-only print data has no rarity; do not infer SR from canonical IDs. Next2481 investigate shared physical printing rarity/illustrator metadata for Spike/RarityResistance/Matsumoto family or another complete reusable handler; no partial registration. Legacy registered21/full/long/No01 worker items unchanged and not rerun. No push/Pages/Netlify; automation PAUSED."
     },
     "candidateScreeningCorrection": {
       "phase": 2467,
@@ -788297,8 +788408,9 @@
           ],
           "officialQA": [],
           "originalImageReviewed": true,
-          "allAbilitiesImplemented": false,
-          "addedNames": 0
+          "allAbilitiesImplemented": true,
+          "addedNames": 1,
+          "status": "verified-phase2480"
         },
         {
           "id": "dmex08-308",
@@ -788319,7 +788431,7 @@
         "dmex08-308": "Reuse all-zone self-shuffle and nonhand-entry draw, add accurate physical rarity-aware battle power without altering original definitions. Rarity metadata and linked/evolved opponents need verification."
       },
       "research": "tools/target10000-grouped-research-2480.json",
-      "status": "researched-not-registered"
+      "status": "kesh-verified-monji-spike-held"
     },
     "additionalLongVerification2479": {
       "phase": 2479,
@@ -840251,10 +840363,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2479,
+    "phase": 2480,
     "threshold": 11849,
-    "supportedNames": 11456,
-    "pendingNames": 391,
+    "supportedNames": 11457,
+    "pendingNames": 390,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -840263,7 +840375,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2479.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2480.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
