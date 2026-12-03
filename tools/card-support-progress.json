@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11847,
-  "supportedNames": 11453,
-  "pendingNames": 394,
-  "phase": 2477,
-  "added": 1,
+  "supportedNames": 11455,
+  "pendingNames": 392,
+  "phase": 2478,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 191,
+    "クリーチャー": 190,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 23,
     "呪文": 44,
@@ -168,12 +168,11 @@
     "進化クリーチャー(進化V)": 2,
     "進化サイキック・クリーチャー(超無限進化)": 1,
     "ドラグハート・ウエポン": 4,
-    "G城": 1,
-    "進化エグザイル・クリーチャー": 1
+    "G城": 1
   },
   "reasons": {
-    "未対応の能力文": 261,
-    "複数面・特殊カードタイプまたは情報不足": 113,
+    "未対応の能力文": 260,
+    "複数面・特殊カードタイプまたは情報不足": 112,
     "未対応の召喚時能力": 2,
     "未対応のD2フィールド能力": 7,
     "コスト・文明の個別処理が必要": 2,
@@ -750264,16 +750263,231 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "localCommit": "55ceb65d1cf5358408e603a8c3f915a7f72b2f15",
       "verifiedCodeCommit": "55ceb65d1cf5358408e603a8c3f915a7f72b2f15"
+    },
+    {
+      "phase": 2478,
+      "checkedAt": "2026-12-03T01:04:30.349Z",
+      "baseline": "20e63f09e4a9530e1444faa1333a742ccc742738",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11453,
+      "currentNames": 11455,
+      "remainingNames": 394,
+      "added": [
+        {
+          "id": "dmr11-s01",
+          "name": "錬金魔砲 ロビン・チャンプ"
+        },
+        {
+          "id": "dm23bd4-002",
+          "name": "ガルチェンソ・ドラゴン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2478,
+        "baseline": "20e63f09e4a9530e1444faa1333a742ccc742738",
+        "originalDefinitionsUnchanged": 11453,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11455,
+        "uniqueIds": 11455,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11453,
+        "existingImageReferenceRowsUnchanged": 15388,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2478": {
+          "name": "official-2478",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2478.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.519,
+          "log": "tmp/duema-target-10000/official-2478.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2478-verified": {
+          "name": "focused-2478-verified",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2478-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.924,
+          "log": "tmp/duema-target-10000/focused-2478-verified.log",
+          "passed": 67,
+          "logSha256": "2e5e92b5f111046e18c6c34a12a0725a3429c667d4dc8f137e8ef7d99516c703"
+        },
+        "related-2478": {
+          "name": "related-2478",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|forty|ranking",
+            "tests/standard1245-effects.test.mjs",
+            "tests/standard1250-effects.test.mjs",
+            "tests/standard1490-effects.test.mjs",
+            "tests/standard2317-effects.test.mjs",
+            "tests/standard2388-effects.test.mjs",
+            "tests/standard1198-effects.test.mjs",
+            "tests/standard1997-effects.test.mjs",
+            "tests/standard468-effects.test.mjs",
+            "tests/standard2477-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 28.828,
+          "log": "tmp/duema-target-10000/related-2478.log",
+          "passed": 429,
+          "logSha256": "bba32d8ca56f5d5a259dbb63c7f833739e0804749e10b50e728db70dbaef5a78"
+        },
+        "check-2478": {
+          "name": "check-2478",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 26.531,
+          "log": "tmp/duema-target-10000/check-2478.log",
+          "passed": 0,
+          "logSha256": "1392c88a86c3b239d59a8aee1edbe794c14bff0f43fc00c138e9433994672ca1"
+        },
+        "audit-2478": {
+          "name": "audit-2478",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.231,
+          "log": "tmp/duema-target-10000/audit-2478.log",
+          "passed": 0,
+          "logSha256": "faca180ed095f310bbdcb30d4b42773f28cb5c555754f6bdfe4a868f61903f7f"
+        },
+        "invariants-2478": {
+          "name": "invariants-2478",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2478"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.516,
+          "log": "tmp/duema-target-10000/invariants-2478.log",
+          "passed": 0,
+          "logSha256": "c33617835a65bee6c6075394406a529684b202e7c83df8d8a0cfa84af14ed529"
+        }
+      },
+      "totalTestsPassed": 496,
+      "manifest": "tools/support-phase-2478.json",
+      "supported": 11455,
+      "pending": 392,
+      "engineVersion": "0.603.3",
+      "held": [],
+      "nextCandidates": [
+        "dmd34-003",
+        "dmd34-004",
+        "dmd35-005"
+      ],
+      "verificationScope": "Robin both own and enemy actual own-hand spells, S Trigger hand origin, deferred resolution after source leaves, exact physical grave serial and used face, no recursive grave-cast, voluntary decline, native locks/finish zones and Exile evolution/name restriction. Galcenso two-player ramp one tapped then mandatory Dragon card return, independent self/other Dragon first-entry once, decline consumes first trigger, native battle target/rules; no other opponent exists for final first-break ability in a two-player game. QA44361 independent trigger set/order reproduced, literal Akashic Zett copying needs unregistered Akashic Zett and is explicitly pending. Both seats, encrypted restore/account/identity.",
+      "registeredCardVerificationPending": [
+        {
+          "id": "dm23bd4-002",
+          "name": "ガルチェンソ・ドラゴン",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/44361/",
+          "status": "pending-unregistered-related-card",
+          "reason": "All own printed abilities complete in existing two-player engine. Two independent entry triggers and order verified. Literal Akashic Zett copied-trigger interaction requires implementation of currently unregistered アカシック・ゼット; no guessed copy behavior."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2478-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2478-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.871,
+          "log": "tmp/duema-target-10000/focused-2478-initial.log",
+          "reason": "Initial51:27 PASS. Fixture IDs corrected from non-Dragon Reira to Gregarigon and non-Charger to Brain Charger; native optional CyberBrain draw and attack block/print-bottom choices explicitly resolved. Fixed51:49 PASS; production Dragon filter used unsupported key dragon:true, corrected to native race:ドラゴン for both entry and mana return. Final51 PASS. Added16 edge/account cases;65/67 PASS, two failures expected no dialog under spell lock but native graveSpell API deliberately offers skip-only when no eligible spell. Corrected test to assert no selectable forbidden spell; final67 PASS. Added native g1198EntryScope for GG suppression vs Kinari self-only scope, covered in final tests."
+        },
+        {
+          "name": "focused-2478-fixed",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2478-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.722,
+          "log": "tmp/duema-target-10000/focused-2478-fixed.log",
+          "reason": "Initial51:27 PASS. Fixture IDs corrected from non-Dragon Reira to Gregarigon and non-Charger to Brain Charger; native optional CyberBrain draw and attack block/print-bottom choices explicitly resolved. Fixed51:49 PASS; production Dragon filter used unsupported key dragon:true, corrected to native race:ドラゴン for both entry and mana return. Final51 PASS. Added16 edge/account cases;65/67 PASS, two failures expected no dialog under spell lock but native graveSpell API deliberately offers skip-only when no eligible spell. Corrected test to assert no selectable forbidden spell; final67 PASS. Added native g1198EntryScope for GG suppression vs Kinari self-only scope, covered in final tests."
+        },
+        {
+          "name": "focused-2478-verified",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2478-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 20.193,
+          "log": "tmp/duema-target-10000/focused-2478-verified-previous-1796259820974734000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2478-verified.log",
+          "reason": "Initial51:27 PASS. Fixture IDs corrected from non-Dragon Reira to Gregarigon and non-Charger to Brain Charger; native optional CyberBrain draw and attack block/print-bottom choices explicitly resolved. Fixed51:49 PASS; production Dragon filter used unsupported key dragon:true, corrected to native race:ドラゴン for both entry and mana return. Final51 PASS. Added16 edge/account cases;65/67 PASS, two failures expected no dialog under spell lock but native graveSpell API deliberately offers skip-only when no eligible spell. Corrected test to assert no selectable forbidden spell; final67 PASS. Added native g1198EntryScope for GG suppression vs Kinari self-only scope, covered in final tests."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2477,
-    "nextPhase": 2478,
+    "lastVerifiedPhase": 2478,
+    "nextPhase": 2479,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr11-s01",
-      "dmr12-028",
-      "dmr12-004"
+      "dmd34-003",
+      "dmd34-004",
+      "dmd35-005"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
@@ -751182,12 +751396,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2477,
-      "baseline": "3ed7849c873c93a843e6ecaf8e4f70e59947956c",
-      "supportedNames": 11453,
-      "artifact": "tools/target10000-registration-checkpoint-2477.json",
-      "checkedAt": "2026-12-03T00:53:55.701Z",
-      "localCommit": "55ceb65d1cf5358408e603a8c3f915a7f72b2f15"
+      "phase": 2478,
+      "baseline": "20e63f09e4a9530e1444faa1333a742ccc742738",
+      "supportedNames": 11455,
+      "artifact": "tools/target10000-registration-checkpoint-2478.json",
+      "checkedAt": "2026-12-03T01:04:30.349Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -754307,8 +754520,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11453,
-      "remaining": 396,
+      "currentNames": 11455,
+      "remaining": 394,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -754317,19 +754530,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2477,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2477.json",
+      "lastPhase": 2478,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2478.json",
       "nextCandidates": [
-        "dmr11-s01",
-        "dmr12-028",
-        "dmr12-004"
+        "dmd34-003",
+        "dmd34-004",
+        "dmd35-005"
       ],
-      "resumeProcedure": "Current11453 (+98 since11355), literal11849 gap396; known pending394 plus2 genuine names outside current catalogue still needed. Phase2477 King Romanov full abilities, official QA44402/44403, focused59+related391=450 PASS; official/check/audit/invariantsPASS. Existing save formats and IDs unchanged. First shield GROUP history used before source entry; native simultaneous keep-one/owner-mana and force attack; opponent chooses shield before controller decides. Fixed bridge forwarding optional shield event context. No full/old long reruns. Next2478 Robin Champ hand-spell recast/native foreign grave reuse and Exile family, or other fully reusable candidates. Vulcan remains researched/unregistered due simultaneous replacement costs. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "55ceb65d1cf5358408e603a8c3f915a7f72b2f15",
-      "lastVerifiedCommit": "55ceb65d1cf5358408e603a8c3f915a7f72b2f15",
-      "originalListRemaining": 394,
+      "resumeProcedure": "Current11455 (+100 since11355), literal11849 gap394; known pending392 plus2 genuine names outside current catalogue still required. Phase2478 Robin Champ dmr11-s01 and Galcenso dm23bd4-002 full printed abilities implemented in two-player engine. Focused67+related429=496 PASS; official/check/audit/invariantsPASS. Robin four official QA36974-36977 reproduced incl actual STrigger and source death. Galcenso independent self entry/first Dragon watcher, mandatory tapped ramp1 then Dragon mana return, actual entrant fights, once consumed even on decline, GG vs Kinari scope, no other opponent in2player first-break effect. Literal QA44361 Akashic Zett copy interaction remains pending because Akashic Zett unregistered; no partial guess and explicit checkpoint/latestVerification record. Fixed ignored dragon:true selector to native race filter. Existing IDs/save formats unchanged; old fullsuite/long items not rerun. Next2479 prioritize shared optional entry-replacement family or other full reusable handlers; Gacha official6-outcome paper ability table still not accessible, do not import DuelMastersPlays effects. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 392,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "98 genuine names since11355; actual11453; targetremaining396,known pending394; two outside catalogue required.",
+      "countExplanation": "100 genuine names added; actual11455; targetremaining394,knownpending392,needs2outsidecatalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -754339,8 +754552,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 98,
-      "knownPendingNames": 394,
+      "addedNames": 100,
+      "knownPendingNames": 392,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -755818,8 +756031,8 @@
       "resumeInstruction": "再開して",
       "resumedOn": "2026-11-23"
     },
-    "restartInstructions10000": "Current11453 (+98 since11355), literal11849 gap396; known pending394 plus2 genuine names outside current catalogue still needed. Phase2477 King Romanov full abilities, official QA44402/44403, focused59+related391=450 PASS; official/check/audit/invariantsPASS. Existing save formats and IDs unchanged. First shield GROUP history used before source entry; native simultaneous keep-one/owner-mana and force attack; opponent chooses shield before controller decides. Fixed bridge forwarding optional shield event context. No full/old long reruns. Next2478 Robin Champ hand-spell recast/native foreign grave reuse and Exile family, or other fully reusable candidates. Vulcan remains researched/unregistered due simultaneous replacement costs. No push/Pages/Netlify; automation PAUSED.",
-    "restartInstructions": "Current11453 (+98 since11355), literal11849 gap396; known pending394 plus2 genuine names outside current catalogue still needed. Phase2477 King Romanov full abilities, official QA44402/44403, focused59+related391=450 PASS; official/check/audit/invariantsPASS. Existing save formats and IDs unchanged. First shield GROUP history used before source entry; native simultaneous keep-one/owner-mana and force attack; opponent chooses shield before controller decides. Fixed bridge forwarding optional shield event context. No full/old long reruns. Next2478 Robin Champ hand-spell recast/native foreign grave reuse and Exile family, or other fully reusable candidates. Vulcan remains researched/unregistered due simultaneous replacement costs. No push/Pages/Netlify; automation PAUSED.",
+    "restartInstructions10000": "Current11455 (+100 since11355), literal11849 gap394; known pending392 plus2 genuine names outside current catalogue still required. Phase2478 Robin Champ dmr11-s01 and Galcenso dm23bd4-002 full printed abilities implemented in two-player engine. Focused67+related429=496 PASS; official/check/audit/invariantsPASS. Robin four official QA36974-36977 reproduced incl actual STrigger and source death. Galcenso independent self entry/first Dragon watcher, mandatory tapped ramp1 then Dragon mana return, actual entrant fights, once consumed even on decline, GG vs Kinari scope, no other opponent in2player first-break effect. Literal QA44361 Akashic Zett copy interaction remains pending because Akashic Zett unregistered; no partial guess and explicit checkpoint/latestVerification record. Fixed ignored dragon:true selector to native race filter. Existing IDs/save formats unchanged; old fullsuite/long items not rerun. Next2479 prioritize shared optional entry-replacement family or other full reusable handlers; Gacha official6-outcome paper ability table still not accessible, do not import DuelMastersPlays effects. No push/Pages/Netlify; automation PAUSED.",
+    "restartInstructions": "Current11455 (+100 since11355), literal11849 gap394; known pending392 plus2 genuine names outside current catalogue still required. Phase2478 Robin Champ dmr11-s01 and Galcenso dm23bd4-002 full printed abilities implemented in two-player engine. Focused67+related429=496 PASS; official/check/audit/invariantsPASS. Robin four official QA36974-36977 reproduced incl actual STrigger and source death. Galcenso independent self entry/first Dragon watcher, mandatory tapped ramp1 then Dragon mana return, actual entrant fights, once consumed even on decline, GG vs Kinari scope, no other opponent in2player first-break effect. Literal QA44361 Akashic Zett copy interaction remains pending because Akashic Zett unregistered; no partial guess and explicit checkpoint/latestVerification record. Fixed ignored dragon:true selector to native race filter. Existing IDs/save formats unchanged; old fullsuite/long items not rerun. Next2479 prioritize shared optional entry-replacement family or other full reusable handlers; Gacha official6-outcome paper ability table still not accessible, do not import DuelMastersPlays effects. No push/Pages/Netlify; automation PAUSED.",
     "additionalInterruptedVerification": [
       {
         "phase": 1785,
@@ -786696,8 +786909,16 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2477,
-      "registeredCardVerificationPending": [],
+      "phase": 2478,
+      "registeredCardVerificationPending": [
+        {
+          "id": "dm23bd4-002",
+          "name": "ガルチェンソ・ドラゴン",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/44361/",
+          "status": "pending-unregistered-related-card",
+          "reason": "All own printed abilities complete in existing two-player engine. Two independent entry triggers and order verified. Literal Akashic Zett copied-trigger interaction requires implementation of currently unregistered アカシック・ゼット; no guessed copy behavior."
+        }
+      ],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
     },
@@ -787234,8 +787455,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11453,
-      "remaining": 396,
+      "currentNames": 11455,
+      "remaining": 394,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -787244,19 +787465,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2477,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2477.json",
+      "lastPhase": 2478,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2478.json",
       "nextCandidates": [
-        "dmr11-s01",
-        "dmr12-028",
-        "dmr12-004"
+        "dmd34-003",
+        "dmd34-004",
+        "dmd35-005"
       ],
-      "resumeProcedure": "Current11453 (+98 since11355), literal11849 gap396; known pending394 plus2 genuine names outside current catalogue still needed. Phase2477 King Romanov full abilities, official QA44402/44403, focused59+related391=450 PASS; official/check/audit/invariantsPASS. Existing save formats and IDs unchanged. First shield GROUP history used before source entry; native simultaneous keep-one/owner-mana and force attack; opponent chooses shield before controller decides. Fixed bridge forwarding optional shield event context. No full/old long reruns. Next2478 Robin Champ hand-spell recast/native foreign grave reuse and Exile family, or other fully reusable candidates. Vulcan remains researched/unregistered due simultaneous replacement costs. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "55ceb65d1cf5358408e603a8c3f915a7f72b2f15",
-      "lastVerifiedCommit": "55ceb65d1cf5358408e603a8c3f915a7f72b2f15",
-      "originalListRemaining": 394,
+      "resumeProcedure": "Current11455 (+100 since11355), literal11849 gap394; known pending392 plus2 genuine names outside current catalogue still required. Phase2478 Robin Champ dmr11-s01 and Galcenso dm23bd4-002 full printed abilities implemented in two-player engine. Focused67+related429=496 PASS; official/check/audit/invariantsPASS. Robin four official QA36974-36977 reproduced incl actual STrigger and source death. Galcenso independent self entry/first Dragon watcher, mandatory tapped ramp1 then Dragon mana return, actual entrant fights, once consumed even on decline, GG vs Kinari scope, no other opponent in2player first-break effect. Literal QA44361 Akashic Zett copy interaction remains pending because Akashic Zett unregistered; no partial guess and explicit checkpoint/latestVerification record. Fixed ignored dragon:true selector to native race filter. Existing IDs/save formats unchanged; old fullsuite/long items not rerun. Next2479 prioritize shared optional entry-replacement family or other full reusable handlers; Gacha official6-outcome paper ability table still not accessible, do not import DuelMastersPlays effects. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 392,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "98 genuine names since11355; actual11453; targetremaining396,known pending394; two outside catalogue required.",
+      "countExplanation": "100 genuine names added; actual11455; targetremaining394,knownpending392,needs2outsidecatalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -787266,8 +787487,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 98,
-      "knownPendingNames": 394,
+      "addedNames": 100,
+      "knownPendingNames": 392,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -787593,6 +787814,29 @@
       "ruling": "https://dm.takaratomy.co.jp/rule/qa/49603/",
       "reason": "Multiple entry-trigger replacements require simultaneous underlying-card costs, one per ability; existing per-effect choices do not provide this. Not counted.",
       "evidence": "tools/target10000-registration-research-2476.json"
+    },
+    "nextGroupedResearch2478": {
+      "selected": [
+        "dmr11-s01",
+        "dm23bd4-002"
+      ],
+      "literalRelatedRulingPending": [
+        {
+          "id": "dm23bd4-002",
+          "name": "ガルチェンソ・ドラゴン",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/44361/",
+          "status": "pending-unregistered-related-card",
+          "reason": "All own printed abilities complete in existing two-player engine. Two independent entry triggers and order verified. Literal Akashic Zett copied-trigger interaction requires implementation of currently unregistered アカシック・ゼット; no guessed copy behavior."
+        }
+      ],
+      "heldGacha": {
+        "ids": [
+          "dmd34-003",
+          "dmd34-004",
+          "dmd35-005"
+        ],
+        "reason": "Fresh complete official card/reprint research acquired, but existing hold on official paper6-outcome ability table persists. Do not substitute DuelMastersPlays outcomes."
+      }
     }
   },
   "registeredCardVerification": {
@@ -839466,10 +839710,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2477,
+    "phase": 2478,
     "threshold": 11849,
-    "supportedNames": 11453,
-    "pendingNames": 394,
+    "supportedNames": 11455,
+    "pendingNames": 392,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -839478,7 +839722,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2477.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2478.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

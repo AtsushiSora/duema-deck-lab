@@ -385293,18 +385293,98 @@
       "g2477King": true,
       "supportBatch": "phase-2477",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr11-s01",
+      "name": "錬金魔砲 ロビン・チャンプ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 8000,
+      "race": "アウトレイジMAX",
+      "text": "進化-自分のアウトレイジ１体の上に置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\nいずれかのプレイヤーが自身の手札から呪文を唱えた時、その呪文をそのプレイヤーの墓地からコストを支払わずに唱えてもよい。そうした場合、その後、その呪文を持ち主の墓地に置く。\n自分の他の、名前に《錬金魔砲》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-s01",
+      "limit": 4,
+      "evolution": {
+        "race": "アウトレイジ"
+      },
+      "g1490Exile": true,
+      "g1490ExileLimit": "錬金魔砲",
+      "breaker": 2,
+      "g2478Robin": true,
+      "supportBatch": "phase-2478",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23bd4-002",
+      "name": "ガルチェンソ・ドラゴン",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "アーマード・ドラゴン",
+      "text": "W・ブレイカー\nこのクリーチャーが出た時、相手１人につき、自分の山札の上から１枚目をタップしてマナゾーンに置く。その後、マナゾーンからドラゴンを１枚手札に戻す。\n各ターンに一度、自分のドラゴン・クリーチャーが出た時、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。\n各ターン、このクリーチャーがはじめて相手のシールドをブレイクした時、他の各相手のシールドも１つずつブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd4-002",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 1,
+          "tapped": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "to": "hand",
+          "optional": false,
+          "filter": {
+            "race": "ドラゴン"
+          }
+        }
+      ],
+      "g251EntryDraw": {
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "g2478FirstEntry": true,
+        "g2478Fighter": true,
+        "defs": [
+          {
+            "op": "FightEnemy240",
+            "optional": true,
+            "g998EntryFight": true
+          }
+        ],
+        "g1198EntryScope": true
+      },
+      "supportBatch": "phase-2478",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2477,
-    "checkedAt": "2026-12-03T00:50:01.969Z",
-    "baseCount": 11452,
-    "newEffectCards": 1,
+    "phase": 2478,
+    "checkedAt": "2026-12-03T00:57:57.102Z",
+    "baseCount": 11453,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11453,
+    "totalCount": 11455,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44402/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36974/",
+      "https://dm.takaratomy.co.jp/rule/qa/44361/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -425383,6 +425463,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/44380/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2477,
+        "checkedAt": "2026-12-03T00:50:01.969Z",
+        "baseCount": 11452,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11453,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44402/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

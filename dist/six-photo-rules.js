@@ -2107,7 +2107,7 @@ export function createSixPhotoRules(api){
  }
  function graveSpellOptions594(s,t){
   return s.players.flatMap((owner,p)=>(!t.g2308OwnGrave||p===t.p)&&(!(t.g1353DLSys||t.g2248EnemyGrave)||p!==t.p)&&api.canMoveZone(s,p,'grave')?owner.grave.flatMap(x=>faces(card(x)).flatMap((c,face)=>
-   c.type==='spell'&&(!t.g2317Ref||t.g2317Ref.owner===p&&t.g2317Ref.uid===x.uid&&t.g2317Ref.serial===(x.zoneSerial||0))&&(!t.g2250Colorless||colors(c).length===0)&&(t.g2388AnyCost||t.g1353DLSys||t.g2248EnemyGrave||cost(c)<=t.max)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'grave',p)?[opt((p===t.p?'自分：':'相手：')+c.name,{uid:x.uid,owner:p,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[]
+   c.type==='spell'&&(t.g2478CastFace===undefined||face===t.g2478CastFace)&&(!t.g2317Ref||t.g2317Ref.owner===p&&t.g2317Ref.uid===x.uid&&t.g2317Ref.serial===(x.zoneSerial||0))&&(!t.g2250Colorless||colors(c).length===0)&&(t.g2388AnyCost||t.g1353DLSys||t.g2248EnemyGrave||cost(c)<=t.max)&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'grave',p)?[opt((p===t.p?'自分：':'相手：')+c.name,{uid:x.uid,owner:p,face,serial:x.zoneSerial||0},15+cost(c),x.cardId)]:[]
   )):[]);
  }
  function adamSeeds1341(s,t){
@@ -14532,6 +14532,11 @@ export function createSixPhotoRules(api){
   }else if(self&&(options.selfMuted||api.selfStopped(s,p)))return;
   if(!((self&&watch.selfAlways)||matches(s,p,y,watch.filter)))return;
   if(watch.g1962Second)return;
+  if(watch.g2478FirstEntry){
+   const once={g792Once:'entryWatch2478'};if(used792(s,x,once))return;
+   (s.once??={})[onceKey792(x,once)]=s.turn;
+  }
+  if(watch.g2478Fighter){queue(s,p,x,watch.defs.map(d=>({...d,fighter:{uid:y.uid,incarnation:y.incarnation||0}})));return;}
   if(watch.g1997EntrantPower){const n=api.power(y,false,s);queue(s,p,x,watch.defs.map(d=>({...d,g1997Entrant:{uid:y.uid,incarnation:y.incarnation||0},g1997LastPower:n===Infinity?'∞':n})));return;}
   if(watch.g1948EntrantOffset!==undefined){
    const n=cost(effective(y,s))-watch.g1948EntrantOffset;
@@ -15478,6 +15483,12 @@ const grave=s.players[p].grave.flatMap(x=>{
    send(s,p,inst,'Sequence',{defs:[{op:'DiscardFor248',n:2,g488DiscardFilter:{anyFaceColor:'闇'},g770DiscardAttempt:true,
     title:'闇の手札を2枚捨てて同じ呪文を墓地から唱える？',
     defs:[{op:'RecastFromGrave1245',target:inst.uid,serial:(inst.zoneSerial||0)+1,face}]}]});
+  // Robin watches either player's own-hand cast; resolve only that exact spell face
+  // after its first grave arrival, even when its source leaves during resolution.
+  if(inst&&origin==='hand'&&owner===p)for(const who of[0,1])for(const x of creatures(s,who))
+   if(!x.sealed&&!x.faceDown&&effective(x,s).g2478Robin)
+    send(s,who,x,'Sequence',{defs:[{op:'GraveSpell594',optional:true,g2388AnyCost:true,
+     g2317Ref:{owner:p,uid:inst.uid,serial:(inst.zoneSerial||0)+1},g2478CastFace:face,castLabel:effective(x,s).name}]});
   // Capture the cast before it resolves, and require its first physical grave arrival.
   if(inst&&origin==='hand'&&owner===p)for(const x of creatures(s,p)){
    if(x.sealed||!card(x).g1245HandSpellRecast&&!card(x).g1250RecastSacrifice)continue;

@@ -1,0 +1,215 @@
+{
+  "phase": 2478,
+  "checkedAt": "2026-12-03T01:04:30.349Z",
+  "baseline": "20e63f09e4a9530e1444faa1333a742ccc742738",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11453,
+  "currentNames": 11455,
+  "remainingNames": 394,
+  "added": [
+    {
+      "id": "dmr11-s01",
+      "name": "錬金魔砲 ロビン・チャンプ"
+    },
+    {
+      "id": "dm23bd4-002",
+      "name": "ガルチェンソ・ドラゴン"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2478,
+    "baseline": "20e63f09e4a9530e1444faa1333a742ccc742738",
+    "originalDefinitionsUnchanged": 11453,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11455,
+    "uniqueIds": 11455,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11854,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11453,
+    "existingImageReferenceRowsUnchanged": 15388,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2478": {
+      "name": "official-2478",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2478.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.519,
+      "log": "tmp/duema-target-10000/official-2478.log",
+      "passed": 0,
+      "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+    },
+    "focused-2478-verified": {
+      "name": "focused-2478-verified",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2478-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.924,
+      "log": "tmp/duema-target-10000/focused-2478-verified.log",
+      "passed": 67,
+      "logSha256": "2e5e92b5f111046e18c6c34a12a0725a3429c667d4dc8f137e8ef7d99516c703"
+    },
+    "related-2478": {
+      "name": "related-2478",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=CPU|forty|ranking",
+        "tests/standard1245-effects.test.mjs",
+        "tests/standard1250-effects.test.mjs",
+        "tests/standard1490-effects.test.mjs",
+        "tests/standard2317-effects.test.mjs",
+        "tests/standard2388-effects.test.mjs",
+        "tests/standard1198-effects.test.mjs",
+        "tests/standard1997-effects.test.mjs",
+        "tests/standard468-effects.test.mjs",
+        "tests/standard2477-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 28.828,
+      "log": "tmp/duema-target-10000/related-2478.log",
+      "passed": 429,
+      "logSha256": "bba32d8ca56f5d5a259dbb63c7f833739e0804749e10b50e728db70dbaef5a78"
+    },
+    "check-2478": {
+      "name": "check-2478",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.531,
+      "log": "tmp/duema-target-10000/check-2478.log",
+      "passed": 0,
+      "logSha256": "1392c88a86c3b239d59a8aee1edbe794c14bff0f43fc00c138e9433994672ca1"
+    },
+    "audit-2478": {
+      "name": "audit-2478",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.231,
+      "log": "tmp/duema-target-10000/audit-2478.log",
+      "passed": 0,
+      "logSha256": "faca180ed095f310bbdcb30d4b42773f28cb5c555754f6bdfe4a868f61903f7f"
+    },
+    "invariants-2478": {
+      "name": "invariants-2478",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2478"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.516,
+      "log": "tmp/duema-target-10000/invariants-2478.log",
+      "passed": 0,
+      "logSha256": "c33617835a65bee6c6075394406a529684b202e7c83df8d8a0cfa84af14ed529"
+    }
+  },
+  "totalTestsPassed": 496,
+  "manifest": "tools/support-phase-2478.json",
+  "supported": 11455,
+  "pending": 392,
+  "engineVersion": "0.603.3",
+  "held": [],
+  "nextCandidates": [
+    "dmd34-003",
+    "dmd34-004",
+    "dmd35-005"
+  ],
+  "verificationScope": "Robin both own and enemy actual own-hand spells, S Trigger hand origin, deferred resolution after source leaves, exact physical grave serial and used face, no recursive grave-cast, voluntary decline, native locks/finish zones and Exile evolution/name restriction. Galcenso two-player ramp one tapped then mandatory Dragon card return, independent self/other Dragon first-entry once, decline consumes first trigger, native battle target/rules; no other opponent exists for final first-break ability in a two-player game. QA44361 independent trigger set/order reproduced, literal Akashic Zett copying needs unregistered Akashic Zett and is explicitly pending. Both seats, encrypted restore/account/identity.",
+  "registeredCardVerificationPending": [
+    {
+      "id": "dm23bd4-002",
+      "name": "ガルチェンソ・ドラゴン",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44361/",
+      "status": "pending-unregistered-related-card",
+      "reason": "All own printed abilities complete in existing two-player engine. Two independent entry triggers and order verified. Literal Akashic Zett copied-trigger interaction requires implementation of currently unregistered アカシック・ゼット; no guessed copy behavior."
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2478-initial",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2478-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.871,
+      "log": "tmp/duema-target-10000/focused-2478-initial.log",
+      "reason": "Initial51:27 PASS. Fixture IDs corrected from non-Dragon Reira to Gregarigon and non-Charger to Brain Charger; native optional CyberBrain draw and attack block/print-bottom choices explicitly resolved. Fixed51:49 PASS; production Dragon filter used unsupported key dragon:true, corrected to native race:ドラゴン for both entry and mana return. Final51 PASS. Added16 edge/account cases;65/67 PASS, two failures expected no dialog under spell lock but native graveSpell API deliberately offers skip-only when no eligible spell. Corrected test to assert no selectable forbidden spell; final67 PASS. Added native g1198EntryScope for GG suppression vs Kinari self-only scope, covered in final tests."
+    },
+    {
+      "name": "focused-2478-fixed",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2478-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 7.722,
+      "log": "tmp/duema-target-10000/focused-2478-fixed.log",
+      "reason": "Initial51:27 PASS. Fixture IDs corrected from non-Dragon Reira to Gregarigon and non-Charger to Brain Charger; native optional CyberBrain draw and attack block/print-bottom choices explicitly resolved. Fixed51:49 PASS; production Dragon filter used unsupported key dragon:true, corrected to native race:ドラゴン for both entry and mana return. Final51 PASS. Added16 edge/account cases;65/67 PASS, two failures expected no dialog under spell lock but native graveSpell API deliberately offers skip-only when no eligible spell. Corrected test to assert no selectable forbidden spell; final67 PASS. Added native g1198EntryScope for GG suppression vs Kinari self-only scope, covered in final tests."
+    },
+    {
+      "name": "focused-2478-verified",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2478-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 20.193,
+      "log": "tmp/duema-target-10000/focused-2478-verified-previous-1796259820974734000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2478-verified.log",
+      "reason": "Initial51:27 PASS. Fixture IDs corrected from non-Dragon Reira to Gregarigon and non-Charger to Brain Charger; native optional CyberBrain draw and attack block/print-bottom choices explicitly resolved. Fixed51:49 PASS; production Dragon filter used unsupported key dragon:true, corrected to native race:ドラゴン for both entry and mana return. Final51 PASS. Added16 edge/account cases;65/67 PASS, two failures expected no dialog under spell lock but native graveSpell API deliberately offers skip-only when no eligible spell. Corrected test to assert no selectable forbidden spell; final67 PASS. Added native g1198EntryScope for GG suppression vs Kinari self-only scope, covered in final tests."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

@@ -176608,5 +176608,90 @@
       },
       "g2477King": true
     }
+  },
+  "dmr11-s01": {
+    "phase": 2478,
+    "faces": [
+      {
+        "name": "錬金魔砲 ロビン・チャンプ",
+        "typeText": "進化エグザイル・クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "進化-自分のアウトレイジ１体の上に置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\nいずれかのプレイヤーが自身の手札から呪文を唱えた時、その呪文をそのプレイヤーの墓地からコストを支払わずに唱えてもよい。そうした場合、その後、その呪文を持ち主の墓地に置く。\n自分の他の、名前に《錬金魔砲》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+        "race": "アウトレイジMAX",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "race": "アウトレイジ"
+      },
+      "g1490Exile": true,
+      "g1490ExileLimit": "錬金魔砲",
+      "breaker": 2,
+      "g2478Robin": true
+    }
+  },
+  "dm23bd4-002": {
+    "phase": 2478,
+    "faces": [
+      {
+        "name": "ガルチェンソ・ドラゴン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時、相手１人につき、自分の山札の上から１枚目をタップしてマナゾーンに置く。その後、マナゾーンからドラゴンを１枚手札に戻す。\n各ターンに一度、自分のドラゴン・クリーチャーが出た時、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。\n各ターン、このクリーチャーがはじめて相手のシールドをブレイクした時、他の各相手のシールドも１つずつブレイクする。",
+        "race": "アーマード・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 1,
+          "tapped": true
+        },
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 1,
+          "to": "hand",
+          "optional": false,
+          "filter": {
+            "race": "ドラゴン"
+          }
+        }
+      ],
+      "g251EntryDraw": {
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "g2478FirstEntry": true,
+        "g2478Fighter": true,
+        "defs": [
+          {
+            "op": "FightEnemy240",
+            "optional": true,
+            "g998EntryFight": true
+          }
+        ],
+        "g1198EntryScope": true
+      }
+    }
   }
 }
