@@ -192823,5 +192823,59 @@
         }
       ]
     }
+  },
+  "dm33-010": {
+    "phase": 2560,
+    "faces": [
+      {
+        "name": "超電磁ヘルラッシュM",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "進化-自分の「サイバー」と種族にあるクリーチャーまたはオリジン１体の上に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nブレイク・ボーナス(このクリーチャーの攻撃が終わった時、このクリーチャーがまだバトルゾーンにあれば、その攻撃中にブレイクしたシールド１枚につき、次の能力を１回使ってもよい) 自分の他のクリーチャーを１体破壊する。そうした場合、自分の山札の上から、クリーチャーが出るまでカードを表向きにする。そのクリーチャーをバトルゾーンに出してもよい。その後、表向きにしたそれ以外のカードをすべて山札に戻し、シャッフルする。",
+        "race": "サイバー・コマンド",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "category": "サイバー"
+          },
+          {
+            "race": "オリジン"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g1271BreakBonus": {
+        "op": "SacrificeAlly413",
+        "n": 1,
+        "other": true,
+        "mandatory": true,
+        "defs": [
+          {
+            "op": "LookDeploy530",
+            "g201Search": true,
+            "public": true,
+            "g1660PublicReveal": true,
+            "g1603UntilFilter": {
+              "creature": true
+            },
+            "filter": {
+              "creature": true
+            },
+            "limit": 1,
+            "rest": "shuffle"
+          }
+        ]
+      }
+    }
   }
 }

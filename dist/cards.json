@@ -392618,18 +392618,69 @@
       ],
       "supportBatch": "phase-2559",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm33-010",
+      "name": "超電磁ヘルラッシュM",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "サイバー・コマンド",
+      "text": "進化-自分の「サイバー」と種族にあるクリーチャーまたはオリジン１体の上に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nブレイク・ボーナス(このクリーチャーの攻撃が終わった時、このクリーチャーがまだバトルゾーンにあれば、その攻撃中にブレイクしたシールド１枚につき、次の能力を１回使ってもよい) 自分の他のクリーチャーを１体破壊する。そうした場合、自分の山札の上から、クリーチャーが出るまでカードを表向きにする。そのクリーチャーをバトルゾーンに出してもよい。その後、表向きにしたそれ以外のカードをすべて山札に戻し、シャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm33-010",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "category": "サイバー"
+          },
+          {
+            "race": "オリジン"
+          }
+        ]
+      },
+      "breaker": 2,
+      "g1271BreakBonus": {
+        "op": "SacrificeAlly413",
+        "n": 1,
+        "other": true,
+        "mandatory": true,
+        "defs": [
+          {
+            "op": "LookDeploy530",
+            "g201Search": true,
+            "public": true,
+            "g1660PublicReveal": true,
+            "g1603UntilFilter": {
+              "creature": true
+            },
+            "filter": {
+              "creature": true
+            },
+            "limit": 1,
+            "rest": "shuffle"
+          }
+        ]
+      },
+      "supportBatch": "phase-2560",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2559,
-    "checkedAt": "2026-12-03T22:02:30.884Z",
-    "baseCount": 11601,
+    "phase": 2560,
+    "checkedAt": "2026-12-03T22:27:53.271Z",
+    "baseCount": 11602,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11602,
+    "totalCount": 11603,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49215/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35866/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -433976,6 +434027,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43061/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2559,
+        "checkedAt": "2026-12-03T22:02:30.884Z",
+        "baseCount": 11601,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11602,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49215/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
