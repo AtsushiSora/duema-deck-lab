@@ -524,6 +524,32 @@ export function createSixPhotoRules(api){
   api.enqueue(s,p,{uid:x.uid,incarnation:x.incarnation||0,source,effect:'extended',
    task:task('g34_'+op,p,source,{uid:x.uid,incarnation:x.incarnation||0,...more})},deferred);
  };
+ // QA39890: one revealed physical Twin card has one source-owner-selected cost.
+ function diceResolve2538(s,t,value){
+  const top=api.topCard2461(s,t.p);
+  if(!top||top.uid!==t.revealed2538.uid||(top.zoneSerial||0)!==t.revealed2538.serial||!t.revealed2538.costs.includes(value))throw Error('公開した山札のカードを確認できません');
+  const odd=value!=='∞'&&Number(value)%2===1;
+  api.log(s,t.p,'grandDice2538',card(t.source).name+'：コスト'+value+'（'+(odd?'奇数':'偶数')+'）を参照',{cardId:top.cardId,source:t.source});
+  api.withEffect(s,t.p,()=>api.withAbilitySource(s,t.source,()=>{
+   if(t.g2538Loss){
+    if(!s.lossEvent||s.lossEvent.loser!==t.p)return;
+    if(!odd){api.declineLoss(s);return;}
+    api.completeLossReplacement(s,'グランドダイス：奇数を公開し、敗北のかわりに5枚引く');
+    api.draw(s,t.p,5,{replacementEvent:true});
+   }else if(odd)api.draw(s,t.p,5);
+  },t.creatureOrigin??t.p,t.elementOrigin1411,t));
+ }
+ function diceReveal2538(s,t){
+  const top=api.topCard2461(s,t.p);
+  if(!top){if(t.g2538Loss)api.declineLoss(s);else api.deckCheck(s,t.p);return;}
+  api.log(s,t.p,'reveal',card(t.source).name+'で山札の一番上を公開：'+card(top).name,{cardId:top.cardId,source:t.source});
+  const costs=[...new Set(faces(api.zoneCard(s,t.p,top,'deck')).map(cost).map(n=>n===Infinity?'∞':n))];
+  const next={...t,revealed2538:{uid:top.uid,serial:top.zoneSerial||0,costs}};
+  if(costs.length>1){
+   const physical=api.physicalCards(s).find(x=>x.uid===t.uid),owner=t.g2538Owner??physical?.cardOwner??t.p;
+   choice(s,{...next,op:t.g2538Loss?'g34_Custom':'g34_DiceCost2538',...(t.g2538Loss?{name:'diceLoss2538'}:{})},'公開したカードのどちらのコストを参照するか選ぶ',costs.map(n=>opt('コスト'+n+'（'+(n!=='∞'&&n%2?'奇数':'偶数')+'）',n,n!=='∞'&&n%2?30:0,top.cardId)),owner);
+  }else diceResolve2538(s,next,costs[0]);
+ }
  function applyParityCombat1565(s,t,parity){const player=1-t.p,refs=creatures(s,player).filter(x=>!x.sealed).flatMap(x=>api.allLayers(x).map(y=>({uid:y.uid,incarnation:y.incarnation||0})));if(refs.length)api.lock(s,t.p,{kind:'g1315ParityCombat',player,refs,parity,...(t.untilEnd?{expires:'end',who:s.active}:{})});}
  function bioKScore(s,p,source){
   const {recovery,effect}=card(source).g953BioK??{};
@@ -4006,6 +4032,7 @@ export function createSixPhotoRules(api){
  case'g34_CobraStart2409':if(own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)&&api.canMoveZone(s,t.p,'grave')&&own.grave.filter(x=>x.uid!==t.uid&&card(x).type==='creature').length>=3&&creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown))start(s,t,[{op:'Offer',title:'墓地の他のクリーチャー3体を山札の下に置き、自分のクリーチャーを破壊してコブラを戻す？',defs:[{op:'Select',origin:'grave',n:3,to:'deck',excludeUid:t.uid,filter:{creature:true},after:[{op:'CobraDestroy2409',serial:t.serial}]}]}]);break;
  case'g34_BolbalDiscard2535':api.discardSelected(s,t.p,own.hand.map(x=>x.uid),t.source,t.p,null,null,{...t,op:'g34_BolbalBurn2535',g2535NameIncludes:'ボルシャック',g1528AllowZero:true});break;
  case'g34_BolbalBurn2535':start(s,t,[{op:'Draw',n:3},...(t.n?[{op:'Select',origin:'battle',owner:'opponent',n:t.n,optional:true,to:'grave',toOwnerGrave:true,g173Targets:true,g193Select:true,filter:{creature:true,maxPower:6000,g199Power:true}}]:[])]);break;
+ case'g34_DiceReveal2538':diceReveal2538(s,t);break;
  case'g34_XenarchEdict2537':{
   put(s,{...t,p:1-t.p,controller:t.controller??t.p,op:'g34_Select',origin:'battle',n:1,selected:[],rows:[],filter:{creature:true},g2537Edict:true,
    after:[{op:'XenarchDiscard2537'}],title:'ブラックXENARCH：破壊する自分のクリーチャーを1体選ぶ'});break;
@@ -14357,6 +14384,7 @@ export function createSixPhotoRules(api){
   const row=mysteryCastles1978(s).find(r=>r.p===v.p&&r.x.uid===v.uid&&(!t.opponentOnly||r.p===1-t.p));
   if(row){const x=api.removeShieldCard(s,row.p,v.uid)||api.remove(s.players[row.p].g34Holding||[],v.uid);if(x){const to=t.to||'hand';clear(x,to);api.addZone(s,x.cardOwner??row.p,to,x);}}
  }break;
+ case'g34_DiceCost2538':diceResolve2538(s,t,v);break;
  case'g34_FockRevive2536':{const r=t.refs.find(r=>r.uid===v);if(r)start(s,t,[{op:'Select',origin:'grave',deploy:true,n:1,optional:true,filter:{creature:true,belowCost:r.cost}}]);break;}
  case'g34_Katana1980':if(v){const r=t.refs.find(r=>r.uid===v);if(r)start(s,t,[{op:'ShieldGrave',optional:true,then:[{op:'SelfGraveRevive644',uid:r.uid,serial:r.serial,g1069AllowEvolution:true}]}]);}break;
  case'g34_Virginia1979':if(v){
@@ -15258,6 +15286,7 @@ export function createSixPhotoRules(api){
  case'reizuCast':{const y=own.hand.find(y=>y.uid===t.uid);if(y&&api.canPay(s,t.p,{cost:1,civilizations:['火'],fixedPayment:true})&&canPut(s,t.p,y,'hand',true))choice(s,t,'1マナを支払い、バロムレイズを召喚する？',[opt('召喚する',true,40,y.cardId),skip()]);break;}
  case'alternative':alternativePick(s,t);break;
  case'minoLoss':minoLoss(s,t);break;
+ case'diceLoss2538':diceReveal2538(s,t);break;
  case'graveLoss2435':graveLoss2435(s,t);break;
  default:throw Error('6デッキ効果に対応する処理がありません：'+t.name);
  }}
@@ -15284,6 +15313,7 @@ export function createSixPhotoRules(api){
  case'reizuCast':if(v)start(s,t,[E('Put',{origin:'hand',target:t.uid,execution:true,payment:{cost:1,civilizations:['火'],fixedPayment:true}})]);break;
  case'alternative':alternativeChosen(s,t,v);break;
  case'minoLoss':minoLoss(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'diceLoss2538':diceResolve2538(s,t,v);break;
  case'graveLoss2435':graveLoss2435(s,{...t,selected:[...(t.selected||[]),v]});break;
  default:throw Error('6デッキの選択に対応する処理がありません：'+t.name);
  }}
@@ -15940,6 +15970,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   });
  },
  lossOptions(s,p,context=s.lossEvent){const out=s.players[p].mana.length>=8?active(s,p,'minogami').map(x=>opt(card(x).name+'：マナ8枚を山札の下に置く',{kind:'g34Mino',uid:x.uid},60,x.cardId)):[];
+  if(!api.noEffectLoss2538(s,p)&&api.topCard2461(s,p))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2538GrandDice)out.push(opt(card(x).name+'：山札の一番上を公開し敗北を置換',{kind:'diceLoss2538',uid:x.uid},65,x.cardId));
   if(s.players[p].grave.length>=5&&api.canMoveZone(s,p,'grave'))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2435GraveLoss)out.push(opt(card(x).name+'\uff1a\u5893\u57305\u679a\u3092\u9806\u306b\u5c71\u672d\u306e\u4e0b\u3078\u7f6e\u304d\u6557\u5317\u3092\u7f6e\u63db',{kind:'graveLoss2435',uid:x.uid},70,x.cardId));
   if(!context?.g2069AbilityWin)for(const l of s.extLimits||[])if(l.kind==='g2175OneLoss'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))out.push(opt(card(l.source).name+'：1回だけ敗北を置換',{kind:'badFlare2175',token:l.token},80,l.source));
   if(context?.g2069AbilityWin)for(const x of s.players[p].hand){const c=card(x);if(c.g2069Defense&&!api.handAbilityIgnored(s,x)&&!api.spellIgnored(s,c)&&api.canMoveZone(s,p,'hand'))out.push(opt(c.name+'を捨て、攻撃以外の勝利を置換',{kind:'defense2069',uid:x.uid},70,x.cardId));}
@@ -15955,6 +15986,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(!s.lossEvent||s.lossEvent.loser!==p||!hooks.lossOptions(s,p).some(o=>o.value?.kind==='lemon1983'&&o.value.uid===uid))return;
   api.completeLossReplacement(s,'フルメタル・レモン：この攻撃による勝利を置換');api.mill(s,p,10);
  },
+ beginDiceLoss2538(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(!s.lossEvent||s.lossEvent.loser!==p||!x||!hooks.lossOptions(s,p).some(o=>o.value?.kind==='diceLoss2538'&&o.value.uid===uid))return;diceReveal2538(s,{op:'g34_Custom',name:'diceLoss2538',p,source:x.cardId,uid,incarnation:x.incarnation||0,creatureOrigin:p,g2530CreatureAbility:true,g2538Loss:true,g2538Owner:x.cardOwner??p});},
  beginGraveLoss2435(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)graveLoss2435(s,{op:'g34_Custom',name:'graveLoss2435',p,source:x.cardId,uid,incarnation:x.incarnation||0,selected:[]});},
  beginLoss(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)minoLoss(s,{op:'g34_Custom',name:'minoLoss',p,source:x.cardId,uid,selected:[]});},
  muku(s,p,x){return ninja(effective(x,s))?active(s,p,'mukujimmed').filter(y=>!used(s,'g34Muku',y)).map(y=>({uid:y.uid,key:key(y),cardId:y.cardId})):[];},
