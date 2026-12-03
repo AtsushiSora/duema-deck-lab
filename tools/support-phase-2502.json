@@ -1,0 +1,306 @@
+{
+  "phase": 2502,
+  "baseline": "10dbfbd9bc22e11e288c3cfd9fa3181efce5903b",
+  "checkedAt": "2026-12-03T06:53:29.599Z",
+  "baseCount": 11497,
+  "target": 11849,
+  "description": "R/C Romanov and Yamino Division using variable grave evolution, native three-Knight sacrifice and physically ordered optional M/R/C God links.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmc58-005",
+      "name": "邪眼獣ヤミノディヴィジョン",
+      "canonicalId": "dmc58-005",
+      "printId": "dmc58-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc58-005",
+      "faces": [
+        {
+          "name": "邪眼獣ヤミノディヴィジョン",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n自分の、名前に《ロマノフ》とあるクリーチャーを召喚するコストを１少なくしてもよい。ただし、コストは１より少なくならない。\nこのクリーチャーで攻撃するかわりに、タップして次の 能力を使ってもよい。 自分のナイト・クリーチャーを３体破壊する。そうした場合、《邪神R・ロマノフ》を１体、自分の墓地からバトルゾーンに出す。",
+          "race": "ダーク・モンスター/ゴースト/ナイト",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "manaTapped": true,
+        "g736AttackInstead": true,
+        "g349SummonAuras": [
+          {
+            "filter": {
+              "g832NameIncludes": "ロマノフ"
+            },
+            "amount": 1,
+            "g560Optional": true
+          }
+        ],
+        "g439Tap": [
+          {
+            "op": "SacrificeAlly413",
+            "n": 3,
+            "mandatory": true,
+            "filter": {
+              "race": "ナイト"
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "g201ExactName": "邪神R・ロマノフ"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc58-005.jpg",
+      "imageSha256": "1a5605f6f5e98b0d44b63063ad383bfcf70067af25d331b9c02087dbd8697181",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc58-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "eaff362dfd2eadf4b51f629d257128f3fc47d0e203b2c1ef69b428061baff983",
+        "allSearchIds": [
+          "dmc58-005"
+        ],
+        "allExactPrints": [
+          "dmc58-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T06:53:29.599Z",
+        "sha256": "f5b85ddecbe325d1944122beb73dd10647d51d0d273081303a01b39bfeff5272",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmc58-004",
+      "name": "邪神R・ロマノフ",
+      "canonicalId": "dmc58-004",
+      "printId": "dmc58-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc58-004",
+      "faces": [
+        {
+          "name": "邪神R・ロマノフ",
+          "typeText": "進化クリーチャー(超無限墓地進化)",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n超無限墓地進化-クリーチャーを１体以上自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nW・ブレイカー\nトライ・G・リンク《邪神M・ロマノフ》の右横または《邪神C・ロマノフ》の左横、またはその間。(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、いずれか１枚を選ぶ)",
+          "race": "ゴッド/ダークロード/ナイト",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "manaTapped": true,
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "grave",
+          "conditions": [
+            {
+              "creature": true
+            }
+          ],
+          "variable": true,
+          "minCards": 1
+        },
+        "breaker": 2,
+        "g31God": "romanov",
+        "g2502Romanov": 1
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc58-004.jpg",
+      "imageSha256": "c52cf9f3847bf609d6244e46a576ae080869ce32da56beb4e3708d280d82709f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc58-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "19179e4e6891a4bca2e7f972ef3172b1257133cbaa2e74643c1abb88ad0e3e1e",
+        "allSearchIds": [
+          "dmc58-004"
+        ],
+        "allExactPrints": [
+          "dmc58-004"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T06:53:29.599Z",
+        "sha256": "8f27f5e0c7fbbc1be6c312a252eae561d3863d957d67f99de10a7ffee5de867f",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmc58-001",
+      "name": "邪神C・ロマノフ",
+      "canonicalId": "dmc58-001",
+      "printId": "dmc58-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc58-001",
+      "faces": [
+        {
+          "name": "邪神C・ロマノフ",
+          "typeText": "進化クリーチャー(墓地進化)",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "墓地進化-闇のクリーチャーを１体自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nメテオバーン - このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、このクリーチャーと同じ文明を少なくともひとつ持つコスト６以下の呪文を１枚、コストを支払わずに自分の墓地から唱え、その後その呪文を自分の山札の一番下に置く。\nG・リンク《邪神M・ロマノフ》または《邪神R・ロマノフ》の右横。\nこのクリーチャーは、リンクしている時、シールドをさらに１枚ブレイクする。",
+          "race": "ゴッド/ダークロード/ナイト",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "grave",
+          "conditions": [
+            {
+              "civilization": "闇"
+            }
+          ]
+        },
+        "g31God": "romanov",
+        "g2502Romanov": 2,
+        "g1875LinkedExtra": 1,
+        "g1878GodAttack": [
+          {
+            "op": "RomanovMeteor2502"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc58-001.jpg",
+      "imageSha256": "0cc3aed8e3605d9ccc677fec1d6ddec83ce6e724ef9d35f1b00ede728dddc1e5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc58-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "2db8abff3aa16bcfcbf64e5f032972987d9fa41bcc206872cd077513b68a2aec",
+        "allSearchIds": [
+          "dmc58-001"
+        ],
+        "allExactPrints": [
+          "dmc58-001"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T06:53:29.599Z",
+        "sha256": "1ca5fccf8a31d934ad014a7c33e8307f2bf3f8d37f6f3b1b51fe8477646623c4",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43342/",
+      "sha256": "12e8f18b3c6d3545e56874c2907bf18cb85ecf37a0c6ce9de91074b82303e036",
+      "body": "よくある質問 Q相手の《とこしえの超人》がバトルゾーンにいる状況です。 自分は《絶望神サガ》の効果で墓地から《邪神M・ロマノフ》を出そうとし、「Mデッキ進化」によって自分の山札の上から３枚を表向きにしました。表向きにした３枚の中にクリーチャーがあったのですが、処理はどうなりますか？ A相手の《とこしえの超人》の置換効果によって《邪神M・ロマノフ》のみがマナゾーンに置かれ、表向きにした３枚はすべて墓地に置きます。 その後、《絶望神サガ》を墓地に置きます。 一覧へ戻る 関連する質問 《七王を統べる者 魔王ザダン》の「出た時または攻撃する時」の能力で、自分の墓地から《撃髄医 スパイナー》を召喚する際、相手の《とこしえの超人》の置換効果「相手が自身の手札以外からカードを出す時、かわりにマナゾーンに置く」によって、出すかわりにマナゾーンに置きました。 この場合でも、その「スーパー・S・トリガー」能力(このクリーチャーが出た時、コスト４以下のクリーチャーを好きな数、自分の墓地から出す)だけ使えますか？ 類似例：《地封龍 ギャイア》の置換効果 2026.9.18 自分は《野望の決闘》を唱えました。 相手のクリーチャーを破壊して、墓地からゴッドをバトルゾーンに出す際、相手の《とこしえの超人》の「相手が自身の手札以外からカードを出す時、かわりにマナゾーンに置く」の置換効果によって、そのゴッドをバトルゾーンのかわりにマナゾーンに置きました。 この際、自分は「こうして出さなければ」の効果で、カードを２枚引けますか？ 2026.8.7 相手の《「業流」の頂 ゾロ・ア・スタート》と《とこしえの超人》がバトルゾーンにいる状況です。 自分は手札からクリーチャーを出し、《「業流」の頂 ゾロ・ア・スタート》の置換効果でかわりに超次元ゾーンに置きました。 次の自分のターンのはじめに超次元ゾーンに置いたクリーチャーをバトルゾーンに出す際、処理はどうなりますか？ 2026.6.12 相手の《とこしえの超人》がバトルゾーンにいる状況です。 自分の《熱血の名 修羅丸》の「パワー・ガチンコ・ジャッジ」でクリーチャーを召喚する際、この効果は置換効果なので、《とこしえの超人》の「かわりにマナゾーンに置く」効果の影響を受けずに出せますか？ 類似例：《地封龍 ギャイア》《「業流」の頂 ゾロ・ア・スタート》 2026.6.12 相手の《とこしえの超人》がバトルゾーンにいる状況です。 自分の《振舞の超人》の「このクリーチャーとのバトルによって相手クリーチャーが破壊される時、かわりに」の置換効果で「ジャイアント・メクレイド８」して、クリーチャーを召喚したりタマシードを使う場合、どうなりますか？ 2026.6.11 自分の《カチコミ入道 》が攻撃する時、《超神羅星アポロヌス・ドラゲリオン》と《覇帝なき侵略 レッドゾーンF》の「侵略」の使用宣言をしました。 先に《超神羅星アポロヌス・ドラゲリオン》を《カチコミ入道 》の上に置いた後、その上に《覇帝なき侵略 レッドゾーンF》を重ね、その後《超神羅星アポロヌス・ドラゲリオン》の「メテオバーン」で相手のシールドをすべてブレイクしました。 この際、相手は「メテオバーン」によるブレイクで手札に加えたシールドの「Ｇ・ストライク」を使えますか？ 参照：《とこしえの超人》 2026.5.15 相手の《とこしえの超人》がバトルゾーンにいる状況です。 自分の《響命龍覇 リンクウッド＆ヒビキ》の「出た時」の能力で、先に「カードを１枚引く。その後、自分の手札の枚数以下のコストを持つ相手のエレメントを１つ選び、破壊してもよい」の効果を使って《とこしえの超人》を破壊してから「コスト４以下のドラグハート・ウエポンを１つ、自分の超次元ゾーンから出し、このクリーチャーに装備する」の効果を使えますか？ 2025.11.14 自分の「ハイパー化」している《ハッター・ルピア》と、相手の《とこしえの超人》がバトルゾーンにいる状況です。 《ハッター・ルピア》が攻撃する時、「ファイアー・バード・メ",
+      "checkedAt": "2026-12-03T06:53:29.599Z",
+      "reproduced": true,
+      "tests": "tests/standard2502-effects.test.mjs"
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25ex4-010",
+      "dmr04-s02",
+      "dmx07-008",
+      "dmx07-006"
+    ],
+    "rulingScope": "Four official image definitions including existing M Romanov (no new ID or file-definition change); grave evolution one/many full sources, all three Knight physical sacrifices and any named summon cost1 optional reduction, all valid God arrival orders and middle insertion/splitting, C linked colors/extra break/mandatory grave spell cast to bottom, M original M-deck and meteor preserved, save/account physical invariants.",
+    "additionalRuns": [
+      "edge-2502",
+      "edge-2502-add"
+    ],
+    "resolvedAttempts": "Free R placement originally displayed the legacy single-base selector; explicit minCards:1 now routes to the existing physical multi-base selector, preserving full super-infinite evolution. Test fixtures corrected literal card IDs for Dark/Fire spells and Knights, removed duplicate physical God roots, and followed native base-selection then optional reduction and account manualMana payment ordering. All failures resolved without rerunning the passed related group.",
+    "existingMDefinition": "Existing M card file definition and canonical ID remain byte-for-byte unchanged. Its original M-deck and meteor implementations are reused; the actual ordered M/R/C link sets the pre-existing g2229GodOrder save field. GENMU ignores optional M God link after mandatory evolution. No save/deck schema changes."
+  },
+  "existingCards": [
+    {
+      "id": "dmc58-003",
+      "name": "邪神M・ロマノフ",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc58-003",
+      "faces": [
+        {
+          "name": "邪神M・ロマノフ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "Mデッキ進化-自分の山札の上から３枚を表向きにする。その中からクリーチャーを１体選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。表向きにした残りのカードを自分の墓地に置く。表向きにしたカードの中にクリーチャーが１枚もない場合、このクリーチャーを手札に戻し、表向きにしたカードをすべて墓地に置く。\nメテオバーン - このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、火か闇のコスト６以下の呪文を１枚、コストを支払わずに自分のマナゾーンから唱える。\nG・リンク《邪神R・ロマノフ》または《邪神C・ロマノフ》の左横。",
+          "race": "ゴッド/ダークロード/ナイト",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g45MDeck": true,
+        "evolution": {
+          "creature": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc58-003.jpg",
+      "imageSha256": "b1d091a15378ed84f48e5d16611d41185bd6faf49e9fdb7aad1a22edf804ff81",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc58-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "verification": {
+        "checkedAt": "2026-12-03T06:53:29.599Z",
+        "sha256": "d8f6fbb334e79739cba46434a242d444e115b9e38d0811de2572292e0edec062",
+        "facesMatched": true
+      }
+    }
+  ],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T06:53:29.599Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmc58-005": 4,
+      "dmc58-004": 4,
+      "dmc58-001": 4,
+      "dmc58-003": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

@@ -6891,6 +6891,10 @@ export function createSixPhotoRules(api){
     t.partners?group.map(x=>x.uid):group[0].uid,group.reduce((n,x)=>n+(x.tapped?-5:5),0),group[0].cardId)));
   break;
  }
+ case'g34_RomanovMeteor2502':{
+  const host=sourceHost474(s,t);if(!host||host.x.sealed)break;
+  start(s,t,[{op:'MeteorSources1796',n:1,to:'grave',g2436GodUnder:true,defs:[{op:'Execute',origin:'grave',spellOnly:true,max:6,optional:false,spellColorsAny:colors(effective(host.x,s)),g555FinishTo:'deck'}]}]);break;
+ }
  case'g34_NamedDeploy2500':{
   if(t.chooseZone&&!t.zone){choice(s,t,'探すゾーンを1つ選ぶ',['deck','grave','hand'].map(zone=>opt({deck:'山札',grave:'墓地',hand:'手札'}[zone],zone,5)));break;}
   const zones=t.zone?[t.zone]:['deck','mana','hand','shields'],rows=zones.flatMap(origin=>(origin==='shields'?own.shields.flatMap(api.shieldCards):own[origin]).map(x=>({x,origin}))),seen=rows.filter(r=>['deck','shields'].includes(r.origin)&&!(r.origin==='deck'&&api.deckLocked(s,t.p))),eligible=rows.filter(({x,origin})=>(origin==='shields'||!x.faceDown)&&!(origin==='deck'&&api.deckLocked(s,t.p))&&api.canMoveZone(s,t.p,origin)&&matches(s,t.p,x,{creature:true,g201ExactName:t.name})&&canPut(s,t.p,x,origin));

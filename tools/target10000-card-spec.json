@@ -181788,5 +181788,139 @@
         "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-004b.jpg"
       }
     }
+  },
+  "dmc58-005": {
+    "phase": 2502,
+    "faces": [
+      {
+        "name": "邪眼獣ヤミノディヴィジョン",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n自分の、名前に《ロマノフ》とあるクリーチャーを召喚するコストを１少なくしてもよい。ただし、コストは１より少なくならない。\nこのクリーチャーで攻撃するかわりに、タップして次の 能力を使ってもよい。 自分のナイト・クリーチャーを３体破壊する。そうした場合、《邪神R・ロマノフ》を１体、自分の墓地からバトルゾーンに出す。",
+        "race": "ダーク・モンスター/ゴースト/ナイト",
+        "powerText": "3000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaTapped": true,
+      "g736AttackInstead": true,
+      "g349SummonAuras": [
+        {
+          "filter": {
+            "g832NameIncludes": "ロマノフ"
+          },
+          "amount": 1,
+          "g560Optional": true
+        }
+      ],
+      "g439Tap": [
+        {
+          "op": "SacrificeAlly413",
+          "n": 3,
+          "mandatory": true,
+          "filter": {
+            "race": "ナイト"
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "g201ExactName": "邪神R・ロマノフ"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmc58-004": {
+    "phase": 2502,
+    "faces": [
+      {
+        "name": "邪神R・ロマノフ",
+        "typeText": "進化クリーチャー(超無限墓地進化)",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n超無限墓地進化-クリーチャーを１体以上自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nW・ブレイカー\nトライ・G・リンク《邪神M・ロマノフ》の右横または《邪神C・ロマノフ》の左横、またはその間。(バトルゾーンに自分の指定ゴッドがあれば、このカードをリンクしてもよい。リンクしたゴッドは、各ゴッドの特性〔パワーや能力〕を持つ１体のクリーチャーとなる。バトルゾーンを離れる時は、いずれか１枚を選ぶ)",
+        "race": "ゴッド/ダークロード/ナイト",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaTapped": true,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "creature": true
+          }
+        ],
+        "variable": true,
+        "minCards": 1
+      },
+      "breaker": 2,
+      "g31God": "romanov",
+      "g2502Romanov": 1
+    }
+  },
+  "dmc58-001": {
+    "phase": 2502,
+    "faces": [
+      {
+        "name": "邪神C・ロマノフ",
+        "typeText": "進化クリーチャー(墓地進化)",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "墓地進化-闇のクリーチャーを１体自分の墓地から選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nメテオバーン - このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを１枚選び墓地に置いてもよい。そうした場合、このクリーチャーと同じ文明を少なくともひとつ持つコスト６以下の呪文を１枚、コストを支払わずに自分の墓地から唱え、その後その呪文を自分の山札の一番下に置く。\nG・リンク《邪神M・ロマノフ》または《邪神R・ロマノフ》の右横。\nこのクリーチャーは、リンクしている時、シールドをさらに１枚ブレイクする。",
+        "race": "ゴッド/ダークロード/ナイト",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "grave",
+        "conditions": [
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "g31God": "romanov",
+      "g2502Romanov": 2,
+      "g1875LinkedExtra": 1,
+      "g1878GodAttack": [
+        {
+          "op": "RomanovMeteor2502"
+        }
+      ]
+    }
   }
 }

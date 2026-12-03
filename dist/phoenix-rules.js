@@ -1,3 +1,4 @@
+import {romanovIndex2502,romanovOrder2502} from './romanov-trio2502.js';
 import {createCentralGodLinks2285,godEdges2285,godComponents2285} from './central-god-links.js';
 import {forceAttackTargets} from './forced-attack-targets.js?v=0.722.33-tabletop-20261130';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
@@ -415,8 +416,21 @@ export function createPhoenixRules(api){
   for(const a of left)for(const b of right)if(a!==b&&valid([a,b]))out.push(opt(card(a).name+'と'+card(b).name+'の間にリンク',{roots:[a.uid,b.uid],order:[...orderedChain2229(a).map(y=>y.uid),null,...orderedChain2229(b).map(y=>y.uid)]},60,a.cardId));
   return out;
  }
+ function romanovOptions2502(s,p,c){
+  const index=romanovIndex2502(c),pool=creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&godParts(x).every(y=>romanovIndex2502(card(y.cardId))!==null)&&!godParts(x).some(y=>romanovIndex2502(card(y.cardId))===index)),out=[];
+  function visit(i,chosen){
+   if(i<pool.length){visit(i+1,chosen);if(chosen.length<2)visit(i+1,[...chosen,pool[i]]);return;}
+   if(!chosen.length)return;
+   const groups=chosen.map(x=>godParts(x).map(y=>romanovIndex2502(card(y.cardId)))),left=groups.filter(xs=>xs.every(i=>i<index)),right=groups.filter(xs=>xs.every(i=>i>index));
+   if(chosen.length>1&&(left.length!==1||right.length!==1))return;
+   const parts=[...chosen.flatMap(godParts),{uid:null,cardId:c.id}],order=romanovOrder2502(parts,card);
+   if(order)out.push(opt(chosen.map(x=>card(x).name).join('と')+'とG・リンク',{roots:chosen.map(x=>x.uid),order},40+chosen.length,chosen[0].cardId));
+  }
+  visit(0,[]);return out;
+ }
  function linkOptions(s,p,c,legacy=false){
   if(!legacy){const normal=linkOptions(s,p,c,true),extra=central.options(s,p,c);return [...normal,...extra.filter(o=>!normal.some(n=>JSON.stringify(n.value)===JSON.stringify(o.value)))];}
+  if(c.g2502Romanov!==undefined)return romanovOptions2502(s,p,c);
   if(c.g2229GodChain)return chainOptions2229(s,p,c);
   if(c.g1859GodGrid)return gridOptions1859(s,p,c);
   const offer=x=>opt(card(x).name+'とリンク',x.uid,40,x.cardId);

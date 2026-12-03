@@ -1,3 +1,4 @@
+import {romanovOrder2502} from './romanov-trio2502.js';
 // Saga recursion, deck evolution and spell ownership are tracked by physical UID.
 export function createSagaChampionRules(api){
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,move,targetOptions}=api;
@@ -50,7 +51,7 @@ export function createSagaChampionRules(api){
    api.deckCheck(s,t.p);break;
   }
   const ids=reveal(s,t,3),rows=ids.map(uid=>own.deck.find(y=>y.uid===uid)).filter(y=>card(y).type==='creature');if(!rows.length){finishMDeck(s,{...t,ids},null);break;}choice(s,{...t,ids},'Mデッキ進化：公開した3枚から進化元クリーチャーを1体選ぶ',rows.map(y=>opt(card(y).name,y.uid,10+cost(card(y)),y.cardId)));break;}
- case'g45_MLink':{const rows=creatures(s,t.p).filter(y=>![y,...(y.godLinks||[])].some(z=>card(z.cardId).g45MDeck)&&[y,...(y.godLinks||[])].some(z=>['邪神R・ロマノフ','邪神C・ロマノフ'].includes(card(z.cardId).name)));if(rows.length)choice(s,t,'ロマノフとG・リンクして出す？',[...rows.map(y=>opt(card(y).name+'とG・リンク',y.uid,35,y.cardId)),skip()]);else finishMEntry(s,t,null);break;}
+ case'g45_MLink':{const held=own.g31Holding?.find(x=>x.uid===t.uid);if(held&&api.ignored(s,held)){finishMEntry(s,t,null);break;}const rows=creatures(s,t.p).filter(y=>![y,...(y.godLinks||[])].some(z=>card(z.cardId).g45MDeck)&&[y,...(y.godLinks||[])].some(z=>['邪神R・ロマノフ','邪神C・ロマノフ'].includes(card(z.cardId).name)));if(rows.length)choice(s,t,'ロマノフとG・リンクして出す？',[...rows.map(y=>opt(card(y).name+'とG・リンク',y.uid,35,y.cardId)),skip()]);else finishMEntry(s,t,null);break;}
  case'g45_Meteor':{if(!x)break;const parts=[x,...(x.godLinks||[])],rows=parts.flatMap(y=>(y.under||[]).flatMap(api.layers));if(rows.length)choice(s,t,'メテオバーン：M・ロマノフの下のカードを1枚墓地に置く？',[...rows.map(y=>opt(card(y).name,y.uid,30,y.cardId)),skip()]);break;}
  case'g45_ManaSpell':{const rows=allowed(s,t.p,'mana')?own.mana.flatMap(y=>faces(card(y)).flatMap((c,face)=>c.type==='spell'&&cost(c)<=6&&colors(c).some(c=>['火','闇'].includes(c))&&api.canCast(s,t.p,c,'mana')?[{y,c,face}]:[])):[];choice(s,t,'マナから唱える火または闇のコスト6以下の呪文を選ぶ',rows.map(({y,c,face})=>opt(c.name,{uid:y.uid,face},30+cost(c),y.cardId)));break;}
  case'g45_Lemming':if(x){(x.powerModifiers??=[]).push({amount:4000,expires:'end',who:s.active});x.g45LemmingBreaker=s.turn;}break;
@@ -76,7 +77,7 @@ export function createSagaChampionRules(api){
  default:throw Error('未実装のサガ大会選択：'+t.op);
  }return true;}
  return{run,chosen,
- linkM(s,p,x,options={}){if(!options.g45MPartner)return x;const own=s.players[p],base=own.battle.find(y=>y.uid===options.g45MPartner);if(!base||[base,...(base.godLinks||[])].some(y=>card(y.cardId).g45MDeck))return x;remove(own.battle,x.uid);(base.godLinks??=[]).push(x);api.log(s,p,'godLink',card(base).name+'とM・ロマノフをG・リンク',{cardId:x.cardId});return base;},
+ linkM(s,p,x,options={}){if(!options.g45MPartner)return x;const own=s.players[p],base=own.battle.find(y=>y.uid===options.g45MPartner);if(!base||[base,...(base.godLinks||[])].some(y=>card(y.cardId).g45MDeck))return x;remove(own.battle,x.uid);(base.godLinks??=[]).push(x);const order=romanovOrder2502([base,...base.godLinks],card);if(order)base.g2229GodOrder=order;api.log(s,p,'godLink',card(base).name+'とM・ロマノフをG・リンク',{cardId:x.cardId});return base;},
  allowedCast(s,p,c){return !['creature','spell'].includes(c.type)||!(s.extLimits||[]).some(l=>l.g45Lucky&&l.player===p&&cost(c)===(l.cost==='∞'?Infinity:l.cost));},
  effect(s,p,c,uid,entry){if(!c.g45Effect)return false;put(s,task('g45_'+c.g45Effect,p,c.id,{uid,incarnation:entry?.incarnation||0}));return true;},
  beginMDeck(s,p,x,base,options={}){if(!card(x).g45MDeck||options.g45MDeckReady)return false;(s.players[p].g31Holding??=[]).push(x);put(s,task('g45_MDeck',p,x.cardId,{uid:x.uid,options}));return true;},
