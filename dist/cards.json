@@ -389058,17 +389058,96 @@
       "g2515DeckSevLight": true,
       "supportBatch": "phase-2515",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex16-066",
+      "name": "鬼ヶ羅刹 ジャオウガ",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "デモニオ/鬼札王国",
+      "text": "{GS} G・ストライク（このクリーチャーを自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\n鬼タイム ：自分と相手のシールドの数が合計６つ以下で、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あり、バトルゾーンに自分の《鬼ヶ羅刹 ジャオウガ》がなければ、このクリーチャーをコストを支払わずに召喚してもよい。\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-066",
+      "limit": 4,
+      "gStrike": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g396Zero": {
+        "label": "鬼タイム",
+        "all": [
+          {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "sumBoth": true,
+              "max": 6
+            }
+          },
+          {
+            "g568ManaColors": [
+              "闇",
+              "火"
+            ]
+          },
+          {
+            "g370BattleCount": {
+              "max": 0,
+              "filter": {
+                "g201ExactName": "鬼ヶ羅刹 ジャオウガ"
+              }
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2516",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp2-001",
+      "name": "極まる九極 Q.9",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12500,
+      "race": "エンジェル・コマンド・ドラゴン/侵略者/ハムカツ団",
+      "text": "{GS} G・ストライク\nソウルシフト（このクリーチャーの召喚コストを進化元のコストの数だけ少なくする。ただしコストは０以下にならない）\n進化：光のクリーチャー１体の上に置く。\nブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーが離れた時、その下にコスト９のクリーチャーがあれば、自分の山札の上から９枚を見る。その中から光のコスト９のクリーチャーを１体出してもよい。残りをシャッフルして山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp2-001",
+      "limit": 4,
+      "gStrike": true,
+      "g1362SoulShift": true,
+      "evolution": {
+        "civilization": "光"
+      },
+      "blocker": true,
+      "breaker": 3,
+      "g172Leave": [
+        {
+          "op": "NineLeave2516"
+        }
+      ],
+      "supportBatch": "phase-2516",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2515,
-    "checkedAt": "2026-12-03T10:12:49.295Z",
-    "baseCount": 11529,
+    "phase": 2516,
+    "checkedAt": "2026-12-03T10:28:07.005Z",
+    "baseCount": 11531,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11531,
+    "totalCount": 11533,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/48907/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -429741,6 +429820,20 @@
         "newEffectCards": 1,
         "newVanillaCards": 0,
         "totalCount": 11529,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2515,
+        "checkedAt": "2026-12-03T10:12:49.295Z",
+        "baseCount": 11529,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11531,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
