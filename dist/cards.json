@@ -391414,19 +391414,93 @@
       ],
       "supportBatch": "phase-2542",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-S09",
+      "name": "芸魔温泉！オンセン・ガロウズ",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "サイバー・コマンド/フレイム・コマンド/ゲーム・コマンド/エイリアン",
+      "text": "このクリーチャーが出た時、カードを１枚引き、自分の手札を１枚捨てる。こうして捨てたカードよりコストが小さい相手のクリーチャーを１体選び、破壊してもよい。\n覚醒：自分のクリーチャーがシールドをブレイクした時、このターン相手のシールドを２つ以上ブレイクしていれば、このクリーチャーをコストが大きいほうに裏返す。\n【呪文面】\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、水または火の、コスト４以下の呪文を１枚、自分の手札または墓地からコストを支払わずに唱えてもよい。それを唱えた後、墓地のかわりに山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S09",
+      "limit": 4,
+      "psychic": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "DiscardFor248",
+          "required": true,
+          "defs": [
+            {
+              "op": "DiscardCost655",
+              "g835Creature": true,
+              "g1048AnyDiscardedFace": true,
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "g2543AllyBreakAwaken": true,
+      "g1085Back": {
+        "name": "芸魔極楽！ガロウズ・ゴクドラゴン",
+        "type": "creature",
+        "cost": 6,
+        "power": 6000,
+        "race": "レインボー・コマンド・ドラゴン/ゲーム・コマンド/エイリアン",
+        "civ": "水/火",
+        "civilizations": [
+          "水",
+          "火"
+        ],
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": null,
+        "g34Tasks": null,
+        "g2543AllyBreakAwaken": null,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S09b.jpg",
+        "g34Attack": [
+          {
+            "op": "Execute",
+            "zones": [
+              "hand",
+              "grave"
+            ],
+            "spellOnly": true,
+            "optional": true,
+            "max": 4,
+            "spellColorsAny": [
+              "水",
+              "火"
+            ],
+            "g2325SpellBottom": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2543",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2542,
-    "checkedAt": "2026-12-03T16:49:14.442Z",
-    "baseCount": 11575,
-    "newEffectCards": 2,
+    "phase": 2543,
+    "checkedAt": "2026-12-03T17:05:12.787Z",
+    "baseCount": 11577,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11577,
+    "totalCount": 11578,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36438/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37072/"
+      "https://dm.takaratomy.co.jp/rule/qa/48149/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -432511,6 +432585,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43791/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2542,
+        "checkedAt": "2026-12-03T16:49:14.442Z",
+        "baseCount": 11575,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11577,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36438/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37072/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -911,7 +911,7 @@ export function createSixPhotoRules(api){
   return [...new Set(options.map(c=>cost(c)===Infinity?'∞':cost(c)))];
  }
  const discardCostFilter655=(limit,inclusive)=>inclusive?(limit==='∞'?{}:{max:limit}):{belowCost:limit};
- const destroyBelowCost655=(limit,{g835Creature,inclusive,to='grave',toOwnerDeck})=>({op:'Target',element:!g835Creature,to,filter:discardCostFilter655(limit,inclusive),...(toOwnerDeck?{toOwnerDeck:true}:{})});
+ const destroyBelowCost655=(limit,{g835Creature,inclusive,to='grave',toOwnerDeck,optional})=>({op:'Target',element:!g835Creature,to,filter:discardCostFilter655(limit,inclusive),...(toOwnerDeck?{toOwnerDeck:true}:{}),...(optional?{optional:true}:{})});
  function discardDefs248(s,t,y){
   return t.defs.map(d=>d.g1703DiscardPower?{...d,filter:{...d.filter,...(card(y).power==='∞'?{}:{maxPower:card(y).power})}}:d.op==='DrawColors248'?{op:'Draw',n:discardColors248(y)}:
    d.op==='DiscardCost655'?{...d,costs:discardCosts655(s,t.p,y,d.g835Creature&&!d.g1048AnyDiscardedFace)}:
@@ -17063,6 +17063,12 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(first)for(const x of creatures(s,defender))if(!x.sealed&&!x.faceDown&&effective(x,s).g2479Zett)
     queue(s,defender,x,[{op:'Offer',defs:[{op:'Break497',n:1,g747CreatureBreak:true,g913DepartedBreaker:true,
      g1084FixedBreak:true,g1342AlreadyCounted:true,g2415LastKnown:effective(x,s)}]}]);
+   // The trigger also sees own shields; the condition still counts opposing
+   // shields. This hook runs before the current break enters brokenThisTurn.
+   const p=context.player,opponent=1-p;
+   if((s.players[opponent].brokenThisTurn||0)+(defender===opponent?count:0)>=2)
+    for(const x of creatures(s,p))if(!x.sealed&&effective(x,s).g2543AllyBreakAwaken)
+     queue(s,p,x,[{op:'Awaken1095',g1102DirectAwaken:true}]);
   }
 
   if(!count||context?.player!==1-defender||
