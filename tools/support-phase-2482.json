@@ -1,0 +1,114 @@
+{
+  "phase": 2482,
+  "baseline": "8620fd7dd9bf01e01bbc8593269f489bc8b1315f",
+  "checkedAt": "2026-12-03T02:32:21.711Z",
+  "baseCount": 11458,
+  "target": 11849,
+  "description": "Spike Spiegel: physical SR-only battle power, mandatory self-only all-zone grave replacement, draw2 on entry except own hand.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40188/"
+  ],
+  "cards": [
+    {
+      "id": "dmex08-308",
+      "name": "スパイク・スピーゲル",
+      "canonicalId": "dmex08-308",
+      "printId": "dmex08-308",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-308",
+      "faces": [
+        {
+          "name": "スパイク・スピーゲル",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "スーパーレアのクリーチャーとバトル中、このクリーチャーのパワーを+9000する。\nこのクリーチャーがどこからでも自分の墓地に置かれる時、かわりに山札に加えてシャッフルする。\nこのクリーチャーが、自分の手札以外のどこからでもバトルゾーンに出た時、カードを２枚引く。",
+          "race": "ヒューマノイド/アウトレイジ/ハンター",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g209BattlePower": {
+          "amount": 9000,
+          "opponentSRPrinting2482": true
+        },
+        "g1346GraveShuffle": "self",
+        "g2482OffOwnHandDraw": 2
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-308.jpg",
+      "imageSha256": "3a6335e7a770571f44a5853275f44b4dff415f8b03c2f793cdd89393e590b375",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-308-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a5a61ebcf66173e18f20035b10d3733c6d4d2693554b1a224b04b543305cc111",
+        "allSearchIds": [
+          "dmex08-308"
+        ],
+        "allExactPrints": [
+          "dmex08-308"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T02:32:21.711Z",
+        "sha256": "4734aac1b51bdf2ed54a0efe783d19d2e73ca73e5eb0a69acea3dde60402f898",
+        "facesMatched": true,
+        "imageSha256": "3a6335e7a770571f44a5853275f44b4dff415f8b03c2f793cdd89393e590b375"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40188/",
+      "sha256": "2a747a19d572c99ae735a91a606173f0d6ffcecd7841c4cbd34f6a66fdf1c542",
+      "checkedAt": "2026-12-03T02:38:10.966Z",
+      "reproduced": true,
+      "tests": "tests/standard2482-effects.test.mjs",
+      "ruling": "Literal Romanov II5-card mill with Forever Princess: other4 originally selected cards enter grave; only Princess and pre-existing grave shuffle. General simultaneous mill rule also applies to fixed Bone Dance2 and self-only Spike replacement. Romanov path was already explicitly together; corrected default mill path rather than claim old literal Romanov defect."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex03-023",
+      "name": "松本大大大先生",
+      "reason": "Dedicated illustrator275 printing research ready, but legal paid summon paths need exact executionUID for each selected art, including identical IDs with different art. Existing generic aura must not infer from canonical name; no partial implementation/count."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex03-023",
+      "dm22rp2-007"
+    ],
+    "rulingScope": "Actual printed SR battle-only bonus, mandatory self-only grave replacement across battle/deck/hand/mana/shields, no chain replacement and copy/blank/owner cases, native deck locks, non-own-hand entry draw and restore/account paths; existing whole-grave Forever behavior retained.",
+    "focusedRun": "focused-2482-complete",
+    "resolvedAttempts": "Initial fixtures used obsolete singular copy state, expected a14000-power Ryusei to lose to12000, and assumed Mystery Cube did not shuffle first. Corrected fixtures to native g1357Copies, actual7000-power Oni Kaiser with validated SR/unranked arts, and all-Spike cube deck. Initial mill failures exposed actual fixed-number default mill sequentially shuffling between original top cards; changed default to together perQA40188. Explicit callers retain together:false when requested. Full57 focused tests now pass; no expected simultaneous result weakened.",
+    "runtimeChanges": [
+      "Reuse physicalRarity2481 for SR-only battlePower209 condition, effective creature type and actual physical art independent of copy.",
+      "g1346GraveShuffle self mode retained in leaving snapshot; helper chooses self-only or original whole-grave mode and no saved schema change.",
+      "Native off-own-hand draw uses ephemeral entry originOwner forwarded from Put; selfMuted/selfStopped/ignored/sealed gates respected.",
+      "Default fixed-number mill gathers original topN before replacement; explicit together flags preserved."
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T02:32:21.711Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmex08-308": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
