@@ -2595,10 +2595,11 @@ export function createSixPhotoRules(api){
  if(t.after)start(s,t,t.after);}}
  // A resolved group effect is a snapshot, not an aura. Match the source creature through its layers for "other".
  function seraphinaRows2240(s,t){
-  const own=s.players[t.p],used=new Set((t.selected||[]).map(r=>r.uid)),remaining=4-(t.spent||0);
+  const own=s.players[t.p],used=new Set((t.selected||[]).map(r=>r.uid)),remaining=(t.budget??4)-(t.spent||0);
+  if(t.limit!==undefined&&used.size>=t.limit)return [];
   return (t.ids||[]).flatMap(uid=>{
    const x=own.deck.find(x=>x.uid===uid);if(!x||used.has(uid))return [];
-   return faces(api.zoneCard(s,t.p,x,'deck')).flatMap((c,face)=>c.type==='spell'&&colors(c).some(color=>color==='光'||color==='闇')&&cost(c)<=remaining?
+   return faces(api.zoneCard(s,t.p,x,'deck')).flatMap((c,face)=>c.type==='spell'&&(t.g2495Trick||colors(c).some(color=>color==='光'||color==='闇'))&&cost(c)<=remaining?
     [{uid,serial:x.zoneSerial||0,face,cost:cost(c),name:c.name,cardId:x.cardId}]:[]);
   });
  }
@@ -2607,6 +2608,10 @@ export function createSixPhotoRules(api){
   const rows=(t.selected||[]).flatMap(r=>{const x=own.deck.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);if(!x||!api.canMoveZone(s,t.p,'deck'))return [];remove(own.deck,r.uid);clear(x,'grave');return [{x,face:r.face}];});
   if(rows.length)api.addZone(s,t.p,'grave',...rows.map(r=>r.x));
   const refs=rows.filter(r=>own.grave.includes(r.x)).map(r=>({uid:r.x.uid,serial:r.x.zoneSerial||0,face:r.face}));
+  if(t.g2495Trick){
+   put(s,{...t,op:'g34_Order',ids:(t.ids||[]).filter(uid=>own.deck.some(y=>y.uid===uid)),ordered:[],rest:'bottom',after:refs.length?[{op:'SeraphinaCast2240',refs}]:[]});
+   api.deckCheck(s,t.p);return;
+  }
   api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);
   if(refs.length&&s.winner===null)put(s,{...t,op:'g34_SeraphinaCast2240',refs});
  }
@@ -9071,14 +9076,20 @@ export function createSixPhotoRules(api){
    }
   }else put(s,{...t,op:'g34_Order',rest:t.rest||'top',g259OrderTop:true,ordered:[]});
   break;
+ case'g34_CaatenUse2495':{
+  const refs=own.hand.filter(y=>faces(card(y)).some(c=>cost(c)<=own.hand.length&&colors(c).some(color=>color==='水'||color==='火'))).map(y=>({uid:y.uid,serial:y.zoneSerial||0}));
+  if(refs.length)start(s,t,[{op:'Execute',origin:'hand',g1616Refs:refs,optional:true}]);
+  break;
+ }
  case'g34_Seraphina2240':{
-  const ids=look(s,{...t,n:own.deck.length});
-  api.log(s,t.p,'look','光または闇の呪文を合計コスト4以下で探す（山札の内容は非公開）',{cardId:t.source});
-  put(s,{...t,op:'g34_SeraphinaPick2240',ids,selected:[],spent:0});break;
+  if(t.g2495Trick)api.shuffleLibrary(s,t.p,[],t.source);
+  const ids=look(s,t.g2495Trick?{...t,n:5,public:true,g1660PublicReveal:true,g1826PublicReveal:true}:{...t,n:own.deck.length});
+  api.log(s,t.p,'look',t.g2495Trick?'公開した5枚から呪文を3枚まで、合計コスト10以下で選ぶ':'光または闇の呪文を合計コスト4以下で探す（山札の内容は非公開）',{cardId:t.source});
+  put(s,{...t,...(t.g2495Trick?{g1660PublicPeek:own.deck.filter(y=>ids.includes(y.uid)).map(y=>({id:y.cardId,label:'公開した山札'}))}:{}),op:'g34_SeraphinaPick2240',ids,selected:[],spent:0});break;
  }
  case'g34_SeraphinaPick2240':{
   const rows=seraphinaRows2240(s,t);
-  if(rows.length)choice(s,t,'光または闇の呪文を選ぶ（合計 '+t.spent+'/4）',[...rows.map(r=>opt(r.name,{uid:r.uid,serial:r.serial,face:r.face},8+r.cost,r.cardId)),opt('選択を終える',null,0)]);
+  if(rows.length)choice(s,t,(t.g2495Trick?'公開した呪文を3枚まで選ぶ':'光または闇の呪文を選ぶ')+'（合計 '+t.spent+'/'+(t.budget??4)+'）',[...rows.map(r=>opt(r.name,{uid:r.uid,serial:r.serial,face:r.face},8+r.cost,r.cardId)),opt('選択を終える',null,0)]);
   else finishSeraphina2240(s,t);
   break;
  }

@@ -1,0 +1,349 @@
+{
+  "phase": 2495,
+  "baseline": "25906eb066206b78abffd4828df49e5e589fa0c6",
+  "checkedAt": "2026-12-03T05:19:13.031Z",
+  "baseCount": 11483,
+  "target": 11849,
+  "description": "劇場戦艦カァテンコヲルと混沌紳士トリックスタァを既存ビビッドロー・複数呪文の墓地経由実行で対応。手札カード資格と実行面の分離(QA44607)、印刷コストのみの予算(QA34242)を確認する。",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/44607/",
+    "https://dm.takaratomy.co.jp/rule/qa/34242/"
+  ],
+  "cards": [
+    {
+      "id": "dmex14-s06",
+      "name": "劇場戦艦 カァテンコヲル",
+      "canonicalId": "dmex14-s06",
+      "printId": "dmex14-s06",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-s06",
+      "faces": [
+        {
+          "name": "劇場戦艦 カァテンコヲル",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "ビビッドロー [wf08]（自分のターン中、攻撃の前にこのクリーチャーをドローした時、表向きにしてもよい。そうしたら、このターンこのクリーチャーを[wf08]支払って召喚してもよい）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、「ビビッドロー」能力を使って召喚していれば、カードを３枚引く。\nこのクリーチャーがバトルゾーンに出た時、自分の手札の枚数以下のコストを持つ水または火のカードを１枚、自分の手札から選んでもよい。そうしたら、そのカードをコストを支払わずに使う。",
+          "race": "ムートピア/美孔麗王国",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1335VividDraw": 8,
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "CaatenUse2495"
+          }
+        ],
+        "g527ExtraEntry": [
+          {
+            "label": "ビビッドローで召喚：3枚引く",
+            "g2495PaidVividOnly": true,
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 3
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex14-s06.jpg",
+      "imageSha256": "a88b45b38030c76dac4cdd4fdae5c83ab2e014efdb0898d7d802ba7853c1e26e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex14-s06-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4fd2ea8c01fbfb46248f81589436d6798b3c26528f40f4ef6e29db6e70b4b332",
+        "allSearchIds": [
+          "dm24ex3-rp1TR09",
+          "dm24rp1-TR09",
+          "dmex14-s06"
+        ],
+        "allExactPrints": [
+          "dmex14-s06",
+          "dm24ex3-rp1TR09",
+          "dm24rp1-TR09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:19:13.031Z",
+        "sha256": "55fbb86cf1a5ebcf79e6ec805fca02d662691292e68429aa7d68e8a681b3cb61",
+        "facesMatched": true,
+        "imageSha256": "a88b45b38030c76dac4cdd4fdae5c83ab2e014efdb0898d7d802ba7853c1e26e"
+      }
+    },
+    {
+      "id": "dmrp15-s02",
+      "name": "混沌紳士 トリックスタァ",
+      "canonicalId": "dmrp15-s02",
+      "printId": "dmrp15-s02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-s02",
+      "faces": [
+        {
+          "name": "混沌紳士 トリックスタァ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "ビビッドロー [ww07] （自分のターン中、攻撃の前にこのクリーチャーをドローした時、表向きにしてもよい。そうしたら、このターンこのクリーチャーを [ww07] 支払って召喚してもよい）\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、自分の山札をシャッフルし、上から５枚を表向きにする。その中からコストの合計が10以下になるように呪文を３枚まで選んで墓地に置き、残りを好きな順序で山札の下に置く。その後、選んだ呪文をコストを支払わずに墓地から唱える。",
+          "race": "ムートピア/美孔麗王国",
+          "powerText": "13000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1335VividDraw": 7,
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Seraphina2240",
+            "g2495Trick": true,
+            "budget": 10,
+            "limit": 3
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Seraphina2240",
+            "g2495Trick": true,
+            "budget": 10,
+            "limit": 3
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp15-s02.jpg",
+      "imageSha256": "6e9772b57242d1f07036bc9979d85315163772a7ed224809885bab890dff6f62",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp15-s02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "04e5637b95e479618312bc1eee20fd2832d245698b1dcd0e84512db104c4d4cf",
+        "allSearchIds": [
+          "dmrp15-s02"
+        ],
+        "allExactPrints": [
+          "dmrp15-s02"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:19:13.031Z",
+        "sha256": "8fd8cd5e4e6d2f03644e0f0fc691e85edb5dd4e60069586322d7a4a2a2215693",
+        "facesMatched": true,
+        "imageSha256": "6e9772b57242d1f07036bc9979d85315163772a7ed224809885bab890dff6f62"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm24ex3-rp1TR09",
+      "name": "劇場戦艦 カァテンコヲル",
+      "canonicalId": "dmex14-s06",
+      "printId": "dm24ex3-rp1TR09",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex3-rp1TR09",
+      "faces": [
+        {
+          "name": "劇場戦艦 カァテンコヲル",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "ビビッドロー [wf08]（自分のターン中、攻撃の前にこのクリーチャーをドローした時、表向きにしてもよい。そうしたら、このターンこのクリーチャーを[wf08]支払って召喚してもよい）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが「ビビッドロー」能力を使って出た時、カードを３枚引く。\nこのクリーチャーが出た時、自分の手札の枚数以下のコストを持つ、水または火のカードを１枚、自分の手札から選んでもよい。そうしたら、そのカードをコストを支払わずに使う。",
+          "race": "ムートピア/美孔麗王国",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1335VividDraw": 8,
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "CaatenUse2495"
+          }
+        ],
+        "g527ExtraEntry": [
+          {
+            "label": "ビビッドローで召喚：3枚引く",
+            "g2495PaidVividOnly": true,
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 3
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex3-rp1TR09.jpg",
+      "imageSha256": "8b7d717c89c66d8179cf3b80e437d8b985b25cc12e4ddc785537caf7e916012a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex3-rp1TR09-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4fd2ea8c01fbfb46248f81589436d6798b3c26528f40f4ef6e29db6e70b4b332",
+        "allSearchIds": [
+          "dm24ex3-rp1TR09",
+          "dm24rp1-TR09",
+          "dmex14-s06"
+        ],
+        "allExactPrints": [
+          "dmex14-s06",
+          "dm24ex3-rp1TR09",
+          "dm24rp1-TR09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:19:13.031Z",
+        "sha256": "4f74d8488ad359d5a65c658cef47230f919a07aa500ecb8a0105e805ee667304",
+        "facesMatched": true,
+        "imageSha256": "8b7d717c89c66d8179cf3b80e437d8b985b25cc12e4ddc785537caf7e916012a"
+      }
+    },
+    {
+      "id": "dm24rp1-TR09",
+      "name": "劇場戦艦 カァテンコヲル",
+      "canonicalId": "dmex14-s06",
+      "printId": "dm24rp1-TR09",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-TR09",
+      "faces": [
+        {
+          "name": "劇場戦艦 カァテンコヲル",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "ビビッドロー [wf08]（自分のターン中、攻撃の前にこのクリーチャーをドローした時、表向きにしてもよい。そうしたら、このターンこのクリーチャーを[wf08]支払って召喚してもよい）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが「ビビッドロー」能力を使って出た時、カードを３枚引く。\nこのクリーチャーが出た時、自分の手札の枚数以下のコストを持つ、水または火のカードを１枚、自分の手札から選んでもよい。そうしたら、そのカードをコストを支払わずに使う。",
+          "race": "ムートピア/美孔麗王国",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1335VividDraw": 8,
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "CaatenUse2495"
+          }
+        ],
+        "g527ExtraEntry": [
+          {
+            "label": "ビビッドローで召喚：3枚引く",
+            "g2495PaidVividOnly": true,
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 3
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24rp1-TR09.jpg",
+      "imageSha256": "b2aa7bda4aafbd3ad52e2f98ce8e482f6bcf0bbc7a2adef9e30d9aedda18e7e3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24rp1-TR09-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4fd2ea8c01fbfb46248f81589436d6798b3c26528f40f4ef6e29db6e70b4b332",
+        "allSearchIds": [
+          "dm24ex3-rp1TR09",
+          "dm24rp1-TR09",
+          "dmex14-s06"
+        ],
+        "allExactPrints": [
+          "dmex14-s06",
+          "dm24ex3-rp1TR09",
+          "dm24rp1-TR09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:19:13.031Z",
+        "sha256": "1a27ddc39f88004f63c53ba79ea1d8745a748cd26da4cc594e2882d4453e480c",
+        "facesMatched": true,
+        "imageSha256": "b2aa7bda4aafbd3ad52e2f98ce8e482f6bcf0bbc7a2adef9e30d9aedda18e7e3"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44607/",
+      "sha256": "585a26782389c677353ea9c4f45f29649a004793b42c756d52f6db9bd6c335a5",
+      "checkedAt": "2026-12-03T05:19:13.031Z",
+      "reproduced": true,
+      "tests": "tests/standard2495-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の手札が３枚の状況です。 《劇場戦艦 カァテンコヲル》の「出た時」の能力で自分の手札から《水晶の祈り / クリスタル・ドゥーム》を選び、≪クリスタル・ドゥーム≫をコストを支払わずに唱えられますか？ Aはい、唱えられます。《劇場戦艦 カァテンコヲル》の「出た時」の能力は、自分の手札の枚数以下のコストを持つ水か火のカードを１枚選んだ後、選んだカードをコストを支払わずに使います。ツインパクトカードを選ぶ場合、手札の枚数以下のコストを持つ水か火のカードである側を一度選んだ後、コストや文明に関わらず好きな側をコストを支払わずに使えます。 そのため、まずコスト３の水のカードである≪水晶の祈り≫を選び、その後、コスト11の≪クリスタル・ドゥーム≫をコストを支払わずに唱えられます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/34242/",
+      "sha256": "79cc792e7f3134f7b2491385b86ba7bfe92f7d438a64906b0bf46dd85a4d31d6",
+      "checkedAt": "2026-12-03T05:19:13.031Z",
+      "reproduced": true,
+      "tests": "tests/standard2495-effects.test.mjs",
+      "ruling": "よくある質問 Q《混沌紳士 トリックスタァ》の「出た時または攻撃する時」の能力にある「コスト」は「ビビッドロー」コストや「キリフダッシュ」コストのような、テキスト内のコストを参照することはできますか？ Aいいえ、できません。合計10以下になるよう選ぶコストはカード左上の数字を指します。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25ex4-004",
+      "dmx19-v03",
+      "dm23ex3-005"
+    ],
+    "rulingScope": "公式4版全文・画像とQA44607/34242を確認。ビビッドロー支払い・登場時能力の独立順序・資格を満たすツインパクトの別面使用、5枚公開・最大3枚合計10・墓地へ移動/残りを下に順序決定後に選んだ呪文を唱える。各席と暗号化保存・通信で確認。",
+    "resolvedAttempts": "通信テストでトリックスタァ自身が選んだスパイラル・ゲートにより手札に戻る合法な挙動を確認し、場に残るという誤ったfixture期待値を修正。3枚の呪文実行と元のUID保存を明示して検証した。"
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T05:19:13.031Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmex14-s06": 4,
+      "dmrp15-s02": 4,
+      "dm24ex3-rp1TR09": 4,
+      "dm24rp1-TR09": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

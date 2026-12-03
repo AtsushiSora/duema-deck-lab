@@ -386680,17 +386680,96 @@
       },
       "supportBatch": "phase-2494",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex14-s06",
+      "name": "劇場戦艦 カァテンコヲル",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ムートピア/美孔麗王国",
+      "text": "ビビッドロー [wf08]（自分のターン中、攻撃の前にこのクリーチャーをドローした時、表向きにしてもよい。そうしたら、このターンこのクリーチャーを[wf08]支払って召喚してもよい）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、「ビビッドロー」能力を使って召喚していれば、カードを３枚引く。\nこのクリーチャーがバトルゾーンに出た時、自分の手札の枚数以下のコストを持つ水または火のカードを１枚、自分の手札から選んでもよい。そうしたら、そのカードをコストを支払わずに使う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-s06",
+      "limit": 4,
+      "g1335VividDraw": 8,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CaatenUse2495"
+        }
+      ],
+      "g527ExtraEntry": [
+        {
+          "label": "ビビッドローで召喚：3枚引く",
+          "g2495PaidVividOnly": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2495",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp15-s02",
+      "name": "混沌紳士 トリックスタァ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 13000,
+      "race": "ムートピア/美孔麗王国",
+      "text": "ビビッドロー [ww07] （自分のターン中、攻撃の前にこのクリーチャーをドローした時、表向きにしてもよい。そうしたら、このターンこのクリーチャーを [ww07] 支払って召喚してもよい）\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時または攻撃する時、自分の山札をシャッフルし、上から５枚を表向きにする。その中からコストの合計が10以下になるように呪文を３枚まで選んで墓地に置き、残りを好きな順序で山札の下に置く。その後、選んだ呪文をコストを支払わずに墓地から唱える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-s02",
+      "limit": 4,
+      "g1335VividDraw": 7,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Seraphina2240",
+          "g2495Trick": true,
+          "budget": 10,
+          "limit": 3
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Seraphina2240",
+          "g2495Trick": true,
+          "budget": 10,
+          "limit": 3
+        }
+      ],
+      "supportBatch": "phase-2495",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2494,
-    "checkedAt": "2026-12-03T05:10:38.275Z",
-    "baseCount": 11481,
+    "phase": 2495,
+    "checkedAt": "2026-12-03T05:19:13.031Z",
+    "baseCount": 11483,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11483,
+    "totalCount": 11485,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/44607/",
+      "https://dm.takaratomy.co.jp/rule/qa/34242/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -427026,6 +427105,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/47904/",
           "https://dm.takaratomy.co.jp/rule/qa/42472/",
           "https://dm.takaratomy.co.jp/rule/qa/42474/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2494,
+        "checkedAt": "2026-12-03T05:10:38.275Z",
+        "baseCount": 11481,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11483,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
