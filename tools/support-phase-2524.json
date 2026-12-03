@@ -1,0 +1,381 @@
+{
+  "phase": 2524,
+  "baseline": "417ea9fde9835e281a73be6da1af6435967b7ade",
+  "checkedAt": "2026-12-03T11:52:32.399Z",
+  "baseCount": 11544,
+  "target": 11849,
+  "description": "Complete D2 fields SortingGate and Boundary: opponent four exhaustible modes per battlefield instance; optional ordered hand exchange and first-spell strict-cheaper reveal/shuffle excluding hit before optional exact-face cast.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/45588/"
+  ],
+  "cards": [
+    {
+      "id": "dmex08-215",
+      "name": "並替と選択の門",
+      "canonicalId": "dmex08-215",
+      "printId": "dmex08-215",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-215",
+      "faces": [
+        {
+          "name": "並替と選択の門",
+          "typeText": "D2フィールド",
+          "civilizationText": "光/闇/火",
+          "civilizations": [
+            "光",
+            "闇",
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "自分のターンの終わりに、相手は次のうち、このゲーム中まだ選んでいないものを１つ選び、自分がそれを使う。\n▶︎GR召喚を３回する。\n▶︎サイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出す。\n▶︎自分の山札を見る。その中からクリーチャーを１体選び、バトルゾーンに出す。その後、山札をシャッフルする。\n▶︎クリーチャーを１体、自分の墓地からバトルゾーンに出す。\n（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "d2Field": true,
+        "g174End": [
+          {
+            "op": "Choose",
+            "opponentChooses": true,
+            "g184Modes": true,
+            "g2524BattleModes": "sortingGate",
+            "modes": [
+              {
+                "label": "GR召喚を3回する",
+                "defs": [
+                  {
+                    "op": "AuraGr1353"
+                  },
+                  {
+                    "op": "AuraGr1353"
+                  },
+                  {
+                    "op": "AuraGr1353"
+                  }
+                ]
+              },
+              {
+                "label": "サイキックを超次元から1体出す",
+                "defs": [
+                  {
+                    "op": "ExtraElement1990",
+                    "g2388AnyCost": true,
+                    "filter": {
+                      "creature": true,
+                      "g1085Psychic": true
+                    },
+                    "optional": false
+                  }
+                ]
+              },
+              {
+                "label": "山札からクリーチャーを1体出す",
+                "defs": [
+                  {
+                    "op": "LookDeploy530",
+                    "g201Search": true,
+                    "limit": 1,
+                    "g749Required": true,
+                    "filter": {
+                      "creature": true
+                    },
+                    "rest": "shuffle"
+                  }
+                ]
+              },
+              {
+                "label": "墓地からクリーチャーを1体出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "optional": false,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-215.jpg",
+      "imageSha256": "8f12fd4f2d294c2d0ef7aee37fc4b823b5d7a94916ebd6e18b1a6958336b9e1a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-215-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ada7859b966628457978a76eb7d83f9363d7cc639b9db9072f63cd9f48355cda",
+        "allSearchIds": [
+          "dm23ex2-034",
+          "dmex08-215"
+        ],
+        "allExactPrints": [
+          "dmex08-215",
+          "dm23ex2-034"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:52:32.399Z",
+        "sha256": "0719604cfe1ced053070cd6ba949914258c0efe83b87aa53e6f5cae4becf4e80",
+        "facesMatched": true,
+        "imageSha256": "8f12fd4f2d294c2d0ef7aee37fc4b823b5d7a94916ebd6e18b1a6958336b9e1a"
+      }
+    },
+    {
+      "id": "dm24ex2-040",
+      "name": "運命の境界線",
+      "canonicalId": "dm24ex2-040",
+      "printId": "dm24ex2-040",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-040",
+      "faces": [
+        {
+          "name": "運命の境界線",
+          "typeText": "D2フィールド",
+          "civilizationText": "光/水/闇/火/自然",
+          "civilizations": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分のターンのはじめに、自分の手札を好きな枚数、好きな順序で山札の下に置き、その後、同じ枚数のカードを引く。\n各ターン、自分がはじめて呪文を唱えた時、自分の山札の上から、それよりコストが小さい呪文が出るまで表向きにし、その呪文以外の山札をシャッフルした後、それをコストを支払わずに唱えてもよい。唱えなかったら、その呪文を山札の下に置く。\n（他のD２フィールドが出た時、このD２フィールドを破壊する）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "d2Field": true,
+        "g1669D2Start": true,
+        "g174Start": [
+          {
+            "op": "BoundaryHand2524"
+          }
+        ],
+        "g204SpellWatch": {
+          "g1189Tamaseed": true,
+          "who": "self",
+          "g965FirstSpell": true,
+          "defs": [
+            {
+              "op": "BoundaryReveal2524"
+            }
+          ]
+        },
+        "manaValue": 0
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex2-040.jpg",
+      "imageSha256": "c44e9cfe003d6ef236516976458aea7fa9de2098e46bdad7a604f763253c31fc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex2-040-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c7ee12ca567ef6b27bd68a520027df51e6d44f51913e457286c7eb127f243dc2",
+        "allSearchIds": [
+          "dm24ex2-040"
+        ],
+        "allExactPrints": [
+          "dm24ex2-040"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:52:32.399Z",
+        "sha256": "f0208f4a57b1fdb567aef0425416c5e87a213a72b001c770818d70fadf8e1848",
+        "facesMatched": true,
+        "imageSha256": "c44e9cfe003d6ef236516976458aea7fa9de2098e46bdad7a604f763253c31fc"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm23ex2-034",
+      "name": "並替と選択の門",
+      "canonicalId": "dmex08-215",
+      "printId": "dm23ex2-034",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-034",
+      "faces": [
+        {
+          "name": "並替と選択の門",
+          "typeText": "D2フィールド",
+          "civilizationText": "光/闇/火",
+          "civilizations": [
+            "光",
+            "闇",
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "自分のターンの終わりに、相手は次のうち、このゲーム中、このカードの効果でまだ選んでいないものを１つ選び、自分がそれを使う。\n▶GR召喚を３回する。\n▶サイキック・クリーチャーを１体、自分の超次元ゾーンから出す。\n▶自分の山札を見る。その中からクリーチャーを１体出す。その後、山札をシャッフルする。\n▶クリーチャーを１体、自分の墓地から出す。\n（他のD２フィールドが出た時、このD２フィールドを破壊する）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "d2Field": true,
+        "g174End": [
+          {
+            "op": "Choose",
+            "opponentChooses": true,
+            "g184Modes": true,
+            "g2524BattleModes": "sortingGate",
+            "modes": [
+              {
+                "label": "GR召喚を3回する",
+                "defs": [
+                  {
+                    "op": "AuraGr1353"
+                  },
+                  {
+                    "op": "AuraGr1353"
+                  },
+                  {
+                    "op": "AuraGr1353"
+                  }
+                ]
+              },
+              {
+                "label": "サイキックを超次元から1体出す",
+                "defs": [
+                  {
+                    "op": "ExtraElement1990",
+                    "g2388AnyCost": true,
+                    "filter": {
+                      "creature": true,
+                      "g1085Psychic": true
+                    },
+                    "optional": false
+                  }
+                ]
+              },
+              {
+                "label": "山札からクリーチャーを1体出す",
+                "defs": [
+                  {
+                    "op": "LookDeploy530",
+                    "g201Search": true,
+                    "limit": 1,
+                    "g749Required": true,
+                    "filter": {
+                      "creature": true
+                    },
+                    "rest": "shuffle"
+                  }
+                ]
+              },
+              {
+                "label": "墓地からクリーチャーを1体出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "optional": false,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-034.jpg",
+      "imageSha256": "dd3a093d8e0b29d65f4cf7409ee2bfbfa320693c0941e7f3d068fbfe42c4ff32",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex2-034-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ada7859b966628457978a76eb7d83f9363d7cc639b9db9072f63cd9f48355cda",
+        "allSearchIds": [
+          "dm23ex2-034",
+          "dmex08-215"
+        ],
+        "allExactPrints": [
+          "dmex08-215",
+          "dm23ex2-034"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:52:32.399Z",
+        "sha256": "60860153fdfe31fe752c6597eb6ab3e45a987e904805a4139d7c77e711556330",
+        "facesMatched": true,
+        "imageSha256": "dd3a093d8e0b29d65f4cf7409ee2bfbfa320693c0941e7f3d068fbfe42c4ff32"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45588/",
+      "sha256": "aab7d2f95ba692546ea0fba2443d3ca50e77434b7280e2cf0a157ecee8f3b362",
+      "checkedAt": "2026-12-03T11:52:32.399Z",
+      "reproduced": true,
+      "tests": "tests/standard2524-effects.test.mjs",
+      "ruling": "よくある質問 Q自分がこのターンはじめてコスト４の呪文を唱えた際、《運命の境界線》の「自分がはじめて呪文を唱えた時」の能力で山札の上から《水晶の祈り / クリスタル・ドゥーム》が表向きになりました。 この《水晶の祈り / クリスタル・ドゥーム》を≪クリスタル・ドゥーム≫としてコストを支払わずに唱えられますか？ Aいいえ、唱えられません。コスト４の呪文を唱えて能力がトリガーしているので、唱える場合≪水晶の祈り≫として唱えることしかできません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr22-013",
+      "name": "Dの天牢 ジェイルハウスロック",
+      "reason": "Official face/image and QAold37879 reviewed. Opponent tapped creatures must move simultaneously, ordered by switch controller into one NEW face-up shield group; native single-host shieldAttach requires existing group and cannot supply full multi-root snapshot/replacement semantics. Hold rather than implement sequential shield moves."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr22-013",
+      "dmex08-304",
+      "dm23ex2-021"
+    ],
+    "rulingScope": "All4 official images reviewed: SortingGate original+2023 latest wording and Boundary; Jailhouse held. SortingGate mandatory opponent choice among unchosen modes even when mode cannot do anything, all four exhausted safely, per-source incarnation history persists each turn/save, resets after real zone departure; original/reprint aliases remain one gamecard. Boundary own start optional ordered0..all hand->bottom then draw exactly moved; first actual spell each turn including enemy turn and casts before field entered. Public reveal until first physical with cheaper SPELL FACE, shuffle all other deck before cast/decline, do not shuffle protected hit or expose hidden unrevealed cards; QA45588 cheap twin face only, not expensive alternate face. No full npm test or publication. Native library-look/reveal prohibitions prevent revealing/shuffling/selecting a hidden hit (QA41471 related rule); no hit retained outside library. End-of-turn opponent mode choice uses canonical score0 to preserve exact encrypted/JSON legal action comparison. Additional encrypted Gate actor change and one-card Boundary decline pass.",
+    "additionalRuns": [
+      "focused-2524-edge",
+      "related-2524-extra"
+    ],
+    "resolvedAttempts": "Official verifier caught omitted printed mana0 on Boundary before registration; fixed pin/spec/manifest. Focused fixtures initially used non-Psychic Hannibal, ShellStorm instead of DeathSmoke, and incorrect library-lock fixture; corrected actual canonical IDs. Restore exposed -0 mode scores; normalized zero to canonical0 in shared Choose. Added library-lock early guard to Boundary per official QA41471 and verified originalQQ, newQQG, Mestapo. Final focused51 plus extra4 and related12 pass."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T11:52:32.399Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmex08-215": 4,
+      "dm24ex2-040": 4,
+      "dm23ex2-034": 4
+    }
+  },
+  "relatedRuleEvidence": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41471/",
+      "sha256": "93d2288dcb94e407035c26aa3c6623a634d7f4846000d04e924ac0bc34bdc600",
+      "file": "tmp/duema-target-10000/research/qa-41471.html",
+      "scope": "General library-look/reveal prohibition applied to Boundary; full MomokingdomX example is not claimed as reproduced.",
+      "body": "相手の《Q.Q.QX. / 終葬 5.S.D.》がバトルゾーンにいる状況です。自分の《禁断英雄 モモキングダムX》の「出た時」や「自分の他のレクスターズが出た時」の能力はどうなりますか？ A自分の山札を見ることができないため、「出た時」の能力は何もしません。「自分の他のレクスターズが出た時」の能力は、山札を表向きにできないので、裏向きのままカードを下に置きます。 表向きにしたカードや見ているカードの中から指定のカードを移動させる効果は、山札を見ることができない状況では何もしません。ただし、表向きにして、単にそのカードを移動させるだけの効果は、山札を見ることができない状況でも、裏向きのまま処理を行います。 "
+    }
+  ],
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

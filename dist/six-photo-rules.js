@@ -4568,6 +4568,24 @@ export function createSixPhotoRules(api){
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
   start(s,t,[{op:'Offer',title:'カードを1枚引き、光か水のコスト6以下の呪文を唱える？',defs:[{op:'Draw',n:1},{op:'Execute',origin:'hand',spellOnly:true,max:6,optional:true,filter:{g228Face:{type:'spell',max:6},any:[{g228Face:{type:'spell',color:'光',max:6}},{g228Face:{type:'spell',color:'水',max:6}}]}}]}]);break;
  }
+ case'g34_BoundaryHand2524':{
+  const selected=t.selected||[],rows=own.hand.filter(x=>!selected.includes(x.uid));
+  if(t.done||!rows.length){let n=0;for(const uid of selected)if(zoneMove(s,t.p,'hand',uid,'deck',t))n++;if(n)api.draw(s,t.p,n);break;}
+  choice(s,{...t,selected},'山札の下に置く手札を好きな枚数・順序で選ぶ',[...rows.map(x=>opt(card(x).name,x.uid,0,x.cardId)),opt('この枚数で入れ替える（0枚も可）',null,1)]);break;
+ }
+ case'g34_BoundaryReveal2524':{
+  if(api.deckLocked(s,t.p))break;
+  const max=t.castCost==='∞'?Infinity:Number(t.castCost),available=own.deck.filter(x=>!reserved(own).has(x.uid)),below=x=>faces(card(x)).some(c=>c.type==='spell'&&cost(c)<max),index=available.findIndex(below),ids=look(s,{...t,n:index<0?available.length:index+1,public:true,g1826PublicReveal:true}),hit=index<0?null:own.deck.find(x=>x.uid===ids.at(-1));
+  for(const uid of ids)release(s,t.p,uid);
+  if(!hit){api.shuffleLibrary(s,t.p);break;}
+  const at=own.deck.indexOf(hit);remove(own.deck,hit.uid);api.shuffleLibrary(s,t.p);own.deck.splice(Math.min(at,own.deck.length),0,hit);(own.g34Protected??=[]).push(hit.uid);
+  put(s,{...t,op:'g34_BoundaryCast2524',target:{uid:hit.uid,serial:hit.zoneSerial||0},max:max===Infinity?'∞':max,g1660PublicPeek:ids.map(uid=>({id:uid===hit.uid?hit.cardId:available.find(x=>x.uid===uid)?.cardId,label:'運命の境界線で公開したカード'}))});break;
+ }
+ case'g34_BoundaryCast2524':{
+  const x=own.deck.find(y=>y.uid===t.target.uid&&(y.zoneSerial||0)===t.target.serial),max=t.max==='∞'?Infinity:Number(t.max);if(!x)break;
+  const rows=faces(card(x)).flatMap((c,face)=>c.type==='spell'&&cost(c)<max&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')?[opt(c.name+'を唱える',face,20+cost(c),x.cardId)]:[]);
+  choice(s,t,'公開された、より低コストの呪文を唱える？',[...rows,opt('唱えず山札の下に置く',null,0)]);break;
+ }
  case'g34_GRQXMark2523':{const y=s.players[1-t.p].gr?.[3];if(y){y.g11Sideways=true;api.log(s,t.p,'grSideways','相手の超GRの上から4枚目を横向きにした',{cardId:t.source});}break;}
  case'g34_GRQXLose2523':api.finish(s,1-t.loser,'G.R.QX.：横向きのカードが超GRから離れた','loss','grqx');break;
  case'g34_GRQXEnd2523':choice(s,t,'相手の山札か超GRを選ぶ',[opt('山札',0,4),opt('超GR',1,4)]);break;
@@ -11733,8 +11751,9 @@ export function createSixPhotoRules(api){
   const options=t.modes.flatMap((m,i)=>m.requiresEvolution&&!evolved||
    m.condition&&!ownCondition(s,t.p,m.condition,t.uid,t.incarnation)||
    t.g1612DistinctModes&&t.modeSelections?.includes(i)||
-   t.modesOncePerTurn&&used792(s,t,modeUse1170(t,i))
-   ?[]:[opt(m.label||'効果'+(i+1),i,t.g184Modes?sign*modeScore(s,t,m.defs):m.score??10)]);
+   t.modesOncePerTurn&&used792(s,t,modeUse1170(t,i))||
+   t.g2524BattleModes&&(s.g2524BattleModes?.[t.g2524BattleModes+':'+key(t)]||[]).includes(i)
+   ?[]:[opt(m.label||'効果'+(i+1),i,t.g184Modes?(sign*modeScore(s,t,m.defs)||0):m.score??10)]);
   choice(s,t,t.title||title,options,chooser);
   break;
  }
@@ -14822,6 +14841,13 @@ export function createSixPhotoRules(api){
   }
   break;
  case'g34_TotemChoose1945':put(s,{...t,groups:t.groups.slice(1),selected:v===null?t.selected:[...t.selected,t.groups[0].entries[v]]});break;
+ case'g34_BoundaryHand2524':put(s,v?{...t,selected:[...t.selected,v]}:{...t,done:true});break;
+ case'g34_BoundaryCast2524':{
+  const x=own.deck.find(y=>y.uid===t.target.uid&&(y.zoneSerial||0)===t.target.serial);release(s,t.p,t.target.uid);if(!x)break;
+  if(v===null)zoneMove(s,t.p,'deck',x.uid,'deck',t);
+  else{const c=faces(card(x))[v],max=t.max==='∞'?Infinity:Number(t.max);if(c?.type==='spell'&&cost(c)<max&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck'))cast(s,t.p,x.uid,true,null,v,null,'deck','運命の境界線');else zoneMove(s,t.p,'deck',x.uid,'deck',t);}
+  break;
+ }
  case'g34_GRQXEnd2523':start(s,t,[{op:'Offer',title:'選んだ方の上から1枚を相手のマナへ置く？',defs:[{op:'GRQXRamp2523',origin:v===0?'deck':'gr'}]}]);break;
  case'g34_Hiryuto2523':put(s,v?{...t,selected:[...t.selected,v]}:{...t,done:true});break;
  case'g34_HiryutoRest2523':put(s,{...t,ordered:[...t.ordered,v]});break;
@@ -14831,6 +14857,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Choose':{
+  if(t.g2524BattleModes){const k=t.g2524BattleModes+':'+key(t);((s.g2524BattleModes??={})[k]??=[]).push(v);}
   if(t.modesOncePerTurn)(s.once??={})[onceKey792(t,modeUse1170(t,v))]=s.turn;
   if(t.g1045Preselect){
    // Choose all modes before resolution and apply them in printed order (QA 40186).
@@ -16067,7 +16094,7 @@ const grave=s.players[p].grave.flatMap(x=>{
 
   for(const {owner,x,watch}of spellWatches(s,p,c,origin))
    if(!watch.g965FirstSpell||firstSpell)
-    queue(s,owner,x,watch.defs.map(d=>d.g2025SameSpell?{...d,g2025SpellName:c.name}:['CastCostDeploy595','CastCostSpell1656','AugusteSpell1997'].includes(d.op)?{...d,castCost:c.cost}:d));
+    queue(s,owner,x,watch.defs.map(d=>d.g2025SameSpell?{...d,g2025SpellName:c.name}:['CastCostDeploy595','CastCostSpell1656','AugusteSpell1997','BoundaryReveal2524'].includes(d.op)?{...d,castCost:c.cost}:d));
   if(race(c,'魔導具'))magicToolUse976(s,p);
   for(const x of s.players[p].grave)if(!x.faceDown&&card(x).g847SpellGraveReturn)
    send(s,p,x,'GraveReturn754',{serial:x.zoneSerial||0});

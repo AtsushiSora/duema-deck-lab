@@ -389723,20 +389723,146 @@
       ],
       "supportBatch": "phase-2523",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-215",
+      "name": "並替と選択の門",
+      "civ": "光/闇/火",
+      "civilizations": [
+        "光",
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "自分のターンの終わりに、相手は次のうち、このゲーム中まだ選んでいないものを１つ選び、自分がそれを使う。\n▶︎GR召喚を３回する。\n▶︎サイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出す。\n▶︎自分の山札を見る。その中からクリーチャーを１体選び、バトルゾーンに出す。その後、山札をシャッフルする。\n▶︎クリーチャーを１体、自分の墓地からバトルゾーンに出す。\n（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-215",
+      "limit": 4,
+      "d2Field": true,
+      "g174End": [
+        {
+          "op": "Choose",
+          "opponentChooses": true,
+          "g184Modes": true,
+          "g2524BattleModes": "sortingGate",
+          "modes": [
+            {
+              "label": "GR召喚を3回する",
+              "defs": [
+                {
+                  "op": "AuraGr1353"
+                },
+                {
+                  "op": "AuraGr1353"
+                },
+                {
+                  "op": "AuraGr1353"
+                }
+              ]
+            },
+            {
+              "label": "サイキックを超次元から1体出す",
+              "defs": [
+                {
+                  "op": "ExtraElement1990",
+                  "g2388AnyCost": true,
+                  "filter": {
+                    "creature": true,
+                    "g1085Psychic": true
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            {
+              "label": "山札からクリーチャーを1体出す",
+              "defs": [
+                {
+                  "op": "LookDeploy530",
+                  "g201Search": true,
+                  "limit": 1,
+                  "g749Required": true,
+                  "filter": {
+                    "creature": true
+                  },
+                  "rest": "shuffle"
+                }
+              ]
+            },
+            {
+              "label": "墓地からクリーチャーを1体出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": false,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2524",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-040",
+      "name": "運命の境界線",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "自分のターンのはじめに、自分の手札を好きな枚数、好きな順序で山札の下に置き、その後、同じ枚数のカードを引く。\n各ターン、自分がはじめて呪文を唱えた時、自分の山札の上から、それよりコストが小さい呪文が出るまで表向きにし、その呪文以外の山札をシャッフルした後、それをコストを支払わずに唱えてもよい。唱えなかったら、その呪文を山札の下に置く。\n（他のD２フィールドが出た時、このD２フィールドを破壊する）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-040",
+      "limit": 4,
+      "d2Field": true,
+      "g1669D2Start": true,
+      "g174Start": [
+        {
+          "op": "BoundaryHand2524"
+        }
+      ],
+      "g204SpellWatch": {
+        "g1189Tamaseed": true,
+        "who": "self",
+        "g965FirstSpell": true,
+        "defs": [
+          {
+            "op": "BoundaryReveal2524"
+          }
+        ]
+      },
+      "supportBatch": "phase-2524",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2523,
-    "checkedAt": "2026-12-03T11:37:55.231Z",
-    "baseCount": 11542,
+    "phase": 2524,
+    "checkedAt": "2026-12-03T11:52:32.399Z",
+    "baseCount": 11544,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11544,
+    "totalCount": 11546,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40876/",
-      "https://dm.takaratomy.co.jp/rule/qa/40874/",
-      "https://dm.takaratomy.co.jp/rule/qa/40875/"
+      "https://dm.takaratomy.co.jp/rule/qa/45588/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -430527,6 +430653,23 @@
         "totalCount": 11542,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2523,
+        "checkedAt": "2026-12-03T11:37:55.231Z",
+        "baseCount": 11542,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11544,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40876/",
+          "https://dm.takaratomy.co.jp/rule/qa/40874/",
+          "https://dm.takaratomy.co.jp/rule/qa/40875/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

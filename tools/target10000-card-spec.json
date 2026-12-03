@@ -186270,5 +186270,232 @@
         }
       ]
     }
+  },
+  "dmex08-215": {
+    "phase": 2524,
+    "faces": [
+      {
+        "name": "並替と選択の門",
+        "typeText": "D2フィールド",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のターンの終わりに、相手は次のうち、このゲーム中まだ選んでいないものを１つ選び、自分がそれを使う。\n▶︎GR召喚を３回する。\n▶︎サイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出す。\n▶︎自分の山札を見る。その中からクリーチャーを１体選び、バトルゾーンに出す。その後、山札をシャッフルする。\n▶︎クリーチャーを１体、自分の墓地からバトルゾーンに出す。\n（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "d2Field": true,
+      "g174End": [
+        {
+          "op": "Choose",
+          "opponentChooses": true,
+          "g184Modes": true,
+          "g2524BattleModes": "sortingGate",
+          "modes": [
+            {
+              "label": "GR召喚を3回する",
+              "defs": [
+                {
+                  "op": "AuraGr1353"
+                },
+                {
+                  "op": "AuraGr1353"
+                },
+                {
+                  "op": "AuraGr1353"
+                }
+              ]
+            },
+            {
+              "label": "サイキックを超次元から1体出す",
+              "defs": [
+                {
+                  "op": "ExtraElement1990",
+                  "g2388AnyCost": true,
+                  "filter": {
+                    "creature": true,
+                    "g1085Psychic": true
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            {
+              "label": "山札からクリーチャーを1体出す",
+              "defs": [
+                {
+                  "op": "LookDeploy530",
+                  "g201Search": true,
+                  "limit": 1,
+                  "g749Required": true,
+                  "filter": {
+                    "creature": true
+                  },
+                  "rest": "shuffle"
+                }
+              ]
+            },
+            {
+              "label": "墓地からクリーチャーを1体出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": false,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm23ex2-034": {
+    "phase": 2524,
+    "faces": [
+      {
+        "name": "並替と選択の門",
+        "typeText": "D2フィールド",
+        "civilizationText": "光/闇/火",
+        "civilizations": [
+          "光",
+          "闇",
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "自分のターンの終わりに、相手は次のうち、このゲーム中、このカードの効果でまだ選んでいないものを１つ選び、自分がそれを使う。\n▶GR召喚を３回する。\n▶サイキック・クリーチャーを１体、自分の超次元ゾーンから出す。\n▶自分の山札を見る。その中からクリーチャーを１体出す。その後、山札をシャッフルする。\n▶クリーチャーを１体、自分の墓地から出す。\n（他のD２フィールドが出た時、このD２フィールドを破壊する）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "d2Field": true,
+      "g174End": [
+        {
+          "op": "Choose",
+          "opponentChooses": true,
+          "g184Modes": true,
+          "g2524BattleModes": "sortingGate",
+          "modes": [
+            {
+              "label": "GR召喚を3回する",
+              "defs": [
+                {
+                  "op": "AuraGr1353"
+                },
+                {
+                  "op": "AuraGr1353"
+                },
+                {
+                  "op": "AuraGr1353"
+                }
+              ]
+            },
+            {
+              "label": "サイキックを超次元から1体出す",
+              "defs": [
+                {
+                  "op": "ExtraElement1990",
+                  "g2388AnyCost": true,
+                  "filter": {
+                    "creature": true,
+                    "g1085Psychic": true
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            {
+              "label": "山札からクリーチャーを1体出す",
+              "defs": [
+                {
+                  "op": "LookDeploy530",
+                  "g201Search": true,
+                  "limit": 1,
+                  "g749Required": true,
+                  "filter": {
+                    "creature": true
+                  },
+                  "rest": "shuffle"
+                }
+              ]
+            },
+            {
+              "label": "墓地からクリーチャーを1体出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "optional": false,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24ex2-040": {
+    "phase": 2524,
+    "faces": [
+      {
+        "name": "運命の境界線",
+        "typeText": "D2フィールド",
+        "civilizationText": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分のターンのはじめに、自分の手札を好きな枚数、好きな順序で山札の下に置き、その後、同じ枚数のカードを引く。\n各ターン、自分がはじめて呪文を唱えた時、自分の山札の上から、それよりコストが小さい呪文が出るまで表向きにし、その呪文以外の山札をシャッフルした後、それをコストを支払わずに唱えてもよい。唱えなかったら、その呪文を山札の下に置く。\n（他のD２フィールドが出た時、このD２フィールドを破壊する）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "d2Field": true,
+      "g1669D2Start": true,
+      "g174Start": [
+        {
+          "op": "BoundaryHand2524"
+        }
+      ],
+      "g204SpellWatch": {
+        "g1189Tamaseed": true,
+        "who": "self",
+        "g965FirstSpell": true,
+        "defs": [
+          {
+            "op": "BoundaryReveal2524"
+          }
+        ]
+      },
+      "manaValue": 0
+    }
   }
 }
