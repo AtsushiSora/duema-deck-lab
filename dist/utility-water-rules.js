@@ -38,8 +38,8 @@ export function createUtilityWaterRules(api){
   const rows=own.deck.filter(x=>!reserved.has(x.uid)).slice(0,api.lookCount(s,t.p,t.n));
   if(!rows.length)return;
   api.log(s,t.p,'reveal',card(t.source).name+'：山札の上'+rows.length+'枚を公開：'+rows.map(x=>card(x).name).join('・'),{cardId:t.source});
-  const moved=rows.map(x=>api.remove(own.deck,x.uid)).filter(Boolean);
-  for(const x of moved){const to=faces(card(x)).some(c=>colors(c).some(color=>t.colors.includes(color)))?'hand':'grave';api.clear(x,to);api.addZone(s,t.p,to,x);}
+  const plans=rows.map(x=>({uid:x.uid,to:faces(api.zoneCard(s,t.p,x,'deck')).some(c=>colors(c).some(color=>t.colors.includes(color)))?'hand':'grave'}));
+  for(const {uid,to}of plans){const x=api.remove(own.deck,uid);if(x){api.clear(x,to);api.addZone(s,t.p,to,x);}}
   api.deckCheck(s,t.p);
  }
  function run(s,t){if(!t.op.startsWith('g52_'))return false;const own=s.players[t.p];switch(t.op){

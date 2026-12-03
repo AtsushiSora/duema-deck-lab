@@ -931,6 +931,7 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g2515OwnSev)return creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).includes(exactName('セブ・コアクマン')));
   if(f.g2501AllTapped)return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).every(x=>x.tapped);
   if(f.g2501NoGenji)return !creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&card(x).psychic&&battleNames676(s,x).some(n=>exactName(n).includes('GENJI・XX')));
   if(f.g2497OwnBattleWin)return s.active===p&&s.g587BattleWins?.turn===s.turn&&!!s.g587BattleWins.players[p];
@@ -10536,6 +10537,11 @@ export function createSixPhotoRules(api){
   start(s,t,caps.map(max=>({op:'Select',origin:'extra',deploy:true,n:1,optional:true,g1104PsychicFaces:true,
    filter:{creature:true,g1085Psychic:true,max:max===Infinity?'∞':max},
    title:'墓地に置いたカードのコスト'+(max===Infinity?'∞':max)+'以下のサイキックを1体まで出す'})));
+  break;
+ }
+ case'g34_DimitriEnd2515':{
+  if(own.grave.some(x=>faces(api.zoneCard(s,t.p,x,'grave')).some(c=>String(c.name||'').includes('ロマノフ'))))start(s,t,[{op:'Mill',n:1}]);
+  else if(!api.deckLocked(s,t.p))start(s,t,[{op:'Offer',title:'山札を見てロマノフを1枚墓地に置き、シャッフルする？',defs:[{op:'Look',g201Search:true,g841DeckPeek:true,rest:'shuffle',stages:[{to:'grave',n:1,optional:false,filter:{name:'ロマノフ'}}]}]}]);
   break;
  }
  case'g34_MillSpell1578':{
