@@ -3848,9 +3848,11 @@ export function createSixPhotoRules(api){
  case'g34_Helsekai2388':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown).length,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true}]);break;
  case'g34_Zabi2394':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&y.uid!==t.uid).length,excludeUid:t.uid,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true,g2394Zabi:true}]);break;
  case'g34_Googol2398':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&y.uid!==t.uid).length,excludeUid:t.uid,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true,g2398Googol:true}]);break;
+ case'g34_USPunk2486':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:'all',g179Other:true,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true,g2486US:true}]);break;
  case'g34_HelsekaiAfter2388':{
   // Official39391/45123 and rulechange31661: count attempted destruction, never its replacement's victim.
   const n=t.refs.length;
+  if(t.g2486US){if(n)start(s,t,[{op:'Draw',n},{op:'Select',origin:'hand',n,deploy:true,g2402Doron:true,filter:{g1490Exile:true}}]);break;}
   if(n)start(s,t,t.g2394Zabi?Array.from({length:n},()=>({op:'ExtraElement1990',max:6,filter:{creature:true,g1085Psychic:true},optional:true})):t.g2398Googol?Array.from({length:n},()=>({op:'Select',zones:['hand','grave'],n:1,deploy:true,optional:true,filter:{creature:true,max:8,any:[{color:'水'},{color:'闇'}]}})):[{op:'Select',origin:'battle',owner:'opponent',n,to:'grave',filter:{creature:true}}]);break;
  }
  case'g34_DodoWatch2404':(s.extLimits??=[]).push({kind:'g2404DodoWatch',player:t.p,source:t.source,turn:s.turn,expires:'end',who:s.active});break;

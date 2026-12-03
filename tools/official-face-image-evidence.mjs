@@ -31,6 +31,17 @@ export async function verifiedOfficialFaces(html,row,fetchImage=async source=>{c
   assert.equal(createHash('sha256').update(await fetchImage(combined.image)).digest('hex'),combined.imageSha256);
   return complete;
  }
+ if(row.infiniteCostImageEvidence){
+  const ev=row.infiniteCostImageEvidence;
+  assert.ok(['dmx22b-014','dm22ex1-Cho22'].includes(row.id));
+  assert.equal(faces.length,1);assert.equal(faces[0].typeText,'エグザイル・クリーチャー');
+  assert.equal(faces[0].cost,null);assert.equal(faces[0].costText,'');assert.ok(faces[0].missingFields.includes('cost'));
+  assert.equal(ev.printedCost,'∞');assert.ok(ev.reviewedAt&&ev.reason);assert.match(ev.sha256,/^[a-f0-9]{64}$/);
+  const src=html.match(/class=["']card-img["'][^>]*>\s*<img[^>]*src=["']([^"']+)/)?.[1];assert.ok(src);
+  assert.equal(ev.source,new URL(src,row.source).href);assert.equal(new URL(ev.source).hostname,'dm.takaratomy.co.jp');
+  assert.equal(createHash('sha256').update(await fetchImage(ev.source)).digest('hex'),ev.sha256);
+  faces[0].costText='∞';faces[0].missingFields=faces[0].missingFields.filter(x=>x!=='cost');
+ }
  if(!evidence)return faces;
  assert.ok(evidence.reviewedAt&&evidence.reason);assert.match(evidence.sha256,/^[a-f0-9]{64}$/);
  const src=html.match(/class=["']card-img["'][^>]*>\s*<img[^>]*src=["']([^"']+)/)?.[1];assert.ok(src);
