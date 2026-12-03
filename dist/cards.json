@@ -392211,18 +392211,131 @@
       ],
       "supportBatch": "phase-2552",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-073",
+      "name": "星増樹＜あきない遊びだぜ！＞",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "ジャイアント・ドラゴン/Jack-Pot",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーが出た時、自分の山札の上から１枚をタップしてマナゾーンに置く。その後、自分のマナゾーンにJack-Potカードが３枚以上あれば、自分の山札の上からもう１枚、タップしてマナゾーンに置く。\n龍マナ武装 5：このクリーチャーが攻撃する時、自分のマナゾーンにドラゴン・クリーチャーが５体以上あれば、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-073",
+      "limit": 4,
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 1,
+          "tapped": true
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 3,
+              "filter": {
+                "faceUp": true,
+                "anyFaceRace": "Jack-Pot"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1,
+              "tapped": true
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "faceUp": true,
+                "g228Face": {
+                  "type": "creature",
+                  "raceAll": [
+                    "ドラゴン"
+                  ]
+                }
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "to": "mana",
+              "toOwnerMana": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2553",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-028",
+      "name": "蒼斬しのぶ＜やったるばい！＞",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 12000,
+      "race": "ポセイディア・ドラゴン/シノビ/アオハル組",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nT・ブレイカー\n相手がカードを実行した時、そのターン、相手のクリーチャーは攻撃もブロックもできない。\n自分のアオハル組が攻撃する時、相手のクリーチャーを１体選び、持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-028",
+      "limit": 4,
+      "gStrike": true,
+      "justDiver": true,
+      "breaker": 3,
+      "g1088ExecuteWatch": "shinobu2553",
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "race": "アオハル組"
+        },
+        "defs": [
+          {
+            "op": "Target",
+            "to": "hand",
+            "toOwnerHand": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2553",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2552,
-    "checkedAt": "2026-12-03T20:13:13.339Z",
-    "baseCount": 11592,
-    "newEffectCards": 1,
+    "phase": 2553,
+    "checkedAt": "2026-12-03T20:26:35.745Z",
+    "baseCount": 11593,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11593,
+    "totalCount": 11595,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39773/"
+      "https://dm.takaratomy.co.jp/rule/qa/49216/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -433463,6 +433576,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40883/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2552,
+        "checkedAt": "2026-12-03T20:13:13.339Z",
+        "baseCount": 11592,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11593,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39773/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -16393,6 +16393,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   for(const x of creatures(s,enemy)){
    if(api.ignored(s,x))continue;
    const kind=card(x).g1088ExecuteWatch;
+   if(kind==='shinobu2553')queue(s,enemy,x,[{op:'Freeze262',g190Freeze:'end',filter:{creature:true}}]);
    if(kind==='platinum')queue(s,enemy,x,[{op:'Draw',n:1,optional:true}]);
    if(kind==='fukafuchi'&&s.active===p&&s.once?.['g1088Fukafuchi:'+key(x)]!==s.turn)
     send(s,enemy,x,'Fukafuchi1088');
