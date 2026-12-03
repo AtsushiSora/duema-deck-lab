@@ -389580,19 +389580,82 @@
       },
       "supportBatch": "phase-2521",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-016",
+      "name": "庵野しゅうら＜楽しんでね！＞",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 13500,
+      "race": "キング・コマンド・ドラゴン/Jack-Pot",
+      "text": "{GS} G・ストライク\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\n龍マナ武装 5：各ターンに１度、相手のクリーチャーが破壊された時、自分のマナゾーンにドラゴン・クリーチャーが５体以上あれば、自分の山札の上から５枚を見てもよい。その中からJack-Potを１つ出してもよい。残りを好きな順序で山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-016",
+      "limit": 4,
+      "gStrike": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "tapAll",
+      "g303DeathWatch": {
+        "opponent": true,
+        "g891LookBackSelf": true,
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1197ManaCount": {
+                "min": 5,
+                "filter": {
+                  "faceUp": true,
+                  "g228Face": {
+                    "type": "creature",
+                    "raceAll": [
+                      "ドラゴン"
+                    ]
+                  }
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "g792Once": "shuraJackPot2522",
+                "title": "山札の上5枚を見てJack-Potを出す？",
+                "defs": [
+                  {
+                    "op": "LookDeploy530",
+                    "n": 5,
+                    "limit": 1,
+                    "g841DeckPeek": true,
+                    "rest": "bottom",
+                    "filter": {
+                      "race": "Jack-Pot"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2522",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2521,
-    "checkedAt": "2026-12-03T11:12:59.471Z",
-    "baseCount": 11540,
+    "phase": 2522,
+    "checkedAt": "2026-12-03T11:21:06.521Z",
+    "baseCount": 11541,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11541,
+    "totalCount": 11542,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36139/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36140/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -430353,6 +430416,22 @@
         "totalCount": 11540,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2521,
+        "checkedAt": "2026-12-03T11:12:59.471Z",
+        "baseCount": 11540,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11541,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36139/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36140/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

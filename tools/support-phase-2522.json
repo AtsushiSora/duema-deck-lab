@@ -1,0 +1,337 @@
+{
+  "phase": 2522,
+  "baseline": "f8ec2ba29e1dd6bf4872e7621721d61f0fcf9aa5",
+  "checkedAt": "2026-12-03T11:21:06.521Z",
+  "baseCount": 11541,
+  "target": 11849,
+  "description": "Anno Shura full native GStrike/speed/T breaker/opponent all-creature entry tap and once-each-turn optional Dragon mana5 opponent destruction Jack-Pot top5 deployment.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dm26ex3-016",
+      "name": "庵野しゅうら＜楽しんでね！＞",
+      "canonicalId": "dm26ex3-016",
+      "printId": "dm26ex3-016",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-016",
+      "faces": [
+        {
+          "name": "庵野しゅうら＜楽しんでね！＞",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/火",
+          "civilizations": [
+            "光",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "{GS} G・ストライク\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\n龍マナ武装 5：各ターンに１度、相手のクリーチャーが破壊された時、自分のマナゾーンにドラゴン・クリーチャーが５体以上あれば、自分の山札の上から５枚を見てもよい。その中からJack-Potを１つ出してもよい。残りを好きな順序で山札の下に置く。",
+          "race": "キング・コマンド・ドラゴン/Jack-Pot",
+          "powerText": "13500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "speedAttacker": true,
+        "breaker": 3,
+        "effect": "tapAll",
+        "g303DeathWatch": {
+          "opponent": true,
+          "g891LookBackSelf": true,
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g1197ManaCount": {
+                  "min": 5,
+                  "filter": {
+                    "faceUp": true,
+                    "g228Face": {
+                      "type": "creature",
+                      "raceAll": [
+                        "ドラゴン"
+                      ]
+                    }
+                  }
+                }
+              },
+              "defs": [
+                {
+                  "op": "Offer",
+                  "g792Once": "shuraJackPot2522",
+                  "title": "山札の上5枚を見てJack-Potを出す？",
+                  "defs": [
+                    {
+                      "op": "LookDeploy530",
+                      "n": 5,
+                      "limit": 1,
+                      "g841DeckPeek": true,
+                      "rest": "bottom",
+                      "filter": {
+                        "race": "Jack-Pot"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-016.jpg",
+      "imageSha256": "30a8595d19733ec726b15729307dce5e5afae33e531b3baee52e1d2fb519454d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-016-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "afdda539f371ebe64fda6a7c26cc42b681327feeb3db689df17d118ae09b8afd",
+        "allSearchIds": [
+          "dm26ex3-SEC006",
+          "dm26ex3-SEC006CHO",
+          "dm26ex3-016"
+        ],
+        "allExactPrints": [
+          "dm26ex3-016",
+          "dm26ex3-SEC006",
+          "dm26ex3-SEC006CHO"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:21:06.521Z",
+        "sha256": "194d017ea5f31259db540b0c7a7726b59169930f4ca2949c355df22e905b4b4c",
+        "facesMatched": true,
+        "imageSha256": "30a8595d19733ec726b15729307dce5e5afae33e531b3baee52e1d2fb519454d"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm26ex3-SEC006",
+      "name": "庵野しゅうら＜楽しんでね！＞",
+      "canonicalId": "dm26ex3-016",
+      "printId": "dm26ex3-SEC006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-SEC006",
+      "faces": [
+        {
+          "name": "庵野しゅうら＜楽しんでね！＞",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/火",
+          "civilizations": [
+            "光",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "{GS} G・ストライク\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\n龍マナ武装 5：各ターンに１度、相手のクリーチャーが破壊された時、自分のマナゾーンにドラゴン・クリーチャーが５体以上あれば、自分の山札の上から５枚を見てもよい。その中からJack-Potを１つ出してもよい。残りを好きな順序で山札の下に置く。",
+          "race": "キング・コマンド・ドラゴン/Jack-Pot",
+          "powerText": "13500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "speedAttacker": true,
+        "breaker": 3,
+        "effect": "tapAll",
+        "g303DeathWatch": {
+          "opponent": true,
+          "g891LookBackSelf": true,
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g1197ManaCount": {
+                  "min": 5,
+                  "filter": {
+                    "faceUp": true,
+                    "g228Face": {
+                      "type": "creature",
+                      "raceAll": [
+                        "ドラゴン"
+                      ]
+                    }
+                  }
+                }
+              },
+              "defs": [
+                {
+                  "op": "Offer",
+                  "g792Once": "shuraJackPot2522",
+                  "title": "山札の上5枚を見てJack-Potを出す？",
+                  "defs": [
+                    {
+                      "op": "LookDeploy530",
+                      "n": 5,
+                      "limit": 1,
+                      "g841DeckPeek": true,
+                      "rest": "bottom",
+                      "filter": {
+                        "race": "Jack-Pot"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-SEC006.jpg",
+      "imageSha256": "d338dd4d666af271e2e6ae3495d772c82160c8ab26f9cc2cd1bbe66abe356212",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-SEC006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "afdda539f371ebe64fda6a7c26cc42b681327feeb3db689df17d118ae09b8afd",
+        "allSearchIds": [
+          "dm26ex3-SEC006",
+          "dm26ex3-SEC006CHO",
+          "dm26ex3-016"
+        ],
+        "allExactPrints": [
+          "dm26ex3-016",
+          "dm26ex3-SEC006",
+          "dm26ex3-SEC006CHO"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:21:06.521Z",
+        "sha256": "385081baf2a60605344b257d073f6b47553841808310428566a947ad67ca07a8",
+        "facesMatched": true,
+        "imageSha256": "d338dd4d666af271e2e6ae3495d772c82160c8ab26f9cc2cd1bbe66abe356212"
+      }
+    },
+    {
+      "id": "dm26ex3-SEC006CHO",
+      "name": "庵野しゅうら＜楽しんでね！＞",
+      "canonicalId": "dm26ex3-016",
+      "printId": "dm26ex3-SEC006CHO",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-SEC006CHO",
+      "faces": [
+        {
+          "name": "庵野しゅうら＜楽しんでね！＞",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/火",
+          "civilizations": [
+            "光",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "{GS} G・ストライク\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\n龍マナ武装 5：各ターンに１度、相手のクリーチャーが破壊された時、自分のマナゾーンにドラゴン・クリーチャーが５体以上あれば、自分の山札の上から５枚を見てもよい。その中からJack-Potを１つ出してもよい。残りを好きな順序で山札の下に置く。",
+          "race": "キング・コマンド・ドラゴン/Jack-Pot",
+          "powerText": "13500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "speedAttacker": true,
+        "breaker": 3,
+        "effect": "tapAll",
+        "g303DeathWatch": {
+          "opponent": true,
+          "g891LookBackSelf": true,
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g1197ManaCount": {
+                  "min": 5,
+                  "filter": {
+                    "faceUp": true,
+                    "g228Face": {
+                      "type": "creature",
+                      "raceAll": [
+                        "ドラゴン"
+                      ]
+                    }
+                  }
+                }
+              },
+              "defs": [
+                {
+                  "op": "Offer",
+                  "g792Once": "shuraJackPot2522",
+                  "title": "山札の上5枚を見てJack-Potを出す？",
+                  "defs": [
+                    {
+                      "op": "LookDeploy530",
+                      "n": 5,
+                      "limit": 1,
+                      "g841DeckPeek": true,
+                      "rest": "bottom",
+                      "filter": {
+                        "race": "Jack-Pot"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-SEC006CHO.jpg",
+      "imageSha256": "7db4b07fa0e92882e58b39243137484a61d911210c1f18f22c6e69b61326b3a7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-SEC006CHO-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "afdda539f371ebe64fda6a7c26cc42b681327feeb3db689df17d118ae09b8afd",
+        "allSearchIds": [
+          "dm26ex3-SEC006",
+          "dm26ex3-SEC006CHO",
+          "dm26ex3-016"
+        ],
+        "allExactPrints": [
+          "dm26ex3-016",
+          "dm26ex3-SEC006",
+          "dm26ex3-SEC006CHO"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:21:06.521Z",
+        "sha256": "edf0e97e7bb56877a83f535dcdc5ab55c7132fce15fde1add72974111da11cd6",
+        "facesMatched": true,
+        "imageSha256": "7db4b07fa0e92882e58b39243137484a61d911210c1f18f22c6e69b61326b3a7"
+      }
+    }
+  ],
+  "rulingVerification": [],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex08-304",
+      "dm23ex2-021",
+      "dmex18-028"
+    ],
+    "rulingScope": "All3 official original/reprint images reviewed. Existing native mechanics only; dynamic actual own face-up mana physical Dragon creature count >=5 (Twinpact creature face, not just Dragon spell), enemy actual destruction by battle/effects, not bounce/own destruction or replacement-stay, each source independent, optional refusal does not consume use and use resets each turn. Private top5, optional one legally deployable Jack-Pot creature not Jack-Pot spell, ordered remaining bottom, shorter deck/look restrictions, actual entry replacement/CIPs, ignore/seal/global entry suppression, full ST GStrike, speed and3break, manual-mana encrypted account and save restoration. No directly attached card QA found.",
+    "resolvedAttempts": "Fixture-only corrections: sole mandatory EXlife replacement applies automatically and offers no replaceExLife action; use actual Dragon Twinpact R.S.F.K./All-In Charger rather than Ghost/Alien Death Fenix card. Final35 focused cases and5 relevant native mana/optional-look regressions passed; implementation uses existing native effects unchanged."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T11:21:06.521Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm26ex3-016": 4,
+      "dm26ex3-SEC006": 4,
+      "dm26ex3-SEC006CHO": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

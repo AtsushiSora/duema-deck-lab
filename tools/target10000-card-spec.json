@@ -185982,5 +185982,209 @@
         ]
       }
     }
+  },
+  "dm26ex3-016": {
+    "phase": 2522,
+    "faces": [
+      {
+        "name": "庵野しゅうら＜楽しんでね！＞",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "{GS} G・ストライク\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\n龍マナ武装 5：各ターンに１度、相手のクリーチャーが破壊された時、自分のマナゾーンにドラゴン・クリーチャーが５体以上あれば、自分の山札の上から５枚を見てもよい。その中からJack-Potを１つ出してもよい。残りを好きな順序で山札の下に置く。",
+        "race": "キング・コマンド・ドラゴン/Jack-Pot",
+        "powerText": "13500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "tapAll",
+      "g303DeathWatch": {
+        "opponent": true,
+        "g891LookBackSelf": true,
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1197ManaCount": {
+                "min": 5,
+                "filter": {
+                  "faceUp": true,
+                  "g228Face": {
+                    "type": "creature",
+                    "raceAll": [
+                      "ドラゴン"
+                    ]
+                  }
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "g792Once": "shuraJackPot2522",
+                "title": "山札の上5枚を見てJack-Potを出す？",
+                "defs": [
+                  {
+                    "op": "LookDeploy530",
+                    "n": 5,
+                    "limit": 1,
+                    "g841DeckPeek": true,
+                    "rest": "bottom",
+                    "filter": {
+                      "race": "Jack-Pot"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm26ex3-SEC006": {
+    "phase": 2522,
+    "faces": [
+      {
+        "name": "庵野しゅうら＜楽しんでね！＞",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "{GS} G・ストライク\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\n龍マナ武装 5：各ターンに１度、相手のクリーチャーが破壊された時、自分のマナゾーンにドラゴン・クリーチャーが５体以上あれば、自分の山札の上から５枚を見てもよい。その中からJack-Potを１つ出してもよい。残りを好きな順序で山札の下に置く。",
+        "race": "キング・コマンド・ドラゴン/Jack-Pot",
+        "powerText": "13500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "tapAll",
+      "g303DeathWatch": {
+        "opponent": true,
+        "g891LookBackSelf": true,
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1197ManaCount": {
+                "min": 5,
+                "filter": {
+                  "faceUp": true,
+                  "g228Face": {
+                    "type": "creature",
+                    "raceAll": [
+                      "ドラゴン"
+                    ]
+                  }
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "g792Once": "shuraJackPot2522",
+                "title": "山札の上5枚を見てJack-Potを出す？",
+                "defs": [
+                  {
+                    "op": "LookDeploy530",
+                    "n": 5,
+                    "limit": 1,
+                    "g841DeckPeek": true,
+                    "rest": "bottom",
+                    "filter": {
+                      "race": "Jack-Pot"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dm26ex3-SEC006CHO": {
+    "phase": 2522,
+    "faces": [
+      {
+        "name": "庵野しゅうら＜楽しんでね！＞",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "{GS} G・ストライク\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーをすべてタップする。\n龍マナ武装 5：各ターンに１度、相手のクリーチャーが破壊された時、自分のマナゾーンにドラゴン・クリーチャーが５体以上あれば、自分の山札の上から５枚を見てもよい。その中からJack-Potを１つ出してもよい。残りを好きな順序で山札の下に置く。",
+        "race": "キング・コマンド・ドラゴン/Jack-Pot",
+        "powerText": "13500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "speedAttacker": true,
+      "breaker": 3,
+      "effect": "tapAll",
+      "g303DeathWatch": {
+        "opponent": true,
+        "g891LookBackSelf": true,
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1197ManaCount": {
+                "min": 5,
+                "filter": {
+                  "faceUp": true,
+                  "g228Face": {
+                    "type": "creature",
+                    "raceAll": [
+                      "ドラゴン"
+                    ]
+                  }
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "g792Once": "shuraJackPot2522",
+                "title": "山札の上5枚を見てJack-Potを出す？",
+                "defs": [
+                  {
+                    "op": "LookDeploy530",
+                    "n": 5,
+                    "limit": 1,
+                    "g841DeckPeek": true,
+                    "rest": "bottom",
+                    "filter": {
+                      "race": "Jack-Pot"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
   }
 }
