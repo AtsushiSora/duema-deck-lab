@@ -794,6 +794,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
       break;
      }
     }
+    if(!selfFinish&&f.to==='grave'&&f.g2505Infinity){const result=finishInfinity2505(s,f,t);if(result){if(result==='entered')six.afterSpell566(s,f);break;}}
     if(!selfFinish&&!f.spell?.g393PAfterExtra&&f.inst.g795CycleFinish&&f.to==='extra'){
      choice(s,{...t,op:'g795SpellDestination'},'唱え終えた呪文の移動先を選ぶ',[
       opt('インターステラで超次元ゾーンに置く','extra',20),opt('サイクルペディアで山札の下に置く','deck',15)]);
@@ -826,6 +827,20 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
     const sameGrave=f.to==='grave'&&f.spell?.summonOrigin==='grave',heldSerial=f.inst.zoneSerial;clear(f.inst,f.to);if(sameGrave){if(heldSerial===undefined)delete f.inst.zoneSerial;else f.inst.zoneSerial=heldSerial;}if(f.to==='shields')f.inst.faceUp=true;if(f.to==='mana'&&f.spell?.manaFinishTapped)f.inst.tapped=true;if(f.crystal&&f.to==='mana'){f.inst.faceDown=true;f.inst.tapped=false;api.addZone(s,s.players[f.owner],'mana',f.inst);}else{if(sameGrave)s.players[f.owner].grave.push(f.inst);else (f.to==='shields'?api.addZoneReplacement1781:api.addZone)(s,s.players[f.owner],['deck','deckTop','mana','hand','shields','extra'].includes(f.to)?f.to:'grave',f.inst);if(f.to==='shields')api.notifyShieldAdded(s,f.owner,f.inst);}six.afterSpell566(s,f);}break;}
    default:if(!phoenix.run(s,t)&&!bolshack.run(s,t)&&!bande.run(s,t)&&!golgy.run(s,t)&&!viride.run(s,t)&&!hachi.run(s,t)&&!abyss.run(s,t)&&!redzone.run(s,t)&&!mado.run(s,t)&&!girls.run(s,t)&&!maruru.run(s,t)&&!grave.run(s,t)&&!travel.run(s,t)&&!kenji.run(s,t)&&!lionel.run(s,t)&&!samurai.run(s,t)&&!gachi.run(s,t)&&!giant.run(s,t)&&!jaou.run(s,t)&&!zard.run(s,t)&&!hunter.run(s,t)&&!armored.run(s,t)&&!magic.run(s,t)&&!mecha.run(s,t)&&!kiyo.run(s,t)&&!gran.run(s,t)&&!gate.run(s,t)&&!galaxy.run(s,t)&&!gospel.run(s,t)&&!starter.run(s,t))throw Error('未実装の継続効果です：'+t.op);
   }
+ }
+ // The external Infinity replacement follows the spell's own Charger/Cyclone (QA41281).
+ function finishInfinity2505(s,f,t){
+  if(f.virtual||f.shieldCast)return false;
+  const p=f.caster,c=card(f.inst),origin=f.spell.summonOrigin;
+  if(!['creature','seed','field','gear','aura','duelist','artifact'].includes(c.type)||!canEnter(s,p,c,{origin,execution:false})||c.evolution&&!api.evolutionBases(s,p,c,{origin,execution:false}).length)return false;
+  if(f.g2505Destination===undefined&&(f.inst.g159SpellShield||f.inst.g159SYes)&&!f.g159FinishResolved&&api.canAddShield(s,f.owner)){
+   choice(s,{...t,op:'g2505InfinityFinish'},'唱え終えたカードの移動先を選ぶ',[
+    opt('天上天下双極∞でバトルゾーンに出す','battle',20,f.inst.cardId),opt('表向きのシールドにする','shields',15,f.inst.cardId)],f.owner);return 'pending';
+  }
+  s.extSpells.splice(s.extSpells.indexOf(f),1);
+  (s.players[p].g34Holding??=[]).push(f.inst);
+  put(s,task('g34_Put',p,f.g2505Infinity.source,{origin,target:f.inst.uid,g2505Held:true,g1651Serial:f.inst.zoneSerial||0,spell:true}));
+  f.to='battle';return 'entered';
  }
  function finishBenzoSide(s,f){
   const {owner,spell,shieldCast}=f,own=s.players[owner];
@@ -1164,6 +1179,10 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   case 'recyclePlayer':put(s,{...t,op:'recycleSelect',owner:value,chosen:[]});break;
   case 'recycleSelect':if(value)put(s,{...t,chosen:[...t.chosen,value]});else put(s,{...t,op:'recycleOrder',p:t.owner,controller:t.p,count:t.chosen.length});break;
   case 'recycleOrder':{const x=api.canMoveZone(s,t.p,'grave')&&remove(own.grave,value);if(x){clear(x);own.deck.push(x);}put(s,{...t,chosen:t.chosen.filter(x=>x!==value)});break;}
+  case 'g2505InfinityFinish':{
+   const f=s.extSpells?.find(f=>f.inst.uid===t.uid);
+   if(f){f.g2505Destination=value;if(value==='shields'){f.to='shields';f.g159FinishResolved=true;}put(s,task('finishSpell',f.caster,t.source,{uid:t.uid}));}break;
+  }
   case 'g795SpellDestination':{
    const f=s.extSpells?.find(f=>f.inst.uid===t.uid);
    if(f){delete f.inst.g795CycleFinish;f.to=value;put(s,task('finishSpell',t.p,t.source,{uid:t.uid}));}
