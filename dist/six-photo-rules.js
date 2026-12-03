@@ -189,6 +189,7 @@ export function createSixPhotoRules(api){
   for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown){const defs=effective(x,s).g2317ShieldGroupLeft;if(defs)queue(s,p,x,defs);}
  }
  function shieldDeparture536(s,p){
+  for(const x of creatures(s,1-p))if(!x.sealed&&!x.faceDown){const defs=effective(x,s).g2485EnemyShieldLeft;if(defs)queue(s,1-p,x,defs);}
   for(const x of creatures(s,p)){
    if(x.sealed)continue;
    const {g536ShieldLeft,g536Once}=effective(x,s);
@@ -1460,6 +1461,7 @@ export function createSixPhotoRules(api){
   if(t.opponentSRPrinting2482&&(!y||!api.isCreature(s,y)||physicalRarity2481(y)!=='SR'))return external;
   if(t.opponentColors&&(!y||!t.opponentColors.some(q=>colors(effective(y,s)).includes(q))))return external;
   if(t.vsBlocker&&(!y||!effective(y,s).blocker)||t.opponentMaxCost!=null&&(!y||cost(effective(y,s))>t.opponentMaxCost)||t.handMax!=null&&s.players[p].hand.length>t.handMax||t.opponentTurn&&s.active===p)return external;
+  if(t.amount==='∞')return Infinity;
   if(t.perCard)return external+t.amount*api.allLayers(x).length;
   return external+t.amount*(t.graveFire?s.players[p].grave.filter(z=>faces(card(z)).some(f=>colors(f).includes('火'))).length:1);
  }
@@ -6164,6 +6166,20 @@ export function createSixPhotoRules(api){
   const refs=history.cards[t.p];
   start(s,t,[{op:'Select',origin:'grave',to:'hand',n:1,optional:true,
    filter:{anyFaceRace:'ドラゴン'},g960FormerBases:refs,title:'このターンに破壊されたドラゴンを1体戻す'}]);
+  break;
+ }
+ case'g34_UnlinkGods2485':{
+  for(const p of(t.both?[0,1]:[1-t.p]))api.unlinkGods2485(s,p,t.source);
+  break;
+ }
+ case'g34_ClimaxDeclare2485':{
+  const y=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&card(x).g2485Climax);
+  if(y&&!api.handAbilityIgnored(s,y))choice(s,t,card(y).name+'のクライマックス・ドロン・ゴーを宣言する？',[opt('宣言する',true,25,y.cardId),skip()]);
+  break;
+ }
+ case'g34_ClimaxDeploy2485':{
+  const y=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&card(x).g2485Climax);
+  if(y&&canPut(s,t.p,y,'hand'))doPut(s,{...t,origin:'hand',target:y.uid,g2402Doron:true});
   break;
  }
  case'g34_AidoruDeclare1256':{
@@ -13112,6 +13128,10 @@ export function createSixPhotoRules(api){
    if(!permits.some(r=>r.uid===v.uid&&r.serial===v.serial&&r.face===v.face))permits.push(v);
   }
  }break;
+ case'g34_ClimaxDeclare2485':if(v){
+  const y=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&card(x).g2485Climax);
+  if(y&&!api.handAbilityIgnored(s,y)){api.log(s,t.p,'reveal',card(y).name+'のクライマックス・ドロン・ゴーを宣言',{cardId:y.cardId});send(s,t.p,y,'ClimaxDeploy2485',{serial:t.serial});}
+ }break;
  case'g34_AidoruDeclare1256':if(v){
   const y=aidoruHand1256(s,t);
   if(y&&!api.handAbilityIgnored(s,y)){
@@ -16722,9 +16742,11 @@ const grave=s.players[p].grave.flatMap(x=>{
    defs:[{op:'ManaReturn2474',target:x.uid,serial:x.zoneSerial||0}]}]);
  },
  snapshot(s,leaving=[]){
+  const g2485HandDeath=s.players.map(own=>own.hand.filter(x=>!x.faceDown&&card(x).g2485Climax&&!api.handAbilityIgnored(s,x)).map(x=>({uid:x.uid,serial:x.zoneSerial||0})));
   const g1256HandEvolutionWatch=s.players.map(own=>own.hand.filter(x=>card(x).g1256HandEvolutionDeath&&
    !api.handAbilityIgnored(s,x)).map(x=>({uid:x.uid,serial:x.zoneSerial||0})));
   const snapshot={
+  ...(g2485HandDeath.some(x=>x.length)?{g2485HandDeath}:{}),
   g2474ManaWatch:s.players.map((own,p)=>creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2474ManaReturn).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId}))),
   g2232BottomDraw:s.players.map((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).g2232BottomDraw).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,onlySelf:leaving.some(r=>r.player===p&&r.uid===x.uid)}))),
   g2051BottomDraw:s.players.map((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).g2051BottomDraw).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId}))),
@@ -16755,7 +16777,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return related.filter(y=>!y.sealed&&card(y).g838AnyGrave&&!api.ignored(s,y)).map(key);
  }),g1672CreatureRefs:s.players.flatMap((own,p)=>own.battle
   .filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x))
-  .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,...(c.g303DeathWatch?.defs.some(d=>d.g1064Tapped)?{g1064LastTapped:!!x.tapped}:{}),creature:api.isCreature(s,x),g2470Evolution:api.isEvolution(x),race:c.race,name:c.name,colors:colors(c),...(!x.sealed&&!x.faceDown&&c.g2454DestroyedBy?{g2454DestroyedBy:c.g2454DestroyedBy}:{}),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
+  .flatMap(x=>[x,...(x.godLinks||[])].map(y=>({p,uid:y.uid,incarnation:y.incarnation||0})))),leave320:s.players.flatMap((own,p)=>own.battle.map(x=>({p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,creature:!x.sealed&&api.isCreature(s,x),race:effective(x,s).race,watch:!x.sealed&&!!effective(x,s).g320Jave}))),death303:s.players.flatMap((own,p)=>own.battle.map(x=>{const c=effective(x,s);return{p,uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0,...(c.g303DeathWatch?.defs.some(d=>d.g1064Tapped)?{g1064LastTapped:!!x.tapped}:{}),creature:api.isCreature(s,x),g2470Evolution:api.isEvolution(x),...(g2485HandDeath[p].length&&card(x).g1490Exile?{g2485Exile:true}:{}),race:c.race,name:c.name,colors:colors(c),...(!x.sealed&&!x.faceDown&&c.g2454DestroyedBy?{g2454DestroyedBy:c.g2454DestroyedBy}:{}),g1469Blocker:!!c.blocker,g1674GodParts:(x.godLinks||[]).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),
    ...(race(c,'ドリームメイト')||s.players.some(own=>own.battle.some(y=>card(y).g1880DeathNames&&!y.sealed&&!api.ignored(s,y)))?{deathNames960:battleNames676(s,x)}:{}),...(hasSoul(card(x),'E')?{g860EvilSoul:true}:{}),...(c.g303DeathWatch?.g862OtherSoul&&leaving.some(row=>row.player===p&&row.uid===x.uid)?{g862OnlySelf:true}:{}),...(c.g891OwnCreatureLeaves&&!x.sealed&&!api.ignored(s,x)?{leaveDraw891:c.g891OwnCreatureLeaves,...(c.g1676BounceLeaves?{g1676BounceLeaves:true,...(c.g2303Purple?{g2303OwnHandBounce:true}:{})}:{})}:{}),
    ...(c.g965OtherOwnLeave?{g965OtherOwnLeave:true}:{}),...(c.g2412LeaveRace?{g2412LeaveRace:c.g2412LeaveRace}:{}),...(c.g2183LeaveColors?{g2183LeaveColors:c.g2183LeaveColors}:{}),
    ...(g1256HandEvolutionWatch[p].length&&api.isEvolution(x)?{g1256Evolution:true}:{}),
@@ -16846,6 +16868,13 @@ const grave=s.players[p].grave.flatMap(x=>{
     s.players[p].creatureLeftTurn=s.turn;
     if(s.g2094CreatureDepartures?.turn!==s.turn)s.g2094CreatureDepartures={turn:s.turn,n:[0,0]};
     s.g2094CreatureDepartures.n[p]++;
+   }
+   if(to==='grave'&&destroy&&victim.creature&&victim.g2485Exile){
+    const declarations=(snapshot.g2485HandDeath?.[p]||[]).flatMap(ref=>{
+     const y=s.players[p].hand.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial),rule=y&&card(y).g2485Climax;
+     return rule&&(!rule.min||victim.g1145Cost==='∞'||victim.g1145Cost>=rule.min)&&(!rule.color||victim.colors.includes(rule.color))?[task('g34_ClimaxDeclare2485',p,y.cardId,{...ref,controller:p})]:[];
+    });
+    if(declarations.length)put(s,...declarations);
    }
    if(to==='grave'&&destroy&&victim.creature&&victim.g1256Evolution){
     // The hand card must already be present when the destruction occurs (QA 39985).

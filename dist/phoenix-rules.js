@@ -454,6 +454,7 @@ export function createPhoenixRules(api){
   return base;
  }
  return{run,chosen,complex,bases,beginCast,beginPut,attach,godCombat,quadUntap1860,
+  unlinkAll2485(s,p,source){if(creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&x.godLinks?.length))central.apply(s,p,{cardId:source},{edges:[],addedEdges:[],orders:[]});},
   beginSasage(s,p,payment){put(s,task('g31_Bases',p,payment.targetCard,{uid:payment.target,mode:'sasage',payment,selected:[]}));},
   hasChosenBases(s,p,c,ids,options){return Array.isArray(ids)&&completions(s,p,c,ids,options);},
   exLifeLeft(s,p){

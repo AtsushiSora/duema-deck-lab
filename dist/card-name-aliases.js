@@ -15,5 +15,7 @@ aliases.set('新時代の幕開け','新時代の幕明け');
 aliases.set('炎のたてがみ(バーニング・ヘアー)','炎のたてがみ');
 // All nine physical official print titles omit the HTML-only DMC55 middle dot.
 aliases.set('暗黒導師ブラック・ルシファー','暗黒導師ブラックルシファー');
+// DMR12-028/028M and PROMOY12-090 images verify the same God Eater name, with different HTML spacing.
+aliases.set('神撃のカツドン DASH','神撃の カツドン DASH');
 const verifiedTargets=new Set(aliases.values());
 export const hasVerifiedCardNameAlias=value=>verifiedTargets.has(canonicalCardName(value));
