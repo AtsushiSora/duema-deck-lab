@@ -178985,5 +178985,48 @@
         }
       ]
     }
+  },
+  "dm25ex2-064": {
+    "phase": 2491,
+    "faces": [
+      {
+        "name": "激ウマ！王道じるしのモモダンゴ",
+        "typeText": "呪文",
+        "civilizationText": "光/火/自然",
+        "civilizations": [
+          "光",
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "S・トリガー S・トリガー\nヨビニオン（自分の山札の上から、この呪文よりコストが小さいクリーチャーが出るまで表向きにしてもよい。そのクリーチャーを出す。残りをシャッフルし、山札の下に置く）\n自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」と「スピードアタッカー」を与える。\nこの呪文の「ヨビニオン」で出したのがジョーカーズなら、この呪文を唱えた後、墓地のかわりにマナゾーンに置く。",
+        "race": "ジョーカーズ/チーム切札",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MomoYobi2491"
+        },
+        {
+          "op": "Target",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "blocker": true,
+            "speedAttacker": true
+          },
+          "g521UntilStart": true,
+          "spell": true
+        }
+      ]
+    }
   }
 }

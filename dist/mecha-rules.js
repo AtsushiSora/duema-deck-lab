@@ -1,4 +1,5 @@
 import {policyLook} from './champion-zone-policy.js';
+import {afterEntry} from './entry-followup.js?v=0.722.3';
 // No.19: shield events, protected reveals, typed revolution changes and saved continuations.
 export function createMechaRules(api){
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,draw,mill,move,enter,cast,log,targetOptions,shieldTo}=api;
@@ -8,7 +9,7 @@ export function createMechaRules(api){
  const canPut=(s,p,x,origin,execution=false)=>api.canEnter(s,p,card(x),{origin,execution})&&(!card(x).evolution||api.evolutionBases(s,p,card(x)).length);
  const lightCount=(s,p)=>s.players[p].battle.filter(x=>['creature','seed'].includes(card(x).type)&&light(card(x))).length;
  function shieldOptions(s,t){choice(s,t,'山札の上をシールド化する？',[opt('シールドを増やす',true,s.players[t.p].deck.length>1?10:-10),skip()]);}
- function prepareLook(s,t,value){const own=s.players[t.p],selected=value?[value.uid]:[];own.g19Reveals=t.uids.filter(uid=>!selected.includes(uid));own.g19Holding=selected.map(uid=>remove(own.deck,uid)).filter(Boolean);put(s,...(value?[task('g19Held',t.p,t.source,{uid:value.uid,face:value.face||0,execution:!!t.execution,blocker:!!t.blocker,origin:t.origin||'deck'})]:[]),task('g19LookFinish',t.p,t.source,{uids:own.g19Reveals,shuffle:!!t.shuffle}));if(selected.length)api.deckCheck(s,t.p);}
+ function prepareLook(s,t,value){const own=s.players[t.p],selected=value?[value.uid]:[];own.g19Reveals=t.uids.filter(uid=>!selected.includes(uid));own.g19Holding=selected.map(uid=>remove(own.deck,uid)).filter(Boolean);put(s,...(value?[task('g19Held',t.p,t.source,{uid:value.uid,face:value.face||0,execution:!!t.execution,blocker:!!t.blocker,origin:t.origin||'deck',...(t.g2491MomoUid?{g2491MomoUid:t.g2491MomoUid}:{})})]:[]),task('g19LookFinish',t.p,t.source,{uids:own.g19Reveals,shuffle:!!t.shuffle}));if(selected.length)api.deckCheck(s,t.p);}
  function run(s,t){if(!t.op.startsWith('g19'))return false;const own=s.players[t.p],opp=s.players[1-t.p];switch(t.op){
   case'g19SheketDraw':if(t.remaining&&own.deck.length)choice(s,t,'ドメチアーレでもう1枚引く？（残り'+t.remaining+'枚まで）',[opt('1枚引く',true,own.deck.length>1?10:-10),opt('ここまでで止める',null,0)]);break;
   case'g19Protect':{const x=live(s,t);if(x)x.g19Protected=true;break;}
@@ -42,7 +43,7 @@ export function createMechaRules(api){
   default:throw Error('未実装のメカ効果：'+t.op);
  }return true;}
  function failHeld(s,t){const own=s.players[t.p],x=remove(own.g19Holding,t.uid);if(x)api.addZone(s,own,t.origin,x);}
- function enterHeld(s,t,base){const own=s.players[t.p],x=own.g19Holding.find(x=>x.uid===t.uid);if(!x)return;if(t.execution){x.g5Origin=t.origin;cast(s,t.p,x.uid,true,base,t.face||0,null,'g19Holding','メカ・メクレイド');}else{remove(own.g19Holding,x.uid);enter(s,t.p,x,base,{origin:t.origin,execution:false});}if(t.blocker&&own.battle.some(y=>y.uid===x.uid))x.g19Blocker=t.p;}
+ function enterHeld(s,t,base){const own=s.players[t.p],x=own.g19Holding.find(x=>x.uid===t.uid);if(!x)return;if(t.execution){x.g5Origin=t.origin;cast(s,t.p,x.uid,true,base,t.face||0,null,'g19Holding','メカ・メクレイド');}else{remove(own.g19Holding,x.uid);enter(s,t.p,x,base,{origin:t.origin,execution:false});}if(t.g2491MomoUid)afterEntry(s,t.p,x,task('g34_MomoResult2491',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,spellUid:t.g2491MomoUid,...(own.battle.includes(x)?{jokerSnapshot:String(effective(x,s).race||'').includes('ジョーカーズ')}:{})}),put);if(t.blocker&&own.battle.some(y=>y.uid===x.uid))x.g19Blocker=t.p;}
  function assignable(s,p,rows,used=[],allowed=null){if(!rows.length)return true;const x=rows[0];if(!card(x).evolution)return assignable(s,p,rows.slice(1),used,allowed);return api.evolutionBases(s,p,card(x)).some(b=>!used.includes(b.uid)&&(!allowed||allowed.includes(b.uid))&&assignable(s,p,rows.slice(1),[...used,b.uid],allowed));}
  function prepareBoji(s,t){const own=s.players[t.p],bases=creatures(s,t.p).map(x=>x.uid);own.g19Holding??=[];for(const r of t.selected){const x=remove(own[r.origin],r.uid);if(x)own.g19Holding.push(x);}put(s,...t.selected.map(r=>task('g19Held',t.p,t.source,{...r,blocker:true,bases})));}
  function chosen(s,t,value){if(!t.op.startsWith('g19'))return false;const own=s.players[t.p];switch(t.op){
@@ -53,7 +54,7 @@ export function createMechaRules(api){
   case'g19BojiSelect':{const selected=value?[...t.selected,{uid:value,origin:t.origin}]:t.selected,rows=selected.map(r=>own[r.origin].find(x=>x.uid===r.uid));if(!assignable(s,t.p,rows))break;const next={...t,selected,[t.origin==='hand'?'handDone':'graveDone']:true};put(s,next);break;}
   case'g19Held':enterHeld(s,t,value||null);break;
   case'g19Dran':if(value)api.interruptBreak(s,t.p,[value],task('g19DranDeploy',t.p,t.source));else put(s,task('g19DranDeploy',t.p,t.source));break;
-  case'g19Yobi':if(value)put(s,task(t.double799?'g34_DoubleYobi799':'g19YobiReveal',t.p,t.source,{max:t.double799&&t.max===Infinity?'∞':t.max}));break;
+  case'g19Yobi':if(value)put(s,task(t.double799?'g34_DoubleYobi799':'g19YobiReveal',t.p,t.source,{max:t.double799&&t.max===Infinity?'∞':t.max,...(t.g2491MomoUid?{g2491MomoUid:t.g2491MomoUid}:{})}));break;
   case'g19Mekraid':if(value&&(s.g19MekraidUsed||{})[t.key]!==s.turn){(s.g19MekraidUsed??={})[t.key]=s.turn;put(s,task('g19MekraidLook',t.p,t.source));}break;
   case'g19MekraidLook':prepareLook(s,t,value);break;
   case'g19Venerak':if(value&&oppLive(s,t))move(s,[{player:1-t.p,uid:t.target,to:'shields'}]);break;

@@ -4331,6 +4331,11 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_EntryTap432':{const y=own.g34Holding?.find(y=>y.uid===t.target);if(y){const defend=card(y).g431AttackMe&&!api.ignored(s,y);choice(s,t,card(y).name+'をタップして出す？',[opt('タップして出す',true,defend?10:0,y.cardId),opt('アンタップして出す',false,defend?0:1,y.cardId)]);}break;}
+ case'g34_MomoYobi2491':put(s,task('g19Yobi',t.p,t.source,{max:cost(faces(card(t.source)).at(-1)),g2491MomoUid:t.uid}));break;
+ case'g34_MomoResult2491':{
+  const host=sourceHost474(s,t)?.x,joker=t.jokerSnapshot??!!(host&&race(effective(host,s),'ジョーカーズ'));
+  if(joker)start(s,{...t,uid:t.spellUid},[{op:'SpellFinish416',to:'mana'}]);break;
+ }
  case'g34_Yobi398':put(s,task('g19Yobi',t.p,t.source,{max:cost(card(t.source))}));break;
  // Remember the first ramped card's characteristics before replacement or zone clearing.
  // These spells compare printed faces after observing one exact top card.

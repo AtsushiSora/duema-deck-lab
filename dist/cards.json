@@ -386209,18 +386209,58 @@
       ],
       "supportBatch": "phase-2490",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-064",
+      "name": "激ウマ！王道じるしのモモダンゴ",
+      "civ": "光/火/自然",
+      "civilizations": [
+        "光",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "ジョーカーズ/チーム切札",
+      "text": "S・トリガー S・トリガー\nヨビニオン（自分の山札の上から、この呪文よりコストが小さいクリーチャーが出るまで表向きにしてもよい。そのクリーチャーを出す。残りをシャッフルし、山札の下に置く）\n自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」と「スピードアタッカー」を与える。\nこの呪文の「ヨビニオン」で出したのがジョーカーズなら、この呪文を唱えた後、墓地のかわりにマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-064",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MomoYobi2491"
+        },
+        {
+          "op": "Target",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "blocker": true,
+            "speedAttacker": true
+          },
+          "g521UntilStart": true,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2491",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2490,
-    "checkedAt": "2026-12-03T04:21:44.262Z",
-    "baseCount": 11475,
+    "phase": 2491,
+    "checkedAt": "2026-12-03T04:35:32.692Z",
+    "baseCount": 11476,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11476,
+    "totalCount": 11477,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/34246/"
+      "https://dm.takaratomy.co.jp/rule/qa/47465/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -426495,6 +426535,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45463/",
           "https://dm.takaratomy.co.jp/rule/qa/47904/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2490,
+        "checkedAt": "2026-12-03T04:21:44.262Z",
+        "baseCount": 11475,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11476,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/34246/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
