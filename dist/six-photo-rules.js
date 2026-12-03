@@ -7240,6 +7240,17 @@ export function createSixPhotoRules(api){
  }
  case'g34_BattleManaReturn1802':api.returnBattleAndMana1802(s,t.p);break;
  case'g34_ManaShields2436':for(const x of[...opp.mana])zoneMove(s,1-t.p,'mana',x.uid,'shields',{...t,g904ShieldOwner:x.cardOwner??1-t.p});break;
+ case'g34_MeteorAwaken2498':{
+  const host=sourceHost474(s,t);if(!host||host.x.sealed||host.x.g1085Awakened)break;
+  const picked=(host.x.under||[]).flatMap(api.allLayers).map(y=>y.uid);
+  if(!picked.length){start(s,t,[{op:'Awaken1095',g1102DirectAwaken:true}]);break;}
+  put(s,{...t,op:'g34_MeteorReplace1796',host:{uid:host.x.uid,incarnation:host.x.incarnation||0},picked,plans:[],to:'grave',g2498MeteorAwake:true});break;
+ }
+ case'g34_StormRise2498':{
+  const x=own.extra.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(x&&card(x).g2498StormExtra&&!api.handAbilityIgnored(s,x)&&api.canEnter(s,t.p,card(x),{origin:'extra',execution:false})&&api.evolutionBases(s,t.p,card(x)).length)start(s,t,[{op:'Offer',defs:[{op:'Put',origin:'extra',target:x.uid,g2002Serial:x.zoneSerial||0}]}]);
+  break;
+ }
  case'g34_MeteorSources1796':{
   const host=sourceHost474(s,t),picked=t.picked||[];
   const under=host&&!host.x.sealed&&api.isCreature(s,host.x)?(t.g2436GodUnder?[host.x,...(host.x.godLinks||[])].flatMap(part=>(part.under||[]).flatMap(api.allLayers)):(host.x.under||[]).flatMap(api.allLayers)):[];
@@ -7256,7 +7267,9 @@ export function createSixPhotoRules(api){
   const plans=t.plans||[],uid=t.picked[plans.length];
   if(uid===undefined){
    const refs=t.g2224Death||t.g2326Variable||t.g2469Mode?plans.flatMap(r=>{const host=sourceHost474(s,t)?.x,x=host&&(host.under||[]).flatMap(api.allLayers).find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];}):[];
-   if(api.moveMeteorSources1796(s,t.p,{...t.host,...(t.g2436GodUnder?{g2436GodUnder:true}:{})},plans,t.p)){
+   const moved=api.moveMeteorSources1796(s,t.p,{...t.host,...(t.g2436GodUnder?{g2436GodUnder:true}:{})},plans,t.p);
+   if(t.g2498MeteorAwake){start(s,t,[{op:'Awaken1095',g1102DirectAwaken:true}]);break;}
+   if(moved){
     start(s,t,t.g2469Mode?[{op:'MeteorPaid2469',refs,mode:t.g2469Mode}]:t.g2326Variable?[{op:'MeteorCount2326',refs,mode:t.g2326Mode}]:t.g2224Death?[{op:'DeathPower2224',refs}]:t.g1804ShieldPlus?[{op:'ShieldPlusCost1804',paidUid:t.picked[0]}]:t.defs||[]);
     // A constant forbidden-zone loss must precede the queued victory (QA41756).
     api.powerCleanup(s);
@@ -8334,7 +8347,7 @@ export function createSixPhotoRules(api){
   ]);
   break;
  }
- case'g34_Put':{const y=putSource1294(s,t);if(!y||t.g1651Held&&!api.canMoveZone(s,t.p,'grave')||!matchesDeathDeployment960(t,y))break;const selected=t.g2387Field?{...y,g2387Field:true}:t.g1984DragheartBack?{...y,dragheartFlipped:true}:t.g1104Back?psychicBack1104(y):y,c=faces(card(selected))[t.face||0];if(t.execution&&c.type==='spell'){doPut(s,t);break;}if(!canPut(s,t.p,selected,t.origin,!!t.execution,!!t.g1990Equip))break;if(t.g1897OnSourceMax!==undefined){const host=sourceHost474(s,t.g1897Host)?.x;if(manaEvolution1701(s,t.p,host,y,t.g1897OnSourceMax,t.origin))doPut(s,t,host.uid);break;}if(c.g213Mars||c.g31Evolution?.minCards){doPut(s,t);break;}if(c.evolution||c.neoEvolution&&!t.noEvolve){
+ case'g34_Put':{const y=putSource1294(s,t);if(!y||t.g1651Held&&!api.canMoveZone(s,t.p,'grave')||!matchesDeathDeployment960(t,y))break;const selected=t.g2387Field?{...y,g2387Field:true}:t.g1984DragheartBack?{...y,dragheartFlipped:true}:t.g1104Back?psychicBack1104(y):y,c=faces(card(selected))[t.face||0];if(t.execution&&c.type==='spell'){doPut(s,t);break;}if(!canPut(s,t.p,selected,t.origin,!!t.execution,!!t.g1990Equip))break;if(t.g1897OnSourceMax!==undefined){const host=sourceHost474(s,t.g1897Host)?.x;if(manaEvolution1701(s,t.p,host,y,t.g1897OnSourceMax,t.origin))doPut(s,t,host.uid);break;}if(c.g213Mars||c.g31Evolution?.minCards||c.g31Evolution?.minTotalCost){doPut(s,t);break;}if(c.evolution||c.neoEvolution&&!t.noEvolve){
   let bases=api.evolutionBases(s,t.p,c).filter(b=>b.uid!==y.uid&&(!t.g799YobiBases||t.g799YobiBases.includes(b.uid)));
   if(t.g799YobiBases){
    const other=t.rows.find(r=>r.uid!==y.uid&&own.deck.some(x=>x.uid===r.uid&&card(x).evolution));
@@ -15140,6 +15153,10 @@ const grave=s.players[p].grave.flatMap(x=>{
   (s.g1235Discards??=[null,null])[p]={turn:s.turn,n:n+1};
   for(const x of creatures(s,p)){const defs=!x.sealed&&effective(x,s).g1500SelfDiscard;if(defs)queue(s,p,x,defs);}
   for(const x of creatures(s,1-p)){const defs=!x.sealed&&effective(x,s).g472OpponentDiscard;if(defs)queue(s,1-p,x,defs);}},
+ psychicSeen2498(s,p,entry){
+  if(entry&&api.selfStopped(s,p))return;
+  for(const x of s.players[p].extra)if(card(x).g2498StormExtra&&!x.faceDown&&!api.handAbilityIgnored(s,x))send(s,p,x,'StormRise2498',{serial:x.zoneSerial||0});
+ },
  firstOpponentDiscard1037(s,p){
   for(const x of creatures(s,1-p)){
    if(x.sealed||!card(x).g1037FirstOpponentDiscard)continue;
@@ -16194,6 +16211,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(g600OverManaEntry)queue(s,1-p,watcher,[{...exact,to:'hand',optional:true,filter:{creature:true,g600OverMana:true}}]);
   }
   if(creature&&!y.sealed&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y))for(const rule of[c.g260Self,...(c.g268ManaGrants||[])].filter(Boolean))if((rule.filter?.g466DistinctCosts||rule.filter?.g400Wave||rule.filter?.g334ZoneCount?.atLeastOpponent||rule.filter?.g272ManaCount!==undefined)&&rule.grants.g34Tasks&&ownCondition(s,p,rule.filter,y.uid))queue(s,p,y,rule.grants.g34Tasks);if(creature&&!y.sealed&&!options.costPaid)for(const watcher of creatures(s,1-p))if(!watcher.sealed&&effective(watcher,s).g321Katsu)queue(s,1-p,watcher,[{op:'KatsuFight321',enemy:{uid:y.uid,incarnation:y.incarnation||0}}]);if(c.g2289DashEntry&&options.g2289Dash&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y))queue(s,p,y,c.g2289DashEntry);if(c.g2007DDDEntry&&options.ddd&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y))queue(s,p,y,c.g2007DDDEntry);if(c.g320Next&&options.ddd&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y))queue(s,p,y,[{op:'Next320'}]);
+  if(creature&&!y.sealed&&c.psychic)combined.psychicSeen2498(s,p,true);
   if(!y.sealed)for(const owner of [0,1])for(const x of s.players[owner].battle.filter(x=>api.isCreature(s,x)||!x.sealed&&((card(x).g1613D2PrintedEntry&&card(x).d2Field)||card(x).g1635Lunar)&&card(x).type==='field')){
    const watch=effective(x,s).g314OtherEntry;
    if(!creature&&!watch?.g765Element)continue;

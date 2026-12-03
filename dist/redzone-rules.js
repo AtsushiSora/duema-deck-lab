@@ -4,6 +4,7 @@ export function createRedzoneRules(api){
  const on=(s,p,x,op,more={})=>enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task(op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
  const live=(s,t)=>s.players[t.p].battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0)&&!x.sealed);
  const matches=(s,a,c)=>api.isCreature(s,a)&&(!c.invasion.multicolor||colors(effective(a,s)).length>1)&&(c.invasion.minPower===undefined||power(a,true,s)>=c.invasion.minPower)&&(!c.invasion.nameIncludes||[effective(a,s).name,...(effective(a,s).additionalNames||[])].some(name=>name.includes(c.invasion.nameIncludes)))&&(!c.invasion.evolution||api.isEvolution(a))&&(c.invasion.anyCreature||(c.invasion.categories||['コマンド']).some(q=>String(effective(a,s).race).includes(q)))&&cost(effective(a,s))>=(c.invasion.min||0)&&(c.invasion.exactCost===undefined||cost(effective(a,s))===c.invasion.exactCost)&&(c.invasion.anyColor||colors(effective(a,s)).some(v=>c.invasion.colors.includes(v)));
+ function psychicAttacker2498(s,attacker,rule){return !!rule&&!attacker.psychic&&String(attacker.race).includes('コマンド')&&colors(attacker).includes(rule.color||'光')&&cost(attacker)>=(rule.min||0);}
  function psychicInvasion1349(s,t){
   const own=s.players[t.p];
   const x=own.extra.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
@@ -134,8 +135,7 @@ export function createRedzoneRules(api){
  start(s,p){return creatures(s,p).filter(x=>effective(x,s).redPurin).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('g23_Purin',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0})}));},
  psychicInvasions1349(s,p,a){
   const attacker=effective(a,s);
-  if(attacker.psychic||!colors(attacker).includes('光')||!String(attacker.race).includes('コマンド'))return;
-  for(const x of s.players[p].extra)if(card(x.cardId).g1349PsychicInvasion)enqueue(s,p,{
+  for(const x of s.players[p].extra)if(psychicAttacker2498(s,attacker,card(x.cardId).g1349PsychicInvasion))enqueue(s,p,{
    uid:x.uid,source:x.cardId,effect:'extended',label:'P侵略',task:task('g23_PsychicInvasion1349',p,x.cardId,{
     uid:x.uid,attacker:a.uid,attackerIncarnation:a.incarnation||0,attackerSerial:a.zoneSerial||0,serial:x.zoneSerial||0
    })

@@ -387058,19 +387058,183 @@
       },
       "supportBatch": "phase-2497",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmbd21-006",
+      "name": "時空の禁断 レッドゾーンX",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 8,
+      "power": 11000,
+      "race": "ソニック・コマンド/侵略者/イニシャルズX",
+      "text": "進化：闇のクリーチャー１体の上に置く。\nP侵略：自分の闇の、コスト５以上の、サイキックではないコマンドが攻撃する時、自分の超次元ゾーンにあるこのクリーチャーをその上に置いてもよい。\nW・ブレイカー\nこのクリーチャーを、進化ではないクリーチャーの上に置いた時、自分の手札を１枚捨てる。その後、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－9000 する。\nメテオバーン覚醒：自分のターンのはじめに、このクリーチャーの下にあるカードをすべて墓地に置き、その後、このクリーチャーをコストの大きいほうに裏返す。\n【呪文面】\nT・ブレイカー\nこのクリーチャーが攻撃する時、次のうちいずれか１つを選ぶ。\n▶︎相手は自身の手札を２枚選んで捨てる。\n▶︎相手のクリーチャーを１体選び、相手はそれに封印を１つ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd21-006",
+      "limit": 4,
+      "psychic": true,
+      "evolution": {
+        "civilization": "闇"
+      },
+      "breaker": 2,
+      "g1349PsychicInvasion": {
+        "color": "闇",
+        "min": 5
+      },
+      "effect": "sixPhoto",
+      "nonEvolutionBase": true,
+      "g2498Placed": true,
+      "g34Tasks": [
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 1
+        },
+        {
+          "op": "Target",
+          "power": -9000,
+          "g242PowerMinus": true
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "MeteorAwaken2498"
+        }
+      ],
+      "g1085Back": {
+        "name": "終焉の覚醒者 レッドゾーンBSR",
+        "type": "creature",
+        "cost": 12,
+        "power": 15000,
+        "race": "ソニック・コマンド/侵略者/イニシャルズX",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd21-006b.jpg",
+        "evolution": null,
+        "g174Start": [],
+        "breaker": 3,
+        "g2498Placed": false,
+        "nonEvolutionBase": false,
+        "g1349PsychicInvasion": null,
+        "g34Tasks": [],
+        "g34Attack": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "相手が手札を2枚選んで捨てる",
+                "defs": [
+                  {
+                    "op": "Discard",
+                    "n": 2
+                  }
+                ]
+              },
+              {
+                "label": "選んだ相手クリーチャーに相手が封印を1つ付ける",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "seal": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2498",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm39-s03",
+      "name": "超時空ストームG・XX",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 20,
+      "power": 24000,
+      "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+      "text": "超無限進化-コストの合計が20以上になるよう、自分のサイキック・クリーチャーを１体以上選び、その上に置く。\n自分のサイキック・クリーチャーをバトルゾーンに出した時、または覚醒させた時、このクリーチャーを自分の超次元ゾーンからバトルゾーンに出してもよい。\nメテオバーン覚醒-自分のターンのはじめに、このクリーチャーの下にあるカードをすべて墓地に置き、その後、このクリーチャーをコストの大きいほうに裏返す。\nQ・ブレイカー(このクリーチャーはシールドを４枚ブレイクする)\n【呪文面】\nバトルゾーンにある自分のクリーチャーを相手が選ぶ時、このクリーチャーを選ぶことはできない。(ただし、このクリーチャーを攻撃またはブロックしてもよい)\nこのクリーチャーが攻撃する時、コスト10以下のサイキック・クリーチャーを好きな数、自分の超次元ゾーンからバトルゾーンに出す。\nワールド・ブレイカー(このクリーチャーは相手のシールドをすべてブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-s03",
+      "limit": 4,
+      "psychic": true,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "creature": true
+          }
+        ],
+        "variable": true,
+        "minTotalCost": 20
+      },
+      "breaker": 4,
+      "g2498StormExtra": true,
+      "g174Start": [
+        {
+          "op": "MeteorAwaken2498"
+        }
+      ],
+      "g1085Back": {
+        "name": "超覚醒ラスト・ストームXX",
+        "type": "creature",
+        "cost": 40,
+        "power": 35000,
+        "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03b.jpg",
+        "evolution": null,
+        "g174Start": [],
+        "g31Evolution": null,
+        "g2498StormExtra": false,
+        "breaker": "∞",
+        "worldBreaker": true,
+        "untargetable": true,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "extra",
+            "n": "all",
+            "deploy": true,
+            "optional": true,
+            "g1104PsychicFaces": true,
+            "filter": {
+              "g1085Psychic": true,
+              "creature": true,
+              "max": 10
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2498",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2497,
-    "checkedAt": "2026-12-03T05:43:41.926Z",
-    "baseCount": 11487,
+    "phase": 2498,
+    "checkedAt": "2026-12-03T05:59:40.323Z",
+    "baseCount": 11489,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11489,
+    "totalCount": 11491,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49534/",
-      "https://dm.takaratomy.co.jp/rule/qa/48127/"
+      "https://dm.takaratomy.co.jp/rule/qa/48128/",
+      "https://dm.takaratomy.co.jp/rule/qa/41755/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -427467,6 +427631,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/38713/",
           "https://dm.takaratomy.co.jp/rule/qa/40921/",
           "https://dm.takaratomy.co.jp/rule/qa/49534/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2497,
+        "checkedAt": "2026-12-03T05:43:41.926Z",
+        "baseCount": 11487,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11489,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49534/",
+          "https://dm.takaratomy.co.jp/rule/qa/48127/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

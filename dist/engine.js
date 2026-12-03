@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.603.22';
+export const ENGINE_VERSION='0.603.23';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1999,6 +1999,7 @@ function linkPsychic1355(s,p,x,...partners){
   enqueueEffect(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:extra.task('g34_WorldReset2381',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0})});
  }else{
   log(s,p,'awaken',card(x).name+'に覚醒リンク',{cardId:x.cardId,uid:x.uid});
+  if(card(x).psychic)extra.six.psychicSeen2498(s,p,false);
   const defs=effectiveCard(x,s).g2492PsychicLinkTasks;
   if(defs&&!x.sealed&&!abilitiesIgnored(s,x))enqueueEffect(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:extra.task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})});
  }
@@ -5297,8 +5298,10 @@ function lowerPowerTapOnEntry2078(s,p,inst){
  return s.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&
   effectiveCard(x,s).g2078LowerPowerEntryTap&&power(inst,false,s)<power(x,x.uid===s.attack?.attacker,s));
 }
-function evolutionPlaced849(s,p,entrant,battleBase=true){
+function evolutionPlaced849(s,p,entrant,battleBase=true,entry=false){
  if(!isEvolution(entrant)||!isCreature(s,entrant))return;
+ const placed=effectiveCard(entrant,s);
+ if(!entry&&placed.g2498Placed&&!entrant.sealed&&!abilitiesIgnored(s,entrant)&&!selfTriggersStopped(s,p)&&entrant.under?.some(x=>isCreature(s,x)&&!isEvolution(x)))enqueueEffect(s,p,{uid:entrant.uid,incarnation:entrant.incarnation||0,source:entrant.cardId,effect:'extended',task:extra.task('g34_Sequence',p,entrant.cardId,{uid:entrant.uid,incarnation:entrant.incarnation||0,defs:placed.g34Tasks})});
  if(battleBase)for(const x of s.players[p].battle){
   if(x===entrant||x.sealed||x.faceDown||!card(x).g849EvolutionPlaced||!isCreature(s,x))continue;
   const mode=effectiveCard(x,s).g849EvolutionPlaced;
@@ -5579,7 +5582,7 @@ function enterCreature(s,p,inst,baseUid=null,entryOptions={}){
  }
  if(c.g831SingleDeckEvolution&&entryOptions.execution)extra.summoned(s,p,inst);
  if(!entryOptions.ignoreEntry&&baseRaces?.size)evolutionWatch721(s,p,inst,baseRaces);
- if(!entryOptions.ignoreEntry&&inst.under?.length)evolutionPlaced849(s,p,inst,inst.under.some(x=>baseRaces?.has(x.uid)));
+ if(!entryOptions.ignoreEntry&&inst.under?.length)evolutionPlaced849(s,p,inst,inst.under.some(x=>baseRaces?.has(x.uid)),true);
  extra.viride.entry(s,p,inst,!!entryOptions.ignoreEntry);
  const graveMuted=isCreature(s,inst)&&s.players[1-p].battle.some(x=>effectiveCard(x,s).entrySilence);if(graveMuted)s.g24EntryMute=p;
  const replacements=entryReplacements1364(s,p,inst);
@@ -6787,6 +6790,7 @@ function awakenPsychic(s,p,x,loop=false){
  else x.g1085Awakened=true;
  x.g1085AwakenedTurn=s.turn;
  log(s,p,'awaken',card(x).name+'に覚醒',{cardId:x.cardId,uid:x.uid});
+ if(card(x).psychic)extra.six.psychicSeen2498(s,p,false);
  // Awakening is distinct from entering on a chosen Psychic face or unlinking.
  const c=effectiveCard(x,s),abilities=[...(c.g1730WhenAwaken?.length?[c.g1730WhenAwaken]:[]),...(c.g2372AwakenAbilities||[])];
  for(const defs of abilities)if(!selfTriggersStopped(s,p))enqueueEffect(s,p,{

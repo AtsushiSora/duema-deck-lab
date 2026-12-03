@@ -1,0 +1,1449 @@
+{
+  "phase": 2498,
+  "baseline": "b888259e75dc83ee05ee063641176ba770695255",
+  "checkedAt": "2026-12-03T05:59:40.323Z",
+  "baseCount": 11489,
+  "target": 11849,
+  "description": "レッドゾーンXとストームG・XXのメテオバーン覚醒を共有し、闇コマンドP侵略とサイキックの合計コスト20超無限進化を既存処理に接続する。",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/48128/",
+    "https://dm.takaratomy.co.jp/rule/qa/41755/",
+    "https://dm.takaratomy.co.jp/rule/qa/40838/"
+  ],
+  "cards": [
+    {
+      "id": "dmbd21-006",
+      "name": "時空の禁断 レッドゾーンX",
+      "canonicalId": "dmbd21-006",
+      "printId": "dmbd21-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd21-006",
+      "faces": [
+        {
+          "name": "時空の禁断 レッドゾーンX",
+          "typeText": "進化サイキック・クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化：闇のクリーチャー１体の上に置く。\nP侵略：自分の闇の、コスト５以上の、サイキックではないコマンドが攻撃する時、自分の超次元ゾーンにあるこのクリーチャーをその上に置いてもよい。\nW・ブレイカー\nこのクリーチャーを、進化ではないクリーチャーの上に置いた時、自分の手札を１枚捨てる。その後、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－9000 する。\nメテオバーン覚醒：自分のターンのはじめに、このクリーチャーの下にあるカードをすべて墓地に置き、その後、このクリーチャーをコストの大きいほうに裏返す。",
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "powerText": "11000",
+          "missingFields": []
+        },
+        {
+          "name": "終焉の覚醒者 レッドゾーンBSR",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが攻撃する時、次のうちいずれか１つを選ぶ。\n▶︎相手は自身の手札を２枚選んで捨てる。\n▶︎相手のクリーチャーを１体選び、相手はそれに封印を１つ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く）",
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "evolution": {
+          "civilization": "闇"
+        },
+        "breaker": 2,
+        "g1349PsychicInvasion": {
+          "color": "闇",
+          "min": 5
+        },
+        "effect": "sixPhoto",
+        "nonEvolutionBase": true,
+        "g2498Placed": true,
+        "g34Tasks": [
+          {
+            "op": "Discard",
+            "owner": "self",
+            "n": 1
+          },
+          {
+            "op": "Target",
+            "power": -9000,
+            "g242PowerMinus": true
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "MeteorAwaken2498"
+          }
+        ],
+        "g1085Back": {
+          "name": "終焉の覚醒者 レッドゾーンBSR",
+          "type": "creature",
+          "cost": 12,
+          "power": 15000,
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd21-006b.jpg",
+          "evolution": null,
+          "g174Start": [],
+          "breaker": 3,
+          "g2498Placed": false,
+          "nonEvolutionBase": false,
+          "g1349PsychicInvasion": null,
+          "g34Tasks": [],
+          "g34Attack": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "相手が手札を2枚選んで捨てる",
+                  "defs": [
+                    {
+                      "op": "Discard",
+                      "n": 2
+                    }
+                  ]
+                },
+                {
+                  "label": "選んだ相手クリーチャーに相手が封印を1つ付ける",
+                  "defs": [
+                    {
+                      "op": "Target",
+                      "seal": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd21-006a.jpg",
+      "imageSha256": "994679d3a91afd9f4bcc985b6af6abf015968b0427d4967a712cdaf3781a539c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd21-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1c51f1b51858de6f71776b8b580fe1b401966fb9f364d41df63e938819bfcb09",
+        "allSearchIds": [
+          "dm25ex4-TR07",
+          "dmart16-001",
+          "dm23ex2-010",
+          "dmbd21-006",
+          "dmr20-s09",
+          "dmrp09-g06",
+          "dmex15-a033",
+          "dmex16-027"
+        ],
+        "allExactPrints": [
+          "dmbd21-006",
+          "dm25ex4-TR07",
+          "dmart16-001",
+          "dm23ex2-010"
+        ],
+        "excluded": [
+          {
+            "id": "dmr20-s09",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmrp09-g06",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmex15-a033",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmex16-027",
+            "name": "禁断の轟速 レッドゾーンX"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd21-006b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd21-006b.jpg",
+        "file": "tmp/duema-target-10000/research/dmbd21-006-1.jpg",
+        "sha256": "fe535d70f3ec752f0c66872bc35e20b6cfc0887f1eca509c1a41c8ceeb240e42",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "allAbilitiesMatched": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:59:40.323Z",
+        "sha256": "a455562b4e6f8f763f06065a2be5f040cc66b2ac88905760c5cfaa0c07b5d9b4",
+        "facesMatched": true,
+        "imageSha256": "994679d3a91afd9f4bcc985b6af6abf015968b0427d4967a712cdaf3781a539c"
+      }
+    },
+    {
+      "id": "dm39-s03",
+      "name": "超時空ストームG・XX",
+      "canonicalId": "dm39-s03",
+      "printId": "dm39-s03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-s03",
+      "faces": [
+        {
+          "name": "超時空ストームG・XX",
+          "typeText": "進化サイキック・クリーチャー(超無限進化)",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 20,
+          "costText": "20",
+          "abilityText": "超無限進化-コストの合計が20以上になるよう、自分のサイキック・クリーチャーを１体以上選び、その上に置く。\n自分のサイキック・クリーチャーをバトルゾーンに出した時、または覚醒させた時、このクリーチャーを自分の超次元ゾーンからバトルゾーンに出してもよい。\nメテオバーン覚醒-自分のターンのはじめに、このクリーチャーの下にあるカードをすべて墓地に置き、その後、このクリーチャーをコストの大きいほうに裏返す。\nQ・ブレイカー(このクリーチャーはシールドを４枚ブレイクする)",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "24000",
+          "missingFields": []
+        },
+        {
+          "name": "超覚醒ラスト・ストームXX",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 40,
+          "costText": "40",
+          "abilityText": "バトルゾーンにある自分のクリーチャーを相手が選ぶ時、このクリーチャーを選ぶことはできない。(ただし、このクリーチャーを攻撃またはブロックしてもよい)\nこのクリーチャーが攻撃する時、コスト10以下のサイキック・クリーチャーを好きな数、自分の超次元ゾーンからバトルゾーンに出す。\nワールド・ブレイカー(このクリーチャーは相手のシールドをすべてブレイクする)",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "35000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "battle",
+          "conditions": [
+            {
+              "creature": true
+            }
+          ],
+          "variable": true,
+          "minTotalCost": 20
+        },
+        "breaker": 4,
+        "g2498StormExtra": true,
+        "g174Start": [
+          {
+            "op": "MeteorAwaken2498"
+          }
+        ],
+        "g1085Back": {
+          "name": "超覚醒ラスト・ストームXX",
+          "type": "creature",
+          "cost": 40,
+          "power": 35000,
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "civ": "火",
+          "civilizations": [
+            "火"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03b.jpg",
+          "evolution": null,
+          "g174Start": [],
+          "g31Evolution": null,
+          "g2498StormExtra": false,
+          "breaker": "∞",
+          "worldBreaker": true,
+          "untargetable": true,
+          "g34Attack": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "g1104PsychicFaces": true,
+              "filter": {
+                "g1085Psychic": true,
+                "creature": true,
+                "max": 10
+              }
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03a.jpg",
+      "imageSha256": "0da400a7fc1f97f82ec55caf07d69b30292a879c781f88949dc1262dd4f2b18f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-s03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ae5a0854f0d33e035ccb5f42fc415c2b38ce64b837b26f75eea8f2e09c46352d",
+        "allSearchIds": [
+          "dm25ex4-TR09",
+          "39-SECS003",
+          "dm39-s03",
+          "dmex01-041",
+          "dmbd13-005"
+        ],
+        "allExactPrints": [
+          "dm39-s03",
+          "dm25ex4-TR09",
+          "39-SECS003",
+          "dmex01-041",
+          "dmbd13-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03b.jpg",
+        "file": "tmp/duema-target-10000/research/dm39-s03-1.jpg",
+        "sha256": "bc37ddc9e2766e881e8c9d4caef9d6207547237e1203b322063df7d978e14809",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "allAbilitiesMatched": true
+      },
+      "manaImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03a.jpg",
+        "sha256": "0da400a7fc1f97f82ec55caf07d69b30292a879c781f88949dc1262dd4f2b18f",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "htmlManaValue": 1,
+        "printedManaValue": 0,
+        "reason": "初版HTMLのみマナ1と表示されるが、目視した全5版の画像はサイキックのPS枠でマナ数字を持たない。再録4版の公式HTMLはいずれもマナ0。バトル用の同一物理カード定義は他のサイキック同様0を維持する。"
+      },
+      "manaVerification": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03a.jpg",
+        "sha256": "0da400a7fc1f97f82ec55caf07d69b30292a879c781f88949dc1262dd4f2b18f",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "htmlManaValue": 1,
+        "printedManaValue": 0,
+        "reason": "初版HTMLのみマナ1と表示されるが、目視した全5版の画像はサイキックのPS枠でマナ数字を持たない。再録4版の公式HTMLはいずれもマナ0。バトル用の同一物理カード定義は他のサイキック同様0を維持する。",
+        "checkedAt": "2026-12-03T05:59:40.323Z"
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:59:40.323Z",
+        "sha256": "56218d18f357c4051740b52906ea9fef26fec299df97955617b4a0bebbd4fec2",
+        "facesMatched": true,
+        "imageSha256": "0da400a7fc1f97f82ec55caf07d69b30292a879c781f88949dc1262dd4f2b18f"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm25ex4-TR07",
+      "name": "時空の禁断 レッドゾーンX",
+      "canonicalId": "dmbd21-006",
+      "printId": "dm25ex4-TR07",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-TR07",
+      "faces": [
+        {
+          "name": "時空の禁断 レッドゾーンX",
+          "typeText": "進化サイキック・クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化：闇のクリーチャー１体の上に置く。\nP侵略：自分の闇の、コスト５以上の、サイキックではないコマンドが攻撃する時、自分の超次元ゾーンにあるこのクリーチャーをその上に置いてもよい。\nW・ブレイカー\nこのクリーチャーを、進化ではないクリーチャーの上に置いた時、自分の手札を１枚捨てる。その後、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－9000 する。\nメテオバーン覚醒：自分のターンのはじめに、このクリーチャーの下にあるカードをすべて墓地に置き、その後、このクリーチャーをコストが大きいほうに裏返す。",
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "powerText": "11000",
+          "missingFields": []
+        },
+        {
+          "name": "終焉の覚醒者 レッドゾーンBSR",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが攻撃する時、次の中から１回選ぶ。\n▶相手は自身の手札を２枚選んで捨てる。\n▶相手のクリーチャーを１体選び、相手はそれに封印を１つ付ける。",
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "evolution": {
+          "civilization": "闇"
+        },
+        "breaker": 2,
+        "g1349PsychicInvasion": {
+          "color": "闇",
+          "min": 5
+        },
+        "effect": "sixPhoto",
+        "nonEvolutionBase": true,
+        "g2498Placed": true,
+        "g34Tasks": [
+          {
+            "op": "Discard",
+            "owner": "self",
+            "n": 1
+          },
+          {
+            "op": "Target",
+            "power": -9000,
+            "g242PowerMinus": true
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "MeteorAwaken2498"
+          }
+        ],
+        "g1085Back": {
+          "name": "終焉の覚醒者 レッドゾーンBSR",
+          "type": "creature",
+          "cost": 12,
+          "power": 15000,
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd21-006b.jpg",
+          "evolution": null,
+          "g174Start": [],
+          "breaker": 3,
+          "g2498Placed": false,
+          "nonEvolutionBase": false,
+          "g1349PsychicInvasion": null,
+          "g34Tasks": [],
+          "g34Attack": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "相手が手札を2枚選んで捨てる",
+                  "defs": [
+                    {
+                      "op": "Discard",
+                      "n": 2
+                    }
+                  ]
+                },
+                {
+                  "label": "選んだ相手クリーチャーに相手が封印を1つ付ける",
+                  "defs": [
+                    {
+                      "op": "Target",
+                      "seal": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-TR07a.jpg",
+      "imageSha256": "ad08e77f7693fd81ba06b3d35d31c2969baa8b8e093a06d48556ea1592b26aa3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-TR07-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1c51f1b51858de6f71776b8b580fe1b401966fb9f364d41df63e938819bfcb09",
+        "allSearchIds": [
+          "dm25ex4-TR07",
+          "dmart16-001",
+          "dm23ex2-010",
+          "dmbd21-006",
+          "dmr20-s09",
+          "dmrp09-g06",
+          "dmex15-a033",
+          "dmex16-027"
+        ],
+        "allExactPrints": [
+          "dmbd21-006",
+          "dm25ex4-TR07",
+          "dmart16-001",
+          "dm23ex2-010"
+        ],
+        "excluded": [
+          {
+            "id": "dmr20-s09",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmrp09-g06",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmex15-a033",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmex16-027",
+            "name": "禁断の轟速 レッドゾーンX"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-TR07b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-TR07b.jpg",
+        "file": "tmp/duema-target-10000/research/dm25ex4-TR07-1.jpg",
+        "sha256": "b3071661c9d0bbce11db6846c7af77fa19df895acbbdb6e6aca10813db679ce5",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "allAbilitiesMatched": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:59:40.323Z",
+        "sha256": "57d4601f506873a3e6d126ab7ba28a2e8bf9c4457286a51d84f1c36bc636ebc2",
+        "facesMatched": true,
+        "imageSha256": "ad08e77f7693fd81ba06b3d35d31c2969baa8b8e093a06d48556ea1592b26aa3"
+      }
+    },
+    {
+      "id": "dmart16-001",
+      "name": "時空の禁断 レッドゾーンX",
+      "canonicalId": "dmbd21-006",
+      "printId": "dmart16-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmart16-001",
+      "faces": [
+        {
+          "name": "時空の禁断 レッドゾーンX",
+          "typeText": "進化サイキック・クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化：闇のクリーチャー１体の上に置く。\nP侵略：自分の闇の、コスト５以上の、サイキックではないコマンドが攻撃する時、自分の超次元ゾーンにあるこのクリーチャーをその上に置いてもよい。\nW・ブレイカー\nこのクリーチャーを、進化ではないクリーチャーの上に置いた時、自分の手札を１枚捨てる。その後、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－9000する。\nメテオバーン覚醒：自分のターンのはじめに、このクリーチャーの下にあるカードをすべて墓地に置き、その後、このクリーチャーをコストの大きいほうに裏返す。",
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "powerText": "11000",
+          "missingFields": []
+        },
+        {
+          "name": "終焉の覚醒者 レッドゾーンBSR",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手は自身の手札を２枚選んで捨てる。\n▶相手のクリーチャーを１体選び、相手はそれに封印を１つ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く。封印されているクリーチャーは無視される）",
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "evolution": {
+          "civilization": "闇"
+        },
+        "breaker": 2,
+        "g1349PsychicInvasion": {
+          "color": "闇",
+          "min": 5
+        },
+        "effect": "sixPhoto",
+        "nonEvolutionBase": true,
+        "g2498Placed": true,
+        "g34Tasks": [
+          {
+            "op": "Discard",
+            "owner": "self",
+            "n": 1
+          },
+          {
+            "op": "Target",
+            "power": -9000,
+            "g242PowerMinus": true
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "MeteorAwaken2498"
+          }
+        ],
+        "g1085Back": {
+          "name": "終焉の覚醒者 レッドゾーンBSR",
+          "type": "creature",
+          "cost": 12,
+          "power": 15000,
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd21-006b.jpg",
+          "evolution": null,
+          "g174Start": [],
+          "breaker": 3,
+          "g2498Placed": false,
+          "nonEvolutionBase": false,
+          "g1349PsychicInvasion": null,
+          "g34Tasks": [],
+          "g34Attack": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "相手が手札を2枚選んで捨てる",
+                  "defs": [
+                    {
+                      "op": "Discard",
+                      "n": 2
+                    }
+                  ]
+                },
+                {
+                  "label": "選んだ相手クリーチャーに相手が封印を1つ付ける",
+                  "defs": [
+                    {
+                      "op": "Target",
+                      "seal": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmart16-001a.jpg",
+      "imageSha256": "ac669de1bb65f51d42566b76b294551ada0aba6e299ec0034231a7064992727c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmart16-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1c51f1b51858de6f71776b8b580fe1b401966fb9f364d41df63e938819bfcb09",
+        "allSearchIds": [
+          "dm25ex4-TR07",
+          "dmart16-001",
+          "dm23ex2-010",
+          "dmbd21-006",
+          "dmr20-s09",
+          "dmrp09-g06",
+          "dmex15-a033",
+          "dmex16-027"
+        ],
+        "allExactPrints": [
+          "dmbd21-006",
+          "dm25ex4-TR07",
+          "dmart16-001",
+          "dm23ex2-010"
+        ],
+        "excluded": [
+          {
+            "id": "dmr20-s09",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmrp09-g06",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmex15-a033",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmex16-027",
+            "name": "禁断の轟速 レッドゾーンX"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmart16-001b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmart16-001b.jpg",
+        "file": "tmp/duema-target-10000/research/dmart16-001-1.jpg",
+        "sha256": "8c4830bb888bd11dbddaad5ca7ce86ae49257b18aeee6e001bd4c44651090168",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "allAbilitiesMatched": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:59:40.323Z",
+        "sha256": "45c92a88ad114552ff7e7e9426658b9aa244ac7f5e8db375839733a76ac62b24",
+        "facesMatched": true,
+        "imageSha256": "ac669de1bb65f51d42566b76b294551ada0aba6e299ec0034231a7064992727c"
+      }
+    },
+    {
+      "id": "dm23ex2-010",
+      "name": "時空の禁断 レッドゾーンX",
+      "canonicalId": "dmbd21-006",
+      "printId": "dm23ex2-010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-010",
+      "faces": [
+        {
+          "name": "時空の禁断 レッドゾーンX",
+          "typeText": "進化サイキック・クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化：闇のクリーチャー１体の上に置く。\nP侵略：自分の闇の、コスト５以上の、サイキックではないコマンドが攻撃する時、自分の超次元ゾーンにあるこのクリーチャーをその上に置いてもよい。\nW・ブレイカー\nこのクリーチャーを、進化ではないクリーチャーの上に置いた時、自分の手札を１枚捨てる。その後、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－9000する。\nメテオバーン覚醒：自分のターンのはじめに、このクリーチャーの下にあるカードをすべて墓地に置き、その後、このクリーチャーをコストの大きいほうに裏返す。",
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "powerText": "11000",
+          "missingFields": []
+        },
+        {
+          "name": "終焉の覚醒者 レッドゾーンBSR",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手は自身の手札を２枚選んで捨てる。\n▶相手のクリーチャーを１体選び、相手はそれに封印を１つ付ける。（カードを封印するには、自分の山札の上から１枚目を裏向きのままそのカードの上に置く）",
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "evolution": {
+          "civilization": "闇"
+        },
+        "breaker": 2,
+        "g1349PsychicInvasion": {
+          "color": "闇",
+          "min": 5
+        },
+        "effect": "sixPhoto",
+        "nonEvolutionBase": true,
+        "g2498Placed": true,
+        "g34Tasks": [
+          {
+            "op": "Discard",
+            "owner": "self",
+            "n": 1
+          },
+          {
+            "op": "Target",
+            "power": -9000,
+            "g242PowerMinus": true
+          }
+        ],
+        "g174Start": [
+          {
+            "op": "MeteorAwaken2498"
+          }
+        ],
+        "g1085Back": {
+          "name": "終焉の覚醒者 レッドゾーンBSR",
+          "type": "creature",
+          "cost": 12,
+          "power": 15000,
+          "race": "ソニック・コマンド/侵略者/イニシャルズX",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd21-006b.jpg",
+          "evolution": null,
+          "g174Start": [],
+          "breaker": 3,
+          "g2498Placed": false,
+          "nonEvolutionBase": false,
+          "g1349PsychicInvasion": null,
+          "g34Tasks": [],
+          "g34Attack": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "相手が手札を2枚選んで捨てる",
+                  "defs": [
+                    {
+                      "op": "Discard",
+                      "n": 2
+                    }
+                  ]
+                },
+                {
+                  "label": "選んだ相手クリーチャーに相手が封印を1つ付ける",
+                  "defs": [
+                    {
+                      "op": "Target",
+                      "seal": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-010a.jpg",
+      "imageSha256": "7b79570dcf6a421fa3f4b2d1cfc7b6a8036ce628c71e016e8e9ea8f31ce8f29f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex2-010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1c51f1b51858de6f71776b8b580fe1b401966fb9f364d41df63e938819bfcb09",
+        "allSearchIds": [
+          "dm25ex4-TR07",
+          "dmart16-001",
+          "dm23ex2-010",
+          "dmbd21-006",
+          "dmr20-s09",
+          "dmrp09-g06",
+          "dmex15-a033",
+          "dmex16-027"
+        ],
+        "allExactPrints": [
+          "dmbd21-006",
+          "dm25ex4-TR07",
+          "dmart16-001",
+          "dm23ex2-010"
+        ],
+        "excluded": [
+          {
+            "id": "dmr20-s09",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmrp09-g06",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmex15-a033",
+            "name": "禁断の轟速 レッドゾーンX"
+          },
+          {
+            "id": "dmex16-027",
+            "name": "禁断の轟速 レッドゾーンX"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-010b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-010b.jpg",
+        "file": "tmp/duema-target-10000/research/dm23ex2-010-1.jpg",
+        "sha256": "2156308651e1ff9b64f924a287cb9a5cc084cb43126d07fb404ccb8dda56d67f",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "allAbilitiesMatched": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:59:40.323Z",
+        "sha256": "b191a3956dff3ed37e03309814244b74a7ea3de279e1e1f6324ea78c93f31f5d",
+        "facesMatched": true,
+        "imageSha256": "7b79570dcf6a421fa3f4b2d1cfc7b6a8036ce628c71e016e8e9ea8f31ce8f29f"
+      }
+    },
+    {
+      "id": "dm25ex4-TR09",
+      "name": "超時空ストームG・XX",
+      "canonicalId": "dm39-s03",
+      "printId": "dm25ex4-TR09",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-TR09",
+      "faces": [
+        {
+          "name": "超時空ストームG・XX",
+          "typeText": "進化サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 20,
+          "costText": "20",
+          "abilityText": "超無限進化：コストの合計が20以上になるように、サイキック・クリーチャー１体以上の上に置く。\n自分のサイキック・クリーチャーが出た時、または覚醒した時、このクリーチャーを自分の超次元ゾーンから出してもよい。\nQ・ブレイカー\nメテオバーン覚醒：自分のターンのはじめに、このクリーチャーの下にあるカードをすべて墓地に置き、その後、このクリーチャーをコストが大きいほうに裏返す。",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "24000",
+          "missingFields": []
+        },
+        {
+          "name": "超覚醒ラスト・ストームXX",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 40,
+          "costText": "40",
+          "abilityText": "ワールド・ブレイカー\nこのクリーチャーが攻撃する時、コスト10以下のサイキック・クリーチャーを好きな数、自分の超次元ゾーンから出す。\nこのクリーチャーは相手に選ばれない。",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "35000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "battle",
+          "conditions": [
+            {
+              "creature": true
+            }
+          ],
+          "variable": true,
+          "minTotalCost": 20
+        },
+        "breaker": 4,
+        "g2498StormExtra": true,
+        "g174Start": [
+          {
+            "op": "MeteorAwaken2498"
+          }
+        ],
+        "g1085Back": {
+          "name": "超覚醒ラスト・ストームXX",
+          "type": "creature",
+          "cost": 40,
+          "power": 35000,
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "civ": "火",
+          "civilizations": [
+            "火"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03b.jpg",
+          "evolution": null,
+          "g174Start": [],
+          "g31Evolution": null,
+          "g2498StormExtra": false,
+          "breaker": "∞",
+          "worldBreaker": true,
+          "untargetable": true,
+          "g34Attack": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "g1104PsychicFaces": true,
+              "filter": {
+                "g1085Psychic": true,
+                "creature": true,
+                "max": 10
+              }
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-TR09a.jpg",
+      "imageSha256": "88f7fdc7c5653197ff678388da29e858d4fdea084a6640d146df3663245f94e3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-TR09-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ae5a0854f0d33e035ccb5f42fc415c2b38ce64b837b26f75eea8f2e09c46352d",
+        "allSearchIds": [
+          "dm25ex4-TR09",
+          "39-SECS003",
+          "dm39-s03",
+          "dmex01-041",
+          "dmbd13-005"
+        ],
+        "allExactPrints": [
+          "dm39-s03",
+          "dm25ex4-TR09",
+          "39-SECS003",
+          "dmex01-041",
+          "dmbd13-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-TR09b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-TR09b.jpg",
+        "file": "tmp/duema-target-10000/research/dm25ex4-TR09-1.jpg",
+        "sha256": "67d10a340741b8446d9564f14803439f4bd23b4259d0da0d7b9ce45119d88782",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "allAbilitiesMatched": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:59:40.323Z",
+        "sha256": "f182be1e6fbe94189c5c889fb90d8e2abb321897b0777c206d005318713ad274",
+        "facesMatched": true,
+        "imageSha256": "88f7fdc7c5653197ff678388da29e858d4fdea084a6640d146df3663245f94e3"
+      }
+    },
+    {
+      "id": "39-SECS003",
+      "name": "超時空ストームG・XX",
+      "canonicalId": "dm39-s03",
+      "printId": "39-SECS003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=39-SECS003",
+      "faces": [
+        {
+          "name": "超時空ストームG・XX",
+          "typeText": "進化サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 20,
+          "costText": "20",
+          "abilityText": "超無限進化-コストの合計が20以上になるよう、自分のサイキック・クリーチャーを１体以上選び、その上に置く。\n自分のサイキック・クリーチャーをバトルゾーンに出した時、または覚醒させた時、このクリーチャーを自分の超次元ゾーンからバトルゾーンに出してもよい。\nメテオバーン覚醒-自分のターンのはじめに、このクリーチャーの下にあるカードをすべて墓地に置き、その後、このクリーチャーをコストの大きいほうに裏返す。\nQ・ブレイカー（このクリーチャーはシールドを4枚ブレイクする）",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "24000",
+          "missingFields": []
+        },
+        {
+          "name": "超覚醒ラスト・ストームXX",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 40,
+          "costText": "40",
+          "abilityText": "バトルゾーンにある自分のクリーチャーを相手が選ぶ時、このクリーチャーを選ぶことはできない。（ただし、このクリーチャーを攻撃またはブロックしてもよい）\nこのクリーチャーが攻撃する時、コスト10以下のサイキック・クリーチャーを好きな数、自分の超次元ゾーンからバトルゾーンに出す。\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "35000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "battle",
+          "conditions": [
+            {
+              "creature": true
+            }
+          ],
+          "variable": true,
+          "minTotalCost": 20
+        },
+        "breaker": 4,
+        "g2498StormExtra": true,
+        "g174Start": [
+          {
+            "op": "MeteorAwaken2498"
+          }
+        ],
+        "g1085Back": {
+          "name": "超覚醒ラスト・ストームXX",
+          "type": "creature",
+          "cost": 40,
+          "power": 35000,
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "civ": "火",
+          "civilizations": [
+            "火"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03b.jpg",
+          "evolution": null,
+          "g174Start": [],
+          "g31Evolution": null,
+          "g2498StormExtra": false,
+          "breaker": "∞",
+          "worldBreaker": true,
+          "untargetable": true,
+          "g34Attack": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "g1104PsychicFaces": true,
+              "filter": {
+                "g1085Psychic": true,
+                "creature": true,
+                "max": 10
+              }
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/39-SECS003a.jpg",
+      "imageSha256": "7c3ad76a1347d3df56aeadf9606eb0e95505620584044cb2902ffe8b666fd3dd",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/39-SECS003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ae5a0854f0d33e035ccb5f42fc415c2b38ce64b837b26f75eea8f2e09c46352d",
+        "allSearchIds": [
+          "dm25ex4-TR09",
+          "39-SECS003",
+          "dm39-s03",
+          "dmex01-041",
+          "dmbd13-005"
+        ],
+        "allExactPrints": [
+          "dm39-s03",
+          "dm25ex4-TR09",
+          "39-SECS003",
+          "dmex01-041",
+          "dmbd13-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/39-SECS003b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/39-SECS003b.jpg",
+        "file": "tmp/duema-target-10000/research/39-SECS003-1.jpg",
+        "sha256": "cdaa6f068d140a0556b61aafe0de6e7e975ac13da830e0c45c0c725551988431",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "allAbilitiesMatched": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:59:40.323Z",
+        "sha256": "8385f4feac12e8bb066c5394b24fb839fe84957045c36be0c9ec9034f31bdef0",
+        "facesMatched": true,
+        "imageSha256": "7c3ad76a1347d3df56aeadf9606eb0e95505620584044cb2902ffe8b666fd3dd"
+      }
+    },
+    {
+      "id": "dmex01-041",
+      "name": "超時空ストームG・XX",
+      "canonicalId": "dm39-s03",
+      "printId": "dmex01-041",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex01-041",
+      "faces": [
+        {
+          "name": "超時空ストームG・XX",
+          "typeText": "進化サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 20,
+          "costText": "20",
+          "abilityText": "超無限進化：コストの合計が20以上になるよう、自分のサイキック・クリーチャーを１体以上選び、その上に置く。\n自分のサイキック・クリーチャーがバトルゾーンに出た時、または覚醒させた時、このクリーチャーを自分の超次元ゾーンからバトルゾーンに出してもよい。\nQ・ブレイカー\nメテオバーン覚醒：自分のターンのはじめに、このクリーチャーの下にあるカードをすべて墓地に置き、その後、このクリーチャーをコストの大きいほうに裏返す。",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "24000",
+          "missingFields": []
+        },
+        {
+          "name": "超覚醒ラスト・ストームXX",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 40,
+          "costText": "40",
+          "abilityText": "ワールド・ブレイカー\nこのクリーチャーが攻撃する時、コスト10以下のサイキック・クリーチャーを好きな数、自分の超次元ゾーンからバトルゾーンに出す。\nバトルゾーンにある自分のクリーチャーを相手が選ぶ時、このクリーチャーを選ぶことはできない。（ただし、このクリーチャーを攻撃またはブロックしてもよい）",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "35000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "battle",
+          "conditions": [
+            {
+              "creature": true
+            }
+          ],
+          "variable": true,
+          "minTotalCost": 20
+        },
+        "breaker": 4,
+        "g2498StormExtra": true,
+        "g174Start": [
+          {
+            "op": "MeteorAwaken2498"
+          }
+        ],
+        "g1085Back": {
+          "name": "超覚醒ラスト・ストームXX",
+          "type": "creature",
+          "cost": 40,
+          "power": 35000,
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "civ": "火",
+          "civilizations": [
+            "火"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03b.jpg",
+          "evolution": null,
+          "g174Start": [],
+          "g31Evolution": null,
+          "g2498StormExtra": false,
+          "breaker": "∞",
+          "worldBreaker": true,
+          "untargetable": true,
+          "g34Attack": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "g1104PsychicFaces": true,
+              "filter": {
+                "g1085Psychic": true,
+                "creature": true,
+                "max": 10
+              }
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex01-041a.jpg",
+      "imageSha256": "c5df1f4c62a4dc829fee876d28f1d0c0717c6703b4bf106aef1af7d79b5eeb94",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex01-041-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ae5a0854f0d33e035ccb5f42fc415c2b38ce64b837b26f75eea8f2e09c46352d",
+        "allSearchIds": [
+          "dm25ex4-TR09",
+          "39-SECS003",
+          "dm39-s03",
+          "dmex01-041",
+          "dmbd13-005"
+        ],
+        "allExactPrints": [
+          "dm39-s03",
+          "dm25ex4-TR09",
+          "39-SECS003",
+          "dmex01-041",
+          "dmbd13-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex01-041b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex01-041b.jpg",
+        "file": "tmp/duema-target-10000/research/dmex01-041-1.jpg",
+        "sha256": "a759e0306a44a090fe73411c1695e3a49a2ea1162a8a59330e5b1ab57e58eb27",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "allAbilitiesMatched": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:59:40.323Z",
+        "sha256": "e47a98e0c19f4c3bbed9bb113ae4480dfdcbe1b685756428a3e1ee05177de2dd",
+        "facesMatched": true,
+        "imageSha256": "c5df1f4c62a4dc829fee876d28f1d0c0717c6703b4bf106aef1af7d79b5eeb94"
+      }
+    },
+    {
+      "id": "dmbd13-005",
+      "name": "超時空ストームG・XX",
+      "canonicalId": "dm39-s03",
+      "printId": "dmbd13-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd13-005",
+      "faces": [
+        {
+          "name": "超時空ストームG・XX",
+          "typeText": "進化サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 20,
+          "costText": "20",
+          "abilityText": "超無限進化：コストの合計が20以上になるよう、自分のサイキック・クリーチャーを１体以上選び、その上に置く。\n自分のサイキック・クリーチャーがバトルゾーンに出た時、または覚醒した時、このクリーチャーを自分の超次元ゾーンからバトルゾーンに出してもよい。\nQ・ブレイカー（このクリーチャーはシールドを４つブレイクする）\nメテオバーン覚醒：自分のターンのはじめに、このクリーチャーの下に重ねたカードをすべて墓地に置き、その後、このクリーチャーをコストの大きいほうに裏返す。",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "24000",
+          "missingFields": []
+        },
+        {
+          "name": "超覚醒ラスト・ストームXX",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 40,
+          "costText": "40",
+          "abilityText": "ワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nこのクリーチャーが攻撃する時、コスト10以下のサイキック・クリーチャーを好きな数、自分の超次元ゾーンからバトルゾーンに出す。\n自分のクリーチャーを相手が選ぶ時、このクリーチャーは選べない。（ただし、このクリーチャーを攻撃またはブロックしてもよい）",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "35000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "battle",
+          "conditions": [
+            {
+              "creature": true
+            }
+          ],
+          "variable": true,
+          "minTotalCost": 20
+        },
+        "breaker": 4,
+        "g2498StormExtra": true,
+        "g174Start": [
+          {
+            "op": "MeteorAwaken2498"
+          }
+        ],
+        "g1085Back": {
+          "name": "超覚醒ラスト・ストームXX",
+          "type": "creature",
+          "cost": 40,
+          "power": 35000,
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "civ": "火",
+          "civilizations": [
+            "火"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-s03b.jpg",
+          "evolution": null,
+          "g174Start": [],
+          "g31Evolution": null,
+          "g2498StormExtra": false,
+          "breaker": "∞",
+          "worldBreaker": true,
+          "untargetable": true,
+          "g34Attack": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "g1104PsychicFaces": true,
+              "filter": {
+                "g1085Psychic": true,
+                "creature": true,
+                "max": 10
+              }
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd13-005a.jpg",
+      "imageSha256": "443a819164147da1ecdfe916e41a6e2843173df624ba38a57ca0ff45739a8b28",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd13-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ae5a0854f0d33e035ccb5f42fc415c2b38ce64b837b26f75eea8f2e09c46352d",
+        "allSearchIds": [
+          "dm25ex4-TR09",
+          "39-SECS003",
+          "dm39-s03",
+          "dmex01-041",
+          "dmbd13-005"
+        ],
+        "allExactPrints": [
+          "dm39-s03",
+          "dm25ex4-TR09",
+          "39-SECS003",
+          "dmex01-041",
+          "dmbd13-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd13-005b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd13-005b.jpg",
+        "file": "tmp/duema-target-10000/research/dmbd13-005-1.jpg",
+        "sha256": "3efe50a27ae30dfc92719c5bf55570f63dbd4e575191bc8cb4bc05e719ff290f",
+        "reviewedAt": "2026-12-03T05:59:40.323Z",
+        "allAbilitiesMatched": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T05:59:40.323Z",
+        "sha256": "134af738ca8b73c9a387d9299c402a53135333a90c00fbe4ef22fb1efb00697c",
+        "facesMatched": true,
+        "imageSha256": "443a819164147da1ecdfe916e41a6e2843173df624ba38a57ca0ff45739a8b28"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48128/",
+      "sha256": "8eb54141e15fe95cf877eb72c2684e94c8992b014fae16f8cf03626ce06e088a",
+      "checkedAt": "2026-12-03T05:59:40.323Z",
+      "reproduced": true,
+      "tests": "tests/standard2498-effects.test.mjs",
+      "ruling": "よくある質問 Q«新世界の覚醒者サイバー・NX・ワールド»の「攻撃する時」の能力で、進化元の無い«終焉の覚醒者 レッドゾーンBSR»を《時空の禁断 レッドゾーンX》に裏返す際、《時空の禁断 レッドゾーンX》は進化クリーチャーなので、自分の闇のクリーチャーの上に置きなおせますか？ 参照：《時空の吸引ドンドン・クロウラー》 類似例：《時空のネビュラ マティーニ》 Aいいえ、置きなおせません。裏返った《時空の禁断 レッドゾーンX》は進化元がない状態でバトルゾーンに残ります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41755/",
+      "sha256": "cd04c148d8d7d19849283ba4780b3fd98342b1d0ac818faee0de2071994f6519",
+      "checkedAt": "2026-12-03T05:59:40.323Z",
+      "reproduced": true,
+      "tests": "tests/standard2498-effects.test.mjs",
+      "ruling": "よくある質問 Q《龍脈術 落城の計》などによって進化元がなくなった《時空の禁断 レッドゾーンX》は、「メテオバーン覚醒」によってコストの大きい方に裏返せますか？ 類似例：《超時空ストームG・XX》 Aはい、下にカードが１枚も置かれていなくても、自分のターンのはじめにコストの大きいほうに裏返します。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40838/",
+      "sha256": "dab55cccd2792d9358973f6afcc76a552be846ac93efac636a24b00349195fa5",
+      "checkedAt": "2026-12-03T05:59:40.323Z",
+      "reproduced": true,
+      "tests": "tests/standard2498-integration.test.mjs + tests/standard1349-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の超次元ゾーンに、《轟く覚醒 レッドゾーン・バスター》が２枚置かれている状況です。 自分の《GOOOSOKU・ザボンバ》が攻撃する時、《轟く覚醒 レッドゾーン・バスター》１体の「P侵略」を使い、上に重ねました。進化すると、攻撃しているクリーチャーがサイキック・クリーチャーである《轟く覚醒 レッドゾーン・バスター》になってしまいますが、さらに２体目の「P侵略」を使い、その上に２体目の《轟く覚醒 レッドゾーン・バスター》を重ねることはできますか？ Aはい、２体とも重ねることができます。「P侵略」は、条件を満たしたクリーチャーが攻撃した時にトリガーします。解決の際は、攻撃クリーチャーが進化の条件を満たしていれば、その時点で侵略のトリガー条件を満たせなくなっていたとしてもそのまま進化できます。 今回の場合、《GOOOSOKU・ザボンバ》が攻撃した時に２体の「P侵略」が両方トリガーしているので、その後、片方を解決して《GOOOSOKU・ザボンバ》が《轟く覚醒 レッドゾーン・バスター》になったとしても、その上に２体目の《轟く覚醒 レッドゾーン・バスター》を重ねられます。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm23ex3-005",
+      "dm24bd6-001",
+      "dm26ex3-027"
+    ],
+    "rulingScope": "公式9版18画像の両面全文、QA48128/41755、空の進化元でも覚醒・置いた時誘発・P侵略再確認・サイキックコスト合計と超次元での誘発・覚醒リンク/純粋裏返しとの差・両席/保存/通信を検証。",
+    "additionalRuns": [
+      "edge-2498"
+    ],
+    "resolvedAttempts": "初版ストームHTMLのみマナ1の誤記を全5版画像と再録4版の0で照合し、既存のmanaImageEvidenceによって例外根拠を保存した。Stormの合計コスト型複数進化元は既存Putの単体選択を通さずg31_Basesへ渡す修正。fixtureの攻撃後手札はシールド3枚が加わるため期待値を訂正、覚醒と別能力の順序選択を経てStormの任意能力を確認、Redを出せる闇の進化元を用意した。回帰QA40838で宣言済みP侵略の2枚目にトリガー時の非サイキック条件を再検査してしまう不具合を検出し、条件は宣言時のみ、解決時は元の物理攻撃者と進化条件のみを確認する従来方式へ修正。旧バスター2枚と新Red2枚の連続解決を確認。",
+    "relatedScope": "P侵略の共有1349、超無限進化の枚数/色条件2176、メテオバーンの分岐1796、既存純粋裏返し2496を検証。今回変更していない450の184秒群は再実行しない。CPU/全件候補スキャンは除外。"
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T05:59:40.323Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmbd21-006": 4,
+      "dm39-s03": 4,
+      "dm25ex4-TR07": 4,
+      "dmart16-001": 4,
+      "dm23ex2-010": 4,
+      "dm25ex4-TR09": 4,
+      "39-SECS003": 4,
+      "dmex01-041": 4,
+      "dmbd13-005": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
