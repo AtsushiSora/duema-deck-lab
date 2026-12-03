@@ -182200,5 +182200,138 @@
         "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx07-006b.jpg"
       }
     }
+  },
+  "dmex07-m01": {
+    "phase": 2504,
+    "faces": [
+      {
+        "name": "天地ヲ別ツ龍断ノ裁キ",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "相手のクリーチャーが攻撃する時、自分のシールドゾーンにある表向きのカードを３枚裏向きにしてもよい。そうしたら、この呪文をコストを支払わずに唱える。\n相手のクリーチャーをすべてタップする。それらは、次の相手のターンのはじめにアンタップしない。\nこの呪文を自分の手札から唱えた後、墓地に置くかわりに、表向きのまま自分のシールド１つの上に置く。（そのシールドの束は１つと数える）",
+        "race": "裁きの紋章",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g1027Crest": true,
+      "g2504ShieldCast": true,
+      "g34Tasks": [
+        {
+          "op": "LockUntap606",
+          "spell": true,
+          "g1019Tap": true
+        }
+      ]
+    }
+  },
+  "dmrp07-s06$": {
+    "phase": 2504,
+    "faces": [
+      {
+        "name": "聖煌ノ天帝 絶兆",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、あるいはこのクリーチャーまたは他のクリーチャーが破壊された時、自分の山札の上から１枚目を、表向きにして自分のシールド１つの上に置いてもよい。（そのシールドの束は１つと数える）\n相手のクリーチャーが攻撃またはブロックした時、相手は自身のアンタップしているクリーチャーを１体選び、タップする。",
+        "race": "メタリカ/サバキスト",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "TopStack2170"
+            }
+          ]
+        }
+      ],
+      "g303DeathWatch": {
+        "both": true,
+        "self": true,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "TopStack2170"
+              }
+            ]
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "tap": true,
+            "filter": {
+              "untapped": true
+            }
+          }
+        ]
+      },
+      "g946BlockWatch": {
+        "opponent": true,
+        "defs": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "tap": true,
+            "filter": {
+              "untapped": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm14-020": {
+    "phase": 2504,
+    "faces": [
+      {
+        "name": "デジロン",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカー\nこのクリーチャーがブロックした時、進化クリーチャーではない、｢ブロッカー｣を持つクリーチャーを１体、自分の手札からバトルゾーンにタップして置いてもよい。そうした場合、このクリーチャーを自分の手札に戻し、かわりに、タップして置いたクリーチャーが攻撃クリーチャーとバトルする。\nこのクリーチャーは攻撃することができない。",
+        "race": "サイバーロード",
+        "powerText": "1000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g178Block": [
+        {
+          "op": "Digiron2504"
+        }
+      ],
+      "noAttack": true
+    }
   }
 }

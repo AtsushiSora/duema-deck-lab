@@ -3679,6 +3679,43 @@ export function createSixPhotoRules(api){
   if(s.winner===null&&y&&own.grave.includes(y)&&matches(s,t.p,y,t.filter))start(s,t,[{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
   break;
  }
+ case'g34_ShieldCast2504':{
+  const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(!y||!card(y).g2504ShieldCast||api.handAbilityIgnored(s,y))break;
+  const pool=own.shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&!x.g37ShieldHeld),selected=t.selected||[];
+  if(selected.some(uid=>!pool.some(y=>y.uid===uid))||pool.length<3)break;
+  if(selected.length===3){
+   for(const uid of selected)pool.find(y=>y.uid===uid).faceUp=false;
+   api.log(s,t.p,'shieldDown',card(t.source).name+'で表向きのシールドカード3枚を裏向きにした',{cardId:t.source});
+   // QA41643: check casting legality after paying, including losing Justice's protection against spell locks.
+   if(api.canCast(s,t.p,card(y),'hand'))cast(s,t.p,y.uid,true,null,0,null,'hand','天地ヲ別ツ龍断ノ裁キ');
+   break;
+  }
+  choice(s,t,'表向きのシールドカードを3枚選んで裏向きにする ('+selected.length+'/3)',[
+   ...pool.filter(y=>!selected.includes(y.uid)).map(y=>opt(card(y).name,y.uid,10,y.cardId)),skip()]);break;
+ }
+ case'g34_Digiron2504':{
+  const attacker=s.players[1-t.p].battle.find(y=>y.uid===s.attack?.attacker);
+  if(!attacker)break;
+  const rows=own.hand.filter(y=>matches(s,t.p,y,{creature:true,nonEvolution:true,blocker:true})&&canPut(s,t.p,y,'hand'));
+  if(rows.length)choice(s,{...t,attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0}},'手札から進化ではないブロッカーをタップして出す？',[
+   ...rows.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0,serial:y.zoneSerial||0},cost(card(y)),y.cardId)),skip()]);break;
+ }
+ case'g34_DigironAfter2504':{
+  // Entering increments incarnation; an entry redirected to another zone did not satisfy the instruction.
+  const entered=api.physicalCards(s).find(y=>y.uid===t.entrant.uid&&(y.incarnation||0)>t.entrant.incarnation);
+  if(!entered)break;
+  if(s.attack?.attacker===t.attacker.uid)s.attack.g694SkipBattle=true;
+  const source=sourceHost474(s,t),defs=[];
+  if(source)defs.push({op:'ExactMove',owner:t.p,target:source.x.uid,to:'hand',g403Refs:[{uid:source.x.uid,incarnation:source.x.incarnation||0}]});
+  defs.push({op:'DigironFight2504',entrant:{uid:entered.uid,incarnation:entered.incarnation||0},attacker:t.attacker});
+  start(s,t,defs);break;
+ }
+ case'g34_DigironFight2504':{
+  const ally=fightUnit240(s,t.p,t.entrant),attacker=fightUnit240(s,1-t.p,t.attacker);
+  if(ally&&attacker&&!ally.sealed&&!attacker.sealed&&api.isCreature(s,ally)&&api.isCreature(s,attacker))api.battle(s,t.p,ally,1-t.p,attacker,s.attack?.attacker);
+  break;
+ }
  case'g34_TopStack2170':{
   if(api.canAddShield(s,t.p)&&api.hasAvailableDeckCard(s,t.p)&&own.shields.length)choice(s,t,'山札の上を表向きに重ねる自分のシールドを選ぶ',own.shields.map((y,i)=>opt('シールド '+(i+1),y.uid,10)));
   break;
@@ -11689,6 +11726,13 @@ export function createSixPhotoRules(api){
   const y=own.battle.find(x=>x.uid===v);if(y)(s.extLimits??=[]).push({kind:'g627Stay',ref:{uid:y.uid,incarnation:y.incarnation||0},destroyOnly:!race(effective(y,s),'ゴッド'),expires:'start',who:t.p,source:t.source,spellCost:cost(card(t.source))});break;
  }
  case'g34_DeployWeapons1742':put(s,{...t,...(v?{selected:[...(t.selected||[]),v]}:{done:true})});break;
+ case'g34_ShieldCast2504':if(v!==null)put(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'g34_Digiron2504':{
+  const y=v&&own.hand.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
+  if(y&&matches(s,t.p,y,{creature:true,nonEvolution:true,blocker:true})&&canPut(s,t.p,y,'hand'))start(s,t,[
+   {op:'Put',origin:'hand',target:y.uid,tapped:true,filter:{creature:true,nonEvolution:true}},
+   {op:'DigironAfter2504',entrant:{uid:y.uid,incarnation:y.incarnation||0},attacker:t.attacker}]);break;
+ }
  case'g34_TopStack2170':{
   if(!own.shields.some(y=>y.uid===v)||!api.canAddShield(s,t.p))break;
   const x=api.takeTop(s,t.p);if(x){const to=api.deckDestination1365(s,t.p,'shields',api.deckRedirect(s,t.p)?'grave':'shields');clear(x,to);if(to==='shields')api.addShieldCard(s,t.p,v,x,{faceUp:true});else api.addZone(s,t.p,to,x);}
@@ -16424,6 +16468,8 @@ const grave=s.players[p].grave.flatMap(x=>{
     send(s,p,y,'GraveSummonWatch766',{serial:y.zoneSerial||0});
   for(const y of s.players[p].grave)if(!y.faceDown&&card(y).g1615RevengeTop&&!api.handAbilityIgnored(s,y))
    send(s,p,y,'SelfGraveBottom839',{serial:y.zoneSerial||0,g1615Top:true});
+  for(const y of s.players[1-p].hand)if(card(y).g2504ShieldCast&&!api.handAbilityIgnored(s,y))
+   send(s,1-p,y,'ShieldCast2504',{serial:y.zoneSerial||0,selected:[]});
   attackWatches252(s,p,x);
   const top=api.visionTop(s,p);
   for(const y of [...s.players[p].hand,...(top?[top]:[])])for(const [face,c] of faces(card(y)).entries()){

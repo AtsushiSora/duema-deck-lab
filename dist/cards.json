@@ -387854,20 +387854,146 @@
       },
       "supportBatch": "phase-2503",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex07-m01",
+      "name": "天地ヲ別ツ龍断ノ裁キ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "裁きの紋章",
+      "text": "相手のクリーチャーが攻撃する時、自分のシールドゾーンにある表向きのカードを３枚裏向きにしてもよい。そうしたら、この呪文をコストを支払わずに唱える。\n相手のクリーチャーをすべてタップする。それらは、次の相手のターンのはじめにアンタップしない。\nこの呪文を自分の手札から唱えた後、墓地に置くかわりに、表向きのまま自分のシールド１つの上に置く。（そのシールドの束は１つと数える）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex07-m01",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g1027Crest": true,
+      "g2504ShieldCast": true,
+      "g34Tasks": [
+        {
+          "op": "LockUntap606",
+          "spell": true,
+          "g1019Tap": true
+        }
+      ],
+      "supportBatch": "phase-2504",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp07-s06$",
+      "name": "聖煌ノ天帝 絶兆",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "メタリカ/サバキスト",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、あるいはこのクリーチャーまたは他のクリーチャーが破壊された時、自分の山札の上から１枚目を、表向きにして自分のシールド１つの上に置いてもよい。（そのシールドの束は１つと数える）\n相手のクリーチャーが攻撃またはブロックした時、相手は自身のアンタップしているクリーチャーを１体選び、タップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp07-s06$",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "TopStack2170"
+            }
+          ]
+        }
+      ],
+      "g303DeathWatch": {
+        "both": true,
+        "self": true,
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "TopStack2170"
+              }
+            ]
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "opponent",
+        "defs": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "tap": true,
+            "filter": {
+              "untapped": true
+            }
+          }
+        ]
+      },
+      "g946BlockWatch": {
+        "opponent": true,
+        "defs": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "tap": true,
+            "filter": {
+              "untapped": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2504",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm14-020",
+      "name": "デジロン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 1000,
+      "race": "サイバーロード",
+      "text": "ブロッカー\nこのクリーチャーがブロックした時、進化クリーチャーではない、｢ブロッカー｣を持つクリーチャーを１体、自分の手札からバトルゾーンにタップして置いてもよい。そうした場合、このクリーチャーを自分の手札に戻し、かわりに、タップして置いたクリーチャーが攻撃クリーチャーとバトルする。\nこのクリーチャーは攻撃することができない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm14-020",
+      "limit": 4,
+      "blocker": true,
+      "g178Block": [
+        {
+          "op": "Digiron2504"
+        }
+      ],
+      "noAttack": true,
+      "supportBatch": "phase-2504",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2503,
-    "checkedAt": "2026-12-03T07:05:21.368Z",
-    "baseCount": 11500,
+    "phase": 2504,
+    "checkedAt": "2026-12-03T07:18:04.908Z",
+    "baseCount": 11503,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11503,
+    "totalCount": 11506,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/41643/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35292/"
     ],
     "next": [
-      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,355種類へ。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -428353,6 +428479,20 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 11500,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2503,
+        "checkedAt": "2026-12-03T07:05:21.368Z",
+        "baseCount": 11500,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11503,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
