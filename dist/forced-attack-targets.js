@@ -5,9 +5,10 @@ export function forceAttackTargets(s,p,actions,api){
  const firstEnoki=s.g160NAttacks?.[p]?.turn!==s.turn||!s.g160NAttacks[p].n;
  const lures=(s.g42Lures||[]).filter(l=>l.p!==p&&(l.creatureEffect||!api.spellIgnored(s,{type:'spell',cost:l.cost,spellSource:l.source})));
  const totems=s.players[1-p].battle.some(x=>!x.sealed&&api.effective(x,s).g477TotemLure);
- const requiredTargets=new Set(),creatureOnlyTargets=new Set();
+ const requiredTargets=new Set(),creatureOnlyTargets=new Set(),powerTargets=new Map();
  const targets=new Set(s.players[1-p].battle.filter(x=>!x.sealed).filter(x=>{
   const c=api.effective(x,s);
+  if(c.g2562PowerLure)powerTargets.set(x.uid,c.g2562PowerLure);
   if(c.g926MandatoryAttackTarget){requiredTargets.add(x.uid);return true;}
   if(c.forceCreatureAttackTarget)creatureOnlyTargets.add(x.uid);
   return c.g2013FirstAttackedLure&&s.active===p&&x.tapped&&!(s.g2013Attacked?.turn===s.turn&&api.layers(x).some(y=>s.g2013Attacked.refs.includes(y.uid+'@'+(y.incarnation||0))))||c.g431AttackMe||c.g477AttackMeTapped&&x.tapped||totems&&String(c.race||'').includes('ミステリー・トーテム')||c.bairas||c.g393JDonJungle||first&&(c.abyssLord||c.g792FirstAttackTarget)||firstEnoki&&c.g160NRole==='enoki'||x.godLinks?.length&&c.g31GodHeavy||lures.length&&api.layers(x).some(y=>lures.some(l=>l.uid===y.uid&&l.incarnation===(y.incarnation||0)));
@@ -20,9 +21,11 @@ export function forceAttackTargets(s,p,actions,api){
   const attacker=s.players[p].battle.find(x=>x.uid===a.uid),target=s.players[1-p].battle.find(x=>x.uid===a.target);
   return attacker&&target&&api.layers(attacker).some(x=>l.refs.includes(x.uid+'@'+(x.incarnation||0)))&&api.layers(target).some(x=>l.target===x.uid+'@'+(x.incarnation||0));
  });
- const isTarget=a=>targets.has(a.target)||affected.has(a.uid)&&momokingTargets.has(a.target)||stardomTarget(a);
+ // QA36931: compulsory-attack power is checked before declaring the attack.
+ const powerTarget=a=>powerTargets.has(a.target)&&api.power(s.players[p].battle.find(x=>x.uid===a.uid),false,s)>=powerTargets.get(a.target);
+ const isTarget=a=>powerTarget(a)||targets.has(a.target)||affected.has(a.uid)&&momokingTargets.has(a.target)||stardomTarget(a);
  const attackers=new Set(actions.filter(a=>a.kind==='attack'&&isTarget(a)).map(a=>a.uid));
- const requiredAttackers=new Set(actions.filter(a=>a.kind==='attack'&&requiredTargets.has(a.target)).map(a=>a.uid));
+ const requiredAttackers=new Set(actions.filter(a=>a.kind==='attack'&&(requiredTargets.has(a.target)||powerTarget(a))).map(a=>a.uid));
  const creatureAttackers=new Set(actions.filter(a=>a.kind==='attack'&&creatureOnlyTargets.has(a.target)).map(a=>a.uid));
  // This restriction forbids player attacks, but still allows other creatures (QA36085).
  const unattackedGuards=new Set(s.active===p?s.players[1-p].battle.filter(x=>!x.sealed&&x.tapped&&

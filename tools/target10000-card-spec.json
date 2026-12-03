@@ -193201,5 +193201,50 @@
         }
       ]
     }
+  },
+  "dm27+1d-003": {
+    "phase": 2562,
+    "faces": [
+      {
+        "name": "星龍グレイテスト・アース",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出す時、タップして置く。\n相手のパワー6000以上のクリーチャーは、可能であればこのクリーチャーを攻撃する。\nパワーアタッカー+4000\nスレイヤー\nT・ブレイカー\nこのクリーチャーが破壊された時、バトルゾーンにある相手のクリーチャーを１体選んでタップし、その後、クリーチャーを１体、バトルゾーンから持ち主の手札に戻してもよい。",
+        "race": "ワールド・ドラゴン",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 0,
+      "g295EnterTapped": true,
+      "g2562PowerLure": 6000,
+      "attackBonus": 4000,
+      "slayer": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g172Death": [
+        {
+          "op": "Target",
+          "tap": true
+        },
+        {
+          "op": "Target",
+          "anyOwner": true,
+          "to": "hand",
+          "toOwnerHand": true,
+          "optional": true
+        }
+      ]
+    }
   }
 }
