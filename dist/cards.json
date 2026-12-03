@@ -385541,18 +385541,127 @@
       ],
       "supportBatch": "phase-2483",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp3-S05",
+      "name": "超暴淵 ボウダン＝ロウ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 13000,
+      "race": "アビスロイヤル",
+      "text": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nT・ブレイカー\nこのクリーチャーが召喚によって出た時、または相手プレイヤーを攻撃する時、自分の山札の上から５枚まで墓地に置く。その後、コスト５以下の、コストが異なるクリーチャーを好きな数、自分の墓地から出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-S05",
+      "limit": 4,
+      "hyperEnergy": true,
+      "breaker": 3,
+      "g1698SummonEntry": [
+        {
+          "op": "ChooseMill2484",
+          "max": 5,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": "all",
+              "optional": true,
+              "deploy": true,
+              "g994DistinctCreatureCosts": true,
+              "filter": {
+                "g228Face": {
+                  "type": "creature",
+                  "max": 5
+                }
+              },
+              "title": "墓地から出すコスト5以下のクリーチャーを選ぶ（コストは重複不可）"
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "ChooseMill2484",
+          "max": 5,
+          "g764PlayerAttack": true,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": "all",
+              "optional": true,
+              "deploy": true,
+              "g994DistinctCreatureCosts": true,
+              "filter": {
+                "g228Face": {
+                  "type": "creature",
+                  "max": 5
+                }
+              },
+              "title": "墓地から出すコスト5以下のクリーチャーを選ぶ（コストは重複不可）"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2484",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp4-S08",
+      "name": "♪ハックより 一時ずらして じゅうとなな",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 13,
+      "power": 0,
+      "race": "マジック・ソング",
+      "text": "ハイパーエナジー（この呪文を唱える時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、この呪文のコストを２少なくする。ただし、コストは０以下にはならない）\n13までの数字を１つ選び、自分の山札の上からその枚数のカードを墓地に置く。その後、クリーチャーを１体、自分の墓地から出す。\nバラバラエティ３：この呪文が、このゲーム中はじめて自分が唱えた《♪ハックより 一時ずらして じゅうとなな》なら、このターンの後に自分のターンを追加する。（コストが異なる自分のエレメントが３つ以上あれば、この呪文にこの能力を与える）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp4-S08",
+      "limit": 4,
+      "hyperEnergy": true,
+      "g2484Hack": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ChooseMill2484",
+          "max": 13,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "HackTurn2484"
+        }
+      ],
+      "supportBatch": "phase-2484",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2483,
-    "checkedAt": "2026-12-03T02:54:47.840Z",
-    "baseCount": 11459,
-    "newEffectCards": 3,
+    "phase": 2484,
+    "checkedAt": "2026-12-03T03:13:31.918Z",
+    "baseCount": 11462,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11462,
+    "totalCount": 11464,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37847/"
+      "https://dm.takaratomy.co.jp/rule/qa/45934/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -425719,6 +425828,21 @@
         "totalCount": 11459,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2483,
+        "checkedAt": "2026-12-03T02:54:47.840Z",
+        "baseCount": 11459,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11462,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37847/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

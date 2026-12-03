@@ -556,7 +556,7 @@ export function createSixPhotoRules(api){
   const op=/^(?:g31_|g35_|g393[CDJP]_|g9Number$)/.test(d.op)?d.op:'g34_'+d.op;
   return task(op,p,source,{...more,...d,op,p:d.p??p,source});
  });
- const start=(s,t,defs)=>put(s,...tasks(t.p,t.source,defs,{uid:t.uid,incarnation:t.incarnation||0,controller:t.controller??t.p,moved:t.moved||0,...(t.g2444TyrannoBase!==undefined?{g2444TyrannoBase:t.g2444TyrannoBase}:{}),...(t.g2287GodSource?{g2287GodSource:t.g2287GodSource}:{}),...(t.g2272LastGraveArrival!==undefined?{g2272LastGraveArrival:t.g2272LastGraveArrival}:{}),...(t.g1772CarrierCost!==undefined?{g1772CarrierCost:t.g1772CarrierCost}:{}),...(t.g1771HostCost!==undefined?{g1771HostCost:t.g1771HostCost}:{}),...(t.lastKnownCount!==undefined?{lastKnownCount:t.lastKnownCount}:{}),...(t.g692LastPower!==undefined?{g692LastPower:t.g692LastPower}:{}),...(t.g1184LastRaces!==undefined?{g1184LastRaces:t.g1184LastRaces}:{}),...(t.g1059LastEvolution!==undefined?{g1059LastEvolution:t.g1059LastEvolution}:{}),...(t.g1064LastTapped!==undefined?{g1064LastTapped:t.g1064LastTapped}:{}),...(t.g694Defender?{g694Defender:t.g694Defender}:{}),...(t.g399Attacker?{g399Attacker:t.g399Attacker}:{}),...(t.g2364HadWeapon!==undefined?{g2364HadWeapon:t.g2364HadWeapon}:{})}));
+ const start=(s,t,defs)=>put(s,...tasks(t.p,t.source,defs,{uid:t.uid,incarnation:t.incarnation||0,controller:t.controller??t.p,moved:t.moved||0,...(t.g2484FirstCast!==undefined?{g2484FirstCast:t.g2484FirstCast}:{}),...(t.g2444TyrannoBase!==undefined?{g2444TyrannoBase:t.g2444TyrannoBase}:{}),...(t.g2287GodSource?{g2287GodSource:t.g2287GodSource}:{}),...(t.g2272LastGraveArrival!==undefined?{g2272LastGraveArrival:t.g2272LastGraveArrival}:{}),...(t.g1772CarrierCost!==undefined?{g1772CarrierCost:t.g1772CarrierCost}:{}),...(t.g1771HostCost!==undefined?{g1771HostCost:t.g1771HostCost}:{}),...(t.lastKnownCount!==undefined?{lastKnownCount:t.lastKnownCount}:{}),...(t.g692LastPower!==undefined?{g692LastPower:t.g692LastPower}:{}),...(t.g1184LastRaces!==undefined?{g1184LastRaces:t.g1184LastRaces}:{}),...(t.g1059LastEvolution!==undefined?{g1059LastEvolution:t.g1059LastEvolution}:{}),...(t.g1064LastTapped!==undefined?{g1064LastTapped:t.g1064LastTapped}:{}),...(t.g694Defender?{g694Defender:t.g694Defender}:{}),...(t.g399Attacker?{g399Attacker:t.g399Attacker}:{}),...(t.g2364HadWeapon!==undefined?{g2364HadWeapon:t.g2364HadWeapon}:{})}));
  function auraHost1808(s,t){
   const ref=t.host;if(!ref)return null;
   return s.players[t.p].battle.find(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&
@@ -1974,6 +1974,11 @@ export function createSixPhotoRules(api){
  function selection(s,t){
   let candidates=t.anyOwner?[...list(s,{...t,owner:'opponent'}),...list(s,{...t,owner:'self'})]:list(s,t);
   if(t.g1735ExactBudget)candidates=exactBudgetChoices1735(s,t);
+  if(t.g994DistinctCreatureCosts&&t.rows.length){
+   const creatureCost=x=>cost(faces(card(x)).find(c=>c.type==='creature'));
+   const chosen=new Set(t.rows.flatMap(r=>{const x=s.players[r.p][r.origin].find(x=>x.uid===r.uid);return x?[creatureCost(x)]:[];}));
+   candidates=candidates.filter(({x})=>!chosen.has(creatureCost(x)));
+  }
   if(t.g1111DistinctNames){
    const chosen=new Set(t.rows.map(row=>row.g1111Name));
    candidates=candidates.filter(({x})=>!chosen.has(exactName(card(x).name)));
@@ -8310,6 +8315,16 @@ export function createSixPhotoRules(api){
  // A failed deployment must not be confused with a failed printed condition.
  // The three Revolution0 spells share the existing hand trigger, public reveal,
  // physical movement, combat, delayed-move and spell-finish replacement handlers.
+ // Share the native mill, simultaneous grave deployment and extra-turn paths.
+ case'g34_ChooseMill2484':{
+  choice(s,t,'山札から墓地に置く枚数を選ぶ',Array.from({length:t.max+1},(_,n)=>opt(n+'枚',n,own.deck.length>n?n:-100)));
+  break;
+ }
+ case'g34_HackTurn2484':{
+  const costs=new Set(own.battle.filter(x=>!x.sealed&&!x.faceDown&&matches(s,t.p,x,{g1826Element:true})).map(x=>cost(api.zoneCard(s,t.p,x,'battle'))));
+  if(t.g2484FirstCast&&costs.size>=3)start(s,t,[{op:'Custom',name:'extraTurn'}]);
+  break;
+ }
  case'g34_RevLion2483':{
   if(api.deckLocked(s,t.p))break;
   const ids=look(s,{...t,n:1,public:true,g1826PublicReveal:true}),y=own.deck.find(x=>x.uid===ids[0]);
@@ -12979,6 +12994,9 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Kiribai2091':if(t.costs.includes(v))start(s,t,[{op:'Target',anyOwner:true,to:'hand',optional:true,filter:{belowCost:v}}]);break;
+ case'g34_ChooseMill2484':
+  if(Number.isInteger(v)&&v>=0&&v<=t.max)start(s,t,[{op:'Mill',n:v,g1042Together:true},...(t.defs||[])]);
+  break;
  case'g34_RevDragon2483':{
   const x=v&&t.refs.some(r=>r.uid===v.uid&&r.serial===v.serial)&&own.deck.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
   if(x&&api.deckChoiceValid1365(s,x.uid)&&matches(s,t.p,x,{creature:true,color:'火'})){
@@ -17649,7 +17667,7 @@ externalProtection565,
   const defs=c.g437Super&&!c.g2447SeparateSuper?(c.g2251SuperFirst?[...(entry?.super?c.g437Super:[]),...(c.g34Tasks||[])]:[...(c.g34Tasks||[]),...(entry?.super?c.g437Super:[])]):entry?.plus&&c.g34Plus?
    (c.g451PlusAfter?[...(c.g34Tasks||[]),...c.g34Plus]:[...c.g34Plus,...(c.g34Tasks||[])]):c.g34Tasks;
   const body=entry?.g1118KnightBodyOnly?defs?.filter(d=>d.op!=='KnightMagic1118'&&d.op!=='KingKnightMagic1115'):defs;
-  start(s,{p,source:c.id,uid,incarnation,lastKnownCount:entry?.lastKnownCount,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival,g2287GodSource:entry?.g2287GodSource,g2444TyrannoBase:entry?.g2444TyrannoBase},body?.map(def=>def.op==='BouncePerSourceCard1060'?
+  start(s,{p,source:c.id,uid,incarnation,lastKnownCount:entry?.lastKnownCount,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival,g2287GodSource:entry?.g2287GodSource,g2444TyrannoBase:entry?.g2444TyrannoBase,...(c.g2484Hack?{g2484FirstCast:!!c.g2484FirstCast}:{})},body?.map(def=>def.op==='BouncePerSourceCard1060'?
    {...def,lastKnownCount:entry?.lastKnownCount}:def.op==='Mill'&&c.g2448MillTogether?{...def,g1042Together:true}:def));
   return true;
  },
