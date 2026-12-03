@@ -1,0 +1,207 @@
+{
+  "phase": 2499,
+  "checkedAt": "2026-12-03T06:35:45.794Z",
+  "baseline": "8502bec56baba33fc2cc623c5b64383274bbaaa3",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11491,
+  "currentNames": 11493,
+  "remainingNames": 356,
+  "added": [
+    {
+      "id": "dmr04-016",
+      "name": "飛翔の守護者ディス・アル・マーズ"
+    },
+    {
+      "id": "dmex18-010",
+      "name": "覚醒竜機ボルバルザークJr."
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2499,
+    "baseline": "8502bec56baba33fc2cc623c5b64383274bbaaa3",
+    "originalDefinitionsUnchanged": 11491,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11493,
+    "uniqueIds": 11493,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11854,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11491,
+    "existingImageReferenceRowsUnchanged": 15471,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2499": {
+      "name": "official-2499",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2499.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.395,
+      "log": "tmp/duema-target-10000/official-2499.log",
+      "passed": 0,
+      "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+    },
+    "focused-2499-all": {
+      "name": "focused-2499-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2499-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.966,
+      "log": "tmp/duema-target-10000/focused-2499-all.log",
+      "passed": 29,
+      "logSha256": "b48b315d0f1333982fca4666306f4e8deba7b247d887a145c21c9afac0466d72"
+    },
+    "related-2499": {
+      "name": "related-2499",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Gliese checks|Woods QA34384",
+        "tests/standard455-effects.test.mjs",
+        "tests/standard1675-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.023,
+      "log": "tmp/duema-target-10000/related-2499.log",
+      "passed": 3,
+      "logSha256": "29bee3c9741afa2fb5a8d5453de5db1e5c7157dd27a7b31e40382566057c735e"
+    },
+    "check-2499": {
+      "name": "check-2499",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.185,
+      "log": "tmp/duema-target-10000/check-2499.log",
+      "passed": 0,
+      "logSha256": "5d6d7d9b4eba86671d786dc23dda76b23bb3d2685c99f7f0e7aeb405a2a30749"
+    },
+    "audit-2499": {
+      "name": "audit-2499",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.368,
+      "log": "tmp/duema-target-10000/audit-2499.log",
+      "passed": 0,
+      "logSha256": "4145f32276abdec37ae6ca30b7f309bbb7632aa49bd9cbcb12eda18c068c6c54"
+    },
+    "invariants-2499": {
+      "name": "invariants-2499",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2499"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.608,
+      "log": "tmp/duema-target-10000/invariants-2499.log",
+      "passed": 0,
+      "logSha256": "104cdecd2a363372e4a2f09949d7a9b6828d4cdea47a1accc5160a10fcd176de"
+    },
+    "edge-2499": {
+      "name": "edge-2499",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2499-integration.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.865,
+      "log": "tmp/duema-target-10000/edge-2499.log",
+      "passed": 12,
+      "logSha256": "8a7d19cc350be0795fffd6a7127dbe81c5b804f11f08cc2dce563a9f16bee3c7"
+    }
+  },
+  "totalTestsPassed": 44,
+  "manifest": "tools/support-phase-2499.json",
+  "supported": 11493,
+  "pending": 353,
+  "engineVersion": "0.603.24",
+  "held": [
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "山札の上からのマナ移動と山札検索の区別が必要。現在の移動元zone=deckだけでは能力全文を保証できない。"
+    },
+    {
+      "id": "dm13-035",
+      "name": "生命と霊力の変換",
+      "reason": "QA35285は全ゾーンから墓地へ置くカードの置換を要求。唱えた呪文・捨て札・山札破棄・下のカードも含む共通移動基盤が必要。"
+    },
+    {
+      "id": "dmr12-004",
+      "name": "神々の地 ディオニソス",
+      "reason": "他の自分のクリーチャーが全ゾーンから墓地へ置かれる置換が必要。バトルゾーンの破壊だけの部分対応はしない。"
+    }
+  ],
+  "nextCandidates": [
+    "dmex18-067",
+    "dmc40-007",
+    "dm39-030",
+    "dmr07-027",
+    "dmc58-005",
+    "dm22ex1-083"
+  ],
+  "verificationScope": "全3画像、QA36523/40951/40952/40953、各盾1つの非公開確認・片側の束単位入替・APNAP・同時複数マナ・任意2コスト支払・位相変更とアンタップ誘発の区別・保存と通信",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2499-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2499-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.937,
+      "log": "tmp/duema-target-10000/focused-2499-all-previous-1796279482057637000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2499-all.log",
+      "reason": "固有テストのFairy Song支払期待値を、4コスト+追加4コスト+タップして置く新マナ2枚=10枚に訂正。Bell比較テストは実アンタップ選択を明示。実装修正なし。"
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

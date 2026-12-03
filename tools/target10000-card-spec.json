@@ -181363,5 +181363,107 @@
         ]
       }
     }
+  },
+  "dmr04-016": {
+    "phase": 2499,
+    "faces": [
+      {
+        "name": "飛翔の守護者ディス・アル・マーズ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスペース・チャージ：多色（自分のマナゾーンに多色カードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq 自分のシールドと、相手のシールドをひとつずつ選んで見る。その後、そのどちらかを選び、持ち主の山札の一番下に置いてもよい。そうした場合、そのプレイヤーは自身の山札の上から１枚目を裏向きのまま、新しいシールドとしてシールドゾーンに加える。\nW・ブレイカー",
+        "race": "ガーディアン/エイリアン",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaTapped": true,
+      "breaker": 2,
+      "g454Space": [
+        {
+          "color": "多色",
+          "defs": [
+            {
+              "op": "Peek585",
+              "who": "both",
+              "n": 2,
+              "g1078Exact": true,
+              "g2499Mars": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex18-010": {
+    "phase": 2499,
+    "faces": [
+      {
+        "name": "覚醒竜機ボルバルザークJr.",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "スピードアタッカー\nW・ブレイカー\n各ターンの終わりに、このクリーチャーを 《殿堂王来空間》側に裏返す。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+        "race": "アーマード・ドラゴン/アース・ドラゴン",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "殿堂王来空間",
+        "typeText": "サイキック・フィールド",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "いずれかのプレイヤーが自身のマナゾーンにカードを置いた時、そのプレイヤーは[cc02]を支払ってもよい。そうしたら、そのプレイヤーはカードを１枚引く。その後、このフィールドを《覚醒竜機ボルバルザークJr.》側に裏返す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g2499PsychicField": true,
+      "g474AnyEnd": [
+        {
+          "op": "FieldFlip2499",
+          "face": "back"
+        }
+      ],
+      "g1085Back": {
+        "name": "殿堂王来空間",
+        "type": "field",
+        "cost": 2,
+        "power": 0,
+        "race": "",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "speedAttacker": false,
+        "breaker": null,
+        "g474AnyEnd": [],
+        "g2499RoyalMana": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex18-010b.jpg"
+      }
+    }
   }
 }

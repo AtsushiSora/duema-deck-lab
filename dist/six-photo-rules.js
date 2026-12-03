@@ -1874,6 +1874,10 @@ export function createSixPhotoRules(api){
   const swap=uid&&(t.g1262GroupSwap?api.canSwapShieldGroup1262(s,t.p,uid):api.canSwapShield585(s,t.p,uid));
   const zone=t.opponentDeckTop?(t.hand?'相手の山札の上と手札':'相手の山札の上'):t.hand?'手札とシールド':'シールド';
   api.log(s,t.p,'look',card(t.source).name+'で'+zone+'を確認（内容は非公開）',{cardId:t.source});
+  if(t.g2499Mars){
+   const refs=rows.map(r=>({uid:r.x.uid,owner:r.p}));
+   choice(s,{...t,op:'g34_MarsChoose2499',g585Peek:seen,refs},'確認したシールドのどちらかを山札の下へ置く？',[...rows.map(r=>opt(r.label,{uid:r.x.uid,owner:r.p},8,r.x.cardId)),skip()]);return;
+  }
   if(t.g2334GraveShield){
    choice(s,{...t,op:'g34_PeekRead585',g585Peek:seen,shieldUid:uid,shieldOwner:rows[0].p},
     '確認したシールドを墓地に置き、新しいシールドを追加しますか？',
@@ -6885,6 +6889,15 @@ export function createSixPhotoRules(api){
     t.partners?group.map(x=>x.uid):group[0].uid,group.reduce((n,x)=>n+(x.tapped?-5:5),0),group[0].cardId)));
   break;
  }
+ case'g34_FieldFlip2499':{
+  const owner=t.targetOwner??t.p,uid=t.targetUid??t.uid,incarnation=t.targetIncarnation??t.incarnation??0;
+  api.flipFace2496(s,{owner,uid,incarnation,face:t.face});break;
+ }
+ case'g34_FieldMana2499':{
+  const payment={cost:2,civilizations:[],fixedPayment:true};
+  if(api.canPay(s,t.p,payment))choice(s,t,'2コスト支払ってカードを1枚引く？',[opt('2コスト支払う',true,8),skip()]);
+  break;
+ }
  case'g34_FlipFaces2496':{
   if(t.psychicOnly){
    const units=s.players.flatMap(own=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&card(x).psychic&&api.isCreature(s,x))),allowed=new Set(targetOptions(s,t.p,units).map(o=>o.value));
@@ -7918,12 +7931,12 @@ export function createSixPhotoRules(api){
    break;
   }
   if(t.g1078Exact){
-   const selected=t.selected||[],count=Math.min(t.n,rows.length);
+   const selected=t.selected||[],count=t.g2499Mars?new Set(rows.map(r=>r.p)).size:Math.min(t.n,rows.length);
    if(selected.length===count){showPeek585(s,t,rows.filter(({x})=>selected.includes(x.uid)));break;}
    choice(s,t,'確認するシールドを'+count+'つ選ぶ（'+selected.length+'つ選択済み）',[
-    ...rows.filter(({x})=>!selected.includes(x.uid)).map(({x,label})=>
+    ...rows.filter(({x,p})=>!selected.includes(x.uid)&&(!t.g2499Mars||!rows.some(r=>selected.includes(r.x.uid)&&r.p===p))).map(({x,label})=>
      opt(label+(x.faceUp?'：'+card(x).name:''),x.uid,x.faceUp?1:5,x.faceUp?x.cardId:undefined)),
-    ...(!selected.length?[opt('見ない',null,0)]:[])
+    ...(!selected.length&&!t.g2499Mars?[opt('見ない',null,0)]:[])
    ]);
    break;
   }
@@ -12637,9 +12650,16 @@ export function createSixPhotoRules(api){
   if(own.hand.includes(x)&&card(x).g1490Exile)start(s,t,[{op:'ShinkaGrant397',grant:{speedAttacker:true}}]);break;
  }
  case'g34_Peek585':
-  if(v&&t.g1078Exact)put(s,{...t,selected:[...(t.selected||[]),v]});
+  if(v&&t.g1078Exact)put(s,{...t,...(t.g2499Mars?{g2108Chooser:undefined,g2108ShieldOwner:undefined}:{}),selected:[...(t.selected||[]),v]});
   else if(v){const row=peekRows585(s,t).find(r=>r.p===v.player&&r.x.uid===v.uid);if(row)showPeek585(s,{...t,viewed:[...(t.viewed||[]),v.uid]},[row]);}
   break;
+ case'g34_MarsChoose2499':{
+  if(v&&t.refs.some(r=>r.uid===v.uid&&r.owner===v.owner)&&api.findShield(s.players[v.owner],v.uid)){
+   const {g585Peek,refs,...next}=t;
+   put(s,{...next,op:'g34_MiniOrder1682',shieldUid:v.uid,shieldOwner:v.owner,ordered:[]});
+  }
+  break;
+ }
  case'g34_PeekRead585':
   if(t.g2334GraveShield){
    if(v&&s.players[t.shieldOwner].shields.some(x=>x.uid===t.shieldUid)){
@@ -13692,6 +13712,10 @@ export function createSixPhotoRules(api){
   put(s,{...t,p:t.owner,selected,attachment:undefined,continuing:undefined});break;
  }
  case'g34_FlipPick2496':if(v)put(s,{...t,op:'g34_FlipChosen2496',reference:v});break;
+ case'g34_FieldMana2499':{
+  if(v&&api.payDeferred(s,t.p,2,[]))start(s,t,[{op:'Draw',n:1},{op:'FieldFlip2499',targetOwner:t.targetOwner,targetUid:t.uid,targetIncarnation:t.incarnation||0,face:'front'}]);
+  break;
+ }
  case'g34_Put':doPut(s,t,v);break;
  case'g34_SeraphinaPick2240':{
   if(!v){finishSeraphina2240(s,t);break;}
@@ -15538,6 +15562,11 @@ const grave=s.players[p].grave.flatMap(x=>{
  manaAdded1653(s,p,cards,origins){const events=cards.flatMap((x,i)=>{const o=origins?.[i];return o?.zone&&!(o.zone==='mana'&&o.p===p)?[{...o,destination:p,cardOwner:x.cardOwner??o.p??p}]:[];});if(s.leaving&&s.g20LeavingUids)(s.leaving.g1653ManaArrivals??=[]).push(...events);else{manaWatch1653(s,events);inferMana2033(s,events);}},
  flushMana1653(s,batch){manaWatch1653(s,batch.g1653ManaArrivals||[]);inferMana2033(s,batch.g1653ManaArrivals||[],batch.snapshot?.six?.g2033InferWatchers||[]);secondManaPenalty1654(s,batch.g1654ManaArrivals||[]);},
  manaAdded449(s,p,cards){
+  for(const owner of[s.active,1-s.active])for(const x of s.players[owner].battle){
+   if(x.sealed||x.faceDown||card(x).type!=='field'||!effective(x,s).g2499RoyalMana)continue;
+   for(const _ of cards)send(s,p,x,'FieldMana2499',{targetOwner:owner,controller:owner});
+  }
+
   if(s.g1205ManaPlacements?.turn!==s.turn)s.g1205ManaPlacements={turn:s.turn,counts:[0,0]};
   const counts=s.g1205ManaPlacements.counts,before=counts[p];
   counts[p]+=cards.length;

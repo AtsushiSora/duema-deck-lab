@@ -387222,19 +387222,102 @@
       },
       "supportBatch": "phase-2498",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr04-016",
+      "name": "飛翔の守護者ディス・アル・マーズ",
+      "civ": "光/水/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "ガーディアン/エイリアン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nスペース・チャージ：多色（自分のマナゾーンに多色カードが置かれた時、このクリーチャーの q 能力を使ってもよい）\nq 自分のシールドと、相手のシールドをひとつずつ選んで見る。その後、そのどちらかを選び、持ち主の山札の一番下に置いてもよい。そうした場合、そのプレイヤーは自身の山札の上から１枚目を裏向きのまま、新しいシールドとしてシールドゾーンに加える。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-016",
+      "limit": 4,
+      "manaTapped": true,
+      "breaker": 2,
+      "g454Space": [
+        {
+          "color": "多色",
+          "defs": [
+            {
+              "op": "Peek585",
+              "who": "both",
+              "n": 2,
+              "g1078Exact": true,
+              "g2499Mars": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2499",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-010",
+      "name": "覚醒竜機ボルバルザークJr.",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "アーマード・ドラゴン/アース・ドラゴン",
+      "text": "スピードアタッカー\nW・ブレイカー\n各ターンの終わりに、このクリーチャーを 《殿堂王来空間》側に裏返す。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【呪文面】\nいずれかのプレイヤーが自身のマナゾーンにカードを置いた時、そのプレイヤーは[cc02]を支払ってもよい。そうしたら、そのプレイヤーはカードを１枚引く。その後、このフィールドを《覚醒竜機ボルバルザークJr.》側に裏返す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-010",
+      "limit": 4,
+      "psychic": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g2499PsychicField": true,
+      "g474AnyEnd": [
+        {
+          "op": "FieldFlip2499",
+          "face": "back"
+        }
+      ],
+      "g1085Back": {
+        "name": "殿堂王来空間",
+        "type": "field",
+        "cost": 2,
+        "power": 0,
+        "race": "",
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "speedAttacker": false,
+        "breaker": null,
+        "g474AnyEnd": [],
+        "g2499RoyalMana": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex18-010b.jpg"
+      },
+      "supportBatch": "phase-2499",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2498,
-    "checkedAt": "2026-12-03T05:59:40.323Z",
-    "baseCount": 11489,
+    "phase": 2499,
+    "checkedAt": "2026-12-03T06:29:44.295Z",
+    "baseCount": 11491,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11491,
+    "totalCount": 11493,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48128/",
-      "https://dm.takaratomy.co.jp/rule/qa/41755/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36523/",
+      "https://dm.takaratomy.co.jp/rule/qa/40951/",
+      "https://dm.takaratomy.co.jp/rule/qa/40952/",
+      "https://dm.takaratomy.co.jp/rule/qa/40953/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -427647,6 +427730,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/49534/",
           "https://dm.takaratomy.co.jp/rule/qa/48127/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2498,
+        "checkedAt": "2026-12-03T05:59:40.323Z",
+        "baseCount": 11489,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11491,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48128/",
+          "https://dm.takaratomy.co.jp/rule/qa/41755/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
