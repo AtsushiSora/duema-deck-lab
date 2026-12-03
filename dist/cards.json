@@ -390961,20 +390961,105 @@
       ],
       "supportBatch": "phase-2533",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-016",
+      "name": "ゴッダマ・ルピア",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ファイアー・バード/超化獣",
+      "text": "このクリーチャーが出た時、自分のシールドを１つ手札に加えてもよい。その「S・トリガー」は使えない。そうしたら、自分の山札の上から３枚を墓地に置く。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\nこのクリーチャーが出た時、自分のシールドを１つ手札に加えてもよい。その「S・トリガー」は使えない。そうしたら、自分の山札の上から３枚を墓地に置く。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー\n各ターンに１度、自分のクリーチャーが破壊される時、かわりにカードを３枚、自分の墓地から好きな順序で山札の下に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-016",
+      "limit": 4,
+      "zRush": true,
+      "g34Tasks": [
+        {
+          "op": "ShieldHandFollow1017",
+          "optional": true,
+          "noST": true,
+          "g2394Cost": true,
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "hyper": {
+        "power": 6000,
+        "breaker": 2,
+        "g2534GraveSaver": {
+          "n": 3,
+          "once": true
+        }
+      },
+      "effect": "sixPhoto",
+      "supportBatch": "phase-2534",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex12-s10",
+      "name": "歓楽龍 ガルザ・ガルザ・ガルザ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 13,
+      "power": 13000,
+      "race": "ファンキー・ナイトメア・ドラゴン",
+      "text": "T・ブレイカー\n自分のターンの終わりに、自分の山札の上から４枚を墓地に置いてもよい。そうしたら、カードを１枚引く。\n自分のファンキー・ナイトメアが破壊される時、かわりにファンキー・ナイトメアを４体、自分の墓地から山札の一番下に好きな順序で置いてもよい。\n相手のターンの終わりに、このクリーチャーが自分の墓地にあれば、他のファンキー・ナイトメアを４体、自分の墓地から山札の一番下に好きな順序で置いてもよい。そうしたら、このクリーチャーをバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex12-s10",
+      "limit": 4,
+      "breaker": 3,
+      "g2534GraveSaver": {
+        "n": 4,
+        "victim": {
+          "race": "ファンキー・ナイトメア"
+        },
+        "filter": {
+          "creature": true,
+          "race": "ファンキー・ナイトメア"
+        }
+      },
+      "g174End": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 4
+            },
+            {
+              "op": "Draw",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g2534GarzaGrave": true,
+      "supportBatch": "phase-2534",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2533,
-    "checkedAt": "2026-12-03T14:27:40.171Z",
-    "baseCount": 11563,
-    "newEffectCards": 3,
+    "phase": 2534,
+    "checkedAt": "2026-12-03T14:42:54.516Z",
+    "baseCount": 11566,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11566,
+    "totalCount": 11568,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46625/",
-      "https://dm.takaratomy.co.jp/rule/qa/31624/",
-      "https://dm.takaratomy.co.jp/rule/qa/46818/"
+      "https://dm.takaratomy.co.jp/rule/qa/38682/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -431915,6 +432000,23 @@
         "totalCount": 11563,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2533,
+        "checkedAt": "2026-12-03T14:27:40.171Z",
+        "baseCount": 11563,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11566,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46625/",
+          "https://dm.takaratomy.co.jp/rule/qa/31624/",
+          "https://dm.takaratomy.co.jp/rule/qa/46818/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

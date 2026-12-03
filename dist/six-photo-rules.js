@@ -3996,6 +3996,12 @@ export function createSixPhotoRules(api){
  case'g34_JoragonFight2409':{const rows=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown);if(rows.length)choice(s,t,'バトルする相手のクリーチャーを1体まで選ぶ',[...targetOptions(s,t.p,rows),skip()]);break;}
  case'g34_JoragonSweep2409':start(s,t,[{op:'Sweep',to:'deck',toOwnerDeck:true,filter:{creature:true,exactCost:t.cost2409}}]);break;
  case'g34_CobraStart2409':if(own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)&&api.canMoveZone(s,t.p,'grave')&&own.grave.filter(x=>x.uid!==t.uid&&card(x).type==='creature').length>=3&&creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown))start(s,t,[{op:'Offer',title:'墓地の他のクリーチャー3体を山札の下に置き、自分のクリーチャーを破壊してコブラを戻す？',defs:[{op:'Select',origin:'grave',n:3,to:'deck',excludeUid:t.uid,filter:{creature:true},after:[{op:'CobraDestroy2409',serial:t.serial}]}]}]);break;
+ case'g34_GarzaGrave2534':{
+  if(!own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)||!api.canMoveZone(s,t.p,'grave'))break;
+  const rows=own.grave.filter(x=>x.uid!==t.uid&&!x.faceDown&&matches(s,t.p,x,{creature:true,race:'ファンキー・ナイトメア'}));
+  if(rows.length>=4)start(s,t,[{op:'Select',origin:'grave',to:'deck',n:4,excludeUid:t.uid,optional:true,g837Reikon:[{op:'SelfGraveRevive644',serial:t.serial}],filter:{creature:true,race:'ファンキー・ナイトメア'},title:'ガルザを出すため、他のファンキー・ナイトメア4体を山札の下に置く順に選ぶ'}]);
+  break;
+ }
  case'g34_MitsuGR2533':start(s,t,Array.from({length:t.n},()=>({op:'GrSummon1498'})));break;
  case'g34_CobraDestroy2409':start(s,t,[{op:'Select',origin:'battle',n:1,filter:{creature:true},g2409CobraCost:true,g2409Serial:t.serial}]);break;
  case'g34_TsurugiLoot2403':if(own.hand.length)start(s,t,[{op:'Discard',owner:'self',n:2,optional:true,afterDiscardCount:{op:'g34_TsurugiDraw2403',g1528AllowZero:true,uid:t.uid,incarnation:t.incarnation||0}}]);else put(s,{...t,op:'g34_TsurugiDraw2403',n:0});break;
@@ -17572,6 +17578,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   // Hand-zone triggers are captured at the end-step event, before later end-step draws.
   if(falloutReady2302(s,s.active))for(const x of s.players[s.active].hand)if(!x.faceDown&&card(x).g2302Fallout&&!api.handAbilityIgnored(s,x))
    out.push({player:s.active,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_FalloutEnd2302',s.active,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})});
+  for(const x of s.players[1-s.active].grave)if(!x.faceDown&&card(x).g2534GarzaGrave)out.push({player:1-s.active,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_GarzaGrave2534',1-s.active,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})});
   // Capture the graveyard at the end-step event; a later discard cannot add a trigger (QA44346).
   for(const p of [0,1])if(p!==s.active)for(const x of s.players[p].grave)
    if(!x.faceDown&&card(x).g2115LostMemory&&!api.handAbilityIgnored(s,x))
