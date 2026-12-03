@@ -388157,21 +388157,231 @@
       },
       "supportBatch": "phase-2506",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-S06",
+      "name": "時空の停滞シュタイヴァル",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 3500,
+      "race": "メカスタシオン/エンジェル・コマンド/デーモン・コマンド",
+      "text": "このクリーチャーが出た時、相手のコスト３以下のエレメントを１つ選び、それをシールド化または破壊する。\n覚醒：カードが自分のシールドゾーンを離れた時、このクリーチャーをコストが大きいほうに裏返す。\n【呪文面】\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から１枚をシールド化する。\n自分のシールドがブレイクされた時、相手のコスト５以下のエレメントを１つ選び、シールド化または破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S06",
+      "limit": 4,
+      "psychic": true,
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "filter": {
+            "element": true,
+            "max": 3
+          },
+          "g467Destinations": [
+            "shields",
+            "grave"
+          ],
+          "g1129OwnerDestinations": true,
+          "element": true
+        }
+      ],
+      "g536ShieldLeft": [
+        {
+          "op": "Awaken1095",
+          "g1102DirectAwaken": true
+        }
+      ],
+      "g1085Back": {
+        "name": "停滞の覚醒者シュタイヴェルト",
+        "type": "creature",
+        "cost": 6,
+        "power": 6500,
+        "race": "メカスタシオン/エンジェル・コマンド/デーモン・コマンド",
+        "civ": "光",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "breaker": 2,
+        "g536ShieldLeft": null,
+        "g34Tasks": [
+          {
+            "op": "ShieldTop",
+            "n": 1
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "ShieldTop",
+            "n": 1
+          }
+        ],
+        "g1703OwnShieldBreak": [
+          {
+            "op": "Target",
+            "filter": {
+              "element": true,
+              "max": 5
+            },
+            "g467Destinations": [
+              "shields",
+              "grave"
+            ],
+            "g1129OwnerDestinations": true,
+            "element": true
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S06b.jpg"
+      },
+      "supportBatch": "phase-2507",
+      "supportKind": "effect",
+      "effect": "sixPhoto"
+    },
+    {
+      "id": "dmrp03-003",
+      "name": "鬼の轟き 参角",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12000,
+      "race": "メタリカ",
+      "text": "T・ブレイカー\n自分のターンの終わりに、次のうちいずれか１つを選ぶ。??カードを１枚引く。??自分の手札の枚数以下のコストを持つクリーチャーを１体、自分の手札からバトルゾーンに出す。\nラビリンス：相手のクリーチャーが攻撃する時、自分のシールドの数が相手より多ければ、自分のクリーチャーを１体アンタップしてもよい。そうしたら、相手クリーチャーの攻撃先をそのクリーチャーに変更する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp03-003",
+      "limit": 4,
+      "breaker": 3,
+      "g174End": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "カードを1枚引く",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "label": "手札の枚数以下のコストのクリーチャーを出す",
+              "defs": [
+                {
+                  "op": "HandCost262",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "origin": "hand",
+                      "n": 1,
+                      "deploy": true,
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "condition": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "moreThanOpponent": true
+          }
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "shields",
+                "moreThanOpponent": true
+              }
+            },
+            "defs": [
+              {
+                "op": "SankakuRedirect2507"
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2507",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx06-005",
+      "name": "レッツ・ハンティング・カイザー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "レッド・コマンド・ドラゴン/ハンター",
+      "text": "クリーチャーが攻撃する時、そのクリーチャーは可能であればクリーチャーを攻撃する。\n自分のハンターがバトルする時、そのクリーチャーが「ハンティング」を持っていなければ、そのターン中、「ハンティング」を得る。(バトル中、「ハンティング」を得たクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-005",
+      "limit": 4,
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "both": true,
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g1173AttackCreatureIfAble": true
+          }
+        }
+      ],
+      "g1932BattleTasks": {
+        "filter": {
+          "creature": true,
+          "race": "ハンター"
+        },
+        "defs": [
+          {
+            "op": "HuntingGrant2507"
+          }
+        ]
+      },
+      "supportBatch": "phase-2507",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2506,
-    "checkedAt": "2026-12-03T07:43:59.600Z",
-    "baseCount": 11508,
+    "phase": 2507,
+    "checkedAt": "2026-12-03T08:06:14.770Z",
+    "baseCount": 11511,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11511,
+    "totalCount": 11514,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37767/"
+      "https://dm.takaratomy.co.jp/rule/qa/48154/",
+      "https://dm.takaratomy.co.jp/rule/qa/31609/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36489/"
     ],
     "next": [
-      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -428708,6 +428918,21 @@
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2506,
+        "checkedAt": "2026-12-03T07:43:59.600Z",
+        "baseCount": 11508,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11511,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37767/"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
         ]
       }
     ]

@@ -1198,6 +1198,7 @@ export function createSixPhotoRules(api){
   }
   for(const owner of[s.active,1-s.active])for(const x of watchSources252(s,owner)){const c=effective(x,s),watches=[...(c.g252AttackWatch?[c.g252AttackWatch]:[]),...(c.g253AttackWatches||[])];
    for(const watch of watches){
+    if(watch.condition&&!ownCondition(s,owner,watch.condition,x.uid,x.incarnation||0))continue;
     if(watch.g814CreatureTarget&&!s.players[owner].battle.some(y=>y.uid===s.attack?.target&&api.isCreature(s,y)))continue;
     if(watch.g814ShieldBroken&&!s.players[owner].brokenThisTurn)continue;
     if(watch.g2384NotFirst&&first)continue;
@@ -7033,6 +7034,19 @@ export function createSixPhotoRules(api){
   else put(s,{...t,index:(t.index||0)+1});
   break;
  }
+ case'g34_HuntingGrant2507':{
+  const host=sourceHost474(s,t);
+  if(host&&!host.x.sealed&&api.isCreature(s,host.x)&&!effective(host.x,s).g166Hunting)
+   applyGrant(s,{...t,grant:{g166Hunting:true}},host.x);
+  break;
+ }
+ case'g34_SankakuRedirect2507':{
+  const rows=creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown);
+  if(rows.length)choice(s,t,'アンタップして攻撃先を変更する自分のクリーチャーを選ぶ（任意）',[
+   ...rows.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},y.tapped&&api.canUntap(y)?10+currentPower506(s,y)/1000:-10,y.cardId)),skip()
+  ]);
+  break;
+ }
  case'g34_Awaken1095':{
   const x=own.battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===t.incarnation&&!y.sealed);
   if(!x||t.g2496Psychics&&creatures(s,t.p).filter(y=>!y.sealed&&card(y).psychic).length<3||x.g1085Awakened&&!t.loop||t.g2494ManaMin!==undefined&&own.mana.length<t.g2494ManaMin)break;
@@ -12347,6 +12361,18 @@ export function createSixPhotoRules(api){
   if(v&&romanoSpells1120(s,t).some(o=>o.value.uid===v.uid&&o.value.face===v.face&&o.value.serial===v.serial))
    cast(s,t.p,v.uid,true,null,v.face,null,'hand',card(t.source).name);
   break;
+ case'g34_SankakuRedirect2507':{
+  if(!v)break;
+  const y=own.battle.find(y=>y.uid===v.uid&&(y.incarnation||0)===v.incarnation&&!y.sealed&&!y.faceDown&&api.isCreature(s,y));
+  if(!y||!api.untap(s,t.p,y))break;
+  const attacker=sourceHost474(s,t.g399Attacker),c=attacker&&effective(attacker.x,s);
+  if(attacker&&attacker.p===1-t.p&&s.attack?.attacker===attacker.x.uid&&!c.attackUnredirectable&&
+     !effective(y,s).cannotBeAttacked&&api.attackTargetAllowed(s,attacker.x,y)){
+   s.attack.target=y.uid;
+   api.log(s,t.p,'redirect',card(t.source).name+'で'+card(y).name+'へ攻撃先を変更',{cardId:t.source});
+  }
+  break;
+ }
  case'g34_TargetDestination467':{
   if(t.g1165DestinationEffects){
    const {p,uid,incarnation}=t.target;

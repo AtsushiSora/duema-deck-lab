@@ -182653,5 +182653,238 @@
         }
       }
     }
+  },
+  "dm25ex4-S06": {
+    "phase": 2507,
+    "faces": [
+      {
+        "name": "時空の停滞シュタイヴァル",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーが出た時、相手のコスト３以下のエレメントを１つ選び、それをシールド化または破壊する。\n覚醒：カードが自分のシールドゾーンを離れた時、このクリーチャーをコストが大きいほうに裏返す。",
+        "race": "メカスタシオン/エンジェル・コマンド/デーモン・コマンド",
+        "powerText": "3500",
+        "missingFields": []
+      },
+      {
+        "name": "停滞の覚醒者シュタイヴェルト",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から１枚をシールド化する。\n自分のシールドがブレイクされた時、相手のコスト５以下のエレメントを１つ選び、シールド化または破壊する。",
+        "race": "メカスタシオン/エンジェル・コマンド/デーモン・コマンド",
+        "powerText": "6500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "filter": {
+            "element": true,
+            "max": 3
+          },
+          "g467Destinations": [
+            "shields",
+            "grave"
+          ],
+          "g1129OwnerDestinations": true,
+          "element": true
+        }
+      ],
+      "g536ShieldLeft": [
+        {
+          "op": "Awaken1095",
+          "g1102DirectAwaken": true
+        }
+      ],
+      "g1085Back": {
+        "name": "停滞の覚醒者シュタイヴェルト",
+        "type": "creature",
+        "cost": 6,
+        "power": 6500,
+        "race": "メカスタシオン/エンジェル・コマンド/デーモン・コマンド",
+        "civ": "光",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "breaker": 2,
+        "g536ShieldLeft": null,
+        "g34Tasks": [
+          {
+            "op": "ShieldTop",
+            "n": 1
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "ShieldTop",
+            "n": 1
+          }
+        ],
+        "g1703OwnShieldBreak": [
+          {
+            "op": "Target",
+            "filter": {
+              "element": true,
+              "max": 5
+            },
+            "g467Destinations": [
+              "shields",
+              "grave"
+            ],
+            "g1129OwnerDestinations": true,
+            "element": true
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S06b.jpg"
+      },
+      "effect": "sixPhoto"
+    }
+  },
+  "dmrp03-003": {
+    "phase": 2507,
+    "faces": [
+      {
+        "name": "鬼の轟き 参角",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "T・ブレイカー\n自分のターンの終わりに、次のうちいずれか１つを選ぶ。??カードを１枚引く。??自分の手札の枚数以下のコストを持つクリーチャーを１体、自分の手札からバトルゾーンに出す。\nラビリンス：相手のクリーチャーが攻撃する時、自分のシールドの数が相手より多ければ、自分のクリーチャーを１体アンタップしてもよい。そうしたら、相手クリーチャーの攻撃先をそのクリーチャーに変更する。",
+        "race": "メタリカ",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g174End": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "カードを1枚引く",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "label": "手札の枚数以下のコストのクリーチャーを出す",
+              "defs": [
+                {
+                  "op": "HandCost262",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "origin": "hand",
+                      "n": 1,
+                      "deploy": true,
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "condition": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "moreThanOpponent": true
+          }
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "shields",
+                "moreThanOpponent": true
+              }
+            },
+            "defs": [
+              {
+                "op": "SankakuRedirect2507"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dmx06-005": {
+    "phase": 2507,
+    "faces": [
+      {
+        "name": "レッツ・ハンティング・カイザー",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "クリーチャーが攻撃する時、そのクリーチャーは可能であればクリーチャーを攻撃する。\n自分のハンターがバトルする時、そのクリーチャーが「ハンティング」を持っていなければ、そのターン中、「ハンティング」を得る。(バトル中、「ハンティング」を得たクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "レッド・コマンド・ドラゴン/ハンター",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "both": true,
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "g1173AttackCreatureIfAble": true
+          }
+        }
+      ],
+      "g1932BattleTasks": {
+        "filter": {
+          "creature": true,
+          "race": "ハンター"
+        },
+        "defs": [
+          {
+            "op": "HuntingGrant2507"
+          }
+        ]
+      }
+    }
   }
 }
