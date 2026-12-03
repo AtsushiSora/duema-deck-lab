@@ -1198,7 +1198,7 @@ export function createSixPhotoRules(api){
     if(watch.g2380SecondFire&&(!colors(effective(attacker,s,true)).includes('火')||(s.g481Attackers?.turn===s.turn?s.g481Attackers.events.filter(e=>e.p===p&&e.g1699Colors?.includes('火')).length:0)!==1))continue;
     if((watch.who==='both'||(watch.who==='self'?owner===p:owner!==p))&&!(x.uid===attacker.uid&&(watch.other||api.selfStopped(s,p)))&&(!watch.first||first||number===2&&String(card(x).text||'').includes('アバレチェーン')&&creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2196AbareTwo))&&(!watch.g2109FirstOverall||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.length)&&(!watch.g768AttackNumber||watch.g768AttackNumber===number)&&(!watch.g764FirstCostSix||firstCostSix)&&(!watch.g1222FirstDragon||firstDragon)&&(!watch.g1236FirstAbyss||firstAbyss)&&(!watch.entryTurn||attacker.entered===s.turn)&&(!watch.playerAttack||s.attack?.target==='player')&&(!watch.g799FirstPlayer||firstPlayer)&&(!watch.defs.some(d=>d.g747Once)||!parottaUsed747(s,x))&&!used792(s,x,watch.defs[0])&&matches(s,p,attacker,watch.filter)){
      if(watch.defs.some(d=>d.g1197Attacker)&&s.attack)s.attack.g1197Watched=true;
-     if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652'||d.op==='BalsMill2310')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
+     if(watch.g2476AttackerOwner)queue(s,owner,x,watch.defs.map(d=>d.op==='SapphireDraw2476'?{...d,attackerOwner:attacker.cardOwner??p}:d));else if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652'||d.op==='BalsMill2310')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
    }
   }
  }
@@ -3361,6 +3361,9 @@ export function createSixPhotoRules(api){
  case'g34_Yukadan2003':
   start(s,t,[{op:'Target',to:'grave',filter:{creature:true,max:opp.grave.length}},{op:'YukadanShuffle2003'}]);break;
  case'g34_YukadanShuffle2003':put(s,task('g22Shuffle',1-t.p,t.source,{owner:'self'}));break;
+ case'g34_SapphireDraw2476':
+  put(s,task('g34_DrawUpTo',t.attackerOwner,t.source,{n:1,controller:t.controller??t.p}));
+  break;
  case'g34_Blackbeard2475':
   start(s,t,[{op:'Draw',n:3},{op:'SelfHand299',toOwnerHand:true},{op:'BlackbeardHand2475'}]);
   break;
@@ -17371,6 +17374,8 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
  function noncreatureUse448(s,p,c,watchOwner=p){if(c.type==='creature')return;if(c.type==='spell'||c.type==='aura')for(const x of creatures(s,watchOwner)){const defs=!x.sealed&&effective(x,s).g1517SpellAuraWatch;if(defs)queue(s,watchOwner,x,defs);}const prev=s.g448NoncreatureUses?.[p];(s.g448NoncreatureUses??=[null,null])[p]={turn:s.turn,n:prev?.turn===s.turn?prev.n+1:1};if(s.active===p&&(prev?.turn!==s.turn||!prev.n))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2220Zaessa)queue(s,p,x,[{op:'Draw',n:1,optional:true}]);}
  const magicTerminal1292=(s,p)=>s.extLimits?.find(l=>l.kind==='g1292MagicTerminal'&&l.player===p);
  function terminalUse1292(s,p,c){
+  if(cost(c)>=8)for(const watcher of creatures(s,1-p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2476Braytan)
+   queue(s,1-p,watcher,[{op:'Execute',origin:'hand',spellOnly:true,max:7,optional:true}]);
   if(s.active===p)for(const watcher of creatures(s,1-p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2164OpponentUseEnd)queue(s,1-p,watcher,[{op:'Custom',name:'endTurn'}]);
   const rule=magicTerminal1292(s,p);
   if(rule&&race(c,'マジック'))api.enqueue(s,p,{source:rule.source,effect:'extended',

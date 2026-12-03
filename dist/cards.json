@@ -385167,17 +385167,107 @@
       ],
       "supportBatch": "phase-2475",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23bd7-001",
+      "name": "サファイア・ペンダット",
+      "civ": "光/水/闇",
+      "civilizations": [
+        "光",
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7500,
+      "race": "スターノイド/エンジェル・コマンド/デーモン・コマンド",
+      "text": "ブロッカー ブロッカー\nスレイヤー\nW・ブレイカー\n相手がこのクリーチャーを選んだ時、相手は自身の手札を１枚捨てる。\n各ターン、クリーチャーがはじめて自分以外のプレイヤーを攻撃する時、自分の山札の上から１枚目をシールド化してもよい。その後、攻撃クリーチャーの持ち主はカードを１枚引いてもよい。\n自分のシールドゾーンにある呪文すべてに「S・トリガー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd7-001",
+      "limit": 4,
+      "blocker": true,
+      "slayer": true,
+      "breaker": 2,
+      "elizabeth": true,
+      "g447Selected": [
+        {
+          "op": "Discard",
+          "n": 1
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "g799FirstPlayer": true,
+        "g2476AttackerOwner": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ShieldTop",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "op": "SapphireDraw2476"
+          }
+        ]
+      },
+      "supportBatch": "phase-2476",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23bd7-002",
+      "name": "衒龍 ブレイタン・ガイスト",
+      "civ": "光/水/闇",
+      "civilizations": [
+        "光",
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9000,
+      "race": "トゥルース・ドラゴン",
+      "text": "ブロッカー ブロッカー\nパワード・ブレイカー\n自分の手札にあるカード１枚につき、このクリーチャーのパワーを+3000する。\nこのクリーチャーが出た時、各相手は自身の手札を１枚選んで捨てる。こうして捨てられたカード１枚につき、自分はカードを１枚引く。\n相手がコスト８以上のカードを使った時、自分はコスト７以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd7-002",
+      "limit": 4,
+      "blocker": true,
+      "poweredBreaker": true,
+      "g207CountPower": {
+        "zone": "hand",
+        "amount": 3000
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Discard",
+          "n": 1,
+          "afterDiscardCount": {
+            "op": "g34_Draw"
+          }
+        }
+      ],
+      "g2476Braytan": true,
+      "supportBatch": "phase-2476",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2475,
-    "checkedAt": "2026-12-03T00:22:02.220Z",
-    "baseCount": 11449,
-    "newEffectCards": 1,
+    "phase": 2476,
+    "checkedAt": "2026-12-03T00:36:08.855Z",
+    "baseCount": 11450,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11450,
+    "totalCount": 11452,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/44380/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -425227,6 +425317,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35072/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2475,
+        "checkedAt": "2026-12-03T00:22:02.220Z",
+        "baseCount": 11449,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11450,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

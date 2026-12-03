@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11847,
-  "supportedNames": 11450,
-  "pendingNames": 397,
-  "phase": 2475,
-  "added": 1,
+  "supportedNames": 11452,
+  "pendingNames": 395,
+  "phase": 2476,
+  "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 194,
+    "クリーチャー": 192,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 23,
     "呪文": 44,
@@ -172,7 +172,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 264,
+    "未対応の能力文": 262,
     "複数面・特殊カードタイプまたは情報不足": 113,
     "未対応の召喚時能力": 2,
     "未対応のD2フィールド能力": 7,
@@ -749863,22 +749863,217 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "localCommit": "a6213182095b508bee63c8fe5364b9efc6a6a272",
       "verifiedCodeCommit": "a6213182095b508bee63c8fe5364b9efc6a6a272"
+    },
+    {
+      "phase": 2476,
+      "checkedAt": "2026-12-03T00:42:21.690Z",
+      "baseline": "130f2e3fae4dde7b89d0a753ed21c0e3644e25b0",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11450,
+      "currentNames": 11452,
+      "remainingNames": 397,
+      "added": [
+        {
+          "id": "dm23bd7-001",
+          "name": "サファイア・ペンダット"
+        },
+        {
+          "id": "dm23bd7-002",
+          "name": "衒龍 ブレイタン・ガイスト"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2476,
+        "baseline": "130f2e3fae4dde7b89d0a753ed21c0e3644e25b0",
+        "originalDefinitionsUnchanged": 11450,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11452,
+        "uniqueIds": 11452,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11450,
+        "existingImageReferenceRowsUnchanged": 15385,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2476": {
+          "name": "official-2476",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2476.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.362,
+          "log": "tmp/duema-target-10000/official-2476.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2476-verified": {
+          "name": "focused-2476-verified",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2476-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.832,
+          "log": "tmp/duema-target-10000/focused-2476-verified.log",
+          "passed": 75,
+          "logSha256": "9f25bde005771866b351dfaf04d2535e319e86c45a5cd97a851c183a26528c42"
+        },
+        "related-2476": {
+          "name": "related-2476",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|forty|ranking|copies|catalogue",
+            "tests/standard2021-effects.test.mjs",
+            "tests/standard2081-effects.test.mjs",
+            "tests/standard1292-effects.test.mjs",
+            "tests/standard1557-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 16.992,
+          "log": "tmp/duema-target-10000/related-2476.log",
+          "passed": 233,
+          "logSha256": "1c803538e2e6880c0b7bf1297ec2a3c1e640867bd05c4e6d0561cea4ac7efcaa"
+        },
+        "check-2476": {
+          "name": "check-2476",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.546,
+          "log": "tmp/duema-target-10000/check-2476.log",
+          "passed": 0,
+          "logSha256": "042b286f579de1ef488eb6c872bab16899ce711926906c2bc48af8b40aa06db9"
+        },
+        "audit-2476": {
+          "name": "audit-2476",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.233,
+          "log": "tmp/duema-target-10000/audit-2476.log",
+          "passed": 0,
+          "logSha256": "71680d10c6dd8720cdb8b08558bffba493f6b36b86db43bf3ee205100387f58e"
+        },
+        "invariants-2476": {
+          "name": "invariants-2476",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2476"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.543,
+          "log": "tmp/duema-target-10000/invariants-2476.log",
+          "passed": 0,
+          "logSha256": "f68c3b72ac02398f65e463280fdafb4893943822d9f40841fed3e80626bfe94f"
+        }
+      },
+      "totalTestsPassed": 308,
+      "manifest": "tools/support-phase-2476.json",
+      "supported": 11452,
+      "pending": 395,
+      "engineVersion": "0.603.1",
+      "held": [
+        {
+          "id": "dm26ex5-S005",
+          "name": "超神星ヴァルカン・アンチャンス",
+          "reason": "New genuine official name discovered on refreshed2026-12-03 latest12 pages. Full official image/text/QA49603 researched and viewed. Multiple entry-trigger replacements must pay one underlying card per ability and move all paid cards simultaneously; existing per-effect entryReplacement1364 consumes sequentially and is insufficient. Unregistered and uncounted."
+        }
+      ],
+      "nextCandidates": [
+        "dmr12-004",
+        "dm26-026",
+        "dm26ex5-S005"
+      ],
+      "verificationScope": "Current engine is two players. QA44380 first qualifying player attack is consumed by history even if shield/draw declined; creature-target attacks and opponent attacks against source owner do not count. Original physical owner optional draw independent of source controller; source suppression/absence and all-shield spell S Trigger native. Braytan actual discard count includes replacement semantics; dynamic hand power/powered breakers; opponent printed used-face8 boundary/own uses/failed or replaced uses, optional hand spell7 threshold. Encrypted state/actions and physical inventory; canonical IDs/reprints/restrictions.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2476-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2476-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.575,
+          "log": "tmp/duema-target-10000/focused-2476-initial.log",
+          "reason": "First59-case run:10 fixture/expectation failures (sealed flag missing, powered breaker9000 breaks2, helper already unwraps UID). Fixed59 PASS. Added16 deeper cases;4 failures were expectations: mana payment taps rather than removes8 cards, and explicit discarded-card result is0 when Carol replaces grave arrival per general official rulechange31661. Corrected with official evidence; final75 PASS. Runtime implementation unchanged across these attempts."
+        },
+        {
+          "name": "focused-2476-verified",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2476-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.403,
+          "log": "tmp/duema-target-10000/focused-2476-verified-previous-1796258464476773000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2476-verified.log",
+          "reason": "First59-case run:10 fixture/expectation failures (sealed flag missing, powered breaker9000 breaks2, helper already unwraps UID). Fixed59 PASS. Added16 deeper cases;4 failures were expectations: mana payment taps rather than removes8 cards, and explicit discarded-card result is0 when Carol replaces grave arrival per general official rulechange31661. Corrected with official evidence; final75 PASS. Runtime implementation unchanged across these attempts."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2475,
-    "nextPhase": 2476,
+    "lastVerifiedPhase": 2476,
+    "nextPhase": 2477,
     "workInProgress": null,
     "nextCandidates": [
       "dmr12-004",
       "dm26-026",
-      "dm22rp1-024"
+      "dm26ex5-S005"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
       "Count dist/cards.json unique card names with dist/catalogue.js nameKey.",
-      "Current11450 (+95 since11355), literal11849 gap399; known pending397 plus at least2 genuine discoveries. Phase2475 Blackbeard dmex08-222 full summon-only Draw3/self-return/blind opponent hand reveal and non-summon exact source put; blocker/slayer/T3 and intrinsic printed one-copy deck restriction complete. Focused40+related177=217 PASS, official/check/audit/invariantsPASS. Phase2474 Shunok delayed mana recovery remains verified482 tests. Monjiro full5 prints/QA42472/42474 freshly acquired but ruby-inclusive all-card name comparison still needed; AnioMakua all7 prints/QA45220 acquired but optional once entry replacement must preserve unused flag on failed revolution exchange. Never count aliases or partial abilities. Next2476 prioritize reusable full handlers, preserve old21/full/long unconfirmed states and skip CPU/forty/ranking long groups explicitly. No push/Pages/Netlify; automation PAUSED.",
-      "Current11450 (+95 since11355), literal11849 gap399; known pending397 plus at least2 genuine discoveries. Phase2475 Blackbeard dmex08-222 full summon-only Draw3/self-return/blind opponent hand reveal and non-summon exact source put; blocker/slayer/T3 and intrinsic printed one-copy deck restriction complete. Focused40+related177=217 PASS, official/check/audit/invariantsPASS. Phase2474 Shunok delayed mana recovery remains verified482 tests. Monjiro full5 prints/QA42472/42474 freshly acquired but ruby-inclusive all-card name comparison still needed; AnioMakua all7 prints/QA45220 acquired but optional once entry replacement must preserve unused flag on failed revolution exchange. Never count aliases or partial abilities. Next2476 prioritize reusable full handlers, preserve old21/full/long unconfirmed states and skip CPU/forty/ranking long groups explicitly. No push/Pages/Netlify; automation PAUSED.",
+      "Current11452 (+97 since11355), literal11849 gap397. Known pending395 plus2 genuine names outside current catalogue needed; one new unregistered candidate Vulcan dm26ex5-S005 discovered2026-12-03, not counted. Phase2476 Sapphire Pendat dm23bd7-001 and Braytan Geist dm23bd7-002 full abilities verified in existing2-player engine. Focused75+related233=308 PASS; official/check/audit/invariantsPASS. Shared native first-player-attack watcher captures original attacker owner while keeping shield boost with source controller; Braytan exact used-face8+ watcher, optional hand spell<=7, actual discarded-card draw count and power/breakers verified. Generic rulechange31661 confirms Carol replacement contributes0 to explicit discarded-card count. Prior phase2474/2475 total699 tests remain verified; no unchanged long/full reruns. Fresh Vulcan fulltext/image/singleprint/QA49603 reviewed: one underlying card per suppressed entry ability, all costs simultaneous. Existing per-effect replacement queue lacks required simultaneous cost batch, so held/unregistered. Existing IDs/decks/save formats and old21/full/long unconfirmed preserved. Next2477 select reusable full handlers; investigate grouped leave/selected-card watchers before repeating difficult deck/grave routing work. No push/Pages/Netlify; automation PAUSED.",
+      "Current11452 (+97 since11355), literal11849 gap397. Known pending395 plus2 genuine names outside current catalogue needed; one new unregistered candidate Vulcan dm26ex5-S005 discovered2026-12-03, not counted. Phase2476 Sapphire Pendat dm23bd7-001 and Braytan Geist dm23bd7-002 full abilities verified in existing2-player engine. Focused75+related233=308 PASS; official/check/audit/invariantsPASS. Shared native first-player-attack watcher captures original attacker owner while keeping shield boost with source controller; Braytan exact used-face8+ watcher, optional hand spell<=7, actual discarded-card draw count and power/breakers verified. Generic rulechange31661 confirms Carol replacement contributes0 to explicit discarded-card count. Prior phase2474/2475 total699 tests remain verified; no unchanged long/full reruns. Fresh Vulcan fulltext/image/singleprint/QA49603 reviewed: one underlying card per suppressed entry ability, all costs simultaneous. Existing per-effect replacement queue lacks required simultaneous cost batch, so held/unregistered. Existing IDs/decks/save formats and old21/full/long unconfirmed preserved. Next2477 select reusable full handlers; investigate grouped leave/selected-card watchers before repeating difficult deck/grave routing work. No push/Pages/Netlify; automation PAUSED.",
       "Do not start npm test or previous long CPU groups. Keep prior registered21 unverified arrays and fullSuiteStatus intact. Use bounded570s harness, relevant focused/regression/check/audit/invariants, explicit verified staging/local commits only. No push/Pages/Netlify; timed automation remains PAUSED."
     ],
     "knownIssues": [
@@ -750781,12 +750976,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2475,
-      "baseline": "bb0da19031315b83c7bdedb71b6801ae62b068f5",
-      "supportedNames": 11450,
-      "artifact": "tools/target10000-registration-checkpoint-2475.json",
-      "checkedAt": "2026-12-03T00:25:43.007Z",
-      "localCommit": "a6213182095b508bee63c8fe5364b9efc6a6a272"
+      "phase": 2476,
+      "baseline": "130f2e3fae4dde7b89d0a753ed21c0e3644e25b0",
+      "supportedNames": 11452,
+      "artifact": "tools/target10000-registration-checkpoint-2476.json",
+      "checkedAt": "2026-12-03T00:42:21.690Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -753906,8 +754100,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11450,
-      "remaining": 399,
+      "currentNames": 11452,
+      "remaining": 397,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -753916,19 +754110,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2475,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2475.json",
+      "lastPhase": 2476,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2476.json",
       "nextCandidates": [
         "dmr12-004",
         "dm26-026",
-        "dm22rp1-024"
+        "dm26ex5-S005"
       ],
-      "resumeProcedure": "Current11450 (+95 since11355), literal11849 gap399; known pending397 plus at least2 genuine discoveries. Phase2475 Blackbeard dmex08-222 full summon-only Draw3/self-return/blind opponent hand reveal and non-summon exact source put; blocker/slayer/T3 and intrinsic printed one-copy deck restriction complete. Focused40+related177=217 PASS, official/check/audit/invariantsPASS. Phase2474 Shunok delayed mana recovery remains verified482 tests. Monjiro full5 prints/QA42472/42474 freshly acquired but ruby-inclusive all-card name comparison still needed; AnioMakua all7 prints/QA45220 acquired but optional once entry replacement must preserve unused flag on failed revolution exchange. Never count aliases or partial abilities. Next2476 prioritize reusable full handlers, preserve old21/full/long unconfirmed states and skip CPU/forty/ranking long groups explicitly. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "a6213182095b508bee63c8fe5364b9efc6a6a272",
-      "lastVerifiedCommit": "a6213182095b508bee63c8fe5364b9efc6a6a272",
-      "originalListRemaining": 397,
+      "resumeProcedure": "Current11452 (+97 since11355), literal11849 gap397. Known pending395 plus2 genuine names outside current catalogue needed; one new unregistered candidate Vulcan dm26ex5-S005 discovered2026-12-03, not counted. Phase2476 Sapphire Pendat dm23bd7-001 and Braytan Geist dm23bd7-002 full abilities verified in existing2-player engine. Focused75+related233=308 PASS; official/check/audit/invariantsPASS. Shared native first-player-attack watcher captures original attacker owner while keeping shield boost with source controller; Braytan exact used-face8+ watcher, optional hand spell<=7, actual discarded-card draw count and power/breakers verified. Generic rulechange31661 confirms Carol replacement contributes0 to explicit discarded-card count. Prior phase2474/2475 total699 tests remain verified; no unchanged long/full reruns. Fresh Vulcan fulltext/image/singleprint/QA49603 reviewed: one underlying card per suppressed entry ability, all costs simultaneous. Existing per-effect replacement queue lacks required simultaneous cost batch, so held/unregistered. Existing IDs/decks/save formats and old21/full/long unconfirmed preserved. Next2477 select reusable full handlers; investigate grouped leave/selected-card watchers before repeating difficult deck/grave routing work. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 395,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "95 genuine names since11355; actual11450; literal11849 gap399; known pending397 plus at least2 genuine discoveries.",
+      "countExplanation": "97 genuine names since11355; actual11452; literal11849 gap397; known pending395. Two names outside current catalogue needed; one official candidate discovered but unregistered.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -753938,8 +754132,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 95,
-      "knownPendingNames": 397,
+      "addedNames": 97,
+      "knownPendingNames": 395,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -786295,7 +786489,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2475,
+      "phase": 2476,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -786833,8 +787027,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11450,
-      "remaining": 399,
+      "currentNames": 11452,
+      "remaining": 397,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -786843,19 +787037,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2475,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2475.json",
+      "lastPhase": 2476,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2476.json",
       "nextCandidates": [
         "dmr12-004",
         "dm26-026",
-        "dm22rp1-024"
+        "dm26ex5-S005"
       ],
-      "resumeProcedure": "Current11450 (+95 since11355), literal11849 gap399; known pending397 plus at least2 genuine discoveries. Phase2475 Blackbeard dmex08-222 full summon-only Draw3/self-return/blind opponent hand reveal and non-summon exact source put; blocker/slayer/T3 and intrinsic printed one-copy deck restriction complete. Focused40+related177=217 PASS, official/check/audit/invariantsPASS. Phase2474 Shunok delayed mana recovery remains verified482 tests. Monjiro full5 prints/QA42472/42474 freshly acquired but ruby-inclusive all-card name comparison still needed; AnioMakua all7 prints/QA45220 acquired but optional once entry replacement must preserve unused flag on failed revolution exchange. Never count aliases or partial abilities. Next2476 prioritize reusable full handlers, preserve old21/full/long unconfirmed states and skip CPU/forty/ranking long groups explicitly. No push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "a6213182095b508bee63c8fe5364b9efc6a6a272",
-      "lastVerifiedCommit": "a6213182095b508bee63c8fe5364b9efc6a6a272",
-      "originalListRemaining": 397,
+      "resumeProcedure": "Current11452 (+97 since11355), literal11849 gap397. Known pending395 plus2 genuine names outside current catalogue needed; one new unregistered candidate Vulcan dm26ex5-S005 discovered2026-12-03, not counted. Phase2476 Sapphire Pendat dm23bd7-001 and Braytan Geist dm23bd7-002 full abilities verified in existing2-player engine. Focused75+related233=308 PASS; official/check/audit/invariantsPASS. Shared native first-player-attack watcher captures original attacker owner while keeping shield boost with source controller; Braytan exact used-face8+ watcher, optional hand spell<=7, actual discarded-card draw count and power/breakers verified. Generic rulechange31661 confirms Carol replacement contributes0 to explicit discarded-card count. Prior phase2474/2475 total699 tests remain verified; no unchanged long/full reruns. Fresh Vulcan fulltext/image/singleprint/QA49603 reviewed: one underlying card per suppressed entry ability, all costs simultaneous. Existing per-effect replacement queue lacks required simultaneous cost batch, so held/unregistered. Existing IDs/decks/save formats and old21/full/long unconfirmed preserved. Next2477 select reusable full handlers; investigate grouped leave/selected-card watchers before repeating difficult deck/grave routing work. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 395,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "95 genuine names since11355; actual11450; literal11849 gap399; known pending397 plus at least2 genuine discoveries.",
+      "countExplanation": "97 genuine names since11355; actual11452; literal11849 gap397; known pending395. Two names outside current catalogue needed; one official candidate discovered but unregistered.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -786865,8 +787059,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 95,
-      "knownPendingNames": 397,
+      "addedNames": 97,
+      "knownPendingNames": 395,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -787183,6 +787377,15 @@
       "run": "related-2474 initial invocation",
       "elapsedSeconds": 142.083,
       "reason": "Original phase1653 legal forty-card CPU tests were unintentionally included. Stopped only this session’s process group46576; no prior process touched. Not repeated. Final related run explicitly excludes CPU|forty|ranking. The unchanged historical long/full-suite items remain unconfirmed."
+    },
+    "freshDiscovery2476": {
+      "id": "dm26ex5-S005",
+      "name": "超神星ヴァルカン・アンチャンス",
+      "status": "official-researched-image-reviewed-held-unregistered",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex5-S005",
+      "ruling": "https://dm.takaratomy.co.jp/rule/qa/49603/",
+      "reason": "Multiple entry-trigger replacements require simultaneous underlying-card costs, one per ability; existing per-effect choices do not provide this. Not counted.",
+      "evidence": "tools/target10000-registration-research-2476.json"
     }
   },
   "registeredCardVerification": {
@@ -839056,10 +839259,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2475,
+    "phase": 2476,
     "threshold": 11849,
-    "supportedNames": 11450,
-    "pendingNames": 397,
+    "supportedNames": 11452,
+    "pendingNames": 395,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -839068,7 +839271,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2475.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2476.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
