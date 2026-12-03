@@ -388760,18 +388760,133 @@
       "g2511CastleDiscount": true,
       "supportBatch": "phase-2511",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy5-057",
+      "name": "超神星イクシオン・バーニングレイブ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 13000,
+      "race": "フェニックス",
+      "text": "進化GV-自分のアーマード・ドラゴン、ティラノ・ドレイク、ブレイブ・スピリットのいずれか３体を重ねた上に置く。\nメテオバーン - このクリーチャーが攻撃する時、このクリーチャーの下にある、進化クリーチャーではないカードを１枚選び、バトルゾーンに出してもよい。そうした場合、そのクリーチャーは「スピードアタッカー」を得る。そのターンの終わりに、そのクリーチャーを破壊する。\nＴ・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy5-057",
+      "limit": 4,
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "any": [
+              {
+                "race": "アーマード・ドラゴン"
+              },
+              {
+                "race": "ティラノ・ドレイク"
+              },
+              {
+                "race": "ブレイブ・スピリット"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "race": "アーマード・ドラゴン"
+              },
+              {
+                "race": "ティラノ・ドレイク"
+              },
+              {
+                "race": "ブレイブ・スピリット"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "race": "アーマード・ドラゴン"
+              },
+              {
+                "race": "ティラノ・ドレイク"
+              },
+              {
+                "race": "ブレイブ・スピリット"
+              }
+            ]
+          }
+        ]
+      },
+      "breaker": 3,
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": 1,
+          "to": "grave",
+          "g2512Ixion": true
+        }
+      ],
+      "supportBatch": "phase-2512",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy5-034",
+      "name": "無敵巨兵ホイールウォリアーＷ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "グレートメカオー",
+      "text": "進化-自分のグレートメカオー１体の上に置く。\nフォートＥ：キカイヒーロー（このクリーチャーをバトルゾーンに出した時、キカイヒーローを自分のマナゾーンでタップしてこのクリーチャーを召喚していた場合、このクリーチャーは次の c 能力を得る） c カードを１枚引く。\nフォートＥ：グレートメカオー c 自分の手札を１枚、裏向きにしてシールドに加えてもよい。そうした場合、自分のシールドを１枚選び、手札に加える。ただし、その「S・トリガー」は使えない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy5-034",
+      "limit": 4,
+      "evolution": {
+        "race": "グレートメカオー"
+      },
+      "g1994FortE": [
+        {
+          "race": "キカイヒーロー",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "race": "グレートメカオー",
+          "defs": [
+            {
+              "op": "ShieldExchange446",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2512",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2511,
-    "checkedAt": "2026-12-03T09:19:29.146Z",
-    "baseCount": 11522,
+    "phase": 2512,
+    "checkedAt": "2026-12-03T09:32:55.972Z",
+    "baseCount": 11524,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11524,
+    "totalCount": 11526,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35751/"
+      "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -429387,6 +429502,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35529/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2511,
+        "checkedAt": "2026-12-03T09:19:29.146Z",
+        "baseCount": 11522,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11524,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35751/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -3018,6 +3018,7 @@ export function createSixPhotoRules(api){
   if(t.g2170Katsudon)afterEntry(s,t.p,x,task('g34_Sequence',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,controller:t.controller??t.p,spell:true,defs:[{op:'FightEnemy240',fighter:{uid:x.uid,incarnation:x.incarnation||0},fighterOwner:t.p},{op:'SelfDestroy'}]}),put);
   if(t.g2147GrantUntilStart)afterEntry(s,t.p,x,task('g34_SelfGrant754',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,grant:t.g2147GrantUntilStart,g521UntilStart:true,g565External:true,g770LiveCreature:!t.g2405ElementBlocker,spell:true}),put);
   if(t.g2483Lion)afterEntry(s,t.p,x,task('g34_Sequence',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,spell:true,defs:[{op:'SelfGrant754',grant:{blocker:true},g521UntilStart:true,g1058FollowUnit:true,g770LiveCreature:true},{op:'Schedule537',when:'nextOwnStart',defs:[{op:'DelayedMove532',to:'mana',g774Banky:true,toOwnerMana:true}]}]}),put);
+  if(t.g2512Ixion)afterEntry(s,t.p,x,task('g34_IxionGrant2512',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0}),put);
   if(t.g2017Max)afterEntry(s,t.p,x,task('g34_MaxGrant2017',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0}),put);
   if(t.g1225ChristoDeploy)afterEntry(s,t.p,x,task('g34_ChristoGrant1225',t.p,t.source,{
    uid:x.uid,incarnation:x.incarnation||0,controller:t.controller??t.p
@@ -4825,6 +4826,8 @@ export function createSixPhotoRules(api){
   put(s,...[s.active,1-s.active].filter(p=>counts[p]).map(p=>task('draw',p,t.source,{n:counts[p],controller:t.p})));
   break;
  }
+ case'g34_IxionPaid2512':{const r=t.refs?.[0],x=r&&own.grave.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);if(x&&card(x).type==='creature'&&!api.isEvolution(x))put(s,{...t,op:'g34_Put',origin:'grave',target:x.uid,g2002Serial:r.serial,g2512Ixion:true});break;}
+ case'g34_IxionGrant2512':{const host=sourceHost474(s,t);if(host&&!host.x.sealed&&api.isCreature(s,host.x)){applyGrant(s,{...t,g1058FollowUnit:true,grant:{speedAttacker:true,g1269Attachment:key(t)+':end'}},host.x);start(s,t,[{op:'Schedule537',when:'turnEnd',defs:[{op:'AttachedMove1269',to:'grave'}]}]);}break;}
  case'g34_JupiterDeploy1554':{
   const host=sourceHost474(s,t)?.x;
   const rows=host&&!host.sealed?api.layers(host).slice(1).filter(y=>{
@@ -7454,11 +7457,11 @@ export function createSixPhotoRules(api){
  case'g34_MeteorReplace1796':{
   const plans=t.plans||[],uid=t.picked[plans.length];
   if(uid===undefined){
-   const refs=t.g2224Death||t.g2326Variable||t.g2469Mode?plans.flatMap(r=>{const host=sourceHost474(s,t)?.x,x=host&&(host.under||[]).flatMap(api.allLayers).find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];}):[];
+   const refs=t.g2512Ixion||t.g2224Death||t.g2326Variable||t.g2469Mode?plans.flatMap(r=>{const host=sourceHost474(s,t)?.x,x=host&&(host.under||[]).flatMap(api.allLayers).find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];}):[];
    const moved=api.moveMeteorSources1796(s,t.p,{...t.host,...(t.g2436GodUnder?{g2436GodUnder:true}:{})},plans,t.p);
    if(t.g2498MeteorAwake){start(s,t,[{op:'Awaken1095',g1102DirectAwaken:true}]);break;}
    if(moved){
-    start(s,t,t.g2469Mode?[{op:'MeteorPaid2469',refs,mode:t.g2469Mode}]:t.g2326Variable?[{op:'MeteorCount2326',refs,mode:t.g2326Mode}]:t.g2224Death?[{op:'DeathPower2224',refs}]:t.g1804ShieldPlus?[{op:'ShieldPlusCost1804',paidUid:t.picked[0]}]:t.defs||[]);
+    start(s,t,t.g2512Ixion?[{op:'IxionPaid2512',refs}]:t.g2469Mode?[{op:'MeteorPaid2469',refs,mode:t.g2469Mode}]:t.g2326Variable?[{op:'MeteorCount2326',refs,mode:t.g2326Mode}]:t.g2224Death?[{op:'DeathPower2224',refs}]:t.g1804ShieldPlus?[{op:'ShieldPlusCost1804',paidUid:t.picked[0]}]:t.defs||[]);
     // A constant forbidden-zone loss must precede the queued victory (QA41756).
     api.powerCleanup(s);
    }
