@@ -389645,17 +389645,98 @@
       },
       "supportBatch": "phase-2522",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-028",
+      "name": "G.R.QX.",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "グランセクト",
+      "text": "G.R.D.：このクリーチャーが攻撃する時、相手は自身の超GRの上から４枚目を横向きにする。\n横向きのカードが相手の超GRから離れた時、相手はゲームに負ける。\n自分のターンの終わりに、相手の山札または超GRのどちらかを選ぶ。そうしたら、その選んだ方の上から１枚目を、持ち主のマナゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-028",
+      "limit": 4,
+      "g2523GRQX": true,
+      "g34Attack": [
+        {
+          "op": "GRQXMark2523"
+        }
+      ],
+      "g174End": [
+        {
+          "op": "GRQXEnd2523"
+        }
+      ],
+      "supportBatch": "phase-2523",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp11-027",
+      "name": "烈王‟轟怒”飛流投",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "自分の超GRの上から３枚を表向きにする。その中から、コストの合計が７以下になるように好きな枚数選んで召喚してもよい。残りを好きな順序で自分の超GRの一番下に置く。\nバトルゾーンに自分のGRクリーチャーが３体以上あれば、このターン、自分のGRクリーチャーすべてに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp11-027",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Hiryuto2523"
+        },
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 3,
+              "filter": {
+                "creature": true,
+                "g1428Gr": true
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "GroupGrant364",
+              "owner": "self",
+              "filter": {
+                "creature": true,
+                "g1428Gr": true
+              },
+              "grant": {
+                "speedAttacker": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2523",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2522,
-    "checkedAt": "2026-12-03T11:21:06.521Z",
-    "baseCount": 11541,
-    "newEffectCards": 1,
+    "phase": 2523,
+    "checkedAt": "2026-12-03T11:37:55.231Z",
+    "baseCount": 11542,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11542,
+    "totalCount": 11544,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/40876/",
+      "https://dm.takaratomy.co.jp/rule/qa/40874/",
+      "https://dm.takaratomy.co.jp/rule/qa/40875/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -430432,6 +430513,20 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36139/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36140/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2522,
+        "checkedAt": "2026-12-03T11:21:06.521Z",
+        "baseCount": 11541,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11542,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

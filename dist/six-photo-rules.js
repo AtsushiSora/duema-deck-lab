@@ -4568,6 +4568,22 @@ export function createSixPhotoRules(api){
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
   start(s,t,[{op:'Offer',title:'カードを1枚引き、光か水のコスト6以下の呪文を唱える？',defs:[{op:'Draw',n:1},{op:'Execute',origin:'hand',spellOnly:true,max:6,optional:true,filter:{g228Face:{type:'spell',max:6},any:[{g228Face:{type:'spell',color:'光',max:6}},{g228Face:{type:'spell',color:'水',max:6}}]}}]}]);break;
  }
+ case'g34_GRQXMark2523':{const y=s.players[1-t.p].gr?.[3];if(y){y.g11Sideways=true;api.log(s,t.p,'grSideways','相手の超GRの上から4枚目を横向きにした',{cardId:t.source});}break;}
+ case'g34_GRQXLose2523':api.finish(s,1-t.loser,'G.R.QX.：横向きのカードが超GRから離れた','loss','grqx');break;
+ case'g34_GRQXEnd2523':choice(s,t,'相手の山札か超GRを選ぶ',[opt('山札',0,4),opt('超GR',1,4)]);break;
+ case'g34_GRQXRamp2523':{const owner=1-t.p;if(t.origin==='deck'){start(s,{...t,p:owner,controller:t.p},[{op:'Ramp',n:1}]);break;}const x=s.players[owner].gr?.[0],taken=x&&api.takeGR2523(s,owner,x.uid);if(taken){clear(taken,'mana');api.addZone(s,taken.cardOwner??owner,'mana',taken);}break;}
+ case'g34_Hiryuto2523':{
+  const refs=t.refs??(own.gr||[]).slice(0,3).map(x=>({uid:x.uid,serial:x.zoneSerial||0,incarnation:x.incarnation||0,cost:cost(card(x))})),selected=t.selected||[],spent=selected.reduce((n,uid)=>n+(refs.find(r=>r.uid===uid)?.cost||0),0),rows=refs.filter(r=>!selected.includes(r.uid)&&r.cost+spent<=7&&own.gr.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&api.canSummonGR2523(s,t.p,x,selected.length))),peek=t.g1660PublicPeek??refs.map(r=>({id:own.gr.find(x=>x.uid===r.uid)?.cardId,label:'公開した超GR'}));
+  if(!t.refs&&refs.length)api.log(s,t.p,'reveal',card(t.source).name+'で超GRの上'+refs.length+'枚を公開：'+refs.map(r=>card(own.gr.find(x=>x.uid===r.uid)).name).join('・'),{cardId:t.source});
+  if(t.done||!rows.length){put(s,...selected.map(uid=>task('g34_HiryutoSummon2523',t.p,t.source,{target:uid,serial:refs.find(r=>r.uid===uid).serial})),{...t,op:'g34_HiryutoRest2523',refs,ordered:[],g1660PublicPeek:peek});break;}
+  choice(s,{...t,refs,selected,g1660PublicPeek:peek},'合計コスト7以下でGRを召喚（選択済み '+spent+'）',[...rows.map(r=>{const x=own.gr.find(x=>x.uid===r.uid);return opt(card(x).name+'（コスト'+r.cost+'）',r.uid,10+r.cost,x.cardId);}),opt('この順序で召喚する（0枚も可）',null,0)]);break;
+ }
+ case'g34_HiryutoSummon2523':api.grSummon(s,t.p,{g2523Uid:t.target,g2523Serial:t.serial});break;
+ case'g34_HiryutoRest2523':{
+  const remaining=t.refs.filter(r=>own.gr?.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&(x.incarnation||0)===r.incarnation)),ordered=(t.ordered||[]).filter(uid=>remaining.some(r=>r.uid===uid)),left=remaining.filter(r=>!ordered.includes(r.uid));
+  if(left.length<=1){const ids=[...ordered,...left.map(r=>r.uid)],cards=ids.map(uid=>own.gr.find(x=>x.uid===uid));own.gr=[...own.gr.filter(x=>!ids.includes(x.uid)),...cards];break;}
+  choice(s,{...t,ordered},'残りのカードを超GRの下に置く順序を選ぶ',left.map(r=>{const x=own.gr.find(x=>x.uid===r.uid);return opt(card(x).name,r.uid,0,x.cardId);}));break;
+ }
  case'g34_Destrade2521':choice(s,t,'デストラーデ：効果を1つ選ぶ',[opt('シールドが相手以上：山札の上を見て、より低コストのクリーチャーを出す',0,own.shields.length>=s.players[1-t.p].shields.length?20:0),opt('シールドが相手より少ない：山札の上をシールド化（任意）',1,own.shields.length<s.players[1-t.p].shields.length?20:0)]);break;
  case'g34_DogiradisFinal1744':{
   if(s.finalUsed?.[t.p])break;
@@ -14806,6 +14822,9 @@ export function createSixPhotoRules(api){
   }
   break;
  case'g34_TotemChoose1945':put(s,{...t,groups:t.groups.slice(1),selected:v===null?t.selected:[...t.selected,t.groups[0].entries[v]]});break;
+ case'g34_GRQXEnd2523':start(s,t,[{op:'Offer',title:'選んだ方の上から1枚を相手のマナへ置く？',defs:[{op:'GRQXRamp2523',origin:v===0?'deck':'gr'}]}]);break;
+ case'g34_Hiryuto2523':put(s,v?{...t,selected:[...t.selected,v]}:{...t,done:true});break;
+ case'g34_HiryutoRest2523':put(s,{...t,ordered:[...t.ordered,v]});break;
  case'g34_Destrade2521':{
   if(v===0&&own.shields.length>=s.players[1-t.p].shields.length){const h=sourceHost474(s,t.g831Subject),n=h?cost(effective(h.x,s)):t.g831LastCost;start(s,t,[{op:'LookDeploy530',n:1,limit:1,g841DeckPeek:true,rest:'top',filter:{creature:true,belowCost:n===Infinity?'∞':n}}]);}
   if(v===1&&own.shields.length<s.players[1-t.p].shields.length)start(s,t,[{op:'Offer',title:'山札の上から1枚シールド化する？',defs:[{op:'ShieldTop',n:1}]}]);
