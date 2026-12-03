@@ -2514,7 +2514,7 @@ export function createSixPhotoRules(api){
    const n=(t.rows||[]).filter(r=>s.players[r.p].battle.some(x=>x.uid===r.uid)).length;
    if(n)t.after=[...(t.after||[]),{op:'ShieldMove685',n,to:'grave',toOwnerGrave:true,required:true,spell:t.spell}];
   }
-  if(t.g553Destinations&&t.rows?.length){put(s,{...t,op:'g34_Destination553',destinations:t.g553Destinations,g553Destinations:false});return;}const rows=t.g183Return&&t.to==='deckTop'?[...(t.rows||[])].reverse():t.rows||[];if(t.g899RampTapped){
+  if(t.g553Destinations&&t.rows?.length){put(s,{...t,op:'g34_Destination553',destinations:t.g553Destinations,g553Destinations:false});return;}const rows=t.g183Return&&t.to==='deckTop'?[...(t.rows||[])].reverse():t.rows||[];if(t.g899RampTapped||t.g2517GRPerTap){
   let n=0;
   for(const r of rows){
    const x=s.players[r.p].battle.find(y=>y.uid===r.uid);
@@ -2522,7 +2522,7 @@ export function createSixPhotoRules(api){
    api.tap(s,r.p,x);
    if(x.tapped)n++;
   }
-  if(n)start(s,t,t.g1793TapCount?[{op:'Select',owner:'opponent',origin:'battle',n,filter:{creature:true},g173Targets:true,g193Select:true,g193Tap:true,title:'タップする相手のクリーチャーを'+n+'体選ぶ'}]:[{op:'Ramp',n}]);
+  if(n)start(s,t,t.g2517GRPerTap?Array.from({length:n},()=>({op:'AuraGr1353'})):t.g1793TapCount?[{op:'Select',owner:'opponent',origin:'battle',n,filter:{creature:true},g173Targets:true,g193Select:true,g193Tap:true,title:'タップする相手のクリーチャーを'+n+'体選ぶ'}]:[{op:'Ramp',n}]);
   return;
  }if(t.deploy){
   if(t.g1117ShowTime){
