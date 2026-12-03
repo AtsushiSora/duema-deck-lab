@@ -4056,6 +4056,15 @@ export function createSixPhotoRules(api){
  case'g34_JoragonFight2409':{const rows=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown);if(rows.length)choice(s,t,'バトルする相手のクリーチャーを1体まで選ぶ',[...targetOptions(s,t.p,rows),skip()]);break;}
  case'g34_JoragonSweep2409':start(s,t,[{op:'Sweep',to:'deck',toOwnerDeck:true,filter:{creature:true,exactCost:t.cost2409}}]);break;
  case'g34_CobraStart2409':if(own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)&&api.canMoveZone(s,t.p,'grave')&&own.grave.filter(x=>x.uid!==t.uid&&card(x).type==='creature').length>=3&&creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown))start(s,t,[{op:'Offer',title:'墓地の他のクリーチャー3体を山札の下に置き、自分のクリーチャーを破壊してコブラを戻す？',defs:[{op:'Select',origin:'grave',n:3,to:'deck',excludeUid:t.uid,filter:{creature:true},after:[{op:'CobraDestroy2409',serial:t.serial}]}]}]);break;
+ case'g34_AshShield2563':{
+  if(!api.canMoveZone(s,t.p,'shields'))break;
+  const rows=own.shields.flatMap((root,i)=>api.shieldCards(root).filter(x=>!x.g37ShieldHeld).map((x,j)=>opt('シールド '+(i+1)+(api.shieldCards(root).length>1?' のカード '+(j+1):'')+(x.faceUp?'：'+card(x).name:''),{uid:x.uid,serial:x.zoneSerial||0},5,x.faceUp?x.cardId:undefined)));
+  if(rows.length)choice(s,t,'シールドのカードを1枚山札の下に置いて2枚引く？',[...rows,skip()]);break;
+ }
+ case'g34_AshRevive2563':{
+  const refs=s.g2563DestroyedElements?.turn===s.turn?s.g2563DestroyedElements.cards[t.p]:[],selection={op:'Select',origin:'grave',n:'all',allMatches:true,deploy:true,g1991FutureEvolution:true,g1976Refs:refs,filter:{g1826Element:true}};
+  if(list(s,{...t,...selection}).length)start(s,t,[{op:'Offer',title:'このターン破壊された自分のエレメントをすべて出す？',defs:[selection]}]);break;
+ }
  case'g34_CrystalRelease2542':{const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'リキッド・ピープル')),groups=rows.map(x=>[x,...(x.godLinks||[])].map(y=>({uid:y.uid,serial:(y.zoneSerial||0)+1}))),before=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].length:0;put(s,{...t,op:'g34_CrystalDeploy2542',groups,before});if(rows.length)move(s,rows.map(x=>({player:t.p,uid:x.uid,to:'grave',destroy:true,controller:t.p})));break;}
  case'g34_CrystalDeploy2542':{const destroyed=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].slice(t.before):[],n=t.groups.filter(group=>group.some(r=>destroyed.some(d=>d.uid===r.uid&&d.serial===r.serial))).length;if(!n){start(s,t,[{op:'Shuffle405'}]);break;}const filter={creature:true,nonEvolution:true,race:'クリスタル・コマンド・ドラゴン'},ids=look(s,{...t,n:own.deck.length,public:true,g1660PublicReveal:true,g1826PublicReveal:true,g1603UntilFilter:filter,g2182UntilN:n});start(s,t,[{op:'Select',origin:'deck',g530Ids:ids,n:'all',allMatches:true,deploy:true,filter,after:[{op:'LookRest530',ids,rest:'shuffle'}]}]);break;}
  case'g34_SunriseSeal2541':{const host=sourceHost474(s,t);if(host)api.seal(s,host.p,[host.x.uid],4);break;}
@@ -13967,6 +13976,10 @@ export function createSixPhotoRules(api){
  case'g34_PokerPick1659':if(v)put(s,{...t,picked:[...t.picked,v]});else put(s,{...t,op:'g34_PokerOrder1659',ordered:[]});break;
  case'g34_PokerOrder1659':put(s,{...t,ordered:[...t.ordered,v]});break;
  case'g34_DefenderBreak1659':put(s,{...t,selected:[...t.selected,v]});break;
+ case'g34_AshShield2563':{
+  const x=v&&own.shields.flatMap(api.shieldCards).find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial&&!x.g37ShieldHeld);
+  if(x&&api.canMoveZone(s,t.p,'shields')){const follow=task('g34_Draw',t.p,t.source,{n:2});api.moveShield(s,t.p,x.uid,'deck',{cardOnly:true});if(!api.deferShieldMove1352(s,follow))put(s,follow);}break;
+ }
  case'g34_CherPeek2203':{const root=api.findShield(own,t.group);if(root&&api.shieldCards(root).some(x=>x.uid===v&&!x.g37ShieldHeld))api.moveShield(s,t.p,v,'deckTop',{cardOnly:true});break;}
  case'g34_AlPlus1659':if(v){const root=api.findShield(own,t.group);if(root)showPeek585(s,t,[{x:root,p:t.p,seen:api.shieldCards(root),label:'シールド・プラスした自分のシールド'}]);}break;
  case'g34_PowerPuzzle1871':{
@@ -17566,6 +17579,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   const before=snapshot?.death303;
   if(!x.sealed&&api.allLayers(x).some(y=>!y.faceDown&&faces(api.zoneCard(s,p,{...y,godLinks:[]},'battle')).some(c=>exactName(c.name).includes('神帝スヴァ'))))for(const watcher of before||[])if(watcher.p===p&&watcher.g2527SvaLoss)queueBattle(s,p,watcher,[{op:'SvaLoss2527'}]);
   const candidate=deathVictim1674(before,p,x),victim=candidate?.element?candidate:null;
+  // QA49417: only an actual destroyed element counts, not a removed seal or an evolution base.
+  if(to==='grave'&&destroy&&victim?.element){if(s.g2563DestroyedElements?.turn!==s.turn)s.g2563DestroyedElements={turn:s.turn,cards:[[],[]]};s.g2563DestroyedElements.cards[p].push({uid:x.uid,serial:(x.zoneSerial||0)+1});}
   if(to==='grave'&&destroy&&victim?.creature){
    const row=s.leaving?.rows.find(r=>r.player===p&&(r.uid===x.uid||r.godPart===x.uid)),cause=row?.g2454Cause;
    const source=cause&&cause.player===1-p&&before.find(r=>r.p===cause.player&&key(r)===key(cause)&&r.element&&r.creature&&r.g2454DestroyedBy);
