@@ -388575,19 +388575,120 @@
       ],
       "supportBatch": "phase-2509",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmc47-025",
+      "name": "バルキリー・裂空・ドラゴン",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アーマード・ドラゴン/サムライ",
+      "text": "自分のドラゴンが攻撃する時、自分の手札からエンジェル・コマンドを１体捨ててもよい。そうした場合、自分の山札を見る。その中からドラゴン１体またはクロスギアを１枚選び、相手に見せてから手札に加える。その後、山札をシャッフルする。\n自分の《ボルバルザーク・紫電・ドラゴン》が破壊される時、かわりに自分のエンジェル・コマンドを１体破壊してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc47-025",
+      "limit": 4,
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "defs": [
+          {
+            "op": "ValkDiscard2510"
+          }
+        ]
+      },
+      "g1665SaverAura": {
+        "filter": {
+          "creature": true,
+          "race": "エンジェル・コマンド"
+        },
+        "saver": {
+          "filter": {
+            "creature": true,
+            "g201ExactName": "ボルバルザーク・紫電・ドラゴン"
+          }
+        }
+      },
+      "supportBatch": "phase-2510",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24-s03",
+      "name": "呪怨秘宝バキューム",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "パンドラボックス",
+      "text": "O・ドライブ 水x４ (このクリーチャーを召喚する時、自分のマナゾーンで水のカードをさらに４枚タップしてもよい。そうした場合、次の能力を得る)\nこのクリーチャーをバトルゾーンに出した時、相手の山札の上から１枚目を表向きにする。それが呪文であれば、コストを支払わずに自分が唱え、その後持ち主の墓地に置く。そのカードが呪文でなければ、相手はそれを山札の一番下に戻す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-s03",
+      "limit": 4,
+      "breaker": 2,
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "水",
+              "水",
+              "水",
+              "水"
+            ],
+            "cost": 4,
+            "defs": [
+              {
+                "op": "VacuumTop2510"
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2510",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy25-109",
+      "name": "フット暴君",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12000,
+      "race": "ジョーカーズ",
+      "text": "T・ブレイカー(このクリーチャーはシールドを３つブレイクする)\nJクライム８(このクリーチャーが攻撃する時､これと自分の墓地にあるコスト８以下のジョーカーズ・クリーチャー１体を入れ替えてもよい)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy25-109",
+      "limit": 4,
+      "breaker": 3,
+      "g393Change": {
+        "grave": 8
+      },
+      "supportBatch": "phase-2510",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2509,
-    "checkedAt": "2026-12-03T08:30:27.881Z",
-    "baseCount": 11517,
-    "newEffectCards": 2,
+    "phase": 2510,
+    "checkedAt": "2026-12-03T08:50:59.950Z",
+    "baseCount": 11519,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11519,
+    "totalCount": 11522,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47896/",
-      "https://dm.takaratomy.co.jp/rule/qa/48904/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35529/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -429172,6 +429273,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35757/",
           "https://dm.takaratomy.co.jp/rule/qa/48133/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2509,
+        "checkedAt": "2026-12-03T08:30:27.881Z",
+        "baseCount": 11517,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11519,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47896/",
+          "https://dm.takaratomy.co.jp/rule/qa/48904/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -1,3 +1,4 @@
+import {afterEntry} from './entry-followup.js?v=0.722.3';
 // Requested J-change and J-crime: original attack identity, replacements and JSON-safe continuations.
 export function createRequested393ChangeRules(api){
  const{card,faces,cost,effective,creatures,put,task,choice,opt,skip,remove,clear,move,enter}=api;
@@ -16,13 +17,18 @@ export function createRequested393ChangeRules(api){
  function finish(s,t){const own=s.players[t.p],x=incoming(s,t);if(!x||!t.outgoing.every(r=>own[t.origin].some(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial+1)||api.ruleReturnedGR1975?.(s,t.p,r,t.origin))||own.battle.some(y=>y.uid===t.uid)||!eligible(s,t,x)||api.entryWouldReplace393?.(s,t.p,card(x),t.origin))return;
   if(t.baseUid&&!api.evolutionBases(s,t.p,card(x)).some(y=>y.uid===t.baseUid))return;
   remove(own[t.origin],x.uid);clear(x,'battle');enter(s,t.p,x,t.baseUid||null,{origin:t.origin,execution:false});
-  if(own.battle.includes(x)){x.tapped=t.tapped;s.attack={...t.attack};for(const k of['attacker','target','blockUid'])if(s.attack[k]===t.uid)s.attack[k]=x.uid;api.swapped393?.(s,t.uid,x);api.log(s,t.p,t.origin==='grave'?'jCrime':'jChange',card(t.source).name+'の'+(t.g1651Oni?'鬼タイム':t.origin==='grave'?'Jクライム':'Jチェンジ')+'で'+card(x).name+'と入れ替え、攻撃を続ける',{cardId:x.cardId});}
+  if(own.battle.includes(x))resume(s,{...t,targetIncarnation:x.incarnation||0});
+  else afterEntry(s,t.p,x,{...t,op:'g393C_SwapResume'},put);
+ }
+ function resume(s,t){const x=s.players[t.p].battle.find(x=>x.uid===t.target&&(x.incarnation||0)===t.targetIncarnation);if(!x)return;
+  x.tapped=t.tapped;s.attack={...t.attack};for(const k of['attacker','target','blockUid'])if(s.attack[k]===t.uid)s.attack[k]=x.uid;api.swapped393?.(s,t.uid,x);api.log(s,t.p,t.origin==='grave'?'jCrime':'jChange',card(t.source).name+'の'+(t.g1651Oni?'鬼タイム':t.origin==='grave'?'Jクライム':'Jチェンジ')+'で'+card(x).name+'と入れ替え、攻撃を続ける',{cardId:x.cardId});
  }
  function smashSource(s,t){for(const origin of['battle','hand','grave','mana','deck','extra']){const rows=origin==='battle'?s.players[t.p].battle.flatMap(api.allLayers):s.players[t.p][origin],x=rows.find(x=>x.uid===t.uid);if(x&&(origin==='battle'?(x.incarnation||0)===(t.incarnation||0):(x.zoneSerial||0)===(t.serial||0)+1))return{origin,x};}return null;}
  function run(s,t){if(!t.op.startsWith('g393C_'))return false;const own=s.players[t.p];switch(t.op){
   case'g393C_Swap':{if(!live(s,t))break;const rows=own[t.origin].filter(x=>canSwap(s,t,x));if(rows.length)choice(s,t,t.g1651Oni?'鬼タイム：入れ替えるコスト8以下の進化ではないクリーチャーを選ぶ':(t.origin==='grave'?'Jクライム':'Jチェンジ')+t.max+'：入れ替えるジョーカーズを選ぶ',[...rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},20+cost(card(x)),x.cardId)),skip()]);break;}
   case'g393C_Base':{const x=incoming(s,t);if(x&&canSwap(s,t,x))choice(s,t,'入れ替えて出すクリーチャーの進化元を選ぶ',[...(!card(x).evolution?[opt('進化させずに出す',null,0)]:[]),...bases(s,t,x).map(y=>opt(card(y).name,y.uid,10,y.cardId))]);break;}
   case'g393C_SwapFinish':finish(s,t);break;
+  case'g393C_SwapResume':resume(s,t);break;
   case'g393C_Smash':{const row=smashSource(s,t),face=faces(card(t.source))[1];if(row&&face&&api.canCast(s,t.p,face,row.origin))choice(s,t,'スマッシュ・バーストで「'+face.name+'」を唱える？',[opt('呪文側を唱える',true,own.deck.length<=1?-1000:20,t.source),skip()]);break;}
   default:throw Error('未実装の追加ジョーカーズ効果：'+t.op);
  }return true;}

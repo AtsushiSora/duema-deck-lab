@@ -87,16 +87,27 @@ test('last-shield trigger can cast from either grave, including the card just di
  }
 });
 
-test('checks Genka grave owner movement lock and preserves a borrowed Charger replacement',()=>{
+test('QA31886 Genka permits held grave spell choices and preserves an unlocked borrowed Charger replacement',()=>{
  const s=field(),charger=place(s,0,'grave',CHARGER);
  place(s,0,'battle','dmrp08-014');
  const locked=place(s,1,'grave',DRAW);
  trigger(s);
  pick(s,s.players[1].hand[0].uid);
- assert.deepEqual(s.decision.choices.map(o=>o.value.uid),[charger.uid]);
+ assert.deepEqual(s.decision.choices.map(o=>o.value.uid),[charger.uid,locked.uid]);
  pick(s,charger.uid);
  assert.ok(s.players[0].mana.some(x=>x.uid===charger.uid));
  assert.ok(s.players[1].grave.some(x=>x.uid===locked.uid));
+});
+
+test('QA31886 Genka permits resolving its owners grave spell without moving its physical card',()=>{
+ const s=field();place(s,0,'battle','dmrp08-014');
+ const locked=place(s,1,'grave',DRAW),serial=locked.zoneSerial||0;
+ trigger(s);pick(s,s.players[1].hand[0].uid);
+ const before=s.players[1].hand.length;
+ pick(s,locked.uid);
+ assert.equal(s.players[1].hand.length,before+2);
+ const same=s.players[1].grave.find(x=>x.uid===locked.uid);
+ assert.ok(same);assert.equal(same.zoneSerial||0,serial);
 });
 
 test('both grave zones locked leaves the base draw and discard intact',()=>{

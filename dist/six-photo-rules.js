@@ -7035,6 +7035,30 @@ export function createSixPhotoRules(api){
   else put(s,{...t,index:(t.index||0)+1});
   break;
  }
+ case'g34_ValkDiscard2510':{
+  const rows=own.hand.filter(y=>matches(s,t.p,y,{creature:true,race:'エンジェル・コマンド'}));
+  if(rows.length)choice(s,t,'エンジェル・コマンドを1体捨て、ドラゴンかクロスギアを探す？',[...rows.map(y=>opt(card(y).name,y.uid,15-cost(card(y)),y.cardId)),skip()]);break;
+ }
+ case'g34_ValkSearch2510':start(s,t,[{op:'Look',g201Search:true,n:own.deck.length,stages:[{n:1,to:'hand',reveal:true,filter:{any:[{creature:true,race:'ドラゴン'},{g228Face:{type:'gear'}}]}}],rest:'shuffle'}]);break;
+ case'g34_VacuumTop2510':{
+  const owner=1-t.p;if(api.deckLocked(s,owner))break;
+  const ids=look(s,{...t,p:owner,n:1,public:true,g1826PublicReveal:true}),x=s.players[owner].deck.find(y=>y.uid===ids[0]);
+  if(!x)break;
+  const spellFaces=faces(card(x)).flatMap((c,face)=>c.type==='spell'?[face]:[]);
+  if(!spellFaces.length)put(s,task('g34_LookRest530',owner,t.source,{ids,rest:'bottom'}));
+  else put(s,{...t,op:'g34_VacuumCast2510',target:{uid:x.uid,serial:x.zoneSerial||0,owner},spellFaces});
+  break;
+ }
+ case'g34_VacuumCast2510':{
+  const r=t.target,x=s.players[r.owner].deck.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);
+  const rows=x?(t.spellFaces||[]).flatMap(face=>{const c=faces(card(x))[face];return c?.type==='spell'&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck')?[{c,face}]:[];}):[];
+  if(t.face===undefined&&rows.length>1){choice(s,t,'公開された呪文を必ず1つ唱える',rows.map(({c,face})=>opt(c.name,face,10,x.cardId)));break;}
+  const face=t.face??rows[0]?.face;if(!x||!rows.some(r=>r.face===face)){if(x)release(s,r.owner,x.uid);break;}
+  remove(s.players[r.owner].deck,x.uid);release(s,r.owner,x.uid);x.cardOwner??=r.owner;x.g5Origin='deck';(own.g34Holding??=[]).push(x);
+  cast(s,t.p,x.uid,true,null,face,null,'g34Holding','呪怨秘宝バキューム');
+  const frame=(s.extSpells||[]).find(f=>f.inst.uid===x.uid&&f.caster===t.p);if(frame)frame.g2510ForceOwnerGrave=true;
+  break;
+ }
  case'g34_MadWoodArmy2509':{
   start(s,t,[{op:'NightmareBoth1651',g2509MadWood:true}]);break;
  }
@@ -12390,6 +12414,11 @@ export function createSixPhotoRules(api){
   if(v&&romanoSpells1120(s,t).some(o=>o.value.uid===v.uid&&o.value.face===v.face&&o.value.serial===v.serial))
    cast(s,t.p,v.uid,true,null,v.face,null,'hand',card(t.source).name);
   break;
+ case'g34_ValkDiscard2510':{
+  const x=v&&own.hand.find(y=>y.uid===v&&matches(s,t.p,y,{creature:true,race:'エンジェル・コマンド'}));
+  if(x)api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,null,{...t,op:'g34_ValkSearch2510'});break;
+ }
+ case'g34_VacuumCast2510':put(s,{...t,face:v});break;
  case'g34_CaeriExtra2509':{
   if(!v||!api.canMoveZone(s,t.p,'deck'))break;
   const host=sourceHost474(s,t.g399Attacker)?.x,amount=host?cost(effective(host,s)):t.g399Attacker?.cost==='∞'?Infinity:t.g399Attacker?.cost;

@@ -739,6 +739,13 @@ export function createExtendedRules(api){
     break;
    }
    case 'finishSpell':{const i=(s.extSpells||[]).findIndex(x=>x.inst.uid===t.uid);if(i>=0){const f=s.extSpells[i];
+    // QA35529 explicitly ends the borrowed spell in its owner's grave, overriding its own finish replacement.
+    if(f.g2510ForceOwnerGrave){
+     s.extSpells.splice(i,1);combat.finishSpell(s,f);
+     if(!f.g1647EarlyMoved&&!f.virtual){delete f.inst.finishTo;delete f.inst.crystalFinish;delete f.inst.normalFinish;f.to='grave';clear(f.inst,'grave');api.addZone(s,s.players[f.owner],'grave',f.inst);}
+     six.afterSpell566(s,f);break;
+    }
+
     if(!f.g1647EarlyMoved&&!f.g2093FinishResolved&&f.spell?.g2093FinishShuffle&&(!f.virtual||f.shieldCast)&&!api.spellIgnored(s,f.spell)){
      const charger=f.spell.g1746GrantedCharger&&!(f.spell.summonOrigin==='hand'&&!api.canHandMana(s,f.caster));
      if(charger&&!t.g2093FinishChoice){choice(s,{...t,op:'g2093SpellFinish'},'唱え終えた呪文の移動先を選ぶ',[

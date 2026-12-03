@@ -183364,5 +183364,116 @@
         }
       ]
     }
+  },
+  "dmc47-025": {
+    "phase": 2510,
+    "faces": [
+      {
+        "name": "バルキリー・裂空・ドラゴン",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分のドラゴンが攻撃する時、自分の手札からエンジェル・コマンドを１体捨ててもよい。そうした場合、自分の山札を見る。その中からドラゴン１体またはクロスギアを１枚選び、相手に見せてから手札に加える。その後、山札をシャッフルする。\n自分の《ボルバルザーク・紫電・ドラゴン》が破壊される時、かわりに自分のエンジェル・コマンドを１体破壊してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "アーマード・ドラゴン/サムライ",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true,
+          "race": "ドラゴン"
+        },
+        "defs": [
+          {
+            "op": "ValkDiscard2510"
+          }
+        ]
+      },
+      "g1665SaverAura": {
+        "filter": {
+          "creature": true,
+          "race": "エンジェル・コマンド"
+        },
+        "saver": {
+          "filter": {
+            "creature": true,
+            "g201ExactName": "ボルバルザーク・紫電・ドラゴン"
+          }
+        }
+      }
+    }
+  },
+  "dm24-s03": {
+    "phase": 2510,
+    "faces": [
+      {
+        "name": "呪怨秘宝バキューム",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "O・ドライブ 水x４ (このクリーチャーを召喚する時、自分のマナゾーンで水のカードをさらに４枚タップしてもよい。そうした場合、次の能力を得る)\nこのクリーチャーをバトルゾーンに出した時、相手の山札の上から１枚目を表向きにする。それが呪文であれば、コストを支払わずに自分が唱え、その後持ち主の墓地に置く。そのカードが呪文でなければ、相手はそれを山札の一番下に戻す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+        "race": "パンドラボックス",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "水",
+              "水",
+              "水",
+              "水"
+            ],
+            "cost": 4,
+            "defs": [
+              {
+                "op": "VacuumTop2510"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "promoy25-109": {
+    "phase": 2510,
+    "faces": [
+      {
+        "name": "フット暴君",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "T・ブレイカー(このクリーチャーはシールドを３つブレイクする)\nJクライム８(このクリーチャーが攻撃する時､これと自分の墓地にあるコスト８以下のジョーカーズ・クリーチャー１体を入れ替えてもよい)",
+        "race": "ジョーカーズ",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g393Change": {
+        "grave": 8
+      }
+    }
   }
 }
