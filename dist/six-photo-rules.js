@@ -10553,6 +10553,10 @@ export function createSixPhotoRules(api){
   if(t.costs.length===1)start(s,t,[destroyBelowCost655(t.costs[0],t)]);
   else if(t.costs.length>1)choice(s,t,'捨てたカードの参照するコストを選ぶ',t.costs.map(n=>opt('コスト '+n,n,t.stage1961==='lock'?(n==='∞'?-100:100-n):(n==='∞'?100:n))));
   break;
+ case'g34_FumiCost2489':
+  if(t.costs.length===1)start(s,t,[{op:'Sweep',to:'hand',toOwnerHand:true,filter:{element:true,exactCost:t.costs[0]}}]);
+  else if(t.costs.length>1)choice(s,t,'捨てたカードの参照するコストを選ぶ',t.costs.map(n=>opt('コスト '+n,n,n==='∞'?100:n)));
+  break;
  case'g34_Kiribai2091':
   if(t.costs.length===1)start(s,t,[{op:'Target',anyOwner:true,to:'hand',optional:true,filter:{belowCost:t.costs[0]}}]);
   else if(t.costs.length>1)choice(s,t,'捨てたクリーチャーの参照するコストを選ぶ',t.costs.map(n=>opt('コスト '+n,n,n==='∞'?1000:n)));
@@ -13025,6 +13029,7 @@ export function createSixPhotoRules(api){
    cast(s,t.p,y.uid,true,null,0,null,t.origin,'プロフェッサー・キャロット',false,v.permit);
   break;
  }
+ case'g34_FumiCost2489':if(t.costs.includes(v))start(s,t,[{op:'Sweep',to:'hand',toOwnerHand:true,filter:{element:true,exactCost:v}}]);break;
  case'g34_Kiribai2091':if(t.costs.includes(v))start(s,t,[{op:'Target',anyOwner:true,to:'hand',optional:true,filter:{belowCost:v}}]);break;
  case'g34_ChooseMill2484':
   if(Number.isInteger(v)&&v>=0&&v<=t.max)start(s,t,[{op:'Mill',n:v,g1042Together:true},...(t.defs||[])]);
@@ -15053,6 +15058,8 @@ const grave=s.players[p].grave.flatMap(x=>{
    for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2191Berlin)
     queue(s,p,source,[{op:'Select',origin:'grave',to:'hand',n:2,optional:true}]);
   // This hook runs only for physical hand cards actually discarded after replacements.
+  if(discarded)for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2489FumiDiscard)
+   queue(s,p,source,[{op:'FumiCost2489',costs:[...new Set(faces(card(discarded)).map(c=>cost(c)===Infinity?'∞':cost(c))) ]}]);
   if(discarded&&s.players[p].grave.includes(discarded)&&faces(card(discarded)).some(c=>c.type==='creature'))
    for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2188ShakeDiscard)
     queue(s,p,source,[{op:'ShakeDiscard2188',discardedUid:discarded.uid,discardedSerial:discarded.zoneSerial||0}]);

@@ -386047,19 +386047,109 @@
       "g2488AttackHandLock": true,
       "supportBatch": "phase-2488",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp3-S03",
+      "name": "楽しみの夜 フミビロム・パラダイス",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 12000,
+      "race": "デーモン・コマンド",
+      "text": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nブロッカー ブロッカー\nジャストダイバー\nT・ブレイカー\nこのクリーチャーが出た時または攻撃する時、カードを３枚引いてもよい。そうしたら、自分の手札を２枚捨てる。\n自分の手札を捨てた時、捨てた手札と同じコストを持つ相手のエレメントをすべて、持ち主の手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-S03",
+      "limit": 4,
+      "hyperEnergy": true,
+      "blocker": true,
+      "justDiver": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "title": "カードを3枚引き、その後自分の手札を2枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 3
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "title": "カードを3枚引き、その後自分の手札を2枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 3
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "g2489FumiDiscard": true,
+      "supportBatch": "phase-2489",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp3-S01",
+      "name": "喜びの夜 エルボロム・ハッピー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9500,
+      "race": "デーモン・コマンド",
+      "text": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーが出た時、自分のタップしているクリーチャー１体につき、カードを１枚引く。\n自分のクリーチャーが持つ、攻撃できない能力をすべて無視する。（ただし、召喚酔いは無視されない）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-S01",
+      "limit": 4,
+      "hyperEnergy": true,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CountDraw",
+          "zone": "battle",
+          "filter": {
+            "tapped": true
+          }
+        }
+      ],
+      "g1863AttackFreedomAura": true,
+      "supportBatch": "phase-2489",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2488,
-    "checkedAt": "2026-12-03T04:05:01.085Z",
-    "baseCount": 11471,
+    "phase": 2489,
+    "checkedAt": "2026-12-03T04:13:30.698Z",
+    "baseCount": 11473,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11473,
+    "totalCount": 11475,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36973/",
-      "https://dm.takaratomy.co.jp/rule/qa/40940/"
+      "https://dm.takaratomy.co.jp/rule/qa/45463/",
+      "https://dm.takaratomy.co.jp/rule/qa/47904/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -426302,6 +426392,22 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/36043/",
           "https://dm.takaratomy.co.jp/rule/qa/45055/",
           "https://dm.takaratomy.co.jp/rule/qa/44658/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2488,
+        "checkedAt": "2026-12-03T04:05:01.085Z",
+        "baseCount": 11471,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11473,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36973/",
+          "https://dm.takaratomy.co.jp/rule/qa/40940/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
