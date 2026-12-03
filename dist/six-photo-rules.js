@@ -3361,6 +3361,13 @@ export function createSixPhotoRules(api){
  case'g34_Yukadan2003':
   start(s,t,[{op:'Target',to:'grave',filter:{creature:true,max:opp.grave.length}},{op:'YukadanShuffle2003'}]);break;
  case'g34_YukadanShuffle2003':put(s,task('g22Shuffle',1-t.p,t.source,{owner:'self'}));break;
+ case'g34_ManaReturn2474':{
+  // This is a delayed zone-change trigger, not a replacement. A second move
+  // loses the original grave object even if that physical card returns later.
+  const x=own.grave.find(y=>y.uid===t.target&&(y.zoneSerial||0)===t.serial);
+  if(x)zoneMove(s,t.p,'grave',x.uid,'mana',t);
+  break;
+ }
  case'g34_RoyalReturn2004':{
   const host=key(t),rows=(s.extLimits||[]).filter(r=>r.kind==='g2004Royal'&&r.host===host);
   s.extLimits=(s.extLimits||[]).filter(r=>!rows.includes(r));
@@ -16557,10 +16564,21 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(faces(api.zoneCard(s,r.p,x,'shields')).some(c=>c.type==='creature'&&colors(c).includes('闇')&&race(c,'コマンド')))s.g1980ShieldGrave.darkCommand[r.p]=true;
   }
  },
+ manaGrave2474(s,p,cards,origins,actor){
+  if(actor!==1-p)return;
+  const moved=cards.filter((x,i)=>origins?.[i]?.zone==='mana'&&origins[i].p===p);
+  if(!moved.length)return;
+  const watchers=s.leaving?.snapshot?.six?.g2474ManaWatch?.[p]??
+   creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2474ManaReturn);
+  for(const source of watchers)for(const x of moved)queue(s,p,source,[{op:'Offer',
+   title:'墓地に置かれたカードをマナゾーンに戻す',
+   defs:[{op:'ManaReturn2474',target:x.uid,serial:x.zoneSerial||0}]}]);
+ },
  snapshot(s,leaving=[]){
   const g1256HandEvolutionWatch=s.players.map(own=>own.hand.filter(x=>card(x).g1256HandEvolutionDeath&&
    !api.handAbilityIgnored(s,x)).map(x=>({uid:x.uid,serial:x.zoneSerial||0})));
   const snapshot={
+  g2474ManaWatch:s.players.map((own,p)=>creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2474ManaReturn).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId}))),
   g2232BottomDraw:s.players.map((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).g2232BottomDraw).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,onlySelf:leaving.some(r=>r.player===p&&r.uid===x.uid)}))),
   g2051BottomDraw:s.players.map((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).g2051BottomDraw).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId}))),
   g2033InferWatchers:inferWatchers2033(s),

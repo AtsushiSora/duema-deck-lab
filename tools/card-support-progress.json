@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-03",
   "catalogueNames": 11847,
-  "supportedNames": 11448,
-  "pendingNames": 399,
-  "phase": 2473,
-  "added": 2,
+  "supportedNames": 11449,
+  "pendingNames": 398,
+  "phase": 2474,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 196,
+    "クリーチャー": 195,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 23,
     "呪文": 44,
@@ -172,7 +172,7 @@
     "進化エグザイル・クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 265,
+    "未対応の能力文": 264,
     "複数面・特殊カードタイプまたは情報不足": 113,
     "未対応の召喚時能力": 3,
     "未対応のD2フィールド能力": 7,
@@ -749478,22 +749478,212 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "localCommit": "8975a27900d2c27406604d635bc5e1fe2e6042fc",
       "verifiedCodeCommit": "8975a27900d2c27406604d635bc5e1fe2e6042fc"
+    },
+    {
+      "phase": 2474,
+      "checkedAt": "2026-12-03T00:18:42.015Z",
+      "baseline": "cbaec76741ea35efa0edc819125ad6f070995488",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11448,
+      "currentNames": 11449,
+      "remainingNames": 400,
+      "added": [
+        {
+          "id": "dm05-007",
+          "name": "神魂の守護者シュノーク・ラー"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2474,
+        "baseline": "cbaec76741ea35efa0edc819125ad6f070995488",
+        "originalDefinitionsUnchanged": 11448,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11449,
+        "uniqueIds": 11449,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11448,
+        "existingImageReferenceRowsUnchanged": 15383,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2474": {
+          "name": "official-2474",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2474.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.315,
+          "log": "tmp/duema-target-10000/official-2474.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2474-verified": {
+          "name": "focused-2474-verified",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2474-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.788,
+          "log": "tmp/duema-target-10000/focused-2474-verified.log",
+          "passed": 67,
+          "logSha256": "72cd29b1edc2ecb4d5a91d857da1f018c3dcc7dbb4e493c4b8d0fdd7e1b3f0cc"
+        },
+        "related-2474": {
+          "name": "related-2474",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|forty|ranking",
+            "tests/standard2144-effects.test.mjs",
+            "tests/standard2460-effects.test.mjs",
+            "tests/standard1301-effects.test.mjs",
+            "tests/standard1653-effects.test.mjs",
+            "tests/standard1805-effects.test.mjs",
+            "tests/standard2088-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 30.68,
+          "log": "tmp/duema-target-10000/related-2474.log",
+          "passed": 415,
+          "logSha256": "c779ba7783bb3cd7bfff533fa35661b0a32cd6bab878875770f3fc30a6a9b98e"
+        },
+        "check-2474": {
+          "name": "check-2474",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 26.917,
+          "log": "tmp/duema-target-10000/check-2474.log",
+          "passed": 0,
+          "logSha256": "3e8815063324413c95070d8eb97812cc550df74886b1caf9ccef8ddf03fead99"
+        },
+        "audit-2474": {
+          "name": "audit-2474",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.497,
+          "log": "tmp/duema-target-10000/audit-2474.log",
+          "passed": 0,
+          "logSha256": "39d8a6d7f93ee2d488f875945729167ee985d0ebb3570e96dfaadeacfd9e35ea"
+        },
+        "invariants-2474": {
+          "name": "invariants-2474",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2474"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.606,
+          "log": "tmp/duema-target-10000/invariants-2474.log",
+          "passed": 0,
+          "logSha256": "49a17c820c24d73bee04d2ad75145e5b39993f5ffa9dc9311146297d22e23b90"
+        }
+      },
+      "totalTestsPassed": 482,
+      "manifest": "tools/support-phase-2474.json",
+      "supported": 11449,
+      "pending": 398,
+      "engineVersion": "0.602.999",
+      "held": [
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "Fresh full text/image/QA42145 confirmed. Native modules pre-route deck/mana to grave before central arrivals; complete mandatory self replacement must compete there with own/opponent deck redirections under609.3/609.8 and cannot chain entry replacement. Full cross-module routing remains unimplemented; no partial registration."
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official image confirms 山札の上から rather than all deck movements. Current provenance distinguishes deck but not top-N selections versus arbitrary library searches; precise event intent is needed before registration."
+        }
+      ],
+      "nextCandidates": [
+        "dmex08-222",
+        "dmr12-004",
+        "dmr09-025"
+      ],
+      "verificationScope": "Complete optional zone-change trigger, not a replacement; actual enemy Bomberzaurus QA35072, simultaneous Jura source+mana burial lookback, no stale grave identity, serial-safe encrypted service actions. Native blocker3000 and no player attacks. Focused67 plus related provenance/grave/protection regressions.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2474-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2474-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.194,
+          "log": "tmp/duema-target-10000/focused-2474-initial.log",
+          "reason": "Initial57-case run:10 failures were test setup errors, not runtime failures: Select.controller denotes effect controller rather than chooser, two nonexistent fixture IDs and legacy N lacks civilizations array. Corrected to actual ManaChoose582 owner chooser, actual multicolor/Apul IDs and proper legacy color fallback. Subsequent57,65 and67 tests PASS, final67 used for completion. Corrected a final blocker-test callback variable name only; check and focused validation were run against equivalent attack selection."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "longGroupResolution": {
+        "status": "aborted-result-unconfirmed",
+        "run": "related-2474 initial invocation",
+        "elapsedSeconds": 142.083,
+        "reason": "Original phase1653 legal forty-card CPU tests were unintentionally included. Stopped only this session’s process group46576; no prior process touched. Not repeated. Final related run explicitly excludes CPU|forty|ranking. The unchanged historical long/full-suite items remain unconfirmed."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2473,
-    "nextPhase": 2474,
+    "lastVerifiedPhase": 2474,
+    "nextPhase": 2475,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr09-025",
+      "dmex08-222",
       "dmr12-004",
-      "dm22rp1-024"
+      "dmr09-025"
     ],
     "steps": [
       "Confirm latest commit, status/staged diffs, applicable AGENTS, progress, prior processes/tests; do not duplicate an existing process.",
       "Count dist/cards.json unique card names with dist/catalogue.js nameKey.",
-      "Continue verified groups toward11849; current11425 (+70), remaining424. Phase2456 focused94+related658=752 passed; check/official/audit/invariants PASS.",
-      "Continue manually toward11849 with full remaining cards. Current11425 (+70), literal remaining424, known pending422 plus2 additional distinct discoveries. Phase2456 Oniyary complete and MasterG34214 resolved; ADAM32475 NamelessGod360 remains pending. LastAvatar true break-replacement windows, Bellphegius all-path optional untap, Goldonov grave-characteristic consumers remain held. Existing IDs/saves and old21/full-suite states unchanged. No push/Pages/Netlify; automation PAUSED.",
+      "Current11449 (+94 since11355), literal11849 gap400, known pending398 plus at least2 genuine discoveries. Phase2474 Shunok-Ra dm05-007 full optional mana-to-grave delayed recovery, not Tels replacement; focused67+related415=482 PASS, official/check/audit/invariants PASS. Native enemy Bomberzaurus, simultaneous Jura source+mana grave lookback, grave serial identity/locks, optional/account recovery verified. Initial unrelated phase1653 forty-card CPU group stopped at142.083s after accidental inclusion and not repeated; short relevant regressions all passed; keep old21/full/long suite unconfirmed. Next2475 Blackbeard dmex08-222 summon-only draw3/selfreturn and opponent hidden selection. Wood and Screwmaster remain unregistered for precise cross-module replacement/provenance reasons. No push/Pages/Netlify; automation PAUSED.",
+      "Current11449 (+94 since11355), literal11849 gap400, known pending398 plus at least2 genuine discoveries. Phase2474 Shunok-Ra dm05-007 full optional mana-to-grave delayed recovery, not Tels replacement; focused67+related415=482 PASS, official/check/audit/invariants PASS. Native enemy Bomberzaurus, simultaneous Jura source+mana grave lookback, grave serial identity/locks, optional/account recovery verified. Initial unrelated phase1653 forty-card CPU group stopped at142.083s after accidental inclusion and not repeated; short relevant regressions all passed; keep old21/full/long suite unconfirmed. Next2475 Blackbeard dmex08-222 summon-only draw3/selfreturn and opponent hidden selection. Wood and Screwmaster remain unregistered for precise cross-module replacement/provenance reasons. No push/Pages/Netlify; automation PAUSED.",
       "Do not start npm test or previous long CPU groups. Keep prior registered21 unverified arrays and fullSuiteStatus intact. Use bounded570s harness, relevant focused/regression/check/audit/invariants, explicit verified staging/local commits only. No push/Pages/Netlify; timed automation remains PAUSED."
     ],
     "knownIssues": [
@@ -750396,12 +750586,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2473,
-      "baseline": "63f51709c85c7e9c639e03e2b94d636f997c89c1",
-      "supportedNames": 11448,
-      "artifact": "tools/target10000-registration-checkpoint-2473.json",
-      "checkedAt": "2026-12-02T23:58:23.154Z",
-      "localCommit": "8975a27900d2c27406604d635bc5e1fe2e6042fc"
+      "phase": 2474,
+      "baseline": "cbaec76741ea35efa0edc819125ad6f070995488",
+      "supportedNames": 11449,
+      "artifact": "tools/target10000-registration-checkpoint-2474.json",
+      "checkedAt": "2026-12-03T00:18:42.015Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -753521,8 +753710,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11448,
-      "remaining": 401,
+      "currentNames": 11449,
+      "remaining": 400,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -753531,19 +753720,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2473,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2473.json",
+      "lastPhase": 2474,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2474.json",
       "nextCandidates": [
-        "dmr09-025",
+        "dmex08-222",
         "dmr12-004",
-        "dm22rp1-024"
+        "dmr09-025"
       ],
-      "resumeProcedure": "Current11448 (+93 since11355), literal11849 gap401; known catalogue pending399 plus at least2 further genuine discoveries. Phase2473 two royal promo King Cells 王の思念/promoy20-cp13 and 王の覇気/promoy20-cp14 complete; combined creature is not counted separately. Both official component images and complete CP14 combined face substantiate CP13 malformed HTML. Native2-cell Nature7/12000 EXLife1/T3 and optional own-GS Ramp1 complete. Focused55+related287=342 PASS, official/check/audit/invariantsPASS. Fixed any-mana component nonhand entry QA40615, exact original cell membership and whole-unit physical-card sweeps QA40612/40614, old/new JSON saves. Preexisting frozen NewWorldOrder source-enumeration defect reproduced2fail on isolated HEAD, now resolved within287 regression. GenmBaromStar and Villjabelin freshly researched but still unregistered: common mixed hand/creature grave event must preserve selected hand for leave-replacement costs QA42930 and native discard-replacement timing; do not approximate sequentially. Next2474 prioritize Screwmaster dmr09-025 top-deck-to-mana provenance, Dionysus dmr12-004 all-zone other-creature grave replacement, and Tiger dm22rp1-024 nonhand-mana entry replacement. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long groups. No push/Pages/Netlify; timed automation PAUSED.",
-      "lastVerifiedCodeCommit": "8975a27900d2c27406604d635bc5e1fe2e6042fc",
-      "lastVerifiedCommit": "8975a27900d2c27406604d635bc5e1fe2e6042fc",
-      "originalListRemaining": 399,
+      "resumeProcedure": "Current11449 (+94 since11355), literal11849 gap400, known pending398 plus at least2 genuine discoveries. Phase2474 Shunok-Ra dm05-007 full optional mana-to-grave delayed recovery, not Tels replacement; focused67+related415=482 PASS, official/check/audit/invariants PASS. Native enemy Bomberzaurus, simultaneous Jura source+mana grave lookback, grave serial identity/locks, optional/account recovery verified. Initial unrelated phase1653 forty-card CPU group stopped at142.083s after accidental inclusion and not repeated; short relevant regressions all passed; keep old21/full/long suite unconfirmed. Next2475 Blackbeard dmex08-222 summon-only draw3/selfreturn and opponent hidden selection. Wood and Screwmaster remain unregistered for precise cross-module replacement/provenance reasons. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 398,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "93 genuine names since11355; actual11448; literal11849 gap401. Known pending399 still needs alias screening; at least2 further genuine discoveries required.",
+      "countExplanation": "94 genuine names since11355; actual11449; target gap400. Known pending398, plus at least2 further genuine discoveries.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -753553,8 +753742,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 93,
-      "knownPendingNames": 399,
+      "addedNames": 94,
+      "knownPendingNames": 398,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -785910,7 +786099,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2473,
+      "phase": 2474,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -786448,8 +786637,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11448,
-      "remaining": 401,
+      "currentNames": 11449,
+      "remaining": 400,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -786458,19 +786647,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2473,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2473.json",
+      "lastPhase": 2474,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2474.json",
       "nextCandidates": [
-        "dmr09-025",
+        "dmex08-222",
         "dmr12-004",
-        "dm22rp1-024"
+        "dmr09-025"
       ],
-      "resumeProcedure": "Current11448 (+93 since11355), literal11849 gap401; known catalogue pending399 plus at least2 further genuine discoveries. Phase2473 two royal promo King Cells 王の思念/promoy20-cp13 and 王の覇気/promoy20-cp14 complete; combined creature is not counted separately. Both official component images and complete CP14 combined face substantiate CP13 malformed HTML. Native2-cell Nature7/12000 EXLife1/T3 and optional own-GS Ramp1 complete. Focused55+related287=342 PASS, official/check/audit/invariantsPASS. Fixed any-mana component nonhand entry QA40615, exact original cell membership and whole-unit physical-card sweeps QA40612/40614, old/new JSON saves. Preexisting frozen NewWorldOrder source-enumeration defect reproduced2fail on isolated HEAD, now resolved within287 regression. GenmBaromStar and Villjabelin freshly researched but still unregistered: common mixed hand/creature grave event must preserve selected hand for leave-replacement costs QA42930 and native discard-replacement timing; do not approximate sequentially. Next2474 prioritize Screwmaster dmr09-025 top-deck-to-mana provenance, Dionysus dmr12-004 all-zone other-creature grave replacement, and Tiger dm22rp1-024 nonhand-mana entry replacement. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long groups. No push/Pages/Netlify; timed automation PAUSED.",
-      "lastVerifiedCodeCommit": "8975a27900d2c27406604d635bc5e1fe2e6042fc",
-      "lastVerifiedCommit": "8975a27900d2c27406604d635bc5e1fe2e6042fc",
-      "originalListRemaining": 399,
+      "resumeProcedure": "Current11449 (+94 since11355), literal11849 gap400, known pending398 plus at least2 genuine discoveries. Phase2474 Shunok-Ra dm05-007 full optional mana-to-grave delayed recovery, not Tels replacement; focused67+related415=482 PASS, official/check/audit/invariants PASS. Native enemy Bomberzaurus, simultaneous Jura source+mana grave lookback, grave serial identity/locks, optional/account recovery verified. Initial unrelated phase1653 forty-card CPU group stopped at142.083s after accidental inclusion and not repeated; short relevant regressions all passed; keep old21/full/long suite unconfirmed. Next2475 Blackbeard dmex08-222 summon-only draw3/selfreturn and opponent hidden selection. Wood and Screwmaster remain unregistered for precise cross-module replacement/provenance reasons. No push/Pages/Netlify; automation PAUSED.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 398,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "93 genuine names since11355; actual11448; literal11849 gap401. Known pending399 still needs alias screening; at least2 further genuine discoveries required.",
+      "countExplanation": "94 genuine names since11355; actual11449; target gap400. Known pending398, plus at least2 further genuine discoveries.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -786480,8 +786669,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 93,
-      "knownPendingNames": 399,
+      "addedNames": 94,
+      "knownPendingNames": 398,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -786792,6 +786981,12 @@
       "reason": "ID-only candidate extraction included already supported names. Screen actual nameKey set before selecting.",
       "evidence": "tools/target10000-already-supported-review-2467.json",
       "added": 0
+    },
+    "lastLongGroupResolution2474": {
+      "status": "aborted-result-unconfirmed",
+      "run": "related-2474 initial invocation",
+      "elapsedSeconds": 142.083,
+      "reason": "Original phase1653 legal forty-card CPU tests were unintentionally included. Stopped only this session’s process group46576; no prior process touched. Not repeated. Final related run explicitly excludes CPU|forty|ranking. The unchanged historical long/full-suite items remain unconfirmed."
     }
   },
   "registeredCardVerification": {
@@ -838665,10 +838860,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2473,
+    "phase": 2474,
     "threshold": 11849,
-    "supportedNames": 11448,
-    "pendingNames": 399,
+    "supportedNames": 11449,
+    "pendingNames": 398,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -838677,7 +838872,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2473.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2474.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
