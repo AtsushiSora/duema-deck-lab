@@ -4568,6 +4568,7 @@ export function createSixPhotoRules(api){
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
   start(s,t,[{op:'Offer',title:'カードを1枚引き、光か水のコスト6以下の呪文を唱える？',defs:[{op:'Draw',n:1},{op:'Execute',origin:'hand',spellOnly:true,max:6,optional:true,filter:{g228Face:{type:'spell',max:6},any:[{g228Face:{type:'spell',color:'光',max:6}},{g228Face:{type:'spell',color:'水',max:6}}]}}]}]);break;
  }
+ case'g34_Destrade2521':choice(s,t,'デストラーデ：効果を1つ選ぶ',[opt('シールドが相手以上：山札の上を見て、より低コストのクリーチャーを出す',0,own.shields.length>=s.players[1-t.p].shields.length?20:0),opt('シールドが相手より少ない：山札の上をシールド化（任意）',1,own.shields.length<s.players[1-t.p].shields.length?20:0)]);break;
  case'g34_DogiradisFinal1744':{
   if(s.finalUsed?.[t.p])break;
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
@@ -14805,6 +14806,11 @@ export function createSixPhotoRules(api){
   }
   break;
  case'g34_TotemChoose1945':put(s,{...t,groups:t.groups.slice(1),selected:v===null?t.selected:[...t.selected,t.groups[0].entries[v]]});break;
+ case'g34_Destrade2521':{
+  if(v===0&&own.shields.length>=s.players[1-t.p].shields.length){const h=sourceHost474(s,t.g831Subject),n=h?cost(effective(h.x,s)):t.g831LastCost;start(s,t,[{op:'LookDeploy530',n:1,limit:1,g841DeckPeek:true,rest:'top',filter:{creature:true,belowCost:n===Infinity?'∞':n}}]);}
+  if(v===1&&own.shields.length<s.players[1-t.p].shields.length)start(s,t,[{op:'Offer',title:'山札の上から1枚シールド化する？',defs:[{op:'ShieldTop',n:1}]}]);
+  break;
+ }
  case'g34_Choose':{
   if(t.modesOncePerTurn)(s.once??={})[onceKey792(t,modeUse1170(t,v))]=s.turn;
   if(t.g1045Preselect){
@@ -15048,6 +15054,10 @@ export function createSixPhotoRules(api){
   }else if(self&&(options.selfMuted||api.selfStopped(s,p)))return;
   if(!((self&&watch.selfAlways)||matches(s,p,y,watch.filter)))return;
   if(watch.g1962Second)return;
+  if(watch.g2521FirstOwn){
+   if(s.active!==p||options.g1962EntryOrdinal!==1||options.allEntryMuted)return;
+   const n=cost(effective(y,s));queue(s,p,x,watch.defs.map(d=>({...d,g831Subject:{uid:y.uid,incarnation:y.incarnation||0},g831LastCost:n===Infinity?'∞':n})));return;
+  }
   if(watch.g2478FirstEntry){
    const once={g792Once:'entryWatch2478'};if(used792(s,x,once))return;
    (s.once??={})[onceKey792(x,once)]=s.turn;
