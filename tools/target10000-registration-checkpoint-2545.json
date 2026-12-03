@@ -1,6 +1,6 @@
 {
   "phase": 2545,
-  "checkedAt": "2026-12-03T17:43:10.713Z",
+  "checkedAt": "2026-12-03T17:58:39.915Z",
   "baseline": "53c91994700abcacce9b2a1167e1aeb4cbdd7795",
   "status": "verified-local",
   "kind": "manual-grouped-registration-add494",
@@ -140,20 +140,95 @@
       "log": "tmp/duema-target-10000/check-2545-verified.log",
       "passed": 0,
       "logSha256": "ccb89ea4532cd855288307f7e6117e3efbc69f92128c4b6d75d9267dc4fd3a07"
+    },
+    "seals-2545": {
+      "name": "seals-2545",
+      "command": [
+        "node",
+        "--test",
+        "tests/psychic-gear2545-seals.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.404,
+      "log": "tmp/duema-target-10000/seals-2545.log",
+      "passed": 30,
+      "logSha256": "b5c41f9d852ac9e88bc69d4d6afdff9cae49be8d74cfbd0d6963e329cba5810c"
+    },
+    "related-2545-gear-seals": {
+      "name": "related-2545-gear-seals",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "sealed|seal|封印",
+        "tests/standard1715-effects.test.mjs",
+        "tests/standard1721-effects.test.mjs",
+        "tests/standard932-effects.test.mjs",
+        "tests/standard1085-effects.test.mjs",
+        "tests/standard2541-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 13.289,
+      "log": "tmp/duema-target-10000/related-2545-gear-seals.log",
+      "passed": 22,
+      "logSha256": "83074932f632812dd2b4d0ea62f4f95287ef469e8e07ae9f6780ce00f4df5766"
+    },
+    "check-2545-gear-seals": {
+      "name": "check-2545-gear-seals",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.482,
+      "log": "tmp/duema-target-10000/check-2545-gear-seals.log",
+      "passed": 0,
+      "logSha256": "70247b4b2a9dd639172663c603572b8561e09891c087cc75508c78fddd1d3ef8"
+    },
+    "audit-2545-gear-seals": {
+      "name": "audit-2545-gear-seals",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.875,
+      "log": "tmp/duema-target-10000/audit-2545-gear-seals.log",
+      "passed": 0,
+      "logSha256": "911106221f497423a4dccb853b3b0541ef624dbc12314d7f768e76137f56294d"
+    },
+    "invariants-2545-gear-seals": {
+      "name": "invariants-2545-gear-seals",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2545"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.638,
+      "log": "tmp/duema-target-10000/invariants-2545-gear-seals.log",
+      "passed": 0,
+      "logSha256": "f576998e9e68e383ec81e002cc427cdb9d28734eadd7416d0b732bb54674b0dd"
     }
   },
-  "totalTestsPassed": 217,
+  "totalTestsPassed": 269,
   "manifest": "tools/support-phase-2545.json",
   "supported": 11582,
   "pending": 265,
-  "engineVersion": "0.603.70",
+  "engineVersion": "0.603.71",
   "held": [],
   "nextCandidates": [
     "dm22ex1-083",
     "dm23ex2-059",
     "dm23ex2-082"
   ],
-  "verificationScope": "Four physical face images and full text reviewed, both single-print names. Front PsychicSwordSaint Nature3/5000 cannot blocked by lower power; Protect Light2/3000 blocker/no player attack. Native own-other-creature entry watch queues optional flip of exact physical source visit and free cross to the arriving creature, following its evolution but not a new zone visit. Flip is not entry/awakening/departure and retains tapped/ongoing state. Back independent crossgear effects use original normal LegendSword/Queen modules; exact printed partner names mean a dimensional counterpart alone does not activate normal-name combo. After flip gear->creature clear obsolete crossing reference. Native extra both-face placement/return, paid recross, owners, entry suppression/ignored sources, online persistence and trigger order covered. QA42362 reproduces no cross payment for ability. Added positive Psychic-creature type filtering at native card/zone/identity filter paths, while preserving negative Psychic exclusion for every Psychic card. Actual ShinyHole excludes the two pure Psychic gear fronts and all gear backs; actual GarouzuHole negative condition still excludes Psychic creatures/gears. Own-other-entry trigger uses actual deployment order; no retrospective trigger for later watcher (QAold36512). Earlier tentative simultaneous-event replay was removed after checking official ruling; existing G2047 replay code unchanged. Native face flip gear->creature now clears stale crossedTo. Final58 focused cases cover both seats, paid recross via encrypted manual mana payment, queued effect after source ignore, exact source/entrant visits, and actual ShinyHole entry in both orders. Related159 tests completed in119.263s; same long group not rerun after a logically equivalent positive filter/negative-preservation refinement and removal of new-card-only replay; final58 plus final check passed on final source.",
+  "verificationScope": "Four physical face images and full text reviewed, both single-print names. Front PsychicSwordSaint Nature3/5000 cannot blocked by lower power; Protect Light2/3000 blocker/no player attack. Native own-other-creature entry watch queues optional flip of exact physical source visit and free cross to the arriving creature, following its evolution but not a new zone visit. Flip is not entry/awakening/departure and retains tapped/ongoing state. Back independent crossgear effects use original normal LegendSword/Queen modules; exact printed partner names mean a dimensional counterpart alone does not activate normal-name combo. After flip gear->creature clear obsolete crossing reference. Native extra both-face placement/return, paid recross, owners, entry suppression/ignored sources, online persistence and trigger order covered. QA42362 reproduces no cross payment for ability. Added positive Psychic-creature type filtering at native card/zone/identity filter paths, while preserving negative Psychic exclusion for every Psychic card. Actual ShinyHole excludes the two pure Psychic gear fronts and all gear backs; actual GarouzuHole negative condition still excludes Psychic creatures/gears. Own-other-entry trigger uses actual deployment order; no retrospective trigger for later watcher (QAold36512). Earlier tentative simultaneous-event replay was removed after checking official ruling; existing G2047 replay code unchanged. Native face flip gear->creature now clears stale crossedTo. Final58 focused cases cover both seats, paid recross via encrypted manual mana payment, queued effect after source ignore, exact source/entrant visits, and actual ShinyHole entry in both orders. Related159 tests completed in119.263s; same long group not rerun after a logically equivalent positive filter/negative-preservation refinement and removal of new-card-only replay; final58 plus final check passed on final source. Final gear-seal correction0.603.71: native seal on all6 current gear faces across four new physical cards keeps gear active, preserves mods/paired duration refs, visible type and costs; front Psychic creatures remain ignored; flip to creature with existing seal ignores new creature; matching Command unseals noncreature gear, owner extra return sends orphan seals grave, legacy incorrectly sealed snapshot refresh and encrypted native sealing verified. Related22 filtered seal regressions passed, old tests wrongly treating sealed gear as ignored corrected. Native runtime correction does not add a card.",
   "registeredCardVerificationPending": [],
   "olderPendingPreserved": true,
   "fullSuiteStatus": "中断・合否未確認",
@@ -182,5 +257,22 @@
     }
   ],
   "verifiedCodeCommit": "43edc913685c0292b385331af42cb305a889bf66",
-  "localCommit": "43edc913685c0292b385331af42cb305a889bf66"
+  "localCommit": "43edc913685c0292b385331af42cb305a889bf66",
+  "verificationSupplements": [
+    {
+      "engineVersion": "0.603.71",
+      "rule": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "reason": "Final native sealing probe found sealed noncreature crossgear incorrectly ignored like a creature; gear source abilities, ongoing mods and physical references must remain active under116.2. Current face is read with stale sealed marker removed, so both pure gears and creature->gear Psychic backs work. Creature fronts remain ignored; gear->creature flip becomes ignored if seal remains. This correction applies to ordinary crossgears too. Prior artifact and Sunrise field exceptions preserved; no broader noncreature seal refactor or save-format change.",
+      "tests": "tests/psychic-gear2545-seals.test.mjs",
+      "newTestsPassed": 30,
+      "relatedTestsPassed": 22,
+      "relatedSeconds": 13.289,
+      "legacyTestCorrections": [
+        "tests/standard1715-effects.test.mjs sealed gear retains Spiral destruction-to-hand replacement",
+        "tests/standard1721-effects.test.mjs sealed Jamming retains spell protection and sealed Stallion retains multiplier; fixture marks creature-only ignorance"
+      ],
+      "checked": true
+    }
+  ],
+  "finalVerifiedCodeCheck": "check-2545-gear-seals"
 }

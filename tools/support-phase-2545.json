@@ -8,7 +8,8 @@
   "rules": [
     "https://dm.takaratomy.co.jp/rule/regulation/",
     "https://dm.takaratomy.co.jp/rule/qa/42362/",
-    "https://dm.takaratomy.co.jp/rule/qa_old/36512/"
+    "https://dm.takaratomy.co.jp/rule/qa_old/36512/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
   ],
   "cards": [
     {
@@ -232,6 +233,15 @@
       "tests": "tests/standard2545-effects.test.mjs",
       "ruling": "よくある質問 Q《》と他のクリーチャーを同時にバトルゾーンに出した時も、この能力は発動しますか？ A同時に出す時の順番次第です。《》を先に出して他のクリーチャーをその後に出せば、この能力が２回発動します。《》を後に出した場合、この能力は１回だけ発動します。 ",
       "scope": "General ordered multiple-entry observer principle; actual ShinyHole SwordSaint/Protect selection in both orders. Earlier observer sees later entrant; later observer does not retroactively trigger for earlier entrant. Not a claim to have retested Snake card itself."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "checkedAt": "2026-12-03T17:55:18.460Z",
+      "rule": "116.2 封印の付いたクリーチャーは無視されます。",
+      "scope": "Only creature ignorance; crossgear type remains independent with seals. Native actual sealing, restoration, both Psychic faces, paid crossing and command unsealing tested.",
+      "reproduced": true,
+      "tests": "tests/psychic-gear2545-seals.test.mjs"
     }
   ],
   "held": [],
@@ -241,12 +251,31 @@
       "dm23ex2-059",
       "dm23ex2-082"
     ],
-    "rulingScope": "Four physical face images and full text reviewed, both single-print names. Front PsychicSwordSaint Nature3/5000 cannot blocked by lower power; Protect Light2/3000 blocker/no player attack. Native own-other-creature entry watch queues optional flip of exact physical source visit and free cross to the arriving creature, following its evolution but not a new zone visit. Flip is not entry/awakening/departure and retains tapped/ongoing state. Back independent crossgear effects use original normal LegendSword/Queen modules; exact printed partner names mean a dimensional counterpart alone does not activate normal-name combo. After flip gear->creature clear obsolete crossing reference. Native extra both-face placement/return, paid recross, owners, entry suppression/ignored sources, online persistence and trigger order covered. QA42362 reproduces no cross payment for ability. Added positive Psychic-creature type filtering at native card/zone/identity filter paths, while preserving negative Psychic exclusion for every Psychic card. Actual ShinyHole excludes the two pure Psychic gear fronts and all gear backs; actual GarouzuHole negative condition still excludes Psychic creatures/gears. Own-other-entry trigger uses actual deployment order; no retrospective trigger for later watcher (QAold36512). Earlier tentative simultaneous-event replay was removed after checking official ruling; existing G2047 replay code unchanged. Native face flip gear->creature now clears stale crossedTo. Final58 focused cases cover both seats, paid recross via encrypted manual mana payment, queued effect after source ignore, exact source/entrant visits, and actual ShinyHole entry in both orders. Related159 tests completed in119.263s; same long group not rerun after a logically equivalent positive filter/negative-preservation refinement and removal of new-card-only replay; final58 plus final check passed on final source.",
+    "rulingScope": "Four physical face images and full text reviewed, both single-print names. Front PsychicSwordSaint Nature3/5000 cannot blocked by lower power; Protect Light2/3000 blocker/no player attack. Native own-other-creature entry watch queues optional flip of exact physical source visit and free cross to the arriving creature, following its evolution but not a new zone visit. Flip is not entry/awakening/departure and retains tapped/ongoing state. Back independent crossgear effects use original normal LegendSword/Queen modules; exact printed partner names mean a dimensional counterpart alone does not activate normal-name combo. After flip gear->creature clear obsolete crossing reference. Native extra both-face placement/return, paid recross, owners, entry suppression/ignored sources, online persistence and trigger order covered. QA42362 reproduces no cross payment for ability. Added positive Psychic-creature type filtering at native card/zone/identity filter paths, while preserving negative Psychic exclusion for every Psychic card. Actual ShinyHole excludes the two pure Psychic gear fronts and all gear backs; actual GarouzuHole negative condition still excludes Psychic creatures/gears. Own-other-entry trigger uses actual deployment order; no retrospective trigger for later watcher (QAold36512). Earlier tentative simultaneous-event replay was removed after checking official ruling; existing G2047 replay code unchanged. Native face flip gear->creature now clears stale crossedTo. Final58 focused cases cover both seats, paid recross via encrypted manual mana payment, queued effect after source ignore, exact source/entrant visits, and actual ShinyHole entry in both orders. Related159 tests completed in119.263s; same long group not rerun after a logically equivalent positive filter/negative-preservation refinement and removal of new-card-only replay; final58 plus final check passed on final source. Final gear-seal correction0.603.71: native seal on all6 current gear faces across four new physical cards keeps gear active, preserves mods/paired duration refs, visible type and costs; front Psychic creatures remain ignored; flip to creature with existing seal ignores new creature; matching Command unseals noncreature gear, owner extra return sends orphan seals grave, legacy incorrectly sealed snapshot refresh and encrypted native sealing verified. Related22 filtered seal regressions passed, old tests wrongly treating sealed gear as ignored corrected. Native runtime correction does not add a card.",
     "focusedRun": "focused-2545-verified",
     "additionalRuns": [
-      "check-2545-verified"
+      "check-2545-verified",
+      "seals-2545",
+      "related-2545-gear-seals",
+      "check-2545-gear-seals",
+      "audit-2545-gear-seals",
+      "invariants-2545-gear-seals"
     ],
-    "resolvedAttempts": "No failed formal test run. A manual two-entrant probe prompted a tentative retrospective trigger implementation; official QAold36512 contradicted it. Removed the tentative new-card replay and corrected expected entry ordering. Final58 all pass. Positive filter helper initially broadened negative-case classification for new Psychic gears; refined to preserve prior negative Psychic exclusion, with actual GarouzuHole/positive ShinyHole tests. No unrelated runtime or old card definitions modified."
+    "resolvedAttempts": "No failed formal test run. A manual two-entrant probe prompted a tentative retrospective trigger implementation; official QAold36512 contradicted it. Removed the tentative new-card replay and corrected expected entry ordering. Final58 all pass. Positive filter helper initially broadened negative-case classification for new Psychic gears; refined to preserve prior negative Psychic exclusion, with actual GarouzuHole/positive ShinyHole tests. No unrelated runtime or old card definitions modified.",
+    "gearSealCorrection": {
+      "engineVersion": "0.603.71",
+      "rule": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "reason": "Final native sealing probe found sealed noncreature crossgear incorrectly ignored like a creature; gear source abilities, ongoing mods and physical references must remain active under116.2. Current face is read with stale sealed marker removed, so both pure gears and creature->gear Psychic backs work. Creature fronts remain ignored; gear->creature flip becomes ignored if seal remains. This correction applies to ordinary crossgears too. Prior artifact and Sunrise field exceptions preserved; no broader noncreature seal refactor or save-format change.",
+      "tests": "tests/psychic-gear2545-seals.test.mjs",
+      "newTestsPassed": 30,
+      "relatedTestsPassed": 22,
+      "relatedSeconds": 13.289,
+      "legacyTestCorrections": [
+        "tests/standard1715-effects.test.mjs sealed gear retains Spiral destruction-to-hand replacement",
+        "tests/standard1721-effects.test.mjs sealed Jamming retains spell protection and sealed Stallion retains multiplier; fixture marks creature-only ignorance"
+      ],
+      "checked": true
+    }
   },
   "regulationVerification": {
     "source": "https://dm.takaratomy.co.jp/rule/regulation/",
