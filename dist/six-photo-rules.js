@@ -931,6 +931,7 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g2520BattleManaCreatures!==undefined)return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).length+s.players[p].mana.filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,'mana')).some(c=>c.type==='creature')).length>=f.g2520BattleManaCreatures;
   if(f.g2518FireDragonSum){const qualifies=c=>c.type==='creature'&&colors(c).includes('火')&&race(c,'ドラゴン');return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&qualifies(effective(x,s))).length+s.players[p].grave.filter(x=>faces(api.zoneCard(s,p,x,'grave')).some(qualifies)).length>=f.g2518FireDragonSum;}
   if(f.g2515OwnSev)return creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).includes(exactName('セブ・コアクマン')));
   if(f.g2501AllTapped)return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).every(x=>x.tapped);

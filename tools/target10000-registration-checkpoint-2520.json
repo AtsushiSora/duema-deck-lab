@@ -1,0 +1,201 @@
+{
+  "phase": 2520,
+  "checkedAt": "2026-12-03T11:10:56.202Z",
+  "baseline": "7f0de712a378ff7fde8ca9660f3bf739ab55b2fe",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11538,
+  "currentNames": 11540,
+  "remainingNames": 309,
+  "added": [
+    {
+      "id": "dm26ex3-088",
+      "name": "雨森まもり"
+    },
+    {
+      "id": "dm25rp4-S09",
+      "name": "皇天闘と炎天華の決断"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2520,
+    "baseline": "7f0de712a378ff7fde8ca9660f3bf739ab55b2fe",
+    "originalDefinitionsUnchanged": 11538,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11540,
+    "uniqueIds": 11540,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11855,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11538,
+    "existingImageReferenceRowsUnchanged": 15552,
+    "officialPrintsReviewed": 5,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2520": {
+      "name": "official-2520",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2520.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.674,
+      "log": "tmp/duema-target-10000/official-2520.log",
+      "passed": 0,
+      "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+    },
+    "focused-2520-all": {
+      "name": "focused-2520-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2520-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.756,
+      "log": "tmp/duema-target-10000/focused-2520-all.log",
+      "passed": 43,
+      "logSha256": "393dfa2179d3b311420d8089842d0f270e725cbfc99c3eba56ceac59c8251d2c"
+    },
+    "related-2520": {
+      "name": "related-2520",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "Overborder|Decision preselects|Decision may choose|effect battles|both players declining|tapped, sealed",
+        "tests/standard842-effects.test.mjs",
+        "tests/standard1045-effects.test.mjs",
+        "tests/requested393-superguard.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.746,
+      "log": "tmp/duema-target-10000/related-2520.log",
+      "passed": 10,
+      "logSha256": "812572a0c568c2219a4b6a4043f2ac40217d2df737ffbbd80be15101e4e2d0b6"
+    },
+    "check-2520": {
+      "name": "check-2520",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.209,
+      "log": "tmp/duema-target-10000/check-2520.log",
+      "passed": 0,
+      "logSha256": "064ce590c3d5f1e1d39e6b1f5f0ac3ddc04621ca496f894e15c0f7dd6fd2bd92"
+    },
+    "audit-2520": {
+      "name": "audit-2520",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.107,
+      "log": "tmp/duema-target-10000/audit-2520.log",
+      "passed": 0,
+      "logSha256": "b60feccda3668a51138dd8ca26956f93911376be54ce4b12fc9535cb9208cefc"
+    },
+    "invariants-2520": {
+      "name": "invariants-2520",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2520"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.768,
+      "log": "tmp/duema-target-10000/invariants-2520.log",
+      "passed": 0,
+      "logSha256": "7a1664e3144a6b4ca7f6bf9d7b446285dba0c6069b6fc7c75e5dedc359c60d20"
+    }
+  },
+  "totalTestsPassed": 53,
+  "manifest": "tools/support-phase-2520.json",
+  "supported": 11540,
+  "pending": 307,
+  "engineVersion": "0.603.45",
+  "held": [
+    {
+      "id": "dm37-s04",
+      "name": "龍聖大河・L・デストラーデ",
+      "reason": "Official36139 and full image verified; requires own-turn first creature arrival including non-summon, selectable inapplicable branch and current/LKI entered creature cost with ordered private top inspection. Implement as a later grouped entry-watch extension, not approximated by summon-only watch."
+    },
+    {
+      "id": "dm23ex1-020",
+      "name": "ボルシャック・大和・ドラゴン「開眼」",
+      "reason": "Full official face/image verified; additional destruction must retain owner and 武者-name source of actual card effect, exclude battle and unrelated replacements. Existing generic death watch alone is not sufficient."
+    }
+  ],
+  "nextCandidates": [
+    "dm37-s04",
+    "dmrp14-040",
+    "dmrp13-006"
+  ],
+  "verificationScope": "All5 original/reprint images for two registered types reviewed. Mamori native optional destruction-only replacement, suppression, shield locks, forced selection and SuperGuardman vs blocking, native Qbreaker/GStrike, account save. Perfect Volzhel physical own mana creature cards (either Twinpact creature face, not facedown) plus own current creature roots, not undercards/seed/noncreature/sealed/enemy; check at shield trigger availability. Two modes preselected with repeat allowed, full revealed top2 and any creature selection/ordered remaining bottom, mandatory actual discard and any printed Twinpact face inclusive cost, mandatory hand shield; no extra optionality. Other two research candidates not counted.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2520-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2520-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.648,
+      "log": "tmp/duema-target-10000/focused-2520-all-previous-1796296116358509000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2520-all.log",
+      "reason": "Only fixture assumptions corrected: sealed object is not a targetable creature; SuperGuardman is native actual-battle replacement g393SG_Battle rather than attack redirection guardman; selecting every eligible revealed creature auto-commits the stage, so do not skip the following second-mode look. Shield-lock fixture uses direct own-turn native Target sequence. Final43 focused and relevant regression cases passed; no production behavior was changed to satisfy fixture errors."
+    },
+    {
+      "name": "focused-2520-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2520-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.534,
+      "log": "tmp/duema-target-10000/focused-2520-all-previous-1796296211957460000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2520-all.log",
+      "reason": "Only fixture assumptions corrected: sealed object is not a targetable creature; SuperGuardman is native actual-battle replacement g393SG_Battle rather than attack redirection guardman; selecting every eligible revealed creature auto-commits the stage, so do not skip the following second-mode look. Shield-lock fixture uses direct own-turn native Target sequence. Final43 focused and relevant regression cases passed; no production behavior was changed to satisfy fixture errors."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

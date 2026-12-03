@@ -389430,15 +389430,132 @@
       "g159D": "pucho2519",
       "supportBatch": "phase-2519",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-088",
+      "name": "雨森まもり",
+      "civ": "光/水/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 18000,
+      "race": "ガーディアン・ドラゴン",
+      "text": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nブロッカー ブロッカー\nスーパーガードマン（自分の他のクリーチャーがバトルする時、かわりにこのクリーチャーをタップしてバトルさせてもよい）\nQ・ブレイカー\n相手がクリーチャーを選ぶなら、可能ならこのクリーチャーを選ぶ。\nこのクリーチャーが破壊される時、墓地に置くかわりにシールド化してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-088",
+      "limit": 4,
+      "gStrike": true,
+      "blocker": true,
+      "superGuardman": true,
+      "breaker": 4,
+      "forceTarget": true,
+      "g842OptionalDestroyShield": {
+        "g334ZoneCount": {
+          "zone": "shields",
+          "min": 0
+        }
+      },
+      "supportBatch": "phase-2520",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-S09",
+      "name": "皇天闘と炎天華の決断",
+      "civ": "光/火/自然",
+      "civilizations": [
+        "光",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "バトルゾーンとマナゾーンに、自分のクリーチャーが合計５体以上あれば、自分のシールドゾーンにあるこの呪文に「S・トリガー」を与える。\n次の中から２回選ぶ。（同じものを選んでもよい）\n▶自分の山札の上から２枚を表向きにする。その中から好きな枚数のクリーチャーを手札に加え、残りを好きな順序で山札の下に置く。\n▶自分の手札を１枚捨てる。こうして捨てたカード以下のコストの相手のクリーチャーを１体選び、破壊する。\n▶自分の手札を１枚シールド化する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-S09",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g876ShieldTriggerCondition": {
+        "g2520BattleManaCreatures": 5
+      },
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "g1045Preselect": 2,
+          "modes": [
+            {
+              "label": "上から2枚公開し、クリーチャーを好きな枚数手札へ",
+              "defs": [
+                {
+                  "op": "Look",
+                  "n": 2,
+                  "public": true,
+                  "g1660PublicReveal": true,
+                  "rest": "bottom",
+                  "stages": [
+                    {
+                      "n": "all",
+                      "to": "hand",
+                      "optional": true,
+                      "filter": {
+                        "g228Face": {
+                          "type": "creature"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "手札を1枚捨て、それ以下のコストの相手クリーチャーを破壊",
+              "defs": [
+                {
+                  "op": "DiscardFor248",
+                  "required": true,
+                  "defs": [
+                    {
+                      "op": "DiscardCost655",
+                      "g835Creature": true,
+                      "g1048AnyDiscardedFace": true,
+                      "inclusive": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "手札を1枚シールド化",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "hand",
+                  "to": "shields",
+                  "n": 1,
+                  "optional": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2520",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2519,
-    "checkedAt": "2026-12-03T10:58:33.698Z",
-    "baseCount": 11537,
-    "newEffectCards": 1,
+    "phase": 2520,
+    "checkedAt": "2026-12-03T11:06:38.975Z",
+    "baseCount": 11538,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11538,
+    "totalCount": 11540,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -430171,6 +430288,20 @@
         "newEffectCards": 1,
         "newVanillaCards": 0,
         "totalCount": 11537,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2519,
+        "checkedAt": "2026-12-03T10:58:33.698Z",
+        "baseCount": 11537,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11538,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
