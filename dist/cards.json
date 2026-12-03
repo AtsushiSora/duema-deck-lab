@@ -386249,18 +386249,205 @@
       ],
       "supportBatch": "phase-2491",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx06-v01",
+      "name": "紅蓮の怒 鬼流院 刃",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "ビースト・コマンド/ハンター",
+      "text": "自分の自然または火のハンターがバトルに勝った時、それよりコストが小さいハンターを１体、自分の超次元ゾーンまたはマナゾーンからバトルゾーンに出してもよい。\nW・ブレイカー (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nこのクリーチャーが覚醒リンクした時、好きな数のハンター・クリーチャーを、自分の超次元ゾーンまたはマナゾーンからバトルゾーンに出す。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(紅蓮の怒 鬼流院 刃/魂の大番長「四つ牙」/カチコミの哲)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-v01",
+      "limit": 4,
+      "psychic": true,
+      "g1355LinkedFace": {
+        "name": "バンカラ大親分 メンチ斬ルゾウ",
+        "type": "creature",
+        "cost": 24,
+        "civ": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "race": "ビースト・コマンド/ハンター",
+        "power": 17000,
+        "breaker": 3,
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "Select",
+            "zones": [
+              "extra",
+              "mana"
+            ],
+            "n": "all",
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "race": "ハンター"
+            }
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-v01b.jpg"
+      },
+      "breaker": 2,
+      "g252WinWatch": {
+        "winner": true,
+        "g2492WinnerCost": true,
+        "filter": {
+          "creature": true,
+          "race": "ハンター",
+          "any": [
+            {
+              "color": "自然"
+            },
+            {
+              "color": "火"
+            }
+          ]
+        },
+        "defs": [
+          {
+            "op": "HunterWinDeploy2492"
+          }
+        ]
+      },
+      "supportBatch": "phase-2492",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx06-006",
+      "name": "魂の大番長「四つ牙」",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "ビーストフォーク/ハンター",
+      "text": "自分のターンのはじめに、自分の山札の上から１枚目をマナゾーンに置いてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする) (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nこのクリーチャーが覚醒リンクした時、好きな数のハンター・クリーチャーを、自分の超次元ゾーンまたはマナゾーンからバトルゾーンに出す。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(紅蓮の怒 鬼流院 刃/魂の大番長「四つ牙」/カチコミの哲)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-006",
+      "limit": 4,
+      "psychic": true,
+      "g1355LinkedFace": {
+        "name": "バンカラ大親分 メンチ斬ルゾウ",
+        "type": "creature",
+        "cost": 24,
+        "civ": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "race": "ビースト・コマンド/ハンター",
+        "power": 17000,
+        "breaker": 3,
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "Select",
+            "zones": [
+              "extra",
+              "mana"
+            ],
+            "n": "all",
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "race": "ハンター"
+            }
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-006b.jpg"
+      },
+      "breaker": 2,
+      "g174Start": [
+        {
+          "op": "Ramp",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2492",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx06-011",
+      "name": "カチコミの哲",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ビーストフォーク/ハンター",
+      "text": "覚醒 (サイキック)リンク - 自分のターンのはじめに、バトルゾーンに自分の《紅蓮の怒 鬼流院 刃》と《魂の大番長「四つ牙」》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。\nハンティング(バトル中、このクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される) (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【覚醒リンク面】\nこのクリーチャーが覚醒リンクした時、好きな数のハンター・クリーチャーを、自分の超次元ゾーンまたはマナゾーンからバトルゾーンに出す。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(紅蓮の怒 鬼流院 刃/魂の大番長「四つ牙」/カチコミの哲)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-011",
+      "limit": 4,
+      "psychic": true,
+      "g1355LinkedFace": {
+        "name": "バンカラ大親分 メンチ斬ルゾウ",
+        "type": "creature",
+        "cost": 24,
+        "civ": "火/自然",
+        "civilizations": [
+          "火",
+          "自然"
+        ],
+        "race": "ビースト・コマンド/ハンター",
+        "power": 17000,
+        "breaker": 3,
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "Select",
+            "zones": [
+              "extra",
+              "mana"
+            ],
+            "n": "all",
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "race": "ハンター"
+            }
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-011b.jpg"
+      },
+      "g166Hunting": true,
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partners": [
+            "dmx06-v01",
+            "dmx06-006"
+          ]
+        }
+      ],
+      "supportBatch": "phase-2492",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2491,
-    "checkedAt": "2026-12-03T04:35:32.692Z",
-    "baseCount": 11476,
-    "newEffectCards": 1,
+    "phase": 2492,
+    "checkedAt": "2026-12-03T04:51:09.018Z",
+    "baseCount": 11477,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11477,
+    "totalCount": 11480,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47465/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -426550,6 +426737,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/34246/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2491,
+        "checkedAt": "2026-12-03T04:35:32.692Z",
+        "baseCount": 11476,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11477,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47465/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

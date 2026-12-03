@@ -1303,7 +1303,7 @@ export function createSixPhotoRules(api){
   if(moved.length)api.log(s,t.p,to==='mana'?'shieldMana':'shieldGrave',card(t.source).name+'：'+(owner===t.p?'自分':'相手')+'のシールドからカード'+moved.length+'枚を'+zone+'に置いた',{cardId:t.source});
   if(t.afterAttempt)start(s,t,t.afterAttempt);
  }
- function winWatches252(s,p,w){const winner=s.players[p].battle.find(x=>x.uid===w?.uid);if(!winner)return[];return watchSources252(s,p).flatMap(x=>{const watch=effective(x,s).g252WinWatch;return watch&&(!watch.g1993SelfOnly||x.uid===winner.uid)&&(!watch.ownTurn||s.active===p)&&(!watch.attacking||w.g1642AttackBattleWin)&&(!watch.first||w.g587First)&&(!watch.g2384WinNumber||w.g2384WinNumber===watch.g2384WinNumber)&&(!watch.g1946FirstAttack||s.g23Attacks?.[p]?.turn===s.turn&&s.g23Attacks[p].count===1)&&(!watch.other||x.uid!==winner.uid)&&matches(s,p,winner,watch.filter)?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:watch.defs,...(watch.winner?{g399Attacker:{uid:winner.uid,incarnation:winner.incarnation||0,...(watch.g1669WinnerBreak?{source:winner.cardId}:{})}}:{})})}]:[];});}
+ function winWatches252(s,p,w){const winner=s.players[p].battle.find(x=>x.uid===w?.uid);if(!winner)return[];return watchSources252(s,p).flatMap(x=>{const watch=effective(x,s).g252WinWatch;return watch&&(!watch.g1993SelfOnly||x.uid===winner.uid)&&(!watch.ownTurn||s.active===p)&&(!watch.attacking||w.g1642AttackBattleWin)&&(!watch.first||w.g587First)&&(!watch.g2384WinNumber||w.g2384WinNumber===watch.g2384WinNumber)&&(!watch.g1946FirstAttack||s.g23Attacks?.[p]?.turn===s.turn&&s.g23Attacks[p].count===1)&&(!watch.other||x.uid!==winner.uid)&&matches(s,p,winner,watch.filter)?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:watch.defs,...(watch.winner?{g399Attacker:{uid:winner.uid,incarnation:winner.incarnation||0,...(watch.g1669WinnerBreak?{source:winner.cardId}:{}),...(watch.g2492WinnerCost?{cost:cost(effective(winner,s))===Infinity?'∞':cost(effective(winner,s))}:{})}}:{})})}]:[];});}
  // Use events come from actual summons and spell casts, not arbitrary battlefield entries.
  function useBlockers524(s,caster){for(const x of creatures(s,1-caster))if(!x.sealed&&effective(x,s).g524OpponentUseBlocker)queue(s,1-caster,x,[{op:'UseBlocker524'}]);}
  const useColorsMatch=(watch,c)=>(watch.g1891MinCost===undefined||cost(c)>=watch.g1891MinCost)&&(!watch.color||colors(c).includes(watch.color))&&
@@ -5829,6 +5829,11 @@ export function createSixPhotoRules(api){
  case'g34_ArenaAttackable1669':{
   const refs=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown).flatMap(api.allLayers).map(key);
   if(refs.length)(s.extLimits??=[]).push({kind:'g924AttackableUntapped',refs,turn:s.turn,expires:'end',who:s.active,spell:false});
+  break;
+ }
+ case'g34_HunterWinDeploy2492':{
+  const host=sourceHost474(s,t.g399Attacker)?.x,ceiling=host?cost(effective(host,s)):t.g399Attacker?.cost;
+  if(ceiling!==undefined)start(s,t,[{op:'Select',zones:['extra','mana'],n:1,deploy:true,optional:true,filter:{creature:true,race:'ハンター',belowCost:ceiling===Infinity?'∞':ceiling}}]);
   break;
  }
  case'g34_WinnerBreak1669':{
