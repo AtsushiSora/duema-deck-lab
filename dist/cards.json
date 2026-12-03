@@ -390049,18 +390049,137 @@
       ],
       "supportBatch": "phase-2527",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmc63-001",
+      "name": "時空の脅威スヴァ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 5000,
+      "race": "デーモン・コマンド/オリジン",
+      "text": "ブロッカー ブロッカー\nこのクリーチャーは攻撃することができない。\n覚醒 - 名前に《神帝》とある自分のクリーチャーをバトルゾーンに出した時、そのクリーチャーが他のカード３枚とリンクした場合、このクリーチャーをコストの大きいほうに裏返す。\n【呪文面】\nこのクリーチャーが覚醒した時、他のゴッド以外のクリーチャーをすべて破壊する。その後、各プレイヤーは、ゴッド以外のカードをすべて自身のマナゾーンから墓地に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n解除(このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、コストの小さいほうに裏返す)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc63-001",
+      "limit": 4,
+      "psychic": true,
+      "blocker": true,
+      "noAttack": true,
+      "g2528SvaAwaken": true,
+      "g1085Back": {
+        "name": "神の覚醒者サイキック・スヴァ",
+        "type": "creature",
+        "cost": 14,
+        "power": 12000,
+        "race": "デーモン・コマンド/オリジン",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc63-001b.jpg",
+        "blocker": false,
+        "noAttack": false,
+        "g2528SvaAwaken": false,
+        "breaker": 3,
+        "g1085Release": true,
+        "g1730WhenAwaken": [
+          {
+            "op": "Sweep",
+            "both": true,
+            "g179Other": true,
+            "filter": {
+              "creature": true,
+              "notRace": "ゴッド"
+            }
+          },
+          {
+            "op": "SvaMana2528"
+          }
+        ]
+      },
+      "supportBatch": "phase-2528",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm22ex2-022",
+      "name": "ヨミとイズモの計画",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 9,
+      "power": 0,
+      "race": "ゴッド",
+      "text": "シンパシー：自分の墓地にあるゴッド（自分の墓地にあるゴッド１枚につき、この呪文を唱えるコストを１少なくする。ただしコストは０以下にはならない）\n自分の山札の上から４枚を墓地に置く。\nクリーチャー１体、自分の墓地から出してもよい。その後、それにリンクできる好きな数のゴッドを、自分の墓地からリンクして出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-022",
+      "limit": 4,
+      "g211Sympathy": {
+        "zone": "grave",
+        "filter": {
+          "g228Face": {
+            "raceAll": [
+              "ゴッド"
+            ]
+          }
+        },
+        "amount": 1
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "YomiPlan2528"
+        }
+      ],
+      "supportBatch": "phase-2528",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp1-038",
+      "name": "撃滅神オブリ＆レイト",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "ゴッド/ドラゴン・ゾンビ/超化獣",
+      "text": "相手のターンに、相手が自身のマナゾーンのカードをタップせずにカードを実行した時、相手は自身のクリーチャーを１体選び、破壊する。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\n【ハイパーモード】\n相手のターンに、相手が自身のマナゾーンのカードをタップせずにカードを実行した時、相手は自身のクリーチャーを１体選び、破壊する。\nZラッシュ（シールドが離れたら、次の自分のターンのはじめまで、このクリーチャーのハイパーモードを解放する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがブロックされた時、相手は自身の手札を３枚選び、捨てる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-038",
+      "limit": 4,
+      "zRush": true,
+      "g2528NoManaUse": true,
+      "hyper": {
+        "power": 6000,
+        "breaker": 2,
+        "g559Blocked": [
+          {
+            "op": "Discard",
+            "n": 3
+          }
+        ]
+      },
+      "supportBatch": "phase-2528",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2527,
-    "checkedAt": "2026-12-03T12:31:36.102Z",
-    "baseCount": 11548,
-    "newEffectCards": 2,
+    "phase": 2528,
+    "checkedAt": "2026-12-03T13:02:23.468Z",
+    "baseCount": 11550,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11550,
+    "totalCount": 11553,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49092/"
+      "https://dm.takaratomy.co.jp/rule/qa/43473/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -430912,6 +431031,21 @@
         "totalCount": 11548,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2527,
+        "checkedAt": "2026-12-03T12:31:36.102Z",
+        "baseCount": 11548,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11550,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49092/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -4568,6 +4568,8 @@ export function createSixPhotoRules(api){
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
   start(s,t,[{op:'Offer',title:'カードを1枚引き、光か水のコスト6以下の呪文を唱える？',defs:[{op:'Draw',n:1},{op:'Execute',origin:'hand',spellOnly:true,max:6,optional:true,filter:{g228Face:{type:'spell',max:6},any:[{g228Face:{type:'spell',color:'光',max:6}},{g228Face:{type:'spell',color:'水',max:6}}]}}]}]);break;
  }
+ case'g34_YomiPlan2528':put(s,{...t,op:'g31_YomiPlan2528'});break;
+ case'g34_SvaMana2528':for(const p of[s.active,1-s.active])for(const y of[...s.players[p].mana])if(!faces(api.zoneCard(s,p,y,'mana')).some(c=>race(c,'ゴッド')))zoneMove(s,p,'mana',y.uid,'grave',t);break;
  case'g34_SvaLoss2527':api.finish(s,1-t.p,'神帝スヴァ：その名前を持つ自分のカードがバトルゾーンを離れた','loss','sva');break;
  case'g34_DeathGodWipe2527':{const host=sourceHost474(s,t)?.x;if(host&&!host.sealed&&host.godLinks?.length&&['龍神ヘヴィ','龍神メタル'].every(name=>[host,...host.godLinks].some(y=>creatureFaceName(card({...y,godLinks:[]})).includes(name))))start(s,t,[{op:'Sweep',filter:{creature:true}}]);break;}
  case'g34_Gospel2525':{
@@ -16205,6 +16207,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     queue(s,1-p,x,[{op:'OpponentManaLoss478'}]);
   }
  },
+ cardUsedNoMana2528(s,p,paidMana){if(paidMana||s.active!==p)return;for(const x of creatures(s,1-p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2528NoManaUse)api.enqueue(s,1-p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:task('g34_Target',p,x.cardId,{owner:'self',to:'grave',controller:1-p,title:'撃滅神オブリ＆レイト：破壊する自分のクリーチャーを1体選ぶ'})});},
  rokka1372(s,executor,paidMana=false){
   if(paidMana||s.active!==executor)return;
   const controller=1-executor;
@@ -16252,11 +16255,13 @@ const grave=s.players[p].grave.flatMap(x=>{
    const def=card({...part,godLinks:[]}),rule=def.g1877GodEntry;
    return rule?[{uid:part.uid,incarnation:part.incarnation||0,cardId:def.id,rule}]:[];
   }));
-  return sources.length?{entrant:entrant.uid,sources}:null;
+  const svaSources=creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2528SvaAwaken).map(x=>({uid:x.uid,incarnation:x.incarnation||0}));
+  return sources.length||svaSources.length?{entrant:entrant.uid,sources,svaSources,g2528Shintei:battleNames676(s,entrant).some(n=>n.includes('神帝'))}:null;
  },
  completeGodEntry1877(s,p,entrant,frame,options){
   if(!frame||options.ignoreEntry||options.allEntryMuted)return;
   const subject=effective(entrant,s,true),normalizedRace=String(subject.race||'').replace(/\s/g,'');
+  if(frame.g2528Shintei&&entrant.godLinks?.length===3)for(const ref of frame.svaSources||[]){const x=s.players[p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation&&!x.sealed&&!x.faceDown&&effective(x,s).g2528SvaAwaken);if(x)queue(s,p,x,[{op:'Awaken1095',g1102DirectAwaken:true}]);}
   for(const ref of frame.sources){
    const self=ref.uid===frame.entrant;
    if(self?(!ref.rule.self||options.selfMuted):!normalizedRace.includes(ref.rule.race.replace(/\s/g,'')))continue;

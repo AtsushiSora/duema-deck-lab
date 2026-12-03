@@ -144,6 +144,21 @@ export function createPhoenixRules(api){
   else put(s,task('g34_Shuffle405',t.p,t.source));
   break;
  }
+ case'g31_YomiPlan2528':api.mill(s,t.p,4,{together:true});put(s,{...t,op:'g31_YomiFirst2528'});break;
+ case'g31_YomiFirst2528':{
+  if(!api.canMoveZone(s,t.p,'grave'))break;
+  const rows=own.grave.filter(x=>card(x).type==='creature'&&api.canEnter(s,t.p,card(x),{origin:'grave',execution:false})&&(!card(x).evolution||api.evolutionBases(s,t.p,card(x),{execution:false,exclude:x.uid}).length));
+  if(rows.length)choice(s,t,'墓地からクリーチャーを1体出す？',[...rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},20+cost(card(x)),x.cardId)),skip()]);break;
+ }
+ case'g31_YomiLinks2528':{
+  if(!api.canMoveZone(s,t.p,'grave'))break;
+  const refs=t.refs||[],roots=own.battle.filter(x=>!x.sealed&&api.isCreature(s,x)&&godParts(x).some(y=>refs.some(r=>r.uid===y.uid&&(y.incarnation||0)===r.incarnation)));
+  const lineage=[...new Map([...refs,...roots.flatMap(godParts).map(y=>({uid:y.uid,incarnation:y.incarnation||0}))].map(r=>[r.uid+':'+r.incarnation,r])).values()];
+  const options=own.grave.flatMap(x=>{const c=card(x);if(!c.g31God||!String(c.race).includes('ゴッド')||!api.canEnter(s,t.p,c,{origin:'grave',execution:false})||c.evolution&&!api.evolutionBases(s,t.p,c,{execution:false,exclude:x.uid}).length)return[];
+   return linkOptions(s,t.p,c).filter(o=>(o.value?.roots||[o.value].flat()).some(uid=>roots.some(r=>r.uid===uid))).map(o=>opt(c.name+'：'+o.label,{uid:x.uid,serial:x.zoneSerial||0,partner:o.value},o.score,c.id));
+  });
+  if(options.length)choice(s,{...t,refs:lineage},'最初に出したクリーチャーとリンクして、墓地からゴッドを出す？',[...options,skip()]);break;
+ }
  case'g31_ProjectGod2231':{
   const ids=new Set(own.deck.slice(0,5).map(x=>x.uid));
   api.mill(s,t.p,5,{together:true});
@@ -361,6 +376,17 @@ export function createPhoenixRules(api){
   const moved=policyRemove(s,t.p,'deck',x.uid,api);
   if(moved)enter(s,t.p,moved,null,{origin:'deck',execution:false,g31Linked:true,g31Partner:v.partner});
   break;
+ }
+ case'g31_YomiFirst2528':{
+  const x=v&&own.grave.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);if(!x)break;
+  put(s,{...t,op:'g31_YomiLinks2528',refs:[{uid:x.uid,incarnation:(x.incarnation||0)+1}]});
+  const moved=policyRemove(s,t.p,'grave',x.uid,api);if(moved)enter(s,t.p,moved,null,{origin:'grave',execution:false});break;
+ }
+ case'g31_YomiLinks2528':{
+  if(!v)break;const x=own.grave.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);if(!x)break;
+  const roots=own.battle.filter(x=>!x.sealed&&godParts(x).some(y=>(t.refs||[]).some(r=>r.uid===y.uid&&(y.incarnation||0)===r.incarnation)));
+  if(!linkOptions(s,t.p,card(x)).some(o=>JSON.stringify(o.value)===JSON.stringify(v.partner)&&(o.value?.roots||[o.value].flat()).some(uid=>roots.some(r=>r.uid===uid))))break;
+  put(s,t);const moved=policyRemove(s,t.p,'grave',x.uid,api);if(moved)enter(s,t.p,moved,null,{origin:'grave',execution:false,g31Linked:true,g31Partner:v.partner});break;
  }
  case'g31_ProjectPick2231':{
   if(!v)break;
