@@ -42,6 +42,18 @@ export async function verifiedOfficialFaces(html,row,fetchImage=async source=>{c
   assert.equal(createHash('sha256').update(await fetchImage(ev.source)).digest('hex'),ev.sha256);
   faces[0].costText='∞';faces[0].missingFields=faces[0].missingFields.filter(x=>x!=='cost');
  }
+ // The DMC62 psychic back has no civilization in HTML; its printed frame is Fire.
+ if(row.psychicBackCivilizationEvidence2529){
+  assert.equal(row.id,'dmc62-001');assert.equal(faces.length,2);
+  const f=faces[1],ev=row.psychicBackCivilizationEvidence2529;
+  assert.equal(f.name,'蒼炎の覚醒者サイキック・NEX');assert.equal(f.typeText,'サイキック・クリーチャー');
+  assert.equal(f.civilizationText,'');assert.deepEqual(f.civilizations,[]);assert.ok(f.missingFields.includes('civilization'));
+  assert.ok(ev.reviewedAt&&ev.reason);assert.equal(ev.civilizationText,'火');assert.deepEqual(ev.civilizations,['火']);
+  const urls=[...html.matchAll(/class=["']card-img["'][^>]*>\s*<img[^>]*src=["']([^"']+)/g)].map(x=>new URL(x[1],row.source).href);
+  assert.equal(ev.source,urls[1]);assert.equal(new URL(ev.source).hostname,'dm.takaratomy.co.jp');
+  assert.equal(createHash('sha256').update(await fetchImage(ev.source)).digest('hex'),ev.sha256);
+  f.civilizationText='火';f.civilizations=['火'];f.missingFields=f.missingFields.filter(x=>x!=='civilization');
+ }
  if(!evidence)return faces;
  assert.ok(evidence.reviewedAt&&evidence.reason);assert.match(evidence.sha256,/^[a-f0-9]{64}$/);
  const src=html.match(/class=["']card-img["'][^>]*>\s*<img[^>]*src=["']([^"']+)/)?.[1];assert.ok(src);

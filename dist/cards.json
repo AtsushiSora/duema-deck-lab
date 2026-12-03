@@ -390168,21 +390168,270 @@
       },
       "supportBatch": "phase-2528",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm36-s01",
+      "name": "時空の雷龍チャクラ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 5500,
+      "race": "アポロニア・ドラゴン",
+      "text": "ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nホーリー・フィールド(自分のシールドの数が相手以上であれば、このクリーチャーは次の能力を得る) 覚醒-自分のターンのはじめに、このクリーチャーをコストの大きいほうに裏返す。\n【呪文面】\nブロッカー\nホーリー・フィールド(自分のシールドの数が相手以上であれば、このクリーチャーは次の能力を得る) 自分の「ブロッカー」付きクリーチャーの、攻撃できない効果はすべて無効になる。(ただし、召喚酔いは無効にならない)\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n解除(このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、コストの小さいほうに裏返す)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-s01",
+      "limit": 4,
+      "psychic": true,
+      "blocker": true,
+      "noPlayerAttack": true,
+      "g260Self": {
+        "filter": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "atLeastOpponent": true
+          }
+        },
+        "grants": {
+          "g174Start": [
+            {
+              "op": "Awaken1095",
+              "g1102DirectAwaken": true
+            }
+          ]
+        }
+      },
+      "g1085Back": {
+        "name": "雷電の覚醒者グレート・チャクラ",
+        "type": "creature",
+        "cost": 14,
+        "power": 13500,
+        "race": "アポロニア・ドラゴン",
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm36-s01b.jpg",
+        "noPlayerAttack": false,
+        "g260Self": null,
+        "breaker": 3,
+        "g1085Release": true,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "g557Condition": {
+              "g334ZoneCount": {
+                "zone": "shields",
+                "atLeastOpponent": true
+              }
+            },
+            "grants": {
+              "g2529BlockerAttackFreedom": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2529",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmc62-001",
+      "name": "時空の翼マスター・ルピア",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 3000,
+      "race": "ファイアー・バード",
+      "text": "バトルゾーンにある自分の他の、名前に《ルピア》とあるクリーチャー１体につき、自分のドラゴンの召喚コストを１少なくしてもよい。ただし、コストは１より少なくならない。\n覚醒 - 自分のターンのはじめに、バトルゾーンに自分のドラゴンが３体以上あれば、このクリーチャーをコストの大きいほうに裏返す。\n【呪文面】\nバトルゾーンにある自分のクリーチャーを相手が選ぶ時、名前に《ルピア》とあるクリーチャーを選ぶことはできない。(ただし、その選ばれないクリーチャーを攻撃またはブロックしてもよい)\n自分のドラゴンは、バトルゾーンにある自分の、名前に《ルピア》とあるクリーチャー１体につきさらに１枚シールドをブレイクする。\nQ・ブレイカー(このクリーチャーはシールドを４枚ブレイクする)\n解除(このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、コストの小さいほうに裏返す)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc62-001",
+      "limit": 4,
+      "psychic": true,
+      "g290SummonAura": {
+        "race": "ドラゴン",
+        "amount": 1,
+        "g560Optional": true,
+        "g2529OtherRupia": true
+      },
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "min": 3,
+              "filter": {
+                "race": "ドラゴン"
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Awaken1095",
+              "g1102DirectAwaken": true
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "蒼炎の覚醒者サイキック・NEX",
+        "type": "creature",
+        "cost": 14,
+        "power": 22000,
+        "race": "アーマード・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc62-001b.jpg",
+        "g290SummonAura": null,
+        "g174Start": [],
+        "breaker": 4,
+        "g1085Release": true,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "g819CreatureNameIncludes": "ルピア"
+            },
+            "grants": {
+              "untargetable": true
+            }
+          },
+          {
+            "filter": {
+              "creature": true,
+              "race": "ドラゴン"
+            },
+            "g2529RupiaBreak": true,
+            "grants": {
+              "extraBreak": 0
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2529",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmbd21-007",
+      "name": "時空の鼓動 ブラックX",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 9,
+      "power": 9999,
+      "race": "禁断ソニック・コマンド/イニシャルズX",
+      "text": "ブロッカー ブロッカー\nW・ブレイカー\nコスト５以下の呪文またはコスト５以下のクリーチャーの能力によって、相手がクリーチャーを選ぶ時、このクリーチャーは選べない。（ただし、このクリーチャーを攻撃またはブロックしてもよい）\n自分のターンのはじめに、相手の封印があれば、このクリーチャーをコストの大きいほうに裏返す。\n【呪文面】\nブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーが攻撃する時、相手の封印があれば、闇または火のコマンドを１体、自分の墓地からコストを支払わずに召喚する。\nコスト５以下の呪文またはコスト５以下のクリーチャーの能力によって、相手がクリーチャーを選ぶ時、名前に《禁断》とある自分のクリーチャーは選べない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd21-007",
+      "limit": 4,
+      "psychic": true,
+      "blocker": true,
+      "breaker": 2,
+      "g2529CreatureSpellProtection": 5,
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "seals",
+              "opponent": true,
+              "min": 1
+            }
+          },
+          "defs": [
+            {
+              "op": "Awaken1095",
+              "g1102DirectAwaken": true
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "黒断の覚醒者 ドキンダムBLACK",
+        "type": "creature",
+        "cost": 99,
+        "power": 99999,
+        "race": "禁断ソニック・コマンド/イニシャルズX",
+        "civ": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd21-007b.jpg",
+        "breaker": 3,
+        "g174Start": [],
+        "g2529CreatureSpellProtection": null,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "g819CreatureNameIncludes": "禁断"
+            },
+            "grants": {
+              "g2529CreatureSpellProtection": 5
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "seals",
+                "opponent": true,
+                "min": 1
+              }
+            },
+            "defs": [
+              {
+                "op": "Execute",
+                "origin": "grave",
+                "creatureOnly": true,
+                "filter": {
+                  "creature": true,
+                  "race": "コマンド",
+                  "any": [
+                    {
+                      "color": "闇"
+                    },
+                    {
+                      "color": "火"
+                    }
+                  ]
+                },
+                "optional": false
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2529",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2528,
-    "checkedAt": "2026-12-03T13:02:23.468Z",
-    "baseCount": 11550,
+    "phase": 2529,
+    "checkedAt": "2026-12-03T13:29:15.170Z",
+    "baseCount": 11553,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11553,
+    "totalCount": 11556,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43473/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -431046,6 +431295,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/49092/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2528,
+        "checkedAt": "2026-12-03T13:02:23.468Z",
+        "baseCount": 11550,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11553,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43473/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

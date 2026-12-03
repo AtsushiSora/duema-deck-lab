@@ -285,7 +285,7 @@ export function createSixPhotoRules(api){
  function summonAuras560(s,p,c){const out={mandatory:0,optional:0,zeroMandatory:0,zeroOptional:0};if(c.type!=='creature'||c.crossing)return out;const fits=f=>
   (!f.g853Soul||hasSoul(c,f.g853Soul))&&(!f.g990PrintedNoAbilities||matches(s,p,{cardId:c.id,uid:c.executionUid},{g990PrintedNoAbilities:true}))&&(!f.g1123ManaBirthFromMana||c.summonOrigin==='mana'&&c.g296ManaBirth!==undefined&&cost(c)>0)&&(!f.g836NameIds||f.g836NameIds.includes(c.id)||c.g1059DoubleCross)&&(!f.g832NameIncludes||exactName(creatureFaceName(c)).includes(f.g832NameIncludes))&&(!f.g756Colorless||colors(c).length===0)&&(!f.any||f.any.some(fits))&&(!f.race||race(c,f.race))&&(!f.raceAny||f.raceAny.some(q=>race(c,q)))&&(!f.color||colors(c).includes(f.color))&&(!f.evolution||api.isEvolution({cardId:c.id})||!!c.neoEvolution&&!!c.g27BaseUid)&&(f.minPower===undefined||c.power==='∞'||Number(c.power)>=f.minPower)&&(f.min===undefined||cost({...c,cost:c.printedCost??c.cost})>=f.min)&&(f.max===undefined||cost({...c,cost:c.printedCost??c.cost})<=f.max);
   for(const who of[p,1-p])for(const x of s.players[who].battle){if(x.sealed)continue;const d=effective(x,s);for(const r of[...(d.g290SummonAura?[d.g290SummonAura]:[]),...(d.g349SummonAuras||[])]){if(!api.isCreature(s,x)&&!(r.g560Element&&d.type==='seed')&&!(r.g560D2Field&&d.type==='field'&&d.d2Field)&&!(r.g1480Fortress&&d.type==='field'&&d.dragheart)&&!(r.g2365Weapon&&d.type==='weapon'&&d.dragheart)&&!(r.g1635Lunar&&d.type==='field'&&d.g1635Lunar)&&!(r.g1789Dragonic&&d.type==='field'&&d.g1789Dragonic)||who!==p&&!r.both)continue;const match=r.filter?fits(r.filter):r.neo?!!c.neoEvolution:r.color?colors(c).includes(r.color):race(c,r.race);if(!match)continue;let state=s;if(r.g560InUse&&who===p&&(c.summonOrigin||'hand')==='hand'){const uid=c.executionUid??s.players[p].hand.find(y=>y.cardId===c.id)?.uid;state={...s,players:s.players.map((v,q)=>q===p?{...v,hand:v.hand.filter(y=>y.uid!==uid)}:v)};}if(r.condition&&!ownCondition(state,who,r.condition))continue;
-   const count=r.g912CountRace?creatures(s,who).filter(y=>!y.sealed&&race(effective(y,s),r.g912CountRace)).length:1;
+   const count=r.g2529OtherRupia?rupiaCount2529(s,who,x.uid):r.g912CountRace?creatures(s,who).filter(y=>!y.sealed&&race(effective(y,s),r.g912CountRace)).length:1;
    const amount=r.amount*count;
    out[r.g560Optional?'optional':'mandatory']+=amount;
    if(r.g756ZeroFloor)out[r.g560Optional?'zeroOptional':'zeroMandatory']+=amount;
@@ -471,6 +471,7 @@ export function createSixPhotoRules(api){
   const parts=x.godLinks?.length?[x,...x.godLinks].map(y=>creatureFaceName(card(y.cardId))):[creatureFaceName(identity)];
   return [...parts,...(identity.additionalNames||[])].map(exactName);
  };
+ const rupiaCount2529=(s,p,excludeUid)=>creatures(s,p).filter(x=>x.uid!==excludeUid&&!x.sealed&&!x.faceDown&&battleNames676(s,x).some(name=>name.includes('ルピア'))).length;
  const attackNames1081=(s,x)=>battleNames676(s,x);
  function chainMatches838(s,rows,chosen){
   const names=new Set(battleNames676(s,chosen));
@@ -1432,7 +1433,7 @@ export function createSixPhotoRules(api){
      try{ready=ownCondition(s,p,condition,source.uid);}finally{civilAuraReading.delete(s);}
      if(!ready)continue;
     }else if(condition&&!ownCondition(s,p,condition,source.uid))continue;
-    for(const [key,rawValue]of Object.entries(aura.grants)){const value=key==='attackBonus'&&aura.g1813GraveFireAttackBonus?rawValue+aura.g1813GraveFireAttackBonus*s.players[p].grave.filter(y=>faces(api.zoneCard(s,p,y,'grave')).some(c=>colors(c).includes('火'))).length:rawValue;if(racesOnly&&key!=='raceAdd')continue;if(out===c)out={...c};if(key==='slayer'){out.slayer=true;slayers++;}else if(key==='breaker')out.breaker=out.breaker==='∞'||value==='∞'?'∞':Math.max(Number(out.breaker)||1,value);else if(key==='attackBonus')out.attackBonus=(out.attackBonus||0)+value;else if(key==='extraBreak')out.extraBreak=(out.extraBreak||0)+value;else if(key==='raceAdd')out.race=[...new Set([...String(out.race||'').split('/').filter(Boolean),...value])].join('/');else out[key]=value;}
+    for(const [key,rawValue]of Object.entries(aura.grants)){const value=key==='extraBreak'&&aura.g2529RupiaBreak?rawValue+rupiaCount2529(s,p):key==='attackBonus'&&aura.g1813GraveFireAttackBonus?rawValue+aura.g1813GraveFireAttackBonus*s.players[p].grave.filter(y=>faces(api.zoneCard(s,p,y,'grave')).some(c=>colors(c).includes('火'))).length:rawValue;if(racesOnly&&key!=='raceAdd')continue;if(out===c)out={...c};if(key==='slayer'){out.slayer=true;slayers++;}else if(key==='breaker')out.breaker=out.breaker==='∞'||value==='∞'?'∞':Math.max(Number(out.breaker)||1,value);else if(key==='attackBonus')out.attackBonus=(out.attackBonus||0)+value;else if(key==='extraBreak')out.extraBreak=(out.extraBreak||0)+value;else if(key==='raceAdd')out.race=[...new Set([...String(out.race||'').split('/').filter(Boolean),...value])].join('/');else out[key]=value;}
    }
   }
   if(!racesOnly&&!goatRaceReading.has(s)){
