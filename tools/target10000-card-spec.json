@@ -188408,5 +188408,181 @@
         ]
       }
     }
+  },
+  "dm26ex4-018": {
+    "phase": 2531,
+    "faces": [
+      {
+        "name": "NIGHTMAREの逆転撃",
+        "typeText": "呪文",
+        "civilizationText": "水/闇/火/自然",
+        "civilizations": [
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "逆転撃 {wdfn04}：クリーチャーが自分を攻撃する時、その攻撃中に「逆転撃」を使っていなければ、この呪文を自分の手札からコストを支払わずに唱えてもよい。そうしたら、次の自分のターンのはじめに{wdfn04}を支払う。支払えなければ、自分はゲームに負ける。\n相手のクリーチャーを１体選び、持ち主の超次元ゾーンに置く。\nGR召喚を３回する。このターン、それらのGRクリーチャーに「スピードアタッカー」と「スレイヤー」と「ブロッカー」を与える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "reverseCast": {
+        "cost": 4,
+        "civilization": [
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "extra",
+          "toOwnerExtra": true
+        },
+        {
+          "op": "GrSummon1498",
+          "grant": {
+            "speedAttacker": true,
+            "slayer": true,
+            "blocker": true
+          },
+          "spell": true
+        },
+        {
+          "op": "GrSummon1498",
+          "grant": {
+            "speedAttacker": true,
+            "slayer": true,
+            "blocker": true
+          },
+          "spell": true
+        },
+        {
+          "op": "GrSummon1498",
+          "grant": {
+            "speedAttacker": true,
+            "slayer": true,
+            "blocker": true
+          },
+          "spell": true
+        }
+      ]
+    }
+  },
+  "dmex15-b011": {
+    "phase": 2531,
+    "faces": [
+      {
+        "name": "ジョー！ジョー！友ジョー！",
+        "typeText": "呪文",
+        "civilizationText": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "自分のターンのはじめに、この呪文が自分のマナゾーンにあれば、手札に戻してもよい。\n自分の山札の上から５枚を見る。その中から、コスト９以下の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーをそれぞれ１体ずつ選び、出してもよい。その後、残りを手札に加える。次の自分のターンのはじめまで、こうして出したクリーチャーに「スピードアタッカー」「スレイヤー」「ブロッカー」を与える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 0,
+      "g2531ManaReturn": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "g841DeckPeek": true,
+          "limit": 5,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 9
+          },
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "rest": "hand",
+          "g2147GrantUntilStart": {
+            "speedAttacker": true,
+            "slayer": true,
+            "blocker": true
+          }
+        }
+      ]
+    }
+  },
+  "dm25ex3-TD10": {
+    "phase": 2531,
+    "faces": [
+      {
+        "name": "ジョー！ジョー！友ジョー！",
+        "typeText": "呪文",
+        "civilizationText": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "自分のターンのはじめに、この呪文が自分のマナゾーンにあれば、手札に戻してもよい。\n自分の山札の上から５枚を見る。その中から、コスト９以下のクリーチャーを各文明１体ずつ出してもよい。その後、残りを手札に加える。次の自分のターンのはじめまで、こうして出したクリーチャーに「スピードアタッカー」と「スレイヤー」と「ブロッカー」を与える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 0,
+      "g2531ManaReturn": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "g841DeckPeek": true,
+          "limit": 5,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 9
+          },
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "rest": "hand",
+          "g2147GrantUntilStart": {
+            "speedAttacker": true,
+            "slayer": true,
+            "blocker": true
+          }
+        }
+      ]
+    }
   }
 }

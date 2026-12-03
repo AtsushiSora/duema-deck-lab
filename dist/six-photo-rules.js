@@ -7437,6 +7437,11 @@ export function createSixPhotoRules(api){
    ]);
   break;
  }
+ case'g34_ManaReturn2531':{
+  const y=own.mana.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial&&!y.faceDown);
+  if(y&&api.canMoveZone(s,t.p,'mana')&&!api.spellIgnored(s,card(y)))choice(s,t,'マナゾーンの'+card(y).name+'を手札に戻す？',[opt('手札に戻す',true,10,y.cardId),skip()]);
+  break;
+ }
  case'g34_ManaStart1131':{
   const y=own.mana.find(x=>x.uid===t.uid&&!x.faceDown&&(x.zoneSerial||0)===t.serial);
   if(y&&own.mana.length>=card(y).g1131ManaStart&&api.canMoveZone(s,t.p,'mana')&&canPut(s,t.p,y,'mana'))
@@ -12798,6 +12803,7 @@ export function createSixPhotoRules(api){
    if(t.afterUnder1131)start(s,t,t.afterUnder1131);
   }
  }break;
+ case'g34_ManaReturn2531':if(v&&own.mana.some(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial&&!y.faceDown)&&!api.spellIgnored(s,card(t.source)))zoneMove(s,t.p,'mana',t.uid,'hand',t);break;
  case'g34_ManaStart1131':if(v&&own.mana.some(x=>x.uid===t.uid&&!x.faceDown&&(x.zoneSerial||0)===t.serial)&&api.canMoveZone(s,t.p,'mana'))
   put(s,{...t,op:'g34_Put',origin:'mana',target:t.uid});
   break;
@@ -15403,7 +15409,9 @@ const grave=s.players[p].grave.flatMap(x=>{
    uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0,colors
   })}];
  });
- const mana=s.players[p].mana.flatMap(x=>!x.faceDown&&card(x).g1131ManaStart?[{
+ const mana=s.players[p].mana.flatMap(x=>!x.faceDown&&card(x).g2531ManaReturn&&!api.spellIgnored(s,card(x))?[{
+  uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_ManaReturn2531',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})
+ }]:!x.faceDown&&card(x).g1131ManaStart?[{
   uid:x.uid,source:x.cardId,effect:'extended',
   task:task('g34_ManaStart1131',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})
  }]:[]);

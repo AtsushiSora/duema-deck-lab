@@ -390619,22 +390619,136 @@
       },
       "supportBatch": "phase-2530",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-018",
+      "name": "NIGHTMAREの逆転撃",
+      "civ": "水/闇/火/自然",
+      "civilizations": [
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "逆転撃 {wdfn04}：クリーチャーが自分を攻撃する時、その攻撃中に「逆転撃」を使っていなければ、この呪文を自分の手札からコストを支払わずに唱えてもよい。そうしたら、次の自分のターンのはじめに{wdfn04}を支払う。支払えなければ、自分はゲームに負ける。\n相手のクリーチャーを１体選び、持ち主の超次元ゾーンに置く。\nGR召喚を３回する。このターン、それらのGRクリーチャーに「スピードアタッカー」と「スレイヤー」と「ブロッカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-018",
+      "limit": 4,
+      "reverseCast": {
+        "cost": 4,
+        "civilization": [
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "extra",
+          "toOwnerExtra": true
+        },
+        {
+          "op": "GrSummon1498",
+          "grant": {
+            "speedAttacker": true,
+            "slayer": true,
+            "blocker": true
+          },
+          "spell": true
+        },
+        {
+          "op": "GrSummon1498",
+          "grant": {
+            "speedAttacker": true,
+            "slayer": true,
+            "blocker": true
+          },
+          "spell": true
+        },
+        {
+          "op": "GrSummon1498",
+          "grant": {
+            "speedAttacker": true,
+            "slayer": true,
+            "blocker": true
+          },
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2531",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex15-b011",
+      "name": "ジョー！ジョー！友ジョー！",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "spell",
+      "cost": 9,
+      "power": 0,
+      "race": "",
+      "text": "自分のターンのはじめに、この呪文が自分のマナゾーンにあれば、手札に戻してもよい。\n自分の山札の上から５枚を見る。その中から、コスト９以下の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーをそれぞれ１体ずつ選び、出してもよい。その後、残りを手札に加える。次の自分のターンのはじめまで、こうして出したクリーチャーに「スピードアタッカー」「スレイヤー」「ブロッカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-b011",
+      "limit": 4,
+      "g2531ManaReturn": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LookDeploy530",
+          "n": 5,
+          "g841DeckPeek": true,
+          "limit": 5,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 9
+          },
+          "g1989ColorSlots": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "rest": "hand",
+          "g2147GrantUntilStart": {
+            "speedAttacker": true,
+            "slayer": true,
+            "blocker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2531",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2530,
-    "checkedAt": "2026-12-03T13:44:23.087Z",
-    "baseCount": 11556,
-    "newEffectCards": 3,
+    "phase": 2531,
+    "checkedAt": "2026-12-03T14:00:16.543Z",
+    "baseCount": 11559,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11559,
+    "totalCount": 11561,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45084/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37310/"
+      "https://dm.takaratomy.co.jp/rule/qa/39762/"
     ],
     "next": [
-      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -431530,6 +431644,22 @@
         ],
         "next": [
           "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2530,
+        "checkedAt": "2026-12-03T13:44:23.087Z",
+        "baseCount": 11556,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11559,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45084/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37310/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
