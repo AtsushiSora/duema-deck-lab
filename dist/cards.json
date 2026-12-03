@@ -392132,17 +392132,63 @@
       },
       "supportBatch": "phase-2550",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-024",
+      "name": "紅蓮の流派 テスタ・ロッサ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "アウトレイジMAX",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、このクリーチャーよりパワーが小さいクリーチャーを１体破壊してもよい。\nアッパー・ゴー：クリーチャーが破壊された時、このクリーチャーの下に裏向きのカードがなければ、自分の山札の上から１枚目を裏向きのまま、このクリーチャーの下に置く。\nこのクリーチャーの下に裏向きのカードがあれば、このクリーチャーのパワーを+5000し、「W・ブレイカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-024",
+      "limit": 4,
+      "speedAttacker": true,
+      "g34Attack": [
+        {
+          "op": "TargetBelowSource692",
+          "anyOwner": true,
+          "optional": true,
+          "to": "grave"
+        }
+      ],
+      "g303DeathWatch": {
+        "both": true,
+        "self": true,
+        "defs": [
+          {
+            "op": "UpperGo2551"
+          }
+        ]
+      },
+      "g260Self": {
+        "filter": {
+          "g2551FaceDownUnder": true
+        },
+        "grants": {
+          "power": 5000,
+          "breaker": 2
+        }
+      },
+      "supportBatch": "phase-2551",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2550,
-    "checkedAt": "2026-12-03T19:42:06.818Z",
-    "baseCount": 11589,
-    "newEffectCards": 2,
+    "phase": 2551,
+    "checkedAt": "2026-12-03T19:58:26.855Z",
+    "baseCount": 11591,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11591,
+    "totalCount": 11592,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/40883/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -433354,6 +433400,20 @@
           "https://dm.takaratomy.co.jp/rule/qa/38686/",
           "https://dm.takaratomy.co.jp/rule/qa/38684/",
           "https://dm.takaratomy.co.jp/rule/qa/38628/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2550,
+        "checkedAt": "2026-12-03T19:42:06.818Z",
+        "baseCount": 11589,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11591,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

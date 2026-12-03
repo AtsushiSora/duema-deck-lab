@@ -965,7 +965,9 @@ export function createSixPhotoRules(api){
     (!filter.condition||ownCondition(s,p,filter.condition,y.uid,y.incarnation||0))&&matches(s,p,x,filter);
   });
  }
+ const faceDownUnder2551=x=>(x?.under||[]).flatMap(api.allLayers).some(y=>y.faceDown);
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g2551FaceDownUnder){const host=sourceHost474(s,{uid:sourceUid,incarnation:sourceIncarnation});return !!host&&!host.x.sealed&&faceDownUnder2551(host.x);}
   if(f.g2520BattleManaCreatures!==undefined)return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).length+s.players[p].mana.filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,'mana')).some(c=>c.type==='creature')).length>=f.g2520BattleManaCreatures;
   if(f.g2518FireDragonSum){const qualifies=c=>c.type==='creature'&&colors(c).includes('火')&&race(c,'ドラゴン');return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&qualifies(effective(x,s))).length+s.players[p].grave.filter(x=>faces(api.zoneCard(s,p,x,'grave')).some(qualifies)).length>=f.g2518FireDragonSum;}
   if(f.g2515OwnSev)return creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).includes(exactName('セブ・コアクマン')));
@@ -3888,6 +3890,11 @@ export function createSixPhotoRules(api){
   const host=sourceHost474(s,t);
   const equipped=host?own.battle.some(y=>card(y).type==='weapon'&&y.weaponTo?.uid===host.x.uid&&y.weaponTo.incarnation===(host.x.incarnation||0)):t.g2364HadWeapon;
   if(equipped===false||!host&&card(t.source).type==='spell')start(s,t,t.defs);
+  break;
+ }
+ case'g34_UpperGo2551':{
+  const host=sourceHost474(s,t);
+  if(host&&!host.x.sealed&&api.isCreature(s,host.x)&&!faceDownUnder2551(host.x))start(s,t,[{op:'DeckBase1067',faceDown:true}]);
   break;
  }
  case'g34_FormerBasesHand2549':{
@@ -7426,11 +7433,11 @@ export function createSixPhotoRules(api){
   const top=api.takeTop(s,t.p);
   if(!top)break;
   // Rule 101.3: the known top position still identifies the card if revealing is prohibited.
-  if(!api.deckLocked(s,t.p))
+  if(!t.faceDown&&!api.deckLocked(s,t.p))
    api.log(s,t.p,'reveal',card(t.source).name+'：山札の上を公開：'+card(top).name,{cardId:top.cardId});
   const graveReplacement=!api.deckGraveBlocked2421(s,t.p)&&s.players.some(own=>own.battle.some(x=>effective(x,s).deckRedirect));
   if(graveReplacement&&!api.deckShuffleActive1365(s)){clear(top,'grave');api.addZone(s,t.p,'grave',top);}
-  else api.attachDeckUnder2430(s,t.p,host.x,top);
+  else api.attachDeckUnder2430(s,t.p,host.x,top,{faceDown:!!t.faceDown});
   api.deckCheck(s,t.p);
   break;
  }

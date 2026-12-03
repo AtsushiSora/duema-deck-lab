@@ -191734,5 +191734,53 @@
         "g1724FinalGrant": null
       }
     }
+  },
+  "dmex18-024": {
+    "phase": 2551,
+    "faces": [
+      {
+        "name": "紅蓮の流派 テスタ・ロッサ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、このクリーチャーよりパワーが小さいクリーチャーを１体破壊してもよい。\nアッパー・ゴー：クリーチャーが破壊された時、このクリーチャーの下に裏向きのカードがなければ、自分の山札の上から１枚目を裏向きのまま、このクリーチャーの下に置く。\nこのクリーチャーの下に裏向きのカードがあれば、このクリーチャーのパワーを+5000し、「W・ブレイカー」を与える。",
+        "race": "アウトレイジMAX",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "g34Attack": [
+        {
+          "op": "TargetBelowSource692",
+          "anyOwner": true,
+          "optional": true,
+          "to": "grave"
+        }
+      ],
+      "g303DeathWatch": {
+        "both": true,
+        "self": true,
+        "defs": [
+          {
+            "op": "UpperGo2551"
+          }
+        ]
+      },
+      "g260Self": {
+        "filter": {
+          "g2551FaceDownUnder": true
+        },
+        "grants": {
+          "power": 5000,
+          "breaker": 2
+        }
+      }
+    }
   }
 }

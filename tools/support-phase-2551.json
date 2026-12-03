@@ -1,0 +1,355 @@
+{
+  "phase": 2551,
+  "baseline": "dcb5f89fac2eb7eddc9b44f16ef87d878adc608e",
+  "checkedAt": "2026-12-03T19:58:26.855Z",
+  "baseCount": 11591,
+  "target": 11849,
+  "description": "Complete GurenTestarossa UpperGo using existing native death watcher, hidden physical deck attachment and conditional self grants.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40883/"
+  ],
+  "cards": [
+    {
+      "id": "dmex18-024",
+      "name": "紅蓮の流派 テスタ・ロッサ",
+      "canonicalId": "dmex18-024",
+      "printId": "dmex18-024",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-024",
+      "faces": [
+        {
+          "name": "紅蓮の流派 テスタ・ロッサ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、このクリーチャーよりパワーが小さいクリーチャーを１体破壊してもよい。\nアッパー・ゴー：クリーチャーが破壊された時、このクリーチャーの下に裏向きのカードがなければ、自分の山札の上から１枚目を裏向きのまま、このクリーチャーの下に置く。\nこのクリーチャーの下に裏向きのカードがあれば、このクリーチャーのパワーを+5000し、「W・ブレイカー」を与える。",
+          "race": "アウトレイジMAX",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "g34Attack": [
+          {
+            "op": "TargetBelowSource692",
+            "anyOwner": true,
+            "optional": true,
+            "to": "grave"
+          }
+        ],
+        "g303DeathWatch": {
+          "both": true,
+          "self": true,
+          "defs": [
+            {
+              "op": "UpperGo2551"
+            }
+          ]
+        },
+        "g260Self": {
+          "filter": {
+            "g2551FaceDownUnder": true
+          },
+          "grants": {
+            "power": 5000,
+            "breaker": 2
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex18-024.jpg",
+      "imageSha256": "6ba41605c415462efa64f9f1d7cc4d9b186a3ecdd01182fe64d967243a3dbe4c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex18-024-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ea52134b761c59014b550c3859cf4625ab73fc43ed7848842f34beab895c8cc5",
+        "allSearchIds": [
+          "promoy12-062",
+          "dmr11-053",
+          "dmr11-053M",
+          "dm23ex1-063",
+          "dm23bd6-050",
+          "dmrp22-TF2",
+          "dmrp22-T2",
+          "dmex16-009",
+          "dmr10-002",
+          "promoy23-045",
+          "dm24ex2-Cho046",
+          "dm24ex3-TF42",
+          "dm24rp2-T12",
+          "dm24ex4-PR053",
+          "dm23ex1-074",
+          "dm24ex4-093",
+          "dm23ex1-084",
+          "dm22rp1-TF5",
+          "dm22rp2-TF4",
+          "dm22rp2x-TF4",
+          "dm22rp1-T5",
+          "dm22rp2-T4",
+          "dmbd17-010",
+          "dmx22b-154",
+          "dm24ex3-rp2TR05",
+          "dm24rp2-TR05",
+          "dmr11-s05",
+          "dmex16-008",
+          "promoy12-027",
+          "dmr09-032",
+          "dmex18-024",
+          "dm25ex2-095",
+          "promoy23-003",
+          "promoy23-006",
+          "promoy22-009",
+          "dmrp21-TF19",
+          "dmrp22-TF20",
+          "dmrp21-T19",
+          "dmrp22-T20",
+          "dm26rp2-T010",
+          "dmrp18-083",
+          "dm23ex1-076",
+          "dm26bd1-035",
+          "dm22bd2-017",
+          "dm24sd1-008"
+        ],
+        "allExactPrints": [
+          "dmex18-024"
+        ],
+        "excluded": [
+          {
+            "id": "promoy12-062",
+            "name": "不屈！熱血!! テスタ・ロッサ"
+          },
+          {
+            "id": "dmr11-053",
+            "name": "不屈！熱血!! テスタ・ロッサ"
+          },
+          {
+            "id": "dmr11-053M",
+            "name": "不屈！熱血!! テスタ・ロッサ"
+          },
+          {
+            "id": "dm23ex1-063",
+            "name": "勇気と知識 テスタ・ロッサ&アリス / 「行くぜアリス!」「行けるわテスタ!」"
+          },
+          {
+            "id": "dm23bd6-050",
+            "name": "勇気と知識 テスタ・ロッサ&アリス / 「行くぜアリス!」「行けるわテスタ!」"
+          },
+          {
+            "id": "dmrp22-TF2",
+            "name": "勇気と知識 テスタ・ロッサ&アリス / 「行くぜアリス!」「行けるわテスタ!」"
+          },
+          {
+            "id": "dmrp22-T2",
+            "name": "勇気と知識 テスタ・ロッサ&アリス / 「行くぜアリス!」「行けるわテスタ!」"
+          },
+          {
+            "id": "dmex16-009",
+            "name": "勇気と知識 テスタ・ロッサ&アリス / 「行くぜアリス!」「行けるわテスタ!」"
+          },
+          {
+            "id": "dmr10-002",
+            "name": "灼熱の斬撃 テスタ・ロッサ"
+          },
+          {
+            "id": "promoy23-045",
+            "name": "灼熱の演奏 テスタ・ロッサ"
+          },
+          {
+            "id": "dm24ex2-Cho046",
+            "name": "灼熱の演奏 テスタ・ロッサ"
+          },
+          {
+            "id": "dm24ex3-TF42",
+            "name": "灼熱の演奏 テスタ・ロッサ"
+          },
+          {
+            "id": "dm24rp2-T12",
+            "name": "灼熱の演奏 テスタ・ロッサ"
+          },
+          {
+            "id": "dm24ex4-PR053",
+            "name": "灼熱の演奏 テスタ・ロッサ"
+          },
+          {
+            "id": "dm23ex1-074",
+            "name": "灼熱の演奏 テスタ・ロッサ"
+          },
+          {
+            "id": "dm24ex4-093",
+            "name": "灼熱の演奏 テスタ・ロッサ"
+          },
+          {
+            "id": "dm23ex1-084",
+            "name": "灼熱の闘志 テスタ・ロッサ"
+          },
+          {
+            "id": "dm22rp1-TF5",
+            "name": "灼熱の闘志 テスタ・ロッサ"
+          },
+          {
+            "id": "dm22rp2-TF4",
+            "name": "灼熱の闘志 テスタ・ロッサ"
+          },
+          {
+            "id": "dm22rp2x-TF4",
+            "name": "灼熱の闘志 テスタ・ロッサ"
+          },
+          {
+            "id": "dm22rp1-T5",
+            "name": "灼熱の闘志 テスタ・ロッサ"
+          },
+          {
+            "id": "dm22rp2-T4",
+            "name": "灼熱の闘志 テスタ・ロッサ"
+          },
+          {
+            "id": "dmbd17-010",
+            "name": "灼熱の闘志 テスタ・ロッサ"
+          },
+          {
+            "id": "dmx22b-154",
+            "name": "灼熱憤怒 テスタ・ロッサ"
+          },
+          {
+            "id": "dm24ex3-rp2TR05",
+            "name": "灼熱連鎖 テスタ・ロッサ"
+          },
+          {
+            "id": "dm24rp2-TR05",
+            "name": "灼熱連鎖 テスタ・ロッサ"
+          },
+          {
+            "id": "dmr11-s05",
+            "name": "灼熱連鎖 テスタ・ロッサ"
+          },
+          {
+            "id": "dmex16-008",
+            "name": "灼熱連鎖 テスタ・ロッサ"
+          },
+          {
+            "id": "promoy12-027",
+            "name": "紅き血の テスタ・ロッサ"
+          },
+          {
+            "id": "dmr09-032",
+            "name": "紅き血の テスタ・ロッサ"
+          },
+          {
+            "id": "dm25ex2-095",
+            "name": "親愛なる友 テスタ・ロッサ"
+          },
+          {
+            "id": "promoy23-003",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "promoy23-006",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "promoy22-009",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "dmrp21-TF19",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "dmrp22-TF20",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "dmrp21-T19",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "dmrp22-T20",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "dm26rp2-T010",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "dmrp18-083",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "dm23ex1-076",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "dm26bd1-035",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "dm22bd2-017",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          },
+          {
+            "id": "dm24sd1-008",
+            "name": "赤い稲妻 テスタ・ロッサ"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T19:58:26.855Z",
+        "sha256": "86f77ebe445b7fc6dab1571b5bb4e67d796989430dbd96d3f13e99b52ba3756a",
+        "facesMatched": true,
+        "imageSha256": "6ba41605c415462efa64f9f1d7cc4d9b186a3ecdd01182fe64d967243a3dbe4c"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40883/",
+      "sha256": "046a803d63992815ceba0a26f436c3ea3c939a93f60c47a2ba059e6c44528fef",
+      "checkedAt": "2026-12-03T19:58:26.855Z",
+      "reproduced": true,
+      "tests": "tests/standard2551-effects.test.mjs",
+      "ruling": "よくある質問 Q《紅蓮の流派 テスタ・ロッサ》が破壊された場合、この「クリーチャーが破壊された時」の能力はどうなりますか？ A能力はトリガーしますが何も起きません。墓地にある《紅蓮の流派 テスタ・ロッサ》の下にカードを置くことはできませんので、何もせず処理が終わります。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmrp14-s10",
+      "name": "マテン龍樹",
+      "reason": "Full original text/image source and QA33618 researched; whole grave/mana exchange must be one replacement-aware exchange, including Courtney colors, actual mana arrivals/SpaceCharge, GR/psychic returns and impossible/empty exchange. No sequential blanket move approximation or partial registration."
+    },
+    {
+      "id": "dmex08-169",
+      "name": "緊急プレミアム殿堂",
+      "reason": "Full official definition/single-print record researched; abstract whole card-name choice and temporary both-player enter/cast/ignore scope must share native name/zone locks; not partially counted."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm24ex2-034",
+      "dmrp14-s10",
+      "dmex08-169"
+    ],
+    "rulingScope": "Single original full image read (Fire5/5000 OutrageMAX, mana1), exact print/name and full original QA40883 checked. Speed Attacker; optional any-owner lower-power attack destruction, actual 5000/10000 live power comparison. Existing both-side native creature-death watcher includes own death, but source must remain actual creature for hidden under placement. New UpperGo task tests whether any physical under card is face-down at resolution, then uses DeckBase1067 hidden mode plus native deck attachment/replacements, no reveal or new entry. Conditional own source grant adds5000/W iff at least one face-down physical card under. Existing IDs, schemas, save and online supported. Forty-six distinct focused cases include mandatory own/enemy death on both turns, source self death QA40883, multiple simultaneous triggers, stack face-down visibility to both accounts, last-card deck loss, pending source silence, actual NEO evolution, stale battlefield visits, Kikuchi/Kareiko/Ningyo and deck look/grave prohibitions. Thirteen related cases cover existing public top-under reveal, unrelated native hidden-under attachment and existing conditional self grant. Source IDs/save formats unchanged; no full-suite rerun.",
+    "focusedRun": "coverage-2551",
+    "resolvedAttempts": "Initial focused30/36 pass. Six fixture failures: expected intermediary TargetBelowSource692 choice rather than its immediate native Target; target fixture inst accepts only id and ignored the props argument, so face-down under cards are now explicit object spreads. All six failed cases passed, with two strengthened silence/grant cases also rerun. New edge8/10 pass; two fixture failures expected deployEvolution instead of native extended g34_Put base selection. Both corrected cases passed. No runtime fixes were necessary after initial complete implementation."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T19:58:26.855Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmex18-024": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
