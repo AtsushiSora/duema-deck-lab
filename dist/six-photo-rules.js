@@ -10181,6 +10181,20 @@ export function createSixPhotoRules(api){
    seen.push(x.uid);if(costs.includes(t.recoverCost))zoneMove(s,t.p,'grave',x.uid,'hand',t);
   }break;
  }
+ case'g34_KatsMill2488':{
+  const moved=api.mill(s,t.p,3,{together:true})||[];
+  if(moved.length&&s.winner===null)put(s,{...t,op:'g34_KatsCost2488',total:0,
+   costRows:moved.map(x=>[...new Set(faces(card(x)).map(c=>cost(c)===Infinity?'∞':cost(c)))])});
+  break;
+ }
+ case'g34_KatsCost2488':{
+  const [costs,...rest]=t.costRows;
+  if(!costs){start(s,t,[{op:'Select',origin:'battle',owner:'opponent',n:'all',optional:true,
+   to:'grave',g173Targets:true,g193Select:true,filter:{creature:true},
+   ...(t.total==='∞'?{}:{g513CostBudget:t.total}),title:'墓地に置いたカードの合計コスト以下になるよう破壊するクリーチャーを選ぶ'}]);break;}
+  if(costs.length>1){choice(s,t,'墓地に置いたツインパクトのどちらのコストを参照する？',costs.map(n=>opt('コスト'+n,n,n==='∞'?100:n)));break;}
+  put(s,{...t,costRows:rest,total:t.total==='∞'||costs[0]==='∞'?'∞':t.total+costs[0]});break;
+ }
  case'g34_MillThenDestroyByCost':{
   const top=api.takeTop(s,t.p);
   if(top){
@@ -13800,6 +13814,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_DollarCost2199':put(s,{...t,op:'g34_DollarCollect2199',recoverCost:v,seen:[]});break;
  case'g34_DollarCollect2199':if(v===t.recoverCost)zoneMove(s,t.p,'grave',t.target,'hand',t);put(s,{...t,seen:[...t.seen,t.target]});break;
+ case'g34_KatsCost2488':if(t.costRows[0]?.includes(v))put(s,{...t,costRows:t.costRows.slice(1),total:t.total==='∞'||v==='∞'?'∞':t.total+v});break;
  case'g34_MilledCost':
   if(t.costs.includes(v))start(s,t,[{...t.target,filter:v==='∞'?{}:{max:v}}]);
   break;

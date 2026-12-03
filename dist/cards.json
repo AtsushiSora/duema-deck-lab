@@ -385966,20 +385966,100 @@
       },
       "supportBatch": "phase-2487",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr11-v02",
+      "name": "無法伝説 カツマスター",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 15000,
+      "race": "アウトレイジMAX",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、自分の山札の上から３枚を墓地に置いてもよい。そうした場合、相手のクリーチャーを、コストの合計がその３枚のコストの合計以下になるように好きな枚数選び、破壊する。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\nドロン・ゴー：このクリーチャーが破壊された時、名前に《無》または《法》とあるエグザイル・クリーチャーを１体、自分の手札からバトルゾーンに出してもよい。\n自分の他の、名前に《無法》とあるエグザイル・クリーチャーをバトルゾーンに出すことはできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-v02",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 3,
+      "g1490Exile": true,
+      "g1490ExileLimit": "無法",
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "title": "山札の上から3枚を墓地に置いてコスト合計以下のクリーチャーを破壊する？",
+          "defs": [
+            {
+              "op": "KatsMill2488"
+            }
+          ]
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "g2402Doron": true,
+          "filter": {
+            "g1490Exile": true,
+            "g220NameAny": [
+              "無",
+              "法"
+            ]
+          }
+        }
+      ],
+      "supportBatch": "phase-2488",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp15-km2",
+      "name": "メテヲシャワァ・ヲヲロラシアタァ",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 12000,
+      "race": "フェニックス/美孔麗王国",
+      "text": "ビビッドロー [wf05]（自分のターン中、攻撃の前にこのクリーチャーをドローした時、表向きにしてもよい。そうしたら、このターンこのクリーチャーを[wf05]支払って召喚してもよい）\nスピードアタッカー\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、カードを３枚引く。\nこのクリーチャーは、ブロックされない。\nこのクリーチャーの攻撃中、自分の手札の枚数以下のコストを持つクリーチャーを、相手はバトルゾーンに出せない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-km2",
+      "limit": 4,
+      "g1335VividDraw": 5,
+      "speedAttacker": true,
+      "breaker": 3,
+      "unblockable": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 3
+        }
+      ],
+      "g2488AttackHandLock": true,
+      "supportBatch": "phase-2488",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2487,
-    "checkedAt": "2026-12-03T03:55:37.712Z",
-    "baseCount": 11469,
+    "phase": 2488,
+    "checkedAt": "2026-12-03T04:05:01.085Z",
+    "baseCount": 11471,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11471,
+    "totalCount": 11473,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36043/",
-      "https://dm.takaratomy.co.jp/rule/qa/45055/",
-      "https://dm.takaratomy.co.jp/rule/qa/44658/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36973/",
+      "https://dm.takaratomy.co.jp/rule/qa/40940/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -426205,6 +426285,23 @@
         "totalCount": 11469,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2487,
+        "checkedAt": "2026-12-03T03:55:37.712Z",
+        "baseCount": 11469,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11471,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36043/",
+          "https://dm.takaratomy.co.jp/rule/qa/45055/",
+          "https://dm.takaratomy.co.jp/rule/qa/44658/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
