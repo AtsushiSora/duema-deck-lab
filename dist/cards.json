@@ -386511,20 +386511,186 @@
       },
       "supportBatch": "phase-2493",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-S11",
+      "name": "モーニング・ABYFLHA・カイザー",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "キング・コマンド・ドラゴン/エイリアン",
+      "text": "各ターンに１度、クリーチャーが出た時、カードを１枚引いてもよい。\n覚醒：自分のマナゾーンにカードが置かれた時、自分のマナゾーンにカードが６枚以上あれば、このクリーチャーをコストが大きいほうに裏返す。\n【呪文面】\nW・ブレイカー\nガードマン\n各ターンに１度、クリーチャーが出た時、カードを２枚引いてもよい。そうしたら、自分のマナゾーンにあるカードを２枚アンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S11",
+      "limit": 4,
+      "psychic": true,
+      "g807ManaEntry": [
+        {
+          "op": "Awaken1095",
+          "g1102DirectAwaken": true,
+          "g2494ManaMin": 6
+        }
+      ],
+      "g314OtherEntry": {
+        "who": "both",
+        "g1324IncludeSelf": true,
+        "g2494AnyCreature": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "g792Once": "morning2494",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "g1085Back": {
+        "name": "ラスト・GOLDEN・ドラゴン",
+        "type": "creature",
+        "cost": 6,
+        "power": 11000,
+        "race": "キング・コマンド・ドラゴン/エイリアン",
+        "civ": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "breaker": 2,
+        "guardman": true,
+        "g807ManaEntry": null,
+        "g314OtherEntry": {
+          "who": "both",
+          "g1324IncludeSelf": true,
+          "g2494AnyCreature": true,
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "g792Once": "lastGolden2494",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 2
+                },
+                {
+                  "op": "Select",
+                  "origin": "mana",
+                  "n": 2,
+                  "g210ManaUntap": true
+                }
+              ]
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S11b.jpg"
+      },
+      "supportBatch": "phase-2494",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-013",
+      "name": "時空の化身エボテム",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 7000,
+      "race": "ミステリー・トーテム",
+      "text": "このクリーチャーは攻撃できない。\n自分のターンのはじめに、自分の山札の上から１枚をマナゾーンに置いてもよい。\n覚醒：カードを自分のマナゾーンに置いた時、それがこのターン２枚目以降に置いたカードなら、このクリーチャーをコストが大きいほうに裏返す。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【呪文面】\nパワード・ブレイカー\nこのクリーチャーが出た時または覚醒した時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\n自分のマナゾーンにあるカード１枚につき、このクリーチャーのパワーを+1000する。\nこのクリーチャーがバトルに勝った時、自分のマナゾーンにあるカードと同じ枚数のカードを、自分の山札の上からマナゾーンにタップして置いてもよい。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-013",
+      "limit": 4,
+      "psychic": true,
+      "noAttack": true,
+      "g174Start": [
+        {
+          "op": "Ramp",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g807ManaEntry": [
+        {
+          "op": "Awaken1095",
+          "g1102DirectAwaken": true,
+          "g2494SecondMana": true
+        }
+      ],
+      "g1085Back": {
+        "name": "飛闘の覚醒者コスモ・セブΘ",
+        "type": "creature",
+        "cost": 6,
+        "power": 1000,
+        "race": "サイバー・コマンド/エイリアン",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "noAttack": false,
+        "g174Start": [],
+        "g807ManaEntry": null,
+        "poweredBreaker": true,
+        "g1116PoweredChoice": true,
+        "g1085Release": true,
+        "g207CountPower": {
+          "zone": "mana",
+          "amount": 1000
+        },
+        "g527ExtraEntry": [
+          {
+            "label": "登場時のバトル",
+            "defs": [
+              {
+                "op": "FightEnemy240",
+                "optional": true,
+                "g998EntryFight": true
+              }
+            ]
+          }
+        ],
+        "g1730WhenAwaken": [
+          {
+            "op": "FightEnemy240",
+            "optional": true,
+            "g998EntryFight": true
+          }
+        ],
+        "g189BattleWin": [
+          {
+            "op": "ManaCountRamp529"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-013b.jpg"
+      },
+      "supportBatch": "phase-2494",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2493,
-    "checkedAt": "2026-12-03T05:02:17.408Z",
-    "baseCount": 11480,
-    "newEffectCards": 1,
+    "phase": 2494,
+    "checkedAt": "2026-12-03T05:10:38.275Z",
+    "baseCount": 11481,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11481,
+    "totalCount": 11483,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47904/",
-      "https://dm.takaratomy.co.jp/rule/qa/42472/",
-      "https://dm.takaratomy.co.jp/rule/qa/42474/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -426843,6 +427009,23 @@
         "totalCount": 11480,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2493,
+        "checkedAt": "2026-12-03T05:02:17.408Z",
+        "baseCount": 11480,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11481,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47904/",
+          "https://dm.takaratomy.co.jp/rule/qa/42472/",
+          "https://dm.takaratomy.co.jp/rule/qa/42474/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -179601,5 +179601,211 @@
         "g1863AttackFreedomAura": true
       }
     }
+  },
+  "dm25ex4-S11": {
+    "phase": 2494,
+    "faces": [
+      {
+        "name": "モーニング・ABYFLHA・カイザー",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "各ターンに１度、クリーチャーが出た時、カードを１枚引いてもよい。\n覚醒：自分のマナゾーンにカードが置かれた時、自分のマナゾーンにカードが６枚以上あれば、このクリーチャーをコストが大きいほうに裏返す。",
+        "race": "キング・コマンド・ドラゴン/エイリアン",
+        "powerText": "4000",
+        "missingFields": []
+      },
+      {
+        "name": "ラスト・GOLDEN・ドラゴン",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "W・ブレイカー\nガードマン\n各ターンに１度、クリーチャーが出た時、カードを２枚引いてもよい。そうしたら、自分のマナゾーンにあるカードを２枚アンタップする。",
+        "race": "キング・コマンド・ドラゴン/エイリアン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g807ManaEntry": [
+        {
+          "op": "Awaken1095",
+          "g1102DirectAwaken": true,
+          "g2494ManaMin": 6
+        }
+      ],
+      "g314OtherEntry": {
+        "who": "both",
+        "g1324IncludeSelf": true,
+        "g2494AnyCreature": true,
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "g792Once": "morning2494",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "g1085Back": {
+        "name": "ラスト・GOLDEN・ドラゴン",
+        "type": "creature",
+        "cost": 6,
+        "power": 11000,
+        "race": "キング・コマンド・ドラゴン/エイリアン",
+        "civ": "水/自然",
+        "civilizations": [
+          "水",
+          "自然"
+        ],
+        "breaker": 2,
+        "guardman": true,
+        "g807ManaEntry": null,
+        "g314OtherEntry": {
+          "who": "both",
+          "g1324IncludeSelf": true,
+          "g2494AnyCreature": true,
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "g792Once": "lastGolden2494",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 2
+                },
+                {
+                  "op": "Select",
+                  "origin": "mana",
+                  "n": 2,
+                  "g210ManaUntap": true
+                }
+              ]
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S11b.jpg"
+      }
+    }
+  },
+  "dm25ex4-013": {
+    "phase": 2494,
+    "faces": [
+      {
+        "name": "時空の化身エボテム",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーは攻撃できない。\n自分のターンのはじめに、自分の山札の上から１枚をマナゾーンに置いてもよい。\n覚醒：カードを自分のマナゾーンに置いた時、それがこのターン２枚目以降に置いたカードなら、このクリーチャーをコストが大きいほうに裏返す。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+        "race": "ミステリー・トーテム",
+        "powerText": "7000",
+        "missingFields": []
+      },
+      {
+        "name": "飛闘の覚醒者コスモ・セブΘ",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "パワード・ブレイカー\nこのクリーチャーが出た時または覚醒した時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\n自分のマナゾーンにあるカード１枚につき、このクリーチャーのパワーを+1000する。\nこのクリーチャーがバトルに勝った時、自分のマナゾーンにあるカードと同じ枚数のカードを、自分の山札の上からマナゾーンにタップして置いてもよい。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+        "race": "サイバー・コマンド/エイリアン",
+        "powerText": "1000+",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "noAttack": true,
+      "g174Start": [
+        {
+          "op": "Ramp",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g807ManaEntry": [
+        {
+          "op": "Awaken1095",
+          "g1102DirectAwaken": true,
+          "g2494SecondMana": true
+        }
+      ],
+      "g1085Back": {
+        "name": "飛闘の覚醒者コスモ・セブΘ",
+        "type": "creature",
+        "cost": 6,
+        "power": 1000,
+        "race": "サイバー・コマンド/エイリアン",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "noAttack": false,
+        "g174Start": [],
+        "g807ManaEntry": null,
+        "poweredBreaker": true,
+        "g1116PoweredChoice": true,
+        "g1085Release": true,
+        "g207CountPower": {
+          "zone": "mana",
+          "amount": 1000
+        },
+        "g527ExtraEntry": [
+          {
+            "label": "登場時のバトル",
+            "defs": [
+              {
+                "op": "FightEnemy240",
+                "optional": true,
+                "g998EntryFight": true
+              }
+            ]
+          }
+        ],
+        "g1730WhenAwaken": [
+          {
+            "op": "FightEnemy240",
+            "optional": true,
+            "g998EntryFight": true
+          }
+        ],
+        "g189BattleWin": [
+          {
+            "op": "ManaCountRamp529"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-013b.jpg"
+      }
+    }
   }
 }

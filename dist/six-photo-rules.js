@@ -6881,7 +6881,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_Awaken1095':{
   const x=own.battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===t.incarnation&&!y.sealed);
-  if(!x||x.g1085Awakened&&!t.loop)break;
+  if(!x||x.g1085Awakened&&!t.loop||t.g2494ManaMin!==undefined&&own.mana.length<t.g2494ManaMin)break;
   // Named loop faces do not toggle again when another queued trigger already reached that face.
   if(t.g1730Face!==undefined&&!!x.g1085Awakened===t.g1730Face)break;
   if(t.loop){api.awakenPsychic(s,t.p,x,true);break;}
@@ -15522,7 +15522,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     if(firstMulti&&source.firstMultiDraw&&actual.length>1)
      send(s,p,source.x,'FirstMultiManaDraw1160',{target:x.uid,serial:x.zoneSerial||0});
     if(firstOwnPlacement&&source.recycle)send(s,p,source.x,'RecycleMana1162');
-    if(source.defs&&(!source.twinOnly||!!manaCard.spellFace)&&(!source.entryMulti||actual.length>1)&&(!source.entryRace||faces(manaCard).some(c=>race(c,source.entryRace))))
+    if(source.defs&&(!source.defs[0]?.g2494SecondMana||counts[p]>=2)&&(source.defs[0]?.g2494ManaMin===undefined||s.players[p].mana.length>=source.defs[0].g2494ManaMin)&&(!source.twinOnly||!!manaCard.spellFace)&&(!source.entryMulti||actual.length>1)&&(!source.entryRace||faces(manaCard).some(c=>race(c,source.entryRace))))
      queue(s,p,source.x,source.defs);
     const rules=source.rules.filter(r=>(r.color==='多色'?actual.length>1:actual.includes(r.color))&&
      (!r.g792Once||!used792(s,source.x,r)));
@@ -16145,6 +16145,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(!creature&&!watch?.g765Element)continue;
    if(!watch||!creature&&!watch.g765Element||x.sealed||x.uid===y.uid&&
     (!watch.g1324IncludeSelf||options.selfMuted||api.selfStopped(s,p))||watch.who!=='both'&&owner!==(watch.who==='opponent'?1-p:p))continue;
+   if(watch.g2494AnyCreature&&api.selfStopped(s,owner))continue;
    if(watch.g2023Verbena&&(s.active!==p||options.paidMana))continue;
    if(watch.g1635FirstEvolution){const first=s.g1635EvolutionEntries?.[p];if(first?.turn!==s.turn||first.uid!==y.uid||first.incarnation!==(y.incarnation||0))continue;}
    if(watch.g1175OutsideHand&&(!options.origin||options.origin==='hand'))continue;
