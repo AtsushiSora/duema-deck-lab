@@ -3717,6 +3717,7 @@ export function createSixPhotoRules(api){
   if(host&&!host.sealed){const power=currentPower506(s,host);start(s,t,[{op:'Sweep',to:'grave',filter:{creature:true,belowPower:power===Infinity?'∞':power,g199Power:true}}]);}break;
  }
  case'g34_PublicThree2505':{
+  if(api.deckLocked(s,t.p))break;
   const ids=look(s,{...t,n:3,public:true,g1660PublicReveal:true,g1826PublicReveal:true});
   const refs=own.deck.filter(y=>ids.includes(y.uid)).map(y=>({uid:y.uid,serial:y.zoneSerial||0}));
   put(s,{...t,op:'g34_PublicThreeUse2505',ids,refs,stage:t.infinity?'spell':'creature',
@@ -7033,6 +7034,28 @@ export function createSixPhotoRules(api){
   if(continuing||attachment)choice(s,{...t,owner:t.p,p:continuing?s.active:attachment.owner,implicitSelection:true,attachment:attachment?.uid,continuing},continuing?'攻撃を続けるクリーチャーを選ぶ':'付いているカードを引き継ぐクリーチャーを選ぶ',parts.map(y=>opt(card(y.cardId).name,y.uid,8,y.cardId)));
   else put(s,{...t,index:(t.index||0)+1});
   break;
+ }
+ case'g34_LeoReveal2508':{
+  if(opp.shields.length)choice(s,t,'表向きにしてS・トリガーを確かめる相手のシールドを1つ選ぶ',opp.shields.map((x,i)=>opt('シールド '+(i+1),x.uid,10)));break;
+ }
+ case'g34_PhantomReveal2508':{
+  if(api.deckLocked(s,t.p))break;
+  const ids=look(s,{...t,n:3,public:true,g1826PublicReveal:true,g1660PublicReveal:true});
+  const pool=own.deck.filter(y=>ids.includes(y.uid)),hasType=type=>pool.some(y=>faces(card(y)).some(c=>c.type===type));
+  const pickup=type=>({op:'Select',origin:'deck',g530Ids:ids,n:1,to:'hand',optional:true,filter:{g228Face:{type}}});
+  const defs=[...(hasType('spell')?[{op:'Target',to:'hand',toOwnerHand:true},pickup('spell')]:[]),
+   ...(hasType('gear')?[{op:'Select',origin:'mana',owner:'opponent',to:'hand',toOwnerHand:true,n:1},pickup('gear')]:[]),
+   {op:'LookRest530',ids,rest:'top'}];
+  start(s,t,defs.map(d=>({...d,g1660PublicPeek:pool.map(y=>({id:y.cardId,label:'公開した山札'}))}))); break;
+ }
+ case'g34_StarsToBot2508':{
+  const host=sourceHost474(s,t),x=host?.x;
+  if(host?.p===t.p&&x&&!x.sealed&&!x.g1085Awakened)api.flipFace2496(s,{owner:t.p,uid:x.uid,incarnation:x.incarnation||0,face:'back'});
+  break;
+ }
+ case'g34_StarsEvade2508':{
+  const host=sourceHost474(s,t),x=host?.x;
+  if(host?.p===t.p&&x&&!x.sealed&&x.g1085Awakened&&x.tapped&&api.canUntap(x))choice(s,t,'ALT MODE側に裏返してアンタップし、攻撃を中止する？',[opt('裏返してアンタップする',true,30,x.cardId),skip()]);break;
  }
  case'g34_HuntingGrant2507':{
   const host=sourceHost474(s,t);
@@ -12361,6 +12384,23 @@ export function createSixPhotoRules(api){
   if(v&&romanoSpells1120(s,t).some(o=>o.value.uid===v.uid&&o.value.face===v.face&&o.value.serial===v.serial))
    cast(s,t.p,v.uid,true,null,v.face,null,'hand',card(t.source).name);
   break;
+ case'g34_LeoReveal2508':{
+  const root=s.players[1-t.p].shields.find(x=>x.uid===v);if(!root)break;
+  const cards=api.shieldCards(root);for(const x of cards)x.faceUp=true;
+  api.log(s,t.p,'reveal',card(t.source).name+'：相手のシールドを公開：'+cards.map(x=>card(x).name).join('、'),{cardId:t.source});
+  if(cards.some(x=>faces(card(x)).some(c=>api.shieldFaceHasTrigger1162(s,1-t.p,x,c))))
+   start(s,t,[{op:'ShieldGrave588',n:1,required:true,selected:[root.uid]}]);
+  else for(const x of cards)x.faceUp=false;
+  break;
+ }
+ case'g34_StarsEvade2508':{
+  const host=sourceHost474(s,t),x=host?.x;
+  if(v&&host?.p===t.p&&x&&!x.sealed&&x.g1085Awakened&&x.tapped&&api.canUntap(x)){
+   api.flipFace2496(s,{owner:t.p,uid:x.uid,incarnation:x.incarnation||0,face:'front'});
+   if(api.untap(s,t.p,x)){s.attack=null;api.log(s,t.p,'stopAttack',card(t.source).name+'で攻撃を中止',{cardId:t.source});}
+  }
+  break;
+ }
  case'g34_SankakuRedirect2507':{
   if(!v)break;
   const y=own.battle.find(y=>y.uid===v.uid&&(y.incarnation||0)===v.incarnation&&!y.sealed&&!y.faceDown&&api.isCreature(s,y));

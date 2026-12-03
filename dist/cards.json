@@ -388365,20 +388365,126 @@
       },
       "supportBatch": "phase-2507",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm21-016",
+      "name": "楯神の賢者レオルド",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5000,
+      "race": "ドリームメイト",
+      "text": "スリリング・スリー：ドリームメイトとビークル・ビー(このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。表向きにしたドリームメイトまたはビークル・ビー１体につき、次の能力を１回行ってもよい。その後、表向きにしたカードをすべて、好きな順序で山札の一番下に戻す)\n相手のシールドを１枚選び、表向きにする。そのカードが「S・トリガー」付きであれば、持ち主の墓地に置く。それ以外なら、裏向きにする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm21-016",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Thrill443",
+          "races": [
+            "ドリームメイト",
+            "ビークル・ビー"
+          ],
+          "defs": [
+            {
+              "op": "LeoReveal2508"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2508",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm31-001",
+      "name": "蒼狼スペルギア・ファントム",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ポセイディア・ドラゴン/ナイト/サムライ",
+      "text": "このクリーチャーが攻撃する時、自分の山札の上から３枚を表向きにする。その中に呪文があれば、バトルゾーンにある相手のクリーチャーを１体選んで持ち主の手札に戻し、その後、表向きにした呪文のうち１枚を自分の手札に加えてもよい。表向きにした３枚の中にクロスギアがあれば、カードを１枚相手のマナゾーンから選んで持ち主の手札に戻し、その後、表向きにしたクロスギアのうち１枚を自分の手札に加えてもよい。その後、残りのカードを好きな順序で自分の山札の一番上に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm31-001",
+      "limit": 4,
+      "g34Attack": [
+        {
+          "op": "PhantomReveal2508"
+        }
+      ],
+      "supportBatch": "phase-2508",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-260",
+      "name": "STARSCREAM -ALT MODE-",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ソニック・コマンド/エイリアン",
+      "text": "スピードアタッカー\nこのクリーチャーが攻撃する時、相手とガチンコ・ジャッジする。自分が勝ったら、このクリーチャーを《STARSCREAM -BOT MODE-》側に裏返す。（ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする）\n【呪文面】\nW・ブレイカー\nこのクリーチャーが攻撃された時、このクリーチャーを 《STARSCREAM -ALT MODE-》側に裏返し、アンタップしてもよい。そうしたら、攻撃を中止する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-260",
+      "limit": 4,
+      "psychic": true,
+      "speedAttacker": true,
+      "g34Attack": [
+        {
+          "op": "Judge318",
+          "defs": [
+            {
+              "op": "StarsToBot2508"
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "STARSCREAM -BOT MODE-",
+        "type": "creature",
+        "cost": 6,
+        "power": 6000,
+        "race": "ソニック・コマンド/エイリアン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "speedAttacker": false,
+        "breaker": 2,
+        "g34Attack": [],
+        "g447Attacked": [
+          {
+            "op": "StarsEvade2508"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-260b.jpg"
+      },
+      "supportBatch": "phase-2508",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2507,
-    "checkedAt": "2026-12-03T08:06:14.770Z",
-    "baseCount": 11511,
+    "phase": 2508,
+    "checkedAt": "2026-12-03T08:16:50.435Z",
+    "baseCount": 11514,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11514,
+    "totalCount": 11517,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48154/",
-      "https://dm.takaratomy.co.jp/rule/qa/31609/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36489/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35757/",
+      "https://dm.takaratomy.co.jp/rule/qa/48133/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -428933,6 +429039,23 @@
         ],
         "next": [
           "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2507,
+        "checkedAt": "2026-12-03T08:06:14.770Z",
+        "baseCount": 11511,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11514,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48154/",
+          "https://dm.takaratomy.co.jp/rule/qa/31609/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36489/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
