@@ -4568,6 +4568,21 @@ export function createSixPhotoRules(api){
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
   start(s,t,[{op:'Offer',title:'カードを1枚引き、光か水のコスト6以下の呪文を唱える？',defs:[{op:'Draw',n:1},{op:'Execute',origin:'hand',spellOnly:true,max:6,optional:true,filter:{g228Face:{type:'spell',max:6},any:[{g228Face:{type:'spell',color:'光',max:6}},{g228Face:{type:'spell',color:'水',max:6}}]}}]}]);break;
  }
+ case'g34_Gospel2525':{
+  const stage=t.stage||0,n=t.nonspells||0;if(stage>=2){if(n)start(s,t,[{op:'DrawUpTo',n}]);break;}
+  const owner=stage===0?1-t.p:t.p,next={...t,op:'g34_Gospel2525',stage:stage+1,nonspells:n};
+  if(api.deckLocked(s,owner)){put(s,next);break;}
+  const ids=look(s,{...t,p:owner,n:1,public:true,g1826PublicReveal:true}),x=s.players[owner].deck.find(x=>x.uid===ids[0]);
+  if(!x){put(s,next);break;}
+  const spellFaces=faces(card(x)).flatMap((c,face)=>c.type==='spell'?[face]:[]);
+  if(!spellFaces.length){release(s,owner,x.uid);put(s,{...next,nonspells:n+1});break;}
+  put(s,{...t,op:'g34_GospelCast2525',target:{uid:x.uid,serial:x.zoneSerial||0,owner},spellFaces,next,g1660PublicPeek:[{id:x.cardId,label:(owner===t.p?'自分':'相手')+'の公開した山札の上'}]});break;
+ }
+ case'g34_GospelCast2525':{
+  const r=t.target,x=s.players[r.owner].deck.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);if(!x){put(s,t.next);break;}
+  const rows=t.spellFaces.flatMap(face=>{const c=faces(card(x))[face];return c?.type==='spell'&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'deck',r.owner)?[opt(c.name+'を唱える',face,20+cost(c),x.cardId)]:[];});
+  choice(s,t,'公開した呪文を唱える？',[...rows,opt('唱えない（山札に残す）',null,0)]);break;
+ }
  case'g34_BoundaryHand2524':{
   const selected=t.selected||[],rows=own.hand.filter(x=>!selected.includes(x.uid));
   if(t.done||!rows.length){let n=0;for(const uid of selected)if(zoneMove(s,t.p,'hand',uid,'deck',t))n++;if(n)api.draw(s,t.p,n);break;}
@@ -14841,6 +14856,13 @@ export function createSixPhotoRules(api){
   }
   break;
  case'g34_TotemChoose1945':put(s,{...t,groups:t.groups.slice(1),selected:v===null?t.selected:[...t.selected,t.groups[0].entries[v]]});break;
+ case'g34_GospelCast2525':{
+  const r=t.target,x=s.players[r.owner].deck.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);release(s,r.owner,r.uid);put(s,t.next);if(!x||v===null)break;
+  const c=faces(card(x))[v];if(c?.type!=='spell'||!api.canExecuteUnpaid(s,t.p,c)||!api.canCast(s,t.p,c,'deck',r.owner))break;
+  if(r.owner===t.p)cast(s,t.p,x.uid,true,null,v,null,'deck','神託の王 ゴスペル');
+  else{remove(s.players[r.owner].deck,x.uid);x.cardOwner??=r.owner;x.g5Origin='deck';(own.g34Holding??=[]).push(x);cast(s,t.p,x.uid,true,null,v,null,'g34Holding','神託の王 ゴスペル');const frame=(s.extSpells||[]).find(f=>f.inst.uid===x.uid&&f.caster===t.p);if(frame)frame.g2510ForceOwnerGrave=true;}
+  break;
+ }
  case'g34_BoundaryHand2524':put(s,v?{...t,selected:[...t.selected,v]}:{...t,done:true});break;
  case'g34_BoundaryCast2524':{
   const x=own.deck.find(y=>y.uid===t.target.uid&&(y.zoneSerial||0)===t.target.serial);release(s,t.p,t.target.uid);if(!x)break;
