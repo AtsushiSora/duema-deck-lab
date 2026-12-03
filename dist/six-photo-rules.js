@@ -2991,6 +2991,7 @@ export function createSixPhotoRules(api){
   if(t.g2174Passion)afterEntry(s,t.p,x,task('g34_PassionLure2174',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0}),put);
   if(t.g2170Katsudon)afterEntry(s,t.p,x,task('g34_Sequence',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,controller:t.controller??t.p,spell:true,defs:[{op:'FightEnemy240',fighter:{uid:x.uid,incarnation:x.incarnation||0},fighterOwner:t.p},{op:'SelfDestroy'}]}),put);
   if(t.g2147GrantUntilStart)afterEntry(s,t.p,x,task('g34_SelfGrant754',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,grant:t.g2147GrantUntilStart,g521UntilStart:true,g565External:true,g770LiveCreature:!t.g2405ElementBlocker,spell:true}),put);
+  if(t.g2483Lion)afterEntry(s,t.p,x,task('g34_Sequence',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0,spell:true,defs:[{op:'SelfGrant754',grant:{blocker:true},g521UntilStart:true,g1058FollowUnit:true,g770LiveCreature:true},{op:'Schedule537',when:'nextOwnStart',defs:[{op:'DelayedMove532',to:'mana',g774Banky:true,toOwnerMana:true}]}]}),put);
   if(t.g2017Max)afterEntry(s,t.p,x,task('g34_MaxGrant2017',t.p,t.source,{uid:x.uid,incarnation:x.incarnation||0}),put);
   if(t.g1225ChristoDeploy)afterEntry(s,t.p,x,task('g34_ChristoGrant1225',t.p,t.source,{
    uid:x.uid,incarnation:x.incarnation||0,controller:t.controller??t.p
@@ -6512,7 +6513,7 @@ export function createSixPhotoRules(api){
     host.x.g35DrawOnBottom={g1704Controller:t.p};
     put(s,task('g34_ClearDelayedDraw1704',t.p,t.source,{owner:host.p,target:host.x.uid,targetIncarnation:host.x.incarnation||0}));
    }
-   move(s,[{player:host.p,uid:host.x.uid,to:t.to,destroy:t.to==='grave',controller:t.controller??t.p,...(t.g1704DelayedDraw?{toOwnerDeck:true}:{}),...(t.toOwnerGrave?{toOwnerGrave:true}:{})}]);
+   move(s,[{player:host.p,uid:host.x.uid,to:t.to,destroy:t.to==='grave',controller:t.controller??t.p,...(t.g1704DelayedDraw?{toOwnerDeck:true}:{}),...(t.toOwnerGrave?{toOwnerGrave:true}:{}),...(t.toOwnerMana?{toOwnerMana:true}:{})}]);
   }
   break;
  }
@@ -8307,6 +8308,44 @@ export function createSixPhotoRules(api){
   break;
  }
  // A failed deployment must not be confused with a failed printed condition.
+ // The three Revolution0 spells share the existing hand trigger, public reveal,
+ // physical movement, combat, delayed-move and spell-finish replacement handlers.
+ case'g34_RevLion2483':{
+  if(api.deckLocked(s,t.p))break;
+  const ids=look(s,{...t,n:1,public:true,g1826PublicReveal:true}),y=own.deck.find(x=>x.uid===ids[0]);
+  const match=y&&matches(s,t.p,y,{creature:true,nonEvolution:true,any:[{color:'光'},{color:'自然'}]})&&canPut(s,t.p,y,'deck');
+  start(s,t,[...(match?[{op:'Put',origin:'deck',target:y.uid,g2483Lion:true,execution:false}]:[]),{op:'RevealRelease514',ids}]);
+  break;
+ }
+ case'g34_RevDragon2483':{
+  if(api.deckLocked(s,t.p))break;
+  const ids=look(s,{...t,n:2,public:true,g1826PublicReveal:true}),refs=ids.map(uid=>{const y=own.deck.find(x=>x.uid===uid);return {uid,serial:y.zoneSerial||0};});
+  const rows=refs.flatMap(r=>{const x=own.deck.find(y=>y.uid===r.uid);return matches(s,t.p,x,{creature:true,color:'火'})?[opt(card(x).name,r,10+Math.min(30,api.revealedPower(x,s)/1000),x.cardId)]:[];});
+  const ctx={...t,ids,refs,g1660PublicPeek:ids.map(uid=>({id:own.deck.find(x=>x.uid===uid).cardId,label:'公開した山札'}))};
+  if(rows.length)choice(s,ctx,'公開した火のクリーチャーを1体選ぶ',rows);
+  else put(s,{...ctx,op:'g34_RevDragonNature2483'});
+  break;
+ }
+ case'g34_RevDragonNature2483':{
+  const rows=t.refs.flatMap(r=>{const x=own.deck.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);return x&&api.deckChoiceValid1365(s,r.uid)&&matches(s,t.p,x,{creature:true,color:'自然'})?[opt(card(x).name,r,15+cost(card(x)),x.cardId)]:[];});
+  if(rows.length)choice(s,t,'公開した自然のクリーチャーを1体マナゾーンに置く',rows);
+  else start(s,t,[{op:'RevealRelease514',ids:t.ids}]);
+  break;
+ }
+ case'g34_CurryPrep2483':{
+  const rows=api.canMoveZone(s,t.p,'hand')?own.hand.filter(x=>matches(s,t.p,x,{g201ExactName:'勇者の１号 ハムカツマン蒼'})):[];
+  if(rows.length)choice(s,t,'ハムカツマン蒼を手札から山札の一番上に置く？',[...rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},20,x.cardId)),skip()]);
+  else put(s,{...t,op:'g34_CurryReveal2483'});
+  break;
+ }
+ case'g34_CurryReveal2483':{
+  if(api.deckLocked(s,t.p))break;
+  const ids=look(s,{...t,n:1,public:true,g1826PublicReveal:true}),x=own.deck.find(y=>y.uid===ids[0]);
+  const matched=x&&matches(s,t.p,x,{creature:true,color:'火'});
+  for(const uid of ids)release(s,t.p,uid);
+  if(matched)start(s,t,[{op:'FightPair586',g2425OwnEnemy:true,spell:true}]);
+  break;
+ }
  case'g34_RevWall2093':{
   const ids=api.deckLocked(s,t.p)?[]:look(s,{...t,n:1,public:true,g1826PublicReveal:true});
   const y=own.deck.find(y=>y.uid===ids[0])||api.deckLocked(s,t.p)&&own.deck.find(y=>!reserved(own).has(y.uid));
@@ -12940,6 +12979,24 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Kiribai2091':if(t.costs.includes(v))start(s,t,[{op:'Target',anyOwner:true,to:'hand',optional:true,filter:{belowCost:v}}]);break;
+ case'g34_RevDragon2483':{
+  const x=v&&t.refs.some(r=>r.uid===v.uid&&r.serial===v.serial)&&own.deck.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
+  if(x&&api.deckChoiceValid1365(s,x.uid)&&matches(s,t.p,x,{creature:true,color:'火'})){
+   const power=api.revealedPower(x,s);
+   start(s,t,[{op:'Target',to:'grave',filter:{creature:true,belowPower:power===Infinity?'∞':power,g199Power:true}},{op:'RevDragonNature2483',ids:t.ids,refs:t.refs,g1660PublicPeek:t.g1660PublicPeek}]);
+  }else put(s,{...t,op:'g34_RevDragonNature2483'});
+  break;
+ }
+ case'g34_RevDragonNature2483':{
+  const x=v&&t.refs.some(r=>r.uid===v.uid&&r.serial===v.serial)&&own.deck.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
+  if(x&&api.deckChoiceValid1365(s,x.uid)&&matches(s,t.p,x,{creature:true,color:'自然'}))zoneMove(s,t.p,'deck',x.uid,'mana',t);
+  start(s,t,[{op:'RevealRelease514',ids:t.ids}]);break;
+ }
+ case'g34_CurryPrep2483':{
+  const x=v&&own.hand.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial&&matches(s,t.p,y,{g201ExactName:'勇者の１号 ハムカツマン蒼'}));
+  const moved=x&&zoneMove(s,t.p,'hand',x.uid,'deckTop',t)&&own.deck.some(y=>y.uid===x.uid);
+  start(s,t,[...(moved?[{op:'Target',owner:'self',power:1000000,spell:true}]:[]),{op:'CurryReveal2483'}]);break;
+ }
  case'g34_RevFist2093':{
   const y=v&&t.ids.includes(v.uid)&&own.deck.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
   const power=y&&api.revealedPower(y,s);

@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11847,
-  "supportedNames": 11459,
-  "pendingNames": 388,
-  "phase": 2482,
-  "added": 1,
+  "supportedNames": 11462,
+  "pendingNames": 385,
+  "phase": 2483,
+  "added": 3,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -134,7 +134,7 @@
     "クリーチャー": 187,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 23,
-    "呪文": 43,
+    "呪文": 40,
     "ルール・プラス": 1,
     "NEOクリーチャー": 10,
     "D2フィールド": 7,
@@ -171,7 +171,7 @@
     "G城": 1
   },
   "reasons": {
-    "未対応の能力文": 256,
+    "未対応の能力文": 253,
     "複数面・特殊カードタイプまたは情報不足": 112,
     "未対応の召喚時能力": 2,
     "未対応のD2フィールド能力": 7,
@@ -751403,17 +751403,215 @@
       ],
       "localCommit": "8928ae56abe2785933da24f9ed33af35fad6ff82",
       "verifiedCodeCommit": "8928ae56abe2785933da24f9ed33af35fad6ff82"
+    },
+    {
+      "phase": 2483,
+      "checkedAt": "2026-12-03T03:00:53.288Z",
+      "baseline": "e22862f245ae72c0c57afa6e58930e98d212903e",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11459,
+      "currentNames": 11462,
+      "remainingNames": 387,
+      "added": [
+        {
+          "id": "promoy15-018",
+          "name": "獅子王の紋章"
+        },
+        {
+          "id": "promoy15-032",
+          "name": "龍帝の紋章"
+        },
+        {
+          "id": "dmr23-036",
+          "name": "宇宙一のカレーパン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2483,
+        "baseline": "e22862f245ae72c0c57afa6e58930e98d212903e",
+        "originalDefinitionsUnchanged": 11459,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11462,
+        "uniqueIds": 11462,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11459,
+        "existingImageReferenceRowsUnchanged": 15395,
+        "officialPrintsReviewed": 9,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2483": {
+          "name": "official-2483",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2483.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.139,
+          "log": "tmp/duema-target-10000/official-2483.log",
+          "passed": 0,
+          "logSha256": "2adf640a74028d788134296807f432536b3516581669312ce410a0d31ca81425"
+        },
+        "focused-2483-complete": {
+          "name": "focused-2483-complete",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2483-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.513,
+          "log": "tmp/duema-target-10000/focused-2483-complete.log",
+          "passed": 71,
+          "logSha256": "ed76e413e29c2872c2b177ad6adc294e5442036e0ff402755a39b3e085175045"
+        },
+        "related-2483": {
+          "name": "related-2483",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|forty|ranking|^No01",
+            "tests/standard2093-effects.test.mjs",
+            "tests/standard1087-effects.test.mjs",
+            "tests/standard2147-effects.test.mjs",
+            "tests/standard537-effects.test.mjs",
+            "tests/standard586-effects.test.mjs",
+            "tests/standard1365-effects.test.mjs",
+            "tests/card-printings.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 14.104,
+          "log": "tmp/duema-target-10000/related-2483.log",
+          "passed": 266,
+          "logSha256": "052b728bf0d026559e8a537f7e301b9a0041221290ed57c1a62d2816fc599182"
+        },
+        "check-2483": {
+          "name": "check-2483",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.749,
+          "log": "tmp/duema-target-10000/check-2483.log",
+          "passed": 0,
+          "logSha256": "86f1bac7e561f49175f0a158aad35e1c40b60c200e7e01772a2acba26ca74204"
+        },
+        "audit-2483": {
+          "name": "audit-2483",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.426,
+          "log": "tmp/duema-target-10000/audit-2483.log",
+          "passed": 0,
+          "logSha256": "18586721b915819feabf388ff816f1f3db2fe76d7ff1887c69fd9d363d58e239"
+        },
+        "invariants-2483": {
+          "name": "invariants-2483",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2483"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.599,
+          "log": "tmp/duema-target-10000/invariants-2483.log",
+          "passed": 0,
+          "logSha256": "77cdbf4b4f6e79ffaf708a330579e29aa4a0628e066d7c846dbd4e1098a1657d"
+        }
+      },
+      "totalTestsPassed": 337,
+      "manifest": "tools/support-phase-2483.json",
+      "supported": 11462,
+      "pending": 385,
+      "engineVersion": "0.603.8",
+      "held": [],
+      "nextCandidates": [
+        "dmex15-b007",
+        "dm24rp3-S05",
+        "dmr12-028"
+      ],
+      "verificationScope": "3 complete spells/9 prints. Paid and free Revolution0, mandatory and optional clauses, actual remaining deck order/short deck/QQX, Lion delayed blocker and mana with identity across evolution and return visits; Dragon strict power and same multicolor card qualifying both fire/nature perQA37847; Curry optional exact-name hand topdeck/power and obligatory own/enemy battle; copy/suppression/replacements, encrypted restore/account and old IDs/formats unchanged.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2483-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2483-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.68,
+          "log": "tmp/duema-target-10000/focused-2483-initial.log",
+          "reason": "Initial fixtures assumed vanilla Nature2000 and Bolmeteus7000 had1000/6000, used Holy Spark as a4000 creature, inspected printed e.card rather than actual block legal actions, compared raw object choices with UID strings, and read stale pre-restore object power/tapped flags. Corrected to actual printed stats, real4000 creature, native blocker decision and restored game objects. No official expected behavior weakened. Added physical-owner destination opt-in to existing DelayedMove532 and skipped sealed Lion subject through existing native flag."
+        },
+        {
+          "name": "focused-2483-corrected",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2483-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.048,
+          "log": "tmp/duema-target-10000/focused-2483-corrected.log",
+          "reason": "Initial fixtures assumed vanilla Nature2000 and Bolmeteus7000 had1000/6000, used Holy Spark as a4000 creature, inspected printed e.card rather than actual block legal actions, compared raw object choices with UID strings, and read stale pre-restore object power/tapped flags. Corrected to actual printed stats, real4000 creature, native blocker decision and restored game objects. No official expected behavior weakened. Added physical-owner destination opt-in to existing DelayedMove532 and skipped sealed Lion subject through existing native flag."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Current11462 (+107 since11355), target11849 remaining387; known pending385 plus2 genuine names outside catalogue still required. Phase2483 grouped3 complete Revolution0 spells (Lion Crest promoy15-018, Dragon Emperor Crest promoy15-032, Number One Curry Bread dmr23-036), all9 prints/full images/text/QA37847/current restrictions verified. Focused71+affected related266=337 PASS; official/check/audit/invariants PASS; all11459 old definitions/IDs/assets/save formats unchanged. Reused phase2093 hand Revolution0 and self-shuffle finishing, existing reveal/Put/afterEntry/Schedule/DelayedMove/Target/battle/zoneMove helpers. Opt-in physical-owner mana destination on shared delayed move, existing callers unchanged. Continue restored grouped workflow: select/research several batches ahead, compare complete clauses against native handlers; difficult Matsumoto physical-summon UID and Monji ruby cases remain held, not mandatory next. Suggested group screen RevolutionBond dmex15-b007 using existing Revolution0 evolution and HyperEnergy spell/creature pair; no registration until complete official/implementation gates. Preserve legacy21/full/long/No01 unconfirmed, no full npm test or unchanged long group reruns. No push/Pages/Netlify or automation restart.",
+      "method": "restored-grouped-native-handler-registration",
+      "printsVerified": 9
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2482,
-    "nextPhase": 2483,
+    "lastVerifiedPhase": 2483,
+    "nextPhase": 2484,
     "workInProgress": null,
     "nextCandidates": [
-      "dmex03-023",
-      "dm22rp2-007"
+      "dmex15-b007",
+      "dm24rp3-S05",
+      "dmr12-028"
     ],
-    "steps": "Current11459 (+104 since11355), literal11849 gap390; known pending388 plus2 genuine names outside catalogue required. Phase2482 Spike Spiegel dmex08-308 complete: actual physical SR battle-only+9000, self-only all-zone grave replacement (snapshot mode for copied sources), mandatory draw2 except own hand, native originOwner ephemeral context. Focused57+related576=633 PASS; official/check/audit/invariants PASS. Default fixed-number mill now gathers originalN simultaneously before replacement perQA40188; registered Bone Dance2 and literal RomanovII5 both verified, original definitions unchanged. Phase2481 physical metadata exhaustive ready. Matsumoto275 exact-author physical prints ready but needs exact executionUID in all paid summoning paths and optional stacked min1 reduction; hold without approximation. Monji ruby name matching/other previous holds remain. Legacy21/full/long/No01 unconfirmed unchanged; do not rerun full npm test or unchanged long groups. Continue grouped research and complete implementation of next candidates, no push/Pages/Netlify; automation PAUSED.",
+    "steps": "Current11462 (+107 since11355), target11849 remaining387; known pending385 plus2 genuine names outside catalogue still required. Phase2483 grouped3 complete Revolution0 spells (Lion Crest promoy15-018, Dragon Emperor Crest promoy15-032, Number One Curry Bread dmr23-036), all9 prints/full images/text/QA37847/current restrictions verified. Focused71+affected related266=337 PASS; official/check/audit/invariants PASS; all11459 old definitions/IDs/assets/save formats unchanged. Reused phase2093 hand Revolution0 and self-shuffle finishing, existing reveal/Put/afterEntry/Schedule/DelayedMove/Target/battle/zoneMove helpers. Opt-in physical-owner mana destination on shared delayed move, existing callers unchanged. Continue restored grouped workflow: select/research several batches ahead, compare complete clauses against native handlers; difficult Matsumoto physical-summon UID and Monji ruby cases remain held, not mandatory next. Suggested group screen RevolutionBond dmex15-b007 using existing Revolution0 evolution and HyperEnergy spell/creature pair; no registration until complete official/implementation gates. Preserve legacy21/full/long/No01 unconfirmed, no full npm test or unchanged long group reruns. No push/Pages/Netlify or automation restart.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -752314,12 +752512,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2482,
-      "baseline": "8620fd7dd9bf01e01bbc8593269f489bc8b1315f",
-      "supportedNames": 11459,
-      "artifact": "tools/target10000-registration-checkpoint-2482.json",
-      "checkedAt": "2026-12-03T02:39:39.113Z",
-      "localCommit": "8928ae56abe2785933da24f9ed33af35fad6ff82"
+      "phase": 2483,
+      "baseline": "e22862f245ae72c0c57afa6e58930e98d212903e",
+      "supportedNames": 11462,
+      "artifact": "tools/target10000-registration-checkpoint-2483.json",
+      "checkedAt": "2026-12-03T03:00:53.288Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -755439,8 +755636,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11459,
-      "remaining": 390,
+      "currentNames": 11462,
+      "remaining": 387,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -755449,18 +755646,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2482,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2482.json",
+      "lastPhase": 2483,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2483.json",
       "nextCandidates": [
-        "dmex03-023",
-        "dm22rp2-007"
+        "dmex15-b007",
+        "dm24rp3-S05",
+        "dmr12-028"
       ],
-      "resumeProcedure": "Current11459 (+104 since11355), literal11849 gap390; known pending388 plus2 genuine names outside catalogue required. Phase2482 Spike Spiegel dmex08-308 complete: actual physical SR battle-only+9000, self-only all-zone grave replacement (snapshot mode for copied sources), mandatory draw2 except own hand, native originOwner ephemeral context. Focused57+related576=633 PASS; official/check/audit/invariants PASS. Default fixed-number mill now gathers originalN simultaneously before replacement perQA40188; registered Bone Dance2 and literal RomanovII5 both verified, original definitions unchanged. Phase2481 physical metadata exhaustive ready. Matsumoto275 exact-author physical prints ready but needs exact executionUID in all paid summoning paths and optional stacked min1 reduction; hold without approximation. Monji ruby name matching/other previous holds remain. Legacy21/full/long/No01 unconfirmed unchanged; do not rerun full npm test or unchanged long groups. Continue grouped research and complete implementation of next candidates, no push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "8928ae56abe2785933da24f9ed33af35fad6ff82",
-      "lastVerifiedCommit": "8928ae56abe2785933da24f9ed33af35fad6ff82",
-      "originalListRemaining": 388,
+      "resumeProcedure": "Current11462 (+107 since11355), target11849 remaining387; known pending385 plus2 genuine names outside catalogue still required. Phase2483 grouped3 complete Revolution0 spells (Lion Crest promoy15-018, Dragon Emperor Crest promoy15-032, Number One Curry Bread dmr23-036), all9 prints/full images/text/QA37847/current restrictions verified. Focused71+affected related266=337 PASS; official/check/audit/invariants PASS; all11459 old definitions/IDs/assets/save formats unchanged. Reused phase2093 hand Revolution0 and self-shuffle finishing, existing reveal/Put/afterEntry/Schedule/DelayedMove/Target/battle/zoneMove helpers. Opt-in physical-owner mana destination on shared delayed move, existing callers unchanged. Continue restored grouped workflow: select/research several batches ahead, compare complete clauses against native handlers; difficult Matsumoto physical-summon UID and Monji ruby cases remain held, not mandatory next. Suggested group screen RevolutionBond dmex15-b007 using existing Revolution0 evolution and HyperEnergy spell/creature pair; no registration until complete official/implementation gates. Preserve legacy21/full/long/No01 unconfirmed, no full npm test or unchanged long group reruns. No push/Pages/Netlify or automation restart.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 385,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "104 genuine names added; actual11459; targetremaining390,knownpending388,needs2outsidecatalogue.",
+      "countExplanation": "107 genuine names added; actual11462; targetremaining387,knownpending385,needs2outsidecatalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -755470,8 +755668,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 104,
-      "knownPendingNames": 388,
+      "addedNames": 107,
+      "knownPendingNames": 385,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -756949,8 +757147,8 @@
       "resumeInstruction": "再開して",
       "resumedOn": "2026-11-23"
     },
-    "restartInstructions10000": "Current11459 (+104 since11355), literal11849 gap390; known pending388 plus2 genuine names outside catalogue required. Phase2482 Spike Spiegel dmex08-308 complete: actual physical SR battle-only+9000, self-only all-zone grave replacement (snapshot mode for copied sources), mandatory draw2 except own hand, native originOwner ephemeral context. Focused57+related576=633 PASS; official/check/audit/invariants PASS. Default fixed-number mill now gathers originalN simultaneously before replacement perQA40188; registered Bone Dance2 and literal RomanovII5 both verified, original definitions unchanged. Phase2481 physical metadata exhaustive ready. Matsumoto275 exact-author physical prints ready but needs exact executionUID in all paid summoning paths and optional stacked min1 reduction; hold without approximation. Monji ruby name matching/other previous holds remain. Legacy21/full/long/No01 unconfirmed unchanged; do not rerun full npm test or unchanged long groups. Continue grouped research and complete implementation of next candidates, no push/Pages/Netlify; automation PAUSED.",
-    "restartInstructions": "Current11459 (+104 since11355), literal11849 gap390; known pending388 plus2 genuine names outside catalogue required. Phase2482 Spike Spiegel dmex08-308 complete: actual physical SR battle-only+9000, self-only all-zone grave replacement (snapshot mode for copied sources), mandatory draw2 except own hand, native originOwner ephemeral context. Focused57+related576=633 PASS; official/check/audit/invariants PASS. Default fixed-number mill now gathers originalN simultaneously before replacement perQA40188; registered Bone Dance2 and literal RomanovII5 both verified, original definitions unchanged. Phase2481 physical metadata exhaustive ready. Matsumoto275 exact-author physical prints ready but needs exact executionUID in all paid summoning paths and optional stacked min1 reduction; hold without approximation. Monji ruby name matching/other previous holds remain. Legacy21/full/long/No01 unconfirmed unchanged; do not rerun full npm test or unchanged long groups. Continue grouped research and complete implementation of next candidates, no push/Pages/Netlify; automation PAUSED.",
+    "restartInstructions10000": "Current11462 (+107 since11355), target11849 remaining387; known pending385 plus2 genuine names outside catalogue still required. Phase2483 grouped3 complete Revolution0 spells (Lion Crest promoy15-018, Dragon Emperor Crest promoy15-032, Number One Curry Bread dmr23-036), all9 prints/full images/text/QA37847/current restrictions verified. Focused71+affected related266=337 PASS; official/check/audit/invariants PASS; all11459 old definitions/IDs/assets/save formats unchanged. Reused phase2093 hand Revolution0 and self-shuffle finishing, existing reveal/Put/afterEntry/Schedule/DelayedMove/Target/battle/zoneMove helpers. Opt-in physical-owner mana destination on shared delayed move, existing callers unchanged. Continue restored grouped workflow: select/research several batches ahead, compare complete clauses against native handlers; difficult Matsumoto physical-summon UID and Monji ruby cases remain held, not mandatory next. Suggested group screen RevolutionBond dmex15-b007 using existing Revolution0 evolution and HyperEnergy spell/creature pair; no registration until complete official/implementation gates. Preserve legacy21/full/long/No01 unconfirmed, no full npm test or unchanged long group reruns. No push/Pages/Netlify or automation restart.",
+    "restartInstructions": "Current11462 (+107 since11355), target11849 remaining387; known pending385 plus2 genuine names outside catalogue still required. Phase2483 grouped3 complete Revolution0 spells (Lion Crest promoy15-018, Dragon Emperor Crest promoy15-032, Number One Curry Bread dmr23-036), all9 prints/full images/text/QA37847/current restrictions verified. Focused71+affected related266=337 PASS; official/check/audit/invariants PASS; all11459 old definitions/IDs/assets/save formats unchanged. Reused phase2093 hand Revolution0 and self-shuffle finishing, existing reveal/Put/afterEntry/Schedule/DelayedMove/Target/battle/zoneMove helpers. Opt-in physical-owner mana destination on shared delayed move, existing callers unchanged. Continue restored grouped workflow: select/research several batches ahead, compare complete clauses against native handlers; difficult Matsumoto physical-summon UID and Monji ruby cases remain held, not mandatory next. Suggested group screen RevolutionBond dmex15-b007 using existing Revolution0 evolution and HyperEnergy spell/creature pair; no registration until complete official/implementation gates. Preserve legacy21/full/long/No01 unconfirmed, no full npm test or unchanged long group reruns. No push/Pages/Netlify or automation restart.",
     "additionalInterruptedVerification": [
       {
         "phase": 1785,
@@ -787827,68 +788025,63 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2482,
+      "phase": 2483,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun.",
-      "totalTestsPassed": 633,
+      "totalTestsPassed": 337,
       "results": {
-        "official-2482": {
-          "name": "official-2482",
+        "official-2483": {
+          "name": "official-2483",
           "command": [
             "node",
             "tools/verify-support-manifest.mjs",
-            "tools/support-phase-2482.json"
+            "tools/support-phase-2483.json"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 1.557,
-          "log": "tmp/duema-target-10000/official-2482.log",
+          "seconds": 5.139,
+          "log": "tmp/duema-target-10000/official-2483.log",
           "passed": 0,
-          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+          "logSha256": "2adf640a74028d788134296807f432536b3516581669312ce410a0d31ca81425"
         },
-        "focused-2482-complete": {
-          "name": "focused-2482-complete",
+        "focused-2483-complete": {
+          "name": "focused-2483-complete",
           "command": [
             "node",
             "--test",
-            "tests/standard2482-effects.test.mjs"
+            "tests/standard2483-effects.test.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 2.72,
-          "log": "tmp/duema-target-10000/focused-2482-complete.log",
-          "passed": 57,
-          "logSha256": "ab21c034ee4ead774c894f258c9077462dd841ef613697862affd418c94e4536"
+          "seconds": 4.513,
+          "log": "tmp/duema-target-10000/focused-2483-complete.log",
+          "passed": 71,
+          "logSha256": "ed76e413e29c2872c2b177ad6adc294e5442036e0ff402755a39b3e085175045"
         },
-        "related-2482": {
-          "name": "related-2482",
+        "related-2483": {
+          "name": "related-2483",
           "command": [
             "node",
             "--test",
             "--test-skip-pattern=CPU|forty|ranking|^No01",
-            "tests/standard1346-effects.test.mjs",
+            "tests/standard2093-effects.test.mjs",
+            "tests/standard1087-effects.test.mjs",
+            "tests/standard2147-effects.test.mjs",
+            "tests/standard537-effects.test.mjs",
+            "tests/standard586-effects.test.mjs",
             "tests/standard1365-effects.test.mjs",
-            "tests/standard1042-effects.test.mjs",
-            "tests/standard2421-effects.test.mjs",
-            "tests/standard2422-effects.test.mjs",
-            "tests/standard2430-effects.test.mjs",
-            "tests/standard2169-effects.test.mjs",
-            "tests/standard1880-effects.test.mjs",
-            "tests/standard1893-effects.test.mjs",
-            "tests/standard2445-effects.test.mjs",
-            "tests/standard2481-effects.test.mjs",
-            "tests/standard1357-effects.test.mjs"
+            "tests/card-printings.test.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 39.954,
-          "log": "tmp/duema-target-10000/related-2482.log",
-          "passed": 576,
-          "logSha256": "33810a5046eef9c9e7364359812d7a5660d68b56fe63b352dc976856a4b350ae"
+          "seconds": 14.104,
+          "log": "tmp/duema-target-10000/related-2483.log",
+          "passed": 266,
+          "logSha256": "052b728bf0d026559e8a537f7e301b9a0041221290ed57c1a62d2816fc599182"
         },
-        "check-2482": {
-          "name": "check-2482",
+        "check-2483": {
+          "name": "check-2483",
           "command": [
             "npm",
             "run",
@@ -787896,48 +788089,40 @@
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 34.439,
-          "log": "tmp/duema-target-10000/check-2482.log",
+          "seconds": 25.749,
+          "log": "tmp/duema-target-10000/check-2483.log",
           "passed": 0,
-          "logSha256": "9569a6386b3bb8452e7fa6f3ba20e4745d99375c384fdb03bbb5de701b2934d1"
+          "logSha256": "86f1bac7e561f49175f0a158aad35e1c40b60c200e7e01772a2acba26ca74204"
         },
-        "audit-2482": {
-          "name": "audit-2482",
+        "audit-2483": {
+          "name": "audit-2483",
           "command": [
             "node",
             "tools/audit-card-support.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 4.001,
-          "log": "tmp/duema-target-10000/audit-2482.log",
+          "seconds": 2.426,
+          "log": "tmp/duema-target-10000/audit-2483.log",
           "passed": 0,
-          "logSha256": "44406e60b7d0ba20c9190bccea1fb2c22f8a2397f2de3048d154466a3ee6639b"
+          "logSha256": "18586721b915819feabf388ff816f1f3db2fe76d7ff1887c69fd9d363d58e239"
         },
-        "invariants-2482": {
-          "name": "invariants-2482",
+        "invariants-2483": {
+          "name": "invariants-2483",
           "command": [
             "node",
             "tmp/duema-target-10000/invariants.mjs",
-            "2482"
+            "2483"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 2.519,
-          "log": "tmp/duema-target-10000/invariants-2482.log",
+          "seconds": 2.599,
+          "log": "tmp/duema-target-10000/invariants-2483.log",
           "passed": 0,
-          "logSha256": "29f0991319396e71d87ab90ff8a6ca6262905b30484090824c67f4a38508a932"
+          "logSha256": "77cdbf4b4f6e79ffaf708a330579e29aa4a0628e066d7c846dbd4e1098a1657d"
         }
       },
-      "registeredCardVerificationResolved": [
-        {
-          "id": "dmd04-005",
-          "name": "ボーンおどり・チャージャー",
-          "resolvedPhase": 2482,
-          "source": "https://dm.takaratomy.co.jp/rule/qa/40188/",
-          "reason": "Fixed-number default mill previously shuffled between cards. Gathers original2 as one movement, including self-only Spike and old whole-grave Forever; tests cover both seats. No card definition changed."
-        }
-      ]
+      "officialPrintsReviewed": 9
     },
     "newlyObservedRegression2144": {
       "tests": [
@@ -788472,8 +788657,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11459,
-      "remaining": 390,
+      "currentNames": 11462,
+      "remaining": 387,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -788482,18 +788667,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2482,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2482.json",
+      "lastPhase": 2483,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2483.json",
       "nextCandidates": [
-        "dmex03-023",
-        "dm22rp2-007"
+        "dmex15-b007",
+        "dm24rp3-S05",
+        "dmr12-028"
       ],
-      "resumeProcedure": "Current11459 (+104 since11355), literal11849 gap390; known pending388 plus2 genuine names outside catalogue required. Phase2482 Spike Spiegel dmex08-308 complete: actual physical SR battle-only+9000, self-only all-zone grave replacement (snapshot mode for copied sources), mandatory draw2 except own hand, native originOwner ephemeral context. Focused57+related576=633 PASS; official/check/audit/invariants PASS. Default fixed-number mill now gathers originalN simultaneously before replacement perQA40188; registered Bone Dance2 and literal RomanovII5 both verified, original definitions unchanged. Phase2481 physical metadata exhaustive ready. Matsumoto275 exact-author physical prints ready but needs exact executionUID in all paid summoning paths and optional stacked min1 reduction; hold without approximation. Monji ruby name matching/other previous holds remain. Legacy21/full/long/No01 unconfirmed unchanged; do not rerun full npm test or unchanged long groups. Continue grouped research and complete implementation of next candidates, no push/Pages/Netlify; automation PAUSED.",
-      "lastVerifiedCodeCommit": "8928ae56abe2785933da24f9ed33af35fad6ff82",
-      "lastVerifiedCommit": "8928ae56abe2785933da24f9ed33af35fad6ff82",
-      "originalListRemaining": 388,
+      "resumeProcedure": "Current11462 (+107 since11355), target11849 remaining387; known pending385 plus2 genuine names outside catalogue still required. Phase2483 grouped3 complete Revolution0 spells (Lion Crest promoy15-018, Dragon Emperor Crest promoy15-032, Number One Curry Bread dmr23-036), all9 prints/full images/text/QA37847/current restrictions verified. Focused71+affected related266=337 PASS; official/check/audit/invariants PASS; all11459 old definitions/IDs/assets/save formats unchanged. Reused phase2093 hand Revolution0 and self-shuffle finishing, existing reveal/Put/afterEntry/Schedule/DelayedMove/Target/battle/zoneMove helpers. Opt-in physical-owner mana destination on shared delayed move, existing callers unchanged. Continue restored grouped workflow: select/research several batches ahead, compare complete clauses against native handlers; difficult Matsumoto physical-summon UID and Monji ruby cases remain held, not mandatory next. Suggested group screen RevolutionBond dmex15-b007 using existing Revolution0 evolution and HyperEnergy spell/creature pair; no registration until complete official/implementation gates. Preserve legacy21/full/long/No01 unconfirmed, no full npm test or unchanged long group reruns. No push/Pages/Netlify or automation restart.",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 385,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "104 genuine names added; actual11459; targetremaining390,knownpending388,needs2outsidecatalogue.",
+      "countExplanation": "107 genuine names added; actual11462; targetremaining387,knownpending385,needs2outsidecatalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -788503,8 +788689,8 @@
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 2,
-      "addedNames": 104,
-      "knownPendingNames": 388,
+      "addedNames": 107,
+      "knownPendingNames": 385,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -788825,18 +789011,16 @@
       "requestedAt": "2026-12-02T21:45:34.365Z",
       "instruction": "効率よく追加して",
       "method": "Restore grouped addition: select and officially research several batches ahead, implement complete cards sharing existing native handlers together, focused tests and affected regression per batch, then check/nameKey/progress/verified local commit. Do not keep a difficult single-card infrastructure project first in the registration queue; record hold and proceed to other candidates. Do not rerun unchanged passing large regression groups.",
-      "nextGroupedResearch": "tools/target10000-grouped-candidates-2467.json",
+      "nextGroupedResearch": "tools/target10000-registration-research-2483.json",
       "candidates": [
-        "dmd34-004",
-        "dmd35-005",
-        "dmd35-002",
-        "dmd34-008",
-        "dmd35-003"
+        "dmex15-b007",
+        "dm24rp3-S05",
+        "dmr12-028"
       ],
       "duplicateReview": "tools/target10000-already-supported-review-2467.json",
-      "lastAppliedPhase": 2482,
-      "lastResult": "Reuse grouped physical rarity research and native handlers; focused57+related576 PASS; one fully verified genuine new card, no partial count.",
-      "next": "Choose several grouped candidates using complete-clause/native-handler comparison; investigate all printed aliases before counting. Matsumoto and Monji remain held with previously recorded specific reasons; they are not mandatory next. No push/publication/Netlify or timed automation restart.",
+      "lastAppliedPhase": 2483,
+      "lastResult": "Restored grouped workflow delivered3 genuine types/all9 prints with71 focused+266 affected regression PASS. No unchanged large regression suite rerun; no full npm test.",
+      "next": "Current11462 (+107 since11355), target11849 remaining387; known pending385 plus2 genuine names outside catalogue still required. Phase2483 grouped3 complete Revolution0 spells (Lion Crest promoy15-018, Dragon Emperor Crest promoy15-032, Number One Curry Bread dmr23-036), all9 prints/full images/text/QA37847/current restrictions verified. Focused71+affected related266=337 PASS; official/check/audit/invariants PASS; all11459 old definitions/IDs/assets/save formats unchanged. Reused phase2093 hand Revolution0 and self-shuffle finishing, existing reveal/Put/afterEntry/Schedule/DelayedMove/Target/battle/zoneMove helpers. Opt-in physical-owner mana destination on shared delayed move, existing callers unchanged. Continue restored grouped workflow: select/research several batches ahead, compare complete clauses against native handlers; difficult Matsumoto physical-summon UID and Monji ruby cases remain held, not mandatory next. Suggested group screen RevolutionBond dmex15-b007 using existing Revolution0 evolution and HyperEnergy spell/creature pair; no registration until complete official/implementation gates. Preserve legacy21/full/long/No01 unconfirmed, no full npm test or unchanged long group reruns. No push/Pages/Netlify or automation restart.",
       "restoredAt": "2026-12-03T02:46:29.913Z",
       "restoredBy": "以前のやり方に戻して",
       "screening": "tools/target10000-candidate-screening-2483.json",
@@ -841061,10 +841245,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2482,
+    "phase": 2483,
     "threshold": 11849,
-    "supportedNames": 11459,
-    "pendingNames": 388,
+    "supportedNames": 11462,
+    "pendingNames": 385,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -841073,8 +841257,8 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2482.json",
-    "resume": "Current11459 (+104 since11355), literal11849 gap390; known pending388 plus2 genuine names outside catalogue required. Phase2482 Spike Spiegel dmex08-308 complete: actual physical SR battle-only+9000, self-only all-zone grave replacement (snapshot mode for copied sources), mandatory draw2 except own hand, native originOwner ephemeral context. Focused57+related576=633 PASS; official/check/audit/invariants PASS. Default fixed-number mill now gathers originalN simultaneously before replacement perQA40188; registered Bone Dance2 and literal RomanovII5 both verified, original definitions unchanged. Phase2481 physical metadata exhaustive ready. Matsumoto275 exact-author physical prints ready but needs exact executionUID in all paid summoning paths and optional stacked min1 reduction; hold without approximation. Monji ruby name matching/other previous holds remain. Legacy21/full/long/No01 unconfirmed unchanged; do not rerun full npm test or unchanged long groups. Continue grouped research and complete implementation of next candidates, no push/Pages/Netlify; automation PAUSED.",
+    "checkpoint": "tools/target10000-registration-checkpoint-2483.json",
+    "resume": "Current11462 (+107 since11355), target11849 remaining387; known pending385 plus2 genuine names outside catalogue still required. Phase2483 grouped3 complete Revolution0 spells (Lion Crest promoy15-018, Dragon Emperor Crest promoy15-032, Number One Curry Bread dmr23-036), all9 prints/full images/text/QA37847/current restrictions verified. Focused71+affected related266=337 PASS; official/check/audit/invariants PASS; all11459 old definitions/IDs/assets/save formats unchanged. Reused phase2093 hand Revolution0 and self-shuffle finishing, existing reveal/Put/afterEntry/Schedule/DelayedMove/Target/battle/zoneMove helpers. Opt-in physical-owner mana destination on shared delayed move, existing callers unchanged. Continue restored grouped workflow: select/research several batches ahead, compare complete clauses against native handlers; difficult Matsumoto physical-summon UID and Monji ruby cases remain held, not mandatory next. Suggested group screen RevolutionBond dmex15-b007 using existing Revolution0 evolution and HyperEnergy spell/creature pair; no registration until complete official/implementation gates. Preserve legacy21/full/long/No01 unconfirmed, no full npm test or unchanged long group reruns. No push/Pages/Netlify or automation restart.",
     "previousStop": {
       "phase": 1917,
       "threshold": 10000,
