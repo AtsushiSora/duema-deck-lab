@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11847,
-  "supportedNames": 11526,
-  "pendingNames": 321,
-  "phase": 2512,
+  "supportedNames": 11528,
+  "pendingNames": 319,
+  "phase": 2513,
   "added": 2,
   "readyForOfficialVerification": [
     "dmex18-067"
@@ -109,7 +109,7 @@
     },
     {
       "ability": "龍解",
-      "pendingNames": 9,
+      "pendingNames": 8,
       "examples": [
         {
           "id": "dmx22b-065",
@@ -127,7 +127,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 160,
+    "クリーチャー": 159,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 20,
     "ルール・プラス": 1,
@@ -139,7 +139,7 @@
     "進化クロスギア": 1,
     "スター進化クリーチャー": 9,
     "サイキック・クリーチャー": 27,
-    "ドラグハート・フォートレス": 6,
+    "ドラグハート・フォートレス": 5,
     "タマシード": 2,
     "禁断クリーチャー": 1,
     "G-NEOクリーチャー": 6,
@@ -163,8 +163,8 @@
     "進化クリーチャー（超無限進化）": 1
   },
   "reasons": {
-    "未対応の能力文": 221,
-    "複数面・特殊カードタイプまたは情報不足": 85,
+    "未対応の能力文": 220,
+    "複数面・特殊カードタイプまたは情報不足": 84,
     "未対応の召喚時能力": 1,
     "未対応のD2フィールド能力": 5,
     "コスト・文明の個別処理が必要": 2,
@@ -757699,16 +757699,225 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "verifiedCodeCommit": "66d0cef46a5b9ac62bbd630c4fe6c465581d3d95",
       "localCommit": "66d0cef46a5b9ac62bbd630c4fe6c465581d3d95"
+    },
+    {
+      "phase": 2513,
+      "checkedAt": "2026-12-03T10:02:35.002Z",
+      "baseline": "c61d7901eebd1a0f657040477dee3585b78aa134",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11526,
+      "currentNames": 11528,
+      "remainingNames": 321,
+      "added": [
+        {
+          "id": "dm26ex4-025",
+          "name": "切札混成 ブルージャイアント・フルバーンアウト"
+        },
+        {
+          "id": "dmr16g-001",
+          "name": "超龍素要塞 エビデシュタイン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2513,
+        "baseline": "c61d7901eebd1a0f657040477dee3585b78aa134",
+        "originalDefinitionsUnchanged": 11526,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11528,
+        "uniqueIds": 11528,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11855,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11526,
+        "existingImageReferenceRowsUnchanged": 15519,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2513": {
+          "name": "official-2513",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2513.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.005,
+          "log": "tmp/duema-target-10000/official-2513.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2513-all": {
+          "name": "focused-2513-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2513-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.504,
+          "log": "tmp/duema-target-10000/focused-2513-all.log",
+          "passed": 47,
+          "logSha256": "fb9be3e34f4a8cbd9f19638816d151b27c0c631543cb177c0ca01d090a746630"
+        },
+        "related-2513": {
+          "name": "related-2513",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Saarfeld chains actual|Saarfeld compares the printed|Saarfeld triggers for an actual|Regil reduction|Eurubukka offers|Released Regil offers|Zodiac boosts",
+            "tests/standard1656-effects.test.mjs",
+            "tests/standard1480-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.33,
+          "log": "tmp/duema-target-10000/related-2513.log",
+          "passed": 15,
+          "logSha256": "ea29e605ec2f46d00b85ea5fd121bee4ea7c2a99b3ca3a4968613adbbcab2b85"
+        },
+        "check-2513": {
+          "name": "check-2513",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.403,
+          "log": "tmp/duema-target-10000/check-2513.log",
+          "passed": 0,
+          "logSha256": "4fa2a417eab913e8ade912e5744c015b77b92ae1480a329c9c6a907aa88019a2"
+        },
+        "audit-2513": {
+          "name": "audit-2513",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.206,
+          "log": "tmp/duema-target-10000/audit-2513.log",
+          "passed": 0,
+          "logSha256": "afd0cb5a70f94f8497c2701bbde44041dc4b881bb670bfed6de59ddd3ad8a2f4"
+        },
+        "invariants-2513": {
+          "name": "invariants-2513",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2513"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.825,
+          "log": "tmp/duema-target-10000/invariants-2513.log",
+          "passed": 0,
+          "logSha256": "3ee858421bbbfcc3a6ec31f54769ae28b62a3f7e06ea5fceb6b14d2b59903898"
+        },
+        "edge-2513": {
+          "name": "edge-2513",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2513-edge.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.203,
+          "log": "tmp/duema-target-10000/edge-2513.log",
+          "passed": 22,
+          "logSha256": "a3d8c19ed1d4ef4b1369420e00cf3d3e2f0028e7fa0bf42a438dbb63ba1748fb"
+        }
+      },
+      "totalTestsPassed": 84,
+      "manifest": "tools/support-phase-2513.json",
+      "supported": 11528,
+      "pending": 319,
+      "engineVersion": "0.603.38",
+      "held": [
+        {
+          "id": "dm25ex2-052",
+          "name": "ボルメテウス・ミリオン・ブレイン",
+          "reason": "Full official text/image reviewed. Casting-time optional physical grave-to-extra payment and minimum2 cost reduction requires choosing/moving exact cards before committing cast (including own-grave casting source exclusion, movement locks, payment cancellation and account actions). A post-cast Select would be partial, so hold until shared payment support."
+        }
+      ],
+      "nextCandidates": [
+        "dm25ex2-052",
+        "dmrp20-s03",
+        "dmrp20-007",
+        "dm28-s09"
+      ],
+      "verificationScope": "All five researched images reviewed. Registered Blue2prints and Ebi1print both faces;49530 mana-evolution under-card is not entry. Blue summon-only prohibits any non-summon placement while normal/free/grave summons remain possible; EX Life world burn, effect-select only retaliation destroys enemy live blockers including granted. Fortress optional spell reduction via existing explicit amount choice, own-end only three real casts before flip/untap; back opponent spell target immunity, every own cast may execute strictly smaller own-grave spell with native finishDeck/self-Charger and locked origin rules; JSON/account persistence and old IDs preserved. Nu R both print images reviewed; its two printed entry abilities may resolve in either order. Deploy one Dragheart <=3 of any color or <=5 Water, attach weapon to the actual host; optional draw is independent. Nu R is already registered phase1478: use unchanged as a real deployment fixture, exclude from additions.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2513-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2513-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 10.497,
+          "log": "tmp/duema-target-10000/focused-2513-all-previous-1796291918863201000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2513-all.log",
+          "reason": "Corrected test fixtures: EX Life field is exLifeShieldUid; original two Light fixtures lacked blocker, replaced with actual blocker dm01-082; granted blocker stores [{who:p}] rather than a number; mana evolution uses evolve/baseUid actions; encrypted account must finish manual mana selection before grave choice; actual twin spell face costs4, so parent must cost7 rather than3. No additional production changes required by these fixture failures. Nu R was already phase1478, removed from new additions before data registration; existing definitions/aliases untouched."
+        },
+        {
+          "name": "focused-2513-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2513-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 10.546,
+          "log": "tmp/duema-target-10000/focused-2513-all-previous-1796291973477946000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2513-all.log",
+          "reason": "Corrected test fixtures: EX Life field is exLifeShieldUid; original two Light fixtures lacked blocker, replaced with actual blocker dm01-082; granted blocker stores [{who:p}] rather than a number; mana evolution uses evolve/baseUid actions; encrypted account must finish manual mana selection before grave choice; actual twin spell face costs4, so parent must cost7 rather than3. No additional production changes required by these fixture failures. Nu R was already phase1478, removed from new additions before data registration; existing definitions/aliases untouched."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2512,
-    "nextPhase": 2513,
+    "lastVerifiedPhase": 2513,
+    "nextPhase": 2514,
     "workInProgress": null,
     "nextCandidates": [
+      "dm25ex2-052",
       "dmrp20-s03",
       "dmrp20-007",
-      "dmx15-v01",
       "dm28-s09"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
@@ -758612,12 +758821,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2512,
-      "baseline": "088252555ec81b162f09ae9ef0f5090db0c20f00",
-      "supportedNames": 11526,
-      "artifact": "tools/target10000-registration-checkpoint-2512.json",
-      "checkedAt": "2026-12-03T09:41:37.574Z",
-      "localCommit": "66d0cef46a5b9ac62bbd630c4fe6c465581d3d95"
+      "phase": 2513,
+      "baseline": "c61d7901eebd1a0f657040477dee3585b78aa134",
+      "supportedNames": 11528,
+      "artifact": "tools/target10000-registration-checkpoint-2513.json",
+      "checkedAt": "2026-12-03T10:02:35.002Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -761737,8 +761945,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11526,
-      "remaining": 323,
+      "currentNames": 11528,
+      "remaining": 321,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -761747,20 +761955,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2512,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2512.json",
+      "lastPhase": 2513,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2513.json",
       "nextCandidates": [
+        "dm25ex2-052",
         "dmrp20-s03",
         "dmrp20-007",
-        "dmx15-v01",
         "dm28-s09"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "66d0cef46a5b9ac62bbd630c4fe6c465581d3d95",
-      "lastVerifiedCommit": "66d0cef46a5b9ac62bbd630c4fe6c465581d3d95",
-      "originalListRemaining": 321,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 319,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey 11526; known pending 321; target remaining 323. One outside-catalogue named candidate awaits implementation, plus at least one further distinct discovery. HTML spacing/Delta variants are not new types.",
+      "countExplanation": "Actual nameKey 11528; known pending 319; target remaining321. One outside-catalogue named candidate awaits implementation, plus at least one further distinct discovery. HTML spacing/Delta variants are not new types.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -761771,8 +761979,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 171,
-      "knownPendingNames": 321,
+      "addedNames": 173,
+      "knownPendingNames": 319,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "resolvedRegistrationValidations": [
@@ -794135,7 +794343,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2512,
+      "phase": 2513,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -794673,8 +794881,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11526,
-      "remaining": 323,
+      "currentNames": 11528,
+      "remaining": 321,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -794683,20 +794891,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2512,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2512.json",
+      "lastPhase": 2513,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2513.json",
       "nextCandidates": [
+        "dm25ex2-052",
         "dmrp20-s03",
         "dmrp20-007",
-        "dmx15-v01",
         "dm28-s09"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "66d0cef46a5b9ac62bbd630c4fe6c465581d3d95",
-      "lastVerifiedCommit": "66d0cef46a5b9ac62bbd630c4fe6c465581d3d95",
-      "originalListRemaining": 321,
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
+      "originalListRemaining": 319,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey 11526; known pending 321; target remaining 323. One outside-catalogue named candidate awaits implementation, plus at least one further distinct discovery. HTML spacing/Delta variants are not new types.",
+      "countExplanation": "Actual nameKey 11528; known pending 319; target remaining321. One outside-catalogue named candidate awaits implementation, plus at least one further distinct discovery. HTML spacing/Delta variants are not new types.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11847,
       "additionalDistinctDiscoveryNeeded": 2,
@@ -794707,8 +794915,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 3,
-      "addedNames": 171,
-      "knownPendingNames": 321,
+      "addedNames": 173,
+      "knownPendingNames": 319,
       "additionalDistinctDiscoveriesRequired": 2
     },
     "researchContinuation": {
@@ -847341,10 +847549,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2512,
+    "phase": 2513,
     "threshold": 11849,
-    "supportedNames": 11526,
-    "pendingNames": 321,
+    "supportedNames": 11528,
+    "pendingNames": 319,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -847353,7 +847561,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2512.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2513.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

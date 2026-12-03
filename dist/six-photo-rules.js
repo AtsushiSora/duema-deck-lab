@@ -385,7 +385,8 @@ export function createSixPhotoRules(api){
   if(!['spell','aura'].includes(c.type)||c.crossing)return 0;
   const self=c.type==='spell'&&c.g985SpellReduction;
   const ownReduction=self&&ownCondition(s,p,self.filter)?self.amount:0;
-  return creatures(s,p).filter(x=>!x.sealed).reduce((n,x)=>{
+  const sources=[...creatures(s,p),...s.players[p].battle.filter(x=>!api.isCreature(s,x)&&!x.faceDown&&effective(x,s).g2513FortressReduction)];
+  return sources.filter(x=>!x.sealed).reduce((n,x)=>{
    const source=effective(x,s),shared=source.g1517SpellAuraReduction||0;
    if(c.type==='aura')return n+shared;
    const r=source.g485SpellReduction;
@@ -7725,7 +7726,7 @@ export function createSixPhotoRules(api){
   put(s,{...t,op:'g34_OwnShieldGraves697'});
   break;
  }
- case'g34_CastCostSpell1656':start(s,t,[{op:'Execute',origin:'hand',spellOnly:true,g1656BelowCastCost:t.castCost,title:'唱えた呪文よりコストの小さい呪文を手札から唱える（任意）'}]);break;
+ case'g34_CastCostSpell1656':start(s,t,[{op:'Execute',origin:t.g2513GraveChain?'grave':'hand',spellOnly:true,g1656BelowCastCost:t.castCost,...(t.g2513GraveChain?{g555FinishTo:'deck'}:{}),title:'唱えた呪文よりコストの小さい呪文を'+(t.g2513GraveChain?'墓地':'手札')+'から唱える（任意）'}]);break;
  case'g34_DrillBow1656':{const rows=s.players[1-t.p].battle.filter(y=>!y.sealed&&!y.faceDown&&card(y).type==='gear');choice(s,t,'墓地に置く相手のクロスギアを1枚選ぶ',targetOptions(s,t.p,rows));break;}
  case'g34_DrillAfter1656':{const {p,uid,incarnation}=t.host,y=s.players[p].battle.find(y=>y.uid===uid&&(y.incarnation||0)===incarnation);if(y&&!y.sealed&&api.isCreature(s,y)&&currentPower506(s,y)<=2000)move(s,[{player:p,uid,to:'grave',destroy:true,controller:t.p}]);break;}
  case'g34_ManaBudgetDeploy1655':{start(s,t,[manaBudgetDeploy1655(s,t.p)]);break;}

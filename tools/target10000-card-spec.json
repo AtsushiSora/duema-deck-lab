@@ -183959,5 +183959,158 @@
         }
       ]
     }
+  },
+  "dm26ex4-025": {
+    "phase": 2513,
+    "faces": [
+      {
+        "name": "切札混成 ブルージャイアント・フルバーンアウト",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 16,
+        "costText": "16",
+        "abilityText": "このクリーチャーは、召喚以外の方法で出ない。\nEXライフ（このクリーチャーを出す時、自分の山札の上から１枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nスピードアタッカー\nワールド・ブレイカー\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。\n相手がこのクリーチャーを選んだ時、相手の「ブロッカー」を持つクリーチャーをすべて破壊する。",
+        "race": "ディスペクター/アーマード・ドラゴン/ティラノ・ドレイク/フェニックス",
+        "powerText": "30000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2513SummonOnly": true,
+      "exLife": true,
+      "speedAttacker": true,
+      "worldBreaker": true,
+      "breaker": "∞",
+      "shieldBurn": true,
+      "g447Selected": [
+        {
+          "op": "Sweep",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "blocker": true
+          }
+        }
+      ]
+    }
+  },
+  "dm26ex4-SEC005": {
+    "phase": 2513,
+    "faces": [
+      {
+        "name": "切札混成 ブルージャイアント・フルバーンアウト",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 16,
+        "costText": "16",
+        "abilityText": "このクリーチャーは、召喚以外の方法で出ない。\nEXライフ\nスピードアタッカー\nワールド・ブレイカー\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。\n相手がこのクリーチャーを選んだ時、相手の「ブロッカー」を持つクリーチャーをすべて破壊する。",
+        "race": "ディスペクター/アーマード・ドラゴン/ティラノ・ドレイク/フェニックス",
+        "powerText": "30000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2513SummonOnly": true,
+      "exLife": true,
+      "speedAttacker": true,
+      "worldBreaker": true,
+      "breaker": "∞",
+      "shieldBurn": true,
+      "g447Selected": [
+        {
+          "op": "Sweep",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "blocker": true
+          }
+        }
+      ]
+    }
+  },
+  "dmr16g-001": {
+    "phase": 2513,
+    "faces": [
+      {
+        "name": "超龍素要塞 エビデシュタイン",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分の呪文を唱えるコストを１少なくしてもよい。ただし、コストは１より少なくならない。\n龍解：自分のターンの終わりに、そのターン中に呪文を３枚以上唱えていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "ν・龍素王 Q-END",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "呪文の効果によって、相手がバトルゾーンにあるクリーチャーを選ぶ時、このクリーチャーを選ぶことはできない。\n自分が呪文を唱えた時、それよりコストの小さい呪文を１枚、自分の墓地からコストを支払わずに唱えてもよい。そうした場合、唱えた後、墓地に置くかわりに自分の山札の一番下に置く。\nW・ブレイカー",
+        "race": "クリスタル・コマンド・ドラゴン",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "g2513FortressReduction": true,
+      "g485SpellReduction": 1,
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1086SpellsMin": 3
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "ν・龍素王 Q-END",
+        "type": "creature",
+        "civilizations": [
+          "水"
+        ],
+        "civ": "水",
+        "cost": 8,
+        "power": 11000,
+        "race": "クリスタル・コマンド・ドラゴン",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16g-001b.jpg",
+        "g2513FortressReduction": null,
+        "g485SpellReduction": null,
+        "g174End": null,
+        "spellUntargetable": true,
+        "breaker": 2,
+        "g204SpellWatch": {
+          "who": "self",
+          "defs": [
+            {
+              "op": "CastCostSpell1656",
+              "g2513GraveChain": true
+            }
+          ]
+        }
+      },
+      "manaValue": 0
+    }
   }
 }

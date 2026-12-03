@@ -388875,18 +388875,112 @@
       ],
       "supportBatch": "phase-2512",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-025",
+      "name": "切札混成 ブルージャイアント・フルバーンアウト",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 16,
+      "power": 30000,
+      "race": "ディスペクター/アーマード・ドラゴン/ティラノ・ドレイク/フェニックス",
+      "text": "このクリーチャーは、召喚以外の方法で出ない。\nEXライフ（このクリーチャーを出す時、自分の山札の上から１枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nスピードアタッカー\nワールド・ブレイカー\nこのクリーチャーがシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに墓地に置く。\n相手がこのクリーチャーを選んだ時、相手の「ブロッカー」を持つクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-025",
+      "limit": 4,
+      "g2513SummonOnly": true,
+      "exLife": true,
+      "speedAttacker": true,
+      "worldBreaker": true,
+      "breaker": "∞",
+      "shieldBurn": true,
+      "g447Selected": [
+        {
+          "op": "Sweep",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "blocker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2513",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr16g-001",
+      "name": "超龍素要塞 エビデシュタイン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "自分の呪文を唱えるコストを１少なくしてもよい。ただし、コストは１より少なくならない。\n龍解：自分のターンの終わりに、そのターン中に呪文を３枚以上唱えていれば、このドラグハートをクリーチャー側に裏返し、アンタップする。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）\n【龍解面】\n呪文の効果によって、相手がバトルゾーンにあるクリーチャーを選ぶ時、このクリーチャーを選ぶことはできない。\n自分が呪文を唱えた時、それよりコストの小さい呪文を１枚、自分の墓地からコストを支払わずに唱えてもよい。そうした場合、唱えた後、墓地に置くかわりに自分の山札の一番下に置く。\nW・ブレイカー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr16g-001",
+      "limit": 4,
+      "dragheart": true,
+      "g2513FortressReduction": true,
+      "g485SpellReduction": 1,
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g1086SpellsMin": 3
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "ν・龍素王 Q-END",
+        "type": "creature",
+        "civilizations": [
+          "水"
+        ],
+        "civ": "水",
+        "cost": 8,
+        "power": 11000,
+        "race": "クリスタル・コマンド・ドラゴン",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr16g-001b.jpg",
+        "g2513FortressReduction": null,
+        "g485SpellReduction": null,
+        "g174End": null,
+        "spellUntargetable": true,
+        "breaker": 2,
+        "g204SpellWatch": {
+          "who": "self",
+          "defs": [
+            {
+              "op": "CastCostSpell1656",
+              "g2513GraveChain": true
+            }
+          ]
+        }
+      },
+      "supportBatch": "phase-2513",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2512,
-    "checkedAt": "2026-12-03T09:32:55.972Z",
-    "baseCount": 11524,
+    "phase": 2513,
+    "checkedAt": "2026-12-03T09:55:58.604Z",
+    "baseCount": 11526,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11526,
+    "totalCount": 11528,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+      "https://dm.takaratomy.co.jp/rule/qa/49530/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -429517,6 +429611,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35751/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2512,
+        "checkedAt": "2026-12-03T09:32:55.972Z",
+        "baseCount": 11524,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11526,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
