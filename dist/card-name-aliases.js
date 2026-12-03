@@ -17,5 +17,7 @@ aliases.set('炎のたてがみ(バーニング・ヘアー)','炎のたてが�
 aliases.set('暗黒導師ブラック・ルシファー','暗黒導師ブラックルシファー');
 // DMR12-028/028M and PROMOY12-090 images verify the same God Eater name, with different HTML spacing.
 aliases.set('神撃のカツドン DASH','神撃の カツドン DASH');
+// DMRP19-007 printed image and official detail heading supply the suffix omitted by the historical catalogue.
+aliases.set('魔王と天使','魔王と天使 <アブゾ・ドルバ.Star>');
 const verifiedTargets=new Set(aliases.values());
 export const hasVerifiedCardNameAlias=value=>verifiedTargets.has(canonicalCardName(value));

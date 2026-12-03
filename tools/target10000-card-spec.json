@@ -190989,5 +190989,248 @@
         "g2546Glenn": null
       }
     }
+  },
+  "dmrp19-007": {
+    "phase": 2547,
+    "faces": [
+      {
+        "name": "魔王と天使 <アブゾ・ドルバ.Star>",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "スター進化：レクスターズ、光のクリーチャー、または闇のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー\nこのクリーチャーが出た時、自分のシールドを１つ、墓地に置いてもよい。そうしたら、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－9000 する。\nこのクリーチャーが攻撃する時、カードを１枚引き、その後、自分の手札を１枚シールド化する。",
+        "race": "エンジェル・コマンド/ドラゴン・ゾンビ/レクスターズ",
+        "powerText": "6500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldGrave",
+          "optional": true,
+          "then": [
+            {
+              "op": "Target",
+              "power": -9000,
+              "g242PowerMinus": true
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "to": "shields",
+          "n": 1
+        }
+      ]
+    }
+  },
+  "dmrp08-s07": {
+    "phase": 2547,
+    "faces": [
+      {
+        "name": "龍星装者 “B-我”ライザ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "シンパシー：ビートジョッキー（このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のビートジョッキー１体につき１少なくなる。ただしコストは０以下にならない）\nW・ブレイカー\nG・G・G：自分の手札が１枚以下なら、自分のクリーチャーすべてに「スピードアタッカー」を与える。\n自分のクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにする。それがビートジョッキーまたはドラゴンで、コストが攻撃しているクリーチャーのコスト以下なら、バトルゾーンに出す。それ以外なら、自分の山札の一番下に置く。",
+        "race": "ドラゴンギルド/ビートジョッキー",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "race": "ビートジョッキー"
+        },
+        "amount": 1
+      },
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "g557Condition": {
+            "g334ZoneCount": {
+              "zone": "hand",
+              "max": 1
+            }
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g2547Raiza": true
+    }
+  },
+  "dm24ex3-rp1TR05": {
+    "phase": 2547,
+    "faces": [
+      {
+        "name": "龍星装者 “B-我”ライザ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "シンパシー：ビートジョッキー（自分のビートジョッキー１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは０以下にはならない）\nW・ブレイカー\nG・G・G：自分の手札が１枚以下なら、自分のクリーチャーすべてに「スピードアタッカー」を与える。\n自分のクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにする。それがビートジョッキーまたはドラゴンで、攻撃しているクリーチャーのコスト以下なら、出す。それ以外なら山札の下に置く。",
+        "race": "ドラゴンギルド/ビートジョッキー",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "race": "ビートジョッキー"
+        },
+        "amount": 1
+      },
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "g557Condition": {
+            "g334ZoneCount": {
+              "zone": "hand",
+              "max": 1
+            }
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g2547Raiza": true
+    }
+  },
+  "dm24rp1-TR05": {
+    "phase": 2547,
+    "faces": [
+      {
+        "name": "龍星装者 “B-我”ライザ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "シンパシー：ビートジョッキー（自分のビートジョッキー１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは０以下にはならない）\nW・ブレイカー\nG・G・G：自分の手札が１枚以下なら、自分のクリーチャーすべてに「スピードアタッカー」を与える。\n自分のクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにする。それがビートジョッキーまたはドラゴンで、攻撃しているクリーチャーのコスト以下なら、出す。それ以外なら山札の下に置く。",
+        "race": "ドラゴンギルド/ビートジョッキー",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "race": "ビートジョッキー"
+        },
+        "amount": 1
+      },
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "g557Condition": {
+            "g334ZoneCount": {
+              "zone": "hand",
+              "max": 1
+            }
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g2547Raiza": true
+    }
+  },
+  "dm22ex1-013": {
+    "phase": 2547,
+    "faces": [
+      {
+        "name": "龍星装者 “B-我”ライザ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "シンパシー：ビートジョッキー（自分のビートジョッキー１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは０以下にはならない）\nW・ブレイカー\nG・G・G：自分の手札が１枚以下なら、自分のクリーチャーすべてに「スピードアタッカー」を与える。\n自分のクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにする。それがビートジョッキーまたはドラゴンで、攻撃しているクリーチャーのコスト以下なら、出す。それ以外なら山札の下に置く。",
+        "race": "ドラゴンギルド/ビートジョッキー",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "filter": {
+          "race": "ビートジョッキー"
+        },
+        "amount": 1
+      },
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "g557Condition": {
+            "g334ZoneCount": {
+              "zone": "hand",
+              "max": 1
+            }
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g2547Raiza": true
+    }
   }
 }

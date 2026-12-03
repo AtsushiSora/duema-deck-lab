@@ -5105,6 +5105,13 @@ export function createSixPhotoRules(api){
   if(x&&card(x.cardId).g2546Glenn)api.flipFace2496(s,{owner:t.p,uid:x.uid,incarnation:x.incarnation||0,face:'back'});
   break;
  }
+ case'g34_RaizaReveal2547':{
+  const ref=t.attacker;
+  const attacker=own.battle.find(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&api.allLayers(x).some(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation));
+  const n=attacker?cost(effective(attacker,s)):ref.lastCost==='∞'?Infinity:ref.lastCost;
+  start(s,t,[{op:'RevealTop514',filter:{raceAny:['ビートジョッキー','ドラゴン'],...(n===Infinity?{}:{max:n})},to:'battle',elseTo:'deck'}]);
+  break;
+ }
  case'g34_PsychicCross2545':{
   const x=own.battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===t.incarnation&&!y.sealed&&!y.faceDown&&!y.g1085Awakened);
   if(x&&card(x).g2545FlipCross)choice(s,t,'クロスギア側に裏返し、出たクリーチャーに無料でクロスする？',[
@@ -16789,6 +16796,9 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   if(creature&&!y.sealed)for(const x of creatures(s,p)){const watch=effective(x,s).g468EntryWatch;if(!x.sealed&&watch&&(!watch.g565Other||x.uid!==y.uid)&&(!(x.uid===y.uid)||!options.selfMuted&&!api.selfStopped(s,p))&&matches(s,p,y,watch.filter))send(s,p,x,'Entry468',{mode:watch.mode,subject:{uid:y.uid,incarnation:y.incarnation||0}});}if(!y.sealed)for(const x of s.players[p].battle)if(api.isCreature(s,x)||card(x).g251EntryDraw?.g1202Field)queueEntryWatch251(s,p,x,y,options);if(!y.sealed)for(const x of creatures(s,p)){const watch=effective(x,s).g250EntryDraw,self=x.uid===y.uid;if(!x.sealed&&watch&&(self?watch.self&&!options.selfMuted&&!api.selfStopped(s,p):matches(s,p,y,watch.filter)))queue(s,p,x,watch.defs);}if(s.active===p&&!y.sealed)for(const x of creatures(s,p)){const watch=effective(x,s).g249OtherEntry;if(!x.sealed&&x.uid!==y.uid&&watch&&matches(s,p,y,watch.filter))queue(s,p,x,watch.defs);}if(creature){const stopped=options.selfMuted||api.selfStopped(s,p);for(const x of active(s,p,'cabbage'))if(!(stopped&&x.uid===y.uid))queue(s,p,x,[select('mana',null,1,{creature:true,color:'自然',minPower:12000,exactCost:cost(c)-1},{deploy:true,optional:true})]);if(ninja(effective(y,s)))for(const x of active(s,p,'mukujimmed'))if(!(stopped&&x.uid===y.uid))queue(s,p,x,[E('Draw',{n:1,optional:true})]);if(angel(effective(y,s)))for(const x of active(s,p,'everries'))if(!(stopped&&x.uid===y.uid))queue(s,p,x,[E('Draw',{n:1,optional:true})]);for(const x of active(s,1-p,'nameko'))if(!options.paidMana)queue(s,1-p,x,[C('nameko',{target:y.uid,targetIncarnation:y.incarnation||0})]);if(options.execution===false)for(const x of active(s,1-p,'oogumo'))queue(s,1-p,x,[E('ExactMove',{to:'grave',target:y.uid,targetIncarnation:y.incarnation||0})]);}if(options.origin!=='hand')for(const x of s.players[1-p].battle.filter(x=>!api.ignored(s,x)))for(const layer of api.layers(x))if(card(layer).g34SoulDock)queue(s,1-p,x,[E('ExactMove',{to:'grave',target:y.uid,targetIncarnation:y.incarnation||0})]);},
  attack(s,p,x){
+  // Each source observes every own creature attack; preserve the attacker visit for cost/LKI.
+  if(!api.selfStopped(s,p))for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&!api.ignored(s,source)&&effective(source,s).g2547Raiza)
+   queue(s,p,source,[{op:'RaizaReveal2547',attacker:{uid:x.uid,incarnation:x.incarnation||0,lastCost:cost(effective(x,s))===Infinity?'∞':cost(effective(x,s))}}]);
   if(s.attackLifecycle)s.attackLifecycle.g2395PlayerTarget=s.attack?.target==='player';
   for(const r of s.extLimits||[])if(r.kind==='g2395Eyeballs')armEyeballs2395(s,r);
   // The attack belongs to the equipped creature; this trigger belongs to its separate weapon.

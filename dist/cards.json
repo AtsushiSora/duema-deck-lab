@@ -391804,20 +391804,123 @@
       },
       "supportBatch": "phase-2546",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp19-007",
+      "name": "魔王と天使 <アブゾ・ドルバ.Star>",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6500,
+      "race": "エンジェル・コマンド/ドラゴン・ゾンビ/レクスターズ",
+      "text": "スター進化：レクスターズ、光のクリーチャー、または闇のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー\nこのクリーチャーが出た時、自分のシールドを１つ、墓地に置いてもよい。そうしたら、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－9000 する。\nこのクリーチャーが攻撃する時、カードを１枚引き、その後、自分の手札を１枚シールド化する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-007",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "category": "レクスターズ"
+          },
+          {
+            "civilization": "光"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldGrave",
+          "optional": true,
+          "then": [
+            {
+              "op": "Target",
+              "power": -9000,
+              "g242PowerMinus": true
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "to": "shields",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2547",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp08-s07",
+      "name": "龍星装者 “B-我”ライザ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 8000,
+      "race": "ドラゴンギルド/ビートジョッキー",
+      "text": "シンパシー：ビートジョッキー（このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のビートジョッキー１体につき１少なくなる。ただしコストは０以下にならない）\nW・ブレイカー\nG・G・G：自分の手札が１枚以下なら、自分のクリーチャーすべてに「スピードアタッカー」を与える。\n自分のクリーチャーが攻撃する時、自分の山札の上から１枚目を表向きにする。それがビートジョッキーまたはドラゴンで、コストが攻撃しているクリーチャーのコスト以下なら、バトルゾーンに出す。それ以外なら、自分の山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-s07",
+      "limit": 4,
+      "g211Sympathy": {
+        "filter": {
+          "race": "ビートジョッキー"
+        },
+        "amount": 1
+      },
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "g557Condition": {
+            "g334ZoneCount": {
+              "zone": "hand",
+              "max": 1
+            }
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g2547Raiza": true,
+      "supportBatch": "phase-2547",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2546,
-    "checkedAt": "2026-12-03T18:32:27.560Z",
-    "baseCount": 11582,
+    "phase": 2547,
+    "checkedAt": "2026-12-03T18:51:10.230Z",
+    "baseCount": 11584,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11584,
+    "totalCount": 11586,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/40268/"
     ],
     "next": [
-      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -432960,6 +433063,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/42362/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2546,
+        "checkedAt": "2026-12-03T18:32:27.560Z",
+        "baseCount": 11582,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11584,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
