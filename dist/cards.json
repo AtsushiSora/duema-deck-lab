@@ -392669,18 +392669,96 @@
       },
       "supportBatch": "phase-2560",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm33-s04",
+      "name": "神羅ライジング・NEX",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 13000,
+      "race": "ルナティック・エンペラー/アーマード・ドラゴン",
+      "text": "究極進化-自分の進化アーマード・ドラゴンまたは進化ファイアー・バードの１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、相手は自身のパワーが一番小さいクリーチャーを選んで破壊する。\nゴッドスレイヤー(このクリーチャーがゴッドとバトルする時、バトルの後、そのゴッドを破壊する)\nT・ブレイカー\nこのクリーチャーが破壊された時、相手は自身のパワーが一番小さいクリーチャーを選んで破壊する。その後、自分のパワーが一番小さいクリーチャーを破壊する。その後、進化ではないドラゴンを１体、自分の墓地からバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm33-s04",
+      "limit": 4,
+      "ultimateEvolution": true,
+      "evolution": {
+        "all": [
+          {
+            "evolution": true
+          },
+          {
+            "any": [
+              {
+                "race": "アーマード・ドラゴン"
+              },
+              {
+                "category": "ファイアー・バード"
+              }
+            ]
+          }
+        ]
+      },
+      "breaker": 3,
+      "g2561GodSlayer": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "OpponentSelect",
+          "n": 1,
+          "to": "grave",
+          "g741MinPower": true,
+          "optional": false
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "OpponentSelect",
+          "n": 1,
+          "to": "grave",
+          "g741MinPower": true,
+          "optional": false
+        },
+        {
+          "op": "Target",
+          "owner": "self",
+          "to": "grave",
+          "g741MinPower": true,
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "deploy": true,
+          "n": 1,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "race": "ドラゴン"
+          }
+        }
+      ],
+      "supportBatch": "phase-2561",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2560,
-    "checkedAt": "2026-12-03T22:27:53.271Z",
-    "baseCount": 11602,
+    "phase": 2561,
+    "checkedAt": "2026-12-03T22:40:14.803Z",
+    "baseCount": 11603,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11603,
+    "totalCount": 11604,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35866/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35895/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -434042,6 +434120,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/49215/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2560,
+        "checkedAt": "2026-12-03T22:27:53.271Z",
+        "baseCount": 11602,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11603,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35866/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
