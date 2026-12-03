@@ -184112,5 +184112,44 @@
       },
       "manaValue": 0
     }
+  },
+  "dmex18-s09": {
+    "phase": 2514,
+    "faces": [
+      {
+        "name": "生ける屍",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "各プレイヤーは、クリーチャーをすべて、自身の墓地から超次元ゾーンに置く。その後、すべてのクリーチャーを破壊する。\n各プレイヤーは、サイキックでもドラグハートでもないクリーチャーをすべて、超次元ゾーンから出す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LivingDeadGraves2514"
+        },
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "NightmareBoth1651",
+          "g2514LivingDead": true
+        }
+      ]
+    }
   }
 }

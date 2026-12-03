@@ -7773,11 +7773,17 @@ export function createSixPhotoRules(api){
   }else put(s,...next);
   break;
  }
+ case'g34_LivingDeadGraves2514':{
+  const groups=[s.active,1-s.active].map(p=>({p,refs:s.players[p].grave.filter(y=>card(y).type==='creature').map(y=>({uid:y.uid,serial:y.zoneSerial||0}))}));
+  for(const {p,refs}of groups)for(const r of refs){const y=s.players[p].grave.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);if(y)zoneMove(s,p,'grave',y.uid,'extra',t);}
+  break;
+ }
  case'g34_NightmareBoth1651':{
   // Rule 409.1f: remove the entire simultaneous group from both graves before any entry.
-  const refs=[];for(const p of[s.active,1-s.active])if(api.canMoveZone(s,p,'grave'))for(const y of [...s.players[p].grave]){
-   const c=card(y),fits=t.g2509MadWood?!api.isEvolution(y):t.g1652Ancient?c.g400Wave||race(c,'サバイバー')||race(c,'ダイナモ'):['ナイトメア','デスパペット','デビルマスク','ゴースト'].some(r=>race(c,r));if(c.type!=='creature'||!fits)continue;
-   refs.push({p,uid:y.uid,serial:y.zoneSerial||0});remove(s.players[p].grave,y.uid);y.g5Origin='grave';(s.players[p].g34Holding??=[]).push(y);
+  const origin=t.g2514LivingDead?'extra':'grave';
+  const refs=[];for(const p of[s.active,1-s.active])if(api.canMoveZone(s,p,origin))for(const y of [...s.players[p][origin]]){
+   const c=card(y),fits=t.g2514LivingDead?!c.psychic&&!c.dragheart:t.g2509MadWood?!api.isEvolution(y):t.g1652Ancient?c.g400Wave||race(c,'サバイバー')||race(c,'ダイナモ'):['ナイトメア','デスパペット','デビルマスク','ゴースト'].some(r=>race(c,r));if(c.type!=='creature'||!fits)continue;
+   refs.push({p,uid:y.uid,serial:y.zoneSerial||0});remove(s.players[p][origin],y.uid);y.g5Origin=origin;(s.players[p].g34Holding??=[]).push(y);
   }
   if(refs.length){beginElementEntryBatch(s,'g34DeployBatch');put(s,{...t,op:'g34_NightmareOrder1651',refs,remaining:refs,order:[s.active,1-s.active],index:0});}
   break;
@@ -7785,15 +7791,15 @@ export function createSixPhotoRules(api){
  case'g34_NightmareOrder1651':{
   const p=t.order[t.index];if(p===undefined){
    // Rule 409.2: a held card that cannot enter returns without a new zone-change event.
-   for(const r of t.refs){const own=s.players[r.p],y=(own.g34Holding||[]).find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);if(y){remove(own.g34Holding,y.uid);delete y.g5Origin;own.grave.push(y);}}
+   for(const r of t.refs){const own=s.players[r.p],y=(own.g34Holding||[]).find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);if(y){remove(own.g34Holding,y.uid);delete y.g5Origin;own[t.g2514LivingDead?'extra':'grave'].push(y);}}
    endElementEntryBatch(s,'g34DeployBatch');break;
   }
-  const rows=t.remaining.filter(r=>r.p===p).flatMap(r=>{const y=(s.players[p].g34Holding||[]).find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);return y?[{r,y}]:[];});
-  if(rows.length)choice(s,t,'墓地から出す自分のクリーチャーの順序を選ぶ',rows.map(({r,y})=>opt(card(y).name,r,10+cost(card(y)),y.cardId)),p);
+  const rows=t.remaining.filter(r=>r.p===p).flatMap(r=>{const y=(s.players[p].g34Holding||[]).find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);return y&&(!t.g2514LivingDead||canPut(s,p,y,'extra'))?[{r,y}]:[];});
+  if(rows.length)choice(s,t,(t.g2514LivingDead?'超次元ゾーン':'墓地')+'から出す自分のクリーチャーの順序を選ぶ',rows.map(({r,y})=>opt(card(y).name,r,10+cost(card(y)),y.cardId)),p);
   else put(s,{...t,index:t.index+1});
   break;
  }
- case'g34_NightmareRelease1651':{const own=s.players[t.owner1651],y=(own.g34Holding||[]).find(y=>y.uid===t.target&&(y.zoneSerial||0)===t.serial);if(y){remove(own.g34Holding,y.uid);delete y.g5Origin;own.grave.push(y);}break;}
+ case'g34_NightmareRelease1651':{const own=s.players[t.owner1651],y=(own.g34Holding||[]).find(y=>y.uid===t.target&&(y.zoneSerial||0)===t.serial);if(y){remove(own.g34Holding,y.uid);delete y.g5Origin;own[t.g2514LivingDead?'extra':'grave'].push(y);}break;}
  case'g34_DestroyDefender1650':{
   const r=t.defender1650,y=r&&s.players[r.p].battle.find(y=>y.uid===r.uid&&(y.incarnation||0)===r.incarnation);
   if(y)move(s,[{player:r.p,uid:y.uid,to:'grave',destroy:true,controller:t.controller??t.p}]);
@@ -13635,7 +13641,7 @@ export function createSixPhotoRules(api){
  case'g34_BreakEither1612':if(v)start(s,t,[{op:'Break497',n:1,owner:v.p===t.p?'self':undefined,selected:[v.uid],...(t.g1645CreatureBreak?{g747CreatureBreak:true,g913DepartedBreaker:true}:{})}]);break;
  case'g34_PrisonFinish1652':if(v===true)start(s,t,[{op:'ShieldGrave588',n:1,required:true}]);break;
  case'g34_Prison1652':{const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(y){const identity=api.zoneCard(s,1-t.p,y,'battle'),names=battleNames676(s,y),nameOptions1998=identity.spellFace&&!y.godLinks?.length?faces(identity).map(c=>[creatureFaceName(c),...(identity.additionalNames||[]),...(c.additionalNames||[])].map(exactName)):[names];put(s,{...t,op:'g34_PrisonDiscard1652',names,nameOptions1998});move(s,[{player:1-t.p,uid:y.uid,to:'hand',destroy:false,controller:t.controller??t.p}]);}break;}
- case'g34_NightmareOrder1651':if(v&&t.remaining.some(r=>r.uid===v.uid&&r.p===v.p&&r.serial===v.serial))put(s,{...t,p:v.p,op:'g34_Put',origin:'grave',target:v.uid,g1651Held:true,g1651Serial:v.serial,execution:false},{...t,op:'g34_NightmareRelease1651',owner1651:v.p,target:v.uid,serial:v.serial},{...t,remaining:t.remaining.filter(r=>r.uid!==v.uid)});break;
+ case'g34_NightmareOrder1651':if(v&&t.remaining.some(r=>r.uid===v.uid&&r.p===v.p&&r.serial===v.serial))put(s,{...t,p:v.p,op:'g34_Put',origin:t.g2514LivingDead?'extra':'grave',target:v.uid,g1651Held:true,g1651Serial:v.serial,execution:false},{...t,op:'g34_NightmareRelease1651',owner1651:v.p,target:v.uid,serial:v.serial},{...t,remaining:t.remaining.filter(r=>r.uid!==v.uid)});break;
  case'g34_GetFuture1649':{
   const y=own.hand.find(y=>y.uid===v);
   if(y)api.discardSelected(s,t.p,[y.uid],t.source,t.p,null,

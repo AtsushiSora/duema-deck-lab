@@ -388969,18 +388969,53 @@
       },
       "supportBatch": "phase-2513",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-s09",
+      "name": "生ける屍",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 9,
+      "power": 0,
+      "race": "",
+      "text": "各プレイヤーは、クリーチャーをすべて、自身の墓地から超次元ゾーンに置く。その後、すべてのクリーチャーを破壊する。\n各プレイヤーは、サイキックでもドラグハートでもないクリーチャーをすべて、超次元ゾーンから出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-s09",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "LivingDeadGraves2514"
+        },
+        {
+          "op": "Sweep",
+          "both": true,
+          "to": "grave",
+          "filter": {
+            "creature": true
+          }
+        },
+        {
+          "op": "NightmareBoth1651",
+          "g2514LivingDead": true
+        }
+      ],
+      "supportBatch": "phase-2514",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2513,
-    "checkedAt": "2026-12-03T09:55:58.604Z",
-    "baseCount": 11526,
-    "newEffectCards": 2,
+    "phase": 2514,
+    "checkedAt": "2026-12-03T10:06:04.377Z",
+    "baseCount": 11528,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11528,
+    "totalCount": 11529,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49530/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -429626,6 +429661,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2513,
+        "checkedAt": "2026-12-03T09:55:58.604Z",
+        "baseCount": 11526,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11528,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49530/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
