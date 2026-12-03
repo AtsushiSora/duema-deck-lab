@@ -3361,6 +3361,16 @@ export function createSixPhotoRules(api){
  case'g34_Yukadan2003':
   start(s,t,[{op:'Target',to:'grave',filter:{creature:true,max:opp.grave.length}},{op:'YukadanShuffle2003'}]);break;
  case'g34_YukadanShuffle2003':put(s,task('g22Shuffle',1-t.p,t.source,{owner:'self'}));break;
+ case'g34_Blackbeard2475':
+  start(s,t,[{op:'Draw',n:3},{op:'SelfHand299',toOwnerHand:true},{op:'BlackbeardHand2475'}]);
+  break;
+ case'g34_BlackbeardHand2475':{
+  if(!own.hand.length)break;
+  // Opponent sees shuffled positions, never hand identities or physical UIDs.
+  const slots=api.shuffled(own.hand.map(x=>({uid:x.uid,serial:x.zoneSerial||0})),Math.floor(api.random(s)*4294967296));
+  choice(s,{...t,slots},'相手の手札を見ないで1枚選ぶ',slots.map((_,i)=>opt('裏向きの手札 '+(i+1),i,0)),1-t.p);
+  break;
+ }
  case'g34_ManaReturn2474':{
   // This is a delayed zone-change trigger, not a replacement. A second move
   // loses the original grave object even if that physical card returns later.
@@ -12722,6 +12732,13 @@ export function createSixPhotoRules(api){
  }
  case'g34_JoeCost2133':put(s,{...t,budget:v});break;
  case'g34_RevealedHandCost1917':start(s,t,[{op:'Target',to:'grave',filter:{belowCost:v}}]);break;
+ case'g34_BlackbeardHand2475':{
+  const ref=t.slots[v],x=ref&&own.hand.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);
+  if(!x)break;
+  api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});
+  if(x.uid===t.uid)put(s,{...t,op:'g34_Put',origin:'hand',target:x.uid,g2002Serial:x.zoneSerial||0,execution:false});
+  break;
+ }
  case'g34_BlindHandBottom1154':
   put(s,{...t,selected:[...t.selected,t.slots[v]]});
   break;
