@@ -389327,18 +389327,89 @@
       },
       "supportBatch": "phase-2517",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy13-080",
+      "name": "勝舞城 ボルシャック",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "自分の火のクリーチャーが攻撃している間、そのクリーチャーのパワーは、自分の墓地にある火のカード１枚につき+1000される。\n龍解：自分のターンのはじめに、バトルゾーンと自分の墓地に自分の火のドラゴンが合計６体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）\n【龍解面】\n自分のクリーチャーが攻撃している間、そのクリーチャーのパワーは、自分の墓地にある火のカード１枚につき+3000される。\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy13-080",
+      "limit": 4,
+      "dragheart": true,
+      "g1458FieldAura": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "火"
+          },
+          "g1813GraveFireAttackBonus": 1000,
+          "grants": {
+            "attackBonus": 0
+          }
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2518FireDragonSum": 6
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "切札龍 ボルシャック・マスターズ",
+        "type": "creature",
+        "civilizations": [
+          "火"
+        ],
+        "civ": "火",
+        "cost": 12,
+        "power": 25000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy13-080b.jpg",
+        "g1458FieldAura": null,
+        "g174Start": null,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "g1813GraveFireAttackBonus": 3000,
+            "grants": {
+              "attackBonus": 0
+            }
+          }
+        ],
+        "worldBreaker": true,
+        "breaker": "∞"
+      },
+      "supportBatch": "phase-2518",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2517,
-    "checkedAt": "2026-12-03T10:38:22.744Z",
-    "baseCount": 11533,
-    "newEffectCards": 3,
+    "phase": 2518,
+    "checkedAt": "2026-12-03T10:47:06.445Z",
+    "baseCount": 11536,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11536,
+    "totalCount": 11537,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47497/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -430042,6 +430113,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48907/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2517,
+        "checkedAt": "2026-12-03T10:38:22.744Z",
+        "baseCount": 11533,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11536,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47497/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

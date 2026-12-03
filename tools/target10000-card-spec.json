@@ -184932,5 +184932,187 @@
         ]
       }
     }
+  },
+  "promoy13-080": {
+    "phase": 2518,
+    "faces": [
+      {
+        "name": "勝舞城 ボルシャック",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分の火のクリーチャーが攻撃している間、そのクリーチャーのパワーは、自分の墓地にある火のカード１枚につき+1000される。\n龍解：自分のターンのはじめに、バトルゾーンと自分の墓地に自分の火のドラゴンが合計６体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "切札龍 ボルシャック・マスターズ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 12,
+        "costText": "12",
+        "abilityText": "自分のクリーチャーが攻撃している間、そのクリーチャーのパワーは、自分の墓地にある火のカード１枚につき+3000される。\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "25000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "manaValue": 0,
+      "g1458FieldAura": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "火"
+          },
+          "g1813GraveFireAttackBonus": 1000,
+          "grants": {
+            "attackBonus": 0
+          }
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2518FireDragonSum": 6
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "切札龍 ボルシャック・マスターズ",
+        "type": "creature",
+        "civilizations": [
+          "火"
+        ],
+        "civ": "火",
+        "cost": 12,
+        "power": 25000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy13-080b.jpg",
+        "g1458FieldAura": null,
+        "g174Start": null,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "g1813GraveFireAttackBonus": 3000,
+            "grants": {
+              "attackBonus": 0
+            }
+          }
+        ],
+        "worldBreaker": true,
+        "breaker": "∞"
+      }
+    }
+  },
+  "dmx22b-146": {
+    "phase": 2518,
+    "faces": [
+      {
+        "name": "勝舞城 ボルシャック",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "自分の火のクリーチャーが攻撃中、自分の墓地にある火のカード１枚につき、そのクリーチャーのパワーを+1000する。\n龍解―自分のターンのはじめに、バトルゾーンと自分の墓地に自分の火のドラゴンが合計６体以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップする。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、バトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "切札龍 ボルシャック・マスターズ",
+        "typeText": "ドラグハート・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 12,
+        "costText": "12",
+        "abilityText": "ワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\n自分のクリーチャーが攻撃中、自分の墓地にある火のカード１枚につき、そのクリーチャーのパワーを+3000する。",
+        "race": "ガイアール・コマンド・ドラゴン",
+        "powerText": "25000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "dragheart": true,
+      "manaValue": 0,
+      "g1458FieldAura": true,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true,
+            "color": "火"
+          },
+          "g1813GraveFireAttackBonus": 1000,
+          "grants": {
+            "attackBonus": 0
+          }
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2518FireDragonSum": 6
+          },
+          "defs": [
+            {
+              "op": "FortressRelease1480"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "切札龍 ボルシャック・マスターズ",
+        "type": "creature",
+        "civilizations": [
+          "火"
+        ],
+        "civ": "火",
+        "cost": 12,
+        "power": 25000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy13-080b.jpg",
+        "g1458FieldAura": null,
+        "g174Start": null,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "g1813GraveFireAttackBonus": 3000,
+            "grants": {
+              "attackBonus": 0
+            }
+          }
+        ],
+        "worldBreaker": true,
+        "breaker": "∞"
+      }
+    }
   }
 }

@@ -931,6 +931,7 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g2518FireDragonSum){const qualifies=c=>c.type==='creature'&&colors(c).includes('火')&&race(c,'ドラゴン');return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&qualifies(effective(x,s))).length+s.players[p].grave.filter(x=>faces(api.zoneCard(s,p,x,'grave')).some(qualifies)).length>=f.g2518FireDragonSum;}
   if(f.g2515OwnSev)return creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).includes(exactName('セブ・コアクマン')));
   if(f.g2501AllTapped)return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).every(x=>x.tapped);
   if(f.g2501NoGenji)return !creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&card(x).psychic&&battleNames676(s,x).some(n=>exactName(n).includes('GENJI・XX')));
@@ -1430,7 +1431,7 @@ export function createSixPhotoRules(api){
      try{ready=ownCondition(s,p,condition,source.uid);}finally{civilAuraReading.delete(s);}
      if(!ready)continue;
     }else if(condition&&!ownCondition(s,p,condition,source.uid))continue;
-    for(const [key,rawValue]of Object.entries(aura.grants)){const value=key==='attackBonus'&&aura.g1813GraveFireAttackBonus?rawValue+countPower(s,source,sourceCard,false,{zone:'grave',amount:aura.g1813GraveFireAttackBonus,filter:{color:'火'}}):rawValue;if(racesOnly&&key!=='raceAdd')continue;if(out===c)out={...c};if(key==='slayer'){out.slayer=true;slayers++;}else if(key==='breaker')out.breaker=out.breaker==='∞'||value==='∞'?'∞':Math.max(Number(out.breaker)||1,value);else if(key==='attackBonus')out.attackBonus=(out.attackBonus||0)+value;else if(key==='extraBreak')out.extraBreak=(out.extraBreak||0)+value;else if(key==='raceAdd')out.race=[...new Set([...String(out.race||'').split('/').filter(Boolean),...value])].join('/');else out[key]=value;}
+    for(const [key,rawValue]of Object.entries(aura.grants)){const value=key==='attackBonus'&&aura.g1813GraveFireAttackBonus?rawValue+aura.g1813GraveFireAttackBonus*s.players[p].grave.filter(y=>faces(api.zoneCard(s,p,y,'grave')).some(c=>colors(c).includes('火'))).length:rawValue;if(racesOnly&&key!=='raceAdd')continue;if(out===c)out={...c};if(key==='slayer'){out.slayer=true;slayers++;}else if(key==='breaker')out.breaker=out.breaker==='∞'||value==='∞'?'∞':Math.max(Number(out.breaker)||1,value);else if(key==='attackBonus')out.attackBonus=(out.attackBonus||0)+value;else if(key==='extraBreak')out.extraBreak=(out.extraBreak||0)+value;else if(key==='raceAdd')out.race=[...new Set([...String(out.race||'').split('/').filter(Boolean),...value])].join('/');else out[key]=value;}
    }
   }
   if(!racesOnly&&!goatRaceReading.has(s)){
