@@ -1,0 +1,97 @@
+{
+  "phase": 2555,
+  "baseline": "39cc3d49be68bb8eb35f7cd9909077a7b39c608b",
+  "checkedAt": "2026-12-03T20:54:40.995Z",
+  "baseCount": 11597,
+  "target": 11849,
+  "description": "Complete ShidensSoul cross lifecycle: own entry optional free exact cross then mandatory opponent untapped tap, crossed haste/attack transfer and optional uncross leave protection.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dm26rp1-008",
+      "name": "聖竜鎧 シデンズ・ソウル",
+      "canonicalId": "dm26rp1-008",
+      "printId": "dm26rp1-008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp1-008",
+      "faces": [
+        {
+          "name": "聖竜鎧 シデンズ・ソウル",
+          "typeText": "クロスギア",
+          "civilizationText": "光/火",
+          "civilizations": [
+            "光",
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "{GS} G・ストライク\nクロスギア（自分のターン中、このクロスギアのコストを支払ってクリーチャー１体にクロスしてもよい。そのクリーチャーが離れても、このクロスギアは残る）\n自分のクリーチャーが出た時、このクロスギアをコストを支払わずにそのクリーチャーにクロスしてもよい。その後、相手は自身のアンタップしているクリーチャーを１体選び、タップする。\nこれをクロスしたクリーチャーに「スピードアタッカー」を与え、そのクリーチャーが攻撃する時、このクロスギアをコストを支払わずに自分の他のクリーチャーにクロスしてもよい。\nこれをクロスしたクリーチャーが離れる時、かわりにこのクロスギアを外してもよい。",
+          "race": "サムライ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "gear",
+        "gStrike": true,
+        "g2555Shiden": true,
+        "g1312CrossSpeed": true,
+        "g931CrossAttack": [
+          {
+            "op": "ShidenTransfer2555",
+            "g828CompareAttacker": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp1-008.jpg",
+      "imageSha256": "67db288c563ca4e682570a4c12ba37bc3a69bd7243669a8eefdc754e0045ac9a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp1-008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "7390f6e6893336fd17136bf41712447678dbac01109a929d0d19bc9ecf09b65d",
+        "allSearchIds": [
+          "dm26rp1-008"
+        ],
+        "allExactPrints": [
+          "dm26rp1-008"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T20:54:40.995Z",
+        "sha256": "dbd07b335fb03a4490b431f4db55878f70bd1b6a5a6a3ce4478cd0f4ab7ac9e2",
+        "facesMatched": true,
+        "imageSha256": "67db288c563ca4e682570a4c12ba37bc3a69bd7243669a8eefdc754e0045ac9a"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm23ex2-082",
+      "dmr05-v03",
+      "dm25rp3-029"
+    ],
+    "rulingScope": "Single full official image read against whole Light/Fire3 ordinary Samurai gear, mana1, GS. Every actual own creature entry triggers gear ability: optional free exact-entrant cross then opponent MUST choose one of own untapped creatures to tap even if crossing declined or unavailable. Crossed host has native SpeedAttacker; host attack may move same gear free to another own creature, excluding original attacker through evolution layers. Any crossed host leave can optionally uncross exact gear instead, without moving gear/host, including competing replacements, simultaneous departures, ability silence, real seals and leave-stay prohibition. Save/encrypted online state, native paid cross/payment/ordinary GS and physical conservation required. No reprints or related QAs were listed by official exact-name search.",
+    "focusedRun": "coverage-2555",
+    "resolvedAttempts": "Initial2 failures were fixture-only: native Target defaults opponent, but seal test tried selecting own gear; perform sealing from opponent task to match native chooser and verify ordinary noncreature gear remains active. Rename entry watcher case to actual measured scope rather than claiming all gear abilities tested in that one case; cross protection muting is tested separately. Only failed2 rerun plus8 new edge cases. Added native actual EXLife competing replacement in both choices, OniTime no-stay, entering creature suppression from actual Brakkio/Genmu, source departure/reentry exact incarnation. 50 distinct native focused cases all pass. No runtime changes after first effect test."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T20:54:40.995Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm26rp1-008": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

@@ -5135,6 +5135,19 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'RevealTop514',filter:{raceAny:['ビートジョッキー','ドラゴン'],...(n===Infinity?{}:{max:n})},to:'battle',elseTo:'deck'}]);
   break;
  }
+ case'g34_ShidenEntry2555':{
+  // The opponent's tap instruction follows even when the optional cross cannot be made.
+  start(s,t,[{op:'OpponentSelect',n:1,tap:true,filter:{untapped:true}}]);
+  const gear=own.battle.find(y=>key(y)===key(t)&&card(y).type==='gear'&&!y.faceDown),host=sourceHost474(s,t.entrant);
+  if(gear&&host?.p===t.p&&!host.x.sealed&&api.isCreature(s,host.x))choice(s,t,'出たクリーチャーにこのクロスギアを無料でクロスする？',[opt('クロスする',true,15,gear.cardId),skip()]);
+  break;
+ }
+ case'g34_ShidenTransfer2555':{
+  const gear=own.battle.find(y=>key(y)===key(t)&&card(y).type==='gear'&&!y.faceDown);
+  const hosts=gear?creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&!api.allLayers(y).some(z=>key(z)===key(t.g399Attacker||{}))):[];
+  if(hosts.length)choice(s,t,'攻撃したクリーチャー以外の自分のクリーチャーに無料で付け替える？',[...hosts.map(y=>opt(card(y).name,{uid:y.uid,incarnation:y.incarnation||0},cost(effective(y,s)),y.cardId)),skip()]);
+  break;
+ }
  case'g34_CrossSelf2554':{
   const gear=own.battle.find(y=>key(y)===key(t)&&card(y).type==='gear'&&!y.faceDown);
   if(gear){const hosts=creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown);
@@ -13610,6 +13623,11 @@ export function createSixPhotoRules(api){
   if(y)start(s,t,[{op:'Target',to:'grave',filter:{...(power===Infinity?{}:{maxPower:power}),g199Power:true}}]);
   break;
  }
+ case'g34_ShidenEntry2555':if(v){
+  const gear=own.battle.find(y=>key(y)===key(t)&&card(y).type==='gear'&&!y.faceDown),host=sourceHost474(s,t.entrant);
+  if(gear&&host?.p===t.p&&!host.x.sealed&&api.isCreature(s,host.x))api.crossGearGroup(s,t.p,host.x,[gear.uid]);
+ }break;
+ case'g34_ShidenTransfer2555':
  case'g34_CrossSelf2554':if(v){
   const gear=own.battle.find(y=>key(y)===key(t)&&card(y).type==='gear'&&!y.faceDown),host=own.battle.find(y=>key(y)===key(v)&&!y.sealed&&!y.faceDown&&api.isCreature(s,y));
   if(gear&&host)api.crossGearGroup(s,t.p,host,[gear.uid]);break;
@@ -16432,6 +16450,9 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  observedEntry(s,p,y,options){
   const c=card(y),eventType=c.type;
+  if(!options.ignoreEntry&&!options.allEntryMuted&&!y.sealed&&!y.faceDown&&api.isCreature(s,y))
+   for(const gear of s.players[p].battle)if(card(gear).type==='gear'&&!gear.faceDown&&effective(gear,s).g2555Shiden)
+    send(s,p,gear,'ShidenEntry2555',{entrant:{uid:y.uid,incarnation:y.incarnation||0}});
   if(battleNames676(s,y).includes(exactName("ガイアール・カイザーP'S"))&&!y.sealed&&!y.faceDown&&!options.ignoreEntry&&!options.allEntryMuted)for(const watcher of creatures(s,p))if(!watcher.sealed&&!watcher.faceDown&&!api.ignored(s,watcher)&&effective(watcher,s).g2370GaialEntryLink){const d={op:'PsychicLink1355',partners:['dmpcd03-a01','dmpcd03-a03']};if(psychicLinkChoices1358(s,p,watcher,d).length)queue(s,p,watcher,[d]);}
   if(s.active===p&&options.execution&&!options.ignoreEntry&&!options.allEntryMuted&&!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&!api.isEvolution(y)&&colors(effective(y,s,true)).some(c=>c==='水'||c==='火'))for(const watcher of creatures(s,p))if(!watcher.sealed&&!watcher.faceDown&&!api.ignored(s,watcher)&&effective(watcher,s).g2369Onsen&&!(watcher.uid===y.uid&&(options.selfMuted||api.selfStopped(s,p))))queue(s,p,watcher,[{op:'Onsen2369',subject:{uid:y.uid,incarnation:y.incarnation||0}}]);
   if(c.dragheart){const old=s.players[p].g2365DragheartEntries;s.players[p].g2365DragheartEntries={turn:s.turn,refs:[...(old?.turn===s.turn?old.refs:[]),key(y)]};}
