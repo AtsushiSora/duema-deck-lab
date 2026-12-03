@@ -390850,17 +390850,131 @@
       ],
       "supportBatch": "phase-2532",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp09-s09",
+      "name": "BAKUOOON・ミッツァイル",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9000,
+      "race": "ビートジョッキー/ワンダフォース",
+      "text": "このクリーチャーを召喚する時、自分のクリーチャーを好きな数破壊してもよい。こうして破壊したクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にならない。\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、このクリーチャーを召喚する時に破壊されたクリーチャー１体につき、GR召喚する。\n自分のクリーチャーすべてに「スピードアタッカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp09-s09",
+      "limit": 1,
+      "breaker": 2,
+      "g2533DestroyCost": {
+        "amount": 2,
+        "minimum": 1
+      },
+      "g2533GrEntry": true,
+      "g208Auras": [
+        {
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2533",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex01-042",
+      "name": "逆襲の支配者 ニュー・ディアボロス",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 20,
+      "power": 23000,
+      "race": "ワールド・コマンド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーを召喚する時、自分のクリーチャーを好きな数破壊してもよい。こうして破壊したクリーチャー１体につき、このクリーチャーの召喚コストを５少なくする。ただし、コストは４以下にならない。\nスピードアタッカー\nQ・ブレイカー\nこのクリーチャーが攻撃する時、相手の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーを１体ずつ破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex01-042",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 4,
+      "g2533DestroyCost": {
+        "amount": 5,
+        "minimum": 5
+      },
+      "g34Attack": [
+        {
+          "op": "DiabloColors2530"
+        }
+      ],
+      "supportBatch": "phase-2533",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-017",
+      "name": "頂上混成 BAKUONSOOO8th",
+      "civ": "光/水/火",
+      "civilizations": [
+        "光",
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 9000,
+      "race": "ディスペクター/メタリカ/ビートジョッキー",
+      "text": "このクリーチャーを召喚する時、自分のクリーチャーを好きな数破壊してもよい。こうして破壊したクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは２以下にはならない。\nEXライフ\nW・ブレイカー\n自分のクリーチャーすべてに「スピードアタッカー」を与える。\nこのクリーチャーはブロックされない。\nカードが相手のシールドゾーンを離れた時、GR召喚する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-017",
+      "limit": 1,
+      "exLife": true,
+      "breaker": 2,
+      "unblockable": true,
+      "g2533DestroyCost": {
+        "amount": 2,
+        "minimum": 3
+      },
+      "g208Auras": [
+        {
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g2485EnemyShieldLeft": [
+        {
+          "op": "GrSummon1498"
+        }
+      ],
+      "supportBatch": "phase-2533",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2532,
-    "checkedAt": "2026-12-03T14:14:58.513Z",
-    "baseCount": 11561,
-    "newEffectCards": 2,
+    "phase": 2533,
+    "checkedAt": "2026-12-03T14:27:40.171Z",
+    "baseCount": 11563,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11563,
+    "totalCount": 11566,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/46625/",
+      "https://dm.takaratomy.co.jp/rule/qa/31624/",
+      "https://dm.takaratomy.co.jp/rule/qa/46818/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -431790,6 +431904,20 @@
         ],
         "next": [
           "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2532,
+        "checkedAt": "2026-12-03T14:14:58.513Z",
+        "baseCount": 11561,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11563,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
         ]
       }
     ]
