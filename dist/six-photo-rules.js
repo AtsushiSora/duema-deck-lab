@@ -3017,7 +3017,7 @@ export function createSixPhotoRules(api){
   if(t.origin==='battle'){
    const affected=t.keep?order.flatMap(p=>creatures(s,p).filter(x=>!x.sealed&&!valid.some(r=>r.p===p&&r.uid===x.uid))
     .map(x=>({p,uid:x.uid}))):valid;
-   move(s,affected.map(r=>({player:r.p,uid:r.uid,to:t.to,destroy:t.to==='grave',controller:t.controller??t.effectPlayer})));
+   move(s,affected.map(r=>({player:r.p,uid:r.uid,to:t.to,destroy:t.to==='grave',controller:t.controller??t.effectPlayer,...(t.toOwnerMana?{toOwnerMana:true}:{})})));
    return;
   }
   if(t.discard){for(const r of [...valid].reverse())api.discardSelected(s,r.p,[r.uid],t.source,t.effectPlayer);return;}
@@ -3361,6 +3361,16 @@ export function createSixPhotoRules(api){
  case'g34_Yukadan2003':
   start(s,t,[{op:'Target',to:'grave',filter:{creature:true,max:opp.grave.length}},{op:'YukadanShuffle2003'}]);break;
  case'g34_YukadanShuffle2003':put(s,task('g22Shuffle',1-t.p,t.source,{owner:'self'}));break;
+ case'g34_KingShield2477':{
+  const shields=opp.shields.filter(x=>!api.shieldCards(x).some(y=>y.g37ShieldHeld));
+  if(shields.length)choice(s,t,'自分のシールドを1つ選ぶ',shields.map(x=>opt('シールド '+(opp.shields.indexOf(x)+1),{uid:x.uid,serial:x.zoneSerial||0},0)),1-t.p);
+  break;
+ }
+ case'g34_KingShieldOffer2477':{
+  const x=opp.shields.find(x=>x.uid===t.shield.uid&&(x.zoneSerial||0)===t.shield.serial);
+  if(x)choice(s,t,'相手が選んだシールドをブレイクする？',[opt('ブレイクする',true,10),skip()]);
+  break;
+ }
  case'g34_SapphireDraw2476':
   put(s,task('g34_DrawUpTo',t.attackerOwner,t.source,{n:1,controller:t.controller??t.p}));
   break;
@@ -12735,6 +12745,11 @@ export function createSixPhotoRules(api){
  }
  case'g34_JoeCost2133':put(s,{...t,budget:v});break;
  case'g34_RevealedHandCost1917':start(s,t,[{op:'Target',to:'grave',filter:{belowCost:v}}]);break;
+ case'g34_KingShield2477':put(s,{...t,op:'g34_KingShieldOffer2477',shield:v});break;
+ case'g34_KingShieldOffer2477':
+  if(v&&s.players[1-t.p].shields.some(x=>x.uid===t.shield.uid&&(x.zoneSerial||0)===t.shield.serial))
+   start(s,t,[{op:'Break497',n:1,selected:[t.shield.uid],g747CreatureBreak:true,g913DepartedBreaker:true,g1084FixedBreak:true,g1342AlreadyCounted:true,g2415LastKnown:t.lastKnown}]);
+  break;
  case'g34_BlackbeardHand2475':{
   const ref=t.slots[v],x=ref&&own.hand.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);
   if(!x)break;
@@ -16426,7 +16441,9 @@ const grave=s.players[p].grave.flatMap(x=>{
      queue(s,owner,other,[{op:'Untap',g191First:true}]);
    }
  },
- shieldLeft(s,p,shield,group){
+ shieldLeft(s,p,shield,group,{firstGroup2477=false}={}){
+  if(firstGroup2477)for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2477King)
+   queue(s,p,x,[{op:'KingShield2477',lastKnown:effective(x,s)}]);
   if(group!=null){if(s.leaving)(s.g2317ShieldDepartures??=[]).push(p);else shieldGroupDeparture2317(s,p);}
   if(shield.faceUp)for(const y of creatures(s,1-p))if(!y.sealed&&!y.faceDown&&effective(y,s).g2173EnemyFaceUpLeft)queue(s,1-p,y,[{op:'Offer',defs:[{op:'ShieldTop',n:1,faceUp:true}]}]);
   if(group!==null&&group!==undefined){
