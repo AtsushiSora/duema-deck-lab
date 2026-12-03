@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.603.25';
+export const ENGINE_VERSION='0.603.26';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -3115,7 +3115,7 @@ function raceMillChoices2102(s,row){
  const sources=String(c.race||'').includes('ドラゴン')?s.players[row.player].battle.filter(y=>
   !y.sealed&&!y.faceDown&&effectiveCard(y,s).g2102DragonMillStay):[];
  return [...sources.map(y=>({source:y.cardId,races:['ドラゴン','ファイアー・バード'],mandatory:true})),
-  ...(self&&deckTopIndex(s,row.player)>=0?[{source:x.cardId,races:[self]}]:[])];
+  ...(self&&(deckTopIndex(s,row.player)>=0||self.mandatory)?[{source:x.cardId,races:[typeof self==='string'?self:self.race],...(typeof self==='object'?{mandatory:!!self.mandatory,defs:self.defs}:{} )}]:[])];
 }
 function graveMillAvailable1351(s,p){
  if(handOnly1275(s,p)||deckTopIndex(s,p)<0)return 0;
@@ -3742,6 +3742,7 @@ function advanceLeaving(s){if(s.lossEvent)return;
    const moved=mill(s,player,1,{together:true,replacement:true});
    const stays=moved.some(x=>playFaces(zoneCard(s,player,x,'grave')).some(c=>rule.races.some(r=>String(c.race||'').includes(r))));
    row.plan={kind:stays?'stay577':'leave'};
+   if(stays&&rule.defs?.length)extra.put(s,extra.task('g34_Sequence',player,rule.source,{uid:row.uid,incarnation:ownCardForRow(s,row)?.incarnation||0,defs:rule.defs}));
    log(s,player,'raceMillStay',card(rule.source).name+'で山札の上の1枚を墓地へ置き、'+(stays?'バトルゾーンに残る':'元の移動を行う'),{cardId:rule.source});
    if(s.winner!==null||s.lossEvent)return;
   }
@@ -7812,7 +7813,7 @@ function legalActionsCore1363(s){
     return out.map(a=>({...a,player:p}));
    }
    if(v.master2455)out.push(option('replaceMaster2455',name+'で偶数か奇数を宣言し、相手の山札を公開する',{cardId:ownCardForRow(s,row).cardId}));
-   for(const rule of v.raceMill2102)out.push(option('replaceRaceMill2102',card(rule.source).name+'で山札の上の1枚を墓地へ置き、指定種族なら残す',{cardId:rule.source,source:rule.source,races:rule.races}));
+   for(const rule of v.raceMill2102)out.push(option('replaceRaceMill2102',card(rule.source).name+'で山札の上の1枚を墓地へ置き、指定種族なら残す',{cardId:rule.source,source:rule.source,races:rule.races,...(rule.defs?{defs:rule.defs}:{})}));
    for(const x of v.g393J)out.push(option('g393JWD',x.label,{choice:x.value,cardId:x.cardId}));
    for(const x of v.g49)out.push(option('g49Replace',x.label,{choice:x.value,cardId:x.cardId}));
    for(const r of v.auraStay1807||[])out.push(option('replaceAuraStay1807',name+'を残し、'+(r.only?card(s.players[p].battle.find(x=>x.uid===r.only)).name+'を墓地へ':'装着中のオーラ2枚を好きな順で山札の下へ'),{to:r.to,n:r.n,source:r.source,...(r.only?{auraUid:r.only}:{}),cardId:r.source}));
@@ -8415,7 +8416,7 @@ function applyStepCore1363(s,action){
   s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'finalForbiddenCore',cores:a.cores,shield:a.shield};s.decision=null;
  }
  if(a.kind==='raceMillOrder2102'){d.chosen.push(a.uid);if(d.chosen.length===d.uids.length){(s.leaving.raceMillOrder2102??={})[p]=d.chosen;s.decision=null;}}
- if(a.kind==='replaceRaceMill2102'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'raceMill2102',source:a.source,races:a.races};s.decision=null;}
+ if(a.kind==='replaceRaceMill2102'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'raceMill2102',source:a.source,races:a.races,...(a.defs?{defs:a.defs}:{})};s.decision=null;}
  if(a.kind==='replaceMillStay1351'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'millStay1351'};s.decision=null;}
  if(a.kind==='replaceTakonchu1274'){
   s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'takonchu1274'};

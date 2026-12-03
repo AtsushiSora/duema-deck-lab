@@ -387381,18 +387381,148 @@
       ],
       "supportBatch": "phase-2500",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm39-030",
+      "name": "レッピ SP アイニー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "ファイアー・バード",
+      "text": "このクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを４枚タップして次の能力を使ってもよい。\nバトルゾーンに自分の、名前に《GENJI・XX》とあるサイキック・クリーチャーがなければ、《時空の剣士GENJI・XX》を１体、自分の超次元ゾーンからバトルゾーンに出す。\nこのクリーチャーが破壊される時、墓地に置くかわりに自分の山札の一番上に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-030",
+      "limit": 4,
+      "g736AttackInstead": true,
+      "g804ManaTapCost": 4,
+      "g439Tap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2501NoGenji": true
+          },
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "creature": true,
+                "g201ExactName": "時空の剣士GENJI・XX"
+              }
+            }
+          ]
+        }
+      ],
+      "g846DestroyToTop": true,
+      "supportBatch": "phase-2501",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm39-004",
+      "name": "時空の剣士GENJI・XX",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+      "text": "覚醒 - 自分のターンの終わりに、バトルゾーンにある自分のクリーチャーがすべてタップされている場合、このクリーチャーをコストの大きいほうに裏返す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする) (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)\n【呪文面】\nこのクリーチャーが攻撃する時、「ブロッカー」を持つ相手のクリーチャーをすべて破壊する。\nW・ブレイカー\nこのクリーチャーがバトルゾーンを離れる時、自分の山札の上から１枚目を墓地に置く。そのカードがファイアー・バードであれば、このクリーチャーはバトルゾーンを離れるかわりにとどまり、コスト７以下の火のサイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-004",
+      "limit": 4,
+      "psychic": true,
+      "breaker": 2,
+      "g1037ConditionalAnyEnd": {
+        "filter": {
+          "all": [
+            {
+              "g1629OwnTurn": true
+            },
+            {
+              "g2501AllTapped": true
+            }
+          ]
+        },
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "all": [
+                {
+                  "g1629OwnTurn": true
+                },
+                {
+                  "g2501AllTapped": true
+                }
+              ]
+            },
+            "defs": [
+              {
+                "op": "Awaken1095",
+                "g1102DirectAwaken": true
+              }
+            ]
+          }
+        ]
+      },
+      "g1085Back": {
+        "name": "剣豪の覚醒者クリムゾンGENJI・XX",
+        "cost": 14,
+        "power": 11000,
+        "g1037ConditionalAnyEnd": null,
+        "g34Attack": [
+          {
+            "op": "Sweep",
+            "filter": {
+              "creature": true,
+              "blocker": true
+            }
+          }
+        ],
+        "g2102MillRaceStay": {
+          "race": "ファイアー・バード",
+          "mandatory": true,
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "extra",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "g1104PsychicFaces": true,
+              "filter": {
+                "creature": true,
+                "g1085Psychic": true,
+                "color": "火",
+                "max": 7
+              }
+            }
+          ]
+        },
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-004b.jpg"
+      },
+      "supportBatch": "phase-2501",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2500,
-    "checkedAt": "2026-12-03T06:40:07.279Z",
-    "baseCount": 11493,
+    "phase": 2501,
+    "checkedAt": "2026-12-03T06:45:06.471Z",
+    "baseCount": 11495,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11495,
+    "totalCount": 11497,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36727/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36252/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -427839,6 +427969,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/40951/",
           "https://dm.takaratomy.co.jp/rule/qa/40952/",
           "https://dm.takaratomy.co.jp/rule/qa/40953/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2500,
+        "checkedAt": "2026-12-03T06:40:07.279Z",
+        "baseCount": 11493,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11495,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36727/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -930,6 +930,8 @@ export function createSixPhotoRules(api){
   });
  }
  const ownCondition=(s,p,f,sourceUid=null,sourceIncarnation=null,lastKnownCount=0)=>{
+  if(f.g2501AllTapped)return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).every(x=>x.tapped);
+  if(f.g2501NoGenji)return !creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&card(x).psychic&&battleNames676(s,x).some(n=>exactName(n).includes('GENJI・XX')));
   if(f.g2497OwnBattleWin)return s.active===p&&s.g587BattleWins?.turn===s.turn&&!!s.g587BattleWins.players[p];
   if(f.g2405EnemyOverMana){const q=1-p,n=Array.isArray(s.players[q].mana)?s.players[q].mana.length:Number(s.players[q].mana)||0;return creatures(s,q).some(x=>!x.sealed&&!x.faceDown&&cost(effective(x,s))>n);}
   if(f.g2327RaceSum){
