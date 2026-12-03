@@ -943,7 +943,7 @@ export function createSixPhotoRules(api){
  function categorySlots2213(xs){const sets=xs.map(x=>faces(card(x)).flatMap(c=>c.type==='spell'?['spell']:c.type==='creature'?[race(c,'ドラゴン')?'dragon':'other']:[]));const assign=(i,left)=>i===sets.length||left.some((k,j)=>sets[i].includes(k)&&assign(i+1,left.filter((_,n)=>n!==j)));return assign(0,['dragon','other','spell']);}
  const shikiProtect2214=(s,p,x,c)=>p>=0&&!x.sealed&&!x.faceDown&&c.type==='creature'&&race(c,'メカ')&&(typeof s.players[p].shields==='number'?s.players[p].shields:s.players[p].shields.length)>=10&&s.players[p].battle.some(y=>!y.sealed&&!y.faceDown&&card(y).g2214Shiki&&!api.ignored(s,y));
  const aqcLock2214=(s,p,c)=>c.type==='creature'&&creatures(s,1-p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2214Aqc)&&(Array.isArray(s.players[p].shields)?s.players[p].shields:s.players[p].publicShields||[]).flatMap(api.shieldCards).some(x=>x.faceUp&&card(x).type==='creature'&&decoNames2041(card(x)).some(n=>decoNames2041(c).includes(n)));
- const manaCondition267=(s,p,f)=>s.players[p].mana.filter(y=>{if(f.filter)return matches(s,p,y,f.filter);const cs=api.manaColors(card(y),s,p);return f.multi?cs.length>1:cs.includes(f.color);}).length>=f.n;
+ const manaCondition267=(s,p,f)=>s.players[p].mana.filter(y=>{if(f.filter)return matches(s,p,y,f.filter);const cs=api.manaColors(card(y),s,p);return f.colorsAny?cs.some(c=>f.colorsAny.includes(c)):f.multi?cs.length>1:cs.includes(f.color);}).length>=f.n;
  function curryCards2269(s,p,c){
   if(!c.g2269Curry||c.g2269Normal||api.spellIgnored(s,c)||!api.canMoveZone(s,p,'hand')||!manaCondition267(s,p,{color:'自然',n:1}))return [];
   const sourceUid=c.executionUid??s.players[p][c.summonOrigin||'hand']?.find(x=>x.cardId===c.id)?.uid;
@@ -4031,6 +4031,8 @@ export function createSixPhotoRules(api){
  case'g34_JoragonFight2409':{const rows=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown);if(rows.length)choice(s,t,'バトルする相手のクリーチャーを1体まで選ぶ',[...targetOptions(s,t.p,rows),skip()]);break;}
  case'g34_JoragonSweep2409':start(s,t,[{op:'Sweep',to:'deck',toOwnerDeck:true,filter:{creature:true,exactCost:t.cost2409}}]);break;
  case'g34_CobraStart2409':if(own.grave.some(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial)&&api.canMoveZone(s,t.p,'grave')&&own.grave.filter(x=>x.uid!==t.uid&&card(x).type==='creature').length>=3&&creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown))start(s,t,[{op:'Offer',title:'墓地の他のクリーチャー3体を山札の下に置き、自分のクリーチャーを破壊してコブラを戻す？',defs:[{op:'Select',origin:'grave',n:3,to:'deck',excludeUid:t.uid,filter:{creature:true},after:[{op:'CobraDestroy2409',serial:t.serial}]}]}]);break;
+ case'g34_CrystalRelease2542':{const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'リキッド・ピープル')),groups=rows.map(x=>[x,...(x.godLinks||[])].map(y=>({uid:y.uid,serial:(y.zoneSerial||0)+1}))),before=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].length:0;put(s,{...t,op:'g34_CrystalDeploy2542',groups,before});if(rows.length)move(s,rows.map(x=>({player:t.p,uid:x.uid,to:'grave',destroy:true,controller:t.p})));break;}
+ case'g34_CrystalDeploy2542':{const destroyed=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].slice(t.before):[],n=t.groups.filter(group=>group.some(r=>destroyed.some(d=>d.uid===r.uid&&d.serial===r.serial))).length;if(!n){start(s,t,[{op:'Shuffle405'}]);break;}const filter={creature:true,nonEvolution:true,race:'クリスタル・コマンド・ドラゴン'},ids=look(s,{...t,n:own.deck.length,public:true,g1660PublicReveal:true,g1826PublicReveal:true,g1603UntilFilter:filter,g2182UntilN:n});start(s,t,[{op:'Select',origin:'deck',g530Ids:ids,n:'all',allMatches:true,deploy:true,filter,after:[{op:'LookRest530',ids,rest:'shuffle'}]}]);break;}
  case'g34_SunriseSeal2541':{const host=sourceHost474(s,t);if(host)api.seal(s,host.p,[host.x.uid],4);break;}
  case'g34_SunriseBurst2541':{const host=sourceHost474(s,t);start(s,t,[{op:'Select',origin:'grave',to:'hand',n:1}]);if(host)move(s,[{player:host.p,uid:host.x.uid,to:'deck',toOwnerDeck:true,g731Shuffling:true,destroy:false,controller:t.p}]);break;}
  case'g34_BarkDest2540':{if(t.remaining.length){const r=t.remaining[0],y=s.players[r.p].battle.find(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation);if(y)choice(s,t,card(y).name+'の行き先を選ぶ',[opt('墓地に置く','grave',20),opt('マナゾーンに置く','mana',16)]);else put(s,{...t,remaining:t.remaining.slice(1)});}else{const rows=t.assigned.filter(r=>s.players[r.p].battle.some(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation));if(rows.length)move(s,rows.map(r=>({player:r.p,uid:r.uid,to:r.to,toOwnerGrave:true,toOwnerMana:true,destroy:false,controller:t.controller??t.p})));}break;}
@@ -8001,7 +8003,7 @@ export function createSixPhotoRules(api){
   const host=sourceHost474(s,t)?.x,c=host&&!host.sealed&&api.isCreature(s,host)?effective(host,s):null;
   if(c?.g977CannotBreak)break;
   const context={player:t.p,controller:t.p,source:t.source,sourceUid:host?.uid??t.uid,incarnation:host?.incarnation??t.incarnation??0,g913DepartedBreaker:true,
-   ...(c?.g122NoST?{noST:true}:{}),...(c?.shieldBurn?{burn:true}:{}),...(c?.reverseBurn?{reverse:true}:{}),...(c?.qqLock?{qqBreak:true}:{}),...(c?.g1577BottomBurn?{g1577BottomBurn:true}:{})};
+   ...(c?.g122NoST?{noST:true}:{}),...(c?.shieldBurn?{burn:true}:{}),...(c?.reverseBurn?{reverse:true}:{}),...(c?.qqLock?{qqBreak:true}:{}),...(c?.g1577BottomBurn?{g1577BottomBurn:c.g1577BottomBurn}:{})};
   api.beginDGBreak1366(s,{...t,breakContext2336:context},[t.p,1-t.p].map(player=>({player,uids:s.players[player].shields.map(x=>x.uid)})));break;
  }
  case'g34_Break497':{
@@ -8034,7 +8036,7 @@ export function createSixPhotoRules(api){
     ...(triggeredBreaker||t.g909AfterBreak?{incarnation:host?.incarnation??t.incarnation??0}:{}),
     ...(triggeredBreaker&&!host?{g913DepartedBreaker:true}:{}),
     ...(t.g909AfterBreak?{g909RequireBreak:true}:{}),
-    ...(host||t.g2415LastKnown?{incarnation:host?.incarnation??t.incarnation??0,...(c.g122NoST?{noST:true}:{}),reverse:!!c.reverseBurn,burn:!!c.shieldBurn,...(c.g1577BottomBurn?{g1577BottomBurn:true}:{}),...(c.qqLock?{qqBreak:true}:{})}:{}),...(t.g2282Replacement?{replacementBreak:true,g2282JogiReplacement:true}:{})});
+    ...(host||t.g2415LastKnown?{incarnation:host?.incarnation??t.incarnation??0,...(c.g122NoST?{noST:true}:{}),reverse:!!c.reverseBurn,burn:!!c.shieldBurn,...(c.g1577BottomBurn?{g1577BottomBurn:c.g1577BottomBurn}:{}),...(c.qqLock?{qqBreak:true}:{})}:{}),...(t.g2282Replacement?{replacementBreak:true,g2282JogiReplacement:true}:{})});
   break;
  }
  case'g34_ShieldCardManaDeploy1317':{

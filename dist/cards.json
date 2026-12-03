@@ -391331,18 +391331,102 @@
       },
       "supportBatch": "phase-2541",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr03-s04",
+      "name": "極楽！オンセン・ガロウズ",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 4000,
+      "race": "サイバー・コマンド/フレイム・コマンド/エイリアン",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n自分のマナゾーンに水のカードが３枚以上あれば、このクリーチャーは「S・トリガー」を得る。\n自分のマナゾーンに火のカードが３枚以上あれば、このクリーチャーのパワーは+4000され、「W・ブレイカー」を得る。\n自分のマナゾーンに水または火のカードが合計７枚以上あれば、このクリーチャーは「このクリーチャーがシールドをブレイクする時、そのシールドをかわりに持ち主の山札の一番上に置く」を得る。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr03-s04",
+      "limit": 4,
+      "g876ShieldTriggerCondition": {
+        "g267Mana": {
+          "n": 3,
+          "color": "水"
+        }
+      },
+      "g268ManaGrants": [
+        {
+          "filter": {
+            "g267Mana": {
+              "n": 3,
+              "color": "火"
+            }
+          },
+          "grants": {
+            "power": 4000,
+            "breaker": 2
+          }
+        },
+        {
+          "filter": {
+            "g267Mana": {
+              "n": 7,
+              "colorsAny": [
+                "水",
+                "火"
+              ]
+            }
+          },
+          "grants": {
+            "g1577BottomBurn": "top"
+          }
+        }
+      ],
+      "supportBatch": "phase-2542",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmr13-020",
+      "name": "龍素開放",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 10,
+      "power": 0,
+      "race": "",
+      "text": "シンパシー:リキッド・ピープル（この呪文を唱える時支払うコストは、バトルゾーンにある自分のリキッド・ピープル１体につき１少なくなる。ただしコストは１より少なくならない）\n自分のリキッド・ピープルをすべて破壊する。その後、山札の上から、進化ではないクリスタル・コマンド・ドラゴンが、破壊したリキッド・ピープルと同じ枚数出るまでカードをすべてのプレイヤーに見せる。こうして見せた進化ではないクリスタル・コマンド・ドラゴンをすべてバトルゾーンに出し、その後、山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr13-020",
+      "limit": 4,
+      "g211Sympathy": {
+        "amount": 1,
+        "filter": {
+          "race": "リキッド・ピープル"
+        }
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "CrystalRelease2542"
+        }
+      ],
+      "supportBatch": "phase-2542",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2541,
-    "checkedAt": "2026-12-03T16:30:58.406Z",
-    "baseCount": 11574,
-    "newEffectCards": 1,
+    "phase": 2542,
+    "checkedAt": "2026-12-03T16:49:14.442Z",
+    "baseCount": 11575,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11575,
+    "totalCount": 11577,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43791/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36438/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/37072/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -432412,6 +432496,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/34257/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2541,
+        "checkedAt": "2026-12-03T16:30:58.406Z",
+        "baseCount": 11574,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11575,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43791/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
