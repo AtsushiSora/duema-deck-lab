@@ -388472,19 +388472,122 @@
       },
       "supportBatch": "phase-2508",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr23-009",
+      "name": "Dの妖艶 マッド・デッド・ウッド",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 7,
+      "power": 0,
+      "race": "",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nS・トリガー S・トリガー\n自分のクリーチャーすべてに「ウルトラ・セイバー：多色クリーチャー」を与える。（自分の多色クリーチャーがバトルゾーンを離れる時、かわりに自分のクリーチャーを１体破壊してもよい）（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）**Dスイッチ：自分のターンのはじめに、このD２フィールドをゲーム中で一度上下逆さまにしてもよい。そうしたら、各プレイヤーは自身のクリーチャーをすべて山札の一番下に置き、その後、進化ではないクリーチャーをすべて自身の墓地からバトルゾーンに出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-009",
+      "limit": 4,
+      "d2Field": true,
+      "trigger": true,
+      "g1669D2Start": true,
+      "g1665SaverAura": {
+        "filter": {
+          "creature": true
+        },
+        "saver": {
+          "ultra": true,
+          "filter": {
+            "creature": true,
+            "multi": true
+          }
+        }
+      },
+      "g174Start": [
+        {
+          "op": "DSwitch1669",
+          "defs": [
+            {
+              "op": "Sweep",
+              "both": true,
+              "to": "deck",
+              "toOwnerDeck": true,
+              "g994OrderBottom": true,
+              "g2509OwnerOrder": true,
+              "filter": {
+                "creature": true
+              }
+            },
+            {
+              "op": "MadWoodArmy2509"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2509",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-057",
+      "name": "Dの駅舎 カエリバンホーム",
+      "civ": "水/自然",
+      "civilizations": [
+        "水",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "相手のクリーチャーが攻撃する時、自分の山札の上から２枚を超次元ゾーンに置いてもよい。その中にそのクリーチャーと同じコストのカードがあれば、その攻撃を中止する。\n（他のD２フィールドが出た時、このD２フィールドを破壊する）\n**Dスイッチ：自分のターンのはじめに、このD２フィールドをゲーム中で１度上下逆さまにしてもよい。そうしたら、コスト７以下のカードを１枚、自分の超次元ゾーンからコストを支払わずに実行してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-057",
+      "limit": 4,
+      "d2Field": true,
+      "g1669D2Start": true,
+      "g252AttackWatch": {
+        "who": "opponent",
+        "filter": {
+          "creature": true
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "CaeriExtra2509"
+          }
+        ]
+      },
+      "g174Start": [
+        {
+          "op": "DSwitch1669",
+          "defs": [
+            {
+              "op": "Execute",
+              "origin": "extra",
+              "max": 7,
+              "optional": true,
+              "g1675ExtraSummon": true,
+              "g2509AnyExtra": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2509",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2508,
-    "checkedAt": "2026-12-03T08:16:50.435Z",
-    "baseCount": 11514,
-    "newEffectCards": 3,
+    "phase": 2509,
+    "checkedAt": "2026-12-03T08:30:27.881Z",
+    "baseCount": 11517,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11517,
+    "totalCount": 11519,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35757/",
-      "https://dm.takaratomy.co.jp/rule/qa/48133/"
+      "https://dm.takaratomy.co.jp/rule/qa/47896/",
+      "https://dm.takaratomy.co.jp/rule/qa/48904/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -429053,6 +429156,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/48154/",
           "https://dm.takaratomy.co.jp/rule/qa/31609/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36489/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2508,
+        "checkedAt": "2026-12-03T08:16:50.435Z",
+        "baseCount": 11514,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11517,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35757/",
+          "https://dm.takaratomy.co.jp/rule/qa/48133/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

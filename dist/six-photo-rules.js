@@ -1205,7 +1205,7 @@ export function createSixPhotoRules(api){
     if(watch.g2380SecondFire&&(!colors(effective(attacker,s,true)).includes('火')||(s.g481Attackers?.turn===s.turn?s.g481Attackers.events.filter(e=>e.p===p&&e.g1699Colors?.includes('火')).length:0)!==1))continue;
     if((watch.who==='both'||(watch.who==='self'?owner===p:owner!==p))&&!(x.uid===attacker.uid&&(watch.other||api.selfStopped(s,p)))&&(!watch.first||first||number===2&&String(card(x).text||'').includes('アバレチェーン')&&creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2196AbareTwo))&&(!watch.g2109FirstOverall||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.length)&&(!watch.g768AttackNumber||watch.g768AttackNumber===number)&&(!watch.g764FirstCostSix||firstCostSix)&&(!watch.g1222FirstDragon||firstDragon)&&(!watch.g1236FirstAbyss||firstAbyss)&&(!watch.entryTurn||attacker.entered===s.turn)&&(!watch.playerAttack||s.attack?.target==='player')&&(!watch.g799FirstPlayer||firstPlayer)&&(!watch.defs.some(d=>d.g747Once)||!parottaUsed747(s,x))&&!used792(s,x,watch.defs[0])&&matches(s,p,attacker,watch.filter)){
      if(watch.defs.some(d=>d.g1197Attacker)&&s.attack)s.attack.g1197Watched=true;
-     if(watch.g2476AttackerOwner)queue(s,owner,x,watch.defs.map(d=>d.op==='SapphireDraw2476'?{...d,attackerOwner:attacker.cardOwner??p}:d));else if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652'||d.op==='BalsMill2310')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
+     if(watch.g2476AttackerOwner)queue(s,owner,x,watch.defs.map(d=>d.op==='SapphireDraw2476'?{...d,attackerOwner:attacker.cardOwner??p}:d));else if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652'||d.op==='BalsMill2310'||d.op==='CaeriExtra2509')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
    }
   }
  }
@@ -7035,6 +7035,12 @@ export function createSixPhotoRules(api){
   else put(s,{...t,index:(t.index||0)+1});
   break;
  }
+ case'g34_MadWoodArmy2509':{
+  start(s,t,[{op:'NightmareBoth1651',g2509MadWood:true}]);break;
+ }
+ case'g34_CaeriExtra2509':{
+  if(own.deck.length&&api.canMoveZone(s,t.p,'deck'))choice(s,t,'山札の上から2枚を超次元ゾーンに置く？',[opt('2枚を超次元ゾーンに置く',true,own.deck.length<=2?-1000:15),skip()]);break;
+ }
  case'g34_LeoReveal2508':{
   if(opp.shields.length)choice(s,t,'表向きにしてS・トリガーを確かめる相手のシールドを1つ選ぶ',opp.shields.map((x,i)=>opt('シールド '+(i+1),x.uid,10)));break;
  }
@@ -7737,7 +7743,7 @@ export function createSixPhotoRules(api){
  case'g34_NightmareBoth1651':{
   // Rule 409.1f: remove the entire simultaneous group from both graves before any entry.
   const refs=[];for(const p of[s.active,1-s.active])if(api.canMoveZone(s,p,'grave'))for(const y of [...s.players[p].grave]){
-   const c=card(y),fits=t.g1652Ancient?c.g400Wave||race(c,'サバイバー')||race(c,'ダイナモ'):['ナイトメア','デスパペット','デビルマスク','ゴースト'].some(r=>race(c,r));if(c.type!=='creature'||!fits)continue;
+   const c=card(y),fits=t.g2509MadWood?!api.isEvolution(y):t.g1652Ancient?c.g400Wave||race(c,'サバイバー')||race(c,'ダイナモ'):['ナイトメア','デスパペット','デビルマスク','ゴースト'].some(r=>race(c,r));if(c.type!=='creature'||!fits)continue;
    refs.push({p,uid:y.uid,serial:y.zoneSerial||0});remove(s.players[p].grave,y.uid);y.g5Origin='grave';(s.players[p].g34Holding??=[]).push(y);
   }
   if(refs.length){beginElementEntryBatch(s,'g34DeployBatch');put(s,{...t,op:'g34_NightmareOrder1651',refs,remaining:refs,order:[s.active,1-s.active],index:0});}
@@ -10703,7 +10709,7 @@ export function createSixPhotoRules(api){
        uid:y.uid,label:y.faceDown?'裏向きのカード '+(i+1):card(y).name,cardId:y.faceDown?null:y.cardId
       }));
      return moved.length>1?[task('g78_BottomOrder',p,t.source,{rows:moved,ordered:[],newCards:true,controller:t.controller??t.p,
-      ...(t.toOwnerDeck?{g1041Chooser:1-t.p}:{})})]:[];
+      ...(t.toOwnerDeck&&!t.g2509OwnerOrder?{g1041Chooser:1-t.p}:{})})]:[];
     });
     put(s,...orders);
    }
@@ -12384,6 +12390,19 @@ export function createSixPhotoRules(api){
   if(v&&romanoSpells1120(s,t).some(o=>o.value.uid===v.uid&&o.value.face===v.face&&o.value.serial===v.serial))
    cast(s,t.p,v.uid,true,null,v.face,null,'hand',card(t.source).name);
   break;
+ case'g34_CaeriExtra2509':{
+  if(!v||!api.canMoveZone(s,t.p,'deck'))break;
+  const host=sourceHost474(s,t.g399Attacker)?.x,amount=host?cost(effective(host,s)):t.g399Attacker?.cost==='∞'?Infinity:t.g399Attacker?.cost;
+  const moved=[];
+  for(let i=0;i<2;i++){const x=api.takeTop(s,t.p);if(!x)break;clear(x,'extra');api.addAfterDeckReplacement1365(s,t.p,'extra',x);if(own.extra.some(y=>y.uid===x.uid))moved.push(x);}
+  if(moved.length)api.log(s,t.p,'extra',card(t.source).name+'：山札から超次元ゾーンへ '+moved.map(x=>card(x).name).join('、'),{cardId:t.source});
+  api.deckCheck(s,t.p);
+  if(s.winner===null&&moved.some(x=>faces(api.zoneCard(s,t.p,x,'extra')).some(c=>cost(c)===amount))&&s.attack){
+   const attacker=sourceHost474(s,t.g399Attacker);
+   if(attacker&&s.attack.attacker===attacker.x.uid){s.attack=null;api.log(s,t.p,'stopAttack',card(t.source).name+'で同じコストのカードが超次元ゾーンに置かれ、攻撃を中止',{cardId:t.source});}
+  }
+  break;
+ }
  case'g34_LeoReveal2508':{
   const root=s.players[1-t.p].shields.find(x=>x.uid===v);if(!root)break;
   const cards=api.shieldCards(root);for(const x of cards)x.faceUp=true;
@@ -14712,7 +14731,7 @@ export function createSixPhotoRules(api){
  case'g34_JaguarUpkeep1974':if(!v||!api.payDeferred(s,t.p,1,'自然'))start(s,t,[{op:'SelfDestroy'}]);break;
  case'g34_Fortify1968':{const x=own.g34Holding?.find(x=>x.uid===t.target);if(x&&own.shields.some(root=>root.uid===v)){remove(own.g34Holding,x.uid);clear(x,'shields');x.g1968Fortified=true;api.addShieldCard(s,t.p,v,x,{faceUp:true,fortified1746:true});}break;}
  case'g34_MagicSpells1969':if(v)put(s,{...t,selected1969:[...(t.selected1969||[]),v]});else start(s,t,(t.selected1969||[]).map(ref=>({op:'MagicCast1969',ref})));break;
- case'g34_Execute':if(v){const y=own[v.origin].find(x=>x.uid===v.uid);if(t.g1675ExtraSummon&&(!y||(y.zoneSerial||0)!==v.serial1675||!api.canMoveZone(s,t.p,v.origin)))break;if(t.g1616Refs&&(!y||!t.g1616Refs.some(r=>r.uid===y.uid&&r.serial===(y.zoneSerial||0))))break;if((t.g555FinishTo||t.g2325SpellBottom)&&(!y||(y.zoneSerial||0)!==(v.serial555||0)))break;if(t.g1650VividOnly&&(!y||y.uid!==t.g1578Exact.uid||(y.zoneSerial||0)!==t.g1578Exact.serial)){release(s,t.p,t.g1578Exact.uid);break;}const c=faces(card(t.g1675ExtraSummon&&v.g1104Back?psychicBack1104(y):y))[v.face];if(!c||t.g2029Name&&exactName(creatureFaceName(c))!==exactName(t.g2029Name)||t.g1962BelowCost!==undefined&&!(cost(c)<(t.g1962BelowCost==='∞'?Infinity:t.g1962BelowCost))||!api.canExecuteUnpaid(s,t.p,c))break;if(t.g1675ExtraSummon&&(c.type!=='creature'||cost(c)>t.max||!matches(s,t.p,v.g1104Back?psychicBack1104(y):y,t.filter)||!api.canCast(s,t.p,c,v.origin)||!api.canEnter(s,t.p,c,{origin:v.origin,execution:true})))break;if(t.g1672ManaCivilizations&&(c.type==='creature'||cost(c)>t.max||!manaCivilizations1672(s,t.p,c)||!api.canCast(s,t.p,c,v.origin)))break;if(t.g1650VividOnly){if(c.g1335VividDraw===undefined||y.uid!==t.g1578Exact.uid||(y.zoneSerial||0)!==t.g1578Exact.serial)break;release(s,t.p,y.uid);}if(t.g555FinishTo){if(!c||c.type!=='spell'||cost(c)>t.max||t.spellColorsAny&&!colors(c).some(color=>t.spellColorsAny.includes(color))||t.g556SpellColor&&!colors(c).includes(t.g556SpellColor)||!api.canCast(s,t.p,c,v.origin))break;y.finishTo=t.g555FinishTo;}if(t.g2325SpellBottom&&c.type==='spell')y.finishTo='deck';if(t.g2270Repeat)put(s,{...t});if(t.g2017Rose)put(s,{...t,g1616Refs:t.g1616Refs.filter(r=>r.uid!==v.uid)});if(t.g1726WaveRefs){release(s,t.p,v.uid);api.enqueue(s,t.p,{source:t.source,effect:'extended',g1726Continue:true,g1726Prior:t.g1726Prior,task:{...t,g1616Refs:t.g1616Refs.filter(r=>r.uid!==v.uid)}});}if(t.g1832ReturnHand)put(s,{...t,op:'g34_RegisterReturn1832',target:y.uid,targetIncarnation:(y.incarnation||0)+1});if(c.evolution||c.neoEvolution)put(s,{...t,op:'g34_Put',target:v.uid,origin:v.origin,execution:true,face:v.face,...(t.g1675ExtraSummon?{g1104Back:!!v.g1104Back}:{})});else cast(s,t.p,v.uid,true,null,v.face,t.g1675ExtraSummon&&v.g1104Back?{g1321PsychicBack:true}:null,v.origin,'カードの能力');}else if(t.g408Decline)start(s,t,t.g408Decline);break;
+ case'g34_Execute':if(v){const y=own[v.origin].find(x=>x.uid===v.uid);if(t.g1675ExtraSummon&&(!y||(y.zoneSerial||0)!==v.serial1675||!api.canMoveZone(s,t.p,v.origin)))break;if(t.g1616Refs&&(!y||!t.g1616Refs.some(r=>r.uid===y.uid&&r.serial===(y.zoneSerial||0))))break;if((t.g555FinishTo||t.g2325SpellBottom)&&(!y||(y.zoneSerial||0)!==(v.serial555||0)))break;if(t.g1650VividOnly&&(!y||y.uid!==t.g1578Exact.uid||(y.zoneSerial||0)!==t.g1578Exact.serial)){release(s,t.p,t.g1578Exact.uid);break;}const c=faces(card(t.g1675ExtraSummon&&v.g1104Back?psychicBack1104(y):y))[v.face];if(!c||t.g2029Name&&exactName(creatureFaceName(c))!==exactName(t.g2029Name)||t.g1962BelowCost!==undefined&&!(cost(c)<(t.g1962BelowCost==='∞'?Infinity:t.g1962BelowCost))||!api.canExecuteUnpaid(s,t.p,c))break;if(t.g1675ExtraSummon&&(c.type!=='creature'&&!t.g2509AnyExtra||cost(c)>t.max||!matches(s,t.p,v.g1104Back?psychicBack1104(y):y,t.filter)||!api.canCast(s,t.p,c,v.origin)||c.type==='creature'&&!api.canEnter(s,t.p,c,{origin:v.origin,execution:true})))break;if(t.g1672ManaCivilizations&&(c.type==='creature'||cost(c)>t.max||!manaCivilizations1672(s,t.p,c)||!api.canCast(s,t.p,c,v.origin)))break;if(t.g1650VividOnly){if(c.g1335VividDraw===undefined||y.uid!==t.g1578Exact.uid||(y.zoneSerial||0)!==t.g1578Exact.serial)break;release(s,t.p,y.uid);}if(t.g555FinishTo){if(!c||c.type!=='spell'||cost(c)>t.max||t.spellColorsAny&&!colors(c).some(color=>t.spellColorsAny.includes(color))||t.g556SpellColor&&!colors(c).includes(t.g556SpellColor)||!api.canCast(s,t.p,c,v.origin))break;y.finishTo=t.g555FinishTo;}if(t.g2325SpellBottom&&c.type==='spell')y.finishTo='deck';if(t.g2270Repeat)put(s,{...t});if(t.g2017Rose)put(s,{...t,g1616Refs:t.g1616Refs.filter(r=>r.uid!==v.uid)});if(t.g1726WaveRefs){release(s,t.p,v.uid);api.enqueue(s,t.p,{source:t.source,effect:'extended',g1726Continue:true,g1726Prior:t.g1726Prior,task:{...t,g1616Refs:t.g1616Refs.filter(r=>r.uid!==v.uid)}});}if(t.g1832ReturnHand)put(s,{...t,op:'g34_RegisterReturn1832',target:y.uid,targetIncarnation:(y.incarnation||0)+1});if(c.evolution||c.neoEvolution)put(s,{...t,op:'g34_Put',target:v.uid,origin:v.origin,execution:true,face:v.face,...(t.g1675ExtraSummon?{g1104Back:!!v.g1104Back}:{})});else cast(s,t.p,v.uid,true,null,v.face,t.g1675ExtraSummon&&v.g1104Back?{g1321PsychicBack:true}:null,v.origin,'カードの能力');}else if(t.g408Decline)start(s,t,t.g408Decline);break;
  case'g34_ViscaMana1832':{
   const x=own.mana.find(x=>x.uid===v);
   if(!x)break;
