@@ -13327,7 +13327,11 @@ export function createSixPhotoRules(api){
     break;
    }
    api.log(s,owner,'reveal',card(t.source).name+'で公開：'+card(y).name,{cardId:y.cardId});
-   if(t.g1309BounceDeploy){
+   if(t.g2552Apache){
+    const shared=[...new Set(faces(api.zoneCard(s,owner,y,'hand')).flatMap(colors))];
+    start(s,t,[{op:'Select',origin:'extra',n:1,deploy:true,g1104PsychicFaces:true,
+     filter:{g1085Psychic:true,race:'ハンター',max:8,any:shared.map(color=>({color}))}}]);
+   }else if(t.g1309BounceDeploy){
     if(card(y).type==='creature'&&!api.isEvolution(y))
      start(s,t,[{op:'Target',owner:'self',to:'hand',optional:true,
       g1309Revealed:{uid:y.uid,serial:y.zoneSerial||0},
