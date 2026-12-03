@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-03",
   "catalogueNames": 11846,
-  "supportedNames": 11475,
-  "pendingNames": 371,
-  "phase": 2489,
-  "added": 2,
+  "supportedNames": 11476,
+  "pendingNames": 370,
+  "phase": 2490,
+  "added": 1,
   "readyForOfficialVerification": [
     "dmex18-067"
   ],
@@ -131,7 +131,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 181,
+    "クリーチャー": 180,
     "S-MAX進化クリーチャー": 3,
     "進化クリーチャー": 23,
     "ルール・プラス": 1,
@@ -171,7 +171,7 @@
     "G城": 1
   },
   "reasons": {
-    "未対応の能力文": 247,
+    "未対応の能力文": 246,
     "複数面・特殊カードタイプまたは情報不足": 105,
     "未対応の召喚時能力": 1,
     "未対応のD2フィールド能力": 7,
@@ -752844,17 +752844,204 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "localCommit": "fae0bd8af846db0fc5a99194b268bcad0fe20be3",
       "verifiedCodeCommit": "fae0bd8af846db0fc5a99194b268bcad0fe20be3"
+    },
+    {
+      "phase": 2490,
+      "checkedAt": "2026-12-03T04:28:17.388Z",
+      "baseline": "5911e55b561b2b6fe64b71ed987677f5208c0f3b",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11475,
+      "currentNames": 11476,
+      "remainingNames": 373,
+      "added": [
+        {
+          "id": "dmrp15-s06",
+          "name": "闇の破王 デス・キング"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2490,
+        "baseline": "5911e55b561b2b6fe64b71ed987677f5208c0f3b",
+        "originalDefinitionsUnchanged": 11475,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11476,
+        "uniqueIds": 11476,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11854,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11475,
+        "existingImageReferenceRowsUnchanged": 15441,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2490": {
+          "name": "official-2490",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2490.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.248,
+          "log": "tmp/duema-target-10000/official-2490.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2490-all": {
+          "name": "focused-2490-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2490-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.055,
+          "log": "tmp/duema-target-10000/focused-2490-all.log",
+          "passed": 41,
+          "logSha256": "85553e74205d0d4b9cddc367e678c369a56c2300a85e0daf193c4752e1fd7cc5"
+        },
+        "related-2490": {
+          "name": "related-2490",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "^(?!.*(?:classifier|classification|official|legal forty|CPU|AI matches|random choices)).*(?:Shibakage|Grave|grave|Oshioki|own.START|own.start|MoltNEXT|freeze|next.*start|next.*turn|Sacrifice|sacrifice|Shield|shield)",
+            "tests/standard1899-effects.test.mjs",
+            "tests/standard1200-effects.test.mjs",
+            "tests/standard536-effects.test.mjs",
+            "tests/standard210-effects.test.mjs",
+            "tests/standard2356-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.803,
+          "log": "tmp/duema-target-10000/related-2490.log",
+          "passed": 56,
+          "logSha256": "d1d2d8ef9d6ca505f2f192dad0e277fd1babf0292dc7b7b2129769e72c02ca0f"
+        },
+        "check-2490": {
+          "name": "check-2490",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.34,
+          "log": "tmp/duema-target-10000/check-2490.log",
+          "passed": 0,
+          "logSha256": "35f4f48d26e0a96714d1a920ae586f96ddc3f1f684cae1bbb504fc2a29212fb5"
+        },
+        "audit-2490": {
+          "name": "audit-2490",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.177,
+          "log": "tmp/duema-target-10000/audit-2490.log",
+          "passed": 0,
+          "logSha256": "f46a3cbc567d6022c447f4bf3acae2233d763616d4e1c1b02d916f67c6ef93fd"
+        },
+        "invariants-2490": {
+          "name": "invariants-2490",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2490"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.512,
+          "log": "tmp/duema-target-10000/invariants-2490.log",
+          "passed": 0,
+          "logSha256": "8fdfc31c60374a3c5ffd2386cea998e419591ad4dfd1f57c26ba57191df37193"
+        }
+      },
+      "totalTestsPassed": 97,
+      "manifest": "tools/support-phase-2490.json",
+      "supported": 11476,
+      "pending": 370,
+      "engineVersion": "0.603.15",
+      "held": [],
+      "nextCandidates": [
+        "dm25ex2-064",
+        "dm26ex3-027",
+        "dm23ex3-005",
+        "dm24bd6-001"
+      ],
+      "verificationScope": "Single candidate selected after grouped screening, reusing native grave-start/sacrifice/revival/shield-trigger handlers with scoped grave-serial forwarding. Official34246 next-start-only freeze versus MoltNEXT immediate post-attack untap; native conditional grave own-start, optional attempted sacrifice and exact source serial, revive then shield loss, own shield per-card triggers, nonhand entry/grave locks, JSON/encrypted room. Legacy21/full/long/No01 pending unchanged. One scoped common fix forwards the saved grave-zone serial to g1200GraveStart sacrifice tasks nested in g1899GraveStart; existing Shibakage/Change grave starts stay unchanged.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2490-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2490-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.236,
+          "log": "tmp/duema-target-10000/focused-2490-all-previous-1796271897767836000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2490-all.log"
+        },
+        {
+          "name": "focused-2490-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2490-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.358,
+          "log": "tmp/duema-target-10000/focused-2490-all-previous-1796271958716757000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2490-all.log"
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2489,
-    "nextPhase": 2490,
+    "lastVerifiedPhase": 2490,
+    "nextPhase": 2491,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp03-003",
-      "dmrp15-s06",
-      "dmex12-s10",
-      "dm22ex2-022"
+      "dm25ex2-064",
+      "dm26ex3-027",
+      "dm23ex3-005",
+      "dm24bd6-001"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -753757,12 +753944,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2489,
-      "baseline": "bf4b662daac2b51635bffb3c479d1cd2126eaa37",
-      "supportedNames": 11475,
-      "artifact": "tools/target10000-registration-checkpoint-2489.json",
-      "checkedAt": "2026-12-03T04:19:14.545Z",
-      "localCommit": "fae0bd8af846db0fc5a99194b268bcad0fe20be3"
+      "phase": 2490,
+      "baseline": "5911e55b561b2b6fe64b71ed987677f5208c0f3b",
+      "supportedNames": 11476,
+      "artifact": "tools/target10000-registration-checkpoint-2490.json",
+      "checkedAt": "2026-12-03T04:28:17.388Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -756882,8 +757068,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11475,
-      "remaining": 374,
+      "currentNames": 11476,
+      "remaining": 373,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -756892,17 +757078,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2489,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2489.json",
+      "lastPhase": 2490,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2490.json",
       "nextCandidates": [
-        "dmrp03-003",
-        "dmrp15-s06",
-        "dmex12-s10",
-        "dm22ex2-022"
+        "dm25ex2-064",
+        "dm26ex3-027",
+        "dm23ex3-005",
+        "dm24bd6-001"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "fae0bd8af846db0fc5a99194b268bcad0fe20be3",
-      "lastVerifiedCommit": "fae0bd8af846db0fc5a99194b268bcad0fe20be3",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 377,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "114 genuine names added since11355; actual11469; targetremaining380,knownpending377,needs3outsidecatalogue. This resumed request added7 genuine names in phases2484–2486; all duplicates/reprints excluded.",
@@ -789273,7 +789459,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2489,
+      "phase": 2490,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -789811,8 +789997,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11475,
-      "remaining": 374,
+      "currentNames": 11476,
+      "remaining": 373,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -789821,17 +790007,17 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2489,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2489.json",
+      "lastPhase": 2490,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2490.json",
       "nextCandidates": [
-        "dmrp03-003",
-        "dmrp15-s06",
-        "dmex12-s10",
-        "dm22ex2-022"
+        "dm25ex2-064",
+        "dm26ex3-027",
+        "dm23ex3-005",
+        "dm24bd6-001"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "fae0bd8af846db0fc5a99194b268bcad0fe20be3",
-      "lastVerifiedCommit": "fae0bd8af846db0fc5a99194b268bcad0fe20be3",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 377,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "114 genuine names added since11355; actual11469; targetremaining380,knownpending377,needs3outsidecatalogue. This resumed request added7 genuine names in phases2484–2486; all duplicates/reprints excluded.",
@@ -790528,6 +790714,52 @@
       "screening": "tools/target10000-candidate-screening-2483.json",
       "cardDataChanged": false,
       "verification": "Read-only actual nameKey count11459; git tree/index/processes checked; no pre-existing run active; original21/full/long pending retained. Workflow documentation/progress only; no engine changes or test reruns."
+    },
+    "bulkRegistrationSession2490": {
+      "status": "target-not-complete",
+      "startVerifiedNames": 11469,
+      "currentVerifiedNames": 11476,
+      "addedNames": 7,
+      "target": 11849,
+      "remaining": 373,
+      "phases": [
+        2487,
+        2488,
+        2489,
+        2490
+      ],
+      "focusedAndRelatedPassesIncludingOverlaps": 390,
+      "fullSuiteStatus": "中断・合否未確認",
+      "olderRegistered21AndLongNo01PendingPreserved": true,
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "nextResearch": {
+        "file": "tmp/duema-target-10000/research-dm23ex3-005.json",
+        "sha256": "70645011014162a4d97289be72758cc7604d07e41b39a39cd7822446180aab05",
+        "status": "official-detail/search/images/linked-QA-downloaded; images not yet visually reviewed, no implementation, no additional count",
+        "candidates": [
+          {
+            "id": "dm25ex2-064",
+            "remaining": "Native Yobinion result must identify Jokers and route resolving spell to mana; next-own-start blocker/SA grant."
+          },
+          {
+            "id": "dm26ex3-027",
+            "remaining": "Enemy grave spell uses correct controller/owner and bottom replacement; optional end-of-attack hand return then NEO re-evolution must follow physical card identity."
+          },
+          {
+            "id": "dm23ex3-005",
+            "remaining": "Shared ETB/start-linked flip now exists; exact first opposing card-use protection and conditional spell-only mana civilizations/cost reduction still required."
+          },
+          {
+            "id": "dm24bd6-001",
+            "remaining": "Separate live hand/mana comparison entry/start ability; hand Unknown/Zenith crystal soul grants and once-per-turn2 face-up mana leave replacement."
+          }
+        ]
+      },
+      "resumeProcedure": "Check HEAD/tree/index/processes and actual nameKey count. Start phase2491 from the verified commit. Review cached images and all abilities/reprints/limits/rulings; implement complete candidates, run focused/affected/check/audit/invariants and local commit. Do not rerun broad interrupted classifier/long/full npm test groups. No automation/push/publication/Netlify."
     }
   },
   "registeredCardVerification": {
@@ -842401,10 +842633,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2489,
+    "phase": 2490,
     "threshold": 11849,
-    "supportedNames": 11475,
-    "pendingNames": 371,
+    "supportedNames": 11476,
+    "pendingNames": 370,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -842413,7 +842645,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2489.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2490.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

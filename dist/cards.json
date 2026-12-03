@@ -386137,19 +386137,90 @@
       "g1863AttackFreedomAura": true,
       "supportBatch": "phase-2489",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp15-s06",
+      "name": "闇の破王 デス・キング",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "デーモン・コマンド/月光王国/スペシャルズ",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\n自分のターンのはじめに、このクリーチャーが自分の墓地にあり、自分のマナゾーンに光のカードと闇のカードがそれぞれ１枚以上あれば、自分のクリーチャーを１体破壊してもよい。そうしたら、このクリーチャーをバトルゾーンに出し、自分のシールドを１つ墓地に置く。\nオシオキムーン：カードが自分のシールドゾーンを離れた時、相手のクリーチャーを１体選び、タップする。次の相手のターンのはじめに、そのクリーチャーはアンタップしない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-s06",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g1899GraveStart": {
+        "condition": {
+          "all": [
+            {
+              "g267Mana": {
+                "n": 1,
+                "filter": {
+                  "color": "光"
+                }
+              }
+            },
+            {
+              "g267Mana": {
+                "n": 1,
+                "filter": {
+                  "color": "闇"
+                }
+              }
+            }
+          ]
+        },
+        "defs": [
+          {
+            "op": "SacrificeAlly413",
+            "g1200GraveStart": true,
+            "defs": [
+              {
+                "op": "SelfGraveRevive644"
+              },
+              {
+                "op": "ShieldGrave"
+              }
+            ]
+          }
+        ]
+      },
+      "g536ShieldLeft": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 1,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g193Tap": true,
+          "g210TapLock": true
+        }
+      ],
+      "supportBatch": "phase-2490",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2489,
-    "checkedAt": "2026-12-03T04:13:30.698Z",
-    "baseCount": 11473,
-    "newEffectCards": 2,
+    "phase": 2490,
+    "checkedAt": "2026-12-03T04:21:44.262Z",
+    "baseCount": 11475,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11475,
+    "totalCount": 11476,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45463/",
-      "https://dm.takaratomy.co.jp/rule/qa/47904/"
+      "https://dm.takaratomy.co.jp/rule/qa/34246/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -426408,6 +426479,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36973/",
           "https://dm.takaratomy.co.jp/rule/qa/40940/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2489,
+        "checkedAt": "2026-12-03T04:13:30.698Z",
+        "baseCount": 11473,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11475,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45463/",
+          "https://dm.takaratomy.co.jp/rule/qa/47904/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

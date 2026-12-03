@@ -4920,7 +4920,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_GraveStart1899':{
   const y=own.grave.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial),rule=y&&card(y).g1899GraveStart;
-  if(rule&&ownCondition(s,t.p,rule.condition,y.uid,y.incarnation||0))start(s,t,rule.defs.map(d=>({...d,defs:d.defs.map(d=>d.op==='SelfGraveRevive644'?{...d,serial:t.serial}:d)})));
+  if(rule&&ownCondition(s,t.p,rule.condition,y.uid,y.incarnation||0))start(s,t,rule.defs.map(d=>({...d,...(d.g1200GraveStart?{serial:t.serial}:{}),defs:d.defs.map(d=>d.op==='SelfGraveRevive644'?{...d,serial:t.serial}:d)})));
   break;
  }
  case'g34_Indra2229':{
