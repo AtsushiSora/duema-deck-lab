@@ -62,7 +62,7 @@ export function createPhoto159CombatRules(api){
   else if(v==='jbig')queue(s,t,'JBig');
   break;
  case'g159C_JBig':if(t.entries[v])api.resolveEntry(s,t.entries[v]);break;
- case'g159C_Mekraid':{release(s,t.p,v?[v.uid]:[]);put(s,...(v?[{...t,op:'g159C_MekUse',target:v.uid,face:v.face}]:[]),{...t,op:'g159C_Order',ids:t.ids.filter(uid=>uid!==v?.uid),protected:t.ids.filter(uid=>uid!==v?.uid)});break;}
+ case'g159C_Mekraid':{release(s,t.p,v?[v.uid]:[]);put(s,...(v?[{...t,op:'g159C_MekUse',target:v.uid,face:v.face}]:[]),{...t,op:'g159C_Order',ids:t.ids,protected:t.ids});break;}
  case'g159C_MekUse':cast(s,t.p,t.target,true,v,t.face||0,null,'deck','ジョーカーズ・メクレイド');break;
  case'g159C_Order':{const x=remove(s.players[t.p].deck,v);if(x)s.players[t.p].deck.push(x);queue(s,t,'Order',{ids:t.ids.filter(uid=>uid!==v)});break;}
  default:throw Error('未実装の追加対戦選択：'+t.op);

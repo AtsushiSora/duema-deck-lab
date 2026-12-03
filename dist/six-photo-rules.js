@@ -14191,6 +14191,7 @@ export function createSixPhotoRules(api){
    remove(own.deck,y.uid);
    api.shuffleLibrary(s,t.p,[],t.source);
    own.deck.push(y);
+   if(c.type==='spell'&&api.deckEntryBlocked2557(s,t.p))y.g2557ShuffledCast=true;
    cast(s,t.p,y.uid,true,null,v.face||0,null,'deck',card(t.source).name+'の能力');
   }else{api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);}
   break;
@@ -15385,7 +15386,7 @@ export function createSixPhotoRules(api){
  case'violetSpell':if(v){const y=remove(s.players[1-t.p].grave,t.target),face=faces(card(y)).findIndex(c=>c.type==='spell');clear(y,'hand');y.cardOwner=1-t.p;y.g5Origin='grave';(own.g34Holding??=[]).push(y);cast(s,t.p,y.uid,true,null,face,null,'g34Holding','ヴァイオレットゾーン');}break;
  case'tapLockTwo':if(v){const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(y){api.tap(s,1-t.p,y);y.skipUntap=true;}put(s,{...t,selected:[...(t.selected||[]),v]});}break;
  case'declareName':if(x)x.g34ChosenName=v;break;
- case'mekraidPick':{put(s,{...t,op:'g34_Order',ids:t.ids.filter(uid=>uid!==v?.uid),rest:'bottom',ordered:[]});if(v){release(s,t.p,v.uid);const y=own.deck.find(y=>y.uid===v.uid),c=y&&faces(card(y))[v.face];if(c&&(c.evolution||c.neoEvolution))put(s,{...t,op:'g34_Put',target:v.uid,origin:'deck',execution:true,face:v.face});else if(y)cast(s,t.p,y.uid,true,null,v.face,null,'deck','シノビ・メクレイド');}break;}
+ case'mekraidPick':{put(s,{...t,op:'g34_Order',ids:t.ids,rest:'bottom',ordered:[]});if(v){release(s,t.p,v.uid);const y=own.deck.find(y=>y.uid===v.uid),c=y&&faces(card(y))[v.face];if(c&&(c.evolution||c.neoEvolution))put(s,{...t,op:'g34_Put',target:v.uid,origin:'deck',execution:true,face:v.face});else if(y)cast(s,t.p,y.uid,true,null,v.face,null,'deck','シノビ・メクレイド');}break;}
  case'karenReveal':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});else karenDone(s,t);break;
  case'reisaiLook':if(v)put(s,...tasks(t.p,t.source,[E('Look',{n:3,stages:[{to:'hand',n:1},{to:'mana',n:1},{to:'grave',n:1}]}),C('reisaiLook',{times:(t.times||0)+1})],{uid:t.uid,incarnation:t.incarnation}));break;
  case'destroyTwo':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});else destroySelected(s,t);break;
