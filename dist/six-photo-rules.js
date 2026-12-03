@@ -4746,6 +4746,18 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_AttackEffect409':{if(attackHost408(s,t))(s.extLimits??=[]).push({kind:'g409AttackEffect',player:t.p,ref:t.g399Attacker,effect:t.kind,expires:'start',who:t.p});break;}
+ case'g34_CoilReturn2559':{
+  const host=sourceHost474(s,t);
+  if(host&&!host.x.sealed&&host.p===t.p)choice(s,t,'このカードを手札に戻す？',[opt('手札に戻す',true,10),skip()]);
+  break;
+ }
+ case'g34_CoilAgain2559':{
+  const y=own.hand.find(x=>x.uid===t.returnUid&&(x.zoneSerial||0)===t.returnSerial),c=y&&card(y);
+  if(!y||!c.neoEvolution||!canPut(s,t.p,y,'hand'))break;
+  const bases=api.evolutionBases(s,t.p,c).filter(x=>String(effective(x,s).race||'').includes('ドラゴン'));
+  if(bases.length)choice(s,t,'戻した同じカードをドラゴンの上に置く？',[...bases.map(x=>opt(card(x).name,{uid:x.uid,incarnation:x.incarnation||0},15,x.cardId)),skip()]);
+  break;
+ }
  case'g34_SelfHandEvolution1577':{
   const host=sourceHost474(s,t)?.x;
   if(!host||host.sealed||!own.battle.includes(host)||!api.isCreature(s,host))break;
@@ -14064,6 +14076,19 @@ export function createSixPhotoRules(api){
    else if(chosen)start(s,t,[deploy]);
   }
   break;
+ case'g34_CoilReturn2559':{
+  const host=sourceHost474(s,t);
+  if(v&&host&&!host.x.sealed&&host.p===t.p){
+   put(s,{...t,op:'g34_CoilAgain2559',returnUid:host.x.uid,returnSerial:(host.x.zoneSerial||0)+1});
+   move(s,[{player:host.p,uid:host.x.uid,to:'hand',destroy:false,toOwnerHand:true,controller:t.p}]);
+  }
+  break;
+ }
+ case'g34_CoilAgain2559':{
+  const y=own.hand.find(x=>x.uid===t.returnUid&&(x.zoneSerial||0)===t.returnSerial),c=y&&card(y),base=v&&own.battle.find(x=>x.uid===v.uid&&(x.incarnation||0)===v.incarnation);
+  if(y&&c.neoEvolution&&base&&String(effective(base,s).race||'').includes('ドラゴン')&&canPut(s,t.p,y,'hand')&&api.evolutionBases(s,t.p,c).some(x=>x.uid===base.uid))doPut(s,{...t,op:'g34_Put',target:y.uid,origin:'hand'},base.uid);
+  break;
+ }
  case'g34_SelfHandEvolution1577':{
   const origin=t.origin??'hand',host=sourceHost474(s,t)?.x,y=v&&own[origin].find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=y&&card(y);
   if(host&&!host.sealed&&own.battle.includes(host)&&api.isCreature(s,host)&&(c?.evolution||c?.neoEvolution)&&cost(c)<=t.max&&(!t.filter||matches(s,t.p,y,t.filter))&&api.evolutionBases(s,t.p,c).some(z=>z.uid===host.uid)&&(origin==='hand'||canPut(s,t.p,y,origin)))doPut(s,{...t,op:'g34_Put',target:y.uid,origin},host.uid);
