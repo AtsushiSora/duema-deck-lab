@@ -3734,7 +3734,18 @@ export function createSixPhotoRules(api){
  }
  case'g34_PhysicalReturn2174':{
   const rows=[...cardMoveRows579(s,{...t,owner:1-t.p,g2034NoChoice:true,zones:['battle']}).values()];
-  if(rows.length)api.moveBattleCardSweep(s,rows.map(r=>({player:r.p,uid:r.x.uid})),t.controller??t.p,{g2033PhysicalMove:true,g2033To:'hand',g1805NotDestroyed:true,g2481GlobalCardReturn:true});break;
+  const fixed=[],mixed=[];
+  for(const r of rows){const top=api.visibleBattleCards(s,r.p).find(top=>api.layers(top).some(x=>x.uid===r.x.uid)),below=top&&top.uid!==r.x.uid&&!top.godLinks?.some(x=>x.uid===r.x.uid)&&!top.psychicLinks?.some(x=>x.uid===r.x.uid);
+   const costs=below&&!r.x.faceDown?[...new Set(faces(card(r.x)).map(cost))]:[];
+   if(costs.some(n=>n<=(t.max??Infinity))&&costs.some(n=>n>(t.max??Infinity)))mixed.push({player:r.p,uid:r.x.uid,cardId:r.x.cardId,costs});
+   else fixed.push({player:r.p,uid:r.x.uid});
+  }
+  put(s,{...t,op:'g34_PhysicalReturnCosts2640',rows:fixed,mixed});break;
+ }
+ case'g34_PhysicalReturnCosts2640':{
+  const x=t.mixed[0];
+  if(x)choice(s,t,card(x.cardId).name+'：参照するコストを選ぶ',x.costs.map(n=>opt('コスト'+n,n,n<=(t.max??Infinity)?10:0,x.cardId)));
+  else if(t.rows.length)api.moveBattleCardSweep(s,t.rows,t.controller??t.p,{g2033PhysicalMove:true,g2033To:'hand',g1805NotDestroyed:true,g2481GlobalCardReturn:true});break;
  }
  case'g34_PassionLure2174':{
   const host=sourceHost474(s,t);if(host?.p===t.p)(s.g42Lures??=[]).push({p:t.p,uid:t.uid,incarnation:t.incarnation||0,source:t.source,cost:cost(card(t.source))});break;
@@ -14743,6 +14754,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_LotusUpkeep2034':{const host=sourceHost474(s,t);if(host&&(s.players[host.p].seals||[]).some(x=>x.uid===v&&x.sealOf===host.x.uid))api.moveSeal(s,host.p,v,'deck');break;}
+ case'g34_PhysicalReturnCosts2640':{const x=t.mixed[0];if(x?.costs.includes(v))put(s,{...t,mixed:t.mixed.slice(1),rows:v<=(t.max??Infinity)?[...t.rows,{player:x.player,uid:x.uid}]:t.rows});break;}
  case'g34_PhysicalPick2033':{if(v===null){finishPhysical2033(s,t);break;}const r=physicalRows2033(s,t).find(r=>r.x.uid===v);if(r)put(s,{...t,rows:[...(t.rows||[]),{p:r.p,uid:r.x.uid,serial:r.x.zoneSerial||0}]});break;}
  case'g34_PhoenixRevive2033':{const x=own.grave.find(x=>x.uid===v&&t.rows.some(r=>r.p===t.p&&r.uid===x.uid&&r.serial+1===(x.zoneSerial||0)));if(x)start(s,t,[{op:'Put',origin:'grave',target:x.uid}]);break;}
  case'g34_TrainElement2032':{const x=trainSource2032(s,t);if(x&&v&&trainDonors2032(s,t.p,x,t.origin).some(y=>y.uid===v)){put(s,{...t,op:'g34_TrainPay2032'});move(s,[{player:t.p,uid:v,to:'mana',destroy:false,controller:t.p}]);}break;}

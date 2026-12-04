@@ -1069,7 +1069,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
  function discardCarol1700(s,p,x){
   if(card(x).g1700DiscardCarol&&!api.handAbilityIgnored(s,x))six.send(s,p,x,'IfOwn',{filter:{all:[{g568ManaColors:['水','火']},{g1485BattleName:{name:'世露詞駆 キャロル',absent:true}}]},defs:[{op:'GraveSummonWatch766',serial:x.zoneSerial||0}]});
  }
- function afterDiscard(s,t,x,discarded,group=t.g2066DiscardGroup??s.extDiscardBatches?.[t.batchId],graveWatchers=group?.g1284Watchers){saga.discarded(s,t,x,discarded);environment.discarded(s,t,x,discarded);six.fifteen.discarded(s,t,x,discarded);
+ function afterDiscard(s,t,x,discarded,group=t.g2066DiscardGroup??s.extDiscardBatches?.[t.batchId],graveWatchers=group?.g1284Watchers){photo.discarded2640(s,discarded);saga.discarded(s,t,x,discarded);environment.discarded(s,t,x,discarded);six.fifteen.discarded(s,t,x,discarded);
   travel.discarded(s,t,x,discarded);zard.discarded(s,t,x,discarded);magic.discarded(s,t,x,discarded);galaxy.discarded(s,t,x,discarded);gospel.discarded(s,t,x,discarded);photo160.discarded(s,t,x,discarded);
   const count=(t.discarded||0)+(discarded?1:0);if(t.batchId&&s.extDiscardBatches?.[t.batchId])s.extDiscardBatches[t.batchId].actual+=discarded?1:0;
   if(discarded){
@@ -1307,11 +1307,11 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    for(const uid of uids){const x=s.players[p].hand.find(x=>x.uid===uid);if(x){discardCard(s,t,x,grave);count++;}}
    notifyDiscard848(s,p,watchers,count);queueFirstSmallSpell2066(s,p,group.firstSmallSpell2066);
   },
-  notifyHandDiscard848(s,p,x){if(x&&s.players[p].grave.includes(x))noteSmallSpellDiscard2066(s,p,x);notifyGraveDiscard1284(s,p,graveDiscardWatch1284(s,p).filter(r=>r.uid!==x?.uid));recordFirstDiscard1037(s,p);notifyDiscard848(s,p,discardWatchers848(s,p),1);if(x){discardCarol1700(s,p,x);discardByType1241(s,p,x);}},
+  notifyHandDiscard848(s,p,x){photo.discarded2640(s,true);if(x&&s.players[p].grave.includes(x))noteSmallSpellDiscard2066(s,p,x);notifyGraveDiscard1284(s,p,graveDiscardWatch1284(s,p).filter(r=>r.uid!==x?.uid));recordFirstDiscard1037(s,p);notifyDiscard848(s,p,discardWatchers848(s,p),1);if(x){discardCarol1700(s,p,x);discardByType1241(s,p,x);}},
   lastorSources2423,destroyLastor2423,
   drawDiscardOptions1944(s,p,source,x){const t={p,source,causedBy:p};return [...(cardDiscardMode(s,t,x)==='optional'&&canUseCardDiscardReplacement(s,t,x)?cardDiscardReplacementOptions(s,t,x).options.map(({label,value,cardId})=>({label,value,cardId})):[]),...gladian2638.drawOptions(s,p,x)];},
   abyss,abyssDiscount:abyss.discount,abyssPlayer:abyss.playerPermission,hasSB:(s,p,a)=>abyss.hasSB(s,p,a),beginSB:(s,p,a,w,escape)=>abyss.beginSB(s,p,a,w,escape),discardManaSource,forcedDiscard(s,p,uids,source,{allowTurnReplacement=false,replaceToMana=false,cardReplacement1944=undefined}={}){
-   const group={},event={p,source,n:1,causedBy:p,g848Grouped:true,g2066DiscardGroup:group},watchers=discardWatchers848(s,p);
+   const group={},event={p,source,n:1,causedBy:p,replacement:!allowTurnReplacement,g848Grouped:true,g2066DiscardGroup:group},watchers=discardWatchers848(s,p);
    const graveWatchers=graveDiscardWatch1284(s,p);
    let actual=0;
    for(const uid of uids){
