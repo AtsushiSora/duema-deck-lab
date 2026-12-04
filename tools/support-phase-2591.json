@@ -1,0 +1,224 @@
+{
+  "phase": 2591,
+  "baseline": "445cb9db600d3f8069094def35151fd66e4ec5ee",
+  "checkedAt": "2026-12-04T07:29:48.924Z",
+  "baseCount": 11643,
+  "target": 11849,
+  "description": "Add newly discovered Vulcan Antichance with mandatory per-ability entry suppression and simultaneous Meteorburn costs.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/49603/"
+  ],
+  "cards": [
+    {
+      "id": "dm26ex5-S005",
+      "name": "超神星ヴァルカン・アンチャンス",
+      "canonicalId": "dm26ex5-S005",
+      "printId": "dm26ex5-S005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex5-S005",
+      "faces": [
+        {
+          "name": "超神星ヴァルカン・アンチャンス",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "シンパシー：自分のジャイアント、ミステリー・トーテム、またはスノーフェアリーのクリーチャー\n進化GV：ジャイアント、ミステリー・トーテム、スノーフェアリーのクリーチャーいずれか３体を重ねた上に置く。\nT・ブレイカー\nメテオバーン：相手のクリーチャーが出て、その能力がトリガーする時、かわりにこのクリーチャーの下にあるカードを１枚墓地に置く。（その能力はトリガーしない）",
+          "race": "フェニックス",
+          "powerText": "12600",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "battle",
+          "conditions": [
+            {
+              "any": [
+                {
+                  "race": "ジャイアント"
+                },
+                {
+                  "race": "ミステリー・トーテム"
+                },
+                {
+                  "race": "スノーフェアリー"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "race": "ジャイアント"
+                },
+                {
+                  "race": "ミステリー・トーテム"
+                },
+                {
+                  "race": "スノーフェアリー"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "race": "ジャイアント"
+                },
+                {
+                  "race": "ミステリー・トーテム"
+                },
+                {
+                  "race": "スノーフェアリー"
+                }
+              ]
+            }
+          ]
+        },
+        "g211Sympathy": {
+          "amount": 1,
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "ジャイアント",
+              "ミステリー・トーテム",
+              "スノーフェアリー"
+            ]
+          }
+        },
+        "breaker": 3,
+        "g2591Vulcan": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex5-S005.jpg",
+      "imageSha256": "59ded57fadcb029e19a67d0039e250145272888a7574f3326f933c9c0442f866",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex5-S005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d922175038ee9f1409abc1a897e2e65d139b439b02eb125a294feb23535824c0",
+        "allSearchIds": [
+          "dm26ex5-S005"
+        ],
+        "allExactPrints": [
+          "dm26ex5-S005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T07:29:48.924Z",
+        "sha256": "120c0f48382a9440eafa439d3acee8fb7b4bb91db26ad866089bb34a27bcc6ee",
+        "facesMatched": true,
+        "imageSha256": "59ded57fadcb029e19a67d0039e250145272888a7574f3326f933c9c0442f866"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49603/",
+      "sha256": "e14172b2119c99dae09f0ef58e277c0b1a77cc7a750e5b5e2d546ef41394b02c",
+      "checkedAt": "2026-12-04T07:29:48.924Z",
+      "reproduced": true,
+      "tests": "tests/standard2591-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《超神星ヴァルカン・アンチャンス》がバトルゾーンにいる状況で、相手が《響命龍覇 リンクウッド＆ヒビキ》 を出しました。 その「出た時」の能力を２つともトリガーさせなくしたいのですが、「メテオバーン」で下のカードを何枚墓地に置く必要がありますか？ A２枚です。 《超神星ヴァルカン・アンチャンス》の「メテオバーン」は、トリガーした能力１つにつき１回適用する必要があります。 また、２つの「出た時」の能力を両方トリガーさせない場合、下のカード２枚は同時に墓地に置きます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm23rp4-S04",
+      "reason": "All7 print metadata and exact45220 reviewed: optional once-per-turn entry replacement during RevolutionChange must allow the swap to fail without consuming the once counter. Native atomic swap preflight currently has no optional replacement choice; not counted or partially registered."
+    },
+    {
+      "id": "dmrp12-mz2",
+      "reason": "Already implemented as an existing embedded ritual ID of zero-dragon start-card set dmrp12-mz1. Native set provides both faces. Official2prints reacquired, no new mechanical card added; no numeric registration inflation by duplicating embedded definitions."
+    },
+    {
+      "id": "dmrp12-mz3",
+      "reason": "Already implemented as an existing embedded ritual ID of zero-dragon start-card set dmrp12-mz1. Native set provides both faces. Official2prints reacquired, no new mechanical card added; no numeric registration inflation by duplicating embedded definitions."
+    },
+    {
+      "id": "dmrp12-mz4",
+      "reason": "Already implemented as an existing embedded ritual ID of zero-dragon start-card set dmrp12-mz1. Native set provides both faces. Official2prints reacquired, no new mechanical card added; no numeric registration inflation by duplicating embedded definitions."
+    },
+    {
+      "id": "dmrp12-mz5",
+      "reason": "Already implemented as an existing embedded ritual ID of zero-dragon start-card set dmrp12-mz1. Native set provides both faces. Official2prints reacquired, no new mechanical card added; no numeric registration inflation by duplicating embedded definitions."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm23rp4-S04",
+      "dmr05-001",
+      "dm12-005"
+    ],
+    "rulingScope": "Genuinely new official-index identity dm26ex5-S005 not existing alias: Nature6/12600 Phoenix evolutionGV exactly3 own creatures with Giant/MysteryTotem/SnowFairy in any distribution; symmetry counts each matching own creature once minimum1, noenemy/sealed/noncreature; T3. Mandatory Meteorburn replacement for each opposing entrant own triggered ability, not optional or static ability; no material means cannotreplace. Exact49603 actual LinkwoodHibiki2CIPs needs2 physical lowercards moved TOGETHER before any resulting grave triggers resolve; reservations serialize separate choices, source controller and physical owner remain distinct; no replacement chaining. Native trigger replacement/doubling/takeover/once priorities and new full-print source maintained. Oldpending includingPegasus retained; originalIDs/format and no publication.",
+    "focusedRun": "focused-2591-copy-fix",
+    "relatedRun": "related-2591-entry",
+    "relatedEvidenceRuns": [
+      "related-2591-entry",
+      "related-2591-dswitch",
+      "related-2591-meteor"
+    ],
+    "additionalRuns": [
+      "focused-2591-cost-final",
+      "related-2591-dswitch",
+      "related-2591-meteor"
+    ],
+    "resolvedAttempts": "Initial final manual replacement emptied original queue and skipped normal scheduler cost flush; fixed final-action flush. Suppressed legacy Orugate copied entry without key; added Vulcan key scope. Wrong guessed copier fixtures corrected to actual registered Orugate and Zett. ActiveSonic singleton automatically pays afterdecline while retains secondabilityoffer; adjustassertion to native autochoice. Oopartsgrave draws deferred until original event settled; assert2grave thennative2draw. Every failed distinctcase has an affected-only successful rerun; no finalnewcase remains unverified."
+  },
+  "catalogueAdditions": [
+    {
+      "id": "dm26ex5-S005",
+      "name": "超神星ヴァルカン・アンチャンス",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex5-S005",
+      "faces": [
+        {
+          "name": "超神星ヴァルカン・アンチャンス",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "シンパシー：自分のジャイアント、ミステリー・トーテム、またはスノーフェアリーのクリーチャー\n進化GV：ジャイアント、ミステリー・トーテム、スノーフェアリーのクリーチャーいずれか３体を重ねた上に置く。\nT・ブレイカー\nメテオバーン：相手のクリーチャーが出て、その能力がトリガーする時、かわりにこのクリーチャーの下にあるカードを１枚墓地に置く。（その能力はトリガーしない）",
+          "race": "フェニックス",
+          "powerText": "12600",
+          "missingFields": []
+        }
+      ],
+      "status": "complete",
+      "parserVersion": 2,
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T07:29:48.924Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm26ex5-S005": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "incompleteVerification": []
+}

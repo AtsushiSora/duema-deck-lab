@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.604.16';
+export const ENGINE_VERSION='0.604.17';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1949,6 +1949,7 @@ function moveMeteorSources1796(s,p,ref,picks,controller){
 }
 function moveSweepSources(s,batch){
  if(batch.after?.kind!=='physicalCardSweep')return;
+ const together2591=batch.after.g2591Together?new Map():null;
  for(const ref of batch.after.buried){
   // A replacement for a creature also replaces its simultaneous component-card moves (QA39561/40612).
   const row=batch.rows.find(r=>r.player===ref.player&&r.uid===ref.host);
@@ -1967,9 +1968,10 @@ function moveSweepSources(s,batch){
   if(to==='grave'&&ref.g2437Replacement)skipGraveShuffle1346.add(x);
   clearBattleState(x,to);
   if(to==='mana')x.tapped=ref.tapped||manaCivilizations(card(x)).length>1;
-  addZone(s,destination,to,x);
+  if(together2591){const key=destination+':'+to,row=together2591.get(key)||{destination,to,cards:[]};row.cards.push(x);together2591.set(key,row);}else addZone(s,destination,to,x);
   if(to==='shields'&&s.players[destination].shields.some(root=>shieldCards(root).some(y=>y.uid===x.uid)))extra.shieldAdded(s,destination,x);
  }
+ if(together2591)for(const {destination,to,cards}of together2591.values())addZone(s,destination,to,...cards);
 }
 function psychicLinkPartners1355(s,p,x,partner){
  if(!x||x.sealed||x.faceDown||x.psychicLinks?.length||!(card(x).type==='creature'||card(x.cardId).g2381WorldCell&&card(x).type==='field'))return [];
@@ -5218,8 +5220,9 @@ function allForOneFields2539(s,p){
 }
 function entryReplacements1364(s,p,inst){
  const allOne2539=isCreature(s,inst)?allForOneFields2539(s,p):[];
- if(allOne2539.length)s.g1364EntryRules=true;
- if(!s.g1364EntryRules&&!allOne2539.length)return null;
+ const vulcan2591=isCreature(s,inst)?s.players[1-p].battle.filter(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&!abilitiesIgnored(s,x)&&effectiveCard(x,s).g2591Vulcan).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId})):[];
+ if(allOne2539.length||vulcan2591.length)s.g1364EntryRules=true;
+ if(!s.g1364EntryRules)return null;
  const creature=isCreature(s,inst),d=zoneCard(s,p,inst,'battle'),seed=d.type==='seed'||d.seedCreature||d.natureAce4;
  const select=(who,key)=>s.players[who].battle.flatMap(x=>
   (key==='g1275Brakkio'?effectiveCard(x,s)[key]:card(x)[key])&&!x.sealed&&!x.faceDown&&isCreature(s,x)&&!abilitiesIgnored(s,x)?
@@ -5228,11 +5231,46 @@ function entryReplacements1364(s,p,inst){
   blue=seed&&civilizations(d).includes('水')?select(p,'g2277Blue'):[],
   nori=creature&&String(d.race||'').includes('ジョーカーズ')?select(p,'g2277Nori').filter(x=>x.uid!==inst.uid):[],
   kesh2480=creature?select(1-p,'g2480Kesh'):[];
- if(!gyou&&!sonic.length&&!blue.length&&!nori.length&&!kesh2480.length&&!allOne2539.length)return null;
+ if(!gyou&&!sonic.length&&!blue.length&&!nori.length&&!kesh2480.length&&!allOne2539.length&&!vulcan2591.length)return null;
  const ouka=smallEntrySilence2333(s,p,inst);
  const silence=(creature?['entrySilence','g1275Brakkio','selfEntrySilence'].flatMap(key=>select(1-p,key))[0]:undefined)||
   (ouka?{uid:ouka.uid,incarnation:ouka.incarnation||0,cardId:ouka.cardId}:undefined);
- return {gyou,sonic,blue,nori,silence,kesh2480,allOne2539};
+ return {gyou,sonic,blue,nori,silence,kesh2480,allOne2539,vulcan2591};
+}
+// Reserve one physical lower card per replaced ability, then commit the whole
+// event together (QA49603). A reservation survives an encrypted saved choice.
+function vulcanChoices2591(s,queue,e){
+ const p=1-e.player,options=[];
+ for(const target of queue){
+  const r=target.g1364EntryReplacement;
+  if(!r||target.player!==e.player||target.uid!==e.uid)continue;
+  // Do not select a different ability before its active player's optional
+  // replacement has been offered. The once-per-turn source is still unspent.
+  if(s.active===target.player&&!r.ownDeclined&&(
+   (r.sonic||[]).some(x=>s.once?.['sonic:'+x.uid+'@'+x.incarnation]!==s.turn)||
+   (r.blue||[]).some(x=>s.once?.['blue2277:'+x.uid+'@'+x.incarnation]!==s.turn)||
+   (r.allOne2539||[]).some(ref=>allForOneFields2539(s,target.player).some(x=>x.uid===ref.uid&&x.incarnation===ref.incarnation))||
+   (r.nori||[]).some(ref=>s.players[target.player].battle.some(x=>x.uid===ref.uid&&!x.tapped&&!x.sealed&&!x.faceDown&&!abilitiesIgnored(s,x)))))continue;
+  for(const ref of r.vulcan2591||[]){
+   const host=s.players[p].battle.find(x=>x.uid===ref.uid&&(x.incarnation||0)===ref.incarnation&&!x.sealed&&!x.faceDown&&isCreature(s,x)&&!abilitiesIgnored(s,x)&&effectiveCard(x,s).g2591Vulcan);
+   if(!host)continue;
+   const reserved=new Set((s.g2591VulcanCosts||[]).map(x=>x.uid));
+   for(const x of (host.under||[]).flatMap(layers)){
+    if(reserved.has(x.uid)||card(x.cardId).forbiddenCore&&!x.forbiddenCoreSpent&&!extra.canLeave(s,p,host))continue;
+    options.push({mode:'vulcan2591',cardId:host.cardId,uid:host.uid,incarnation:host.incarnation||0,under:x.uid,serial:x.zoneSerial||0,targetEffectId:target.effectId,
+     label:card(host).name+'の下の'+(x.faceDown?'裏向きのカード':card(x).name)+'を墓地に置き、'+(target.label||'出た時の能力 '+(queue.indexOf(target)+1))+'を止める'});
+   }
+  }
+ }
+ return options;
+}
+function flushVulcanCosts2591(s){
+ const costs=s.g2591VulcanCosts;if(!costs?.length)return;delete s.g2591VulcanCosts;
+ for(const p of[s.active,1-s.active]){
+  const rows=costs.filter(x=>x.player===p);if(!rows.length)continue;
+  const source=rows[0];
+  withAbilitySource(s,source.cardId,()=>withEffect(s,p,()=>moveCreatures(s,[],{kind:'physicalCardSweep',g2591Together:true,controller:p,buried:rows.map(x=>({player:p,host:x.host,incarnation:x.incarnation,uid:x.uid,meteor1796:true,g2437Replacement:true,to:'grave',destinationOwner:x.owner}))})),p,undefined,{uid:source.host,controller:p});
+ }
 }
 function entryReplacementOption1364(s,queue){
  for(let i=0;i<queue.length;i++){
@@ -5249,13 +5287,14 @@ function entryReplacementOption1364(s,queue){
     label:card(x.cardId).name+'をタップして2度トリガーする',mode:'nori2277'}))];
   const other=[...(r.gyou?[{cardId:r.gyou.cardId,label:card(r.gyou.cardId).name+'でこの能力を使う',mode:'gyou'}]:[]),
    ...(r.silence?[{cardId:r.silence.cardId,label:card(r.silence.cardId).name+'でトリガーを止める',mode:'silence'}]:[]),
+   ...vulcanChoices2591(s,queue,e),
    ...(!r.keshDeclined?(r.kesh2480||[]).filter(x=>keshAvailable2480(s,foreign,x)).map(x=>({...x,mode:'kesh2480',label:'ノーン!!：'+card(x.cardId).name+'を破壊してこの能力のトリガーを止める'})):[])];
   const choices=r.ownDeclined||own.length===0||s.active===foreign&&other.length?other:own;
   if(!choices.length){delete e.g1364EntryReplacement;continue;}
   const player=choices===own?p:foreign;
   if(player===foreign&&choices.length===1&&choices[0].mode!=='kesh2480'){
    applyEntryReplacement1364(s,queue,e,choices[0]);
-   if(choices[0].mode==='silence')i--;
+   if(choices[0].mode==='silence'||choices[0].mode==='vulcan2591')i--;
    continue;
   }
   s.decision={type:'entryReplacement1364',player,source:e.source,effectId:e.effectId,
@@ -5264,9 +5303,18 @@ function entryReplacementOption1364(s,queue){
     choices.every(x=>x.mode==='kesh2480')?[...choices,{label:'この能力には使わない',mode:'keshDecline2480'}]:choices};
   return true;
  }
+ flushVulcanCosts2591(s);
  return false;
 }
 function applyEntryReplacement1364(s,queue,e,choice){
+ if(choice.mode==='vulcan2591'){
+  const chosen=queue.find(x=>x.effectId===choice.targetEffectId),legal=chosen&&vulcanChoices2591(s,queue,chosen).find(x=>x.targetEffectId===choice.targetEffectId&&x.uid===choice.uid&&x.under===choice.under&&x.serial===choice.serial);
+  if(!legal)throw Error('メテオバーンの進化元を確認できません');
+  const p=1-chosen.player,host=s.players[p].battle.find(x=>x.uid===legal.uid),under=(host.under||[]).flatMap(layers).find(x=>x.uid===legal.under);
+  (s.g2591VulcanCosts??=[]).push({player:p,host:host.uid,incarnation:host.incarnation||0,cardId:host.cardId,uid:under.uid,owner:under.cardOwner??p});
+  queue.splice(queue.indexOf(chosen),1);removeCopiedTrigger2480(queue,chosen);
+  log(s,p,'entrySuppressed',card(host).name+'で'+card(chosen.source).name+'の能力はトリガーしなかった',{cardId:host.cardId});return;
+ }
  const index=queue.indexOf(e);
  if(choice.mode==='decline'){e.g1364EntryReplacement.ownDeclined=true;return;}
  if(choice.mode==='keshDecline2480'){e.g1364EntryReplacement.keshDeclined=true;return;}
@@ -5320,7 +5368,7 @@ function enqueueEffect(s,p,entry,deferred){
  const doubles=self&&!ctx.g2277Tamaseed&&(ctx.doubleEntry||canDoubleEntry1300(s,p));
  const eligible=self&&(entry.source===ctx.cardId||entry.source===ctx.definition);
  const replacements=eligible?ctx.replacements:null;
- const opposing=!!(replacements?.gyou||replacements?.silence||replacements?.kesh2480?.length);
+ const opposing=!!(replacements?.gyou||replacements?.silence||replacements?.kesh2480?.length||replacements?.vulcan2591?.length);
  const competing=doubles&&s.active!==p&&opposing;
  const hasPriority=doubles&&!competing&&s.active===p;
  if(!replacements&&!hasPriority&&s.g24EntryMute===p&&s.players[p].battle.some(x=>(entry.uid?x.uid===entry.uid:x.cardId===entry.source)&&isCreature(s,x)))return;
@@ -5333,7 +5381,7 @@ function enqueueEffect(s,p,entry,deferred){
     .map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId,power:power(x,false,s)===Infinity?'∞':power(x,false,s)}))};
   entry={...entry,g2479Entry:structuredClone(ctx.g2479Event)};
  }
- if(replacements?.kesh2480?.length)entry={...entry,g2480TriggerKey:s.g2480TriggerSerial=(s.g2480TriggerSerial||0)+1};
+ if(replacements?.kesh2480?.length||replacements?.vulcan2591?.length)entry={...entry,g2480TriggerKey:s.g2480TriggerSerial=(s.g2480TriggerSerial||0)+1};
  const creatureOrigin=entry.creatureOrigin??battlefieldAbilityOrigin1362(s,entry.source,entry.uid);
  if(creatureOrigin===0||creatureOrigin===1)entry={...entry,creatureOrigin};
  const elementOrigin1411=entry.elementOrigin1411??(creatureOrigin===undefined?battlefieldElementOrigin1411(s,entry.source,entry.uid):undefined);
@@ -5625,7 +5673,7 @@ function enterCreature(s,p,inst,baseUid=null,entryOptions={}){
  observeGraveDepartures1300(s);
  const colorSource=printedCard1363(inst);
  if(colorSource.g1363JoeStar)s.g1363JoePlayed=true;
- if(colorSource.g1364Gyou||colorSource.g1364Sonic||colorSource.g2277Blue||colorSource.g2277Nori||colorSource.g2480Kesh)s.g1364EntryRules=true;
+ if(colorSource.g1364Gyou||colorSource.g1364Sonic||colorSource.g2277Blue||colorSource.g2277Nori||colorSource.g2480Kesh||colorSource.g2591Vulcan)s.g1364EntryRules=true;
  if(grantsCivilizations1363(colorSource))inst.g1363ColorOrder=nextColorOrder1363(s);
  s.players[p].battle.push(inst);noteZone1653(s,p,'battle',inst);
  if(isEvolution(inst)&&isCreature(s,inst))for(const ref of innocentBases2556){
@@ -8451,6 +8499,7 @@ function applyStepCore1363(s,action){
   const queue=d.entries==='pending'?s.pendingEffects:s.triggers.entries,e=queue.find(row=>row.effectId===d.effectId);
   applyEntryReplacement1364(s,queue,e,d.options[a.choice]);
   s.decision=null;
+  if(s.g2591VulcanCosts?.length&&!queue.some(x=>x.g1364EntryReplacement))flushVulcanCosts2591(s);
  }
  if(a.kind==='extended')extra.step(s,a,d);
  if(a.kind==='g1088Kent'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'g1088Kent',...a.choice};s.decision=null;}
