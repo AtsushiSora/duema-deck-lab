@@ -324,6 +324,7 @@ export function createExtendedRules(api){
   log(s,p,'lastor',card(x).name+'を破壊し、この手札破棄全体を置き換えた',{cardId:x.cardId});
  }
  function lastorIntent2423(s,t){
+  if(t.op==='g34_GenmVictims2570')return 1-t.p;
   if(t.op==='discard'&&(t.all||t.n>0)||t.op==='discardSelect')return t.p;
   if(t.op==='s6Inspect')return 1-t.p;
   if(t.op==='g34_InspectHand'&&t.discard&&!t.g822OpponentDiscardChoice)return 1-t.p;
@@ -337,6 +338,7 @@ export function createExtendedRules(api){
   return null;
  }
  function finishLastorDiscard2423(s,t){
+  if(t.op==='g34_GenmVictims2570')put(s,{...t,g2570HandReplaced:true});
   if(t.afterDiscard321)put(s,{...t.afterDiscard321,discarded:false,...(t.afterDiscard321.g1223PowerPerDiscard?{actualDiscards:0}:{})});
   if(t.afterDiscardCount?.g1528AllowZero)put(s,{...t.afterDiscardCount,p:t.afterDiscardCount.p??t.p,source:t.afterDiscardCount.source??t.source,n:0});
   if(t.op==='g34_DiscardAll244'&&t.draw)put(s,task('draw',t.p,t.source,{n:t.draw}));

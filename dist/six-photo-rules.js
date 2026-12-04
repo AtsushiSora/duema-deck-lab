@@ -2311,6 +2311,12 @@ export function createSixPhotoRules(api){
    put(s,{...t,op:'g34_JoeBottomOrder2133',refs});
    api.moveBattleCardSweep(s,rows.map(r=>({player:r.p,uid:r.uid})),t.controller??t.p,{g2033To:'deck',g2033PhysicalMove:true,g1805NotDestroyed:true});return;
   }
+  if(t.g2570GenmVictims){
+   const actor=t.controller??1-t.p,own=s.players[t.p],rows=t.rows||[],chosen=new Set(rows.map(r=>r.uid));
+   put(s,task('g394_DiscardPlans',actor,t.source,{actor,controller:actor,g2570Genm:true,g2570HandReplaced:!!t.g2570HandReplaced,
+    kept:{shields:own.shields.map(x=>x.uid),hand:own.hand.filter(x=>!chosen.has(x.uid)).map(x=>x.uid),battle:own.battle.filter(x=>!chosen.has(x.uid)).map(x=>x.uid)},plans:{}}));
+   return;
+  }
   if(t.g2568Umbrella13){
    const rows=t.rows||[];
    if(rows.length!==13||!rows.every(r=>s.players[t.p].grave.some(x=>x.uid===r.uid)))return;
@@ -3357,6 +3363,17 @@ export function createSixPhotoRules(api){
   const rows=[0,1].flatMap(player=>s.players[player].battle.filter(x=>api.allLayers(x).some(y=>key(y)===ref)).map(x=>({player,uid:x.uid,to:'grave',destroy:true,controller:t.controller??t.p})));
   if(rows.length)move(s,rows);break;
  }
+ case'g34_GenmPay2570':
+  if(own.hand.length)start(s,t,[{op:'Discard',owner:'self',g1233AnyDiscard:true,optional:true,
+   afterDiscardCount:{op:'g34_GenmAfter2570',g1528AllowZero:true}}]);
+  else put(s,{...t,op:'g34_GenmAfter2570',n:0});
+  break;
+ case'g34_GenmAfter2570':put(s,{...t,op:'g34_GenmVictims2570',n:t.n+1});break;
+ case'g34_GenmVictims2570':
+  start(s,{...t,p:1-t.p,controller:t.controller??t.p},[{op:'Select',zones:['hand','battle'],n:t.n,
+   g1654CreatureOrMana:true,g1011ChooseBeforeMove:true,g2570GenmVictims:true,g2570HandReplaced:!!t.g2570HandReplaced,
+   title:'墓地に置く自分のクリーチャーか手札を合計'+t.n+'つ選ぶ'}]);
+  break;
  case'g34_RomanoLook2569':
   if(own.deck.length>=3)start(s,t,[{op:'Offer',title:'山札の上3枚を見て、1枚を墓地、残りをマナに置く？',defs:[{op:'Look',n:3,stages:[{n:1,to:'grave',filter:{}}],rest:'mana',restTapMulticolor:true}]}]);
   break;

@@ -15,7 +15,7 @@ export function createRequested394Rules(api){
  }
  function planDiscard(s,t){
   const owner=1-t.actor,own=s.players[owner],event={p:owner,causedBy:t.actor,source:t.source};
-  const rows=api.handProtected(s,event)?[]:own.hand.filter(x=>!t.kept.hand.includes(x.uid));
+  const rows=t.g2570HandReplaced||api.handProtected(s,event)?[]:own.hand.filter(x=>!t.kept.hand.includes(x.uid));
   const x=rows.find(x=>!Object.hasOwn(t.plans,x.uid)&&api.discardMode(s,event,x)==='optional'&&api.canReplaceDiscard(s,event,x));
   if(x){
    if(card(x).g977DiscardUnderNeo||api.discardManaSource(s,owner)){
@@ -29,7 +29,7 @@ export function createRequested394Rules(api){
   }
   const after={kind:'g394Cut',actor:t.actor,p:owner,source:t.source,shields:own.shields.filter(x=>!t.kept.shields.includes(x.uid)).map(x=>x.uid),hand:rows.map(x=>x.uid),plans:t.plans};
   // Freeze creature candidates before a discarded creature can enter (QA46609).
-  api.move(s,creatures(s,owner).filter(x=>!x.sealed&&!t.kept.battle.includes(x.uid)).map(x=>({player:owner,uid:x.uid,to:'grave',destroy:true,controller:t.actor})),after);
+  api.move(s,creatures(s,owner).filter(x=>!x.sealed&&!t.kept.battle.includes(x.uid)).map(x=>({player:owner,uid:x.uid,to:'grave',destroy:!t.g2570Genm,controller:t.actor})),after);
  }
  function run(s,t){if(!t.op.startsWith('g394_'))return false;switch(t.op){
   case'g394_Keep':keep(s,t);break;
