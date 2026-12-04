@@ -51,7 +51,7 @@ export function createPhoenixRules(api){
  function beginCast(s,p,args){const x=s.players[p][args[5]].find(x=>x.uid===args[0]);put(s,task('g31_Bases',p,x.cardId,{uid:x.uid,mode:'cast',args,selected:[]}));}
  function beginPut(s,p,x,base,options){const c=card(x);if((c.g31Evolution?.minCards||c.g31Evolution?.minTotalCost||c.g31Evolution?.zones)&&!bases(s,p,c,{...options,exclude:x.uid}).length){
   const origin=options.origin||'hand';clear(x,origin);api.addZone(s,s.players[p],origin,x);return;
- }(s.players[p].g31Holding??=[]).push(x);const selected=c.g31Evolution?.variable&&typeof base==='string'&&s.players[p].battle.some(y=>y.uid===base)?[base]:[];put(s,task('g31_Bases',p,x.cardId,{uid:x.uid,mode:'put',options,selected}));}
+ }(s.players[p].g31Holding??=[]).push(x);const selected=(c.g31Evolution?.variable||options.g2577RequiredBase)&&typeof base==='string'&&s.players[p].battle.some(y=>y.uid===base)?[base]:[];put(s,task('g31_Bases',p,x.cardId,{uid:x.uid,mode:'put',options,selected}));}
  function finishBases(s,t){const own=s.players[t.p];if(t.mode==='cast'){const a=[...t.args];a[2]=t.selected;cast(s,t.p,...a);}else if(t.mode==='sasage'){put(s,{...t.payment,base:t.selected});}else{const x=remove(own.g31Holding,t.uid);if(x)enter(s,t.p,x,t.selected,t.options);}}
  function attach(s,p,x,ids,options={}){const c=card(x),d=definition(c),own=s.players[p];if(options.g31Force){const b=own.battle.find(y=>y.uid===ids);if(!b)throw Error('強制進化元がありません');ids=[ids];}
  if(d.zone==='deck'&&!options.g31Force){x.under=[];for(let i=0;i<d.count;i++){const y=api.takeTop(s,p);if(!y)break;y.faceDown=true;x.under.push(y);}api.deckCheck(s,p);return;}
@@ -287,7 +287,7 @@ export function createPhoenixRules(api){
 
  case'g31_Reduce':{const a=[...t.args];a[4]={...(a[4]||{}),g31Reduction:v};cast(s,t.p,...a);break;}
  case'g31_Bases':
-  if(v==='reset')put(s,{...t,selected:[]});
+  if(v==='reset')put(s,{...t,selected:t.options?.g2577RequiredBase?[t.options.g2577RequiredBase]:[]});
   else if(v&&v!=='cancel')put(s,{...t,selected:[...t.selected,v]});
   else if(v!=='cancel')finishBases(s,t);
   break;
