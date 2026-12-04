@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11694,
-  "pendingNames": 151,
-  "phase": 2632,
+  "supportedNames": 11695,
+  "pendingNames": 150,
+  "phase": 2633,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -112,7 +112,6 @@
     "進化クリーチャー": 9,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
-    "S-MAX進化クリーチャー": 1,
     "呪文": 22,
     "D2フィールド": 1,
     "進化クロスギア": 1,
@@ -132,7 +131,7 @@
   },
   "reasons": {
     "未対応の能力文": 108,
-    "複数面・特殊カードタイプまたは情報不足": 38,
+    "複数面・特殊カードタイプまたは情報不足": 37,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 1,
@@ -159,12 +158,12 @@
         "name": "13番目の計画"
       },
       {
-        "id": "dm26ex2-SPR005",
-        "name": "CRY-S-MAX ジャオウガ"
-      },
-      {
         "id": "promoy16-1225",
         "name": "DECKY THE HALL"
+      },
+      {
+        "id": "promoy12-1225",
+        "name": "Katta's Crew is Coming to Town"
       }
     ],
     "未対応のD2フィールド能力": [
@@ -840526,16 +840525,677 @@
       },
       "verifiedCodeCommit": "2966672370c6cf916b73f3b00b2947b5a63a7cf8",
       "localCommit": "2966672370c6cf916b73f3b00b2947b5a63a7cf8"
+    },
+    {
+      "phase": 2633,
+      "checkedAt": "2026-12-04T20:42:55.455Z",
+      "baseline": "4d307530640e6670ecd4c072cfa85e7d62f2bf51",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11694,
+      "currentNames": 11695,
+      "remainingNames": 154,
+      "added": [
+        {
+          "id": "dm26ex2-SPR005",
+          "name": "CRY-S-MAX ジャオウガ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2633,
+        "baseline": "4d307530640e6670ecd4c072cfa85e7d62f2bf51",
+        "originalDefinitionsUnchanged": 11694,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11695,
+        "uniqueIds": 11695,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11694,
+        "existingImageReferenceRowsUnchanged": 15869,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2633": {
+          "name": "official-2633",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2633.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.549,
+          "log": "tmp/duema-target-10000/official-2633.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2633-native-final": {
+          "name": "focused-2633-native-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2633-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.375,
+          "log": "tmp/duema-target-10000/focused-2633-native-final.log",
+          "passed": 81,
+          "logSha256": "0a2923322882a6ecb6ee4d4096e230e05d5fcddd007c8d4e7f8a1f9a2ce5b0a9"
+        },
+        "related-2633": {
+          "name": "related-2633",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Smax|S-MAX|Oni|oni|鬼|reconstruct|Star|star|simultaneous|zero.power|loss|Kappa|departure",
+            "--test-skip-pattern=CPU|forty|No01|No07|ranking|preset|simulation",
+            "tests/standard2566-effects.test.mjs",
+            "tests/standard2623-effects.test.mjs",
+            "tests/standard2627-effects.test.mjs",
+            "tests/standard2435-effects.test.mjs",
+            "tests/standard2632-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.52,
+          "log": "tmp/duema-target-10000/related-2633.log",
+          "passed": 83,
+          "logSha256": "005083a4d04b250a6ca6e5e34dfa1f925c209b9ccbbe8eb585f86a09ea3d9e0b"
+        },
+        "check-2633": {
+          "name": "check-2633",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.874,
+          "log": "tmp/duema-target-10000/check-2633.log",
+          "passed": 0,
+          "logSha256": "0117be7d51f38a85671059c5c39790ce3d14df2e4b59863203ac5ea48d35fd36"
+        },
+        "audit-2633": {
+          "name": "audit-2633",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.383,
+          "log": "tmp/duema-target-10000/audit-2633.log",
+          "passed": 0,
+          "logSha256": "893a1c5911134aab853bfc8c9395fd279fd69227573310b3312b4aefb5216fab"
+        },
+        "invariants-2633": {
+          "name": "invariants-2633",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2633"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.708,
+          "log": "tmp/duema-target-10000/invariants-2633.log",
+          "passed": 0,
+          "logSha256": "34c026ee8237d5ed3b0a97a2503781f02f48e4cf5e7aca26836d3b2fecd5c7c9"
+        },
+        "coverage-2633": {
+          "name": "coverage-2633",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2633.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.049,
+          "log": "tmp/duema-target-10000/coverage-2633.log",
+          "passed": 81,
+          "logSha256": "99e41f3e1e25a218c449916941e9b323b906dda7b7dbfde0a8c7f3c859b546af"
+        },
+        "check-2633-native-final": {
+          "name": "check-2633-native-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.773,
+          "log": "tmp/duema-target-10000/check-2633-native-final.log",
+          "passed": 0,
+          "logSha256": "0117be7d51f38a85671059c5c39790ce3d14df2e4b59863203ac5ea48d35fd36"
+        }
+      },
+      "totalTestsPassed": 164,
+      "manifest": "tools/support-phase-2633.json",
+      "supported": 11695,
+      "pending": 150,
+      "engineVersion": "0.604.61",
+      "held": [],
+      "nextCandidates": [
+        "dm26ex2-034",
+        "dm26ex2-016",
+        "dm23ex1-020"
+      ],
+      "verificationScope": "All3 original/secret images and exact stats; normal paid5 base-less S-MAX, MachFighter/Slayer/W2 and mandatory attack-end conditional untap if either player's shields0. Either native physical face-up3 destruction or own entire shield group to grave for leave/loss, optional decline, no replacement chaining, reserved simultaneous shields and ignored/sealed/face-down handling. Native S-MAX collapse before power0 under QA49608; check structural reconstruction against registered Star evolution and record exact-card scope accurately. AES/service/manual mana/physical IDs unchanged.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2633-full",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2633-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.805,
+          "log": "tmp/duema-target-10000/focused-2633-full.log",
+          "reason": "Additional fixtures corrected when native automatic leave completed without a second prompt and when EX Life needed its actual granted ability rather than an orphan shield UID. QA49608 structural reconstruction exposed genuine S-MAX priority bug: moved native S-MAX continuous check before powerCleanup state-based destruction. Added shield-group conflict check against reserved Savak/G33 physical card costs. Initial63 passed; later79 and final81 cover all behavior, failures retained. Reused native g590AnyEmptyShields IfOwn/Untap for OniEnd; removed provisional dedicated task before final focused run."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 164,
+      "successfulEffectTestExecutions": 164,
+      "testCountInterpretation": "81 distinct focused and83 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2633,
+        "distinctPassed": 81,
+        "inputs": [
+          {
+            "name": "focused-2633-native-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2633-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 7.375,
+            "log": "tmp/duema-target-10000/focused-2633-native-final.log",
+            "logSha256": "0a2923322882a6ecb6ee4d4096e230e05d5fcddd007c8d4e7f8a1f9a2ce5b0a9",
+            "passedCases": [
+              "phase2633 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2633 all3 original secret images exact5/8000 tri-color S-MAX full text and one canonical name",
+              "phase2633 legal40 saved IDs and80 physical cards unchanged",
+              "phase2633 ordinary5 summon needs no base and does not use original CRYMAX shield or attack effects 0",
+              "phase2633 MachFighter attacks untapped creature on entry, Slayer destroys stronger winner 0",
+              "phase2633 attack end mandatory untap if either player has no shields 0,0",
+              "phase2633 attack end mandatory untap if either player has no shields 0,1",
+              "phase2633 breaking final enemy shields activates same attack end untap 0",
+              "phase2633 normal nonzero shields and ignored ability never untap from OniEnd 0",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 0,hand",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 0,grave",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 0,mana",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 0,deck",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 0,extra",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 0,shields",
+              "phase2633 one stacked shield payment sends every physical shield card to grave without S-trigger 0",
+              "phase2633 leave shield replacement may be declined with shields unchanged 0",
+              "phase2633 inactive source cannot use shield leave replacement 0,ignored",
+              "phase2633 inactive source cannot use shield leave replacement 0,sealed",
+              "phase2633 inactive source cannot use shield leave replacement 0,faceDown",
+              "phase2633 replacement departure cannot chain another CRY-S-MAX shield replacement 0",
+              "phase2633 loss choice presents both physical3 and shield alternatives when both payable 0",
+              "phase2633 whole shield loss replacement works with fewer than3 battle cards 0",
+              "phase2633 face-up3 native Oni loss payment succeeds without a shield and preserves selected physical identities 0",
+              "phase2633 native Oni leave branch destroys exactly3 selected physical cards rather than burning shield 0",
+              "phase2633 declining loss never pays shield and no payment means ordinary defeat 0",
+              "phase2633 source suppression disables shield loss replacement 0,ignored",
+              "phase2633 source suppression disables shield loss replacement 0,sealed",
+              "phase2633 copied source may pay shield loss and retains physical ID 0",
+              "phase2633 deck exhaustion repeats only until all shield groups are depleted 0",
+              "phase2633 Neo shield-stay prohibition removes both leave and loss shield payments 0",
+              "phase2633 encrypted loss choice pays one whole shield and preserves physical inventory 0",
+              "phase2633 native manual paid5 DFN on encrypted restore preserves3 printed colors 0",
+              "phase2633 ordinary5 summon needs no base and does not use original CRYMAX shield or attack effects 1",
+              "phase2633 MachFighter attacks untapped creature on entry, Slayer destroys stronger winner 1",
+              "phase2633 attack end mandatory untap if either player has no shields 1,1",
+              "phase2633 attack end mandatory untap if either player has no shields 1,0",
+              "phase2633 breaking final enemy shields activates same attack end untap 1",
+              "phase2633 normal nonzero shields and ignored ability never untap from OniEnd 1",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 1,hand",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 1,grave",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 1,mana",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 1,deck",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 1,extra",
+              "phase2633 any ordinary departure can be replaced by one own entire shield 1,shields",
+              "phase2633 one stacked shield payment sends every physical shield card to grave without S-trigger 1",
+              "phase2633 leave shield replacement may be declined with shields unchanged 1",
+              "phase2633 inactive source cannot use shield leave replacement 1,ignored",
+              "phase2633 inactive source cannot use shield leave replacement 1,sealed",
+              "phase2633 inactive source cannot use shield leave replacement 1,faceDown",
+              "phase2633 replacement departure cannot chain another CRY-S-MAX shield replacement 1",
+              "phase2633 loss choice presents both physical3 and shield alternatives when both payable 1",
+              "phase2633 whole shield loss replacement works with fewer than3 battle cards 1",
+              "phase2633 face-up3 native Oni loss payment succeeds without a shield and preserves selected physical identities 1",
+              "phase2633 native Oni leave branch destroys exactly3 selected physical cards rather than burning shield 1",
+              "phase2633 declining loss never pays shield and no payment means ordinary defeat 1",
+              "phase2633 source suppression disables shield loss replacement 1,ignored",
+              "phase2633 source suppression disables shield loss replacement 1,sealed",
+              "phase2633 copied source may pay shield loss and retains physical ID 1",
+              "phase2633 deck exhaustion repeats only until all shield groups are depleted 1",
+              "phase2633 Neo shield-stay prohibition removes both leave and loss shield payments 1",
+              "phase2633 encrypted loss choice pays one whole shield and preserves physical inventory 1",
+              "phase2633 native manual paid5 DFN on encrypted restore preserves3 printed colors 1",
+              "phase2633 two simultaneous departing CRY bodies cannot reserve same shield group 0",
+              "phase2633 Kappa-like shield payment cannot preserve a zero-power source forever 0",
+              "phase2633 QA49608 structural Star reconstruction collapses two S-MAX before zero-power destruction 0",
+              "phase2633 native two S-MAX uniqueness choice does not call original CRYMAX entry 0",
+              "phase2633 shield loss replacement remains optional alongside native Oni card-payment loss 0",
+              "phase2633 borrowed source copy attacks with OniEnd and no original CryAttack 0",
+              "phase2633 an EX Life replacement and own shield alternative remain separate choices 0",
+              "phase2633 direct attack with0 shields still uses native face-up3 replacement and keeps attack consumed 0",
+              "phase2633 two simultaneous departing CRY bodies cannot reserve same shield group 1",
+              "phase2633 Kappa-like shield payment cannot preserve a zero-power source forever 1",
+              "phase2633 QA49608 structural Star reconstruction collapses two S-MAX before zero-power destruction 1",
+              "phase2633 native two S-MAX uniqueness choice does not call original CRYMAX entry 1",
+              "phase2633 shield loss replacement remains optional alongside native Oni card-payment loss 1",
+              "phase2633 borrowed source copy attacks with OniEnd and no original CryAttack 1",
+              "phase2633 an EX Life replacement and own shield alternative remain separate choices 1",
+              "phase2633 direct attack with0 shields still uses native face-up3 replacement and keeps attack consumed 1",
+              "phase2633 shield group containing a reserved face-up Savak payment cannot also pay CRY 0",
+              "phase2633 shield group containing a reserved face-up Savak payment cannot also pay CRY 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2633 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2633 all3 original secret images exact5/8000 tri-color S-MAX full text and one canonical name",
+            "passed": true
+          },
+          {
+            "name": "phase2633 legal40 saved IDs and80 physical cards unchanged",
+            "passed": true
+          },
+          {
+            "name": "phase2633 ordinary5 summon needs no base and does not use original CRYMAX shield or attack effects 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 MachFighter attacks untapped creature on entry, Slayer destroys stronger winner 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 attack end mandatory untap if either player has no shields 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 attack end mandatory untap if either player has no shields 0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 breaking final enemy shields activates same attack end untap 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 normal nonzero shields and ignored ability never untap from OniEnd 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 0,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 0,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 0,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2633 one stacked shield payment sends every physical shield card to grave without S-trigger 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 leave shield replacement may be declined with shields unchanged 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 inactive source cannot use shield leave replacement 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2633 inactive source cannot use shield leave replacement 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2633 inactive source cannot use shield leave replacement 0,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2633 replacement departure cannot chain another CRY-S-MAX shield replacement 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 loss choice presents both physical3 and shield alternatives when both payable 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 whole shield loss replacement works with fewer than3 battle cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 face-up3 native Oni loss payment succeeds without a shield and preserves selected physical identities 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 native Oni leave branch destroys exactly3 selected physical cards rather than burning shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 declining loss never pays shield and no payment means ordinary defeat 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 source suppression disables shield loss replacement 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2633 source suppression disables shield loss replacement 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2633 copied source may pay shield loss and retains physical ID 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 deck exhaustion repeats only until all shield groups are depleted 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 Neo shield-stay prohibition removes both leave and loss shield payments 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 encrypted loss choice pays one whole shield and preserves physical inventory 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 native manual paid5 DFN on encrypted restore preserves3 printed colors 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 ordinary5 summon needs no base and does not use original CRYMAX shield or attack effects 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 MachFighter attacks untapped creature on entry, Slayer destroys stronger winner 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 attack end mandatory untap if either player has no shields 1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 attack end mandatory untap if either player has no shields 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 breaking final enemy shields activates same attack end untap 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 normal nonzero shields and ignored ability never untap from OniEnd 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 1,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 1,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2633 any ordinary departure can be replaced by one own entire shield 1,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2633 one stacked shield payment sends every physical shield card to grave without S-trigger 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 leave shield replacement may be declined with shields unchanged 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 inactive source cannot use shield leave replacement 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2633 inactive source cannot use shield leave replacement 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2633 inactive source cannot use shield leave replacement 1,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2633 replacement departure cannot chain another CRY-S-MAX shield replacement 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 loss choice presents both physical3 and shield alternatives when both payable 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 whole shield loss replacement works with fewer than3 battle cards 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 face-up3 native Oni loss payment succeeds without a shield and preserves selected physical identities 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 native Oni leave branch destroys exactly3 selected physical cards rather than burning shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 declining loss never pays shield and no payment means ordinary defeat 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 source suppression disables shield loss replacement 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2633 source suppression disables shield loss replacement 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2633 copied source may pay shield loss and retains physical ID 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 deck exhaustion repeats only until all shield groups are depleted 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 Neo shield-stay prohibition removes both leave and loss shield payments 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 encrypted loss choice pays one whole shield and preserves physical inventory 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 native manual paid5 DFN on encrypted restore preserves3 printed colors 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 two simultaneous departing CRY bodies cannot reserve same shield group 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 Kappa-like shield payment cannot preserve a zero-power source forever 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 QA49608 structural Star reconstruction collapses two S-MAX before zero-power destruction 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 native two S-MAX uniqueness choice does not call original CRYMAX entry 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 shield loss replacement remains optional alongside native Oni card-payment loss 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 borrowed source copy attacks with OniEnd and no original CryAttack 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 an EX Life replacement and own shield alternative remain separate choices 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 direct attack with0 shields still uses native face-up3 replacement and keeps attack consumed 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 two simultaneous departing CRY bodies cannot reserve same shield group 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 Kappa-like shield payment cannot preserve a zero-power source forever 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 QA49608 structural Star reconstruction collapses two S-MAX before zero-power destruction 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 native two S-MAX uniqueness choice does not call original CRYMAX entry 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 shield loss replacement remains optional alongside native Oni card-payment loss 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 borrowed source copy attacks with OniEnd and no original CryAttack 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 an EX Life replacement and own shield alternative remain separate choices 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 direct attack with0 shields still uses native face-up3 replacement and keeps attack consumed 1",
+            "passed": true
+          },
+          {
+            "name": "phase2633 shield group containing a reserved face-up Savak payment cannot also pay CRY 0",
+            "passed": true
+          },
+          {
+            "name": "phase2633 shield group containing a reserved face-up Savak payment cannot also pay CRY 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "5008863317d1882bb1a0f45665c85cb16c750ddee59ad0fb392c17044492bbe8",
+        "scope": "Three full reviewed prints and exact stats one name,40/80 physical IDs. Native normal5/DFN/manual mana, baseless S-MAX, MachFighter/Slayer/W2, native IfOwn zero-shields conditional attack-end untap. Shield-group and physical3 alternatives for all ordinary departures and loss, no duplicate reservation or chaining, actual stacked shield, cancel/decline/suppression/copy, repeated power0 and deck loss. Structural QA49608 Star reconstruction shows S-MAX continuous effect before zero-power destruction, both players; exact Greatest card not claimed. Native uniqueness and EX Life conflicts, reserved Savak cost, encrypted service/AES."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11695,
+        "addedNames": 219,
+        "remaining": 154,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2633,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 340,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "commonRuleFix": {
+        "issue": "Reconstructed zero-power S-MAX was destroyed before S-MAX uniqueness continuous effect",
+        "source": "https://dm.takaratomy.co.jp/rule/qa/49608/",
+        "resolution": "Invoke existing S-MAX continuous state check before state-based cleanup; native simultaneous deployment guards preserved",
+        "verification": "Both players structural registered Star-over-CRY reconstruction; native S-MAX/Oni/Star/WD related83 cases pass",
+        "exactOriginalGreatestCardUsed": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2632,
-    "nextPhase": 2633,
+    "lastVerifiedPhase": 2633,
+    "nextPhase": 2634,
     "workInProgress": null,
     "nextCandidates": [
-      "dm23ex1-020",
-      "dmex12-s05",
-      "dmex18-051"
+      "dm26ex2-034",
+      "dm26ex2-016",
+      "dm23ex1-020"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -841438,12 +842098,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2632,
-      "baseline": "1b67775e4d6f5f0d159efd0af75062f1277f1c57",
-      "supportedNames": 11694,
-      "artifact": "tools/target10000-registration-checkpoint-2632.json",
-      "checkedAt": "2026-12-04T20:28:13.736Z",
-      "localCommit": "2966672370c6cf916b73f3b00b2947b5a63a7cf8"
+      "phase": 2633,
+      "baseline": "4d307530640e6670ecd4c072cfa85e7d62f2bf51",
+      "supportedNames": 11695,
+      "artifact": "tools/target10000-registration-checkpoint-2633.json",
+      "checkedAt": "2026-12-04T20:42:55.455Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -844562,8 +845221,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11694,
-      "remaining": 155,
+      "currentNames": 11695,
+      "remaining": 154,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -844572,19 +845231,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2632,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2632.json",
+      "lastPhase": 2633,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2633.json",
       "nextCandidates": [
-        "dm23ex1-020",
-        "dmex12-s05",
-        "dmex18-051"
+        "dm26ex2-034",
+        "dm26ex2-016",
+        "dm23ex1-020"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "2966672370c6cf916b73f3b00b2947b5a63a7cf8",
-      "lastVerifiedCommit": "2966672370c6cf916b73f3b00b2947b5a63a7cf8",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11694 plus known pending 151 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11695 plus known pending 150 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -844595,25 +845254,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 218,
-      "knownPendingNames": 151,
+      "addedNames": 219,
+      "knownPendingNames": 150,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11693,
-        "addedNames": 217,
-        "remaining": 156,
+        "currentNames": 11694,
+        "addedNames": 218,
+        "remaining": 155,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2631,
-        "lastVerifiedCodeCommit": "42cef98b7359bedf2692afd1237b922f4a3eff74",
+        "lastVerifiedPhase": 2632,
+        "lastVerifiedCodeCommit": "2966672370c6cf916b73f3b00b2947b5a63a7cf8",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 338,
+          "addedNames": 339,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -876982,7 +877641,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2632,
+      "phase": 2633,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -877520,8 +878179,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11694,
-      "remaining": 155,
+      "currentNames": 11695,
+      "remaining": 154,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -877530,19 +878189,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2632,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2632.json",
+      "lastPhase": 2633,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2633.json",
       "nextCandidates": [
-        "dm23ex1-020",
-        "dmex12-s05",
-        "dmex18-051"
+        "dm26ex2-034",
+        "dm26ex2-016",
+        "dm23ex1-020"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "2966672370c6cf916b73f3b00b2947b5a63a7cf8",
-      "lastVerifiedCommit": "2966672370c6cf916b73f3b00b2947b5a63a7cf8",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11694 plus known pending 151 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11695 plus known pending 150 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -877553,25 +878212,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 339,
-      "knownPendingNames": 151,
+      "addedNames": 340,
+      "knownPendingNames": 150,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11694,
-        "addedNames": 218,
-        "remaining": 155,
+        "currentNames": 11695,
+        "addedNames": 219,
+        "remaining": 154,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2632,
-        "lastVerifiedCodeCommit": "2966672370c6cf916b73f3b00b2947b5a63a7cf8",
+        "lastVerifiedPhase": 2633,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 339,
+          "addedNames": 340,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -878410,17 +879069,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11694,
-      "addedNames": 218,
-      "remaining": 155,
+      "currentNames": 11695,
+      "addedNames": 219,
+      "remaining": 154,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2632,
-      "lastVerifiedCodeCommit": "2966672370c6cf916b73f3b00b2947b5a63a7cf8",
+      "lastVerifiedPhase": 2633,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 339,
+        "addedNames": 340,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -930466,10 +931125,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2632,
+    "phase": 2633,
     "threshold": 11849,
-    "supportedNames": 11694,
-    "pendingNames": 151,
+    "supportedNames": 11695,
+    "pendingNames": 150,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -930478,7 +931137,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2632.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2633.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

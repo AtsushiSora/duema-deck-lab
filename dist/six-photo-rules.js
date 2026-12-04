@@ -16706,6 +16706,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   });
  },
  lossOptions(s,p,context=s.lossEvent){const out=s.players[p].mana.length>=8?active(s,p,'minogami').map(x=>opt(card(x).name+'：マナ8枚を山札の下に置く',{kind:'g34Mino',uid:x.uid},60,x.cardId)):[];
+  for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2633CryMax)for(const shield of api.cryShieldOptions2633(s,p))out.push(opt(card(x).name+'：シールド'+(s.players[p].shields.findIndex(y=>api.shieldGroup(y)===shield)+1)+'を墓地に置いて敗北を置換',{kind:'cryShield2633',uid:x.uid,shield},70,x.cardId));
   if(s.players[p].mana.filter(x=>x.faceDown).length>=3)for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2632CrystalKappa)out.push(opt(card(x).name+'：裏向きのマナ3枚を表向きにして敗北を置換',{kind:'crystalLoss2632',uid:x.uid},70,x.cardId));
   if(!api.noEffectLoss2538(s,p)&&api.topCard2461(s,p))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2538GrandDice)out.push(opt(card(x).name+'：山札の一番上を公開し敗北を置換',{kind:'diceLoss2538',uid:x.uid},65,x.cardId));
   if(s.players[p].grave.length>=5&&api.canMoveZone(s,p,'grave'))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2435GraveLoss)out.push(opt(card(x).name+'\uff1a\u5893\u57305\u679a\u3092\u9806\u306b\u5c71\u672d\u306e\u4e0b\u3078\u7f6e\u304d\u6557\u5317\u3092\u7f6e\u63db',{kind:'graveLoss2435',uid:x.uid},70,x.cardId));

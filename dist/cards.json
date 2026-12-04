@@ -396603,18 +396603,59 @@
           "g2632Chris": true
         }
       ]
+    },
+    {
+      "id": "dm26ex2-SPR005",
+      "name": "CRY-S-MAX ジャオウガ",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 8000,
+      "race": "デモニオ/鬼レクスターズ",
+      "text": "CRY-S-MAX進化：自分がゲームに負ける時またはこのクリーチャーが離れる時、かわりに自分の表向きのカードを３枚破壊するか、自分のシールドを１つ墓地に置いてもよい。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nマッハファイター\nスレイヤー\nW・ブレイカー\n鬼エンド：このクリーチャーの攻撃の終わりに、シールドが１つもないプレイヤーがいれば、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-SPR005",
+      "limit": 4,
+      "sMax": true,
+      "oniMax": true,
+      "g2566OniOnly": true,
+      "g2633CryMax": true,
+      "machFighter": true,
+      "slayer": true,
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g590AnyEmptyShields": true
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2633",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2632,
-    "checkedAt": "2026-12-04T20:19:39.072Z",
-    "baseCount": 11693,
+    "phase": 2633,
+    "checkedAt": "2026-12-04T20:32:21.311Z",
+    "baseCount": 11694,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11694,
+    "totalCount": 11695,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/44613/"
+      "https://dm.takaratomy.co.jp/rule/qa/49608/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -439112,6 +439153,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/49408/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2632,
+        "checkedAt": "2026-12-04T20:19:39.072Z",
+        "baseCount": 11693,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11694,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/44613/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
