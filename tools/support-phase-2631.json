@@ -1,0 +1,136 @@
+{
+  "phase": 2631,
+  "baseline": "df49542a0e2577a4974b438a890f18f570c72d4b",
+  "checkedAt": "2026-12-04T19:56:10.767Z",
+  "baseCount": 11692,
+  "target": 11849,
+  "description": "Complete Momoking ReVo: native paid Dash8, separate granted Fire/Nature Dash2 keyword instances for all hand Team Kirifuda cards, and complete ordered ReVo entry with borrowed-entry support.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/49408/",
+    "https://dm.takaratomy.co.jp/rule/qa/39141/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp16-km1",
+      "name": "勝熱百覇 モモキングReVo",
+      "canonicalId": "dmrp16-km1",
+      "printId": "dmrp16-km1",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-km1",
+      "faces": [
+        {
+          "name": "勝熱百覇 モモキングReVo",
+          "typeText": "クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "キリフダッシュ [fn08]（自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、このクリーチャーを [fn08]支払って召喚してもよい）\nスピードアタッカー\nW・ブレイカー\n自分の手札にあるチーム切札すべてに「キリフダッシュ [fn02]」を与える。\nキリフダReVo：このクリーチャーが「キリフダッシュ」能力によってバトルゾーンに出た時、自分の山札の上から２枚をマナゾーンに置き、自分のマナゾーンから３枚まで手札に戻し、その後、自分のマナゾーンのカードをすべてアンタップする。",
+          "race": "ヒーロー・ドラゴン/ジョーカーズ/チーム切札",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "kirifudaDash": 8,
+        "g2631DashGrant": true,
+        "g2289DashEntry": [
+          {
+            "op": "Ramp",
+            "n": 2
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "to": "hand",
+            "n": 3,
+            "optional": true
+          },
+          {
+            "op": "UntapMana",
+            "filter": {}
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp16-km1.jpg",
+      "imageSha256": "6ea9281fb8ca21325a8bab6700d6e8fdc53a09ac75090f2653fd56a066d8ebbb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp16-km1-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "dbbbd2a58437ab02f6059df15ac49d0a34dcf872f181607d7d4756f7874f8656",
+        "allSearchIds": [
+          "dmrp16-km1"
+        ],
+        "allExactPrints": [
+          "dmrp16-km1"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T19:56:10.767Z",
+        "sha256": "e723992852c99acc5ddda9607cf968139b2730d309af54bb9f0005539052e120",
+        "facesMatched": true,
+        "imageSha256": "6ea9281fb8ca21325a8bab6700d6e8fdc53a09ac75090f2653fd56a066d8ebbb"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49408/",
+      "sha256": "7e93205d09cef3d24972d3cc9f30808795df6c7eeb4855fd8b296e052725720c",
+      "checkedAt": "2026-12-04T19:55:34.903Z",
+      "reproduced": true,
+      "tests": "tests/standard2631-effects.test.mjs",
+      "ruling": "よくある質問 Q「Jビッグ１」とはなんですか？ 類似例：《Dr.富士山ッピング》の「自分の他のジョーカーズが離れた時」 A「Jビッグ１」を使うクリーチャー以外のジョーカーズが持つ、「Jビッグ１」以外の出た時にトリガーする能力を１つ使う能力です。 例えば、《ジョット・首魁・ジョラゴン》の「Jビッグ１」で《ヒトリダチ キャンベロ》の能力を使いたい場合、「▶自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーはバトル中破壊されない」の効果を使うことができます。 出た時にトリガーする能力とは、「このクリーチャーが出た時」の能力や、「このクリーチャーが召喚によって出た時」の能力などです。 例えば、この能力で《メラビート・ザ・ジョニー》の「マスター・W・メラビート」や《ドリーム・ザ・シルバー》の「ヨビニオン」、《勝熱百覇 モモキングReVo》の「キリフダReVo」のような、特定の条件下でバトルゾーンに出た時にしかトリガーしない能力も使うことができます。 「Jビッグ１」で能力を使うのは、元々その能力を持っていたクリーチャーではなく、「Jビッグ１」を使ったクリーチャーです。 例えば、《ジョット・首魁・ジョラゴン》の「Jビッグ１」で《SMANAGER》の「出た時」の能力を使う場合、バトルするのは《ジョット・首魁・ジョラゴン》と選んだ相手クリーチャーです。 また、《ジョット・首魁・ジョラゴン》の「Jビッグ１」で《ドリーム・ザ・シルバー》の「ヨビニオン」を使う場合、コストが７より小さいクリーチャーを山札から出せます。 ",
+      "scope": "QA39141 exact original8 declarations remain8 after first ReVo CIP resolves; QA49408 actual Chief attack JBig1 uses other ReVo full conditional entry without summon."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39141/",
+      "sha256": "c5119560428447a6e1ee8401933bfa279a6640808bac2d28748b7e6e1b7bacd7",
+      "checkedAt": "2026-12-04T19:55:34.294Z",
+      "reproduced": true,
+      "tests": "tests/standard2631-effects.test.mjs",
+      "ruling": "よくある質問 Q自分は《勝熱百覇 モモキングReVo》2枚の「キリフダッシュ」能力の使用を宣言しました。1体目の《勝熱百覇 モモキングReVo》を8コスト支払って召喚した後、2体目に召喚する《勝熱百覇 モモキングReVo》は、1体目の「自分の手札にあるチーム切札すべてに「キリフダッシュ２」を与える。」能力によって2コストで召喚できますか？ Aいいえ、2体目の《勝熱百覇 モモキングReVo》のキリフダッシュコストは8です。《勝熱百覇 モモキングReVo》の能力は「キリフダッシュ」能力で召喚するコストを2にするのではなく、「キリフダッシュ2」能力を与えます。2体目の《勝熱百覇 モモキングReVo》は「キリフダッシュ８」で召喚されるので、8コスト支払う必要があります。 ",
+      "scope": "QA39141 exact original8 declarations remain8 after first ReVo CIP resolves; QA49408 actual Chief attack JBig1 uses other ReVo full conditional entry without summon."
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex18-051",
+      "dm24rp4-026",
+      "dmrp22-5A"
+    ],
+    "rulingScope": "Original one printing and full image; mandatory printed Dash8 distinct from independent granted FN Dash2 on all Team Kirifuda hand cards including spells, source/copy/ignore and multiple providers. Declare all keyword instances before any resolution, snapshot cost/color and physical zone visit (QA39141), native payments/mana restrictions/decline. Native SA/W2; only Dash summon triggers ordered ramp2, return up to3, untap all mana including new ramp; borrowed conditional entry exposed per QA49408, no duplicate physical entry. Existing IDs/save forms/AES/service preserved.",
+    "focusedRun": "focused-2631-final",
+    "relatedRun": "related-2631",
+    "relatedEvidenceRuns": [
+      "related-2631"
+    ],
+    "additionalRuns": [
+      "coverage-2631"
+    ],
+    "resolvedAttempts": "Initial14 fixtures corrected skip(null) rather than false; correct Nature Team Kirifuda creature instead of non-Team Limers Imokkle; explicitly choose first ReVo entry CIP before second Dash resolution in native effect ordering; copy fixture chooses actual copy instead of decline; borrowed-entry fixture routes through native task plus actual Chief JBig1. Final54 and related87 passed. No unresolved current failures."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T19:56:10.767Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmrp16-km1": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

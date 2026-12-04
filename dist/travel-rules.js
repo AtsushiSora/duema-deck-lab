@@ -8,7 +8,7 @@ export function createTravelRules(api){
  const mmmReady=(s,p)=>!s.players[p].shields.length&&['光','自然'].every(c=>s.players[p].mana.some(x=>api.manaColors(card(x),s,p).includes(c)));
  function ramp(s,p,n){const added=[];for(let i=0;i<n&&s.winner===null&&!s.lossEvent;i++){const x=api.takeTop(s,p);if(x){const to=api.deckDestination1365(s,p,'mana',api.deckRedirect(s,p)?'grave':'mana');clear(x,to);api.addZone(s,s.players[p],to,x);added.push(x);}api.deckCheck(s,p);}return added;}
  function copyAbilities(c){if(c.type!=='creature'||!joker(c))return [];return [...(c.effect?[{effect:c.effect,label:'登場時の能力'}]:[]),...(c.prisonZero?[{effect:'travelRevZero',label:'革命0の登場時能力'}]:[])];}
- function declareDash(s,t){if(!t.remaining.length){for(const d of t.declared)api.enqueue(s,t.p,{uid:d.uid,source:d.source,effect:'extended',task:task('g14_DashResolve',t.p,d.source,d)});return;}const d=t.remaining[0];choice(s,t,'キリフダッシュを宣言する？（すべて宣言してから解決）',[opt(card(d.source).name+'を宣言する',true,20,d.source),skip()]);}
+ function declareDash(s,t){if(!t.remaining.length){for(const d of t.declared)api.enqueue(s,t.p,{uid:d.uid,source:d.source,effect:'extended',task:task('g14_DashResolve',t.p,d.source,d)});return;}const d=t.remaining[0];choice(s,t,'キリフダッシュ'+(d.dashCost??card(d.source).kirifudaDash)+'を宣言する？（すべて宣言してから解決）',[opt(card(d.source).name+'を宣言する',true,20,d.source),skip()]);}
 
  // Each JOE instance is an independent choice. Multiple donors never add their reductions.
  function joeKeywords2582(s,p,x,origin){
@@ -29,9 +29,18 @@ export function createTravelRules(api){
  }
  function dashPayment402(c,discount=0,momo=0,bark=0){return{cost:Math.max(0,c.kirifudaDash-discount),g2441DashUse:true,...(bark?{g2540DashReduction:bark}:{}),...(momo?{g2441DashReduction:momo}:{}),...(c.g402DashColors?{civilizations:c.g402DashColors}:{})};}
  const dashManaPermits402=(s,p,x)=>card(x).manaSummon?[null]:api.manaPermits(s,p,x);
+ // A granted Dash is a separate keyword, not a change to a declared Dash's
+ // cost. Snapshot each instance before any of the declared summons resolves.
+ function dashKeywords2631(s,p,x,origin){
+  if(x.faceDown||api.handAbilityIgnored(s,x))return[];
+  const c=api.zoneCard(s,p,x,origin),out=c.kirifudaDash===undefined?[]:[{dashCost:c.kirifudaDash,...(c.g402DashColors?{dashColors:c.g402DashColors}:{})}];
+  if(origin==='hand'&&String(c.race||'').includes('チーム切札'))for(const y of creatures(s,p))
+   if(!y.sealed&&!y.faceDown&&effective(y,s).g2631DashGrant)out.push({dashCost:2,dashColors:['火','自然'],grantSource:{uid:y.uid,incarnation:y.incarnation||0}});
+  return out;
+ }
  function dashReady402(s,t){
   const x=s.players[t.p][t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);if(!x)return null;
-  const c=card(x),permits=t.origin==='mana'?dashManaPermits402(s,t.p,x):[null];
+  const current=api.zoneCard(s,t.p,x,t.origin),c=t.dashCost===undefined?current:{...current,kirifudaDash:t.dashCost,...(t.dashColors?{g402DashColors:t.dashColors}:{})},permits=t.origin==='mana'?dashManaPermits402(s,t.p,x):[null];
   if(c.kirifudaDash===undefined||!permits.length||!api.canCast(s,t.p,c,t.origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin:t.origin,execution:true,ignoreMovement:t.origin==='mana'})||c.evolution&&!api.evolutionBases(s,t.p,c).length))return null;
   const discounts=[0,...(c.kirifudaDash>0?joeDiscounts2424(s,t.p,x,t.origin):[])],boosts=(s.extLimits||[]).filter(r=>r.kind==='g2441DashBoost'&&r.player===t.p&&r.turn===s.turn),
    max=c.kirifudaDash>0&&!creatures(s,1-t.p).some(y=>effective(y,s).noCostReduction)?2*boosts.length:0,
@@ -112,7 +121,7 @@ export function createTravelRules(api){
  expire(s,when){if(when==='end'){for(const own of s.players){own.g14Spells=0;for(const top of own.battle)for(const x of api.layers(top)){if(x.g14G)x.g14G=x.g14G.filter(g=>g.turn!==s.turn);if(x.g14Joe)x.g14Joe=x.g14Joe.filter(g=>g.turn!==s.turn);}}}},
  selectBreaker(s,p,x){const c=effective(x,s);if(!c.gBreaker||!c.breaker||s.attack.g14Breaker)return false;choice(s,task('g14_Breaker',p,x.cardId),'この攻撃で使うブレイカーを選ぶ',[opt('G・ブレイカー（攻撃の後、自分も全ブレイク）','g',s.players[1-p].shields.length>Number(c.breaker)?30:5),opt(c.worldBreaker?'ワールド・ブレイカー':c.breaker+'枚をブレイクする','normal',15)]);return true;},
  broken(s,context,n){const a=s.attackLifecycle;if(a&&n&&context?.sourceUid===a.uid&&context.player===a.player&&!context.reverse&&!context.burn)a.broken=true;},
- attackEnd(s,a){if(a.g14G)s.g14AfterAttack=a.g14G;if(a.broken){const remaining=['hand','mana'].flatMap(origin=>s.players[a.player][origin].filter(x=>card(x).kirifudaDash!==undefined&&(origin==='hand'||dashManaPermits402(s,a.player,x).length)).map(x=>({uid:x.uid,source:x.cardId,serial:x.zoneSerial||0,origin})));if(remaining.length)put(s,task('g14_DashDeclare',a.player,remaining[0].source,{remaining,declared:[]}));}},
+ attackEnd(s,a){if(a.g14G)s.g14AfterAttack=a.g14G;if(a.broken){const remaining=['hand','mana'].flatMap(origin=>s.players[a.player][origin].flatMap(x=>(origin==='hand'||dashManaPermits402(s,a.player,x).length)?dashKeywords2631(s,a.player,x,origin).map(keyword=>({uid:x.uid,source:x.cardId,serial:x.zoneSerial||0,origin,...keyword})):[]));if(remaining.length)put(s,task('g14_DashDeclare',a.player,remaining[0].source,{remaining,declared:[]}));}},
  advanceAfter(s){const a=s.g14AfterAttack;if(!a||s.attackLifecycle||s.attack||s.decision||s.pendingEffects?.length||s.extTasks?.length||s.triggers||s.judge||s.leaving||s.battleResolution||s.g19BreakSequence||s.g19Interrupt||s.breakContext||s.winner!==null)return;delete s.g14AfterAttack;const ids=s.players[a.p].shields.map(x=>x.uid);if(ids.length){s.breakContext={player:a.p,sourceUid:a.uid,source:a.source,g14Self:true};api.breakShields(s,a.p,ids);}},
  mainActions(s,p){const own=s.players[p],out=[];for(const origin of['hand','mana','deck'])for(const x of own[origin])for(const discount of joeDiscounts2424(s,p,x,origin)){
   const c=card(x),permits=origin==='mana'?api.manaPermits(s,p,x):[null];if(!permits.length||!api.canCast(s,p,c,origin)||!api.canEnter(s,p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,p,c).length)continue;
