@@ -4466,6 +4466,15 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_NextOpponentCreatureAttackStop1937':(s.extLimits??=[]).push({kind:'g1937CreatureAttackStop',player:1-t.p,startsPlayer:1-t.p,active:false,expires:'end',who:1-t.p});break;
+ case'g34_GraveMana2604':{
+  const frame=(s.extSpells||[]).findLast(f=>f.caster===t.p&&(f.inst.uid===t.uid||f.spell?.id===t.source))||
+   (s.resolvingSpell?.player===t.p&&s.resolvingSpell.source===t.source?s.resolvingSpell:null);
+  const x=frame?.inst;
+  (s.extLimits??=[]).push({kind:'g2604GraveMana',player:t.p,source:t.source,turn:s.turn,expires:'end',who:s.active,
+   tapped:!!t.tapped,optional:!!t.optional,...(t.origins?{origins:t.origins}:{}),
+   ...(t.excludeSelf&&x?{exclude:{uid:x.uid,serial:(x.zoneSerial||0)+1}}:{}),
+   ...(frame?{spellCost:cost(frame.spell||card(t.source))}:{})});break;
+ }
  case'g34_ODrive1439':overdrive1439(s,t);break;
  case'g34_GloryPay2233':{
   const options=gloryTargets2233(s,t.p,t.c).flatMap(o=>{const x=creatures(s,1-t.p).find(y=>y.uid===o.value),n=x&&cost(effective(x,s));if(n===undefined)return [];const payment={...t.c,g2233Handled:true,g2233Amount:n===Infinity?'∞':n};return api.canPay(s,t.p,payment)?[{...o,label:o.label+'を選ぶ（'+api.summonCost(s,t.p,payment)+'マナ）',value:{uid:x.uid,serial:x.incarnation||0,amount:n===Infinity?'∞':n},score:100-api.summonCost(s,t.p,payment)*5}]:[];});

@@ -361,9 +361,11 @@ export function createExtendedRules(api){
   return c.g843DiscardToMana?api.canHandMana(s,t.p):canEnter(s,t.p,c,{origin:'hand',execution:false});
  }
  function canReplaceDiscard(s,t,x){
-  return !!discardManaSource(s,t.p)||canUseCardDiscardReplacement(s,t,x);
+  return api.graveManaOptions2604(s,t.p,x,{zone:'hand',p:t.p}).length>0||!!discardManaSource(s,t.p)||canUseCardDiscardReplacement(s,t,x);
  }
  function discardReplacementOptions(s,t,x){
+  const rules=api.graveManaOptions2604(s,t.p,x,{zone:'hand',p:t.p});
+  if(rules.length&&!t.g2604DiscardNative){const prior=cardDiscardMode(s,t,x),native=prior&&canUseCardDiscardReplacement(s,t,x)||discardManaSource(s,t.p)?discardReplacementOptions(s,{...t,g2604DiscardNative:true},x):{options:[],mandatory:false};return{title:'手札を捨てる時の置換効果を選ぶ',options:[...rules.map(r=>opt(card(r.source).name+'でマナへ置く',{g2604GraveMana:r},30,r.source)),...native.options],mandatory:rules.some(r=>!r.optional)||native.mandatory};}
   const mana=discardManaSource(s,t.p),mode=cardDiscardMode(s,t,x);
   if(mana){
    const printed=mode&&canUseCardDiscardReplacement(s,t,x)?cardDiscardReplacementOptions(s,t,x).options:[];
@@ -387,7 +389,7 @@ export function createExtendedRules(api){
  }
  function discardMode(s,t,x){
   if(t.replacement)return null;
-  return discardManaSource(s,t.p)?'optional':cardDiscardMode(s,t,x);
+  return api.graveManaOptions2604(s,t.p,x,{zone:'hand',p:t.p}).length||discardManaSource(s,t.p)?'optional':cardDiscardMode(s,t,x);
  }
  function cardDiscardMode(s,t,x){
   const c=card(x),enemyTurn=t.p!==s.active;
@@ -507,7 +509,7 @@ export function createExtendedRules(api){
     if(t.all){
      const all=[...own.hand],watchers=discardWatchers848(s,t.p),group={g1284Watchers:graveDiscardWatch1284(s,t.p)};
      for(const x of all){
-      remove(own.hand,x.uid);clear(x);if(t.replacement)api.addAlternativeDiscardGrave1791(s,t.p,x);else api.addZone(s,own,'grave',x);
+      remove(own.hand,x.uid);clear(x);api.withGraveManaChecked2604([x],()=>{if(t.replacement)api.addAlternativeDiscardGrave1791(s,t.p,x);else api.addZone(s,own,'grave',x);});
       afterDiscard(s,{...t,n:1,g848Grouped:true},x,true,group);
      }
      notifyDiscard848(s,t.p,watchers,all.length);
@@ -967,6 +969,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
  }
  function replaceDiscard(s,t,x,selected=true){
   const c=card(x);
+  if(selected?.g2604GraveMana){remove(s.players[t.p].hand,x.uid);api.graveManaMove2604(s,t.p,x,selected.g2604GraveMana,{zone:'hand',p:t.p});afterDiscard(s,t,x,false);return;}
   if(selected?.g1090Mana){
    if(!t.g1090Simultaneous&&!discardManaSource(s,t.p)){
     if(cardDiscardMode(s,t,x)==='mandatory'&&canUseCardDiscardReplacement(s,t,x))replaceDiscard(s,t,x);
@@ -1010,7 +1013,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
  }
  function discardCard(s,t,x,graveWatchers=t.batchId?s.extDiscardBatches?.[t.batchId]?.g1284Watchers??[]:graveDiscardWatch1284(s,t.p)){
   const own=s.players[t.p];
-  remove(own.hand,x.uid);clear(x);if(t.replacement)api.addAlternativeDiscardGrave1791(s,t.p,x);else api.addZone(s,own,'grave',x);
+  remove(own.hand,x.uid);clear(x);api.withGraveManaChecked2604([x],()=>{if(t.replacement)api.addAlternativeDiscardGrave1791(s,t.p,x);else api.addZone(s,own,'grave',x);});
   const discarded=own.grave.includes(x);
   if(discarded)log(s,t.p,'discard',`${card(x).name}を手札から捨てる`,{cardId:x.cardId});
   afterDiscard(s,t,x,discarded,undefined,graveWatchers);

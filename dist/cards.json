@@ -395106,19 +395106,110 @@
       },
       "supportBatch": "phase-2603",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr12-004",
+      "name": "神々の地 ディオニソス",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "アウトレイジMAX",
+      "text": "自分の他のクリーチャーが、どこからでも自分の墓地に置かれる時、墓地に置くかわりにタップしてマナゾーンに置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr12-004",
+      "limit": 4,
+      "breaker": 2,
+      "g2604Dionysus": true,
+      "supportBatch": "phase-2604",
+      "supportKind": "effect",
+      "g2604Burial": true
+    },
+    {
+      "id": "dm26-026",
+      "name": "剛勇霊騎エシャロット",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "アーク・セラフィム/ワイルド・ベジーズ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nO・ドライブ - 光x１ と自然x１:(このクリーチャーを召喚する時、自分のマナゾーンでさらに光１枚と自然１枚をタップしてもよい。そうした場合、次の能力を得る)\nこのターン、自分のカードを手札またはバトルゾーンから墓地に置く時、墓地に置くかわりにマナゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26-026",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g1439ODrive": {
+        "options": [
+          {
+            "colors": [
+              "光",
+              "自然"
+            ],
+            "defs": [
+              {
+                "op": "GraveMana2604",
+                "origins": [
+                  "hand",
+                  "battle"
+                ],
+                "optional": true
+              }
+            ]
+          }
+        ]
+      },
+      "supportBatch": "phase-2604",
+      "supportKind": "effect",
+      "g2604Burial": true
+    },
+    {
+      "id": "dm13-035",
+      "name": "生命と霊力の変換",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー\nマナゾーンに置く時、このカードはタップして置く。\nこのターン、このカード以外のカードが自分の墓地に置かれる時、そのカードを墓地に置くかわりにタップして自分のマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm13-035",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GraveMana2604",
+          "tapped": true,
+          "excludeSelf": true
+        }
+      ],
+      "supportBatch": "phase-2604",
+      "supportKind": "effect",
+      "g2604Burial": true
     }
   ],
   "supportExpansion": {
-    "phase": 2603,
-    "checkedAt": "2026-12-04T11:53:08.481Z",
-    "baseCount": 11656,
-    "newEffectCards": 2,
+    "phase": 2604,
+    "checkedAt": "2026-12-04T12:23:33.547Z",
+    "baseCount": 11658,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11658,
+    "totalCount": 11661,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/45220/",
-      "https://dm.takaratomy.co.jp/rule/qa/47928/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/35592/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/35285/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -437169,6 +437260,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36571/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2603,
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "baseCount": 11656,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11658,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/45220/",
+          "https://dm.takaratomy.co.jp/rule/qa/47928/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
