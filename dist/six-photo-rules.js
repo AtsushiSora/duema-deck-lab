@@ -7711,6 +7711,9 @@ export function createSixPhotoRules(api){
  }
  case'g34_RisingCopy2267':put(s,{...t,op:'g35_Custom',name:'copyEntry',g2267Required:true});break;
  case'g34_Win871':api.finish(s,t.p,card(t.source).name+'：'+(t.reason||'自分の同名クリーチャーが4体揃って勝利'));break;
+ case'g34_DimeijinTeleport2612':
+  if(!used792(s,t,t))start(s,t,[{op:'Select',origin:'extra',n:1,deploy:true,execution:true,optional:true,g1104PsychicFaces:true,g1321Teleport:true,g792Once:t.g792Once,filter:{creature:true,max:6,g1321ManaCivilizations:true}}]);
+  break;
  case'g34_DragonTop2610':{
   const host=sourceHost474(s,t),top=api.inspectTop2428(s,t.p);
   if(!host||host.x.sealed||!api.isCreature(s,host.x)||!top)break;

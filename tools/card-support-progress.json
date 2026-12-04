@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11669,
-  "pendingNames": 176,
-  "phase": 2611,
+  "supportedNames": 11670,
+  "pendingNames": 175,
+  "phase": 2612,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -43,7 +43,7 @@
     },
     {
       "ability": "革命チェンジ",
-      "pendingNames": 7,
+      "pendingNames": 6,
       "examples": [
         {
           "id": "dm23ex3-OR2",
@@ -117,7 +117,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 90,
+    "クリーチャー": 89,
     "進化クリーチャー": 10,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
@@ -143,7 +143,7 @@
     "ドラグハート・ウエポン": 4
   },
   "reasons": {
-    "未対応の能力文": 124,
+    "未対応の能力文": 123,
     "未対応の召喚時能力": 1,
     "複数面・特殊カードタイプまたは情報不足": 45,
     "未対応のD2フィールド能力": 1,
@@ -820042,15 +820042,580 @@
       },
       "verifiedCodeCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae",
       "localCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae"
+    },
+    {
+      "phase": 2612,
+      "checkedAt": "2026-12-04T14:57:16.556Z",
+      "baseline": "3ef8b7d30830698e0ebd97ca9d691203ba91abe6",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11669,
+      "currentNames": 11670,
+      "remainingNames": 179,
+      "added": [
+        {
+          "id": "dm25ex4-S10",
+          "name": "芸魔龍虎 ディメイジン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2612,
+        "baseline": "3ef8b7d30830698e0ebd97ca9d691203ba91abe6",
+        "originalDefinitionsUnchanged": 11669,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11670,
+        "uniqueIds": 11670,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11669,
+        "existingImageReferenceRowsUnchanged": 15827,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2612": {
+          "name": "official-2612",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2612.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.541,
+          "log": "tmp/duema-target-10000/official-2612.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2612-final": {
+          "name": "focused-2612-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2612-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.64,
+          "log": "tmp/duema-target-10000/focused-2612-final.log",
+          "passed": 40,
+          "logSha256": "8ba33ab81168074ca3f2b3f581b8678f15ba7e8c3a0ba3325b08d6008b77d11c"
+        },
+        "related-2612": {
+          "name": "related-2612",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Protection shields the deck top|teleport requires every civilization|Decision hand reduction excludes self|Decision cannot self-reduce|XENON reactsOPPONENTspell|XENON decliningFIRSTcounter|TWOaccounts XENONcounterCHAIN",
+            "tests/standard1321-effects.test.mjs",
+            "tests/standard2532-effects.test.mjs",
+            "tests/standard1998-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.057,
+          "log": "tmp/duema-target-10000/related-2612.log",
+          "passed": 16,
+          "logSha256": "793ebdeca5b16fb24be7af01d438318bf354ae5946a3a3f3be2899c080fb6331"
+        },
+        "check-2612": {
+          "name": "check-2612",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.823,
+          "log": "tmp/duema-target-10000/check-2612.log",
+          "passed": 0,
+          "logSha256": "458c9ea44b6b3de0af2f50e4cb6fbeb2151c6485f284ed171dc23043c2a38d25"
+        },
+        "audit-2612": {
+          "name": "audit-2612",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.46,
+          "log": "tmp/duema-target-10000/audit-2612.log",
+          "passed": 0,
+          "logSha256": "250f4de73df15ea7e119099c702c2156743ef356f0d8193bbdf6312c8d4e284a"
+        },
+        "invariants-2612": {
+          "name": "invariants-2612",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2612"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.646,
+          "log": "tmp/duema-target-10000/invariants-2612.log",
+          "passed": 0,
+          "logSha256": "aee8a1171d419670f36f2121fe8a19793cd49cc694ba081bd74cc49092dad0c4"
+        },
+        "focused-2612-coverage": {
+          "name": "focused-2612-coverage",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2612.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.087,
+          "log": "tmp/duema-target-10000/focused-2612-coverage.log",
+          "passed": 40,
+          "logSha256": "0c049459790761507ec450957c5a72eb46dd875aa54f2dbd5f03c52cbde28f83"
+        }
+      },
+      "totalTestsPassed": 96,
+      "manifest": "tools/support-phase-2612.json",
+      "supported": 11670,
+      "pending": 175,
+      "engineVersion": "0.604.40",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+          "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dm24rp4-S06",
+          "name": "陽炎の精霊メルキウス",
+          "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmx15-v01",
+          "name": "神青輝 P・サファイア",
+          "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+        },
+        {
+          "id": "dmx15-s04",
+          "name": "反転する不完全 ギャラクシー",
+          "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+        },
+        {
+          "id": "dmex19-s5",
+          "name": "煌終龍 サッヴァーク",
+          "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+        }
+      ],
+      "nextCandidates": [
+        "dmrp11-m01 ジョリー・ザ・ジョルネード",
+        "dm24ex2-016 勝熱夢双 モモキング"
+      ],
+      "verificationScope": "Full official original image/basic data/all abilities/no linked QA. Native Magic>=5 revolution change; optional hand/grave spell<=5 cast finishing bottom; each spell triggers independent per-source optional once/turn paid teleport<=6, matching actual faceup mana civilizations. Minimal wrapper rechecks once at queued resolution; no save format changes. Tests cover CIP triggers, two queued triggers, decline/no target, independent sources/turn/reentry, spell bans, Tokoshie and Segare entry replacements, Pokuchin paid versus unpaid, actual opponent-turn shield trigger and encrypted pending choices.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2612-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2612-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.606,
+          "log": "tmp/duema-target-10000/focused-2612-initial.log",
+          "reason": "Initial fixture expectations corrected: hand contained two unrelated cards; Fire-only mana must use Fire spell; Tokoshie replaces nonhand entry regardless summon, Segare compares cost to mana total regardless paid. Native revolution declaration uses creature UID. Final tests include actual Pokuchin proving teleport is paid, and queued same-source triggers recheck once at resolution."
+        },
+        {
+          "name": "focused-2612-fixture-fixed",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2612-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.996,
+          "log": "tmp/duema-target-10000/focused-2612-fixture-fixed.log",
+          "reason": "Initial fixture expectations corrected: hand contained two unrelated cards; Fire-only mana must use Fire spell; Tokoshie replaces nonhand entry regardless summon, Segare compares cost to mana total regardless paid. Native revolution declaration uses creature UID. Final tests include actual Pokuchin proving teleport is paid, and queued same-source triggers recheck once at resolution."
+        },
+        {
+          "name": "focused-2612-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2612-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 8.31,
+          "log": "tmp/duema-target-10000/focused-2612-final-previous-1796395994464307000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2612-final.log",
+          "reason": "Initial fixture expectations corrected: hand contained two unrelated cards; Fire-only mana must use Fire spell; Tokoshie replaces nonhand entry regardless summon, Segare compares cost to mana total regardless paid. Native revolution declaration uses creature UID. Final tests include actual Pokuchin proving teleport is paid, and queued same-source triggers recheck once at resolution."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 56,
+      "successfulEffectTestExecutions": 56,
+      "testCountInterpretation": "40 distinct focused and16 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2612,
+        "distinctPassed": 40,
+        "inputs": [
+          {
+            "name": "focused-2612-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2612-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 9.64,
+            "log": "tmp/duema-target-10000/focused-2612-final.log",
+            "logSha256": "8ba33ab81168074ca3f2b3f581b8678f15ba7e8c3a0ba3325b08d6008b77d11c",
+            "passedCases": [
+              "phase2612 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2612 exact official complete full image and WaterFire7 11000 MagicDragon/GameCommand W2",
+              "phase2612 actual paid7 CIP free spell from hand <=5 finishes bottom and triggers native teleport 0",
+              "phase2612 actual paid7 CIP free spell from grave <=5 finishes bottom and triggers native teleport 0",
+              "phase2612 CIP decline does not cast or teleport and normal body W2 fresh sickness then attack2 0",
+              "phase2612 decline teleport preserves once ability for later spell; acceptance blocks third spell same turn 0",
+              "phase2612 each source has independent once ability, later arrival and real next own turn reset 0",
+              "phase2612 teleport requires all current mana civilizations, not face-down printed Water 0,noWater",
+              "phase2612 teleport requires all current mana civilizations, not face-down printed Water 0,faceDownWater",
+              "phase2612 teleport requires all current mana civilizations, not face-down printed Water 0,allColors",
+              "phase2612 ordinary Extra creature is actually summoned but Tokoshie still replaces its nonhand origin 0",
+              "phase2612 opponent spells do not trigger, ignored source does not trigger, absent Extra choices never consume once 0",
+              "phase2612 native Magic>=5 revolution change exchanges actual attacking creature and resolves CIP with no mana paid 0",
+              "phase2612 lowcost Magic and cost7 nonMagic cannot revolution change; printed spell ban prevents CIP freecast 0",
+              "phase2612 queued simultaneous spell watchers cannot teleport twice after first use, physical source key stable 0",
+              "phase2612 encrypted account pending CIP+teleport choices keep original IDs and once marker 0",
+              "phase2612 actual paid7 CIP free spell from hand <=5 finishes bottom and triggers native teleport 1",
+              "phase2612 actual paid7 CIP free spell from grave <=5 finishes bottom and triggers native teleport 1",
+              "phase2612 CIP decline does not cast or teleport and normal body W2 fresh sickness then attack2 1",
+              "phase2612 decline teleport preserves once ability for later spell; acceptance blocks third spell same turn 1",
+              "phase2612 each source has independent once ability, later arrival and real next own turn reset 1",
+              "phase2612 teleport requires all current mana civilizations, not face-down printed Water 1,noWater",
+              "phase2612 teleport requires all current mana civilizations, not face-down printed Water 1,faceDownWater",
+              "phase2612 teleport requires all current mana civilizations, not face-down printed Water 1,allColors",
+              "phase2612 ordinary Extra creature is actually summoned but Tokoshie still replaces its nonhand origin 1",
+              "phase2612 opponent spells do not trigger, ignored source does not trigger, absent Extra choices never consume once 1",
+              "phase2612 native Magic>=5 revolution change exchanges actual attacking creature and resolves CIP with no mana paid 1",
+              "phase2612 lowcost Magic and cost7 nonMagic cannot revolution change; printed spell ban prevents CIP freecast 1",
+              "phase2612 queued simultaneous spell watchers cannot teleport twice after first use, physical source key stable 1",
+              "phase2612 encrypted account pending CIP+teleport choices keep original IDs and once marker 1",
+              "phase2612 actual Segare still replaces paid teleport above own mana total, both creatures go mana 0",
+              "phase2612 actual five-cost hand spell is permitted, not only smaller spells, then finishes bottom 0",
+              "phase2612 same physical Dimeijin leaving and paid reentry gains a fresh independent once window 0",
+              "phase2612 actual own shield-trigger spell during opponent turn offers paid teleport to defender 0",
+              "phase2612 actual Segare still replaces paid teleport above own mana total, both creatures go mana 1",
+              "phase2612 actual five-cost hand spell is permitted, not only smaller spells, then finishes bottom 1",
+              "phase2612 same physical Dimeijin leaving and paid reentry gains a fresh independent once window 1",
+              "phase2612 actual own shield-trigger spell during opponent turn offers paid teleport to defender 1",
+              "phase2612 actual Pokuchin punishes unpaid entry but paid teleport summons without unpaid-entry flag 0",
+              "phase2612 actual Pokuchin punishes unpaid entry but paid teleport summons without unpaid-entry flag 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2612 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2612 exact official complete full image and WaterFire7 11000 MagicDragon/GameCommand W2",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual paid7 CIP free spell from hand <=5 finishes bottom and triggers native teleport 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual paid7 CIP free spell from grave <=5 finishes bottom and triggers native teleport 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 CIP decline does not cast or teleport and normal body W2 fresh sickness then attack2 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 decline teleport preserves once ability for later spell; acceptance blocks third spell same turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 each source has independent once ability, later arrival and real next own turn reset 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 teleport requires all current mana civilizations, not face-down printed Water 0,noWater",
+            "passed": true
+          },
+          {
+            "name": "phase2612 teleport requires all current mana civilizations, not face-down printed Water 0,faceDownWater",
+            "passed": true
+          },
+          {
+            "name": "phase2612 teleport requires all current mana civilizations, not face-down printed Water 0,allColors",
+            "passed": true
+          },
+          {
+            "name": "phase2612 ordinary Extra creature is actually summoned but Tokoshie still replaces its nonhand origin 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 opponent spells do not trigger, ignored source does not trigger, absent Extra choices never consume once 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 native Magic>=5 revolution change exchanges actual attacking creature and resolves CIP with no mana paid 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 lowcost Magic and cost7 nonMagic cannot revolution change; printed spell ban prevents CIP freecast 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 queued simultaneous spell watchers cannot teleport twice after first use, physical source key stable 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 encrypted account pending CIP+teleport choices keep original IDs and once marker 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual paid7 CIP free spell from hand <=5 finishes bottom and triggers native teleport 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual paid7 CIP free spell from grave <=5 finishes bottom and triggers native teleport 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 CIP decline does not cast or teleport and normal body W2 fresh sickness then attack2 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 decline teleport preserves once ability for later spell; acceptance blocks third spell same turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 each source has independent once ability, later arrival and real next own turn reset 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 teleport requires all current mana civilizations, not face-down printed Water 1,noWater",
+            "passed": true
+          },
+          {
+            "name": "phase2612 teleport requires all current mana civilizations, not face-down printed Water 1,faceDownWater",
+            "passed": true
+          },
+          {
+            "name": "phase2612 teleport requires all current mana civilizations, not face-down printed Water 1,allColors",
+            "passed": true
+          },
+          {
+            "name": "phase2612 ordinary Extra creature is actually summoned but Tokoshie still replaces its nonhand origin 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 opponent spells do not trigger, ignored source does not trigger, absent Extra choices never consume once 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 native Magic>=5 revolution change exchanges actual attacking creature and resolves CIP with no mana paid 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 lowcost Magic and cost7 nonMagic cannot revolution change; printed spell ban prevents CIP freecast 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 queued simultaneous spell watchers cannot teleport twice after first use, physical source key stable 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 encrypted account pending CIP+teleport choices keep original IDs and once marker 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual Segare still replaces paid teleport above own mana total, both creatures go mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual five-cost hand spell is permitted, not only smaller spells, then finishes bottom 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 same physical Dimeijin leaving and paid reentry gains a fresh independent once window 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual own shield-trigger spell during opponent turn offers paid teleport to defender 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual Segare still replaces paid teleport above own mana total, both creatures go mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual five-cost hand spell is permitted, not only smaller spells, then finishes bottom 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 same physical Dimeijin leaving and paid reentry gains a fresh independent once window 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual own shield-trigger spell during opponent turn offers paid teleport to defender 1",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual Pokuchin punishes unpaid entry but paid teleport summons without unpaid-entry flag 0",
+            "passed": true
+          },
+          {
+            "name": "phase2612 actual Pokuchin punishes unpaid entry but paid teleport summons without unpaid-entry flag 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "ac5f58ffd5949213f803a58508de746c9ffd26718881d4167f9c12af4bd397fa",
+        "scope": "Full official original image/basic data/all abilities/no linked QA. Native Magic>=5 revolution change; optional hand/grave spell<=5 cast finishing bottom; each spell triggers independent per-source optional once/turn paid teleport<=6, matching actual faceup mana civilizations. Minimal wrapper rechecks once at queued resolution; no save format changes. Tests cover CIP triggers, two queued triggers, decline/no target, independent sources/turn/reentry, spell bans, Tokoshie and Segare entry replacements, Pokuchin paid versus unpaid, actual opponent-turn shield trigger and encrypted pending choices."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11670,
+        "addedNames": 194,
+        "remaining": 179,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2612,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 315,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "sourceSha256": {
+        "dist/engine.js": "915dcb0d283f5fdf4ad2eeb2b4a826e779882ff3199e356dbeceb735837b5cd0",
+        "dist/six-photo-rules.js": "41e128cb807d02c6f663bbe40eaa6a936996568f182e280996a096eac316cacc",
+        "tests/standard2612-effects.test.mjs": "ac5f58ffd5949213f803a58508de746c9ffd26718881d4167f9c12af4bd397fa"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2611,
-    "nextPhase": 2612,
+    "lastVerifiedPhase": 2612,
+    "nextPhase": 2613,
     "workInProgress": null,
     "nextCandidates": [
-      "dmx15-v01 神青輝 P・サファイア",
-      "dm25ex2-055 爆勇王剣 ラッシュ・ギガハート / dm25ex2-061 爆勇将龍剣 ガイア・オウバーン"
+      "dmrp11-m01 ジョリー・ザ・ジョルネード",
+      "dm24ex2-016 勝熱夢双 モモキング"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -820953,12 +821518,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2611,
-      "baseline": "bc50864872c02529ab73b4d8c6afd47c226178ef",
-      "supportedNames": 11669,
-      "artifact": "tools/target10000-registration-checkpoint-2611.json",
-      "checkedAt": "2026-12-04T14:40:02.058Z",
-      "localCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae"
+      "phase": 2612,
+      "baseline": "3ef8b7d30830698e0ebd97ca9d691203ba91abe6",
+      "supportedNames": 11670,
+      "artifact": "tools/target10000-registration-checkpoint-2612.json",
+      "checkedAt": "2026-12-04T14:57:16.556Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -824077,8 +824641,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11669,
-      "remaining": 180,
+      "currentNames": 11670,
+      "remaining": 179,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -824087,18 +824651,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2611,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2611.json",
+      "lastPhase": 2612,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2612.json",
       "nextCandidates": [
-        "dmx15-v01 神青輝 P・サファイア",
-        "dm25ex2-055 爆勇王剣 ラッシュ・ギガハート / dm25ex2-061 爆勇将龍剣 ガイア・オウバーン"
+        "dmrp11-m01 ジョリー・ザ・ジョルネード",
+        "dm24ex2-016 勝熱夢双 モモキング"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae",
-      "lastVerifiedCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11669 plus known pending 176 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11670 plus known pending 175 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -824109,25 +824673,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 193,
-      "knownPendingNames": 176,
+      "addedNames": 194,
+      "knownPendingNames": 175,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11668,
-        "addedNames": 192,
-        "remaining": 181,
+        "currentNames": 11669,
+        "addedNames": 193,
+        "remaining": 180,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2610,
-        "lastVerifiedCodeCommit": "3db960294e3269039962a4c9b3f8d3c1ce47f7c4",
+        "lastVerifiedPhase": 2611,
+        "lastVerifiedCodeCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 313,
+          "addedNames": 314,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -856496,7 +857060,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2611,
+      "phase": 2612,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -857034,8 +857598,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11669,
-      "remaining": 180,
+      "currentNames": 11670,
+      "remaining": 179,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -857044,18 +857608,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2611,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2611.json",
+      "lastPhase": 2612,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2612.json",
       "nextCandidates": [
-        "dmx15-v01 神青輝 P・サファイア",
-        "dm25ex2-055 爆勇王剣 ラッシュ・ギガハート / dm25ex2-061 爆勇将龍剣 ガイア・オウバーン"
+        "dmrp11-m01 ジョリー・ザ・ジョルネード",
+        "dm24ex2-016 勝熱夢双 モモキング"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae",
-      "lastVerifiedCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11669 plus known pending 176 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11670 plus known pending 175 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -857066,25 +857630,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 314,
-      "knownPendingNames": 176,
+      "addedNames": 315,
+      "knownPendingNames": 175,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11669,
-        "addedNames": 193,
-        "remaining": 180,
+        "currentNames": 11670,
+        "addedNames": 194,
+        "remaining": 179,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2611,
-        "lastVerifiedCodeCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae",
+        "lastVerifiedPhase": 2612,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 314,
+          "addedNames": 315,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -857923,17 +858487,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11669,
-      "addedNames": 193,
-      "remaining": 180,
+      "currentNames": 11670,
+      "addedNames": 194,
+      "remaining": 179,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2611,
-      "lastVerifiedCodeCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae",
+      "lastVerifiedPhase": 2612,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 314,
+        "addedNames": 315,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -909810,10 +910374,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2611,
+    "phase": 2612,
     "threshold": 11849,
-    "supportedNames": 11669,
-    "pendingNames": 176,
+    "supportedNames": 11670,
+    "pendingNames": 175,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -909822,7 +910386,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2611.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2612.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

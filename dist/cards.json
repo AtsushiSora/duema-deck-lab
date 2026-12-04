@@ -395589,18 +395589,64 @@
       "g2611InfinityLeave": true,
       "supportBatch": "phase-2611",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-S10",
+      "name": "芸魔龍虎 ディメイジン",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 11000,
+      "race": "マジック・ドラゴン/ゲーム・コマンド",
+      "text": "革命チェンジ：コスト５以上のマジック（自分のコスト５以上のマジックが攻撃する時、そのクリーチャーと自分の手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、コスト５以下の呪文を１つ、自分の手札または墓地からコストを支払わずに唱えてもよい。そうしたら、それを唱えた後、墓地のかわりに山札の下に置く。\n各ターンに１度、自分が呪文を唱えた時、跳次元召喚６してもよい。（コスト６以下で、その文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚してもよい）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S10",
+      "limit": 4,
+      "rev": {
+        "race": "マジック",
+        "min": 5
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Execute",
+          "zones": [
+            "hand",
+            "grave"
+          ],
+          "spellOnly": true,
+          "max": 5,
+          "optional": true,
+          "g555FinishTo": "deck"
+        }
+      ],
+      "g204SpellWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "DimeijinTeleport2612",
+            "g792Once": "dimeijin2612"
+          }
+        ]
+      },
+      "supportBatch": "phase-2612",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2611,
-    "checkedAt": "2026-12-04T14:32:52.450Z",
-    "baseCount": 11668,
+    "phase": 2612,
+    "checkedAt": "2026-12-04T14:46:54.243Z",
+    "baseCount": 11669,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11669,
+    "totalCount": 11670,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35607/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -437781,6 +437827,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40451/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2611,
+        "checkedAt": "2026-12-04T14:32:52.450Z",
+        "baseCount": 11668,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11669,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35607/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
