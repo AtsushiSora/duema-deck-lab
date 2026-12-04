@@ -3330,6 +3330,8 @@ export function createSixPhotoRules(api){
  }
  function run(s,t){if(thunder2597.run(s,t))return true;if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
  if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_SpaceSevCharge2636':if(t.groups.length)choice(s,t,'スペース・チャージ：得た能力を使う順序を選ぶ',[
+  ...t.groups.map((g,i)=>opt(card(g.source).name+'（'+g.rules.map(r=>r.color).join('・')+'）',i,10)),skip()]);break;
  case'g34_EncoreDeath2635':{
   const dragons=own.mana.filter(y=>!y.faceDown&&faces(api.zoneCard(s,t.p,y,'mana')).some(c=>c.type==='creature'&&race(c,'ドラゴン'))).length;
   if(!s.g31ExtraTurn&&dragons>=5&&encoreRows2635(s,t.p).length>=5)start(s,t,[{op:'Offer',title:'Jack-Potカード5枚を山札の下へ置き、ターンを追加する？',defs:[{op:'EncorePay2635',selected:[]}]}]);
@@ -12467,6 +12469,10 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(thunder2597.chosen(s,t,v))return true;if(look2589.chosen(s,t,v))return true;if(ddd2588.chosen(s,t,v))return true;if(shield2587.chosen(s,t,v))return true;if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_SpaceSevCharge2636':if(v!==null&&t.groups[v]){
+  const group=t.groups[v];put(s,{...t,groups:t.groups.filter((_,i)=>i!==v)});
+  start(s,t,[{op:'SpaceCharge454',rules:group.rules}]);
+ }break;
  case'g34_EncorePay2635':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_OraSpell2434':{
   const x=api.oraSpellCards2434(s,t.p,cost({cost:t.spellCost})).find(x=>x.uid===v);
@@ -16060,6 +16066,17 @@ export function createSixPhotoRules(api){
  case'graveLoss2435':graveLoss2435(s,{...t,selected:[...(t.selected||[]),v]});break;
  default:throw Error('6デッキの選択に対応する処理がありません：'+t.name);
  }}
+ function spaceSevGroups2636(s,p,host){
+  return s.players[p].battle.flatMap(y=>{
+   if(y.uid===host.uid||y.sealed||y.faceDown||api.ignored(s,y))return [];
+   const c=effective(y,s);if(!race(c,'エイリアン')||battleNames676(s,y).includes(exactName('スペース・セブ・ポセイドン')))return [];
+   const rules=structuredClone(c.g454Space||[]);
+   // Once limits belong to each acquired physical ability, independently of its provider.
+   const prefix='space2636:'+key(y)+':';
+   function visit(v){if(Array.isArray(v))v.forEach(visit);else if(v&&typeof v==='object')for(const [k,x]of Object.entries(v)){if(k==='g792Once')v[k]=prefix+x;else visit(x);}}
+   visit(rules);return rules.length?[{source:y.cardId,rules}]:[];
+  });
+ }
  function encoreRows2635(s,p){
   return ['mana','grave'].flatMap(origin=>api.canMoveZone(s,p,origin)?s.players[p][origin].filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,origin)).some(c=>race(c,'Jack-Pot'))).map(x=>({uid:x.uid,origin,serial:x.zoneSerial||0,cardId:x.cardId})):[]);
  }
@@ -16833,11 +16850,12 @@ const grave=s.players[p].grave.flatMap(x=>{
 
   const sources=creatures(s,p).flatMap(x=>{
    if(x.sealed)return [];
+   const current=effective(x,s),sev=current.g2636SpaceSev?spaceSevGroups2636(s,p,x):null;
    const {g1632ManaEntryGrave:manaEntryGrave,g454Space:rules,g763MultiManaUntap:untap,g807ManaEntry:defs,g857ManaEntryRace:entryRace,
     g1160FirstMultiManaDraw:firstMultiDraw,g1162FirstManaRecycle:recycle,g1168ManaEntryMulti:entryMulti,
-    g1182FirstMultiManaUntap:firstMultiUntap,g1520TwinMana:twinOnly,g1520TwinManaUntap:twinUntap,g1770ManaUntapRace:raceUntap}=effective(x,s);
-   return manaEntryGrave||rules||untap||defs||firstMultiDraw||recycle||firstMultiUntap||twinUntap||raceUntap
-    ?[{x,manaEntryGrave,rules:rules||[],untap,defs:s.g20LeavingUids?.includes(x.uid)&&twinOnly?undefined:defs,entryRace,firstMultiDraw,recycle,entryMulti,firstMultiUntap,twinOnly,twinUntap:!s.g20LeavingUids?.includes(x.uid)&&twinUntap,raceUntap:!s.g20LeavingUids?.includes(x.uid)&&raceUntap}]:[];
+    g1182FirstMultiManaUntap:firstMultiUntap,g1520TwinMana:twinOnly,g1520TwinManaUntap:twinUntap,g1770ManaUntapRace:raceUntap}=current;
+   return sev?.length||manaEntryGrave||rules||untap||defs||firstMultiDraw||recycle||firstMultiUntap||twinUntap||raceUntap
+    ?[{x,sev,manaEntryGrave,rules:rules||[],untap,defs:s.g20LeavingUids?.includes(x.uid)&&twinOnly?undefined:defs,entryRace,firstMultiDraw,recycle,entryMulti,firstMultiUntap,twinOnly,twinUntap:!s.g20LeavingUids?.includes(x.uid)&&twinUntap,raceUntap:!s.g20LeavingUids?.includes(x.uid)&&raceUntap}]:[];
   });
   const crystalSources=s.players[p].battle.filter(x=>!x.sealed&&card(x).g1175CrystalField&&effective(x,s).g1175CrystalField);
   for(const x of cards){
@@ -16867,6 +16885,10 @@ const grave=s.players[p].grave.flatMap(x=>{
     const rules=source.rules.filter(r=>(r.color==='多色'?actual.length>1:actual.includes(r.color))&&
      (!r.g792Once||!used792(s,source.x,r)));
     if(rules.length)send(s,p,source.x,'SpaceCharge454',{rules:structuredClone(rules)});
+    if(source.sev){
+     const groups=source.sev.map(g=>({...g,rules:g.rules.filter(r=>(r.color==='多色'?actual.length>1:actual.includes(r.color))&&(!r.g792Once||!used792(s,source.x,r)))})).filter(g=>g.rules.length);
+     if(groups.length)send(s,p,source.x,'SpaceSevCharge2636',{groups});
+    }
     if((source.untap||firstMulti&&source.firstMultiUntap)&&actual.length>1)api.enqueue(s,p,{uid:source.x.uid,incarnation:source.x.incarnation||0,
      source:source.x.cardId,effect:'extended',task:task('g159R_ManaUntap',p,source.x.cardId,{target:x.uid,serial:x.zoneSerial||0})});
    }
@@ -18658,6 +18680,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     if(watcher.sealed||watcher.faceDown||api.ignored(s,watcher))continue;
     const defs=effective(watcher,s).g2362AllySelected;
     if(defs)queue(s,1-p,watcher,defs);
+    if(watcher.uid!==x.uid&&effective(watcher,s).g2636SpaceSev&&api.isCreature(s,x)&&race(c,'エイリアン')&&api.opponentSpellOrCreatureChoice2636(s,1-p,d))queue(s,1-p,watcher,[{op:'Draw',n:1,optional:true}]);
    }
    if(c.g447Selected)queue(s,1-p,x,c.g447Selected);
    for(const {source,grants} of c.g404Inherited||[])
