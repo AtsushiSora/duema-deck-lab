@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11683,
-  "pendingNames": 162,
-  "phase": 2623,
+  "supportedNames": 11684,
+  "pendingNames": 161,
+  "phase": 2624,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -122,7 +122,7 @@
     "タマシード": 2,
     "禁断クリーチャー": 1,
     "禁断の鼓動": 2,
-    "GRクリーチャー": 3,
+    "GRクリーチャー": 2,
     "幸せのフィールド": 1,
     "オレガ・オーラ": 2,
     "ドラゴニック・フィールド": 1,
@@ -132,7 +132,7 @@
   },
   "reasons": {
     "未対応の能力文": 115,
-    "複数面・特殊カードタイプまたは情報不足": 42,
+    "複数面・特殊カードタイプまたは情報不足": 41,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 1,
@@ -830030,18 +830030,953 @@
       ],
       "verifiedCodeCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c",
       "localCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c"
+    },
+    {
+      "phase": 2624,
+      "checkedAt": "2026-12-04T18:04:23.356Z",
+      "baseline": "4e70bd87c49380766e0a351a25dbffb313c279ef",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11683,
+      "currentNames": 11684,
+      "remainingNames": 165,
+      "added": [
+        {
+          "id": "dmex08-272",
+          "name": "自由の末弟 トド松"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2624,
+        "baseline": "4e70bd87c49380766e0a351a25dbffb313c279ef",
+        "originalDefinitionsUnchanged": 11683,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11684,
+        "uniqueIds": 11684,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11683,
+        "existingImageReferenceRowsUnchanged": 15855,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2624": {
+          "name": "official-2624",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2624.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.3,
+          "log": "tmp/duema-target-10000/official-2624.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2624-final": {
+          "name": "focused-2624-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2624-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.593,
+          "log": "tmp/duema-target-10000/focused-2624-final.log",
+          "passed": 45,
+          "logSha256": "8504502d0af5bd68577a2bd5af31d8139faad656588382d477ed566e1d13c840"
+        },
+        "related-2624": {
+          "name": "related-2624",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Memotta|printed vanilla|GR|printing|per-copy|signed",
+            "--test-skip-pattern=CPU|forty|ranking|No01|No07",
+            "tests/standard1357-effects.test.mjs",
+            "tests/standard1668-effects.test.mjs",
+            "tests/standard1557-effects.test.mjs",
+            "tests/card-printings.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.239,
+          "log": "tmp/duema-target-10000/related-2624.log",
+          "passed": 57,
+          "logSha256": "8bb20e60a2151fffef34bd4f9055cf8ba3192d1b999c1b4272143efc3f888f31"
+        },
+        "check-2624": {
+          "name": "check-2624",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.358,
+          "log": "tmp/duema-target-10000/check-2624.log",
+          "passed": 0,
+          "logSha256": "d5fa9046019d5aaf92c9d58f281a92d9829e63573101983aa579ef133c2a9adc"
+        },
+        "audit-2624": {
+          "name": "audit-2624",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.496,
+          "log": "tmp/duema-target-10000/audit-2624.log",
+          "passed": 0,
+          "logSha256": "922e65e4debcf46c8398c913305835362b13c2b393b0843e863525ba4cc384a2"
+        },
+        "invariants-2624": {
+          "name": "invariants-2624",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2624"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.719,
+          "log": "tmp/duema-target-10000/invariants-2624.log",
+          "passed": 0,
+          "logSha256": "554ff89909d8f0538dea4d41e2f58b2c3aa5b2718cbb1dde208dcc7320377d00"
+        },
+        "coverage-2624": {
+          "name": "coverage-2624",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2624.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.091,
+          "log": "tmp/duema-target-10000/coverage-2624.log",
+          "passed": 45,
+          "logSha256": "92cc76052a9390d8e23fe411eea5c93b0a45f4471d219ee301a79bc42535045a"
+        }
+      },
+      "totalTestsPassed": 102,
+      "manifest": "tools/support-phase-2624.json",
+      "supported": 11684,
+      "pending": 161,
+      "engineVersion": "0.604.52",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+          "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dm24rp4-S06",
+          "name": "陽炎の精霊メルキウス",
+          "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmx15-v01",
+          "name": "神青輝 P・サファイア",
+          "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+        },
+        {
+          "id": "dmx15-s04",
+          "name": "反転する不完全 ギャラクシー",
+          "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+        },
+        {
+          "id": "dmex19-s5",
+          "name": "煌終龍 サッヴァーク",
+          "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+        },
+        {
+          "id": "dm25ex2-020",
+          "name": "仙界の麒麟児 ミロク",
+          "reason": "Original full card image/all5 colors printed mana0, cost40 and official47480 checked. Full multi-type classification is required across mana, reveal7 distinct choices and actual opponent execution (creature+seed both count); existing manaTypeCount1981 helps but hand-counter and distinct-type assignment must be verified together. No partial registration.",
+          "research": "tmp/duema-target-10000/research-group2615.json",
+          "imageSha256": "994c5775f7557ff069de7e3cbf1731553952bdb6bc24b19e6c1591499024b4b2"
+        },
+        {
+          "id": "dmrp14-040",
+          "name": "ドラグ変怪",
+          "reason": "Full original image/text/stats and official linked QA33624 reviewed. Complete opponent-spell/creature-source deck departure replacement must cover all movement paths and avoid chaining the Adamski break replacement. Deck-to-grave guard alone is partial; defer for shared movement implementation.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm23bd7-009",
+          "name": "英知の防壁",
+          "reason": "Full original image/text/stats and linked official 44378 reviewed. Opponent may cast the exact resolving physical spell, requiring full controller handover with spell protection and cast-once DuelParty restrictions rather than duplicate-copy effect. Do not register only destruction/shield gain.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "reason": "Original full image/text/stats and QA35224 reviewed. Mandatory top-only departure must reconstruct original multiple roots with inherited tap/no sickness and assign any evolved bases correctly; ordinary star-evolution one-root reconstruction or Desperado hand split is partial. Defer general reconstruction.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        },
+        {
+          "id": "dmr05-001",
+          "name": "守護聖天タース・ケルケルヨ",
+          "reason": "Official full detail/text/basic and QA32465 fetched; official image is tiny and only preliminary visually inspected. Other Guardian destruction replacement must move whole evolution/group under exact surviving source; own under->top->battle must stop on Psychic/Dragheart extra-zone rule return. Existing bottom-under deploy skips required deck movement; no partial registration.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        },
+        {
+          "id": "dm24rp1-S08",
+          "name": "グラディアン・バレット・ドラゴン",
+          "reason": "All4 current official print metadata/images and linked44821 refreshed. Must replace whole eligible discard group or none, preflight entry capacity (actual Parthenon cap3 vs4), optional once reservation across sources and existing discard replacements, native evolution and forced-discard paths. No partial single-card entry registered. Images fetched but no new visual-review claim for these held prints.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dm24rp4-026",
+          "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+          "reason": "Both official prints full text/basic/images refreshed. Native destruction costs cover battle-only and extra costs cover one-zone-to-extra; full optional one hand card plus one physical shield card cost needs declaration-before-reveal, simultaneous committed movements, proper discard replacements and actual grave-based reduction before paid summon. Do not approximate by selected-count or sequential exposed shield cost. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dmrp22-5A",
+          "name": "テラ・スザーク ＜ロマノフ.Star＞",
+          "reason": "Five official prints refreshed incl canonical duplicates S5/5A. Additional official41450 requires all hand/shield/creature/seed costs chosen before any shield is revealed and moved simultaneously. Must count selected categories correctly incl hybrid creatures/seeds, physical shield group, evolution-base preservation, true grave arrival reduction and grave summon42048. Native max4 seed total6 entry alone insufficient. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dmex08-153",
+          "name": "ちょっと☆きゃわ☆じょらごん",
+          "reason": "Existing full catalogue text reviewed for cute interactions. Printed Todomatsu bonus foundation does not implement subjective cute Joker qualification/highest-cute target replacement, NEO evolution, attack under placement and JoragonPop departure replacement/CIP choice. Keep this entire card unregistered; no partial count."
+        }
+      ],
+      "nextCandidates": [
+        "dm24rp4-026",
+        "dmrp22-5A",
+        "dm24rp1-S08"
+      ],
+      "verificationScope": "Both full original and signed variant images, exact colorless3 power910 Neet GR and printed mana0. Preserve printed non-vanilla cute+1 as a distinct readable characteristic independent of power/breaker, native ignore/seals and full-card copies. Actual GR free summon but paid status, all nonbattle returns to physical owner GR, catalogue/deck printing aliases and encrypted IDs. Other cute-dependent Joragon remains unregistered; no partial implementation counted. Bonus API returns only printed additive cute ability value, not a subjective absolute cuteness ranking. Unsupported cute-dependent Joragon is not registered. Current registered text/power/GR rules and all existing physical formats preserved.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2624-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2624-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.754,
+          "log": "tmp/duema-target-10000/focused-2624-initial.log",
+          "reason": "Initial41 cases passed37; four fixture assertions used has() on absent empty GR arrays (foreign/non-GR players). Corrected assertions to treat missing GR as empty without changing game/runtime behavior. Added real Tokoshie replacement and ignored-ability physical GR rule cases; final45 all pass. No repeated long groups."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 102,
+      "successfulEffectTestExecutions": 102,
+      "testCountInterpretation": "45 distinct focused and57 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2624,
+        "distinctPassed": 45,
+        "inputs": [
+          {
+            "name": "focused-2624-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2624-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.593,
+            "log": "tmp/duema-target-10000/focused-2624-final.log",
+            "logSha256": "8504502d0af5bd68577a2bd5af31d8139faad656588382d477ed566e1d13c840",
+            "passedCases": [
+              "phase2624 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2624 both reviewed original and signed image hashes; same printed910 cost3 Neet colorless GR zero mana",
+              "phase2624 two printed images resolve one name and preserve signed per-copy GR art in saved deck and game",
+              "phase2624 real GR summon uses exact top physical card, paid summon status, power910 and distinct cute bonus 0",
+              "phase2624 printed cute bonus does not scale with unrelated under cards or create a power bonus 0",
+              "phase2624 native ability suppression removes only cute bonus, retaining printed910 0,ignored",
+              "phase2624 native ability suppression removes only cute bonus, retaining printed910 0,Genmu",
+              "phase2624 native ability suppression removes only cute bonus, retaining printed910 0,Atari",
+              "phase2624 sealed GR body has no active cute bonus across encrypted restore 0",
+              "phase2624 freshly GR summoned creature has sickness; later attack breaks exactly one at power910 0",
+              "phase2624 printed cute ability is not a vanilla card for actual Dracroix attack grant 0",
+              "phase2624 native grave departure returns physical GR to owner bottom 0,grave",
+              "phase2624 native hand departure returns physical GR to owner bottom 0,hand",
+              "phase2624 native mana departure returns physical GR to owner bottom 0,mana",
+              "phase2624 native deck departure returns physical GR to owner bottom 0,deck",
+              "phase2624 native shields departure returns physical GR to owner bottom 0,shields",
+              "phase2624 native extra departure returns physical GR to owner bottom 0,extra",
+              "phase2624 foreign controlled actual GR still returns to physical owner GR 0",
+              "phase2624 native Memotta full-card copy reads cute bonus and910 then expires without changing IDs 0",
+              "phase2624 GR-like copied form keeps physical Memotta hand destination rather than GR rule 0",
+              "phase2624 actual1000 battle beats printed910 regardless of cute bonus and GR returns 0",
+              "phase2624 actual Tokoshie replacement prevents GR body without losing its physical identity 0",
+              "phase2624 ignored cute ability does not remove physical GR departure rule 0",
+              "phase2624 encrypted multiplayer actions preserve cute trait, art and exact physical cards 0",
+              "phase2624 real GR summon uses exact top physical card, paid summon status, power910 and distinct cute bonus 1",
+              "phase2624 printed cute bonus does not scale with unrelated under cards or create a power bonus 1",
+              "phase2624 native ability suppression removes only cute bonus, retaining printed910 1,ignored",
+              "phase2624 native ability suppression removes only cute bonus, retaining printed910 1,Genmu",
+              "phase2624 native ability suppression removes only cute bonus, retaining printed910 1,Atari",
+              "phase2624 sealed GR body has no active cute bonus across encrypted restore 1",
+              "phase2624 freshly GR summoned creature has sickness; later attack breaks exactly one at power910 1",
+              "phase2624 printed cute ability is not a vanilla card for actual Dracroix attack grant 1",
+              "phase2624 native grave departure returns physical GR to owner bottom 1,grave",
+              "phase2624 native hand departure returns physical GR to owner bottom 1,hand",
+              "phase2624 native mana departure returns physical GR to owner bottom 1,mana",
+              "phase2624 native deck departure returns physical GR to owner bottom 1,deck",
+              "phase2624 native shields departure returns physical GR to owner bottom 1,shields",
+              "phase2624 native extra departure returns physical GR to owner bottom 1,extra",
+              "phase2624 foreign controlled actual GR still returns to physical owner GR 1",
+              "phase2624 native Memotta full-card copy reads cute bonus and910 then expires without changing IDs 1",
+              "phase2624 GR-like copied form keeps physical Memotta hand destination rather than GR rule 1",
+              "phase2624 actual1000 battle beats printed910 regardless of cute bonus and GR returns 1",
+              "phase2624 actual Tokoshie replacement prevents GR body without losing its physical identity 1",
+              "phase2624 ignored cute ability does not remove physical GR departure rule 1",
+              "phase2624 encrypted multiplayer actions preserve cute trait, art and exact physical cards 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2624 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2624 both reviewed original and signed image hashes; same printed910 cost3 Neet colorless GR zero mana",
+            "passed": true
+          },
+          {
+            "name": "phase2624 two printed images resolve one name and preserve signed per-copy GR art in saved deck and game",
+            "passed": true
+          },
+          {
+            "name": "phase2624 real GR summon uses exact top physical card, paid summon status, power910 and distinct cute bonus 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 printed cute bonus does not scale with unrelated under cards or create a power bonus 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native ability suppression removes only cute bonus, retaining printed910 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native ability suppression removes only cute bonus, retaining printed910 0,Genmu",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native ability suppression removes only cute bonus, retaining printed910 0,Atari",
+            "passed": true
+          },
+          {
+            "name": "phase2624 sealed GR body has no active cute bonus across encrypted restore 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 freshly GR summoned creature has sickness; later attack breaks exactly one at power910 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 printed cute ability is not a vanilla card for actual Dracroix attack grant 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native grave departure returns physical GR to owner bottom 0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native hand departure returns physical GR to owner bottom 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native mana departure returns physical GR to owner bottom 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native deck departure returns physical GR to owner bottom 0,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native shields departure returns physical GR to owner bottom 0,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native extra departure returns physical GR to owner bottom 0,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2624 foreign controlled actual GR still returns to physical owner GR 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native Memotta full-card copy reads cute bonus and910 then expires without changing IDs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 GR-like copied form keeps physical Memotta hand destination rather than GR rule 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 actual1000 battle beats printed910 regardless of cute bonus and GR returns 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 actual Tokoshie replacement prevents GR body without losing its physical identity 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 ignored cute ability does not remove physical GR departure rule 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 encrypted multiplayer actions preserve cute trait, art and exact physical cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2624 real GR summon uses exact top physical card, paid summon status, power910 and distinct cute bonus 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 printed cute bonus does not scale with unrelated under cards or create a power bonus 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native ability suppression removes only cute bonus, retaining printed910 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native ability suppression removes only cute bonus, retaining printed910 1,Genmu",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native ability suppression removes only cute bonus, retaining printed910 1,Atari",
+            "passed": true
+          },
+          {
+            "name": "phase2624 sealed GR body has no active cute bonus across encrypted restore 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 freshly GR summoned creature has sickness; later attack breaks exactly one at power910 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 printed cute ability is not a vanilla card for actual Dracroix attack grant 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native grave departure returns physical GR to owner bottom 1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native hand departure returns physical GR to owner bottom 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native mana departure returns physical GR to owner bottom 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native deck departure returns physical GR to owner bottom 1,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native shields departure returns physical GR to owner bottom 1,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native extra departure returns physical GR to owner bottom 1,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2624 foreign controlled actual GR still returns to physical owner GR 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 native Memotta full-card copy reads cute bonus and910 then expires without changing IDs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 GR-like copied form keeps physical Memotta hand destination rather than GR rule 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 actual1000 battle beats printed910 regardless of cute bonus and GR returns 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 actual Tokoshie replacement prevents GR body without losing its physical identity 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 ignored cute ability does not remove physical GR departure rule 1",
+            "passed": true
+          },
+          {
+            "name": "phase2624 encrypted multiplayer actions preserve cute trait, art and exact physical cards 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "5ef097d365499a34c28068869abba9a6ab82ac5451f68d22f590ffdfc98551ef",
+        "scope": "Two full official original/signed printing images and strict canonical spec; one new name only. Colorless3 power910 Neet GR mana0 and printed cute+1 retained as additive ability bonus separate from power and breaker. Both players actual GR top free mana but paid summon, sickness, single break,1000 beats910, native Genmu/Atari/explicit-ignore/seals remove active bonus, physical GR rule survives ignore, all six nonbattle departures and foreign control return owner GR, actual Tokoshie replaces entry then native GR return, actual Dracroix cannot count printed cute ability as vanilla. Native Memotta copies910 and bonus then expires; borrowed GR form never converts physical Memotta into GR. Encrypted attack/art preservation, catalogue signed alias one name, signed per-copy GR deck valid104 physical cards and old formats unchanged."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11684,
+        "addedNames": 208,
+        "remaining": 165,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2624,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 329,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "sourceSha256": {
+        "dist/engine.js": "2e8f7de6dc4d1f4c0cd26e84014c7dd8bca9d7e79959ec36a6d56443d9fae32e",
+        "tests/standard2624-effects.test.mjs": "5ef097d365499a34c28068869abba9a6ab82ac5451f68d22f590ffdfc98551ef"
+      },
+      "relatedCoverageEvidence": {
+        "phase": 2624,
+        "distinctPassed": 57,
+        "inputs": [
+          {
+            "name": "related-2624",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Memotta|printed vanilla|GR|printing|per-copy|signed",
+              "--test-skip-pattern=CPU|forty|ranking|No01|No07",
+              "tests/standard1357-effects.test.mjs",
+              "tests/standard1668-effects.test.mjs",
+              "tests/standard1557-effects.test.mjs",
+              "tests/card-printings.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 7.239,
+            "log": "tmp/duema-target-10000/related-2624.log",
+            "logSha256": "8bb20e60a2151fffef34bd4f9055cf8ba3192d1b999c1b4272143efc3f888f31",
+            "passedCases": [
+              "official printing inventory resolves to the same canonical name without registering cards",
+              "per-copy choices keep counts and canonical IDs; foreign IDs, counts and removed copies cannot retain art",
+              "strict printing previews never silently substitute canonical images; hidden cards have no art URL",
+              "picker shows per-copy and all-copy controls and requires loaded official images",
+              "manual field, mana, hand and grave display pass each physical printing to the shared renderer",
+              "Memotta can copy as it enters, triggers the copied entry, and changes form at its own turn start (QA47916)",
+              "Memotta may decline its pre-entry or start choice, or enter with no opponent creature",
+              "Memotta as a trigger keeps its physical identity and does not assume the copied Galaxy’s shield (QA40898)",
+              "Memotta remains the copied Perfect throughout end-step abilities (QA47913)",
+              "Dracroix grants additive power and an additional break only to printed vanilla attackers falsedm01-108",
+              "Dracroix grants additive power and an additional break only to printed vanilla attackers falsedm01-083",
+              "Dracroix grants additive power and an additional break only to printed vanilla attackers falsedmx12a-009",
+              "Dracroix grants additive power and an additional break only to printed vanilla attackers truedm01-108",
+              "Dracroix grants additive power and an additional break only to printed vanilla attackers truedm01-083",
+              "Dracroix grants additive power and an additional break only to printed vanilla attackers truedmx12a-009",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmsd08-015,0",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmsd08-015,1",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmsd08-015,4",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp09-095,0",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp09-095,1",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp09-095,4",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp12-079,0",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp12-079,1",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp12-079,4",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmsd08-015,0",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmsd08-015,1",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmsd08-015,4",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp09-095,0",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp09-095,1",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp09-095,4",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp12-079,0",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp12-079,1",
+              "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp12-079,4",
+              "Bashaan compares the summoned GR’s live power and may bounce either side or itself 0,enemy",
+              "Bashaan compares the summoned GR’s live power and may bounce either side or itself 0,ally",
+              "Bashaan compares the summoned GR’s live power and may bounce either side or itself 0,self",
+              "Bashaan compares the summoned GR’s live power and may bounce either side or itself 0,skip",
+              "Bashaan compares the summoned GR’s live power and may bounce either side or itself 1,enemy",
+              "Bashaan compares the summoned GR’s live power and may bounce either side or itself 1,ally",
+              "Bashaan compares the summoned GR’s live power and may bounce either side or itself 1,self",
+              "Bashaan compares the summoned GR’s live power and may bounce either side or itself 1,skip",
+              "GR prohibition never substitutes a preexisting allied GR or any following top card 0,dmrp09-095",
+              "GR prohibition never substitutes a preexisting allied GR or any following top card 0,dmrp12-079",
+              "GR prohibition never substitutes a preexisting allied GR or any following top card 1,dmrp09-095",
+              "GR prohibition never substitutes a preexisting allied GR or any following top card 1,dmrp12-079",
+              "Mercedes restricts attack targets only while a legal opposing creature target is available 0,noGR",
+              "Mercedes restricts attack targets only while a legal opposing creature target is available 1,noGR",
+              "Native leave tracking updates a pending GR receipt to its last actual power and serializes infinity safely 0,false",
+              "Native leave tracking updates a pending GR receipt to its last actual power and serializes infinity safely 0,true",
+              "Native leave tracking updates a pending GR receipt to its last actual power and serializes infinity safely 1,false",
+              "Native leave tracking updates a pending GR receipt to its last actual power and serializes infinity safely 1,true",
+              "Manual payment and JSON commit only the chosen mana before the GR effect 0,dmsd08-015",
+              "Manual payment and JSON commit only the chosen mana before the GR effect 0,dmrp09-095",
+              "Manual payment and JSON commit only the chosen mana before the GR effect 0,dmrp12-079",
+              "Manual payment and JSON commit only the chosen mana before the GR effect 1,dmsd08-015",
+              "Manual payment and JSON commit only the chosen mana before the GR effect 1,dmrp09-095",
+              "Manual payment and JSON commit only the chosen mana before the GR effect 1,dmrp12-079"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "official printing inventory resolves to the same canonical name without registering cards",
+            "passed": true
+          },
+          {
+            "name": "per-copy choices keep counts and canonical IDs; foreign IDs, counts and removed copies cannot retain art",
+            "passed": true
+          },
+          {
+            "name": "strict printing previews never silently substitute canonical images; hidden cards have no art URL",
+            "passed": true
+          },
+          {
+            "name": "picker shows per-copy and all-copy controls and requires loaded official images",
+            "passed": true
+          },
+          {
+            "name": "manual field, mana, hand and grave display pass each physical printing to the shared renderer",
+            "passed": true
+          },
+          {
+            "name": "Memotta can copy as it enters, triggers the copied entry, and changes form at its own turn start (QA47916)",
+            "passed": true
+          },
+          {
+            "name": "Memotta may decline its pre-entry or start choice, or enter with no opponent creature",
+            "passed": true
+          },
+          {
+            "name": "Memotta as a trigger keeps its physical identity and does not assume the copied Galaxy’s shield (QA40898)",
+            "passed": true
+          },
+          {
+            "name": "Memotta remains the copied Perfect throughout end-step abilities (QA47913)",
+            "passed": true
+          },
+          {
+            "name": "Dracroix grants additive power and an additional break only to printed vanilla attackers falsedm01-108",
+            "passed": true
+          },
+          {
+            "name": "Dracroix grants additive power and an additional break only to printed vanilla attackers falsedm01-083",
+            "passed": true
+          },
+          {
+            "name": "Dracroix grants additive power and an additional break only to printed vanilla attackers falsedmx12a-009",
+            "passed": true
+          },
+          {
+            "name": "Dracroix grants additive power and an additional break only to printed vanilla attackers truedm01-108",
+            "passed": true
+          },
+          {
+            "name": "Dracroix grants additive power and an additional break only to printed vanilla attackers truedm01-083",
+            "passed": true
+          },
+          {
+            "name": "Dracroix grants additive power and an additional break only to printed vanilla attackers truedmx12a-009",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmsd08-015,0",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmsd08-015,1",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmsd08-015,4",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp09-095,0",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp09-095,1",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp09-095,4",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp12-079,0",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp12-079,1",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 0,dmrp12-079,4",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmsd08-015,0",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmsd08-015,1",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmsd08-015,4",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp09-095,0",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp09-095,1",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp09-095,4",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp12-079,0",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp12-079,1",
+            "passed": true
+          },
+          {
+            "name": "Printed paid spell and its precise GR identity survive JSON with zero or partial supply 1,dmrp12-079,4",
+            "passed": true
+          },
+          {
+            "name": "Bashaan compares the summoned GR’s live power and may bounce either side or itself 0,enemy",
+            "passed": true
+          },
+          {
+            "name": "Bashaan compares the summoned GR’s live power and may bounce either side or itself 0,ally",
+            "passed": true
+          },
+          {
+            "name": "Bashaan compares the summoned GR’s live power and may bounce either side or itself 0,self",
+            "passed": true
+          },
+          {
+            "name": "Bashaan compares the summoned GR’s live power and may bounce either side or itself 0,skip",
+            "passed": true
+          },
+          {
+            "name": "Bashaan compares the summoned GR’s live power and may bounce either side or itself 1,enemy",
+            "passed": true
+          },
+          {
+            "name": "Bashaan compares the summoned GR’s live power and may bounce either side or itself 1,ally",
+            "passed": true
+          },
+          {
+            "name": "Bashaan compares the summoned GR’s live power and may bounce either side or itself 1,self",
+            "passed": true
+          },
+          {
+            "name": "Bashaan compares the summoned GR’s live power and may bounce either side or itself 1,skip",
+            "passed": true
+          },
+          {
+            "name": "GR prohibition never substitutes a preexisting allied GR or any following top card 0,dmrp09-095",
+            "passed": true
+          },
+          {
+            "name": "GR prohibition never substitutes a preexisting allied GR or any following top card 0,dmrp12-079",
+            "passed": true
+          },
+          {
+            "name": "GR prohibition never substitutes a preexisting allied GR or any following top card 1,dmrp09-095",
+            "passed": true
+          },
+          {
+            "name": "GR prohibition never substitutes a preexisting allied GR or any following top card 1,dmrp12-079",
+            "passed": true
+          },
+          {
+            "name": "Mercedes restricts attack targets only while a legal opposing creature target is available 0,noGR",
+            "passed": true
+          },
+          {
+            "name": "Mercedes restricts attack targets only while a legal opposing creature target is available 1,noGR",
+            "passed": true
+          },
+          {
+            "name": "Native leave tracking updates a pending GR receipt to its last actual power and serializes infinity safely 0,false",
+            "passed": true
+          },
+          {
+            "name": "Native leave tracking updates a pending GR receipt to its last actual power and serializes infinity safely 0,true",
+            "passed": true
+          },
+          {
+            "name": "Native leave tracking updates a pending GR receipt to its last actual power and serializes infinity safely 1,false",
+            "passed": true
+          },
+          {
+            "name": "Native leave tracking updates a pending GR receipt to its last actual power and serializes infinity safely 1,true",
+            "passed": true
+          },
+          {
+            "name": "Manual payment and JSON commit only the chosen mana before the GR effect 0,dmsd08-015",
+            "passed": true
+          },
+          {
+            "name": "Manual payment and JSON commit only the chosen mana before the GR effect 0,dmrp09-095",
+            "passed": true
+          },
+          {
+            "name": "Manual payment and JSON commit only the chosen mana before the GR effect 0,dmrp12-079",
+            "passed": true
+          },
+          {
+            "name": "Manual payment and JSON commit only the chosen mana before the GR effect 1,dmsd08-015",
+            "passed": true
+          },
+          {
+            "name": "Manual payment and JSON commit only the chosen mana before the GR effect 1,dmrp09-095",
+            "passed": true
+          },
+          {
+            "name": "Manual payment and JSON commit only the chosen mana before the GR effect 1,dmrp12-079",
+            "passed": true
+          }
+        ],
+        "scope": "57 native scoped cases: Memotta entry/start copying and original physical identity; GR partial/empty supply, opponent prevention, native paid mana selection and JSON; real printed vanilla power/breaker and type filtering; official printing inventory and per-copy selection/save handling. Explicit skip CPU/forty/ranking/No01/No07. No unchanged long or full suite."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2623,
-    "nextPhase": 2624,
+    "lastVerifiedPhase": 2624,
+    "nextPhase": 2625,
     "workInProgress": null,
     "nextCandidates": [
       "dmex18-051",
       "dm24rp4-026",
-      "dmr09-025"
+      "dmrp22-5A",
+      "dm24rp1-S08"
     ],
-    "steps": "Current11683, target11849 remaining166; current373 request added207; known pending162 plus4 genuinely distinct discoveries beyond catalogue required. Verified2623 adds full 自由の王道 桃天守閣 / 心の王道 龍王武陣 dm25ex2-047, sole print full image and both official faces/basic/restriction checked. Native one physical WD ID and existing g393JWDBack format retained. All116 focused and35 related distinct cases plus npm run check, actual nameKey count and original11682 definitions/IDs/details/aliases/assets/save formats and old pending invariants passed. Front all Dragon-card execution discount min1 with crossing excluded and used-face race only; real own Dragon elements/Aura destroyed switches side, not prevented or simultaneous-departing source. Back global first actual own creature tap each turn, late provider cannot claim earlier first; own/enemy-turn real tap/attack and whole enemy shield vs partial stack switch covered. Current20261106 rule819.1abc and official47478 legal face/original-controller choice confirmed; nonsummon hand/mana/grave WD side prompt, per-face min/max/exact filters, existing Niga, nested/foreign owner reconstruction face selection, native Across cost6/4 swaps and encrypted physical cards tested. All full/long/registered/reprint pending arrays preserved. Do not rerun npm test or known long groups. Next jointly research WonderDouble dmex18-051 full extra payment/execution, shared hand/shield destruction costs dm24rp4-026 and remaining candidates; no partial registration. RP4 stable official IDs still needed for4 genuine additional names. No push/Pages/Netlify/automation restart.",
+    "steps": "Current11684, target11849 remaining165; current373 request added208; known pending161 plus4 genuinely distinct discoveries beyond catalogue still needed. Verified2624 adds 自由の末弟 トド松 dmex08-272, signed dmex08-273 remains one same-name printing alias. Both full official image hashes/text/basic/restrictions checked: colorless3 power910 Neet GR printed mana0 and cute+1. g2624CutenessBonuses and read-only cutenessBonus expose only additive ability bonus, not subjective absolute rankings; power/breaker unchanged, not vanilla. Native suppression/seals and Memotta copies/expiry, actual GR paid summon status and sickness, every nonbattle destination and owner GR return, foreign controller, real Tokoshie, signed GR art/deck valid104 physical UIDs and encrypted service covered. All45 focused+57 related distinct cases, npm run check, nameKey audit, original11683 definitions/IDs/aliases/details/assets/save format and old pending invariants passed. Full/long status remains interrupted/unconfirmed; no full/long reruns. Three other jointly refreshed candidates held: Gladian4 prints all-or-none group discard under Parthenon44821 plus once/replacement/evolution; Ukon2 prints simultaneous hand plus physical shield card additional-cost flow; Terra5 prints all hand/shield-group/creature/seed costs selected before reveal41450 and actual grave reductions, grave summon42048. Images fetched but no fresh visual review claimed for held candidates. Cute-dependent Joragon remains wholly unregistered. Next select and implement a complete shared framework or other fully reproducible candidate; WonderDouble extra paid spell execution40939, simultaneous cost candidates and Screwmer top-origin provenance remain possible. No push/Pages/Netlify/automation restart.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -830942,12 +831877,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2623,
-      "baseline": "4a50d3a5930c0626ba4c663bea9564f6f2af83f4",
-      "supportedNames": 11683,
-      "artifact": "tools/target10000-registration-checkpoint-2623.json",
-      "checkedAt": "2026-12-04T17:49:40.436Z",
-      "localCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c"
+      "phase": 2624,
+      "baseline": "4e70bd87c49380766e0a351a25dbffb313c279ef",
+      "supportedNames": 11684,
+      "artifact": "tools/target10000-registration-checkpoint-2624.json",
+      "checkedAt": "2026-12-04T18:04:23.356Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -834066,8 +835000,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11683,
-      "remaining": 166,
+      "currentNames": 11684,
+      "remaining": 165,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -834076,19 +835010,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2623,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2623.json",
+      "lastPhase": 2624,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2624.json",
       "nextCandidates": [
-        "dmex18-051",
         "dm24rp4-026",
-        "dmr09-025"
+        "dmrp22-5A",
+        "dm24rp1-S08"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c",
-      "lastVerifiedCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11683 plus known pending 162 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11684 plus known pending 161 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -834099,25 +835033,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 207,
-      "knownPendingNames": 162,
+      "addedNames": 208,
+      "knownPendingNames": 161,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11682,
-        "addedNames": 206,
-        "remaining": 167,
+        "currentNames": 11683,
+        "addedNames": 207,
+        "remaining": 166,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2622,
-        "lastVerifiedCodeCommit": "8c190d5afbdbb41b8b3929d0b733b7ac7e089e74",
+        "lastVerifiedPhase": 2623,
+        "lastVerifiedCodeCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 327,
+          "addedNames": 328,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -866486,7 +867420,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2623,
+      "phase": 2624,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -867024,8 +867958,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11683,
-      "remaining": 166,
+      "currentNames": 11684,
+      "remaining": 165,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -867034,19 +867968,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2623,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2623.json",
+      "lastPhase": 2624,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2624.json",
       "nextCandidates": [
-        "dmex18-051",
         "dm24rp4-026",
-        "dmr09-025"
+        "dmrp22-5A",
+        "dm24rp1-S08"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c",
-      "lastVerifiedCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11683 plus known pending 162 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11684 plus known pending 161 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -867057,25 +867991,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 328,
-      "knownPendingNames": 162,
+      "addedNames": 329,
+      "knownPendingNames": 161,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11683,
-        "addedNames": 207,
-        "remaining": 166,
+        "currentNames": 11684,
+        "addedNames": 208,
+        "remaining": 165,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2623,
-        "lastVerifiedCodeCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c",
+        "lastVerifiedPhase": 2624,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 328,
+          "addedNames": 329,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -867914,17 +868848,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11683,
-      "addedNames": 207,
-      "remaining": 166,
+      "currentNames": 11684,
+      "addedNames": 208,
+      "remaining": 165,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2623,
-      "lastVerifiedCodeCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c",
+      "lastVerifiedPhase": 2624,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 328,
+        "addedNames": 329,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -868045,6 +868979,58 @@
       "completedCaseObservation": 16,
       "completedFile": "tests/standard1446-effects.test.mjs",
       "supersedingEffectCoverage": "related-2622-filtered passes all161 relevant nonCPU cases; original old CPU status stays interrupted/unconfirmed."
+    },
+    "groupedResearch2624": {
+      "research": "tmp/duema-target-10000/research-dm24rp1-S08.json",
+      "cards": [
+        {
+          "id": "dm24rp1-S08",
+          "name": "グラディアン・バレット・ドラゴン",
+          "prints": [
+            "dm24rp1-S08",
+            "dm24ex3-rp1TR06",
+            "dm24rp1-TR06",
+            "dm24ex3-rp1S08"
+          ],
+          "qa": [
+            "https://dm.takaratomy.co.jp/rule/qa/44821/"
+          ],
+          "imagesFetched": true,
+          "newImageVisualReviewClaimed": false,
+          "registered": false
+        },
+        {
+          "id": "dm24rp4-026",
+          "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+          "prints": [
+            "dm24rp4-026",
+            "dm24ex3-043"
+          ],
+          "qa": [],
+          "imagesFetched": true,
+          "newImageVisualReviewClaimed": false,
+          "registered": false
+        },
+        {
+          "id": "dmrp22-5A",
+          "name": "テラ・スザーク ＜ロマノフ.Star＞",
+          "prints": [
+            "dmrp22-5A",
+            "dm25ex3-rp4TR3",
+            "dm25rp4-TR3",
+            "dmrp22-S5",
+            "dmrp22-7B"
+          ],
+          "qa": [
+            "https://dm.takaratomy.co.jp/rule/qa/42048/"
+          ],
+          "imagesFetched": true,
+          "newImageVisualReviewClaimed": false,
+          "registered": false
+        }
+      ],
+      "additionalPrimarySource": "https://dm.takaratomy.co.jp/rule/qa/41450/",
+      "reason": "All costs selected before revealing shield and simultaneous placement; retain native replacements/actual grave reductions and atomic discard group preflight. Do not count partial versions."
     }
   },
   "registeredCardVerification": {
@@ -919918,10 +920904,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2623,
+    "phase": 2624,
     "threshold": 11849,
-    "supportedNames": 11683,
-    "pendingNames": 162,
+    "supportedNames": 11684,
+    "pendingNames": 161,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -919930,7 +920916,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2623.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2624.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
