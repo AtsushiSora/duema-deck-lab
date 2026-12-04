@@ -273,10 +273,12 @@ export function createSamuraiRules(api){
    host:{uid:g.uid,incarnation:g.incarnation||0},defs:card(g).g1719CrossBattle
   }));
  },
+ explodeRefs2637(s,p,x){return !x.sealed&&api.isCreature(s,x)?attached(s,p,x).filter(g=>!g.faceDown&&!g.sealed&&card(g).g2637Explode&&active(s,g)).map(g=>({uid:g.uid,source:g.cardId,incarnation:g.incarnation||0})):[];},
  battleWins(s,p,w){
+  const explosions=(w.g2637Explodes||[]).map(g=>({player:p,uid:g.uid,source:g.source,effect:'extended',task:task('g34_Explode2637',p,g.source,{uid:g.uid,incarnation:g.incarnation,names:w.g2637LoserNames,elementOrigin1411:p})}));
   const host=s.players[p].battle.find(x=>x.uid===w?.uid&&(w.incarnation===undefined||(x.incarnation||0)===w.incarnation));
-  if(!host||host.sealed||!api.isCreature(s,host))return [];
-  return attached(s,p,host).filter(g=>(card(g).g1718CrossWinDestroy||card(g).g1725CrossWinUntap)&&!g.faceDown&&!g.sealed&&active(s,g)).map(g=>card(g).g1725CrossWinUntap?{
+  if(!host||host.sealed||!api.isCreature(s,host))return explosions;
+  return [...explosions,...attached(s,p,host).filter(g=>(card(g).g1718CrossWinDestroy||card(g).g1725CrossWinUntap)&&!g.faceDown&&!g.sealed&&active(s,g)).map(g=>card(g).g1725CrossWinUntap?{
    player:p,uid:g.uid,source:g.cardId,effect:'extended',task:task('g34_Sequence',p,g.cardId,{
     uid:host.uid,incarnation:host.incarnation||0,defs:[{op:'Offer',title:'バトルに勝ったクリーチャーをアンタップする？',defs:[{op:'Untap',g191First:true}]}]
    })
@@ -284,7 +286,7 @@ export function createSamuraiRules(api){
    player:p,uid:g.uid,source:g.cardId,effect:'extended',task:task('g34_ExactMove',p,g.cardId,{
     uid:g.uid,incarnation:g.incarnation||0,owner:p,target:host.uid,targetIncarnation:host.incarnation||0,to:'grave'
    })
-  }));
+  }))];
  },
  decorate932(s,p,x,c){
   if(c.type!=='creature')return c;

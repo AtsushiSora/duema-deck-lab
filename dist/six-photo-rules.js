@@ -3330,6 +3330,12 @@ export function createSixPhotoRules(api){
  }
  function run(s,t){if(thunder2597.run(s,t))return true;if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
  if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_Explode2637':{
+  const seen=opp.hand.map(x=>({id:x.cardId,label:'相手の手札'}));
+  if(seen.length)choice(s,{...t,g585Peek:seen},'相手の手札を確認する',[opt('確認して同名のカードを山札の下へ置く',true,10)]);
+  else api.physicalBottom2593(s,t.p,t.source,explodeRows2637(s,t),{}, {g2637Strict:true});
+  break;
+ }
  case'g34_SpaceSevCharge2636':if(t.groups.length)choice(s,t,'スペース・チャージ：得た能力を使う順序を選ぶ',[
   ...t.groups.map((g,i)=>opt(card(g.source).name+'（'+g.rules.map(r=>r.color).join('・')+'）',i,10)),skip()]);break;
  case'g34_EncoreDeath2635':{
@@ -12469,6 +12475,7 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(thunder2597.chosen(s,t,v))return true;if(look2589.chosen(s,t,v))return true;if(ddd2588.chosen(s,t,v))return true;if(shield2587.chosen(s,t,v))return true;if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_Explode2637':if(v)api.physicalBottom2593(s,t.p,t.source,explodeRows2637(s,t),{}, {g2637Strict:true});break;
  case'g34_SpaceSevCharge2636':if(v!==null&&t.groups[v]){
   const group=t.groups[v];put(s,{...t,groups:t.groups.filter((_,i)=>i!==v)});
   start(s,t,[{op:'SpaceCharge454',rules:group.rules}]);
@@ -16066,6 +16073,17 @@ export function createSixPhotoRules(api){
  case'graveLoss2435':graveLoss2435(s,{...t,selected:[...(t.selected||[]),v]});break;
  default:throw Error('6デッキの選択に対応する処理がありません：'+t.name);
  }}
+ function explodeRows2637(s,t){
+  const owner=1-t.p,own=s.players[owner];
+  return [...cardMoveRows579(s,{...t,p:owner,owner,zones:['battle','hand','mana','grave'],g2034NoChoice:true,g970AfterMove:true}).values()].filter(r=>{
+   const x=r.x;if(x.faceDown||x.sealed)return false;
+   const top=r.origin==='battle'&&own.battle.find(y=>api.layers(y).some(z=>z.uid===x.uid));
+   let names;
+   if(top===x&&!top.godLinks?.length&&!top.psychicLinks?.length&&!api.kingComponent2473(top,x))names=battleNames676(s,x);
+   else{const c=top?.godLinks?.length?card({...x,godLinks:[]}):top?api.physicalBattleFace1355(top,x):api.zoneCard(s,owner,x,r.origin);names=faces(c).flatMap(c=>[creatureFaceName(c),...(c.additionalNames||[])]).map(exactName);}
+   return names.some(n=>t.names.includes(n));
+  }).map(r=>({p:owner,origin:r.origin,uid:r.x.uid,serial:r.x.zoneSerial||0,incarnation:r.x.incarnation||0}));
+ }
  function spaceSevGroups2636(s,p,host){
   return s.players[p].battle.flatMap(y=>{
    if(y.uid===host.uid||y.sealed||y.faceDown||api.ignored(s,y))return [];

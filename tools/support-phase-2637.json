@@ -1,0 +1,157 @@
+{
+  "phase": 2637,
+  "baseline": "d8c7aa4f959d2e68b7b493e2caf15b082dece184",
+  "checkedAt": "2026-12-04T21:40:19.962Z",
+  "baseCount": 11698,
+  "target": 11849,
+  "description": "Complete Explode Catastrophe: paid DF evolution gear3 and cross3, attack untapped grant, actual battle win snapshots defeated names, privately inspect enemy hand then simultaneous all matching own physical cards from battle/hand/mana/grave to owner bottom with owner order.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35394/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37772/",
+    "https://dm.takaratomy.co.jp/rule/qa/42077/"
+  ],
+  "cards": [
+    {
+      "id": "dm17-004",
+      "name": "エクスプロード・カタストロフィー",
+      "canonicalId": "dm17-004",
+      "printId": "dm17-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm17-004",
+      "faces": [
+        {
+          "name": "エクスプロード・カタストロフィー",
+          "typeText": "進化クロスギア",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このクロスギアはマナゾーンにタップして置かれる。\n進化-自分の闇または火のクロスギア１枚の上に置く。\nこれをクロスしたクリーチャーは、タップされていないクリーチャーを攻撃できる。\nこれをクロスしたクリーチャーがバトルに勝った時、相手の手札を見る。相手は自分自身の手札、マナゾーン、墓地、バトルゾーンから、このバトルで負けたクリーチャーと同じ名前の自分自身のカードをすべて山札の一番下に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "gear",
+        "g1725GearEvolution": true,
+        "evolution": {
+          "any": [
+            {
+              "civilization": "闇"
+            },
+            {
+              "civilization": "火"
+            }
+          ]
+        },
+        "g1715CrossGrant": {
+          "attackUntapped": true
+        },
+        "g2637Explode": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm17-004.jpg",
+      "imageSha256": "6995a2dd21fbc2e332c9c9ba9edc7d862c4e05440ca5ef2338cc876430c49809",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm17-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "2d3cdc20f19df64113ba16f8fcb1dcee80bcca2fcd4abc4e1a04ae229725dd09",
+        "allSearchIds": [
+          "dm17-004"
+        ],
+        "allExactPrints": [
+          "dm17-004"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T21:40:19.962Z",
+        "sha256": "ce908bbaaf69d1043883e058d55ac05a2393704fa4b32d5735d20eec70d02a09",
+        "facesMatched": true,
+        "imageSha256": "6995a2dd21fbc2e332c9c9ba9edc7d862c4e05440ca5ef2338cc876430c49809"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35394/",
+      "sha256": "dd8e615ea0920deffb0fc42a5be118c7639152327a8bc4bb2d11b1fef85fa2b1",
+      "checkedAt": "2026-12-04T21:40:19.962Z",
+      "reproduced": true,
+      "tests": "tests/standard2637-effects.test.mjs",
+      "ruling": "よくある質問 Q《エクスプロード・カタストロフィー》をクロスした自分の《メテオレイジ・リザード》と、相手の《メテオレイジ・リザード》がバトルしました。 この場合、自分は《エクスプロード・カタストロフィー》の効果を使う事ができますか？ Aいいえ、《エクスプロード・カタストロフィー》の効果は使う事ができません。 この場合、両クリーチャーともバトルに負け、破壊されます。《エクスプロード・カタストロフィー》の効果をクロスしたクリーチャーはバトルに勝たなかったため能力は発動されません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37772/",
+      "sha256": "97e2b45ee7577c1bc4c557ee787949d78017ed0d2d0e41f383016a922752256b",
+      "checkedAt": "2026-12-04T21:58:53.605Z",
+      "reproduced": true,
+      "tests": "tests/standard2637-effects.test.mjs;tests/standard1725-effects.test.mjs",
+      "ruling": "よくある質問 Q封印について、 クリーチャーではないカードが封印されたらどうなりますか？ A禁断の鼓動のように、クリーチャーでないカードが封印されても無視されることはありません。その能力は発揮され続けます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42077/",
+      "sha256": "a3161f0478f19e354f1d3ff6baf59d4637f2a425dd2a909054f22b678c892057",
+      "checkedAt": "2026-12-04T21:58:55.434Z",
+      "reproduced": true,
+      "tests": "tests/standard2637-effects.test.mjs;tests/standard1725-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のクリーチャーが封印された時、そのクリーチャーにクロスされていたクロスギア、装備されていたウエポン、付いていたオーラはどうなりますか？ Aそれらはすべて付いたままになります。クロスギアとウエポンは、クリーチャーの構成カードではないため、無視されません。クリーチャーが封印されても、クロスギアは別のクリーチャーにクロスしなおせますし、ドラグハート・ウエポンは条件を満たすことで龍解できます。 ただし、オーラはクリーチャーの構成カードですので、クリーチャーが無視された場合、付いているオーラも一緒に無視されます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmx08-010",
+      "reason": "Official original/QA40174 fetched. Optional2-or3 value for all mana taps and mandatory mana destruction, including nonpayment taps and Fushigiverse source removal before cost quote, remain unimplemented. No partial registration."
+    },
+    {
+      "id": "dm25-001",
+      "reason": "Official2 prints/QA40367 fetched. Last-shield before-break/before-grave destruction needs APNAP with same shield continuation; full image review and implementation deferred."
+    },
+    {
+      "id": "dmrp12-mz2",
+      "reason": "Same physical ID and complete native hand ritual already embedded in original dmRP12-mz1 startCard.parts since phase1327. Not counted as a new independent supported card or added solely to inflate actual names."
+    },
+    {
+      "id": "dmrp12-mz3",
+      "reason": "Same physical ID already embedded as complete grave ritual in phase1327 start set; retain existing runtime and save ID, no duplicate count."
+    },
+    {
+      "id": "dmrp12-mz4",
+      "reason": "Same physical ID already embedded as complete destruction ritual in phase1327 start set; retain existing runtime and save ID, no duplicate count."
+    },
+    {
+      "id": "dmrp12-mz5",
+      "reason": "Same physical ID already embedded as complete revive ritual in phase1327 start set; retain existing runtime and save ID, no duplicate count."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmx12a-014",
+      "dmex18-051",
+      "dm23ex1-020"
+    ],
+    "rulingScope": "Original full image, DF/evolutionCrossgear3 and regulation, paid generation/evolution base and crossing/reconstruction. Current untapped-attack ability grant and suppression. Official35394 actual both MeteorRage lose does not trigger; stronger winner, defender win, tied ordinary battle, nonbattle destruction and own source ignored. Freeze defeated current names before departure/copy clearing; mandatory private opponent hand inspection, all OWN matching physical cards in hand/mana/grave/battle including under cards, sealed/hidden name rules, Twin names offbattle versus current creature name, God/Psychic/card owner handling. Atomic physical sweep, frozen movement permissions, replacement payment receipts excluded from owner bottom ordering; original IDs/AES/service.",
+    "focusedRun": "focused-2637-complete",
+    "relatedRun": "related-2637-audit",
+    "resolvedAttempts": "New wiring exported via extended rules; fixtures use winning12500+ attacker modifier, actual Psychic Catlass not normal Tornado, and noncreature sealing does not suppress gear. Related initial315 pass/2fail reproduced at exact baseline: both old Grandcross sealed expectations contradicted official QA37772 and were corrected. Final targeted regression confirms corrections and mixed payment reservation; no whole long group rerun. Atomic hand/grave/mana originals wait until all replacement costs, receipts exclude consumed cards from original bottom order."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T21:40:19.962Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm17-004": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
