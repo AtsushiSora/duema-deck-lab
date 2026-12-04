@@ -3363,6 +3363,23 @@ export function createSixPhotoRules(api){
   const rows=[0,1].flatMap(player=>s.players[player].battle.filter(x=>api.allLayers(x).some(y=>key(y)===ref)).map(x=>({player,uid:x.uid,to:'grave',destroy:true,controller:t.controller??t.p})));
   if(rows.length)move(s,rows);break;
  }
+ case'g34_K9Select2572':{
+  const selected=t.selected||[];
+  if(!api.canMoveZone(s,t.p,'mana'))break;
+  const rows=own.mana.filter(x=>!x.faceDown&&card(x).type==='creature'&&!selected.some(r=>r.uid===x.uid)&&api.canEnter(s,t.p,card(x),{origin:'mana',execution:false}));
+  if(selected.length>=12||!rows.length){put(s,{...t,op:'g34_K9Reserve2572'});break;}
+  choice(s,{...t,selected},'マナから出すクリーチャーを12体まで選ぶ（'+selected.length+'/12）',[
+   ...rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},20+cost(card(x)),x.cardId)),opt('選択を確定する',null,0)]);
+  break;
+ }
+ case'g34_K9Reserve2572':{
+  if(!api.canMoveZone(s,t.p,'mana'))break;
+  const rows=(t.selected||[]).flatMap(r=>{const x=own.mana.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&!x.faceDown&&card(x).type==='creature');return x?[x]:[];});
+  if(!rows.length)break;
+  own.g21ManaPending=rows.map(x=>remove(own.mana,x.uid));
+  put(s,task('g21GohatenUse',t.p,t.source,{g2572K9:true}));
+  break;
+ }
  case'g34_VilSelect2571':{
   const origin=['battle','mana'][t.stage];
   if(!origin){put(s,{...t,op:'g34_VilHand2571'});break;}
@@ -12391,6 +12408,9 @@ export function createSixPhotoRules(api){
  case'g34_StadiumDeploy1936':
   if(v)put(s,task('g34_Put',t.p,t.source,{origin:'hand',owner:t.p,target:v.uid}),task('g34_StadiumAfter1936',t.p,t.source,{target:v.uid,priorIncarnation:v.incarnation}));
   else start(s,t,[{op:'Draw',n:1}]);
+  break;
+ case'g34_K9Select2572':
+  if(v)put(s,{...t,selected:[...(t.selected||[]),v]});else put(s,{...t,op:'g34_K9Reserve2572'});
   break;
  case'g34_VilSelect2571':{
   const origin=['battle','mana'][t.stage],row=origin&&cardMoveRows579(s,{...t,owner:1-t.p,zones:[origin],g1982Dystopia:true}).get(v);
