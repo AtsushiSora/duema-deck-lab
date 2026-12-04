@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11844,
-  "supportedNames": 11608,
-  "pendingNames": 236,
-  "phase": 2566,
+  "supportedNames": 11609,
+  "pendingNames": 235,
+  "phase": 2567,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -118,10 +118,10 @@
   ],
   "pendingByType": {
     "クリーチャー": 122,
-    "S-MAX進化クリーチャー": 2,
     "進化クリーチャー": 15,
     "ルール・プラス": 1,
     "NEOクリーチャー": 7,
+    "S-MAX進化クリーチャー": 1,
     "呪文": 27,
     "D2フィールド": 2,
     "タマシード/クリーチャー": 1,
@@ -149,8 +149,8 @@
   },
   "reasons": {
     "未対応の能力文": 171,
-    "複数面・特殊カードタイプまたは情報不足": 55,
     "未対応の召喚時能力": 1,
+    "複数面・特殊カードタイプまたは情報不足": 54,
     "未対応のD2フィールド能力": 2,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 1,
@@ -173,11 +173,13 @@
         "name": "「我」の極 エゴイスト"
       }
     ],
-    "複数面・特殊カードタイプまたは情報不足": [
+    "未対応の召喚時能力": [
       {
-        "id": "dmrp22-3A",
-        "name": "「亜堕無」-鬼MAX"
-      },
+        "id": "dmr06-s01",
+        "name": "「呪」の頂 サスペンス"
+      }
+    ],
+    "複数面・特殊カードタイプまたは情報不足": [
       {
         "id": "dmex18-019",
         "name": "13番目の計画"
@@ -185,12 +187,10 @@
       {
         "id": "dm26ex2-SPR005",
         "name": "CRY-S-MAX ジャオウガ"
-      }
-    ],
-    "未対応の召喚時能力": [
+      },
       {
-        "id": "dmr06-s01",
-        "name": "「呪」の頂 サスペンス"
+        "id": "promoy16-1225",
+        "name": "DECKY THE HALL"
       }
     ],
     "未対応のD2フィールド能力": [
@@ -776084,16 +776084,701 @@
       },
       "verifiedCodeCommit": "2bca1ed7091b34bac2c1e30195b18d7e0cc357b6",
       "localCommit": "2bca1ed7091b34bac2c1e30195b18d7e0cc357b6"
+    },
+    {
+      "phase": 2567,
+      "checkedAt": "2026-12-04T00:36:13.002Z",
+      "baseline": "f53de7878826e5df93f5a316e575da002599be7b",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11608,
+      "currentNames": 11609,
+      "remainingNames": 240,
+      "added": [
+        {
+          "id": "dmrp22-3A",
+          "name": "「亜堕無」-鬼MAX"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2567,
+        "baseline": "f53de7878826e5df93f5a316e575da002599be7b",
+        "originalDefinitionsUnchanged": 11608,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11609,
+        "uniqueIds": 11609,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11855,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11608,
+        "existingImageReferenceRowsUnchanged": 15692,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2567": {
+          "name": "official-2567",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2567.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.989,
+          "log": "tmp/duema-target-10000/official-2567.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "coverage-2567": {
+          "name": "coverage-2567",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2567.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.083,
+          "log": "tmp/duema-target-10000/coverage-2567.log",
+          "passed": 68,
+          "logSha256": "8592b858605dc9edaf52cb42ae300fe170f5f0995317b155a5ae1d4e6e9d235d"
+        },
+        "related-2567": {
+          "name": "related-2567",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "SHUFF|QA41161|decline returning|Oni direct-loss|Smax uniqueness",
+            "tests/standard2025-effects.test.mjs",
+            "tests/standard1341-effects.test.mjs",
+            "tests/standard2566-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.342,
+          "log": "tmp/duema-target-10000/related-2567.log",
+          "passed": 19,
+          "logSha256": "8b7fe8a661eb303d9c6eeb8e3ca0b8b78e16d5e87e1b26322a8689e4d25710eb"
+        },
+        "check-2567": {
+          "name": "check-2567",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.592,
+          "log": "tmp/duema-target-10000/check-2567.log",
+          "passed": 0,
+          "logSha256": "3b985f33f4a351c94ccf4f83f1d1aed423a055939f41578f9ad203f3d49657b2"
+        },
+        "audit-2567": {
+          "name": "audit-2567",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.776,
+          "log": "tmp/duema-target-10000/audit-2567.log",
+          "passed": 0,
+          "logSha256": "fd277e349728cc15ff4e5cd5531f0b140f7bd62ca411708881bd4f0c3b6f5abb"
+        },
+        "invariants-2567": {
+          "name": "invariants-2567",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2567"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.569,
+          "log": "tmp/duema-target-10000/invariants-2567.log",
+          "passed": 0,
+          "logSha256": "b7ef565337fa9e28fdb484269f7edb6c537eb5c43b452fd7a02abf2654381d95"
+        }
+      },
+      "totalTestsPassed": 87,
+      "manifest": "tools/support-phase-2567.json",
+      "supported": 11609,
+      "pending": 235,
+      "engineVersion": "0.603.93",
+      "held": [
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Single full image/detail checked; top-versus-search/look-subset provenance not yet complete. Existing deck-zone watch is insufficient."
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "QA42472/42474 require directional name inclusion including ruby; generic printed ruby metadata remains unavailable; no partial implementation."
+        }
+      ],
+      "nextCandidates": [
+        "dmr03-008",
+        "dm33-002",
+        "dmr09-025"
+      ],
+      "verificationScope": "All3 official full Adam original/reprint images and full detail text reviewed; Water5/7000/AdamUnit Demonio OniRexstars/mana1/current limit4. Apply official erratum31656 explicit choose. Full native Oni/Smax/blocker/Wbreaker and every actual self tap once, including attack/block/opposing HolySpark. Return mandatory untapped opposing creature or seed; observe actual same-UID return at the move, including transient Psychic/GR returns; only returned selected top or God components, not unrelated evolution bases or namesakes. Reference card costs after hand arrival under rule201.2b, choose one printed cost when multiple, then mandatory strict-lower own grave seed deployment. Rulechange31661 forbids continuation if returned card was prevented/replaced to another destination. Existing definitions, IDs and save schemas retained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2567-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "edge ",
+            "tests/standard2567-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.205,
+          "log": "tmp/duema-target-10000/focused-2567-edges.log",
+          "reason": "No gameplay test failed. Strato fixture initially selected the replacement source instead of target; the two failed cases passed after correction. Infinity staged-task fixture initially held an already-built target list, then attempted toAttack in attack phase; only those failed cases were repeated after staging the existing queued task in main. An extra-name regex also matched six existing edge tests, recorded separately."
+        },
+        {
+          "name": "focused-2567-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "extra ",
+            "tests/standard2567-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.106,
+          "log": "tmp/duema-target-10000/focused-2567-extra.log",
+          "reason": "No gameplay test failed. Strato fixture initially selected the replacement source instead of target; the two failed cases passed after correction. Infinity staged-task fixture initially held an already-built target list, then attempted toAttack in attack phase; only those failed cases were repeated after staging the existing queued task in main. An extra-name regex also matched six existing edge tests, recorded separately."
+        },
+        {
+          "name": "focused-2567-infinite-fixture",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "extra queued tap",
+            "tests/standard2567-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.922,
+          "log": "tmp/duema-target-10000/focused-2567-infinite-fixture.log",
+          "reason": "No gameplay test failed. Strato fixture initially selected the replacement source instead of target; the two failed cases passed after correction. Infinity staged-task fixture initially held an already-built target list, then attempted toAttack in attack phase; only those failed cases were repeated after staging the existing queued task in main. An extra-name regex also matched six existing edge tests, recorded separately."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 87,
+      "successfulEffectTestExecutions": 93,
+      "testCountInterpretation": "68 distinct focused and19 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "scope": "68 distinct Adam metadata and native effect cases, all3 official full images, corrected explicit targeting, mandatory strict-lower grave seed revival, actual hand receipt including GR/Psychic, God component and evolution base exclusion, copy reset, Infinity cost, grave lock, native Oni/blocker/Wbreaker, both seats, AES restoration and encrypted service. Strato and staged Genmu fixtures corrected without runtime changes; only failed/new-case tests repeated. An extra regex incidentally selected six previously passed edge cases; executions counted separately.",
+        "distinctPassed": 68,
+        "inputs": [
+          {
+            "name": "focused-2567-all",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2567-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 6.096,
+            "log": "tmp/duema-target-10000/focused-2567-all.log",
+            "logSha256": "9c251216e35db7c65eea4fb82e4e712323341ed8a85e009868b9055b50cbcad1",
+            "passedCases": [
+              "phase2567 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2567 all original printed text stays available while official erratum adds explicit choose",
+              "phase2567 Adam pays5 Smax without base and Wbreaks without Crymax abilities 0",
+              "phase2567 actual attack tap returns exactly untapped opponent creature then mandatory strict-lower seed 0",
+              "phase2567 untapped opposing seed qualifies and lower seed-creature deploys as seed 0",
+              "phase2567 no legal return supplies no cost and no seed revival 0 tapped",
+              "phase2567 no legal return supplies no cost and no seed revival 0 protected",
+              "phase2567 no legal return supplies no cost and no seed revival 0 gear",
+              "phase2567 no legal return supplies no cost and no seed revival 0 none",
+              "phase2567 successful return still occurs when own grave has no smaller seed 0",
+              "phase2567 HolySpark opponent effect taps Adam and independent own mandatory trigger returns caster creature 0",
+              "phase2567 actual blocking tap returns another untapped creature and still blocks 0",
+              "phase2567 already tapped does not retrigger until an actual untap then new tap 0",
+              "phase2567 ignored Adam cannot trigger tap ability 0 ignored",
+              "phase2567 ignored Adam cannot trigger tap ability 0 sealed",
+              "phase2567 ignored Adam cannot trigger tap ability 0 genmu",
+              "phase2567 rulechange31661 prevented actual return gives no seed cost 0 cannot-leave",
+              "phase2567 rulechange31661 prevented actual return gives no seed cost 0 exlife",
+              "phase2567 returned twinpact card allows either printed cost and mandatory revival uses chosen one 0 2",
+              "phase2567 returned twinpact card allows either printed cost and mandatory revival uses chosen one 0 9",
+              "phase2567 corrected explicit target respects opposing forced creature selection 0",
+              "phase2567 QA41641 real Training does not duplicate tap trigger when attacking 0",
+              "phase2567 Oni leave replacement remains native and preserves Adam using three physical other cards 0",
+              "phase2567 encrypted actual attack return cost and mandatory revival preserve both-seat identities 0",
+              "phase2567 Adam pays5 Smax without base and Wbreaks without Crymax abilities 1",
+              "phase2567 actual attack tap returns exactly untapped opponent creature then mandatory strict-lower seed 1",
+              "phase2567 untapped opposing seed qualifies and lower seed-creature deploys as seed 1",
+              "phase2567 no legal return supplies no cost and no seed revival 1 tapped",
+              "phase2567 no legal return supplies no cost and no seed revival 1 protected",
+              "phase2567 no legal return supplies no cost and no seed revival 1 gear",
+              "phase2567 no legal return supplies no cost and no seed revival 1 none",
+              "phase2567 successful return still occurs when own grave has no smaller seed 1",
+              "phase2567 HolySpark opponent effect taps Adam and independent own mandatory trigger returns caster creature 1",
+              "phase2567 actual blocking tap returns another untapped creature and still blocks 1",
+              "phase2567 already tapped does not retrigger until an actual untap then new tap 1",
+              "phase2567 ignored Adam cannot trigger tap ability 1 ignored",
+              "phase2567 ignored Adam cannot trigger tap ability 1 sealed",
+              "phase2567 ignored Adam cannot trigger tap ability 1 genmu",
+              "phase2567 rulechange31661 prevented actual return gives no seed cost 1 cannot-leave",
+              "phase2567 rulechange31661 prevented actual return gives no seed cost 1 exlife",
+              "phase2567 returned twinpact card allows either printed cost and mandatory revival uses chosen one 1 2",
+              "phase2567 returned twinpact card allows either printed cost and mandatory revival uses chosen one 1 9",
+              "phase2567 corrected explicit target respects opposing forced creature selection 1",
+              "phase2567 QA41641 real Training does not duplicate tap trigger when attacking 1",
+              "phase2567 Oni leave replacement remains native and preserves Adam using three physical other cards 1",
+              "phase2567 encrypted actual attack return cost and mandatory revival preserve both-seat identities 1"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2567-edges",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "edge ",
+              "tests/standard2567-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 4.205,
+            "log": "tmp/duema-target-10000/focused-2567-edges.log",
+            "logSha256": "c3d171fe19cd2f6d3059ad896140a4dd92ffeb45599c4a10b3773a3880355c81",
+            "passedCases": [
+              "phase2567 edge actual transient gr hand return captures printed cost before automatic extra return 0",
+              "phase2567 edge actual transient extra hand return captures printed cost before automatic extra return 0",
+              "phase2567 edge foreign controlled card returns to real owner hand and supplies that physical cost 0",
+              "phase2567 edge God return uses only actually returned component cost not linked total 0",
+              "phase2567 edge evolution bases do not supply extra cost references 0",
+              "phase2567 edge actual Memotta copy refers to printed hand cost after return not former battle copy 0",
+              "phase2567 edge queued tap ability survives source leaving and same-name replacement source 0",
+              "phase2567 edge Omega replacement that actually reaches hand still supplies a cost 0",
+              "phase2567 edge actual transient gr hand return captures printed cost before automatic extra return 1",
+              "phase2567 edge actual transient extra hand return captures printed cost before automatic extra return 1",
+              "phase2567 edge foreign controlled card returns to real owner hand and supplies that physical cost 1",
+              "phase2567 edge God return uses only actually returned component cost not linked total 1",
+              "phase2567 edge evolution bases do not supply extra cost references 1",
+              "phase2567 edge actual Memotta copy refers to printed hand cost after return not former battle copy 1",
+              "phase2567 edge queued tap ability survives source leaving and same-name replacement source 1",
+              "phase2567 edge Omega replacement that actually reaches hand still supplies a cost 1"
+            ],
+            "failedCases": [
+              "phase2567 edge Strato replacement to mana supplies no returned-card reference 0",
+              "phase2567 edge Strato replacement to mana supplies no returned-card reference 1"
+            ]
+          },
+          {
+            "name": "focused-2567-strato-fixture",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "edge Strato",
+              "tests/standard2567-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.091,
+            "log": "tmp/duema-target-10000/focused-2567-strato-fixture.log",
+            "logSha256": "7931d618c1a76d2c9dbfaf329e892db7f984e4cb2c97e8913fcb7870fe65e0e2",
+            "passedCases": [
+              "phase2567 edge Strato replacement to mana supplies no returned-card reference 0",
+              "phase2567 edge Strato replacement to mana supplies no returned-card reference 1"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2567-extra",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "extra ",
+              "tests/standard2567-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 2.106,
+            "log": "tmp/duema-target-10000/focused-2567-extra.log",
+            "logSha256": "53047c0547a647fdb143c27c4096f20e05cc53ae7cf3d3640d5539891963905b",
+            "passedCases": [
+              "phase2567 edge actual transient gr hand return captures printed cost before automatic extra return 0",
+              "phase2567 edge actual transient extra hand return captures printed cost before automatic extra return 0",
+              "phase2567 edge evolution bases do not supply extra cost references 0",
+              "phase2567 edge actual transient gr hand return captures printed cost before automatic extra return 1",
+              "phase2567 edge actual transient extra hand return captures printed cost before automatic extra return 1",
+              "phase2567 edge evolution bases do not supply extra cost references 1",
+              "phase2567 extra Apul grave lock prevents seed deploy without cancelling actual return 0",
+              "phase2567 extra Apul grave lock prevents seed deploy without cancelling actual return 1"
+            ],
+            "failedCases": [
+              "phase2567 extra queued tap can return later Genmu infinite printed cost after serialized choice 0",
+              "phase2567 extra queued tap can return later Genmu infinite printed cost after serialized choice 1"
+            ]
+          },
+          {
+            "name": "focused-2567-infinite-fixture",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "extra queued tap",
+              "tests/standard2567-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 0.922,
+            "log": "tmp/duema-target-10000/focused-2567-infinite-fixture.log",
+            "logSha256": "d80d9016767ca990db512e7f7363f3285637f8010eedcff37c793d76bda3d304",
+            "passedCases": [],
+            "failedCases": [
+              "phase2567 extra queued tap can return later Genmu infinite printed cost after serialized choice 0",
+              "phase2567 extra queued tap can return later Genmu infinite printed cost after serialized choice 1"
+            ]
+          },
+          {
+            "name": "focused-2567-infinite-continue",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "extra queued tap",
+              "tests/standard2567-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.224,
+            "log": "tmp/duema-target-10000/focused-2567-infinite-continue.log",
+            "logSha256": "73ff75321fea17c4d9a6f8b9627623792d3b3c4e8b46772e669fc7eed270cac9",
+            "passedCases": [
+              "phase2567 extra queued tap can return later Genmu infinite printed cost after serialized choice 0",
+              "phase2567 extra queued tap can return later Genmu infinite printed cost after serialized choice 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2567 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2567 all original printed text stays available while official erratum adds explicit choose",
+            "passed": true
+          },
+          {
+            "name": "phase2567 Adam pays5 Smax without base and Wbreaks without Crymax abilities 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 actual attack tap returns exactly untapped opponent creature then mandatory strict-lower seed 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 untapped opposing seed qualifies and lower seed-creature deploys as seed 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 no legal return supplies no cost and no seed revival 0 tapped",
+            "passed": true
+          },
+          {
+            "name": "phase2567 no legal return supplies no cost and no seed revival 0 protected",
+            "passed": true
+          },
+          {
+            "name": "phase2567 no legal return supplies no cost and no seed revival 0 gear",
+            "passed": true
+          },
+          {
+            "name": "phase2567 no legal return supplies no cost and no seed revival 0 none",
+            "passed": true
+          },
+          {
+            "name": "phase2567 successful return still occurs when own grave has no smaller seed 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 HolySpark opponent effect taps Adam and independent own mandatory trigger returns caster creature 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 actual blocking tap returns another untapped creature and still blocks 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 already tapped does not retrigger until an actual untap then new tap 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 ignored Adam cannot trigger tap ability 0 ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2567 ignored Adam cannot trigger tap ability 0 sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2567 ignored Adam cannot trigger tap ability 0 genmu",
+            "passed": true
+          },
+          {
+            "name": "phase2567 rulechange31661 prevented actual return gives no seed cost 0 cannot-leave",
+            "passed": true
+          },
+          {
+            "name": "phase2567 rulechange31661 prevented actual return gives no seed cost 0 exlife",
+            "passed": true
+          },
+          {
+            "name": "phase2567 returned twinpact card allows either printed cost and mandatory revival uses chosen one 0 2",
+            "passed": true
+          },
+          {
+            "name": "phase2567 returned twinpact card allows either printed cost and mandatory revival uses chosen one 0 9",
+            "passed": true
+          },
+          {
+            "name": "phase2567 corrected explicit target respects opposing forced creature selection 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 QA41641 real Training does not duplicate tap trigger when attacking 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 Oni leave replacement remains native and preserves Adam using three physical other cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 encrypted actual attack return cost and mandatory revival preserve both-seat identities 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 Adam pays5 Smax without base and Wbreaks without Crymax abilities 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 actual attack tap returns exactly untapped opponent creature then mandatory strict-lower seed 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 untapped opposing seed qualifies and lower seed-creature deploys as seed 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 no legal return supplies no cost and no seed revival 1 tapped",
+            "passed": true
+          },
+          {
+            "name": "phase2567 no legal return supplies no cost and no seed revival 1 protected",
+            "passed": true
+          },
+          {
+            "name": "phase2567 no legal return supplies no cost and no seed revival 1 gear",
+            "passed": true
+          },
+          {
+            "name": "phase2567 no legal return supplies no cost and no seed revival 1 none",
+            "passed": true
+          },
+          {
+            "name": "phase2567 successful return still occurs when own grave has no smaller seed 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 HolySpark opponent effect taps Adam and independent own mandatory trigger returns caster creature 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 actual blocking tap returns another untapped creature and still blocks 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 already tapped does not retrigger until an actual untap then new tap 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 ignored Adam cannot trigger tap ability 1 ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2567 ignored Adam cannot trigger tap ability 1 sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2567 ignored Adam cannot trigger tap ability 1 genmu",
+            "passed": true
+          },
+          {
+            "name": "phase2567 rulechange31661 prevented actual return gives no seed cost 1 cannot-leave",
+            "passed": true
+          },
+          {
+            "name": "phase2567 rulechange31661 prevented actual return gives no seed cost 1 exlife",
+            "passed": true
+          },
+          {
+            "name": "phase2567 returned twinpact card allows either printed cost and mandatory revival uses chosen one 1 2",
+            "passed": true
+          },
+          {
+            "name": "phase2567 returned twinpact card allows either printed cost and mandatory revival uses chosen one 1 9",
+            "passed": true
+          },
+          {
+            "name": "phase2567 corrected explicit target respects opposing forced creature selection 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 QA41641 real Training does not duplicate tap trigger when attacking 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 Oni leave replacement remains native and preserves Adam using three physical other cards 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 encrypted actual attack return cost and mandatory revival preserve both-seat identities 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge actual transient gr hand return captures printed cost before automatic extra return 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge actual transient extra hand return captures printed cost before automatic extra return 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge foreign controlled card returns to real owner hand and supplies that physical cost 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge God return uses only actually returned component cost not linked total 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge evolution bases do not supply extra cost references 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge actual Memotta copy refers to printed hand cost after return not former battle copy 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge queued tap ability survives source leaving and same-name replacement source 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge Omega replacement that actually reaches hand still supplies a cost 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge Strato replacement to mana supplies no returned-card reference 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge actual transient gr hand return captures printed cost before automatic extra return 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge actual transient extra hand return captures printed cost before automatic extra return 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge foreign controlled card returns to real owner hand and supplies that physical cost 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge God return uses only actually returned component cost not linked total 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge evolution bases do not supply extra cost references 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge actual Memotta copy refers to printed hand cost after return not former battle copy 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge queued tap ability survives source leaving and same-name replacement source 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge Omega replacement that actually reaches hand still supplies a cost 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 edge Strato replacement to mana supplies no returned-card reference 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 extra queued tap can return later Genmu infinite printed cost after serialized choice 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 extra Apul grave lock prevents seed deploy without cancelling actual return 0",
+            "passed": true
+          },
+          {
+            "name": "phase2567 extra queued tap can return later Genmu infinite printed cost after serialized choice 1",
+            "passed": true
+          },
+          {
+            "name": "phase2567 extra Apul grave lock prevents seed deploy without cancelling actual return 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "42b65aedec1b43d0c9551e0cbb6a6f1ca1c2565d8a85738db66970495b53d3d1"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2566,
-    "nextPhase": 2567,
+    "lastVerifiedPhase": 2567,
+    "nextPhase": 2568,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp22-3A",
       "dmr03-008",
-      "dm33-002"
+      "dm33-002",
+      "dmr09-025"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -776996,12 +777681,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2566,
-      "baseline": "aef51d98d040e3fb83790053723b3c9aaf965b15",
-      "supportedNames": 11608,
-      "artifact": "tools/target10000-registration-checkpoint-2566.json",
-      "checkedAt": "2026-12-04T00:18:58.432Z",
-      "localCommit": "2bca1ed7091b34bac2c1e30195b18d7e0cc357b6"
+      "phase": 2567,
+      "baseline": "f53de7878826e5df93f5a316e575da002599be7b",
+      "supportedNames": 11609,
+      "artifact": "tools/target10000-registration-checkpoint-2567.json",
+      "checkedAt": "2026-12-04T00:36:13.002Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -780120,8 +780804,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11608,
-      "remaining": 241,
+      "currentNames": 11609,
+      "remaining": 240,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -780130,19 +780814,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2566,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2566.json",
+      "lastPhase": 2567,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2567.json",
       "nextCandidates": [
-        "dmrp22-3A",
         "dmr03-008",
-        "dm33-002"
+        "dm33-002",
+        "dmr09-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "2bca1ed7091b34bac2c1e30195b18d7e0cc357b6",
-      "lastVerifiedCommit": "2bca1ed7091b34bac2c1e30195b18d7e0cc357b6",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11608 plus known pending 236 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11609 plus known pending 235 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11844,
       "additionalDistinctDiscoveryNeeded": 5,
@@ -780153,8 +780837,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 5,
-      "addedNames": 132,
-      "knownPendingNames": 236,
+      "addedNames": 133,
+      "knownPendingNames": 235,
       "additionalDistinctDiscoveriesRequired": 5,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07"
     },
@@ -812518,7 +813202,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2566,
+      "phase": 2567,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -813056,8 +813740,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11608,
-      "remaining": 241,
+      "currentNames": 11609,
+      "remaining": 240,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -813066,19 +813750,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2566,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2566.json",
+      "lastPhase": 2567,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2567.json",
       "nextCandidates": [
-        "dmrp22-3A",
         "dmr03-008",
-        "dm33-002"
+        "dm33-002",
+        "dmr09-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "2bca1ed7091b34bac2c1e30195b18d7e0cc357b6",
-      "lastVerifiedCommit": "2bca1ed7091b34bac2c1e30195b18d7e0cc357b6",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11608 plus known pending 236 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11609 plus known pending 235 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11844,
       "additionalDistinctDiscoveryNeeded": 5,
@@ -813089,8 +813773,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 5,
-      "addedNames": 253,
-      "knownPendingNames": 236,
+      "addedNames": 254,
+      "knownPendingNames": 235,
       "additionalDistinctDiscoveriesRequired": 5
     },
     "researchContinuation": {
@@ -865735,10 +866419,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2566,
+    "phase": 2567,
     "threshold": 11849,
-    "supportedNames": 11608,
-    "pendingNames": 236,
+    "supportedNames": 11609,
+    "pendingNames": 235,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -865747,7 +866431,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2566.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2567.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

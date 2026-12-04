@@ -3041,6 +3041,8 @@ export function createSixPhotoRules(api){
  }return score;}
  // Marshall Touch snapshots the selected creature's visible cost before movement.
  const marshalDefs558=(t,n)=>(t.defs||[]).map(d=>d.g558ReturnedCost?{...d,filter:{...d.filter,...(n===Infinity?{}:{max:n})}}:d);
+ const adamRevival2567=(s,t,n)=>start(s,t,[{op:'Select',origin:'grave',n:1,deploy:true,
+  filter:{g295Tamaseed:true,belowCost:n},title:'戻したカードよりコストが小さいタマシードを墓地から1枚出す'}]);
  function marshalRows558(s,t){const rows=creatures(s,t.p).filter(y=>!y.sealed&&!api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0))&&(!t.filter||matches(s,t.p,y,t.filter))),legal=new Set(targetOptions(s,t.p,rows).map(o=>o.value));return rows.filter(y=>legal.has(y.uid));}
  function marshalValue558(s,t,y){const c=effective(y,s),defs=marshalDefs558(t,cost(c)),leaves=api.canLeave(s,t.p,y),penalty=leaves?4+Math.min(24,cost(c)*2)+Math.min(8,api.power(y,false,s)/3000):0,projected=leaves?{...s,players:s.players.map((v,p)=>p===t.p?{...v,battle:v.battle.filter(x=>x!==y)}:v)}:s;let score=modeScore(projected,t,defs);for(const d of defs){if(d.op==='ShinkaGrant397'){const host=sourceHost474(projected,t);if(host&&host.p===t.p&&s.active===t.p&&!host.x.tapped&&!effective(host.x,s).noAttack)score+=d.grant?.speedAttacker&&host.x.entered===s.turn?18+cost(effective(host.x,s)):4;}if(d.op==='Sweep'&&d.both)score-=creatures(projected,t.p).filter(x=>!x.sealed&&matches(projected,t.p,x,d.filter)&&api.canLeave(s,t.p,x)&&!hooks.destroySafe409(s,x)).reduce((n,x)=>n+12+cost(effective(x,s))*2+api.power(x,false,s)/3000,0);}return Math.max(-1000,Math.min(1000,score-penalty+(y.tapped?4:0)));}
  // Sacrifice is optional; use only public enemy information to value the payoff.
@@ -11712,6 +11714,13 @@ export function createSixPhotoRules(api){
    who,startsPlayer:who,active:false,expires:'end'});
   break;
  }
+ case'g34_AdamReturn2567':{
+  const costs=t.g2567HandCosts||[];
+  if(costs.length===1)adamRevival2567(s,t,costs[0]);
+  else if(costs.length>1)choice(s,{...t,op:'g34_AdamCost2567'},'手札に戻したカードの参照するコストを選ぶ',
+   costs.map(n=>opt('コスト '+n,n,n==='∞'?1000:n)));
+  break;
+ }
  case'g34_ShuffReturned2025':{
   const r=t.g2025HandArrival;
   if(!r||s.players.some(own=>own.battle.some(x=>api.allLayers(x).some(z=>t.refs.includes(key(z))))))break;
@@ -14522,6 +14531,7 @@ export function createSixPhotoRules(api){
    put(s,{...t,op:'g34_VirginiaDeploy1979',target:y.uid,serial:y.zoneSerial||0});
  }break;
  case'g34_VirginiaDeploy1979':if(v===true){const y=own.hand.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);if(y)put(s,{...t,op:'g34_Put',origin:'hand'});}break;
+ case'g34_AdamCost2567':if(t.g2567HandCosts?.includes(v))adamRevival2567(s,t,v);break;
  case'g34_BattleCardDestination580':api.moveBattleCard(s,t.p,t.target,v,{controller:t.controller});break;
  case'g34_BattleCardBounce578':
  case'g34_BattleCardMove579':if(v){
@@ -14764,6 +14774,13 @@ export function createSixPhotoRules(api){
    const follow=t.g2056ManaFollow;start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:follow?!!follow.optional:true,filter:{...(follow?.seed?{seed:true}:{creature:true}),...(!follow?.allowEvolution?{nonEvolution:true}:{}),...(follow?.filter||{}),[follow?.g2169Inclusive?'max':'belowCost']:limit===Infinity?'∞':limit}}]);break;
   }
   if(t.g2386Meteor){const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;const max=cost(effective(y,s));put(s,{...t,op:'g34_ExtraElement1990',max,filter:{creature:true,color:'水'},optional:true});move(s,[{player:v.p,uid:y.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p}]);break;}
+  if(t.g2567Adam){
+   const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;
+   const refs=[y,...(y.godLinks||[])].map(x=>({p:x.cardOwner??v.p,uid:x.uid,serial:(x.zoneSerial||0)+1}));
+   put(s,{...t,op:'g34_AdamReturn2567',refs});
+   move(s,[{player:v.p,uid:y.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.controller??t.p}]);
+   break;
+  }
   if(t.g882DeployBelowCost){
    const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);
    if(!y)break;
@@ -16011,6 +16028,13 @@ const grave=s.players[p].grave.flatMap(x=>{
  // Observe actual returns, including spells and grouped recovery, at the move itself.
  // Hand arrivals watch the destination and the visit serial, independently of S-trigger.
  handArrived2025(s,p,cards){
+  // Rulechange31661: only an actual return supplies Adam's card-cost reference.
+  // Capture before Psychic/GR rules move the card again; exclude evolution bases.
+  for(const t of s.extTasks||[])if(t.op==='g34_AdamReturn2567')for(const y of cards){
+   if(!t.refs.some(r=>r.p===p&&r.uid===y.uid&&r.serial===(y.zoneSerial||0)))continue;
+   const costs=faces(api.zoneCard(s,p,y,'hand')).map(c=>cost(c)===Infinity?'∞':cost(c));
+   t.g2567HandCosts=[...new Set([...(t.g2567HandCosts||[]),...costs])];
+  }
   // Retain a real hand arrival before Psychic/Dragheart return rules move that card again.
   for(const t of s.extTasks||[])if(t.op==='g34_ShuffReturned2025'&&t.owner===p){
    const y=cards.find(y=>y.uid===t.target);if(!y)continue;
