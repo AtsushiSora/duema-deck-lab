@@ -1353,6 +1353,9 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   attackTriggers(s,p,x){requested394.attack(s,p,x);requested393C.attack(s,p,x);requested393D.attack(s,p,x);requested393J.attack(s,p,x);photo160.attack(s,p,x);photo159.attack(s,p,x);utilityResource.attack(s,p,x);utilityFire.attack(s,p,x);utilityLightControl.attack(s,p,x);utilityRaid.attack(s,p,x);utilityGraveKnights.attack(s,p,x);utilityRomano.attack(s,p,x);utilityDragon.attack(s,p,x);utilityEvolution.attack(s,p,x);utilityDarkControl.attack(s,p,x);saga.attack(s,p,x);seed.attack(s,p,x);cyber.attack(s,p,x);firebird.attack(s,p,x);combat.attack(s,p,x);history.attack(s,p,x);continuation.attack(s,p,x);champion.attack(s,p,x);environment.attack(s,p,x);six.attack(s,p,x);shieldPhoto.attack(s,p,x);photo.attack(s,p,x);phoenix.attack(s,p,x);bolshack.attack(s,p,x);bande.attack(s,p,x);golgy.attack(s,p,x);viride.attack(s,p,x);abyss.attack(s,p,x);mado.attack(s,p,x);maruru.attack(s,p,x);grave.attack(s,p,x);travel.attack(s,p,x);kenji.attack(s,p,x);samurai.attack(s,p,x);gachi.attack(s,p,x);giant.attack(s,p,x);hunter.attack(s,p,x);armored.attack(s,p,x);mecha.attack(s,p,x);kiyo.attack(s,p,x);gran.attack(s,p,x);gate.attack(s,p,x);galaxy.attack(s,p,x);gospel.attack(s,p,x);const c=effective(x,s);if(c.attackEffect&&!api.selfStopped(s,p))enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task(c.effect==='graveRecycle'?'recyclePlayer':c.effect==='destroyMin'?'destroyMin':'tapAll',p,x.cardId)});},
   ninjaWindow(s,p){
    if(!s.attack)return false;
+   // QA41446: a remaining tamaseed cannot open a new defensive declaration window.
+   const attacking=s.players[s.active].battle.find(x=>x.uid===s.attack.attacker);
+   if(!attacking||attacking.sealed||attacking.faceDown||!api.isCreature(s,attacking))return false;
    const key=p+'@'+s.attack.stage;
    (s.attack.ninjaWindows??={});
    if(s.attack.ninjaWindows[key])return false;
@@ -1363,7 +1366,6 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
     (s.g2281NinjaFrames??={})[s.attack.g2281NinjaToken]=s.attack.ninjaUsed??={};
    }
    const ninjaContext=s.attack.g2281NinjaToken?{g2281NinjaToken:s.attack.g2281NinjaToken}:{};
-   const attacking=s.players[s.active].battle.find(x=>x.uid===s.attack.attacker);
    const target=s.attack.target;
    const g1232HandDefend=p!==s.active&&s.attack.stage==='effects'&&attacking&&
     !attacking.sealed&&creatures(s,s.active).includes(attacking)&&

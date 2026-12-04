@@ -65,7 +65,7 @@ export function createKenjiRules(api){
  }return true;}
  return {run,chosen,beginOni,oniCards,manaPermits(s,p){return creatures(s,p).filter(x=>effective(x,s).gaiaMana&&s.g25ManaUsed?.[key(x)]!==s.turn).map(x=>'g25:'+key(x));},
  effect(s,p,c,uid){const op={kenjiCrymax:'Crymax',kenjiDida:'Dida',kenjiMill:'Mill',kenjiPlan:'Plan',kenjiHeart:'Heart'}[c.effect];if(!op)return false;put(s,task('g25_'+op,p,c.id,{uid}));return true;},
- attack(s,p,x){if(api.selfStopped(s,p))return;const c=effective(x,s);if(c.oniMax)on(s,p,x,'g25_CryAttack');if(c.pegasus)on(s,p,x,'g25_Pegasus');},
+ attack(s,p,x){if(api.selfStopped(s,p))return;const c=effective(x,s);if(c.oniMax&&!c.g2566OniOnly)on(s,p,x,'g25_CryAttack');if(c.pegasus)on(s,p,x,'g25_Pegasus');},
  leaving(s,p,x){if(effective(x,s).zundokoLeave)on(s,p,x,'g25_ReturnMana');},
  manaRedirect(s,p){return s.active===p&&creatures(s,1-p).some(x=>effective(x,s).ningyo);},
  lossOptions(s,p){return oniCards(s,p).length>=3?creatures(s,p).filter(x=>effective(x,s).oniMax).map(x=>opt(card(x).name+'：表向きのカード3枚を破壊して敗北を回避',{kind:'oni',uid:x.uid},50,x.cardId)):[];},
