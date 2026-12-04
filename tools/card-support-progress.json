@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11844,
-  "supportedNames": 11637,
-  "pendingNames": 207,
-  "phase": 2587,
+  "supportedNames": 11640,
+  "pendingNames": 204,
+  "phase": 2588,
   "added": 3,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -43,7 +43,7 @@
     },
     {
       "ability": "革命チェンジ",
-      "pendingNames": 8,
+      "pendingNames": 7,
       "examples": [
         {
           "id": "dm23ex3-OR2",
@@ -117,10 +117,10 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 104,
+    "クリーチャー": 103,
     "進化クリーチャー": 13,
     "ルール・プラス": 1,
-    "NEOクリーチャー": 6,
+    "NEOクリーチャー": 5,
     "S-MAX進化クリーチャー": 1,
     "呪文": 27,
     "D2フィールド": 2,
@@ -131,7 +131,6 @@
     "ドラグハート・フォートレス": 4,
     "タマシード": 2,
     "禁断クリーチャー": 1,
-    "G-NEOクリーチャー": 1,
     "禁断の鼓動": 2,
     "GRクリーチャー": 3,
     "幸せのフィールド": 1,
@@ -147,7 +146,7 @@
     "G城": 1
   },
   "reasons": {
-    "未対応の能力文": 146,
+    "未対応の能力文": 143,
     "未対応の召喚時能力": 1,
     "複数面・特殊カードタイプまたは情報不足": 51,
     "未対応のD2フィールド能力": 2,
@@ -789838,11 +789837,881 @@
       },
       "verifiedCodeCommit": "d514b103e19c816ce13ae17d0e2f9fccc9b2bcd0",
       "localCommit": "d514b103e19c816ce13ae17d0e2f9fccc9b2bcd0"
+    },
+    {
+      "phase": 2588,
+      "checkedAt": "2026-12-04T06:45:04.275Z",
+      "baseline": "8e8d45a86b3df752fbc7cec835c95b34a5a00fc4",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11637,
+      "currentNames": 11640,
+      "remainingNames": 209,
+      "added": [
+        {
+          "id": "dm25rp4-S03",
+          "name": "危険深淵 デンジャラス＝ラッセル"
+        },
+        {
+          "id": "dm25rp3-S01",
+          "name": "魔法カオスマントラ"
+        },
+        {
+          "id": "dm26rp2-S009",
+          "name": "完璧団長 オーパーツ銃"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2588,
+        "baseline": "8e8d45a86b3df752fbc7cec835c95b34a5a00fc4",
+        "originalDefinitionsUnchanged": 11637,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11640,
+        "uniqueIds": 11640,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11855,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11637,
+        "existingImageReferenceRowsUnchanged": 15759,
+        "officialPrintsReviewed": 11,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2588": {
+          "name": "official-2588",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2588.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.075,
+          "log": "tmp/duema-target-10000/official-2588.log",
+          "passed": 0,
+          "logSha256": "1121ac83dd1dc5449e6ecaaecd5daf8651fa3ce142749e0ad07b294e3db88612"
+        },
+        "focused-2588-final-edge": {
+          "name": "focused-2588-final-edge",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "multiple sources|deferred Baiken",
+            "tests/standard2588-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.147,
+          "log": "tmp/duema-target-10000/focused-2588-final-edge.log",
+          "passed": 4,
+          "logSha256": "c3196fb061ec8b41993fe5ebd447a968480d9a8dd53712f291e0edbe736dca79"
+        },
+        "related-2588-discard": {
+          "name": "related-2588-discard",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "mandatory replacements|optional replacements|opponent-turn replacement|Helclaw|Dorocia|Xenarch only observes|discarding Xenarch|Lastor.*self-discard|QA35342|Direct selected discard boundary|Unconditional draw after|Actual Maetel indivisible",
+            "tests/standard591-effects.test.mjs",
+            "tests/standard848-effects.test.mjs",
+            "tests/standard1284-effects.test.mjs",
+            "tests/standard2423-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.416,
+          "log": "tmp/duema-target-10000/related-2588-discard.log",
+          "passed": 23,
+          "logSha256": "2585a0202e7c789004416743ed3ecf225f362509bdbd216923390ad1f7ce332d"
+        },
+        "check-2588": {
+          "name": "check-2588",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.852,
+          "log": "tmp/duema-target-10000/check-2588.log",
+          "passed": 0,
+          "logSha256": "acaec647b2f3c2f54b163769c64924826f0c24638bfc497a7ac032dff207e9d4"
+        },
+        "audit-2588": {
+          "name": "audit-2588",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.671,
+          "log": "tmp/duema-target-10000/audit-2588.log",
+          "passed": 0,
+          "logSha256": "b7e43694fd516dc9ac336de6fc2e512cbd337376f5fa6259d2466ecc7f06c451"
+        },
+        "invariants-2588": {
+          "name": "invariants-2588",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2588"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.701,
+          "log": "tmp/duema-target-10000/invariants-2588.log",
+          "passed": 0,
+          "logSha256": "75d9c1e8918e5d6115f184cbc22e94bddb550f684227c7f81c3cedd587c5981a"
+        },
+        "focused-2588-fixtures": {
+          "name": "focused-2588-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "Russell paid8|with12|actual Water base|mana cannot untap|Chaos paid5|literal47350|Ooparts revolution on nonDragon",
+            "tests/standard2588-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.727,
+          "log": "tmp/duema-target-10000/focused-2588-fixtures.log",
+          "passed": 14,
+          "logSha256": "116c366fe18fe93ff2d509ce84d7154c572f6b7be4ee21b419edac42abcce4ad"
+        },
+        "focused-2588-edge-fix": {
+          "name": "focused-2588-edge-fix",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "offturn|another pending|untappable|literal49034|literal49030",
+            "tests/standard2588-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.168,
+          "log": "tmp/duema-target-10000/focused-2588-edge-fix.log",
+          "passed": 10,
+          "logSha256": "7f0bca8e98b5103ca9fc86211bf3049da744ebbcf093a5069a8f1760fb28b1e9"
+        },
+        "related-2588-history": {
+          "name": "related-2588-history",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "already untapped|same creature counts|departed creatures|turn start records|start skip|public history|Neo discard replacements|Incine does not trigger|queued Incine|Flare counts|Flare ignores later",
+            "tests/standard472-effects.test.mjs",
+            "tests/standard1285-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 37.591,
+          "log": "tmp/duema-target-10000/related-2588-history.log",
+          "passed": 12,
+          "logSha256": "87bcaa6bdc9946f11d0aaf0145c376da770629d408e9069f5cc1dfd9d5c0fdb6"
+        }
+      },
+      "totalTestsPassed": 63,
+      "manifest": "tools/support-phase-2588.json",
+      "supported": 11640,
+      "pending": 204,
+      "engineVersion": "0.604.14",
+      "held": [],
+      "nextCandidates": [
+        "dmr06-s01",
+        "dmrp21-025",
+        "dm26ex5-S005"
+      ],
+      "verificationScope": "All11 full official print images verified: Russell5, Chaos4, Ooparts2; Chaos secret original and ex3 identical SHA dcca43... (original JPEG viewer clipped, PNG decode verified entireoriginal). Russell Dark8/13000 AbyssRoyal DDD exact13 selected grave shuffle bottom preserves library order, QA47938 Apul blocked movement still may summon provided13 exists; GNEO WDForiginal optionalonebase T3, CIP/AT choose1 or optionalboth whenevolved, resolveboth printedorder40186, selectopponentmana tap and noANYuntap until nextownstart, owncreature actualbreak1 inclST/sourceleave/nativeShieldreplacements. Chaos Light5/6500 MechaDelStellaMagicShinobi DDD Light3, optionalonebase LWN NEO W2; CIP currentcreatures only protection analog37856, expires verynextturnstart47350 evenoffturn, independentignore/sourceleave notlaterarrivals. Ownstart actualdistinct owncreatures untappedthisturn inclstartotherabilities, notalreadyuntapped/notuntap/otherplayer, nativeexistingg472 history additiveownershipbits preservegroups/save; opponent choosesoneUNTAPPEDselfbody percount independently, preventedtap canchooseagain, afterall ifnooppuntapped optionaltop2shield together incln0. Ooparts WD8/13000 CrystalCommandDragonRevolutionHamukatsudan revchangeanyWaterorDarkcreature currentpower>=8000 (notDragons only), JustDiver/T3; nativeg1276 drawsoptional per physicalenemygravearrival allorigins, triggeralreadyqueuedbeforeBaikenbouncestillresolves49034, bothsimultaneousdestroyednotrigger49035; native sharedfinalUsed onlyactualrevolutionentry, arbitrary0/infinity/nativecustomnumber, destroy allsamecost enemyElements then block execution exactcost untilnextownstart independentofsource; nonsummonputstillallowed. QA49030 existingSegare protectedreplacement cannotpaywhenrev/nonSummonentry. ExistingIDs/format and all oldpending preserved. Repository code/stamp commits use isolated temporary index and verify fulltracked tree after phase2587 index truncation recovery. Verified coverage: 85 distinct focused cases across both seats: official metadata all11 print images, Russell exact13 grave DDD and blocked movement47938, native paid and Water GNEO and mandatory printed modal order40186, mana tap-lock through real Rindake/zonechange/expiry, own T3 native shield break/ST/leaveunder. Chaos ordinary and ownattackDDD Light3 plus native offturn Put protection47350, resolved current-creature protection scope37856 and independent source departure/ignored recipients, real own untap history including another start ability and skipped/untappable/repeated choices, optional2shields after all taps inclzero. Ooparts WD currentpower8000 nonDragon Revolution, JustDiver/T3, each actual physical enemygravearrival all6origins and multiple source optional declines, simultaneousbattledeaths49035 no draws, final once perturn exact number0/infinity/custom42 Sweep elements then exact-cost card-use lock across alltypes and Twinface, nonexecutionPut allowed/lock sourceindependence/expiry. Literal49030 actual GokuExtreme protects Segare preventing its payment; literal49034 actual LostSoul Baiken replacement keeps alreadytriggered enemygrave draw. Shared discard timing corrected to defer following sentences until original grouped discards complete, tested AES between two Baiken replacement choices and physicalconservation. AES/online DDD choices/untap ownership/tap choices/final number/draw. Initial load errors from missing new DDD validator shapes repaired; later fixture corrections native paidNEO selection, DDD onlyownattack, already tapped or summoning-sick base choice, JustDiver pending resolution, skipOffer null, real PeachCastle instead wrong Valhalla, Segare swap cancellation expectations and optionalDraw zero/one. Only affected failing cases rerun; no full npm test.",
+      "registeredCardVerificationPending": [
+        {
+          "id": "dmex16-076",
+          "name": "超神羅ギュンター・ペガサス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+          "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+          "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+          "tests": "tests/kenji-interactions.test.mjs:8",
+          "status": "reproduced-existing-rule-discrepancy"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2588-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2588-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.384,
+          "log": "tmp/duema-target-10000/focused-2588-initial.log",
+          "reason": "85 distinct focused cases across both seats: official metadata all11 print images, Russell exact13 grave DDD and blocked movement47938, native paid and Water GNEO and mandatory printed modal order40186, mana tap-lock through real Rindake/zonechange/expiry, own T3 native shield break/ST/leaveunder. Chaos ordinary and ownattackDDD Light3 plus native offturn Put protection47350, resolved current-creature protection scope37856 and independent source departure/ignored recipients, real own untap history including another start ability and skipped/untappable/repeated choices, optional2shields after all taps inclzero. Ooparts WD currentpower8000 nonDragon Revolution, JustDiver/T3, each actual physical enemygravearrival all6origins and multiple source optional declines, simultaneousbattledeaths49035 no draws, final once perturn exact number0/infinity/custom42 Sweep elements then exact-cost card-use lock across alltypes and Twinface, nonexecutionPut allowed/lock sourceindependence/expiry. Literal49030 actual GokuExtreme protects Segare preventing its payment; literal49034 actual LostSoul Baiken replacement keeps alreadytriggered enemygrave draw. Shared discard timing corrected to defer following sentences until original grouped discards complete, tested AES between two Baiken replacement choices and physicalconservation. AES/online DDD choices/untap ownership/tap choices/final number/draw. Initial load errors from missing new DDD validator shapes repaired; later fixture corrections native paidNEO selection, DDD onlyownattack, already tapped or summoning-sick base choice, JustDiver pending resolution, skipOffer null, real PeachCastle instead wrong Valhalla, Segare swap cancellation expectations and optionalDraw zero/one. Only affected failing cases rerun; no full npm test."
+        },
+        {
+          "name": "focused-2588-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2588-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.504,
+          "log": "tmp/duema-target-10000/focused-2588-all-previous-1796365569056058000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2588-all.log",
+          "reason": "85 distinct focused cases across both seats: official metadata all11 print images, Russell exact13 grave DDD and blocked movement47938, native paid and Water GNEO and mandatory printed modal order40186, mana tap-lock through real Rindake/zonechange/expiry, own T3 native shield break/ST/leaveunder. Chaos ordinary and ownattackDDD Light3 plus native offturn Put protection47350, resolved current-creature protection scope37856 and independent source departure/ignored recipients, real own untap history including another start ability and skipped/untappable/repeated choices, optional2shields after all taps inclzero. Ooparts WD currentpower8000 nonDragon Revolution, JustDiver/T3, each actual physical enemygravearrival all6origins and multiple source optional declines, simultaneousbattledeaths49035 no draws, final once perturn exact number0/infinity/custom42 Sweep elements then exact-cost card-use lock across alltypes and Twinface, nonexecutionPut allowed/lock sourceindependence/expiry. Literal49030 actual GokuExtreme protects Segare preventing its payment; literal49034 actual LostSoul Baiken replacement keeps alreadytriggered enemygrave draw. Shared discard timing corrected to defer following sentences until original grouped discards complete, tested AES between two Baiken replacement choices and physicalconservation. AES/online DDD choices/untap ownership/tap choices/final number/draw. Initial load errors from missing new DDD validator shapes repaired; later fixture corrections native paidNEO selection, DDD onlyownattack, already tapped or summoning-sick base choice, JustDiver pending resolution, skipOffer null, real PeachCastle instead wrong Valhalla, Segare swap cancellation expectations and optionalDraw zero/one. Only affected failing cases rerun; no full npm test."
+        },
+        {
+          "name": "focused-2588-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2588-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.043,
+          "log": "tmp/duema-target-10000/focused-2588-all.log",
+          "reason": "85 distinct focused cases across both seats: official metadata all11 print images, Russell exact13 grave DDD and blocked movement47938, native paid and Water GNEO and mandatory printed modal order40186, mana tap-lock through real Rindake/zonechange/expiry, own T3 native shield break/ST/leaveunder. Chaos ordinary and ownattackDDD Light3 plus native offturn Put protection47350, resolved current-creature protection scope37856 and independent source departure/ignored recipients, real own untap history including another start ability and skipped/untappable/repeated choices, optional2shields after all taps inclzero. Ooparts WD currentpower8000 nonDragon Revolution, JustDiver/T3, each actual physical enemygravearrival all6origins and multiple source optional declines, simultaneousbattledeaths49035 no draws, final once perturn exact number0/infinity/custom42 Sweep elements then exact-cost card-use lock across alltypes and Twinface, nonexecutionPut allowed/lock sourceindependence/expiry. Literal49030 actual GokuExtreme protects Segare preventing its payment; literal49034 actual LostSoul Baiken replacement keeps alreadytriggered enemygrave draw. Shared discard timing corrected to defer following sentences until original grouped discards complete, tested AES between two Baiken replacement choices and physicalconservation. AES/online DDD choices/untap ownership/tap choices/final number/draw. Initial load errors from missing new DDD validator shapes repaired; later fixture corrections native paidNEO selection, DDD onlyownattack, already tapped or summoning-sick base choice, JustDiver pending resolution, skipOffer null, real PeachCastle instead wrong Valhalla, Segare swap cancellation expectations and optionalDraw zero/one. Only affected failing cases rerun; no full npm test."
+        },
+        {
+          "name": "focused-2588-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "offturn|another pending|untappable|skipped normal|actual NEO|Rindake|DDD Water|literal49034|typed zero|exact lock|lock survives|final again|literal49030",
+            "tests/standard2588-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.614,
+          "log": "tmp/duema-target-10000/focused-2588-edges.log",
+          "reason": "85 distinct focused cases across both seats: official metadata all11 print images, Russell exact13 grave DDD and blocked movement47938, native paid and Water GNEO and mandatory printed modal order40186, mana tap-lock through real Rindake/zonechange/expiry, own T3 native shield break/ST/leaveunder. Chaos ordinary and ownattackDDD Light3 plus native offturn Put protection47350, resolved current-creature protection scope37856 and independent source departure/ignored recipients, real own untap history including another start ability and skipped/untappable/repeated choices, optional2shields after all taps inclzero. Ooparts WD currentpower8000 nonDragon Revolution, JustDiver/T3, each actual physical enemygravearrival all6origins and multiple source optional declines, simultaneousbattledeaths49035 no draws, final once perturn exact number0/infinity/custom42 Sweep elements then exact-cost card-use lock across alltypes and Twinface, nonexecutionPut allowed/lock sourceindependence/expiry. Literal49030 actual GokuExtreme protects Segare preventing its payment; literal49034 actual LostSoul Baiken replacement keeps alreadytriggered enemygrave draw. Shared discard timing corrected to defer following sentences until original grouped discards complete, tested AES between two Baiken replacement choices and physicalconservation. AES/online DDD choices/untap ownership/tap choices/final number/draw. Initial load errors from missing new DDD validator shapes repaired; later fixture corrections native paidNEO selection, DDD onlyownattack, already tapped or summoning-sick base choice, JustDiver pending resolution, skipOffer null, real PeachCastle instead wrong Valhalla, Segare swap cancellation expectations and optionalDraw zero/one. Only affected failing cases rerun; no full npm test."
+        },
+        {
+          "name": "focused-2588-continuations",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "actual own DDD|resolved protection|multiple sources|custom number42|number and draw|tap choices resume|any-origin",
+            "tests/standard2588-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.402,
+          "log": "tmp/duema-target-10000/focused-2588-continuations.log",
+          "reason": "85 distinct focused cases across both seats: official metadata all11 print images, Russell exact13 grave DDD and blocked movement47938, native paid and Water GNEO and mandatory printed modal order40186, mana tap-lock through real Rindake/zonechange/expiry, own T3 native shield break/ST/leaveunder. Chaos ordinary and ownattackDDD Light3 plus native offturn Put protection47350, resolved current-creature protection scope37856 and independent source departure/ignored recipients, real own untap history including another start ability and skipped/untappable/repeated choices, optional2shields after all taps inclzero. Ooparts WD currentpower8000 nonDragon Revolution, JustDiver/T3, each actual physical enemygravearrival all6origins and multiple source optional declines, simultaneousbattledeaths49035 no draws, final once perturn exact number0/infinity/custom42 Sweep elements then exact-cost card-use lock across alltypes and Twinface, nonexecutionPut allowed/lock sourceindependence/expiry. Literal49030 actual GokuExtreme protects Segare preventing its payment; literal49034 actual LostSoul Baiken replacement keeps alreadytriggered enemygrave draw. Shared discard timing corrected to defer following sentences until original grouped discards complete, tested AES between two Baiken replacement choices and physicalconservation. AES/online DDD choices/untap ownership/tap choices/final number/draw. Initial load errors from missing new DDD validator shapes repaired; later fixture corrections native paidNEO selection, DDD onlyownattack, already tapped or summoning-sick base choice, JustDiver pending resolution, skipOffer null, real PeachCastle instead wrong Valhalla, Segare swap cancellation expectations and optionalDraw zero/one. Only affected failing cases rerun; no full npm test."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 120,
+      "successfulEffectTestExecutions": 120,
+      "testCountInterpretation": "85 distinct focused and35 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "scope": "85 distinct focused cases across both seats: official metadata all11 print images, Russell exact13 grave DDD and blocked movement47938, native paid and Water GNEO and mandatory printed modal order40186, mana tap-lock through real Rindake/zonechange/expiry, own T3 native shield break/ST/leaveunder. Chaos ordinary and ownattackDDD Light3 plus native offturn Put protection47350, resolved current-creature protection scope37856 and independent source departure/ignored recipients, real own untap history including another start ability and skipped/untappable/repeated choices, optional2shields after all taps inclzero. Ooparts WD currentpower8000 nonDragon Revolution, JustDiver/T3, each actual physical enemygravearrival all6origins and multiple source optional declines, simultaneousbattledeaths49035 no draws, final once perturn exact number0/infinity/custom42 Sweep elements then exact-cost card-use lock across alltypes and Twinface, nonexecutionPut allowed/lock sourceindependence/expiry. Literal49030 actual GokuExtreme protects Segare preventing its payment; literal49034 actual LostSoul Baiken replacement keeps alreadytriggered enemygrave draw. Shared discard timing corrected to defer following sentences until original grouped discards complete, tested AES between two Baiken replacement choices and physicalconservation. AES/online DDD choices/untap ownership/tap choices/final number/draw. Initial load errors from missing new DDD validator shapes repaired; later fixture corrections native paidNEO selection, DDD onlyownattack, already tapped or summoning-sick base choice, JustDiver pending resolution, skipOffer null, real PeachCastle instead wrong Valhalla, Segare swap cancellation expectations and optionalDraw zero/one. Only affected failing cases rerun; no full npm test.",
+        "distinctPassed": 85,
+        "inputs": [
+          {
+            "name": "focused-2588-all",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2588-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 4.043,
+            "log": "tmp/duema-target-10000/focused-2588-all.log",
+            "logSha256": "ce9fb7e3394f5dabdefcf5d63f13a6e7acfaae4640be25259249c794dc3d4a24",
+            "passedCases": [
+              "phase2588 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2588 Russell DDD chooses exactly13 any gravecards shuffles only chosen bottom 0",
+              "phase2588 literal47938 Apul retains all13 gravecards but does not prohibit DDD summon 0",
+              "phase2588 Russell attack repeats mode choice and normal T3 separately 0",
+              "phase2588 Chaos own start counts actual untapped bodies and opponent chooses each tap 0",
+              "phase2588 Chaos optional top2 shields after all enemy bodies tapped also when zero untaps 0",
+              "phase2588 Ooparts paid8 JustDiver and no finalRev outside change 0",
+              "phase2588 Ooparts revolution requires current8000 and Water or Dark 0",
+              "phase2588 literal49035 simultaneous battle deaths of both Ooparts do not draw 0",
+              "phase2588 Russell selected grave payment and copied serializable costs resume encrypted online 0",
+              "phase2588 Russell DDD chooses exactly13 any gravecards shuffles only chosen bottom 1",
+              "phase2588 literal47938 Apul retains all13 gravecards but does not prohibit DDD summon 1",
+              "phase2588 Russell attack repeats mode choice and normal T3 separately 1",
+              "phase2588 Chaos own start counts actual untapped bodies and opponent chooses each tap 1",
+              "phase2588 Chaos optional top2 shields after all enemy bodies tapped also when zero untaps 1",
+              "phase2588 Ooparts paid8 JustDiver and no finalRev outside change 1",
+              "phase2588 Ooparts revolution requires current8000 and Water or Dark 1",
+              "phase2588 literal49035 simultaneous battle deaths of both Ooparts do not draw 1",
+              "phase2588 Russell selected grave payment and copied serializable costs resume encrypted online 1"
+            ],
+            "failedCases": [
+              "phase2588 Russell paid8 optional ordinary GNEO and CIP one mode actual manalock 0",
+              "phase2588 Russell DDD declaration with12 cannot summon and regular mana summon stays available 0",
+              "phase2588 Russell actual Water base enables both modes printed order then physical shield break 0",
+              "phase2588 Russell mana cannot untap next enemy start then unlocks next own start 0",
+              "phase2588 Chaos paid5 printed6500 W2 and protection affects current creatures only 0",
+              "phase2588 literal47350 Chaos protection ends at immediately next opponent start 0",
+              "phase2588 Ooparts revolution on nonDragon Dark9000 and final destroys exact enemy elements 0",
+              "phase2588 Russell paid8 optional ordinary GNEO and CIP one mode actual manalock 1",
+              "phase2588 Russell DDD declaration with12 cannot summon and regular mana summon stays available 1",
+              "phase2588 Russell actual Water base enables both modes printed order then physical shield break 1",
+              "phase2588 Russell mana cannot untap next enemy start then unlocks next own start 1",
+              "phase2588 Chaos paid5 printed6500 W2 and protection affects current creatures only 1",
+              "phase2588 literal47350 Chaos protection ends at immediately next opponent start 1",
+              "phase2588 Ooparts revolution on nonDragon Dark9000 and final destroys exact enemy elements 1"
+            ]
+          },
+          {
+            "name": "focused-2588-fixtures",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "Russell paid8|with12|actual Water base|mana cannot untap|Chaos paid5|literal47350|Ooparts revolution on nonDragon",
+              "tests/standard2588-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.727,
+            "log": "tmp/duema-target-10000/focused-2588-fixtures.log",
+            "logSha256": "116c366fe18fe93ff2d509ce84d7154c572f6b7be4ee21b419edac42abcce4ad",
+            "passedCases": [
+              "phase2588 Russell paid8 optional ordinary GNEO and CIP one mode actual manalock 0",
+              "phase2588 Russell DDD declaration with12 cannot summon and regular mana summon stays available 0",
+              "phase2588 Russell actual Water base enables both modes printed order then physical shield break 0",
+              "phase2588 Russell mana cannot untap next enemy start then unlocks next own start 0",
+              "phase2588 Chaos paid5 printed6500 W2 and protection affects current creatures only 0",
+              "phase2588 literal47350 Chaos protection ends at immediately next opponent start 0",
+              "phase2588 Ooparts revolution on nonDragon Dark9000 and final destroys exact enemy elements 0",
+              "phase2588 Russell paid8 optional ordinary GNEO and CIP one mode actual manalock 1",
+              "phase2588 Russell DDD declaration with12 cannot summon and regular mana summon stays available 1",
+              "phase2588 Russell actual Water base enables both modes printed order then physical shield break 1",
+              "phase2588 Russell mana cannot untap next enemy start then unlocks next own start 1",
+              "phase2588 Chaos paid5 printed6500 W2 and protection affects current creatures only 1",
+              "phase2588 literal47350 Chaos protection ends at immediately next opponent start 1",
+              "phase2588 Ooparts revolution on nonDragon Dark9000 and final destroys exact enemy elements 1"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2588-edges",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "offturn|another pending|untappable|skipped normal|actual NEO|Rindake|DDD Water|literal49034|typed zero|exact lock|lock survives|final again|literal49030",
+              "tests/standard2588-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 3.614,
+            "log": "tmp/duema-target-10000/focused-2588-edges.log",
+            "logSha256": "4883548b8f6f3faa9271adfbd6267e6f77ecbabe5e6a3648f675939592e5f985",
+            "passedCases": [
+              "phase2588 Chaos skipped normal untap and opponent own untap do not inflate own count 0",
+              "phase2588 Chaos actual NEO base gives immediate W2 attack while ordinary source stays sick 0",
+              "phase2588 Russell locked mana resists real Rindake untap then loses lock upon zone change 0",
+              "phase2588 Russell DDD Water base both modes and GNEO leave-under instead body 0",
+              "phase2588 Ooparts typed zero infinity destroy matching cost and lock exact number 0",
+              "phase2588 Ooparts exact lock blocks creature spell Twinface seed execution but allows nonsummon Put 0",
+              "phase2588 Ooparts lock survives its source departure then expires next own start 0",
+              "phase2588 Ooparts cannot use final again after any earlier final this turn 0",
+              "phase2588 Chaos skipped normal untap and opponent own untap do not inflate own count 1",
+              "phase2588 Chaos actual NEO base gives immediate W2 attack while ordinary source stays sick 1",
+              "phase2588 Russell locked mana resists real Rindake untap then loses lock upon zone change 1",
+              "phase2588 Russell DDD Water base both modes and GNEO leave-under instead body 1",
+              "phase2588 Ooparts typed zero infinity destroy matching cost and lock exact number 1",
+              "phase2588 Ooparts exact lock blocks creature spell Twinface seed execution but allows nonsummon Put 1",
+              "phase2588 Ooparts lock survives its source departure then expires next own start 1",
+              "phase2588 Ooparts cannot use final again after any earlier final this turn 1"
+            ],
+            "failedCases": [
+              "phase2588 Chaos offturn native Put protects until immediately next OWN start47350 0",
+              "phase2588 Chaos own untap in another pending real start ability counts even if frozen at normal untap 0",
+              "phase2588 Chaos repeated opponent choice can select same untappable body and no shields 0",
+              "phase2588 literal49034 real LostSoul Baiken bounce retains already-triggered Ooparts draw 0",
+              "phase2588 literal49030 actual extreme-protected Segare cannot replace Ooparts RevolutionChange 0",
+              "phase2588 Chaos offturn native Put protects until immediately next OWN start47350 1",
+              "phase2588 Chaos own untap in another pending real start ability counts even if frozen at normal untap 1",
+              "phase2588 Chaos repeated opponent choice can select same untappable body and no shields 1",
+              "phase2588 literal49034 real LostSoul Baiken bounce retains already-triggered Ooparts draw 1",
+              "phase2588 literal49030 actual extreme-protected Segare cannot replace Ooparts RevolutionChange 1"
+            ]
+          },
+          {
+            "name": "focused-2588-edge-fix",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "offturn|another pending|untappable|literal49034|literal49030",
+              "tests/standard2588-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.168,
+            "log": "tmp/duema-target-10000/focused-2588-edge-fix.log",
+            "logSha256": "7f0bca8e98b5103ca9fc86211bf3049da744ebbcf093a5069a8f1760fb28b1e9",
+            "passedCases": [
+              "phase2588 Chaos offturn native Put protects until immediately next OWN start47350 0",
+              "phase2588 Chaos own untap in another pending real start ability counts even if frozen at normal untap 0",
+              "phase2588 Chaos repeated opponent choice can select same untappable body and no shields 0",
+              "phase2588 literal49034 real LostSoul Baiken bounce retains already-triggered Ooparts draw 0",
+              "phase2588 literal49030 actual extreme-protected Segare cannot replace Ooparts RevolutionChange 0",
+              "phase2588 Chaos offturn native Put protects until immediately next OWN start47350 1",
+              "phase2588 Chaos own untap in another pending real start ability counts even if frozen at normal untap 1",
+              "phase2588 Chaos repeated opponent choice can select same untappable body and no shields 1",
+              "phase2588 literal49034 real LostSoul Baiken bounce retains already-triggered Ooparts draw 1",
+              "phase2588 literal49030 actual extreme-protected Segare cannot replace Ooparts RevolutionChange 1"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2588-continuations",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "actual own DDD|resolved protection|multiple sources|custom number42|number and draw|tap choices resume|any-origin",
+              "tests/standard2588-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 3.402,
+            "log": "tmp/duema-target-10000/focused-2588-continuations.log",
+            "logSha256": "8fd1b153865ff0b1b1249bd7e130e8c4ee32ef7b875f61f61da8e406b746aba4",
+            "passedCases": [
+              "phase2588 Chaos actual own DDD pays Light3 without ordinary5 and protects current bodies 0",
+              "phase2588 Chaos resolved protection remains when recipient ability ignored and source returns to hand 0",
+              "phase2588 native custom number42 final chooses value beyond default number buttons 0",
+              "phase2588 Ooparts number and draw continuations resume encrypted native account service 0",
+              "phase2588 Chaos opponent tap choices resume AES with untap ownership history unchanged 0",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,hand",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,deck",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,mana",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,battle",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,shields",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,extra",
+              "phase2588 Chaos actual own DDD pays Light3 without ordinary5 and protects current bodies 1",
+              "phase2588 Chaos resolved protection remains when recipient ability ignored and source returns to hand 1",
+              "phase2588 native custom number42 final chooses value beyond default number buttons 1",
+              "phase2588 Ooparts number and draw continuations resume encrypted native account service 1",
+              "phase2588 Chaos opponent tap choices resume AES with untap ownership history unchanged 1",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,hand",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,deck",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,mana",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,battle",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,shields",
+              "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,extra"
+            ],
+            "failedCases": [
+              "phase2588 Ooparts multiple sources each draw per actual enemy physical card and may decline 0",
+              "phase2588 Ooparts multiple sources each draw per actual enemy physical card and may decline 1"
+            ]
+          },
+          {
+            "name": "focused-2588-final-edge",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "multiple sources|deferred Baiken",
+              "tests/standard2588-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.147,
+            "log": "tmp/duema-target-10000/focused-2588-final-edge.log",
+            "logSha256": "c3196fb061ec8b41993fe5ebd447a968480d9a8dd53712f291e0edbe736dca79",
+            "passedCases": [
+              "phase2588 Ooparts multiple sources each draw per actual enemy physical card and may decline 0",
+              "phase2588 Ooparts multiple sources each draw per actual enemy physical card and may decline 1",
+              "phase2588 deferred Baiken following sentences wait for all discards and serialize between replacements 0",
+              "phase2588 deferred Baiken following sentences wait for all discards and serialize between replacements 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2588 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell paid8 optional ordinary GNEO and CIP one mode actual manalock 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell DDD chooses exactly13 any gravecards shuffles only chosen bottom 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 literal47938 Apul retains all13 gravecards but does not prohibit DDD summon 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell DDD declaration with12 cannot summon and regular mana summon stays available 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell actual Water base enables both modes printed order then physical shield break 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell attack repeats mode choice and normal T3 separately 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell mana cannot untap next enemy start then unlocks next own start 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos paid5 printed6500 W2 and protection affects current creatures only 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 literal47350 Chaos protection ends at immediately next opponent start 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos own start counts actual untapped bodies and opponent chooses each tap 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos optional top2 shields after all enemy bodies tapped also when zero untaps 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts paid8 JustDiver and no finalRev outside change 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts revolution on nonDragon Dark9000 and final destroys exact enemy elements 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts revolution requires current8000 and Water or Dark 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 literal49035 simultaneous battle deaths of both Ooparts do not draw 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell selected grave payment and copied serializable costs resume encrypted online 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell paid8 optional ordinary GNEO and CIP one mode actual manalock 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell DDD chooses exactly13 any gravecards shuffles only chosen bottom 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 literal47938 Apul retains all13 gravecards but does not prohibit DDD summon 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell DDD declaration with12 cannot summon and regular mana summon stays available 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell actual Water base enables both modes printed order then physical shield break 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell attack repeats mode choice and normal T3 separately 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell mana cannot untap next enemy start then unlocks next own start 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos paid5 printed6500 W2 and protection affects current creatures only 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 literal47350 Chaos protection ends at immediately next opponent start 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos own start counts actual untapped bodies and opponent chooses each tap 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos optional top2 shields after all enemy bodies tapped also when zero untaps 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts paid8 JustDiver and no finalRev outside change 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts revolution on nonDragon Dark9000 and final destroys exact enemy elements 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts revolution requires current8000 and Water or Dark 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 literal49035 simultaneous battle deaths of both Ooparts do not draw 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell selected grave payment and copied serializable costs resume encrypted online 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos offturn native Put protects until immediately next OWN start47350 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos own untap in another pending real start ability counts even if frozen at normal untap 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos repeated opponent choice can select same untappable body and no shields 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos skipped normal untap and opponent own untap do not inflate own count 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos actual NEO base gives immediate W2 attack while ordinary source stays sick 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell locked mana resists real Rindake untap then loses lock upon zone change 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell DDD Water base both modes and GNEO leave-under instead body 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 literal49034 real LostSoul Baiken bounce retains already-triggered Ooparts draw 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts typed zero infinity destroy matching cost and lock exact number 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts exact lock blocks creature spell Twinface seed execution but allows nonsummon Put 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts lock survives its source departure then expires next own start 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts cannot use final again after any earlier final this turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 literal49030 actual extreme-protected Segare cannot replace Ooparts RevolutionChange 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos offturn native Put protects until immediately next OWN start47350 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos own untap in another pending real start ability counts even if frozen at normal untap 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos repeated opponent choice can select same untappable body and no shields 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos skipped normal untap and opponent own untap do not inflate own count 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos actual NEO base gives immediate W2 attack while ordinary source stays sick 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell locked mana resists real Rindake untap then loses lock upon zone change 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Russell DDD Water base both modes and GNEO leave-under instead body 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 literal49034 real LostSoul Baiken bounce retains already-triggered Ooparts draw 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts typed zero infinity destroy matching cost and lock exact number 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts exact lock blocks creature spell Twinface seed execution but allows nonsummon Put 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts lock survives its source departure then expires next own start 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts cannot use final again after any earlier final this turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 literal49030 actual extreme-protected Segare cannot replace Ooparts RevolutionChange 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos actual own DDD pays Light3 without ordinary5 and protects current bodies 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos resolved protection remains when recipient ability ignored and source returns to hand 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts multiple sources each draw per actual enemy physical card and may decline 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 native custom number42 final chooses value beyond default number buttons 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts number and draw continuations resume encrypted native account service 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos opponent tap choices resume AES with untap ownership history unchanged 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,battle",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 0,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos actual own DDD pays Light3 without ordinary5 and protects current bodies 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos resolved protection remains when recipient ability ignored and source returns to hand 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts multiple sources each draw per actual enemy physical card and may decline 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 native custom number42 final chooses value beyond default number buttons 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts number and draw continuations resume encrypted native account service 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Chaos opponent tap choices resume AES with untap ownership history unchanged 1",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,battle",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2588 Ooparts actual any-origin enemy grave arrival draws exactly once 1,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2588 deferred Baiken following sentences wait for all discards and serialize between replacements 0",
+            "passed": true
+          },
+          {
+            "name": "phase2588 deferred Baiken following sentences wait for all discards and serialize between replacements 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "d43d4404a710b9b9866b9700168c5d1990996ccfe74868e34009eb2394f1eee3"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2587,
-    "nextPhase": 2588,
+    "lastVerifiedPhase": 2588,
+    "nextPhase": 2589,
     "workInProgress": null,
     "nextCandidates": [
       "dmr06-s01",
@@ -790750,12 +791619,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2587,
-      "baseline": "4ab38f9570f426002290912da2deef5a75308cc0",
-      "supportedNames": 11637,
-      "artifact": "tools/target10000-registration-checkpoint-2587.json",
-      "checkedAt": "2026-12-04T06:05:07.614Z",
-      "localCommit": "d514b103e19c816ce13ae17d0e2f9fccc9b2bcd0"
+      "phase": 2588,
+      "baseline": "8e8d45a86b3df752fbc7cec835c95b34a5a00fc4",
+      "supportedNames": 11640,
+      "artifact": "tools/target10000-registration-checkpoint-2588.json",
+      "checkedAt": "2026-12-04T06:45:04.275Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -793874,8 +794742,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11637,
-      "remaining": 212,
+      "currentNames": 11640,
+      "remaining": 209,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -793884,19 +794752,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2587,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2587.json",
+      "lastPhase": 2588,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2588.json",
       "nextCandidates": [
         "dmr06-s01",
         "dmrp21-025",
         "dm26ex5-S005"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "d514b103e19c816ce13ae17d0e2f9fccc9b2bcd0",
-      "lastVerifiedCommit": "d514b103e19c816ce13ae17d0e2f9fccc9b2bcd0",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11637 plus known pending 207 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11640 plus known pending 204 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11844,
       "additionalDistinctDiscoveryNeeded": 5,
@@ -793907,8 +794775,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 5,
-      "addedNames": 161,
-      "knownPendingNames": 207,
+      "addedNames": 164,
+      "knownPendingNames": 204,
       "additionalDistinctDiscoveriesRequired": 5,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07"
     },
@@ -826272,7 +827140,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2587,
+      "phase": 2588,
       "registeredCardVerificationPending": [
         {
           "id": "dmex16-076",
@@ -826820,8 +827688,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11637,
-      "remaining": 212,
+      "currentNames": 11640,
+      "remaining": 209,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -826830,19 +827698,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2587,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2587.json",
+      "lastPhase": 2588,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2588.json",
       "nextCandidates": [
         "dmr06-s01",
         "dmrp21-025",
         "dm26ex5-S005"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "d514b103e19c816ce13ae17d0e2f9fccc9b2bcd0",
-      "lastVerifiedCommit": "d514b103e19c816ce13ae17d0e2f9fccc9b2bcd0",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11637 plus known pending 207 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11640 plus known pending 204 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11844,
       "additionalDistinctDiscoveryNeeded": 5,
@@ -826853,8 +827721,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 5,
-      "addedNames": 282,
-      "knownPendingNames": 207,
+      "addedNames": 285,
+      "knownPendingNames": 204,
       "additionalDistinctDiscoveriesRequired": 5
     },
     "researchContinuation": {
@@ -879509,10 +880377,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2587,
+    "phase": 2588,
     "threshold": 11849,
-    "supportedNames": 11637,
-    "pendingNames": 207,
+    "supportedNames": 11640,
+    "pendingNames": 204,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -879521,7 +880389,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2587.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2588.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

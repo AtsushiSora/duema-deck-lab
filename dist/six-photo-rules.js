@@ -1,3 +1,4 @@
+import {createDddStart2588} from './ddd-start2588.js';
 import {createShieldUse2587} from './shield-use2587.js';
 import {createUnderReveal2586} from './under-reveal2586.js';
 import {createHandReveal2583} from './hand-reveal2583.js';
@@ -45,6 +46,7 @@ export function createSixPhotoRules(api){
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
  const raid764=createChampionRaid(api,'g34_');
  const reveal2583=createHandReveal2583(api,{matches:(...a)=>matches(...a),look:(...a)=>look(...a),release:(...a)=>release(...a),canPut:(...a)=>canPut(...a)});
+ const ddd2588=createDddStart2588(api,{start:(...a)=>start(...a),host:(...a)=>sourceHost474(...a),neo:(...a)=>sourceNeo563(...a)});
  const shield2587=createShieldUse2587(api,{start:(...a)=>start(...a)});
  const under2586=createUnderReveal2586(api,{sourceHost:sourceHost474,look:(...a)=>look(...a),start:(...a)=>start(...a)});
  const mela2582=createMelaBeat2582(api,{start:(...a)=>start(...a),host:(...a)=>sourceHost474(...a),move:(...a)=>move(...a)});
@@ -281,7 +283,7 @@ export function createSixPhotoRules(api){
   return own&&enemy&&own.p!==enemy.p&&[own.x,enemy.x].every(x=>!x.sealed&&api.isCreature(s,x))?[own,enemy]:null;
  }
  // Public history counts creatures, not repeated untaps. Evolution keeps a creature's identity.
- function recordUntap472(s,p,x){if(x.sealed||!api.isCreature(s,x)||!s.players[p].battle.includes(x))return;const refs=api.allLayers(x).map(key),h=s.g472Untapped?.turn===s.turn?s.g472Untapped:(s.g472Untapped={turn:s.turn,groups:[]}),seen=h.groups.filter(xs=>xs.some(k=>refs.includes(k)));if(seen.length){for(const xs of seen)for(const k of refs)if(!xs.includes(k))xs.push(k);}else h.groups.push(refs);}
+ function recordUntap472(s,p,x){if(x.sealed||!api.isCreature(s,x)||!s.players[p].battle.includes(x))return;const refs=api.allLayers(x).map(key),h=s.g472Untapped?.turn===s.turn?s.g472Untapped:(s.g472Untapped={turn:s.turn,groups:[]});h.controllers??={};for(const ref of refs)h.controllers[ref]=(h.controllers[ref]||0)|(1<<p);const seen=h.groups.filter(xs=>xs.some(k=>refs.includes(k)));if(seen.length){for(const xs of seen)for(const k of refs)if(!xs.includes(k))xs.push(k);}else h.groups.push(refs);}
  // These resolved reductions expire on the next matching use, including free uses.
  function reductionMatches456(c,r){const f=r.filter||{};return !c.crossing&&(!r.type||c.type===r.type)&&(!f.race||race(c,f.race))&&(!f.color||colors(c).includes(f.color))&&(!f.g756Colorless||colors(c).length===0)&&(f.minPower===undefined||c.power==='∞'||Number(c.power)>=f.minPower);}
  const reductionActive2024=(s,r)=>r.g2072SpellEffect?!api.spellIgnored(s,{type:'spell',cost:cost(faces(card(r.source)).find(c=>c.type==='spell')||card(r.source)),spellSource:r.source}):!r.g2024Duelist||!api.spellIgnored(s,{type:'spell',cost:cost(card(r.source)),spellSource:r.source});
@@ -3279,7 +3281,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
+ function run(s,t){if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
  if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_OraSpell2434':{
   const n=cost({cost:t.spellCost}),rows=api.oraSpellCards2434(s,t.p,n);
@@ -6470,7 +6472,7 @@ export function createSixPhotoRules(api){
  case'g34_BlockPowerTurn1154':
   (s.extLimits??=[]).push({kind:'g1154BlockPower',player:t.p,source:t.source,power:t.power,expires:'end',who:s.active});
   break;
- case'g34_GroupLasting412':for(const {p,y}of groupPowerRows(s,t))(s.extLimits??=[]).push({kind:t.destroySafe?'g409AttackEffect':'g412ExtraBreak',player:p,ref:{uid:y.uid,incarnation:y.incarnation||0},source:t.source,...(t.destroySafe?{effect:'destroySafe',expires:t.untilEnd?'end':'start',who:t.untilEnd?s.active:t.p}:{amount:t.extraBreak,expires:'end',who:s.active,...(t.g969FollowControl?{g969FollowControl:true}:{}),...(t.spell?{spellCost:cost(faces(card(t.source)).at(-1))}:{})})});break;
+ case'g34_GroupLasting412':for(const {p,y}of groupPowerRows(s,t))(s.extLimits??=[]).push({kind:t.destroySafe?'g409AttackEffect':'g412ExtraBreak',player:p,ref:{uid:y.uid,incarnation:y.incarnation||0},source:t.source,...(t.destroySafe?{effect:'destroySafe',expires:t.untilEnd?'end':'start',who:t.untilEnd?s.active:t.g2588NextTurn?1-s.active:t.p}:{amount:t.extraBreak,expires:'end',who:s.active,...(t.g969FollowControl?{g969FollowControl:true}:{}),...(t.spell?{spellCost:cost(faces(card(t.source)).at(-1))}:{})})});break;
  case'g34_ChainDestroy838':{
   choice(s,t,'破壊する相手のクリーチャーを選ぶ',chainOptions838(s,t.p));
   break;
@@ -12151,7 +12153,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(shield2587.chosen(s,t,v))return true;if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(ddd2588.chosen(s,t,v))return true;if(shield2587.chosen(s,t,v))return true;if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_OraSpell2434':{
   const x=api.oraSpellCards2434(s,t.p,cost({cost:t.spellCost})).find(x=>x.uid===v);
   if(x)api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_NullifyOraSpell2434'});
@@ -16091,6 +16093,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  useOnce2348Blocked,
  allowedCast(s,p,c){
+  if((s.extLimits||[]).some(l=>l.kind==='g2588ExactExecution'&&l.player===p&&cost(c)===(l.cost==='∞'?Infinity:l.cost)))return false;
   if(c.type==='spell'&&useOnce2348Blocked(s,p))return false;
   if(c.type==='creature'&&s.active===p&&(s.extLimits||[]).some(l=>l.kind==='g2324ExactSummonLock'&&l.player===p&&l.active&&s.players[p].turns>l.afterTurns&&cost(c)===(l.cost==='∞'?Infinity:l.cost)))return false;
   if(c.g2305Poison&&!api.spellIgnored(s,c)&&!creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&colors(effective(x,s)).includes('闇')))return false;
