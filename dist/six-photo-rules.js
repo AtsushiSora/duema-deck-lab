@@ -7322,6 +7322,14 @@ export function createSixPhotoRules(api){
   api.log(s,t.p,'triggerDeclare',card(y).name+'のサバキZを宣言',{cardId:y.cardId});
   break;
  }
+ case'g34_SoulReset2609':{
+  const owner=t.owner??1-t.p,index=t.index??0,zones=['battle','hand','mana','shields','grave'];
+  if(index>=zones.length){api.moveBattleCardSweep(s,(t.rows||[]).filter(r=>r.origin==='battle').map(r=>({player:owner,uid:r.uid})),t.controller??t.p,{g2033PhysicalMove:true,g2033To:'deck',g1805NotDestroyed:true,g2609SoulZones:{owner,rows:t.rows||[],source:t.source}});break;}
+  const origin=zones[index],own=s.players[owner];
+  const rows=origin==='shields'?own.shields.flatMap((root,i)=>api.shieldCards(root).map((x,j)=>({x,p:owner,origin,label:'シールド '+(i+1)+' のカード '+(j+1)+(x.faceUp?'：'+card(x).name:'')}))):[...cardMoveRows579(s,{...t,p:owner,owner,zones:[origin],g970AfterMove:true}).values()].filter(r=>origin!=='battle'||api.targetable(s,owner,owner,r.x));
+  if(!rows.length){put(s,{...t,index:index+1});break;}
+  choice(s,{...t,p:owner,controller:t.controller??t.p,owner,index},({battle:'バトルゾーン',hand:'手札',mana:'マナ',shields:'シールド',grave:'墓地'}[origin])+'から山札に戻す自分のカードを1枚選ぶ',rows.map(r=>opt(r.label,{uid:r.x.uid,origin,serial:r.x.zoneSerial||0,allowed:api.canMoveZone(s,owner,origin)},0,origin==='shields'&&!r.x.faceUp?undefined:r.x.cardId)));break;
+ }
  case'g34_WorldReset2381':api.allDelete1347(s,t.p,t.source,{}, {uid:t.uid,incarnation:t.incarnation||0});break;
  case'g34_AllDelete1347':api.allDelete1347(s,t.p,t.source);break;
  case'g34_Rainbarrel2128':{
@@ -14833,6 +14841,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_SoulReset2609':put(s,{...t,index:t.index+1,rows:[...(t.rows||[]),v]});break;
  case'g34_PsychicLink1355':{
   const host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
   const uids=t.partners?v:[v];
@@ -15916,7 +15925,7 @@ export function createSixPhotoRules(api){
   return s.players[p].hand.filter(x=>!x.faceDown&&(card(x).g2123FirstField||card(x).g2244Smith&&s.first===1-p)&&!api.handAbilityIgnored(s,x)).map(x=>({
    player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task(card(x).g2244Smith?'g34_Smith2244':'g34_FirstField2123',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}));
  },
- turnStart(s,p,tappedBefore){if(s.extLimits){s.extLimits=s.extLimits.filter(l=>l.kind!=='g2227MomoMana'||s.players[l.player].turns<=l.targetTurns);s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&l.activeTurn!==undefined&&l.activeTurn!==s.turn));for(const l of s.extLimits)if(l.kind==='g546Force'&&l.when==='nextOpponent'&&p===1-l.controller&&s.turn>l.turn)l.activeTurn=s.turn;}const delayed537=collect537(s,'nextOwnStart',p),generic=[p,1-p].flatMap(controller=>s.players[controller].battle.filter(x=>!x.sealed&&(api.isCreature(s,x)||card(x).type==='weapon'&&card(x).dragheart||card(x).g2034Lotus||card(x).type==='aura'||card(x).type==='field'&&(card(x).dragheart||effective(x,s).g1651BounceStopRace||effective(x,s).g1669D2Start)||effective(x,s).g461TurnPlayer)).flatMap(x=>{const c=effective(x,s);if(controller===p&&c.g2302JudaiRelease&&!judaiReady2302(s,controller))return [];const entryLinkedMuted=c.g2487EntryLinkedStart&&s.players[1-controller].battle.some(y=>!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&!api.ignored(s,y)&&effective(y,s).g1275Brakkio);const defs=entryLinkedMuted?undefined:c[controller===p?'g174Start':'g179OpponentStart']||(controller===p&&c.g2034Lotus?[{op:'LotusUpkeep2034'}]:undefined);if(defs?.[0]?.op==='PsychicLink1355'&&!psychicLinkChoices1358(s,controller,x,defs[0]).length)return [];if(c.g754StartTapped&&!(controller===p?tappedBefore?.has(x.uid):x.tapped))return [];const abilities=[...(defs?[{defs}]:[]),...(controller===p?c.g1730OwnStartAbilities||[]:[]),...(controller===p&&c.g1974Jaguar&&x.g1974Entry?.active===p&&x.g1974Entry.ownTurn===s.players[p].turns-1?[{defs:[{op:'JaguarUpkeep1974'}]}]:[])];
+ turnStart(s,p,tappedBefore){if(s.extLimits){s.extLimits=s.extLimits.filter(l=>l.kind!=='g2227MomoMana'||s.players[l.player].turns<=l.targetTurns);s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&l.activeTurn!==undefined&&l.activeTurn!==s.turn));for(const l of s.extLimits)if(l.kind==='g546Force'&&l.when==='nextOpponent'&&p===1-l.controller&&s.turn>l.turn)l.activeTurn=s.turn;}const delayed537=collect537(s,'nextOwnStart',p),generic=[p,1-p].flatMap(controller=>s.players[controller].battle.filter(x=>!x.sealed&&(api.isCreature(s,x)||card(x).type==='weapon'&&card(x).dragheart||card(x).g2034Lotus||card(x).type==='aura'||card(x).type==='field'&&(card(x).dragheart||effective(x,s).g1651BounceStopRace||effective(x,s).g1669D2Start)||effective(x,s).g461TurnPlayer)).flatMap(x=>{const c=effective(x,s);if(controller===p&&c.g2302JudaiRelease&&!judaiReady2302(s,controller))return [];const entryLinkedMuted=c.g2487EntryLinkedStart&&s.players[1-controller].battle.some(y=>!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&!api.ignored(s,y)&&effective(y,s).g1275Brakkio);const defs=entryLinkedMuted?undefined:c[controller===p?'g174Start':'g179OpponentStart']||(controller===p&&c.g2034Lotus?[{op:'LotusUpkeep2034'}]:undefined);if(defs?.[0]?.op==='PsychicLink1355'&&!defs[0].g2609ResolutionOnly&&!psychicLinkChoices1358(s,controller,x,defs[0]).length)return [];if(c.g754StartTapped&&!(controller===p?tappedBefore?.has(x.uid):x.tapped))return [];const abilities=[...(defs?[{defs}]:[]),...(controller===p?c.g1730OwnStartAbilities||[]:[]),...(controller===p&&c.g1974Jaguar&&x.g1974Entry?.active===p&&x.g1974Entry.ownTurn===s.players[p].turns-1?[{defs:[{op:'JaguarUpkeep1974'}]}]:[])];
  return abilities.map(({defs,label})=>({player:controller,uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',...(label?{label}:{}),task:task('g34_Sequence',controller,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}));})); for(const host of s.players[p].battle)if(!host.sealed&&!host.faceDown&&api.isCreature(s,host)&&!api.ignored(s,host))for(const part of[host,...(host.godLinks||[])]){
   const defs=card({...part,godLinks:[]}).g2460GodStart;
   if(defs)generic.push({player:p,uid:part.uid,source:part.cardId,effect:'extended',task:task('g34_Sequence',p,part.cardId,{uid:part.uid,incarnation:part.incarnation||0,defs})});

@@ -395368,22 +395368,153 @@
       ],
       "supportBatch": "phase-2608",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-062",
+      "name": "静かなる龍跡 B=G=W",
+      "civ": "光/水/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "このドラグハートが出た時、自分の山札の上から３枚を見る。その中から１枚をシールド化し、１枚を手札に加え、残りの１枚をマナゾーンに置く。\n【覚醒リンク面】\nこのクリーチャーが龍解した時、相手はバトルゾーン、手札、マナゾーン、シールドゾーン、墓地から自身のカードを１枚ずつ選び、自身の山札に加えてシャッフルする。\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\n龍魂回避：このクリーチャーが離れる時、かわりにそのドラグハート・セルの中から１つを選んで超次元ゾーンに戻し、残りのカードを裏返す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-062",
+      "limit": 4,
+      "dragheart": true,
+      "g2609SoulCell": true,
+      "g1355LinkedFace": {
+        "name": "龍魂合体 オール・オーバー・ザ・ワールド",
+        "type": "creature",
+        "cost": 50,
+        "power": 50000,
+        "race": "ワールド・コマンド・ドラゴン",
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "breaker": "∞",
+        "g2609SoulEvasion": true,
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "SoulReset2609"
+          }
+        ],
+        "g2381SuperCreature": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-062b.jpg"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "g255Distribute": true,
+          "stages": [
+            {
+              "to": "shields",
+              "n": 1
+            },
+            {
+              "to": "hand",
+              "n": 1
+            },
+            {
+              "to": "mana",
+              "n": 1,
+              "tapMulticolor": true
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "supportBatch": "phase-2609",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex2-065",
+      "name": "荒ぶる龍跡 B=G=R",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "このドラグハートが出た時、相手のエレメントを１つ選び、破壊する。\n合体龍解：自分のターンのはじめに、自分の《静かなる龍跡 B=G=W》があれば、このドラグハートとその《静かなる龍跡 B=G=W》１つを裏返しリンクさせる。\n【覚醒リンク面】\nこのクリーチャーが龍解した時、相手はバトルゾーン、手札、マナゾーン、シールドゾーン、墓地から自身のカードを１枚ずつ選び、自身の山札に加えてシャッフルする。\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\n龍魂回避：このクリーチャーが離れる時、かわりにそのドラグハート・セルの中から１つを選んで超次元ゾーンに戻し、残りのカードを裏返す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-065",
+      "limit": 4,
+      "dragheart": true,
+      "g2609SoulCell": true,
+      "g1355LinkedFace": {
+        "name": "龍魂合体 オール・オーバー・ザ・ワールド",
+        "type": "creature",
+        "cost": 50,
+        "power": 50000,
+        "race": "ワールド・コマンド・ドラゴン",
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "breaker": "∞",
+        "g2609SoulEvasion": true,
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "SoulReset2609"
+          }
+        ],
+        "g2381SuperCreature": true,
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-065b.jpg"
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "element": true,
+          "to": "grave",
+          "filter": {}
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "PsychicLink1355",
+          "partners": [
+            "dm25ex2-062"
+          ],
+          "g2609ResolutionOnly": true
+        }
+      ],
+      "supportBatch": "phase-2609",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2608,
-    "checkedAt": "2026-12-04T13:56:57.750Z",
-    "baseCount": 11664,
-    "newEffectCards": 1,
+    "phase": 2609,
+    "checkedAt": "2026-12-04T14:13:30.827Z",
+    "baseCount": 11665,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11665,
+    "totalCount": 11667,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42478/",
-      "https://dm.takaratomy.co.jp/rule/qa/42482/",
-      "https://dm.takaratomy.co.jp/rule/qa/42479/",
-      "https://dm.takaratomy.co.jp/rule/qa/42480/",
-      "https://dm.takaratomy.co.jp/rule/qa/42481/"
+      "https://dm.takaratomy.co.jp/rule/qa/47466/",
+      "https://dm.takaratomy.co.jp/rule/qa/47466/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -437514,6 +437645,25 @@
         "totalCount": 11664,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2608,
+        "checkedAt": "2026-12-04T13:56:57.750Z",
+        "baseCount": 11664,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11665,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42478/",
+          "https://dm.takaratomy.co.jp/rule/qa/42482/",
+          "https://dm.takaratomy.co.jp/rule/qa/42479/",
+          "https://dm.takaratomy.co.jp/rule/qa/42480/",
+          "https://dm.takaratomy.co.jp/rule/qa/42481/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
