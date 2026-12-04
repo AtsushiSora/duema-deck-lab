@@ -4601,6 +4601,19 @@ export function createSixPhotoRules(api){
  }
  case'g34_FinishPlayersDraw461':{const g=s.g461DrawGroups?.[t.group];if(g){delete s.g461DrawGroups[t.group];put(s,...g.ps.filter(p=>g.drawn.includes(p)).map(p=>task('discard',p,g.source,{n:g.discard,causedBy:g.controller,selfDiscard:g.controller===p,controller:g.controller})));}break;}
  // Match the chosen physical card before discard replacements, then use the batch's actual result.
+ case'g34_JorandDiscard2579':
+  if(own.hand.length)choice(s,t,'手札を1枚捨てる',own.hand.map(y=>opt(card(y).name,y.uid,12-Math.min(24,cost(card(y))),y.cardId)));
+  else start(s,t,[{op:'Target',to:'grave',filter:{maxPower:9000,g199Power:true}}]);
+  break;
+ case'g34_JorandAfter2579':
+  put(s,{...t,op:'g34_JorandBorrow2579'});
+  start(s,t,[{op:'Target',to:'grave',filter:{maxPower:9000,g199Power:true}}]);
+  break;
+ case'g34_JorandBorrow2579':
+  if(t.discarded&&t.entries?.length)choice(s,t,'捨てたクリーチャーの「出た時」の能力を1つ使う？',[
+   ...t.entries.map((entry,index)=>opt(entry.label,index,20,t.borrowed)),skip()
+  ]);
+  break;
  case'g34_DiscardMatch517':if(!own.hand.length)api.draw(s,t.p,1);else choice(s,t,'捨てる手札を1枚選ぶ',own.hand.map(y=>{const n=1+(matches(s,t.p,y,t.filter)?1:0);return opt(card(y).name,y.uid,(own.deck.length<=n?-1000:15+(n-1)*10)-Math.min(30,cost(card(y))),y.cardId);}));break;
  case'g34_HandFollow584':{
   const owner=discardOwner584(t),hand=s.players[owner].hand;
@@ -14585,6 +14598,17 @@ export function createSixPhotoRules(api){
    api.discardSelected(s,t.p,[t.payment],t.source,t.p,{...t,op:'g34_SabakiDeclared1348'});
   break;
  }
+ case'g34_JorandDiscard2579':{
+  const y=own.hand.find(y=>y.uid===v);if(!y)break;
+  const c=faces(api.zoneCard(s,t.p,y,'hand')).find(c=>c.type==='creature'&&(race(c,'ジョーカーズ')||race(c,'ビートジョッキー'))),text=String(c?.text||'').split(/【呪文(?:面|側)】/,1)[0];
+  const literal=text.split('\n').filter(line=>/^このクリーチャーが(?:バトルゾーンに)?出た時/.test(line.normalize('NFKC').replace(/^\s*■?\s*/,''))).length;
+  const entries=literal?api.entryAbilities(s,t.p,c.id,{uid:t.uid,incarnation:t.incarnation||0,source:t.source,literal}).filter(e=>e.label!=='召喚による登場時の能力'):[];
+  // Snapshot characteristics in hand; the native result distinguishes an actual discard
+  // from replacement without requiring the card to remain in the graveyard afterward.
+  api.discardSelected(s,t.p,[y.uid],t.source,t.p,null,{...t,op:'g34_JorandAfter2579',entries,borrowed:c?.id});
+  break;
+ }
+ case'g34_JorandBorrow2579':if(v!==null&&Number.isInteger(v)&&t.entries?.[v])api.enqueue(s,t.p,t.entries[v]);break;
  case'g34_DiscardMatch517':{const y=own.hand.find(y=>y.uid===v);if(y)api.discardSelected(s,t.p,[y.uid],t.source,t.p,null,{op:'g34_DrawAfterDiscard517',p:t.p,source:t.source,matches:matches(s,t.p,y,t.filter)});else api.draw(s,t.p,1);break;}
  case'g34_MillTapped782':{
   if(!v)break;
