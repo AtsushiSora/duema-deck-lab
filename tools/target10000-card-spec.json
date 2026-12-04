@@ -196183,5 +196183,291 @@
         }
       ]
     }
+  },
+  "dmrp03-m01": {
+    "phase": 2582,
+    "faces": [
+      {
+        "name": "メラビート・ザ・ジョニー",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "スピードアタッカー\nW・ブレイカー\nマスター・W・メラビート：このクリーチャーが召喚によってバトルゾーンに出た時、「Ｊ・Ｏ・Ｅ」能力を持つジョーカーズを２体まで、自分の手札からバトルゾーンに出す。このターンの終わりに、それらを好きな順序で自分の山札の一番下に置き、その後、こうして下に置いたクリーチャー１体につき、カードを１枚引く。\nこのクリーチャーがバトルゾーンに出た時、バトルゾーンに自分のジョーカーズが５体以上あれば、相手のクリーチャーをすべて破壊する。",
+        "race": "ジョーカーズ",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "filter": {
+                "creature": true,
+                "race": "ジョーカーズ"
+              },
+              "min": 5
+            }
+          },
+          "defs": [
+            {
+              "op": "Sweep",
+              "to": "grave",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "g1698SummonEntry": [
+        {
+          "op": "MelaBeatDeploy2582"
+        }
+      ]
+    }
+  },
+  "dmex19-m35": {
+    "phase": 2582,
+    "faces": [
+      {
+        "name": "メラビート・ザ・ジョニー",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "スピードアタッカー\nW・ブレイカー\nマスター・W・メラビート：このクリーチャーが召喚によって出た時、「Ｊ・Ｏ・Ｅ」能力を持つジョーカーズを２体まで、自分の手札から出す。このターンの終わりに、それらを好きな順序で山札の下に置き、その後、こうして下に置いたクリーチャー１体につき、カードを１枚引く。\nこのクリーチャーが出た時、自分のジョーカーズが５体以上あれば、相手のクリーチャーをすべて破壊する。",
+        "race": "ジョーカーズ",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "filter": {
+                "creature": true,
+                "race": "ジョーカーズ"
+              },
+              "min": 5
+            }
+          },
+          "defs": [
+            {
+              "op": "Sweep",
+              "to": "grave",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "g1698SummonEntry": [
+        {
+          "op": "MelaBeatDeploy2582"
+        }
+      ]
+    }
+  },
+  "dm23ex2-020": {
+    "phase": 2582,
+    "faces": [
+      {
+        "name": "頂上電融 ジョルト・ザ・ジョクスト4th",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火/自然",
+        "civilizations": [
+          "水",
+          "火",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "EXライフ\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーはブロックされない。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\n各ターン、このクリーチャーがはじめてタップした時、自分のマナゾーンにドラゴンまたはジョーカーズが合計５枚以上あれば、このクリーチャーをアンタップする。\nこのクリーチャーの攻撃の終わりに、相手のシールドもクリーチャーもなければ、自分はゲームに勝つ。",
+        "race": "ディスペクター/ガイアール・コマンド・ドラゴン/ジョーカーズ",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "unblockable": true,
+      "g34Attack": [
+        {
+          "op": "Fight240",
+          "self": true,
+          "optional": true
+        }
+      ],
+      "g219FirstTap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "any": [
+                  {
+                    "anyFaceRace": "ドラゴン"
+                  },
+                  {
+                    "anyFaceRace": "ジョーカーズ"
+                  }
+                ]
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ],
+      "g474AttackEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "all": [
+              {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "opponent": true,
+                  "max": 0
+                }
+              },
+              {
+                "g370BattleCount": {
+                  "opponent": true,
+                  "filter": {
+                    "creature": true
+                  },
+                  "max": 0
+                }
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "Win871",
+              "reason": "相手のシールドもクリーチャーもなく攻撃終了"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26ex1-031": {
+    "phase": 2582,
+    "faces": [
+      {
+        "name": "頂上電融 ジョルト・ザ・ジョクスト4th",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/火/自然",
+        "civilizations": [
+          "水",
+          "火",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "EXライフ\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーはブロックされない。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\n各ターン、このクリーチャーがはじめてタップした時、自分のマナゾーンにドラゴン・カードまたはジョーカーズ・カードが合計５枚以上あれば、このクリーチャーをアンタップする。\nこのクリーチャーの攻撃の終わりに、相手のシールドもクリーチャーもなければ、自分はゲームに勝つ。",
+        "race": "ディスペクター/ガイアール・コマンド・ドラゴン/ジョーカーズ",
+        "powerText": "10000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "unblockable": true,
+      "g34Attack": [
+        {
+          "op": "Fight240",
+          "self": true,
+          "optional": true
+        }
+      ],
+      "g219FirstTap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "any": [
+                  {
+                    "anyFaceRace": "ドラゴン"
+                  },
+                  {
+                    "anyFaceRace": "ジョーカーズ"
+                  }
+                ]
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ],
+      "g474AttackEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "all": [
+              {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "opponent": true,
+                  "max": 0
+                }
+              },
+              {
+                "g370BattleCount": {
+                  "opponent": true,
+                  "filter": {
+                    "creature": true
+                  },
+                  "max": 0
+                }
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "Win871",
+              "reason": "相手のシールドもクリーチャーもなく攻撃終了"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

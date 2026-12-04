@@ -11,15 +11,18 @@ export function createTravelRules(api){
  function declareDash(s,t){if(!t.remaining.length){for(const d of t.declared)api.enqueue(s,t.p,{uid:d.uid,source:d.source,effect:'extended',task:task('g14_DashResolve',t.p,d.source,d)});return;}const d=t.remaining[0];choice(s,t,'キリフダッシュを宣言する？（すべて宣言してから解決）',[opt(card(d.source).name+'を宣言する',true,20,d.source),skip()]);}
 
  // Each JOE instance is an independent choice. Multiple donors never add their reductions.
- function joeDiscounts2424(s,p,x,origin){
-  if(!x||x.faceDown||card(x).type!=='creature'||api.handAbilityIgnored(s,x)||creatures(s,1-p).some(y=>effective(y,s).noCostReduction))return [];
-  if(origin==='deck'&&!api.deckSummonAllowed2424(s,p,x))return [];
+ function joeKeywords2582(s,p,x,origin){
+  if(!x||x.faceDown||card(x).type!=='creature'||api.handAbilityIgnored(s,x))return [];
   const c=api.zoneCard(s,p,x,origin),discounts=c.joeDiscount?[c.joeDiscount]:[];
   if(joker(c)&&['hand','deck'].includes(origin))for(const donor of creatures(s,p)){
    const rule=!donor.sealed&&!donor.faceDown&&effective(donor,s).g2424JoeGrant;
    if(rule&&(origin==='hand'||rule.deck)&&(!rule.fireOnly||api.colors(c).includes('火')))discounts.push(2);
   }
   return [...new Set(discounts)];
+ }
+ function joeDiscounts2424(s,p,x,origin){
+  if(creatures(s,1-p).some(y=>effective(y,s).noCostReduction)||origin==='deck'&&!api.deckSummonAllowed2424(s,p,x))return [];
+  return joeKeywords2582(s,p,x,origin);
  }
  function markJoe2424(s,p,x,discount){
   (x.g14Joe??=[]).push({turn:s.turn,key:String(s.g14Serial=(s.g14Serial||0)+1),source:x.cardId,discount});
@@ -117,6 +120,6 @@ export function createTravelRules(api){
   if(api.canPay(s,p,payment))for(const permit of permits)out.push({kind:'play',alternative:'joe',joeDiscount2424:discount,origin,uid:x.uid,cardId:x.cardId,manaPermit:permit,cost:Math.max(api.colors(c).length,api.summonCost(s,p,payment)),label:c.name+'をJ・O・E '+discount+'で軽減して召喚'});
  }return out;},
  beginJoe(s,p,a){const x=s.players[p][a.origin].find(x=>x.uid===a.uid);if(!x)return;const c=card(x),discount=a.joeDiscount2424??c.joeDiscount;if(!joeDiscounts2424(s,p,x,a.origin).includes(discount))throw Error('J・O・Eの使用条件を確認できません');markJoe2424(s,p,x,discount);cast(s,p,x.uid,false,a.g2424JoeBase,0,{cost:Math.max(0,cost(c)-discount),printedCost:c.cost},a.origin,'J・O・E',false,a.manaPermit);},
- joeDiscounts2424,markJoe2424,
+ joeDiscounts2424,joeKeywords2582,markJoe2424,
  };
 }

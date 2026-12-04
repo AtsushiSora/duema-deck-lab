@@ -393773,18 +393773,158 @@
       ],
       "supportBatch": "phase-2581",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp03-m01",
+      "name": "メラビート・ザ・ジョニー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 10000,
+      "race": "ジョーカーズ",
+      "text": "スピードアタッカー\nW・ブレイカー\nマスター・W・メラビート：このクリーチャーが召喚によってバトルゾーンに出た時、「Ｊ・Ｏ・Ｅ」能力を持つジョーカーズを２体まで、自分の手札からバトルゾーンに出す。このターンの終わりに、それらを好きな順序で自分の山札の一番下に置き、その後、こうして下に置いたクリーチャー１体につき、カードを１枚引く。\nこのクリーチャーがバトルゾーンに出た時、バトルゾーンに自分のジョーカーズが５体以上あれば、相手のクリーチャーをすべて破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp03-m01",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g370BattleCount": {
+              "filter": {
+                "creature": true,
+                "race": "ジョーカーズ"
+              },
+              "min": 5
+            }
+          },
+          "defs": [
+            {
+              "op": "Sweep",
+              "to": "grave",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      ],
+      "g1698SummonEntry": [
+        {
+          "op": "MelaBeatDeploy2582"
+        }
+      ],
+      "supportBatch": "phase-2582",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-020",
+      "name": "頂上電融 ジョルト・ザ・ジョクスト4th",
+      "civ": "水/火/自然",
+      "civilizations": [
+        "水",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 10000,
+      "race": "ディスペクター/ガイアール・コマンド・ドラゴン/ジョーカーズ",
+      "text": "EXライフ\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーはブロックされない。\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\n各ターン、このクリーチャーがはじめてタップした時、自分のマナゾーンにドラゴンまたはジョーカーズが合計５枚以上あれば、このクリーチャーをアンタップする。\nこのクリーチャーの攻撃の終わりに、相手のシールドもクリーチャーもなければ、自分はゲームに勝つ。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-020",
+      "limit": 4,
+      "exLife": true,
+      "speedAttacker": true,
+      "breaker": 2,
+      "unblockable": true,
+      "g34Attack": [
+        {
+          "op": "Fight240",
+          "self": true,
+          "optional": true
+        }
+      ],
+      "g219FirstTap": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g267Mana": {
+              "n": 5,
+              "filter": {
+                "any": [
+                  {
+                    "anyFaceRace": "ドラゴン"
+                  },
+                  {
+                    "anyFaceRace": "ジョーカーズ"
+                  }
+                ]
+              }
+            }
+          },
+          "defs": [
+            {
+              "op": "Untap",
+              "g191First": true
+            }
+          ]
+        }
+      ],
+      "g474AttackEnd": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "all": [
+              {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "opponent": true,
+                  "max": 0
+                }
+              },
+              {
+                "g370BattleCount": {
+                  "opponent": true,
+                  "filter": {
+                    "creature": true
+                  },
+                  "max": 0
+                }
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "Win871",
+              "reason": "相手のシールドもクリーチャーもなく攻撃終了"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2582",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2581,
-    "checkedAt": "2026-12-04T04:12:11.885Z",
-    "baseCount": 11626,
-    "newEffectCards": 1,
+    "phase": 2582,
+    "checkedAt": "2026-12-04T04:26:57.678Z",
+    "baseCount": 11627,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11627,
+    "totalCount": 11629,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40914/"
+      "https://dm.takaratomy.co.jp/rule/qa/49408/",
+      "https://dm.takaratomy.co.jp/rule/qa/31597/",
+      "https://dm.takaratomy.co.jp/rule/qa/31598/",
+      "https://dm.takaratomy.co.jp/rule/qa/31599/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -435486,6 +435626,21 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/35870/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35871/",
           "https://dm.takaratomy.co.jp/rule/qa_old/35872/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2581,
+        "checkedAt": "2026-12-04T04:12:11.885Z",
+        "baseCount": 11626,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11627,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40914/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
