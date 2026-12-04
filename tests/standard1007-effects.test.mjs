@@ -70,7 +70,7 @@ test('Phase 1007 pins five complete definitions and resolves every reprint and t
   assert.equal(CARD_IMAGES[id],row.image);
   assert.equal(registry.get(id).supported,true);
   for(const source of [data,details,snapshot])
-   assert.deepEqual(source.cards.filter(x=>nameKey(x.name)===nameKey(name)).map(x=>x.id),[id]);
+   assert.deepEqual([...new Set(source.cards.filter(x=>nameKey(x.name)===nameKey(name)).map(x=>registry.get(x.id).id))],[id]);
  }
  assert.match(registry.get(DOOM).faces[0].abilityText,/−13000/);
  for(const {id,image,canonicalId=id,verification} of [...m.cards,...m.printAliases]){

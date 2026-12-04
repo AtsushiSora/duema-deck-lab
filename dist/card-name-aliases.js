@@ -19,5 +19,9 @@ aliases.set('暗黒導師ブラック・ルシファー','暗黒導師ブラッ�
 aliases.set('神撃のカツドン DASH','神撃の カツドン DASH');
 // DMRP19-007 printed image and official detail heading supply the suffix omitted by the historical catalogue.
 aliases.set('魔王と天使','魔王と天使 <アブゾ・ドルバ.Star>');
+// Phase2565: six full official original/reprint images verify these three exact printed-name pairs.
+aliases.set('ケングレンオー 〜出発〜','ケングレンオー ~出発~');
+aliases.set('青銅の鎧(ブロンズ・アーム・トライブ)','青銅の鎧');
+aliases.set('終断デルタ ドルハカバ','終断Δ ドルハカバ');
 const verifiedTargets=new Set(aliases.values());
 export const hasVerifiedCardNameAlias=value=>verifiedTargets.has(canonicalCardName(value));
