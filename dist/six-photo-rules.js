@@ -5668,6 +5668,11 @@ export function createSixPhotoRules(api){
   if(y&&(!t.condition||ownCondition(s,t.p,t.condition)))zoneMove(s,t.p,'grave',y.uid,'hand',t);
   break;
  }
+ case'g34_DiamondStack2639':{
+  const owner=s.players.findIndex(q=>q.grave.some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)&&(y.zoneSerial||0)===t.serial));
+  if(owner>=0&&api.canMoveZone(s,owner,'grave')&&api.canAddShield(s,t.p)&&own.shields.length)choice(s,{...t,graveOwner:owner},'破壊されたクリーチャーを表向きに重ねる自分のシールドを選ぶ',own.shields.map((root,i)=>opt('シールド '+(i+1),api.shieldGroup(root),0)));
+  break;
+ }
  case'g34_SelfGraveShield659':{
   const y=own.grave.find(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)&&(y.zoneSerial||0)===t.serial);
   if(y)zoneMove(s,t.p,'grave',y.uid,'shields',{...t,g657FaceUp:!t.g1714FaceDown});
@@ -13549,6 +13554,11 @@ export function createSixPhotoRules(api){
   if(!host||host.x.sealed||!api.isCreature(s,host.x)||!x||!api.canMoveZone(s,t.p,'grave')||!matches(s,t.p,x,{creature:true,nonEvolution:true,race:'ファンキー・ナイトメア',max:6}))break;
   remove(own.grave,x.uid);clear(x,'under');(host.x.under??=[]).push(x);break;
  }
+ case'g34_DiamondStack2639':{
+  const q=s.players[t.graveOwner],x=q?.grave.find(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)&&(y.zoneSerial||0)===t.serial);
+  if(x&&api.findShield(own,v)&&api.canMoveZone(s,t.graveOwner,'grave')&&api.canAddShield(s,t.p)){remove(q.grave,x.uid);clear(x,'shields');api.addShieldCard(s,t.p,v,x,{faceUp:true});}
+  break;
+ }
  case'g34_StackHand936':
  case'g34_StackShieldGrave651':if(v){
   const host=sourceHost474(s,t);
@@ -18481,7 +18491,7 @@ const grave=s.players[p].grave.flatMap(x=>{
       return n?[{op:'Offer',title:'カードを'+n+'枚引く？',defs:[{op:'Draw',n}]}]:[];
      }
      if(d.op==='Select'&&d.origin==='hand'&&d.deploy&&d.filter?.g1490Exile)return [{...d,g2402Doron:true}];
-     return [['SelfGraveHand476','ScheduleGraveReturn644','SelfGraveShield659','SelfGraveBottom839','GraveReturn754','SelfGraveMana1431'].includes(d.op)||d.g901Untapped||d.g1063Evolved?{...d,serial:(x.zoneSerial||0)+1}:d];
+     return [['SelfGraveHand476','ScheduleGraveReturn644','SelfGraveShield659','DiamondStack2639','SelfGraveBottom839','GraveReturn754','SelfGraveMana1431'].includes(d.op)||d.g901Untapped||d.g1063Evolved?{...d,serial:(x.zoneSerial||0)+1}:d];
     });
    if(defs.length)queueBattle(s,p,x,defs);
   }for(const defs of prior?.g1556SurvivorDeaths||[])queueBattle(s,p,x,defs.map(d=>d.op==='SelfGraveMana1431'?{...d,serial:(x.zoneSerial||0)+1}:d));

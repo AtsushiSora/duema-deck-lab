@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11700,
-  "pendingNames": 145,
-  "phase": 2638,
+  "supportedNames": 11701,
+  "pendingNames": 144,
+  "phase": 2639,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -108,7 +108,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 71,
+    "クリーチャー": 70,
     "進化クリーチャー": 9,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
@@ -129,7 +129,7 @@
     "ドラグハート・ウエポン": 2
   },
   "reasons": {
-    "未対応の能力文": 105,
+    "未対応の能力文": 104,
     "複数面・特殊カードタイプまたは情報不足": 36,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
@@ -849162,16 +849162,1123 @@
       },
       "verifiedCodeCommit": "9fe8de8476a724f6a04209cbbcaca0d8298f110b",
       "localCommit": "9fe8de8476a724f6a04209cbbcaca0d8298f110b"
+    },
+    {
+      "phase": 2639,
+      "checkedAt": "2026-12-04T22:32:46.558Z",
+      "baseline": "ef2ff1427caaedfacafdffa907873d3723b4640f",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11700,
+      "currentNames": 11701,
+      "remainingNames": 148,
+      "added": [
+        {
+          "id": "dmrp08-s02",
+          "name": "超煌ノ裁キ ダイヤモン将"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2639,
+        "baseline": "ef2ff1427caaedfacafdffa907873d3723b4640f",
+        "originalDefinitionsUnchanged": 11700,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11701,
+        "uniqueIds": 11701,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11700,
+        "existingImageReferenceRowsUnchanged": 15882,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2639": {
+          "name": "official-2639",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2639.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.423,
+          "log": "tmp/duema-target-10000/official-2639.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2639-complete": {
+          "name": "focused-2639-complete",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2639-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.976,
+          "log": "tmp/duema-target-10000/focused-2639-complete.log",
+          "passed": 71,
+          "logSha256": "ecac47e8bb1cadd0ecb5841ec129cffb91d73abaf15cbec5b0c0d4de057c8d5a"
+        },
+        "related-2639": {
+          "name": "related-2639",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard1030-effects.test.mjs",
+            "tests/standard1028-effects.test.mjs",
+            "tests/standard659-effects.test.mjs",
+            "tests/standard1343-effects.test.mjs",
+            "tests/standard2372-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.689,
+          "log": "tmp/duema-target-10000/related-2639.log",
+          "passed": 97,
+          "logSha256": "b043b259f08b67faf6c97a053542913a0826890f0de97c92775ff455835abad6"
+        },
+        "check-2639": {
+          "name": "check-2639",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.145,
+          "log": "tmp/duema-target-10000/check-2639.log",
+          "passed": 0,
+          "logSha256": "68e4c3b16e21b4085b2a6f8875be4161a79402e2875003bd4830f10c54842161"
+        },
+        "audit-2639": {
+          "name": "audit-2639",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.449,
+          "log": "tmp/duema-target-10000/audit-2639.log",
+          "passed": 0,
+          "logSha256": "d40f70dd3a67b60f26650a67963e7c85c5b69d36a8b1b697e781fd9e3a9ae4eb"
+        },
+        "invariants-2639": {
+          "name": "invariants-2639",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2639"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.696,
+          "log": "tmp/duema-target-10000/invariants-2639.log",
+          "passed": 0,
+          "logSha256": "b4fd2cb917a813e692c10aa938485e9d3615f53b60603f3befb462f9cd96f188"
+        }
+      },
+      "totalTestsPassed": 168,
+      "manifest": "tools/support-phase-2639.json",
+      "supported": 11701,
+      "pending": 144,
+      "engineVersion": "0.604.67",
+      "held": [
+        {
+          "id": "dm24rp4-S06",
+          "reason": "Fresh4 exact prints and45936 confirmed. Multiple independent granted HyperEnergy instances must admit equal-cost tap members across groups; native single-instance distinct-cost pool is incomplete. Retain grouped research; no partial registration."
+        },
+        {
+          "id": "dm22rp2-007",
+          "reason": "Fresh5 exact prints and42472/42474 confirmed. Full directional name and printed reading containment across current field/mana cards requires complete name-reading evidence, beyond exact-name filter."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Fresh original text and source images fetched. Need actual top-of-deck-to-mana receipt across native move methods rather than all origin-deck moves, including whole deck search distinction. No partial registration."
+        }
+      ],
+      "nextCandidates": [
+        "dmx13-s02",
+        "dmx15-v01",
+        "dm23ex1-020"
+      ],
+      "verificationScope": "Original full image exact name/cost4 Light4000 Metallica/Savat/Crest. All active physical battle and face-up stacked shield sources independently reduce own Crest/Z spells with minimum1 and optional cast draw; no unrelated/enemy spell. Native silence, copies, origin casts and source snapshots. Actual death serial UID strict, existing own shield group mandatory face-up stack, no new shield count, zero-shield31834, grave locks/replaced death/shield replacement/foreign owner/no stale grave visit, encrypted save and real service; old IDs and formats preserved.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2639-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2639-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.001,
+          "log": "tmp/duema-target-10000/focused-2639-initial.log",
+          "reason": "Initial two fixture errors used unrelated dmr04-011 instead of actual reduction-prohibition dmrp22-027 and nonexistent g34DestroySafe rather than native g465DestroySafe. Both corrected and complete71 final cases pass; no engine effect defect suppressed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 168,
+      "successfulEffectTestExecutions": 168,
+      "testCountInterpretation": "71 distinct focused and97 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2639,
+        "distinctPassed": 71,
+        "inputs": [
+          {
+            "name": "focused-2639-complete",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2639-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 5.976,
+            "log": "tmp/duema-target-10000/focused-2639-complete.log",
+            "logSha256": "ecac47e8bb1cadd0ecb5841ec129cffb91d73abaf15cbec5b0c0d4de057c8d5a",
+            "passedCases": [
+              "phase2639 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2639 original full image exact stats and one canonical name",
+              "phase2639 legal40 original IDs and80 physical save cards",
+              "phase2639 paid4 native4000 blocker summon 0",
+              "phase2639 each active source reduces Crest and CrestZ but not other spell 0,battle",
+              "phase2639 each active source reduces Crest and CrestZ but not other spell 0,shield",
+              "phase2639 each active source reduces Crest and CrestZ but not other spell 0,root",
+              "phase2639 battle plus two same-stack sources each count and minimum remains1 0",
+              "phase2639 native actual hand Crest cast optional independent draw 0,false",
+              "phase2639 native actual hand Crest cast optional independent draw 0,true",
+              "phase2639 one battlefield and two stacked sources draw exactly3 extra, no recursive cast on placement 0",
+              "phase2639 inactive location has neither reduction nor draw 0,hand",
+              "phase2639 inactive location has neither reduction nor draw 0,grave",
+              "phase2639 inactive location has neither reduction nor draw 0,mana",
+              "phase2639 inactive location has neither reduction nor draw 0,hiddenShield",
+              "phase2639 inactive location has neither reduction nor draw 0,faceDown",
+              "phase2639 inactive location has neither reduction nor draw 0,under",
+              "phase2639 ignored battle source and sealed creature no reduction or draw 0",
+              "phase2639 native shield silence suppresses face-up sources but not battlefield source 0",
+              "phase2639 no-cost-reduction source keeps cost2 yet cast draw remains active 0",
+              "phase2639 ordinary and opposing spells never trigger Diamond draw 0",
+              "phase2639 actual death mandates existing own shield face-up stack without new group 0",
+              "phase2639 official31834 no shields leaves destroyed Diamond in grave 0",
+              "phase2639 bounce and mana movement are not death 0",
+              "phase2639 native protected destruction never runs grave-to-shield trigger 0",
+              "phase2639 ignored source actual death never stacks 0",
+              "phase2639 actual grave lock stops death return instead of making new shield 0",
+              "phase2639 copied current Diamond ability returns original physical carrier to shield 0",
+              "phase2639 foreign owned physical death card returns from actual owner grave to controller shield 0",
+              "phase2639 native Polima replaces own death-stack shield addition without phantom entry 0",
+              "phase2639 actual zero-power state destruction also returns as mandatory face-up stack 0",
+              "phase2639 all-zone source copy draw survives ignored original printed cost when only shield sources active 0",
+              "phase2639 actual Gokuki shield prohibition keeps destroyed source in grave 0",
+              "phase2639 actual Dio replacement to mana has no death stack trigger 0",
+              "phase2639 native free grave execution counts actual Crest cast and does not pay mana 0",
+              "phase2639 real encrypted service retains optional cast draw private deck and physical IDs 0",
+              "phase2639 AES actual encrypted service resolves physical death stack 0",
+              "phase2639 paid4 native4000 blocker summon 1",
+              "phase2639 each active source reduces Crest and CrestZ but not other spell 1,battle",
+              "phase2639 each active source reduces Crest and CrestZ but not other spell 1,shield",
+              "phase2639 each active source reduces Crest and CrestZ but not other spell 1,root",
+              "phase2639 battle plus two same-stack sources each count and minimum remains1 1",
+              "phase2639 native actual hand Crest cast optional independent draw 1,false",
+              "phase2639 native actual hand Crest cast optional independent draw 1,true",
+              "phase2639 one battlefield and two stacked sources draw exactly3 extra, no recursive cast on placement 1",
+              "phase2639 inactive location has neither reduction nor draw 1,hand",
+              "phase2639 inactive location has neither reduction nor draw 1,grave",
+              "phase2639 inactive location has neither reduction nor draw 1,mana",
+              "phase2639 inactive location has neither reduction nor draw 1,hiddenShield",
+              "phase2639 inactive location has neither reduction nor draw 1,faceDown",
+              "phase2639 inactive location has neither reduction nor draw 1,under",
+              "phase2639 ignored battle source and sealed creature no reduction or draw 1",
+              "phase2639 native shield silence suppresses face-up sources but not battlefield source 1",
+              "phase2639 no-cost-reduction source keeps cost2 yet cast draw remains active 1",
+              "phase2639 ordinary and opposing spells never trigger Diamond draw 1",
+              "phase2639 actual death mandates existing own shield face-up stack without new group 1",
+              "phase2639 official31834 no shields leaves destroyed Diamond in grave 1",
+              "phase2639 bounce and mana movement are not death 1",
+              "phase2639 native protected destruction never runs grave-to-shield trigger 1",
+              "phase2639 ignored source actual death never stacks 1",
+              "phase2639 actual grave lock stops death return instead of making new shield 1",
+              "phase2639 copied current Diamond ability returns original physical carrier to shield 1",
+              "phase2639 foreign owned physical death card returns from actual owner grave to controller shield 1",
+              "phase2639 native Polima replaces own death-stack shield addition without phantom entry 1",
+              "phase2639 actual zero-power state destruction also returns as mandatory face-up stack 1",
+              "phase2639 all-zone source copy draw survives ignored original printed cost when only shield sources active 1",
+              "phase2639 actual Gokuki shield prohibition keeps destroyed source in grave 1",
+              "phase2639 actual Dio replacement to mana has no death stack trigger 1",
+              "phase2639 native free grave execution counts actual Crest cast and does not pay mana 1",
+              "phase2639 real encrypted service retains optional cast draw private deck and physical IDs 1",
+              "phase2639 AES actual encrypted service resolves physical death stack 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2639 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2639 original full image exact stats and one canonical name",
+            "passed": true
+          },
+          {
+            "name": "phase2639 legal40 original IDs and80 physical save cards",
+            "passed": true
+          },
+          {
+            "name": "phase2639 paid4 native4000 blocker summon 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 each active source reduces Crest and CrestZ but not other spell 0,battle",
+            "passed": true
+          },
+          {
+            "name": "phase2639 each active source reduces Crest and CrestZ but not other spell 0,shield",
+            "passed": true
+          },
+          {
+            "name": "phase2639 each active source reduces Crest and CrestZ but not other spell 0,root",
+            "passed": true
+          },
+          {
+            "name": "phase2639 battle plus two same-stack sources each count and minimum remains1 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native actual hand Crest cast optional independent draw 0,false",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native actual hand Crest cast optional independent draw 0,true",
+            "passed": true
+          },
+          {
+            "name": "phase2639 one battlefield and two stacked sources draw exactly3 extra, no recursive cast on placement 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 0,hiddenShield",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 0,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 0,under",
+            "passed": true
+          },
+          {
+            "name": "phase2639 ignored battle source and sealed creature no reduction or draw 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native shield silence suppresses face-up sources but not battlefield source 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 no-cost-reduction source keeps cost2 yet cast draw remains active 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 ordinary and opposing spells never trigger Diamond draw 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 actual death mandates existing own shield face-up stack without new group 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 official31834 no shields leaves destroyed Diamond in grave 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 bounce and mana movement are not death 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native protected destruction never runs grave-to-shield trigger 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 ignored source actual death never stacks 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 actual grave lock stops death return instead of making new shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 copied current Diamond ability returns original physical carrier to shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 foreign owned physical death card returns from actual owner grave to controller shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native Polima replaces own death-stack shield addition without phantom entry 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 actual zero-power state destruction also returns as mandatory face-up stack 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 all-zone source copy draw survives ignored original printed cost when only shield sources active 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 actual Gokuki shield prohibition keeps destroyed source in grave 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 actual Dio replacement to mana has no death stack trigger 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native free grave execution counts actual Crest cast and does not pay mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 real encrypted service retains optional cast draw private deck and physical IDs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 AES actual encrypted service resolves physical death stack 0",
+            "passed": true
+          },
+          {
+            "name": "phase2639 paid4 native4000 blocker summon 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 each active source reduces Crest and CrestZ but not other spell 1,battle",
+            "passed": true
+          },
+          {
+            "name": "phase2639 each active source reduces Crest and CrestZ but not other spell 1,shield",
+            "passed": true
+          },
+          {
+            "name": "phase2639 each active source reduces Crest and CrestZ but not other spell 1,root",
+            "passed": true
+          },
+          {
+            "name": "phase2639 battle plus two same-stack sources each count and minimum remains1 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native actual hand Crest cast optional independent draw 1,false",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native actual hand Crest cast optional independent draw 1,true",
+            "passed": true
+          },
+          {
+            "name": "phase2639 one battlefield and two stacked sources draw exactly3 extra, no recursive cast on placement 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 1,hiddenShield",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 1,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2639 inactive location has neither reduction nor draw 1,under",
+            "passed": true
+          },
+          {
+            "name": "phase2639 ignored battle source and sealed creature no reduction or draw 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native shield silence suppresses face-up sources but not battlefield source 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 no-cost-reduction source keeps cost2 yet cast draw remains active 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 ordinary and opposing spells never trigger Diamond draw 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 actual death mandates existing own shield face-up stack without new group 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 official31834 no shields leaves destroyed Diamond in grave 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 bounce and mana movement are not death 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native protected destruction never runs grave-to-shield trigger 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 ignored source actual death never stacks 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 actual grave lock stops death return instead of making new shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 copied current Diamond ability returns original physical carrier to shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 foreign owned physical death card returns from actual owner grave to controller shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native Polima replaces own death-stack shield addition without phantom entry 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 actual zero-power state destruction also returns as mandatory face-up stack 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 all-zone source copy draw survives ignored original printed cost when only shield sources active 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 actual Gokuki shield prohibition keeps destroyed source in grave 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 actual Dio replacement to mana has no death stack trigger 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 native free grave execution counts actual Crest cast and does not pay mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 real encrypted service retains optional cast draw private deck and physical IDs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2639 AES actual encrypted service resolves physical death stack 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "361fbb8715f626289e9fc3822ca08f80dd0f106826ee6de7d8ee00c50f1aeb9c",
+        "scope": "Original full image/stats/limit, paid4 blocker, native Crest and CrestZ cost floor1 and optional cast draw per current field/faceup stacked source. Locations/ignore/seal/shield silence/no-reduction/opposing and ordinary spells; captured copied source, actual death UID visit to existing own shield, literal31834 zero shields, grave locks/replaced death/native Polima/Gokuki/nondeath and zero power, foreign owner grave, native free grave cast, AES and real encrypted service draw/death choices"
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11701,
+        "addedNames": 225,
+        "remaining": 148,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2639,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 346,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "relatedCoverageEvidence": {
+        "phase": 2639,
+        "distinctPassed": 97,
+        "inputs": [
+          {
+            "name": "related-2639",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard1030-effects.test.mjs",
+              "tests/standard1028-effects.test.mjs",
+              "tests/standard659-effects.test.mjs",
+              "tests/standard1343-effects.test.mjs",
+              "tests/standard2372-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 5.689,
+            "log": "tmp/duema-target-10000/related-2639.log",
+            "logSha256": "b043b259f08b67faf6c97a053542913a0826890f0de97c92775ff455835abad6",
+            "passedCases": [
+              "four verified definitions and seven reprints preserve catalogue IDs and art",
+              "Sword inspects three, reveals only a valid card taken, and orders the rest spell",
+              "Sword inspects three, reveals only a valid card taken, and orders the rest creature",
+              "Sword inspects three, reveals only a valid card taken, and orders the rest none",
+              "Eye targets one opposing creature and skips only its next start untap",
+              "Eye can trigger from a face-up stack, and can reattach only with a shield remaining 0",
+              "Eye can trigger from a face-up stack, and can reattach only with a shield remaining 1",
+              "Gate draws before offering one hand blocker of any civilization true",
+              "Gate draws before offering one hand blocker of any civilization false",
+              "Rage draws exactly one and attaches to the chosen shield group from hand",
+              "Rage from grave draws but keeps the external deck destination, and ignored Rage cannot draw or attach",
+              "three official shield Crests and the three Familiere reprints keep their IDs and image links",
+              "dmrp08-015 attaches after casting from hand",
+              "dmrp08-033 attaches after casting from hand",
+              "dmrp08-065 attaches after casting from hand",
+              "Familiere deploys a valid Light creature or draws once enter",
+              "Familiere deploys a valid Light creature or draws once decline",
+              "Familiere deploys a valid Light creature or draws once replaced",
+              "Familiere deploys a valid Light creature or draws once empty",
+              "Familiere does not trigger while face down or while its spell effects are ignored",
+              "Cassaut optionally puts a new face-down shield down at a quiet opponent end true",
+              "Cassaut optionally puts a new face-down shield down at a quiet opponent end false",
+              "Cassaut does not trigger after a creature attacks or at its owners end",
+              "Ryokaku bonuses stack for face-up physical copies and stop immediately when hidden or ignored",
+              "Familiere rechecks its own face-up shield when its queued attack ability resolves",
+              "Zieg has one official print with the canonical ID and both printed combat stats",
+              "face-up Paranormals leave Zieg untouched when it enters (QA39110)",
+              "Nelza retains G Strike and Zieg restricts Spell Trigger on a face-up shield (QA40941)",
+              "Nelza retains G Strike and Zieg restricts Spell Trigger on a face-down shield (QA40941)",
+              "the first attack shields an opposing creature face up for its owner",
+              "a released Dokindam remains in a face-up shield until Zieg leaves (QA39113)",
+              "Zieg prevents Saint Castle from replacing a break on a different shield",
+              "phase2372 full official faces, stats, images, restrictions and original/reprint IDs",
+              "All six reviewed official face images and actual printed pair metadata",
+              "Polima only replaces opponent self-effect shield addition on either turn 0,0,0",
+              "Polima only replaces opponent self-effect shield addition on either turn 0,0,1",
+              "Polima only replaces opponent self-effect shield addition on either turn 0,1,0",
+              "Polima only replaces opponent self-effect shield addition on either turn 0,1,1",
+              "Polima all-zone own-effect shield placement redirected before arrival 0,hand",
+              "Polima all-zone own-effect shield placement redirected before arrival 0,mana",
+              "Polima all-zone own-effect shield placement redirected before arrival 0,grave",
+              "Polima all-zone own-effect shield placement redirected before arrival 0,battle",
+              "Polima ignored or sealed clears redirect; opponent card moving our card to shield is allowed 0",
+              "Polima replaces actual EX Life shield placement with grave and leaves no invalid EX Life link 0",
+              "Marshmallow full G-NEO back makes opponent choose exactly two discards and removes front shield rule 0",
+              "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 0,false",
+              "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 0,true",
+              "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,spell5",
+              "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,spell4",
+              "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,creature7",
+              "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,seed5",
+              "Mil awakening checks printed cost4 even when opposing Mil increases actual paid mana to5; ignored own Mil does not awaken 0",
+              "Literal48132 DranGolgels MegalastBurst uses spell5 face and awakens Mil 0",
+              "Mil release turns back on first attempted departure then returns to Extra on next departure 0",
+              "Yami entry optional entire current grave count milled together 0,false",
+              "Yami entry optional entire current grave count milled together 0,true",
+              "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 0,9",
+              "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 0,10",
+              "Hanzo direct back entry offers grave deployment but does not run awakened untap; save retained 0",
+              "Encrypted service G-NEO opponent two-card discard keeps physical cards and chosen face 0",
+              "Polima only replaces opponent self-effect shield addition on either turn 1,1,1",
+              "Polima only replaces opponent self-effect shield addition on either turn 1,1,0",
+              "Polima only replaces opponent self-effect shield addition on either turn 1,0,1",
+              "Polima only replaces opponent self-effect shield addition on either turn 1,0,0",
+              "Polima all-zone own-effect shield placement redirected before arrival 1,hand",
+              "Polima all-zone own-effect shield placement redirected before arrival 1,mana",
+              "Polima all-zone own-effect shield placement redirected before arrival 1,grave",
+              "Polima all-zone own-effect shield placement redirected before arrival 1,battle",
+              "Polima ignored or sealed clears redirect; opponent card moving our card to shield is allowed 1",
+              "Polima replaces actual EX Life shield placement with grave and leaves no invalid EX Life link 1",
+              "Marshmallow full G-NEO back makes opponent choose exactly two discards and removes front shield rule 1",
+              "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 1,false",
+              "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 1,true",
+              "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,spell5",
+              "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,spell4",
+              "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,creature7",
+              "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,seed5",
+              "Mil awakening checks printed cost4 even when opposing Mil increases actual paid mana to5; ignored own Mil does not awaken 1",
+              "Literal48132 DranGolgels MegalastBurst uses spell5 face and awakens Mil 1",
+              "Mil release turns back on first attempted departure then returns to Extra on next departure 1",
+              "Yami entry optional entire current grave count milled together 1,false",
+              "Yami entry optional entire current grave count milled together 1,true",
+              "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 1,9",
+              "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 1,10",
+              "Hanzo direct back entry offers grave deployment but does not run awakened untap; save retained 1",
+              "Encrypted service G-NEO opponent two-card discard keeps physical cards and chosen face 1",
+              "Phase 659 adds three verified Shield Go definitions with canonical IDs",
+              "Inca enters in the chosen state and only forces a legal attack: true",
+              "Inca enters in the chosen state and only forces a legal attack: false",
+              "Cotton blocks, enters the shields face up after battle destruction and counts as a break when it leaves",
+              "Caleil selects its own shield without activating its Shield Trigger",
+              "Face-up Shield Go is sent to the grave by ordinary shield recovery, while a face-down copy goes to hand",
+              "Shield Go follows the destroyed physical card across a saved trigger order",
+              "Shield Go creates no shield after bounce",
+              "Shield Go creates no shield after mana",
+              "Shield Go creates no shield after grave lock",
+              "Shield Go creates no shield after ignored"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "four verified definitions and seven reprints preserve catalogue IDs and art",
+            "passed": true
+          },
+          {
+            "name": "Sword inspects three, reveals only a valid card taken, and orders the rest spell",
+            "passed": true
+          },
+          {
+            "name": "Sword inspects three, reveals only a valid card taken, and orders the rest creature",
+            "passed": true
+          },
+          {
+            "name": "Sword inspects three, reveals only a valid card taken, and orders the rest none",
+            "passed": true
+          },
+          {
+            "name": "Eye targets one opposing creature and skips only its next start untap",
+            "passed": true
+          },
+          {
+            "name": "Eye can trigger from a face-up stack, and can reattach only with a shield remaining 0",
+            "passed": true
+          },
+          {
+            "name": "Eye can trigger from a face-up stack, and can reattach only with a shield remaining 1",
+            "passed": true
+          },
+          {
+            "name": "Gate draws before offering one hand blocker of any civilization true",
+            "passed": true
+          },
+          {
+            "name": "Gate draws before offering one hand blocker of any civilization false",
+            "passed": true
+          },
+          {
+            "name": "Rage draws exactly one and attaches to the chosen shield group from hand",
+            "passed": true
+          },
+          {
+            "name": "Rage from grave draws but keeps the external deck destination, and ignored Rage cannot draw or attach",
+            "passed": true
+          },
+          {
+            "name": "three official shield Crests and the three Familiere reprints keep their IDs and image links",
+            "passed": true
+          },
+          {
+            "name": "dmrp08-015 attaches after casting from hand",
+            "passed": true
+          },
+          {
+            "name": "dmrp08-033 attaches after casting from hand",
+            "passed": true
+          },
+          {
+            "name": "dmrp08-065 attaches after casting from hand",
+            "passed": true
+          },
+          {
+            "name": "Familiere deploys a valid Light creature or draws once enter",
+            "passed": true
+          },
+          {
+            "name": "Familiere deploys a valid Light creature or draws once decline",
+            "passed": true
+          },
+          {
+            "name": "Familiere deploys a valid Light creature or draws once replaced",
+            "passed": true
+          },
+          {
+            "name": "Familiere deploys a valid Light creature or draws once empty",
+            "passed": true
+          },
+          {
+            "name": "Familiere does not trigger while face down or while its spell effects are ignored",
+            "passed": true
+          },
+          {
+            "name": "Cassaut optionally puts a new face-down shield down at a quiet opponent end true",
+            "passed": true
+          },
+          {
+            "name": "Cassaut optionally puts a new face-down shield down at a quiet opponent end false",
+            "passed": true
+          },
+          {
+            "name": "Cassaut does not trigger after a creature attacks or at its owners end",
+            "passed": true
+          },
+          {
+            "name": "Ryokaku bonuses stack for face-up physical copies and stop immediately when hidden or ignored",
+            "passed": true
+          },
+          {
+            "name": "Familiere rechecks its own face-up shield when its queued attack ability resolves",
+            "passed": true
+          },
+          {
+            "name": "Zieg has one official print with the canonical ID and both printed combat stats",
+            "passed": true
+          },
+          {
+            "name": "face-up Paranormals leave Zieg untouched when it enters (QA39110)",
+            "passed": true
+          },
+          {
+            "name": "Nelza retains G Strike and Zieg restricts Spell Trigger on a face-up shield (QA40941)",
+            "passed": true
+          },
+          {
+            "name": "Nelza retains G Strike and Zieg restricts Spell Trigger on a face-down shield (QA40941)",
+            "passed": true
+          },
+          {
+            "name": "the first attack shields an opposing creature face up for its owner",
+            "passed": true
+          },
+          {
+            "name": "a released Dokindam remains in a face-up shield until Zieg leaves (QA39113)",
+            "passed": true
+          },
+          {
+            "name": "Zieg prevents Saint Castle from replacing a break on a different shield",
+            "passed": true
+          },
+          {
+            "name": "phase2372 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "All six reviewed official face images and actual printed pair metadata",
+            "passed": true
+          },
+          {
+            "name": "Polima only replaces opponent self-effect shield addition on either turn 0,0,0",
+            "passed": true
+          },
+          {
+            "name": "Polima only replaces opponent self-effect shield addition on either turn 0,0,1",
+            "passed": true
+          },
+          {
+            "name": "Polima only replaces opponent self-effect shield addition on either turn 0,1,0",
+            "passed": true
+          },
+          {
+            "name": "Polima only replaces opponent self-effect shield addition on either turn 0,1,1",
+            "passed": true
+          },
+          {
+            "name": "Polima all-zone own-effect shield placement redirected before arrival 0,hand",
+            "passed": true
+          },
+          {
+            "name": "Polima all-zone own-effect shield placement redirected before arrival 0,mana",
+            "passed": true
+          },
+          {
+            "name": "Polima all-zone own-effect shield placement redirected before arrival 0,grave",
+            "passed": true
+          },
+          {
+            "name": "Polima all-zone own-effect shield placement redirected before arrival 0,battle",
+            "passed": true
+          },
+          {
+            "name": "Polima ignored or sealed clears redirect; opponent card moving our card to shield is allowed 0",
+            "passed": true
+          },
+          {
+            "name": "Polima replaces actual EX Life shield placement with grave and leaves no invalid EX Life link 0",
+            "passed": true
+          },
+          {
+            "name": "Marshmallow full G-NEO back makes opponent choose exactly two discards and removes front shield rule 0",
+            "passed": true
+          },
+          {
+            "name": "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 0,false",
+            "passed": true
+          },
+          {
+            "name": "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 0,true",
+            "passed": true
+          },
+          {
+            "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,spell5",
+            "passed": true
+          },
+          {
+            "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,spell4",
+            "passed": true
+          },
+          {
+            "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,creature7",
+            "passed": true
+          },
+          {
+            "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,seed5",
+            "passed": true
+          },
+          {
+            "name": "Mil awakening checks printed cost4 even when opposing Mil increases actual paid mana to5; ignored own Mil does not awaken 0",
+            "passed": true
+          },
+          {
+            "name": "Literal48132 DranGolgels MegalastBurst uses spell5 face and awakens Mil 0",
+            "passed": true
+          },
+          {
+            "name": "Mil release turns back on first attempted departure then returns to Extra on next departure 0",
+            "passed": true
+          },
+          {
+            "name": "Yami entry optional entire current grave count milled together 0,false",
+            "passed": true
+          },
+          {
+            "name": "Yami entry optional entire current grave count milled together 0,true",
+            "passed": true
+          },
+          {
+            "name": "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 0,9",
+            "passed": true
+          },
+          {
+            "name": "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 0,10",
+            "passed": true
+          },
+          {
+            "name": "Hanzo direct back entry offers grave deployment but does not run awakened untap; save retained 0",
+            "passed": true
+          },
+          {
+            "name": "Encrypted service G-NEO opponent two-card discard keeps physical cards and chosen face 0",
+            "passed": true
+          },
+          {
+            "name": "Polima only replaces opponent self-effect shield addition on either turn 1,1,1",
+            "passed": true
+          },
+          {
+            "name": "Polima only replaces opponent self-effect shield addition on either turn 1,1,0",
+            "passed": true
+          },
+          {
+            "name": "Polima only replaces opponent self-effect shield addition on either turn 1,0,1",
+            "passed": true
+          },
+          {
+            "name": "Polima only replaces opponent self-effect shield addition on either turn 1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Polima all-zone own-effect shield placement redirected before arrival 1,hand",
+            "passed": true
+          },
+          {
+            "name": "Polima all-zone own-effect shield placement redirected before arrival 1,mana",
+            "passed": true
+          },
+          {
+            "name": "Polima all-zone own-effect shield placement redirected before arrival 1,grave",
+            "passed": true
+          },
+          {
+            "name": "Polima all-zone own-effect shield placement redirected before arrival 1,battle",
+            "passed": true
+          },
+          {
+            "name": "Polima ignored or sealed clears redirect; opponent card moving our card to shield is allowed 1",
+            "passed": true
+          },
+          {
+            "name": "Polima replaces actual EX Life shield placement with grave and leaves no invalid EX Life link 1",
+            "passed": true
+          },
+          {
+            "name": "Marshmallow full G-NEO back makes opponent choose exactly two discards and removes front shield rule 1",
+            "passed": true
+          },
+          {
+            "name": "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 1,false",
+            "passed": true
+          },
+          {
+            "name": "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 1,true",
+            "passed": true
+          },
+          {
+            "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,spell5",
+            "passed": true
+          },
+          {
+            "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,spell4",
+            "passed": true
+          },
+          {
+            "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,creature7",
+            "passed": true
+          },
+          {
+            "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,seed5",
+            "passed": true
+          },
+          {
+            "name": "Mil awakening checks printed cost4 even when opposing Mil increases actual paid mana to5; ignored own Mil does not awaken 1",
+            "passed": true
+          },
+          {
+            "name": "Literal48132 DranGolgels MegalastBurst uses spell5 face and awakens Mil 1",
+            "passed": true
+          },
+          {
+            "name": "Mil release turns back on first attempted departure then returns to Extra on next departure 1",
+            "passed": true
+          },
+          {
+            "name": "Yami entry optional entire current grave count milled together 1,false",
+            "passed": true
+          },
+          {
+            "name": "Yami entry optional entire current grave count milled together 1,true",
+            "passed": true
+          },
+          {
+            "name": "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 1,9",
+            "passed": true
+          },
+          {
+            "name": "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 1,10",
+            "passed": true
+          },
+          {
+            "name": "Hanzo direct back entry offers grave deployment but does not run awakened untap; save retained 1",
+            "passed": true
+          },
+          {
+            "name": "Encrypted service G-NEO opponent two-card discard keeps physical cards and chosen face 1",
+            "passed": true
+          },
+          {
+            "name": "Phase 659 adds three verified Shield Go definitions with canonical IDs",
+            "passed": true
+          },
+          {
+            "name": "Inca enters in the chosen state and only forces a legal attack: true",
+            "passed": true
+          },
+          {
+            "name": "Inca enters in the chosen state and only forces a legal attack: false",
+            "passed": true
+          },
+          {
+            "name": "Cotton blocks, enters the shields face up after battle destruction and counts as a break when it leaves",
+            "passed": true
+          },
+          {
+            "name": "Caleil selects its own shield without activating its Shield Trigger",
+            "passed": true
+          },
+          {
+            "name": "Face-up Shield Go is sent to the grave by ordinary shield recovery, while a face-down copy goes to hand",
+            "passed": true
+          },
+          {
+            "name": "Shield Go follows the destroyed physical card across a saved trigger order",
+            "passed": true
+          },
+          {
+            "name": "Shield Go creates no shield after bounce",
+            "passed": true
+          },
+          {
+            "name": "Shield Go creates no shield after mana",
+            "passed": true
+          },
+          {
+            "name": "Shield Go creates no shield after grave lock",
+            "passed": true
+          },
+          {
+            "name": "Shield Go creates no shield after ignored",
+            "passed": true
+          }
+        ],
+        "scope": "Existing native Crest shield abilities1030 and cast1030/1028, face-up grave shield arrival659, shield muting1343, own-effect shield destination replacements2372. New-only Diamond ops preserve previous card paths. No full suite, CPU, No01, No07 or previous incomplete long group rerun"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2638,
-    "nextPhase": 2639,
+    "lastVerifiedPhase": 2639,
+    "nextPhase": 2640,
     "workInProgress": null,
     "nextCandidates": [
-      "dm23rp2-025",
-      "dm23ex1-020",
-      "dmx08-010"
+      "dmx13-s02",
+      "dmx15-v01",
+      "dm23ex1-020"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -850074,12 +851181,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2638,
-      "baseline": "fea0189e109d836992fc90c422119ff30b9198d5",
-      "supportedNames": 11700,
-      "artifact": "tools/target10000-registration-checkpoint-2638.json",
-      "checkedAt": "2026-12-04T22:22:08.835Z",
-      "localCommit": "9fe8de8476a724f6a04209cbbcaca0d8298f110b"
+      "phase": 2639,
+      "baseline": "ef2ff1427caaedfacafdffa907873d3723b4640f",
+      "supportedNames": 11701,
+      "artifact": "tools/target10000-registration-checkpoint-2639.json",
+      "checkedAt": "2026-12-04T22:32:46.558Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -853198,8 +854304,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11700,
-      "remaining": 149,
+      "currentNames": 11701,
+      "remaining": 148,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -853208,19 +854314,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2638,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2638.json",
+      "lastPhase": 2639,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2639.json",
       "nextCandidates": [
-        "dm23rp2-025",
-        "dm23ex1-020",
-        "dmx08-010"
+        "dmx13-s02",
+        "dmx15-v01",
+        "dm23ex1-020"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "9fe8de8476a724f6a04209cbbcaca0d8298f110b",
-      "lastVerifiedCommit": "9fe8de8476a724f6a04209cbbcaca0d8298f110b",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11700 plus known pending 145 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11701 plus known pending 144 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -853231,25 +854337,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 224,
-      "knownPendingNames": 145,
+      "addedNames": 225,
+      "knownPendingNames": 144,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11699,
-        "addedNames": 223,
-        "remaining": 150,
+        "currentNames": 11700,
+        "addedNames": 224,
+        "remaining": 149,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2637,
-        "lastVerifiedCodeCommit": "bd7cc72fa969f447129200a7a565673f1f7f0a08",
+        "lastVerifiedPhase": 2638,
+        "lastVerifiedCodeCommit": "9fe8de8476a724f6a04209cbbcaca0d8298f110b",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 344,
+          "addedNames": 345,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -885618,7 +886724,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2638,
+      "phase": 2639,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -886156,8 +887262,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11700,
-      "remaining": 149,
+      "currentNames": 11701,
+      "remaining": 148,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -886166,19 +887272,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2638,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2638.json",
+      "lastPhase": 2639,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2639.json",
       "nextCandidates": [
-        "dm23rp2-025",
-        "dm23ex1-020",
-        "dmx08-010"
+        "dmx13-s02",
+        "dmx15-v01",
+        "dm23ex1-020"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "9fe8de8476a724f6a04209cbbcaca0d8298f110b",
-      "lastVerifiedCommit": "9fe8de8476a724f6a04209cbbcaca0d8298f110b",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11700 plus known pending 145 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11701 plus known pending 144 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -886189,25 +887295,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 345,
-      "knownPendingNames": 145,
+      "addedNames": 346,
+      "knownPendingNames": 144,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11700,
-        "addedNames": 224,
-        "remaining": 149,
+        "currentNames": 11701,
+        "addedNames": 225,
+        "remaining": 148,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2638,
-        "lastVerifiedCodeCommit": "9fe8de8476a724f6a04209cbbcaca0d8298f110b",
+        "lastVerifiedPhase": 2639,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 345,
+          "addedNames": 346,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -887046,17 +888152,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11700,
-      "addedNames": 224,
-      "remaining": 149,
+      "currentNames": 11701,
+      "addedNames": 225,
+      "remaining": 148,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2638,
-      "lastVerifiedCodeCommit": "9fe8de8476a724f6a04209cbbcaca0d8298f110b",
+      "lastVerifiedPhase": 2639,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 345,
+        "addedNames": 346,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -939102,10 +940208,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2638,
+    "phase": 2639,
     "threshold": 11849,
-    "supportedNames": 11700,
-    "pendingNames": 145,
+    "supportedNames": 11701,
+    "pendingNames": 144,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -939114,7 +940220,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2638.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2639.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

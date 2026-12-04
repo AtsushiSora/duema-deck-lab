@@ -1,0 +1,631 @@
+{
+  "phase": 2639,
+  "baseline": "ef2ff1427caaedfacafdffa907873d3723b4640f",
+  "checkedAt": "2026-12-04T22:26:52.112Z",
+  "baseCount": 11700,
+  "target": 11849,
+  "description": "Complete DiamondSho: both battle and face-up physical shield judgement-crest cost reduction and optional cast draw; mandatory actual-death physical card on one existing own shield including native replacements and zero-shield ruling.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/31834/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp08-s02",
+      "name": "超煌ノ裁キ ダイヤモン将",
+      "canonicalId": "dmrp08-s02",
+      "printId": "dmrp08-s02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-s02",
+      "faces": [
+        {
+          "name": "超煌ノ裁キ ダイヤモン将",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "ブロッカーブロッカー\nこのクリーチャーがバトルゾーンまたは自分のシールドゾーンに表向きであれば、自分の裁きの紋章を持つ呪文を唱えるコストを１少なくする。ただし、コストは０以下にならない。\n自分の裁きの紋章を持つ呪文を唱えた時、このクリーチャーがバトルゾーンまたは自分のシールドゾーンに表向きであれば、カードを１枚引いてもよい。\nこのクリーチャーが破壊された時、自分のシールド１つの上に表向きにして置く。（そのシールドの束は１つと数える）",
+          "race": "メタリカ/サバキスト/裁きの紋章",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g2639Diamond": true,
+        "g172Death": [
+          {
+            "op": "DiamondStack2639"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp08-s02.jpg",
+      "imageSha256": "8c5fdf6512aa118cf5be1fe02a649426140fde4db36aa6a0db07c91e6f84ae9c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp08-s02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "accd4f0c5f07d6469ca091c334c96c9ae173791c1c9ee1ea6635e256b557b06b",
+        "allSearchIds": [
+          "dmrp08-s02"
+        ],
+        "allExactPrints": [
+          "dmrp08-s02"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T22:26:52.112Z",
+        "sha256": "9767605bae2de9fd9b668b66db6cadb3b1385a25a9612b22dd9197906bab93d4",
+        "facesMatched": true,
+        "imageSha256": "8c5fdf6512aa118cf5be1fe02a649426140fde4db36aa6a0db07c91e6f84ae9c"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/31834/",
+      "sha256": "ed7792e1862f8ef7df0e750e3474fc59b24865564473cbded84ee73f62ae9c3f",
+      "checkedAt": "2026-12-04T22:26:52.112Z",
+      "reproduced": true,
+      "tests": "tests/standard2639-effects.test.mjs",
+      "ruling": "よくある質問 Q《超煌ノ裁キ ダイヤモン将》が破壊された時、自分のシールドがなかった場合どうなりますか？ A墓地に置かれます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm24rp4-S06",
+      "reason": "Fresh4 exact prints and45936 confirmed. Multiple independent granted HyperEnergy instances must admit equal-cost tap members across groups; native single-instance distinct-cost pool is incomplete. Retain grouped research; no partial registration."
+    },
+    {
+      "id": "dm22rp2-007",
+      "reason": "Fresh5 exact prints and42472/42474 confirmed. Full directional name and printed reading containment across current field/mana cards requires complete name-reading evidence, beyond exact-name filter."
+    },
+    {
+      "id": "dmr09-025",
+      "reason": "Fresh original text and source images fetched. Need actual top-of-deck-to-mana receipt across native move methods rather than all origin-deck moves, including whole deck search distinction. No partial registration."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmx13-s02",
+      "dmx15-v01",
+      "dm23ex1-020"
+    ],
+    "rulingScope": "Original full image exact name/cost4 Light4000 Metallica/Savat/Crest. All active physical battle and face-up stacked shield sources independently reduce own Crest/Z spells with minimum1 and optional cast draw; no unrelated/enemy spell. Native silence, copies, origin casts and source snapshots. Actual death serial UID strict, existing own shield group mandatory face-up stack, no new shield count, zero-shield31834, grave locks/replaced death/shield replacement/foreign owner/no stale grave visit, encrypted save and real service; old IDs and formats preserved.",
+    "focusedRun": "focused-2639-complete",
+    "resolvedAttempts": "Initial two fixture errors used unrelated dmr04-011 instead of actual reduction-prohibition dmrp22-027 and nonexistent g34DestroySafe rather than native g465DestroySafe. Both corrected and complete71 final cases pass; no engine effect defect suppressed.",
+    "relatedCoverageEvidence": {
+      "phase": 2639,
+      "distinctPassed": 97,
+      "inputs": [
+        {
+          "name": "related-2639",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard1030-effects.test.mjs",
+            "tests/standard1028-effects.test.mjs",
+            "tests/standard659-effects.test.mjs",
+            "tests/standard1343-effects.test.mjs",
+            "tests/standard2372-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.689,
+          "log": "tmp/duema-target-10000/related-2639.log",
+          "logSha256": "b043b259f08b67faf6c97a053542913a0826890f0de97c92775ff455835abad6",
+          "passedCases": [
+            "four verified definitions and seven reprints preserve catalogue IDs and art",
+            "Sword inspects three, reveals only a valid card taken, and orders the rest spell",
+            "Sword inspects three, reveals only a valid card taken, and orders the rest creature",
+            "Sword inspects three, reveals only a valid card taken, and orders the rest none",
+            "Eye targets one opposing creature and skips only its next start untap",
+            "Eye can trigger from a face-up stack, and can reattach only with a shield remaining 0",
+            "Eye can trigger from a face-up stack, and can reattach only with a shield remaining 1",
+            "Gate draws before offering one hand blocker of any civilization true",
+            "Gate draws before offering one hand blocker of any civilization false",
+            "Rage draws exactly one and attaches to the chosen shield group from hand",
+            "Rage from grave draws but keeps the external deck destination, and ignored Rage cannot draw or attach",
+            "three official shield Crests and the three Familiere reprints keep their IDs and image links",
+            "dmrp08-015 attaches after casting from hand",
+            "dmrp08-033 attaches after casting from hand",
+            "dmrp08-065 attaches after casting from hand",
+            "Familiere deploys a valid Light creature or draws once enter",
+            "Familiere deploys a valid Light creature or draws once decline",
+            "Familiere deploys a valid Light creature or draws once replaced",
+            "Familiere deploys a valid Light creature or draws once empty",
+            "Familiere does not trigger while face down or while its spell effects are ignored",
+            "Cassaut optionally puts a new face-down shield down at a quiet opponent end true",
+            "Cassaut optionally puts a new face-down shield down at a quiet opponent end false",
+            "Cassaut does not trigger after a creature attacks or at its owners end",
+            "Ryokaku bonuses stack for face-up physical copies and stop immediately when hidden or ignored",
+            "Familiere rechecks its own face-up shield when its queued attack ability resolves",
+            "Zieg has one official print with the canonical ID and both printed combat stats",
+            "face-up Paranormals leave Zieg untouched when it enters (QA39110)",
+            "Nelza retains G Strike and Zieg restricts Spell Trigger on a face-up shield (QA40941)",
+            "Nelza retains G Strike and Zieg restricts Spell Trigger on a face-down shield (QA40941)",
+            "the first attack shields an opposing creature face up for its owner",
+            "a released Dokindam remains in a face-up shield until Zieg leaves (QA39113)",
+            "Zieg prevents Saint Castle from replacing a break on a different shield",
+            "phase2372 full official faces, stats, images, restrictions and original/reprint IDs",
+            "All six reviewed official face images and actual printed pair metadata",
+            "Polima only replaces opponent self-effect shield addition on either turn 0,0,0",
+            "Polima only replaces opponent self-effect shield addition on either turn 0,0,1",
+            "Polima only replaces opponent self-effect shield addition on either turn 0,1,0",
+            "Polima only replaces opponent self-effect shield addition on either turn 0,1,1",
+            "Polima all-zone own-effect shield placement redirected before arrival 0,hand",
+            "Polima all-zone own-effect shield placement redirected before arrival 0,mana",
+            "Polima all-zone own-effect shield placement redirected before arrival 0,grave",
+            "Polima all-zone own-effect shield placement redirected before arrival 0,battle",
+            "Polima ignored or sealed clears redirect; opponent card moving our card to shield is allowed 0",
+            "Polima replaces actual EX Life shield placement with grave and leaves no invalid EX Life link 0",
+            "Marshmallow full G-NEO back makes opponent choose exactly two discards and removes front shield rule 0",
+            "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 0,false",
+            "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 0,true",
+            "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,spell5",
+            "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,spell4",
+            "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,creature7",
+            "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,seed5",
+            "Mil awakening checks printed cost4 even when opposing Mil increases actual paid mana to5; ignored own Mil does not awaken 0",
+            "Literal48132 DranGolgels MegalastBurst uses spell5 face and awakens Mil 0",
+            "Mil release turns back on first attempted departure then returns to Extra on next departure 0",
+            "Yami entry optional entire current grave count milled together 0,false",
+            "Yami entry optional entire current grave count milled together 0,true",
+            "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 0,9",
+            "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 0,10",
+            "Hanzo direct back entry offers grave deployment but does not run awakened untap; save retained 0",
+            "Encrypted service G-NEO opponent two-card discard keeps physical cards and chosen face 0",
+            "Polima only replaces opponent self-effect shield addition on either turn 1,1,1",
+            "Polima only replaces opponent self-effect shield addition on either turn 1,1,0",
+            "Polima only replaces opponent self-effect shield addition on either turn 1,0,1",
+            "Polima only replaces opponent self-effect shield addition on either turn 1,0,0",
+            "Polima all-zone own-effect shield placement redirected before arrival 1,hand",
+            "Polima all-zone own-effect shield placement redirected before arrival 1,mana",
+            "Polima all-zone own-effect shield placement redirected before arrival 1,grave",
+            "Polima all-zone own-effect shield placement redirected before arrival 1,battle",
+            "Polima ignored or sealed clears redirect; opponent card moving our card to shield is allowed 1",
+            "Polima replaces actual EX Life shield placement with grave and leaves no invalid EX Life link 1",
+            "Marshmallow full G-NEO back makes opponent choose exactly two discards and removes front shield rule 1",
+            "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 1,false",
+            "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 1,true",
+            "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,spell5",
+            "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,spell4",
+            "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,creature7",
+            "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,seed5",
+            "Mil awakening checks printed cost4 even when opposing Mil increases actual paid mana to5; ignored own Mil does not awaken 1",
+            "Literal48132 DranGolgels MegalastBurst uses spell5 face and awakens Mil 1",
+            "Mil release turns back on first attempted departure then returns to Extra on next departure 1",
+            "Yami entry optional entire current grave count milled together 1,false",
+            "Yami entry optional entire current grave count milled together 1,true",
+            "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 1,9",
+            "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 1,10",
+            "Hanzo direct back entry offers grave deployment but does not run awakened untap; save retained 1",
+            "Encrypted service G-NEO opponent two-card discard keeps physical cards and chosen face 1",
+            "Phase 659 adds three verified Shield Go definitions with canonical IDs",
+            "Inca enters in the chosen state and only forces a legal attack: true",
+            "Inca enters in the chosen state and only forces a legal attack: false",
+            "Cotton blocks, enters the shields face up after battle destruction and counts as a break when it leaves",
+            "Caleil selects its own shield without activating its Shield Trigger",
+            "Face-up Shield Go is sent to the grave by ordinary shield recovery, while a face-down copy goes to hand",
+            "Shield Go follows the destroyed physical card across a saved trigger order",
+            "Shield Go creates no shield after bounce",
+            "Shield Go creates no shield after mana",
+            "Shield Go creates no shield after grave lock",
+            "Shield Go creates no shield after ignored"
+          ],
+          "failedCases": []
+        }
+      ],
+      "finalCases": [
+        {
+          "name": "four verified definitions and seven reprints preserve catalogue IDs and art",
+          "passed": true
+        },
+        {
+          "name": "Sword inspects three, reveals only a valid card taken, and orders the rest spell",
+          "passed": true
+        },
+        {
+          "name": "Sword inspects three, reveals only a valid card taken, and orders the rest creature",
+          "passed": true
+        },
+        {
+          "name": "Sword inspects three, reveals only a valid card taken, and orders the rest none",
+          "passed": true
+        },
+        {
+          "name": "Eye targets one opposing creature and skips only its next start untap",
+          "passed": true
+        },
+        {
+          "name": "Eye can trigger from a face-up stack, and can reattach only with a shield remaining 0",
+          "passed": true
+        },
+        {
+          "name": "Eye can trigger from a face-up stack, and can reattach only with a shield remaining 1",
+          "passed": true
+        },
+        {
+          "name": "Gate draws before offering one hand blocker of any civilization true",
+          "passed": true
+        },
+        {
+          "name": "Gate draws before offering one hand blocker of any civilization false",
+          "passed": true
+        },
+        {
+          "name": "Rage draws exactly one and attaches to the chosen shield group from hand",
+          "passed": true
+        },
+        {
+          "name": "Rage from grave draws but keeps the external deck destination, and ignored Rage cannot draw or attach",
+          "passed": true
+        },
+        {
+          "name": "three official shield Crests and the three Familiere reprints keep their IDs and image links",
+          "passed": true
+        },
+        {
+          "name": "dmrp08-015 attaches after casting from hand",
+          "passed": true
+        },
+        {
+          "name": "dmrp08-033 attaches after casting from hand",
+          "passed": true
+        },
+        {
+          "name": "dmrp08-065 attaches after casting from hand",
+          "passed": true
+        },
+        {
+          "name": "Familiere deploys a valid Light creature or draws once enter",
+          "passed": true
+        },
+        {
+          "name": "Familiere deploys a valid Light creature or draws once decline",
+          "passed": true
+        },
+        {
+          "name": "Familiere deploys a valid Light creature or draws once replaced",
+          "passed": true
+        },
+        {
+          "name": "Familiere deploys a valid Light creature or draws once empty",
+          "passed": true
+        },
+        {
+          "name": "Familiere does not trigger while face down or while its spell effects are ignored",
+          "passed": true
+        },
+        {
+          "name": "Cassaut optionally puts a new face-down shield down at a quiet opponent end true",
+          "passed": true
+        },
+        {
+          "name": "Cassaut optionally puts a new face-down shield down at a quiet opponent end false",
+          "passed": true
+        },
+        {
+          "name": "Cassaut does not trigger after a creature attacks or at its owners end",
+          "passed": true
+        },
+        {
+          "name": "Ryokaku bonuses stack for face-up physical copies and stop immediately when hidden or ignored",
+          "passed": true
+        },
+        {
+          "name": "Familiere rechecks its own face-up shield when its queued attack ability resolves",
+          "passed": true
+        },
+        {
+          "name": "Zieg has one official print with the canonical ID and both printed combat stats",
+          "passed": true
+        },
+        {
+          "name": "face-up Paranormals leave Zieg untouched when it enters (QA39110)",
+          "passed": true
+        },
+        {
+          "name": "Nelza retains G Strike and Zieg restricts Spell Trigger on a face-up shield (QA40941)",
+          "passed": true
+        },
+        {
+          "name": "Nelza retains G Strike and Zieg restricts Spell Trigger on a face-down shield (QA40941)",
+          "passed": true
+        },
+        {
+          "name": "the first attack shields an opposing creature face up for its owner",
+          "passed": true
+        },
+        {
+          "name": "a released Dokindam remains in a face-up shield until Zieg leaves (QA39113)",
+          "passed": true
+        },
+        {
+          "name": "Zieg prevents Saint Castle from replacing a break on a different shield",
+          "passed": true
+        },
+        {
+          "name": "phase2372 full official faces, stats, images, restrictions and original/reprint IDs",
+          "passed": true
+        },
+        {
+          "name": "All six reviewed official face images and actual printed pair metadata",
+          "passed": true
+        },
+        {
+          "name": "Polima only replaces opponent self-effect shield addition on either turn 0,0,0",
+          "passed": true
+        },
+        {
+          "name": "Polima only replaces opponent self-effect shield addition on either turn 0,0,1",
+          "passed": true
+        },
+        {
+          "name": "Polima only replaces opponent self-effect shield addition on either turn 0,1,0",
+          "passed": true
+        },
+        {
+          "name": "Polima only replaces opponent self-effect shield addition on either turn 0,1,1",
+          "passed": true
+        },
+        {
+          "name": "Polima all-zone own-effect shield placement redirected before arrival 0,hand",
+          "passed": true
+        },
+        {
+          "name": "Polima all-zone own-effect shield placement redirected before arrival 0,mana",
+          "passed": true
+        },
+        {
+          "name": "Polima all-zone own-effect shield placement redirected before arrival 0,grave",
+          "passed": true
+        },
+        {
+          "name": "Polima all-zone own-effect shield placement redirected before arrival 0,battle",
+          "passed": true
+        },
+        {
+          "name": "Polima ignored or sealed clears redirect; opponent card moving our card to shield is allowed 0",
+          "passed": true
+        },
+        {
+          "name": "Polima replaces actual EX Life shield placement with grave and leaves no invalid EX Life link 0",
+          "passed": true
+        },
+        {
+          "name": "Marshmallow full G-NEO back makes opponent choose exactly two discards and removes front shield rule 0",
+          "passed": true
+        },
+        {
+          "name": "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 0,false",
+          "passed": true
+        },
+        {
+          "name": "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 0,true",
+          "passed": true
+        },
+        {
+          "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,spell5",
+          "passed": true
+        },
+        {
+          "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,spell4",
+          "passed": true
+        },
+        {
+          "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,creature7",
+          "passed": true
+        },
+        {
+          "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 0,seed5",
+          "passed": true
+        },
+        {
+          "name": "Mil awakening checks printed cost4 even when opposing Mil increases actual paid mana to5; ignored own Mil does not awaken 0",
+          "passed": true
+        },
+        {
+          "name": "Literal48132 DranGolgels MegalastBurst uses spell5 face and awakens Mil 0",
+          "passed": true
+        },
+        {
+          "name": "Mil release turns back on first attempted departure then returns to Extra on next departure 0",
+          "passed": true
+        },
+        {
+          "name": "Yami entry optional entire current grave count milled together 0,false",
+          "passed": true
+        },
+        {
+          "name": "Yami entry optional entire current grave count milled together 0,true",
+          "passed": true
+        },
+        {
+          "name": "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 0,9",
+          "passed": true
+        },
+        {
+          "name": "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 0,10",
+          "passed": true
+        },
+        {
+          "name": "Hanzo direct back entry offers grave deployment but does not run awakened untap; save retained 0",
+          "passed": true
+        },
+        {
+          "name": "Encrypted service G-NEO opponent two-card discard keeps physical cards and chosen face 0",
+          "passed": true
+        },
+        {
+          "name": "Polima only replaces opponent self-effect shield addition on either turn 1,1,1",
+          "passed": true
+        },
+        {
+          "name": "Polima only replaces opponent self-effect shield addition on either turn 1,1,0",
+          "passed": true
+        },
+        {
+          "name": "Polima only replaces opponent self-effect shield addition on either turn 1,0,1",
+          "passed": true
+        },
+        {
+          "name": "Polima only replaces opponent self-effect shield addition on either turn 1,0,0",
+          "passed": true
+        },
+        {
+          "name": "Polima all-zone own-effect shield placement redirected before arrival 1,hand",
+          "passed": true
+        },
+        {
+          "name": "Polima all-zone own-effect shield placement redirected before arrival 1,mana",
+          "passed": true
+        },
+        {
+          "name": "Polima all-zone own-effect shield placement redirected before arrival 1,grave",
+          "passed": true
+        },
+        {
+          "name": "Polima all-zone own-effect shield placement redirected before arrival 1,battle",
+          "passed": true
+        },
+        {
+          "name": "Polima ignored or sealed clears redirect; opponent card moving our card to shield is allowed 1",
+          "passed": true
+        },
+        {
+          "name": "Polima replaces actual EX Life shield placement with grave and leaves no invalid EX Life link 1",
+          "passed": true
+        },
+        {
+          "name": "Marshmallow full G-NEO back makes opponent choose exactly two discards and removes front shield rule 1",
+          "passed": true
+        },
+        {
+          "name": "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 1,false",
+          "passed": true
+        },
+        {
+          "name": "Mil actual opposing noncreature spell/gear/seed tax and creature exclusion 1,true",
+          "passed": true
+        },
+        {
+          "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,spell5",
+          "passed": true
+        },
+        {
+          "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,spell4",
+          "passed": true
+        },
+        {
+          "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,creature7",
+          "passed": true
+        },
+        {
+          "name": "Mil awakening uses executed face printed cost, not mana paid or creature entry 1,seed5",
+          "passed": true
+        },
+        {
+          "name": "Mil awakening checks printed cost4 even when opposing Mil increases actual paid mana to5; ignored own Mil does not awaken 1",
+          "passed": true
+        },
+        {
+          "name": "Literal48132 DranGolgels MegalastBurst uses spell5 face and awakens Mil 1",
+          "passed": true
+        },
+        {
+          "name": "Mil release turns back on first attempted departure then returns to Extra on next departure 1",
+          "passed": true
+        },
+        {
+          "name": "Yami entry optional entire current grave count milled together 1,false",
+          "passed": true
+        },
+        {
+          "name": "Yami entry optional entire current grave count milled together 1,true",
+          "passed": true
+        },
+        {
+          "name": "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 1,9",
+          "passed": true
+        },
+        {
+          "name": "Yami attack-end grave threshold, Hanzo untaps and cannot attack; grave5 Dark deployment 1,10",
+          "passed": true
+        },
+        {
+          "name": "Hanzo direct back entry offers grave deployment but does not run awakened untap; save retained 1",
+          "passed": true
+        },
+        {
+          "name": "Encrypted service G-NEO opponent two-card discard keeps physical cards and chosen face 1",
+          "passed": true
+        },
+        {
+          "name": "Phase 659 adds three verified Shield Go definitions with canonical IDs",
+          "passed": true
+        },
+        {
+          "name": "Inca enters in the chosen state and only forces a legal attack: true",
+          "passed": true
+        },
+        {
+          "name": "Inca enters in the chosen state and only forces a legal attack: false",
+          "passed": true
+        },
+        {
+          "name": "Cotton blocks, enters the shields face up after battle destruction and counts as a break when it leaves",
+          "passed": true
+        },
+        {
+          "name": "Caleil selects its own shield without activating its Shield Trigger",
+          "passed": true
+        },
+        {
+          "name": "Face-up Shield Go is sent to the grave by ordinary shield recovery, while a face-down copy goes to hand",
+          "passed": true
+        },
+        {
+          "name": "Shield Go follows the destroyed physical card across a saved trigger order",
+          "passed": true
+        },
+        {
+          "name": "Shield Go creates no shield after bounce",
+          "passed": true
+        },
+        {
+          "name": "Shield Go creates no shield after mana",
+          "passed": true
+        },
+        {
+          "name": "Shield Go creates no shield after grave lock",
+          "passed": true
+        },
+        {
+          "name": "Shield Go creates no shield after ignored",
+          "passed": true
+        }
+      ],
+      "scope": "Existing native Crest shield abilities1030 and cast1030/1028, face-up grave shield arrival659, shield muting1343, own-effect shield destination replacements2372. New-only Diamond ops preserve previous card paths. No full suite, CPU, No01, No07 or previous incomplete long group rerun"
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T22:26:52.112Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmrp08-s02": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

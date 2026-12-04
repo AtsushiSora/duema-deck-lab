@@ -18,6 +18,8 @@ export function createShieldPhotoRules(api){
  const crestEffect=(p,x,defs)=>({player:p,uid:x.uid,source:x.cardId,effect:'extended',
   task:task('g33_Crest1030',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0,defs})});
  const activeCrest=(s,c)=>!api.spellIgnored(s,c);
+ const judgmentCrest2639=c=>c.type==='spell'&&String(c.race).split('/').some(r=>r==='裁きの紋章'||r==='裁きの紋章Z');
+ const diamondSources2639=(s,p)=>[...creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2639Diamond&&!api.ignored(s,x)).map(x=>({x,battle:true})),...activeUp(s,p).filter(x=>card(x).g2639Diamond).map(x=>({x,battle:false}))];
  const momoKey=x=>x.uid+'@'+(x.incarnation||0),momos=(s,p)=>s.players[p].battle.filter(x=>card(x).g41Momo&&!api.ignored(s,x)&&api.isCreature(s,x)&&s.g41MomoUsed?.[momoKey(x)]!==s.turn);
  const replaceable=(s,pending,to)=>!pending.options.virtualArgs||api.canReplaceExecution(s,pending.options.g2587Owner??pending.p,pending.options.virtualArgs[0],to);
  // Execution replacement happens before recordUse/cast triggers. Rule101.5b gives
@@ -170,6 +172,7 @@ export function createShieldPhotoRules(api){
  },
  effect(s,p,c,uid){const effects={shieldFaceTop:'FaceTop',shieldDogi:'Dogi',shieldResolve:'Resolve',shieldBounce:'Bounce',shieldMirror:'Mirror',shieldMirrorSpell:'Mirror',shieldD4:'D4',shieldParfe:'Parfe',shieldDeka:'Deka'};if(!effects[c.effect])return false;put(s,task('g33_'+effects[c.effect],p,c.id,{uid,optional:c.effect==='shieldMirror'}));return true;},
  discount(s,p,c){
+  if(judgmentCrest2639(c))return diamondSources2639(s,p).length;
   if(c.type!=='creature'||c.crossing)return 0;
   const n=up(s,p).length;if(!n)return 0;
   const sources=(c.summonOrigin||'hand')==='hand'?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&effective(x,s).g1759HandShieldSympathy).length:0;
@@ -199,6 +202,7 @@ export function createShieldPhotoRules(api){
  },
  beforeExecution(s,p,c,inst,options){if(c.type==='creature'||c.ignoreSpellLocks||c.type==='spell'&&api.castingProhibitionIgnored2425(s,p,c))return false;const pending={p,c,inst,options},players=[s.active,1-s.active].filter(q=>executionChoices(s,q,pending).length);if(!players.length)return false;pending.g2437Players=players;(s.g33Executions??=[]).push(pending);put(s,task('g33_Counter',players[0],c.id,{target:inst.uid}));return true;},
  minimumCost1759(s,p,c,n){return n>0&&c.type==='creature'&&!c.crossing&&(c.summonOrigin||'hand')==='hand'&&up(s,p).length&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&effective(x,s).g1759HandShieldSympathy)?Math.max(1,colors(c).length,n):n;},
+ spellCast(s,p,c){if(judgmentCrest2639(c))for(const {x,battle}of diamondSources2639(s,p))api.enqueue(s,p,{player:p,uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,controller:p,...(battle?{creatureOrigin:p}:{elementOrigin1411:p}),defs:[{op:'Draw',n:1,optional:true}]})});},
  guard(s,p,x){return ad(effective(x,s))&&creatures(s,p).some(y=>effective(y,s).g33Kaku);},
  shieldAdded(s,p,x,options={}){
   if(options.fortified1746)for(const y of creatures(s,p))if(!y.sealed&&!y.faceDown&&effective(y,s).g1746CastleEntry&&!api.ignored(s,y))api.enqueue(s,p,{uid:y.uid,source:y.cardId,effect:'extended',task:task('g34_Choose',p,y.cardId,{uid:y.uid,incarnation:y.incarnation||0,controller:p,modes:[{label:'カードを1枚引く',defs:[{op:'Draw',n:1}]},{label:'クリーチャーを1体手札に戻す',defs:[{op:'Target',anyOwner:true,to:'hand',toOwnerHand:true}]},{label:'使わない',defs:[]}]})});
