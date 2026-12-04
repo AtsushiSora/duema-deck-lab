@@ -1,0 +1,366 @@
+{
+  "phase": 2616,
+  "baseline": "eb0dc8309bf5bf95b541c4807e007276d1637461",
+  "checkedAt": "2026-12-04T15:41:06.410Z",
+  "baseCount": 11675,
+  "target": 11849,
+  "description": "El Dorado complete once-first attack compulsion, exact no-attack-instead restriction, unblocked player draw then native optional hand trigger spell/creature execution",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36141/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36142/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36143/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36144/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36145/"
+  ],
+  "cards": [
+    {
+      "id": "dm37-s03",
+      "name": "大河聖霊エル・ドラード",
+      "canonicalId": "dm37-s03",
+      "printId": "dm37-s03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm37-s03",
+      "faces": [
+        {
+          "name": "大河聖霊エル・ドラード",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n相手のターンに、相手のクリーチャーがそのターンまだ一度も攻撃していなければ、相手のクリーチャーは可能であれば攻撃する。相手のクリーチャーが自分を攻撃してブロックされなかった時、カードを１枚引く。その後、コストを支払わずに、手札から「S・トリガー」付き呪文を１枚唱えるか、「S・トリガー」付きクリーチャーを１体召喚してもよい。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+          "race": "エンジェル・コマンド/サイバー・コマンド",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g224ForceAttack": {
+          "owner": "opponent",
+          "opponentTurn": true,
+          "g2172FirstOverall": true
+        },
+        "g726DefenderUnblocked": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "trigger": true,
+            "types": [
+              "creature",
+              "spell"
+            ],
+            "optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm37-s03.jpg",
+      "imageSha256": "1d223627519cab9f4f82608e2ab19bdebe5d792f8cb869420f7f1f3d997f4922",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm37-s03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b0779bace8489224b3b1ff305f19582ce7461c136f6aaa87333d74dec67150d3",
+        "allSearchIds": [
+          "dm37-s03",
+          "dm26ex5-DP002"
+        ],
+        "allExactPrints": [
+          "dm37-s03",
+          "dm26ex5-DP002"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T15:41:06.410Z",
+        "sha256": "6f3446f3ac7225b75d1d79b076b3ffb251d40e74d217a8379a114cd970d01ac1",
+        "facesMatched": true,
+        "imageSha256": "1d223627519cab9f4f82608e2ab19bdebe5d792f8cb869420f7f1f3d997f4922"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm26ex5-DP002",
+      "name": "大河聖霊エル・ドラード",
+      "canonicalId": "dm37-s03",
+      "printId": "dm26ex5-DP002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex5-DP002",
+      "faces": [
+        {
+          "name": "大河聖霊エル・ドラード",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "T・ブレイカー\n相手のターンに、相手は可能なら１度は攻撃する。\n相手のクリーチャーが自分を攻撃してブロックされなかった時、カードを１枚引く。その後、「S・トリガー」を持つ、呪文またはクリーチャーを１つ、自分の手札からコストを支払わずに実行してもよい。",
+          "race": "エンジェル・コマンド/サイバー・コマンド",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g224ForceAttack": {
+          "owner": "opponent",
+          "opponentTurn": true,
+          "g2172FirstOverall": true
+        },
+        "g726DefenderUnblocked": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "trigger": true,
+            "types": [
+              "creature",
+              "spell"
+            ],
+            "optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex5-DP002.jpg",
+      "imageSha256": "60177ae7c2bb9e67390df8862d759a80621e8c9875a80314dabe0ba823f76f01",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex5-DP002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b0779bace8489224b3b1ff305f19582ce7461c136f6aaa87333d74dec67150d3",
+        "allSearchIds": [
+          "dm37-s03",
+          "dm26ex5-DP002"
+        ],
+        "allExactPrints": [
+          "dm37-s03",
+          "dm26ex5-DP002"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T15:41:06.410Z",
+        "sha256": "19e816c9432547a56547aa5ae69e19fb97c4e0fa52565ca373839341d80ce9fc",
+        "facesMatched": true,
+        "imageSha256": "60177ae7c2bb9e67390df8862d759a80621e8c9875a80314dabe0ba823f76f01"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36141/",
+      "sha256": "58585bf75e1064a42657fcd71ba6fe412a6f203aea46229b681a2d6d2eaf05a9",
+      "checkedAt": "2026-12-04T15:41:06.410Z",
+      "reproduced": true,
+      "tests": "tests/standard2616-effects.test.mjs",
+      "ruling": "よくある質問 Q《大河聖霊エル・ドラード》の「相手のクリーチャーは可能であれば攻撃する」という能力はどうプレイしますか？ Aこれは相手のターンにおいて、攻撃できるタイミングであれば、まず相手は１度攻撃をしなければならないという能力です。どのクリーチャーで攻撃を行うかは相手が決めます。攻撃可能なクリーチャーがいるにも関わらず、１度も攻撃をせずにターンを終了する事はできません。また、１度目の攻撃を行う前に「攻撃の代わりにタップして～」という類の能力を使う事は出来ません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36142/",
+      "sha256": "6b669e181477ed7bf7f9a8f172616b2dba321244cfde831b1fd903631d8dafdb",
+      "checkedAt": "2026-12-04T15:41:06.410Z",
+      "reproduced": true,
+      "tests": "tests/standard2616-effects.test.mjs",
+      "ruling": "よくある質問 Q《大河聖霊エル・ドラード》がいると、相手のクリーチャーは私を攻撃しなければなりませんか？ Aいいえ、そのクリーチャーでプレイヤーを攻撃してもいいし、クリーチャーを攻撃しても大丈夫です。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36143/",
+      "sha256": "11183a7e1e2d7c53bb178ccd57078176bf54a832ce937328a6cce11e6637e958",
+      "checkedAt": "2026-12-04T15:41:06.410Z",
+      "reproduced": true,
+      "tests": "tests/standard2616-effects.test.mjs",
+      "ruling": "よくある質問 Q《大河聖霊エル・ドラード》がバトルゾーンにいて、攻撃が終わったらどうなりますか？ A何も起こりません。「相手のクリーチャーは可能であれば攻撃する」という部分は、相手のクリーチャーがそのターンまだ一度も攻撃していない場合だけ強制されます。１体攻撃に使った後は、「まだ一度も攻撃していない」ことにならないので、この能力はここで終わりになります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36144/",
+      "sha256": "9c1a23f2f6922034da30fa6c2af6fadd3498fc9d2300235081d9a2fbfef2ef9d",
+      "checkedAt": "2026-12-04T15:41:06.410Z",
+      "reproduced": true,
+      "tests": "tests/standard2616-effects.test.mjs",
+      "ruling": "よくある質問 Q《大河聖霊エル・ドラード》がバトルゾーンにいて、タップされていたり、召喚酔い中だったり、「攻撃できない」効果を持っていたりの理由で、相手のクリーチャーが１体も攻撃できない場合、どうなりますか？ A「相手のクリーチャーは可能であれば攻撃する」という能力は、「可能であること」が前提です。１体も攻撃できないのであれば能力は効果を発揮できず、相手はここでターンを終了することになります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36145/",
+      "sha256": "d30e1ef6dd27b57806f18fe0ba6d53af19994945f148e4115bc4421f1ddc598d",
+      "checkedAt": "2026-12-04T15:41:06.410Z",
+      "reproduced": true,
+      "tests": "tests/standard2616-effects.test.mjs",
+      "ruling": "よくある質問 Q《大河聖霊エル・ドラード》の三つめの能力が発動し、カードを１枚引きました。その後コストを支払わずに唱える呪文または召喚するクリーチャーは、この引いたカードでなければなりませんか？ Aいいえ、引いたばかりのカードも含め、手札に持っているカードのどれでもOKです。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmd34-003",
+      "name": "超DX ブリキンジェット",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+    },
+    {
+      "id": "dmd34-008",
+      "name": "運命の新星 クシカーツ",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+    },
+    {
+      "id": "dmd34-004",
+      "name": "ドギラゴン・チャンス",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+    },
+    {
+      "id": "dmd34-001",
+      "name": "宿命のドギラゴン銀刃",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+    },
+    {
+      "id": "dmd35-006",
+      "name": "轟烈X ベガスダラー",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+    },
+    {
+      "id": "dmd35-005",
+      "name": "ドキンダム・チャンス",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+    },
+    {
+      "id": "dmd35-003",
+      "name": "轟獣X ゲリランチャー",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+    },
+    {
+      "id": "dmd35-002",
+      "name": "ドキンダムBLACK",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+      "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+      "research": "tmp/duema-target-10000/research-group2607.json"
+    },
+    {
+      "id": "dm24rp4-S06",
+      "name": "陽炎の精霊メルキウス",
+      "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+      "research": "tmp/duema-target-10000/research-group2607.json"
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+      "research": "tmp/duema-target-10000/research-group2607.json"
+    },
+    {
+      "id": "dmx15-v01",
+      "name": "神青輝 P・サファイア",
+      "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+      "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+    },
+    {
+      "id": "dmx15-s04",
+      "name": "反転する不完全 ギャラクシー",
+      "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+      "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+      "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+    },
+    {
+      "id": "dmex19-s5",
+      "name": "煌終龍 サッヴァーク",
+      "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+      "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+    },
+    {
+      "id": "dm25ex2-020",
+      "name": "仙界の麒麟児 ミロク",
+      "reason": "Original full card image/all5 colors printed mana0, cost40 and official47480 checked. Full multi-type classification is required across mana, reveal7 distinct choices and actual opponent execution (creature+seed both count); existing manaTypeCount1981 helps but hand-counter and distinct-type assignment must be verified together. No partial registration.",
+      "research": "tmp/duema-target-10000/research-group2615.json",
+      "imageSha256": "994c5775f7557ff069de7e3cbf1731553952bdb6bc24b19e6c1591499024b4b2"
+    },
+    {
+      "id": "dmrp14-040",
+      "name": "ドラグ変怪",
+      "reason": "Full original image/text/stats and official linked QA33624 reviewed. Complete opponent-spell/creature-source deck departure replacement must cover all movement paths and avoid chaining the Adamski break replacement. Deck-to-grave guard alone is partial; defer for shared movement implementation.",
+      "research": "tmp/duema-target-10000/research-dm37-s03.json"
+    },
+    {
+      "id": "dm23bd7-009",
+      "name": "英知の防壁",
+      "reason": "Full original image/text/stats and linked official 44378 reviewed. Opponent may cast the exact resolving physical spell, requiring full controller handover with spell protection and cast-once DuelParty restrictions rather than duplicate-copy effect. Do not register only destruction/shield gain.",
+      "research": "tmp/duema-target-10000/research-dm37-s03.json"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmrp11-m01",
+      "dm24ex2-016",
+      "dmr09-025"
+    ],
+    "rulingScope": "Original plus 2026 reprint full images and all five directly related official QA36141–36145; native compulsory attack only before first actual attack, no illegal attacks, no attack-instead tap before first attack, unblocked opponent player attack draws then may execute any hand trigger spell or creature including newly drawn, exact native free cast/summon and pre-damage interruption.",
+    "focusedRun": "focused-2616-final",
+    "relatedRun": "related-2616",
+    "additionalRuns": [
+      "focused-2616-coverage"
+    ],
+    "resolvedAttempts": "All initial failures were fixture-only: fixed actual HolySpark/DemonHand/Alcadias IDs, physically sealed ElDorado rather than dangling boolean, actual Survivor base for Theta, TwinPact without mandatory self-discard, and native effect/effectOrder decision APIs. No runtime change needed after initial focused run. Final focused and related both passed.",
+    "previewOnlyCandidates": {
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "images": "tmp/duema-target-10000/research/dm26rp4-previews.json",
+      "searchResults": {
+        "邪精 チョウチン=アカネ": 0,
+        "ヒョウタン=ヒョウザン": 0
+      },
+      "status": "Full official preview images reviewed for eight prints, six distinct names; official card search not yet indexed and detail IDs not confirmed. No invented IDs or partial masked images counted."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T15:41:06.410Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm37-s03": 4,
+      "dm26ex5-DP002": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

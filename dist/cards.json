@@ -395822,19 +395822,63 @@
       ],
       "supportBatch": "phase-2615",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm37-s03",
+      "name": "大河聖霊エル・ドラード",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 15000,
+      "race": "エンジェル・コマンド/サイバー・コマンド",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n相手のターンに、相手のクリーチャーがそのターンまだ一度も攻撃していなければ、相手のクリーチャーは可能であれば攻撃する。相手のクリーチャーが自分を攻撃してブロックされなかった時、カードを１枚引く。その後、コストを支払わずに、手札から「S・トリガー」付き呪文を１枚唱えるか、「S・トリガー」付きクリーチャーを１体召喚してもよい。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm37-s03",
+      "limit": 4,
+      "breaker": 3,
+      "g224ForceAttack": {
+        "owner": "opponent",
+        "opponentTurn": true,
+        "g2172FirstOverall": true
+      },
+      "g726DefenderUnblocked": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "trigger": true,
+          "types": [
+            "creature",
+            "spell"
+          ],
+          "optional": true
+        }
+      ],
+      "supportBatch": "phase-2616",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2615,
-    "checkedAt": "2026-12-04T15:24:23.517Z",
-    "baseCount": 11673,
-    "newEffectCards": 2,
+    "phase": 2616,
+    "checkedAt": "2026-12-04T15:41:06.410Z",
+    "baseCount": 11675,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11675,
+    "totalCount": 11676,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49410/",
-      "https://dm.takaratomy.co.jp/rule/qa/48131/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/36141/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36142/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36143/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36144/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36145/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -438075,6 +438119,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39890/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36737/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2615,
+        "checkedAt": "2026-12-04T15:24:23.517Z",
+        "baseCount": 11673,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11675,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49410/",
+          "https://dm.takaratomy.co.jp/rule/qa/48131/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

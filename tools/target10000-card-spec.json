@@ -200564,5 +200564,93 @@
         }
       ]
     }
+  },
+  "dm37-s03": {
+    "phase": 2616,
+    "faces": [
+      {
+        "name": "大河聖霊エル・ドラード",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n相手のターンに、相手のクリーチャーがそのターンまだ一度も攻撃していなければ、相手のクリーチャーは可能であれば攻撃する。相手のクリーチャーが自分を攻撃してブロックされなかった時、カードを１枚引く。その後、コストを支払わずに、手札から「S・トリガー」付き呪文を１枚唱えるか、「S・トリガー」付きクリーチャーを１体召喚してもよい。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)",
+        "race": "エンジェル・コマンド/サイバー・コマンド",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g224ForceAttack": {
+        "owner": "opponent",
+        "opponentTurn": true,
+        "g2172FirstOverall": true
+      },
+      "g726DefenderUnblocked": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "trigger": true,
+          "types": [
+            "creature",
+            "spell"
+          ],
+          "optional": true
+        }
+      ]
+    }
+  },
+  "dm26ex5-DP002": {
+    "phase": 2616,
+    "faces": [
+      {
+        "name": "大河聖霊エル・ドラード",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 9,
+        "costText": "9",
+        "abilityText": "T・ブレイカー\n相手のターンに、相手は可能なら１度は攻撃する。\n相手のクリーチャーが自分を攻撃してブロックされなかった時、カードを１枚引く。その後、「S・トリガー」を持つ、呪文またはクリーチャーを１つ、自分の手札からコストを支払わずに実行してもよい。",
+        "race": "エンジェル・コマンド/サイバー・コマンド",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g224ForceAttack": {
+        "owner": "opponent",
+        "opponentTurn": true,
+        "g2172FirstOverall": true
+      },
+      "g726DefenderUnblocked": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "trigger": true,
+          "types": [
+            "creature",
+            "spell"
+          ],
+          "optional": true
+        }
+      ]
+    }
   }
 }
