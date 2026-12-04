@@ -521,6 +521,16 @@ export function createSixPhotoRules(api){
   return creatures(s,t.p).filter(y=>y.uid!==host?.uid&&y.uid!==t.uid&&!y.tapped&&!y.sealed&&!y.faceDown&&
    race(effective(y,s,true),t.race));
  }
+ function elementEntry2574(s,p,y,options={}){const eventType=card(y).type;
+  // Entry history is independent of triggered-ability suppression or the entrant remaining in play.
+  if(['creature','seed','gear','weapon','field','duelist','artifact','aura'].includes(eventType)&&!y.faceDown){
+   const own=s.players[p];if(own.g2574ElementEntries?.turn!==s.turn)own.g2574ElementEntries={turn:s.turn,n:0};
+   own.g2574ElementEntries.n++;
+   // QA47920: declare before pending entry abilities; Light mana and the fourth entry are checked on resolution.
+   if(!options.ignoreEntry&&!options.allEntryMuted&&!api.selfStopped(s,p))put(s,...own.hand.filter(h=>card(h).g2574Foundation&&!api.handAbilityIgnored(s,h)).map(h=>task('g34_FoundationDeclare2574',p,h.cardId,{uid:h.uid,serial:h.zoneSerial||0})));
+  }
+
+ }
  const send=(s,p,x,op,more={},deferred)=>{
   const source=x.g1357Copies?.at(-1)?.definition.id??x.cardId;
   api.enqueue(s,p,{uid:x.uid,incarnation:x.incarnation||0,source,effect:'extended',
@@ -10612,6 +10622,15 @@ export function createSixPhotoRules(api){
   const r=recastHandSpell1245(s,t);
   if(r&&api.canExecuteUnpaid(s,t.p,r.c))choice(s,t,'鬼タイム：墓地から死刀露をもう一度唱える？',[opt('唱える',true,25,r.x.cardId),skip()]);break;
  }
+ case'g34_FoundationDeclare2574':{
+  const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(y&&!api.handAbilityIgnored(s,y))choice(s,t,'ゴルファウンデーションの使用を宣言する？',[opt('宣言する',true,own.g2574ElementEntries?.n>=4?25:0,y.cardId),skip()]);break;
+ }
+ case'g34_FoundationDeploy2574':{
+  const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(y&&own.g2574ElementEntries?.turn===s.turn&&own.g2574ElementEntries.n>=4&&own.mana.some(x=>api.manaColors(api.zoneCard(s,t.p,x,'mana'),s,t.p).includes('光')))
+   start(s,t,[{op:'Select',origin:'hand',n:1,deploy:true,optional:true,filter:{exactUid:y.uid}}]);break;
+ }
  case'g34_RakuDeclare2276':{
   const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
   if(y&&!api.handAbilityIgnored(s,y))choice(s,t,'楽楽楽の使用を宣言する？',[opt('宣言する',true,25,y.cardId),skip()]);break;
@@ -12623,6 +12642,13 @@ export function createSixPhotoRules(api){
   break;
  case'g34_DeathRecast2276':{
   const r=recastHandSpell1245(s,t);if(v===true&&r&&api.canExecuteUnpaid(s,t.p,r.c))cast(s,t.p,r.x.uid,true,null,t.face,null,'grave',card(t.source).name);break;
+ }
+ case'g34_FoundationDeclare2574':{
+  const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(v===true&&y&&!api.handAbilityIgnored(s,y)){
+   api.log(s,t.p,'declare',card(y).name+'の使用を宣言',{cardId:y.cardId});
+   api.enqueue(s,t.p,{uid:y.uid,source:y.cardId,effect:'extended',task:{...t,op:'g34_FoundationDeploy2574'}});
+  }break;
  }
  case'g34_RakuDeclare2276':{
   const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
@@ -16610,8 +16636,11 @@ const grave=s.players[p].grave.flatMap(x=>{
    queue(s,p,host,ref.rule.defs,ref.cardId);
   }
  },
+ elementEntry2574,
  observedEntry(s,p,y,options){
   const c=card(y),eventType=c.type;
+  elementEntry2574(s,p,y,options);
+
   if(!options.ignoreEntry&&!options.allEntryMuted&&!y.sealed&&!y.faceDown&&api.isCreature(s,y))
    for(const gear of s.players[p].battle)if(card(gear).type==='gear'&&!gear.faceDown&&effective(gear,s).g2555Shiden)
     send(s,p,gear,'ShidenEntry2555',{entrant:{uid:y.uid,incarnation:y.incarnation||0}});
