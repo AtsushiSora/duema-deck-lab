@@ -1,0 +1,145 @@
+{
+  "phase": 2590,
+  "baseline": "74cd78ca2b8d5d5e7417d5d24dd1478d410bbcb8",
+  "checkedAt": "2026-12-04T07:07:37.436Z",
+  "baseCount": 11642,
+  "target": 11849,
+  "description": "Add Valiant Vades zero-to-three mana evolution and physical-under-card power.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35666/"
+  ],
+  "cards": [
+    {
+      "id": "dm28-s09",
+      "name": "超神龍バリアント・バデス",
+      "canonicalId": "dm28-s09",
+      "printId": "dm28-s09",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-s09",
+      "faces": [
+        {
+          "name": "超神龍バリアント・バデス",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナ進化GV-自然のクリーチャーを３体まで自分のマナゾーンから選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。\nこのクリーチャーは、このクリーチャーの下に重ねたカードの合計のパワーを持つ。\nこのクリーチャーは、パワーが6000以上の時、「W・ブレイカー」を得る。\nこのクリーチャーは、パワーが12000以上の時、「T・ブレイカー」を得る。\nこのクリーチャーは、パワーが18000以上の時、「Q・ブレイカー」を得る。",
+          "race": "アース・ドラゴン",
+          "powerText": "0",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "mana",
+          "conditions": [
+            {
+              "civilization": "自然"
+            }
+          ],
+          "variable": true,
+          "g2590BaseLimit": 3
+        },
+        "g2590UnderPower": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm28-s09.jpg",
+      "imageSha256": "48849c4684d6696d1f4969a60caea2d4a114c452b808f3417d147974eccdc1a8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm28-s09-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "358fad1d09b344c61476a63c44b89680adff6f15cbd629feef5f5e85e783233b",
+        "allSearchIds": [
+          "dm28-s09"
+        ],
+        "allExactPrints": [
+          "dm28-s09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T07:07:37.436Z",
+        "sha256": "13f9b2a700ead49ca06a3319a811d792ef6123f03e26bd0f48f8a83165e42b43",
+        "facesMatched": true,
+        "imageSha256": "48849c4684d6696d1f4969a60caea2d4a114c452b808f3417d147974eccdc1a8"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35666/",
+      "sha256": "9b0335e381c8294907bf55e39e87171a20d73e787f6aa12eb86438eab4ed402e",
+      "checkedAt": "2026-12-04T07:07:37.436Z",
+      "reproduced": true,
+      "tests": "tests/standard2590-effects.test.mjs",
+      "ruling": "よくある質問 Q《超神龍バリアント・バデス》のマナ進化GVによると、「 自然のクリーチャーを３体まで自分のマナゾーンから選び」とあります。「3体まで」ということは、「０体」つまり何も進化元を持たずにこのクリーチャーをバトルゾーンで進化させることができる、ということですか？ Aそうです。「3体まで」ということは、「0体」を含め、「1体」「2体」「3体」の中から選べるということです。ですから、《超神龍バリアント・バデス》は進化元なしで出せるはじめての進化獣、ということになります。ただし、このクリーチャーのパワーは「このクリーチャーの下に重ねたカードの合計のパワー」なので、進化元なしで進化させた場合パワーは０、場に出た瞬間破壊されてしまいます。 ",
+      "reproductionScope": "Actual0,1,2,3 mana evolution and immediate zero-power native destruction, both seats; continuous boost exception and serialization separately verified."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm12-005",
+      "reason": "Official original full image/metadata and old35224 reviewed. Static leave-only-top rule must split original two bases, preserve tap/summoning age and handle evolved bases reconstruction independently of replacement restrictions. Not ordinary Star replacement; not counted."
+    },
+    {
+      "id": "dmr05-001",
+      "reason": "Official full text/single print and32465 acquired; only137x193 official thumbnail currently available. Other Guardian destruction replacement must handle departing source and evolving physical stacks; attack under-card via public deck then enter with extra-deck automatic return32465, blocked deck moves and ownCIPs still require implementation."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr05-001",
+      "dm12-005",
+      "dm26ex5-S005"
+    ],
+    "rulingScope": "ValiantVades original full official image identity/stat and full HTML ability matched. Nature8/0000+ EarthDragon. ManaEvolutionGV0,1,2,3 ownNatureCREATURE physical cards (not3mandatory), official35666 zero legal then nativezero-power deathunlessexternalboost. Native paid8 mana choice costs before selected basesmove, movement/civprohibitions/faceDown and noncreature exclusions; zero stilllegalunderApul. Power exactlysum of physicalunder cards printed creaturepowers (spell0, Twin upper, infinity) plus externalnative modifiers, no former mana/battle aura retained. ThresholdW2at6000,T3at12000,Q4at18000, allcurrentpower including resolvedboosts/negatives, noWorldabove24000, suppressedwhenabilityignored. Zero evolution remainsan evolutioncreature; allIDs/format/oldpending retained. Existing unrestricted variable and optionalGNEO/evolution lists unchanged except newflag path. Verified coverage: 57 distinct focused cases both seats. Literal35666 actual paid8 ManaEvolutionGV0/1/2/3, 0nativepowerdeath and 0survives realPirates aura while stillEvolution; max3/reset/cancel/fullcost/civ, physicalNaturecreature only and actualCourtney allmana colors dynamic, Apulallows0butnotmovingbases. Printedunderpower allphysicalnestedcreaturecards, noownoldboost/spell/facedown contribution, infinity and current thresholdW6000/T12000/Q18000 cappedQabove24000; actual attacks6000and18000, ignoredsum/breakers butexternalboostcontinues; actualunderremoval lastdies orremainingrecompute. Native freePut0and1, hand/mana/grave paidpermissions includingactualYattareAri/Bouzu and publicKirikoTop, fullynativeStarMemory two separate shieldbreaks grantlaterBades trigger0withoutstuckevolution, actualLaputa exchange withmana0eligiblebases, manualmana after2source selection and AES/account choices/physicalconservation. InitialfixturesmissingUIDforMeteor corrected and incorrectToppermission ID correctedtoactualKiriko withpublicfaceup. Actualimplementationgap nativefreePut hadmandatoryonebase filters; fixednewflagonly canPut/deployment/permission routes and trigger dispatch, no existing evolutionorNEO shortcut. Current all-positive printedpower/thresholds andcolors reflectnativecurrent effects. All prior failed cases resolved with affected-only reruns. Selected existing fixedGV3/optionalGNEO, powerfix, publictop/normal-Star-Smax/evolutionrequirements and StarMemory/Laputa regressions separately verify unchanged routes. Oldfull/long pending kept.",
+    "focusedRun": "focused-2590-native-origins",
+    "relatedRun": "related-2590-evolution",
+    "relatedEvidenceRuns": [
+      "related-2590-evolution",
+      "related-2590-power",
+      "related-2590-permissions",
+      "related-2590-trigger-swap"
+    ],
+    "additionalRuns": [
+      "focused-2590-put-fix",
+      "focused-2590-colors",
+      "focused-2590-top-fix",
+      "related-2590-power",
+      "related-2590-permissions",
+      "related-2590-trigger-swap"
+    ],
+    "resolvedAttempts": "57 distinct focused cases both seats. Literal35666 actual paid8 ManaEvolutionGV0/1/2/3, 0nativepowerdeath and 0survives realPirates aura while stillEvolution; max3/reset/cancel/fullcost/civ, physicalNaturecreature only and actualCourtney allmana colors dynamic, Apulallows0butnotmovingbases. Printedunderpower allphysicalnestedcreaturecards, noownoldboost/spell/facedown contribution, infinity and current thresholdW6000/T12000/Q18000 cappedQabove24000; actual attacks6000and18000, ignoredsum/breakers butexternalboostcontinues; actualunderremoval lastdies orremainingrecompute. Native freePut0and1, hand/mana/grave paidpermissions includingactualYattareAri/Bouzu and publicKirikoTop, fullynativeStarMemory two separate shieldbreaks grantlaterBades trigger0withoutstuckevolution, actualLaputa exchange withmana0eligiblebases, manualmana after2source selection and AES/account choices/physicalconservation. InitialfixturesmissingUIDforMeteor corrected and incorrectToppermission ID correctedtoactualKiriko withpublicfaceup. Actualimplementationgap nativefreePut hadmandatoryonebase filters; fixednewflagonly canPut/deployment/permission routes and trigger dispatch, no existing evolutionorNEO shortcut. Current all-positive printedpower/thresholds andcolors reflectnativecurrent effects. All prior failed cases resolved with affected-only reruns. Selected existing fixedGV3/optionalGNEO, powerfix, publictop/normal-Star-Smax/evolutionrequirements and StarMemory/Laputa regressions separately verify unchanged routes. Oldfull/long pending kept."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T07:07:37.436Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm28-s09": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "incompleteVerification": []
+}

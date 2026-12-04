@@ -1151,7 +1151,7 @@ export function createSixPhotoRules(api){
  const judaiReady2302=(s,p)=>s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)).reduce((n,x)=>n+cost(effective(x,s)),0)>=25;
  const falloutReady2302=(s,p)=>s.g767GraveEntries?.turn===s.turn&&s.g767GraveEntries.counts[1-p]>=3;
  const falloutSource2302=(s,t)=>s.players[t.p].hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
- const canPut=(s,p,x,origin,execution=false,extraElement1990=false)=>(['creature','seed','field','gear','aura','duelist','artifact'].includes(card(x).type)||card(x).gCastle||extraElement1990&&['weapon','artifact'].includes(card(x).type))&&(!execution||api.canCast(s,p,card(x),origin))&&api.canEnter(s,p,card(x),{origin,execution})&&(!card(x).evolution||api.evolutionBases(s,p,card(x),card(x).g31Evolution?.minCards?{origin,execution,exclude:x.uid}:undefined).some(y=>y.uid!==x.uid));
+ const canPut=(s,p,x,origin,execution=false,extraElement1990=false)=>(['creature','seed','field','gear','aura','duelist','artifact'].includes(card(x).type)||card(x).gCastle||extraElement1990&&['weapon','artifact'].includes(card(x).type))&&(!execution||api.canCast(s,p,card(x),origin))&&api.canEnter(s,p,card(x),{origin,execution})&&(!card(x).evolution||card(x).g31Evolution?.g2590BaseLimit||api.evolutionBases(s,p,card(x),card(x).g31Evolution?.minCards?{origin,execution,exclude:x.uid}:undefined).some(y=>y.uid!==x.uid));
  const countBattleCivilizations=(s,rows)=>new Set(rows.filter(y=>!y.sealed&&!y.faceDown)
   .flatMap(y=>colors(effective(y,s,true))).filter(q=>['光','水','闇','火','自然'].includes(q))).size;
  function battleColorDefs1630(s,t){
@@ -3369,7 +3369,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
-   if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,t.p,c).length) )return [];
+   if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!c.g31Evolution?.g2590BaseLimit&&!api.evolutionBases(s,t.p,c).length) )return [];
    const normal=api.canPay(s,t.p,{...c,summonOrigin:origin})?[opt(c.name+'を'+(origin==='grave'?'墓地':'手札')+'から'+(c.type==='creature'?'召喚':'唱える'),{uid:y.uid,face,origin,serial:y.zoneSerial||0},10+cost(c),y.cardId)]:[];
    const vivid=origin==='hand'&&c.g1335VividDraw&&api.vividRevealed1335(s,t.p,y)&&api.canPay(s,t.p,api.vividPayment2463(s,t.p,c))?[opt(c.name+'をビビッドローで使う',{uid:y.uid,face,origin,serial:y.zoneSerial||0,vivid:true},12+cost(c),y.cardId)]:[];
    return [...normal,...vivid];
@@ -8921,7 +8921,7 @@ export function createSixPhotoRules(api){
   ]);
   break;
  }
- case'g34_Put':{const y=putSource1294(s,t);if(!y||t.g1651Held&&!api.canMoveZone(s,t.p,'grave')||!matchesDeathDeployment960(t,y))break;const selected=t.g2387Field?{...y,g2387Field:true}:t.g1984DragheartBack?{...y,dragheartFlipped:true}:t.g1104Back?psychicBack1104(y):y,c=faces(card(selected))[t.face||0];if(t.execution&&c.type==='spell'){doPut(s,t);break;}if(!canPut(s,t.p,selected,t.origin,!!t.execution,!!t.g1990Equip))break;if(t.g1897OnSourceMax!==undefined){const host=sourceHost474(s,t.g1897Host)?.x;if(manaEvolution1701(s,t.p,host,y,t.g1897OnSourceMax,t.origin))doPut(s,t,host.uid);break;}if(c.g213Mars||c.g31Evolution?.minCards||c.g31Evolution?.minTotalCost||c.g31Evolution?.g2586OptionalNeo){doPut(s,t);break;}if(c.evolution||c.neoEvolution&&!t.noEvolve){
+ case'g34_Put':{const y=putSource1294(s,t);if(!y||t.g1651Held&&!api.canMoveZone(s,t.p,'grave')||!matchesDeathDeployment960(t,y))break;const selected=t.g2387Field?{...y,g2387Field:true}:t.g1984DragheartBack?{...y,dragheartFlipped:true}:t.g1104Back?psychicBack1104(y):y,c=faces(card(selected))[t.face||0];if(t.execution&&c.type==='spell'){doPut(s,t);break;}if(!canPut(s,t.p,selected,t.origin,!!t.execution,!!t.g1990Equip))break;if(t.g1897OnSourceMax!==undefined){const host=sourceHost474(s,t.g1897Host)?.x;if(manaEvolution1701(s,t.p,host,y,t.g1897OnSourceMax,t.origin))doPut(s,t,host.uid);break;}if(c.g213Mars||c.g31Evolution?.g2590BaseLimit||c.g31Evolution?.minCards||c.g31Evolution?.minTotalCost||c.g31Evolution?.g2586OptionalNeo){doPut(s,t);break;}if(c.evolution||c.neoEvolution&&!t.noEvolve){
   let bases=api.evolutionBases(s,t.p,c).filter(b=>b.uid!==y.uid&&(!t.g799YobiBases||t.g799YobiBases.includes(b.uid)));
   if(t.g799YobiBases){
    const other=t.rows.find(r=>r.uid!==y.uid&&own.deck.some(x=>x.uid===r.uid&&card(x).evolution));
@@ -12090,7 +12090,7 @@ export function createSixPhotoRules(api){
         t.element&&!['creature','seed','gear','field','duelist','artifact'].includes(type)||
         max!==undefined&&cost(c)>max||t.trigger&&!(c.trigger||c.triggerPlus||c.superTrigger)||
         !api.canCast(s,t.p,c,origin)||['creature','aura'].includes(type)&&(!api.canEnter(s,t.p,c,{origin,execution:true})||
-        c.evolution&&!api.evolutionBases(s,t.p,c).length))return [];
+        c.evolution&&!c.g31Evolution?.g2590BaseLimit&&!api.evolutionBases(s,t.p,c).length))return [];
      const prefix=t.zones?.length>1?(({hand:'手札：',mana:'マナ：',grave:'墓地：',extra:'超次元ゾーン：'})[origin]||''):'';
      const value={uid:y.uid,face,origin,...(t.g1675ExtraSummon?{serial1675:original.zoneSerial||0,...(y!==original?{g1104Back:true}:{})}:{}),...((t.g555FinishTo||t.g2325SpellBottom)?{serial555:y.zoneSerial||0}:{})};
      return [opt(prefix+c.name,value,t.g555FinishTo?spellScore555(s,t,c):20+cost(c),y.cardId)];
@@ -18295,7 +18295,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(ladySources2030(s,p).length)for(const origin of ['hand','mana','grave','deck'])for(const x of origin==='deck'?[api.peekTop(s,p)].filter(Boolean):own[origin])for(const [face,c]of faces(api.zoneCard(s,p,x,origin)).entries()){
    if(x.faceDown||!['creature','seed'].includes(c.type)||cost(c)>4||!api.canMoveZone(s,p,origin))continue;
    const permits=ladyPermits2030(s,p,x,c,origin);if(!permits.length||!api.canCast(s,p,c,origin)||!api.canEnter(s,p,c,{origin,execution:true}))continue;const bases=api.evolutionBases(s,p,c),complex=!!c.g31Evolution;
-   if(c.evolution&&!bases.length)continue;
+   if(c.evolution&&!c.g31Evolution?.g2590BaseLimit&&!bases.length)continue;
    for(const permit of new Set(permits))for(const base of complex?[undefined]:c.evolution?bases:c.neoEvolution?[null,...bases]:[undefined])for(let n=0;;n++){
     if(n&&!c.g1411BuzzRenda)break;const payment={...c,...ladyPayment2030(c,n),summonOrigin:origin,executionUid:x.uid,...(base?{g27BaseUid:base.uid}:{})};if(!api.canPay(s,p,payment))break;
     out.push({kind:'play',alternative:'sixPhoto',role:'lady2030',uid:x.uid,cardId:x.cardId,face,origin,manaPermit:permit,baseUid:base?.uid??null,g1411BuzzN:n,cost:api.summonCost(s,p,payment),label:creatureFaceName(c)+'をレディゴの光を含む2マナで使う'+(n?'・バズレンダ追加'+n+'回':'')});
@@ -18314,7 +18314,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const permit='g1954:'+key(source);
    if(source.sealed||source.faceDown||!effective(source,s).g1954LiquidFreeSummon||s.g450ZoneUses?.[p]?.[permit]===s.turn)continue;
    for(const x of own.hand){const c=api.zoneCard(s,p,x,'hand');
-    if(x.faceDown||c.type!=='creature'||!race(c,'リキッド・ピープル')||!api.canCast(s,p,c,'hand')||!api.canEnter(s,p,c,{origin:'hand',execution:true})||!api.canExecuteUnpaid(s,p,c)||c.evolution&&!api.evolutionBases(s,p,c).length)continue;
+    if(x.faceDown||c.type!=='creature'||!race(c,'リキッド・ピープル')||!api.canCast(s,p,c,'hand')||!api.canEnter(s,p,c,{origin:'hand',execution:true})||!api.canExecuteUnpaid(s,p,c)||c.evolution&&!c.g31Evolution?.g2590BaseLimit&&!api.evolutionBases(s,p,c).length)continue;
     out.push({kind:'play',uid:x.uid,cardId:x.cardId,origin:'hand',manaPermit:permit,cost:0,freeSummon:'アクア・ブラザーズ',label:c.name+'をアクア・ブラザーズの能力で召喚'});
    }
   }
@@ -18343,7 +18343,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(api.ignored(s,source)||!card(source).g1088Platinum||s.once?.[permit]===s.turn)continue;
    for(const x of own.hand)for(const [face,c] of faces(card(x)).entries())
     if(colors(c).includes('水')&&api.canCast(s,p,c,'hand')&&
-     (c.type==='spell'||api.canEnter(s,p,c,{origin:'hand',execution:true}))&&(!c.evolution||api.evolutionBases(s,p,c).length))
+     (c.type==='spell'||api.canEnter(s,p,c,{origin:'hand',execution:true}))&&(!c.evolution||c.g31Evolution?.g2590BaseLimit||api.evolutionBases(s,p,c).length))
      out.push({kind:'play',uid:x.uid,face,cardId:x.cardId,origin:'hand',cost:0,manaPermit:permit,
       freeSummon:'アルケミック・プラチナム',label:c.name+'をアルケミック・プラチナムで実行'});
   }
@@ -18391,7 +18391,7 @@ const grave=s.players[p].grave.flatMap(x=>{
 
   for(const x of own.mana)for(const[face,c]of faces(card(x)).entries()){
    const permits=manaPermits297(s,p,x,c);
-   if(!permits.length||!api.canCast(s,p,c,'mana')||!api.canEnter(s,p,c,{origin:'mana',execution:true})||c.evolution&&!api.evolutionBases(s,p,c).length)continue;
+   if(!permits.length||!api.canCast(s,p,c,'mana')||!api.canEnter(s,p,c,{origin:'mana',execution:true})||c.evolution&&!c.g31Evolution?.g2590BaseLimit&&!api.evolutionBases(s,p,c).length)continue;
    if(c.gZeroFour&&creatures(s,p).length>=4&&!creatures(s,p).some(y=>y.cardId===x.cardId)){
     const native=permits.find(permit=>!permit.startsWith('g1288:'));
     // The parenthetical reminder does not rule out G-Zero (QA 40933).
@@ -18415,7 +18415,7 @@ const grave=s.players[p].grave.flatMap(x=>{
 
   for(const x of own.grave)for(const[face,c]of faces(card(x)).entries()){
    const permits=gravePermits294(s,p,x,c),payment={...c,summonOrigin:'grave',executionUid:x.uid};
-   if(!permits.length||!api.canCast(s,p,c,'grave')||!api.canEnter(s,p,c,{origin:'grave',execution:true})||c.evolution&&!api.evolutionBases(s,p,c).length||!api.canPay(s,p,payment))continue;
+   if(!permits.length||!api.canCast(s,p,c,'grave')||!api.canEnter(s,p,c,{origin:'grave',execution:true})||c.evolution&&!c.g31Evolution?.g2590BaseLimit&&!api.evolutionBases(s,p,c).length||!api.canPay(s,p,payment))continue;
    for(const permit of permits)out.push({kind:'play',uid:x.uid,cardId:x.cardId,face,origin:'grave',manaPermit:permit,cost:api.summonCost(s,p,payment),label:c.name+'を墓地から召喚する'});
   }
 for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand')||c.type==='creature'&&!api.canEnter(s,p,c,{origin:'hand',execution:true}))continue;let okay=false;if(r==='sirius')okay=creatures(s,p).filter(y=>angel(effective(y,s))&&!y.tapped&&api.canUntap(y)).length>=5;if(r==='zero')okay=own.hand.filter(y=>y!==x&&colors(card(y)).includes('闇')).length>=3&&creatures(s,p).filter(y=>colors(effective(y,s)).includes('闇')&&api.canLeave(s,p,y)).length>=3;if(r==='reiai')okay=own.battle.filter(y=>api.canLeave(s,p,y)).length>=2&&api.canPay(s,p,{...c,cost:5,civilizations:['光','闇','自然'],fixedPayment:true});if(okay)out.push({kind:'play',alternative:'sixPhoto',uid:x.uid,cardId:x.cardId,role:r,label:c.name+'を代替コストで使う',cost:r==='reiai'?5:0});}return out;},
