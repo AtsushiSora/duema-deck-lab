@@ -1,0 +1,239 @@
+{
+  "phase": 2589,
+  "baseline": "7e32e814c1ff6357c8cf965c58db24094283c935",
+  "checkedAt": "2026-12-04T06:49:22.594Z",
+  "baseCount": 11640,
+  "target": 11849,
+  "description": "Add DarkEyeDragon private physical-card inspection and MAX Jokers native entry ability use.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37963/",
+    "https://dm.takaratomy.co.jp/rule/qa/41163/",
+    "https://dm.takaratomy.co.jp/rule/qa/41162/",
+    "https://dm.takaratomy.co.jp/rule/qa/41164/"
+  ],
+  "cards": [
+    {
+      "id": "dmex03-s05",
+      "name": "黒目龍竜",
+      "canonicalId": "dmex03-s05",
+      "printId": "dmex03-s05",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-s05",
+      "faces": [
+        {
+          "name": "黒目龍竜",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "無月の門：自分の魔導具をバトルゾーンに出した時、自分の魔導具をバトルゾーンと墓地から２つずつ選び、このクリーチャーを自分の手札または墓地からそれら４枚の上にコストを支払わずに召喚してもよい。\nT・ブレイカー\n自分のターンのはじめに、闇のカードを１枚、自分の墓地から手札に戻してもよい。\n自分のターンの終わりに、バトルゾーンまたはいずれかのシールドゾーンにある裏向きのカードを１枚選び、見てもよい。",
+          "race": "ブラック・コマンド・ドラゴン/スペシャルズ",
+          "powerText": "13000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "mugenGate": 4,
+        "mugenKind": "normal",
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g174Start": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "to": "hand",
+            "optional": true,
+            "filter": {
+              "color": "闇"
+            }
+          }
+        ],
+        "g174End": [
+          {
+            "op": "Peek585",
+            "who": "both",
+            "cardOnly": true,
+            "optional": true,
+            "g2589FaceDownBattle": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex03-s05.jpg",
+      "imageSha256": "2d77863f6d69434d7f6874ab62ee8e5751b94cc9e821800c91d989dc39dffbdb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex03-s05-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0724db88de23a754bff1c39f4cb5d7b2b1c8d6bbf37d24dbba1a17a5f483ce75",
+        "allSearchIds": [
+          "dmex03-s05"
+        ],
+        "allExactPrints": [
+          "dmex03-s05"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T06:49:22.594Z",
+        "sha256": "f6e7af40cd39269ae39b2457391ddd53a400ab4d3d594d19dcae486792e26a14",
+        "facesMatched": true,
+        "imageSha256": "2d77863f6d69434d7f6874ab62ee8e5751b94cc9e821800c91d989dc39dffbdb"
+      }
+    },
+    {
+      "id": "dmrp21-025",
+      "name": "MAXジョーカーズ",
+      "canonicalId": "dmrp21-025",
+      "printId": "dmrp21-025",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-025",
+      "faces": [
+        {
+          "name": "MAXジョーカーズ",
+          "typeText": "呪文",
+          "civilizationText": "光/自然",
+          "civilizations": [
+            "光",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "{GS} G・ストライク（この呪文を自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこの呪文を、自分のマナゾーンから唱えてもよい。\n自分の山札の上から２枚を見る。そのうちの１枚をシールド化する。その後、もう１枚をマナゾーンに置く。そのカードがジョーカーズまたはレクスターズなら、そのカードが持つ、そのカードが出ることによってトリガーする能力を１つ使ってもよい。",
+          "race": "ジョーカーズ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "g2589Max": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "MaxLook2589"
+          }
+        ],
+        "g1323ManaSpell": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-025.jpg",
+      "imageSha256": "ba0c87f839c3ef75f6ccbd648cf55d395aa7441cde2ceda3b7c15d3f06bdc495",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-025-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "25dca8fca6f8686efba5f4d4d5e08ad9ee8123601be781d2e2301445167a7b90",
+        "allSearchIds": [
+          "dmrp21-025"
+        ],
+        "allExactPrints": [
+          "dmrp21-025"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T06:49:22.594Z",
+        "sha256": "0dc1edad3fe422087e9adb272548995b41642c241112ad6abcec60a5ab149568",
+        "facesMatched": true,
+        "imageSha256": "ba0c87f839c3ef75f6ccbd648cf55d395aa7441cde2ceda3b7c15d3f06bdc495"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37963/",
+      "sha256": "e58e47528dd3fd9ec481ceb0bb96291ffd52a0630cb4de7901e8140edca6db4e",
+      "checkedAt": "2026-12-04T06:49:22.594Z",
+      "reproduced": true,
+      "tests": "tests/standard2589-effects.test.mjs",
+      "ruling": "よくある質問 Q《黒目龍竜》の最後の能力はどう使うのですか？ A自分や相手のシールドや封印などの中身を確認することができます。 ",
+      "reproductionScope": "Exact relevant card IDs and official situation reproduced in both seats; optional choices, native zone behavior and AES/account service verified."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41163/",
+      "sha256": "0bfeb8ecec34a5d08552ea6e372b36c1d6970f2ffbea754878bf810c6a7b9bdf",
+      "checkedAt": "2026-12-04T06:49:22.594Z",
+      "reproduced": true,
+      "tests": "tests/standard2589-effects.test.mjs",
+      "ruling": "よくある質問 Q《MAXジョーカーズ》を唱えて《メラビート・ザ・ジョニー》をマナゾーンに置きました。「このクリーチャーが召喚によってバトルゾーンに出た時」の能力を使えますか？ Aはい、使えます。 ",
+      "reproductionScope": "Exact relevant card IDs and official situation reproduced in both seats; optional choices, native zone behavior and AES/account service verified."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41162/",
+      "sha256": "a55ada6ee64a8472527917206e6c3063ae965683a2cee1ecaf78c4b6a7e91a44",
+      "checkedAt": "2026-12-04T06:49:22.594Z",
+      "reproduced": true,
+      "tests": "tests/standard2589-effects.test.mjs",
+      "ruling": "よくある質問 Q《MAXジョーカーズ》を唱えて《プリプリズン》をマナゾーンに置きました。その「革命０」の能力を使えますか？ Aはい、使えます。ただし、《MAXジョーカーズ》を唱えた時に自分のシールドが０ではなかった場合、効果は何もしません。 シールドが０だった場合は、その効果でコスト７以下のジョーカーズ・クリーチャーを１体、手札から出せます。 ",
+      "reproductionScope": "Exact relevant card IDs and official situation reproduced in both seats; optional choices, native zone behavior and AES/account service verified."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41164/",
+      "sha256": "989917f7cd7154504760d061c157a35263aec880c9222ae321c50d407ccc12d7",
+      "checkedAt": "2026-12-04T06:49:22.594Z",
+      "reproduced": true,
+      "tests": "tests/standard2589-effects.test.mjs",
+      "ruling": "よくある質問 Q《MAXジョーカーズ》を唱えて《キンチョーラー》をマナゾーンに置きました。「スーパー・S・トリガー」の能力を使えますか？ Aいいえ、使えません。「スーパー・S・トリガー」の能力は、それを持つカードがシールドゾーンから手札に加わり、その際に自分のシールドが１つもない時にだけ与えられます。 今回のように効果で《キンチョーラー》を参照して「出た時」の能力を使う場合、「このクリーチャーがバトルゾーンに出た時、自分と相手のクリーチャーを１体ずつ選んでもよい。その２体をバトルさせる。」しか使えません。 ",
+      "reproductionScope": "Exact relevant card IDs and official situation reproduced in both seats; optional choices, native zone behavior and AES/account service verified."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm23rp4-S01",
+      "reason": "All7 official print metadata and primary44207 acquired. Full evolution stack ordering of top-of-library RevolutionChange still needs implementation and tests; not partially counted."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm23rp4-S01",
+      "dmr06-s01",
+      "dm26ex5-S005"
+    ],
+    "rulingScope": "DarkEyeDragon full original image: colorless10/13000 BlackCommandDragonSpecials; native normal MugetsuGate4 hand/grave free summon using2battle2graveMadoTools, T3; ownstart optional any Dark card return, ownend optional1 faceDOWN physical card in battle/either shield (including seals37963), hidden selection/private confirmation only controller and encrypted saves. MAX Jokers full original image LightNature6 Joker spell GS,manaCast; private top2 look, mandatory1shield thenothermana; if othercard Joker/Rex optional use ONE actual native entry ability inclsummon-only41163 and nonsummoned shieldgrant limitation41164. No real creature entry/costpaid/triggered entrywatcher from mana placement. Native borrowed source identity/cost/power and sourceown characteristics, preserved originalcard IDs/format. Prison41162 cast-time zero shield snapshot persists despite adding shield; no snapshotapproximationatend. No partial reprint or fake alias additions. Verified coverage: 55 distinct focused cases both seats, 58 successful after necessary fixes. DarkEye actual colorless10/13000 and T3; native MugetsuGate hand/grave exactly2battle2grave MadoTools noothertriggers, start optional Dark spell/creature return, exact37963 own/enemy shieldphysicalcard includingstack and battlefield faceDown/seal selectedwithoutidentityleak, optionaldecline/nootherturn/ignored, encrypted projection and postlook continuation. MAX actualLightNature6 GS nativebroken shield, native paid hand and mana cost/Apul/faceDown/color validation with normalgravefinish, mandatoryprivate2look1shield then1mana, exactJoker/Rexinclseed andTwin creature ability, onlyONE ornone, native Mela summon-only41163 with sourcecost/JOE delayedreturn yetnoMelaactualsummon, Kinchora supertriggerexcluded41164, Prison41162 canchoosefalsecondition butcast-timezero is fixedbeforeaddedshield and retainedwhenlaterchanged. QXnoinspection/movement; CurveAir replaceslookwith1publiccard, noborroworinventedsecond. Failedshieldplacementdoesnotcancelothermana/borrow. Privatechoice and later borrowedchoice AES/account service physicalconservation and no opponentidentitydisclosure. Initial six failures: Darkspell fixture wrongly used WaterMado and colorlessDarkEye corrected to actualDarkspell/Liger; g44ManaSpell incorrectly selfbottoms fixedtoexisting normalfinishg1323; sharedtasks whitelist droppedcast-timeflag repairedbyputtingflagdirectlyintheMaxLook definition. Only affected six rerun; changedtrueJokerspell negativeandnewedgecasesverified. Sixteen selected existing privatePeek, Mugetsu, manaCast and Mela borrowing regressions passed. No unchanged broad/full npm test.",
+    "focusedRun": "focused-2589-blocked-shield",
+    "relatedRun": "related-2589-peek",
+    "relatedEvidenceRuns": [
+      "related-2589-peek",
+      "related-2589-native"
+    ],
+    "additionalRuns": [
+      "focused-2589-correction",
+      "focused-2589-edges",
+      "focused-2589-guards",
+      "related-2589-native",
+      "focused-2589-metadata",
+      "check-2589-final"
+    ],
+    "resolvedAttempts": "55 distinct focused cases both seats, 58 successful after necessary fixes. DarkEye actual colorless10/13000 and T3; native MugetsuGate hand/grave exactly2battle2grave MadoTools noothertriggers, start optional Dark spell/creature return, exact37963 own/enemy shieldphysicalcard includingstack and battlefield faceDown/seal selectedwithoutidentityleak, optionaldecline/nootherturn/ignored, encrypted projection and postlook continuation. MAX actualLightNature6 GS nativebroken shield, native paid hand and mana cost/Apul/faceDown/color validation with normalgravefinish, mandatoryprivate2look1shield then1mana, exactJoker/Rexinclseed andTwin creature ability, onlyONE ornone, native Mela summon-only41163 with sourcecost/JOE delayedreturn yetnoMelaactualsummon, Kinchora supertriggerexcluded41164, Prison41162 canchoosefalsecondition butcast-timezero is fixedbeforeaddedshield and retainedwhenlaterchanged. QXnoinspection/movement; CurveAir replaceslookwith1publiccard, noborroworinventedsecond. Failedshieldplacementdoesnotcancelothermana/borrow. Privatechoice and later borrowedchoice AES/account service physicalconservation and no opponentidentitydisclosure. Initial six failures: Darkspell fixture wrongly used WaterMado and colorlessDarkEye corrected to actualDarkspell/Liger; g44ManaSpell incorrectly selfbottoms fixedtoexisting normalfinishg1323; sharedtasks whitelist droppedcast-timeflag repairedbyputtingflagdirectlyintheMaxLook definition. Only affected six rerun; changedtrueJokerspell negativeandnewedgecasesverified. Sixteen selected existing privatePeek, Mugetsu, manaCast and Mela borrowing regressions passed. No unchanged broad/full npm test."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T06:49:22.594Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmex03-s05": 4,
+      "dmrp21-025": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "incompleteVerification": []
+}

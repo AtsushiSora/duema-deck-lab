@@ -1,3 +1,4 @@
+import {createLookEntry2589} from './look-entry2589.js';
 import {createDddStart2588} from './ddd-start2588.js';
 import {createShieldUse2587} from './shield-use2587.js';
 import {createUnderReveal2586} from './under-reveal2586.js';
@@ -46,6 +47,7 @@ export function createSixPhotoRules(api){
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
  const raid764=createChampionRaid(api,'g34_');
  const reveal2583=createHandReveal2583(api,{matches:(...a)=>matches(...a),look:(...a)=>look(...a),release:(...a)=>release(...a),canPut:(...a)=>canPut(...a)});
+ const look2589=createLookEntry2589(api,{look:(...a)=>look(...a),release:(...a)=>release(...a),zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a)});
  const ddd2588=createDddStart2588(api,{start:(...a)=>start(...a),host:(...a)=>sourceHost474(...a),neo:(...a)=>sourceNeo563(...a)});
  const shield2587=createShieldUse2587(api,{start:(...a)=>start(...a)});
  const under2586=createUnderReveal2586(api,{sourceHost:sourceHost474,look:(...a)=>look(...a),start:(...a)=>start(...a)});
@@ -1924,7 +1926,7 @@ export function createSixPhotoRules(api){
  }
  function peekRows585(s,t){
   const owners=t.who==='both'?[t.p,1-t.p]:[t.who==='self'?t.p:1-t.p];
-  return owners.flatMap(p=>s.players[p].shields.flatMap((root,i)=>{
+  const shields=owners.flatMap(p=>s.players[p].shields.flatMap((root,i)=>{
    if(t.g2134OtherShield&&api.shieldCards(root).some(x=>x.uid===t.g2134ShieldUid))return [];
    const group=api.shieldCards(root).filter(x=>{
     if(t.g2265Naos)return !x.g1968Fortified||!card(x).g1968TraditionalCastle;
@@ -1932,9 +1934,12 @@ export function createSixPhotoRules(api){
     return !t.g962ShieldContents||!x.faceUp||!card(x).gCastle;
    });
    const label=(p===t.p?'自分':'相手')+'のシールド '+(i+1);
-   if(t.cardOnly)return group.map((x,j)=>({x,p,seen:[x],label:label+' のカード '+(j+1)}));
-   return [{x:root,p,seen:group,label}];
+   if(t.cardOnly)return group.filter(x=>!t.g2589FaceDownBattle||!x.faceUp).map((x,j)=>({x,p,seen:[x],label:label+' のカード '+(j+1)}));
+   return t.g2589FaceDownBattle?[]:[{x:root,p,seen:group,label}];
   }));
+  if(!t.g2589FaceDownBattle)return shields;
+  const hidden=owners.flatMap(p=>[...s.players[p].battle.flatMap(api.allLayers).filter(x=>x.faceDown),...(s.players[p].seals||[])].map((x,i)=>({x,p,seen:[x],label:(p===t.p?'自分':'相手')+'のバトルゾーンの裏向きカード '+(i+1)})));
+  return [...shields,...hidden];
  }
  function showPeek585(s,t,rows){
   const seen=rows.flatMap(r=>r.seen.map(x=>({id:x.cardId,label:r.label})));
@@ -1942,7 +1947,7 @@ export function createSixPhotoRules(api){
   if(!seen.length)return;
   const uid=t.swap||t.g1262GroupSwap||t.g1682MiniRobo||t.g1893HappyLucky||t.g2334GraveShield?rows[0]?.x.uid:null;
   const swap=uid&&(t.g1262GroupSwap?api.canSwapShieldGroup1262(s,t.p,uid):api.canSwapShield585(s,t.p,uid));
-  const zone=t.opponentDeckTop?(t.hand?'相手の山札の上と手札':'相手の山札の上'):t.hand?'手札とシールド':'シールド';
+  const zone=t.g2589FaceDownBattle?'選んだ裏向きカード':t.opponentDeckTop?(t.hand?'相手の山札の上と手札':'相手の山札の上'):t.hand?'手札とシールド':'シールド';
   api.log(s,t.p,'look',card(t.source).name+'で'+zone+'を確認（内容は非公開）',{cardId:t.source});
   if(t.g2499Mars){
    const refs=rows.map(r=>({uid:r.x.uid,owner:r.p}));
@@ -3281,7 +3286,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
+ function run(s,t){if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
  if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_OraSpell2434':{
   const n=cost({cost:t.spellCost}),rows=api.oraSpellCards2434(s,t.p,n);
@@ -12153,7 +12158,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(ddd2588.chosen(s,t,v))return true;if(shield2587.chosen(s,t,v))return true;if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(look2589.chosen(s,t,v))return true;if(ddd2588.chosen(s,t,v))return true;if(shield2587.chosen(s,t,v))return true;if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_OraSpell2434':{
   const x=api.oraSpellCards2434(s,t.p,cost({cost:t.spellCost})).find(x=>x.uid===v);
   if(x)api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_NullifyOraSpell2434'});
@@ -18709,7 +18714,7 @@ externalProtection565,
   const defs=c.g437Super&&!c.g2447SeparateSuper?(c.g2251SuperFirst?[...(entry?.super?c.g437Super:[]),...(c.g34Tasks||[])]:[...(c.g34Tasks||[]),...(entry?.super?c.g437Super:[])]):entry?.plus&&c.g34Plus?
    (c.g451PlusAfter?[...(c.g34Tasks||[]),...c.g34Plus]:[...c.g34Plus,...(c.g34Tasks||[])]):c.g34Tasks;
   const body=entry?.g1118KnightBodyOnly?defs?.filter(d=>d.op!=='KnightMagic1118'&&d.op!=='KingKnightMagic1115'):defs;
-  start(s,{p,source:c.id,uid,incarnation,lastKnownCount:entry?.lastKnownCount,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival,g2287GodSource:entry?.g2287GodSource,g2444TyrannoBase:entry?.g2444TyrannoBase,...(c.g2484Hack?{g2484FirstCast:!!c.g2484FirstCast}:{})},body?.map(def=>def.op==='BouncePerSourceCard1060'?
+  start(s,{p,source:c.id,uid,incarnation,lastKnownCount:entry?.lastKnownCount,g692LastPower:entry?.g692LastPower,g1184LastRaces:entry?.g1184LastRaces,g1059LastEvolution:entry?.g1059LastEvolution,g2272LastGraveArrival:entry?.g2272LastGraveArrival,g2287GodSource:entry?.g2287GodSource,g2444TyrannoBase:entry?.g2444TyrannoBase,...(c.g2589Max?{g2589ZeroAtCast:!!c.g2589ZeroAtCast}:{}),...(c.g2484Hack?{g2484FirstCast:!!c.g2484FirstCast}:{})},body?.map(def=>def.op==='MaxLook2589'?{...def,g2589ZeroAtCast:!!c.g2589ZeroAtCast}:def.op==='BouncePerSourceCard1060'?
    {...def,lastKnownCount:entry?.lastKnownCount}:def.op==='Mill'&&c.g2448MillTogether?{...def,g1042Together:true}:def));
   return true;
  },

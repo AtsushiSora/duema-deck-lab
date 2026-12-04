@@ -197830,5 +197830,82 @@
       ],
       "finalRev": "ooparts2588"
     }
+  },
+  "dmex03-s05": {
+    "phase": 2589,
+    "faces": [
+      {
+        "name": "黒目龍竜",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "無月の門：自分の魔導具をバトルゾーンに出した時、自分の魔導具をバトルゾーンと墓地から２つずつ選び、このクリーチャーを自分の手札または墓地からそれら４枚の上にコストを支払わずに召喚してもよい。\nT・ブレイカー\n自分のターンのはじめに、闇のカードを１枚、自分の墓地から手札に戻してもよい。\n自分のターンの終わりに、バトルゾーンまたはいずれかのシールドゾーンにある裏向きのカードを１枚選び、見てもよい。",
+        "race": "ブラック・コマンド・ドラゴン/スペシャルズ",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "mugenGate": 4,
+      "mugenKind": "normal",
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g174Start": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "to": "hand",
+          "optional": true,
+          "filter": {
+            "color": "闇"
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Peek585",
+          "who": "both",
+          "cardOnly": true,
+          "optional": true,
+          "g2589FaceDownBattle": true
+        }
+      ]
+    }
+  },
+  "dmrp21-025": {
+    "phase": 2589,
+    "faces": [
+      {
+        "name": "MAXジョーカーズ",
+        "typeText": "呪文",
+        "civilizationText": "光/自然",
+        "civilizations": [
+          "光",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "{GS} G・ストライク（この呪文を自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこの呪文を、自分のマナゾーンから唱えてもよい。\n自分の山札の上から２枚を見る。そのうちの１枚をシールド化する。その後、もう１枚をマナゾーンに置く。そのカードがジョーカーズまたはレクスターズなら、そのカードが持つ、そのカードが出ることによってトリガーする能力を１つ使ってもよい。",
+        "race": "ジョーカーズ",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "g2589Max": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MaxLook2589"
+        }
+      ],
+      "g1323ManaSpell": true
+    }
   }
 }

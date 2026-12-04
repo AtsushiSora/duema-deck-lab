@@ -394388,24 +394388,92 @@
       "finalRev": "ooparts2588",
       "supportBatch": "phase-2588",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex03-s05",
+      "name": "黒目龍竜",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 13000,
+      "race": "ブラック・コマンド・ドラゴン/スペシャルズ",
+      "text": "無月の門：自分の魔導具をバトルゾーンに出した時、自分の魔導具をバトルゾーンと墓地から２つずつ選び、このクリーチャーを自分の手札または墓地からそれら４枚の上にコストを支払わずに召喚してもよい。\nT・ブレイカー\n自分のターンのはじめに、闇のカードを１枚、自分の墓地から手札に戻してもよい。\n自分のターンの終わりに、バトルゾーンまたはいずれかのシールドゾーンにある裏向きのカードを１枚選び、見てもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-s05",
+      "limit": 4,
+      "mugenGate": 4,
+      "mugenKind": "normal",
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g174Start": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "to": "hand",
+          "optional": true,
+          "filter": {
+            "color": "闇"
+          }
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Peek585",
+          "who": "both",
+          "cardOnly": true,
+          "optional": true,
+          "g2589FaceDownBattle": true
+        }
+      ],
+      "supportBatch": "phase-2589",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-025",
+      "name": "MAXジョーカーズ",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "ジョーカーズ",
+      "text": "{GS} G・ストライク（この呪文を自分のシールドゾーンから手札に加える時、相手に見せ、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこの呪文を、自分のマナゾーンから唱えてもよい。\n自分の山札の上から２枚を見る。そのうちの１枚をシールド化する。その後、もう１枚をマナゾーンに置く。そのカードがジョーカーズまたはレクスターズなら、そのカードが持つ、そのカードが出ることによってトリガーする能力を１つ使ってもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-025",
+      "limit": 4,
+      "gStrike": true,
+      "g2589Max": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "MaxLook2589"
+        }
+      ],
+      "supportBatch": "phase-2589",
+      "supportKind": "effect",
+      "g1323ManaSpell": true
     }
   ],
   "supportExpansion": {
-    "phase": 2588,
-    "checkedAt": "2026-12-04T06:21:14.130Z",
-    "baseCount": 11637,
-    "newEffectCards": 3,
+    "phase": 2589,
+    "checkedAt": "2026-12-04T06:49:22.594Z",
+    "baseCount": 11640,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11640,
+    "totalCount": 11642,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47938/",
-      "https://dm.takaratomy.co.jp/rule/qa/40186/",
-      "https://dm.takaratomy.co.jp/rule/qa/47350/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37856/",
-      "https://dm.takaratomy.co.jp/rule/qa/49030/",
-      "https://dm.takaratomy.co.jp/rule/qa/49034/",
-      "https://dm.takaratomy.co.jp/rule/qa/49035/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37963/",
+      "https://dm.takaratomy.co.jp/rule/qa/41163/",
+      "https://dm.takaratomy.co.jp/rule/qa/41162/",
+      "https://dm.takaratomy.co.jp/rule/qa/41164/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -436221,6 +436289,27 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/37838/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36509/",
           "https://dm.takaratomy.co.jp/rule/qa_old/36510/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2588,
+        "checkedAt": "2026-12-04T06:21:14.130Z",
+        "baseCount": 11637,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11640,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47938/",
+          "https://dm.takaratomy.co.jp/rule/qa/40186/",
+          "https://dm.takaratomy.co.jp/rule/qa/47350/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37856/",
+          "https://dm.takaratomy.co.jp/rule/qa/49030/",
+          "https://dm.takaratomy.co.jp/rule/qa/49034/",
+          "https://dm.takaratomy.co.jp/rule/qa/49035/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
