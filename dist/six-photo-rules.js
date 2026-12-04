@@ -1,3 +1,4 @@
+import {createRoyalSummon2630} from './royal-summon2630.js';
 import {physicalMatsumoto2626} from './physical-artist2626.js';
 import {createThunder2597} from './thunder2597.js';
 import {createManaCastle2596} from './mana-castle2596.js';
@@ -54,6 +55,7 @@ export function createSixPhotoRules(api){
  }
  const raid764=createChampionRaid(api,'g34_');
  const thunder2597=createThunder2597(api,{start:(...args)=>start(...args)});
+ const royal2630=createRoyalSummon2630(api,(s,p,x)=>api.deckSummonAllowed2424(s,p,x)?[null]:[]);
  const manaCastle2596=createManaCastle2596(api,{start:(...args)=>start(...args)});
  const reveal2583=createHandReveal2583(api,{matches:(...a)=>matches(...a),look:(...a)=>look(...a),release:(...a)=>release(...a),canPut:(...a)=>canPut(...a)});
  const look2589=createLookEntry2589(api,{look:(...a)=>look(...a),release:(...a)=>release(...a),zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a)});
@@ -3402,7 +3404,8 @@ export function createSixPhotoRules(api){
    const vivid=origin==='hand'&&c.g1335VividDraw&&api.vividRevealed1335(s,t.p,y)&&api.canPay(s,t.p,api.vividPayment2463(s,t.p,c))?[opt(c.name+'をビビッドローで使う',{uid:y.uid,face,origin,serial:y.zoneSerial||0,vivid:true},12+cost(c),y.cardId)]:[];
    return [...normal,...vivid];
   })):[]);
-  if(rows.length)choice(s,t,'コストを支払って使うカードを1枚まで選ぶ',[...rows,skip()]);break;
+  const royal=royal2630.actions(s,t.p,{effectOrigins:['hand','grave']}).map(a=>{const x=own[a.origin].find(x=>x.uid===a.uid);return opt(a.label,{uid:a.uid,origin:a.origin,face:a.face,serial:x.zoneSerial||0,royal:a},10+(a.cost||0),a.cardId);});
+  if(rows.length||royal.length)choice(s,t,'コストを支払って使うカードを1枚まで選ぶ',[...rows,...royal,skip()]);break;
  }
  case'g34_AugustePower1997':{
   const ref=t.g1997Entrant,host=own.battle.find(x=>api.allLayers(x).some(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation)),n=host?api.power(host,false,s):t.g1997LastPower;
@@ -7242,7 +7245,7 @@ export function createSixPhotoRules(api){
     host.x.g35DrawOnBottom={g1704Controller:t.p};
     put(s,task('g34_ClearDelayedDraw1704',t.p,t.source,{owner:host.p,target:host.x.uid,targetIncarnation:host.x.incarnation||0}));
    }
-   move(s,[{player:host.p,uid:host.x.uid,to:t.to,destroy:t.to==='grave',controller:t.controller??t.p,...(t.g1704DelayedDraw?{toOwnerDeck:true}:{}),...(t.toOwnerGrave?{toOwnerGrave:true}:{}),...(t.toOwnerMana?{toOwnerMana:true}:{})}]);
+   move(s,[{player:host.p,uid:host.x.uid,to:t.to,destroy:t.to==='grave',controller:t.controller??t.p,...(t.to==='extra'&&t.extraPlayer!==undefined?{g2604ManaPlayer:t.extraPlayer}:{}),...(t.g1704DelayedDraw?{toOwnerDeck:true}:{}),...(t.toOwnerGrave?{toOwnerGrave:true}:{}),...(t.toOwnerMana?{toOwnerMana:true}:{})}]);
   }
   break;
  }
@@ -15575,6 +15578,7 @@ export function createSixPhotoRules(api){
  case'g34_MomoPaid2628':if(v?.play&&!used(s,'g2628MomoUsed',t)){mark(s,'g2628MomoUsed',t);api.executePaidHand2628(s,t.p,v.play);}break;
  case'g34_PaidChoice2000':{
   const y=v&&own[v.origin]?.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=y&&faces(card(y))[v.face||0];
+  if(v?.royal){if(y)royal2630.alternative(s,t.p,v.royal,{effectOrigins:['hand','grave']});break;}
   if(v?.vivid&&(!y||v.origin!=='hand'||!c.g1335VividDraw||!api.vividRevealed1335(s,t.p,y)))break;
   if(y)cast(s,t.p,y.uid,false,null,v.face,v.vivid?{cost:c.g1335VividDraw}:null,v.origin,v.vivid?'ビビッドロー':card(t.source).name);
   break;
@@ -18458,7 +18462,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     task:task('g34_GraveReturn754',s.active,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0,condition,
      ...(g971GraveDeployEnd?{deploy:true,...(card(x).g2313GraveTapped?{tapped:true}:{})}:{})})});
   }
-  const remaining501=[];for(const r of s.g501EndDelays||[])if(!r.ownEnd||r.p===s.active)out.push({player:r.p,source:r.source,effect:'extended',task:task('g34_ResolveEnd501',r.p,r.source,{...r})});else remaining501.push(r);s.g501EndDelays=remaining501;for(const t of s.g484BreakEnds||[])if(t.turn===s.turn)out.push({player:t.p,source:t.source,uid:t.uid,effect:'extended',task:task('g34_Sequence',t.p,t.source,{uid:t.uid,incarnation:t.incarnation,defs:[E('BreakReturn484')]})});s.g484BreakEnds=[];for(const t of s.g408EndUntaps||[])if(t.turn===s.turn)out.push({player:t.p,source:t.source,uid:t.g399Attacker.uid,effect:'extended',task:task('g34_AttackUntap408',t.p,t.source,{g399Attacker:t.g399Attacker,...(t.g2312Blocker?{g2312Blocker:true,g764FollowControl:true}:{})})});s.g408EndUntaps=[];for(const p of[0,1]){const add=(x,defs,source=x.cardId)=>out.push({player:p,uid:x.uid,source,effect:'extended',task:task('g34_Sequence',p,source,{uid:x.uid,incarnation:x.incarnation||0,defs})});for(const x of s.players[p].battle){if(x.g34Delayed?.turn===s.turn){const d=x.g34Delayed,controller=d.controller??p,source=d.source||x.cardId;out.push({player:controller,uid:x.uid,source,effect:'extended',task:task('g34_DelayedMove532',controller,source,{uid:x.uid,incarnation:x.incarnation||0,to:d.to,...(d.g1704DelayedDraw?{g1704DelayedDraw:true}:{})})});}if(api.ignored(s,x))continue;
+  const remaining501=[];for(const r of s.g501EndDelays||[])if(!r.ownEnd||r.p===s.active)out.push({player:r.p,source:r.source,effect:'extended',task:task('g34_ResolveEnd501',r.p,r.source,{...r})});else remaining501.push(r);s.g501EndDelays=remaining501;for(const t of s.g484BreakEnds||[])if(t.turn===s.turn)out.push({player:t.p,source:t.source,uid:t.uid,effect:'extended',task:task('g34_Sequence',t.p,t.source,{uid:t.uid,incarnation:t.incarnation,defs:[E('BreakReturn484')]})});s.g484BreakEnds=[];for(const t of s.g408EndUntaps||[])if(t.turn===s.turn)out.push({player:t.p,source:t.source,uid:t.g399Attacker.uid,effect:'extended',task:task('g34_AttackUntap408',t.p,t.source,{g399Attacker:t.g399Attacker,...(t.g2312Blocker?{g2312Blocker:true,g764FollowControl:true}:{})})});s.g408EndUntaps=[];for(const p of[0,1]){const add=(x,defs,source=x.cardId)=>out.push({player:p,uid:x.uid,source,effect:'extended',task:task('g34_Sequence',p,source,{uid:x.uid,incarnation:x.incarnation||0,defs})});for(const x of s.players[p].battle){if(x.g34Delayed?.turn===s.turn){const d=x.g34Delayed,controller=d.controller??p,source=d.source||x.cardId;out.push({player:controller,uid:x.uid,source,effect:'extended',task:task('g34_DelayedMove532',controller,source,{uid:x.uid,incarnation:x.incarnation||0,to:d.to,...(d.extraPlayer===undefined?{}:{extraPlayer:d.extraPlayer}),...(d.g1704DelayedDraw?{g1704DelayedDraw:true}:{})})});}if(api.ignored(s,x))continue;
   if(p===s.active&&!x.sealed&&!x.faceDown&&x.godLinks?.length)for(const part of[x,...x.godLinks]){
    const defs=card(part.cardId).g1966LinkedEnd;
    if(defs)add(part,[E('IfSource541',{g1878Linked:true,g1878LastLinked:true,defs})],part.cardId);
@@ -18658,7 +18662,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return score;
  },
  summonTapDonors1293,projectSummonTap1293,ladyAura2030,
- mainActions(s,p){const own=s.players[p],out=[...graveActions1226(s,p),...manaTap2292.actions(s,p),...api.extra2295.actions(s,p),...zoneCosts2305.actions(s,p)];
+ mainActions(s,p){const own=s.players[p],out=[...royal2630.actions(s,p),...graveActions1226(s,p),...manaTap2292.actions(s,p),...api.extra2295.actions(s,p),...zoneCosts2305.actions(s,p)];
   const giigas=giigaPermits2219(s,p);
   for(const x of giigas.length?own.extra:[])for(const[face,c]of faces(card(x)).entries()){
    const payment={...c,summonOrigin:'extra',executionUid:x.uid};
@@ -18812,6 +18816,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
 for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand')||c.type==='creature'&&!api.canEnter(s,p,c,{origin:'hand',execution:true}))continue;let okay=false;if(r==='sirius')okay=creatures(s,p).filter(y=>angel(effective(y,s))&&!y.tapped&&api.canUntap(y)).length>=5;if(r==='zero')okay=own.hand.filter(y=>y!==x&&colors(card(y)).includes('闇')).length>=3&&creatures(s,p).filter(y=>colors(effective(y,s)).includes('闇')&&api.canLeave(s,p,y)).length>=3;if(r==='reiai')okay=own.battle.filter(y=>api.canLeave(s,p,y)).length>=2&&api.canPay(s,p,{...c,cost:5,civilizations:['光','闇','自然'],fixedPayment:true});if(okay)out.push({kind:'play',alternative:'sixPhoto',uid:x.uid,cardId:x.cardId,role:r,label:c.name+'を代替コストで使う',cost:r==='reiai'?5:0});}return out;},
  alternative(s,p,a){
+  if(a.role==='royalSummon2630'){royal2630.alternative(s,p,a);return;}
   if(a.role==='zoneCost2305'){zoneCosts2305.alternative(s,p,a);return;}
   if(a.role==='extraExecute2295'){api.extra2295.alternative(s,p,a);return;}
   if(a.role==='manaTap2292'){manaTap2292.alternative(s,p,a);return;}
