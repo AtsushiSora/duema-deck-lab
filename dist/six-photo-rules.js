@@ -47,6 +47,10 @@ export function createSixPhotoRules(api){
  // A Psychic crossgear is not a Psychic creature for creature-only effects.
  const psychicFilter2545=(c,expected)=>!!c?.psychic===expected&&(!expected||c.type==='creature');
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
+ function rpsChoice1934(s,t){
+  choice(s,t,'ジャンケンの手を選ぶ（両者の決定まで相手には非公開）',[
+   opt('グー',0,api.random(s)),opt('チョキ',1,api.random(s)),opt('パー',2,api.random(s))]);
+ }
  const raid764=createChampionRaid(api,'g34_');
  const thunder2597=createThunder2597(api,{start:(...args)=>start(...args)});
  const manaCastle2596=createManaCastle2596(api,{start:(...args)=>start(...args)});
@@ -6651,10 +6655,7 @@ export function createSixPhotoRules(api){
     {op:'Select',origin:'deck',to:'hand',optional:true,n:'all',g530Ids:ids,
      after:[{op:'LookRest530',ids,rest:'shuffle'}]}]});break;
  }
- case'g34_Rps1934':
-  choice(s,t,'ジャンケンの手を選ぶ（両者の決定まで相手には非公開）',[
-   opt('グー',0,api.random(s)),opt('チョキ',1,api.random(s)),opt('パー',2,api.random(s))]);
-  break;
+ case'g34_Rps1934':rpsChoice1934(s,t);break;
  case'g34_MultiplyPower1147':{
   const y=sourceHost474(s,t)?.x;
   if(y&&!y.sealed)(y.powerModifiers??=[]).push({amount:0,multiplier:t.multiplier,expires:'end',who:s.active});
@@ -12570,7 +12571,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_VilDraw2571':if(v===0||v===1)start(s,{...t,p:v},[{op:'Draw',n:2}]);break;
  case'g34_Rps1934':{
-  if(t.g1934First===undefined){put(s,{...t,p:1-t.p,g1934Controller:t.p,g1934First:v});break;}
+  if(t.g1934First===undefined){const next={...t,p:1-t.p,g1934Controller:t.p,g1934First:v};if(t.g2601Leave)rpsChoice1934(s,next);else put(s,next);break;}
   const p=t.g1934Controller,first=t.g1934First,throws=[];
   throws[p]=first;throws[1-p]=v;
   const labels=['グー','チョキ','パー'];
@@ -12584,7 +12585,8 @@ export function createSixPhotoRules(api){
   if(first!==v)for(const owner of[s.active,1-s.active])if(throws[owner]===1&&throws[1-owner]===2)for(const x of s.players[owner].hand){
    if(card(x).g1947ScissorsSummon&&!api.handAbilityIgnored(s,x))queue(s,owner,x,[{op:'Execute',origin:'hand',optional:true,filter:{creature:true,exactUid:x.uid}}]);
   }
-  if(first===v){const {g1934First,g1934Controller,...next}=t;put(s,{...next,p});}
+  if(first===v){const {g1934First,g1934Controller,...next}=t;if(t.g2601Leave)rpsChoice1934(s,{...next,p});else put(s,{...next,p});}
+  else if(t.g2601Leave)api.finishRpsLeave2601(s,t,(first+1)%3===v);
   else start(s,{...t,p},(first+1)%3===v?t.winDefs:t.loseDefs);
   break;
  }
@@ -16429,6 +16431,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  beginLoss(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)minoLoss(s,{op:'g34_Custom',name:'minoLoss',p,source:x.cardId,uid,selected:[]});},
  muku(s,p,x){return ninja(effective(x,s))?active(s,p,'mukujimmed').filter(y=>!used(s,'g34Muku',y)).map(y=>({uid:y.uid,key:key(y),cardId:y.cardId})):[];},
  useMuku(s,p,k){(s.g34Muku??={})[k]=s.turn;},
+ beginLeaveRps2601(s,p,x){rpsChoice1934(s,task('g34_Rps1934',p,x.cardId,{controller:p,creatureOrigin:p,uid:x.uid,incarnation:x.incarnation||0,g2601Leave:{owner:p,uid:x.uid,incarnation:x.incarnation||0}}));},
  destroyStay1193:(s,p,x)=>(s.extLimits||[]).some(l=>l.kind==='g1193DestroyStay'&&
   (l.ref?x&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation):l.player===p)&&
   (l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))),
