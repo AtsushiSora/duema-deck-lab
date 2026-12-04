@@ -198023,5 +198023,48 @@
       "breaker": 3,
       "g2591Vulcan": true
     }
+  },
+  "dmex14-s04": {
+    "phase": 2592,
+    "faces": [
+      {
+        "name": "世界獣龍 テライグニス・アクアエル",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/自然",
+        "civilizations": [
+          "光",
+          "自然"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "マッハファイター（このクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分のクリーチャーを１体選び、それ以外のクリーチャーをすべてタップしてもよい。\nアバレチェーン：自分のクリーチャーが攻撃する時、それがこのターン最初の攻撃なら、それ以外の自分のクリーチャーを１体選ぶ。その選んだクリーチャーをアンタップし、このターン、そのパワーを+7000し、「パワード・ブレイカー」を与える。",
+        "race": "ビーストフォーク・ドラゴン/暴拳王国",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "TerraEntry2592"
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "first": true,
+        "filter": {
+          "creature": true
+        },
+        "g399Attacker": true,
+        "defs": [
+          {
+            "op": "TerraChain2592"
+          }
+        ]
+      }
+    }
   }
 }

@@ -4149,6 +4149,16 @@ export function createSixPhotoRules(api){
  }
  case'g34_FanPaiMill2388':{const owner=1-t.p,y=(api.mill(s,owner,1,{together:true})||[])[0];if(y&&s.winner===null&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:card(t.source).name}]);break;}
  case'g34_Helsekai2388':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown).length,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true}]);break;
+ case'g34_TerraEntry2592':{
+  const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown);
+  if(!rows.length){put(s,{...t,op:'g34_TerraTap2592',exempt:null});break;}
+  choice(s,t,'タップせずに残す自分のクリーチャーを1体選ぶ',targetOptions(s,t.p,rows).map(o=>{const x=rows.find(x=>x.uid===o.value);return {...o,value:{uid:x.uid,incarnation:x.incarnation||0}};}));break;
+ }
+ case'g34_TerraTap2592':choice(s,t,'選んだ1体以外のクリーチャーをすべてタップする？',[opt('すべてタップする',true,15),opt('タップしない',false,0)]);break;
+ case'g34_TerraChain2592':{
+  const attacker=attackHost408(s,t);
+  start(s,t,[{op:'Target',owner:'self',excludeUid:attacker?.uid??t.g399Attacker?.uid,untap:true,power:7000,grant:{poweredBreaker:true,g1116PoweredChoice:true},title:'攻撃中のクリーチャー以外の自分の1体をアンタップし、パワーを+7000する'}]);break;
+ }
  case'g34_Zabi2394':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&y.uid!==t.uid).length,excludeUid:t.uid,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true,g2394Zabi:true}]);break;
  case'g34_Googol2398':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&y.uid!==t.uid).length,excludeUid:t.uid,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true,g2398Googol:true}]);break;
  case'g34_USPunk2486':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:'all',g179Other:true,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true,g2486US:true}]);break;
@@ -12200,6 +12210,8 @@ export function createSixPhotoRules(api){
  case'g34_GrulName2049':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[{op:'Look',n:5,public:true,stages:[{n:'all',to:'hand',allMatches:true,filter:{g2049DeclaredName:v}}],rest:'grave'}]);break;
  case'g34_NazoMino2046':if(v&&sourceHost474(s,t))start(s,t,[{op:'SelfMana297',g536Source:true,tapped:true},{op:'NazoDeploy2046'}]);break;
  case'g34_AthenaShield2045':if(v>0&&v<=2)api.shieldTop(s,t.p,card(t.source),null,{count:v});break;
+ case'g34_TerraEntry2592':if(v)put(s,{...t,op:'g34_TerraTap2592',exempt:{uid:v.uid,incarnation:v.incarnation}});break;
+ case'g34_TerraTap2592':if(v)for(const p of[t.p,1-t.p])for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&!(t.exempt&&x.uid===t.exempt.uid&&(x.incarnation||0)===t.exempt.incarnation))api.tap(s,p,x,t.p);break;
  case'g34_BabelPlayer2044':if(v===0||v===1)start(s,t,[{op:'Target',owner:v,to:'grave',optional:true,filter:{creature:true},g587AfterSelection:true,after:[{op:'Select',owner:v,origin:'grave',n:1,deploy:true,g803DeployForOwner:true,filter:{creature:true,nonEvolution:true,g2027ExceptName:'魔龍バベルギヌス'}}]}]);break;
  case'g34_DecoLowest2041':if(v)start(s,{...t,p:1-t.p,controller:t.p},[{op:'DecoOffer2041',target:v.uid,serial:v.serial}]);break;
  case'g34_DecoOffer2041':if(v){const x=own.extra.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);if(x&&canPut(s,t.p,x,'extra'))put(s,{...t,op:'g34_Put',origin:'extra'});}break;

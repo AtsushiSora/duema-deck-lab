@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11644,
-  "pendingNames": 201,
-  "phase": 2591,
+  "supportedNames": 11645,
+  "pendingNames": 200,
+  "phase": 2592,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -117,7 +117,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 102,
+    "クリーチャー": 101,
     "進化クリーチャー": 12,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
@@ -146,7 +146,7 @@
     "G城": 1
   },
   "reasons": {
-    "未対応の能力文": 140,
+    "未対応の能力文": 139,
     "未対応の召喚時能力": 1,
     "複数面・特殊カードタイプまたは情報不足": 51,
     "未対応のD2フィールド能力": 2,
@@ -792843,16 +792843,541 @@
       },
       "verifiedCodeCommit": "add89854cf359e4ea6b26974578440ebd728e930",
       "localCommit": "add89854cf359e4ea6b26974578440ebd728e930"
+    },
+    {
+      "phase": 2592,
+      "checkedAt": "2026-12-04T07:49:39.388Z",
+      "baseline": "3053930783dfa991db482d47e3a46e5f594a942e",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11644,
+      "currentNames": 11645,
+      "remainingNames": 204,
+      "added": [
+        {
+          "id": "dmex14-s04",
+          "name": "世界獣龍 テライグニス・アクアエル"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2592,
+        "baseline": "3053930783dfa991db482d47e3a46e5f594a942e",
+        "originalDefinitionsUnchanged": 11644,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11645,
+        "uniqueIds": 11645,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11644,
+        "existingImageReferenceRowsUnchanged": 15774,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2592": {
+          "name": "official-2592",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2592.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.268,
+          "log": "tmp/duema-target-10000/official-2592.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2592-untap-no-own": {
+          "name": "focused-2592-untap-no-own",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "inability to untap|no own creature remains",
+            "tests/standard2592-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.384,
+          "log": "tmp/duema-target-10000/focused-2592-untap-no-own.log",
+          "passed": 4,
+          "logSha256": "566d422b676cce817272556e091b52170d3404eeafc23a8c17f202b97b81673f"
+        },
+        "related-2592-abare": {
+          "name": "related-2592-abare",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "Abare|abare|Gorio|Saino",
+            "tests/standard2196-effects.test.mjs",
+            "tests/standard2315-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.742,
+          "log": "tmp/duema-target-10000/related-2592-abare.log",
+          "passed": 28,
+          "logSha256": "50495ed1ecebd9ccabdba7c6a9f141acb8db408af046a63228fcc8f8eb2587a9"
+        },
+        "check-2592": {
+          "name": "check-2592",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.823,
+          "log": "tmp/duema-target-10000/check-2592.log",
+          "passed": 0,
+          "logSha256": "9a97222a8342edc1e3241b6c5c5d371c2069ec02180a8603c2e26e7b4b0fe44b"
+        },
+        "audit-2592": {
+          "name": "audit-2592",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.582,
+          "log": "tmp/duema-target-10000/audit-2592.log",
+          "passed": 0,
+          "logSha256": "c07ac181277e6690c526a5f1e1979379c428e447cc1a09f9d1311cff10d901f5"
+        },
+        "invariants-2592": {
+          "name": "invariants-2592",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2592"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.518,
+          "log": "tmp/duema-target-10000/invariants-2592.log",
+          "passed": 0,
+          "logSha256": "faad009843b872c2208a7eeb128e32322acdbd850753b9a5483c70ffb9af92d8"
+        },
+        "related-2592-tap": {
+          "name": "related-2592-tap",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "taps all enemies|tap the whole opposing board|protect|ignored",
+            "tests/standard606-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.271,
+          "log": "tmp/duema-target-10000/related-2592-tap.log",
+          "passed": 2,
+          "logSha256": "5752fcdaa5eb07e9228ca906a0c3a5cc0bb43e06c5d0b72e5ea835cc8a3af46e"
+        }
+      },
+      "totalTestsPassed": 34,
+      "manifest": "tools/support-phase-2592.json",
+      "supported": 11645,
+      "pending": 200,
+      "engineVersion": "0.604.18",
+      "held": [
+        {
+          "id": "dmr09-025",
+          "reason": "Official single print reacquired; top-of-deck mana placement must be distinguished from unrestricted deck search and actual placement player. Native g1653 provenance currently records only deck zone, not which top instruction caused movement. Need source-aware top-range event before fully registering; not implemented or counted."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Full print and33624 reacquired; enemy-effect prevention applies ALL deck exits including draw/look/reveal/casts/attachments, while replacement break by literal Adamski must bypass chaining. g2421NoEnemyDeckGrave and g2557NoEnemyDeckEntry cover only some destinations; no partial registration."
+        },
+        {
+          "id": "dm25ex4-005",
+          "reason": "Full print reacquired; mandatory own grave-arrival replacement to extra from every zone must coexist with Carol/Forever and simultaneous arrivals, own death itself, paid grave casting original-zone rule and30extra alternate win. Need full shared grave-replacement preflight, not post-arrival redirect; not counted."
+        },
+        {
+          "id": "dm24rp1-S08",
+          "reason": "All4 current print metadata/images downloaded, no image review claimed. Official44821 requires all qualifying discard creatures enter or NONE under Parthenon limited capacity. Current discard replacement selects sequential single cards; needs batch atomic preflight and shared once reservation with Baiken before registration; not counted."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Current official single print reacquired. Self-only ignore opposing attack restrictions must not grant allies global ignoreAttackLocks. Native global helper currently read by many attack legality/target paths; scoped coverage required before registration, not counted."
+        }
+      ],
+      "nextCandidates": [
+        "dmr05-001",
+        "dm12-005",
+        "dm24rp1-S08"
+      ],
+      "verificationScope": "Full single original current print image/basic/text/regulation/QA39392. Nature7/7000 BeastFolkDragon/AbareKingdom, native MachFighter/W2. CIP must select ONE own creature first, then may tap every OTHER creature including enemy; self exempt can be alreadytapped, no globaluntap and no opponent target filtering for global tap. AbareChain watches own first attack this turn including source itself and actual Gorio expands tosecond; onresolution must select another own creature distinct from actual current attacker/evolutionhost, untap ifallowed then always+7000 and nativePoweredBreaker untilend. It is not optional and does not grant attacker or affectenemyfirst. Native first-attack declaration history pre-existing, resetnextturn andlateentry unchanged; source ignored/sealed/facedown not active; source may leaveaftertrigger and abilitystillresolves; native AES/account physicalidentity and choice target protections. No older pending changes orpublication.",
+      "registeredCardVerificationPending": [
+        {
+          "id": "dmex16-076",
+          "name": "超神羅ギュンター・ペガサス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+          "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+          "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+          "tests": "tests/kenji-interactions.test.mjs:8",
+          "status": "reproduced-existing-rule-discrepancy"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2592-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2592-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.194,
+          "log": "tmp/duema-target-10000/focused-2592-first.log",
+          "reason": "Wrong noncreature fixture dmr21-021 was an actual creature, replaced with registered seed dmsd20-015. Sealed/faceDown creatures have native effectivepower0, expected corrected. Physical g34NoUntap fixture is derived and refresh resets it; changed to native persistent tapLocks. All failed distinctcases retested successfully. Initial workingconfig syntax typo occurred before prepare and verify missingmanifest failed; corrected, prepare ranonce and official2592 passed; no unverified carddata registered."
+        },
+        {
+          "name": "focused-2592-fixture-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "global tap ignores|inactive source|inability to untap|two Terra sources",
+            "tests/standard2592-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.338,
+          "log": "tmp/duema-target-10000/focused-2592-fixture-edges.log",
+          "reason": "Wrong noncreature fixture dmr21-021 was an actual creature, replaced with registered seed dmsd20-015. Sealed/faceDown creatures have native effectivepower0, expected corrected. Physical g34NoUntap fixture is derived and refresh resets it; changed to native persistent tapLocks. All failed distinctcases retested successfully. Initial workingconfig syntax typo occurred before prepare and verify missingmanifest failed; corrected, prepare ranonce and official2592 passed; no unverified carddata registered."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 73,
+      "successfulEffectTestExecutions": 75,
+      "testCountInterpretation": "43 distinct focused and30 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "scope": "43 distinct focused cases, full official metadata/image/regulation and literal39392 both seats. Mandatory select1own before optional tap ALL others including enemy, choose source/ally and alreadytapped exempt never untaps, declining movesnone, untargetable enemy still globally tapped while noncreature seed unaffected. If noown remains resolution still offers allother tap under do-as-much-as-possible. NativeAbare ownfirstattack only, source orallyattack excludesattacker mandatorytarget, own or enemy andinactive/lateentry history, nativeGorio extendssecond and twoTerra stackseparately. Untapifallowed but +7000/PoweredBreaker still granted on alreadyuntapped orlocked, exactnativePoweredBreaker/W2 attack14000 total3 not4, buffexpiresactualend nextownfirstresets, pendingtrigger aftersourceleft, MachFighter freshattackenemyuntappednotplayer, AES/account bothCIP andattackchoices/physicalconservation. Initialwrongnoncreaturefixture corrected to actualseed dmsd20-015; native sealed/facedown effectivepower0 expected; syntheticphysical g34NoUntap is derived/recomputed so fixture corrected to truepersistenttapLocks. No unresolved card cases or old pending changed. ExistingAbare/Saino/Gorio andglobalTapAll regressions passed; new narrow operations reuse genericTarget and API.tap without modifying their existing behavior.",
+        "distinctPassed": 43,
+        "inputs": [
+          {
+            "name": "focused-2592-first",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2592-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 5.194,
+            "log": "tmp/duema-target-10000/focused-2592-first.log",
+            "logSha256": "3385fb4de745b1ace31a888f8974bac5568e2922ce5595b279250a54a2305c09",
+            "passedCases": [
+              "phase2592 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2592 literal39392 choose exactly one own then optionally tap every other creature both sides 0",
+              "phase2592 decline global tap after mandatory exempt selection and do not untap already tapped exempt 0",
+              "phase2592 own first attack must choose a different own creature and adds7000 powered breaker 0",
+              "phase2592 ally first attack may untap Terra and powergrant persists for attack later this turn 0",
+              "phase2592 first attack grant is mandatory even on already untapped own target 0",
+              "phase2592 singleton source first attack cannot target attacker or enemy 0",
+              "phase2592 inactive source does not watch ally attack 0,ignored",
+              "phase2592 enemy first attack does not trigger own Terra 0",
+              "phase2592 new source after earlier own attack cannot reopen first attack 0",
+              "phase2592 native Gorio extends Abare Chain to second attack only 0",
+              "phase2592 power and powered breaker end while first counter resets next own turn 0",
+              "phase2592 first trigger survives source departure and cannot boost current attacker 0",
+              "phase2592 native MachFighter attacks untapped creature on entry but not player 0",
+              "phase2592 encrypted account entry selection restores and globally taps while preserving identities 0",
+              "phase2592 encrypted account first-attack other target retains7000 and same physical cards 0",
+              "phase2592 literal39392 choose exactly one own then optionally tap every other creature both sides 1",
+              "phase2592 decline global tap after mandatory exempt selection and do not untap already tapped exempt 1",
+              "phase2592 own first attack must choose a different own creature and adds7000 powered breaker 1",
+              "phase2592 ally first attack may untap Terra and powergrant persists for attack later this turn 1",
+              "phase2592 first attack grant is mandatory even on already untapped own target 1",
+              "phase2592 singleton source first attack cannot target attacker or enemy 1",
+              "phase2592 inactive source does not watch ally attack 1,ignored",
+              "phase2592 enemy first attack does not trigger own Terra 1",
+              "phase2592 new source after earlier own attack cannot reopen first attack 1",
+              "phase2592 native Gorio extends Abare Chain to second attack only 1",
+              "phase2592 power and powered breaker end while first counter resets next own turn 1",
+              "phase2592 first trigger survives source departure and cannot boost current attacker 1",
+              "phase2592 native MachFighter attacks untapped creature on entry but not player 1",
+              "phase2592 encrypted account entry selection restores and globally taps while preserving identities 1",
+              "phase2592 encrypted account first-attack other target retains7000 and same physical cards 1"
+            ],
+            "failedCases": [
+              "phase2592 global tap ignores enemy selection protection and noncreature is unaffected 0",
+              "phase2592 inactive source does not watch ally attack 0,sealed",
+              "phase2592 inactive source does not watch ally attack 0,faceDown",
+              "phase2592 global tap ignores enemy selection protection and noncreature is unaffected 1",
+              "phase2592 inactive source does not watch ally attack 1,sealed",
+              "phase2592 inactive source does not watch ally attack 1,faceDown"
+            ]
+          },
+          {
+            "name": "focused-2592-fixture-edges",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "global tap ignores|inactive source|inability to untap|two Terra sources",
+              "tests/standard2592-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.338,
+            "log": "tmp/duema-target-10000/focused-2592-fixture-edges.log",
+            "logSha256": "c90b6fedbe64f7f7d39eaf59584d429625a21b9b368e0fb330c27b712d51de50",
+            "passedCases": [
+              "phase2592 global tap ignores enemy selection protection and noncreature is unaffected 0",
+              "phase2592 inactive source does not watch ally attack 0,ignored",
+              "phase2592 inactive source does not watch ally attack 0,sealed",
+              "phase2592 inactive source does not watch ally attack 0,faceDown",
+              "phase2592 global tap ignores enemy selection protection and noncreature is unaffected 1",
+              "phase2592 inactive source does not watch ally attack 1,ignored",
+              "phase2592 inactive source does not watch ally attack 1,sealed",
+              "phase2592 inactive source does not watch ally attack 1,faceDown",
+              "phase2592 two Terra sources each watch same first attack and stack separate grants 0",
+              "phase2592 two Terra sources each watch same first attack and stack separate grants 1"
+            ],
+            "failedCases": [
+              "phase2592 inability to untap does not prevent mandatory7000 and powered breaker 0",
+              "phase2592 inability to untap does not prevent mandatory7000 and powered breaker 1"
+            ]
+          },
+          {
+            "name": "focused-2592-untap-no-own",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "inability to untap|no own creature remains",
+              "tests/standard2592-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.384,
+            "log": "tmp/duema-target-10000/focused-2592-untap-no-own.log",
+            "logSha256": "566d422b676cce817272556e091b52170d3404eeafc23a8c17f202b97b81673f",
+            "passedCases": [
+              "phase2592 inability to untap does not prevent mandatory7000 and powered breaker 0",
+              "phase2592 inability to untap does not prevent mandatory7000 and powered breaker 1",
+              "phase2592 resolving CIP after no own creature remains still offers tapping all other creatures 0",
+              "phase2592 resolving CIP after no own creature remains still offers tapping all other creatures 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2592 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2592 literal39392 choose exactly one own then optionally tap every other creature both sides 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 decline global tap after mandatory exempt selection and do not untap already tapped exempt 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 global tap ignores enemy selection protection and noncreature is unaffected 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 own first attack must choose a different own creature and adds7000 powered breaker 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 ally first attack may untap Terra and powergrant persists for attack later this turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 first attack grant is mandatory even on already untapped own target 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 singleton source first attack cannot target attacker or enemy 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 inactive source does not watch ally attack 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2592 inactive source does not watch ally attack 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2592 inactive source does not watch ally attack 0,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2592 enemy first attack does not trigger own Terra 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 new source after earlier own attack cannot reopen first attack 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 native Gorio extends Abare Chain to second attack only 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 power and powered breaker end while first counter resets next own turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 first trigger survives source departure and cannot boost current attacker 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 native MachFighter attacks untapped creature on entry but not player 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 encrypted account entry selection restores and globally taps while preserving identities 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 encrypted account first-attack other target retains7000 and same physical cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 literal39392 choose exactly one own then optionally tap every other creature both sides 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 decline global tap after mandatory exempt selection and do not untap already tapped exempt 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 global tap ignores enemy selection protection and noncreature is unaffected 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 own first attack must choose a different own creature and adds7000 powered breaker 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 ally first attack may untap Terra and powergrant persists for attack later this turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 first attack grant is mandatory even on already untapped own target 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 singleton source first attack cannot target attacker or enemy 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 inactive source does not watch ally attack 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2592 inactive source does not watch ally attack 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2592 inactive source does not watch ally attack 1,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2592 enemy first attack does not trigger own Terra 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 new source after earlier own attack cannot reopen first attack 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 native Gorio extends Abare Chain to second attack only 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 power and powered breaker end while first counter resets next own turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 first trigger survives source departure and cannot boost current attacker 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 native MachFighter attacks untapped creature on entry but not player 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 encrypted account entry selection restores and globally taps while preserving identities 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 encrypted account first-attack other target retains7000 and same physical cards 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 inability to untap does not prevent mandatory7000 and powered breaker 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 two Terra sources each watch same first attack and stack separate grants 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 inability to untap does not prevent mandatory7000 and powered breaker 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 two Terra sources each watch same first attack and stack separate grants 1",
+            "passed": true
+          },
+          {
+            "name": "phase2592 resolving CIP after no own creature remains still offers tapping all other creatures 0",
+            "passed": true
+          },
+          {
+            "name": "phase2592 resolving CIP after no own creature remains still offers tapping all other creatures 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "ce2bf5a8cc131292da5bfbe0d0b318b46736f859e625e0fb0b381f9b054a74fb"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2591,
-    "nextPhase": 2592,
+    "lastVerifiedPhase": 2592,
+    "nextPhase": 2593,
     "workInProgress": null,
     "nextCandidates": [
-      "dm23rp4-S04",
       "dmr05-001",
-      "dm12-005"
+      "dm12-005",
+      "dm24rp1-S08"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -793755,12 +794280,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2591,
-      "baseline": "445cb9db600d3f8069094def35151fd66e4ec5ee",
-      "supportedNames": 11644,
-      "artifact": "tools/target10000-registration-checkpoint-2591.json",
-      "checkedAt": "2026-12-04T07:40:31.102Z",
-      "localCommit": "add89854cf359e4ea6b26974578440ebd728e930"
+      "phase": 2592,
+      "baseline": "3053930783dfa991db482d47e3a46e5f594a942e",
+      "supportedNames": 11645,
+      "artifact": "tools/target10000-registration-checkpoint-2592.json",
+      "checkedAt": "2026-12-04T07:49:39.388Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -796879,8 +797403,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11644,
-      "remaining": 205,
+      "currentNames": 11645,
+      "remaining": 204,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -796889,19 +797413,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2591,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2591.json",
+      "lastPhase": 2592,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2592.json",
       "nextCandidates": [
-        "dm23rp4-S04",
         "dmr05-001",
-        "dm12-005"
+        "dm12-005",
+        "dm24rp1-S08"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "add89854cf359e4ea6b26974578440ebd728e930",
-      "lastVerifiedCommit": "add89854cf359e4ea6b26974578440ebd728e930",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11644 plus known pending 201 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11645 plus known pending 200 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -796912,8 +797436,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 168,
-      "knownPendingNames": 201,
+      "addedNames": 169,
+      "knownPendingNames": 200,
       "additionalDistinctDiscoveriesRequired": 4,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07"
     },
@@ -829277,7 +829801,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2591,
+      "phase": 2592,
       "registeredCardVerificationPending": [
         {
           "id": "dmex16-076",
@@ -829825,8 +830349,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11644,
-      "remaining": 205,
+      "currentNames": 11645,
+      "remaining": 204,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -829835,19 +830359,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2591,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2591.json",
+      "lastPhase": 2592,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2592.json",
       "nextCandidates": [
-        "dm23rp4-S04",
         "dmr05-001",
-        "dm12-005"
+        "dm12-005",
+        "dm24rp1-S08"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "add89854cf359e4ea6b26974578440ebd728e930",
-      "lastVerifiedCommit": "add89854cf359e4ea6b26974578440ebd728e930",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11644 plus known pending 201 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11645 plus known pending 200 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -829858,8 +830382,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 289,
-      "knownPendingNames": 201,
+      "addedNames": 290,
+      "knownPendingNames": 200,
       "additionalDistinctDiscoveriesRequired": 4
     },
     "researchContinuation": {
@@ -882514,10 +883038,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2591,
+    "phase": 2592,
     "threshold": 11849,
-    "supportedNames": 11644,
-    "pendingNames": 201,
+    "supportedNames": 11645,
+    "pendingNames": 200,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -882526,7 +883050,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2591.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2592.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

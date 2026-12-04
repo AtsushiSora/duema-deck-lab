@@ -1,0 +1,157 @@
+{
+  "phase": 2592,
+  "baseline": "3053930783dfa991db482d47e3a46e5f594a942e",
+  "checkedAt": "2026-12-04T07:45:28.034Z",
+  "baseCount": 11644,
+  "target": 11849,
+  "description": "Add Terraignis Aquael using native first-attack Abare Chain and targeted grants, preserving mandatory exempt selection before optional global tapping.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/39392/"
+  ],
+  "cards": [
+    {
+      "id": "dmex14-s04",
+      "name": "世界獣龍 テライグニス・アクアエル",
+      "canonicalId": "dmex14-s04",
+      "printId": "dmex14-s04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-s04",
+      "faces": [
+        {
+          "name": "世界獣龍 テライグニス・アクアエル",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/自然",
+          "civilizations": [
+            "光",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マッハファイター（このクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分のクリーチャーを１体選び、それ以外のクリーチャーをすべてタップしてもよい。\nアバレチェーン：自分のクリーチャーが攻撃する時、それがこのターン最初の攻撃なら、それ以外の自分のクリーチャーを１体選ぶ。その選んだクリーチャーをアンタップし、このターン、そのパワーを+7000し、「パワード・ブレイカー」を与える。",
+          "race": "ビーストフォーク・ドラゴン/暴拳王国",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "machFighter": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "TerraEntry2592"
+          }
+        ],
+        "g252AttackWatch": {
+          "who": "self",
+          "first": true,
+          "filter": {
+            "creature": true
+          },
+          "g399Attacker": true,
+          "defs": [
+            {
+              "op": "TerraChain2592"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex14-s04.jpg",
+      "imageSha256": "0dc230bd237b1f7f9ab8e9322d1b1e3a3cdf49631e3a4319385bb25277523c69",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex14-s04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d4ed9305045e0d2cec83624b03ffb71b89148356e4b6f6d8a835b6ac3db546d0",
+        "allSearchIds": [
+          "dmex14-s04"
+        ],
+        "allExactPrints": [
+          "dmex14-s04"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T07:45:28.034Z",
+        "sha256": "a2ecdc28e3cbdc99acf1ed89a5b0d335f37930285dbbccbf2eb0cd1a904464fe",
+        "facesMatched": true,
+        "imageSha256": "0dc230bd237b1f7f9ab8e9322d1b1e3a3cdf49631e3a4319385bb25277523c69"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39392/",
+      "sha256": "d91985721c5860aed78b51bdb981e8b89788e240af1e2d9a939b7ac522dff87b",
+      "checkedAt": "2026-12-04T07:45:28.034Z",
+      "reproduced": true,
+      "tests": "tests/standard2592-effects.test.mjs",
+      "ruling": "よくある質問 Q《世界獣龍 テライグニス・アクアエル》の「出た時」の能力で、自分のクリーチャーを1体選びました。自分はそれ以外のクリーチャーをタップしますが、相手のクリーチャーもすべてタップしますか？ Aはい、タップします。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr09-025",
+      "reason": "Official single print reacquired; top-of-deck mana placement must be distinguished from unrestricted deck search and actual placement player. Native g1653 provenance currently records only deck zone, not which top instruction caused movement. Need source-aware top-range event before fully registering; not implemented or counted."
+    },
+    {
+      "id": "dmrp14-040",
+      "reason": "Full print and33624 reacquired; enemy-effect prevention applies ALL deck exits including draw/look/reveal/casts/attachments, while replacement break by literal Adamski must bypass chaining. g2421NoEnemyDeckGrave and g2557NoEnemyDeckEntry cover only some destinations; no partial registration."
+    },
+    {
+      "id": "dm25ex4-005",
+      "reason": "Full print reacquired; mandatory own grave-arrival replacement to extra from every zone must coexist with Carol/Forever and simultaneous arrivals, own death itself, paid grave casting original-zone rule and30extra alternate win. Need full shared grave-replacement preflight, not post-arrival redirect; not counted."
+    },
+    {
+      "id": "dm24rp1-S08",
+      "reason": "All4 current print metadata/images downloaded, no image review claimed. Official44821 requires all qualifying discard creatures enter or NONE under Parthenon limited capacity. Current discard replacement selects sequential single cards; needs batch atomic preflight and shared once reservation with Baiken before registration; not counted."
+    },
+    {
+      "id": "dmrp13-006",
+      "reason": "Current official single print reacquired. Self-only ignore opposing attack restrictions must not grant allies global ignoreAttackLocks. Native global helper currently read by many attack legality/target paths; scoped coverage required before registration, not counted."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr05-001",
+      "dm12-005",
+      "dm24rp1-S08"
+    ],
+    "rulingScope": "Full single original current print image/basic/text/regulation/QA39392. Nature7/7000 BeastFolkDragon/AbareKingdom, native MachFighter/W2. CIP must select ONE own creature first, then may tap every OTHER creature including enemy; self exempt can be alreadytapped, no globaluntap and no opponent target filtering for global tap. AbareChain watches own first attack this turn including source itself and actual Gorio expands tosecond; onresolution must select another own creature distinct from actual current attacker/evolutionhost, untap ifallowed then always+7000 and nativePoweredBreaker untilend. It is not optional and does not grant attacker or affectenemyfirst. Native first-attack declaration history pre-existing, resetnextturn andlateentry unchanged; source ignored/sealed/facedown not active; source may leaveaftertrigger and abilitystillresolves; native AES/account physicalidentity and choice target protections. No older pending changes orpublication.",
+    "focusedRun": "focused-2592-untap-no-own",
+    "relatedRun": "related-2592-abare",
+    "relatedEvidenceRuns": [
+      "related-2592-abare",
+      "related-2592-tap"
+    ],
+    "additionalRuns": [
+      "related-2592-tap"
+    ],
+    "resolvedAttempts": "Wrong noncreature fixture dmr21-021 was an actual creature, replaced with registered seed dmsd20-015. Sealed/faceDown creatures have native effectivepower0, expected corrected. Physical g34NoUntap fixture is derived and refresh resets it; changed to native persistent tapLocks. All failed distinctcases retested successfully. Initial workingconfig syntax typo occurred before prepare and verify missingmanifest failed; corrected, prepare ranonce and official2592 passed; no unverified carddata registered."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T07:45:28.034Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmex14-s04": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "incompleteVerification": []
+}
