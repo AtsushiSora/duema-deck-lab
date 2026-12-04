@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.604.25';
+export const ENGINE_VERSION='0.604.26';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -5351,10 +5351,21 @@ function removeCopiedTrigger2480(queue,e){
 function allForOneFields2539(s,p){
  return extra.six.d2SwitchAllowed2539(s,p)?s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&!x.g1175DSwitched&&effectiveCard(x,s).g2539EntryDSwitch).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId})):[];
 }
+// Civil Count applies only to the active opponent's entrant (QA43331).
+function obiSilence2599(s,p,inst){
+ if(s.active!==p||!isCreature(s,inst)&&!['seed'].includes(card(inst).type)&&!card(inst).seedCreature&&!card(inst).natureAce4)return null;
+ const own=s.players[1-p];
+ // Read the printed/copied definition first; unrelated games need no Civil Count scan.
+ const source=own.battle.find(x=>!x.sealed&&!x.faceDown&&card(x).g2599Obi&&isCreature(s,x)&&!abilitiesIgnored(s,x)&&effectiveCard(x,s).g2599Obi);
+ if(!source)return null;
+ const nature=own.battle.filter(x=>!x.sealed&&!x.faceDown&&
+  (isCreature(s,x)||card(x).type==='seed'||card(x).seedCreature||card(x).natureAce4)&&civilizations(effectiveCard(x,s)).includes('自然'));
+ return nature.length>=5?{uid:source.uid,incarnation:source.incarnation||0,cardId:source.cardId}:null;
+}
 function entryReplacements1364(s,p,inst){
- const allOne2539=isCreature(s,inst)?allForOneFields2539(s,p):[];
+ const obi2599=obiSilence2599(s,p,inst),allOne2539=isCreature(s,inst)?allForOneFields2539(s,p):[];
  const vulcan2591=isCreature(s,inst)?s.players[1-p].battle.filter(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&!abilitiesIgnored(s,x)&&effectiveCard(x,s).g2591Vulcan).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId})):[];
- if(allOne2539.length||vulcan2591.length)s.g1364EntryRules=true;
+ if(obi2599||allOne2539.length||vulcan2591.length)s.g1364EntryRules=true;
  if(!s.g1364EntryRules)return null;
  const creature=isCreature(s,inst),d=zoneCard(s,p,inst,'battle'),seed=d.type==='seed'||d.seedCreature||d.natureAce4;
  const select=(who,key)=>s.players[who].battle.flatMap(x=>
@@ -5364,11 +5375,11 @@ function entryReplacements1364(s,p,inst){
   blue=seed&&civilizations(d).includes('水')?select(p,'g2277Blue'):[],
   nori=creature&&String(d.race||'').includes('ジョーカーズ')?select(p,'g2277Nori').filter(x=>x.uid!==inst.uid):[],
   kesh2480=creature?select(1-p,'g2480Kesh'):[];
- if(!gyou&&!sonic.length&&!blue.length&&!nori.length&&!kesh2480.length&&!allOne2539.length&&!vulcan2591.length)return null;
+ if(!obi2599&&!gyou&&!sonic.length&&!blue.length&&!nori.length&&!kesh2480.length&&!allOne2539.length&&!vulcan2591.length)return null;
  const ouka=smallEntrySilence2333(s,p,inst);
- const silence=(creature?['entrySilence','g1275Brakkio','selfEntrySilence'].flatMap(key=>select(1-p,key))[0]:undefined)||
+ const silence=obi2599||(creature?['entrySilence','g1275Brakkio','selfEntrySilence'].flatMap(key=>select(1-p,key))[0]:undefined)||
   (ouka?{uid:ouka.uid,incarnation:ouka.incarnation||0,cardId:ouka.cardId}:undefined);
- return {gyou,sonic,blue,nori,silence,kesh2480,allOne2539,vulcan2591};
+ return {gyou,sonic,blue,nori,silence,kesh2480,allOne2539,vulcan2591,...(obi2599?{obi2599:true}:{})};
 }
 // Reserve one physical lower card per replaced ability, then commit the whole
 // event together (QA49603). A reservation survives an encrypted saved choice.
@@ -5868,7 +5879,7 @@ function enterCreature(s,p,inst,baseUid=null,entryOptions={}){
  extra.viride.entry(s,p,inst,!!entryOptions.ignoreEntry);
  const graveMuted=isCreature(s,inst)&&s.players[1-p].battle.some(x=>effectiveCard(x,s).entrySilence);if(graveMuted)s.g24EntryMute=p;
  const replacements=entryReplacements1364(s,p,inst);
- if(isCreature(s,inst)||replacements?.blue?.length)s.g1Entering={player:p,uid:inst.uid,cardId:inst.cardId,
+ if(isCreature(s,inst)||replacements?.blue?.length||replacements?.obi2599)s.g1Entering={player:p,uid:inst.uid,cardId:inst.cardId,
   ...(!isCreature(s,inst)?{g2277Tamaseed:true}:{}),...(entryOptions.g2009DoubleEntry?{g2009DoubleEntry:true}:{}),
   ...(replacements?{replacements,definition:c.id}:{})};
  const brakkio=isCreature(s,inst)&&s.players[1-p].battle.find(x=>!x.sealed&&!x.faceDown&&
