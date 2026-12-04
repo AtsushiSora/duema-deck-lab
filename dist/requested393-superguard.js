@@ -17,6 +17,7 @@ export function createRequested393SuperguardRules(api){
    if(opposing&&originalCard.g1949JankenBattle)
     out.push({row,kind:'janken1949',mandatory:true,...ref(p,original),cardId:original.cardId});
    if(opposing&&originalCard.g2378BattleDestroy)out.push({row,kind:'destroyOther2378',mandatory:true,...ref(p,original),cardId:original.cardId});
+   if(opposing&&originalCard.g2617BattleReturn)out.push({row,kind:'returnOther2617',mandatory:true,...ref(p,original),cardId:original.cardId});
    const replace=originalCard.g1195BattleMove;
    if(replace?.to==='mana'&&(!replace.neo||api.isEvolution(original))&&
     (!replace.condition||api.ownCondition(s,p,replace.condition))&&
@@ -56,6 +57,7 @@ export function createRequested393SuperguardRules(api){
    ...rows.map(r=>{
     const x=live(s,r),other=live(s,t.rows[1-r.row]);
     if(r.kind==='destroyOther2378')return opt(card(x).name+'でバトルのかわりに相手を破壊',r,20,r.cardId);
+    if(r.kind==='returnOther2617')return opt(card(x).name+'で相手を手札に戻し、自身をアンタップ',r,20,r.cardId);
     if(r.kind==='janken1949')return opt(card(x).name+'でバトルのかわりにジャンケンする',r,15,r.cardId);
     if(r.kind==='moveBoth')return opt(card(x).name+'でバトルする2体をマナに置く',r,10,r.cardId);
     if(r.kind==='returnOwn')return opt(card(x).name+'を手札に戻す',r,10-api.cost(card(x)),x.cardId);
@@ -70,6 +72,15 @@ export function createRequested393SuperguardRules(api){
   if(!selected){put(s,{...t,p:t.rows[0].p,owners:t.owners.slice(1)});return true;}
   const x=live(s,selected);
   if(selected.kind==='destroyOther2378'){const other=t.rows[1-selected.row];api.withEffect(s,t.p,()=>api.withAbilitySource(s,x.cardId,()=>api.move(s,[{player:other.p,uid:other.uid,to:'grave',destroy:true,controller:t.p}]),t.p,t.p,{uid:x.uid,incarnation:x.incarnation||0}));return true;}
+  if(selected.kind==='returnOther2617'){
+   const other=t.rows[1-selected.row];
+   put(s,task('g34_AttackUntap408',t.p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,
+    g399Attacker:{uid:x.uid,incarnation:x.incarnation||0},g562Creature:true}));
+   api.withEffect(s,t.p,()=>api.withAbilitySource(s,x.cardId,()=>api.move(s,[{
+    player:other.p,uid:other.uid,to:'hand',toOwnerHand:true,destroy:false,replacement:true,controller:t.p
+   }]),t.p,t.p,{uid:x.uid,incarnation:x.incarnation||0}));
+   return true;
+  }
   if(selected.kind==='janken1949'){
    const other=t.rows[1-selected.row];
    const destroy=r=>({op:'ExactMove',owner:r.p,target:r.uid,targetIncarnation:r.incarnation||0,to:'grave',g1088OwnerMoves:true});

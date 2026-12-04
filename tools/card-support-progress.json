@@ -1,22 +1,17 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11676,
-  "pendingNames": 169,
-  "phase": 2616,
+  "supportedNames": 11677,
+  "pendingNames": 168,
+  "phase": 2617,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
     {
       "ability": "G・ゼロ",
-      "pendingNames": 1,
-      "examples": [
-        {
-          "id": "dmr12-s05",
-          "name": "決着のリュウセイ・ジ・エンド"
-        }
-      ]
+      "pendingNames": 0,
+      "examples": []
     },
     {
       "ability": "シンカパワー",
@@ -118,7 +113,7 @@
   ],
   "pendingByType": {
     "クリーチャー": 85,
-    "進化クリーチャー": 10,
+    "進化クリーチャー": 9,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
     "S-MAX進化クリーチャー": 1,
@@ -148,7 +143,6 @@
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 1,
-    "未対応のG・ゼロ条件": 1,
     "未対応の進化V能力": 1
   },
   "reasonExamples": {
@@ -206,12 +200,6 @@
       {
         "id": "dmr03-008",
         "name": "スペース・セブ・ポセイドン"
-      }
-    ],
-    "未対応のG・ゼロ条件": [
-      {
-        "id": "dmr12-s05",
-        "name": "決着のリュウセイ・ジ・エンド"
       }
     ],
     "未対応の進化V能力": [
@@ -823062,16 +823050,640 @@
       },
       "verifiedCodeCommit": "4755fc6761b96a46ee297473d64e5e1c94b4975f",
       "localCommit": "4755fc6761b96a46ee297473d64e5e1c94b4975f"
+    },
+    {
+      "phase": 2617,
+      "checkedAt": "2026-12-04T15:55:02.379Z",
+      "baseline": "b3a29d2c5c2278f625e8dc085e7dadb89366eae6",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11676,
+      "currentNames": 11677,
+      "remainingNames": 172,
+      "added": [
+        {
+          "id": "dmr12-s05",
+          "name": "決着のリュウセイ・ジ・エンド"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2617,
+        "baseline": "b3a29d2c5c2278f625e8dc085e7dadb89366eae6",
+        "originalDefinitionsUnchanged": 11676,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11677,
+        "uniqueIds": 11677,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11676,
+        "existingImageReferenceRowsUnchanged": 15838,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2617": {
+          "name": "official-2617",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2617.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.421,
+          "log": "tmp/duema-target-10000/official-2617.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2617-final": {
+          "name": "focused-2617-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2617-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.813,
+          "log": "tmp/duema-target-10000/focused-2617-final.log",
+          "passed": 48,
+          "logSha256": "32ce53f5c0bc9adf6dcf66d4b6d537e81198aecbdc86e5434a93892bf6dc9961"
+        },
+        "related-2617": {
+          "name": "related-2617",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Rocket Man replaces|returning a creature as the replacement|Daikon League replaces|Daikon League returns|turn priority resolves|Rector battle|Rector native release|free use never grants|Star evolution still requires|permitted .*use consumes",
+            "tests/standard1195-effects.test.mjs",
+            "tests/standard2378-effects.test.mjs",
+            "tests/standard396-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.257,
+          "log": "tmp/duema-target-10000/related-2617.log",
+          "passed": 15,
+          "logSha256": "8055e42510c84c9a35f2847696cd70651cad678391ad2584050b82e1589491ac"
+        },
+        "check-2617": {
+          "name": "check-2617",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.103,
+          "log": "tmp/duema-target-10000/check-2617.log",
+          "passed": 0,
+          "logSha256": "6ffef1dba96c03a6dbbff35a52d8b51fd7a0b8a93334ec9b5c8ab00f3f665bb4"
+        },
+        "audit-2617": {
+          "name": "audit-2617",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.579,
+          "log": "tmp/duema-target-10000/audit-2617.log",
+          "passed": 0,
+          "logSha256": "c5f97dbbcaff770a9b02177aff56827557ecfcc2eb5008d05c2724305204bb29"
+        },
+        "invariants-2617": {
+          "name": "invariants-2617",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2617"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.589,
+          "log": "tmp/duema-target-10000/invariants-2617.log",
+          "passed": 0,
+          "logSha256": "b5a87f1af1cd5285a231a2a34eccfc0530071d5f69444e470fd1bb8e52ad8c93"
+        },
+        "focused-2617-coverage": {
+          "name": "focused-2617-coverage",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2617.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.088,
+          "log": "tmp/duema-target-10000/focused-2617-coverage.log",
+          "passed": 48,
+          "logSha256": "a6c669531ffd725abde5bca78ea7928561b70004b222fe427da24c866b652431"
+        }
+      },
+      "totalTestsPassed": 111,
+      "manifest": "tools/support-phase-2617.json",
+      "supported": 11677,
+      "pending": 168,
+      "engineVersion": "0.604.45",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+          "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dm24rp4-S06",
+          "name": "陽炎の精霊メルキウス",
+          "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmx15-v01",
+          "name": "神青輝 P・サファイア",
+          "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+        },
+        {
+          "id": "dmx15-s04",
+          "name": "反転する不完全 ギャラクシー",
+          "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+        },
+        {
+          "id": "dmex19-s5",
+          "name": "煌終龍 サッヴァーク",
+          "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+        },
+        {
+          "id": "dm25ex2-020",
+          "name": "仙界の麒麟児 ミロク",
+          "reason": "Original full card image/all5 colors printed mana0, cost40 and official47480 checked. Full multi-type classification is required across mana, reveal7 distinct choices and actual opponent execution (creature+seed both count); existing manaTypeCount1981 helps but hand-counter and distinct-type assignment must be verified together. No partial registration.",
+          "research": "tmp/duema-target-10000/research-group2615.json",
+          "imageSha256": "994c5775f7557ff069de7e3cbf1731553952bdb6bc24b19e6c1591499024b4b2"
+        },
+        {
+          "id": "dmrp14-040",
+          "name": "ドラグ変怪",
+          "reason": "Full original image/text/stats and official linked QA33624 reviewed. Complete opponent-spell/creature-source deck departure replacement must cover all movement paths and avoid chaining the Adamski break replacement. Deck-to-grave guard alone is partial; defer for shared movement implementation.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm23bd7-009",
+          "name": "英知の防壁",
+          "reason": "Full original image/text/stats and linked official 44378 reviewed. Opponent may cast the exact resolving physical spell, requiring full controller handover with spell protection and cast-once DuelParty restrictions rather than duplicate-copy effect. Do not register only destruction/shield gain.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "reason": "Original full image/text/stats and QA35224 reviewed. Mandatory top-only departure must reconstruct original multiple roots with inherited tap/no sickness and assign any evolved bases correctly; ordinary star-evolution one-root reconstruction or Desperado hand split is partial. Defer general reconstruction.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        },
+        {
+          "id": "dmr05-001",
+          "name": "守護聖天タース・ケルケルヨ",
+          "reason": "Official full detail/text/basic and QA32465 fetched; official image is tiny and only preliminary visually inspected. Other Guardian destruction replacement must move whole evolution/group under exact surviving source; own under->top->battle must stop on Psychic/Dragheart extra-zone rule return. Existing bottom-under deploy skips required deck movement; no partial registration.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        }
+      ],
+      "nextCandidates": [
+        "dmrp11-m01",
+        "dm24ex2-016",
+        "dm23rp2-025"
+      ],
+      "verificationScope": "Original and exact-name reprint full images/text, QA37020 no actual battle/no winner triggers. Native shared GZero conditional names and Dragon evolution excludes Psychic even if any-race base. Complete competing battle replacement uses active-player priority and never chains, returns entire opposing unit to actual owner hand, untaps original unit, preserves cannot-leave/untap prohibitions, effective ignore, induced combat, and exact UID state over encrypted online restore.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2617-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2617-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.478,
+          "log": "tmp/duema-target-10000/focused-2617-initial.log",
+          "reason": "Initial fixture-only failures fixed native evolution decision type, actual Psychic Dragon StormXX ID, invalid unsupport candidate ID in no-base fixture replaced by native no-above grant on real Ryusei. Added untap-prohibition test now uses actual Skelhunter source rather than a recomputed derived flag. Final effects implementation unchanged after first focused run."
+        },
+        {
+          "name": "focused-2617-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2617-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.395,
+          "log": "tmp/duema-target-10000/focused-2617-final-previous-1796399591509693000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2617-final.log",
+          "reason": "Initial fixture-only failures fixed native evolution decision type, actual Psychic Dragon StormXX ID, invalid unsupport candidate ID in no-base fixture replaced by native no-above grant on real Ryusei. Added untap-prohibition test now uses actual Skelhunter source rather than a recomputed derived flag. Final effects implementation unchanged after first focused run."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 63,
+      "successfulEffectTestExecutions": 63,
+      "testCountInterpretation": "48 distinct focused and15 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2617,
+        "distinctPassed": 48,
+        "inputs": [
+          {
+            "name": "focused-2617-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2617-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.813,
+            "log": "tmp/duema-target-10000/focused-2617-final.log",
+            "logSha256": "32ce53f5c0bc9adf6dcf66d4b6d537e81198aecbdc86e5434a93892bf6dc9961",
+            "passedCases": [
+              "phase2617 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2617 full original and exact name reprint two image hashes and all basic information",
+              "phase2617 ordinary paid8 evolution over current nonPsychic Dragon preserves base UID and immediate T3 0",
+              "phase2617 GZero requires own current creature names and a legal base neither 0",
+              "phase2617 GZero requires own current creature names and a legal base onlyRyu 0",
+              "phase2617 GZero requires own current creature names and a legal base onlyPrin 0",
+              "phase2617 GZero requires own current creature names and a legal base opponentPrin 0",
+              "phase2617 GZero requires own current creature names and a legal base sealedPrin 0",
+              "phase2617 GZero requires own current creature names and a legal base spellFaceOnly 0",
+              "phase2617 full native GZero with both actual name fragments pays zero and keeps physical base 0",
+              "phase2617 name ability ignored does not erase printed GZero name, enemy zone permissions never invented 0",
+              "phase2617 nonPsychic Dragon excludes actual Psychic even with any evolution race; normal any-race body allowed 0",
+              "phase2617 two GZero names alone never bypass missing legal evolution base 0",
+              "phase2617 mandatory battle replacement returns exact whole opposing evolution to owner hand and untaps source 0",
+              "phase2617 QA37020 replacement never creates actual battle victory or destroys opposing body 0",
+              "phase2617 opponent blocker is bounced and attacker untaps but blocked player attack never breaks shield 0",
+              "phase2617 native effect induced battle uses same mandatory replacement even with source already tapped 0",
+              "phase2617 replacement returns stolen creature to physical owner, not current controller 0",
+              "phase2617 ignored source performs normal battle, no automatic untap or return 0",
+              "phase2617 battle replacement cannot chain opposing EXlife or Psychic release replacement 0",
+              "phase2617 two Ryuseis compulsory competing replacements follow turn player priority and never chain 0",
+              "phase2617 competing Rector replacement on turn player prevents nonactive Ryusei replacement 0",
+              "phase2617 real Jistazio cannot-leave stops return but battle remains replaced and source still untaps 0",
+              "phase2617 actual Skelhunter prohibits effect untap although opposing body still returns and no battle occurs 0",
+              "phase2617 encrypted backend pending battle replacement preserves physical IDs and current unit visit 0",
+              "phase2617 ordinary paid8 evolution over current nonPsychic Dragon preserves base UID and immediate T3 1",
+              "phase2617 GZero requires own current creature names and a legal base neither 1",
+              "phase2617 GZero requires own current creature names and a legal base onlyRyu 1",
+              "phase2617 GZero requires own current creature names and a legal base onlyPrin 1",
+              "phase2617 GZero requires own current creature names and a legal base opponentPrin 1",
+              "phase2617 GZero requires own current creature names and a legal base sealedPrin 1",
+              "phase2617 GZero requires own current creature names and a legal base spellFaceOnly 1",
+              "phase2617 full native GZero with both actual name fragments pays zero and keeps physical base 1",
+              "phase2617 name ability ignored does not erase printed GZero name, enemy zone permissions never invented 1",
+              "phase2617 nonPsychic Dragon excludes actual Psychic even with any evolution race; normal any-race body allowed 1",
+              "phase2617 two GZero names alone never bypass missing legal evolution base 1",
+              "phase2617 mandatory battle replacement returns exact whole opposing evolution to owner hand and untaps source 1",
+              "phase2617 QA37020 replacement never creates actual battle victory or destroys opposing body 1",
+              "phase2617 opponent blocker is bounced and attacker untaps but blocked player attack never breaks shield 1",
+              "phase2617 native effect induced battle uses same mandatory replacement even with source already tapped 1",
+              "phase2617 replacement returns stolen creature to physical owner, not current controller 1",
+              "phase2617 ignored source performs normal battle, no automatic untap or return 1",
+              "phase2617 battle replacement cannot chain opposing EXlife or Psychic release replacement 1",
+              "phase2617 two Ryuseis compulsory competing replacements follow turn player priority and never chain 1",
+              "phase2617 competing Rector replacement on turn player prevents nonactive Ryusei replacement 1",
+              "phase2617 real Jistazio cannot-leave stops return but battle remains replaced and source still untaps 1",
+              "phase2617 actual Skelhunter prohibits effect untap although opposing body still returns and no battle occurs 1",
+              "phase2617 encrypted backend pending battle replacement preserves physical IDs and current unit visit 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2617 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2617 full original and exact name reprint two image hashes and all basic information",
+            "passed": true
+          },
+          {
+            "name": "phase2617 ordinary paid8 evolution over current nonPsychic Dragon preserves base UID and immediate T3 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base neither 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base onlyRyu 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base onlyPrin 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base opponentPrin 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base sealedPrin 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base spellFaceOnly 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 full native GZero with both actual name fragments pays zero and keeps physical base 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 name ability ignored does not erase printed GZero name, enemy zone permissions never invented 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 nonPsychic Dragon excludes actual Psychic even with any evolution race; normal any-race body allowed 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 two GZero names alone never bypass missing legal evolution base 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 mandatory battle replacement returns exact whole opposing evolution to owner hand and untaps source 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 QA37020 replacement never creates actual battle victory or destroys opposing body 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 opponent blocker is bounced and attacker untaps but blocked player attack never breaks shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 native effect induced battle uses same mandatory replacement even with source already tapped 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 replacement returns stolen creature to physical owner, not current controller 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 ignored source performs normal battle, no automatic untap or return 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 battle replacement cannot chain opposing EXlife or Psychic release replacement 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 two Ryuseis compulsory competing replacements follow turn player priority and never chain 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 competing Rector replacement on turn player prevents nonactive Ryusei replacement 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 real Jistazio cannot-leave stops return but battle remains replaced and source still untaps 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 actual Skelhunter prohibits effect untap although opposing body still returns and no battle occurs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 encrypted backend pending battle replacement preserves physical IDs and current unit visit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2617 ordinary paid8 evolution over current nonPsychic Dragon preserves base UID and immediate T3 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base neither 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base onlyRyu 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base onlyPrin 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base opponentPrin 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base sealedPrin 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 GZero requires own current creature names and a legal base spellFaceOnly 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 full native GZero with both actual name fragments pays zero and keeps physical base 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 name ability ignored does not erase printed GZero name, enemy zone permissions never invented 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 nonPsychic Dragon excludes actual Psychic even with any evolution race; normal any-race body allowed 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 two GZero names alone never bypass missing legal evolution base 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 mandatory battle replacement returns exact whole opposing evolution to owner hand and untaps source 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 QA37020 replacement never creates actual battle victory or destroys opposing body 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 opponent blocker is bounced and attacker untaps but blocked player attack never breaks shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 native effect induced battle uses same mandatory replacement even with source already tapped 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 replacement returns stolen creature to physical owner, not current controller 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 ignored source performs normal battle, no automatic untap or return 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 battle replacement cannot chain opposing EXlife or Psychic release replacement 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 two Ryuseis compulsory competing replacements follow turn player priority and never chain 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 competing Rector replacement on turn player prevents nonactive Ryusei replacement 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 real Jistazio cannot-leave stops return but battle remains replaced and source still untaps 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 actual Skelhunter prohibits effect untap although opposing body still returns and no battle occurs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2617 encrypted backend pending battle replacement preserves physical IDs and current unit visit 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "8c4ecf3c0be75b99135dea3a59946fe0869bf2f38884e79cea9ee5a30277f1ee",
+        "scope": "Original and reprint full images and stats, exact37020 no actual battle or win trigger. Both seats: actual paid8 and free GZero with proper names and bases, incomplete/enemy/sealed/spell-only name exclusions, no authority or base bypass, actual Psychic exclusion even with any-race, current any-race nonPsychic allowed, whole evolution unit owner-hand return and exact source untap, opponent blocking and native effect-induced battle, ignored source, EXlife and release do not chain, two mandatory Ryuseis and turn-active Rector priority, actual Jistazio cannot leave and actual Skelhunter cannot effect-untap, encrypted backend references and physical UIDs."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11677,
+        "addedNames": 201,
+        "remaining": 172,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2617,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 322,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "sourceSha256": {
+        "dist/engine.js": "0f80d86ddcbc172802392850072e7b278381c4b91a933adadab36f3d58367cc4",
+        "dist/requested393-superguard.js": "4d9467bf45fdcd6631c9b6d04d15cb536a69a9e90a2a559467b5b33a8588a3eb",
+        "tests/standard2617-effects.test.mjs": "8c4ecf3c0be75b99135dea3a59946fe0869bf2f38884e79cea9ee5a30277f1ee"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2616,
-    "nextPhase": 2617,
+    "lastVerifiedPhase": 2617,
+    "nextPhase": 2618,
     "workInProgress": null,
     "nextCandidates": [
       "dmrp11-m01",
       "dm24ex2-016",
-      "dmr09-025"
+      "dm23rp2-025"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -823974,12 +824586,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2616,
-      "baseline": "eb0dc8309bf5bf95b541c4807e007276d1637461",
-      "supportedNames": 11676,
-      "artifact": "tools/target10000-registration-checkpoint-2616.json",
-      "checkedAt": "2026-12-04T15:46:07.149Z",
-      "localCommit": "4755fc6761b96a46ee297473d64e5e1c94b4975f"
+      "phase": 2617,
+      "baseline": "b3a29d2c5c2278f625e8dc085e7dadb89366eae6",
+      "supportedNames": 11677,
+      "artifact": "tools/target10000-registration-checkpoint-2617.json",
+      "checkedAt": "2026-12-04T15:55:02.379Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -827098,8 +827709,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11676,
-      "remaining": 173,
+      "currentNames": 11677,
+      "remaining": 172,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -827108,19 +827719,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2616,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2616.json",
+      "lastPhase": 2617,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2617.json",
       "nextCandidates": [
         "dmrp11-m01",
         "dm24ex2-016",
-        "dmr09-025"
+        "dm23rp2-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "4755fc6761b96a46ee297473d64e5e1c94b4975f",
-      "lastVerifiedCommit": "4755fc6761b96a46ee297473d64e5e1c94b4975f",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11676 plus known pending 169 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11677 plus known pending 168 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -827131,25 +827742,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 200,
-      "knownPendingNames": 169,
+      "addedNames": 201,
+      "knownPendingNames": 168,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11675,
-        "addedNames": 199,
-        "remaining": 174,
+        "currentNames": 11676,
+        "addedNames": 200,
+        "remaining": 173,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2615,
-        "lastVerifiedCodeCommit": "066720413e6a63c0767462c42cde141e38e267ee",
+        "lastVerifiedPhase": 2616,
+        "lastVerifiedCodeCommit": "4755fc6761b96a46ee297473d64e5e1c94b4975f",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 320,
+          "addedNames": 321,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -859518,7 +860129,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2616,
+      "phase": 2617,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -860056,8 +860667,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11676,
-      "remaining": 173,
+      "currentNames": 11677,
+      "remaining": 172,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -860066,19 +860677,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2616,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2616.json",
+      "lastPhase": 2617,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2617.json",
       "nextCandidates": [
         "dmrp11-m01",
         "dm24ex2-016",
-        "dmr09-025"
+        "dm23rp2-025"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "4755fc6761b96a46ee297473d64e5e1c94b4975f",
-      "lastVerifiedCommit": "4755fc6761b96a46ee297473d64e5e1c94b4975f",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11676 plus known pending 169 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11677 plus known pending 168 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -860089,25 +860700,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 321,
-      "knownPendingNames": 169,
+      "addedNames": 322,
+      "knownPendingNames": 168,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11676,
-        "addedNames": 200,
-        "remaining": 173,
+        "currentNames": 11677,
+        "addedNames": 201,
+        "remaining": 172,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2616,
-        "lastVerifiedCodeCommit": "4755fc6761b96a46ee297473d64e5e1c94b4975f",
+        "lastVerifiedPhase": 2617,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 321,
+          "addedNames": 322,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -860946,17 +861557,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11676,
-      "addedNames": 200,
-      "remaining": 173,
+      "currentNames": 11677,
+      "addedNames": 201,
+      "remaining": 172,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2616,
-      "lastVerifiedCodeCommit": "4755fc6761b96a46ee297473d64e5e1c94b4975f",
+      "lastVerifiedPhase": 2617,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 321,
+        "addedNames": 322,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -912833,10 +913444,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2616,
+    "phase": 2617,
     "threshold": 11849,
-    "supportedNames": 11676,
-    "pendingNames": 169,
+    "supportedNames": 11677,
+    "pendingNames": 168,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -912845,7 +913456,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2616.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2617.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
