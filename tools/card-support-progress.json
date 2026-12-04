@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11681,
-  "pendingNames": 164,
-  "phase": 2621,
+  "supportedNames": 11682,
+  "pendingNames": 163,
+  "phase": 2622,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -108,7 +108,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 82,
+    "クリーチャー": 81,
     "進化クリーチャー": 9,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
@@ -132,7 +132,7 @@
     "ドラグハート・ウエポン": 4
   },
   "reasons": {
-    "未対応の能力文": 116,
+    "未対応の能力文": 115,
     "複数面・特殊カードタイプまたは情報不足": 43,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
@@ -827287,18 +827287,1560 @@
       },
       "verifiedCodeCommit": "26dbe8b1568db4f7bec7622b6e4559745ac2e60e",
       "localCommit": "26dbe8b1568db4f7bec7622b6e4559745ac2e60e"
+    },
+    {
+      "phase": 2622,
+      "checkedAt": "2026-12-04T17:27:35.290Z",
+      "baseline": "f4a1c890f2addafa85ce6e71c603c38a127f8cfb",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11681,
+      "currentNames": 11682,
+      "remainingNames": 167,
+      "added": [
+        {
+          "id": "dm26rp1-020",
+          "name": "呪遁の化身"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2622,
+        "baseline": "f4a1c890f2addafa85ce6e71c603c38a127f8cfb",
+        "originalDefinitionsUnchanged": 11681,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11682,
+        "uniqueIds": 11682,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11681,
+        "existingImageReferenceRowsUnchanged": 15853,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2622": {
+          "name": "official-2622",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2622.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.618,
+          "log": "tmp/duema-target-10000/official-2622.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2622-final2": {
+          "name": "focused-2622-final2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2622-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.289,
+          "log": "tmp/duema-target-10000/focused-2622-final2.log",
+          "passed": 61,
+          "logSha256": "075f3fed6cea4c639433dde56a54785e41951863650543d621021851806fc078"
+        },
+        "related-2622-filtered": {
+          "name": "related-2622-filtered",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU",
+            "tests/standard1647-effects.test.mjs",
+            "tests/standard2004-effects.test.mjs",
+            "tests/standard2619-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.031,
+          "log": "tmp/duema-target-10000/related-2622-filtered.log",
+          "passed": 161,
+          "logSha256": "9142c0109562d2b43d6b13432c7d8aad34cb84f976d6b802cca366402b8db90d"
+        },
+        "check-2622": {
+          "name": "check-2622",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.711,
+          "log": "tmp/duema-target-10000/check-2622.log",
+          "passed": 0,
+          "logSha256": "09d45e37f9b241629882d7087587fdfe8bd960b6cf752f648c7e7741106130e4"
+        },
+        "audit-2622": {
+          "name": "audit-2622",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.62,
+          "log": "tmp/duema-target-10000/audit-2622.log",
+          "passed": 0,
+          "logSha256": "2c986b4c8b359a0783ac2a49f8c0f045afc6d6a64cc884289358c3118d4e8961"
+        },
+        "invariants-2622": {
+          "name": "invariants-2622",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2622"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.109,
+          "log": "tmp/duema-target-10000/invariants-2622.log",
+          "passed": 0,
+          "logSha256": "abd9d019df301f26b33e84854df48abf1d45b4411026270d07a6c60464395e7a"
+        },
+        "coverage-2622": {
+          "name": "coverage-2622",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2622.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.087,
+          "log": "tmp/duema-target-10000/coverage-2622.log",
+          "passed": 61,
+          "logSha256": "3e68bb44f9199cfb69118fc9ef08cf55edae463bd9b3f3c7e5c7ac95361cc3bd"
+        }
+      },
+      "totalTestsPassed": 222,
+      "manifest": "tools/support-phase-2622.json",
+      "supported": 11682,
+      "pending": 163,
+      "engineVersion": "0.604.50",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+          "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dm24rp4-S06",
+          "name": "陽炎の精霊メルキウス",
+          "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmx15-v01",
+          "name": "神青輝 P・サファイア",
+          "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+        },
+        {
+          "id": "dmx15-s04",
+          "name": "反転する不完全 ギャラクシー",
+          "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+        },
+        {
+          "id": "dmex19-s5",
+          "name": "煌終龍 サッヴァーク",
+          "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+        },
+        {
+          "id": "dm25ex2-020",
+          "name": "仙界の麒麟児 ミロク",
+          "reason": "Original full card image/all5 colors printed mana0, cost40 and official47480 checked. Full multi-type classification is required across mana, reveal7 distinct choices and actual opponent execution (creature+seed both count); existing manaTypeCount1981 helps but hand-counter and distinct-type assignment must be verified together. No partial registration.",
+          "research": "tmp/duema-target-10000/research-group2615.json",
+          "imageSha256": "994c5775f7557ff069de7e3cbf1731553952bdb6bc24b19e6c1591499024b4b2"
+        },
+        {
+          "id": "dmrp14-040",
+          "name": "ドラグ変怪",
+          "reason": "Full original image/text/stats and official linked QA33624 reviewed. Complete opponent-spell/creature-source deck departure replacement must cover all movement paths and avoid chaining the Adamski break replacement. Deck-to-grave guard alone is partial; defer for shared movement implementation.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm23bd7-009",
+          "name": "英知の防壁",
+          "reason": "Full original image/text/stats and linked official 44378 reviewed. Opponent may cast the exact resolving physical spell, requiring full controller handover with spell protection and cast-once DuelParty restrictions rather than duplicate-copy effect. Do not register only destruction/shield gain.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "reason": "Original full image/text/stats and QA35224 reviewed. Mandatory top-only departure must reconstruct original multiple roots with inherited tap/no sickness and assign any evolved bases correctly; ordinary star-evolution one-root reconstruction or Desperado hand split is partial. Defer general reconstruction.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        },
+        {
+          "id": "dmr05-001",
+          "name": "守護聖天タース・ケルケルヨ",
+          "reason": "Official full detail/text/basic and QA32465 fetched; official image is tiny and only preliminary visually inspected. Other Guardian destruction replacement must move whole evolution/group under exact surviving source; own under->top->battle must stop on Psychic/Dragheart extra-zone rule return. Existing bottom-under deploy skips required deck movement; no partial registration.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        }
+      ],
+      "nextCandidates": [
+        "dmr09-025",
+        "dmrp13-006",
+        "dmx17-v01"
+      ],
+      "verificationScope": "Original only full image, official full text and native Ura Ninja. Shield-card arrival events captured at actual hand/grave publication with origin owner, current nonleaving watcher, each physical card and each source independently. Exact destination visits, native hand/mana/grave protections, native multicolor tap, already triggered effects survive source departure; ST changing zone cannot chase card. Rules603.5d no LKI for other cards leaving simultaneously.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2622-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2622-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.849,
+          "log": "tmp/duema-target-10000/focused-2622-initial.log",
+          "reason": "Initial fixture named a nonexistent BurnShield task and targeted the default opponent Discard with an own-hand card; corrected to native ShieldGrave588 and own hand Select. No runtime fix was needed. All41 then59 then61 tests pass; added physical stacked shields, real ST, native protections and held shield spell cases after concerns were identified."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 222,
+      "successfulEffectTestExecutions": 222,
+      "testCountInterpretation": "61 distinct focused plus161 distinct related cases in terminal successful runs. Additional16 Ninja cases observed passed before stopping a mistaken aggregate are recorded separately, not added to this count. Coverage audit reexecutes no effects. Original full and CPU verification remains interrupted/unconfirmed.",
+      "focusedCoverageEvidence": {
+        "phase": 2622,
+        "distinctPassed": 61,
+        "inputs": [
+          {
+            "name": "focused-2622-final2",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2622-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 6.289,
+            "log": "tmp/duema-target-10000/focused-2622-final2.log",
+            "logSha256": "075f3fed6cea4c639433dde56a54785e41951863650543d621021851806fc078",
+            "passedCases": [
+              "phase2622 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2622 reviewed sole official image hash nature5 power9000 full races and four abilities",
+              "phase2622 own shield actual hand arrival offers optional exact card mana 0",
+              "phase2622 own shield actual grave arrival offers optional exact card mana 0",
+              "phase2622 decline hand keeps card at destination 0",
+              "phase2622 decline grave keeps card at destination 0",
+              "phase2622 printed paid5 summon and mach fighter attacks an untapped creature immediately 0",
+              "phase2622 W breaker breaks exactly two after sickness expires 0",
+              "phase2622 no trigger from ignored 0",
+              "phase2622 no trigger from sealed 0",
+              "phase2622 no trigger from enemyShield 0",
+              "phase2622 no trigger from nonShield 0",
+              "phase2622 multicolor shield card enters mana tapped 0",
+              "phase2622 stale original hand visit cannot move a later visit 0",
+              "phase2622 stale original grave visit cannot move a later visit 0",
+              "phase2622 source departure after trigger never cancels queued ability 0",
+              "phase2622 source ignored after trigger never cancels queued ability 0",
+              "phase2622 two sources independently offer and second cannot move same visit twice 0",
+              "phase2622 grave movement forbidden by actual Apul keeps shield card in grave 0",
+              "phase2622 actual broken HolySpark decline ST may ramp hand 0",
+              "phase2622 actual broken HolySpark cast moves to grave; original hand visit expires 0",
+              "phase2622 all three physical stacked shield cards trigger independently 0,hand",
+              "phase2622 all three physical stacked shield cards trigger independently 0,grave",
+              "phase2622 source enters after shield arrival cannot observe past event 0",
+              "phase2622 original watcher departed before shield arrival cannot observe event 0",
+              "phase2622 actual hand-mana prohibition from RealityVoid prevents ramp 0",
+              "phase2622 actual Ningyo cannot create a false grave to grave reentry 0",
+              "phase2622 actual GR zone rule invalidates shield arrival before ability resolves 0",
+              "phase2622 real Suspense borrowed shield spell finishes in owner grave and then both shield cards ramp 0",
+              "phase2622 encrypted pending exact shield arrival choice conserves physical cards 0",
+              "phase2622 own shield actual hand arrival offers optional exact card mana 1",
+              "phase2622 own shield actual grave arrival offers optional exact card mana 1",
+              "phase2622 decline hand keeps card at destination 1",
+              "phase2622 decline grave keeps card at destination 1",
+              "phase2622 printed paid5 summon and mach fighter attacks an untapped creature immediately 1",
+              "phase2622 W breaker breaks exactly two after sickness expires 1",
+              "phase2622 no trigger from ignored 1",
+              "phase2622 no trigger from sealed 1",
+              "phase2622 no trigger from enemyShield 1",
+              "phase2622 no trigger from nonShield 1",
+              "phase2622 multicolor shield card enters mana tapped 1",
+              "phase2622 stale original hand visit cannot move a later visit 1",
+              "phase2622 stale original grave visit cannot move a later visit 1",
+              "phase2622 source departure after trigger never cancels queued ability 1",
+              "phase2622 source ignored after trigger never cancels queued ability 1",
+              "phase2622 two sources independently offer and second cannot move same visit twice 1",
+              "phase2622 grave movement forbidden by actual Apul keeps shield card in grave 1",
+              "phase2622 actual broken HolySpark decline ST may ramp hand 1",
+              "phase2622 actual broken HolySpark cast moves to grave; original hand visit expires 1",
+              "phase2622 all three physical stacked shield cards trigger independently 1,hand",
+              "phase2622 all three physical stacked shield cards trigger independently 1,grave",
+              "phase2622 source enters after shield arrival cannot observe past event 1",
+              "phase2622 original watcher departed before shield arrival cannot observe event 1",
+              "phase2622 actual hand-mana prohibition from RealityVoid prevents ramp 1",
+              "phase2622 actual Ningyo cannot create a false grave to grave reentry 1",
+              "phase2622 actual GR zone rule invalidates shield arrival before ability resolves 1",
+              "phase2622 real Suspense borrowed shield spell finishes in owner grave and then both shield cards ramp 1",
+              "phase2622 encrypted pending exact shield arrival choice conserves physical cards 1",
+              "phase2622 native Ura Ninja Strike2 nature low",
+              "phase2622 native Ura Ninja Strike2 nature wrongColor",
+              "phase2622 native Ura Ninja Strike2 nature valid"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2622 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2622 reviewed sole official image hash nature5 power9000 full races and four abilities",
+            "passed": true
+          },
+          {
+            "name": "phase2622 own shield actual hand arrival offers optional exact card mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 own shield actual grave arrival offers optional exact card mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 decline hand keeps card at destination 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 decline grave keeps card at destination 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 printed paid5 summon and mach fighter attacks an untapped creature immediately 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 W breaker breaks exactly two after sickness expires 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 no trigger from ignored 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 no trigger from sealed 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 no trigger from enemyShield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 no trigger from nonShield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 multicolor shield card enters mana tapped 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 stale original hand visit cannot move a later visit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 stale original grave visit cannot move a later visit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 source departure after trigger never cancels queued ability 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 source ignored after trigger never cancels queued ability 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 two sources independently offer and second cannot move same visit twice 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 grave movement forbidden by actual Apul keeps shield card in grave 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 actual broken HolySpark decline ST may ramp hand 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 actual broken HolySpark cast moves to grave; original hand visit expires 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 all three physical stacked shield cards trigger independently 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2622 all three physical stacked shield cards trigger independently 0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2622 source enters after shield arrival cannot observe past event 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 original watcher departed before shield arrival cannot observe event 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 actual hand-mana prohibition from RealityVoid prevents ramp 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 actual Ningyo cannot create a false grave to grave reentry 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 actual GR zone rule invalidates shield arrival before ability resolves 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 real Suspense borrowed shield spell finishes in owner grave and then both shield cards ramp 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 encrypted pending exact shield arrival choice conserves physical cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2622 own shield actual hand arrival offers optional exact card mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 own shield actual grave arrival offers optional exact card mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 decline hand keeps card at destination 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 decline grave keeps card at destination 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 printed paid5 summon and mach fighter attacks an untapped creature immediately 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 W breaker breaks exactly two after sickness expires 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 no trigger from ignored 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 no trigger from sealed 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 no trigger from enemyShield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 no trigger from nonShield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 multicolor shield card enters mana tapped 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 stale original hand visit cannot move a later visit 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 stale original grave visit cannot move a later visit 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 source departure after trigger never cancels queued ability 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 source ignored after trigger never cancels queued ability 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 two sources independently offer and second cannot move same visit twice 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 grave movement forbidden by actual Apul keeps shield card in grave 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 actual broken HolySpark decline ST may ramp hand 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 actual broken HolySpark cast moves to grave; original hand visit expires 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 all three physical stacked shield cards trigger independently 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2622 all three physical stacked shield cards trigger independently 1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2622 source enters after shield arrival cannot observe past event 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 original watcher departed before shield arrival cannot observe event 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 actual hand-mana prohibition from RealityVoid prevents ramp 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 actual Ningyo cannot create a false grave to grave reentry 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 actual GR zone rule invalidates shield arrival before ability resolves 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 real Suspense borrowed shield spell finishes in owner grave and then both shield cards ramp 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 encrypted pending exact shield arrival choice conserves physical cards 1",
+            "passed": true
+          },
+          {
+            "name": "phase2622 native Ura Ninja Strike2 nature low",
+            "passed": true
+          },
+          {
+            "name": "phase2622 native Ura Ninja Strike2 nature wrongColor",
+            "passed": true
+          },
+          {
+            "name": "phase2622 native Ura Ninja Strike2 nature valid",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "ee17de97be2702d527203ef3d58f19215f1f3d3e06728e42ee037fee4e985a17",
+        "scope": "Full Nature5 power9000 races sole image; native paid summon Mach Fighter W2; native Ura Ninja2 Nature, low mana/wrong color, free summon and bottom turn end; both players optional committed shield hand/grave arrival exact physical visits, each stacked physical card, repeated sources, ignored/sealed or departing source, late source no trigger; actual broken HolySpark cast ends old hand visit vs declined trigger ramps; native Apul, Ningyo and RealityVoid protections, multicolor mana tap, native GR return, actual Suspense held shield spell finishes owner grave and triggers fresh shield arrival, encrypted room exact choices and physical UID conservation."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11682,
+        "addedNames": 206,
+        "remaining": 167,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2622,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 327,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "sourceSha256": {
+        "dist/engine.js": "df82410e38badff406226f36a8529d4862d1a0251d080277915034f7ea86894e",
+        "dist/six-photo-rules.js": "7b09599c97effa7246c05bb6df42689218d939cb7c019d525db34155b010e517",
+        "tests/standard2622-effects.test.mjs": "ee17de97be2702d527203ef3d58f19215f1f3d3e06728e42ee037fee4e985a17"
+      },
+      "relatedCoverageEvidence": {
+        "phase": 2622,
+        "distinctPassed": 161,
+        "inputs": [
+          {
+            "name": "related-2622-filtered",
+            "command": [
+              "node",
+              "--test",
+              "--test-skip-pattern=CPU",
+              "tests/standard1647-effects.test.mjs",
+              "tests/standard2004-effects.test.mjs",
+              "tests/standard2619-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 7.031,
+            "log": "tmp/duema-target-10000/related-2622-filtered.log",
+            "logSha256": "9142c0109562d2b43d6b13432c7d8aad34cb84f976d6b802cca366402b8db90d",
+            "passedCases": [
+              "main batch 1647 strict full-face official parsing, images, restrictions and forty-card saved decks",
+              "Light Boomerang QA38768/38769 pays six, moves physical spell BEFORE mandatory mana recovery, and never moves it again 0,false",
+              "Light Boomerang QA38768/38769 pays six, moves physical spell BEFORE mandatory mana recovery, and never moves it again 0,true",
+              "Light Boomerang QA38768/38769 pays six, moves physical spell BEFORE mandatory mana recovery, and never moves it again 1,false",
+              "Light Boomerang QA38768/38769 pays six, moves physical spell BEFORE mandatory mana recovery, and never moves it again 1,true",
+              "Light Boomerang actual shield trigger costs no mana and can recover itself during opponent turn 0",
+              "Light Boomerang actual shield trigger costs no mana and can recover itself during opponent turn 1",
+              "QA38772 actual Spellcyclika grave cast cannot redirect Light Boomerang after its early mana move false",
+              "QA38772 actual Spellcyclika grave cast cannot redirect Light Boomerang after its early mana move true",
+              "QA38773 Clanvia cannot store Light Boomerang at the end of its resolution",
+              "Reality Void pays three, blocks only opponent charge and preserves hand and JSON legal actions 0",
+              "Reality Void pays three, blocks only opponent charge and preserves hand and JSON legal actions 1",
+              "QA38771 Void puts hand-cast Light Boomerang in grave BEFORE recovering a different mana card false",
+              "QA38771 Void puts hand-cast Light Boomerang in grave BEFORE recovering a different mana card true",
+              "Void forbids hand-origin Charger movement but leaves its normal spell effect intact dm08-043",
+              "Void forbids hand-origin Charger movement but leaves its normal spell effect intact dm07-029",
+              "Void does not forbid a grave-origin Light Boomerang entering mana or taking mana back",
+              "Void allows non-hand mana movement from deck",
+              "Void allows non-hand mana movement from grave",
+              "Void allows non-hand mana movement from battle",
+              "Void older hand-mana path does not remove hand cards or invent an impossible choice g5HandMana",
+              "Void older hand-mana path does not remove hand cards or invent an impossible choice g11_Shibire",
+              "Void older hand-mana path does not remove hand cards or invent an impossible choice g47_HandMana",
+              "Void older hand-mana path does not remove hand cards or invent an impossible choice g17_YukiCharge",
+              "Void older hand-mana path does not remove hand cards or invent an impossible choice g393J_MaxGMana",
+              "Void older hand-mana path does not remove hand cards or invent an impossible choice g66_Hurricane",
+              "Void stops forced selected or whole-hand movement without turning it into discard g34_Select",
+              "Void stops forced selected or whole-hand movement without turning it into discard g34_HandAllToMana",
+              "Void stops forced selected or whole-hand movement without turning it into discard g25_Dida",
+              "Void expires at caster next start, including the real following opponent turn",
+              "Void ongoing spell prohibition is ignored by Genmu and restored when Genmu leaves",
+              "Brocken pays five, power attacker plus2000, W breaker, and optional completed spell to mana 0,false",
+              "Brocken pays five, power attacker plus2000, W breaker, and optional completed spell to mana 0,true",
+              "Brocken pays five, power attacker plus2000, W breaker, and optional completed spell to mana 1,false",
+              "Brocken pays five, power attacker plus2000, W breaker, and optional completed spell to mana 1,true",
+              "Brocken replacement needs a live active caster-owned ability at spell completion sourceLeaves",
+              "Brocken replacement needs a live active caster-owned ability at spell completion ignored",
+              "Brocken replacement needs a live active caster-owned ability at spell completion sealed",
+              "Brocken replacement needs a live active caster-owned ability at spell completion opponentOwner",
+              "Brocken remains active after its own entry; newly summoned body still has summoning sickness",
+              "Brocken never re-moves Light Boomerang after its early move and optional self recovery false",
+              "Brocken never re-moves Light Boomerang after its early move and optional self recovery true",
+              "Brocken cannot put a hand-origin spell into mana while Void is active",
+              "Brocken offers only one completed-move decision even with multiple identical copies",
+              "Brocken respects a spell own Charger replacement without offering a second replacement",
+              "QA38770 Light Boomerang mana arrival triggers Space Charge even if it subsequently returns itself",
+              "Light Boomerang cannot recover any mana card if the opponent Apul locks mana departure",
+              "QA38772 Purpose Unknown actual grave cast leaves Light Boomerang in mana rather than its external bottom destination",
+              "A Light Boomerang cast from mana returns to its original mana before recovery without a second mana entry",
+              "Void prohibits an individual hand discard-to-mana replacement and the card is actually discarded instead",
+              "Brocken and actual Spellcyclika are competing external spell destinations that permit choosing mana",
+              "Brocken declining preserves an actual Spellcyclika external hand destination",
+              "Brocken accepts an actual Purpose Unknown external bottom destination for the nested spell",
+              "Own spell text takes priority over Brocken when Life and Earth Decision is cast from mana",
+              "QA38770 recovering the Light Boomerang spell does not trigger creature-only Jingi",
+              "Actual free Light Boomerang shield trigger resolves with ZERO existing mana false",
+              "Actual free Light Boomerang shield trigger resolves with ZERO existing mana true",
+              "Native turn interruption before Light Boomerang finishing does not duplicate or move its already moved card false",
+              "Native turn interruption before Light Boomerang finishing does not duplicate or move its already moved card true",
+              "Light Boomerang cast by actual Lucky Darts leaves its held shield during resolution and returns itself once",
+              "Brocken replacement also handles a physical spell cast from a held shield by Lucky Darts, even with Void false",
+              "Brocken replacement also handles a physical spell cast from a held shield by Lucky Darts, even with Void true",
+              "phase2004 full official faces, stats, images, restrictions and original/reprint IDs",
+              "ROYAL actualTHREEseed banishesENEMYcreatureORseed thenANYdepartureRETURNScorrectOWNER 0,dm01-108",
+              "ROYAL actualTHREEseed banishesENEMYcreatureORseed thenANYdepartureRETURNScorrectOWNER 0,dmrp21-043",
+              "ROYAL actualTHREEseed banishesENEMYcreatureORseed thenANYdepartureRETURNScorrectOWNER 1,dm01-108",
+              "ROYAL actualTHREEseed banishesENEMYcreatureORseed thenANYdepartureRETURNScorrectOWNER 1,dmrp21-043",
+              "QA43329 ownershipPORTION physicalOWNER diffCONTROLLER returnsOWNER notEXILEcaster 0",
+              "QA43329 ownershipPORTION physicalOWNER diffCONTROLLER returnsOWNER notEXILEcaster 1",
+              "ROYAL eachSOURCEincarnation retainsOWNbanishedCARD onlyselectedSOURCEleaveRETURNS 0",
+              "ROYAL eachSOURCEincarnation retainsOWNbanishedCARD onlyselectedSOURCEleaveRETURNS 1",
+              "ROYAL exactEXTRAvisit staleLEAVEthenREENTER doesNOTreturnoldUID 0",
+              "ROYAL exactEXTRAvisit staleLEAVEthenREENTER doesNOTreturnoldUID 1",
+              "ROYAL departureABILITYignored keepsEXILEDcard whileENTRYignoredneverEXILES 0",
+              "ROYAL departureABILITYignored keepsEXILEDcard whileENTRYignoredneverEXILES 1",
+              "ROYAL queuedENTRYability survivesSOURCEbeingIGNORED afterTRIGGER 0",
+              "ROYAL queuedENTRYability survivesSOURCEbeingIGNORED afterTRIGGER 1",
+              "ROYAL realTOKOSHIEredirectRETURNtoMANA andEXLIFEpreventsinitialEXILE 0",
+              "ROYAL realTOKOSHIEredirectRETURNtoMANA andEXLIFEpreventsinitialEXILE 1",
+              "BOUQUET paidSEVEN DarkAngelAURA includesSELF currentSHIELDSmaxTWO excludesothers 0",
+              "BOUQUET paidSEVEN DarkAngelAURA includesSELF currentSHIELDSmaxTWO excludesothers 1",
+              "QAold36665 stackedSHIELD 1PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 0,1",
+              "QAold36665 stackedSHIELD 2PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 0,2",
+              "QAold36665 stackedSHIELD 4PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 0,4",
+              "QAold36665 stackedSHIELD 1PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 1,1",
+              "QAold36665 stackedSHIELD 2PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 1,2",
+              "QAold36665 stackedSHIELD 4PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 1,4",
+              "BOUQUET shieldTWOseparateGROUPS simultaneousGRAVE induceTWOdraws notONE 0",
+              "BOUQUET shieldTWOseparateGROUPS simultaneousGRAVE induceTWOdraws notONE 1",
+              "BOUQUET mayDECLINE shieldGRAVE draw anddoesNOTwatchenemySHIELD 0",
+              "BOUQUET mayDECLINE shieldGRAVE draw anddoesNOTwatchenemySHIELD 1",
+              "BOUQUET shieldHANDorMANA noGRAVEtrigger andrealSHIELDreentergetsNEWvisit 0",
+              "BOUQUET shieldHANDorMANA noGRAVEtrigger andrealSHIELDreentergetsNEWvisit 1",
+              "BOUQUET ignoredSOURCE noDRAW andnativeWbreak 0",
+              "BOUQUET ignoredSOURCE noDRAW andnativeWbreak 1",
+              "ENCRYPTEDSERVICE BOTHseats newSEEDandBODY preservesPHYSICALuids SCHEMA1 0,dm22ex1-103",
+              "ENCRYPTEDSERVICE BOTHseats newSEEDandBODY preservesPHYSICALuids SCHEMA1 0,dmx11-024",
+              "ENCRYPTEDSERVICE BOTHseats newSEEDandBODY preservesPHYSICALuids SCHEMA1 1,dm22ex1-103",
+              "ENCRYPTEDSERVICE BOTHseats newSEEDandBODY preservesPHYSICALuids SCHEMA1 1,dmx11-024",
+              "ROYAL samePHYSICALsourceBOUNCEthenRESUMMON newINCARNATION hasONLYnewEXILEreference 0",
+              "ROYAL samePHYSICALsourceBOUNCEthenRESUMMON newINCARNATION hasONLYnewEXILEreference 1",
+              "BOUQUET twoWATCHERS oneSHIELD givesONEdrawPERwatcher includingstack 0",
+              "BOUQUET twoWATCHERS oneSHIELD givesONEdrawPERwatcher includingstack 1",
+              "phase2619 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2619 all three full original and reprint image hashes, printed12 colorless16000 UnknownZenith and limit4",
+              "phase2619 mandatory blind total2 across hand,hand player0",
+              "phase2619 mandatory blind total2 across shields,shields player0",
+              "phase2619 mandatory blind total2 across hand,shields player0",
+              "phase2619 official36627 stacked shield cards count individually; selecting root does not select entire shield 0",
+              "phase2619 optional borrowed SpiralGate uses caster targets and ends in physical owner grave from hand 0",
+              "phase2619 optional borrowed SpiralGate uses caster targets and ends in physical owner grave from shields 0",
+              "phase2619 optional borrowed Charger must draw for caster but finish owner grave from hand dm08-043 0",
+              "phase2619 optional borrowed Charger must draw for caster but finish owner grave from hand dmex04-016 0",
+              "phase2619 optional borrowed Charger must draw for caster but finish owner grave from shields dm08-043 0",
+              "phase2619 optional borrowed Charger must draw for caster but finish owner grave from shields dmex04-016 0",
+              "phase2619 two spells may be ordered; stop after first still puts other selected spell into grave 0",
+              "phase2619 decline all borrowed spells still moves them to grave without casting or ST 0",
+              "phase2619 actual Alcadias casting prohibition leaves no borrowed spell offer; creatures never execute 0",
+              "phase2619 zero or one available card resolves as much as possible 0",
+              "phase2619 effect deployment does not trigger summon-only selection; T-breaker and native Omega still active 0",
+              "phase2619 source ignored loses native Omega 0",
+              "phase2619 remaining hand cards are placed in grave, not discarded for Madness 0",
+              "phase2619 stale selected original visit never casts or moves later visit 0",
+              "phase2619 actual Zaha aura keeps noncast shield remainder while hand remainder still goes grave 0",
+              "phase2619 mandatory shield chooser switches only shield choices and resets for hand selection 0",
+              "phase2619 encrypted account pending hidden picks and borrowed shield spell preserve every physical UID 0",
+              "phase2619 public account projection reveals neither chosen first card nor other hand before second selection 0",
+              "phase2619 casting both selected spells is optional independently and may continue after source leaves 0",
+              "phase2619 selecting shield spell that is still in shield during resolution uses native held frame 0",
+              "phase2619 physically owned stolen hand or shield card finishes in original owner grave 0",
+              "phase2619 no hidden-zone slot exposes card face even if opponent hand is already public 0",
+              "phase2619 actual QueenAlcadias free spell prohibition affects both hand and shield stolen spells 0",
+              "phase2619 official36627 both selected spells from one stacked shield remain castable after root promotion 0",
+              "phase2619 mandatory blind total2 across hand,hand player1",
+              "phase2619 mandatory blind total2 across shields,shields player1",
+              "phase2619 mandatory blind total2 across hand,shields player1",
+              "phase2619 official36627 stacked shield cards count individually; selecting root does not select entire shield 1",
+              "phase2619 optional borrowed SpiralGate uses caster targets and ends in physical owner grave from hand 1",
+              "phase2619 optional borrowed SpiralGate uses caster targets and ends in physical owner grave from shields 1",
+              "phase2619 optional borrowed Charger must draw for caster but finish owner grave from hand dm08-043 1",
+              "phase2619 optional borrowed Charger must draw for caster but finish owner grave from hand dmex04-016 1",
+              "phase2619 optional borrowed Charger must draw for caster but finish owner grave from shields dm08-043 1",
+              "phase2619 optional borrowed Charger must draw for caster but finish owner grave from shields dmex04-016 1",
+              "phase2619 two spells may be ordered; stop after first still puts other selected spell into grave 1",
+              "phase2619 decline all borrowed spells still moves them to grave without casting or ST 1",
+              "phase2619 actual Alcadias casting prohibition leaves no borrowed spell offer; creatures never execute 1",
+              "phase2619 zero or one available card resolves as much as possible 1",
+              "phase2619 effect deployment does not trigger summon-only selection; T-breaker and native Omega still active 1",
+              "phase2619 source ignored loses native Omega 1",
+              "phase2619 remaining hand cards are placed in grave, not discarded for Madness 1",
+              "phase2619 stale selected original visit never casts or moves later visit 1",
+              "phase2619 actual Zaha aura keeps noncast shield remainder while hand remainder still goes grave 1",
+              "phase2619 mandatory shield chooser switches only shield choices and resets for hand selection 1",
+              "phase2619 encrypted account pending hidden picks and borrowed shield spell preserve every physical UID 1",
+              "phase2619 public account projection reveals neither chosen first card nor other hand before second selection 1",
+              "phase2619 casting both selected spells is optional independently and may continue after source leaves 1",
+              "phase2619 selecting shield spell that is still in shield during resolution uses native held frame 1",
+              "phase2619 physically owned stolen hand or shield card finishes in original owner grave 1",
+              "phase2619 no hidden-zone slot exposes card face even if opponent hand is already public 1",
+              "phase2619 actual QueenAlcadias free spell prohibition affects both hand and shield stolen spells 1",
+              "phase2619 official36627 both selected spells from one stacked shield remain castable after root promotion 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "main batch 1647 strict full-face official parsing, images, restrictions and forty-card saved decks",
+            "passed": true
+          },
+          {
+            "name": "Light Boomerang QA38768/38769 pays six, moves physical spell BEFORE mandatory mana recovery, and never moves it again 0,false",
+            "passed": true
+          },
+          {
+            "name": "Light Boomerang QA38768/38769 pays six, moves physical spell BEFORE mandatory mana recovery, and never moves it again 0,true",
+            "passed": true
+          },
+          {
+            "name": "Light Boomerang QA38768/38769 pays six, moves physical spell BEFORE mandatory mana recovery, and never moves it again 1,false",
+            "passed": true
+          },
+          {
+            "name": "Light Boomerang QA38768/38769 pays six, moves physical spell BEFORE mandatory mana recovery, and never moves it again 1,true",
+            "passed": true
+          },
+          {
+            "name": "Light Boomerang actual shield trigger costs no mana and can recover itself during opponent turn 0",
+            "passed": true
+          },
+          {
+            "name": "Light Boomerang actual shield trigger costs no mana and can recover itself during opponent turn 1",
+            "passed": true
+          },
+          {
+            "name": "QA38772 actual Spellcyclika grave cast cannot redirect Light Boomerang after its early mana move false",
+            "passed": true
+          },
+          {
+            "name": "QA38772 actual Spellcyclika grave cast cannot redirect Light Boomerang after its early mana move true",
+            "passed": true
+          },
+          {
+            "name": "QA38773 Clanvia cannot store Light Boomerang at the end of its resolution",
+            "passed": true
+          },
+          {
+            "name": "Reality Void pays three, blocks only opponent charge and preserves hand and JSON legal actions 0",
+            "passed": true
+          },
+          {
+            "name": "Reality Void pays three, blocks only opponent charge and preserves hand and JSON legal actions 1",
+            "passed": true
+          },
+          {
+            "name": "QA38771 Void puts hand-cast Light Boomerang in grave BEFORE recovering a different mana card false",
+            "passed": true
+          },
+          {
+            "name": "QA38771 Void puts hand-cast Light Boomerang in grave BEFORE recovering a different mana card true",
+            "passed": true
+          },
+          {
+            "name": "Void forbids hand-origin Charger movement but leaves its normal spell effect intact dm08-043",
+            "passed": true
+          },
+          {
+            "name": "Void forbids hand-origin Charger movement but leaves its normal spell effect intact dm07-029",
+            "passed": true
+          },
+          {
+            "name": "Void does not forbid a grave-origin Light Boomerang entering mana or taking mana back",
+            "passed": true
+          },
+          {
+            "name": "Void allows non-hand mana movement from deck",
+            "passed": true
+          },
+          {
+            "name": "Void allows non-hand mana movement from grave",
+            "passed": true
+          },
+          {
+            "name": "Void allows non-hand mana movement from battle",
+            "passed": true
+          },
+          {
+            "name": "Void older hand-mana path does not remove hand cards or invent an impossible choice g5HandMana",
+            "passed": true
+          },
+          {
+            "name": "Void older hand-mana path does not remove hand cards or invent an impossible choice g11_Shibire",
+            "passed": true
+          },
+          {
+            "name": "Void older hand-mana path does not remove hand cards or invent an impossible choice g47_HandMana",
+            "passed": true
+          },
+          {
+            "name": "Void older hand-mana path does not remove hand cards or invent an impossible choice g17_YukiCharge",
+            "passed": true
+          },
+          {
+            "name": "Void older hand-mana path does not remove hand cards or invent an impossible choice g393J_MaxGMana",
+            "passed": true
+          },
+          {
+            "name": "Void older hand-mana path does not remove hand cards or invent an impossible choice g66_Hurricane",
+            "passed": true
+          },
+          {
+            "name": "Void stops forced selected or whole-hand movement without turning it into discard g34_Select",
+            "passed": true
+          },
+          {
+            "name": "Void stops forced selected or whole-hand movement without turning it into discard g34_HandAllToMana",
+            "passed": true
+          },
+          {
+            "name": "Void stops forced selected or whole-hand movement without turning it into discard g25_Dida",
+            "passed": true
+          },
+          {
+            "name": "Void expires at caster next start, including the real following opponent turn",
+            "passed": true
+          },
+          {
+            "name": "Void ongoing spell prohibition is ignored by Genmu and restored when Genmu leaves",
+            "passed": true
+          },
+          {
+            "name": "Brocken pays five, power attacker plus2000, W breaker, and optional completed spell to mana 0,false",
+            "passed": true
+          },
+          {
+            "name": "Brocken pays five, power attacker plus2000, W breaker, and optional completed spell to mana 0,true",
+            "passed": true
+          },
+          {
+            "name": "Brocken pays five, power attacker plus2000, W breaker, and optional completed spell to mana 1,false",
+            "passed": true
+          },
+          {
+            "name": "Brocken pays five, power attacker plus2000, W breaker, and optional completed spell to mana 1,true",
+            "passed": true
+          },
+          {
+            "name": "Brocken replacement needs a live active caster-owned ability at spell completion sourceLeaves",
+            "passed": true
+          },
+          {
+            "name": "Brocken replacement needs a live active caster-owned ability at spell completion ignored",
+            "passed": true
+          },
+          {
+            "name": "Brocken replacement needs a live active caster-owned ability at spell completion sealed",
+            "passed": true
+          },
+          {
+            "name": "Brocken replacement needs a live active caster-owned ability at spell completion opponentOwner",
+            "passed": true
+          },
+          {
+            "name": "Brocken remains active after its own entry; newly summoned body still has summoning sickness",
+            "passed": true
+          },
+          {
+            "name": "Brocken never re-moves Light Boomerang after its early move and optional self recovery false",
+            "passed": true
+          },
+          {
+            "name": "Brocken never re-moves Light Boomerang after its early move and optional self recovery true",
+            "passed": true
+          },
+          {
+            "name": "Brocken cannot put a hand-origin spell into mana while Void is active",
+            "passed": true
+          },
+          {
+            "name": "Brocken offers only one completed-move decision even with multiple identical copies",
+            "passed": true
+          },
+          {
+            "name": "Brocken respects a spell own Charger replacement without offering a second replacement",
+            "passed": true
+          },
+          {
+            "name": "QA38770 Light Boomerang mana arrival triggers Space Charge even if it subsequently returns itself",
+            "passed": true
+          },
+          {
+            "name": "Light Boomerang cannot recover any mana card if the opponent Apul locks mana departure",
+            "passed": true
+          },
+          {
+            "name": "QA38772 Purpose Unknown actual grave cast leaves Light Boomerang in mana rather than its external bottom destination",
+            "passed": true
+          },
+          {
+            "name": "A Light Boomerang cast from mana returns to its original mana before recovery without a second mana entry",
+            "passed": true
+          },
+          {
+            "name": "Void prohibits an individual hand discard-to-mana replacement and the card is actually discarded instead",
+            "passed": true
+          },
+          {
+            "name": "Brocken and actual Spellcyclika are competing external spell destinations that permit choosing mana",
+            "passed": true
+          },
+          {
+            "name": "Brocken declining preserves an actual Spellcyclika external hand destination",
+            "passed": true
+          },
+          {
+            "name": "Brocken accepts an actual Purpose Unknown external bottom destination for the nested spell",
+            "passed": true
+          },
+          {
+            "name": "Own spell text takes priority over Brocken when Life and Earth Decision is cast from mana",
+            "passed": true
+          },
+          {
+            "name": "QA38770 recovering the Light Boomerang spell does not trigger creature-only Jingi",
+            "passed": true
+          },
+          {
+            "name": "Actual free Light Boomerang shield trigger resolves with ZERO existing mana false",
+            "passed": true
+          },
+          {
+            "name": "Actual free Light Boomerang shield trigger resolves with ZERO existing mana true",
+            "passed": true
+          },
+          {
+            "name": "Native turn interruption before Light Boomerang finishing does not duplicate or move its already moved card false",
+            "passed": true
+          },
+          {
+            "name": "Native turn interruption before Light Boomerang finishing does not duplicate or move its already moved card true",
+            "passed": true
+          },
+          {
+            "name": "Light Boomerang cast by actual Lucky Darts leaves its held shield during resolution and returns itself once",
+            "passed": true
+          },
+          {
+            "name": "Brocken replacement also handles a physical spell cast from a held shield by Lucky Darts, even with Void false",
+            "passed": true
+          },
+          {
+            "name": "Brocken replacement also handles a physical spell cast from a held shield by Lucky Darts, even with Void true",
+            "passed": true
+          },
+          {
+            "name": "phase2004 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "ROYAL actualTHREEseed banishesENEMYcreatureORseed thenANYdepartureRETURNScorrectOWNER 0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "ROYAL actualTHREEseed banishesENEMYcreatureORseed thenANYdepartureRETURNScorrectOWNER 0,dmrp21-043",
+            "passed": true
+          },
+          {
+            "name": "ROYAL actualTHREEseed banishesENEMYcreatureORseed thenANYdepartureRETURNScorrectOWNER 1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "ROYAL actualTHREEseed banishesENEMYcreatureORseed thenANYdepartureRETURNScorrectOWNER 1,dmrp21-043",
+            "passed": true
+          },
+          {
+            "name": "QA43329 ownershipPORTION physicalOWNER diffCONTROLLER returnsOWNER notEXILEcaster 0",
+            "passed": true
+          },
+          {
+            "name": "QA43329 ownershipPORTION physicalOWNER diffCONTROLLER returnsOWNER notEXILEcaster 1",
+            "passed": true
+          },
+          {
+            "name": "ROYAL eachSOURCEincarnation retainsOWNbanishedCARD onlyselectedSOURCEleaveRETURNS 0",
+            "passed": true
+          },
+          {
+            "name": "ROYAL eachSOURCEincarnation retainsOWNbanishedCARD onlyselectedSOURCEleaveRETURNS 1",
+            "passed": true
+          },
+          {
+            "name": "ROYAL exactEXTRAvisit staleLEAVEthenREENTER doesNOTreturnoldUID 0",
+            "passed": true
+          },
+          {
+            "name": "ROYAL exactEXTRAvisit staleLEAVEthenREENTER doesNOTreturnoldUID 1",
+            "passed": true
+          },
+          {
+            "name": "ROYAL departureABILITYignored keepsEXILEDcard whileENTRYignoredneverEXILES 0",
+            "passed": true
+          },
+          {
+            "name": "ROYAL departureABILITYignored keepsEXILEDcard whileENTRYignoredneverEXILES 1",
+            "passed": true
+          },
+          {
+            "name": "ROYAL queuedENTRYability survivesSOURCEbeingIGNORED afterTRIGGER 0",
+            "passed": true
+          },
+          {
+            "name": "ROYAL queuedENTRYability survivesSOURCEbeingIGNORED afterTRIGGER 1",
+            "passed": true
+          },
+          {
+            "name": "ROYAL realTOKOSHIEredirectRETURNtoMANA andEXLIFEpreventsinitialEXILE 0",
+            "passed": true
+          },
+          {
+            "name": "ROYAL realTOKOSHIEredirectRETURNtoMANA andEXLIFEpreventsinitialEXILE 1",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET paidSEVEN DarkAngelAURA includesSELF currentSHIELDSmaxTWO excludesothers 0",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET paidSEVEN DarkAngelAURA includesSELF currentSHIELDSmaxTWO excludesothers 1",
+            "passed": true
+          },
+          {
+            "name": "QAold36665 stackedSHIELD 1PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 0,1",
+            "passed": true
+          },
+          {
+            "name": "QAold36665 stackedSHIELD 2PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 0,2",
+            "passed": true
+          },
+          {
+            "name": "QAold36665 stackedSHIELD 4PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 0,4",
+            "passed": true
+          },
+          {
+            "name": "QAold36665 stackedSHIELD 1PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 1,1",
+            "passed": true
+          },
+          {
+            "name": "QAold36665 stackedSHIELD 2PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 1,2",
+            "passed": true
+          },
+          {
+            "name": "QAold36665 stackedSHIELD 4PHYSICALcards oneSHIELDgrave oneOPTIONALdraw 1,4",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET shieldTWOseparateGROUPS simultaneousGRAVE induceTWOdraws notONE 0",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET shieldTWOseparateGROUPS simultaneousGRAVE induceTWOdraws notONE 1",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET mayDECLINE shieldGRAVE draw anddoesNOTwatchenemySHIELD 0",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET mayDECLINE shieldGRAVE draw anddoesNOTwatchenemySHIELD 1",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET shieldHANDorMANA noGRAVEtrigger andrealSHIELDreentergetsNEWvisit 0",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET shieldHANDorMANA noGRAVEtrigger andrealSHIELDreentergetsNEWvisit 1",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET ignoredSOURCE noDRAW andnativeWbreak 0",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET ignoredSOURCE noDRAW andnativeWbreak 1",
+            "passed": true
+          },
+          {
+            "name": "ENCRYPTEDSERVICE BOTHseats newSEEDandBODY preservesPHYSICALuids SCHEMA1 0,dm22ex1-103",
+            "passed": true
+          },
+          {
+            "name": "ENCRYPTEDSERVICE BOTHseats newSEEDandBODY preservesPHYSICALuids SCHEMA1 0,dmx11-024",
+            "passed": true
+          },
+          {
+            "name": "ENCRYPTEDSERVICE BOTHseats newSEEDandBODY preservesPHYSICALuids SCHEMA1 1,dm22ex1-103",
+            "passed": true
+          },
+          {
+            "name": "ENCRYPTEDSERVICE BOTHseats newSEEDandBODY preservesPHYSICALuids SCHEMA1 1,dmx11-024",
+            "passed": true
+          },
+          {
+            "name": "ROYAL samePHYSICALsourceBOUNCEthenRESUMMON newINCARNATION hasONLYnewEXILEreference 0",
+            "passed": true
+          },
+          {
+            "name": "ROYAL samePHYSICALsourceBOUNCEthenRESUMMON newINCARNATION hasONLYnewEXILEreference 1",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET twoWATCHERS oneSHIELD givesONEdrawPERwatcher includingstack 0",
+            "passed": true
+          },
+          {
+            "name": "BOUQUET twoWATCHERS oneSHIELD givesONEdrawPERwatcher includingstack 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2619 all three full original and reprint image hashes, printed12 colorless16000 UnknownZenith and limit4",
+            "passed": true
+          },
+          {
+            "name": "phase2619 mandatory blind total2 across hand,hand player0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 mandatory blind total2 across shields,shields player0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 mandatory blind total2 across hand,shields player0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 official36627 stacked shield cards count individually; selecting root does not select entire shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed SpiralGate uses caster targets and ends in physical owner grave from hand 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed SpiralGate uses caster targets and ends in physical owner grave from shields 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed Charger must draw for caster but finish owner grave from hand dm08-043 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed Charger must draw for caster but finish owner grave from hand dmex04-016 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed Charger must draw for caster but finish owner grave from shields dm08-043 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed Charger must draw for caster but finish owner grave from shields dmex04-016 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 two spells may be ordered; stop after first still puts other selected spell into grave 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 decline all borrowed spells still moves them to grave without casting or ST 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 actual Alcadias casting prohibition leaves no borrowed spell offer; creatures never execute 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 zero or one available card resolves as much as possible 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 effect deployment does not trigger summon-only selection; T-breaker and native Omega still active 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 source ignored loses native Omega 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 remaining hand cards are placed in grave, not discarded for Madness 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 stale selected original visit never casts or moves later visit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 actual Zaha aura keeps noncast shield remainder while hand remainder still goes grave 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 mandatory shield chooser switches only shield choices and resets for hand selection 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 encrypted account pending hidden picks and borrowed shield spell preserve every physical UID 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 public account projection reveals neither chosen first card nor other hand before second selection 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 casting both selected spells is optional independently and may continue after source leaves 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 selecting shield spell that is still in shield during resolution uses native held frame 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 physically owned stolen hand or shield card finishes in original owner grave 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 no hidden-zone slot exposes card face even if opponent hand is already public 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 actual QueenAlcadias free spell prohibition affects both hand and shield stolen spells 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 official36627 both selected spells from one stacked shield remain castable after root promotion 0",
+            "passed": true
+          },
+          {
+            "name": "phase2619 mandatory blind total2 across hand,hand player1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 mandatory blind total2 across shields,shields player1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 mandatory blind total2 across hand,shields player1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 official36627 stacked shield cards count individually; selecting root does not select entire shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed SpiralGate uses caster targets and ends in physical owner grave from hand 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed SpiralGate uses caster targets and ends in physical owner grave from shields 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed Charger must draw for caster but finish owner grave from hand dm08-043 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed Charger must draw for caster but finish owner grave from hand dmex04-016 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed Charger must draw for caster but finish owner grave from shields dm08-043 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 optional borrowed Charger must draw for caster but finish owner grave from shields dmex04-016 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 two spells may be ordered; stop after first still puts other selected spell into grave 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 decline all borrowed spells still moves them to grave without casting or ST 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 actual Alcadias casting prohibition leaves no borrowed spell offer; creatures never execute 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 zero or one available card resolves as much as possible 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 effect deployment does not trigger summon-only selection; T-breaker and native Omega still active 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 source ignored loses native Omega 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 remaining hand cards are placed in grave, not discarded for Madness 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 stale selected original visit never casts or moves later visit 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 actual Zaha aura keeps noncast shield remainder while hand remainder still goes grave 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 mandatory shield chooser switches only shield choices and resets for hand selection 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 encrypted account pending hidden picks and borrowed shield spell preserve every physical UID 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 public account projection reveals neither chosen first card nor other hand before second selection 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 casting both selected spells is optional independently and may continue after source leaves 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 selecting shield spell that is still in shield during resolution uses native held frame 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 physically owned stolen hand or shield card finishes in original owner grave 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 no hidden-zone slot exposes card face even if opponent hand is already public 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 actual QueenAlcadias free spell prohibition affects both hand and shield stolen spells 1",
+            "passed": true
+          },
+          {
+            "name": "phase2619 official36627 both selected spells from one stacked shield remain castable after root promotion 1",
+            "passed": true
+          }
+        ],
+        "scope": "Native Ura Ninja mana and summon/turn-end machinery, Bouquet per-shield grave arrival and stacked cards, RealityVoid hand-mana restrictions and early spell movement, Suspense simultaneous borrowed hand/shield spell resolution and owner-grave frames. Shared addZone committed arrival hooks covered without full suite or unchanged long group."
+      },
+      "interruptedRegression": {
+        "name": "related-2622",
+        "status": "stopped-current-process-only",
+        "seconds": 184.549,
+        "reason": "Mistakenly included preexisting standard1647 forty CPU matches. Stopped own new process group, kept original log; did not touch previous processes. Never rerun this aggregate or those CPU matches.",
+        "completedCaseObservation": 16,
+        "completedFile": "tests/standard1446-effects.test.mjs",
+        "supersedingEffectCoverage": "related-2622-filtered passes all161 relevant nonCPU cases; original old CPU status stays interrupted/unconfirmed."
+      },
+      "ninjaCompletedSubtestObservation": {
+        "log": "tmp/duema-target-10000/related-2622.log",
+        "sha256": "f2cfa2315ddb3c35ec83a4b0e68d874634e46a14cc43f528c0a744c2b083546f",
+        "completedCases": [
+          "main batch 1446 strict full-face official parsing, images, restrictions and forty-card saved decks",
+          "スイトン・クロウラー actually pays its printed cost and retains every physical card through execution and JSON",
+          "裏斬隠 デコキック・デコリアーヌ actually pays its printed cost and retains every physical card through execution and JSON",
+          "裏斬隠 メタバース・ラピア actually pays its printed cost and retains every physical card through execution and JSON",
+          "躱す混沌 ウツセミマントラ actually pays its printed cost and retains every physical card through execution and JSON",
+          "破壊の神遁バジル actually pays its printed cost and retains every physical card through execution and JSON",
+          "スイトン・クロウラー needs both the printed mana count and specified mana civilization",
+          "裏斬隠 デコキック・デコリアーヌ needs both the printed mana count and specified mana civilization",
+          "裏斬隠 メタバース・ラピア needs both the printed mana count and specified mana civilization",
+          "躱す混沌 ウツセミマントラ needs both the printed mana count and specified mana civilization",
+          "破壊の神遁バジル needs both the printed mana count and specified mana civilization",
+          "Suiton enters as a blocker with Just Diver through free Ninja Strike",
+          "Decokick taps exactly one chosen enemy",
+          "Metaverse destroys all cost-two-or-less elements on both sides, retaining larger creatures",
+          "Utsusemi adds the actual deck top face down to shields",
+          "Basil may destroy a small nonblocker or a larger blocker but never a larger nonblocker"
+        ],
+        "passedObserved": 16,
+        "excludedFromCompletedRunTotal": true,
+        "wholeRunStatus": "interrupted; CPU cases unconfirmed, later161 focused nonCPU regression supersedes needed effect coverage"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2621,
-    "nextPhase": 2622,
+    "lastVerifiedPhase": 2622,
+    "nextPhase": 2623,
     "workInProgress": null,
     "nextCandidates": [
-      "dm26rp1-020",
+      "dmr09-025",
       "dmrp13-006",
       "dmx17-v01"
     ],
-    "steps": "Current11681, target11849 remaining168; known pending164 plus4 genuinely distinct names beyond catalogue required. Verified2621 adds full original Burning Testa dmr11-s05 and three reprints; official47924 and extra exact-card39987 Atari ruling reproduced. All58 focused and103 related distinct cases, npm run check, audit, original11680 definitions/IDs/aliases/details/assets/save formats and old pending invariants pass. Native own Testa-name destruction hand snapshot, exact source visit and declaration-first multiple triggers, successful own-hand entry receipt independent of entering body/CIP ignore, simultaneous5 mill and only actual nonExile Testa creature grave visits, all required deployments and lasting SA, one ordered grouped return this own end or next own end, original source remains. Native evolution/card ordering, opposite-controller saved state, new-incarnation exclusions, JunkMan late hand draw no trigger, grave/entry locks, native K9 pre-entry limit and encrypted IDs covered. Preserve earlier registered/print/full/long pending; full npm test interrupted/unconfirmed and no unchanged long rerun. Next select together dm26rp1-020 UraNinja shield-to-hand/grave continuation, dmrp13-006 Crossnome per-opponent attack restrictions, dmx17-v01 Lionel actual optional break replacement with chooser, avoid blocking whole goal on one hard foundation. Full abilities required before count. RP4 preview6 distinct names lack stable confirmed official detailIDs; do not invent IDs or count reprints. No push/Pages/Netlify/automation restart.",
+    "steps": "Current11682, target11849 remaining167; known pending163 plus4 genuinely distinct discoveries beyond catalogue. Verified2622 adds complete 呪遁の化身 dm26rp1-020: Nature5 9000 UraNinja2 Nature, Mach Fighter W2 and all own physical shield to hand/grave optional mana arrivals. Sole official print image and full text/basic/restriction checked. All61 focused and161 related nonCPU cases, npm run check, nameKey audit and old11681 definitions/IDs/details/aliases/assets/save formats and pending invariants pass. Native ST original hand visit expiration vs declined ST mana, actual Suspense shield-origin spell owner grave arrival, stacked physical cards independently, exact stale visits, source presence at event but no cancellation after leaving, actual Apul/RealityVoid/Ningyo/GR return, encrypted service included. Interrupted own related-2622 after184.549s because it mistakenly included known old CPU matches; retained log and 16 completed Ninja cases, then only necessary nonCPU effects passed161. Do not repeat full npm test, CPU matches or interrupted aggregate. Preserve older pending registered, reprint and full/long verification. Next batch choose together dmr09-025, dmrp13-006 and dmx17-v01 or another fully reproducible remaining candidate; do not count partial source-top provenance, opponent-only attack lock immunity or shield replacement. No push/Pages/Netlify/automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -828199,12 +829741,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2621,
-      "baseline": "61393a6bea254f5c35b4c6bda1c2ddedaaaffab5",
-      "supportedNames": 11681,
-      "artifact": "tools/target10000-registration-checkpoint-2621.json",
-      "checkedAt": "2026-12-04T17:07:58.908Z",
-      "localCommit": "26dbe8b1568db4f7bec7622b6e4559745ac2e60e"
+      "phase": 2622,
+      "baseline": "f4a1c890f2addafa85ce6e71c603c38a127f8cfb",
+      "supportedNames": 11682,
+      "artifact": "tools/target10000-registration-checkpoint-2622.json",
+      "checkedAt": "2026-12-04T17:27:35.290Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -831323,8 +832864,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11681,
-      "remaining": 168,
+      "currentNames": 11682,
+      "remaining": 167,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -831333,18 +832874,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2621,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2621.json",
+      "lastPhase": 2622,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2622.json",
       "nextCandidates": [
+        "dmr09-025",
         "dmrp13-006",
         "dmx17-v01"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "26dbe8b1568db4f7bec7622b6e4559745ac2e60e",
-      "lastVerifiedCommit": "26dbe8b1568db4f7bec7622b6e4559745ac2e60e",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11681 plus known pending 164 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11682 plus known pending 163 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -831355,25 +832897,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 205,
-      "knownPendingNames": 164,
+      "addedNames": 206,
+      "knownPendingNames": 163,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11680,
-        "addedNames": 204,
-        "remaining": 169,
+        "currentNames": 11681,
+        "addedNames": 205,
+        "remaining": 168,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2620,
-        "lastVerifiedCodeCommit": "1feccbb2a44de85a74077a35c74ac4100e71df66",
+        "lastVerifiedPhase": 2621,
+        "lastVerifiedCodeCommit": "26dbe8b1568db4f7bec7622b6e4559745ac2e60e",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 325,
+          "addedNames": 326,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -863742,7 +865284,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2621,
+      "phase": 2622,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -864280,8 +865822,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11681,
-      "remaining": 168,
+      "currentNames": 11682,
+      "remaining": 167,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -864290,18 +865832,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2621,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2621.json",
+      "lastPhase": 2622,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2622.json",
       "nextCandidates": [
+        "dmr09-025",
         "dmrp13-006",
         "dmx17-v01"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "26dbe8b1568db4f7bec7622b6e4559745ac2e60e",
-      "lastVerifiedCommit": "26dbe8b1568db4f7bec7622b6e4559745ac2e60e",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11681 plus known pending 164 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11682 plus known pending 163 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -864312,25 +865855,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 326,
-      "knownPendingNames": 164,
+      "addedNames": 327,
+      "knownPendingNames": 163,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11681,
-        "addedNames": 205,
-        "remaining": 168,
+        "currentNames": 11682,
+        "addedNames": 206,
+        "remaining": 167,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2621,
-        "lastVerifiedCodeCommit": "26dbe8b1568db4f7bec7622b6e4559745ac2e60e",
+        "lastVerifiedPhase": 2622,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 326,
+          "addedNames": 327,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -865169,17 +866712,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11681,
-      "addedNames": 205,
-      "remaining": 168,
+      "currentNames": 11682,
+      "addedNames": 206,
+      "remaining": 167,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2621,
-      "lastVerifiedCodeCommit": "26dbe8b1568db4f7bec7622b6e4559745ac2e60e",
+      "lastVerifiedPhase": 2622,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 326,
+        "addedNames": 327,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -865291,6 +866834,15 @@
         "focused": 58,
         "related": 103
       }
+    },
+    "interruptedRegression2622": {
+      "name": "related-2622",
+      "status": "stopped-current-process-only",
+      "seconds": 184.549,
+      "reason": "Mistakenly included preexisting standard1647 forty CPU matches. Stopped own new process group, kept original log; did not touch previous processes. Never rerun this aggregate or those CPU matches.",
+      "completedCaseObservation": 16,
+      "completedFile": "tests/standard1446-effects.test.mjs",
+      "supersedingEffectCoverage": "related-2622-filtered passes all161 relevant nonCPU cases; original old CPU status stays interrupted/unconfirmed."
     }
   },
   "registeredCardVerification": {
@@ -917164,10 +918716,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2621,
+    "phase": 2622,
     "threshold": 11849,
-    "supportedNames": 11681,
-    "pendingNames": 164,
+    "supportedNames": 11682,
+    "pendingNames": 163,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -917176,7 +918728,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2621.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2622.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

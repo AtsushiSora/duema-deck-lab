@@ -6837,6 +6837,12 @@ export function createSixPhotoRules(api){
   for(const p of(t.both?[0,1]:[1-t.p]))api.unlinkGods2485(s,p,t.source);
   break;
  }
+ case'g34_ShieldMana2622':{
+  const owner=t.owner??t.p,y=s.players[owner][t.origin]?.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);
+  if(y&&api.canMoveZone(s,owner,t.origin)&&(t.origin!=='hand'||api.canHandMana(s,owner)))
+   choice(s,t,'シールドから移ったカードをマナゾーンに置く？',[opt('マナに置く',true,20,y.cardId),skip()]);
+  break;
+ }
  case'g34_TestaDeclare2621':{
   const y=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&card(x).g2621Testa);
   if(y&&!api.handAbilityIgnored(s,y))choice(s,t,'灼熱ドロン・ゴーを宣言する？',[opt('宣言する',true,25,y.cardId),skip()]);
@@ -14242,6 +14248,10 @@ export function createSixPhotoRules(api){
    if(!permits.some(r=>r.uid===v.uid&&r.serial===v.serial&&r.face===v.face))permits.push(v);
   }
  }break;
+ case'g34_ShieldMana2622':if(v){
+  const owner=t.owner??t.p,y=s.players[owner][t.origin]?.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);
+  if(y)moveZoneSelection583(s,{...t,to:'mana'},[{uid:y.uid}],owner);
+ }break;
  case'g34_TestaDeclare2621':if(v){
   const y=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&card(x).g2621Testa);
   if(y&&!api.handAbilityIgnored(s,y)){api.log(s,t.p,'reveal',card(y).name+'の灼熱ドロン・ゴーを宣言',{cardId:y.cardId});send(s,t.p,y,'TestaDeploy2621',{serial:t.serial});}
@@ -18045,6 +18055,18 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   const watchers=s.leaving?.snapshot?.six?.scarlet?.[p]||active(s,p,'scarlet').map(x=>({uid:x.uid,cardId:x.cardId,incarnation:x.incarnation||0}));for(const x of watchers)if(!used(s,'g34Scarlet',x))for(const y of all)if(card(y).type==='creature'&&cost(card(y))<=5)queue(s,p,x,[C('scarletRevive',{target:y.uid,targetSerial:y.zoneSerial||0})]);},
  flushGrave838,
+ // Observe the committed arrival while its original shield visit is known.
+ // A later trigger resolution may use only that exact destination visit.
+ shieldManaArrival2622(s,p,origin,cards,origins){
+  for(const r of origins||[]){
+   if(r.zone!=='shields'||![0,1].includes(r.p))continue;
+   const y=cards.find(x=>x.uid===r.uid);if(!y)continue;
+   for(const source of creatures(s,r.p)){
+    if(source.sealed||source.faceDown||s.g20LeavingUids?.includes(source.uid)||!effective(source,s).g2622ShieldManaWatch)continue;
+    queue(s,r.p,source,[{op:'ShieldMana2622',owner:p,origin,target:y.uid,serial:y.zoneSerial||0}]);
+   }
+  }
+ },
  recordShieldGrave1980(s,p,cards,origins){
   for(const event of s.g2015ShieldGraveEvents||[])for(const group of event.groups){if(group.arrived2392)for(const x of cards)if(group.refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0))&&!group.arrived2392.includes(x.uid))group.arrived2392.push(x.uid);if(!group.done&&cards.some(x=>group.refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0))))group.done=true;}
   for(const r of origins||[]){
