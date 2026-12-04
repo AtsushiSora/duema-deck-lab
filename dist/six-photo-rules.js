@@ -8788,6 +8788,10 @@ export function createSixPhotoRules(api){
   if(sourceHost474(s,ref))(s.g537Delays??=[]).push({p:t.p,source:t.source,turn:s.turn,when:'turnEnd',defs:[{op:'ReturnGroup785',refs:[ref],toOwnerHand:true}]});
   break;
  }
+ case'g34_NeoShieldRefill2575':if(own.shields.length<=4)start(s,t,[{op:'ShieldTop',n:5-own.shields.length,g779Simultaneous:true}]);break;
+ case'g34_NeoShieldStay2575':{
+  const host=sourceHost474(s,t);if(host)(host.x.g2575ShieldStay??=[]).push({p:t.p,untilTurns:own.turns+1});break;
+ }
  case'g34_FullDuel1830':
   start(s,t,[{op:'ShieldTop',n:Math.max(0,5-own.shields.length),g779Simultaneous:true},{op:'ProtectShields1830'}].filter(d=>d.op!=='ShieldTop'||d.n));
   break;
@@ -18080,7 +18084,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(grants.g474AttackEnd&&(!grants.g1020FirstOwnAttack||a.g543First))queue(s,a.player,x,grants.g474AttackEnd,source);
   if(endCard.g34Role==='revvo'&&x.entered===s.turn&&s.players[a.player].shields.length<=2)queue(s,a.player,x,[E('Lock',{limit:{kind:'g34NoLose',player:a.player,expires:'start',who:a.player}})]);if(!colors(effective(x,s)).includes('闇')&&(active(s,0,'baromreizu').length||active(s,1,'baromreizu').length)){for(const p of[0,1])for(const watcher of active(s,p,'baromreizu'))queue(s,p,watcher,[E('ExactMove',{owner:a.player,to:'grave',target:x.uid,targetIncarnation:x.incarnation||0})]);}},
  expire(s,when,p){if(when==='end'&&s.extLimits)s.extLimits=s.extLimits.filter(l=>!l.g2454GoldenTurn||l.g2454GoldenTurn>s.turn);if(when==='end')for(const own of s.players)for(const x of own.deck)if(x.g2428FaceUpTurn===s.turn){delete x.faceUp;delete x.g2428FaceUpTurn;}if(when==='start')for(const own of s.players)for(const x of own.battle)if(x.g1357Copies){x.g1357Copies=x.g1357Copies.filter(c=>c.expiresStart!==p);if(!x.g1357Copies.length)delete x.g1357Copies;}if(when==='start')for(const own of s.players)for(const x of [...own.mana,...own.battle])if(x.tapLocks)x.tapLocks=x.tapLocks.filter(l=>typeof l!=='object'||l.who!==p||s.players[p].turns<l.afterTurns);if(when==='end'){for(const own of s.players)for(const x of own.battle)if(x.g2293HolyUntil?.p===p&&s.players[p].turns>=x.g2293HolyUntil.turns)delete x.g2293HolyUntil;s.g34Discounts=(s.g34Discounts||[]).filter(x=>x.turn!==s.turn);s.g484BreakEnds=(s.g484BreakEnds||[]).filter(x=>x.turn!==s.turn);}},
- inherit(s,base,x,phaseOnly=false){const taps=s.g2228TapCounts?.[key(base)];if(taps?.turn===s.turn){const current=s.g2228TapCounts[key(x)];s.g2228TapCounts[key(x)]={turn:s.turn,n:Math.max(taps.n,current?.turn===s.turn?current.n:0)};}if(used(s,'g191Tapped',base))mark(s,'g191Tapped',x);if(phaseOnly)return;if(base.g34Grants)(x.g34Grants??=[]).push(...structuredClone(base.g34Grants));if(base.g34Delayed)x.g34Delayed=structuredClone(base.g34Delayed);},
+ inherit(s,base,x,phaseOnly=false){if(base.g2575ShieldStay)(x.g2575ShieldStay??=[]).push(...structuredClone(base.g2575ShieldStay));const taps=s.g2228TapCounts?.[key(base)];if(taps?.turn===s.turn){const current=s.g2228TapCounts[key(x)];s.g2228TapCounts[key(x)]={turn:s.turn,n:Math.max(taps.n,current?.turn===s.turn?current.n:0)};}if(used(s,'g191Tapped',base))mark(s,'g191Tapped',x);if(phaseOnly)return;if(base.g34Grants)(x.g34Grants??=[]).push(...structuredClone(base.g34Grants));if(base.g34Delayed)x.g34Delayed=structuredClone(base.g34Delayed);},
  selected447(s,p,a,d){
   if(a.kind==='attack')return;
   const v=a.kind==='extended'?d?.choices?.[a.choice]?.value:null;
